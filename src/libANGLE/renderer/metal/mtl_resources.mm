@@ -12,8 +12,10 @@
 #include <TargetConditionals.h>
 
 #include <algorithm>
+#include <set>
 
 #include "common/debug.h"
+#include "libANGLE/MemoryUsageStats.h"
 #include "libANGLE/renderer/metal/ContextMtl.h"
 #include "libANGLE/renderer/metal/DisplayMtl.h"
 #include "libANGLE/renderer/metal/mtl_command_buffer.h"
@@ -27,6 +29,7 @@ namespace mtl
 {
 namespace
 {
+
 inline NSUInteger GetMipSize(NSUInteger baseSize, const MipmapNativeLevel level)
 {
     return std::max<NSUInteger>(1, baseSize >> level.get());
@@ -87,16 +90,150 @@ MTLResourceOptions resourceOptionsForStorageMode(MTLStorageMode storageMode)
     }
 }
 
+std::string GetTextureTag(Texture *tex)
+{
+    std::ostringstream ss;
+    ss << "angleMtl/mtl/textures/";
+    if (tex->hasIOSurface())
+    {
+        ss << "iosurface/";
+    }
+    else
+    {
+        ss << "normal/";
+    }
+    ss << tex;
+
+    return ss.str();
+}
+
 }  // namespace
 
+class ResourceMemUsageReporter : public gl::MemoryUsageReporter
+{
+  public:
+    static ResourceMemUsageReporter *GetInstanceForTextures();
+    static ResourceMemUsageReporter *GetInstanceForBuffers();
+
+    void addResource(Resource *res);
+    void deleteResource(Resource *res);
+
+    size_t getTotalMemorySize() override;
+    void dumpMemory(gl::MemoryCategoryVisitFunc callback) override;
+
+  private:
+    ResourceMemUsageReporter(bool isForTextures) : mResourcesAreTexture(isForTextures) {}
+    ~ResourceMemUsageReporter() override = default;
+
+    std::set<Resource *> mResources;
+    const bool mResourcesAreTexture;
+};
+
+ResourceMemUsageReporter *ResourceMemUsageReporter::GetInstanceForTextures()
+{
+    static ResourceMemUsageReporter *instance = nullptr;
+
+    if (!instance)
+    {
+        instance = new ResourceMemUsageReporter(true);
+
+        gl::MemoryUsageStats::GetBackendInstance()->registerMemoryUsageReporter(
+            "angleMtl/mtl/textures", instance);
+    }
+    return instance;
+}
+
+ResourceMemUsageReporter *ResourceMemUsageReporter::GetInstanceForBuffers()
+{
+    static ResourceMemUsageReporter *instance = nullptr;
+
+    if (!instance)
+    {
+        instance = new ResourceMemUsageReporter(false);
+
+        gl::MemoryUsageStats::GetBackendInstance()->registerMemoryUsageReporter(
+            "angleMtl/mtl/buffers", instance);
+    }
+    return instance;
+}
+
+void ResourceMemUsageReporter::addResource(Resource *res)
+{
+    mResources.insert(res);
+}
+void ResourceMemUsageReporter::deleteResource(Resource *res)
+{
+    mResources.erase(res);
+}
+
+size_t ResourceMemUsageReporter::getTotalMemorySize()
+{
+    size_t totalBytes = 0;
+    for (Resource *res : mResources)
+    {
+        if (mResourcesAreTexture && static_cast<Texture *>(res)->get().parentTexture)
+        {
+            // ignore texture view
+            continue;
+        }
+        totalBytes += res->estimatedByteSize();
+    }
+
+    return totalBytes;
+}
+
+void ResourceMemUsageReporter::dumpMemory(gl::MemoryCategoryVisitFunc callback)
+{
+    if (!mResourcesAreTexture)
+    {
+        return;
+    }
+
+    for (Resource *res : mResources)
+    {
+        auto tex = static_cast<Texture *>(res);
+
+        if (tex->get().parentTexture)
+        {
+            // ignore texture view
+            continue;
+        }
+
+        std::map<std::string, gl::ValueAsString> extraProps;
+        extraProps["width"]       = tex->widthAt0();
+        extraProps["height"]      = tex->heightAt0();
+        extraProps["depth"]       = tex->depthAt0();
+        extraProps["arrayLength"] = tex->cubeFacesOrArrayLength();
+        extraProps["format"]      = static_cast<size_t>(tex->pixelFormat());
+        extraProps["samples"]     = static_cast<size_t>(tex->samples());
+        extraProps["iosurface"]   = reinterpret_cast<uintptr_t>(tex->get().iosurface);
+        callback(GetTextureTag(tex), tex->estimatedByteSize(), extraProps);
+    }
+}
+
 // Resource implementation
-Resource::Resource() : mUsageRef(std::make_shared<UsageRef>()) {}
+Resource::Resource(ResourceMemUsageReporter *memUsageReporter)
+    : mUsageRef(std::make_shared<UsageRef>()), mResourceMemUsageReporter(memUsageReporter)
+{
+    mResourceMemUsageReporter->addResource(this);
+}
 
 // Share the GPU usage ref with other resource
-Resource::Resource(Resource *other) : Resource(other->mUsageRef) {}
-Resource::Resource(std::shared_ptr<UsageRef> otherUsageRef) : mUsageRef(std::move(otherUsageRef))
+Resource::Resource(ResourceMemUsageReporter *memUsageReporter, Resource *other)
+    : Resource(memUsageReporter, other->mUsageRef)
+{}
+
+Resource::Resource(ResourceMemUsageReporter *memUsageReporter,
+                   std::shared_ptr<UsageRef> otherUsageRef)
+    : mUsageRef(std::move(otherUsageRef)), mResourceMemUsageReporter(memUsageReporter)
 {
+    mResourceMemUsageReporter->addResource(this);
     ASSERT(mUsageRef);
+}
+
+Resource::~Resource()
+{
+    mResourceMemUsageReporter->deleteResource(this);
 }
 
 void Resource::reset()
@@ -384,7 +521,8 @@ TextureRef Texture::MakeFromMetal(id<MTLTexture> metalTexture)
 }
 
 Texture::Texture(id<MTLTexture> metalTexture)
-    : mColorWritableMask(std::make_shared<MTLColorWriteMask>(MTLColorWriteMaskAll))
+    : Resource(ResourceMemUsageReporter::GetInstanceForTextures()),
+      mColorWritableMask(std::make_shared<MTLColorWriteMask>(MTLColorWriteMaskAll))
 {
     set(metalTexture);
 }
@@ -392,7 +530,8 @@ Texture::Texture(id<MTLTexture> metalTexture)
 Texture::Texture(std::shared_ptr<UsageRef> usageRef,
                  id<MTLTexture> metalTexture,
                  std::shared_ptr<MTLColorWriteMask> colorWriteMask)
-    : Resource(std::move(usageRef)), mColorWritableMask(std::move(colorWriteMask))
+    : Resource(ResourceMemUsageReporter::GetInstanceForTextures(), std::move(usageRef)),
+      mColorWritableMask(std::move(colorWriteMask))
 {
     set(metalTexture);
 }
@@ -411,7 +550,8 @@ Texture::Texture(ContextMtl *context,
                  bool renderTargetOnly,
                  bool allowFormatView,
                  bool memoryLess)
-    : mColorWritableMask(std::make_shared<MTLColorWriteMask>(MTLColorWriteMaskAll))
+    : Resource(ResourceMemUsageReporter::GetInstanceForTextures()),
+      mColorWritableMask(std::make_shared<MTLColorWriteMask>(MTLColorWriteMaskAll))
 {
     ANGLE_MTL_OBJC_SCOPE
     {
@@ -487,7 +627,8 @@ Texture::Texture(ContextMtl *context,
                  IOSurfaceRef iosurface,
                  NSUInteger plane,
                  bool renderTargetOnly)
-    : mColorWritableMask(std::make_shared<MTLColorWriteMask>(MTLColorWriteMaskAll))
+    : Resource(ResourceMemUsageReporter::GetInstanceForTextures()),
+      mColorWritableMask(std::make_shared<MTLColorWriteMask>(MTLColorWriteMaskAll))
 {
     ANGLE_MTL_OBJC_SCOPE
     {
@@ -520,7 +661,7 @@ Texture::Texture(ContextMtl *context,
 }
 
 Texture::Texture(Texture *original, MTLPixelFormat pixelFormat)
-    : Resource(original),
+    : Resource(ResourceMemUsageReporter::GetInstanceForTextures(), original),
       mColorWritableMask(original->mColorWritableMask)  // Share color write mask property
 {
     ANGLE_MTL_OBJC_SCOPE
@@ -538,7 +679,7 @@ Texture::Texture(Texture *original,
                  MTLTextureType textureType,
                  NSRange levels,
                  NSRange slices)
-    : Resource(original),
+    : Resource(ResourceMemUsageReporter::GetInstanceForTextures(), original),
       mColorWritableMask(original->mColorWritableMask)  // Share color write mask property
 {
     ANGLE_MTL_OBJC_SCOPE
@@ -560,7 +701,7 @@ Texture::Texture(Texture *original,
                  NSRange levels,
                  NSRange slices,
                  const MTLTextureSwizzleChannels &swizzle)
-    : Resource(original),
+    : Resource(ResourceMemUsageReporter::GetInstanceForTextures(), original),
       mColorWritableMask(original->mColorWritableMask)  // Share color write mask property
 {
     ANGLE_MTL_OBJC_SCOPE
@@ -1118,6 +1259,7 @@ angle::Result Buffer::MakeBufferWithStorageMode(ContextMtl *context,
 }
 
 Buffer::Buffer(ContextMtl *context, MTLStorageMode storageMode, size_t size, const uint8_t *data)
+    : Resource(ResourceMemUsageReporter::GetInstanceForBuffers())
 {
     (void)reset(context, storageMode, size, data);
 }

@@ -9,6 +9,8 @@
 
 #include "libANGLE/ResourceManager.h"
 
+#include <sstream>
+
 #include "libANGLE/Buffer.h"
 #include "libANGLE/Context.h"
 #include "libANGLE/Fence.h"
@@ -109,7 +111,38 @@ template class TypedResourceManager<Framebuffer, FramebufferManager, Framebuffer
 template class TypedResourceManager<ProgramPipeline, ProgramPipelineManager, ProgramPipelineID>;
 
 // BufferManager Implementation.
-BufferManager::~BufferManager() = default;
+BufferManager::BufferManager()
+{
+    MemoryUsageStats::GetInstance()->registerMemoryUsageReporter("angle/buffers", this);
+}
+BufferManager::~BufferManager()
+{
+    MemoryUsageStats::GetInstance()->unregisterMemoryUsageReporter("angle/buffers", this);
+}
+
+size_t BufferManager::getTotalMemorySize()
+{
+    size_t totalBytes = 0;
+    for (const auto &resource : UnsafeResourceMapIter(mObjectMap))
+    {
+        totalBytes += static_cast<size_t>(resource.second->getSize());
+    }
+    return totalBytes;
+}
+
+void BufferManager::dumpMemory(MemoryCategoryVisitFunc callback)
+{
+
+    for (const auto &buffer : UnsafeResourceMapIter(mObjectMap))
+    {
+        std::ostringstream catSs;
+        catSs << "angle/buffers/" << buffer.second;
+        std::map<std::string, gl::ValueAsString> extraProps;
+        extraProps["id"]    = buffer.second->id().value;
+        extraProps["label"] = buffer.second->getLabel();
+        callback(catSs.str(), static_cast<size_t>(buffer.second->getMemorySize()), extraProps);
+    }
+}
 
 // static
 Buffer *BufferManager::AllocateNewObject(rx::GLImplFactory *factory, BufferID handle)
@@ -225,7 +258,58 @@ void ShaderProgramManager::deleteObject(const Context *context,
 
 // TextureManager Implementation.
 
-TextureManager::~TextureManager() = default;
+TextureManager::TextureManager()
+{
+    MemoryUsageStats::GetInstance()->registerMemoryUsageReporter("angle/textures", this);
+}
+TextureManager::~TextureManager()
+{
+    MemoryUsageStats::GetInstance()->unregisterMemoryUsageReporter("angle/textures", this);
+}
+
+size_t TextureManager::getTotalMemorySize()
+{
+    size_t totalBytes = 0;
+
+    for (const auto &resource : UnsafeResourceMapIter(mObjectMap))
+    {
+        totalBytes += static_cast<size_t>(resource.second->getMemorySize());
+    }
+    return totalBytes;
+}
+
+void TextureManager::dumpMemory(MemoryCategoryVisitFunc callback)
+{
+
+    for (const auto &texture : UnsafeResourceMapIter(mObjectMap))
+    {
+        std::ostringstream ss;
+        ss << "angle/textures/";
+        if (texture.second->getBoundSurface() || texture.second->isEGLImageTarget())
+        {
+            // assume external texture
+            ss << "external/";
+        }
+        else
+        {
+            ss << "normal/";
+        }
+        ss << texture.second;
+
+        std::map<std::string, gl::ValueAsString> extraProps;
+        extraProps["id"] = texture.second->getId();
+        if (texture.second->isMipmapComplete())
+        {
+            const gl::ImageDesc &desc = texture.second->getState().getLevelZeroDesc();
+            std::ostringstream sizeSs;
+            sizeSs << desc.size.width << "x" << desc.size.height << "x" << desc.size.depth;
+            extraProps["dims"]                = sizeSs.str();
+            extraProps["label"]               = texture.second->getLabel();
+            extraProps["sizedInternalFormat"] = desc.format.info->sizedInternalFormat;
+        }
+        callback(ss.str(), static_cast<size_t>(texture.second->getMemorySize()), extraProps);
+    }
+}
 
 // static
 Texture *TextureManager::AllocateNewObject(rx::GLImplFactory *factory,
@@ -270,7 +354,45 @@ void TextureManager::enableHandleAllocatorLogging()
 
 // RenderbufferManager Implementation.
 
-RenderbufferManager::~RenderbufferManager() = default;
+RenderbufferManager::RenderbufferManager()
+{
+    MemoryUsageStats::GetInstance()->registerMemoryUsageReporter("angle/renderbuffers", this);
+}
+RenderbufferManager::~RenderbufferManager()
+{
+    MemoryUsageStats::GetInstance()->unregisterMemoryUsageReporter("angle/renderbuffers", this);
+}
+
+size_t RenderbufferManager::getTotalMemorySize()
+{
+    size_t totalBytes = 0;
+
+    for (const auto &rb : UnsafeResourceMapIter(mObjectMap))
+    {
+        totalBytes += static_cast<size_t>(rb.second->getMemorySize());
+    }
+    return totalBytes;
+}
+
+void RenderbufferManager::dumpMemory(MemoryCategoryVisitFunc callback)
+{
+
+    for (const auto &rb : UnsafeResourceMapIter(mObjectMap))
+    {
+        std::ostringstream catSs;
+        catSs << "angle/renderbuffers/" << rb.second;
+        std::map<std::string, gl::ValueAsString> extraProps;
+        extraProps["id"] = rb.second->getId();
+        {
+            std::ostringstream sizeSs;
+            sizeSs << rb.second->getWidth() << "x" << rb.second->getHeight();
+            extraProps["dims"] = sizeSs.str();
+        }
+        extraProps["label"]               = rb.second->getLabel();
+        extraProps["sizedInternalFormat"] = rb.second->getFormat().info->sizedInternalFormat;
+        callback(catSs.str(), static_cast<size_t>(rb.second->getMemorySize()), extraProps);
+    }
+}
 
 // static
 Renderbuffer *RenderbufferManager::AllocateNewObject(rx::GLImplFactory *factory,

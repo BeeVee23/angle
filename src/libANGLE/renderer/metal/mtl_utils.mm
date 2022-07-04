@@ -1390,7 +1390,12 @@ size_t EstimateTextureSizeInBytes(const mtl::Format &mtlFormat,
     }
     else
     {
-        textureSizeInBytes = mtlFormat.getCaps().pixelBytes * width * height * depth * sampleCount;
+        size_t pixelBytes = mtlFormat.getCaps().pixelBytes;
+        if (!pixelBytes)
+        {
+            pixelBytes = mtlFormat.actualAngleFormat().pixelBytes;
+        }
+        textureSizeInBytes = pixelBytes * width * height * depth * sampleCount;
     }
     if (numMips > 1)
     {

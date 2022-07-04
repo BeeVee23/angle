@@ -44,10 +44,12 @@ using TextureWeakRef = std::weak_ptr<Texture>;
 using BufferRef      = std::shared_ptr<Buffer>;
 using BufferWeakRef  = std::weak_ptr<Buffer>;
 
+class ResourceMemUsageReporter;
+
 class Resource : angle::NonCopyable
 {
   public:
-    virtual ~Resource() {}
+    virtual ~Resource();
 
     // Check whether the resource still being used by GPU including the pending (uncommitted)
     // command buffer.
@@ -94,10 +96,11 @@ class Resource : angle::NonCopyable
   protected:
     struct UsageRef;
 
-    Resource();
+    Resource() = delete;
+    Resource(ResourceMemUsageReporter *memUsageReporter);
     // Share the GPU usage ref with other resource
-    Resource(Resource *other);
-    Resource(std::shared_ptr<UsageRef> otherUsageRef);
+    Resource(ResourceMemUsageReporter *memUsageReporter, Resource *other);
+    Resource(ResourceMemUsageReporter *memUsageReporter, std::shared_ptr<UsageRef> otherUsageRef);
 
     void reset();
 
@@ -129,6 +132,8 @@ class Resource : angle::NonCopyable
     // one object is being used by a command buffer, it means the other object is being used
     // also. In this case, the two objects must share the same UsageRef property.
     std::shared_ptr<UsageRef> mUsageRef;
+
+    ResourceMemUsageReporter *mResourceMemUsageReporter;
 };
 
 class Texture final : public Resource,
