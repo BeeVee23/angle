@@ -6272,16 +6272,28 @@ void Context::debugMessageInsert(GLenum source,
                                  GLsizei length,
                                  const GLchar *buf)
 {
-    if (!mState.getDebug().isOutputEnabled())
-    {
-        // If the DEBUG_OUTPUT state is disabled calls to DebugMessageInsert are discarded and do
-        // not generate an error.
-        return;
-    }
-
     ASSERT(buf != nullptr);
     const std::string msg(buf, (length < 0) ? strlen(buf) : static_cast<size_t>(length));
-    mState.getDebug().insertMessage(source, type, id, severity, std::move(msg), gl::LOG_INFO);
+
+    // If parameters match the GLES layer special case, dispatch to impl, otherwise continue
+    if ((source == GL_DEBUG_SOURCE_THIRD_PARTY_KHR) && (type == GL_DEBUG_TYPE_OTHER) &&
+        (severity == GL_DEBUG_SEVERITY_NOTIFICATION))
+    {
+        std::string endEventMessage = buf;
+        if (!endEventMessage.compare("EndLabelEvent"))
+        {
+            ANGLE_CONTEXT_TRY(mImplementation->popDebugGroup(this));
+        }
+        else
+        {
+            ANGLE_CONTEXT_TRY(
+                mImplementation->debugMessageInsert(this, source, type, id, severity, msg));
+        }
+    }
+    else
+    {
+        mState.getDebug().insertMessage(source, type, id, severity, std::move(msg), gl::LOG_INFO);
+    }
 }
 
 void Context::debugMessageCallback(GLDEBUGPROCKHR callback, const void *userParam)

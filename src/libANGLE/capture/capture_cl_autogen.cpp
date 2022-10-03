@@ -21,6 +21,7 @@ namespace cl
 {
 
 // CL 1.0
+
 CallCapture CaptureGetPlatformIDs(bool isCallValid,
                                   cl_uint num_entries,
                                   cl_platform_id *platforms,
@@ -3602,6 +3603,7 @@ CallCapture CaptureEnqueueTask(bool isCallValid,
 }
 
 // CL 1.1
+
 CallCapture CaptureCreateSubBuffer(bool isCallValid,
                                    cl_mem buffer,
                                    MemFlags flagsPacked,
@@ -4234,6 +4236,7 @@ CallCapture CaptureEnqueueCopyBufferRect(bool isCallValid,
 }
 
 // CL 1.2
+
 CallCapture CaptureCreateSubDevices(bool isCallValid,
                                     cl_device_id in_device,
                                     const cl_device_partition_property *properties,
@@ -5243,6 +5246,7 @@ CallCapture CaptureGetExtensionFunctionAddressForPlatform(bool isCallValid,
 }
 
 // CL 2.0
+
 CallCapture CaptureCreateCommandQueueWithProperties(bool isCallValid,
                                                     cl_context context,
                                                     cl_device_id device,
@@ -6037,6 +6041,7 @@ CallCapture CaptureEnqueueSVMUnmap(bool isCallValid,
 }
 
 // CL 2.1
+
 CallCapture CaptureSetDefaultDeviceCommandQueue(bool isCallValid,
                                                 cl_context context,
                                                 cl_device_id device,
@@ -6395,6 +6400,7 @@ CallCapture CaptureEnqueueSVMMigrateMem(bool isCallValid,
 }
 
 // CL 2.2
+
 CallCapture CaptureSetProgramReleaseCallback(bool isCallValid,
                                              cl_program program,
                                              void(CL_CALLBACK *pfn_notify)(cl_program program,
@@ -6485,6 +6491,7 @@ CallCapture CaptureSetProgramSpecializationConstant(bool isCallValid,
 }
 
 // CL 3.0
+
 CallCapture CaptureSetContextDestructorCallback(bool isCallValid,
                                                 cl_context context,
                                                 void(CL_CALLBACK *pfn_notify)(cl_context context,
@@ -6720,6 +6727,7 @@ CallCapture CaptureCreateImageWithProperties(bool isCallValid,
 }
 
 // cl_khr_external_memory
+
 CallCapture CaptureEnqueueAcquireExternalMemObjectsKHR(bool isCallValid,
                                                        cl_command_queue command_queue,
                                                        cl_uint num_mem_objects,
@@ -6875,6 +6883,7 @@ CallCapture CaptureEnqueueReleaseExternalMemObjectsKHR(bool isCallValid,
 }
 
 // cl_khr_icd
+
 CallCapture CaptureIcdGetPlatformIDsKHR(bool isCallValid,
                                         cl_uint num_entries,
                                         cl_platform_id *platforms,

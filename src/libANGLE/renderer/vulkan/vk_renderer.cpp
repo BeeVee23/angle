@@ -2320,7 +2320,7 @@ angle::Result Renderer::enableInstanceExtensions(vk::ErrorContext *context,
         mEnabledInstanceExtensions.push_back(wsiExtension);
     }
 
-    mEnableDebugUtils = canLoadDebugUtils && mEnableValidationLayers &&
+    mEnableDebugUtils = canLoadDebugUtils &&
                         ExtensionFound(VK_EXT_DEBUG_UTILS_EXTENSION_NAME, instanceExtensionNames);
 
     if (mEnableDebugUtils)
@@ -7334,13 +7334,8 @@ void Renderer::setGlobalDebugAnnotator(bool *installedAnnotatorOut)
     //    will cause dEQP tests to fail).
     //
     // 2) The DebugAnnotatorVk class processes OpenGL ES commands that the application uses.  It is
-    //    installed for the following purposes:
-    //
-    //    1) To enable calling the vkCmd*DebugUtilsLabelEXT functions in order to communicate to
-    //       debuggers (e.g. AGI) the OpenGL ES commands that the application uses.  In addition to
-    //       simply installing DebugAnnotatorVk, also enable calling vkCmd*DebugUtilsLabelEXT.
-    //
-    //    2) To enable logging to Android logcat the OpenGL ES commands that the application uses.
+    //    installed to enable logging to Android logcat the OpenGL ES commands that the application
+    //    uses.
     bool installDebugAnnotatorVk = false;
 
     // Enable calling the vkCmd*DebugUtilsLabelEXT functions if the vkCmd*DebugUtilsLabelEXT
@@ -7353,7 +7348,6 @@ void Renderer::setGlobalDebugAnnotator(bool *installedAnnotatorOut)
         if (!enabled.empty() && enabled.compare("0") != 0)
         {
             mAngleDebuggerMode      = true;
-            installDebugAnnotatorVk = true;
         }
     }
 #if defined(ANGLE_ENABLE_TRACE_ANDROID_LOGCAT)
