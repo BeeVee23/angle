@@ -886,6 +886,16 @@ angle::Result ContextGL::popDebugGroup(const gl::Context *context)
     return angle::Result::Continue;
 }
 
+angle::Result ContextGL::debugMessageInsert(const gl::Context *context,
+                                            GLenum source,
+                                            GLenum type,
+                                            GLuint id,
+                                            GLenum severity,
+                                            const std::string &message)
+{
+    return angle::Result::Continue;
+}
+
 angle::Result ContextGL::syncState(const gl::Context *context,
                                    const gl::state::DirtyBits dirtyBits,
                                    const gl::state::DirtyBits bitMask,

@@ -6,7 +6,7 @@
   "scripts/entry_point_packed_gl_enums.json":
     "cc42c7d7f13b0ba7966c84629f735299",
   "scripts/generate_entry_points.py":
-    "39414cc2beac01698144c9c04576e055",
+    "3ce87e8e7c05e13263aae9da49a6358f",
   "scripts/gl_angle_ext.xml":
     "da4ecccdd77635f1b0e9d4664f856706",
   "scripts/registry_xml.py":
@@ -32,11 +32,11 @@
   "src/libANGLE/Context_gles_ext_autogen.h":
     "5ea5e2f858797e3400d4eb64ce10f5d2",
   "src/libANGLE/capture/capture_cl_autogen.cpp":
-    "d15c2a1542e166b6f98e1f4b68d35057",
+    "d6d03f14733b82a184869143588768d5",
   "src/libANGLE/capture/capture_cl_autogen.h":
     "0bbe5d3a1f967b2c57337790d56eb85b",
   "src/libANGLE/capture/capture_egl_autogen.cpp":
-    "1b7c8ea9a5b7e19b4d9a44cdf366c306",
+    "b9d5637d64b99e097e30d033c0f538e3",
   "src/libANGLE/capture/capture_egl_autogen.h":
     "dddceb4900dd072f9bb9769c5996f71c",
   "src/libANGLE/capture/capture_gles_1_0_autogen.cpp":
@@ -133,6 +133,42 @@
     "e9ed369393895c224b1d5959da2da679",
   "src/libGLESv2/entry_points_gles_ext_autogen.h":
     "236fe730d73c76156216cc5257adfc36",
+  "src/libGLESv2/layer_entry_points_cl_autogen.cpp":
+    "dc3a936e080871a246faa24f1871981d",
+  "src/libGLESv2/layer_entry_points_cl_autogen.h":
+    "1d3e7a51216793143699821e546ec87d",
+  "src/libGLESv2/layer_entry_points_egl_autogen.cpp":
+    "9eac88ccfeca90b44ecd94622a39c3ab",
+  "src/libGLESv2/layer_entry_points_egl_autogen.h":
+    "6de028533b94a5af03e4545ffc31872e",
+  "src/libGLESv2/layer_entry_points_egl_ext_autogen.cpp":
+    "279e93bb00dc738785bb596f085d4592",
+  "src/libGLESv2/layer_entry_points_egl_ext_autogen.h":
+    "f51135db68a42f09891f78df28b7f177",
+  "src/libGLESv2/layer_entry_points_gles_1_0_autogen.cpp":
+    "7c91cd21add4d54659e4f5ac868b7ee2",
+  "src/libGLESv2/layer_entry_points_gles_1_0_autogen.h":
+    "f324e85225154d15c6a61ad64708851b",
+  "src/libGLESv2/layer_entry_points_gles_2_0_autogen.cpp":
+    "3a59471cc2d009b580845d1752fff292",
+  "src/libGLESv2/layer_entry_points_gles_2_0_autogen.h":
+    "b39c90277ec86793430db50ebbf5c54a",
+  "src/libGLESv2/layer_entry_points_gles_3_0_autogen.cpp":
+    "21e71e24f2fe51d7e44d62f90804ed77",
+  "src/libGLESv2/layer_entry_points_gles_3_0_autogen.h":
+    "e486515e134d0e8846e931e2897a4aa5",
+  "src/libGLESv2/layer_entry_points_gles_3_1_autogen.cpp":
+    "b53b13b09952b910cbb6bd28abf10408",
+  "src/libGLESv2/layer_entry_points_gles_3_1_autogen.h":
+    "f352fda1f8a0a2a930fc063049104f8d",
+  "src/libGLESv2/layer_entry_points_gles_3_2_autogen.cpp":
+    "e5097486be89ac302aa2a405f524627b",
+  "src/libGLESv2/layer_entry_points_gles_3_2_autogen.h":
+    "4fef9a019656feba4f2587003902dbbc",
+  "src/libGLESv2/layer_entry_points_gles_ext_autogen.cpp":
+    "bbbe0d27f3ecade401f9aa6e29d8d0c1",
+  "src/libGLESv2/layer_entry_points_gles_ext_autogen.h":
+    "4e24b71cd3aeb234cefb1015d43b8441",
   "src/libGLESv2/libGLESv2_autogen.cpp":
     "f805c210144d695ea49fb0c1214f2de8",
   "src/libGLESv2/libGLESv2_autogen.def":
