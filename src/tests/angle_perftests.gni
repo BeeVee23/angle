@@ -19,6 +19,7 @@ angle_perf_tests_sources = [
   "perf_tests/InstancingPerf.cpp",
   "perf_tests/InterleavedAttributeData.cpp",
   "perf_tests/LinkProgramPerfTest.cpp",
+  "perf_tests/LinkProgramPerfTest_shaders.h",
   "perf_tests/MapBufferRange.cpp",
   "perf_tests/MultisampleResolvePerf.cpp",
   "perf_tests/MultisampledRenderToTexturePerf.cpp",
