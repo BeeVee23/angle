@@ -839,6 +839,7 @@ void ValidateSerializedState(const char *serializedState, const char *fileName, 
     gCurrentTracePerfTest->validateSerializedState(serializedState, fileName, line);
 }
 
+constexpr char kRootTraceTestFolder[] = "/data/data/com.android.angle.test/chromium_tests_root";
 constexpr char kTraceTestFolder[] = "src/tests/restricted_traces";
 
 bool FindTraceTestDataPath(const char *traceName, char *testDataDirOut, size_t maxDataDirLen)
@@ -846,11 +847,25 @@ bool FindTraceTestDataPath(const char *traceName, char *testDataDirOut, size_t m
     char relativeTestDataDir[kMaxPath] = {};
     snprintf(relativeTestDataDir, kMaxPath, "%s%c%s", kTraceTestFolder, GetPathSeparator(),
              traceName);
+    if (kStandaloneBenchmark)
+    {
+        snprintf(testDataDirOut, kMaxPath, "%s%c%s", kRootTraceTestFolder, GetPathSeparator(),
+                 relativeTestDataDir);
+        return true;
+    }
+
     return angle::FindTestDataPath(relativeTestDataDir, testDataDirOut, maxDataDirLen);
 }
 
 bool FindRootTraceTestDataPath(char *testDataDirOut, size_t maxDataDirLen)
 {
+    if (kStandaloneBenchmark)
+    {
+        snprintf(testDataDirOut, kMaxPath, "%s%c%s", kRootTraceTestFolder, GetPathSeparator(),
+                 kTraceTestFolder);
+        return true;
+    }
+
     return angle::FindTestDataPath(kTraceTestFolder, testDataDirOut, maxDataDirLen);
 }
 

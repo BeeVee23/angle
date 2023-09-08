@@ -180,4 +180,13 @@ void ANGLEProcessTraceTestArgs(int *argc, char **argv)
         gTestTrials       = 1;
         gTrialTimeSeconds = 600;
     }
+
+    if (kStandaloneBenchmark)
+    {
+        gVerboseLogging  = true;
+        gScreenshotDir   = "/data/data/com.android.angle.test/files";
+        gSaveScreenshots = true;
+        gScreenshotFrame = 1;
+        gUseANGLE        = "vulkan";
+    }
 }
