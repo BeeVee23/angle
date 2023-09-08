@@ -102,7 +102,9 @@ class ANGLEPerfTest : public testing::Test, angle::NonCopyable
     void abortTest() { mRunning = false; }
 
     int getNumStepsPerformed() const { return mTrialNumStepsPerformed; }
-
+#if defined(ANGLE_BENCHMARK_MODE)
+    void logResults(const char *test, double mean_time);
+#endif
     void runTrial(double maxRunTime, int maxStepsToRun, RunTrialPolicy runPolicy);
 
     // Overriden in trace perf tests.
