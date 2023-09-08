@@ -24,11 +24,27 @@ declare_args() {
 }
 
 if (is_android) {
+  if (angle_standalone_benchmark) {
+    android_assets("angle_standalone_benchmark_assets") {
+      disable_compression = true
+      sources = [ "$root_gen_dir/trace_list.json" ]
+      foreach(trace, angle_standalone_benchmark_traces) {
+        sources += [ "//src/tests/restricted_traces/" + trace + "/" + trace +
+                     ".angledata.gz" ]
+        sources +=
+            [ "//src/tests/restricted_traces/" + trace + "/" + trace + ".json" ]
+
+        if (angle_standalone_benchmark_goldens_dir != "") {
+          sources += [ angle_standalone_benchmark_goldens_dir + "/" + trace +
+                       "_golden.png" ]
+        }
+      }
+    }
+  }
   android_library("native_test_java") {
     testonly = true
     sources = [
       "test_utils/runner/android/java/src/com/android/angle/test/AngleNativeTest.java",
-      "test_utils/runner/android/java/src/com/android/angle/test/AngleUnitTestActivity.java",
       "test_utils/runner/android/java/src/com/android/angle/test/TestStatusReporter.java",
     ]
 
@@ -36,6 +52,13 @@ if (is_android) {
       "//build/android:build_java",
       "//build/android/gtest_apk:native_test_instrumentation_test_runner_java",
     ]
+
+    if (angle_standalone_benchmark) {
+      sources += [ "test_utils/runner/android/java/src/com/android/angle/test/StandaloneBenchmarkActivity.java" ]
+      deps += [ ":angle_standalone_benchmark_assets" ]
+    } else {
+      sources += [ "test_utils/runner/android/java/src/com/android/angle/test/AngleUnitTestActivity.java" ]
+    }
   }
 
   angle_source_set("native_test_support_android") {
@@ -97,6 +120,12 @@ config("angle_common_test_utils_config") {
   }
 }
 
+config("angle_standalone_benchmark_config") {
+  if (angle_standalone_benchmark) {
+    defines = [ "ANGLE_STANDALONE_BENCHMARK" ]
+  }
+}
+
 template("angle_common_test_utils") {
   assert(defined(invoker.angle_util))
   angle_source_set(target_name) {
@@ -108,6 +137,7 @@ template("angle_common_test_utils") {
     public_configs = [
       ":angle_common_test_utils_config",
       "$angle_root:library_name_config",
+      ":angle_standalone_benchmark_config",
     ]
     public_deps = [
       "$angle_root:angle_common",

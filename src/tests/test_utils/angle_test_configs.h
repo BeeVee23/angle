@@ -23,6 +23,12 @@
 namespace angle
 {
 
+#ifdef ANGLE_STANDALONE_BENCHMARK
+constexpr bool kStandaloneBenchmark = true;
+#else
+constexpr bool kStandaloneBenchmark = false;
+#endif
+
 struct PlatformParameters
 {
     PlatformParameters();
