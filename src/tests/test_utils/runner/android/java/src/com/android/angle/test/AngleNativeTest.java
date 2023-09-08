@@ -104,6 +104,7 @@ public class AngleNativeTest
         if (commandLineFlags != null) mCommandLineFlags.append(commandLineFlags);
 
         String gtestFilter = intent.getStringExtra(NativeTestIntent.EXTRA_GTEST_FILTER);
+
         if (gtestFilter != null)
         {
             appendCommandLineFlags("--gtest_filter=" + gtestFilter);
