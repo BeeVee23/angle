@@ -383,10 +383,22 @@ void ANGLEPerfTest::run()
         {
             printf("Mean result time: %.4lf ms.\n", mean);
         }
+#if defined(ANGLE_BENCHMARK_MODE)
+        logResults(mStory.c_str(), mean);
+#endif
         printf("Coefficient of variation: %.2lf%%\n", coefficientOfVariation * 100.0);
     }
 }
 
+#if defined(ANGLE_BENCHMARK_MODE)
+void ANGLEPerfTest::logResults(const char *test, double mean_time)
+{
+    std::ofstream fp("/data/data/com.android.angle.test/files/traces_fps.txt", std::ios::app);
+    double fps_value = 1000 / mean_time;
+    fp << test << " " << fps_value << std::endl;
+    fp.close();
+}
+#endif
 void ANGLEPerfTest::runTrial(double maxRunTime, int maxStepsToRun, RunTrialPolicy runPolicy)
 {
     mTrialNumStepsPerformed = 0;
