@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 #include "common/Optional.h"
+#include "test_utils/angle_test_configs.h"
 
 namespace angle
 {
