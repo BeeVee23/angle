@@ -27,6 +27,10 @@
 #include "util/shader_utils.h"
 #include "util/test_utils.h"
 
+#if defined(ANGLE_PLATFORM_ANDROID)
+#    include "util/android/AndroidWindow.h"
+#endif
+
 #include <cassert>
 #include <cmath>
 #include <fstream>
@@ -258,6 +262,16 @@ bool ATraceEnabled()
 {
     return gATraceIsEnabled();
 }
+
+void DumpFpsValues(const char *test, double mean_time)
+{
+    std::ofstream fp(AndroidWindow::GetApplicationDirectory() + "/files/traces_fps.txt",
+                     std::ios::app);
+    double fps_value = 1000 / mean_time;
+    fp << test << " " << fps_value << std::endl;
+    fp.close();
+}
+
 #else
 constexpr bool kHasATrace = false;
 void SetupATrace() {}
@@ -265,6 +279,7 @@ bool ATraceEnabled()
 {
     return false;
 }
+void DumpFpsValues(const char *test, double mean_time) {}
 #endif
 }  // anonymous namespace
 
@@ -383,6 +398,12 @@ void ANGLEPerfTest::run()
         {
             printf("Mean result time: %.4lf ms.\n", mean);
         }
+
+        if (kStandaloneBenchmark)
+        {
+            DumpFpsValues(mStory.c_str(), mean);
+        }
+
         printf("Coefficient of variation: %.2lf%%\n", coefficientOfVariation * 100.0);
     }
 }
