@@ -63,7 +63,8 @@ int main(int argc, char **argv)
     };
     angle::TestSuite testSuite(&argc, argv, registerTestsCallback);
 
-    constexpr char kTestExpectationsPath[] = "src/tests/angle_end2end_tests_expectations.txt";
+    /*
+        constexpr char kTestExpectationsPath[] = "src/tests/angle_end2end_tests_expectations.txt";
     constexpr size_t kMaxPath = 512;
     std::array<char, kMaxPath> foundDataPath;
     if (!angle::FindTestDataPath(kTestExpectationsPath, foundDataPath.data(), foundDataPath.size()))
@@ -71,15 +72,18 @@ int main(int argc, char **argv)
         std::cerr << "Unable to find test expectations path (" << kTestExpectationsPath << ")\n";
         return EXIT_FAILURE;
     }
+        */
 
     // end2end test expectations only allow SKIP at the moment.
     testSuite.setTestExpectationsAllowMask(angle::GPUTestExpectationsParser::kGpuTestSkip |
                                            angle::GPUTestExpectationsParser::kGpuTestTimeout);
 
+    /*
     if (!testSuite.loadAllTestExpectationsFromFile(std::string(foundDataPath.data())))
     {
         return EXIT_FAILURE;
     }
+        */
 
     return testSuite.run();
 #else
