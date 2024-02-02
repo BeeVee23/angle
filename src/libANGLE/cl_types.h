@@ -122,6 +122,48 @@ struct BufferBox
     size_t mElementSize;
 };
 
+using Extents = ::gl::Extents;
+using Offset  = ::gl::Offset;
+
+struct BufferRect
+{
+    BufferRect(const Offset &offset,
+               const Extents &size,
+               const size_t row_pitch,
+               const size_t slice_pitch,
+               const size_t element_size = 1)
+        : mOrigin(offset),
+          mSize(size),
+          mRowPitch(row_pitch),
+          mSlicePitch(slice_pitch),
+          mElementSize(element_size)
+    {}
+    bool valid() const
+    {
+        return mSize.width != 0 && mSize.height != 0 && mSize.depth != 0 &&
+               mRowPitch >= mSize.width * mElementSize && mSlicePitch >= mRowPitch * mSize.height &&
+               mElementSize > 0;
+    }
+    bool operator==(const BufferRect &other) const
+    {
+        return (mOrigin == other.mOrigin && mSize == other.mSize && mRowPitch == other.mRowPitch &&
+                mSlicePitch == other.mSlicePitch && mElementSize == other.mElementSize);
+    }
+    bool operator!=(const BufferRect &other) const { return !(*this == other); }
+
+    size_t getRowOffset(size_t slice, size_t row) const
+    {
+        return ((mRowPitch * (mOrigin.y + row)) + (mOrigin.x * mElementSize)) +  // row offset
+               (mSlicePitch * (mOrigin.z + slice));                              // slice offset
+    }
+
+    Offset mOrigin;
+    Extents mSize;
+    size_t mRowPitch;
+    size_t mSlicePitch;
+    size_t mElementSize;
+};
+
 struct ImageDescriptor
 {
     MemObjectType type;
