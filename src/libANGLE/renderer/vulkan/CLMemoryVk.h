@@ -109,6 +109,13 @@ class CLBufferVk : public CLMemoryVk
 
     bool isSubBuffer() const { return mParent != nullptr; }
 
+    angle::Result setRect(const void *data,
+                          const cl::BufferRect &srcRect,
+                          const cl::BufferRect &bufferRect);
+    angle::Result getRect(const cl::BufferRect &srcRect,
+                          const cl::BufferRect &outRect,
+                          void *outData);
+
     bool isCurrentlyInUse() const override;
     size_t getSize() const override { return mMemory.getSize(); }
 
@@ -158,7 +165,7 @@ class CLImageVk : public CLMemoryVk
     VkImageUsageFlags getVkImageUsageFlags();
     VkImageType getVkImageType(const cl::ImageDescriptor &desc);
     bool isStagingBufferInitialized() { return mStagingBufferInitialized; }
-    VkExtent3D getImageExtent() { return mExtent; }
+    cl::Extents getImageExtent() { return mExtent; }
     uint8_t *getMappedPtr() { return mMappedMemory; }
     vk::ImageView &getImageView() { return mImageView; }
     void packPixels(const void *fillColor, PixelColor *packedColor);
@@ -166,8 +173,8 @@ class CLImageVk : public CLMemoryVk
                             const cl::Coordinate &region,
                             uint8_t *imagePtr,
                             PixelColor *packedColor);
-    VkExtent3D getExtentForCopy(const cl::Coordinate &region);
-    VkOffset3D getOffsetForCopy(const cl::MemOffsets &origin);
+    cl::Extents getExtentForCopy(const cl::Coordinate &region);
+    cl::Offset getOffsetForCopy(const cl::MemOffsets &origin);
     VkImageSubresourceLayers getSubresourceLayersForCopy(const cl::MemOffsets &origin,
                                                          const cl::Coordinate &region,
                                                          cl::MemObjectType copyToType,
@@ -184,7 +191,7 @@ class CLImageVk : public CLMemoryVk
 
     vk::ImageHelper mImage;
     vk::BufferHelper mStagingBuffer;
-    VkExtent3D mExtent;
+    cl::Extents mExtent;
     angle::FormatID mAngleFormat;
     bool mStagingBufferInitialized;
     vk::ImageView mImageView;
