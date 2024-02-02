@@ -41,6 +41,28 @@ VkExtent3D GetExtentFromDescriptor(cl::ImageDescriptor desc)
     return extent;
 }
 
+VkExtent3D GetExtent(cl::Extents extent)
+{
+    VkExtent3D vkExtent{};
+
+    vkExtent.width  = static_cast<uint32_t>(extent.width);
+    vkExtent.height = static_cast<uint32_t>(extent.height);
+    vkExtent.depth  = static_cast<uint32_t>(extent.depth);
+
+    return vkExtent;
+}
+
+VkOffset3D GetOffset(cl::Offset offset)
+{
+    VkOffset3D vkOffset{};
+
+    vkOffset.x = static_cast<uint32_t>(offset.x);
+    vkOffset.y = static_cast<uint32_t>(offset.y);
+    vkOffset.z = static_cast<uint32_t>(offset.z);
+
+    return vkOffset;
+}
+
 VkImageType GetImageType(cl::MemObjectType memObjectType)
 {
     switch (memObjectType)
