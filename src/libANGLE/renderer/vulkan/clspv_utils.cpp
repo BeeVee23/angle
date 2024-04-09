@@ -9,6 +9,8 @@
 #include "libANGLE/renderer/vulkan/clspv_utils.h"
 #include "libANGLE/renderer/vulkan/CLDeviceVk.h"
 
+#include "libANGLE/renderer/driver_utils.h"
+
 #include <mutex>
 #include <string>
 
@@ -283,7 +285,19 @@ void ProcessPrintfStatement(unsigned char *&data,
     std::printf("%s", printfOutput.c_str());
 }
 
-}  // namespace
+std::set<std::string> GetNativeBuiltins(const vk::Renderer *renderer)
+{
+    uint32_t vendor = renderer->getPhysicalDeviceProperties().vendorID;
+
+    if (IsSamsung(vendor))
+    {
+        return std::set<std::string>({"fma", "half_exp2", "exp2"});
+    }
+
+    return std::set<std::string>{};
+}
+
+}  // anonymous namespace
 
 // Process the data recorded into printf storage buffer along with the info in printfino descriptor
 // and write it to stdout.
@@ -365,6 +379,13 @@ std::string ClspvGetCompilerOptions(const CLDeviceVk *device)
     {
         options += " --std430-ubo-layout";
     }
+
+    std::string nativeBuiltins{""};
+    for (const std::string &builtin : GetNativeBuiltins(rendererVk))
+    {
+        nativeBuiltins += builtin + ",";
+    }
+    options += " --use-native-builtins=" + nativeBuiltins;
 
     return options;
 }
