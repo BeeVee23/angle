@@ -312,6 +312,10 @@ EGLAttrib GetDisplayTypeFromEnvironment()
     {
         return EGL_PLATFORM_ANGLE_TYPE_OPENGLES_ANGLE;
     }
+    else if (angleDefaultEnv == "gles-null")
+    {
+        return EGL_PLATFORM_ANGLE_TYPE_OPENGLES_ANGLE;
+    }
 #endif
 
 #if defined(ANGLE_ENABLE_D3D11)
@@ -372,6 +376,11 @@ EGLAttrib GetDeviceTypeFromEnvironment()
         return EGL_PLATFORM_ANGLE_DEVICE_TYPE_SWIFTSHADER_ANGLE;
     }
 #endif
+    if (angleDefaultEnv == "gles-null")
+    {
+        return EGL_PLATFORM_ANGLE_DEVICE_TYPE_EGL_ANGLE;
+    }
+
     return EGL_PLATFORM_ANGLE_DEVICE_TYPE_HARDWARE_ANGLE;
 }
 
@@ -840,6 +849,10 @@ Display *Display::GetDisplayFromNativeDisplay(EGLenum platform,
             platformType =
                 display->mAttributeMap.get(EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE);
         }
+        printf("S_Angle Attribs displayType 0x%x deviceType 0x%x platformType 0x%x.\n",
+            static_cast<EGLint>(displayType),
+            static_cast<EGLint>(deviceType),
+            static_cast<EGLint>(platformType));
         rx::DisplayImpl *impl =
             CreateDisplayFromAttribs(displayType, deviceType, platformType, display->getState());
         if (impl == nullptr)

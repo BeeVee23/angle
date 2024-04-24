@@ -13,6 +13,7 @@
 #include "libANGLE/renderer/gl/egl/DisplayEGL.h"
 
 #include "common/debug.h"
+#include "common/string_utils.h"
 #include "common/system_utils.h"
 #include "libANGLE/Context.h"
 #include "libANGLE/Display.h"
@@ -114,6 +115,14 @@ const char *DisplayEGL::getEGLPath() const
     return "/system/lib/libEGL.so";
 #    endif
 #else
+    std::string angleDefaultEnv = angle::GetEnvironmentVar("ANGLE_DEFAULT_PLATFORM");
+    angle::ToLower(&angleDefaultEnv);
+#   if defined(ANGLE_ENABLE_OPENGL)
+    if (angleDefaultEnv == "gles-null")
+    {
+        return "/usr/lib/libEGL.so.1";
+    }
+#   endif
     return "libEGL.so.1";
 #endif
 }
