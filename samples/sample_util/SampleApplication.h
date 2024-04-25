@@ -70,6 +70,7 @@ class SampleApplication
 
   private:
     bool popEvent(Event *event);
+    void saveFrameData(const std::string &frameDataName);
 
     std::string mName;
     uint32_t mWidth;
@@ -81,6 +82,7 @@ class SampleApplication
     GLWindowBase *mGLWindow;
     EGLWindow *mEGLWindow;
     OSWindow *mOSWindow;
+    bool mDumpPixelToFile;
     angle::GLESDriverType mDriverType;
 
     EGLPlatformParameters mPlatformParams;

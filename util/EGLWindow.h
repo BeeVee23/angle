@@ -61,6 +61,11 @@ struct ANGLE_UTIL_EXPORT ConfigParameters
     EGLenum resetStrategy;
     EGLenum colorSpace;
     EGLint swapInterval;
+
+    // Pbuffer-specific
+    bool renderToBuffer;
+    EGLint pixelWidth;
+    EGLint pixelHeight;
 };
 
 using GLWindowContext = struct GLWindowHandleContext_T *;
@@ -167,6 +172,7 @@ class ANGLE_UTIL_EXPORT GLWindowBase : angle::NonCopyable
     EGLint mClientMinorVersion;
     EGLPlatformParameters mPlatform;
     ConfigParameters mConfigParams;
+    bool mRenderToBuffer;
 };
 
 enum class ANGLEFeatureStatus

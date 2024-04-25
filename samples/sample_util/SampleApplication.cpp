@@ -9,6 +9,7 @@
 #include "common/debug.h"
 #include "util/EGLWindow.h"
 #include "util/gles_loader_autogen.h"
+#include "util/png_utils.h"
 #include "util/random_utils.h"
 #include "util/shader_utils.h"
 #include "util/test_utils.h"
@@ -22,10 +23,16 @@
 #    include "util/windows/WGLWindow.h"
 #endif  // defined(ANGLE_PLATFORM_WINDOWS)
 
+uint32_t framesToRender = 1;
+uint32_t frameDumpRate = 1;
+
 namespace
 {
 const char *kUseAngleArg = "--use-angle=";
 const char *kUseGlArg    = "--use-gl=native";
+const char *kRenderToWindowArg = "--window";
+const char *kRunFramesArg = "--render=";
+const char *kDumpRateArg = "--dump=";
 }  // anonymous namespace
 
 bool IsGLExtensionEnabled(const std::string &extName)
@@ -48,6 +55,7 @@ SampleApplication::SampleApplication(std::string name,
       mGLWindow(nullptr),
       mEGLWindow(nullptr),
       mOSWindow(nullptr),
+      mDumpPixelToFile(true),
       mDriverType(angle::GLESDriverType::AngleEGL)
 {
     mPlatformParams.renderer = EGL_PLATFORM_ANGLE_TYPE_DEFAULT_ANGLE;
@@ -67,6 +75,25 @@ SampleApplication::SampleApplication(std::string name,
         if (strncmp(argv[argIndex], kUseGlArg, strlen(kUseGlArg)) == 0)
         {
             useNativeGL = true;
+        }
+
+        if (strncmp(argv[argIndex], kRenderToWindowArg, strlen(kRenderToWindowArg)) == 0)
+        {
+            mDumpPixelToFile = false;
+        }
+
+        if (strncmp(argv[argIndex], kRunFramesArg, strlen(kRunFramesArg)) == 0)
+        {
+            const char *arg = argv[argIndex] + strlen(kRunFramesArg);
+            char *output;
+            framesToRender = static_cast<uint32_t>(strtol(arg, &output, 10));
+        }
+
+        if (strncmp(argv[argIndex], kDumpRateArg, strlen(kDumpRateArg)) == 0)
+        {
+            const char *arg = argv[argIndex] + strlen(kDumpRateArg);
+            char *output;
+            frameDumpRate = static_cast<uint32_t>(strtol(arg, &output, 10));
         }
     }
 
@@ -166,6 +193,35 @@ EGLContext SampleApplication::getContext() const
     return mEGLWindow->getContext();
 }
 
+void SampleApplication::saveFrameData(const std::string &frameDataName)
+{
+    // The frame is already rendered and is waiting in the default framebuffer.
+    // RGBA 4-byte data.
+    uint32_t pixelCount = mWidth * mHeight;
+    std::vector<uint8_t> pixelData(pixelCount * 4);
+
+    glReadPixels(0, 0, mWidth, mHeight, GL_RGBA, GL_UNSIGNED_BYTE, pixelData.data());
+
+    // Convert to RGB and flip y.
+    std::vector<uint8_t> rgbData(pixelCount * 3);
+    for (uint32_t y = 0; y < mHeight; ++y)
+    {
+        for (uint32_t x = 0; x < mWidth; ++x)
+        {
+            uint32_t srcPixel = x + y * mWidth;
+            uint32_t dstPixel = x + (mHeight - y - 1) * mWidth;
+            memcpy(&rgbData[dstPixel * 3], &pixelData[srcPixel * 4], 3);
+        }
+    }
+
+    if (!angle::SavePNGRGB(frameDataName.c_str(), "ANGLE frame data", mWidth,
+                           mHeight, rgbData))
+    {
+        printf("Error saving frame: %s\n", frameDataName.c_str());
+        return;
+    }
+}
+
 int SampleApplication::run()
 {
     if (!mOSWindow->initialize(mName, mWidth, mHeight))
@@ -182,6 +238,16 @@ int SampleApplication::run()
     configParams.alphaBits   = 8;
     configParams.depthBits   = 24;
     configParams.stencilBits = 8;
+
+    if (mDumpPixelToFile)
+    {
+        configParams.renderToBuffer = true;
+        configParams.pixelWidth   = mWidth;
+        configParams.pixelHeight  = mHeight;
+
+        printf("Frames to render :%u\n", framesToRender);
+        printf("Rate of frame dump :%u\n", frameDumpRate);
+    }
 
     if (!mGLWindow->initializeGL(mOSWindow, mEntryPointsLib.get(), mDriverType, mPlatformParams,
                                  configParams))
@@ -242,12 +308,18 @@ int SampleApplication::run()
             }
         }
 
-        if (!mRunning)
+        if (!mRunning || mFrameCount >= framesToRender)
         {
             break;
         }
 
         draw();
+        // frame is drawn already, can be saved to file if enabled
+        if (mDumpPixelToFile && (mFrameCount % frameDumpRate == 0))
+        {
+            std::string frameDataName = "frame_" + mName + "_" + std::to_string(mFrameCount) + ".png";
+            saveFrameData(frameDataName);
+        }
         swap();
 
         mOSWindow->messageLoop();

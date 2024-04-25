@@ -34,6 +34,7 @@ angle_source_set("sample_util") {
 
   public_deps = [
     "../:angle_common",
+    "../util:angle_png_utils",
     "../util:angle_test_utils",
     "../util:angle_util",
     "../util:angle_util_loader_headers",

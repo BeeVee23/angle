@@ -252,6 +252,11 @@ uint32_t GetPlatformANGLETypeFromArg(const char *useANGLEArg, uint32_t defaultPl
         return defaultPlatformType;
     }
 
+    if (strcmp(useANGLEArg, "gles-null") == 0)
+    {
+        return defaultPlatformType;
+    }
+
     for (const DisplayTypeInfo &displayTypeInfo : kDisplayTypes)
     {
         if (strcmp(displayTypeInfo.first, useANGLEArg) == 0)
@@ -272,6 +277,10 @@ uint32_t GetANGLEDeviceTypeFromArg(const char *useANGLEArg, uint32_t defaultDevi
         if (strcmp(useANGLEArg, "swiftshader") == 0)
         {
             return EGL_PLATFORM_ANGLE_DEVICE_TYPE_SWIFTSHADER_ANGLE;
+        }
+        if (strstr(useANGLEArg, "gles-null") != 0)
+        {
+            return EGL_PLATFORM_ANGLE_DEVICE_TYPE_EGL_ANGLE;
         }
         if (strstr(useANGLEArg, "null") != 0)
         {

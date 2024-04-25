@@ -60,7 +60,8 @@ ConfigParameters::ConfigParameters()
       contextProgramCacheEnabled(true),
       resetStrategy(EGL_NO_RESET_NOTIFICATION_EXT),
       colorSpace(EGL_COLORSPACE_LINEAR),
-      swapInterval(kDefaultSwapInterval)
+      swapInterval(kDefaultSwapInterval),
+      renderToBuffer(false)
 {}
 
 ConfigParameters::~ConfigParameters() = default;
@@ -72,7 +73,8 @@ void ConfigParameters::reset()
 
 // GLWindowBase implementation.
 GLWindowBase::GLWindowBase(GLint glesMajorVersion, EGLint glesMinorVersion)
-    : mClientMajorVersion(glesMajorVersion), mClientMinorVersion(glesMinorVersion)
+    : mClientMajorVersion(glesMajorVersion), mClientMinorVersion(glesMinorVersion),
+      mRenderToBuffer(false)
 {}
 
 GLWindowBase::~GLWindowBase() = default;
@@ -131,6 +133,7 @@ GLWindowResult EGLWindow::initializeGLWithResult(OSWindow *osWindow,
                                                  const EGLPlatformParameters &platformParams,
                                                  const ConfigParameters &configParams)
 {
+    mRenderToBuffer = configParams.renderToBuffer;
     if (!initializeDisplay(osWindow, glWindowingLibrary, driverType, platformParams))
     {
         return GLWindowResult::Error;
@@ -339,7 +342,8 @@ GLWindowResult EGLWindow::initializeSurface(OSWindow *osWindow,
 
     std::vector<EGLint> configAttributes = {
         EGL_SURFACE_TYPE,
-        EGL_WINDOW_BIT | (params.mutableRenderBuffer ? EGL_MUTABLE_RENDER_BUFFER_BIT_KHR : 0),
+        (mRenderToBuffer ? EGL_PBUFFER_BIT : (EGL_WINDOW_BIT |
+            (params.mutableRenderBuffer ? EGL_MUTABLE_RENDER_BUFFER_BIT_KHR : 0))),
         EGL_RED_SIZE,
         (mConfigParams.redBits >= 0) ? mConfigParams.redBits : EGL_DONT_CARE,
         EGL_GREEN_SIZE,
@@ -391,53 +395,73 @@ GLWindowResult EGLWindow::initializeSurface(OSWindow *osWindow,
     eglGetConfigAttrib(mDisplay, mConfig, EGL_SAMPLES, &mConfigParams.samples);
 
     std::vector<EGLint> surfaceAttributes;
-    if (strstr(displayExtensions, "EGL_NV_post_sub_buffer") != nullptr)
+
+    if (!mRenderToBuffer)
     {
-        surfaceAttributes.push_back(EGL_POST_SUB_BUFFER_SUPPORTED_NV);
-        surfaceAttributes.push_back(EGL_TRUE);
+        if (strstr(displayExtensions, "EGL_NV_post_sub_buffer") != nullptr)
+        {
+            surfaceAttributes.push_back(EGL_POST_SUB_BUFFER_SUPPORTED_NV);
+            surfaceAttributes.push_back(EGL_TRUE);
+        }
+
+        bool hasRobustResourceInit =
+            strstr(displayExtensions, "EGL_ANGLE_robust_resource_initialization") != nullptr;
+        if (hasRobustResourceInit && mConfigParams.robustResourceInit.valid())
+        {
+            surfaceAttributes.push_back(EGL_ROBUST_RESOURCE_INITIALIZATION_ANGLE);
+            surfaceAttributes.push_back(mConfigParams.robustResourceInit.value() ? EGL_TRUE
+                                                                                 : EGL_FALSE);
+        }
+
+        bool hasGLColorSpace = strstr(displayExtensions, "EGL_KHR_gl_colorspace") != nullptr;
+        if (!hasGLColorSpace && mConfigParams.colorSpace != EGL_COLORSPACE_LINEAR)
+        {
+            fprintf(stderr, "Mising EGL_KHR_gl_colorspace.\n");
+            destroyGL();
+            return GLWindowResult::NoColorspaceSupport;
+        }
+        if (hasGLColorSpace)
+        {
+            surfaceAttributes.push_back(EGL_GL_COLORSPACE_KHR);
+            surfaceAttributes.push_back(mConfigParams.colorSpace);
+        }
+
+        bool hasCreateSurfaceSwapInterval =
+            strstr(displayExtensions, "EGL_ANGLE_create_surface_swap_interval") != nullptr;
+        if (hasCreateSurfaceSwapInterval && mConfigParams.swapInterval != kDefaultSwapInterval)
+        {
+            surfaceAttributes.push_back(EGL_SWAP_INTERVAL_ANGLE);
+            surfaceAttributes.push_back(mConfigParams.swapInterval);
+        }
+
+        surfaceAttributes.push_back(EGL_NONE);
+
+        osWindow->resetNativeWindow();
+        mSurface = eglCreateWindowSurface(mDisplay, mConfig, osWindow->getNativeWindow(),
+                                          &surfaceAttributes[0]);
+        if (eglGetError() != EGL_SUCCESS || (mSurface == EGL_NO_SURFACE))
+        {
+            fprintf(stderr, "eglCreateWindowSurface failed: 0x%X\n", eglGetError());
+            destroyGL();
+            return GLWindowResult::Error;
+        }
     }
-
-    bool hasRobustResourceInit =
-        strstr(displayExtensions, "EGL_ANGLE_robust_resource_initialization") != nullptr;
-    if (hasRobustResourceInit)
+    else
     {
-        surfaceAttributes.push_back(EGL_ROBUST_RESOURCE_INITIALIZATION_ANGLE);
-        surfaceAttributes.push_back(mConfigParams.robustResourceInit ? EGL_TRUE : EGL_FALSE);
-    }
+        surfaceAttributes.push_back(EGL_WIDTH);
+        surfaceAttributes.push_back(mConfigParams.pixelWidth);
 
-    bool hasGLColorSpace = strstr(displayExtensions, "EGL_KHR_gl_colorspace") != nullptr;
-    if (!hasGLColorSpace && mConfigParams.colorSpace != EGL_COLORSPACE_LINEAR)
-    {
-        fprintf(stderr, "Mising EGL_KHR_gl_colorspace.\n");
-        destroyGL();
-        return GLWindowResult::NoColorspaceSupport;
-    }
-    if (hasGLColorSpace)
-    {
-        surfaceAttributes.push_back(EGL_GL_COLORSPACE_KHR);
-        surfaceAttributes.push_back(mConfigParams.colorSpace);
-    }
+        surfaceAttributes.push_back(EGL_HEIGHT);
+        surfaceAttributes.push_back(mConfigParams.pixelHeight);
 
-    bool hasCreateSurfaceSwapInterval =
-        strstr(displayExtensions, "EGL_ANGLE_create_surface_swap_interval") != nullptr;
-    if (hasCreateSurfaceSwapInterval && mConfigParams.swapInterval != kDefaultSwapInterval)
-    {
-        surfaceAttributes.push_back(EGL_SWAP_INTERVAL_ANGLE);
-        surfaceAttributes.push_back(mConfigParams.swapInterval);
-    }
-
-    surfaceAttributes.push_back(EGL_NONE);
-
-    osWindow->resetNativeWindow();
-
-    mSurface = eglCreateWindowSurface(mDisplay, mConfig, osWindow->getNativeWindow(),
-                                      &surfaceAttributes[0]);
-    EGLint error = eglGetError();
-    if (error != EGL_SUCCESS || (mSurface == EGL_NO_SURFACE))
-    {
-        fprintf(stderr, "eglCreateWindowSurface failed: 0x%X\n", error);
-        destroyGL();
-        return GLWindowResult::Error;
+        surfaceAttributes.push_back(EGL_NONE);
+        mSurface = createPbufferSurface(surfaceAttributes.data());
+        if (eglGetError() != EGL_SUCCESS || (mSurface == EGL_NO_SURFACE))
+        {
+            fprintf(stderr, "eglCreatePbufferSurface failed: 0x%X\n", eglGetError());
+            destroyGL();
+            return GLWindowResult::Error;
+        }
     }
 
 #if defined(ANGLE_USE_UTIL_LOADER)
