@@ -219,7 +219,18 @@ void *OpenSystemLibraryWithExtensionAndGetError(const char *libraryName,
         extraFlags = RTLD_NOLOAD;
     }
 
-    std::string fullPath = directory + libraryName;
+    std::string fullPath;
+
+    if (directory.size() > 0 && directory.back() != '/')
+    {
+        fullPath = directory + "/" + libraryName;
+    }
+    else
+    {
+        fullPath = directory + libraryName;
+    }
+
+    std::cout << "Library full path: " << fullPath << std::endl;
     return OpenPosixLibrary(fullPath, extraFlags, errorOut);
 }
 
@@ -227,6 +238,7 @@ void *GetLibrarySymbol(void *libraryHandle, const char *symbolName)
 {
     if (!libraryHandle)
     {
+        std::cout << "Invalid libraryHandle" << std::endl;
         return nullptr;
     }
 

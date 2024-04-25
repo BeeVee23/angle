@@ -833,6 +833,7 @@ GPUTestConfig::API getTestConfigAPIFromRenderer(angle::GLESDriverType driverType
         case EGL_PLATFORM_ANGLE_TYPE_OPENGL_ANGLE:
             return GPUTestConfig::kAPIGLDesktop;
         case EGL_PLATFORM_ANGLE_TYPE_OPENGLES_ANGLE:
+        case EGL_PLATFORM_ANGLE_TYPE_DEFAULT_ANGLE:
             return GPUTestConfig::kAPIGLES;
         case EGL_PLATFORM_ANGLE_TYPE_VULKAN_ANGLE:
             if (deviceType == EGL_PLATFORM_ANGLE_DEVICE_TYPE_SWIFTSHADER_ANGLE)
@@ -848,7 +849,7 @@ GPUTestConfig::API getTestConfigAPIFromRenderer(angle::GLESDriverType driverType
         case EGL_PLATFORM_ANGLE_TYPE_WEBGPU_ANGLE:
             return GPUTestConfig::kAPIWgpu;
         default:
-            std::cerr << "Unknown Renderer enum: 0x" << std::hex << renderer << "\n";
+            std::cerr << "getTestConfigAPIFromRenderer 1 Unknown Renderer enum: 0x" << std::hex << renderer << "\n";
             return GPUTestConfig::kAPIUnknown;
     }
 }
@@ -2411,9 +2412,9 @@ void RegisterTraceTests()
     GLenum deviceType         = EGL_PLATFORM_ANGLE_DEVICE_TYPE_HARDWARE_ANGLE;
     if (IsANGLE(driverType))
     {
-        platformType = GetPlatformANGLETypeFromArg(gUseANGLE, EGL_PLATFORM_ANGLE_TYPE_VULKAN_ANGLE);
+        platformType = GetPlatformANGLETypeFromArg(gUseANGLE, platformType);
         deviceType =
-            GetANGLEDeviceTypeFromArg(gUseANGLE, EGL_PLATFORM_ANGLE_DEVICE_TYPE_HARDWARE_ANGLE);
+            GetANGLEDeviceTypeFromArg(gUseANGLE, deviceType);
     }
 
     char rootTracePath[kMaxPath] = {};

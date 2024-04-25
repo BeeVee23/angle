@@ -993,6 +993,13 @@ void ANGLERenderTest::SetUp()
     mConfigParams.colorSpace  = mTestParams.colorSpace;
     mConfigParams.multisample = mTestParams.multisample;
     mConfigParams.samples     = mTestParams.samples;
+    if (strcmp(gUseANGLE, "gles-null") == 0)
+    {
+        mConfigParams.renderToBuffer = true;
+        mConfigParams.pixelWidth   = mTestParams.windowWidth;
+        mConfigParams.pixelHeight  = mTestParams.windowHeight;
+    }
+
     if (mTestParams.surfaceType != SurfaceType::WindowWithVSync)
     {
         mConfigParams.swapInterval = 0;

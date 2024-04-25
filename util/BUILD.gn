@@ -41,7 +41,7 @@ if (is_win) {
   }
 }
 
-if (is_linux && false) {
+if (is_linux ) {
   _util_sources += [
     "display/DisplayPixmap.cpp",
     "display/DisplayWindow.cpp",

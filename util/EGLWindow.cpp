@@ -406,11 +406,10 @@ GLWindowResult EGLWindow::initializeSurface(OSWindow *osWindow,
 
         bool hasRobustResourceInit =
             strstr(displayExtensions, "EGL_ANGLE_robust_resource_initialization") != nullptr;
-        if (hasRobustResourceInit && mConfigParams.robustResourceInit.valid())
+        if (hasRobustResourceInit)
         {
             surfaceAttributes.push_back(EGL_ROBUST_RESOURCE_INITIALIZATION_ANGLE);
-            surfaceAttributes.push_back(mConfigParams.robustResourceInit.value() ? EGL_TRUE
-                                                                                 : EGL_FALSE);
+            surfaceAttributes.push_back(mConfigParams.robustResourceInit ? EGL_TRUE : EGL_FALSE);
         }
 
         bool hasGLColorSpace = strstr(displayExtensions, "EGL_KHR_gl_colorspace") != nullptr;

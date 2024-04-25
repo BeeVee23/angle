@@ -82,7 +82,7 @@ ContextNULL::ContextNULL(const gl::State &state,
     mExtensions.mapBufferRangeEXT             = true;
     mExtensions.mapbufferOES                  = true;
     mExtensions.pixelBufferObjectNV           = true;
-    mExtensions.shaderPixelLocalStorageANGLE  = state.getClientVersion() >= gl::Version(3, 0);
+    mExtensions.shaderPixelLocalStorageANGLE  = true; //state.getClientVersion() >= gl::Version(3, 0);
     mExtensions.shaderPixelLocalStorageCoherentANGLE = mExtensions.shaderPixelLocalStorageANGLE;
     mExtensions.textureRectangleANGLE                = true;
     mExtensions.textureUsageANGLE                    = true;
@@ -91,7 +91,7 @@ ContextNULL::ContextNULL(const gl::State &state,
 
     mExtensions.textureStorageEXT               = true;
     mExtensions.rgb8Rgba8OES                    = true;
-    mExtensions.colorBufferFloatEXT             = state.getClientVersion() >= gl::Version(3, 0);
+    mExtensions.colorBufferFloatEXT             = true; //state.getClientVersion() >= gl::Version(3, 0);
     mExtensions.textureCompressionDxt1EXT       = true;
     mExtensions.textureCompressionDxt3ANGLE     = true;
     mExtensions.textureCompressionDxt5ANGLE     = true;
@@ -111,6 +111,8 @@ ContextNULL::ContextNULL(const gl::State &state,
     mExtensions.EGLImageExternalEssl3OES    = true;
     mExtensions.EGLImageArrayEXT            = true;
     mExtensions.EGLStreamConsumerExternalNV = true;
+    mExtensions.copyImageEXT = true;
+    mExtensions.copyImageOES = true;
 
     const gl::Version maxClientVersion(3, 1);
     mCaps = GenerateMinimumCaps(maxClientVersion, mExtensions);

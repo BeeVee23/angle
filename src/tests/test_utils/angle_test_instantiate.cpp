@@ -600,6 +600,9 @@ bool IsConfigAllowlisted(const SystemInfo &systemInfo, const PlatformParameters 
         {
             case EGL_PLATFORM_ANGLE_TYPE_DEFAULT_ANGLE:
             case EGL_PLATFORM_ANGLE_TYPE_OPENGL_ANGLE:
+                return true;
+            case EGL_PLATFORM_ANGLE_TYPE_OPENGLES_ANGLE:
+                return true;
             case EGL_PLATFORM_ANGLE_TYPE_WEBGPU_ANGLE:
             case EGL_PLATFORM_ANGLE_TYPE_VULKAN_ANGLE:
                 return true;
