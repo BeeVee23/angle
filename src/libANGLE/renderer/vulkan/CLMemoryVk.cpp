@@ -5,10 +5,13 @@
 //
 // CLMemoryVk.cpp: Implements the class methods for CLMemoryVk.
 
-#include <cstdint>
-
-#include "libANGLE/renderer/vulkan/CLContextVk.h"
 #include "libANGLE/renderer/vulkan/CLMemoryVk.h"
+#include <cstdint>
+#include "CL/cl.h"
+#include "CL/cl_half.h"
+#include "common/aligned_memory.h"
+#include "libANGLE/Error.h"
+#include "libANGLE/renderer/vulkan/CLContextVk.h"
 #include "libANGLE/renderer/vulkan/vk_cl_utils.h"
 #include "libANGLE/renderer/vulkan/vk_renderer.h"
 
@@ -25,6 +28,40 @@
 
 namespace rx
 {
+
+namespace
+{
+cl_int normalizeFloatValue(float value, float maximum)
+{
+    if (value < 0)
+    {
+        return 0;
+    }
+    if (value > 1.f)
+    {
+        return static_cast<cl_int>(maximum);
+    }
+    float valueToRound = (value * maximum);
+    if (valueToRound >= -(float)CL_INT_MIN)
+    {
+        return CL_INT_MAX;
+    }
+    if (valueToRound <= (float)CL_INT_MIN)
+    {
+        return CL_INT_MIN;
+    }
+
+    if (fabsf(valueToRound) < 0x1.0p23f)
+    {
+        constexpr float magic[2] = {0x1.0p23f, -0x1.0p23f};
+        float magicVal           = magic[valueToRound < 0.0f];
+        valueToRound += magicVal;
+        valueToRound -= magicVal;
+    }
+
+    return static_cast<cl_int>(valueToRound);
+}
+}  // anonymous namespace
 
 CLMemoryVk::CLMemoryVk(const cl::Memory &memory)
     : CLMemoryImpl(memory),
@@ -481,6 +518,162 @@ bool CLImageVk::containsHostMemExtension()
     const vk::ExtensionNameList &enabledDeviceExtensions = mRenderer->getEnabledDeviceExtensions();
     return std::find(enabledDeviceExtensions.begin(), enabledDeviceExtensions.end(),
                      "VK_EXT_external_memory_host") != enabledDeviceExtensions.end();
+}
+
+void CLImageVk::packPixels(const void *fillColor, void *outData)
+{
+    size_t channelCount = cl::GetChannelCount(mImageFormat.image_channel_order);
+
+    switch (mImageFormat.image_channel_data_type)
+    {
+        case CL_UNORM_INT8:
+        {
+            float *srcVector = static_cast<float *>(const_cast<void *>(fillColor));
+            cl_uchar *ptr    = static_cast<cl_uchar *>(outData);
+            if (mImageFormat.image_channel_order == CL_BGRA)
+            {
+                ptr[0] = static_cast<unsigned char>(normalizeFloatValue(srcVector[2], 255.f));
+                ptr[1] = static_cast<unsigned char>(normalizeFloatValue(srcVector[1], 255.f));
+                ptr[2] = static_cast<unsigned char>(normalizeFloatValue(srcVector[0], 255.f));
+                ptr[3] = static_cast<unsigned char>(normalizeFloatValue(srcVector[3], 255.f));
+            }
+            else
+            {
+                for (unsigned int i = 0; i < channelCount; i++)
+                    ptr[i] = static_cast<unsigned char>(normalizeFloatValue(srcVector[i], 255.f));
+            }
+            break;
+        }
+        case CL_SIGNED_INT8:
+        {
+            int *srcVector = static_cast<int *>(const_cast<void *>(fillColor));
+            char *ptr      = static_cast<char *>(outData);
+            for (unsigned int i = 0; i < channelCount; i++)
+                ptr[i] = static_cast<char>(std::clamp(srcVector[i], -128, 127));
+            break;
+        }
+        case CL_UNSIGNED_INT8:
+        {
+            unsigned int *srcVector = static_cast<unsigned int *>(const_cast<void *>(fillColor));
+            unsigned char *ptr      = static_cast<unsigned char *>(outData);
+            for (unsigned int i = 0; i < channelCount; i++)
+                ptr[i] = static_cast<unsigned char>(
+                    std::clamp(static_cast<unsigned int>(srcVector[i]),
+                               static_cast<unsigned int>(0), static_cast<unsigned int>(255)));
+            break;
+        }
+        case CL_UNORM_INT16:
+        {
+            float *srcVector = static_cast<float *>(const_cast<void *>(fillColor));
+            cl_ushort *ptr   = static_cast<cl_ushort *>(outData);
+            for (unsigned int i = 0; i < channelCount; i++)
+                ptr[i] = static_cast<unsigned short>(normalizeFloatValue(srcVector[i], 65535.f));
+            break;
+        }
+        case CL_SIGNED_INT16:
+        {
+            int *srcVector = static_cast<int *>(const_cast<void *>(fillColor));
+            short *ptr     = static_cast<short *>(outData);
+            for (unsigned int i = 0; i < channelCount; i++)
+                ptr[i] = static_cast<short>(std::clamp(srcVector[i], -32768, 32767));
+            break;
+        }
+        case CL_UNSIGNED_INT16:
+        {
+            unsigned int *srcVector = static_cast<unsigned int *>(const_cast<void *>(fillColor));
+            unsigned short *ptr     = static_cast<unsigned short *>(outData);
+            for (unsigned int i = 0; i < channelCount; i++)
+                ptr[i] = static_cast<unsigned short>(
+                    std::clamp(static_cast<unsigned int>(srcVector[i]),
+                               static_cast<unsigned int>(0), static_cast<unsigned int>(65535)));
+            break;
+        }
+        case CL_HALF_FLOAT:
+        {
+            float *srcVector = static_cast<float *>(const_cast<void *>(fillColor));
+            cl_half *ptr     = static_cast<cl_half *>(outData);
+            for (unsigned int i = 0; i < channelCount; i++)
+                ptr[i] = cl_half_from_float(srcVector[i], CL_HALF_RTE);
+            break;
+        }
+        case CL_SIGNED_INT32:
+        {
+            int *srcVector = static_cast<int *>(const_cast<void *>(fillColor));
+            int *ptr       = static_cast<int *>(outData);
+            for (unsigned int i = 0; i < channelCount; i++)
+                ptr[i] = static_cast<int>(srcVector[i]);
+            break;
+        }
+        case CL_UNSIGNED_INT32:
+        {
+            unsigned int *srcVector = static_cast<unsigned int *>(const_cast<void *>(fillColor));
+            unsigned int *ptr       = static_cast<unsigned int *>(outData);
+            for (unsigned int i = 0; i < channelCount; i++)
+                ptr[i] = static_cast<unsigned int>(srcVector[i]);
+            break;
+        }
+        case CL_FLOAT:
+        {
+            float *srcVector = static_cast<float *>(const_cast<void *>(fillColor));
+            cl_float *ptr    = static_cast<cl_float *>(outData);
+            for (unsigned int i = 0; i < channelCount; i++)
+                ptr[i] = srcVector[i];
+            break;
+        }
+        default:
+            break;
+    }
+}
+
+void CLImageVk::fillImageWithColor(const cl::Coordinate &region,
+                                   uint8_t *imagePtr,
+                                   void *packedFillColor)
+{
+    size_t imageRowPitch   = mDesc.rowPitch;
+    size_t imageSlicePitch = mDesc.slicePitch;
+    if (imageRowPitch == 0)
+    {
+        imageRowPitch = (region.x * mElementSize);
+    }
+
+    if (imageSlicePitch == 0)
+    {
+        switch (mDesc.type)
+        {
+            case cl::MemObjectType::Image1D:
+            case cl::MemObjectType::Image1D_Buffer:
+            case cl::MemObjectType::Image2D:
+                imageSlicePitch = 0;
+                break;
+            case cl::MemObjectType::Image2D_Array:
+            case cl::MemObjectType::Image3D:
+                imageSlicePitch = (region.y * imageRowPitch);
+                break;
+            case cl::MemObjectType::Image1D_Array:
+                imageSlicePitch = imageRowPitch;
+                break;
+            default:
+                UNREACHABLE();
+                break;
+        }
+    }
+
+    uint8_t *ptr = imagePtr;
+    for (size_t z = 0; z < region.z; z++)
+    {
+        uint8_t *rowPtr = ptr;
+        for (size_t y = 0; y < region.y; y++)
+        {
+            uint8_t *pixelPtr = rowPtr;
+            for (size_t x = 0; x < region.x; x++)
+            {
+                memcpy(pixelPtr, packedFillColor, mElementSize);
+                pixelPtr += mElementSize;
+            }
+            rowPtr += imageRowPitch;
+        }
+        ptr += imageSlicePitch;
+    }
 }
 
 angle::Result CLImageVk::mapImpl()
