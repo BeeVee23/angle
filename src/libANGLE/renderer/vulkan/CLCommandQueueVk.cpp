@@ -612,8 +612,33 @@ angle::Result CLCommandQueueVk::enqueueFillImage(const cl::Image &image,
                                                  const cl::EventPtrs &waitEvents,
                                                  CLEventImpl::CreateFunc *eventCreateFunc)
 {
-    UNIMPLEMENTED();
-    ANGLE_CL_RETURN_ERROR(CL_OUT_OF_RESOURCES);
+    CLImageVk &imageVk = image.getImpl<CLImageVk>();
+    PixelColor packedColor;
+
+    imageVk.packPixels(fillColor, &packedColor);
+
+    ANGLE_TRY(enqueueWaitForEvents(waitEvents));
+
+    if (imageVk.isStagingBufferInitialized() == false)
+    {
+        ANGLE_TRY(imageVk.createStagingBuffer(imageVk.getSize()));
+    }
+
+    ANGLE_TRY(copyImageToFromBuffer(imageVk, imageVk.getStagingBuffer(), origin, region, 0,
+                                    ImageBufferCopyDirection::ToBuffer));
+    ANGLE_TRY(finishInternal());
+
+    uint8_t *mapPointer = nullptr;
+    ANGLE_TRY(imageVk.map(mapPointer, 0));
+    imageVk.fillImageWithColor(region, mapPointer, &packedColor);
+    imageVk.unmap();
+    mapPointer = nullptr;
+    ANGLE_TRY(copyImageToFromBuffer(imageVk, imageVk.getStagingBuffer(), origin, region, 0,
+                                    ImageBufferCopyDirection::ToImage));
+
+    ANGLE_TRY(createEvent(eventCreateFunc, true));
+
+    return angle::Result::Continue;
 }
 
 angle::Result CLCommandQueueVk::enqueueCopyImageToBuffer(const cl::Image &srcImage,
