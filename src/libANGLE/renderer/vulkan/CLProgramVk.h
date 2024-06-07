@@ -375,6 +375,8 @@ class CLProgramVk : public CLProgramImpl
     vk::DescriptorSetArray<vk::DynamicDescriptorPoolPointer> mDynamicDescriptorPools;
     vk::DescriptorSetArray<vk::DescriptorPoolPointer> mDescriptorPools;
     angle::SimpleMutex mProgramMutex;
+
+    std::shared_ptr<angle::WaitableEvent> mAsyncBuildEvent;
 };
 
 class CLAsyncBuildTask : public angle::Closure
