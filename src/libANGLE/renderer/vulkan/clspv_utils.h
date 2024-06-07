@@ -14,6 +14,7 @@
 
 #include <libANGLE/renderer/vulkan/CLDeviceVk.h>
 
+#include "clspv/Compiler.h"
 #include "spirv-tools/libspirv.h"
 
 namespace rx
@@ -43,6 +44,13 @@ std::string ClspvGetCompilerOptions(const CLDeviceVk *device);
 
 spv_target_env ClspvGetSpirvVersion(const CLDeviceVk *device);
 
+ClspvError ClspvCompileSource(const size_t programCount,
+                              const size_t *programSizes,
+                              const char **programs,
+                              const char *options,
+                              char **outputBinary,
+                              size_t *outputBinarySize,
+                              char **outputLog);
 }  // namespace rx
 
 #endif  // LIBANGLE_RENDERER_VULKAN_CLSPV_UTILS_H_
