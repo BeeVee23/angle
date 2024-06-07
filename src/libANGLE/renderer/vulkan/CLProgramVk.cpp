@@ -5,10 +5,11 @@
 //
 // CLProgramVk.cpp: Implements the class methods for CLProgramVk.
 
-#include "libANGLE/renderer/vulkan/CLProgramVk.h"
 #include "common/log_utils.h"
+
 #include "libANGLE/renderer/vulkan/CLContextVk.h"
 #include "libANGLE/renderer/vulkan/CLDeviceVk.h"
+#include "libANGLE/renderer/vulkan/CLProgramVk.h"
 #include "libANGLE/renderer/vulkan/clspv_utils.h"
 #include "libANGLE/renderer/vulkan/vk_cache_utils.h"
 #include "libANGLE/renderer/vulkan/vk_helpers.h"
@@ -18,7 +19,6 @@
 #include "libANGLE/CLProgram.h"
 #include "libANGLE/cl_utils.h"
 
-#include "common/PackedEnums.h"
 #include "common/string_utils.h"
 #include "common/system_utils.h"
 
@@ -456,14 +456,15 @@ angle::Result CLProgramVk::build(const cl::DevicePtrs &devices,
 
     if (notify)
     {
-        std::shared_ptr<angle::WaitableEvent> asyncEvent =
+        mAsyncBuildEvent =
             getPlatform()->postMultiThreadWorkerTask(std::make_shared<CLAsyncBuildTask>(
                 this, devicePtrs, std::string(options ? options : ""), "", buildType,
                 LinkProgramsList{}, notify));
-        ASSERT(asyncEvent != nullptr);
+        ASSERT(mAsyncBuildEvent != nullptr);
     }
     else
     {
+        mAsyncBuildEvent = std::make_shared<angle::WaitableEventDone>();
         if (!buildInternal(devicePtrs, std::string(options ? options : ""), "", buildType,
                            LinkProgramsList{}))
         {
@@ -516,15 +517,15 @@ angle::Result CLProgramVk::compile(const cl::DevicePtrs &devices,
     // Perform compile
     if (notify)
     {
-        std::shared_ptr<angle::WaitableEvent> asyncEvent =
-            mProgram.getContext().getPlatform().getMultiThreadPool()->postWorkerTask(
-                std::make_shared<CLAsyncBuildTask>(
-                    this, devicePtrs, std::string(options ? options : ""), internalCompileOpts,
-                    BuildType::COMPILE, LinkProgramsList{}, notify));
-        ASSERT(asyncEvent != nullptr);
+        mAsyncBuildEvent = mProgram.getContext().getPlatform().getMultiThreadPool()->postWorkerTask(
+            std::make_shared<CLAsyncBuildTask>(
+                this, devicePtrs, std::string(options ? options : ""), internalCompileOpts,
+                BuildType::COMPILE, LinkProgramsList{}, notify));
+        ASSERT(mAsyncBuildEvent != nullptr);
     }
     else
     {
+        mAsyncBuildEvent = std::make_shared<angle::WaitableEventDone>();
         if (!buildInternal(devicePtrs, std::string(options ? options : ""), internalCompileOpts,
                            BuildType::COMPILE, LinkProgramsList{}))
         {
@@ -690,8 +691,12 @@ angle::Result CLProgramVk::createKernel(const cl::Kernel &kernel,
                                         const char *name,
                                         CLKernelImpl::Ptr *kernelOut)
 {
-    std::scoped_lock<angle::SimpleMutex> sl(mProgramMutex);
+    if (mAsyncBuildEvent != nullptr)
+    {
+        mAsyncBuildEvent->wait();
+    }
 
+    std::scoped_lock<angle::SimpleMutex> sl(mProgramMutex);
     const auto devProgram = getDeviceProgramData(name);
     ASSERT(devProgram != nullptr);
 
