@@ -619,6 +619,7 @@ angle::Result CLCommandQueueVk::enqueueFillImage(const cl::Image &image,
 {
     CLImageVk &imageVk = image.getImpl<CLImageVk>();
     PixelColor packedColor;
+    VkExtent3D extent = imageVk.getImageExtent();
 
     imageVk.packPixels(fillColor, &packedColor);
 
@@ -629,16 +630,18 @@ angle::Result CLCommandQueueVk::enqueueFillImage(const cl::Image &image,
         ANGLE_TRY(imageVk.createStagingBuffer(imageVk.getSize()));
     }
 
-    ANGLE_TRY(copyImageToFromBuffer(imageVk, imageVk.getStagingBuffer(), origin, region, 0,
+    ANGLE_TRY(copyImageToFromBuffer(imageVk, imageVk.getStagingBuffer(), {0, 0, 0},
+                                    {extent.width, extent.height, extent.depth}, 0,
                                     ImageBufferCopyDirection::ToBuffer));
     ANGLE_TRY(finishInternal());
 
     uint8_t *mapPointer = nullptr;
     ANGLE_TRY(imageVk.map(mapPointer, 0));
-    imageVk.fillImageWithColor(region, mapPointer, &packedColor);
+    imageVk.fillImageWithColor(origin, region, mapPointer, &packedColor);
     imageVk.unmap();
     mapPointer = nullptr;
-    ANGLE_TRY(copyImageToFromBuffer(imageVk, imageVk.getStagingBuffer(), origin, region, 0,
+    ANGLE_TRY(copyImageToFromBuffer(imageVk, imageVk.getStagingBuffer(), {0, 0, 0},
+                                    {extent.width, extent.height, extent.depth}, 0,
                                     ImageBufferCopyDirection::ToImage));
     ANGLE_TRY(finishInternal());
 
