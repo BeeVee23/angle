@@ -151,7 +151,8 @@ class CLImageVk : public CLMemoryVk
     cl_image_format getImageFormat() { return mImageFormat; }
     cl::ImageDescriptor getDesc() { return mDesc; }
     void packPixels(const void *fillColor, PixelColor *packedColor);
-    void fillImageWithColor(const cl::Coordinate &region,
+    void fillImageWithColor(const cl::MemOffsets &origin,
+                            const cl::Coordinate &region,
                             uint8_t *imagePtr,
                             PixelColor *packedColor);
     void setExtent(const cl::Coordinate &region, VkExtent3D *extent);
