@@ -82,11 +82,52 @@ VkSamplerMipmapMode CLSamplerVk::getVkMipmapMode()
     return VK_SAMPLER_MIPMAP_MODE_NEAREST;
 }
 
+uint32_t CLSamplerVk::getSamplerMask()
+{
+    uint32_t mask = 0;
+    if (mSampler.getNormalizedCoords())
+    {
+        mask |= 0x01;
+    }
+    switch (mSampler.getAddressingMode())
+    {
+        case cl::AddressingMode::None:
+            break;
+        case cl::AddressingMode::ClampToEdge:
+            mask |= 0x02;
+            break;
+        case cl::AddressingMode::Clamp:
+            mask |= 0x04;
+            break;
+        case cl::AddressingMode::Repeat:
+            mask |= 0x08;
+            break;
+        case cl::AddressingMode::MirroredRepeat:
+            mask |= 0x06;
+            break;
+        default:
+            break;
+    }
+    switch (mSampler.getFilterMode())
+    {
+        case cl::FilterMode::Nearest:
+            mask |= 0x10;
+            break;
+        case cl::FilterMode::Linear:
+        default:
+            mask |= 0x20;
+            break;
+    }
+    return mask;
+}
+
 CLSamplerVk::CLSamplerVk(const cl::Sampler &sampler)
     : CLSamplerImpl(sampler),
       mContext(&sampler.getContext().getImpl<CLContextVk>()),
       mRenderer(mContext->getRenderer()),
-      mSamplerHelper(mContext)
+      mSamplerHelper(mContext),
+      mSamplerHelperNormalized(mContext),
+      mNormalizedCreated(false)
 {
     VkSamplerAddressMode addressMode = getVkAddressMode();
     VkFilter filter                  = getVkFilter();
@@ -118,12 +159,29 @@ CLSamplerVk::CLSamplerVk(const cl::Sampler &sampler)
 CLSamplerVk::~CLSamplerVk()
 {
     mSamplerHelper.get().destroy(mContext->getDevice());
+    if (mNormalizedCreated == true)
+    {
+        mSamplerHelperNormalized.get().destroy(mContext->getDevice());
+    }
 }
 
 angle::Result CLSamplerVk::create()
 {
     ANGLE_VK_TRY(mContext,
                  mSamplerHelper.get().init(mContext->getDevice(), mDefaultSamplerCreateInfo));
+
+    return angle::Result::Continue;
+}
+
+angle::Result CLSamplerVk::createNormalized()
+{
+    if (mNormalizedCreated == false)
+    {
+        mDefaultSamplerCreateInfo.unnormalizedCoordinates = false;
+        ANGLE_VK_TRY(mContext, mSamplerHelperNormalized.get().init(mContext->getDevice(),
+                                                                   mDefaultSamplerCreateInfo));
+        mNormalizedCreated = true;
+    }
 
     return angle::Result::Continue;
 }

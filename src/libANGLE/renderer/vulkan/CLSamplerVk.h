@@ -23,18 +23,23 @@ class CLSamplerVk : public CLSamplerImpl
     ~CLSamplerVk() override;
 
     vk::SamplerHelper &getSamplerHelper() { return mSamplerHelper; }
+    vk::SamplerHelper &getSamplerHelperNormalized() { return mSamplerHelperNormalized; }
     angle::Result create();
+    angle::Result createNormalized();
 
     VkSamplerAddressMode getVkAddressMode();
     VkFilter getVkFilter();
     VkSamplerMipmapMode getVkMipmapMode();
+    uint32_t getSamplerMask();
 
   private:
     CLContextVk *mContext;
     vk::Renderer *mRenderer;
 
     vk::SamplerHelper mSamplerHelper;
+    vk::SamplerHelper mSamplerHelperNormalized;
     VkSamplerCreateInfo mDefaultSamplerCreateInfo;
+    bool mNormalizedCreated;
 };
 
 }  // namespace rx
