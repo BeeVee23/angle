@@ -10,6 +10,7 @@
 #include "libANGLE/renderer/vulkan/vk_renderer.h"
 
 // Placing this first seems to solve an intellisense bug.
+#include "libANGLE/angletypes.h"
 #include "libANGLE/renderer/vulkan/vk_utils.h"
 
 #include <EGL/eglext.h>
@@ -2412,18 +2413,32 @@ angle::Result Renderer::initialize(vk::ErrorContext *context,
                                              mQueueFamilyProperties.data());
 
     uint32_t queueFamilyMatchCount = 0;
-    // Try first for a protected graphics queue family
-    uint32_t firstGraphicsQueueFamily = vk::QueueFamily::FindIndex(
-        mQueueFamilyProperties,
-        (VK_QUEUE_GRAPHICS_BIT | VK_QUEUE_COMPUTE_BIT | VK_QUEUE_PROTECTED_BIT), 0,
+    // Try first for a protected graphics queue family for any valid windowing system else select
+    // the compute pipe
+    VkQueueFlags queueFamilyBits = VK_QUEUE_GRAPHICS_BIT | VK_QUEUE_COMPUTE_BIT;
+    int32_t queueMatchNumber     = 0;
+    if (nativeWindowSystem == angle::NativeWindowSystem::NullCompute)
+    {
+        queueFamilyBits  = VK_QUEUE_COMPUTE_BIT;
+        queueMatchNumber = 1;
+    }
+
+    uint32_t firstQueueFamily = vk::QueueFamily::FindIndex(
+        mQueueFamilyProperties, (queueFamilyBits | VK_QUEUE_PROTECTED_BIT), queueMatchNumber,
         &queueFamilyMatchCount);
-    // else just a graphics queue family
     if (queueFamilyMatchCount == 0)
     {
-        firstGraphicsQueueFamily = vk::QueueFamily::FindIndex(
-            mQueueFamilyProperties, (VK_QUEUE_GRAPHICS_BIT | VK_QUEUE_COMPUTE_BIT), 0,
-            &queueFamilyMatchCount);
+        firstQueueFamily = vk::QueueFamily::FindIndex(mQueueFamilyProperties, (queueFamilyBits),
+                                                      queueMatchNumber, &queueFamilyMatchCount);
     }
+    // else just a graphics queue family
+    if (queueFamilyCount == 0 && queueMatchNumber == 1)
+    {
+        firstQueueFamily = vk::QueueFamily::FindIndex(mQueueFamilyProperties,
+                                                      (queueFamilyBits | VK_QUEUE_GRAPHICS_BIT),
+                                                      queueMatchNumber, &queueFamilyMatchCount);
+    }
+
     ANGLE_VK_CHECK(context, queueFamilyMatchCount > 0, VK_ERROR_INITIALIZATION_FAILED);
 
     // Store the physical device memory properties so we can find the right memory pools.
@@ -2448,7 +2463,7 @@ angle::Result Renderer::initialize(vk::ErrorContext *context,
     // for the best.  We cannot wait for a window surface to know which supports present because of
     // EGL_KHR_surfaceless_context or simply pbuffers.  So far, only MoltenVk seems to expose
     // multiple queue families, and using the first queue family is fine with it.
-    ANGLE_TRY(createDeviceAndQueue(context, firstGraphicsQueueFamily));
+    ANGLE_TRY(createDeviceAndQueue(context, firstQueueFamily));
 
     // Initialize the format table.
     mFormatTable.initialize(this, &mNativeTextureCaps);
