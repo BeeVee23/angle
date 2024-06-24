@@ -722,7 +722,7 @@ angle::Result CLCommandQueueVk::enqueueMapImage(const cl::Image &image,
 
     *imageRowPitch = (region.x * imageVk->getElementSize());
 
-    switch (imageVk->getDesc().type)
+    switch (imageVk->getDescriptor().type)
     {
         case cl::MemObjectType::Image1D:
         case cl::MemObjectType::Image1D_Buffer:

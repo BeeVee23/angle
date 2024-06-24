@@ -115,7 +115,17 @@ class CLImageVk : public CLMemoryVk
 
     vk::ImageHelper &getImage() { return mImage; }
     vk::BufferHelper &getStagingBuffer() { return mStagingBuffer; }
-    const cl::Image &getFrontendObject() { return reinterpret_cast<const cl::Image &>(mMemory); }
+    const cl::Image &getFrontendObject() const
+    {
+        return reinterpret_cast<const cl::Image &>(mMemory);
+    }
+    cl_image_format getFormat() { return getFrontendObject().getFormat(); }
+    cl::ImageDescriptor getDescriptor() { return getFrontendObject().getDescriptor(); }
+    size_t getElementSize() { return getFrontendObject().getElementSize(); }
+    size_t getArraySize() { return getFrontendObject().getArraySize(); }
+    size_t getSize() const override { return mMemory.getSize(); }
+    size_t getRowPitch() const;
+    size_t getSlicePitch() const;
 
     angle::Result create(void *hostPtr);
 
@@ -127,17 +137,14 @@ class CLImageVk : public CLMemoryVk
     angle::Result copyStagingTo(void *ptr, size_t offset, size_t size);
     VkImageUsageFlags getVkImageUsageFlags();
     VkImageType getVkImageType(const cl::ImageDescriptor &desc);
-    size_t getSize() const override { return mImageSize; }
-    size_t getElementSize() { return mElementSize; }
-    size_t getArraySize() const { return mArrayLayers; }
     bool isStagingBufferInitialized() { return mStagingBufferInitialized; }
     VkExtent3D getImageExtent() { return mExtent; }
     uint8_t *getMappedPtr() { return mMappedMemory; }
     vk::ImageView &getImageView() { return mImageView; }
-    cl_image_format getImageFormat() { return mImageFormat; }
-    cl::ImageDescriptor getDesc() { return mDesc; }
 
   private:
+    angle::Result initImageViewImpl();
+
     angle::Result mapImpl() override;
     void unmapImpl() override;
     angle::Result setDataImpl(const uint8_t *data, size_t size, size_t offset);
@@ -145,12 +152,7 @@ class CLImageVk : public CLMemoryVk
     vk::ImageHelper mImage;
     vk::BufferHelper mStagingBuffer;
     VkExtent3D mExtent;
-    angle::FormatID mFormat;
-    uint32_t mArrayLayers;
-    size_t mImageSize;
-    size_t mElementSize;
-    cl_image_format mImageFormat;
-    cl::ImageDescriptor mDesc;
+    angle::FormatID mAngleFormat;
     bool mStagingBufferInitialized;
     vk::ImageView mImageView;
     VkImageViewType mImageViewType;
