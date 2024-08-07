@@ -5,13 +5,13 @@
 //
 // CLMemoryVk.cpp: Implements the class methods for CLMemoryVk.
 
-#include <cstdint>
-
 #include "common/log_utils.h"
+
 #include "libANGLE/renderer/vulkan/CLContextVk.h"
 #include "libANGLE/renderer/vulkan/CLMemoryVk.h"
 #include "libANGLE/renderer/vulkan/vk_cl_utils.h"
 #include "libANGLE/renderer/vulkan/vk_renderer.h"
+#include "libANGLE/renderer/vulkan/vk_utils.h"
 
 #include "libANGLE/renderer/CLMemoryImpl.h"
 #include "libANGLE/renderer/Format.h"
@@ -23,7 +23,6 @@
 #include "libANGLE/CLMemory.h"
 #include "libANGLE/Error.h"
 #include "libANGLE/cl_utils.h"
-#include "libANGLE/renderer/vulkan/vk_utils.h"
 
 namespace rx
 {
@@ -332,7 +331,12 @@ CLImageVk::CLImageVk(const cl::Image &image)
       mAngleFormat(CLImageFormatToAngleFormat(image.getFormat())),
       mStagingBufferInitialized(false),
       mImageViewType(cl_vk::GetImageViewType(image.getDescriptor().type))
-{}
+{
+    if (image.getParent())
+    {
+        mParent = &image.getParent()->getImpl<CLMemoryVk>();
+    }
+}
 
 CLImageVk::~CLImageVk()
 {
@@ -341,12 +345,42 @@ CLImageVk::~CLImageVk()
         unmap();
     }
 
+    if (mBufferViews.isInitialized())
+    {
+        mBufferViews.release(mContext->getRenderer());
+    }
+
     mImage.destroy(mRenderer);
     mImageView.destroy(mContext->getDevice());
 }
 
+angle::Result CLImageVk::createFromBuffer()
+{
+    ASSERT(mParent);
+    ASSERT(IsBufferType(getParentType()));
+    ASSERT(!getFlags().intersects(CL_MEM_USE_HOST_PTR | CL_MEM_COPY_HOST_PTR));
+
+    // initialize the buffer views
+    mBufferViews.init(mContext->getRenderer(), 0, getSize());
+
+    return angle::Result::Continue;
+}
+
 angle::Result CLImageVk::create(void *hostPtr)
 {
+    if (mParent)
+    {
+        if (getType() == cl::MemObjectType::Image1D_Buffer)
+        {
+            return createFromBuffer();
+        }
+        else
+        {
+            UNIMPLEMENTED();
+            ANGLE_CL_RETURN_ERROR(CL_OUT_OF_RESOURCES);
+        }
+    }
+
     ANGLE_CL_IMPL_TRY_ERROR(mImage.initStaging(mContext, false, mRenderer->getMemoryProperties(),
                                                getVkImageType(getDescriptor()), mExtent,
                                                mAngleFormat, mAngleFormat, VK_SAMPLE_COUNT_1_BIT,
@@ -434,6 +468,12 @@ angle::Result CLImageVk::mapImpl()
 {
     ASSERT(!isMapped());
 
+    if (mParent)
+    {
+        ANGLE_TRY(mParent->map(mMappedMemory, getOffset()));
+        return angle::Result::Continue;
+    }
+
     ASSERT(isStagingBufferInitialized());
     ANGLE_TRY(getStagingBuffer().map(mContext, &mMappedMemory));
 
@@ -441,7 +481,10 @@ angle::Result CLImageVk::mapImpl()
 }
 void CLImageVk::unmapImpl()
 {
-    getStagingBuffer().unmap(mContext->getRenderer());
+    if (!mParent)
+    {
+        getStagingBuffer().unmap(mContext->getRenderer());
+    }
     mMappedMemory = nullptr;
 }
 
@@ -453,6 +496,55 @@ size_t CLImageVk::getRowPitch() const
 size_t CLImageVk::getSlicePitch() const
 {
     return getFrontendObject().getSliceSize();
+}
+
+template <>
+CLBufferVk *CLImageVk::getParent<CLBufferVk>() const
+{
+    if (mParent)
+    {
+        ASSERT(cl::IsBufferType(getParentType()));
+        return static_cast<CLBufferVk *>(mParent);
+    }
+    return nullptr;
+}
+
+template <>
+CLImageVk *CLImageVk::getParent<CLImageVk>() const
+{
+    if (mParent)
+    {
+        ASSERT(cl::IsImageType(getParentType()));
+        return static_cast<CLImageVk *>(mParent);
+    }
+    return nullptr;
+}
+
+cl::MemObjectType CLImageVk::getParentType() const
+{
+    if (mParent)
+    {
+        return mParent->getType();
+    }
+    return cl::MemObjectType::InvalidEnum;
+}
+
+const vk::BufferView *CLImageVk::getBufferView()
+{
+    if (!mBufferViews.isInitialized())
+    {
+        return nullptr;
+    }
+    CLBufferVk *parent               = getParent<CLBufferVk>();
+    const vk::BufferView *bufferView = nullptr;
+    if (IsError(mBufferViews.getView(
+            mContext, parent->getBuffer(), parent->getOffset(),
+            mContext->getRenderer()->getFormat(CLImageFormatToAngleFormat(getFormat())),
+            &bufferView)))
+    {
+        return nullptr;
+    }
+    return bufferView;
 }
 
 }  // namespace rx

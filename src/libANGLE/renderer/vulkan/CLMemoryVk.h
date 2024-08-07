@@ -8,10 +8,13 @@
 #ifndef LIBANGLE_RENDERER_VULKAN_CLMEMORYVK_H_
 #define LIBANGLE_RENDERER_VULKAN_CLMEMORYVK_H_
 
+#include "common/PackedCLEnums_autogen.h"
 #include "common/SimpleMutex.h"
 
 #include "libANGLE/renderer/vulkan/cl_types.h"
 #include "libANGLE/renderer/vulkan/vk_helpers.h"
+
+#include "libANGLE/renderer/CLMemoryImpl.h"
 
 #include "libANGLE/CLBuffer.h"
 #include "libANGLE/CLImage.h"
@@ -39,7 +42,9 @@ class CLMemoryVk : public CLMemoryImpl
     VkBufferUsageFlags getVkUsageFlags();
     VkMemoryPropertyFlags getVkMemPropertyFlags();
     virtual size_t getSize() const = 0;
-    size_t getOffset() const { return mMemory.getOffset(); }
+    virtual size_t getOffset() const { return mMemory.getOffset(); }
+    cl::MemFlags getFlags() const { return mMemory.getFlags(); }
+    cl::MemObjectType getType() const { return mMemory.getType(); }
 
     angle::Result copyTo(void *ptr, size_t offset, size_t size);
     angle::Result copyTo(CLMemoryVk *dst, size_t srcOffset, size_t dstOffset, size_t size);
@@ -119,15 +124,24 @@ class CLImageVk : public CLMemoryVk
     {
         return reinterpret_cast<const cl::Image &>(mMemory);
     }
-    cl_image_format getFormat() { return getFrontendObject().getFormat(); }
-    cl::ImageDescriptor getDescriptor() { return getFrontendObject().getDescriptor(); }
-    size_t getElementSize() { return getFrontendObject().getElementSize(); }
-    size_t getArraySize() { return getFrontendObject().getArraySize(); }
+    cl_image_format getFormat() const { return getFrontendObject().getFormat(); }
+    cl::ImageDescriptor getDescriptor() const { return getFrontendObject().getDescriptor(); }
+    size_t getElementSize() const { return getFrontendObject().getElementSize(); }
+    size_t getArraySize() const { return getFrontendObject().getArraySize(); }
     size_t getSize() const override { return mMemory.getSize(); }
     size_t getRowPitch() const;
     size_t getSlicePitch() const;
 
+    cl::MemObjectType getParentType() const;
+    template <typename T>
+    T *getParent() const;
+    template <>
+    CLImageVk *getParent<CLImageVk>() const;
+    template <>
+    CLBufferVk *getParent<CLBufferVk>() const;
+
     angle::Result create(void *hostPtr);
+    angle::Result createFromBuffer();
 
     bool isCurrentlyInUse() const override;
     bool containsHostMemExtension();
@@ -141,6 +155,8 @@ class CLImageVk : public CLMemoryVk
     VkExtent3D getImageExtent() { return mExtent; }
     uint8_t *getMappedPtr() { return mMappedMemory; }
     vk::ImageView &getImageView() { return mImageView; }
+
+    const vk::BufferView *getBufferView();
 
   private:
     angle::Result initImageViewImpl();
@@ -156,7 +172,18 @@ class CLImageVk : public CLMemoryVk
     bool mStagingBufferInitialized;
     vk::ImageView mImageView;
     VkImageViewType mImageViewType;
+
+    // Images created from buffer create texel buffer views. BufferViewHelper contain the view
+    // corresponding to the attached buffer.
+    vk::BufferViewHelper mBufferViews;
 };
+
+template <typename T>
+inline T *CLImageVk::getParent() const
+{
+    // only specialized use is valid
+    ASSERT(false);
+}
 
 }  // namespace rx
 
