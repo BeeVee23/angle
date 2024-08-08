@@ -113,6 +113,11 @@ std::shared_ptr<ShaderTranslateTask> ShaderMtl::compile(const gl::Context *conte
         options->metal.injectAsmStatementIntoLoopBodies = true;
     }
 
+    if (displayMtl->getFeatures().alwaysExpandStatements.enabled)
+    {
+        options->metal.workaroundExpandAllExpressions = true;
+    }
+
     return std::shared_ptr<ShaderTranslateTask>(new ShaderTranslateTaskMtl(mCompiledState));
 }
 

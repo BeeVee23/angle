@@ -152,6 +152,12 @@ struct FeaturesMtl : FeatureSetBase
         &members,
     };
 
+    FeatureInfo alwaysExpandStatements = {
+        "alwaysExpandStatements",
+        FeatureCategory::MetalWorkarounds,
+        &members,
+    };
+
     FeatureInfo allowRenderpassWithoutAttachment = {
         "allowRenderpassWithoutAttachment",
         FeatureCategory::MetalFeatures,

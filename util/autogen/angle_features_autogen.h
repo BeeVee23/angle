@@ -40,6 +40,7 @@ enum class Feature
     AllowTranslateUniformBlockToStructuredBuffer,
     AlwaysCallUseProgramAfterLink,
     AlwaysEnableEmulatedMultidrawExtensions,
+    AlwaysExpandStatements,
     AlwaysPreferStagedTextureUploads,
     AlwaysRunLinkSubJobsThreaded,
     AlwaysUnbindFramebufferTexture2D,
