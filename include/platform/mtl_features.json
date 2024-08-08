@@ -166,6 +166,13 @@
             ]
         },
         {
+            "name": "always_expand_statements",
+            "category": "Workarounds",
+            "description": [
+                "Expand all compound assignments and statements in MSL. A specific conditional expansion evaluates incorrectly on some drivers."
+            ]
+        },
+        {
             "name": "allow_renderpass_without_attachment",
             "category": "Features",
             "description": [

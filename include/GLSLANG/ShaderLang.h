@@ -26,7 +26,7 @@
 
 // Version number for shader translation API.
 // It is incremented every time the API changes.
-#define ANGLE_SH_VERSION 371
+#define ANGLE_SH_VERSION 372
 
 enum ShShaderSpec
 {
@@ -94,6 +94,9 @@ struct ShCompileOptionsMetal
     // Insert asm("") instructions into loop bodies, telling the compiler that all loops have side
     // effects and cannot be optimized out.
     bool injectAsmStatementIntoLoopBodies = false;
+
+    // Expand all expressions on AMD Drivers to avoid issues with branch conditionals.
+    bool workaroundExpandAllExpressions = false;
 };
 
 // For ANGLE_shader_pixel_local_storage.

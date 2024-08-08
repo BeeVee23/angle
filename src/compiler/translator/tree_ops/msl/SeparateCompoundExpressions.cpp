@@ -153,10 +153,16 @@ class Separator : public TIntermRebuild
     std::vector<std::unordered_map<const TVariable *, TIntermDeclaration *>> mBindingMapStack;
     std::unordered_map<TIntermTyped *, TIntermTyped *> mExprMap;
     std::unordered_set<TIntermDeclaration *> mMaskedDecls;
+    bool mExpandAllExpressions;
 
   public:
-    Separator(TCompiler &compiler, SymbolEnv &symbolEnv, IdGen &idGen)
-        : TIntermRebuild(compiler, true, true), mIdGen(idGen)
+    Separator(TCompiler &compiler,
+              SymbolEnv &symbolEnv,
+              IdGen &idGen,
+              const ShCompileOptions &compileOpts)
+        : TIntermRebuild(compiler, true, true),
+          mIdGen(idGen),
+          mExpandAllExpressions(compileOpts.metal.workaroundExpandAllExpressions)
     {}
 
     ~Separator() override
@@ -255,7 +261,9 @@ class Separator : public TIntermRebuild
             pushStmt(newExpr);
             return;
         }
-        if (IsIndex(newExpr))
+        // If 'mExpandAllExpressions' is set, expand every non-indexing expression.
+        //  Evaluates to (isIndex || false), which matches previous expansion behavior.
+        if (IsIndex(newExpr) || !(mExpandAllExpressions || newExpr.hasSideEffects()))
         {
             mExprMap[&oldExpr] = &newExpr;
             return;
@@ -652,7 +660,8 @@ class Separator : public TIntermRebuild
 bool sh::SeparateCompoundExpressions(TCompiler &compiler,
                                      SymbolEnv &symbolEnv,
                                      IdGen &idGen,
-                                     TIntermBlock &root)
+                                     TIntermBlock &root,
+                                     const ShCompileOptions &compileOpts)
 {
     if (angle::GetBoolEnvironmentVar("GMT_DISABLE_SEPARATE_COMPOUND_EXPRESSIONS"))
     {
@@ -664,7 +673,7 @@ bool sh::SeparateCompoundExpressions(TCompiler &compiler,
         return false;
     }
 
-    if (!Separator(compiler, symbolEnv, idGen).rebuildRoot(root))
+    if (!Separator(compiler, symbolEnv, idGen, compileOpts).rebuildRoot(root))
     {
         return false;
     }

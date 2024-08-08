@@ -1415,7 +1415,7 @@ bool TranslatorMSL::translateImpl(TInfoSinkBase &sink,
         return false;
     }
 
-    if (!SeparateCompoundExpressions(*this, symbolEnv, idGen, *root))
+    if (!SeparateCompoundExpressions(*this, symbolEnv, idGen, *root, compileOptions))
     {
         return false;
     }

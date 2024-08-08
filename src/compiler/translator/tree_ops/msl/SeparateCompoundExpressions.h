@@ -40,7 +40,8 @@ namespace sh
 [[nodiscard]] bool SeparateCompoundExpressions(TCompiler &compiler,
                                                SymbolEnv &symbolEnv,
                                                IdGen &idGen,
-                                               TIntermBlock &root);
+                                               TIntermBlock &root,
+                                               const ShCompileOptions &compileOptions);
 
 }  // namespace sh
 
