@@ -13,6 +13,14 @@
 #include <vector>
 
 #include <libANGLE/renderer/vulkan/CLDeviceVk.h>
+#include "common/angleutils.h"
+
+#include "libANGLE/Error.h"
+
+#include "libANGLE/renderer/vulkan/vk_renderer.h"
+
+#include "clspv/Compiler.h"
+#include "clspv/Sampler.h"
 
 namespace rx
 {
@@ -29,6 +37,15 @@ struct ClspvPrintfInfo
     uint32_t id = 0;
     std::string formatSpecifier;
     std::vector<uint32_t> argSizes;
+};
+
+struct ClspvLiteralSampler
+{
+    uint32_t descriptorSet;
+    uint32_t binding;
+    cl_bool normalizedCoords;
+    cl::AddressingMode addressingMode;
+    cl::FilterMode filterMode;
 };
 
 angle::Result ClspvProcessPrintfBuffer(unsigned char *buffer,

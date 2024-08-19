@@ -125,7 +125,6 @@ class CLKernelVk : public CLKernelImpl
     {
         return getDescriptorSetLayoutDesc(DescriptorSetIndex::Printf);
     }
-
     const vk::PipelineLayoutDesc &getPipelineLayoutDesc() { return mPipelineLayoutDesc; }
 
     VkDescriptorSet getDescriptorSet(DescriptorSetIndex index)

@@ -72,9 +72,18 @@ CLDeviceVk::CLDeviceVk(const cl::Device &device, vk::Renderer *renderer)
     };
     mInfoUInt = {
         {cl::DeviceInfo::VendorID, props.vendorID},
-        {cl::DeviceInfo::MaxReadImageArgs, props.limits.maxPerStageDescriptorSampledImages},
-        {cl::DeviceInfo::MaxWriteImageArgs, props.limits.maxPerStageDescriptorStorageImages},
-        {cl::DeviceInfo::MaxReadWriteImageArgs, props.limits.maxPerStageDescriptorStorageImages},
+        {cl::DeviceInfo::MaxReadImageArgs,
+         props.limits.maxPerStageDescriptorSampledImages == UINT_MAX
+             ? 128
+             : props.limits.maxPerStageDescriptorSampledImages},
+        {cl::DeviceInfo::MaxWriteImageArgs,
+         props.limits.maxPerStageDescriptorStorageImages == UINT_MAX
+             ? 128
+             : props.limits.maxPerStageDescriptorStorageImages},
+        {cl::DeviceInfo::MaxReadWriteImageArgs,
+         props.limits.maxPerStageDescriptorStorageImages == UINT_MAX
+             ? 128
+             : props.limits.maxPerStageDescriptorStorageImages},
         {cl::DeviceInfo::GlobalMemCachelineSize,
          static_cast<cl_uint>(props.limits.nonCoherentAtomSize)},
         {cl::DeviceInfo::Available, CL_TRUE},
