@@ -308,6 +308,10 @@ class CLCommandQueueVk : public CLCommandQueueImpl
     // Host buffer transferring utility
     struct HostTransferConfig
     {
+        HostTransferConfig()
+            : srcRect(cl::Offset{}, cl::Extents{}, 0, 0, 0),
+              dstRect(cl::Offset{}, cl::Extents{}, 0, 0)
+        {}
         cl_command_type type{0};
         size_t size            = 0;
         size_t offset          = 0;
@@ -315,6 +319,8 @@ class CLCommandQueueVk : public CLCommandQueueImpl
         const void *srcHostPtr = nullptr;
         cl::MemOffsets origin;
         cl::Coordinate region;
+        cl::BufferRect srcRect;
+        cl::BufferRect dstRect;
     };
     struct HostTransferEntry
     {
