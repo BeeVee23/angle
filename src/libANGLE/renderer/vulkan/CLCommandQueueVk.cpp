@@ -6,6 +6,7 @@
 // CLCommandQueueVk.cpp: Implements the class methods for CLCommandQueueVk.
 
 #include "libANGLE/renderer/vulkan/CLCommandQueueVk.h"
+#include "common/PackedCLEnums_autogen.h"
 #include "libANGLE/renderer/vulkan/CLContextVk.h"
 #include "libANGLE/renderer/vulkan/CLDeviceVk.h"
 #include "libANGLE/renderer/vulkan/CLEventVk.h"
@@ -186,12 +187,7 @@ angle::Result CLCommandQueueVk::enqueueReadBuffer(const cl::Buffer &buffer,
         // We need an execution barrier if buffer can be written to by kernel
         if (!mComputePassCommands->getCommandBuffer().empty() && bufferVk.isWritable())
         {
-            VkMemoryBarrier memoryBarrier = {
-                VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr, VK_ACCESS_SHADER_WRITE_BIT,
-                VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
-            mComputePassCommands->getCommandBuffer().pipelineBarrier(
-                VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1,
-                &memoryBarrier, 0, nullptr, 0, nullptr);
+            ANGLE_TRY(insertBarrier());
         }
 
         mComputePassCommands->getCommandBuffer().copyBuffer(
@@ -437,12 +433,7 @@ angle::Result CLCommandQueueVk::copyImageToFromBuffer(CLImageVk &imageVk,
     if (imageVk.isWritable())
     {
         // We need an execution barrier if image can be written to by kernel
-        VkMemoryBarrier memoryBarrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr,
-                                         VK_ACCESS_SHADER_WRITE_BIT,
-                                         VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
-        mComputePassCommands->getCommandBuffer().pipelineBarrier(
-            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1,
-            &memoryBarrier, 0, nullptr, 0, nullptr);
+        ANGLE_TRY(insertBarrier());
     }
 
     if (direction == ImageBufferCopyDirection::ToBuffer)
@@ -507,12 +498,7 @@ angle::Result CLCommandQueueVk::enqueueReadImage(const cl::Image &image,
         // We need an execution barrier if buffer can be written to by kernel
         if (!mComputePassCommands->getCommandBuffer().empty() && imageVk.isWritable())
         {
-            VkMemoryBarrier memoryBarrier = {
-                VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr, VK_ACCESS_SHADER_WRITE_BIT,
-                VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
-            mComputePassCommands->getCommandBuffer().pipelineBarrier(
-                VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1,
-                &memoryBarrier, 0, nullptr, 0, nullptr);
+            ANGLE_TRY(insertBarrier());
         }
 
         ANGLE_TRY(copyImageToFromBuffer(imageVk, transferBufferVk.getBuffer(), origin, region, 0,
@@ -602,12 +588,7 @@ angle::Result CLCommandQueueVk::enqueueCopyImage(const cl::Image &srcImage,
     if (srcImageVk->isWritable() || dstImageVk->isWritable())
     {
         // We need an execution barrier if buffer can be written to by kernel
-        VkMemoryBarrier memoryBarrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr,
-                                         VK_ACCESS_SHADER_WRITE_BIT,
-                                         VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
-        mComputePassCommands->getCommandBuffer().pipelineBarrier(
-            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1,
-            &memoryBarrier, 0, nullptr, 0, nullptr);
+        ANGLE_TRY(insertBarrier());
     }
 
     commandBuffer->copyImage(
@@ -695,6 +676,9 @@ angle::Result CLCommandQueueVk::enqueueMapImage(const cl::Image &image,
     {
         ANGLE_TRY(finishInternal());
     }
+
+    mComputePassCommands->imageRead(mContext, imageVk->getImage().getAspectFlags(),
+                                    vk::ImageLayout::TransferSrc, &imageVk->getImage());
 
     if (imageVk->isStagingBufferInitialized() == false)
     {
@@ -788,7 +772,8 @@ angle::Result CLCommandQueueVk::enqueueUnmapMemObject(const cl::Memory &memory,
     }
     else
     {
-        // mem object type pipe is not supported and creation of such an object should have failed
+        // mem object type pipe is not supported and creation of such an object should have
+        // failed
         UNREACHABLE();
     }
 
@@ -879,14 +864,9 @@ angle::Result CLCommandQueueVk::enqueueMarker(CLEventImpl::CreateFunc &eventCrea
 {
     std::scoped_lock<std::mutex> sl(mCommandQueueMutex);
 
-    // This deprecated API is essentially a super-set of clEnqueueBarrier, where we also return an
-    // event object (i.e. marker) since clEnqueueBarrier does not provide this
-    VkMemoryBarrier memoryBarrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr,
-                                     VK_ACCESS_SHADER_WRITE_BIT,
-                                     VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
-    mComputePassCommands->getCommandBuffer().pipelineBarrier(
-        VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1,
-        &memoryBarrier, 0, nullptr, 0, nullptr);
+    // This deprecated API is essentially a super-set of clEnqueueBarrier, where we also return
+    // an event object (i.e. marker) since clEnqueueBarrier does not provide this
+    ANGLE_TRY(insertBarrier());
 
     ANGLE_TRY(createEvent(&eventCreateFunc, false));
 
@@ -908,16 +888,12 @@ angle::Result CLCommandQueueVk::enqueueBarrierWithWaitList(const cl::EventPtrs &
 {
     std::scoped_lock<std::mutex> sl(mCommandQueueMutex);
 
-    // The barrier command either waits for a list of events to complete, or if the list is empty it
-    // waits for all commands previously enqueued in command_queue to complete before it completes
+    // The barrier command either waits for a list of events to complete, or if the list is
+    // empty it waits for all commands previously enqueued in command_queue to complete before
+    // it completes
     if (waitEvents.empty())
     {
-        VkMemoryBarrier memoryBarrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr,
-                                         VK_ACCESS_SHADER_WRITE_BIT,
-                                         VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
-        mComputePassCommands->getCommandBuffer().pipelineBarrier(
-            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1,
-            &memoryBarrier, 0, nullptr, 0, nullptr);
+        ANGLE_TRY(insertBarrier());
     }
     else
     {
@@ -929,16 +905,23 @@ angle::Result CLCommandQueueVk::enqueueBarrierWithWaitList(const cl::EventPtrs &
     return angle::Result::Continue;
 }
 
-angle::Result CLCommandQueueVk::enqueueBarrier()
+angle::Result CLCommandQueueVk::insertBarrier()
 {
-    std::scoped_lock<std::mutex> sl(mCommandQueueMutex);
-
     VkMemoryBarrier memoryBarrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr,
                                      VK_ACCESS_SHADER_WRITE_BIT,
                                      VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
     mComputePassCommands->getCommandBuffer().pipelineBarrier(
         VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1,
         &memoryBarrier, 0, nullptr, 0, nullptr);
+
+    return angle::Result::Continue;
+}
+
+angle::Result CLCommandQueueVk::enqueueBarrier()
+{
+    std::scoped_lock<std::mutex> sl(mCommandQueueMutex);
+
+    ANGLE_TRY(insertBarrier());
 
     return angle::Result::Continue;
 }
@@ -974,6 +957,50 @@ angle::Result CLCommandQueueVk::syncHostBuffers()
             bufferVk.copyTo(memoryPtr->getHostPtr(), memoryPtr->getOffset(), memoryPtr->getSize()));
     }
     mHostBufferUpdateList.clear();
+
+    return angle::Result::Continue;
+}
+
+angle::Result CLCommandQueueVk::addMemoryDependencies(cl::Memory *clMem)
+{
+    cl::Memory *parentMem = clMem->getParent() ? clMem->getParent().get() : nullptr;
+
+    // Take an usage count
+    mMemoryCaptures.emplace_back(clMem);
+
+    // Handle possible resource RAW hazard
+    bool insertBarrier = false;
+    if (clMem->getFlags().intersects(CL_MEM_READ_WRITE))
+    {
+        // Texel buffers have backing buffer obects
+        if (mDependencyTracker.contains(clMem) || mDependencyTracker.contains(parentMem) ||
+            mDependencyTracker.size() == kMaxDependencyTrackerSize)
+        {
+            insertBarrier = true;
+            mDependencyTracker.clear();
+        }
+        mDependencyTracker.insert(clMem);
+        if (parentMem)
+        {
+            mDependencyTracker.insert(parentMem);
+        }
+    }
+
+    // Insert a layout transition for images
+    if (cl::IsImageType(clMem->getType()))
+    {
+        CLImageVk &vkMem = clMem->getImpl<CLImageVk>();
+        mComputePassCommands->imageWrite(mContext, gl::LevelIndex(0), 0, 1,
+                                         vkMem.getImage().getAspectFlags(),
+                                         vk::ImageLayout::ComputeShaderWrite, &vkMem.getImage());
+    }
+    else if (insertBarrier && cl::IsBufferType(clMem->getType()))
+    {
+        CLBufferVk &vkMem = clMem->getImpl<CLBufferVk>();
+
+        mComputePassCommands->bufferWrite(VK_ACCESS_SHADER_WRITE_BIT,
+                                          vk::PipelineStage::ComputeShader, &vkMem.getBuffer());
+    }
 
     return angle::Result::Continue;
 }
@@ -1102,20 +1129,7 @@ angle::Result CLCommandQueueVk::processKernelResources(CLKernelVk &kernelVk,
                 cl::Memory *clMem = cl::Buffer::Cast(*static_cast<const cl_mem *>(arg.handle));
                 CLBufferVk &vkMem = clMem->getImpl<CLBufferVk>();
 
-                // Retain this resource until its associated dispatch completes
-                mMemoryCaptures.emplace_back(clMem);
-
-                // Handle possible resource RAW hazard
-                if (arg.type != NonSemanticClspvReflectionArgumentUniform)
-                {
-                    if (mDependencyTracker.contains(clMem) ||
-                        mDependencyTracker.size() == kMaxDependencyTrackerSize)
-                    {
-                        needsBarrier = true;
-                        mDependencyTracker.clear();
-                    }
-                    mDependencyTracker.insert(clMem);
-                }
+                ANGLE_TRY(addMemoryDependencies(clMem));
 
                 // Update buffer/descriptor info
                 VkDescriptorBufferInfo &bufferInfo =
@@ -1175,19 +1189,7 @@ angle::Result CLCommandQueueVk::processKernelResources(CLKernelVk &kernelVk,
                 cl::Memory *clMem = cl::Image::Cast(*static_cast<const cl_mem *>(arg.handle));
                 CLImageVk &vkMem  = clMem->getImpl<CLImageVk>();
 
-                mMemoryCaptures.emplace_back(clMem);
-
-                // Handle possible resource RAW hazard
-                if (clMem->getFlags().intersects(CL_MEM_READ_WRITE))
-                {
-                    if (mDependencyTracker.contains(clMem) ||
-                        mDependencyTracker.size() == kMaxDependencyTrackerSize)
-                    {
-                        ANGLE_TRY(enqueueBarrier());
-                        mDependencyTracker.clear();
-                    }
-                    mDependencyTracker.insert(clMem);
-                }
+                ANGLE_TRY(addMemoryDependencies(clMem));
 
                 // Update image/descriptor info
                 VkDescriptorImageInfo &imageInfo =
@@ -1218,19 +1220,7 @@ angle::Result CLCommandQueueVk::processKernelResources(CLKernelVk &kernelVk,
                 cl::Memory *clMem = cl::Image::Cast(*static_cast<const cl_mem *>(arg.handle));
                 CLImageVk &vkMem  = clMem->getImpl<CLImageVk>();
 
-                mMemoryCaptures.emplace_back(clMem);
-
-                // Handle possible resource RAW hazard
-                if (clMem->getFlags().intersects(CL_MEM_READ_WRITE))
-                {
-                    if (mDependencyTracker.contains(clMem) ||
-                        mDependencyTracker.size() == kMaxDependencyTrackerSize)
-                    {
-                        ANGLE_TRY(enqueueBarrier());
-                        mDependencyTracker.clear();
-                    }
-                    mDependencyTracker.insert(clMem);
-                }
+                ANGLE_TRY(addMemoryDependencies(clMem));
 
                 VkBufferView &bufferView = kernelArgDescSetBuilder.allocBufferView();
                 bufferView               = vkMem.getBufferView()->getHandle();
@@ -1315,12 +1305,7 @@ angle::Result CLCommandQueueVk::processKernelResources(CLKernelVk &kernelVk,
 
     if (needsBarrier)
     {
-        VkMemoryBarrier memoryBarrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr,
-                                         VK_ACCESS_SHADER_WRITE_BIT,
-                                         VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
-        mComputePassCommands->getCommandBuffer().pipelineBarrier(
-            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1,
-            &memoryBarrier, 0, nullptr, 0, nullptr);
+        ANGLE_TRY(insertBarrier());
     }
 
     return angle::Result::Continue;
@@ -1383,12 +1368,7 @@ angle::Result CLCommandQueueVk::processWaitlist(const cl::EventPtrs &waitEvents)
             {
                 // As long as there is at least one dependant command in same queue,
                 // we just need to insert one execution barrier
-                VkMemoryBarrier memoryBarrier = {
-                    VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr, VK_ACCESS_SHADER_WRITE_BIT,
-                    VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
-                mComputePassCommands->getCommandBuffer().pipelineBarrier(
-                    VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0,
-                    1, &memoryBarrier, 0, nullptr, 0, nullptr);
+                ANGLE_TRY(insertBarrier());
 
                 insertedBarrier = true;
             }
@@ -1460,7 +1440,8 @@ angle::Result CLCommandQueueVk::createEvent(CLEventImpl::CreateFunc *createFunc,
 
 angle::Result CLCommandQueueVk::resetCommandBufferWithError(cl_int errorCode)
 {
-    // Got an error so reset the command buffer and report back error to all the associated events
+    // Got an error so reset the command buffer and report back error to all the associated
+    // events
     mComputePassCommands->getCommandBuffer().reset();
 
     for (cl::EventPtr event : mAssociatedEvents)
