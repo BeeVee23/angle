@@ -26,6 +26,10 @@ declare_args() {
   build_angle_deqp_tests = false
 
   build_angle_end2end_tests_aosp = false
+
+  # Whether the ANGLE translator should be built with IR instead
+  # THIS IS CURRENTLY EXPERIMENTAL.
+  angle_ir = false
 }
 
 declare_args() {
