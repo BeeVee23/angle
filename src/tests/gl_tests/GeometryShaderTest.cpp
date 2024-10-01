@@ -1790,6 +1790,147 @@ void main()
     EXPECT_PIXEL_RECT_EQ(0, 0, w, h, GLColor::blue);
 }
 
+// Test that implicitly sized geometry shader input and an explicitly sized array are compatible.
+// The explicitly sized array is declared after the implicitly sized one.
+TEST_P(GeometryShaderTest, ImplicitSizedArrayMatchesExplicitSizedArray)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_geometry_shader"));
+
+    const char *kVS = R"(#version 310 es
+precision mediump float;
+in vec4 position;
+out vec4 vgVarying;
+uniform vec4 uniVec;
+void main()
+{
+   vgVarying = uniVec;
+   gl_Position = position;
+})";
+
+    const char *kGS = R"(#version 310 es
+#extension GL_EXT_geometry_shader : require
+
+precision mediump float;
+
+in vec4 vgVarying[];
+layout(location = 5) out vec4 gfVarying;
+
+// The layout is intentionally provided after the input varying is specified, such that its size
+// cannot be determined at declaration time.
+layout (triangles) in;
+layout (triangle_strip, max_vertices = 4) out;
+
+void main()
+{
+    // Use an explicit array type that matches the implicitly typed one.
+    vec4 varyingCopy[3];
+    // Make sure the types are compatible
+    varyingCopy = vgVarying;
+
+    for (int n = 0; n < gl_in.length(); n++)
+    {
+        gl_Position = gl_in[n].gl_Position;
+        gfVarying = varyingCopy[n];
+        EmitVertex();
+    }
+    EndPrimitive();
+})";
+
+    const char *kFS = R"(#version 310 es
+precision mediump float;
+
+layout(location = 5) in vec4 gfVarying;
+out vec4 fOut;
+
+void main()
+{
+    fOut = gfVarying;
+})";
+
+    ANGLE_GL_PROGRAM_WITH_GS(program, kVS, kGS, kFS);
+    glUseProgram(program);
+
+    GLint uniLoc = glGetUniformLocation(program, "uniVec");
+    ASSERT_NE(-1, uniLoc);
+    glUniform4f(uniLoc, 0, 1, 0, 1);
+    ASSERT_GL_NO_ERROR();
+
+    drawQuad(program, "position", 0.5f, 1.0f);
+    EXPECT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+}
+
+// Test that implicitly sized geometry shader input and an explicitly sized array are compatible.
+// The explicitly sized array is declared before the implicitly sized one.
+TEST_P(GeometryShaderTest, ImplicitSizedArrayMatchesExplicitSizedArray2)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_geometry_shader"));
+
+    const char *kVS = R"(#version 310 es
+precision mediump float;
+in vec4 position;
+out vec4 vgVarying;
+uniform vec4 uniVec;
+void main()
+{
+   vgVarying = uniVec;
+   gl_Position = position;
+})";
+
+    const char *kGS = R"(#version 310 es
+#extension GL_EXT_geometry_shader : require
+
+precision mediump float;
+
+// Use an explicit array type that will match the implicitly typed one.
+vec4 varyingCopy[3];
+
+in vec4 vgVarying[];
+layout(location = 5) out vec4 gfVarying;
+
+// The layout is intentionally provided after the input varying is specified, such that its size
+// cannot be determined at declaration time.
+layout (triangles) in;
+layout (triangle_strip, max_vertices = 4) out;
+
+void main()
+{
+    // Make sure the types are compatible
+    varyingCopy = vgVarying;
+
+    for (int n = 0; n < gl_in.length(); n++)
+    {
+        gl_Position = gl_in[n].gl_Position;
+        gfVarying = varyingCopy[n];
+        EmitVertex();
+    }
+    EndPrimitive();
+})";
+
+    const char *kFS = R"(#version 310 es
+precision mediump float;
+
+layout(location = 5) in vec4 gfVarying;
+out vec4 fOut;
+
+void main()
+{
+    fOut = gfVarying;
+})";
+
+    ANGLE_GL_PROGRAM_WITH_GS(program, kVS, kGS, kFS);
+    glUseProgram(program);
+
+    GLint uniLoc = glGetUniformLocation(program, "uniVec");
+    ASSERT_NE(-1, uniLoc);
+    glUniform4f(uniLoc, 0, 1, 0, 1);
+    ASSERT_GL_NO_ERROR();
+
+    drawQuad(program, "position", 0.5f, 1.0f);
+    EXPECT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+}
+
 // Tests separating the VS from the GS/FS and then modifying the shader.
 TEST_P(GeometryShaderTest, RecompileSeparableVSWithVaryings)
 {

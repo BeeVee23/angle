@@ -233,6 +233,10 @@ class TInterfaceBlock : public TSymbol, public TFieldListCollection
     TLayoutBlockStorage blockStorage() const { return mBlockStorage; }
     int blockBinding() const { return mBinding; }
 
+    // For IR->AST translation only
+    void setBlockStorage(TLayoutBlockStorage blockStorage) { mBlockStorage = blockStorage; }
+    void setBlockBinding(int binding) { mBinding = binding; }
+
   private:
     friend class TSymbolTable;
     // For creating built-in interface blocks.
