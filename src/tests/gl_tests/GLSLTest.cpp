@@ -17379,6 +17379,32 @@ void main()
     runTest(kFS);
 }
 
+// Test for loop with a continue expression that is void.
+TEST_P(GLSLTestLoops, ForVoidContinue)
+{
+    constexpr char kFS[] = R"(#version 300 es
+precision mediump float;
+out vec4 color;
+
+void f()
+{
+}
+
+void main()
+{
+    int result = 0;
+    for (int i = 0; i < 10; f())
+    {
+        ++result;
+        ++i;
+    }
+
+    color = result == 10 ? vec4(0, 1, 0, 1) : vec4(1, 0, 0, 1);
+})";
+
+    runTest(kFS);
+}
+
 // Test for loop without condition
 TEST_P(GLSLTestLoops, ForNoCondition)
 {
