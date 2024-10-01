@@ -799,6 +799,13 @@ angle_static_library("translator") {
     "$angle_root/src/common/spirv:angle_spirv_headers",
   ]
 
+  if (angle_ir) {
+    defines += [ "ANGLE_IR=1" ]
+    deps += [ "$angle_root/src/compiler/translator/ir:translator_ir" ]
+    sources += angle_translator_lib_ir_sources
+    include_dirs = [ "$root_gen_dir/src" ]
+  }
+
   if (_uses_spirv) {
     deps += [
       "$angle_root/src/common/spirv:angle_spirv_base",

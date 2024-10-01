@@ -14,6 +14,7 @@
 #include "compiler/translator/FunctionLookup.h"
 #include "compiler/translator/QualifierTypes.h"
 #include "compiler/translator/SymbolTable.h"
+#include "compiler/translator/ir/src/ir.h"
 
 namespace sh
 {
@@ -64,6 +65,8 @@ class TParseContext : angle::NonCopyable
 
     TIntermBlock *getTreeRoot() const { return mTreeRoot; }
     void setTreeRoot(TIntermBlock *treeRoot);
+
+    ir::IR getIR();
 
     bool getFragmentPrecisionHigh() const
     {
@@ -833,6 +836,8 @@ class TParseContext : angle::NonCopyable
     bool mFunctionBodyNewScope;
 
     ShShaderOutput mOutputType;
+
+    ir::Builder mIRBuilder;
 };
 
 int PaParseStrings(size_t count,
