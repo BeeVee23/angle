@@ -15,6 +15,7 @@
 #include "compiler/translator/Common.h"
 #include "compiler/translator/ImmutableString.h"
 #include "compiler/translator/SymbolUniqueId.h"
+#include "compiler/translator/ir/src/ir.h"
 
 namespace sh
 {
@@ -365,6 +366,10 @@ class TType
     bool isImage() const { return IsImage(type); }
     bool isPixelLocal() const { return IsPixelLocal(type); }
 
+    void setTypeId(ir::TypeId typeId) { mTypeId = typeId; }
+    ir::TypeId typeId() const { return mTypeId; }
+    bool isTypeIdSet() const { return ir::IsTypeIdValid(mTypeId); }
+
   private:
     constexpr void invalidateMangledName() { mMangledName = nullptr; }
     const char *buildMangledName() const;
@@ -410,6 +415,11 @@ class TType
     size_t mInterfaceBlockFieldIndex;
 
     mutable const char *mMangledName;
+
+    // TODO: Set this, deal with constructors, StaticTypes etc.
+    // TODO: only needed during parse, so maybe StaticTypes don't need it, maybe not even
+    // constructors?  To be revealed when hooked into TParseContext.
+    ir::TypeId mTypeId = ir::kInvalidTypeId;
 };
 
 // TTypeSpecifierNonArray stores all of the necessary fields for type_specifier_nonarray from the
@@ -462,7 +472,7 @@ struct TTypeSpecifierNonArray
     bool isVector() const { return primarySize > 1 && secondarySize == 1; }
 };
 
-// Type represeting parsed type specifire on a struct or variable declaration or
+// Type represeting parsed type specifier on a struct or variable declaration or
 // parameter declaration.
 // Note: must be trivially constructible.
 struct TPublicType

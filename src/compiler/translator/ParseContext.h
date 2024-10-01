@@ -26,6 +26,18 @@ struct TMatrixFields
     int col;
 };
 
+enum class GeomTessArray
+{
+    Sized,
+    Deferred,
+};
+
+enum class FunctionDeclaration
+{
+    Prototype,
+    Definition,
+};
+
 //
 // The following are extra variables needed during parsing, grouped together so
 // they can be passed to the parser without needing a global.
@@ -65,6 +77,8 @@ class TParseContext : angle::NonCopyable
     TIntermBlock *getTreeRoot() const { return mTreeRoot; }
     void setTreeRoot(TIntermBlock *treeRoot);
 
+    ir::IR getIR();
+
     bool getFragmentPrecisionHigh() const
     {
         return mFragmentPrecisionHighOnESSL1 || mShaderVersion >= 300;
@@ -88,11 +102,7 @@ class TParseContext : angle::NonCopyable
     }
     void decrLoopNestingLevel() { --mLoopNestingLevel; }
 
-    void incrSwitchNestingLevel(const TSourceLoc &line)
-    {
-        ++mSwitchNestingLevel;
-        checkNestingLevel(line);
-    }
+    void incrSwitchNestingLevel(const TSourceLoc &line);
     void decrSwitchNestingLevel() { --mSwitchNestingLevel; }
 
     bool isComputeShaderLocalSizeDeclared() const { return mComputeShaderLocalSizeDeclared; }
@@ -242,6 +252,12 @@ class TParseContext : angle::NonCopyable
                                          const ImmutableString &identifier,
                                          TIntermTyped *initializer,
                                          const TSourceLoc &loc);
+
+    void onLoopConditionBegin();
+    void onLoopConditionEnd(TIntermNode *condition);
+    void onLoopContinueEnd(TIntermNode *statement);
+    void onDoLoopBegin();
+    void onDoLoopConditionBegin();
     TIntermNode *addLoop(TLoopType type,
                          TIntermNode *init,
                          TIntermNode *cond,
@@ -251,6 +267,10 @@ class TParseContext : angle::NonCopyable
 
     // For "if" test nodes. There are three children: a condition, a true path, and a false path.
     // The two paths are in TIntermNodePair code.
+    void onIfTrueBlockBegin(TIntermTyped *cond, const TSourceLoc &loc);
+    void onIfTrueBlockEnd();
+    void onIfFalseBlockBegin();
+    void onIfFalseBlockEnd();
     TIntermNode *addIfElse(TIntermTyped *cond, TIntermNodePair code, const TSourceLoc &loc);
 
     void addFullySpecifiedType(TPublicType *typeSpecifier);
@@ -348,6 +368,7 @@ class TParseContext : angle::NonCopyable
     void parseParameterQualifier(const TSourceLoc &line,
                                  const TTypeQualifierBuilder &typeQualifierBuilder,
                                  TPublicType &type);
+    void addParameter(TFunction *function, TParameter *param);
 
     TIntermTyped *addIndexExpression(TIntermTyped *baseExpression,
                                      const TSourceLoc &location,
@@ -453,6 +474,8 @@ class TParseContext : angle::NonCopyable
                                 TIntermTyped *left,
                                 TIntermTyped *right,
                                 const TSourceLoc &loc);
+    void onShortCircuitAndBegin(TIntermTyped *left, const TSourceLoc &loc);
+    void onShortCircuitOrBegin(TIntermTyped *left, const TSourceLoc &loc);
     TIntermTyped *addBinaryMathBooleanResult(TOperator op,
                                              TIntermTyped *left,
                                              TIntermTyped *right,
@@ -462,6 +485,7 @@ class TParseContext : angle::NonCopyable
                             TIntermTyped *right,
                             const TSourceLoc &loc);
 
+    void onCommaLeftHandSideParsed(TIntermTyped *left);
     TIntermTyped *addComma(TIntermTyped *left, TIntermTyped *right, const TSourceLoc &loc);
 
     TIntermBranch *addBranch(TOperator op, const TSourceLoc &loc);
@@ -481,6 +505,8 @@ class TParseContext : angle::NonCopyable
     // has the arguments.
     TIntermTyped *addFunctionCallOrMethod(TFunctionLookup *fnCall, const TSourceLoc &loc);
 
+    void onTernaryConditionParsed(TIntermTyped *cond, const TSourceLoc &line);
+    void onTernaryTrueExpressionParsed(TIntermTyped *trueExpression, const TSourceLoc &line);
     TIntermTyped *addTernarySelection(TIntermTyped *cond,
                                       TIntermTyped *trueExpression,
                                       TIntermTyped *falseExpression,
@@ -531,6 +557,9 @@ class TParseContext : angle::NonCopyable
     size_t getMaxExpressionComplexity() const { return mMaxExpressionComplexity; }
     size_t getMaxStatementDepth() const { return mMaxStatementDepth; }
 
+    // Pop the side effect of a statement when it's discarded, like when ; is encountered.
+    void endStatementWithValue(TIntermNode *statement);
+
     const ShCompileOptions &getCompileOptions() const { return mCompileOptions; }
 
     // TODO(jmadill): make this private
@@ -560,6 +589,7 @@ class TParseContext : angle::NonCopyable
     bool declareVariable(const TSourceLoc &line,
                          const ImmutableString &identifier,
                          const TType *type,
+                         GeomTessArray sized,
                          TVariable **variable);
 
     void checkNestingLevel(const TSourceLoc &line);
@@ -639,12 +669,14 @@ class TParseContext : angle::NonCopyable
     // Will set the size of the outermost array according to geometry shader input layout.
     void checkGeometryShaderInputAndSetArraySize(const TSourceLoc &location,
                                                  const ImmutableString &token,
-                                                 TType *type);
+                                                 TType *type,
+                                                 GeomTessArray *sizedOut);
 
     // Similar, for tessellation shaders.
     void checkTessellationShaderUnsizedArraysAndSetSize(const TSourceLoc &location,
                                                         const ImmutableString &token,
-                                                        TType *type);
+                                                        TType *type,
+                                                        GeomTessArray *sizedOut);
 
     // Will size any unsized array type so unsized arrays won't need to be taken into account
     // further along the line in parsing.
@@ -691,6 +723,26 @@ class TParseContext : angle::NonCopyable
 
     bool parseTessControlShaderOutputLayoutQualifier(const TTypeQualifier &typeQualifier);
     bool parseTessEvaluationShaderInputLayoutQualifier(const TTypeQualifier &typeQualifier);
+
+    void sizeUnsizedArrayTypes(uint32_t arraySize);
+
+    // Used to derive the IR type id of TType's that are statitically allocated, which (currently)
+    // don't have an assigned type id.  Once IR is the only path, static TTypes (used to bake the
+    // built-in variables and functions) can be simplified and the ID predefined and included with
+    // it.
+    ir::TypeId getTypeId(const TType &type);
+    // For built-ins, declare them in the IR on first use.
+    ir::VariableId declareBuiltInOnFirstUse(const TVariable *variable);
+    // Declare the variable to IR on declaration, or in the case of unsized geometry/tessellation
+    // arrays, whenever the size is determined.
+    void declareIRVariable(const TVariable *variable, GeomTessArray sized);
+    // Declare the function to the IR builder.  If it's a definition and a prototype was previously
+    // seen, the parameter names are updated instead.
+    void declareFunction(const TFunction *function, FunctionDeclaration declaration);
+    // Push a variable to the IR builder.
+    void pushVariable(const TVariable *variable);
+    // Push a constant to the IR builder.
+    const TConstantUnion *pushConstant(const TConstantUnion *constant, const TType &type);
 
     // Certain operations become illegal only iff the shader declares pixel local storage uniforms.
     enum class PLSIllegalOperations
@@ -828,6 +880,9 @@ class TParseContext : angle::NonCopyable
     // List of array declarations without an explicit size that have come before layout(vertices=N).
     // Once the vertex count is specified, these arrays are sized.
     TVector<TType *> mDeferredArrayTypesToSize;
+    // For the IR, the variables themselves are declared late instead of having to go through a
+    // retype.
+    TVector<const TVariable *> mDeferredArrayVariablesToSize;
     // Whether the |precise| keyword has been seen in the shader.
     bool mHasAnyPreciseType;
 
@@ -837,6 +892,23 @@ class TParseContext : angle::NonCopyable
     bool mFunctionBodyNewScope;
 
     ShShaderOutput mOutputType;
+
+    ir::Builder mIRBuilder;
+    // Support for creating the IR while the translator still has the option to not go through the
+    // IR path.  Once AST generation during parse is removed, TParseContext can instead keep track
+    // of IDs directly, instead of TSymbol derivatives, together with an array-based mapping to
+    // validation info including type and variable data.
+    struct VariableToIdInfo
+    {
+        ir::VariableId id;
+        // For nameless interface blocks, the shader directly references the fields.  The IR instead
+        // selects a field from the block variable, which is found in |id|.
+        static constexpr uint32_t kNoImplicitField = 0xFFFF'FFFF;
+        uint32_t implicitField                     = kNoImplicitField;
+    };
+    angle::HashMap<const TSymbol *, ir::TypeId> mSymbolToTypeId;
+    angle::HashMap<const TVariable *, VariableToIdInfo> mVariableToId;
+    angle::HashMap<const TFunction *, ir::FunctionId> mFunctionToId;
 };
 
 int PaParseStrings(size_t count,

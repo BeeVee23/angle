@@ -4,6 +4,13 @@
 // found in the LICENSE file.
 //
 
+// TODO: during transition to IR, initially let ParseContext.cpp build the AST and IR at the same
+// time.  The AST is used for validation purposes.  Once the IR is established, this file can be
+// changed such that the required information for validation (for example qualifiers specified on
+// the arguments of an op) are queried from the IR itself instead of AST and then AST doesn't need
+// to be generated anymore.  This is best done when an AST-only build is no longer possible so that
+// there wouldn't need to be a fallback to AST maintained at the same time.
+
 #include "compiler/translator/ParseContext.h"
 
 #include <stdarg.h>
@@ -13,7 +20,6 @@
 #include "common/utilities.h"
 #include "compiler/preprocessor/SourceLocation.h"
 #include "compiler/translator/Declarator.h"
-#include "compiler/translator/StaticType.h"
 #include "compiler/translator/ValidateGlobalInitializer.h"
 #include "compiler/translator/ValidateSwitch.h"
 #include "compiler/translator/glslang.h"
@@ -349,10 +355,23 @@ TParseContext::TParseContext(TSymbolTable &symt,
       mHasAnyPreciseType(false),
       mAdvancedBlendEquations(0),
       mFunctionBodyNewScope(false),
-      mOutputType(outputType)
+      mOutputType(outputType),
+      mIRBuilder(gl::FromGLenum<gl::ShaderType>(type))
 {}
 
 TParseContext::~TParseContext() {}
+
+ir::IR TParseContext::getIR()
+{
+    // Set advanced blend if specified.  This is not done during parse because multiple statements
+    // accumulate modes.
+    if (mAdvancedBlendEquations.any())
+    {
+        mIRBuilder.setAdvancedBlendEquations(mAdvancedBlendEquations.bits());
+    }
+
+    return ir::Builder::destroy(std::move(mIRBuilder));
+}
 
 bool TParseContext::anyMultiviewExtensionAvailable()
 {
@@ -472,11 +491,13 @@ bool TParseContext::parseVectorFields(const TSourceLoc &line,
 //
 void TParseContext::error(const TSourceLoc &loc, const char *reason, const char *token)
 {
+    mIRBuilder.onError();
     mDiagnostics->error(loc, reason, token);
 }
 
 void TParseContext::error(const TSourceLoc &loc, const char *reason, const ImmutableString &token)
 {
+    mIRBuilder.onError();
     mDiagnostics->error(loc, reason, token.data());
 }
 
@@ -1238,6 +1259,13 @@ unsigned int TParseContext::checkIsValidArraySize(const TSourceLoc &line, TInter
         size = static_cast<unsigned int>(signedSize);
     }
 
+#ifdef ANGLE_IR
+    // Pop the array size from the IR too.  IR's evaluation should be equal to the AST constant
+    // fold; when the AST goes away, the size as evaluated by IR is going to be used.
+    const uint32_t sizeAccordingToIr = mIRBuilder.popArraySize();
+    ASSERT(mDiagnostics->numErrors() != 0 || size == sizeAccordingToIr);
+#endif
+
     if (size == 0u)
     {
         error(line, "array size must be greater than zero", "");
@@ -1428,9 +1456,10 @@ void TParseContext::checkDeclarationIsValidArraySize(const TSourceLoc &line,
 bool TParseContext::declareVariable(const TSourceLoc &line,
                                     const ImmutableString &identifier,
                                     const TType *type,
+                                    GeomTessArray sized,
                                     TVariable **variable)
 {
-    ASSERT((*variable) == nullptr);
+    ASSERT(*variable == nullptr);
 
     SymbolType symbolType = SymbolType::UserDefined;
     switch (type->getQualifier())
@@ -1448,7 +1477,10 @@ bool TParseContext::declareVariable(const TSourceLoc &line,
             break;
     }
 
-    (*variable) = new TVariable(&symbolTable, identifier, type, symbolType);
+    *variable = new TVariable(&symbolTable, identifier, type, symbolType);
+
+    // Declare the variable in IR
+    declareIRVariable(*variable, sized);
 
     if (type->getQualifier() == EvqFragmentOut)
     {
@@ -1641,6 +1673,39 @@ bool TParseContext::declareVariable(const TSourceLoc &line,
     return true;
 }
 
+void TParseContext::declareIRVariable(const TVariable *variable, GeomTessArray sized)
+{
+    // If the variable is yet to be sized, don't declare it yet.
+    if (sized == GeomTessArray::Deferred)
+    {
+        mDeferredArrayVariablesToSize.push_back(variable);
+        return;
+    }
+
+    const TType &type = variable->getType();
+    ASSERT(type.isTypeIdSet());
+
+    ir::VariableId variableId;
+    switch (type.getQualifier())
+    {
+        case EvqTemporary:
+        case EvqGlobal:
+        case EvqConst:
+        case EvqParamIn:
+        case EvqParamOut:
+        case EvqParamInOut:
+        case EvqParamConst:
+            // Temporary variables
+            variableId = mIRBuilder.declareTempVariable(variable->name(), type.typeId(), type);
+            break;
+        default:
+            // Interface and built-in variables
+            variableId = mIRBuilder.declareInterfaceVariable(variable->name(), type.typeId(), type);
+            break;
+    }
+    mVariableToId[variable] = VariableToIdInfo{variableId, VariableToIdInfo::kNoImplicitField};
+}
+
 void TParseContext::parseParameterQualifier(const TSourceLoc &line,
                                             const TTypeQualifierBuilder &typeQualifierBuilder,
                                             TPublicType &type)
@@ -1677,6 +1742,12 @@ void TParseContext::parseParameterQualifier(const TSourceLoc &line,
     {
         type.setPrecise(true);
     }
+}
+
+void TParseContext::addParameter(TFunction *function, TParameter *param)
+{
+    const TVariable *variable = param->createVariable(&symbolTable);
+    function->addParameter(variable);
 }
 
 template <size_t size>
@@ -2548,6 +2619,14 @@ void TParseContext::handlePragmaDirective(const TSourceLoc &loc,
     mDirectiveHandler.handlePragma(srcLoc, name, value, stdgl);
 }
 
+void TParseContext::incrSwitchNestingLevel(const TSourceLoc &line)
+{
+    ++mSwitchNestingLevel;
+    checkNestingLevel(line);
+
+    mIRBuilder.beginSwitch();
+}
+
 sh::WorkGroupSize TParseContext::getComputeShaderLocalSize() const
 {
     sh::WorkGroupSize result(-1);
@@ -2571,6 +2650,7 @@ TIntermConstantUnion *TParseContext::addScalarLiteral(const TConstantUnion *cons
     TIntermConstantUnion *node = new TIntermConstantUnion(
         constantUnion, TType(constantUnion->getType(), EbpUndefined, EvqConst));
     node->setLine(line);
+    pushConstant(constantUnion, node->getType());
     return node;
 }
 
@@ -2670,6 +2750,75 @@ const TVariable *TParseContext::getNamedVariable(const TSourceLoc &location,
     return variable;
 }
 
+ir::VariableId TParseContext::declareBuiltInOnFirstUse(const TVariable *variable)
+{
+    if (variable->symbolType() == SymbolType::BuiltIn &&
+        mVariableToId.find(variable) == mVariableToId.end())
+    {
+        const TType &variableType = variable->getType();
+        const ir::TypeId typeId   = getTypeId(variableType);
+        const ir::VariableId id =
+            mIRBuilder.declareInterfaceVariable(variable->name(), typeId, variableType);
+        mVariableToId[variable] = VariableToIdInfo{id, VariableToIdInfo::kNoImplicitField};
+        return id;
+    }
+
+    return mVariableToId.at(variable).id;
+}
+
+void TParseContext::declareFunction(const TFunction *function, FunctionDeclaration declaration)
+{
+    // If the function prototype hasn't been previously encountered, this is a new function that
+    // should be declared to the IR first.
+    if (mFunctionToId.find(function) == mFunctionToId.end())
+    {
+        TVector<ir::VariableId> params;
+        TVector<TQualifier> paramDirections;
+        for (size_t i = 0; i < function->getParamCount(); ++i)
+        {
+            const TVariable *param = function->getParam(i);
+
+            ir::VariableId paramId = mIRBuilder.declareFunctionParam(
+                param->name(), getTypeId(param->getType()), param->getType());
+            mVariableToId[param] = VariableToIdInfo{paramId, VariableToIdInfo::kNoImplicitField};
+
+            params.push_back(paramId);
+            paramDirections.push_back(param->getType().getQualifier());
+        }
+
+        mFunctionToId[function] =
+            mIRBuilder.newFunction(function->name(), angle::Span(params.data(), params.size()),
+                                   angle::Span(paramDirections.data(), paramDirections.size()),
+                                   getTypeId(function->getReturnType()), function->getReturnType());
+    }
+    else if (declaration == FunctionDeclaration::Definition)
+    {
+        TVector<ImmutableString> paramNames;
+        TVector<ir::VariableId> paramIds(function->getParamCount());
+        for (size_t i = 0; i < function->getParamCount(); ++i)
+        {
+            const TVariable *param = function->getParam(i);
+            paramNames.push_back(param->name());
+        }
+        mIRBuilder.updateFunctionParamNames(mFunctionToId[function],
+                                            angle::Span(paramNames.data(), paramNames.size()),
+                                            angle::Span(paramIds.data(), paramIds.size()));
+
+        // When a prototype is previously visited, `declareFunction` has already created the
+        // variables for the function parameters in the |if| above.  When the function prototype is
+        // visited again during function definition, the real argument names are provided (so the
+        // variables should be renamed).  New |TVariable|s are also created by the parser, which
+        // should map to the same IR ids.  At this point, the old |TVariable|s are lost, so the IR
+        // returns the variable ids for the parameters.
+        for (size_t i = 0; i < function->getParamCount(); ++i)
+        {
+            const TVariable *param = function->getParam(i);
+            mVariableToId[param] =
+                VariableToIdInfo{paramIds[i], VariableToIdInfo::kNoImplicitField};
+        }
+    }
+}
+
 TIntermTyped *TParseContext::parseVariableIdentifier(const TSourceLoc &location,
                                                      const ImmutableString &name,
                                                      const TSymbol *symbol)
@@ -2713,7 +2862,8 @@ TIntermTyped *TParseContext::parseVariableIdentifier(const TSourceLoc &location,
              (variableType.getQualifier() == EvqPerVertexIn))
     {
         ASSERT(symbolTable.getGlInVariableWithArraySize() != nullptr);
-        node = new TIntermSymbol(symbolTable.getGlInVariableWithArraySize());
+        variable = symbolTable.getGlInVariableWithArraySize();
+        node     = new TIntermSymbol(variable);
     }
     else
     {
@@ -2733,6 +2883,22 @@ TIntermTyped *TParseContext::parseVariableIdentifier(const TSourceLoc &location,
     }
     ASSERT(node != nullptr);
     node->setLine(location);
+
+    if (node->getAsSymbolNode())
+    {
+        // For built-ins, declare them in the IR on first reference.
+        declareBuiltInOnFirstUse(variable);
+        pushVariable(variable);
+    }
+    else
+    {
+        // Note: for the IR, we don't have to check canReplaceWithConstantUnion(), it's better to
+        // always make the constant be a constant.  So eventually this should be done if
+        // |shareConstPointer() != nullptr| alone, but likely not until IR->AST makes temp variables
+        // to hold large constants.
+        pushConstant(node->getAsConstantUnion()->getConstantValue(), variableType);
+    }
+
     return node;
 }
 
@@ -2831,7 +2997,7 @@ bool TParseContext::executeInitializer(const TSourceLoc &line,
     }
 
     TVariable *variable = nullptr;
-    if (!declareVariable(line, identifier, type, &variable))
+    if (!declareVariable(line, identifier, type, GeomTessArray::Sized, &variable))
     {
         return false;
     }
@@ -2889,12 +3055,18 @@ bool TParseContext::executeInitializer(const TSourceLoc &line,
             variable->shareConstPointer(constArray);
             if (initializer->getType().canReplaceWithConstantUnion())
             {
+                // Pop the initializer from the stack.  Later, when the variable is used, its
+                // constant id is regenerated from the constant pointer set above.  Once transition
+                // to IR is complete, instead `shareConstPointer` should take a constant ID returned
+                // by the IR (which is discarded here for now).
+                mIRBuilder.endStatementWithValue();
                 ASSERT(*initNode == nullptr);
                 return true;
             }
         }
     }
 
+    mIRBuilder.initialize(mVariableToId.at(variable).id);
     *initNode = new TIntermBinary(EOpInitialize, intermSymbol, initializer);
     markStaticReadIfSymbol(initializer);
     (*initNode)->setLine(line);
@@ -2909,6 +3081,7 @@ TIntermNode *TParseContext::addConditionInitializer(const TPublicType &pType,
     checkIsScalarBool(loc, pType);
     TIntermBinary *initNode = nullptr;
     TType *type             = new TType(pType);
+    type->setTypeId(getTypeId(*type));
     if (executeInitializer(loc, identifier, type, initializer, &initNode))
     {
         // The initializer is valid. The init condition needs to have a node - either the
@@ -2926,6 +3099,46 @@ TIntermNode *TParseContext::addConditionInitializer(const TPublicType &pType,
         }
     }
     return nullptr;
+}
+
+void TParseContext::onLoopConditionBegin()
+{
+    mIRBuilder.beginLoopCondition();
+}
+
+void TParseContext::onLoopConditionEnd(TIntermNode *condition)
+{
+    if (condition == nullptr)
+    {
+        // If a condition is not specified, assume it's true (possible with for(..;;..)).
+        mIRBuilder.pushConstantBool(true);
+    }
+    else if (condition->getAsDeclarationNode())
+    {
+        // If a condition is a variable declaration (like while (bool cond = ...)), push the
+        // variable to the stack so it's loaded from.
+        TIntermDeclaration *declaration = condition->getAsDeclarationNode();
+        TIntermBinary *declarator       = declaration->getSequence()->front()->getAsBinaryNode();
+        ASSERT(declarator->getLeft()->getAsSymbolNode());
+        pushVariable(&declarator->getLeft()->getAsSymbolNode()->variable());
+    }
+    mIRBuilder.endLoopCondition();
+}
+
+void TParseContext::onLoopContinueEnd(TIntermNode *statement)
+{
+    mIRBuilder.endLoopContinue();
+    endStatementWithValue(statement);
+}
+
+void TParseContext::onDoLoopBegin()
+{
+    mIRBuilder.beginDoLoop();
+}
+
+void TParseContext::onDoLoopConditionBegin()
+{
+    mIRBuilder.beginDoLoopCondition();
 }
 
 TIntermNode *TParseContext::addLoop(TLoopType type,
@@ -2958,6 +3171,16 @@ TIntermNode *TParseContext::addLoop(TLoopType type,
         {
             checkIsScalarBool(line, typedCond);
         }
+
+        if (type == ELoopDoWhile)
+        {
+            mIRBuilder.endDoLoop();
+        }
+        else
+        {
+            mIRBuilder.endLoop();
+        }
+
         // In the case of other loops, it was checked before that the condition is a scalar boolean.
         ASSERT(mDiagnostics->numErrors() > 0 || typedCond == nullptr ||
                (typedCond->getBasicType() == EbtBool && !typedCond->isArray() &&
@@ -2969,6 +3192,10 @@ TIntermNode *TParseContext::addLoop(TLoopType type,
     }
 
     ASSERT(type != ELoopDoWhile);
+    // TODO: Find a test that exercises this.  If the condition is a declaration, it wouldn't have a
+    // value, how is that possible?  If the conditionInit is what the expression supposed to be,
+    // need to do something special about it in onLoopConditionEnd().
+    mIRBuilder.endLoop();
 
     TIntermDeclaration *declaration = cond->getAsDeclarationNode();
     ASSERT(declaration);
@@ -2993,6 +3220,27 @@ TIntermNode *TParseContext::addLoop(TLoopType type,
     return block;
 }
 
+void TParseContext::onIfTrueBlockBegin(TIntermTyped *cond, const TSourceLoc &loc)
+{
+    checkIsScalarBool(loc, cond);
+    mIRBuilder.beginIfTrueBlock();
+}
+
+void TParseContext::onIfTrueBlockEnd()
+{
+    mIRBuilder.endIfTrueBlock();
+}
+
+void TParseContext::onIfFalseBlockBegin()
+{
+    mIRBuilder.beginIfFalseBlock();
+}
+
+void TParseContext::onIfFalseBlockEnd()
+{
+    mIRBuilder.endIfFalseBlock();
+}
+
 TIntermNode *TParseContext::addIfElse(TIntermTyped *cond,
                                       TIntermNodePair code,
                                       const TSourceLoc &loc)
@@ -3008,6 +3256,8 @@ TIntermNode *TParseContext::addIfElse(TIntermTyped *cond,
     {
         markStaticReadIfSymbol(code.node2);
     }
+
+    mIRBuilder.endIf();
 
     // For compile time constant conditions, prune the code now.
     if (isScalarBool && cond->getAsConstantUnion())
@@ -3305,7 +3555,8 @@ void TParseContext::checkAtomicCounterOffsetIsValid(bool forceAppend,
 
 void TParseContext::checkGeometryShaderInputAndSetArraySize(const TSourceLoc &location,
                                                             const ImmutableString &token,
-                                                            TType *type)
+                                                            TType *type,
+                                                            GeomTessArray *sizedOut)
 {
     if (IsGeometryShaderInput(mShaderType, type->getQualifier()))
     {
@@ -3329,6 +3580,7 @@ void TParseContext::checkGeometryShaderInputAndSetArraySize(const TSourceLoc &lo
                         "array input",
                         "Deferred");
                 mDeferredArrayTypesToSize.push_back(type);
+                *sizedOut = GeomTessArray::Deferred;
             }
         }
         else if (type->isArray())
@@ -3344,7 +3596,8 @@ void TParseContext::checkGeometryShaderInputAndSetArraySize(const TSourceLoc &lo
 
 void TParseContext::checkTessellationShaderUnsizedArraysAndSetSize(const TSourceLoc &location,
                                                                    const ImmutableString &token,
-                                                                   TType *type)
+                                                                   TType *type,
+                                                                   GeomTessArray *sizedOut)
 {
     TQualifier qualifier = type->getQualifier();
     if (!IsTessellationControlShaderOutput(mShaderType, qualifier) &&
@@ -3396,6 +3649,7 @@ void TParseContext::checkTessellationShaderUnsizedArraysAndSetSize(const TSource
                 if (mTessControlShaderOutputVertices == 0)
                 {
                     mDeferredArrayTypesToSize.push_back(type);
+                    *sizedOut = GeomTessArray::Deferred;
                 }
                 else
                 {
@@ -3476,8 +3730,14 @@ TIntermDeclaration *TParseContext::parseSingleDeclaration(
         }
     }
 
-    checkGeometryShaderInputAndSetArraySize(identifierOrTypeLocation, identifier, type);
-    checkTessellationShaderUnsizedArraysAndSetSize(identifierOrTypeLocation, identifier, type);
+    GeomTessArray sized = GeomTessArray::Sized;
+    checkGeometryShaderInputAndSetArraySize(identifierOrTypeLocation, identifier, type, &sized);
+    checkTessellationShaderUnsizedArraysAndSetSize(identifierOrTypeLocation, identifier, type,
+                                                   &sized);
+    if (sized == GeomTessArray::Sized)
+    {
+        type->setTypeId(getTypeId(*type));
+    }
 
     declarationQualifierErrorCheck(type->getQualifier(), publicType.layoutQualifier,
                                    identifierOrTypeLocation);
@@ -3515,7 +3775,7 @@ TIntermDeclaration *TParseContext::parseSingleDeclaration(
         }
 
         TVariable *variable = nullptr;
-        if (declareVariable(identifierOrTypeLocation, identifier, type, &variable))
+        if (declareVariable(identifierOrTypeLocation, identifier, type, sized, &variable))
         {
             symbol = new TIntermSymbol(variable);
         }
@@ -3554,8 +3814,9 @@ TIntermDeclaration *TParseContext::parseSingleArrayDeclaration(
 
     checkArrayOfArraysInOut(indexLocation, elementType, *arrayType);
 
-    checkGeometryShaderInputAndSetArraySize(indexLocation, identifier, arrayType);
-    checkTessellationShaderUnsizedArraysAndSetSize(indexLocation, identifier, arrayType);
+    GeomTessArray sized = GeomTessArray::Sized;
+    checkGeometryShaderInputAndSetArraySize(indexLocation, identifier, arrayType, &sized);
+    checkTessellationShaderUnsizedArraysAndSetSize(indexLocation, identifier, arrayType, &sized);
 
     checkCanBeDeclaredWithoutInitializer(identifierLocation, identifier, arrayType);
     checkDeclarationIsValidArraySize(identifierLocation, identifier, arrayType);
@@ -3566,12 +3827,16 @@ TIntermDeclaration *TParseContext::parseSingleArrayDeclaration(
     }
 
     adjustRedeclaredBuiltInType(identifierLocation, identifier, arrayType);
+    if (sized == GeomTessArray::Sized)
+    {
+        arrayType->setTypeId(getTypeId(*arrayType));
+    }
 
     TIntermDeclaration *declaration = new TIntermDeclaration();
     declaration->setLine(identifierLocation);
 
     TVariable *variable = nullptr;
-    if (declareVariable(identifierLocation, identifier, arrayType, &variable))
+    if (declareVariable(identifierLocation, identifier, arrayType, sized, &variable))
     {
         TIntermSymbol *symbol = new TIntermSymbol(variable);
         symbol->setLine(identifierLocation);
@@ -3599,6 +3864,7 @@ TIntermDeclaration *TParseContext::parseSingleInitDeclaration(const TPublicType 
 
     TIntermBinary *initNode = nullptr;
     TType *type             = new TType(publicType);
+    type->setTypeId(getTypeId(*type));
     if (executeInitializer(identifierLocation, identifier, type, initializer, &initNode))
     {
         if (initNode)
@@ -3638,6 +3904,7 @@ TIntermDeclaration *TParseContext::parseSingleArrayInitDeclaration(
 
     TType *arrayType = new TType(elementType);
     arrayType->makeArrays(arraySizes);
+    arrayType->setTypeId(getTypeId(*arrayType));
 
     TIntermDeclaration *declaration = new TIntermDeclaration();
     declaration->setLine(identifierLocation);
@@ -3711,6 +3978,16 @@ TIntermGlobalQualifierDeclaration *TParseContext::parseGlobalQualifierDeclaratio
     TIntermSymbol *intermSymbol = new TIntermSymbol(variable);
     intermSymbol->setLine(identifierLoc);
 
+    const ir::VariableId id = declareBuiltInOnFirstUse(variable);
+    if (typeQualifier.invariant)
+    {
+        mIRBuilder.markVariableInvariant(id);
+    }
+    if (typeQualifier.precise)
+    {
+        mIRBuilder.markVariablePrecise(id);
+    }
+
     return new TIntermGlobalQualifierDeclaration(intermSymbol, typeQualifier.precise,
                                                  identifierLoc);
 }
@@ -3732,8 +4009,9 @@ void TParseContext::parseDeclarator(TPublicType &publicType,
 
     TType *type = new TType(publicType);
 
-    checkGeometryShaderInputAndSetArraySize(identifierLocation, identifier, type);
-    checkTessellationShaderUnsizedArraysAndSetSize(identifierLocation, identifier, type);
+    GeomTessArray sized = GeomTessArray::Sized;
+    checkGeometryShaderInputAndSetArraySize(identifierLocation, identifier, type, &sized);
+    checkTessellationShaderUnsizedArraysAndSetSize(identifierLocation, identifier, type, &sized);
 
     checkCanBeDeclaredWithoutInitializer(identifierLocation, identifier, type);
     checkDeclarationIsValidArraySize(identifierLocation, identifier, type);
@@ -3744,9 +4022,13 @@ void TParseContext::parseDeclarator(TPublicType &publicType,
     }
 
     adjustRedeclaredBuiltInType(identifierLocation, identifier, type);
+    if (sized == GeomTessArray::Sized)
+    {
+        type->setTypeId(getTypeId(*type));
+    }
 
     TVariable *variable = nullptr;
-    if (declareVariable(identifierLocation, identifier, type, &variable))
+    if (declareVariable(identifierLocation, identifier, type, sized, &variable))
     {
         TIntermSymbol *symbol = new TIntermSymbol(variable);
         symbol->setLine(identifierLocation);
@@ -3776,8 +4058,10 @@ void TParseContext::parseArrayDeclarator(TPublicType &elementType,
         TType *arrayType = new TType(elementType);
         arrayType->makeArrays(arraySizes);
 
-        checkGeometryShaderInputAndSetArraySize(identifierLocation, identifier, arrayType);
-        checkTessellationShaderUnsizedArraysAndSetSize(identifierLocation, identifier, arrayType);
+        GeomTessArray sized = GeomTessArray::Sized;
+        checkGeometryShaderInputAndSetArraySize(identifierLocation, identifier, arrayType, &sized);
+        checkTessellationShaderUnsizedArraysAndSetSize(identifierLocation, identifier, arrayType,
+                                                       &sized);
 
         checkCanBeDeclaredWithoutInitializer(identifierLocation, identifier, arrayType);
         checkDeclarationIsValidArraySize(identifierLocation, identifier, arrayType);
@@ -3790,9 +4074,13 @@ void TParseContext::parseArrayDeclarator(TPublicType &elementType,
         }
 
         adjustRedeclaredBuiltInType(identifierLocation, identifier, arrayType);
+        if (sized == GeomTessArray::Sized)
+        {
+            arrayType->setTypeId(getTypeId(*arrayType));
+        }
 
         TVariable *variable = nullptr;
-        if (declareVariable(identifierLocation, identifier, arrayType, &variable))
+        if (declareVariable(identifierLocation, identifier, arrayType, sized, &variable))
         {
             TIntermSymbol *symbol = new TIntermSymbol(variable);
             symbol->setLine(identifierLocation);
@@ -3820,6 +4108,7 @@ void TParseContext::parseInitDeclarator(const TPublicType &publicType,
 
     TIntermBinary *initNode = nullptr;
     TType *type             = new TType(publicType);
+    type->setTypeId(getTypeId(*type));
     if (executeInitializer(identifierLocation, identifier, type, initializer, &initNode))
     {
         //
@@ -3855,6 +4144,7 @@ void TParseContext::parseArrayInitDeclarator(const TPublicType &elementType,
 
     TType *arrayType = new TType(elementType);
     arrayType->makeArrays(arraySizes);
+    arrayType->setTypeId(getTypeId(*arrayType));
 
     // initNode will correspond to the whole of "b[n] = initializer".
     TIntermBinary *initNode = nullptr;
@@ -3873,6 +4163,9 @@ TIntermNode *TParseContext::addEmptyStatement(const TSourceLoc &location)
     // different type of node just for empty statements, that will be pruned from the AST anyway.
     TIntermNode *node = CreateZeroNode(TType(EbtInt, EbpMedium));
     node->setLine(location);
+    // Because the node that is pushed has a value, appendStatement will expect to pop something
+    // from the stack.  So push the same bogus value to the IR too.
+    mIRBuilder.pushConstantInt(0);
     return node;
 }
 
@@ -3972,6 +4265,8 @@ bool TParseContext::parseGeometryShaderInputLayoutQualifier(const TTypeQualifier
             setGeometryShaderInputArraySize(
                 GetGeometryShaderInputArraySize(mGeometryShaderInputPrimitiveType),
                 typeQualifier.line);
+
+            mIRBuilder.setGsPrimitiveIn(mGeometryShaderInputPrimitiveType);
         }
         else if (mGeometryShaderInputPrimitiveType != layoutQualifier.primitiveType)
         {
@@ -3981,12 +4276,8 @@ bool TParseContext::parseGeometryShaderInputLayoutQualifier(const TTypeQualifier
         }
 
         // Size any implicitly sized arrays that have already been declared.
-        for (TType *type : mDeferredArrayTypesToSize)
-        {
-            type->sizeOutermostUnsizedArray(
-                symbolTable.getGlInVariableWithArraySize()->getType().getOutermostArraySize());
-        }
-        mDeferredArrayTypesToSize.clear();
+        sizeUnsizedArrayTypes(
+            symbolTable.getGlInVariableWithArraySize()->getType().getOutermostArraySize());
     }
 
     // Set mGeometryInvocations if exists
@@ -3995,6 +4286,7 @@ bool TParseContext::parseGeometryShaderInputLayoutQualifier(const TTypeQualifier
         if (mGeometryShaderInvocations == 0)
         {
             mGeometryShaderInvocations = layoutQualifier.invocations;
+            mIRBuilder.setGsInvocations(mGeometryShaderInvocations);
         }
         else if (mGeometryShaderInvocations != layoutQualifier.invocations)
         {
@@ -4032,6 +4324,7 @@ bool TParseContext::parseGeometryShaderOutputLayoutQualifier(const TTypeQualifie
         if (mGeometryShaderOutputPrimitiveType == EptUndefined)
         {
             mGeometryShaderOutputPrimitiveType = layoutQualifier.primitiveType;
+            mIRBuilder.setGsPrimitiveOut(mGeometryShaderOutputPrimitiveType);
         }
         else if (mGeometryShaderOutputPrimitiveType != layoutQualifier.primitiveType)
         {
@@ -4047,6 +4340,7 @@ bool TParseContext::parseGeometryShaderOutputLayoutQualifier(const TTypeQualifie
         if (mGeometryShaderMaxVertices == -1)
         {
             mGeometryShaderMaxVertices = layoutQualifier.maxVertices;
+            mIRBuilder.setGsMaxVertices(mGeometryShaderMaxVertices);
         }
         else if (mGeometryShaderMaxVertices != layoutQualifier.maxVertices)
         {
@@ -4075,13 +4369,10 @@ bool TParseContext::parseTessControlShaderOutputLayoutQualifier(const TTypeQuali
     if (mTessControlShaderOutputVertices == 0)
     {
         mTessControlShaderOutputVertices = layoutQualifier.vertices;
+        mIRBuilder.setTcsVertices(mTessControlShaderOutputVertices);
 
         // Size any implicitly sized arrays that have already been declared.
-        for (TType *type : mDeferredArrayTypesToSize)
-        {
-            type->sizeOutermostUnsizedArray(mTessControlShaderOutputVertices);
-        }
-        mDeferredArrayTypesToSize.clear();
+        sizeUnsizedArrayTypes(mTessControlShaderOutputVertices);
     }
     else
     {
@@ -4103,6 +4394,7 @@ bool TParseContext::parseTessEvaluationShaderInputLayoutQualifier(
         if (mTessEvaluationShaderInputPrimitiveType == EtetUndefined)
         {
             mTessEvaluationShaderInputPrimitiveType = layoutQualifier.tesPrimitiveType;
+            mIRBuilder.setTesPrimitive(mTessEvaluationShaderInputPrimitiveType);
         }
         else
         {
@@ -4115,6 +4407,7 @@ bool TParseContext::parseTessEvaluationShaderInputLayoutQualifier(
         if (mTessEvaluationShaderInputVertexSpacingType == EtetUndefined)
         {
             mTessEvaluationShaderInputVertexSpacingType = layoutQualifier.tesVertexSpacingType;
+            mIRBuilder.setTesVertexSpacing(mTessEvaluationShaderInputVertexSpacingType);
         }
         else
         {
@@ -4127,6 +4420,7 @@ bool TParseContext::parseTessEvaluationShaderInputLayoutQualifier(
         if (mTessEvaluationShaderInputOrderingType == EtetUndefined)
         {
             mTessEvaluationShaderInputOrderingType = layoutQualifier.tesOrderingType;
+            mIRBuilder.setTesOrdering(mTessEvaluationShaderInputOrderingType);
         }
         else
         {
@@ -4139,6 +4433,7 @@ bool TParseContext::parseTessEvaluationShaderInputLayoutQualifier(
         if (mTessEvaluationShaderInputPointType == EtetUndefined)
         {
             mTessEvaluationShaderInputPointType = layoutQualifier.tesPointType;
+            mIRBuilder.setTesPointMode(mTessEvaluationShaderInputPointType);
         }
         else
         {
@@ -4147,6 +4442,27 @@ bool TParseContext::parseTessEvaluationShaderInputLayoutQualifier(
     }
 
     return true;
+}
+
+void TParseContext::sizeUnsizedArrayTypes(uint32_t arraySize)
+{
+    while (!mDeferredArrayTypesToSize.empty())
+    {
+        TType *type = mDeferredArrayTypesToSize.back();
+
+        // Pop the type out of |mDeferredArrayTypesToSize| to satisfy an ASSERT in |getTypeId| that
+        // the type declaration is not deferred!
+        mDeferredArrayTypesToSize.pop_back();
+
+        type->sizeOutermostUnsizedArray(arraySize);
+        type->setTypeId(getTypeId(*type));
+    }
+
+    for (const TVariable *variable : mDeferredArrayVariablesToSize)
+    {
+        declareIRVariable(variable, GeomTessArray::Sized);
+    }
+    mDeferredArrayVariablesToSize.clear();
 }
 
 void TParseContext::parseGlobalLayoutQualifier(const TTypeQualifierBuilder &typeQualifierBuilder)
@@ -4320,6 +4636,7 @@ void TParseContext::parseGlobalLayoutQualifier(const TTypeQualifierBuilder &type
         }
 
         mEarlyFragmentTestsSpecified = true;
+        mIRBuilder.setEarlyFragmentTests(mEarlyFragmentTestsSpecified);
     }
     else if (typeQualifier.qualifier == EvqFragmentOut)
     {
@@ -4482,6 +4799,8 @@ TIntermFunctionPrototype *TParseContext::addFunctionPrototypeDeclaration(
         error(location, "local function prototype declarations are not allowed", "function");
     }
 
+    // Declare the function to the IR.  It's body is not yet specified.
+    declareFunction(function, FunctionDeclaration::Prototype);
     return prototype;
 }
 
@@ -4513,6 +4832,8 @@ TIntermFunctionDefinition *TParseContext::addFunctionDefinition(
         new TIntermFunctionDefinition(functionPrototype, functionBody);
     functionNode->setLine(location);
 
+    mIRBuilder.endFunction();
+
     symbolTable.pop();
     return functionNode;
 }
@@ -4531,7 +4852,7 @@ void TParseContext::parseFunctionDefinitionHeader(const TSourceLoc &location,
     }
 
     // Remember the return type for later checking for return statements.
-    mCurrentFunctionType  = &(function->getReturnType());
+    mCurrentFunctionType  = &function->getReturnType();
     mFunctionReturnsValue = false;
 
     *prototypeOut = createPrototypeNodeFromFunction(*function, location, true);
@@ -4543,6 +4864,11 @@ void TParseContext::parseFunctionDefinitionHeader(const TSourceLoc &location,
         mFunctionBodyNewScope = true;
         symbolTable.push();
     }
+
+    // If the function prototype hasn't been previously encountered, this is a new function that
+    // should be declared to the IR first.
+    declareFunction(function, FunctionDeclaration::Definition);
+    mIRBuilder.beginFunction(mFunctionToId.at(function));
 }
 
 TFunction *TParseContext::parseFunctionDeclarator(const TSourceLoc &location, TFunction *function)
@@ -4844,6 +5170,8 @@ TIntermTyped *TParseContext::addConstructor(TFunctionLookup *fnCall, const TSour
     {
         return CreateZeroNode(type);
     }
+
+    mIRBuilder.construct(getTypeId(type), arguments.size());
 
     TIntermAggregate *constructorNode = TIntermAggregate::CreateConstructor(type, &arguments);
     constructorNode->setLine(line);
@@ -5223,15 +5551,23 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
         error(nameLine, "redefinition of an interface block name", blockName);
     }
 
+    GeomTessArray sized = GeomTessArray::Sized;
     TType *interfaceBlockType =
         new TType(interfaceBlock, typeQualifier.qualifier, blockLayoutQualifier);
     if (arraySizes)
     {
         interfaceBlockType->makeArrays(*arraySizes);
-        checkGeometryShaderInputAndSetArraySize(instanceLine, instanceName, interfaceBlockType);
+
+        checkGeometryShaderInputAndSetArraySize(instanceLine, instanceName, interfaceBlockType,
+                                                &sized);
         checkTessellationShaderUnsizedArraysAndSetSize(instanceLine, instanceName,
-                                                       interfaceBlockType);
+                                                       interfaceBlockType, &sized);
         checkDeclarationIsValidArraySize(instanceLine, instanceName, interfaceBlockType);
+    }
+
+    if (sized == GeomTessArray::Sized)
+    {
+        interfaceBlockType->setTypeId(getTypeId(*interfaceBlockType));
     }
 
     // The instance variable gets created to refer to the interface block type from the AST
@@ -5241,8 +5577,15 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
         new TVariable(&symbolTable, instanceName, interfaceBlockType,
                       instanceName.empty() ? SymbolType::Empty : SymbolType::UserDefined);
 
+    declareIRVariable(instanceVariable, sized);
+
     if (instanceVariable->symbolType() == SymbolType::Empty)
     {
+        // Cannot have an array variable that is yet to be sized but which also has no name (because
+        // there is no way to specify arrayness with [] without a name).
+        ASSERT(sized == GeomTessArray::Sized);
+        const ir::VariableId instanceId = mVariableToId.at(instanceVariable).id;
+
         // define symbols for the members of the interface block
         for (size_t memberIndex = 0; memberIndex < fieldList->size(); ++memberIndex)
         {
@@ -5274,6 +5617,11 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
                 error(field->line(), "redefinition of an interface block member name",
                       field->name());
             }
+
+            // Don't declare variables for fields of nameless interface blocks in the IR, just
+            // remember to implicitly index the instance variable when referenced.
+            mVariableToId[fieldVariable] =
+                VariableToIdInfo{instanceId, static_cast<uint32_t>(memberIndex)};
         }
     }
     else
@@ -5556,9 +5904,25 @@ TIntermTyped *TParseContext::addIndexExpression(TIntermTyped *baseExpression,
             TIntermBinary *node =
                 new TIntermBinary(EOpIndexDirect, baseExpression, indexExpression);
             node->setLine(location);
+
+            if (baseExpression->isVector() && !baseExpression->isArray())
+            {
+                const uint32_t irIndex = mIRBuilder.popArraySize();
+#ifdef ANGLE_IR
+                ASSERT(mDiagnostics->numErrors() > 0 || irIndex == static_cast<uint32_t>(index));
+#endif
+                mIRBuilder.vectorComponent(irIndex);
+            }
+            else
+            {
+                mIRBuilder.index();
+            }
+
             return expressionOrFoldedResult(node);
         }
     }
+
+    mIRBuilder.index();
 
     markStaticReadIfSymbol(indexExpression);
     TIntermBinary *node = new TIntermBinary(EOpIndexIndirect, baseExpression, indexExpression);
@@ -5606,6 +5970,16 @@ TIntermTyped *TParseContext::addFieldSelectionExpression(TIntermTyped *baseExpre
             fieldOffsets.resize(1);
             fieldOffsets[0] = 0;
         }
+
+        if (fieldOffsets.size() == 1)
+        {
+            mIRBuilder.vectorComponent(fieldOffsets[0]);
+        }
+        else
+        {
+            mIRBuilder.vectorComponentMulti(angle::Span(fieldOffsets.data(), fieldOffsets.size()));
+        }
+
         TIntermSwizzle *node = new TIntermSwizzle(baseExpression, fieldOffsets);
         node->setLine(dotLocation);
 
@@ -5633,6 +6007,8 @@ TIntermTyped *TParseContext::addFieldSelectionExpression(TIntermTyped *baseExpre
             }
             if (fieldFound)
             {
+                mIRBuilder.structField(i);
+
                 TIntermTyped *index = CreateIndexNode(i);
                 index->setLine(fieldLocation);
                 TIntermBinary *node =
@@ -5669,6 +6045,8 @@ TIntermTyped *TParseContext::addFieldSelectionExpression(TIntermTyped *baseExpre
             }
             if (fieldFound)
             {
+                mIRBuilder.structField(i);
+
                 TIntermTyped *index = CreateIndexNode(i);
                 index->setLine(fieldLocation);
                 TIntermBinary *node =
@@ -6527,12 +6905,14 @@ TFieldList *TParseContext::addStructDeclaratorList(const TPublicType &typeSpecif
     for (const TDeclarator *declarator : *declaratorList)
     {
         TType *type = new TType(typeSpecifier);
+
         if (declarator->isArray())
         {
             // Don't allow arrays of arrays in ESSL < 3.10.
             checkArrayElementIsNotArray(typeSpecifier.getLine(), typeSpecifier);
             type->makeArrays(*declarator->arraySizes());
         }
+        type->setTypeId(getTypeId(*type));
 
         SymbolType symbolType = SymbolType::UserDefined;
         if (declarator->name() == "gl_Position" || declarator->name() == "gl_PointSize" ||
@@ -6583,6 +6963,10 @@ TTypeSpecifierNonArray TParseContext::addStructure(const TSourceLoc &structLine,
 
     TStructure *structure =
         new TStructure(&symbolTable, structName, reorderedFields, structSymbolType);
+    mSymbolToTypeId[structure] = mIRBuilder.getStructTypeId(
+        structure->symbolType() == SymbolType::Empty ? kEmptyImmutableString : structure->name(),
+        angle::Span<const TField *const>(reorderedFields->data(), reorderedFields->size()), {},
+        false, false);
 
     // Store a bool in the struct if we're at global scope, to allow us to
     // skip the local struct scoping workaround in HLSL.
@@ -6688,6 +7072,8 @@ TIntermSwitch *TParseContext::addSwitch(TIntermTyped *init,
         return nullptr;
     }
 
+    mIRBuilder.endSwitch();
+
     markStaticReadIfSymbol(init);
     TIntermSwitch *node = new TIntermSwitch(init, statementList);
     node->setLine(loc);
@@ -6720,6 +7106,9 @@ TIntermCase *TParseContext::addCase(TIntermTyped *condition, const TSourceLoc &l
     {
         error(condition->getLine(), "case label must be constant", "case");
     }
+
+    mIRBuilder.beginCase();
+
     TIntermCase *node = new TIntermCase(condition);
     node->setLine(loc);
     return node;
@@ -6732,6 +7121,9 @@ TIntermCase *TParseContext::addDefault(const TSourceLoc &loc)
         error(loc, "default labels need to be inside switch statements", "default");
         return nullptr;
     }
+
+    mIRBuilder.beginDefault();
+
     TIntermCase *node = new TIntermCase(nullptr);
     node->setLine(loc);
     return node;
@@ -6788,6 +7180,8 @@ TIntermTyped *TParseContext::createUnaryMath(TOperator op,
         unaryOpError(loc, opStr, child->getType());
         return nullptr;
     }
+
+    mIRBuilder.builtIn(op, 1);
 
     markStaticReadIfSymbol(child);
     TIntermUnary *node = new TIntermUnary(op, child, func);
@@ -7199,6 +7593,19 @@ TIntermTyped *TParseContext::addBinaryMathInternal(TOperator op,
         }
     }
 
+    switch (op)
+    {
+        case EOpLogicalAnd:
+            mIRBuilder.endShortCircuitAnd();
+            break;
+        case EOpLogicalOr:
+            mIRBuilder.endShortCircuitOr();
+            break;
+        default:
+            mIRBuilder.builtIn(op, 2);
+            break;
+    }
+
     TIntermBinary *node = new TIntermBinary(op, left, right);
     ASSERT(op != EOpAssign);
     markStaticReadIfSymbol(left);
@@ -7219,6 +7626,24 @@ TIntermTyped *TParseContext::addBinaryMath(TOperator op,
         return left;
     }
     return node;
+}
+
+void TParseContext::onShortCircuitAndBegin(TIntermTyped *left, const TSourceLoc &loc)
+{
+    if (!left->isScalar() || left->getBasicType() != EbtBool)
+    {
+        error(loc, "Left hand side of && must be a scalar bool", GetOperatorString(EOpLogicalAnd));
+    }
+    mIRBuilder.beginShortCircuitAnd();
+}
+
+void TParseContext::onShortCircuitOrBegin(TIntermTyped *left, const TSourceLoc &loc)
+{
+    if (!left->isScalar() || left->getBasicType() != EbtBool)
+    {
+        error(loc, "Left hand side of || must be a scalar bool", GetOperatorString(EOpLogicalOr));
+    }
+    mIRBuilder.beginShortCircuitOr();
 }
 
 TIntermTyped *TParseContext::addBinaryMathBooleanResult(TOperator op,
@@ -7275,9 +7700,20 @@ TIntermTyped *TParseContext::addAssign(TOperator op,
     {
         markStaticReadIfSymbol(left);
     }
+    mIRBuilder.builtIn(op, 2);
     markStaticReadIfSymbol(right);
     node->setLine(loc);
     return node;
+}
+
+void TParseContext::onCommaLeftHandSideParsed(TIntermTyped *left)
+{
+    if (left->getBasicType() != EbtVoid)
+    {
+        // The left-hand side's value is discarded, do so before the right-hand side is parsed (and
+        // pushed to the stack).
+        mIRBuilder.endStatementWithValue();
+    }
 }
 
 TIntermTyped *TParseContext::addComma(TIntermTyped *left,
@@ -7317,12 +7753,14 @@ TIntermBranch *TParseContext::addBranch(TOperator op, const TSourceLoc &loc)
             {
                 error(loc, "continue statement only allowed in loops", "");
             }
+            mIRBuilder.branchContinue();
             break;
         case EOpBreak:
             if (mLoopNestingLevel <= 0 && mSwitchNestingLevel <= 0)
             {
                 error(loc, "break statement only allowed in loops and switch statements", "");
             }
+            mIRBuilder.branchBreak();
             break;
         case EOpReturn:
             if (mCurrentFunctionType->getBasicType() != EbtVoid)
@@ -7333,6 +7771,7 @@ TIntermBranch *TParseContext::addBranch(TOperator op, const TSourceLoc &loc)
             {
                 errorIfPLSDeclared(loc, PLSIllegalOperations::ReturnFromMain);
             }
+            mIRBuilder.branchReturn();
             break;
         case EOpKill:
             if (mShaderType != GL_FRAGMENT_SHADER)
@@ -7344,6 +7783,7 @@ TIntermBranch *TParseContext::addBranch(TOperator op, const TSourceLoc &loc)
                 errorIfPLSDeclared(loc, PLSIllegalOperations::Discard);
             }
             mHasDiscard = true;
+            mIRBuilder.branchDiscard();
             break;
         default:
             UNREACHABLE();
@@ -7369,6 +7809,7 @@ TIntermBranch *TParseContext::addBranch(TOperator op,
         {
             error(loc, "function return is not matching type:", "return");
         }
+        mIRBuilder.branchReturnValue();
     }
     TIntermBranch *node = new TIntermBranch(op, expression);
     node->setLine(loc);
@@ -7381,6 +7822,9 @@ void TParseContext::appendStatement(TIntermBlock *block, TIntermNode *statement)
     {
         markStaticReadIfSymbol(statement);
         block->appendStatement(statement);
+
+        // Discard the value, if any.
+        endStatementWithValue(statement);
     }
 }
 
@@ -7797,6 +8241,8 @@ TIntermTyped *TParseContext::addMethod(TFunctionLookup *fnCall, const TSourceLoc
     }
     else
     {
+        mIRBuilder.arrayLength();
+
         TIntermUnary *node = new TIntermUnary(EOpArrayLength, thisNode, nullptr);
         markStaticReadIfSymbol(thisNode);
         node->setLine(loc);
@@ -7831,6 +8277,8 @@ TIntermTyped *TParseContext::addNonConstructorFunctionCallImpl(TFunctionLookup *
             callNode->setLine(loc);
             checkImageMemoryAccessForUserDefinedFunctions(fnCandidate, callNode);
             functionCallRValueLValueErrorCheck(fnCandidate, callNode);
+
+            mIRBuilder.callFunction(mFunctionToId.at(fnCandidate));
             return callNode;
         }
 
@@ -7856,7 +8304,6 @@ TIntermTyped *TParseContext::addNonConstructorFunctionCallImpl(TFunctionLookup *
                 TIntermNode *unaryParamNode = fnCall->arguments().front();
                 return createUnaryMath(op, unaryParamNode->getAsTyped(), loc, fnCandidate);
             }
-
             TIntermAggregate *callNode =
                 TIntermAggregate::CreateBuiltInFunctionCall(*fnCandidate, &fnCall->arguments());
             callNode->setLine(loc);
@@ -7874,6 +8321,8 @@ TIntermTyped *TParseContext::addNonConstructorFunctionCallImpl(TFunctionLookup *
 
             // Some built-in functions have out parameters too.
             functionCallRValueLValueErrorCheck(fnCandidate, callNode);
+
+            mIRBuilder.builtIn(op, fnCandidate->getParamCount());
 
             // See if we can constant fold a built-in. Note that this may be possible
             // even if it is not const-qualified.
@@ -7897,6 +8346,19 @@ TIntermTyped *TParseContext::addNonConstructorFunctionCall(TFunctionLookup *fnCa
     }
     // Error message was already written. Put on an unused node for error recovery.
     return CreateZeroNode(TType(EbtFloat, EbpMedium, EvqConst));
+}
+
+void TParseContext::onTernaryConditionParsed(TIntermTyped *cond, const TSourceLoc &line)
+{
+    checkIsScalarBool(line, cond);
+    mIRBuilder.beginTernaryTrueExpression();
+}
+
+void TParseContext::onTernaryTrueExpressionParsed(TIntermTyped *trueExpression,
+                                                  const TSourceLoc &line)
+{
+    mIRBuilder.endTernaryTrueExpression();
+    mIRBuilder.beginTernaryFalseExpression();
 }
 
 TIntermTyped *TParseContext::addTernarySelection(TIntermTyped *cond,
@@ -7967,12 +8429,160 @@ TIntermTyped *TParseContext::addTernarySelection(TIntermTyped *cond,
         return falseExpression;
     }
 
+    mIRBuilder.endTernaryFalseExpression();
+    mIRBuilder.endTernary();
+
     TIntermTernary *node = new TIntermTernary(cond, trueExpression, falseExpression);
     markStaticReadIfSymbol(cond);
     markStaticReadIfSymbol(trueExpression);
     markStaticReadIfSymbol(falseExpression);
     node->setLine(loc);
     return expressionOrFoldedResult(node);
+}
+
+ir::TypeId TParseContext::getTypeId(const TType &type)
+{
+    if (type.isTypeIdSet())
+    {
+        return type.typeId();
+    }
+
+    // Normally, type ids are generated at the same time as types are, except for built-ins where
+    // the type is baked in.  For now, calculate the type ID.
+    const TSymbol *block     = nullptr;
+    const TFieldList *fields = nullptr;
+    ir::TypeId id;
+    if (type.getStruct())
+    {
+        block  = type.getStruct();
+        fields = &type.getStruct()->fields();
+    }
+    else if (type.getInterfaceBlock())
+    {
+        block  = type.getInterfaceBlock();
+        fields = &type.getInterfaceBlock()->fields();
+    }
+
+    if (block)
+    {
+        if (mSymbolToTypeId.find(block) != mSymbolToTypeId.end())
+        {
+            id = mSymbolToTypeId.at(block);
+        }
+        else
+        {
+            TVector<ir::TypeId> fieldTypeIds;
+            for (const TField *field : *fields)
+            {
+                fieldTypeIds.push_back(getTypeId(*field->type()));
+            }
+
+            // Same issue with built-ins where the type id is not baked in.  So the type id of each
+            // field is also calculated here and passed in.
+            id = mIRBuilder.getStructTypeId(
+                block->symbolType() == SymbolType::Empty ? kEmptyImmutableString : block->name(),
+                angle::Span<const TField *const>(fields->data(), fields->size()),
+                angle::Span<ir::TypeId>(fieldTypeIds.data(), fieldTypeIds.size()),
+                block->isInterfaceBlock(), block->symbolType() == SymbolType::BuiltIn);
+            mSymbolToTypeId[block] = id;
+        }
+    }
+    else
+    {
+        id = mIRBuilder.getBasicTypeId(type.getBasicType(), type.getNominalSize(),
+                                       type.getSecondarySize());
+    }
+
+    if (type.isArray())
+    {
+        // Make sure array types that are yet to be sized are not added to the IR yet.
+        ASSERT(std::find(mDeferredArrayTypesToSize.begin(), mDeferredArrayTypesToSize.end(),
+                         &type) == mDeferredArrayTypesToSize.end());
+        id = mIRBuilder.getArrayTypeId(id, type.getArraySizes());
+    }
+
+    return id;
+}
+
+void TParseContext::pushVariable(const TVariable *variable)
+{
+    const VariableToIdInfo &info = mVariableToId.at(variable);
+    mIRBuilder.pushVariable(info.id);
+    if (info.implicitField != VariableToIdInfo::kNoImplicitField)
+    {
+        mIRBuilder.structField(info.implicitField);
+    }
+}
+
+const TConstantUnion *TParseContext::pushConstant(const TConstantUnion *constant, const TType &type)
+{
+    const ir::TypeId typeId = getTypeId(type);
+    if (type.isArray())
+    {
+        TType elementType(type);
+        elementType.toArrayElementType();
+
+        const size_t arraySize = type.getOutermostArraySize();
+        for (size_t i = 0; i < arraySize; ++i)
+        {
+            constant = pushConstant(constant, elementType);
+        }
+        mIRBuilder.construct(typeId, arraySize);
+    }
+    else if (type.getBasicType() == EbtStruct)
+    {
+        const TStructure *structure = type.getStruct();
+
+        for (const TField *field : structure->fields())
+        {
+            const TType *fieldType = field->type();
+            constant               = pushConstant(constant, *fieldType);
+        }
+        mIRBuilder.construct(typeId, structure->fields().size());
+    }
+    else
+    {
+        size_t size = type.getObjectSize();
+        for (size_t i = 0; i < size; ++i, ++constant)
+        {
+            switch (constant->getType())
+            {
+                case EbtFloat:
+                    mIRBuilder.pushConstantFloat(constant->getFConst());
+                    break;
+                case EbtInt:
+                    mIRBuilder.pushConstantInt(constant->getIConst());
+                    break;
+                case EbtUInt:
+                    mIRBuilder.pushConstantUint(constant->getUConst());
+                    break;
+                case EbtBool:
+                    mIRBuilder.pushConstantBool(constant->getBConst());
+                    break;
+                case EbtYuvCscStandardEXT:
+                    mIRBuilder.pushConstantYuvCscStandard(constant->getYuvCscStandardEXTConst());
+                    break;
+                default:
+                    UNREACHABLE();
+            }
+        }
+        if (size > 1)
+        {
+            mIRBuilder.construct(typeId, size);
+        }
+    }
+
+    return constant;
+}
+
+void TParseContext::endStatementWithValue(TIntermNode *statement)
+{
+    TIntermTyped *typed = statement ? statement->getAsTyped() : nullptr;
+    if (typed && typed->getBasicType() != EbtVoid)
+    {
+        fprintf(stderr, " - Pop from stack\n");
+        mIRBuilder.endStatementWithValue();
+    }
 }
 
 //

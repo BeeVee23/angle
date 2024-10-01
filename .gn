@@ -54,6 +54,10 @@ default_args = {
   android_ndk_api_level = 29
 
   vma_vulkan_headers_dir = "//third_party/vulkan-headers/src"
+
+  # Enable Rust usage
+  enable_rust = true
+  enable_rust_cxx = true
 }
 
 no_check_targets = [ "third_party/dawn/*" ]
