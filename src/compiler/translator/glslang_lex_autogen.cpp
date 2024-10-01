@@ -3074,26 +3074,26 @@ static int input(yyscan_t yyscanner)
                     /*FALLTHROUGH*/
 
                 case EOB_ACT_END_OF_FILE:
-                {
-                    if (yywrap(yyscanner))
                     {
-                        return 0;
-                    }
+                        if (yywrap(yyscanner))
+                        {
+                            return 0;
+                        }
 
-                    if (!yyg->yy_did_buffer_switch_on_eof)
-                    {
-                        YY_NEW_FILE;
-                    }
+                        if (!yyg->yy_did_buffer_switch_on_eof)
+                        {
+                            YY_NEW_FILE;
+                        }
 #    ifdef __cplusplus
-                    return yyinput(yyscanner);
+                        return yyinput(yyscanner);
 #    else
-                    return input(yyscanner);
+                        return input(yyscanner);
 #    endif
-                }
+                    }
 
-                case EOB_ACT_CONTINUE_SCAN:
-                    yyg->yy_c_buf_p = yyg->yytext_ptr + offset;
-                    break;
+                    case EOB_ACT_CONTINUE_SCAN:
+                        yyg->yy_c_buf_p = yyg->yytext_ptr + offset;
+                        break;
             }
         }
     }
@@ -4317,9 +4317,7 @@ int floatsuffix_check(TParseContext *context)
     std::string text = yytext;
     text.resize(text.size() - 1);
     if (!strtof_clamp(text, &(yylval->lex.f), context->getCompileOptions().preserveDenorms))
-    {
         yyextra->warning(*yylloc, "Float overflow", yytext);
-    }
 
     return (FLOATCONSTANT);
 }
@@ -4350,9 +4348,7 @@ int float_constant(TParseContext *context, yyscan_t yyscanner)
     struct yyguts_t *yyg = (struct yyguts_t *)yyscanner;
 
     if (!strtof_clamp(yytext, &(yylval->lex.f), context->getCompileOptions().preserveDenorms))
-    {
         yyextra->warning(*yylloc, "Float overflow", yytext);
-    }
     return FLOATCONSTANT;
 }
 
