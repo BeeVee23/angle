@@ -17,13 +17,17 @@
 
 #include "common/PackedEnums.h"
 #include "compiler/translator/Compiler.h"
-#include "compiler/translator/InitializeDll.h"
+#include "compiler/translator/InitializeGlobals.h"
 #include "compiler/translator/length_limits.h"
 #ifdef ANGLE_ENABLE_HLSL
 #    include "compiler/translator/hlsl/TranslatorHLSL.h"
 #endif  // ANGLE_ENABLE_HLSL
 #include "angle_gl.h"
 #include "compiler/translator/VariablePacker.h"
+
+#ifdef ANGLE_IR
+#    include "compiler/translator/ir/src/compile.h"
+#endif
 
 namespace sh
 {
@@ -147,7 +151,10 @@ bool Initialize()
 {
     if (!isInitialized)
     {
-        isInitialized = InitProcess();
+        isInitialized = InitializePoolIndex();
+#ifdef ANGLE_IR
+        ir::ffi::initialize_global_pool_index_workaround();
+#endif
     }
     return isInitialized;
 }
@@ -159,7 +166,10 @@ bool Finalize()
 {
     if (isInitialized)
     {
-        DetachProcess();
+        FreePoolIndex();
+#ifdef ANGLE_IR
+        ir::ffi::free_global_pool_index_workaround();
+#endif
         isInitialized = false;
     }
     return true;
