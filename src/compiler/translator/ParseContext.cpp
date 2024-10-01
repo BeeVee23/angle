@@ -4,6 +4,13 @@
 // found in the LICENSE file.
 //
 
+// TODO: during transition to IR, initially let ParseContext.cpp build the AST and IR at the same
+// time.  The AST is used for validation purposes.  Once the IR is established, this file can be
+// changed such that the required information for validation (for example qualifiers specified on
+// the arguments of an op) are queried from the IR itself instead of AST and then AST doesn't need
+// to be generated anymore.  This is best done when an AST-only build is no longer possible so that
+// there wouldn't need to be a fallback to AST maintained at the same time.
+
 #include "compiler/translator/ParseContext.h"
 
 #include <stdarg.h>
@@ -349,10 +356,16 @@ TParseContext::TParseContext(TSymbolTable &symt,
       mHasAnyPreciseType(false),
       mAdvancedBlendEquations(0),
       mFunctionBodyNewScope(false),
-      mOutputType(outputType)
+      mOutputType(outputType),
+      mIRBuilder(gl::FromGLenum<gl::ShaderType>(type))
 {}
 
 TParseContext::~TParseContext() {}
+
+ir::IR TParseContext::getIR()
+{
+    return ir::Builder::destroy(std::move(mIRBuilder));
+}
 
 bool TParseContext::anyMultiviewExtensionAvailable()
 {

@@ -65,6 +65,8 @@ class TParseContext : angle::NonCopyable
     TIntermBlock *getTreeRoot() const { return mTreeRoot; }
     void setTreeRoot(TIntermBlock *treeRoot);
 
+    ir::IR getIR();
+
     bool getFragmentPrecisionHigh() const
     {
         return mFragmentPrecisionHighOnESSL1 || mShaderVersion >= 300;
@@ -835,6 +837,8 @@ class TParseContext : angle::NonCopyable
     bool mFunctionBodyNewScope;
 
     ShShaderOutput mOutputType;
+
+    ir::Builder mIRBuilder;
 };
 
 int PaParseStrings(size_t count,

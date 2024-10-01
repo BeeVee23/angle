@@ -187,6 +187,7 @@ IGNORED_INCLUDES = {
     b'compiler/translator/glsl/TranslatorESSL.h',
     b'compiler/translator/glsl/TranslatorGLSL.h',
     b'compiler/translator/hlsl/TranslatorHLSL.h',
+    b'compiler/translator/ir/src/builder.rs.h',
     b'compiler/translator/msl/TranslatorMSL.h',
     b'compiler/translator/null/TranslatorNULL.h',
     b'compiler/translator/spirv/TranslatorSPIRV.h',
