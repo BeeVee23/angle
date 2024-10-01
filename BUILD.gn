@@ -18,6 +18,7 @@ if (angle_has_build) {
   import("//build/config/linux/pkg_config.gni")
   import("//build/config/sanitizers/sanitizers.gni")
   import("//build/config/ui.gni")
+  import("//build/rust/rust_static_library.gni")
   import("//testing/libfuzzer/fuzzer_test.gni")
 
   if (is_android) {
@@ -721,6 +722,16 @@ angle_static_library("angle_gpu_info_util") {
 angle_source_set("angle_translator_headers") {
   sources = angle_translator_exported_headers
   public_deps = [ ":includes" ]
+}
+
+if (angle_ir) {
+  rust_static_library("test_rust_static_library") {
+    #allow_unsafe = true
+    sources = angle_translator_ir_sources
+
+    #cxx_bindings = [ "src/lib.rs" ]
+    build_native_rust_unit_tests = true
+  }
 }
 
 angle_static_library("translator") {

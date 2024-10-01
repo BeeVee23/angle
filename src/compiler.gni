@@ -452,6 +452,23 @@ angle_translator_lib_wgsl_sources = [
   "src/compiler/translator/wgsl/Utils.h",
 ]
 
+angle_translator_ir_sources = [
+  "src/compiler/translator/ir/src/ast.rs",
+  "src/compiler/translator/ir/src/builder.rs",
+  "src/compiler/translator/ir/src/debug.rs",
+  "src/compiler/translator/ir/src/instruction.rs",
+  "src/compiler/translator/ir/src/ir.rs",
+  "src/compiler/translator/ir/src/lib.rs",
+  "src/compiler/translator/ir/src/output.rs",
+  "src/compiler/translator/ir/src/output/glsl.rs",
+  "src/compiler/translator/ir/src/transform.rs",
+  "src/compiler/translator/ir/src/transform/astify.rs",
+  "src/compiler/translator/ir/src/transform/dealias.rs",
+  "src/compiler/translator/ir/src/traverser.rs",
+  "src/compiler/translator/ir/src/util.rs",
+  "src/compiler/translator/ir/src/validator.rs",
+]
+
 angle_preprocessor_sources = [
   "src/compiler/preprocessor/DiagnosticsBase.cpp",
   "src/compiler/preprocessor/DiagnosticsBase.h",
