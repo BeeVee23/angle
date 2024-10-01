@@ -33,6 +33,7 @@
 #include "compiler/translator/ValidateTypeSizeLimitations.h"
 #include "compiler/translator/ValidateVaryingLocations.h"
 #include "compiler/translator/VariablePacker.h"
+#include "compiler/translator/ir/src/compile.h"
 #include "compiler/translator/tree_ops/ClampFragDepth.h"
 #include "compiler/translator/tree_ops/ClampIndirectIndices.h"
 #include "compiler/translator/tree_ops/ClampPointSize.h"
@@ -627,14 +628,21 @@ TIntermBlock *TCompiler::compileTreeImpl(const char *const shaderStrings[],
         return nullptr;
     }
 
-    setASTMetadata(parseContext);
+    setShaderMetadata(parseContext);
 
     if (!checkShaderVersion(&parseContext))
     {
         return nullptr;
     }
 
+#ifdef ANGLE_IR
+    ir::IR ir = parseContext.getIR();
+
+    // Create an AST out of the IR while the rest of the translator is still AST based.
+    TIntermBlock *root = ir::GenerateAST(std::move(ir), this, compileOptions).root;
+#else
     TIntermBlock *root = parseContext.getTreeRoot();
+#endif
     if (compileOptions.skipAllValidationAndTransforms)
     {
         collectVariables(root);
@@ -715,7 +723,7 @@ bool TCompiler::checkShaderVersion(TParseContext *parseContext)
     return true;
 }
 
-void TCompiler::setASTMetadata(const TParseContext &parseContext)
+void TCompiler::setShaderMetadata(const TParseContext &parseContext)
 {
     mShaderVersion = parseContext.getShaderVersion();
 
@@ -1468,10 +1476,13 @@ bool TCompiler::postParseChecks(const TParseContext &parseContext)
 {
     std::stringstream errorMessage;
 
+#ifndef ANGLE_IR
     if (parseContext.getTreeRoot() == nullptr)
     {
+        // TODO: how can this happen? If validation fails, do we even get here?
         errorMessage << "Shader parsing failed (mTreeRoot == nullptr)";
     }
+#endif
 
     for (TType *type : parseContext.getDeferredArrayTypesToSize())
     {
