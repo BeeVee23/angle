@@ -57,6 +57,10 @@ default_args = {
 
   # Use Siso instead of Ninja.
   use_siso = true
+
+  # Enable Rust usage
+  enable_rust = true
+  enable_rust_cxx = true
 }
 
 no_check_targets = [ "third_party/dawn/*" ]
