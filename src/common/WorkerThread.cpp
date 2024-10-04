@@ -20,7 +20,6 @@
 #endif  // !defined(ANGLE_STD_ASYNC_WORKERS) && & !defined(ANGLE_ENABLE_WINDOWS_UWP)
 
 #if ANGLE_DELEGATE_WORKERS || ANGLE_STD_ASYNC_WORKERS
-#    include <future>
 #    include <queue>
 #    include <thread>
 #endif  // ANGLE_DELEGATE_WORKERS || ANGLE_STD_ASYNC_WORKERS
@@ -37,6 +36,27 @@ std::shared_ptr<WaitableEvent> RunInline(const std::shared_ptr<WorkerTask> &task
     return waitable;
 }
 }  // anonymous namespace
+
+class AsyncTask final : public AsyncWaitableEvent
+{
+  public:
+    explicit AsyncTask(const std::shared_ptr<WorkerTask> &workerTask);
+    ~AsyncTask() override;
+
+    void runAndMarkAsReady();
+
+  private:
+    std::shared_ptr<WorkerTask> mWorkerTask;
+};
+
+class AsyncTaskWorkerPool : public WorkerThreadPool
+{
+  public:
+    // WorkerThreadPool
+    std::shared_ptr<WaitableEvent> postWorkerTask(const std::shared_ptr<WorkerTask> &task) final;
+
+    virtual void postAsyncTask(std::shared_ptr<AsyncTask> &&task) = 0;
+};
 
 // WaitableEvent implementation.
 WaitableEvent::WaitableEvent()  = default;
@@ -70,13 +90,52 @@ bool AsyncWaitableEvent::isReady()
     return mIsReady.load(std::memory_order_acquire) != 0;
 }
 
+// AsyncTask implementation.
+AsyncTask::AsyncTask(const std::shared_ptr<WorkerTask> &workerTask) : mWorkerTask(workerTask)
+{
+    ASSERT(mWorkerTask);
+}
+
+AsyncTask::~AsyncTask()
+{
+    ASSERT(!mWorkerTask || !isReady());
+}
+
+void AsyncTask::runAndMarkAsReady()
+{
+    ASSERT(mWorkerTask);
+
+    // Note: always add an ANGLE_TRACE_EVENT* macro in the worker task.  Then the job will show up
+    // in traces.
+    (*mWorkerTask)();
+
+    // Release shared_ptr<WorkerTask> before notifying the event to allow for destructor based
+    // dependencies (example: anglebug.com/42267099)
+    mWorkerTask.reset();
+    markAsReady();
+}
+
 // WorkerThreadPool implementation.
 WorkerThreadPool::WorkerThreadPool()  = default;
 WorkerThreadPool::~WorkerThreadPool() = default;
 
+// AsyncTaskWorkerPool implementation.
+std::shared_ptr<WaitableEvent> AsyncTaskWorkerPool::postWorkerTask(
+    const std::shared_ptr<WorkerTask> &task)
+{
+    // Thread safety: This function is thread-safe because |postAsyncTask| is expected to be
+    // thread-safe.
+    auto asyncTask = std::make_shared<AsyncTask>(task);
+
+    postAsyncTask(std::shared_ptr<AsyncTask>(asyncTask));
+
+    return asyncTask;
+}
+
 class SingleThreadedWorkerPool final : public WorkerThreadPool
 {
   public:
+    // WorkerThreadPool
     std::shared_ptr<WaitableEvent> postWorkerTask(const std::shared_ptr<WorkerTask> &task) override;
     bool isAsync() override;
 };
@@ -97,30 +156,89 @@ bool SingleThreadedWorkerPool::isAsync()
 
 #if ANGLE_STD_ASYNC_WORKERS
 
-class AsyncWorkerPool final : public WorkerThreadPool
+// Notes: "Locked" suffix means, that the mutex MUST be locked for the entire duration of the call.
+
+class AsyncTaskQueue final : angle::NonCopyable
 {
   public:
-    AsyncWorkerPool(size_t numThreads);
+    std::mutex &getMutex() { return mMutex; }
 
+    void insertTaskLocked(std::shared_ptr<AsyncTask> &&task);
+    bool isEmptyLocked() const { return mTaskQueue.empty(); }
+
+    // Runs tasks from the |mTaskQueue| until |ensureHasNextTaskToRun| returns false.
+    // Designed to be called from multiple threads.
+    // |EnsureHasNextTaskToRun| MUST be a "bool(std::unique_lock<std::mutex> *lock)" callable.
+    // It ensures that there is a next task and it can be run, or returns false.  Allowed to wait on
+    // the conditional variable using the passed |lock|.  The |lock| MUST be in a locked state
+    // before and after the |ensureHasNextTaskToRun| call.
+    template <class EnsureHasNextTaskToRun>
+    void runTasks(EnsureHasNextTaskToRun &&ensureHasNextTaskToRun);
+
+  private:
+    std::shared_ptr<AsyncTask> &getNextTaskLocked();
+
+    std::mutex mMutex;  // Protects access to the fields in this class
+    std::queue<std::shared_ptr<AsyncTask>> mTaskQueue;
+};
+
+// AsyncTaskQueue implementation.
+void AsyncTaskQueue::insertTaskLocked(std::shared_ptr<AsyncTask> &&task)
+{
+    mTaskQueue.emplace(std::move(task));
+}
+
+std::shared_ptr<AsyncTask> &AsyncTaskQueue::getNextTaskLocked()
+{
+    ASSERT(!isEmptyLocked());
+    return mTaskQueue.front();
+}
+
+template <class EnsureHasNextTaskToRun>
+void AsyncTaskQueue::runTasks(EnsureHasNextTaskToRun &&ensureHasNextTaskToRun)
+{
+    while (true)
+    {
+        std::shared_ptr<AsyncTask> task;
+        {
+            std::unique_lock<std::mutex> lock(mMutex);
+            const bool hasNextTaskToRun = ensureHasNextTaskToRun(&lock);
+            ASSERT(lock.owns_lock());
+            if (!hasNextTaskToRun)
+            {
+                return;
+            }
+            task = std::move(getNextTaskLocked());
+            mTaskQueue.pop();
+        }
+
+        task->runAndMarkAsReady();
+    }
+}
+
+class AsyncWorkerPool final : public AsyncTaskWorkerPool
+{
+  public:
+    explicit AsyncWorkerPool(size_t numThreads);
     ~AsyncWorkerPool() override;
 
-    std::shared_ptr<WaitableEvent> postWorkerTask(const std::shared_ptr<WorkerTask> &task) override;
-
+    // WorkerThreadPool
     bool isAsync() override;
+
+    // AsyncTaskWorkerPool
+    void postAsyncTask(std::shared_ptr<AsyncTask> &&task) override;
 
   private:
     void createThreads();
 
-    using Task = std::pair<std::shared_ptr<AsyncWaitableEvent>, std::shared_ptr<WorkerTask>>;
-
     // Thread's main loop
     void threadLoop();
+    bool ensureHasNextTaskToRun(std::unique_lock<std::mutex> *lock);
 
     bool mTerminated = false;
-    std::mutex mMutex;                 // Protects access to the fields in this class
     std::condition_variable mCondVar;  // Signals when work is available in the queue
-    std::queue<Task> mTaskQueue;
-    std::deque<std::thread> mThreads;
+    AsyncTaskQueue mTaskQueue;
+    std::vector<std::thread> mThreads;
     size_t mDesiredThreadCount;
 };
 
@@ -133,7 +251,7 @@ AsyncWorkerPool::AsyncWorkerPool(size_t numThreads) : mDesiredThreadCount(numThr
 AsyncWorkerPool::~AsyncWorkerPool()
 {
     {
-        std::unique_lock<std::mutex> lock(mMutex);
+        std::lock_guard<std::mutex> lock(mTaskQueue.getMutex());
         mTerminated = true;
     }
     mCondVar.notify_all();
@@ -158,53 +276,32 @@ void AsyncWorkerPool::createThreads()
     }
 }
 
-std::shared_ptr<WaitableEvent> AsyncWorkerPool::postWorkerTask(
-    const std::shared_ptr<WorkerTask> &task)
+void AsyncWorkerPool::postAsyncTask(std::shared_ptr<AsyncTask> &&task)
 {
     // Thread safety: This function is thread-safe because access to |mTaskQueue| is protected by
     // |mMutex|.
-    auto waitable = std::make_shared<AsyncWaitableEvent>();
     {
-        std::lock_guard<std::mutex> lock(mMutex);
+        std::lock_guard<std::mutex> lock(mTaskQueue.getMutex());
+
+        mTaskQueue.insertTaskLocked(std::move(task));
 
         // Lazily create the threads on first task
         createThreads();
-
-        mTaskQueue.push(std::make_pair(waitable, task));
     }
     mCondVar.notify_one();
-    return waitable;
 }
 
 void AsyncWorkerPool::threadLoop()
 {
     angle::SetCurrentThreadName("ANGLE-Worker");
 
-    while (true)
-    {
-        Task task;
-        {
-            std::unique_lock<std::mutex> lock(mMutex);
-            mCondVar.wait(lock, [this] { return !mTaskQueue.empty() || mTerminated; });
-            if (mTerminated)
-            {
-                return;
-            }
-            task = mTaskQueue.front();
-            mTaskQueue.pop();
-        }
+    mTaskQueue.runTasks([this](auto &&lock) { return ensureHasNextTaskToRun(lock); });
+}
 
-        auto &waitable   = task.first;
-        auto &workerTask = task.second;
-
-        // Note: always add an ANGLE_TRACE_EVENT* macro in the worker task.  Then the job will show
-        // up in traces.
-        (*workerTask)();
-        // Release shared_ptr<WorkerTask> before notifying the event to allow for destructor based
-        // dependencies (example: anglebug.com/42267099)
-        task.second.reset();
-        waitable->markAsReady();
-    }
+bool AsyncWorkerPool::ensureHasNextTaskToRun(std::unique_lock<std::mutex> *lock)
+{
+    mCondVar.wait(*lock, [this] { return !mTaskQueue.isEmptyLocked() || mTerminated; });
+    return !mTerminated;
 }
 
 bool AsyncWorkerPool::isAsync()
@@ -219,11 +316,11 @@ bool AsyncWorkerPool::isAsync()
 class DelegateWorkerPool final : public WorkerThreadPool
 {
   public:
-    DelegateWorkerPool(PlatformMethods *platform) : mPlatform(platform) {}
+    explicit DelegateWorkerPool(PlatformMethods *platform) : mPlatform(platform) {}
     ~DelegateWorkerPool() override = default;
 
+    // WorkerThreadPool
     std::shared_ptr<WaitableEvent> postWorkerTask(const std::shared_ptr<WorkerTask> &task) override;
-
     bool isAsync() override;
 
   private:
