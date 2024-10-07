@@ -122,9 +122,18 @@ angle::Result CLEventVk::waitForUserEventStatus()
 
 angle::Result CLEventVk::setStatusAndExecuteCallback(cl_int status)
 {
-    *mStatus = status;
+    // we might skip states in some cases i.e. move from QUEUED to COMPLETE, so
+    // make sure we are setting time stamps for all transitions
+    {
+        auto mStatusPtr = mStatus.synchronize();
+        ASSERT(*mStatusPtr > status);
+        do
+        {
+            (*mStatusPtr)--;
+            ANGLE_TRY(setTimestamp(*mStatusPtr));
+        } while (*mStatusPtr > status);
+    }
 
-    ANGLE_TRY(setTimestamp(status));
     if (status >= CL_COMPLETE && status < CL_QUEUED && mHaveCallbacks->at(status))
     {
         auto haveCallbacks = mHaveCallbacks.synchronize();
