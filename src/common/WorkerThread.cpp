@@ -43,6 +43,8 @@ class AsyncTask final : public AsyncWaitableEvent
     explicit AsyncTask(const std::shared_ptr<WorkerTask> &workerTask);
     ~AsyncTask() override;
 
+    void run();
+    void markAsReady();
     void runAndMarkAsReady();
 
   private:
@@ -102,7 +104,7 @@ AsyncTask::~AsyncTask()
     ASSERT(!mWorkerTask || !isReady());
 }
 
-void AsyncTask::runAndMarkAsReady()
+void AsyncTask::run()
 {
     ASSERT(mWorkerTask);
 
@@ -113,6 +115,17 @@ void AsyncTask::runAndMarkAsReady()
     // Release shared_ptr<WorkerTask> before notifying the event to allow for destructor based
     // dependencies (example: anglebug.com/42267099)
     mWorkerTask.reset();
+}
+
+void AsyncTask::markAsReady()
+{
+    ASSERT(!mWorkerTask);
+    AsyncWaitableEvent::markAsReady();
+}
+
+void AsyncTask::runAndMarkAsReady()
+{
+    run();
     markAsReady();
 }
 
@@ -157,6 +170,24 @@ bool SingleThreadedWorkerPool::isAsync()
 
 #if ANGLE_DELEGATE_WORKERS || ANGLE_STD_ASYNC_WORKERS
 
+class FreeThreadTracker final : angle::NonCopyable
+{
+  public:
+    FreeThreadTracker() = default;
+    ~FreeThreadTracker() { ASSERT(getCount() == 0); }
+
+    void increment(size_t n) { mFreeThreadCount.fetch_add(n, std::memory_order_relaxed); }
+    void decrement(size_t n)
+    {
+        const size_t prevCount = mFreeThreadCount.fetch_sub(n, std::memory_order_relaxed);
+        ASSERT(prevCount >= n);
+    }
+    size_t getCount() const { return mFreeThreadCount.load(std::memory_order_relaxed); }
+
+  private:
+    std::atomic<size_t> mFreeThreadCount{0};
+};
+
 // Notes: "Locked" suffix means, that the mutex MUST be locked for the entire duration of the call.
 
 class AsyncTaskQueue final : angle::NonCopyable
@@ -165,16 +196,19 @@ class AsyncTaskQueue final : angle::NonCopyable
     std::mutex &getMutex() { return mMutex; }
 
     void insertTaskLocked(std::shared_ptr<AsyncTask> &&task);
+    size_t getSizeLocked() const { return mTaskQueue.size(); }
     bool isEmptyLocked() const { return mTaskQueue.empty(); }
 
     // Runs tasks from the |mTaskQueue| until |ensureHasNextTaskToRun| returns false.
     // Designed to be called from multiple threads.
+    // |freeThreadTracker| is used to track free threads.
     // |EnsureHasNextTaskToRun| MUST be a "bool(std::unique_lock<std::mutex> *lock)" callable.
     // It ensures that there is a next task and it can be run, or returns false.  Allowed to wait on
     // the conditional variable using the passed |lock|.  The |lock| MUST be in a locked state
     // before and after the |ensureHasNextTaskToRun| call.
     template <class EnsureHasNextTaskToRun>
-    void runTasks(EnsureHasNextTaskToRun &&ensureHasNextTaskToRun);
+    void runTasks(FreeThreadTracker *freeThreadTracker,
+                  EnsureHasNextTaskToRun &&ensureHasNextTaskToRun);
 
   private:
     std::shared_ptr<AsyncTask> &getNextTaskLocked();
@@ -196,13 +230,17 @@ std::shared_ptr<AsyncTask> &AsyncTaskQueue::getNextTaskLocked()
 }
 
 template <class EnsureHasNextTaskToRun>
-void AsyncTaskQueue::runTasks(EnsureHasNextTaskToRun &&ensureHasNextTaskToRun)
+void AsyncTaskQueue::runTasks(FreeThreadTracker *freeThreadTracker,
+                              EnsureHasNextTaskToRun &&ensureHasNextTaskToRun)
 {
+    ASSERT(freeThreadTracker != nullptr);
     while (true)
     {
         std::shared_ptr<AsyncTask> task;
         {
             std::unique_lock<std::mutex> lock(mMutex);
+            // Mark this thread as busy running a task, waiting for a task, or terminated.
+            freeThreadTracker->decrement(1);
             const bool hasNextTaskToRun = ensureHasNextTaskToRun(&lock);
             ASSERT(lock.owns_lock());
             if (!hasNextTaskToRun)
@@ -213,7 +251,12 @@ void AsyncTaskQueue::runTasks(EnsureHasNextTaskToRun &&ensureHasNextTaskToRun)
             mTaskQueue.pop();
         }
 
-        task->runAndMarkAsReady();
+        task->run();
+
+        // Mark this thread as free before marking task as ready.
+        freeThreadTracker->increment(1);
+
+        task->markAsReady();
     }
 }
 
@@ -245,6 +288,7 @@ class AsyncWorkerPool final : public AsyncTaskWorkerPool
     AsyncTaskQueue mTaskQueue;
     std::vector<std::thread> mThreads;
     size_t mDesiredThreadCount;
+    FreeThreadTracker mFreeThreadTracker;
 };
 
 // AsyncWorkerPool implementation.
@@ -275,6 +319,7 @@ void AsyncWorkerPool::createThreads()
     }
     ASSERT(mThreads.empty());
 
+    mFreeThreadTracker.increment(mDesiredThreadCount);
     for (size_t i = 0; i < mDesiredThreadCount; ++i)
     {
         mThreads.emplace_back(&AsyncWorkerPool::threadLoop, this);
@@ -290,6 +335,12 @@ void AsyncWorkerPool::postAsyncTask(std::shared_ptr<AsyncTask> &&task)
 
         mTaskQueue.insertTaskLocked(std::move(task));
 
+        // Skip notifying a thread if there are enough free threads to run all posted tasks.
+        if (mFreeThreadTracker.getCount() >= mTaskQueue.getSizeLocked())
+        {
+            return;
+        }
+
         // Lazily create the threads on first task
         createThreads();
     }
@@ -300,7 +351,8 @@ void AsyncWorkerPool::threadLoop()
 {
     angle::SetCurrentThreadName("ANGLE-Worker");
 
-    mTaskQueue.runTasks([this](auto &&lock) { return ensureHasNextTaskToRun(lock); });
+    mTaskQueue.runTasks(&mFreeThreadTracker,
+                        [this](auto &&lock) { return ensureHasNextTaskToRun(lock); });
 }
 
 bool AsyncWorkerPool::ensureHasNextTaskToRun(std::unique_lock<std::mutex> *lock)
@@ -333,6 +385,7 @@ class DelegateWorkerPool final : public AsyncTaskWorkerPool
   private:
     PlatformMethods *mPlatform;
     AsyncTaskQueue mTaskQueue;
+    FreeThreadTracker mFreeThreadTracker;
 
     friend class DelegateWorkerThread;
 };
@@ -359,12 +412,13 @@ class DelegateWorkerThread final : angle::NonCopyable
 
     void runTasks()
     {
-        mWorkerPool->mTaskQueue.runTasks([this, isFirstRun = true](auto &&) mutable {
-            // Only run a first task.
-            const bool result = (!mWorkerPool->mTaskQueue.isEmptyLocked() && isFirstRun);
-            isFirstRun        = false;
-            return result;
-        });
+        mWorkerPool->mTaskQueue.runTasks(
+            &mWorkerPool->mFreeThreadTracker, [this, isFirstRun = true](auto &&) mutable {
+                // Only run a first task.
+                const bool result = (!mWorkerPool->mTaskQueue.isEmptyLocked() && isFirstRun);
+                isFirstRun        = false;
+                return result;
+            });
     }
 
     std::shared_ptr<DelegateWorkerPool> mWorkerPool;
@@ -384,13 +438,16 @@ void DelegateWorkerPool::postAsyncTask(std::shared_ptr<AsyncTask> &&task)
         std::lock_guard<std::mutex> lock(mTaskQueue.getMutex());
 
         mTaskQueue.insertTaskLocked(std::move(task));
+
+        mFreeThreadTracker.increment(1);
     }
 
     if (mPlatform->postWorkerTask == nullptr)
     {
         // In the unexpected case where the platform methods have been changed during execution and
         // postWorkerTask is no longer usable, simply run all tasks on the calling thread.
-        mTaskQueue.runTasks([this](auto &&) { return !mTaskQueue.isEmptyLocked(); });
+        mTaskQueue.runTasks(&mFreeThreadTracker,
+                            [this](auto &&) { return !mTaskQueue.isEmptyLocked(); });
         return;
     }
 
