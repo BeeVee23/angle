@@ -277,11 +277,12 @@ class AsyncWorkerPool final : public AsyncTaskWorkerPool
     void postAsyncTask(std::shared_ptr<AsyncTask> &&task) override;
 
   private:
-    void createThreads();
-
     // Thread's main loop
     void threadLoop();
     bool ensureHasNextTaskToRun(std::unique_lock<std::mutex> *lock);
+
+    void incrementNotifiedThreadCountLocked(size_t n);
+    void decrementNotifiedThreadCountLocked(size_t n);
 
     bool mTerminated = false;
     std::condition_variable mCondVar;  // Signals when work is available in the queue
@@ -289,6 +290,8 @@ class AsyncWorkerPool final : public AsyncTaskWorkerPool
     std::vector<std::thread> mThreads;
     size_t mDesiredThreadCount;
     FreeThreadTracker mFreeThreadTracker;
+    size_t mWaitingThreadCount  = 0;
+    size_t mNotifiedThreadCount = 0;
 };
 
 // AsyncWorkerPool implementation.
@@ -301,6 +304,8 @@ AsyncWorkerPool::~AsyncWorkerPool()
 {
     {
         std::lock_guard<std::mutex> lock(mTaskQueue.getMutex());
+        ASSERT(mNotifiedThreadCount <= mWaitingThreadCount);
+        incrementNotifiedThreadCountLocked(mWaitingThreadCount - mNotifiedThreadCount);
         mTerminated = true;
     }
     mCondVar.notify_all();
@@ -309,21 +314,8 @@ AsyncWorkerPool::~AsyncWorkerPool()
         ASSERT(thread.get_id() != std::this_thread::get_id());
         thread.join();
     }
-}
-
-void AsyncWorkerPool::createThreads()
-{
-    if (mDesiredThreadCount == mThreads.size())
-    {
-        return;
-    }
-    ASSERT(mThreads.empty());
-
-    mFreeThreadTracker.increment(mDesiredThreadCount);
-    for (size_t i = 0; i < mDesiredThreadCount; ++i)
-    {
-        mThreads.emplace_back(&AsyncWorkerPool::threadLoop, this);
-    }
+    ASSERT(mWaitingThreadCount == 0);
+    ASSERT(mNotifiedThreadCount == 0);
 }
 
 void AsyncWorkerPool::postAsyncTask(std::shared_ptr<AsyncTask> &&task)
@@ -341,8 +333,19 @@ void AsyncWorkerPool::postAsyncTask(std::shared_ptr<AsyncTask> &&task)
             return;
         }
 
-        // Lazily create the threads on first task
-        createThreads();
+        // All waiting threads already notified (or not all threads are created).
+        ASSERT(mNotifiedThreadCount <= mWaitingThreadCount);
+        if (mNotifiedThreadCount == mWaitingThreadCount)
+        {
+            if (mThreads.size() < mDesiredThreadCount)
+            {
+                mFreeThreadTracker.increment(1);
+                mThreads.emplace_back(&AsyncWorkerPool::threadLoop, this);
+            }
+            return;
+        }
+
+        incrementNotifiedThreadCountLocked(1);
     }
     mCondVar.notify_one();
 }
@@ -357,8 +360,54 @@ void AsyncWorkerPool::threadLoop()
 
 bool AsyncWorkerPool::ensureHasNextTaskToRun(std::unique_lock<std::mutex> *lock)
 {
-    mCondVar.wait(*lock, [this] { return !mTaskQueue.isEmptyLocked() || mTerminated; });
+    bool isWaiting = false;
+    mCondVar.wait(*lock, [this, &isWaiting] {
+        const bool isConditionMet = (!mTaskQueue.isEmptyLocked() || mTerminated);
+        // Start or skip waiting.
+        if (!isWaiting)
+        {
+            if (!isConditionMet)
+            {
+                ++mWaitingThreadCount;
+                isWaiting = true;
+            }
+        }
+        // Filter spurious wakeups.
+        else if (mNotifiedThreadCount == 0)
+        {
+            // When terminated, all threads MUST be notified.
+            ASSERT(!mTerminated);
+            return false;
+        }
+        // Continue or stop waiting.
+        else
+        {
+            decrementNotifiedThreadCountLocked(1);
+            if (isConditionMet)
+            {
+                ASSERT(mWaitingThreadCount > 0);
+                --mWaitingThreadCount;
+            }
+        }
+        return isConditionMet;
+    });
     return !mTerminated;
+}
+
+void AsyncWorkerPool::incrementNotifiedThreadCountLocked(size_t n)
+{
+    ASSERT(mNotifiedThreadCount + n <= mWaitingThreadCount);
+    // Mark the notified thread as free to prevent unecessary notifies in the future.
+    mFreeThreadTracker.increment(n);
+    mNotifiedThreadCount += n;
+}
+
+void AsyncWorkerPool::decrementNotifiedThreadCountLocked(size_t n)
+{
+    ASSERT(mNotifiedThreadCount >= n);
+    // Thread was marked as free when was notified.
+    mFreeThreadTracker.decrement(n);
+    mNotifiedThreadCount -= n;
 }
 
 bool AsyncWorkerPool::isAsync()
