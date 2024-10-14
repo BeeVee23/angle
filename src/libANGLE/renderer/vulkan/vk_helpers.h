@@ -2191,7 +2191,8 @@ class ImageHelper final : public Resource, public angle::Subject
                                uint32_t layerCount,
                                bool isRobustResourceInitEnabled,
                                bool hasProtectedContent,
-                               YcbcrConversionDesc conversionDesc);
+                               YcbcrConversionDesc conversionDesc,
+                               const void *compressionControl);
     VkResult initMemory(Context *context,
                         const MemoryProperties &memoryProperties,
                         VkMemoryPropertyFlags flags,
@@ -2321,6 +2322,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                     VkImageTiling tilingMode,
                                     VkImageUsageFlags usageFlags,
                                     VkImageCreateFlags createFlags,
+                                    void *formatInfoPNext,
                                     void *propertiesPNext,
                                     const FormatSupportCheck formatSupportCheck);
 
@@ -2376,6 +2378,10 @@ class ImageHelper final : public Resource, public angle::Subject
     VkImageTiling getTilingMode() const { return mTilingMode; }
     VkImageCreateFlags getCreateFlags() const { return mCreateFlags; }
     VkImageUsageFlags getUsage() const { return mUsage; }
+    void setCompressionCtrl(const GLint *attribList) { mCompressionAttribList = attribList; }
+    bool getCompressionFixedRate(VkImageCompressionControlEXT *compressionInfo,
+                                 VkImageCompressionFixedRateFlagsEXT *compressionRates,
+                                 GLenum glCompressionRate);
     VkImageType getType() const { return mImageType; }
     const VkExtent3D &getExtents() const { return mExtents; }
     const VkExtent3D getRotatedExtents() const;
@@ -3242,6 +3248,7 @@ class ImageHelper final : public Resource, public angle::Subject
     VkImageTiling mTilingMode;
     VkImageCreateFlags mCreateFlags;
     VkImageUsageFlags mUsage;
+    const GLint *mCompressionAttribList;
     // For Android swapchain images, the Vulkan VkImage must be "rotated".  However, most of ANGLE
     // uses non-rotated extents (i.e. the way the application views the extents--see "Introduction
     // to Android rotation and pre-rotation" in "SurfaceVk.cpp").  Thus, mExtents are non-rotated.
