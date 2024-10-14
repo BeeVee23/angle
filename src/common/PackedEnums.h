@@ -686,6 +686,43 @@ ANGLE_VALIDATE_PACKED_ENUM(TessEvaluationType, PointMode, GL_TESS_GEN_POINT_MODE
 
 std::ostream &operator<<(std::ostream &os, TessEvaluationType value);
 
+enum class SurfaceCompressionFixedRate
+{
+    None        = GL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT,
+    Default     = GL_SURFACE_COMPRESSION_FIXED_RATE_DEFAULT_EXT,
+    Rate1bpc    = GL_SURFACE_COMPRESSION_FIXED_RATE_1BPC_EXT,
+    Rate2bpc    = GL_SURFACE_COMPRESSION_FIXED_RATE_2BPC_EXT,
+    Rate3bpc    = GL_SURFACE_COMPRESSION_FIXED_RATE_3BPC_EXT,
+    Rate4bpc    = GL_SURFACE_COMPRESSION_FIXED_RATE_4BPC_EXT,
+    Rate5bpc    = GL_SURFACE_COMPRESSION_FIXED_RATE_5BPC_EXT,
+    Rate6bpc    = GL_SURFACE_COMPRESSION_FIXED_RATE_6BPC_EXT,
+    Rate7bpc    = GL_SURFACE_COMPRESSION_FIXED_RATE_7BPC_EXT,
+    Rate8bpc    = GL_SURFACE_COMPRESSION_FIXED_RATE_8BPC_EXT,
+    Rate9bpc    = GL_SURFACE_COMPRESSION_FIXED_RATE_9BPC_EXT,
+    Rate10bpc   = GL_SURFACE_COMPRESSION_FIXED_RATE_10BPC_EXT,
+    Rate11bpc   = GL_SURFACE_COMPRESSION_FIXED_RATE_11BPC_EXT,
+    Rate12bpc   = GL_SURFACE_COMPRESSION_FIXED_RATE_12BPC_EXT,
+    EnumCount   = 13,
+    InvalidEnum = 13
+};
+
+template <>
+constexpr SurfaceCompressionFixedRate FromGLenum<SurfaceCompressionFixedRate>(GLenum from)
+{
+    if (from < GL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT ||
+        from > GL_SURFACE_COMPRESSION_FIXED_RATE_12BPC_EXT || from == 0x96C3)
+    {
+        return SurfaceCompressionFixedRate::InvalidEnum;
+    }
+
+    return static_cast<SurfaceCompressionFixedRate>(from);
+}
+
+constexpr GLenum ToGLenum(SurfaceCompressionFixedRate from)
+{
+    return static_cast<GLenum>(from);
+}
+
 // Typesafe object handles.
 
 template <typename T>
