@@ -1991,6 +1991,122 @@ angle::Result TextureVk::setStorageExternalMemory(const gl::Context *context,
     return angle::Result::Continue;
 }
 
+angle::Result TextureVk::setStorageAttribs(const gl::Context *context,
+                                           gl::TextureType type,
+                                           size_t levels,
+                                           GLint internalformat,
+                                           const gl::Extents &size,
+                                           const GLint *attrib_list)
+{
+    ContextVk *contextVk   = GetAs<ContextVk>(context->getImplementation());
+    vk::Renderer *renderer = contextVk->getRenderer();
+
+    if (!mOwnsImage)
+    {
+        releaseAndDeleteImageAndViews(contextVk);
+    }
+    else if (mImage)
+    {
+        if (!contextVk->hasDisplayTextureShareGroup())
+        {
+            contextVk->getShareGroup()->onTextureRelease(this);
+        }
+        mImage->releaseStagedUpdates(contextVk->getRenderer());
+    }
+
+    const vk::Format &format = renderer->getFormat(internalformat);
+    ANGLE_TRY(ensureImageAllocated(contextVk, format));
+
+    if (mImage->valid())
+    {
+        releaseImage(contextVk);
+    }
+
+    // Not support YUV format which will use multiple plane
+    if (!mImage->isYuvResolve() && nullptr != attrib_list && GL_NONE != *attrib_list)
+    {
+        mImage->setCompressionCtrl(attrib_list);
+    }
+
+    ASSERT(mState.getImmutableFormat());
+    ASSERT(!TextureHasAnyRedefinedLevels(mRedefinedLevels));
+    ANGLE_TRY(initImage(contextVk, format.getIntendedFormatID(),
+                        format.getActualImageFormatID(getRequiredImageAccess()),
+                        ImageMipLevels::FullMipChainForGenerateMipmap));
+
+    return angle::Result::Continue;
+}
+
+GLint TextureVk::getImageCompressionRate(const gl::Context *context)
+{
+    ContextVk *contextVk   = vk::GetImpl(context);
+    vk::Renderer *renderer = contextVk->getRenderer();
+
+    ASSERT(mImage != nullptr && mImage->valid());
+    if (mOwnsImage && renderer->getFeatures().supportsImageCompressionControl.enabled)
+    {
+        VkImageSubresource2EXT imageSubresource2      = {};
+        imageSubresource2.sType                       = VK_STRUCTURE_TYPE_IMAGE_SUBRESOURCE_2_EXT;
+        imageSubresource2.imageSubresource.aspectMask = mImage->getAspectFlags();
+
+        VkImageCompressionPropertiesEXT compressionProperties = {};
+        compressionProperties.sType = VK_STRUCTURE_TYPE_IMAGE_COMPRESSION_PROPERTIES_EXT;
+        VkSubresourceLayout2EXT subresourceLayout = {};
+        subresourceLayout.sType                   = VK_STRUCTURE_TYPE_SUBRESOURCE_LAYOUT_2_EXT;
+        subresourceLayout.pNext                   = &compressionProperties;
+
+        vkGetImageSubresourceLayout2EXT(renderer->getDevice(), mImage->getImage().getHandle(),
+                                        &imageSubresource2, &subresourceLayout);
+
+        GLint compressionRate;
+        // For an existing image, should only report one compression rate
+        vk::convertCompressionFlagsToGLFixedRates(
+            compressionProperties.imageCompressionFixedRateFlags, 1, &compressionRate);
+        return compressionRate;
+    }
+
+    return 0;
+}
+
+GLint TextureVk::getFormatSupportedCompressionRates(const gl::Context *context,
+                                                    GLenum internalformat,
+                                                    GLsizei bufSize,
+                                                    GLint *rates)
+{
+    ContextVk *contextVk   = vk::GetImpl(context);
+    vk::Renderer *renderer = contextVk->getRenderer();
+
+    if (renderer->getFeatures().supportsImageCompressionControl.enabled)
+    {
+        VkImageCompressionControlEXT compression_info = {};
+        compression_info.sType = VK_STRUCTURE_TYPE_IMAGE_COMPRESSION_CONTROL_EXT;
+        // Use default compression control flag for query
+        compression_info.flags = VK_IMAGE_COMPRESSION_FIXED_RATE_DEFAULT_EXT;
+
+        VkImageCompressionPropertiesEXT compressionProp = {};
+        compressionProp.sType = VK_STRUCTURE_TYPE_IMAGE_COMPRESSION_PROPERTIES_EXT;
+
+        const vk::Format &format = renderer->getFormat(internalformat);
+        if (vk::ImageHelper::FormatSupportsUsage(
+                renderer, vk::GetVkFormatFromFormatID(format.getActualRenderableImageFormatID()),
+                VK_IMAGE_TYPE_2D, VK_IMAGE_TILING_OPTIMAL,
+                VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT |
+                    VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT,
+                0, &compression_info, &compressionProp,
+                vk::ImageHelper::FormatSupportCheck::OnlyQuerySuccess))
+        {
+            if (compressionProp.imageCompressionFlags &
+                VK_IMAGE_COMPRESSION_FIXED_RATE_EXPLICIT_EXT)
+            {
+                return vk::convertCompressionFlagsToGLFixedRates(
+                    compressionProp.imageCompressionFixedRateFlags, bufSize, rates);
+            }
+        }
+    }
+
+    return 0;
+}
+
 void TextureVk::handleImmutableSamplerTransition(const vk::ImageHelper *previousImage,
                                                  const vk::ImageHelper *nextImage)
 {
@@ -3847,13 +3963,13 @@ angle::Result TextureVk::initImage(ContextVk *contextVk,
         // result in failure.
         bool supportsMSRTTUsageActualFormat = vk::ImageHelper::FormatSupportsUsage(
             renderer, actualImageFormat, imageType, imageTiling, mImageUsageFlags,
-            createFlagsMultisampled, nullptr,
+            createFlagsMultisampled, nullptr, nullptr,
             vk::ImageHelper::FormatSupportCheck::RequireMultisampling);
         bool supportsMSRTTUsageAdditionalFormat =
             !isAdditionalFormatValid ||
             vk::ImageHelper::FormatSupportsUsage(
                 renderer, additionalViewFormat, imageType, imageTiling, mImageUsageFlags,
-                createFlagsMultisampled, nullptr,
+                createFlagsMultisampled, nullptr, nullptr,
                 vk::ImageHelper::FormatSupportCheck::RequireMultisampling);
 
         bool supportsMSRTTUsage =
@@ -3891,7 +4007,7 @@ angle::Result TextureVk::initImage(ContextVk *contextVk,
         // If host image copy is supported at all ...
         if (vk::ImageHelper::FormatSupportsUsage(
                 renderer, actualImageFormat, imageType, imageTiling,
-                mImageUsageFlags | VK_IMAGE_USAGE_HOST_TRANSFER_BIT_EXT, mImageCreateFlags,
+                mImageUsageFlags | VK_IMAGE_USAGE_HOST_TRANSFER_BIT_EXT, mImageCreateFlags, nullptr,
                 &perfQuery, vk::ImageHelper::FormatSupportCheck::OnlyQuerySuccess))
         {
             // Only enable it if it has no performance impact whatsoever (or impact is tiny, given
@@ -3905,13 +4021,41 @@ angle::Result TextureVk::initImage(ContextVk *contextVk,
         }
     }
 
+    // Fixed rate compression
+    VkImageCompressionControlEXT compression_info = {};
+    compression_info.sType                        = VK_STRUCTURE_TYPE_IMAGE_COMPRESSION_CONTROL_EXT;
+    VkImageCompressionFixedRateFlagsEXT compression_rates =
+        VK_IMAGE_COMPRESSION_FIXED_RATE_NONE_EXT;
+    if (mOwnsImage && renderer->getFeatures().supportsImageCompressionControl.enabled)
+    {
+        // Use default compression control flag for query
+        compression_info.flags = VK_IMAGE_COMPRESSION_FIXED_RATE_DEFAULT_EXT;
+
+        VkImageCompressionPropertiesEXT compressionProp = {};
+        compressionProp.sType = VK_STRUCTURE_TYPE_IMAGE_COMPRESSION_PROPERTIES_EXT;
+
+        // If fixed rate compression is supported by this type
+        if (vk::ImageHelper::FormatSupportsUsage(
+                renderer, actualImageFormat, imageType, imageTiling, mImageUsageFlags,
+                mImageCreateFlags, &compression_info, &compressionProp,
+                vk::ImageHelper::FormatSupportCheck::OnlyQuerySuccess))
+        {
+            if (compressionProp.imageCompressionFlags &
+                VK_IMAGE_COMPRESSION_FIXED_RATE_EXPLICIT_EXT)
+            {
+                mImage->getCompressionCtrl(compression_info, compression_rates);
+            }
+        }
+    }
+
     ANGLE_TRY(mImage->initExternal(
         contextVk, mState.getType(), vkExtent, intendedImageFormatID, actualImageFormatID, samples,
         mImageUsageFlags, mImageCreateFlags, vk::ImageLayout::Undefined, nullptr,
         gl::LevelIndex(firstLevel), levelCount, layerCount,
         contextVk->isRobustResourceInitEnabled(), mState.hasProtectedContent(),
         vk::ImageHelper::deriveConversionDesc(contextVk, actualImageFormatID,
-                                              intendedImageFormatID)));
+                                              intendedImageFormatID),
+        &compression_info));
 
     ANGLE_TRY(updateTextureLabel(contextVk));
 

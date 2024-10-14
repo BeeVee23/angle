@@ -437,6 +437,13 @@ class Texture final : public RefCountObject<TextureID>,
                        float foveaArea);
     const FocalPoint &getFocalPoint(uint32_t layer, uint32_t focalPoint) const;
 
+    void setCompressionMode(GLenum compressionMode);
+    GLint getImageCompressionRate(const Context *context) const;
+    GLint getFormatSupportedCompressionRates(const Context *context,
+                                             GLenum internalformat,
+                                             GLsizei bufSize,
+                                             GLint *rates) const;
+
     angle::Result setImage(Context *context,
                            const PixelUnpackState &unpackState,
                            Buffer *unpackBuffer,
@@ -574,6 +581,13 @@ class Texture final : public RefCountObject<TextureID>,
                                            TextureType type,
                                            egl::Image *image,
                                            const GLint *attrib_list);
+
+    angle::Result setStorageAttribs(Context *context,
+                                    TextureType type,
+                                    GLsizei levels,
+                                    GLenum internalFormat,
+                                    const Extents &size,
+                                    const GLint *attrib_list);
 
     angle::Result generateMipmap(Context *context);
 
