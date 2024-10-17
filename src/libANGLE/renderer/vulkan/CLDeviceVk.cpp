@@ -196,6 +196,12 @@ CLDeviceImpl::Info CLDeviceVk::createInfo(cl::DeviceType type) const
     };
     info.initializeVersionedExtensions(std::move(versionedExtensionList));
 
+    if (mRenderer->getFeatures().supportsUniformBufferStandardLayout.enabled)
+    {
+        WARN() << "VK_KHR_uniform_buffer_standard_layout extension is needed to properly support "
+                  "1byte vectors";
+    }
+
     return info;
 }
 
