@@ -1850,6 +1850,13 @@
                 "VkDevice supports VK_EXT_image_compression_control_swapchain"
             ],
             "issue": "https://anglebug.com/375496226"
+        },
+        {
+            "name": "supports_uniform_buffer_standard_layout",
+            "category": "Features",
+            "description": [
+                "VkDevice supports the VK_KHR_uniform_buffer_standard_layout and has UniformBufferStandardLayout feature"
+            ]
         }
     ]
 }
