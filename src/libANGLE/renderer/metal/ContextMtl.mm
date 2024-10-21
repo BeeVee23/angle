@@ -247,7 +247,7 @@ angle::Result ContextMtl::initialize(const angle::ImageLoadContext &imageLoadCon
 
     mImageLoadContext = imageLoadContext;
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 void ContextMtl::onDestroy(const gl::Context *context)
@@ -273,12 +273,12 @@ angle::Result ContextMtl::flush(const gl::Context *context)
     // needed. This is typically required if two MTLDevices are
     // operating on the same IOSurface.
     flushCommandBuffer(mtl::NoWait);
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 angle::Result ContextMtl::finish(const gl::Context *context)
 {
     ANGLE_TRY(finishCommandBuffer());
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 ANGLE_INLINE angle::Result ContextMtl::resyncDrawFramebufferIfNeeded(const gl::Context *context)
@@ -303,7 +303,7 @@ ANGLE_INLINE angle::Result ContextMtl::resyncDrawFramebufferIfNeeded(const gl::C
         return fbo->syncState(context, GL_DRAW_FRAMEBUFFER, gl::Framebuffer::DirtyBits(),
                               gl::Command::Draw);
     }
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 // Drawing methods.
@@ -344,7 +344,7 @@ angle::Result ContextMtl::drawTriFanArraysWithBaseVertex(const gl::Context *cont
             0, instances, first, baseInstance);
     }
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 angle::Result ContextMtl::drawTriFanArraysLegacy(const gl::Context *context,
                                                  GLint first,
@@ -374,7 +374,7 @@ angle::Result ContextMtl::drawTriFanArraysLegacy(const gl::Context *context,
                                             MTLIndexTypeUInt32, genIdxBuffer, genIdxBufferOffset,
                                             instances);
     }
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 angle::Result ContextMtl::drawTriFanArrays(const gl::Context *context,
                                            GLint first,
@@ -450,7 +450,7 @@ angle::Result ContextMtl::drawLineLoopArrays(const gl::Context *context,
         }
     }
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::drawArraysImpl(const gl::Context *context,
@@ -465,7 +465,7 @@ angle::Result ContextMtl::drawArraysImpl(const gl::Context *context,
 
     if (mCullAllPolygons && gl::IsPolygonMode(mode))
     {
-        return angle::Result::Continue;
+        return checkCommandBufferError();
     }
     if (requiresIndexRewrite(context->getState(), mode))
     {
@@ -512,7 +512,7 @@ angle::Result ContextMtl::drawArraysImpl(const gl::Context *context,
 
     ANGLE_MTL_XFB_DRAW(DRAW_GENERIC_ARRAY)
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::drawArrays(const gl::Context *context,
@@ -592,7 +592,7 @@ angle::Result ContextMtl::drawTriFanElements(const gl::Context *context,
             }
         }
 
-        return angle::Result::Continue;
+        return checkCommandBufferError();
     }  // if (count > 3)
     return drawElementsImpl(context, gl::PrimitiveMode::Triangles, count, type, indices, instances,
                             baseVertex, baseInstance);
@@ -662,7 +662,7 @@ angle::Result ContextMtl::drawLineLoopElements(const gl::Context *context,
             }
         }
 
-        return angle::Result::Continue;
+        return checkCommandBufferError();
     }  // if (count >= 2)
     return drawElementsImpl(context, gl::PrimitiveMode::Lines, count, type, indices, instances,
                             baseVertex, baseInstance);
@@ -753,7 +753,7 @@ angle::Result ContextMtl::drawArraysProvokingVertexImpl(const gl::Context *conte
     }
 
     ANGLE_MTL_XFB_DRAW(DRAW_PROVOKING_VERTEX_ARRAY)
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::drawElementsImpl(const gl::Context *context,
@@ -770,7 +770,7 @@ angle::Result ContextMtl::drawElementsImpl(const gl::Context *context,
 
     if (mCullAllPolygons && gl::IsPolygonMode(mode))
     {
-        return angle::Result::Continue;
+        return checkCommandBufferError();
     }
 
     if (mode == gl::PrimitiveMode::TriangleFan)
@@ -864,7 +864,7 @@ angle::Result ContextMtl::drawElementsImpl(const gl::Context *context,
             }
         }
     }
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::drawElements(const gl::Context *context,
@@ -1077,19 +1077,19 @@ gl::GraphicsResetStatus ContextMtl::getResetStatus()
 // EXT_debug_marker
 angle::Result ContextMtl::insertEventMarker(GLsizei length, const char *marker)
 {
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::pushGroupMarker(GLsizei length, const char *marker)
 {
     mCmdBuffer.pushDebugGroup(ConvertMarkerToString(length, marker));
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::popGroupMarker()
 {
     mCmdBuffer.popDebugGroup();
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 // KHR_debug
@@ -1098,12 +1098,12 @@ angle::Result ContextMtl::pushDebugGroup(const gl::Context *context,
                                          GLuint id,
                                          const std::string &message)
 {
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::popDebugGroup(const gl::Context *context)
 {
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 void ContextMtl::updateIncompatibleAttachments(const gl::State &glState)
@@ -1385,7 +1385,7 @@ angle::Result ContextMtl::syncState(const gl::Context *context,
         }
     }
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 void ContextMtl::updateExtendedState(const gl::State &glState,
@@ -1443,7 +1443,7 @@ angle::Result ContextMtl::onMakeCurrent(const gl::Context *context)
         GetImplAs<QueryMtl>(query)->onContextMakeCurrent(context);
     }
     mBufferManager.incrementNumContextSwitches();
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 angle::Result ContextMtl::onUnMakeCurrent(const gl::Context *context)
 {
@@ -1458,7 +1458,7 @@ angle::Result ContextMtl::onUnMakeCurrent(const gl::Context *context)
     {
         GetImplAs<QueryMtl>(query)->onContextUnMakeCurrent(context);
     }
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 // Native capabilities, unmodified by gl::Context.
@@ -1607,7 +1607,7 @@ angle::Result ContextMtl::memoryBarrier(const gl::Context *context, GLbitfield b
 {
     if (barriers == 0)
     {
-        return angle::Result::Continue;
+        return checkCommandBufferError();
     }
     if (context->getClientVersion() >= gl::Version{3, 1})
     {
@@ -1656,7 +1656,7 @@ angle::Result ContextMtl::memoryBarrier(const gl::Context *context, GLbitfield b
         stages |= MTLRenderStageFragment;
     }
     mRenderEncoder.memoryBarrier(scope, stages, stages);
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::memoryBarrierByRegion(const gl::Context *context, GLbitfield barriers)
@@ -1905,7 +1905,7 @@ void ContextMtl::present(const gl::Context *context, id<CAMetalDrawable> present
 angle::Result ContextMtl::finishCommandBuffer()
 {
     flushCommandBuffer(mtl::WaitUntilFinished);
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 bool ContextMtl::hasStartedRenderPass(const mtl::RenderPassDesc &desc)
@@ -2303,7 +2303,7 @@ angle::Result ContextMtl::onOcclusionQueryBegin(const gl::Context *context, Quer
         query->resetVisibilityResult(this);
     }
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 void ContextMtl::onOcclusionQueryEnd(const gl::Context *context, QueryMtl *query)
 {
@@ -2346,7 +2346,7 @@ angle::Result ContextMtl::restartActiveOcclusionQueryInRenderPass()
 {
     if (!mOcclusionQuery || mOcclusionQuery->getAllocatedVisibilityOffsets().empty())
     {
-        return angle::Result::Continue;
+        return checkCommandBufferError();
     }
 
     return startOcclusionQueryInRenderPass(mOcclusionQuery, false);
@@ -2366,7 +2366,7 @@ angle::Result ContextMtl::startOcclusionQueryInRenderPass(QueryMtl *query, bool 
     // result before the render pass ends.
     mCmdBuffer.setWriteDependency(query->getVisibilityResultBuffer(), /*isRenderCommand=*/true);
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 void ContextMtl::onTransformFeedbackActive(const gl::Context *context, TransformFeedbackMtl *xfb)
@@ -2435,7 +2435,7 @@ angle::Result ContextMtl::updateDefaultAttribute(size_t attribIndex)
     memcpy(mDefaultAttributes[attribIndex].values, &defaultValue.Values,
            mtl::kDefaultAttributeSize);
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 static bool isDrawNoOp(const mtl::RenderPipelineDesc &descriptor,
@@ -2496,7 +2496,7 @@ angle::Result ContextMtl::setupDraw(const gl::Context *context,
                             indexTypeOrNone, indices, xfbPass, isNoOp));
     if (*isNoOp)
     {
-        return angle::Result::Continue;
+        return checkCommandBufferError();
     }
     if (!mRenderEncoder.valid())
     {
@@ -2509,13 +2509,13 @@ angle::Result ContextMtl::setupDraw(const gl::Context *context,
 
         if (*isNoOp)
         {
-            return angle::Result::Continue;
+            return checkCommandBufferError();
         }
         // Setup with flushed state should either produce a working encoder or fail with an error
         // result.
         ASSERT(mRenderEncoder.valid());
     }
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::setupDrawImpl(const gl::Context *context,
@@ -2679,7 +2679,7 @@ angle::Result ContextMtl::setupDrawImpl(const gl::Context *context,
                                          uniformBuffersDirty));
     }
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 void ContextMtl::filterOutXFBOnlyDirtyBits(const gl::Context *context)
@@ -2732,7 +2732,7 @@ angle::Result ContextMtl::handleDirtyRenderPass(const gl::Context *context)
     // re-apply everything
     invalidateState(context);
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::handleDirtyActiveTextures(const gl::Context *context)
@@ -2770,7 +2770,7 @@ angle::Result ContextMtl::handleDirtyActiveTextures(const gl::Context *context)
             ensureTextureStorageCreated(context, glState.getImageUnit(imageUnit).texture.get()));
     }
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::handleDirtyDefaultAttribs(const gl::Context *context)
@@ -2784,7 +2784,7 @@ angle::Result ContextMtl::handleDirtyDefaultAttribs(const gl::Context *context)
     mRenderEncoder.setVertexData(mDefaultAttributes, mtl::kDefaultAttribsBindingIndex);
 
     mDirtyDefaultAttribsMask.reset();
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::handleDirtyDriverUniforms(const gl::Context *context,
@@ -2846,7 +2846,7 @@ angle::Result ContextMtl::handleDirtyDriverUniforms(const gl::Context *context,
     mRenderEncoder.setFragmentData(mDriverUniforms, mtl::kDriverUniformsBindingIndex);
     mRenderEncoder.setVertexData(mDriverUniforms, mtl::kDriverUniformsBindingIndex);
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::fillDriverXFBUniforms(GLint drawCallFirstVertex,
@@ -2858,7 +2858,7 @@ angle::Result ContextMtl::fillDriverXFBUniforms(GLint drawCallFirstVertex,
     bool xfbActiveUnpaused = getState().isTransformFeedbackActiveUnpaused();
     if (!transformFeedback || !xfbActiveUnpaused)
     {
-        return angle::Result::Continue;
+        return checkCommandBufferError();
     }
 
     mDriverUniforms.xfbVerticesPerInstance = verticesPerInstance;
@@ -2894,7 +2894,7 @@ angle::Result ContextMtl::handleDirtyDepthStencilState(const gl::Context *contex
     mRenderEncoder.setDepthStencilState(
         getDisplay()->getStateCache().getDepthStencilState(getMetalDevice(), dsDesc));
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::handleDirtyDepthBias(const gl::Context *context)
@@ -2911,7 +2911,7 @@ angle::Result ContextMtl::handleDirtyDepthBias(const gl::Context *context)
                                     rasterState.polygonOffsetClamp);
     }
 
-    return angle::Result::Continue;
+    return checkCommandBufferError();
 }
 
 angle::Result ContextMtl::checkIfPipelineChanged(const gl::Context *context,
@@ -2965,6 +2965,13 @@ angle::Result ContextMtl::checkIfPipelineChanged(const gl::Context *context,
 
     *isPipelineDescChanged = rppChange;
 
+    return checkCommandBufferError();
+}
+
+angle::Result ContextMtl::checkCommandBufferError()
+{
+    ANGLE_CHECK_GL_ALLOC(
+        this, mCmdBuffer.cmdQueue().popCmdBufferError() != MTLCommandBufferErrorOutOfMemory);
     return angle::Result::Continue;
 }
 
