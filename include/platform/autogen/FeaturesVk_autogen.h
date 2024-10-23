@@ -524,6 +524,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo exposeEs32ForTesting = {
+        "exposeEs32ForTesting",
+        FeatureCategory::VulkanWorkarounds,
+        &members,
+    };
+
     FeatureInfo emulateR32fImageAtomicExchange = {
         "emulateR32fImageAtomicExchange",
         FeatureCategory::VulkanWorkarounds,
