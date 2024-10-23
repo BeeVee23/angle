@@ -100,8 +100,11 @@ VkMemoryPropertyFlags GetMemoryPropertyFlags(cl::MemFlags memFlags)
 
 VkBufferUsageFlags GetBufferUsageFlags(cl::MemFlags memFlags)
 {
-    // The buffer usage flags don't particularly affect the buffer in any known drivers, use all the
-    // bits that ANGLE needs.
+    // TODO(aannestrand): Currently, clspv always uses SSBO's for shader resources - which means
+    // resource will always be readable/writeable from any stage in the vk pipeline. Thus we enable
+    // all of these usages here, in the future we need to look into clspv and see if it later
+    // supports other resource types and update this routine accordingly (i.e. setting usage flags
+    // based on CL flags) http://anglebug.com/376723179
     return VK_BUFFER_USAGE_TRANSFER_SRC_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT |
            VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT | VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;
 }
