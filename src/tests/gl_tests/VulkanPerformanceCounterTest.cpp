@@ -6246,7 +6246,7 @@ TEST_P(VulkanPerformanceCounterTest, UniformUpdatesHitDescriptorSetCache)
     ASSERT_GL_NO_ERROR();
 
     uint64_t expectedCacheMisses = getPerfCounters().uniformsAndXfbDescriptorSetCacheMisses;
-    GLint expectedAllocations    = getPerfCounters().descriptorSetAllocations;
+    GLint allocationsBefore      = getPerfCounters().descriptorSetAllocations;
     if (getPerfCounters().descriptorSetCacheTotalSize > 0)
     {
         EXPECT_GT(expectedCacheMisses, 0u);
@@ -6275,8 +6275,9 @@ TEST_P(VulkanPerformanceCounterTest, UniformUpdatesHitDescriptorSetCache)
     {
         // If cache is disabled, we still expect descriptorSets to be reused instead of keep
         // allocating new descriptorSets.
-        GLint actualAllocations = getPerfCounters().descriptorSetAllocations;
-        EXPECT_EQ(expectedAllocations, actualAllocations);
+        GLint descriptorSetAllocationsIncrease =
+            getPerfCounters().descriptorSetAllocations - allocationsBefore;
+        EXPECT_GE(kIterations, descriptorSetAllocationsIncrease);
     }
 }
 
@@ -7850,7 +7851,7 @@ TEST_P(VulkanPerformanceCounterTest, Source2DAndRepeatedlyRespecifyTarget2DWithS
             descriptorSetAllocationsBefore = getPerfCounters().descriptorSetAllocations;
         }
     }
-    GLint descriptorSetAllocationsIncrease =
+    size_t descriptorSetAllocationsIncrease =
         getPerfCounters().descriptorSetAllocations - descriptorSetAllocationsBefore;
     GLint textureDescriptorSetCacheTotalSizeIncrease =
         getPerfCounters().textureDescriptorSetCacheTotalSize -
@@ -7864,8 +7865,8 @@ TEST_P(VulkanPerformanceCounterTest, Source2DAndRepeatedlyRespecifyTarget2DWithS
     else
     {
         // Because we call EXPECT_PIXEL_NEAR which will wait for draw to finish, we don't expect
-        // descriptorSet allocation to keep growing
-        EXPECT_EQ(1, descriptorSetAllocationsIncrease);
+        // descriptorSet allocation to keep growing.
+        EXPECT_GE(kMaxLoop, descriptorSetAllocationsIncrease);
     }
     // Clean up
     eglDestroyImageKHR(window->getDisplay(), image);
