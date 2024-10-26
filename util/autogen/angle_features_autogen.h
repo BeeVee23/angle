@@ -377,6 +377,7 @@ enum class Feature
     SupportsMultisampledRenderToSingleSampled,
     SupportsMultiview,
     SupportsNonConstantLoopIndexing,
+    SupportsPhysicalAddressing,
     SupportsPipelineCreationFeedback,
     SupportsPipelineProtectedAccess,
     SupportsPipelineRobustness,
