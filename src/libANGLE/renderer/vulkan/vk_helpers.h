@@ -46,6 +46,12 @@ constexpr VkBufferUsageFlags kStagingBufferFlags =
     VK_BUFFER_USAGE_TRANSFER_SRC_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT;
 constexpr size_t kStagingBufferSize = 1024 * 16;
 
+// A flag that is used to allow to fetch raw GPU pointer to a buffer and can be used when
+// supportsPhysicalAddressing is enabled
+constexpr VkMemoryAllocateFlagsInfo kMemoryAllocateDeviceAddressFlags = {
+    VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_FLAGS_INFO, nullptr, VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT,
+    0};
+
 constexpr VkImageCreateFlags kVkImageCreateFlagsNone = 0;
 
 // Most likely initial chroma filter mode given GL_TEXTURE_EXTERNAL_OES default
@@ -1173,6 +1179,8 @@ class BufferHelper : public ReadWriteResource
                        const gl::InternalFormat &internalFormat);
 
     void fillWithPattern(const void *pattern, size_t patternSize, size_t offset, size_t size);
+
+    VkDeviceAddress getDeviceAddress(Context *context);
 
     // Special handling for VertexArray code so that we can create a dedicated VkBuffer for the
     // sub-range of memory of the actual buffer data size that user requested (i.e, excluding extra

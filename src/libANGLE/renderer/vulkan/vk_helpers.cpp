@@ -4084,9 +4084,14 @@ VkResult BufferPool::allocateNewBuffer(ErrorContext *context, VkDeviceSize sizeI
     VkMemoryPropertyFlags memoryPropertyFlagsOut;
     VkDeviceSize sizeOut;
     uint32_t memoryTypeIndex;
-    VK_RESULT_TRY(AllocateBufferMemory(context, MemoryAllocationType::Buffer, memoryPropertyFlags,
-                                       &memoryPropertyFlagsOut, nullptr, &buffer.get(),
-                                       &memoryTypeIndex, &deviceMemory.get(), &sizeOut));
+
+    const void *extraAllocationInfoPtr = context->getFeatures().supportsPhysicalAddressing.enabled
+                                             ? &kMemoryAllocateDeviceAddressFlags
+                                             : nullptr;
+
+    VK_RESULT_TRY(AllocateBufferMemory(
+        context, MemoryAllocationType::Buffer, memoryPropertyFlags, &memoryPropertyFlagsOut,
+        extraAllocationInfoPtr, &buffer.get(), &memoryTypeIndex, &deviceMemory.get(), &sizeOut));
     ASSERT(sizeOut >= mSize);
 
     // Allocate bufferBlock
@@ -4146,9 +4151,16 @@ VkResult BufferPool::allocateBuffer(ErrorContext *context,
         VkMemoryPropertyFlags memoryPropertyFlagsOut;
         VkDeviceSize sizeOut;
         uint32_t memoryTypeIndex;
-        VK_RESULT_TRY(AllocateBufferMemory(
-            context, MemoryAllocationType::Buffer, memoryPropertyFlags, &memoryPropertyFlagsOut,
-            nullptr, &buffer.get(), &memoryTypeIndex, &deviceMemory.get(), &sizeOut));
+
+        const void *extraAllocationInfoPtr =
+            context->getFeatures().supportsPhysicalAddressing.enabled
+                ? &kMemoryAllocateDeviceAddressFlags
+                : nullptr;
+
+        VK_RESULT_TRY(AllocateBufferMemory(context, MemoryAllocationType::Buffer,
+                                           memoryPropertyFlags, &memoryPropertyFlagsOut,
+                                           extraAllocationInfoPtr, &buffer.get(), &memoryTypeIndex,
+                                           &deviceMemory.get(), &sizeOut));
         ASSERT(sizeOut >= alignedSize);
 
         suballocation->initWithEntireBuffer(context, buffer.get(), MemoryAllocationType::Buffer,
@@ -5524,10 +5536,16 @@ angle::Result BufferHelper::init(ErrorContext *context,
     DeviceScoped<DeviceMemory> deviceMemory(renderer->getDevice());
     VkDeviceSize sizeOut;
     uint32_t bufferMemoryTypeIndex;
-    ANGLE_VK_TRY(context,
-                 AllocateBufferMemory(context, MemoryAllocationType::Buffer, memoryPropertyFlagsOut,
-                                      &memoryPropertyFlagsOut, nullptr, &buffer.get(),
-                                      &bufferMemoryTypeIndex, &deviceMemory.get(), &sizeOut));
+
+    const void *extraAllocationInfoPtr = context->getFeatures().supportsPhysicalAddressing.enabled
+                                             ? &kMemoryAllocateDeviceAddressFlags
+                                             : nullptr;
+
+    ANGLE_VK_TRY(context, AllocateBufferMemory(
+                              context, MemoryAllocationType::Buffer, memoryPropertyFlagsOut,
+                              &memoryPropertyFlagsOut, extraAllocationInfoPtr, &buffer.get(),
+                              &bufferMemoryTypeIndex, &deviceMemory.get(), &sizeOut));
+
     ASSERT(sizeOut >= createInfo->size);
 
     mSuballocation.initWithEntireBuffer(context, buffer.get(), MemoryAllocationType::Buffer,
@@ -6265,6 +6283,20 @@ void BufferHelper::fillWithPattern(const void *pattern,
     }
     std::memcpy(buffer + patternSize, buffer, remaining);
     return;
+}
+
+VkDeviceAddress BufferHelper::getDeviceAddress(Context *context)
+{
+    ASSERT(context->getFeatures().supportsPhysicalAddressing.enabled);
+    ASSERT(valid());
+
+    VkBufferDeviceAddressInfo info{};
+    info.buffer     = getBuffer().getHandle();
+    info.sType      = VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_INFO;
+    info.pNext      = NULL;
+    VkDevice device = context->getDevice();
+
+    return vkGetBufferDeviceAddressKHR(device, &info);
 }
 
 // Used for ImageHelper non-zero memory allocation when useVmaForImageSuballocation is disabled.
@@ -7126,9 +7158,14 @@ VkResult ImageHelper::initMemory(ErrorContext *context,
     }
     else
     {
-        VK_RESULT_TRY(AllocateImageMemory(context, mMemoryAllocationType, flags, flagsOut, nullptr,
-                                          &mImage, &mMemoryTypeIndex, &mDeviceMemory,
-                                          &mAllocationSize));
+        const void *extraAllocationInfoPtr =
+            context->getFeatures().supportsPhysicalAddressing.enabled
+                ? &kMemoryAllocateDeviceAddressFlags
+                : nullptr;
+
+        VK_RESULT_TRY(AllocateImageMemory(context, mMemoryAllocationType, flags, flagsOut,
+                                          extraAllocationInfoPtr, &mImage, &mMemoryTypeIndex,
+                                          &mDeviceMemory, &mAllocationSize));
     }
 
     mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
