@@ -116,6 +116,8 @@ class CLProgramVk : public CLProgramImpl
         VkPushConstantRange pushConstRange{};
         cl_build_status buildStatus{CL_BUILD_NONE};
         cl_program_binary_type binaryType{CL_PROGRAM_BINARY_TYPE_NONE};
+        CLDeviceVk *deviceVk;
+        spv_target_env spirvVersion;
 
         size_t numKernels() const { return reflectionData.kernelArgsMap.size(); }
 
