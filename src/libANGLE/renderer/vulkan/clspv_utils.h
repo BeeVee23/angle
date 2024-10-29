@@ -14,6 +14,8 @@
 
 #include <libANGLE/renderer/vulkan/CLDeviceVk.h>
 
+#include "spirv-tools/libspirv.h"
+
 namespace rx
 {
 struct ClspvPrintfBufferStorage
@@ -38,6 +40,8 @@ angle::Result ClspvProcessPrintfBuffer(unsigned char *buffer,
 // Populate a list of options that can be supported by clspv based on the features supported by the
 // vulkan renderer.
 std::string ClspvGetCompilerOptions(const CLDeviceVk *device);
+
+spv_target_env ClspvGetSpirvVersion(const CLDeviceVk *device);
 
 }  // namespace rx
 

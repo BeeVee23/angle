@@ -282,6 +282,24 @@ void ProcessPrintfStatement(unsigned char *&data,
     std::printf("%s", printfOutput.c_str());
 }
 
+std::string GetSpvVersionAsClspvString(spv_target_env spvVersion)
+{
+    switch (spvVersion)
+    {
+        default:
+        case SPV_ENV_VULKAN_1_0:
+            return "1.0";
+        case SPV_ENV_VULKAN_1_1:
+            return "1.3";
+        case SPV_ENV_VULKAN_1_1_SPIRV_1_4:
+            return "1.4";
+        case SPV_ENV_VULKAN_1_2:
+            return "1.5";
+        case SPV_ENV_VULKAN_1_3:
+            return "1.6";
+    }
+}
+
 }  // namespace
 
 // Process the data recorded into printf storage buffer along with the info in printfino descriptor
@@ -327,6 +345,10 @@ std::string ClspvGetCompilerOptions(const CLDeviceVk *device)
     }
     options += addressBits == 64 ? " -arch=spir64" : " -arch=spir";
 
+    // select SPIR-V version target
+    options +=
+        std::format(" --spv-version={}", GetSpvVersionAsClspvString(ClspvGetSpirvVersion(device)));
+
     // Other internal Clspv compiler flags that are needed/required
     options += " --long-vector";
     options += " --global-offset";
@@ -361,6 +383,32 @@ std::string ClspvGetCompilerOptions(const CLDeviceVk *device)
     }
 
     return options;
+}
+
+spv_target_env ClspvGetSpirvVersion(const CLDeviceVk *device)
+{
+    uint32_t vulkanApiVersion = device->getRenderer()->getDeviceVersion();
+    if (vulkanApiVersion < VK_API_VERSION_1_1)
+    {
+        return SPV_ENV_VULKAN_1_0;
+    }
+    else if (vulkanApiVersion < VK_API_VERSION_1_2)
+    {
+        if (device->getRenderer()->getFeatures().supportsSPIRV14.enabled)
+        {
+            return SPV_ENV_VULKAN_1_1_SPIRV_1_4;
+        }
+        return SPV_ENV_VULKAN_1_1;
+    }
+    else if (vulkanApiVersion < VK_API_VERSION_1_3)
+    {
+        return SPV_ENV_VULKAN_1_2;
+    }
+    else
+    {
+        // return the latest supported version
+        return SPV_ENV_VULKAN_1_3;
+    }
 }
 
 }  // namespace rx
