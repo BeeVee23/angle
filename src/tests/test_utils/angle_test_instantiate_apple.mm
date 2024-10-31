@@ -21,7 +21,7 @@ bool IsMetalTextureSwizzleAvailable()
 #else
     // All NVIDIA and older Intel don't support swizzle because they are GPU family 1.
     // We don't have a way to detect Metal family here, so skip all Intel for now.
-    return !IsIntel() && !IsNVIDIA();
+    return !IsIntel() && !IsNVIDIA() && !IsAMD();
 #endif
 }
 
