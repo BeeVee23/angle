@@ -1911,7 +1911,8 @@ void INTERNAL_GL_APIENTRY glPolygonModeNVNULL(GLenum face, GLenum mode) {}
 void INTERNAL_GL_APIENTRY glPolygonOffsetNULL(GLfloat factor, GLfloat units) {}
 
 void INTERNAL_GL_APIENTRY glPolygonOffsetClampEXTNULL(GLfloat factor, GLfloat units, GLfloat clamp)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glPopDebugGroupNULL() {}
 
@@ -2311,7 +2312,8 @@ void INTERNAL_GL_APIENTRY glSamplerParameterfNULL(GLuint sampler, GLenum pname, 
 void INTERNAL_GL_APIENTRY glSamplerParameterfvNULL(GLuint sampler,
                                                    GLenum pname,
                                                    const GLfloat *param)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glSamplerParameteriNULL(GLuint sampler, GLenum pname, GLint param) {}
 
@@ -2346,7 +2348,8 @@ void INTERNAL_GL_APIENTRY glShaderSourceNULL(GLuint shader,
                                              GLsizei count,
                                              const GLchar *const *string,
                                              const GLint *length)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glShaderStorageBlockBindingNULL(GLuint program,
                                                           GLuint storageBlockIndex,
@@ -2363,7 +2366,8 @@ void INTERNAL_GL_APIENTRY glSignalSemaphoreEXTNULL(GLuint semaphore,
 
 void INTERNAL_GL_APIENTRY
 glStartTilingQCOMNULL(GLuint x, GLuint y, GLuint width, GLuint height, GLbitfield preserveMask)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glStencilFuncNULL(GLenum func, GLint ref, GLuint mask) {}
 
@@ -2595,14 +2599,16 @@ void INTERNAL_GL_APIENTRY glTexSubImage3DNULL(GLenum target,
 void INTERNAL_GL_APIENTRY glTextureBarrierNULL() {}
 
 void INTERNAL_GL_APIENTRY glTextureBufferNULL(GLuint texture, GLenum internalformat, GLuint buffer)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glTextureBufferRangeNULL(GLuint texture,
                                                    GLenum internalformat,
                                                    GLuint buffer,
                                                    GLintptr offset,
                                                    GLsizeiptr size)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glTextureParameterIivNULL(GLuint texture,
                                                     GLenum pname,
@@ -2755,7 +2761,8 @@ void INTERNAL_GL_APIENTRY glTransformFeedbackBufferRangeNULL(GLuint xfb,
                                                              GLuint buffer,
                                                              GLintptr offset,
                                                              GLsizeiptr size)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glTransformFeedbackVaryingsNULL(GLuint program,
                                                           GLsizei count,
@@ -2836,120 +2843,140 @@ void INTERNAL_GL_APIENTRY glUniform4uivNULL(GLint location, GLsizei count, const
 void INTERNAL_GL_APIENTRY glUniformBlockBindingNULL(GLuint program,
                                                     GLuint uniformBlockIndex,
                                                     GLuint uniformBlockBinding)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix2dvNULL(GLint location,
                                                  GLsizei count,
                                                  GLboolean transpose,
                                                  const GLdouble *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix2fvNULL(GLint location,
                                                  GLsizei count,
                                                  GLboolean transpose,
                                                  const GLfloat *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix2x3dvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLdouble *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix2x3fvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLfloat *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix2x4dvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLdouble *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix2x4fvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLfloat *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix3dvNULL(GLint location,
                                                  GLsizei count,
                                                  GLboolean transpose,
                                                  const GLdouble *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix3fvNULL(GLint location,
                                                  GLsizei count,
                                                  GLboolean transpose,
                                                  const GLfloat *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix3x2dvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLdouble *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix3x2fvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLfloat *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix3x4dvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLdouble *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix3x4fvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLfloat *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix4dvNULL(GLint location,
                                                  GLsizei count,
                                                  GLboolean transpose,
                                                  const GLdouble *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix4fvNULL(GLint location,
                                                  GLsizei count,
                                                  GLboolean transpose,
                                                  const GLfloat *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix4x2dvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLdouble *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix4x2fvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLfloat *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix4x3dvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLdouble *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformMatrix4x3fvNULL(GLint location,
                                                    GLsizei count,
                                                    GLboolean transpose,
                                                    const GLfloat *value)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glUniformSubroutinesuivNULL(GLenum shadertype,
                                                       GLsizei count,
                                                       const GLuint *indices)
-{}
+{
+}
 
 GLboolean INTERNAL_GL_APIENTRY glUnmapBufferNULL(GLenum target)
 {
@@ -2988,14 +3015,16 @@ void INTERNAL_GL_APIENTRY glVertexArrayAttribIFormatNULL(GLuint vaobj,
                                                          GLint size,
                                                          GLenum type,
                                                          GLuint relativeoffset)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glVertexArrayAttribLFormatNULL(GLuint vaobj,
                                                          GLuint attribindex,
                                                          GLint size,
                                                          GLenum type,
                                                          GLuint relativeoffset)
-{}
+{
+}
 
 void INTERNAL_GL_APIENTRY glVertexArrayBindingDivisorNULL(GLuint vaobj,
                                                           GLuint bindingindex,
