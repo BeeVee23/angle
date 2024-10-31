@@ -1834,6 +1834,14 @@
                 "Whether cache the individual descriptorSet or not."
             ],
             "issue": "angleproject:372268711"
+        },
+        {
+            "name": "supports_required_internalformat",
+            "category": "Features",
+            "description": [
+                "VkDevice supports GL_OES_required_internalformat extension."
+            ],
+            "issue": "https://anglebug.com/364069034"
         }
     ]
 }
