@@ -376,6 +376,7 @@ constexpr PackedEnumMap<Feature, const char *> kFeatureNames = {{
     {Feature::SupportsRenderpass2, "supportsRenderpass2"},
     {Feature::SupportsRenderPassLoadStoreOpNone, "supportsRenderPassLoadStoreOpNone"},
     {Feature::SupportsRenderPassStoreOpNone, "supportsRenderPassStoreOpNone"},
+    {Feature::SupportsRequiredInternalformat, "supportsRequiredInternalformat"},
     {Feature::SupportsRoundingModeRteFp16, "supportsRoundingModeRteFp16"},
     {Feature::SupportsRoundingModeRteFp32, "supportsRoundingModeRteFp32"},
     {Feature::SupportsRoundingModeRteFp64, "supportsRoundingModeRteFp64"},
