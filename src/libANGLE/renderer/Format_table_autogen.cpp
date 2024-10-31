@@ -507,6 +507,8 @@ FormatID Format::InternalFormatToID(GLenum internalFormat)
             return FormatID::L16_FLOAT;
         case GL_LUMINANCE32F_EXT:
             return FormatID::L32_FLOAT;
+        case GL_LUMINANCE4_ALPHA4_OES:
+            return FormatID::L8A8_UNORM;
         case GL_LUMINANCE8_ALPHA8_EXT:
             return FormatID::L8A8_UNORM;
         case GL_LUMINANCE8_EXT:
