@@ -763,6 +763,7 @@ bool ValidES3FormatCombination(GLenum format, GLenum type, GLenum internalFormat
                         case GL_DEPTH_COMPONENT24:
                         case GL_DEPTH_COMPONENT16:
                         case GL_DEPTH_COMPONENT:
+                        case GL_DEPTH_COMPONENT32_OES:
                             return true;
                         default:
                             break;
@@ -929,6 +930,7 @@ bool ValidES3FormatCombination(GLenum format, GLenum type, GLenum internalFormat
                     {
                         case GL_LUMINANCE_ALPHA:
                         case GL_LUMINANCE8_ALPHA8_EXT:
+                        case GL_LUMINANCE4_ALPHA4_OES:
                             return true;
                         default:
                             break;
@@ -1295,6 +1297,9 @@ bool ValidES3FormatCombination(GLenum format, GLenum type, GLenum internalFormat
                     switch (internalFormat)
                     {
                         case GL_RGB:
+                        case GL_RGB8:
+                        case GL_RGB565:
+                        case GL_RGB10_EXT:
                             return true;
                         default:
                             break;
