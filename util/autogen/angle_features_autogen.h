@@ -376,6 +376,7 @@ enum class Feature
     SupportsRenderpass2,
     SupportsRenderPassLoadStoreOpNone,
     SupportsRenderPassStoreOpNone,
+    SupportsRequiredInternalformat,
     SupportsRoundingModeRteFp16,
     SupportsRoundingModeRteFp32,
     SupportsRoundingModeRteFp64,
