@@ -1789,6 +1789,8 @@ void GenerateCaps(ID3D11Device *device,
         caps->textureBufferOffsetAlignment = 16;
     }
 
+    // Not support GL_OES_required_internalformat on DX11 backend temporarily.
+    extensions->requiredInternalformatOES = false;
 #ifdef ANGLE_ENABLE_WINDOWS_UWP
     // Setting a non-zero divisor on attribute zero doesn't work on certain Windows Phone 8-era
     // devices. We should prevent developers from doing this on ALL Windows Store devices. This will
