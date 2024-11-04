@@ -3908,7 +3908,9 @@ TEST_P(MultithreadingTest, ProgramLinkAndBind)
         // Link a program, but don't resolve link.
         glDetachShader(program, greenfs);
         glAttachShader(program, redfs);
+        ASSERT_GL_NO_ERROR();
         glLinkProgram(program);
+        ASSERT_GL_NO_ERROR();
 
         // Let the other thread bind and use the program.
         threadSynchronization.nextStep(Step::Thread0ProgramLinked);
@@ -3936,18 +3938,22 @@ TEST_P(MultithreadingTest, ProgramLinkAndBind)
         glAttachShader(program, vs);
         glAttachShader(program, greenfs);
         glLinkProgram(program);
+        ASSERT_GL_NO_ERROR();
         ASSERT_NE(CheckLinkStatusAndReturnProgram(program, true), 0u);
 
         // Bind the program before it's relinked.  Otherwise the program is resolved before the
         // binding happens.
         glUseProgram(program);
+        ASSERT_GL_NO_ERROR();
 
         threadSynchronization.nextStep(Step::Thread1Ready);
         ASSERT_TRUE(threadSynchronization.waitForStep(Step::Thread0ProgramLinked));
 
         // Unbind and rebind for extra testing
         glUseProgram(0);
+        ASSERT_GL_NO_ERROR();
         glUseProgram(program);
+        ASSERT_GL_NO_ERROR();
 
         // Issue a draw call
         drawQuad(program, essl1_shaders::PositionAttrib(), 0);
