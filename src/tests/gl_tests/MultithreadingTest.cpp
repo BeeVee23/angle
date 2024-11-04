@@ -3872,6 +3872,8 @@ TEST_P(MultithreadingTestES3, SharedSrgbTextureMultipleContexts)
 // happening in parallel.
 TEST_P(MultithreadingTest, ProgramLinkAndBind)
 {
+    // https://issues.angleproject.org/issues/383164783
+    ANGLE_SKIP_TEST_IF(IsLinux() && IsNVIDIA() && IsVulkan());
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
 
     GLuint vs;
