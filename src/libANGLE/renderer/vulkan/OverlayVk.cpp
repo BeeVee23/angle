@@ -108,7 +108,7 @@ angle::Result OverlayVk::createFont(ContextVk *contextVk)
 
 angle::Result OverlayVk::onPresent(ContextVk *contextVk,
                                    vk::ImageHelper *imageToPresent,
-                                   const vk::ImageView *imageToPresentView,
+                                   const vk::ImageViewAndSerial *imageToPresentView,
                                    bool is90DegreeRotation)
 {
     if (mState.getEnabledWidgetCount() == 0)

@@ -5307,24 +5307,24 @@ FramebufferDesc::~FramebufferDesc()                                       = defa
 FramebufferDesc::FramebufferDesc(const FramebufferDesc &other)            = default;
 FramebufferDesc &FramebufferDesc::operator=(const FramebufferDesc &other) = default;
 
-void FramebufferDesc::update(uint32_t index, ImageOrBufferViewSubresourceSerial serial)
+void FramebufferDesc::update(uint32_t index, ImageOrBufferViewSerial serial)
 {
     static_assert(kMaxFramebufferAttachments + 1 < std::numeric_limits<uint8_t>::max(),
                   "mMaxIndex size is too small");
     ASSERT(index < kMaxFramebufferAttachments);
     mSerials[index] = serial;
-    if (serial.viewSerial.valid())
+    if (serial.valid())
     {
         SetBitField(mMaxIndex, std::max(mMaxIndex, static_cast<uint16_t>(index + 1)));
     }
 }
 
-void FramebufferDesc::updateColor(uint32_t index, ImageOrBufferViewSubresourceSerial serial)
+void FramebufferDesc::updateColor(uint32_t index, ImageOrBufferViewSerial serial)
 {
     update(kFramebufferDescColorIndexOffset + index, serial);
 }
 
-void FramebufferDesc::updateColorResolve(uint32_t index, ImageOrBufferViewSubresourceSerial serial)
+void FramebufferDesc::updateColorResolve(uint32_t index, ImageOrBufferViewSerial serial)
 {
     update(kFramebufferDescColorResolveIndexOffset + index, serial);
 }
@@ -5334,24 +5334,24 @@ void FramebufferDesc::updateUnresolveMask(FramebufferNonResolveAttachmentMask un
     SetBitField(mUnresolveAttachmentMask, unresolveMask.bits());
 }
 
-void FramebufferDesc::updateDepthStencil(ImageOrBufferViewSubresourceSerial serial)
+void FramebufferDesc::updateDepthStencil(ImageOrBufferViewSerial serial)
 {
     update(kFramebufferDescDepthStencilIndex, serial);
 }
 
-void FramebufferDesc::updateDepthStencilResolve(ImageOrBufferViewSubresourceSerial serial)
+void FramebufferDesc::updateDepthStencilResolve(ImageOrBufferViewSerial serial)
 {
     update(kFramebufferDescDepthStencilResolveIndexOffset, serial);
 }
 
-void FramebufferDesc::updateFragmentShadingRate(ImageOrBufferViewSubresourceSerial serial)
+void FramebufferDesc::updateFragmentShadingRate(ImageOrBufferViewSerial serial)
 {
     update(kFramebufferDescFragmentShadingRateAttachmentIndexOffset, serial);
 }
 
 bool FramebufferDesc::hasFragmentShadingRateAttachment() const
 {
-    return mSerials[kFramebufferDescFragmentShadingRateAttachmentIndexOffset].viewSerial.valid();
+    return mSerials[kFramebufferDescFragmentShadingRateAttachmentIndexOffset].valid();
 }
 
 size_t FramebufferDesc::hash() const
@@ -5390,9 +5390,9 @@ bool FramebufferDesc::operator==(const FramebufferDesc &other) const
 uint32_t FramebufferDesc::attachmentCount() const
 {
     uint32_t count = 0;
-    for (const ImageOrBufferViewSubresourceSerial &serial : mSerials)
+    for (const ImageOrBufferViewSerial &serial : mSerials)
     {
-        if (serial.viewSerial.valid())
+        if (serial.valid())
         {
             count++;
         }
@@ -6367,8 +6367,7 @@ void DescriptorSetDescBuilder::updatePreCacheActiveTextures(
 
             if (textureVk->getState().getType() == gl::TextureType::Buffer)
             {
-                ImageOrBufferViewSubresourceSerial imageViewSerial =
-                    textureVk->getBufferViewSerial();
+                ImageOrBufferViewSerial imageViewSerial = textureVk->getBufferViewSerial();
                 infoDesc.imageViewSerialOrOffset = imageViewSerial.viewSerial.getValue();
                 infoDesc.imageLayoutOrRange      = 0;
                 infoDesc.samplerOrBufferSerial   = 0;
@@ -6385,16 +6384,14 @@ void DescriptorSetDescBuilder::updatePreCacheActiveTextures(
                 const gl::SamplerState &samplerState =
                     sampler ? sampler->getSamplerState() : textureVk->getState().getSamplerState();
 
-                ImageOrBufferViewSubresourceSerial imageViewSerial =
-                    textureVk->getImageViewSubresourceSerial(
-                        samplerState, samplerUniform.isTexelFetchStaticUse());
+                ImageOrBufferViewSerial imageViewSerial = textureVk->getImageViewSubresourceSerial(
+                    samplerState, samplerUniform.isTexelFetchStaticUse());
 
                 ImageLayout imageLayout = textureVk->getImage().getCurrentImageLayout();
                 SetBitField(infoDesc.imageLayoutOrRange, imageLayout);
-                infoDesc.imageViewSerialOrOffset = imageViewSerial.viewSerial.getValue();
+                infoDesc.imageViewSerialOrOffset = imageViewSerial.getValue();
                 infoDesc.samplerOrBufferSerial   = samplerHelper.getSamplerSerial().getValue();
-                memcpy(&infoDesc.imageSubresourceRange, &imageViewSerial.subresource,
-                       sizeof(uint32_t));
+                infoDesc.imageSubresourceRange   = 0;
             }
         }
     }
@@ -6774,10 +6771,7 @@ angle::Result DescriptorSetDescBuilder::updateImages(
                 TextureVk *textureVk         = activeImages[imageUnit];
 
                 vk::ImageHelper *image         = &textureVk->getImage();
-                const vk::ImageView *imageView = nullptr;
-
-                vk::ImageOrBufferViewSubresourceSerial serial =
-                    textureVk->getStorageImageViewSerial(binding);
+                const vk::ImageViewAndSerial *imageView = nullptr;
 
                 ANGLE_TRY(textureVk->getStorageImageView(context, binding, &imageView));
 
@@ -6788,8 +6782,8 @@ angle::Result DescriptorSetDescBuilder::updateImages(
 
                 DescriptorInfoDesc &infoDesc = mDesc.getInfoDesc(infoIndex);
                 SetBitField(infoDesc.imageLayoutOrRange, image->getCurrentImageLayout());
-                memcpy(&infoDesc.imageSubresourceRange, &serial.subresource, sizeof(uint32_t));
-                infoDesc.imageViewSerialOrOffset = serial.viewSerial.getValue();
+                infoDesc.imageSubresourceRange   = 0;
+                infoDesc.imageViewSerialOrOffset = imageView->serial.getValue();
                 infoDesc.samplerOrBufferSerial   = 0;
 
                 mHandles[infoIndex].imageView = imageView->getHandle();
@@ -6801,7 +6795,7 @@ angle::Result DescriptorSetDescBuilder::updateImages(
 }
 
 angle::Result DescriptorSetDescBuilder::updateInputAttachments(
-    vk::Context *context,
+    Context *context,
     const gl::ProgramExecutable &executable,
     const ShaderInterfaceVariableInfoMap &variableInfoMap,
     FramebufferVk *framebufferVk,
@@ -6815,13 +6809,11 @@ angle::Result DescriptorSetDescBuilder::updateInputAttachments(
         RenderTargetVk *renderTargetVk = framebufferVk->getDepthStencilRenderTarget();
         ASSERT(context->getFeatures().preferDynamicRendering.enabled);
 
-        const ImageOrBufferViewSubresourceSerial serial =
-            renderTargetVk->getDrawSubresourceSerial();
         const VkImageAspectFlags aspects = renderTargetVk->getImageForRenderPass().getAspectFlags();
 
         if (executable.usesDepthFramebufferFetch() && (aspects & VK_IMAGE_ASPECT_DEPTH_BIT) != 0)
         {
-            const vk::ImageView *imageView = nullptr;
+            const ImageViewAndSerial *imageView = nullptr;
             ANGLE_TRY(renderTargetVk->getDepthOrStencilImageView(context, VK_IMAGE_ASPECT_DEPTH_BIT,
                                                                  &imageView));
 
@@ -6831,13 +6823,13 @@ angle::Result DescriptorSetDescBuilder::updateInputAttachments(
                                      sh::vk::spirv::kIdDepthInputAttachment)
                     .binding;
             updateInputAttachment(context, depthBinding, ImageLayout::DepthStencilWriteAndInput,
-                                  imageView, serial, writeDescriptorDescs);
+                                  *imageView, writeDescriptorDescs);
         }
 
         if (executable.usesStencilFramebufferFetch() &&
             (aspects & VK_IMAGE_ASPECT_STENCIL_BIT) != 0)
         {
-            const vk::ImageView *imageView = nullptr;
+            const vk::ImageViewAndSerial *imageView = nullptr;
             ANGLE_TRY(renderTargetVk->getDepthOrStencilImageView(
                 context, VK_IMAGE_ASPECT_STENCIL_BIT, &imageView));
 
@@ -6847,7 +6839,7 @@ angle::Result DescriptorSetDescBuilder::updateInputAttachments(
                                      sh::vk::spirv::kIdStencilInputAttachment)
                     .binding;
             updateInputAttachment(context, stencilBinding, ImageLayout::DepthStencilWriteAndInput,
-                                  imageView, serial, writeDescriptorDescs);
+                                  *imageView, writeDescriptorDescs);
         }
     }
 
@@ -6869,10 +6861,8 @@ angle::Result DescriptorSetDescBuilder::updateInputAttachments(
         uint32_t binding               = baseColorBinding + static_cast<uint32_t>(colorIndex);
         RenderTargetVk *renderTargetVk = framebufferVk->getColorDrawRenderTarget(colorIndex);
 
-        const vk::ImageView *imageView = nullptr;
+        const ImageViewAndSerial *imageView = nullptr;
         ANGLE_TRY(renderTargetVk->getImageView(context, &imageView));
-        const ImageOrBufferViewSubresourceSerial serial =
-            renderTargetVk->getDrawSubresourceSerial();
 
         // We just need any layout that represents GENERAL for render pass objects.  With dynamic
         // rendering, there's a specific layout.
@@ -6880,7 +6870,7 @@ angle::Result DescriptorSetDescBuilder::updateInputAttachments(
                               context->getFeatures().preferDynamicRendering.enabled
                                   ? ImageLayout::ColorWriteAndInput
                                   : ImageLayout::FragmentShaderWrite,
-                              imageView, serial, writeDescriptorDescs);
+                              *imageView, writeDescriptorDescs);
     }
 
     return angle::Result::Continue;
@@ -6890,8 +6880,7 @@ void DescriptorSetDescBuilder::updateInputAttachment(
     Context *context,
     uint32_t binding,
     ImageLayout layout,
-    const vk::ImageView *imageView,
-    ImageOrBufferViewSubresourceSerial serial,
+    const vk::ImageViewAndSerial &imageView,
     const WriteDescriptorDescs &writeDescriptorDescs)
 {
     uint32_t infoIndex = writeDescriptorDescs[binding].descriptorInfoIndex;
@@ -6900,11 +6889,11 @@ void DescriptorSetDescBuilder::updateInputAttachment(
 
     // The serial is not totally precise.
     SetBitField(infoDesc.imageLayoutOrRange, layout);
-    infoDesc.imageViewSerialOrOffset = serial.viewSerial.getValue();
-    memcpy(&infoDesc.imageSubresourceRange, &serial.subresource, sizeof(uint32_t));
+    infoDesc.imageViewSerialOrOffset = imageView.serial.getValue();
+    infoDesc.imageSubresourceRange   = 0;
     infoDesc.samplerOrBufferSerial = 0;
 
-    mHandles[infoIndex].imageView = imageView->getHandle();
+    mHandles[infoIndex].imageView = imageView.getHandle();
 }
 
 void DescriptorSetDescBuilder::updateDescriptorSet(Renderer *renderer,

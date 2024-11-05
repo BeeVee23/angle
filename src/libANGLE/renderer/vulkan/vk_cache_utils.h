@@ -1683,21 +1683,6 @@ inline bool operator==(const ImageSubresourceRange &a, const ImageSubresourceRan
 
 constexpr ImageSubresourceRange kInvalidImageSubresourceRange = {0, 0, 0, 0, 0, 0};
 
-struct ImageOrBufferViewSubresourceSerial
-{
-    ImageOrBufferViewSerial viewSerial;
-    ImageSubresourceRange subresource;
-};
-
-inline bool operator==(const ImageOrBufferViewSubresourceSerial &a,
-                       const ImageOrBufferViewSubresourceSerial &b)
-{
-    return a.viewSerial == b.viewSerial && a.subresource == b.subresource;
-}
-
-constexpr ImageOrBufferViewSubresourceSerial kInvalidImageOrBufferViewSubresourceSerial = {
-    kInvalidImageOrBufferViewSerial, kInvalidImageSubresourceRange};
-
 // Always starts with array element zero, with descriptorCount descriptors.
 struct WriteDescriptorDesc
 {
@@ -1797,10 +1782,6 @@ class WriteDescriptorDescs
     void updateWriteDesc(uint32_t bindingIndex,
                          VkDescriptorType descriptorType,
                          uint32_t descriptorCount);
-
-    void updateInputAttachment(uint32_t binding,
-                               ImageLayout layout,
-                               RenderTargetVk *renderTargetVk);
 
     // After a preliminary minimum size, use heap memory.
     angle::FastMap<WriteDescriptorDesc, kFastDescriptorSetDescLimit> mDescs;
@@ -1984,8 +1965,7 @@ class DescriptorSetDescBuilder final
     void updateInputAttachment(Context *context,
                                uint32_t binding,
                                ImageLayout layout,
-                               const vk::ImageView *imageView,
-                               ImageOrBufferViewSubresourceSerial serial,
+                               const ImageViewAndSerial &imageView,
                                const WriteDescriptorDescs &writeDescriptorDescs);
 
     void setEmptyBuffer(uint32_t infoDescIndex,
@@ -2026,11 +2006,11 @@ class FramebufferDesc
     FramebufferDesc(const FramebufferDesc &other);
     FramebufferDesc &operator=(const FramebufferDesc &other);
 
-    void updateColor(uint32_t index, ImageOrBufferViewSubresourceSerial serial);
-    void updateColorResolve(uint32_t index, ImageOrBufferViewSubresourceSerial serial);
+    void updateColor(uint32_t index, ImageOrBufferViewSerial serial);
+    void updateColorResolve(uint32_t index, ImageOrBufferViewSerial serial);
     void updateUnresolveMask(FramebufferNonResolveAttachmentMask unresolveMask);
-    void updateDepthStencil(ImageOrBufferViewSubresourceSerial serial);
-    void updateDepthStencilResolve(ImageOrBufferViewSubresourceSerial serial);
+    void updateDepthStencil(ImageOrBufferViewSerial serial);
+    void updateDepthStencilResolve(ImageOrBufferViewSerial serial);
     ANGLE_INLINE void setWriteControlMode(gl::SrgbWriteControlMode mode)
     {
         mSrgbWriteControlMode = static_cast<uint16_t>(mode);
@@ -2042,7 +2022,7 @@ class FramebufferDesc
 
     uint32_t attachmentCount() const;
 
-    ImageOrBufferViewSubresourceSerial getColorImageViewSerial(uint32_t index)
+    ImageOrBufferViewSerial getColorImageViewSerial(uint32_t index)
     {
         ASSERT(kFramebufferDescColorIndexOffset + index < mSerials.size());
         return mSerials[kFramebufferDescColorIndexOffset + index];
@@ -2064,12 +2044,12 @@ class FramebufferDesc
 
     void updateRenderToTexture(bool isRenderToTexture);
 
-    void updateFragmentShadingRate(ImageOrBufferViewSubresourceSerial serial);
+    void updateFragmentShadingRate(ImageOrBufferViewSerial serial);
     bool hasFragmentShadingRateAttachment() const;
 
   private:
     void reset();
-    void update(uint32_t index, ImageOrBufferViewSubresourceSerial serial);
+    void update(uint32_t index, ImageOrBufferViewSerial serial);
 
     // Note: this is an exclusive index. If there is one index it will be "1".
     // Maximum value is 18
@@ -2097,11 +2077,11 @@ class FramebufferDesc
 
     uint16_t mIsMultiview : 1;
 
-    FramebufferAttachmentArray<ImageOrBufferViewSubresourceSerial> mSerials;
+    FramebufferAttachmentArray<ImageOrBufferViewSerial> mSerials;
 };
 
 constexpr size_t kFramebufferDescSize = sizeof(FramebufferDesc);
-static_assert(kFramebufferDescSize == 156, "Size check failed");
+static_assert(kFramebufferDescSize == 80, "Size check failed");
 
 // Disable warnings about struct padding.
 ANGLE_DISABLE_STRUCT_PADDING_WARNINGS

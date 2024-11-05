@@ -1484,7 +1484,7 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
             ANGLE_TRY(
                 contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForBlit));
 
-            const vk::ImageView *copyImageView = nullptr;
+            const vk::ImageViewAndSerial *copyImageView = nullptr;
             ANGLE_TRY(readRenderTarget->getCopyImageView(contextVk, &copyImageView));
             ANGLE_TRY(utilsVk.colorBlitResolve(
                 contextVk, this, &readRenderTarget->getImageForCopy(), copyImageView, params));
@@ -1592,8 +1592,8 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                                                           &params);
 
                 // Get depth- and stencil-only views for reading.
-                const vk::ImageView *depthView   = nullptr;
-                const vk::ImageView *stencilView = nullptr;
+                const vk::ImageViewAndSerial *depthView   = nullptr;
+                const vk::ImageViewAndSerial *stencilView = nullptr;
 
                 if (blitDepthBuffer)
                 {
@@ -1935,15 +1935,14 @@ angle::Result FramebufferVk::updateFoveationState(ContextVk *contextVk,
                                                   const gl::Extents &foveatedAttachmentSize)
 {
     const bool isFoveationEnabled                 = newFoveationState.isFoveated();
-    vk::ImageOrBufferViewSubresourceSerial serial = vk::kInvalidImageOrBufferViewSubresourceSerial;
+    vk::ImageOrBufferViewSerial serial;
     if (isFoveationEnabled)
     {
         ANGLE_TRY(updateFragmentShadingRateAttachment(contextVk, newFoveationState,
                                                       foveatedAttachmentSize));
         ASSERT(mFragmentShadingRateImage.valid());
 
-        serial = mFragmentShadingRateImageView.getSubresourceSerial(gl::LevelIndex(0), 1, 0,
-                                                                    vk::LayerMode::All);
+        serial = mFragmentShadingRateImageView.getFragmentShadingRateImageView().serial;
     }
 
     // Update state after the possible failure point.
@@ -1963,7 +1962,7 @@ angle::Result FramebufferVk::resolveColorWithSubpass(ContextVk *contextVk,
     ASSERT(mState.getEnabledDrawBuffers().count() == 1);
     uint32_t drawColorIndexGL = static_cast<uint32_t>(*mState.getEnabledDrawBuffers().begin());
     RenderTargetVk *drawRenderTarget      = mRenderTargetCache.getColors()[drawColorIndexGL];
-    const vk::ImageView *resolveImageView = nullptr;
+    const vk::ImageViewAndSerial *resolveImageView = nullptr;
     ANGLE_TRY(drawRenderTarget->getImageView(contextVk, &resolveImageView));
 
     const gl::Framebuffer *srcFramebuffer = contextVk->getState().getReadFramebuffer();
@@ -1989,7 +1988,7 @@ angle::Result FramebufferVk::resolveDepthStencilWithSubpass(
     VkImageAspectFlags aspects)
 {
     RenderTargetVk *drawRenderTarget      = mRenderTargetCache.getDepthStencil();
-    const vk::ImageView *resolveImageView = nullptr;
+    const vk::ImageViewAndSerial *resolveImageView = nullptr;
     ANGLE_TRY(drawRenderTarget->getImageView(contextVk, &resolveImageView));
 
     vk::RenderPassCommandBufferHelper &renderPassCommands =
@@ -2255,7 +2254,9 @@ angle::Result FramebufferVk::updateColorAttachment(const gl::Context *context,
 
     if (enabledColor)
     {
-        mCurrentFramebufferDesc.updateColor(colorIndexGL, renderTarget->getDrawSubresourceSerial());
+        const vk::ImageViewAndSerial *imageView = nullptr;
+        ANGLE_TRY(renderTarget->getImageView(nullptr, &imageView));
+        mCurrentFramebufferDesc.updateColor(colorIndexGL, imageView->serial);
         const bool isExternalImage =
             mState.getColorAttachments()[colorIndexGL].isExternalImageWithoutIndividualSync();
         mIsExternalColorAttachments.set(colorIndexGL, isExternalImage);
@@ -2264,19 +2265,19 @@ angle::Result FramebufferVk::updateColorAttachment(const gl::Context *context,
     }
     else
     {
-        mCurrentFramebufferDesc.updateColor(colorIndexGL,
-                                            vk::kInvalidImageOrBufferViewSubresourceSerial);
+        mCurrentFramebufferDesc.updateColor(colorIndexGL, vk::kInvalidImageOrBufferViewSerial);
     }
 
     if (enabledResolve)
     {
-        mCurrentFramebufferDesc.updateColorResolve(colorIndexGL,
-                                                   renderTarget->getResolveSubresourceSerial());
+        const vk::ImageViewAndSerial *imageView = nullptr;
+        ANGLE_TRY(renderTarget->getResolveImageView(nullptr, &imageView));
+        mCurrentFramebufferDesc.updateColorResolve(colorIndexGL, imageView->serial);
     }
     else
     {
         mCurrentFramebufferDesc.updateColorResolve(colorIndexGL,
-                                                   vk::kInvalidImageOrBufferViewSubresourceSerial);
+                                                   vk::kInvalidImageOrBufferViewSerial);
     }
 
     return angle::Result::Continue;
@@ -2311,6 +2312,8 @@ void FramebufferVk::updateDepthStencilAttachmentSerial(ContextVk *contextVk)
 
     if (depthStencilRT != nullptr)
     {
+        const vk::ImageViewAndSerial *imageView = nullptr;
+        ANGLE_TRY(depthStencilRT->getImageView(nullptr, &imageView));
         mCurrentFramebufferDesc.updateDepthStencil(depthStencilRT->getDrawSubresourceSerial());
     }
     else
@@ -2325,8 +2328,7 @@ void FramebufferVk::updateDepthStencilAttachmentSerial(ContextVk *contextVk)
     }
     else
     {
-        mCurrentFramebufferDesc.updateDepthStencilResolve(
-            vk::kInvalidImageOrBufferViewSubresourceSerial);
+        mCurrentFramebufferDesc.updateDepthStencilResolve(vk::kInvalidImageOrBufferViewSerial);
     }
 }
 
@@ -2717,7 +2719,7 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
                 continue;
             }
         }
-        const vk::ImageView *imageView = nullptr;
+        const vk::ImageViewAndSerial *imageView = nullptr;
         ANGLE_TRY(colorRenderTarget->getImageViewWithColorspace(
             context, mCurrentFramebufferDesc.getWriteControlMode(), &imageView));
         unpackedAttachments->push_back(imageView->getHandle());
@@ -2730,7 +2732,7 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
     RenderTargetVk *depthStencilRenderTarget = getDepthStencilRenderTarget();
     if (depthStencilRenderTarget)
     {
-        const vk::ImageView *imageView = nullptr;
+        const vk::ImageViewAndSerial *imageView = nullptr;
         ANGLE_TRY(depthStencilRenderTarget->getImageView(context, &imageView));
 
         unpackedAttachments->push_back(imageView->getHandle());
@@ -2764,7 +2766,7 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
 
         if (colorRenderTarget->hasResolveAttachment())
         {
-            const vk::ImageView *resolveImageView = nullptr;
+            const vk::ImageViewAndSerial *resolveImageView = nullptr;
             ANGLE_TRY(colorRenderTarget->getResolveImageView(context, &resolveImageView));
 
             constexpr size_t kBaseIndex = vk::RenderPassFramebuffer::kColorResolveAttachmentBegin;
@@ -2779,7 +2781,7 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
     // Depth/stencil resolve attachment.
     if (depthStencilRenderTarget && depthStencilRenderTarget->hasResolveAttachment())
     {
-        const vk::ImageView *imageView = nullptr;
+        const vk::ImageViewAndSerial *imageView = nullptr;
         ANGLE_TRY(depthStencilRenderTarget->getResolveImageView(context, &imageView));
 
         (*unpackedAttachments)[vk::RenderPassFramebuffer::kDepthStencilResolveAttachment] =

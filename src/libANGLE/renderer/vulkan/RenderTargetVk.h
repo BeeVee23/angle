@@ -65,8 +65,8 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
               uint32_t layerCount,
               RenderTargetTransience transience);
 
-    vk::ImageOrBufferViewSubresourceSerial getDrawSubresourceSerial() const;
-    vk::ImageOrBufferViewSubresourceSerial getResolveSubresourceSerial() const;
+    vk::ImageOrBufferViewSerial getDrawSubresourceSerial() const;
+    vk::ImageOrBufferViewSerial getResolveSubresourceSerial() const;
 
     // Note: RenderTargets should be called in order, with the depth/stencil onRender last.
     void onColorDraw(ContextVk *contextVk,
@@ -75,12 +75,12 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
     void onColorResolve(ContextVk *contextVk,
                         uint32_t framebufferLayerCount,
                         size_t readColorIndexGL,
-                        const vk::ImageView &view);
+                        const vk::ImageViewAndSerial &view);
     void onDepthStencilDraw(ContextVk *contextVk, uint32_t framebufferLayerCount);
     void onDepthStencilResolve(ContextVk *contextVk,
                                uint32_t framebufferLayerCount,
                                VkImageAspectFlags aspects,
-                               const vk::ImageView &view);
+                               const vk::ImageViewAndSerial &view);
 
     vk::ImageHelper &getImageForRenderPass();
     const vk::ImageHelper &getImageForRenderPass() const;
@@ -92,25 +92,29 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
     vk::ImageHelper &getImageForWrite() const;
 
     // For cube maps we use single-level single-layer 2D array views.
-    angle::Result getImageView(vk::Context *context, const vk::ImageView **imageViewOut) const;
+    angle::Result getImageView(vk::Context *context,
+                               const vk::ImageViewAndSerial **imageViewOut) const;
     angle::Result getImageViewWithColorspace(vk::Context *context,
                                              gl::SrgbWriteControlMode srgbWriteContrlMode,
-                                             const vk::ImageView **imageViewOut) const;
+                                             const vk::ImageViewAndSerial **imageViewOut) const;
     angle::Result getResolveImageView(vk::Context *context,
-                                      const vk::ImageView **imageViewOut) const;
+                                      const vk::ImageViewAndSerial **imageViewOut) const;
     angle::Result getDepthOrStencilImageView(vk::Context *context,
                                              VkImageAspectFlagBits aspect,
-                                             const vk::ImageView **imageViewOut) const;
-    angle::Result getDepthOrStencilImageViewForCopy(vk::Context *context,
-                                                    VkImageAspectFlagBits aspect,
-                                                    const vk::ImageView **imageViewOut) const;
-    angle::Result getResolveDepthOrStencilImageView(vk::Context *context,
-                                                    VkImageAspectFlagBits aspect,
-                                                    const vk::ImageView **imageViewOut) const;
+                                             const vk::ImageViewAndSerial **imageViewOut) const;
+    angle::Result getDepthOrStencilImageViewForCopy(
+        vk::Context *context,
+        VkImageAspectFlagBits aspect,
+        const vk::ImageViewAndSerial **imageViewOut) const;
+    angle::Result getResolveDepthOrStencilImageView(
+        vk::Context *context,
+        VkImageAspectFlagBits aspect,
+        const vk::ImageViewAndSerial **imageViewOut) const;
 
     // For 3D textures, the 2D view created for render target is invalid to read from.  The
     // following will return a view to the whole image (for all types, including 3D and 2DArray).
-    angle::Result getCopyImageView(vk::Context *context, const vk::ImageView **imageViewOut) const;
+    angle::Result getCopyImageView(vk::Context *context,
+                                   const vk::ImageViewAndSerial **imageViewOut) const;
 
     angle::FormatID getImageActualFormatID() const;
     const angle::Format &getImageActualFormat() const;
@@ -212,15 +216,14 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
     angle::Result getImageViewImpl(vk::Context *context,
                                    const vk::ImageHelper &image,
                                    vk::ImageViewHelper *imageViews,
-                                   const vk::ImageView **imageViewOut) const;
+                                   const vk::ImageViewAndSerial **imageViewOut) const;
     angle::Result getDepthOrStencilImageViewImpl(vk::Context *context,
                                                  const vk::ImageHelper &image,
                                                  vk::ImageViewHelper *imageViews,
                                                  VkImageAspectFlagBits aspect,
-                                                 const vk::ImageView **imageViewOut) const;
+                                                 const vk::ImageViewAndSerial **imageViewOut) const;
 
-    vk::ImageOrBufferViewSubresourceSerial getSubresourceSerialImpl(
-        vk::ImageViewHelper *imageViews) const;
+    vk::ImageOrBufferViewSerial getSubresourceSerialImpl(vk::ImageViewHelper *imageViews) const;
 
     bool isResolveImageOwnerOfData() const;
     vk::ImageHelper *getOwnerOfData() const;

@@ -2278,7 +2278,7 @@ angle::Result UtilsVk::clearTexture(ContextVk *contextVk,
     bool isDepthOrStencil                = dstActualFormat.hasDepthOrStencilBits();
     bool isFormatDS                      = dstActualFormat.hasDepthAndStencilBits();
 
-    vk::DeviceScoped<vk::ImageView> destView(contextVk->getDevice());
+    vk::DeviceScoped<vk::ImageViewAndSerial> destView(contextVk->getDevice());
     const gl::TextureType destViewType = vk::Get2DTextureType(1, dst->getSamples());
 
     ANGLE_TRY(dst->initLayerImageView(contextVk, destViewType, params.aspectFlags,
@@ -2317,8 +2317,8 @@ angle::Result UtilsVk::clearTexture(ContextVk *contextVk,
         isFormatDS ? VK_IMAGE_ASPECT_DEPTH_BIT | VK_IMAGE_ASPECT_STENCIL_BIT : params.aspectFlags,
         imageLayout, dst);
 
-    vk::ImageView destViewObject = destView.release();
-    contextVk->addGarbage(&destViewObject);
+    vk::ImageViewAndSerial destViewObject = destView.release();
+    contextVk->addGarbage(&destViewObject.view);
 
     // Close the render pass for this temporary framebuffer. If the render pass is not immediately
     // closed and the render area grows due to scissor change, the clear area unexpectedly changes.
@@ -2521,7 +2521,7 @@ angle::Result UtilsVk::convertVertexBufferImpl(
 
 angle::Result UtilsVk::startRenderPass(ContextVk *contextVk,
                                        vk::ImageHelper *image,
-                                       const vk::ImageView *imageView,
+                                       const vk::ImageViewAndSerial *imageView,
                                        const vk::RenderPassDesc &renderPassDesc,
                                        const gl::Rectangle &renderArea,
                                        const VkImageAspectFlags aspectFlags,
@@ -2792,7 +2792,7 @@ angle::Result UtilsVk::clearImage(ContextVk *contextVk,
         return angle::Result::Continue;
     }
 
-    vk::DeviceScoped<vk::ImageView> destView(contextVk->getDevice());
+    vk::DeviceScoped<vk::ImageViewAndSerial> destView(contextVk->getDevice());
     const gl::TextureType destViewType = vk::Get2DTextureType(1, dst->getSamples());
 
     ANGLE_TRY(dst->initLayerImageView(contextVk, destViewType, VK_IMAGE_ASPECT_COLOR_BIT,
@@ -2854,8 +2854,8 @@ angle::Result UtilsVk::clearImage(ContextVk *contextVk,
     // As such, occlusion queries are not enabled.
     commandBuffer->draw(3, 0);
 
-    vk::ImageView destViewObject = destView.release();
-    contextVk->addGarbage(&destViewObject);
+    vk::ImageViewAndSerial destViewObject = destView.release();
+    contextVk->addGarbage(&destViewObject.view);
 
     // Close the render pass for this temporary framebuffer.
     return contextVk->flushCommandsAndEndRenderPass(
@@ -2865,7 +2865,7 @@ angle::Result UtilsVk::clearImage(ContextVk *contextVk,
 angle::Result UtilsVk::colorBlitResolve(ContextVk *contextVk,
                                         FramebufferVk *framebuffer,
                                         vk::ImageHelper *src,
-                                        const vk::ImageView *srcView,
+                                        const vk::ImageViewAndSerial *srcView,
                                         const BlitResolveParameters &params)
 {
     // The views passed to this function are already retained, so a render pass cannot be already
@@ -2883,8 +2883,8 @@ angle::Result UtilsVk::colorBlitResolve(ContextVk *contextVk,
 angle::Result UtilsVk::depthStencilBlitResolve(ContextVk *contextVk,
                                                FramebufferVk *framebuffer,
                                                vk::ImageHelper *src,
-                                               const vk::ImageView *srcDepthView,
-                                               const vk::ImageView *srcStencilView,
+                                               const vk::ImageViewAndSerial *srcDepthView,
+                                               const vk::ImageViewAndSerial *srcStencilView,
                                                const BlitResolveParameters &params)
 {
     return blitResolveImpl(contextVk, framebuffer, src, nullptr, srcDepthView, srcStencilView,
@@ -2894,9 +2894,9 @@ angle::Result UtilsVk::depthStencilBlitResolve(ContextVk *contextVk,
 angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
                                        FramebufferVk *framebuffer,
                                        vk::ImageHelper *src,
-                                       const vk::ImageView *srcColorView,
-                                       const vk::ImageView *srcDepthView,
-                                       const vk::ImageView *srcStencilView,
+                                       const vk::ImageViewAndSerial *srcColorView,
+                                       const vk::ImageViewAndSerial *srcDepthView,
+                                       const vk::ImageViewAndSerial *srcStencilView,
                                        const BlitResolveParameters &params)
 {
     // Possible ways to resolve color are:
@@ -3183,11 +3183,12 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
     return angle::Result::Continue;
 }
 
-angle::Result UtilsVk::stencilBlitResolveNoShaderExport(ContextVk *contextVk,
-                                                        FramebufferVk *framebuffer,
-                                                        vk::ImageHelper *src,
-                                                        const vk::ImageView *srcStencilView,
-                                                        const BlitResolveParameters &params)
+angle::Result UtilsVk::stencilBlitResolveNoShaderExport(
+    ContextVk *contextVk,
+    FramebufferVk *framebuffer,
+    vk::ImageHelper *src,
+    const vk::ImageViewAndSerial *srcStencilView,
+    const BlitResolveParameters &params)
 {
     vk::Renderer *renderer = contextVk->getRenderer();
 
@@ -3371,9 +3372,9 @@ angle::Result UtilsVk::stencilBlitResolveNoShaderExport(ContextVk *contextVk,
 
 angle::Result UtilsVk::copyImage(ContextVk *contextVk,
                                  vk::ImageHelper *dst,
-                                 const vk::ImageView *destView,
+                                 const vk::ImageViewAndSerial *destView,
                                  vk::ImageHelper *src,
-                                 const vk::ImageView *srcView,
+                                 const vk::ImageViewAndSerial *srcView,
                                  const CopyImageParameters &params)
 {
     vk::Renderer *renderer = contextVk->getRenderer();
@@ -3883,7 +3884,7 @@ angle::Result UtilsVk::copyImageToBuffer(ContextVk *contextVk,
         src->getActualFormat().isSRGB ? ConvertToLinear(imageFormat) : imageFormat;
     ASSERT(linearFormat != angle::FormatID::NONE);
 
-    vk::DeviceScoped<vk::ImageView> srcView(contextVk->getDevice());
+    vk::DeviceScoped<vk::ImageViewAndSerial> srcView(contextVk->getDevice());
     ANGLE_TRY(src->initReinterpretedLayerImageView(
         contextVk, textureType, src->getAspectFlags(), swizzle, &srcView.get(), params.srcMip, 1,
         textureType == gl::TextureType::_2D ? params.srcLayer : 0, 1, VK_IMAGE_USAGE_SAMPLED_BIT,
@@ -3940,8 +3941,8 @@ angle::Result UtilsVk::copyImageToBuffer(ContextVk *contextVk,
     commandBuffer->dispatch(UnsignedCeilDivide(params.size[0], 8),
                             UnsignedCeilDivide(params.size[1], 8), 1);
 
-    vk::ImageView srcViewObject = srcView.release();
-    contextVk->addGarbage(&srcViewObject);
+    vk::ImageViewAndSerial srcViewObject = srcView.release();
+    contextVk->addGarbage(&srcViewObject.view);
 
     return angle::Result::Continue;
 }
@@ -4117,7 +4118,7 @@ angle::Result UtilsVk::transCodeEtcToBc(ContextVk *contextVk,
     // Due to limitation VUID-VkImageViewCreateInfo-image-07072, we have to copy layer by layer.
     for (uint32_t i = 0; i < copyRegion->imageSubresource.layerCount; ++i)
     {
-        vk::DeviceScoped<vk::ImageView> scopedImageView(contextVk->getDevice());
+        vk::DeviceScoped<vk::ImageViewAndSerial> scopedImageView(contextVk->getDevice());
         ANGLE_TRY(dstImage->initReinterpretedLayerImageView(
             contextVk, gl::TextureType::_2D, VK_IMAGE_ASPECT_COLOR_BIT, gl::SwizzleState(),
             &scopedImageView.get(), dstLevel, 1, copyRegion->imageSubresource.baseArrayLayer + i, 1,
@@ -4138,8 +4139,8 @@ angle::Result UtilsVk::transCodeEtcToBc(ContextVk *contextVk,
         // Work group size is 8 x 8 x 1
         commandBuffer->dispatch(UnsignedCeilDivide(width, 8), UnsignedCeilDivide(height, 8), 1);
         // Release temporary views
-        vk::ImageView imageView = scopedImageView.release();
-        contextVk->addGarbage(&imageView);
+        vk::ImageViewAndSerial imageView = scopedImageView.release();
+        contextVk->addGarbage(&imageView.view);
 
         shaderParams.texelOffset += sliceTexels;
     }
@@ -4150,7 +4151,7 @@ angle::Result UtilsVk::transCodeEtcToBc(ContextVk *contextVk,
 
 angle::Result UtilsVk::generateMipmap(ContextVk *contextVk,
                                       vk::ImageHelper *src,
-                                      const vk::ImageView *srcLevelZeroView,
+                                      const vk::ImageViewAndSerial *srcLevelZeroView,
                                       vk::ImageHelper *dst,
                                       const GenerateMipmapDestLevelViews &destLevelViews,
                                       const vk::Sampler &sampler,
@@ -4371,12 +4372,12 @@ angle::Result UtilsVk::generateMipmapWithDraw(ContextVk *contextVk,
         for (uint32_t currentLayer = 0; currentLayer < layerCount; currentLayer++)
         {
             // Create image views for currentLayer's srcLevelVk and dstLevelVk
-            vk::ImageView srcImageView;
+            vk::ImageViewAndSerial srcImageView;
             ANGLE_TRY(image->initReinterpretedLayerImageView(
                 contextVk, textureType, image->getAspectFlags(), swizzle, &srcImageView, srcLevelVk,
                 1, currentLayer, 1, imageUsageFlags, actualFormatID));
 
-            vk::ImageView dstImageView;
+            vk::ImageViewAndSerial dstImageView;
             ANGLE_TRY(image->initReinterpretedLayerImageView(
                 contextVk, textureType, image->getAspectFlags(), swizzle, &dstImageView, dstLevelVk,
                 1, currentLayer, 1, imageUsageFlags, actualFormatID));
@@ -4414,8 +4415,8 @@ angle::Result UtilsVk::generateMipmapWithDraw(ContextVk *contextVk,
             // ContextVk::startRenderPass. As such, occlusion queries are not enabled.
             commandBuffer->draw(3, 0);
 
-            contextVk->addGarbage(&srcImageView);
-            contextVk->addGarbage(&dstImageView);
+            contextVk->addGarbage(&srcImageView.view);
+            contextVk->addGarbage(&dstImageView.view);
         }
 
         // Close the render pass for this temporary framebuffer.
@@ -4447,10 +4448,10 @@ angle::Result UtilsVk::unresolve(ContextVk *contextVk,
 
     // Get attachment count and pointers to resolve images and views.
     gl::DrawBuffersArray<vk::ImageHelper *> colorSrc         = {};
-    gl::DrawBuffersArray<const vk::ImageView *> colorSrcView = {};
+    gl::DrawBuffersArray<const vk::ImageViewAndSerial *> colorSrcView = {};
 
-    const vk::ImageView *depthSrcView   = nullptr;
-    const vk::ImageView *stencilSrcView = nullptr;
+    const vk::ImageViewAndSerial *depthSrcView   = nullptr;
+    const vk::ImageViewAndSerial *stencilSrcView = nullptr;
 
     // The subpass that initializes the multisampled-render-to-texture attachments packs the
     // attachments that need to be unresolved, so the attachment indices of this subpass are not the
@@ -4702,9 +4703,9 @@ angle::Result UtilsVk::drawOverlay(ContextVk *contextVk,
                                    vk::BufferHelper *textWidgetsBuffer,
                                    vk::BufferHelper *graphWidgetsBuffer,
                                    vk::ImageHelper *font,
-                                   const vk::ImageView *fontView,
+                                   const vk::ImageViewAndSerial *fontView,
                                    vk::ImageHelper *dst,
-                                   const vk::ImageView *destView,
+                                   const vk::ImageViewAndSerial *destView,
                                    const OverlayDrawParameters &params)
 {
     vk::Renderer *renderer = contextVk->getRenderer();

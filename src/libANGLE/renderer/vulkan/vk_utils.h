@@ -1295,6 +1295,23 @@ class ResourceSerialFactory final : angle::NonCopyable
     std::atomic<uint32_t> mCurrentUniqueSerial;
 };
 
+// A wrapper of ImageView with a unique serial number so that we can use it in the cache key to
+// uniquely identify it.
+struct ImageViewAndSerial
+{
+    ImageView view;
+    ImageOrBufferViewSerial serial;
+
+    VkResult init(VkDevice device, const VkImageViewCreateInfo &createInfo)
+    {
+        return view.init(device, createInfo);
+    }
+    void destroy(VkDevice device) { view.destroy(device); }
+    bool valid() const { return view.valid(); }
+    VkImageView getHandle() const { return view.getHandle(); }
+    const VkImageView *ptr() const { return view.ptr(); }
+};
+
 #if defined(ANGLE_ENABLE_PERF_COUNTER_OUTPUT)
 constexpr bool kOutputCumulativePerfCounters = ANGLE_ENABLE_PERF_COUNTER_OUTPUT;
 #else
