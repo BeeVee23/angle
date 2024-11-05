@@ -3345,7 +3345,12 @@ ANGLE_INLINE bool RenderPassCommandBufferHelper::startedAndUsesImageWithBarrier(
 }
 
 // A vector of image views, such as one per level or one per layer.
-using ImageViewVector = std::vector<ImageView>;
+struct ImageViewAndSerial
+{
+    ImageView view;
+    ImageOrBufferViewSerial serial;
+};
+using ImageViewVector = std::vector<ImageViewAndSerial>;
 
 // A vector of vector of image views.  Primary index is layer, secondary index is level.
 using LayerLevelImageViewVector = std::vector<ImageViewVector>;
@@ -3439,7 +3444,7 @@ class ImageViewHelper final : angle::NonCopyable
     bool hasStencilReadImageView() const
     {
         return mCurrentBaseMaxLevelHash < mPerLevelRangeStencilReadImageViews.size()
-                   ? mPerLevelRangeStencilReadImageViews[mCurrentBaseMaxLevelHash].valid()
+                   ? mPerLevelRangeStencilReadImageViews[mCurrentBaseMaxLevelHash].view.valid()
                    : false;
     }
 
@@ -3481,7 +3486,7 @@ class ImageViewHelper final : angle::NonCopyable
                                            uint32_t layer,
                                            VkImageUsageFlags imageUsageFlags,
                                            angle::FormatID formatID,
-                                           const ImageView **imageViewOut);
+                                           const ImageViewAndSerial **imageViewOut);
 
     // Creates a storage view with a single layer of the level.
     angle::Result getLevelLayerStorageImageView(Context *context,
@@ -3490,7 +3495,7 @@ class ImageViewHelper final : angle::NonCopyable
                                                 uint32_t layer,
                                                 VkImageUsageFlags imageUsageFlags,
                                                 angle::FormatID formatID,
-                                                const ImageView **imageViewOut);
+                                                const ImageViewAndSerial **imageViewOut);
 
     // Creates a draw view with a range of layers of the level.
     angle::Result getLevelDrawImageView(Context *context,
@@ -3630,22 +3635,22 @@ class ImageViewHelper final : angle::NonCopyable
     inline const ImageView &getValidReadViewImpl(const ImageViewVector &imageViewVector) const
     {
         ASSERT(mCurrentBaseMaxLevelHash < imageViewVector.size() &&
-               imageViewVector[mCurrentBaseMaxLevelHash].valid());
-        return imageViewVector[mCurrentBaseMaxLevelHash];
+               imageViewVector[mCurrentBaseMaxLevelHash].view.valid());
+        return imageViewVector[mCurrentBaseMaxLevelHash].view;
     }
 
     // Used by public get*ImageView() methods to do proper assert based on vector size
     inline const ImageView &getReadViewImpl(const ImageViewVector &imageViewVector) const
     {
         ASSERT(mCurrentBaseMaxLevelHash < imageViewVector.size());
-        return imageViewVector[mCurrentBaseMaxLevelHash];
+        return imageViewVector[mCurrentBaseMaxLevelHash].view;
     }
 
     // Used by private get*ImageView() methods to do proper assert based on vector size
     inline ImageView &getReadViewImpl(ImageViewVector &imageViewVector)
     {
         ASSERT(mCurrentBaseMaxLevelHash < imageViewVector.size());
-        return imageViewVector[mCurrentBaseMaxLevelHash];
+        return imageViewVector[mCurrentBaseMaxLevelHash].view;
     }
 
     angle::Result getLevelLayerDrawImageViewImpl(Context *context,

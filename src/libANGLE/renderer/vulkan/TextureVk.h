@@ -242,7 +242,7 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
     const vk::ImageView &getCopyImageView() const;
     angle::Result getStorageImageView(vk::Context *context,
                                       const gl::ImageUnit &binding,
-                                      const vk::ImageView **imageViewOut);
+                                      const vk::ImageViewAndSerial **imageViewOut);
 
     const vk::SamplerHelper &getSampler(bool isSamplerExternalY2Y) const
     {

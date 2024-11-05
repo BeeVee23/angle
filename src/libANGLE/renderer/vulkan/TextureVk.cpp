@@ -3680,7 +3680,7 @@ angle::Result TextureVk::getLevelLayerImageView(vk::Context *context,
 
 angle::Result TextureVk::getStorageImageView(vk::Context *context,
                                              const gl::ImageUnit &binding,
-                                             const vk::ImageView **imageViewOut)
+                                             const vk::ImageViewAndSerial **imageViewOut)
 {
     vk::Renderer *renderer = context->getRenderer();
 

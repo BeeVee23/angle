@@ -861,11 +861,11 @@ uint32_t GetImageLayerCountForView(const ImageHelper &image)
 
 void ReleaseImageViews(ImageViewVector *imageViewVector, GarbageObjects *garbage)
 {
-    for (ImageView &imageView : *imageViewVector)
+    for (ImageViewAndSerial &imageView : *imageViewVector)
     {
-        if (imageView.valid())
+        if (imageView.view.valid())
         {
-            garbage->emplace_back(GetGarbage(&imageView));
+            garbage->emplace_back(GetGarbage(&imageView.view));
         }
     }
     imageViewVector->clear();
@@ -873,9 +873,9 @@ void ReleaseImageViews(ImageViewVector *imageViewVector, GarbageObjects *garbage
 
 void DestroyImageViews(ImageViewVector *imageViewVector, VkDevice device)
 {
-    for (ImageView &imageView : *imageViewVector)
+    for (ImageViewAndSerial &imageView : *imageViewVector)
     {
-        imageView.destroy(device);
+        imageView.view.destroy(device);
     }
     imageViewVector->clear();
 }
@@ -885,11 +885,11 @@ void ReleaseLayerLevelImageViews(LayerLevelImageViewVector *imageViewVector,
 {
     for (ImageViewVector &layerViews : *imageViewVector)
     {
-        for (ImageView &imageView : layerViews)
+        for (ImageViewAndSerial &imageView : layerViews)
         {
-            if (imageView.valid())
+            if (imageView.view.valid())
             {
-                garbage->emplace_back(GetGarbage(&imageView));
+                garbage->emplace_back(GetGarbage(&imageView.view));
             }
         }
     }
@@ -900,9 +900,9 @@ void DestroyLayerLevelImageViews(LayerLevelImageViewVector *imageViewVector, VkD
 {
     for (ImageViewVector &layerViews : *imageViewVector)
     {
-        for (ImageView &imageView : layerViews)
+        for (ImageViewAndSerial &imageView : layerViews)
         {
-            imageView.destroy(device);
+            imageView.view.destroy(device);
         }
     }
     imageViewVector->clear();
@@ -931,7 +931,9 @@ void DestroySubresourceImageViews(SubresourceImageViewMap *imageViews, VkDevice 
     imageViews->clear();
 }
 
-ImageView *GetLevelImageView(ImageViewVector *imageViews, LevelIndex levelVk, uint32_t levelCount)
+ImageViewAndSerial *GetLevelImageView(ImageViewVector *imageViews,
+                                      LevelIndex levelVk,
+                                      uint32_t levelCount)
 {
     // Lazily allocate the storage for image views. We allocate the full level count because we
     // don't want to trigger any std::vector reallocations. Reallocations could invalidate our
@@ -945,11 +947,11 @@ ImageView *GetLevelImageView(ImageViewVector *imageViews, LevelIndex levelVk, ui
     return &(*imageViews)[levelVk.get()];
 }
 
-ImageView *GetLevelLayerImageView(LayerLevelImageViewVector *imageViews,
-                                  LevelIndex levelVk,
-                                  uint32_t layer,
-                                  uint32_t levelCount,
-                                  uint32_t layerCount)
+ImageViewAndSerial *GetLevelLayerImageView(LayerLevelImageViewVector *imageViews,
+                                           LevelIndex levelVk,
+                                           uint32_t layer,
+                                           uint32_t levelCount,
+                                           uint32_t layerCount)
 {
     // Lazily allocate the storage for image views. We allocate the full layer count because we
     // don't want to trigger any std::vector reallocations. Reallocations could invalidate our
@@ -12071,8 +12073,8 @@ angle::Result ImageViewHelper::initReadViewsImpl(ContextVk *contextVk,
             baseLevel, levelCount, baseLayer, layerCount, imageUsageFlags));
         ANGLE_TRY(image.initLayerImageViewWithUsage(
             contextVk, viewType, VK_IMAGE_ASPECT_STENCIL_BIT, readSwizzle,
-            &mPerLevelRangeStencilReadImageViews[mCurrentBaseMaxLevelHash], baseLevel, levelCount,
-            baseLayer, layerCount, imageUsageFlags));
+            &mPerLevelRangeStencilReadImageViews[mCurrentBaseMaxLevelHash].view, baseLevel,
+            levelCount, baseLayer, layerCount, imageUsageFlags));
     }
     else
     {
@@ -12139,31 +12141,31 @@ angle::Result ImageViewHelper::initLinearAndSrgbReadViewsImpl(ContextVk *context
     {
         ANGLE_TRY(image.initReinterpretedLayerImageView(
             contextVk, viewType, VK_IMAGE_ASPECT_DEPTH_BIT, readSwizzle,
-            &mPerLevelRangeLinearReadImageViews[mCurrentBaseMaxLevelHash], baseLevel, levelCount,
-            baseLayer, layerCount, imageUsageFlags, linearFormat));
+            &mPerLevelRangeLinearReadImageViews[mCurrentBaseMaxLevelHash].view, baseLevel,
+            levelCount, baseLayer, layerCount, imageUsageFlags, linearFormat));
 
         ANGLE_TRY(image.initReinterpretedLayerImageView(
             contextVk, viewType, VK_IMAGE_ASPECT_STENCIL_BIT, readSwizzle,
-            &mPerLevelRangeStencilReadImageViews[mCurrentBaseMaxLevelHash], baseLevel, levelCount,
-            baseLayer, layerCount, imageUsageFlags, linearFormat));
+            &mPerLevelRangeStencilReadImageViews[mCurrentBaseMaxLevelHash].view, baseLevel,
+            levelCount, baseLayer, layerCount, imageUsageFlags, linearFormat));
     }
     else
     {
-        if (!mPerLevelRangeLinearReadImageViews[mCurrentBaseMaxLevelHash].valid())
+        if (!mPerLevelRangeLinearReadImageViews[mCurrentBaseMaxLevelHash].view.valid())
         {
             ANGLE_TRY(image.initReinterpretedLayerImageView(
                 contextVk, viewType, aspectFlags, readSwizzle,
-                &mPerLevelRangeLinearReadImageViews[mCurrentBaseMaxLevelHash], baseLevel,
+                &mPerLevelRangeLinearReadImageViews[mCurrentBaseMaxLevelHash].view, baseLevel,
                 levelCount, baseLayer, layerCount, imageUsageFlags, linearFormat));
         }
 
         if (srgbFormat != angle::FormatID::NONE &&
-            !mPerLevelRangeSRGBReadImageViews[mCurrentBaseMaxLevelHash].valid())
+            !mPerLevelRangeSRGBReadImageViews[mCurrentBaseMaxLevelHash].view.valid())
         {
             ANGLE_TRY(image.initReinterpretedLayerImageView(
                 contextVk, viewType, aspectFlags, readSwizzle,
-                &mPerLevelRangeSRGBReadImageViews[mCurrentBaseMaxLevelHash], baseLevel, levelCount,
-                baseLayer, layerCount, imageUsageFlags, srgbFormat));
+                &mPerLevelRangeSRGBReadImageViews[mCurrentBaseMaxLevelHash].view, baseLevel,
+                levelCount, baseLayer, layerCount, imageUsageFlags, srgbFormat));
         }
 
         if (image.getActualFormat().isYUV)
@@ -12185,20 +12187,20 @@ angle::Result ImageViewHelper::initLinearAndSrgbReadViewsImpl(ContextVk *context
 
     if (!image.getActualFormat().isBlock)
     {
-        if (!mPerLevelRangeLinearCopyImageViews[mCurrentBaseMaxLevelHash].valid())
+        if (!mPerLevelRangeLinearCopyImageViews[mCurrentBaseMaxLevelHash].view.valid())
         {
             ANGLE_TRY(image.initReinterpretedLayerImageView(
                 contextVk, fetchType, aspectFlags, formatSwizzle,
-                &mPerLevelRangeLinearCopyImageViews[mCurrentBaseMaxLevelHash], baseLevel,
+                &mPerLevelRangeLinearCopyImageViews[mCurrentBaseMaxLevelHash].view, baseLevel,
                 levelCount, baseLayer, layerCount, imageUsageFlags, linearFormat));
         }
         if (srgbFormat != angle::FormatID::NONE &&
-            !mPerLevelRangeSRGBCopyImageViews[mCurrentBaseMaxLevelHash].valid())
+            !mPerLevelRangeSRGBCopyImageViews[mCurrentBaseMaxLevelHash].view.valid())
         {
             ANGLE_TRY(image.initReinterpretedLayerImageView(
                 contextVk, fetchType, aspectFlags, formatSwizzle,
-                &mPerLevelRangeSRGBCopyImageViews[mCurrentBaseMaxLevelHash], baseLevel, levelCount,
-                baseLayer, layerCount, imageUsageFlags, srgbFormat));
+                &mPerLevelRangeSRGBCopyImageViews[mCurrentBaseMaxLevelHash].view, baseLevel,
+                levelCount, baseLayer, layerCount, imageUsageFlags, srgbFormat));
         }
     }
 
@@ -12212,52 +12214,63 @@ angle::Result ImageViewHelper::getLevelStorageImageView(Context *context,
                                                         uint32_t layer,
                                                         VkImageUsageFlags imageUsageFlags,
                                                         angle::FormatID formatID,
-                                                        const ImageView **imageViewOut)
+                                                        const ImageViewAndSerial **imageViewOut)
 {
     ASSERT(mImageViewSerial.valid());
 
-    ImageView *imageView =
+    ImageViewAndSerial *imageViewAndSerial =
         GetLevelImageView(&mLevelStorageImageViews, levelVk, image.getLevelCount());
 
-    *imageViewOut = imageView;
-    if (imageView->valid())
+    *imageViewOut = imageViewAndSerial;
+    if (imageViewAndSerial->view.valid())
     {
+        ASSERT(imageViewAndSerial->serial.valid());
         return angle::Result::Continue;
     }
 
     // Create the view.  Note that storage images are not affected by swizzle parameters.
-    return image.initReinterpretedLayerImageView(context, viewType, image.getAspectFlags(),
-                                                 gl::SwizzleState(), imageView, levelVk, 1, layer,
-                                                 image.getLayerCount(), imageUsageFlags, formatID);
+    ANGLE_TRY(image.initReinterpretedLayerImageView(
+        context, viewType, image.getAspectFlags(), gl::SwizzleState(), &imageViewAndSerial->view,
+        levelVk, 1, layer, image.getLayerCount(), imageUsageFlags, formatID));
+    imageViewAndSerial->serial =
+        context->getRenderer()->getResourceSerialFactory().generateImageOrBufferViewSerial();
+
+    return angle::Result::Continue;
 }
 
-angle::Result ImageViewHelper::getLevelLayerStorageImageView(Context *contextVk,
-                                                             const ImageHelper &image,
-                                                             LevelIndex levelVk,
-                                                             uint32_t layer,
-                                                             VkImageUsageFlags imageUsageFlags,
-                                                             angle::FormatID formatID,
-                                                             const ImageView **imageViewOut)
+angle::Result ImageViewHelper::getLevelLayerStorageImageView(
+    Context *contextVk,
+    const ImageHelper &image,
+    LevelIndex levelVk,
+    uint32_t layer,
+    VkImageUsageFlags imageUsageFlags,
+    angle::FormatID formatID,
+    const ImageViewAndSerial **imageViewOut)
 {
     ASSERT(image.valid());
     ASSERT(mImageViewSerial.valid());
     ASSERT(!image.getActualFormat().isBlock);
 
-    ImageView *imageView =
+    ImageViewAndSerial *imageViewAndSerial =
         GetLevelLayerImageView(&mLayerLevelStorageImageViews, levelVk, layer, image.getLevelCount(),
                                GetImageLayerCountForView(image));
-    *imageViewOut = imageView;
+    *imageViewOut = imageViewAndSerial;
 
-    if (imageView->valid())
+    if (imageViewAndSerial->view.valid())
     {
+        ASSERT(imageViewAndSerial->serial.valid());
         return angle::Result::Continue;
     }
 
     // Create the view.  Note that storage images are not affected by swizzle parameters.
     gl::TextureType viewType = Get2DTextureType(1, image.getSamples());
-    return image.initReinterpretedLayerImageView(contextVk, viewType, image.getAspectFlags(),
-                                                 gl::SwizzleState(), imageView, levelVk, 1, layer,
-                                                 1, imageUsageFlags, formatID);
+    ANGLE_TRY(image.initReinterpretedLayerImageView(
+        contextVk, viewType, image.getAspectFlags(), gl::SwizzleState(), &imageViewAndSerial->view,
+        levelVk, 1, layer, 1, imageUsageFlags, formatID));
+    imageViewAndSerial->serial =
+        contextVk->getRenderer()->getResourceSerialFactory().generateImageOrBufferViewSerial();
+
+    return angle::Result::Continue;
 }
 
 angle::Result ImageViewHelper::getLevelLayerDrawImageViewImpl(Context *context,
@@ -12347,16 +12360,16 @@ angle::Result ImageViewHelper::getLevelLayerDrawImageView(Context *context,
                                                 : mLayerLevelDrawImageViews;
 
     // Lazily allocate the storage for image views
-    ImageView *imageView = GetLevelLayerImageView(
+    ImageViewAndSerial *imageView = GetLevelLayerImageView(
         &imageViews, levelVk, layer, image.getLevelCount(), GetImageLayerCountForView(image));
-    *imageViewOut = imageView;
+    *imageViewOut = &imageView->view;
 
-    if (imageView->valid())
+    if (imageView->view.valid())
     {
         return angle::Result::Continue;
     }
 
-    return getLevelLayerDrawImageViewImpl(context, image, levelVk, layer, 1, imageView);
+    return getLevelLayerDrawImageViewImpl(context, image, levelVk, layer, 1, &imageView->view);
 }
 
 angle::Result ImageViewHelper::getLevelDepthOrStencilImageView(Context *context,
@@ -12409,17 +12422,17 @@ angle::Result ImageViewHelper::getLevelLayerDepthOrStencilImageView(Context *con
                                                 : mLayerLevelStencilOnlyImageViews;
 
     // Lazily allocate the storage for image views
-    ImageView *imageView = GetLevelLayerImageView(
+    ImageViewAndSerial *imageView = GetLevelLayerImageView(
         &imageViews, levelVk, layer, image.getLevelCount(), GetImageLayerCountForView(image));
-    *imageViewOut = imageView;
+    *imageViewOut = &imageView->view;
 
-    if (imageView->valid())
+    if (imageView->view.valid())
     {
         return angle::Result::Continue;
     }
 
     return getLevelLayerDepthOrStencilImageViewImpl(context, image, levelVk, layer, 1, aspect,
-                                                    imageView);
+                                                    &imageView->view);
 }
 
 angle::Result ImageViewHelper::getLevelLayerDepthOrStencilImageViewImpl(
