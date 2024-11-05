@@ -1484,7 +1484,7 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
             ANGLE_TRY(
                 contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForBlit));
 
-            const vk::ImageView *copyImageView = nullptr;
+            const vk::ImageViewAndSerial *copyImageView = nullptr;
             ANGLE_TRY(readRenderTarget->getCopyImageView(contextVk, &copyImageView));
             ANGLE_TRY(utilsVk.colorBlitResolve(
                 contextVk, this, &readRenderTarget->getImageForCopy(), copyImageView, params));
@@ -1592,8 +1592,8 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                                                           &params);
 
                 // Get depth- and stencil-only views for reading.
-                const vk::ImageView *depthView   = nullptr;
-                const vk::ImageView *stencilView = nullptr;
+                const vk::ImageViewAndSerial *depthView   = nullptr;
+                const vk::ImageViewAndSerial *stencilView = nullptr;
 
                 if (blitDepthBuffer)
                 {
@@ -1963,7 +1963,7 @@ angle::Result FramebufferVk::resolveColorWithSubpass(ContextVk *contextVk,
     ASSERT(mState.getEnabledDrawBuffers().count() == 1);
     uint32_t drawColorIndexGL = static_cast<uint32_t>(*mState.getEnabledDrawBuffers().begin());
     RenderTargetVk *drawRenderTarget      = mRenderTargetCache.getColors()[drawColorIndexGL];
-    const vk::ImageView *resolveImageView = nullptr;
+    const vk::ImageViewAndSerial *resolveImageView = nullptr;
     ANGLE_TRY(drawRenderTarget->getImageView(contextVk, &resolveImageView));
 
     const gl::Framebuffer *srcFramebuffer = contextVk->getState().getReadFramebuffer();
@@ -1989,7 +1989,7 @@ angle::Result FramebufferVk::resolveDepthStencilWithSubpass(
     VkImageAspectFlags aspects)
 {
     RenderTargetVk *drawRenderTarget      = mRenderTargetCache.getDepthStencil();
-    const vk::ImageView *resolveImageView = nullptr;
+    const vk::ImageViewAndSerial *resolveImageView = nullptr;
     ANGLE_TRY(drawRenderTarget->getImageView(contextVk, &resolveImageView));
 
     vk::RenderPassCommandBufferHelper &renderPassCommands =
@@ -2717,10 +2717,10 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
                 continue;
             }
         }
-        const vk::ImageView *imageView = nullptr;
+        const vk::ImageViewAndSerial *imageView = nullptr;
         ANGLE_TRY(colorRenderTarget->getImageViewWithColorspace(
             context, mCurrentFramebufferDesc.getWriteControlMode(), &imageView));
-        unpackedAttachments->push_back(imageView->getHandle());
+        unpackedAttachments->push_back(imageView->view.getHandle());
 
         packedRenderTargetsInfoOut->emplace_back(
             RenderTargetInfo(colorRenderTarget, RenderTargetImage::Attachment));
@@ -2730,10 +2730,10 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
     RenderTargetVk *depthStencilRenderTarget = getDepthStencilRenderTarget();
     if (depthStencilRenderTarget)
     {
-        const vk::ImageView *imageView = nullptr;
+        const vk::ImageViewAndSerial *imageView = nullptr;
         ANGLE_TRY(depthStencilRenderTarget->getImageView(context, &imageView));
 
-        unpackedAttachments->push_back(imageView->getHandle());
+        unpackedAttachments->push_back(imageView->view.getHandle());
         packedRenderTargetsInfoOut->emplace_back(
             RenderTargetInfo(depthStencilRenderTarget, RenderTargetImage::Attachment));
     }
@@ -2764,7 +2764,7 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
 
         if (colorRenderTarget->hasResolveAttachment())
         {
-            const vk::ImageView *resolveImageView = nullptr;
+            const vk::ImageViewAndSerial *resolveImageView = nullptr;
             ANGLE_TRY(colorRenderTarget->getResolveImageView(context, &resolveImageView));
 
             constexpr size_t kBaseIndex = vk::RenderPassFramebuffer::kColorResolveAttachmentBegin;
@@ -2779,7 +2779,7 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
     // Depth/stencil resolve attachment.
     if (depthStencilRenderTarget && depthStencilRenderTarget->hasResolveAttachment())
     {
-        const vk::ImageView *imageView = nullptr;
+        const vk::ImageViewAndSerial *imageView = nullptr;
         ANGLE_TRY(depthStencilRenderTarget->getResolveImageView(context, &imageView));
 
         (*unpackedAttachments)[vk::RenderPassFramebuffer::kDepthStencilResolveAttachment] =

@@ -228,9 +228,9 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
 
     void releaseOwnershipOfImage(const gl::Context *context);
 
-    const vk::ImageView &getReadImageView(GLenum srgbDecode,
-                                          bool texelFetchStaticUse,
-                                          bool samplerExternal2DY2YEXT) const;
+    const vk::ImageViewAndSerial &getReadImageView(GLenum srgbDecode,
+                                                   bool texelFetchStaticUse,
+                                                   bool samplerExternal2DY2YEXT) const;
 
     angle::Result getBufferView(vk::Context *context,
                                 const vk::Format *imageUniformFormat,
@@ -239,10 +239,10 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
                                 const vk::BufferView **viewOut);
 
     // A special view used for texture copies that shouldn't perform swizzle.
-    const vk::ImageView &getCopyImageView() const;
+    const vk::ImageViewAndSerial &getCopyImageView() const;
     angle::Result getStorageImageView(vk::Context *context,
                                       const gl::ImageUnit &binding,
-                                      const vk::ImageView **imageViewOut);
+                                      const vk::ImageViewAndSerial **imageViewOut);
 
     const vk::SamplerHelper &getSampler(bool isSamplerExternalY2Y) const
     {
@@ -518,7 +518,7 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
                                            bool unpackPremultiplyAlpha,
                                            bool unpackUnmultiplyAlpha,
                                            vk::ImageHelper *srcImage,
-                                           const vk::ImageView *srcView,
+                                           const vk::ImageViewAndSerial *srcView,
                                            SurfaceRotation srcFramebufferRotation);
 
     angle::Result initImage(ContextVk *contextVk,
@@ -547,7 +547,7 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
     angle::Result getLevelLayerImageView(vk::Context *context,
                                          gl::LevelIndex levelGL,
                                          size_t layer,
-                                         const vk::ImageView **imageViewOut);
+                                         const vk::ImageViewAndSerial **imageViewOut);
 
     // Flush image's staged updates for all levels and layers.
     angle::Result flushImageStagedUpdates(ContextVk *contextVk);

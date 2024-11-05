@@ -130,7 +130,7 @@ class CLImageVk : public CLMemoryVk
     bool isStagingBufferInitialized() { return mStagingBufferInitialized; }
     VkExtent3D getImageExtent() { return mExtent; }
     uint8_t *getMappedPtr() { return mMappedMemory; }
-    vk::ImageView &getImageView() { return mImageView; }
+    vk::ImageViewAndSerial &getImageView() { return mImageView; }
     cl_image_format getImageFormat() { return mImageFormat; }
     cl::ImageDescriptor getDesc() { return mDesc; }
 
@@ -149,7 +149,7 @@ class CLImageVk : public CLMemoryVk
     cl_image_format mImageFormat;
     cl::ImageDescriptor mDesc;
     bool mStagingBufferInitialized;
-    vk::ImageView mImageView;
+    vk::ImageViewAndSerial mImageView;
     VkImageViewType mImageViewType;
 };
 

@@ -29,7 +29,7 @@ class OverlayVk : public OverlayImpl
 
     angle::Result onPresent(ContextVk *contextVk,
                             vk::ImageHelper *imageToPresent,
-                            const vk::ImageView *imageToPresentView,
+                            const vk::ImageViewAndSerial *imageToPresentView,
                             bool is90DegreeRotation);
 
     uint32_t getEnabledWidgetCount() const { return mState.getEnabledWidgetCount(); }
@@ -38,7 +38,7 @@ class OverlayVk : public OverlayImpl
     angle::Result createFont(ContextVk *contextVk);
 
     vk::ImageHelper mFontImage;
-    vk::ImageView mFontImageView;
+    vk::ImageViewAndSerial mFontImageView;
 };
 
 }  // namespace rx

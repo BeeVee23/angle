@@ -337,7 +337,7 @@ angle::Result UpdateFullTexturesDescriptorSet(vk::Context *context,
                     sampler ? sampler->getSamplerState() : textureVk->getState().getSamplerState();
 
                 vk::ImageLayout imageLayout    = textureVk->getImage().getCurrentImageLayout();
-                const vk::ImageView &imageView = textureVk->getReadImageView(
+                const vk::ImageViewAndSerial &imageView = textureVk->getReadImageView(
                     samplerState.getSRGBDecode(), samplerUniform.isTexelFetchStaticUse(),
                     isSamplerExternalY2Y);
 

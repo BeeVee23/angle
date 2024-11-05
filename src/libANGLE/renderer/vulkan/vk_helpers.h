@@ -2224,7 +2224,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                      gl::TextureType textureType,
                                      VkImageAspectFlags aspectMask,
                                      const gl::SwizzleState &swizzleMap,
-                                     ImageView *imageViewOut,
+                                     ImageViewAndSerial *imageViewOut,
                                      LevelIndex baseMipLevelVk,
                                      uint32_t levelCount,
                                      uint32_t baseArrayLayer,
@@ -2233,7 +2233,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                               gl::TextureType textureType,
                                               VkImageAspectFlags aspectMask,
                                               const gl::SwizzleState &swizzleMap,
-                                              ImageView *imageViewOut,
+                                              ImageViewAndSerial *imageViewOut,
                                               LevelIndex baseMipLevelVk,
                                               uint32_t levelCount,
                                               uint32_t baseArrayLayer,
@@ -2243,7 +2243,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                                         gl::TextureType textureType,
                                                         VkImageAspectFlags aspectMask,
                                                         const gl::SwizzleState &swizzleMap,
-                                                        ImageView *imageViewOut,
+                                                        ImageViewAndSerial *imageViewOut,
                                                         LevelIndex baseMipLevelVk,
                                                         uint32_t levelCount,
                                                         uint32_t baseArrayLayer,
@@ -2254,7 +2254,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                                   gl::TextureType textureType,
                                                   VkImageAspectFlags aspectMask,
                                                   const gl::SwizzleState &swizzleMap,
-                                                  ImageView *imageViewOut,
+                                                  ImageViewAndSerial *imageViewOut,
                                                   LevelIndex baseMipLevelVk,
                                                   uint32_t levelCount,
                                                   uint32_t baseArrayLayer,
@@ -3174,7 +3174,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                          gl::TextureType textureType,
                                          VkImageAspectFlags aspectMask,
                                          const gl::SwizzleState &swizzleMap,
-                                         ImageView *imageViewOut,
+                                         ImageViewAndSerial *imageViewOut,
                                          LevelIndex baseMipLevelVk,
                                          uint32_t levelCount,
                                          uint32_t baseArrayLayer,
@@ -3345,12 +3345,13 @@ ANGLE_INLINE bool RenderPassCommandBufferHelper::startedAndUsesImageWithBarrier(
 }
 
 // A vector of image views, such as one per level or one per layer.
-using ImageViewVector = std::vector<ImageView>;
+using ImageViewVector = std::vector<ImageViewAndSerial>;
 
 // A vector of vector of image views.  Primary index is layer, secondary index is level.
 using LayerLevelImageViewVector = std::vector<ImageViewVector>;
 
-using SubresourceImageViewMap = angle::HashMap<ImageSubresourceRange, std::unique_ptr<ImageView>>;
+using SubresourceImageViewMap =
+    angle::HashMap<ImageSubresourceRange, std::unique_ptr<ImageViewAndSerial>>;
 
 // Address mode for layers: only possible to access either all layers, or up to
 // IMPLEMENTATION_ANGLE_MULTIVIEW_MAX_VIEWS layers.  This enum uses 0 for all layers and the rest of
@@ -3385,52 +3386,52 @@ class ImageViewHelper final : angle::NonCopyable
     void init(Renderer *renderer);
     void destroy(VkDevice device);
 
-    const ImageView &getLinearReadImageView() const
+    const ImageViewAndSerial &getLinearReadImageView() const
     {
         return getValidReadViewImpl(mPerLevelRangeLinearReadImageViews);
     }
-    const ImageView &getSRGBReadImageView() const
+    const ImageViewAndSerial &getSRGBReadImageView() const
     {
         return getValidReadViewImpl(mPerLevelRangeSRGBReadImageViews);
     }
-    const ImageView &getLinearCopyImageView() const
+    const ImageViewAndSerial &getLinearCopyImageView() const
     {
         return getValidReadViewImpl(mPerLevelRangeLinearCopyImageViews);
     }
-    const ImageView &getSRGBCopyImageView() const
+    const ImageViewAndSerial &getSRGBCopyImageView() const
     {
         return getValidReadViewImpl(mPerLevelRangeSRGBCopyImageViews);
     }
-    const ImageView &getStencilReadImageView() const
+    const ImageViewAndSerial &getStencilReadImageView() const
     {
         return getValidReadViewImpl(mPerLevelRangeStencilReadImageViews);
     }
 
-    const ImageView &getReadImageView() const
+    const ImageViewAndSerial &getReadImageView() const
     {
         return mReadColorspace == ImageViewColorspace::Linear
                    ? getReadViewImpl(mPerLevelRangeLinearReadImageViews)
                    : getReadViewImpl(mPerLevelRangeSRGBReadImageViews);
     }
 
-    const ImageView &getCopyImageView() const
+    const ImageViewAndSerial &getCopyImageView() const
     {
         return mReadColorspace == ImageViewColorspace::Linear
                    ? getReadViewImpl(mPerLevelRangeLinearCopyImageViews)
                    : getReadViewImpl(mPerLevelRangeSRGBCopyImageViews);
     }
 
-    ImageView &getSamplerExternal2DY2YEXTImageView()
+    ImageViewAndSerial &getSamplerExternal2DY2YEXTImageView()
     {
         return getReadViewImpl(mPerLevelRangeSamplerExternal2DY2YEXTImageViews);
     }
 
-    const ImageView &getSamplerExternal2DY2YEXTImageView() const
+    const ImageViewAndSerial &getSamplerExternal2DY2YEXTImageView() const
     {
         return getValidReadViewImpl(mPerLevelRangeSamplerExternal2DY2YEXTImageViews);
     }
 
-    const ImageView &getFragmentShadingRateImageView() const
+    const ImageViewAndSerial &getFragmentShadingRateImageView() const
     {
         return mFragmentShadingRateImageView;
     }
@@ -3481,7 +3482,7 @@ class ImageViewHelper final : angle::NonCopyable
                                            uint32_t layer,
                                            VkImageUsageFlags imageUsageFlags,
                                            angle::FormatID formatID,
-                                           const ImageView **imageViewOut);
+                                           const ImageViewAndSerial **imageViewOut);
 
     // Creates a storage view with a single layer of the level.
     angle::Result getLevelLayerStorageImageView(Context *context,
@@ -3490,7 +3491,7 @@ class ImageViewHelper final : angle::NonCopyable
                                                 uint32_t layer,
                                                 VkImageUsageFlags imageUsageFlags,
                                                 angle::FormatID formatID,
-                                                const ImageView **imageViewOut);
+                                                const ImageViewAndSerial **imageViewOut);
 
     // Creates a draw view with a range of layers of the level.
     angle::Result getLevelDrawImageView(Context *context,
@@ -3498,14 +3499,14 @@ class ImageViewHelper final : angle::NonCopyable
                                         LevelIndex levelVk,
                                         uint32_t layer,
                                         uint32_t layerCount,
-                                        const ImageView **imageViewOut);
+                                        const ImageViewAndSerial **imageViewOut);
 
     // Creates a draw view with a single layer of the level.
     angle::Result getLevelLayerDrawImageView(Context *context,
                                              const ImageHelper &image,
                                              LevelIndex levelVk,
                                              uint32_t layer,
-                                             const ImageView **imageViewOut);
+                                             const ImageViewAndSerial **imageViewOut);
 
     // Creates a depth-xor-stencil view with a range of layers of the level.
     angle::Result getLevelDepthOrStencilImageView(Context *context,
@@ -3514,7 +3515,7 @@ class ImageViewHelper final : angle::NonCopyable
                                                   uint32_t layer,
                                                   uint32_t layerCount,
                                                   VkImageAspectFlagBits aspect,
-                                                  const ImageView **imageViewOut);
+                                                  const ImageViewAndSerial **imageViewOut);
 
     // Creates a  depth-xor-stencil view with a single layer of the level.
     angle::Result getLevelLayerDepthOrStencilImageView(Context *context,
@@ -3522,7 +3523,7 @@ class ImageViewHelper final : angle::NonCopyable
                                                        LevelIndex levelVk,
                                                        uint32_t layer,
                                                        VkImageAspectFlagBits aspect,
-                                                       const ImageView **imageViewOut);
+                                                       const ImageViewAndSerial **imageViewOut);
 
     // Creates a fragment shading rate view.
     angle::Result initFragmentShadingRateView(ContextVk *contextVk, ImageHelper *image);
@@ -3613,13 +3614,13 @@ class ImageViewHelper final : angle::NonCopyable
     }
 
   private:
-    ImageView &getReadImageView()
+    ImageViewAndSerial &getReadImageView()
     {
         return mReadColorspace == ImageViewColorspace::Linear
                    ? getReadViewImpl(mPerLevelRangeLinearReadImageViews)
                    : getReadViewImpl(mPerLevelRangeSRGBReadImageViews);
     }
-    ImageView &getCopyImageView()
+    ImageViewAndSerial &getCopyImageView()
     {
         return mReadColorspace == ImageViewColorspace::Linear
                    ? getReadViewImpl(mPerLevelRangeLinearCopyImageViews)
@@ -3627,7 +3628,8 @@ class ImageViewHelper final : angle::NonCopyable
     }
 
     // Used by public get*ImageView() methods to do proper assert based on vector size and validity
-    inline const ImageView &getValidReadViewImpl(const ImageViewVector &imageViewVector) const
+    inline const ImageViewAndSerial &getValidReadViewImpl(
+        const ImageViewVector &imageViewVector) const
     {
         ASSERT(mCurrentBaseMaxLevelHash < imageViewVector.size() &&
                imageViewVector[mCurrentBaseMaxLevelHash].valid());
@@ -3635,14 +3637,14 @@ class ImageViewHelper final : angle::NonCopyable
     }
 
     // Used by public get*ImageView() methods to do proper assert based on vector size
-    inline const ImageView &getReadViewImpl(const ImageViewVector &imageViewVector) const
+    inline const ImageViewAndSerial &getReadViewImpl(const ImageViewVector &imageViewVector) const
     {
         ASSERT(mCurrentBaseMaxLevelHash < imageViewVector.size());
         return imageViewVector[mCurrentBaseMaxLevelHash];
     }
 
     // Used by private get*ImageView() methods to do proper assert based on vector size
-    inline ImageView &getReadViewImpl(ImageViewVector &imageViewVector)
+    inline ImageViewAndSerial &getReadViewImpl(ImageViewVector &imageViewVector)
     {
         ASSERT(mCurrentBaseMaxLevelHash < imageViewVector.size());
         return imageViewVector[mCurrentBaseMaxLevelHash];
@@ -3653,14 +3655,14 @@ class ImageViewHelper final : angle::NonCopyable
                                                  LevelIndex levelVk,
                                                  uint32_t layer,
                                                  uint32_t layerCount,
-                                                 ImageView *imageViewOut);
+                                                 ImageViewAndSerial *imageViewOut);
     angle::Result getLevelLayerDepthOrStencilImageViewImpl(Context *context,
                                                            const ImageHelper &image,
                                                            LevelIndex levelVk,
                                                            uint32_t layer,
                                                            uint32_t layerCount,
                                                            VkImageAspectFlagBits aspect,
-                                                           ImageView *imageViewOut);
+                                                           ImageViewAndSerial *imageViewOut);
 
     // Creates views with multiple layers and levels.
     angle::Result initReadViewsImpl(ContextVk *contextVk,
@@ -3724,10 +3726,7 @@ class ImageViewHelper final : angle::NonCopyable
     LayerLevelImageViewVector mLayerLevelStorageImageViews;
 
     // Fragment shading rate view
-    ImageView mFragmentShadingRateImageView;
-
-    // Serial for the image view set. getSubresourceSerial combines it with subresource info.
-    ImageOrBufferViewSerial mImageViewSerial;
+    ImageViewAndSerial mFragmentShadingRateImageView;
 };
 
 class BufferViewHelper final : public Resource

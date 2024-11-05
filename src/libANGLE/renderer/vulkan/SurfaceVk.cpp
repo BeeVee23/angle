@@ -3046,20 +3046,20 @@ angle::Result WindowSurfaceVk::getCurrentFramebuffer(ContextVk *contextVk,
     std::array<VkImageView, 3> imageViews = {};
     if (mDepthStencilImage.valid())
     {
-        const vk::ImageView *imageView = nullptr;
+        const vk::ImageViewAndSerial *imageView = nullptr;
         ANGLE_TRY(mDepthStencilRenderTarget.getImageView(contextVk, &imageView));
         imageViews[1] = imageView->getHandle();
     }
 
     if (isMultiSampled())
     {
-        const vk::ImageView *imageView = nullptr;
+        const vk::ImageViewAndSerial *imageView = nullptr;
         ANGLE_TRY(mColorRenderTarget.getImageView(contextVk, &imageView));
         imageViews[0] = imageView->getHandle();
     }
     else
     {
-        const vk::ImageView *imageView = nullptr;
+        const vk::ImageViewAndSerial *imageView = nullptr;
         ANGLE_TRY(swapchainImage.imageViews.getLevelLayerDrawImageView(
             contextVk, *swapchainImage.image, vk::LevelIndex(0), 0, &imageView));
         imageViews[0] = imageView->getHandle();
@@ -3163,7 +3163,7 @@ angle::Result WindowSurfaceVk::drawOverlay(ContextVk *contextVk, SwapchainImage 
     OverlayVk *overlayVk           = vk::GetImpl(overlay);
 
     // Draw overlay
-    const vk::ImageView *imageView = nullptr;
+    const vk::ImageViewAndSerial *imageView = nullptr;
     ANGLE_TRY(image->imageViews.getLevelLayerDrawImageView(contextVk, *image->image,
                                                            vk::LevelIndex(0), 0, &imageView));
     ANGLE_TRY(overlayVk->onPresent(contextVk, image->image.get(), imageView,

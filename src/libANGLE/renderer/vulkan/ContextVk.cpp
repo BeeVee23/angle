@@ -4651,7 +4651,7 @@ angle::Result ContextVk::optimizeRenderPassForPresent(vk::ImageViewHelper *color
         ASSERT(!mRenderPassCommands->getFramebuffer().hasColorResolveAttachment(0));
 
         // Add the resolve attachment to the render pass
-        const vk::ImageView *resolveImageView = nullptr;
+        const vk::ImageViewAndSerial *resolveImageView = nullptr;
         ANGLE_TRY(colorImageView->getLevelLayerDrawImageView(this, *colorImage, vk::LevelIndex(0),
                                                              0, &resolveImageView));
 

@@ -121,7 +121,7 @@ void RenderTargetVk::onColorDraw(ContextVk *contextVk,
 void RenderTargetVk::onColorResolve(ContextVk *contextVk,
                                     uint32_t framebufferLayerCount,
                                     size_t readColorIndexGL,
-                                    const vk::ImageView &view)
+                                    const vk::ImageViewAndSerial &view)
 {
     ASSERT(!mImage->getActualFormat().hasDepthOrStencilBits());
     ASSERT(framebufferLayerCount <= mLayerCount);
@@ -147,7 +147,7 @@ void RenderTargetVk::onDepthStencilDraw(ContextVk *contextVk, uint32_t framebuff
 void RenderTargetVk::onDepthStencilResolve(ContextVk *contextVk,
                                            uint32_t framebufferLayerCount,
                                            VkImageAspectFlags aspects,
-                                           const vk::ImageView &view)
+                                           const vk::ImageViewAndSerial &view)
 {
     ASSERT(mImage->getActualFormat().hasDepthOrStencilBits());
     ASSERT(framebufferLayerCount <= mLayerCount);
@@ -184,7 +184,7 @@ const vk::ImageHelper &RenderTargetVk::getResolveImageForRenderPass() const
 angle::Result RenderTargetVk::getImageViewImpl(vk::Context *context,
                                                const vk::ImageHelper &image,
                                                vk::ImageViewHelper *imageViews,
-                                               const vk::ImageView **imageViewOut) const
+                                               const vk::ImageViewAndSerial **imageViewOut) const
 {
     ASSERT(image.valid() && imageViews);
     vk::LevelIndex levelVk = image.toVkLevel(getLevelIndexForImage(image));
@@ -200,15 +200,16 @@ angle::Result RenderTargetVk::getImageViewImpl(vk::Context *context,
 }
 
 angle::Result RenderTargetVk::getImageView(vk::Context *context,
-                                           const vk::ImageView **imageViewOut) const
+                                           const vk::ImageViewAndSerial **imageViewOut) const
 {
     ASSERT(mImage);
     return getImageViewImpl(context, *mImage, mImageViews, imageViewOut);
 }
 
-angle::Result RenderTargetVk::getImageViewWithColorspace(vk::Context *context,
-                                                         gl::SrgbWriteControlMode mode,
-                                                         const vk::ImageView **imageViewOut) const
+angle::Result RenderTargetVk::getImageViewWithColorspace(
+    vk::Context *context,
+    gl::SrgbWriteControlMode mode,
+    const vk::ImageViewAndSerial **imageViewOut) const
 {
     ASSERT(mImage);
     mImageViews->updateSrgbWiteControlMode(*mImage, mode);
@@ -216,15 +217,16 @@ angle::Result RenderTargetVk::getImageViewWithColorspace(vk::Context *context,
 }
 
 angle::Result RenderTargetVk::getResolveImageView(vk::Context *context,
-                                                  const vk::ImageView **imageViewOut) const
+                                                  const vk::ImageViewAndSerial **imageViewOut) const
 {
     ASSERT(mResolveImage);
     return getImageViewImpl(context, *mResolveImage, mResolveImageViews, imageViewOut);
 }
 
-angle::Result RenderTargetVk::getDepthOrStencilImageView(vk::Context *context,
-                                                         VkImageAspectFlagBits aspect,
-                                                         const vk::ImageView **imageViewOut) const
+angle::Result RenderTargetVk::getDepthOrStencilImageView(
+    vk::Context *context,
+    VkImageAspectFlagBits aspect,
+    const vk::ImageViewAndSerial **imageViewOut) const
 {
     ASSERT(mImage);
     return getDepthOrStencilImageViewImpl(context, *mImage, mImageViews, aspect, imageViewOut);
@@ -233,7 +235,7 @@ angle::Result RenderTargetVk::getDepthOrStencilImageView(vk::Context *context,
 angle::Result RenderTargetVk::getDepthOrStencilImageViewForCopy(
     vk::Context *context,
     VkImageAspectFlagBits aspect,
-    const vk::ImageView **imageViewOut) const
+    const vk::ImageViewAndSerial **imageViewOut) const
 {
     return isResolveImageOwnerOfData()
                ? getResolveDepthOrStencilImageView(context, aspect, imageViewOut)
@@ -243,7 +245,7 @@ angle::Result RenderTargetVk::getDepthOrStencilImageViewForCopy(
 angle::Result RenderTargetVk::getResolveDepthOrStencilImageView(
     vk::Context *context,
     VkImageAspectFlagBits aspect,
-    const vk::ImageView **imageViewOut) const
+    const vk::ImageViewAndSerial **imageViewOut) const
 {
     ASSERT(mResolveImage);
     return getDepthOrStencilImageViewImpl(context, *mResolveImage, mResolveImageViews, aspect,
@@ -255,7 +257,7 @@ angle::Result RenderTargetVk::getDepthOrStencilImageViewImpl(
     const vk::ImageHelper &image,
     vk::ImageViewHelper *imageViews,
     VkImageAspectFlagBits aspect,
-    const vk::ImageView **imageViewOut) const
+    const vk::ImageViewAndSerial **imageViewOut) const
 {
     // If the image has only one aspect, the usual view is sufficient.
     if (image.getAspectFlags() == aspect)
@@ -292,7 +294,7 @@ vk::ImageHelper *RenderTargetVk::getOwnerOfData() const
 }
 
 angle::Result RenderTargetVk::getCopyImageView(vk::Context *context,
-                                               const vk::ImageView **imageViewOut) const
+                                               const vk::ImageViewAndSerial **imageViewOut) const
 {
     const vk::ImageViewHelper *imageViews =
         isResolveImageOwnerOfData() ? mResolveImageViews : mImageViews;

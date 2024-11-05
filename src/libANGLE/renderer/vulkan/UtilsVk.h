@@ -279,18 +279,18 @@ class UtilsVk : angle::NonCopyable
     angle::Result colorBlitResolve(ContextVk *contextVk,
                                    FramebufferVk *framebuffer,
                                    vk::ImageHelper *src,
-                                   const vk::ImageView *srcView,
+                                   const vk::ImageViewAndSerial *srcView,
                                    const BlitResolveParameters &params);
     angle::Result depthStencilBlitResolve(ContextVk *contextVk,
                                           FramebufferVk *framebuffer,
                                           vk::ImageHelper *src,
-                                          const vk::ImageView *srcDepthView,
-                                          const vk::ImageView *srcStencilView,
+                                          const vk::ImageViewAndSerial *srcDepthView,
+                                          const vk::ImageViewAndSerial *srcStencilView,
                                           const BlitResolveParameters &params);
     angle::Result stencilBlitResolveNoShaderExport(ContextVk *contextVk,
                                                    FramebufferVk *framebuffer,
                                                    vk::ImageHelper *src,
-                                                   const vk::ImageView *srcStencilView,
+                                                   const vk::ImageViewAndSerial *srcStencilView,
                                                    const BlitResolveParameters &params);
 
     angle::Result clearImage(ContextVk *contextVk,
@@ -299,9 +299,9 @@ class UtilsVk : angle::NonCopyable
 
     angle::Result copyImage(ContextVk *contextVk,
                             vk::ImageHelper *dst,
-                            const vk::ImageView *dstView,
+                            const vk::ImageViewAndSerial *dstView,
                             vk::ImageHelper *src,
-                            const vk::ImageView *srcView,
+                            const vk::ImageViewAndSerial *srcView,
                             const CopyImageParameters &params);
 
     angle::Result copyImageBits(ContextVk *contextVk,
@@ -327,10 +327,10 @@ class UtilsVk : angle::NonCopyable
                                    const VkBufferImageCopy *copyRegion);
 
     using GenerateMipmapDestLevelViews =
-        std::array<const vk::ImageView *, kGenerateMipmapMaxLevels>;
+        std::array<const vk::ImageViewAndSerial *, kGenerateMipmapMaxLevels>;
     angle::Result generateMipmap(ContextVk *contextVk,
                                  vk::ImageHelper *src,
-                                 const vk::ImageView *srcLevelZeroView,
+                                 const vk::ImageViewAndSerial *srcLevelZeroView,
                                  vk::ImageHelper *dst,
                                  const GenerateMipmapDestLevelViews &dstLevelViews,
                                  const vk::Sampler &sampler,
@@ -349,9 +349,9 @@ class UtilsVk : angle::NonCopyable
                               vk::BufferHelper *textWidgetsBuffer,
                               vk::BufferHelper *graphWidgetsBuffer,
                               vk::ImageHelper *font,
-                              const vk::ImageView *fontView,
+                              const vk::ImageViewAndSerial *fontView,
                               vk::ImageHelper *dst,
-                              const vk::ImageView *dstView,
+                              const vk::ImageViewAndSerial *dstView,
                               const OverlayDrawParameters &params);
 
     // Fragment shading rate utility
@@ -657,7 +657,7 @@ class UtilsVk : angle::NonCopyable
 
     angle::Result startRenderPass(ContextVk *contextVk,
                                   vk::ImageHelper *image,
-                                  const vk::ImageView *imageView,
+                                  const vk::ImageViewAndSerial *imageView,
                                   const vk::RenderPassDesc &renderPassDesc,
                                   const gl::Rectangle &renderArea,
                                   const VkImageAspectFlags aspectFlags,
@@ -679,9 +679,9 @@ class UtilsVk : angle::NonCopyable
     angle::Result blitResolveImpl(ContextVk *contextVk,
                                   FramebufferVk *framebuffer,
                                   vk::ImageHelper *src,
-                                  const vk::ImageView *srcColorView,
-                                  const vk::ImageView *srcDepthView,
-                                  const vk::ImageView *srcStencilView,
+                                  const vk::ImageViewAndSerial *srcColorView,
+                                  const vk::ImageViewAndSerial *srcDepthView,
+                                  const vk::ImageViewAndSerial *srcStencilView,
                                   const BlitResolveParameters &params);
 
     // Allocates a single descriptor set.

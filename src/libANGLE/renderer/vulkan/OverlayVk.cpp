@@ -27,7 +27,7 @@ void OverlayVk::onDestroy(const gl::Context *context)
     VkDevice device        = renderer->getDevice();
 
     mFontImage.destroy(renderer);
-    mFontImageView.destroy(device);
+    mFontImageView.view.destroy(device);
 }
 
 angle::Result OverlayVk::createFont(ContextVk *contextVk)
@@ -108,7 +108,7 @@ angle::Result OverlayVk::createFont(ContextVk *contextVk)
 
 angle::Result OverlayVk::onPresent(ContextVk *contextVk,
                                    vk::ImageHelper *imageToPresent,
-                                   const vk::ImageView *imageToPresentView,
+                                   const vk::ImageViewAndSerial *imageToPresentView,
                                    bool is90DegreeRotation)
 {
     if (mState.getEnabledWidgetCount() == 0)
