@@ -129,6 +129,8 @@ namespace vk
 {
 class Renderer;
 
+using FrameID = uint32_t;
+
 // Used for memory allocation tracking.
 enum class MemoryAllocationType;
 

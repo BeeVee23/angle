@@ -7821,12 +7821,7 @@ angle::Result ContextVk::flushImpl(const vk::Semaphore *signalSemaphore,
                          renderPassClosureReason == RenderPassClosureReason::EGLSwapBuffers;
     if (frameBoundary)
     {
-        if (mShareGroupVk->isDueForBufferPoolPrune(mRenderer))
-        {
-            mShareGroupVk->pruneDefaultBufferPools(mRenderer);
-        }
-        // Always clean up grabage and destroy the excessive free list at frame boundary.
-        mShareGroupVk->cleanupRefCountedEventGarbage(mRenderer);
+        mShareGroupVk->onFrameBoundarySubmission();
     }
 
     // Since we just flushed, deferred flush is no longer deferred.

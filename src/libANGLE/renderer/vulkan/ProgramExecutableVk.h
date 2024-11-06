@@ -214,21 +214,21 @@ class ProgramExecutableVk : public ProgramExecutableImpl
         DescriptorSetLayoutCache *descriptorSetLayoutCache,
         vk::DescriptorSetArray<vk::MetaDescriptorPool> *metaDescriptorPools);
 
-    angle::Result updateTexturesDescriptorSet(vk::Context *context,
+    angle::Result updateTexturesDescriptorSet(ContextVk *contextVk,
                                               const gl::ActiveTextureArray<TextureVk *> &textures,
                                               const gl::SamplerBindingVector &samplers,
                                               PipelineType pipelineType,
                                               UpdateDescriptorSetsBuilder *updateBuilder);
 
     angle::Result updateShaderResourcesDescriptorSet(
-        vk::Context *context,
+        ContextVk *contextVk,
         UpdateDescriptorSetsBuilder *updateBuilder,
         const vk::WriteDescriptorDescs &writeDescriptorDescs,
         const vk::DescriptorSetDescBuilder &shaderResourcesDesc,
         vk::SharedDescriptorSetCacheKey *newSharedCacheKeyOut);
 
     angle::Result updateUniformsAndXfbDescriptorSet(
-        vk::Context *context,
+        ContextVk *contextVk,
         UpdateDescriptorSetsBuilder *updateBuilder,
         const vk::WriteDescriptorDescs &writeDescriptorDescs,
         vk::BufferHelper *defaultUniformBuffer,
@@ -236,7 +236,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
         vk::SharedDescriptorSetCacheKey *sharedCacheKeyOut);
 
     template <typename CommandBufferT>
-    angle::Result bindDescriptorSets(vk::Context *context,
+    angle::Result bindDescriptorSets(ContextVk *contextVk,
                                      vk::CommandBufferHelperCommon *commandBufferHelper,
                                      CommandBufferT *commandBuffer,
                                      PipelineType pipelineType);
@@ -494,7 +494,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
                                               vk::PipelineHelper *placeholderPipelineHelper);
     void waitForPostLinkTasksImpl(ContextVk *contextVk);
 
-    angle::Result getOrAllocateDescriptorSet(vk::Context *context,
+    angle::Result getOrAllocateDescriptorSet(ContextVk *contextVk,
                                              UpdateDescriptorSetsBuilder *updateBuilder,
                                              const vk::DescriptorSetDescBuilder &descriptorSetDesc,
                                              const vk::WriteDescriptorDescs &writeDescriptorDescs,

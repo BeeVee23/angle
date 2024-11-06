@@ -1876,17 +1876,19 @@ void ProgramExecutableVk::resolvePrecisionMismatch(const gl::ProgramMergedVaryin
 }
 
 angle::Result ProgramExecutableVk::getOrAllocateDescriptorSet(
-    vk::Context *context,
+    ContextVk *contextVk,
     UpdateDescriptorSetsBuilder *updateBuilder,
     const vk::DescriptorSetDescBuilder &descriptorSetDesc,
     const vk::WriteDescriptorDescs &writeDescriptorDescs,
     DescriptorSetIndex setIndex,
     vk::SharedDescriptorSetCacheKey *newSharedCacheKeyOut)
 {
-    if (context->getFeatures().descriptorSetCache.enabled)
+    vk::Renderer *renderer = contextVk->getRenderer();
+
+    if (renderer->getFeatures().descriptorSetCache.enabled)
     {
         ANGLE_TRY(mDynamicDescriptorPools[setIndex]->getOrAllocateDescriptorSet(
-            context, descriptorSetDesc.getDesc(), mDescriptorSetLayouts[setIndex].get(),
+            contextVk, descriptorSetDesc.getDesc(), mDescriptorSetLayouts[setIndex].get(),
             &mDescriptorSets[setIndex], newSharedCacheKeyOut));
         ASSERT(mDescriptorSets[setIndex]);
         mDescriptorPools[setIndex] = mDescriptorSets[setIndex]->getPool();
@@ -1894,19 +1896,17 @@ angle::Result ProgramExecutableVk::getOrAllocateDescriptorSet(
         if (*newSharedCacheKeyOut != nullptr)
         {
             // Cache miss. A new cache entry has been created.
-            descriptorSetDesc.updateDescriptorSet(context->getRenderer(), writeDescriptorDescs,
-                                                  updateBuilder,
+            descriptorSetDesc.updateDescriptorSet(renderer, writeDescriptorDescs, updateBuilder,
                                                   mDescriptorSets[setIndex]->getDescriptorSet());
         }
     }
     else
     {
         ANGLE_TRY(mDynamicDescriptorPools[setIndex]->allocateDescriptorSet(
-            context, mDescriptorSetLayouts[setIndex].get(), &mDescriptorSets[setIndex]));
+            contextVk, mDescriptorSetLayouts[setIndex].get(), &mDescriptorSets[setIndex]));
         ASSERT(mDescriptorSets[setIndex]);
 
-        descriptorSetDesc.updateDescriptorSet(context->getRenderer(), writeDescriptorDescs,
-                                              updateBuilder,
+        descriptorSetDesc.updateDescriptorSet(renderer, writeDescriptorDescs, updateBuilder,
                                               mDescriptorSets[setIndex]->getDescriptorSet());
     }
 
@@ -1914,7 +1914,7 @@ angle::Result ProgramExecutableVk::getOrAllocateDescriptorSet(
 }
 
 angle::Result ProgramExecutableVk::updateShaderResourcesDescriptorSet(
-    vk::Context *context,
+    ContextVk *contextVk,
     UpdateDescriptorSetsBuilder *updateBuilder,
     const vk::WriteDescriptorDescs &writeDescriptorDescs,
     const vk::DescriptorSetDescBuilder &shaderResourcesDesc,
@@ -1926,7 +1926,7 @@ angle::Result ProgramExecutableVk::updateShaderResourcesDescriptorSet(
         return angle::Result::Continue;
     }
 
-    ANGLE_TRY(getOrAllocateDescriptorSet(context, updateBuilder, shaderResourcesDesc,
+    ANGLE_TRY(getOrAllocateDescriptorSet(contextVk, updateBuilder, shaderResourcesDesc,
                                          writeDescriptorDescs, DescriptorSetIndex::ShaderResource,
                                          newSharedCacheKeyOut));
 
@@ -1942,7 +1942,7 @@ angle::Result ProgramExecutableVk::updateShaderResourcesDescriptorSet(
 }
 
 angle::Result ProgramExecutableVk::updateUniformsAndXfbDescriptorSet(
-    vk::Context *context,
+    ContextVk *contextVk,
     UpdateDescriptorSetsBuilder *updateBuilder,
     const vk::WriteDescriptorDescs &writeDescriptorDescs,
     vk::BufferHelper *defaultUniformBuffer,
@@ -1958,13 +1958,13 @@ angle::Result ProgramExecutableVk::updateUniformsAndXfbDescriptorSet(
 }
 
 angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
-    vk::Context *context,
+    ContextVk *contextVk,
     const gl::ActiveTextureArray<TextureVk *> &textures,
     const gl::SamplerBindingVector &samplers,
     PipelineType pipelineType,
     UpdateDescriptorSetsBuilder *updateBuilder)
 {
-    if (context->getFeatures().descriptorSetCache.enabled)
+    if (contextVk->getFeatures().descriptorSetCache.enabled)
     {
         vk::SharedDescriptorSetCacheKey newSharedCacheKey;
 
@@ -1973,10 +1973,10 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
         // unique signature for each descriptor set. This allows us to keep a cache of descriptor
         // sets and avoid calling vkAllocateDesctiporSets each texture update.
         vk::DescriptorSetDescBuilder descriptorBuilder;
-        descriptorBuilder.updatePreCacheActiveTextures(context, *mExecutable, textures, samplers);
+        descriptorBuilder.updatePreCacheActiveTextures(contextVk, *mExecutable, textures, samplers);
 
         ANGLE_TRY(mDynamicDescriptorPools[DescriptorSetIndex::Texture]->getOrAllocateDescriptorSet(
-            context, descriptorBuilder.getDesc(),
+            contextVk, descriptorBuilder.getDesc(),
             mDescriptorSetLayouts[DescriptorSetIndex::Texture].get(),
             &mDescriptorSets[DescriptorSetIndex::Texture], &newSharedCacheKey));
         ASSERT(mDescriptorSets[DescriptorSetIndex::Texture]);
@@ -1986,7 +1986,7 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
         if (newSharedCacheKey != nullptr)
         {
             ANGLE_TRY(UpdateFullTexturesDescriptorSet(
-                context, mVariableInfoMap, mTextureWriteDescriptorDescs, updateBuilder,
+                contextVk, mVariableInfoMap, mTextureWriteDescriptorDescs, updateBuilder,
                 *mExecutable, textures, samplers,
                 mDescriptorSets[DescriptorSetIndex::Texture]->getDescriptorSet()));
 
@@ -2001,12 +2001,12 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
     else
     {
         ANGLE_TRY(mDynamicDescriptorPools[DescriptorSetIndex::Texture]->allocateDescriptorSet(
-            context, mDescriptorSetLayouts[DescriptorSetIndex::Texture].get(),
+            contextVk, mDescriptorSetLayouts[DescriptorSetIndex::Texture].get(),
             &mDescriptorSets[DescriptorSetIndex::Texture]));
         ASSERT(mDescriptorSets[DescriptorSetIndex::Texture]);
 
         ANGLE_TRY(UpdateFullTexturesDescriptorSet(
-            context, mVariableInfoMap, mTextureWriteDescriptorDescs, updateBuilder, *mExecutable,
+            contextVk, mVariableInfoMap, mTextureWriteDescriptorDescs, updateBuilder, *mExecutable,
             textures, samplers, mDescriptorSets[DescriptorSetIndex::Texture]->getDescriptorSet()));
     }
 
@@ -2015,7 +2015,7 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
 
 template <typename CommandBufferT>
 angle::Result ProgramExecutableVk::bindDescriptorSets(
-    vk::Context *context,
+    ContextVk *contextVk,
     vk::CommandBufferHelperCommon *commandBufferHelper,
     CommandBufferT *commandBuffer,
     PipelineType pipelineType)
@@ -2077,6 +2077,7 @@ angle::Result ProgramExecutableVk::bindDescriptorSets(
         }
 
         commandBufferHelper->retainResource(mDescriptorSets[descriptorSetIndex].get());
+        mDescriptorSets[descriptorSetIndex]->updateFrameID(contextVk->getCurrentFrameID());
         if (mDescriptorPools[descriptorSetIndex])
         {
             commandBufferHelper->retainResource(mDescriptorPools[descriptorSetIndex].get());
@@ -2087,12 +2088,12 @@ angle::Result ProgramExecutableVk::bindDescriptorSets(
 }
 
 template angle::Result ProgramExecutableVk::bindDescriptorSets<vk::priv::SecondaryCommandBuffer>(
-    vk::Context *context,
+    ContextVk *contextVk,
     vk::CommandBufferHelperCommon *commandBufferHelper,
     vk::priv::SecondaryCommandBuffer *commandBuffer,
     PipelineType pipelineType);
 template angle::Result ProgramExecutableVk::bindDescriptorSets<vk::VulkanSecondaryCommandBuffer>(
-    vk::Context *context,
+    ContextVk *contextVk,
     vk::CommandBufferHelperCommon *commandBufferHelper,
     vk::VulkanSecondaryCommandBuffer *commandBuffer,
     PipelineType pipelineType);
