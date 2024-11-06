@@ -125,6 +125,8 @@ constexpr uint32_t kAttributeOffsetMaxBits = 15;
 constexpr uint32_t kInvalidMemoryTypeIndex = UINT32_MAX;
 constexpr uint32_t kInvalidMemoryHeapIndex = UINT32_MAX;
 
+using FrameID = uint32_t;
+
 namespace vk
 {
 class Renderer;
@@ -944,6 +946,8 @@ class SharedPtr final
     }
 
     bool owner_equal(const SharedPtr<T> &other) const { return mRefCounted == other.mRefCounted; }
+
+    uint32_t getRefCount() const { return mRefCounted->getRefCount(); }
 
   private:
     void releaseRef()
