@@ -37,7 +37,7 @@ class TextureUpload
 class ShareGroupVk : public ShareGroupImpl
 {
   public:
-    ShareGroupVk(const egl::ShareGroupState &state);
+    ShareGroupVk(const egl::ShareGroupState &state, vk::Renderer *renderer);
     void onDestroy(const egl::Display *display) override;
 
     void onContextAdd() override;
@@ -64,8 +64,6 @@ class ShareGroupVk : public ShareGroupImpl
                                          VkDeviceSize size,
                                          uint32_t memoryTypeIndex,
                                          BufferUsageType usageType);
-    void pruneDefaultBufferPools(vk::Renderer *renderer);
-    bool isDueForBufferPoolPrune(vk::Renderer *renderer);
 
     void calculateTotalBufferCount(size_t *bufferCount, VkDeviceSize *totalSize) const;
     void logBufferPools() const;
@@ -100,22 +98,26 @@ class ShareGroupVk : public ShareGroupImpl
     {
         return &mRefCountedEventsGarbageRecycler;
     }
-    void cleanupRefCountedEventGarbage(vk::Renderer *renderer)
-    {
-        mRefCountedEventsGarbageRecycler.cleanup(renderer);
-    }
-    void cleanupExcessiveRefCountedEventGarbage(vk::Renderer *renderer)
+    void cleanupRefCountedEventGarbage() { mRefCountedEventsGarbageRecycler.cleanup(mRenderer); }
+    void cleanupExcessiveRefCountedEventGarbage()
     {
         // TODO: b/336844257 needs tune.
         constexpr size_t kExcessiveGarbageCountThreshold = 256;
         if (mRefCountedEventsGarbageRecycler.getGarbageCount() > kExcessiveGarbageCountThreshold)
         {
-            mRefCountedEventsGarbageRecycler.cleanup(renderer);
+            mRefCountedEventsGarbageRecycler.cleanup(mRenderer);
         }
     }
 
+    void onFrameBoundarySubmission();
+    FrameID getCurrentFrameID() const { return mCurrentFrameID; }
+
   private:
     angle::Result updateContextsPriority(ContextVk *contextVk, egl::ContextPriority newPriority);
+    void pruneDefaultBufferPools();
+    bool isDueForBufferPoolPrune();
+
+    vk::Renderer *mRenderer;
 
     // VkFramebuffer caches
     FramebufferCache mFramebufferCache;
@@ -162,6 +164,10 @@ class ShareGroupVk : public ShareGroupImpl
 
     // Holds RefCountedEvent that are free and ready to reuse
     vk::RefCountedEventsGarbageRecycler mRefCountedEventsGarbageRecycler;
+
+    // Monotonically incrementing integer number tracking user issued glFlush/glFinish/eglSwap i.e.
+    // frame boundary calls. It can be used for heuristic purpose.
+    FrameID mCurrentFrameID;
 };
 }  // namespace rx
 
