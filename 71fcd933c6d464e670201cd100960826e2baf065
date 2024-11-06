@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b786903_28674d1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-06T23:06:18Z",
+      "side": 1,
+      "message": "FYI there are other objects that are context-local; VAOs, PPOs, Transform Feedback Objects, and Query Objects. You\u0027d probably want to (in a future change) track all of those per context.",
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
