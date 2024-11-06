@@ -32,6 +32,12 @@ namespace vk
 {
 namespace
 {
+// Anything with frame id less than  current frame id minus kMaxFrameIDDistanceToKeep is subjected
+// to be evicted
+constexpr FrameID kMaxFrameIDDistanceToKeep = 0;  // 10;
+// DescriptorSet cache maximum size. Once exceed, we will try to evict the oldest cache.
+constexpr FrameID kMaxDescriptorSetCacheCount = 0;  // 1000;
+
 // ANGLE_robust_resource_initialization requires color textures to be initialized to zero.
 constexpr VkClearColorValue kRobustInitColorValue = {{0, 0, 0, 0}};
 // When emulating a texture, we want the emulated channels to be 0, with alpha 1.
@@ -4226,6 +4232,7 @@ void DescriptorSetHelper::destroy()
 {
     if (valid())
     {
+        ASSERT(!mPool->cached(*this));
         // Since the pool is created without VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT, we
         // don't call vkFreeDescriptorSets. We always add to garbage list so that it can be
         // recycled.
@@ -4235,13 +4242,10 @@ void DescriptorSetHelper::destroy()
 }
 
 // DescriptorPoolHelper implementation.
-DescriptorPoolHelper::DescriptorPoolHelper() : mValidDescriptorSets(0), mFreeDescriptorSets(0) {}
+DescriptorPoolHelper::DescriptorPoolHelper() : mMaxDescriptorSets(0), mFreeDescriptorSets(0) {}
 
 DescriptorPoolHelper::~DescriptorPoolHelper()
 {
-    // Caller must have already freed all caches. Clear call will assert that.
-    mDescriptorSetCacheManager.clear();
-    ASSERT(mDescriptorSetGarbageList.empty());
 }
 
 angle::Result DescriptorPoolHelper::init(Context *context,
@@ -4250,14 +4254,8 @@ angle::Result DescriptorPoolHelper::init(Context *context,
 {
     Renderer *renderer = context->getRenderer();
 
-    // If there are descriptorSet garbage, they no longer relevant since the entire pool is going to
-    // be destroyed.
-    mDescriptorSetCacheManager.destroyKeys(renderer);
-    mDescriptorSetGarbageList.clear();
-
     if (mDescriptorPool.valid())
     {
-        ASSERT(renderer->hasResourceUseFinished(getResourceUse()));
         mDescriptorPool.destroy(renderer->getDevice());
     }
 
@@ -4276,7 +4274,7 @@ angle::Result DescriptorPoolHelper::init(Context *context,
     descriptorPoolInfo.poolSizeCount              = static_cast<uint32_t>(poolSizes.size());
     descriptorPoolInfo.pPoolSizes                 = poolSizes.data();
 
-    mValidDescriptorSets = 0;
+    mMaxDescriptorSets   = maxSets;
     mFreeDescriptorSets  = maxSets;
 
     ANGLE_VK_TRY(context, mDescriptorPool.init(renderer->getDevice(), descriptorPoolInfo));
@@ -4286,22 +4284,12 @@ angle::Result DescriptorPoolHelper::init(Context *context,
 
 void DescriptorPoolHelper::destroy(Renderer *renderer)
 {
-    mDescriptorSetCacheManager.destroyKeys(renderer);
-    resetGarbage();
-    ASSERT(renderer->hasResourceUseFinished(mUse));
-    ASSERT(mDescriptorSetGarbageList.empty());
     mDescriptorPool.destroy(renderer->getDevice());
 }
 
 void DescriptorPoolHelper::release(Renderer *renderer)
 {
-    resetGarbage();
-    ASSERT(mDescriptorSetGarbageList.empty());
-
-    GarbageObjects garbageObjects;
-    garbageObjects.emplace_back(GetGarbage(&mDescriptorPool));
-    renderer->collectGarbage(mUse, std::move(garbageObjects));
-    mUse.reset();
+    destroy(renderer);
 }
 
 bool DescriptorPoolHelper::allocateVkDescriptorSet(Context *context,
@@ -4322,42 +4310,17 @@ bool DescriptorPoolHelper::allocateVkDescriptorSet(Context *context,
         // If fail, it means our own accounting has a bug.
         ASSERT(result == VK_SUCCESS);
         mFreeDescriptorSets--;
-        mValidDescriptorSets++;
         return true;
     }
 
-    return false;
-}
-
-bool DescriptorPoolHelper::recycleGarbage(Renderer *renderer,
-                                          DescriptorSetPointer *descriptorSetOut)
-{
-    // Try to reuse descriptorSet garbage first
-    if (!mDescriptorSetGarbageList.empty())
-    {
-        DescriptorSetPointer &garbage = mDescriptorSetGarbageList.front();
-        if (renderer->hasResourceUseFinished(garbage->getResourceUse()))
-        {
-            *descriptorSetOut = std::move(garbage);
-            mDescriptorSetGarbageList.pop_front();
-            mValidDescriptorSets++;
-            return true;
-        }
-    }
     return false;
 }
 
 bool DescriptorPoolHelper::allocateDescriptorSet(Context *context,
                                                  const DescriptorSetLayout &descriptorSetLayout,
-                                                 const DescriptorPoolPointer &pool,
+                                                 DynamicDescriptorPool *pool,
                                                  DescriptorSetPointer *descriptorSetOut)
 {
-    ASSERT(pool.get() == this);
-    if (recycleGarbage(context->getRenderer(), descriptorSetOut))
-    {
-        return true;
-    }
-
     VkDescriptorSet descriptorSet;
     if (allocateVkDescriptorSet(context, descriptorSetLayout, &descriptorSet))
     {
@@ -4368,25 +4331,6 @@ bool DescriptorPoolHelper::allocateDescriptorSet(Context *context,
     return false;
 }
 
-void DescriptorPoolHelper::resetGarbage()
-{
-    while (!mDescriptorSetGarbageList.empty())
-    {
-        DescriptorSetPointer &garbage = mDescriptorSetGarbageList.front();
-        ASSERT(garbage.unique());
-        ASSERT(garbage->valid());
-        // Because we do not use VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT when pool is
-        // created, We can't free each individual descriptor set before destroying the pool, we
-        // simply clear the descriptorSet and the mPool weak pointer so that
-        // DescriptorSetHelper::destroy will not find it the garbage being valid  and try to add to
-        // garbage list again.
-        garbage->mDescriptorSet = VK_NULL_HANDLE;
-        garbage->mPool.reset();
-        ASSERT(!garbage->valid());
-        mDescriptorSetGarbageList.pop_front();
-    }
-}
-
 // DynamicDescriptorPool implementation.
 DynamicDescriptorPool::DynamicDescriptorPool()
     : mCurrentPoolIndex(0), mCachedDescriptorSetLayout(VK_NULL_HANDLE)
@@ -4394,8 +4338,10 @@ DynamicDescriptorPool::DynamicDescriptorPool()
 
 DynamicDescriptorPool::~DynamicDescriptorPool()
 {
+    ASSERT(mLRUList.empty());
     ASSERT(mDescriptorSetCache.empty());
     ASSERT(mDescriptorPools.empty());
+    ASSERT(mDescriptorSetGarbageList.empty());
 }
 
 DynamicDescriptorPool::DynamicDescriptorPool(DynamicDescriptorPool &&other)
@@ -4410,6 +4356,8 @@ DynamicDescriptorPool &DynamicDescriptorPool::operator=(DynamicDescriptorPool &&
     std::swap(mDescriptorPools, other.mDescriptorPools);
     std::swap(mPoolSizes, other.mPoolSizes);
     std::swap(mCachedDescriptorSetLayout, other.mCachedDescriptorSetLayout);
+    std::swap(mDescriptorSetGarbageList, other.mDescriptorSetGarbageList);
+    std::swap(mLRUList, other.mLRUList);
     std::swap(mDescriptorSetCache, other.mDescriptorSetCache);
     return *this;
 }
@@ -4439,6 +4387,16 @@ angle::Result DynamicDescriptorPool::init(Context *context,
 
 void DynamicDescriptorPool::destroy(Renderer *renderer)
 {
+    mDescriptorSetCache.clear();
+    for (auto &pair : mLRUList)
+    {
+        *pair.first.get() = nullptr;
+    }
+    mLRUList.clear();
+
+    resetGarbage();
+    ASSERT(mDescriptorSetGarbageList.empty());
+
     for (DescriptorPoolPointer &pool : mDescriptorPools)
     {
         ASSERT(pool.unique());
@@ -4451,6 +4409,114 @@ void DynamicDescriptorPool::destroy(Renderer *renderer)
     mCachedDescriptorSetLayout = VK_NULL_HANDLE;
 }
 
+bool DynamicDescriptorPool::recycleGarbage(Renderer *renderer,
+                                           DescriptorSetPointer *descriptorSetOut)
+{
+    // Try to reuse descriptorSet garbage first
+    if (!mDescriptorSetGarbageList.empty())
+    {
+        DescriptorSetPointer &garbage = mDescriptorSetGarbageList.front();
+        if (renderer->hasResourceUseFinished(garbage->getResourceUse()))
+        {
+            *descriptorSetOut = std::move(garbage);
+            mDescriptorSetGarbageList.pop_front();
+            return true;
+        }
+    }
+    return false;
+}
+
+void DynamicDescriptorPool::resetGarbage()
+{
+    while (!mDescriptorSetGarbageList.empty())
+    {
+        DescriptorSetPointer &garbage = mDescriptorSetGarbageList.front();
+        ASSERT(garbage.unique());
+        ASSERT(garbage->valid());
+        // Because we do not use VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT when pool is
+        // created, We can't free each individual descriptor set before destroying the pool, we
+        // simply clear the descriptorSet and the mPool weak pointer so that
+        // DescriptorSetHelper::destroy will not find it the garbage being valid  and try to add to
+        // garbage list again.
+        garbage->mDescriptorSet = VK_NULL_HANDLE;
+        garbage->mPool          = nullptr;
+        ASSERT(!garbage->valid());
+        mDescriptorSetGarbageList.pop_front();
+    }
+}
+
+bool DynamicDescriptorPool::allocateDescriptorSetFromPools(
+    Context *context,
+    const DescriptorSetLayout &descriptorSetLayout,
+    DescriptorSetPointer *descriptorSetOut)
+{
+    for (DescriptorPoolPointer &pool : mDescriptorPools)
+    {
+        if (!pool || !pool->valid())
+        {
+            continue;
+        }
+        if (pool->allocateDescriptorSet(context, descriptorSetLayout, this, descriptorSetOut))
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool DynamicDescriptorPool::evictAndAllocateDescriptorSet(
+    Context *context,
+    FrameID oldestFrameIDToKeep,
+    const DescriptorSetLayout &descriptorSetLayout,
+    DescriptorSetPointer *descriptorSetOut)
+{
+    size_t descriptorSetEvicted = 0;
+    auto it                     = mLRUList.rbegin();
+    while (it != mLRUList.rend())
+    {
+        if (it->second.unique())
+        {
+            DescriptorSetPointer descriptorSet = it->second;
+
+            if (descriptorSet->getLastUsedFrameID() > oldestFrameIDToKeep &&
+                mLRUList.size() < kMaxDescriptorSetCacheCount)
+            {
+                break;
+            }
+
+            if (!context->getRenderer()->hasResourceUseFinished(descriptorSet->getResourceUse()))
+            {
+                break;
+            }
+
+            DescriptorSetLRUListIterator listIter;
+            bool removed = mDescriptorSetCache.eraseDescriptorSet((*it->first)->mDesc, &listIter);
+            ASSERT(removed);
+            it = decltype(it)(mLRUList.erase(std::next(it).base()));
+            mCacheStats.decrementSize();
+
+            // Since it is already GPU complete, add to front instead of back for immediate recycle.
+            mDescriptorSetGarbageList.emplace_front(std::move(descriptorSet));
+            descriptorSetEvicted++;
+        }
+        else
+        {
+            ++it;
+        }
+    }
+
+    bool success;
+    if (descriptorSetEvicted > 0)
+    {
+        success = recycleGarbage(context->getRenderer(), descriptorSetOut);
+        ASSERT(success);
+        return true;
+    }
+
+    return false;
+}
+
 angle::Result DynamicDescriptorPool::allocateDescriptorSet(
     Context *context,
     const DescriptorSetLayout &descriptorSetLayout,
@@ -4459,50 +4525,20 @@ angle::Result DynamicDescriptorPool::allocateDescriptorSet(
     ASSERT(!mDescriptorPools.empty());
     ASSERT(descriptorSetLayout.getHandle() == mCachedDescriptorSetLayout);
 
-    // First try to allocate from the same pool
-    DescriptorPoolPointer pool1;
-    if (*descriptorSetOut)
+    if (allocateDescriptorSetFromPools(context, descriptorSetLayout, descriptorSetOut))
     {
-        pool1 = (*descriptorSetOut)->getPool();
-        if (pool1->allocateDescriptorSet(context, descriptorSetLayout, pool1, descriptorSetOut))
-        {
-            return angle::Result::Continue;
-        }
+        return angle::Result::Continue;
     }
 
-    // Next try to allocate from mCurrentPoolIndex pool
-    DescriptorPoolPointer pool2;
-    if (mDescriptorPools[mCurrentPoolIndex] && mDescriptorPools[mCurrentPoolIndex]->valid() &&
-        !mDescriptorPools[mCurrentPoolIndex].owner_equal(pool1))
+    if (recycleGarbage(context->getRenderer(), descriptorSetOut))
     {
-        pool2 = mDescriptorPools[mCurrentPoolIndex];
-        if (pool2->allocateDescriptorSet(context, descriptorSetLayout, pool2, descriptorSetOut))
-        {
-            return angle::Result::Continue;
-        }
-    }
-
-    // Next try all other existing pools
-    for (DescriptorPoolPointer &pool : mDescriptorPools)
-    {
-        if (!pool || !pool->valid())
-        {
-            continue;
-        }
-        if (pool.owner_equal(pool1) || pool.owner_equal(pool2))
-        {
-            continue;
-        }
-        if (pool->allocateDescriptorSet(context, descriptorSetLayout, pool, descriptorSetOut))
-        {
-            return angle::Result::Continue;
-        }
+        return angle::Result::Continue;
     }
 
     // Last, try to allocate a new pool (and/or evict an existing pool)
     ANGLE_TRY(allocateNewPool(context));
     bool success = mDescriptorPools[mCurrentPoolIndex]->allocateDescriptorSet(
-        context, descriptorSetLayout, mDescriptorPools[mCurrentPoolIndex], descriptorSetOut);
+        context, descriptorSetLayout, this, descriptorSetOut);
     // Allocate from a new pool must succeed.
     ASSERT(success);
 
@@ -4511,64 +4547,75 @@ angle::Result DynamicDescriptorPool::allocateDescriptorSet(
 
 angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     Context *context,
+    FrameID currentFrameID,
     const DescriptorSetDesc &desc,
     const DescriptorSetLayout &descriptorSetLayout,
     DescriptorSetPointer *descriptorSetOut,
     SharedDescriptorSetCacheKey *newSharedCacheKeyOut)
 {
     ASSERT(context->getFeatures().descriptorSetCache.enabled);
+    bool success;
+
     // First scan the descriptorSet cache.
-    if (mDescriptorSetCache.getDescriptorSet(desc, descriptorSetOut))
+    DescriptorSetLRUListIterator listIterator;
+    if (mDescriptorSetCache.getDescriptorSet(desc, &listIterator))
     {
+        *descriptorSetOut     = listIterator->second;
         *newSharedCacheKeyOut = nullptr;
+        // Move it to the front of the LRU list.
+        mLRUList.splice(mLRUList.begin(), mLRUList, listIterator);
         mCacheStats.hit();
         return angle::Result::Continue;
     }
 
-    ANGLE_TRY(allocateDescriptorSet(context, descriptorSetLayout, descriptorSetOut));
-    ++context->getPerfCounters().descriptorSetAllocations;
+    success = allocateDescriptorSetFromPools(context, descriptorSetLayout, descriptorSetOut);
+    if (!success)
+    {
+        success = recycleGarbage(context->getRenderer(), descriptorSetOut);
+    }
 
-    mDescriptorSetCache.insertDescriptorSet(desc, *descriptorSetOut);
-    mCacheStats.missAndIncrementSize();
+    if (!success)
+    {
+        if (currentFrameID > kMaxFrameIDDistanceToKeep ||
+            mLRUList.size() > kMaxDescriptorSetCacheCount)
+        {
+            // Try to evict old descriptorSets
+            FrameID oldestFrameIDToKeep = currentFrameID > kMaxFrameIDDistanceToKeep
+                                              ? currentFrameID - kMaxFrameIDDistanceToKeep
+                                              : 0;
+            success = evictAndAllocateDescriptorSet(context, oldestFrameIDToKeep,
+                                                    descriptorSetLayout, descriptorSetOut);
+        }
+    }
+
+    if (!success)
+    {
+        // Last, try to allocate a new pool (and/or evict an existing pool)
+        ANGLE_TRY(allocateNewPool(context));
+        success = mDescriptorPools[mCurrentPoolIndex]->allocateDescriptorSet(
+            context, descriptorSetLayout, this, descriptorSetOut);
+        // Allocate from a new pool must succeed.
+        ASSERT(success);
+    }
+
+    ASSERT(descriptorSetOut->unique());
+    ASSERT((*descriptorSetOut)->valid());
+
     // Let pool know there is a shared cache key created and destroys the shared cache key
     // when it destroys the pool.
-    *newSharedCacheKeyOut = CreateSharedDescriptorSetCacheKey(desc, this);
-    (*descriptorSetOut)->getPool()->onNewDescriptorSetAllocated(*newSharedCacheKeyOut);
+    SharedDescriptorSetCacheKey sharedCacheKey = CreateSharedDescriptorSetCacheKey(desc, this);
 
+    // Add to the front of the LRU list and add list iterator to the cache
+    mLRUList.emplace_front(std::make_pair(sharedCacheKey, *descriptorSetOut));
+    mDescriptorSetCache.insertDescriptorSet(desc, mLRUList.begin());
+    mCacheStats.missAndIncrementSize();
+
+    *newSharedCacheKeyOut = sharedCacheKey;
     return angle::Result::Continue;
 }
 
 angle::Result DynamicDescriptorPool::allocateNewPool(Context *context)
 {
-    Renderer *renderer = context->getRenderer();
-
-    // When cache is disabled, we are going to constantly release the current descriptorSet and put
-    // in garbage list and then recycle one from garbage list. The garbage list is essentially a
-    // ring buffer contains all pending/extra descriptorSets. For now we only do eviction if cache
-    // is enabled.
-    if (renderer->getFeatures().descriptorSetCache.enabled)
-    {
-        // Eviction logic: Before we allocate a new pool, check to see if there is any existing pool
-        // is not bound to program and is GPU compete. We destroy one pool in exchange for allocate
-        // a new pool to keep total descriptorPool count under control.
-        for (size_t poolIndex = 0; poolIndex < mDescriptorPools.size();)
-        {
-            if (!mDescriptorPools[poolIndex])
-            {
-                mDescriptorPools.erase(mDescriptorPools.begin() + poolIndex);
-                continue;
-            }
-            if (mDescriptorPools[poolIndex].unique() &&
-                renderer->hasResourceUseFinished(mDescriptorPools[poolIndex]->getResourceUse()))
-            {
-                mDescriptorPools[poolIndex]->destroy(renderer);
-                mDescriptorPools.erase(mDescriptorPools.begin() + poolIndex);
-                break;
-            }
-            ++poolIndex;
-        }
-    }
-
     static constexpr size_t kMaxPools = 99999;
     ANGLE_VK_CHECK(context, mDescriptorPools.size() < kMaxPools, VK_ERROR_TOO_MANY_OBJECTS);
     // This pool is getting hot, so grow its max size to try and prevent allocating another pool in
@@ -4590,18 +4637,20 @@ void DynamicDescriptorPool::releaseCachedDescriptorSet(Renderer *renderer,
                                                        const DescriptorSetDesc &desc)
 {
     ASSERT(renderer->getFeatures().descriptorSetCache.enabled);
-    DescriptorSetPointer descriptorSet;
-    if (mDescriptorSetCache.getDescriptorSet(desc, &descriptorSet))
+    DescriptorSetLRUListIterator listIter;
+    // Remove from the cache hash map. Note that we can't delete it until refcount goes to 0
+    if (mDescriptorSetCache.eraseDescriptorSet(desc, &listIter))
     {
-        // Remove from the cache hash map. Note that we can't delete it until refcount goes to 0
-        mDescriptorSetCache.eraseDescriptorSet(desc);
+        DescriptorSetPointer descriptorSet = std::move(listIter->second);
         mCacheStats.decrementSize();
+        mLRUList.erase(listIter);
 
         if (descriptorSet.unique())
         {
-            DescriptorPoolWeakPointer pool = descriptorSet->getPool();
-            descriptorSet.reset();
-            checkAndReleaseUnusedPool(renderer, pool);
+            // Since the pool is created without VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT,
+            // we don't call vkFreeDescriptorSets. We always add to garbage list so that it can be
+            // recycled.
+            addGarbage(std::move(descriptorSet));
         }
     }
 }
@@ -4612,32 +4661,16 @@ void DynamicDescriptorPool::destroyCachedDescriptorSet(Renderer *renderer,
     releaseCachedDescriptorSet(renderer, desc);
 }
 
-void DynamicDescriptorPool::checkAndReleaseUnusedPool(Renderer *renderer,
-                                                      const DescriptorPoolWeakPointer &pool)
+bool DynamicDescriptorPool::cached(const DescriptorSetHelper &descriporSet) const
 {
-    ASSERT(renderer->getFeatures().descriptorSetCache.enabled);
-
-    // If pool still contains any valid descriptorSet cache, then don't destroy it. Note that even
-    // if pool has no valid descriptorSet, pool itself may still be bound to a program until it gets
-    // unbound when next descriptorSet gets allocated. We always keep at least one pool around.
-    if (mDescriptorPools.size() < 2 || pool->hasValidDescriptorSet() || pool.use_count() > 1)
+    for (auto &pair : mLRUList)
     {
-        return;
-    }
-
-    // Erase it from the array
-    size_t poolIndex;
-    for (poolIndex = 0; poolIndex < mDescriptorPools.size(); ++poolIndex)
-    {
-        if (pool.owner_equal(mDescriptorPools[poolIndex]))
+        if (pair.second.get() == &descriporSet)
         {
-            break;
+            return true;
         }
     }
-    // There must be a match
-    ASSERT(poolIndex != mDescriptorPools.size());
-    ASSERT(pool->valid());
-    pool->release(renderer);
+    return false;
 }
 
 // For testing only!
