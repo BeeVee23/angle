@@ -120,6 +120,8 @@ std::vector<std::string> GetCachedStringsFromEnvironmentVarOrAndroidProperty(
 
 // glob can have * as wildcard
 bool NamesMatchWithWildcard(const char *glob, const char *name);
+
+std::vector<uint8_t> HexStringToBinVector(const std::string &hexStr);
 }  // namespace angle
 
 #endif  // LIBANGLE_STRING_UTILS_H_

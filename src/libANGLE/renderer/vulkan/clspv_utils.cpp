@@ -542,6 +542,15 @@ std::string ClspvGetCompilerOptions(const CLDeviceVk *device)
         featureMacros.push_back("__opencl_c_read_write_images");
     }
 
+    if (rendererVk->getFeatures().supportsPhysicalAddressing.enabled)
+    {
+        // It is for generating ConstantDataStorageBuffer without -physical-storage-buffers,
+        // ConstantDataPointerPushConstant with -physical-storage-buffers
+        // TODO GFXSW-55238: this flag is only on in case of supportsPhysicalAddressing.enabled
+        // until ConstantDataStorageBuffer will be implemented.
+        options += " -module-constants-in-storage-buffer";
+    }
+
     if (rendererVk->getEnabledFeatures().features.shaderInt64)
     {
         featureMacros.push_back("__opencl_c_int64");

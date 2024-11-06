@@ -359,4 +359,18 @@ bool NamesMatchWithWildcard(const char *glob, const char *name)
     return false;
 }
 
+std::vector<uint8_t> HexStringToBinVector(const std::string &hexStr)
+{
+    std::vector<uint8_t> bin;
+
+    for (size_t index = 0; index < hexStr.length(); index += 2)
+    {
+        unsigned int hexValue;
+        HexStringToUInt(hexStr.substr(index, 2), &hexValue);
+        bin.push_back(static_cast<uint8_t>(hexValue));
+    }
+
+    return bin;
+}
+
 }  // namespace angle
