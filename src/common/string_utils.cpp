@@ -17,6 +17,7 @@
 #include <string.h>
 #include <algorithm>
 #include <cctype>
+#include <charconv>
 #include <fstream>
 #include <sstream>
 
@@ -95,11 +96,15 @@ void SplitStringAlongWhitespace(const std::string &input, std::vector<std::strin
         while ((pos = line.find_first_of(kWhitespaceASCII, prev)) != std::string::npos)
         {
             if (pos > prev)
+            {
                 tokensOut->push_back(line.substr(prev, pos - prev));
+            }
             prev = pos + 1;
         }
         if (prev < line.length())
+        {
             tokensOut->push_back(line.substr(prev, std::string::npos));
+        }
     }
 }
 
@@ -140,8 +145,13 @@ std::string GetPrefix(const std::string &input, size_t offset, char delimiter)
     return input.substr(offset, match - offset);
 }
 
-bool HexStringToUInt(const std::string &input, unsigned int *uintOut)
+bool HexStringToUInt(const std::string_view &input, unsigned int *uintOut)
 {
+    if (input.empty() || uintOut == nullptr)
+    {
+        return false;
+    }
+
     unsigned int offset = 0;
 
     if (input.size() >= 2 && input[0] == '0' && input[1] == 'x')
@@ -155,9 +165,20 @@ bool HexStringToUInt(const std::string &input, unsigned int *uintOut)
         return false;
     }
 
-    std::stringstream inStream(input);
-    inStream >> std::hex >> *uintOut;
-    return !inStream.fail();
+    const auto result = std::from_chars(input.data(), input.data() + input.size(), *uintOut, 16);
+    if (result.ec != std::errc{})
+    {
+        return false;
+    }
+
+    // A successful conversion should consume the entire input string view.
+    // If result.ptr is not at the end, it means there were extra characters.
+    if (result.ptr != input.data() + input.size())
+    {
+        return false;
+    }
+
+    return true;
 }
 
 bool ReadFileToString(const std::string &path, std::string *stringOut)
@@ -357,6 +378,22 @@ bool NamesMatchWithWildcard(const char *glob, const char *name)
     }
 
     return false;
+}
+
+std::vector<uint8_t> HexStringToUintVector(const std::string &hexStr)
+{
+    std::vector<uint8_t> bin;
+    bin.reserve(256);
+
+    for (size_t index = 0; index < hexStr.length(); index += 2)
+    {
+        unsigned int hexValue;
+        std::string_view stringView(hexStr.data() + index, 2);
+        HexStringToUInt(stringView, &hexValue);
+        bin.push_back(static_cast<uint8_t>(hexValue));
+    }
+
+    return bin;
 }
 
 }  // namespace angle
