@@ -4394,6 +4394,7 @@ DynamicDescriptorPool::DynamicDescriptorPool()
 
 DynamicDescriptorPool::~DynamicDescriptorPool()
 {
+    ASSERT(mLRUList.empty());
     ASSERT(mDescriptorSetCache.empty());
     ASSERT(mDescriptorPools.empty());
 }
@@ -4451,14 +4452,11 @@ void DynamicDescriptorPool::destroy(Renderer *renderer)
     mCachedDescriptorSetLayout = VK_NULL_HANDLE;
 }
 
-angle::Result DynamicDescriptorPool::allocateDescriptorSet(
+bool DynamicDescriptorPool::allocateDescriptorSetFromExistingPools(
     Context *context,
     const DescriptorSetLayout &descriptorSetLayout,
     DescriptorSetPointer *descriptorSetOut)
 {
-    ASSERT(!mDescriptorPools.empty());
-    ASSERT(descriptorSetLayout.getHandle() == mCachedDescriptorSetLayout);
-
     // First try to allocate from the same pool
     DescriptorPoolPointer pool1;
     if (*descriptorSetOut)
@@ -4466,7 +4464,7 @@ angle::Result DynamicDescriptorPool::allocateDescriptorSet(
         pool1 = (*descriptorSetOut)->getPool();
         if (pool1->allocateDescriptorSet(context, descriptorSetLayout, pool1, descriptorSetOut))
         {
-            return angle::Result::Continue;
+            return true;
         }
     }
 
@@ -4478,7 +4476,7 @@ angle::Result DynamicDescriptorPool::allocateDescriptorSet(
         pool2 = mDescriptorPools[mCurrentPoolIndex];
         if (pool2->allocateDescriptorSet(context, descriptorSetLayout, pool2, descriptorSetOut))
         {
-            return angle::Result::Continue;
+            return true;
         }
     }
 
@@ -4495,8 +4493,24 @@ angle::Result DynamicDescriptorPool::allocateDescriptorSet(
         }
         if (pool->allocateDescriptorSet(context, descriptorSetLayout, pool, descriptorSetOut))
         {
-            return angle::Result::Continue;
+            return true;
         }
+    }
+
+    return false;
+}
+
+angle::Result DynamicDescriptorPool::allocateDescriptorSet(
+    Context *context,
+    const DescriptorSetLayout &descriptorSetLayout,
+    DescriptorSetPointer *descriptorSetOut)
+{
+    ASSERT(!mDescriptorPools.empty());
+    ASSERT(descriptorSetLayout.getHandle() == mCachedDescriptorSetLayout);
+
+    if (allocateDescriptorSetFromExistingPools(context, descriptorSetLayout, descriptorSetOut))
+    {
+        return angle::Result::Continue;
     }
 
     // Last, try to allocate a new pool (and/or evict an existing pool)
@@ -4511,29 +4525,97 @@ angle::Result DynamicDescriptorPool::allocateDescriptorSet(
 
 angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     Context *context,
+    FrameID currentFrameID,
     const DescriptorSetDesc &desc,
     const DescriptorSetLayout &descriptorSetLayout,
     DescriptorSetPointer *descriptorSetOut,
     SharedDescriptorSetCacheKey *newSharedCacheKeyOut)
 {
+    Renderer *renderer = context->getRenderer();
     ASSERT(context->getFeatures().descriptorSetCache.enabled);
+    DescriptorSetLRUListIterator listIter;
+
     // First scan the descriptorSet cache.
-    if (mDescriptorSetCache.getDescriptorSet(desc, descriptorSetOut))
+    if (mDescriptorSetCache.getDescriptorSet(desc, &listIter))
     {
+        *descriptorSetOut     = listIter->second;
         *newSharedCacheKeyOut = nullptr;
+        // Move it to the front of the LRU list.
+        mLRUList.splice(mLRUList.begin(), mLRUList, listIter);
         mCacheStats.hit();
         return angle::Result::Continue;
     }
 
-    ANGLE_TRY(allocateDescriptorSet(context, descriptorSetLayout, descriptorSetOut));
-    ++context->getPerfCounters().descriptorSetAllocations;
+    if (!allocateDescriptorSetFromExistingPools(context, descriptorSetLayout, descriptorSetOut))
+    {
+        size_t descriptorSetEvicted = 0;
+        // Try to evict old descriptorSets
+        if (currentFrameID > 10)
+        {
+            FrameID frameIDToEvict = currentFrameID - 10;
+            while (!mLRUList.empty())
+            {
+                if (mLRUList.back().second.unique())
+                {
+                    DescriptorSetPointer descriptorSet = mLRUList.back().second;
+                    if (descriptorSet->getLastUsedFrameID() < frameIDToEvict &&
+                        renderer->hasResourceUseFinished(descriptorSet->getResourceUse()))
+                    {
+                        DescriptorSetLRUListIterator listIter;
+                        bool removed = mDescriptorSetCache.eraseDescriptorSet(
+                            (*mLRUList.back().first)->mDesc, &listIter);
+                        ASSERT(removed);
+                        mCacheStats.decrementSize();
+                        mLRUList.erase(listIter);
 
-    mDescriptorSetCache.insertDescriptorSet(desc, *descriptorSetOut);
-    mCacheStats.missAndIncrementSize();
+                        if (descriptorSet.unique())
+                        {
+                            DescriptorPoolWeakPointer pool = descriptorSet->getPool();
+                            descriptorSet.reset();
+                        }
+                        descriptorSetEvicted++;
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+
+        bool success;
+        if (descriptorSetEvicted > 0)
+        {
+            success = allocateDescriptorSetFromExistingPools(context, descriptorSetLayout,
+                                                             descriptorSetOut);
+            ASSERT(success);
+        }
+        else
+        {
+            // Last, try to allocate a new pool (and/or evict an existing pool)
+            ANGLE_TRY(allocateNewPool(context));
+            success = mDescriptorPools[mCurrentPoolIndex]->allocateDescriptorSet(
+                context, descriptorSetLayout, mDescriptorPools[mCurrentPoolIndex],
+                descriptorSetOut);
+            // Allocate from a new pool must succeed.
+            ASSERT(success);
+        }
+    }
+
+    ASSERT(descriptorSetOut->unique());
+    ASSERT((*descriptorSetOut)->valid());
+
     // Let pool know there is a shared cache key created and destroys the shared cache key
     // when it destroys the pool.
-    *newSharedCacheKeyOut = CreateSharedDescriptorSetCacheKey(desc, this);
-    (*descriptorSetOut)->getPool()->onNewDescriptorSetAllocated(*newSharedCacheKeyOut);
+    SharedDescriptorSetCacheKey sharedCacheKey = CreateSharedDescriptorSetCacheKey(desc, this);
+    (*descriptorSetOut)->getPool()->onNewDescriptorSetAllocated(sharedCacheKey);
+
+    // Add to the front of the LRU list and add to the cache
+    mLRUList.push_front(std::make_pair(sharedCacheKey, *descriptorSetOut));
+    mDescriptorSetCache.insertDescriptorSet(desc, mLRUList.begin());
+    mCacheStats.missAndIncrementSize();
+
+    *newSharedCacheKeyOut = sharedCacheKey;
 
     return angle::Result::Continue;
 }
@@ -4590,12 +4672,13 @@ void DynamicDescriptorPool::releaseCachedDescriptorSet(Renderer *renderer,
                                                        const DescriptorSetDesc &desc)
 {
     ASSERT(renderer->getFeatures().descriptorSetCache.enabled);
-    DescriptorSetPointer descriptorSet;
-    if (mDescriptorSetCache.getDescriptorSet(desc, &descriptorSet))
+    DescriptorSetLRUListIterator listIter;
+    // Remove from the cache hash map. Note that we can't delete it until refcount goes to 0
+    if (mDescriptorSetCache.eraseDescriptorSet(desc, &listIter))
     {
-        // Remove from the cache hash map. Note that we can't delete it until refcount goes to 0
-        mDescriptorSetCache.eraseDescriptorSet(desc);
+        DescriptorSetPointer descriptorSet = std::move(listIter->second);
         mCacheStats.decrementSize();
+        mLRUList.erase(listIter);
 
         if (descriptorSet.unique())
         {

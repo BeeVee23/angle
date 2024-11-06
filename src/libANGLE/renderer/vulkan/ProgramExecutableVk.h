@@ -215,6 +215,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
         vk::DescriptorSetArray<vk::MetaDescriptorPool> *metaDescriptorPools);
 
     angle::Result updateTexturesDescriptorSet(vk::Context *context,
+                                              FrameID currentFrameID,
                                               const gl::ActiveTextureArray<TextureVk *> &textures,
                                               const gl::SamplerBindingVector &samplers,
                                               PipelineType pipelineType,
@@ -222,6 +223,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
 
     angle::Result updateShaderResourcesDescriptorSet(
         vk::Context *context,
+        FrameID currentFrameID,
         UpdateDescriptorSetsBuilder *updateBuilder,
         const vk::WriteDescriptorDescs &writeDescriptorDescs,
         const vk::DescriptorSetDescBuilder &shaderResourcesDesc,
@@ -229,6 +231,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
 
     angle::Result updateUniformsAndXfbDescriptorSet(
         vk::Context *context,
+        FrameID currentFrameID,
         UpdateDescriptorSetsBuilder *updateBuilder,
         const vk::WriteDescriptorDescs &writeDescriptorDescs,
         vk::BufferHelper *defaultUniformBuffer,
@@ -237,6 +240,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
 
     template <typename CommandBufferT>
     angle::Result bindDescriptorSets(vk::Context *context,
+                                     FrameID currentFrameID,
                                      vk::CommandBufferHelperCommon *commandBufferHelper,
                                      CommandBufferT *commandBuffer,
                                      PipelineType pipelineType);
@@ -300,6 +304,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
 
     void setAllDefaultUniformsDirty();
     angle::Result updateUniforms(vk::Context *context,
+                                 FrameID currentFrameID,
                                  UpdateDescriptorSetsBuilder *updateBuilder,
                                  vk::BufferHelper *emptyBuffer,
                                  vk::DynamicBuffer *defaultUniformStorage,
@@ -495,6 +500,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
     void waitForPostLinkTasksImpl(ContextVk *contextVk);
 
     angle::Result getOrAllocateDescriptorSet(vk::Context *context,
+                                             FrameID currentFrameID,
                                              UpdateDescriptorSetsBuilder *updateBuilder,
                                              const vk::DescriptorSetDescBuilder &descriptorSetDesc,
                                              const vk::WriteDescriptorDescs &writeDescriptorDescs,
