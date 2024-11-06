@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be51d61e_0bdd27c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-06T23:11:13Z",
+      "side": 1,
+      "message": "I regularly build bundles with lots of traces in them.  I limit them by setting it in my GN args, i.e.:\n```\nangle_restricted_traces \u003d [\n\"animal_crossing 1\",\n\"goddess_of_victory_nikke 1\",\n\"life_is_strange 1\",\n]\n```\nand end up with a bundle with three traces, and I don\u0027t use `list_traces.sh` or `_run_tests.sh`.\n\nIs there a way we can continue to support that?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "d78f98600f8016f9922e605b39df722632fa823a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
