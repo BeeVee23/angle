@@ -267,27 +267,29 @@ class DynamicBuffer : angle::NonCopyable
 };
 
 // Class DescriptorSetHelper. This is a wrapper of VkDescriptorSet with GPU resource use tracking.
-using DescriptorPoolPointer     = SharedPtr<DescriptorPoolHelper>;
-using DescriptorPoolWeakPointer = WeakPtr<DescriptorPoolHelper>;
 class DescriptorSetHelper final : public Resource
 {
   public:
-    DescriptorSetHelper() : mDescriptorSet(VK_NULL_HANDLE) {}
-    DescriptorSetHelper(const VkDescriptorSet &descriptorSet, const DescriptorPoolPointer &pool)
-        : mDescriptorSet(descriptorSet), mPool(pool)
+    DescriptorSetHelper() : mDescriptorSet(VK_NULL_HANDLE), mLastUsedFrame(0) {}
+    DescriptorSetHelper(const VkDescriptorSet &descriptorSet, DynamicDescriptorPool *pool)
+        : mDescriptorSet(descriptorSet), mPool(pool), mLastUsedFrame(0)
     {}
     DescriptorSetHelper(const ResourceUse &use,
                         const VkDescriptorSet &descriptorSet,
-                        const DescriptorPoolPointer pool)
-        : mDescriptorSet(descriptorSet), mPool(pool)
+                        DynamicDescriptorPool *pool)
+        : mDescriptorSet(descriptorSet), mPool(pool), mLastUsedFrame(0)
     {
         mUse = use;
     }
     DescriptorSetHelper(DescriptorSetHelper &&other)
-        : Resource(std::move(other)), mDescriptorSet(other.mDescriptorSet), mPool(other.mPool)
+        : Resource(std::move(other)),
+          mDescriptorSet(other.mDescriptorSet),
+          mPool(other.mPool),
+          mLastUsedFrame(other.mLastUsedFrame)
     {
         other.mDescriptorSet = VK_NULL_HANDLE;
-        other.mPool.reset();
+        other.mPool          = nullptr;
+        other.mLastUsedFrame = 0;
     }
 
     ~DescriptorSetHelper() override
@@ -299,18 +301,22 @@ class DescriptorSetHelper final : public Resource
     void destroy();
 
     VkDescriptorSet getDescriptorSet() const { return mDescriptorSet; }
-    DescriptorPoolWeakPointer &getPool() { return mPool; }
 
     bool valid() const { return mDescriptorSet != VK_NULL_HANDLE; }
+
+    void updateLastUsedFrame(uint32_t frame) { mLastUsedFrame = frame; }
+    uint32_t getLastUsedFrame() const { return mLastUsedFrame; }
 
   private:
     VkDescriptorSet mDescriptorSet;
     // So that DescriptorPoolHelper::resetGarbage can clear mPool weak pointer here
-    friend class DescriptorPoolHelper;
+    friend class DynamicDescriptorPool;
     // We hold weak pointer here due to DynamicDescriptorPool::allocateNewPool() and
     // DynamicDescriptorPool::checkAndReleaseUnusedPool() rely on pool's refcount to tell if it is
     // eligible for eviction or not.
-    DescriptorPoolWeakPointer mPool;
+    DynamicDescriptorPool *mPool;
+    // The frame that it was last used.
+    uint32_t mLastUsedFrame;
 };
 using DescriptorSetPointer = SharedPtr<DescriptorSetHelper>;
 using DescriptorSetList    = std::deque<DescriptorSetPointer>;
@@ -323,11 +329,12 @@ using DescriptorSetList    = std::deque<DescriptorSetPointer>;
 // Can be used to share descriptor pools between multiple ProgramVks and the ContextVk.
 class CommandBufferHelperCommon;
 
-class DescriptorPoolHelper final : public Resource
+using DescriptorPoolPointer = SharedPtr<DescriptorPoolHelper>;
+class DescriptorPoolHelper final : angle::NonCopyable
 {
   public:
     DescriptorPoolHelper();
-    ~DescriptorPoolHelper() override;
+    ~DescriptorPoolHelper();
 
     bool valid() { return mDescriptorPool.valid(); }
 
@@ -342,45 +349,20 @@ class DescriptorPoolHelper final : public Resource
 
     bool allocateDescriptorSet(Context *context,
                                const DescriptorSetLayout &descriptorSetLayout,
-                               const DescriptorPoolPointer &pool,
+                               DynamicDescriptorPool *pool,
                                DescriptorSetPointer *descriptorSetOut);
-
-    void addGarbage(DescriptorSetPointer &&garbage)
-    {
-        ASSERT(garbage.unique());
-        mUse.merge(garbage->getResourceUse());
-        mValidDescriptorSets--;
-        mDescriptorSetGarbageList.emplace_back(std::move(garbage));
-    }
-
-    void onNewDescriptorSetAllocated(const vk::SharedDescriptorSetCacheKey &sharedCacheKey)
-    {
-        mDescriptorSetCacheManager.addKey(sharedCacheKey);
-    }
-    bool hasValidDescriptorSet() const { return mValidDescriptorSets != 0; }
+    uint32_t getFreeDescriptorSetCount() const { return mFreeDescriptorSets; }
 
   private:
     bool allocateVkDescriptorSet(Context *context,
                                  const DescriptorSetLayout &descriptorSetLayout,
                                  VkDescriptorSet *descriptorSetOut);
 
-    bool recycleGarbage(Renderer *renderer, DescriptorSetPointer *descriptorSetOut);
-
-    void resetGarbage();
-
-    // Track the number of descriptorSets allocated out of this pool that are valid. DescriptorSets
-    // that have been allocated but in the mDescriptorSetGarbageList is considered as invalid.
-    uint32_t mValidDescriptorSets;
-    // Track the number of remaining descriptorSets in the pool that can be allocated.
+    // The initial number of descriptorSets when the pool is created.
+    uint32_t mMaxDescriptorSets;
+    // The number of remaining descriptorSets in the pool that remain to be allocated.
     uint32_t mFreeDescriptorSets;
     DescriptorPool mDescriptorPool;
-    // Keeps track descriptorSets that has been released. Because freeing descriptorSet require
-    // DescriptorPool, we store individually released descriptor sets here instead of usual garbage
-    // list in the renderer to avoid complicated threading issues and other weirdness associated
-    // with pooled object destruction. This list is mutually exclusive with mDescriptorSetCache.
-    DescriptorSetList mDescriptorSetGarbageList;
-    // Manages the texture descriptor set cache that allocated from this pool
-    vk::DescriptorSetCacheManager mDescriptorSetCacheManager;
 };
 
 class DynamicDescriptorPool final : angle::NonCopyable
@@ -414,6 +396,7 @@ class DynamicDescriptorPool final : angle::NonCopyable
                                         DescriptorSetPointer *descriptorSetOut);
 
     angle::Result getOrAllocateDescriptorSet(Context *context,
+                                             uint32_t currentFrame,
                                              const DescriptorSetDesc &desc,
                                              const DescriptorSetLayout &descriptorSetLayout,
                                              DescriptorSetPointer *descriptorSetOut,
@@ -433,8 +416,11 @@ class DynamicDescriptorPool final : angle::NonCopyable
         return mDescriptorSetCache.getTotalCacheKeySizeBytes();
     }
 
-    // Release the pool if it is no longer been used and contains no valid descriptorSet.
-    void checkAndReleaseUnusedPool(Renderer *renderer, const DescriptorPoolWeakPointer &pool);
+    void addGarbage(DescriptorSetPointer &&garbage)
+    {
+        ASSERT(garbage.unique());
+        mDescriptorSetGarbageList.emplace_back(std::move(garbage));
+    }
 
     // For testing only!
     static uint32_t GetMaxSetsPerPoolForTesting();
@@ -444,20 +430,41 @@ class DynamicDescriptorPool final : angle::NonCopyable
 
   private:
     angle::Result allocateNewPool(Context *context);
+    bool allocateFromExistingPool(Context *context,
+                                  const DescriptorSetLayout &descriptorSetLayout,
+                                  DescriptorSetPointer *descriptorSetOut);
+    bool evictAndAllocateDescriptorSet(Context *context,
+                                       uint32_t oldestFrameToKeep,
+                                       const DescriptorSetLayout &descriptorSetLayout,
+                                       DescriptorSetPointer *descriptorSetOut);
+
+    void resetGarbage();
+    bool recycleGarbage(Renderer *renderer, DescriptorSetPointer *descriptorSetOut);
 
     static constexpr uint32_t kMaxSetsPerPoolMax = 512;
     static uint32_t mMaxSetsPerPool;
     static uint32_t mMaxSetsPerPoolMultiplier;
-    size_t mCurrentPoolIndex;
     std::vector<DescriptorPoolPointer> mDescriptorPools;
     std::vector<VkDescriptorPoolSize> mPoolSizes;
     // This cached handle is used for verifying the layout being used to allocate descriptor sets
     // from the pool matches the layout that the pool was created for, to ensure that the free
     // descriptor count is accurate and new pools are created appropriately.
     VkDescriptorSetLayout mCachedDescriptorSetLayout;
+
+    // Keeps track descriptorSets that has been released. Because freeing descriptorSet require
+    // DescriptorPool, we store individually released descriptor sets here instead of usual garbage
+    // list in the renderer to avoid complicated threading issues and other weirdness associated
+    // with pooled object destruction. This list is mutually exclusive with mDescriptorSetCache.
+    DescriptorSetList mDescriptorSetGarbageList;
+
+    // LRU list for cache eviction: most recent used at front, least used at back.
+    using DescriptorSetLRUEntry = std::pair<SharedDescriptorSetCacheKey, DescriptorSetPointer>;
+    using DescriptorSetLRUList  = std::list<DescriptorSetLRUEntry>;
+    using DescriptorSetLRUListIterator = DescriptorSetLRUList::iterator;
+    DescriptorSetLRUList mLRUList;
     // Tracks cache for descriptorSet. Note that cached DescriptorSet can be reuse even if it is GPU
     // busy.
-    DescriptorSetCache<DescriptorSetPointer> mDescriptorSetCache;
+    DescriptorSetCache<DescriptorSetLRUListIterator> mDescriptorSetCache;
     // Statistics for the cache.
     CacheStats mCacheStats;
 };
