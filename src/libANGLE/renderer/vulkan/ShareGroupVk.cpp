@@ -60,11 +60,13 @@ bool ValidateIdenticalPriority(const egl::ContextMap &contexts, egl::ContextPrio
 // Set to true will log bufferpool stats into INFO stream
 #define ANGLE_ENABLE_BUFFER_POOL_STATS_LOGGING false
 
-ShareGroupVk::ShareGroupVk(const egl::ShareGroupState &state)
+ShareGroupVk::ShareGroupVk(const egl::ShareGroupState &state, vk::Renderer *renderer)
     : ShareGroupImpl(state),
+      mRenderer(renderer),
       mContextsPriority(egl::ContextPriority::InvalidEnum),
       mIsContextsPriorityLocked(false),
-      mLastMonolithicPipelineJobTime(0)
+      mLastMonolithicPipelineJobTime(0),
+      mCurrentFrameID(0)
 {
     mLastPruneTime = angle::GetCurrentSystemTime();
 }
@@ -287,6 +289,19 @@ void TextureUpload::onTextureRelease(TextureVk *textureVk)
     }
 }
 
+void ShareGroupVk::onFrameBoundarySubmission()
+{
+    if (isDueForBufferPoolPrune())
+    {
+        pruneDefaultBufferPools();
+    }
+
+    // Always clean up event garbage and destroy the excessive free list at frame boundary.
+    cleanupRefCountedEventGarbage();
+
+    mCurrentFrameID++;
+}
+
 vk::BufferPool *ShareGroupVk::getDefaultBufferPool(vk::Renderer *renderer,
                                                    VkDeviceSize size,
                                                    uint32_t memoryTypeIndex,
@@ -310,12 +325,12 @@ vk::BufferPool *ShareGroupVk::getDefaultBufferPool(vk::Renderer *renderer,
     return mDefaultBufferPools[memoryTypeIndex].get();
 }
 
-void ShareGroupVk::pruneDefaultBufferPools(vk::Renderer *renderer)
+void ShareGroupVk::pruneDefaultBufferPools()
 {
     mLastPruneTime = angle::GetCurrentSystemTime();
 
     // Bail out if no suballocation have been destroyed since last prune.
-    if (renderer->getSuballocationDestroyedSize() == 0)
+    if (mRenderer->getSuballocationDestroyedSize() == 0)
     {
         return;
     }
@@ -324,18 +339,18 @@ void ShareGroupVk::pruneDefaultBufferPools(vk::Renderer *renderer)
     {
         if (pool)
         {
-            pool->pruneEmptyBuffers(renderer);
+            pool->pruneEmptyBuffers(mRenderer);
         }
     }
 
-    renderer->onBufferPoolPrune();
+    mRenderer->onBufferPoolPrune();
 
 #if ANGLE_ENABLE_BUFFER_POOL_STATS_LOGGING
     logBufferPools();
 #endif
 }
 
-bool ShareGroupVk::isDueForBufferPoolPrune(vk::Renderer *renderer)
+bool ShareGroupVk::isDueForBufferPoolPrune()
 {
     // Ensure we periodically prune to maintain the heuristic information
     double timeElapsed = angle::GetCurrentSystemTime() - mLastPruneTime;
@@ -346,7 +361,7 @@ bool ShareGroupVk::isDueForBufferPoolPrune(vk::Renderer *renderer)
 
     // If we have destroyed a lot of memory, also prune to ensure memory gets freed as soon as
     // possible
-    if (renderer->getSuballocationDestroyedSize() >= kMaxTotalEmptyBufferBytes)
+    if (mRenderer->getSuballocationDestroyedSize() >= kMaxTotalEmptyBufferBytes)
     {
         return true;
     }

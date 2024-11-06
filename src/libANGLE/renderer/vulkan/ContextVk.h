@@ -901,6 +901,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     bool hasExcessPendingGarbage() const;
 
+    FrameID getCurrentFrameID() const { return mShareGroupVk->getCurrentFrameID(); }
+
   private:
     // Dirty bits.
     enum DirtyBitType : size_t
