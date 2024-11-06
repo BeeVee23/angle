@@ -66,7 +66,8 @@ ShareGroupVk::ShareGroupVk(const egl::ShareGroupState &state, vk::Renderer *rend
       mCurrentFrameCount(0),
       mContextsPriority(egl::ContextPriority::InvalidEnum),
       mIsContextsPriorityLocked(false),
-      mLastMonolithicPipelineJobTime(0)
+      mLastMonolithicPipelineJobTime(0),
+      mCurrentFrameID(0)
 {
     mLastPruneTime = angle::GetCurrentSystemTime();
 }
