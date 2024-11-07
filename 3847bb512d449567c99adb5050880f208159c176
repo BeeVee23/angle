@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e9565f_df3e4196",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-07T15:19:28Z",
+      "side": 1,
+      "message": "A nitty thought, up to you if you want to do anything or keep as is:\n\n\u0027.\u0027 keeps it simple but might be a little it confusing (like why default is cwd if out/Android is suggested..)\n\nAn alternative could be to keep the default as is (which would be None) and add this early exit to make the contextmanager thingie a no-op:\n```\ndef run_from_dir(dir):\n  if not dir:\n    yield\n    return\n```",
+      "range": {
+        "startLine": 745,
+        "startChar": 84,
+        "endLine": 745,
+        "endChar": 87
+      },
+      "revId": "3847bb512d449567c99adb5050880f208159c176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
