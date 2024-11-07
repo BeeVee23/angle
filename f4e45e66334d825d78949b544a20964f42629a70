@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a7122e_7a520e82",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-07T22:34:55Z",
+      "side": 1,
+      "message": "The previous comment was perfectly fine. You should never need to drop the `VK_BUFFER_USAGE_STORAGE_BUFFER_BIT` flag (or any of these other ones), it doesn\u0027t really hurt anything.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 55
+      },
+      "revId": "f4e45e66334d825d78949b544a20964f42629a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
