@@ -38,7 +38,6 @@ import contextlib
 import copy
 import csv
 import fcntl
-import fnmatch
 import json
 import logging
 import os
@@ -941,7 +940,7 @@ def run_traces(args):
         android_helper.Initialize("angle_trace_tests")
         android_helper.PrepareTestSuite("angle_trace_tests")
 
-    for trace in fnmatch.filter(traces, args.filter):
+    for trace in angle_test_util.FilterTests(traces, args.filter):
 
         print(
             "\nStarting run for %s loopcount %i with %s at %s\n" %

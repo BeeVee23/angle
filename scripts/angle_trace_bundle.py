@@ -45,6 +45,11 @@ cd "$(dirname "$0")"
 ./_run_tests.sh --filter='{filter}' --verbose --fixed-test-time-with-warmup 10
 '''
 
+RUN_TRACE_PERF_TEMPLATE = r'''#!/bin/bash
+cd "$(dirname "$0")"
+python3 src/tests/restricted_traces/restricted_trace_perf.py --build-dir {gn_dir} --fixedtime 1 --sleep 1 --loop-count 1 --filter {filter} --output-tag android.$(date '+%Y%m%d')
+'''
+
 
 def main():
     parser = argparse.ArgumentParser(allow_abbrev=False)
@@ -118,6 +123,8 @@ def main():
         addScript('list_traces.sh',
                   LIST_TRACES_TEMPLATE.format(gn_dir=gn_dir, filter=gtest_filter))
         addScript('run_traces.sh', RUN_TRACES_TEMPLATE.format(gn_dir=gn_dir, filter=gtest_filter))
+        addScript('run_trace_perf.sh',
+                  RUN_TRACE_PERF_TEMPLATE.format(gn_dir=gn_dir, filter=':'.join(traces)))
 
     return 0
 
