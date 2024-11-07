@@ -95,6 +95,9 @@ struct ShCompileOptionsMetal
     // Insert asm("") instructions into loop bodies, telling the compiler that all loops have side
     // effects and cannot be optimized out.
     bool injectAsmStatementIntoLoopBodies = false;
+
+    // Expand all expressions on AMD Drivers to avoid issues with branch conditionals. 
+    bool workaroundAMDExpandAllExpressions = false;
 };
 
 // For ANGLE_shader_pixel_local_storage.

@@ -184,6 +184,12 @@ struct FeaturesMtl : FeatureSetBase
         "Disable fast math in atan and invariance cases when running below macOS 12.0",
         &members,
     };
+    FeatureInfo amdAlwaysExpandStatements= {
+        "amdAlwaysExpandStatements",
+        FeatureCategory::MetalWorkarounds,
+        "Expand all compound assignments and statements in MSL. A specific conditional expansion evaluates incorrectly on AMD.",
+        &members,
+    };
 
     FeatureInfo allowRenderpassWithoutAttachment = {
         "allowRenderpassWithoutAttachment",
