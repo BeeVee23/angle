@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a198bac_302f37dc",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-07T17:54:18Z",
+      "side": 1,
+      "message": "```suggestion\n            \"issue\": \"http://issuetracker.google.com/376899587\"\n```",
+      "revId": "37e5889b88dd4529dcf441947041cf044504f8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf40137_e5305598",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 5189,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-07T17:54:18Z",
+      "side": 1,
+      "message": "```suggestion\n    // http://issuetracker.google.com/376899587\n```",
+      "revId": "37e5889b88dd4529dcf441947041cf044504f8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
