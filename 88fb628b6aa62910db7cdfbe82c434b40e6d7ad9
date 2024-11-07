@@ -16,6 +16,24 @@
       "message": "As a general rule, please don\u0027t put vendor ids into feature names.\n\n_The feature above does not follow this and should be renamed someday._",
       "revId": "88fb628b6aa62910db7cdfbe82c434b40e6d7ad9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91b2526_6a39d986",
+        "filename": "include/platform/mtl_features.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-07T18:19:15Z",
+      "side": 1,
+      "message": "+1. Also no reason to mention the vendor in the description, better say \"on some drivers\". Otherwise as the condition changes in the code, the description goes out of sync.",
+      "parentUuid": "678ae045_2928d14b",
+      "revId": "88fb628b6aa62910db7cdfbe82c434b40e6d7ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
