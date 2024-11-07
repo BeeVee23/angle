@@ -16,6 +16,24 @@
       "message": "Could these tests run elsewhere? Like if you remove these flags and run this on Linux, Windows, Pixel6 or something?",
       "revId": "c13e9963b20723f7d64f01033abe7078c74f8ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0abb96_19ca3568",
+        "filename": "infra/specs/test_suites.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-07T18:40:35Z",
+      "side": 0,
+      "message": "Yes. These tests are already running on other platforms with their vulkan backend:\n\nAndroid Pixel 6: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/infra/specs/angle.json;l\u003d477;drc\u003d47fafdb9144418cc020f9a2a2210e56dd48f6c67\n\nWindows: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/infra/specs/angle.json;l\u003d8224;drc\u003d47fafdb9144418cc020f9a2a2210e56dd48f6c67\n\nI just notices that it is missing on Linux. I will check.",
+      "parentUuid": "96b4b2f8_0f184dff",
+      "revId": "c13e9963b20723f7d64f01033abe7078c74f8ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
