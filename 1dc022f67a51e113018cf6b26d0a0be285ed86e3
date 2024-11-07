@@ -33,6 +33,52 @@
       "message": "+Yuly\n\nCan u take a look?\n\nThank you!",
       "revId": "1dc022f67a51e113018cf6b26d0a0be285ed86e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "554c2cae_e03d9696",
+        "filename": "src/tests/compiler_tests/CollectVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-07T19:14:19Z",
+      "side": 1,
+      "message": "nit: maybe change to lowercase \"d\" to make this more readable.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 40,
+        "endLine": 1026,
+        "endChar": 41
+      },
+      "revId": "1dc022f67a51e113018cf6b26d0a0be285ed86e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94917cec_988eb0ad",
+        "filename": "src/tests/compiler_tests/UnrollFlatten_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-07T19:14:19Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer UnrollFlattenTestES3",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 31
+      },
+      "revId": "1dc022f67a51e113018cf6b26d0a0be285ed86e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
