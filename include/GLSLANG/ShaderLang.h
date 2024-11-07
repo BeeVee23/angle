@@ -26,7 +26,7 @@
 
 // Version number for shader translation API.
 // It is incremented every time the API changes.
-#define ANGLE_SH_VERSION 358
+#define ANGLE_SH_VERSION 359
 
 enum ShShaderSpec
 {
@@ -96,7 +96,7 @@ struct ShCompileOptionsMetal
     // effects and cannot be optimized out.
     bool injectAsmStatementIntoLoopBodies = false;
 
-    // Expand all expressions on AMD Drivers to avoid issues with branch conditionals. 
+    // Expand all expressions on AMD Drivers to avoid issues with branch conditionals.
     bool workaroundAMDExpandAllExpressions = false;
 };
 

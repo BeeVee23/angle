@@ -154,9 +154,15 @@ class Separator : public TIntermRebuild
     std::unordered_map<TIntermTyped *, TIntermTyped *> mExprMap;
     std::unordered_set<TIntermDeclaration *> mMaskedDecls;
     bool mExpandAllExpressions;
+
   public:
-    Separator(TCompiler &compiler, SymbolEnv &symbolEnv, IdGen &idGen, const ShCompileOptions & compileOpts)
-        : TIntermRebuild(compiler, true, true), mIdGen(idGen), mExpandAllExpressions(compileOpts.metal.workaroundAMDExpandAllExpressions)
+    Separator(TCompiler &compiler,
+              SymbolEnv &symbolEnv,
+              IdGen &idGen,
+              const ShCompileOptions &compileOpts)
+        : TIntermRebuild(compiler, true, true),
+          mIdGen(idGen),
+          mExpandAllExpressions(compileOpts.metal.workaroundAMDExpandAllExpressions)
     {}
 
     ~Separator() override
@@ -255,8 +261,8 @@ class Separator : public TIntermRebuild
             pushStmt(newExpr);
             return;
         }
-        //If 'mExpandAllExpressions' is set, expand every non-indexing expression.
-        // Evaluates to (isIndex || false), which matches previous expansion behavior.
+        // If 'mExpandAllExpressions' is set, expand every non-indexing expression.
+        //  Evaluates to (isIndex || false), which matches previous expansion behavior.
         if (IsIndex(newExpr) || !(mExpandAllExpressions || newExpr.hasSideEffects()))
         {
             mExprMap[&oldExpr] = &newExpr;

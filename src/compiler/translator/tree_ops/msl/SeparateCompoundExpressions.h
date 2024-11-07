@@ -41,7 +41,7 @@ namespace sh
                                                SymbolEnv &symbolEnv,
                                                IdGen &idGen,
                                                TIntermBlock &root,
-                                               const ShCompileOptions & compileOptions);
+                                               const ShCompileOptions &compileOptions);
 
 }  // namespace sh
 
