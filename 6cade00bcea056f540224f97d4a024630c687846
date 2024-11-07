@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f1dfee_e7dd7bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-07T18:51:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is the right way to fix the build error.\n\nWhile `CLProgramVk::buildInternal()` is only calls `spirv::Print()` when `ANGLE_ENABLE_ASSERTS` is defined (`kAngleDebug \u003d true`), compiler still generates an error when it is not defined. Tried to use `if constexpr (kAngleDebug)`, but it does not work outside of the template, and I\u0027m not sure if adding a template function to call `spirv::Print()` only when `kAngleDebug \u003d true` is the correct way to fix the build error either.",
+      "revId": "6cade00bcea056f540224f97d4a024630c687846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
