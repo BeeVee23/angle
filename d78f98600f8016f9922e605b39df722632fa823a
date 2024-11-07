@@ -22,6 +22,30 @@
       },
       "revId": "d78f98600f8016f9922e605b39df722632fa823a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2134f200_79b18ea5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-07T14:16:07Z",
+      "side": 1,
+      "message": "\u003e Is there a way we can continue to support that?\n\nI\u0027m confused what becomes unsupported, could you explain what worked before and doesn\u0027t work now?\n\n\u003e I don\u0027t use list_traces.sh or _run_tests.sh\n\n1) What do you use? Note: `run_traces.sh` calls into `_run_tests.sh`\n2) list_traces.sh is being improved in this CL and others might be using it. What are you suggesting we do instead, remove list_traces.sh from the bundle?",
+      "parentUuid": "be51d61e_0bdd27c5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "d78f98600f8016f9922e605b39df722632fa823a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
