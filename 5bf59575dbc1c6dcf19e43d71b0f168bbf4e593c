@@ -16,6 +16,24 @@
       "message": "```suggestion\n// Regression test for a bug in the Vulkan backend, where a perf warning added after\n// serials for outside render pass commands were exhausted led to an assertion failure.\n// http://issuetracker.google.com/375661776\n```",
       "revId": "5bf59575dbc1c6dcf19e43d71b0f168bbf4e593c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06cb9cfa_628bcb85",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7949,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-07T18:09:26Z",
+      "side": 1,
+      "message": "Fix applied.\n\nThanks!",
+      "parentUuid": "2bb95fd1_8acb9615",
+      "revId": "5bf59575dbc1c6dcf19e43d71b0f168bbf4e593c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
