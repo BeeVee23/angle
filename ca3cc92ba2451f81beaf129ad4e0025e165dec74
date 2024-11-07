@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323d0307_0daeb704",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2024-11-07T02:23:50Z",
+      "side": 1,
+      "message": "can be squashed to - `ImageTestES3.SourceAHBTarget2DGenerateMipmap* \u003d SKIP`?",
+      "range": {
+        "startLine": 1242,
+        "startChar": 0,
+        "endLine": 1244,
+        "endChar": 92
+      },
+      "revId": "ca3cc92ba2451f81beaf129ad4e0025e165dec74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
