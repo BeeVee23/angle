@@ -49,7 +49,8 @@ class AsyncTask final : public AsyncWaitableEvent
     std::shared_ptr<WorkerTask> mWorkerTask;
 };
 
-class AsyncTaskWorkerPool : public WorkerThreadPool
+class AsyncTaskWorkerPool : public WorkerThreadPool,
+                            public std::enable_shared_from_this<AsyncTaskWorkerPool>
 {
   public:
     // WorkerThreadPool
@@ -154,7 +155,7 @@ bool SingleThreadedWorkerPool::isAsync()
     return false;
 }
 
-#if ANGLE_STD_ASYNC_WORKERS
+#if ANGLE_DELEGATE_WORKERS || ANGLE_STD_ASYNC_WORKERS
 
 // Notes: "Locked" suffix means, that the mutex MUST be locked for the entire duration of the call.
 
@@ -215,6 +216,10 @@ void AsyncTaskQueue::runTasks(EnsureHasNextTaskToRun &&ensureHasNextTaskToRun)
         task->runAndMarkAsReady();
     }
 }
+
+#endif  // ANGLE_DELEGATE_WORKERS || ANGLE_STD_ASYNC_WORKERS
+
+#if ANGLE_STD_ASYNC_WORKERS
 
 class AsyncWorkerPool final : public AsyncTaskWorkerPool
 {
@@ -313,71 +318,90 @@ bool AsyncWorkerPool::isAsync()
 
 #if ANGLE_DELEGATE_WORKERS
 
-class DelegateWorkerPool final : public WorkerThreadPool
+class DelegateWorkerPool final : public AsyncTaskWorkerPool
 {
   public:
     explicit DelegateWorkerPool(PlatformMethods *platform) : mPlatform(platform) {}
-    ~DelegateWorkerPool() override = default;
+    ~DelegateWorkerPool() override;
 
     // WorkerThreadPool
-    std::shared_ptr<WaitableEvent> postWorkerTask(const std::shared_ptr<WorkerTask> &task) override;
     bool isAsync() override;
+
+    // AsyncTaskWorkerPool
+    void postAsyncTask(std::shared_ptr<AsyncTask> &&task) override;
 
   private:
     PlatformMethods *mPlatform;
+    AsyncTaskQueue mTaskQueue;
+
+    friend class DelegateWorkerThread;
 };
 
-// A function wrapper to execute the worker task and to notify the waitable
-// event after the execution.
-class DelegateWorkerTask
+// Represents a delegate worker thread that will call the |runTasks| method.
+class DelegateWorkerThread final : angle::NonCopyable
 {
   public:
-    DelegateWorkerTask(const std::shared_ptr<WorkerTask> &task,
-                       std::shared_ptr<AsyncWaitableEvent> waitable)
-        : mTask(task), mWaitable(waitable)
+    DelegateWorkerThread(std::shared_ptr<DelegateWorkerPool> &&workerPool)
+        : mWorkerPool(std::move(workerPool))
     {}
-    DelegateWorkerTask()                     = delete;
-    DelegateWorkerTask(DelegateWorkerTask &) = delete;
 
-    static void RunTask(void *userData)
+    static void RunTasks(void *userData)
     {
-        DelegateWorkerTask *workerTask = static_cast<DelegateWorkerTask *>(userData);
-        (*workerTask->mTask)();
-        workerTask->mWaitable->markAsReady();
+        auto worker = static_cast<DelegateWorkerThread *>(userData);
+        worker->runTasks();
 
-        // Delete the task after its execution.
-        delete workerTask;
+        // Delete the worker after its execution.
+        delete worker;
     }
 
   private:
-    ~DelegateWorkerTask() = default;
+    ~DelegateWorkerThread() = default;
 
-    std::shared_ptr<WorkerTask> mTask;
-    std::shared_ptr<AsyncWaitableEvent> mWaitable;
+    void runTasks()
+    {
+        mWorkerPool->mTaskQueue.runTasks([this, isFirstRun = true](auto &&) mutable {
+            // Only run a first task.
+            const bool result = (!mWorkerPool->mTaskQueue.isEmptyLocked() && isFirstRun);
+            isFirstRun        = false;
+            return result;
+        });
+    }
+
+    std::shared_ptr<DelegateWorkerPool> mWorkerPool;
 };
 
 // DelegateWorkerPool implementation.
-ANGLE_NO_SANITIZE_CFI_ICALL
-std::shared_ptr<WaitableEvent> DelegateWorkerPool::postWorkerTask(
-    const std::shared_ptr<WorkerTask> &task)
+DelegateWorkerPool::~DelegateWorkerPool()
 {
+    // No lock because all threads MUST not be running at this point.
+    ASSERT(mTaskQueue.isEmptyLocked());
+}
+
+ANGLE_NO_SANITIZE_CFI_ICALL
+void DelegateWorkerPool::postAsyncTask(std::shared_ptr<AsyncTask> &&task)
+{
+    {
+        std::lock_guard<std::mutex> lock(mTaskQueue.getMutex());
+
+        mTaskQueue.insertTaskLocked(std::move(task));
+    }
+
     if (mPlatform->postWorkerTask == nullptr)
     {
         // In the unexpected case where the platform methods have been changed during execution and
-        // postWorkerTask is no longer usable, simply run the task on the calling thread.
-        return RunInline(task);
+        // postWorkerTask is no longer usable, simply run all tasks on the calling thread.
+        mTaskQueue.runTasks([this](auto &&) { return !mTaskQueue.isEmptyLocked(); });
+        return;
     }
 
     // Thread safety: This function is thread-safe because the |postWorkerTask| platform method is
     // expected to be thread safe.  For Chromium, that forwards the call to the |TaskTracker| class
     // in base/task/thread_pool/task_tracker.h which is thread-safe.
-    auto waitable = std::make_shared<AsyncWaitableEvent>();
 
-    // The task will be deleted by DelegateWorkerTask::RunTask(...) after its execution.
-    DelegateWorkerTask *workerTask = new DelegateWorkerTask(task, waitable);
-    mPlatform->postWorkerTask(mPlatform, DelegateWorkerTask::RunTask, workerTask);
-
-    return waitable;
+    // The worker will be deleted by DelegateWorkerThread::RunTasks(...) after its execution.
+    auto worker =
+        new DelegateWorkerThread(static_pointer_cast<DelegateWorkerPool>(shared_from_this()));
+    mPlatform->postWorkerTask(mPlatform, DelegateWorkerThread::RunTasks, worker);
 }
 
 bool DelegateWorkerPool::isAsync()
