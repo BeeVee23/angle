@@ -437,7 +437,7 @@ const char *TOutputGLSLBase::getIndentPrefix(int extraIndentation)
 
 void TOutputGLSLBase::writeVariableType(const TType &type,
                                         const TSymbol *symbol,
-                                        bool isFunctionArgument)
+                                        VariableTypeContext context)
 {
     TQualifier qualifier = type.getQualifier();
     TInfoSinkBase &out   = objSink();
@@ -453,18 +453,15 @@ void TOutputGLSLBase::writeVariableType(const TType &type,
     {
         writeQualifier(qualifier, type, symbol);
     }
-    if (isFunctionArgument)
+    if (context == VariableTypeContext::ParameterDeclaration)
     {
         // Function arguments are the only place (other than image/SSBO/field declaration) where
         // memory qualifiers can appear.
         out << getMemoryQualifiers(type);
     }
-
-    // Declare the struct.
-    if (type.isStructSpecifier())
+    if (context == VariableTypeContext::StructDeclaration)
     {
         const TStructure *structure = type.getStruct();
-
         declareStruct(structure);
     }
     else if (type.getBasicType() == EbtInterfaceBlock)
@@ -487,7 +484,7 @@ void TOutputGLSLBase::writeFunctionParameters(const TFunction *func)
     {
         const TVariable *param = func->getParam(i);
         const TType &type      = param->getType();
-        writeVariableType(type, param, true);
+        writeVariableType(type, param, VariableTypeContext::ParameterDeclaration);
 
         if (param->symbolType() != SymbolType::Empty)
         {
@@ -938,7 +935,9 @@ void TOutputGLSLBase::visitFunctionPrototype(TIntermFunctionPrototype *node)
     TInfoSinkBase &out = objSink();
 
     const TType &type = node->getType();
-    writeVariableType(type, node->getFunction(), false);
+    auto typeContext  = node->isStructSpecifier() ? VariableTypeContext::StructDeclaration
+                                                  : VariableTypeContext::NormalTypeDeclaration;
+    writeVariableType(type, node->getFunction(), typeContext);
     if (type.isArray())
         out << ArrayString(type);
 
@@ -1004,7 +1003,9 @@ bool TOutputGLSLBase::visitDeclaration(Visit visit, TIntermDeclaration *node)
             writeLayoutQualifier(symbolNode);
         }
 
-        writeVariableType(symbolNode->getType(), &symbolNode->variable(), false);
+        auto typeContext = node->isStructSpecifier() ? VariableTypeContext::StructDeclaration
+                                                     : VariableTypeContext::NormalTypeDeclaration;
+        writeVariableType(symbolNode->getType(), &symbolNode->variable(), typeContext);
         if (symbolNode->variable().symbolType() != SymbolType::Empty)
         {
             out << " ";

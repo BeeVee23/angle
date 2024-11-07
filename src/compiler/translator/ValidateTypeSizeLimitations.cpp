@@ -118,7 +118,7 @@ class ValidateTypeSizeLimitationsTraverser : public TIntermTraverser
         // Skip over struct declarations.  As long as they are not used (or if they are used later
         // in a less-restricted context (such as a UBO or SSBO)), they can be larger than
         // kMaxPrivateVariableSizeInBytes.
-        if (variable.symbolType() == SymbolType::Empty && variableType.isStructSpecifier())
+        if (variable.symbolType() == SymbolType::Empty)
         {
             return true;
         }

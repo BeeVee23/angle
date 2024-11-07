@@ -92,14 +92,7 @@ bool NewlinePad(TIntermNode &node)
     }
     if (TIntermDeclaration *declNode = node.getAsDeclarationNode())
     {
-        ASSERT(declNode->getChildCount() == 1);
-        TIntermNode &childNode = *declNode->getChildNode(0);
-        if (TIntermSymbol *symbolNode = childNode.getAsSymbolNode())
-        {
-            const TVariable &var = symbolNode->variable();
-            return var.getType().isStructSpecifier();
-        }
-        return false;
+        return declNode->isStructSpecifier();
     }
     return false;
 }
@@ -136,7 +129,7 @@ class OutputWGSLTraverser : public TIntermTraverser
     struct EmitVariableDeclarationConfig
     {
         bool isParameter            = false;
-        bool disableStructSpecifier = false;
+        bool isStructSpecifier      = false;
         bool needsVar               = false;
         bool isGlobalScope          = false;
     };
@@ -1480,7 +1473,6 @@ bool OutputWGSLTraverser::visitGlobalQualifierDeclaration(Visit,
 void OutputWGSLTraverser::emitStructDeclaration(const TType &type)
 {
     ASSERT(type.getBasicType() == TBasicType::EbtStruct);
-    ASSERT(type.isStructSpecifier());
 
     mSink << "struct ";
     emitBareTypeName(type);
@@ -1495,7 +1487,6 @@ void OutputWGSLTraverser::emitStructDeclaration(const TType &type)
         emitIndentation();
         // TODO(anglebug.com/42267100): emit qualifiers.
         EmitVariableDeclarationConfig evdConfig;
-        evdConfig.disableStructSpecifier = true;
         emitVariableDeclaration({field->symbolType(), field->name(), *field->type()}, evdConfig);
         mSink << ",\n";
     }
@@ -1514,8 +1505,7 @@ void OutputWGSLTraverser::emitVariableDeclaration(const VarDecl &decl,
         return;
     }
 
-    if (basicType == TBasicType::EbtStruct && decl.type.isStructSpecifier() &&
-        !evdConfig.disableStructSpecifier)
+    if (basicType == TBasicType::EbtStruct && evdConfig.isStructSpecifier)
     {
         // TODO(anglebug.com/42267100): in WGSL structs probably can't be declared in
         // function parameters or in uniform declarations or in variable declarations, or
@@ -1567,7 +1557,7 @@ bool OutputWGSLTraverser::visitDeclaration(Visit, TIntermDeclaration *declNode)
     EmitVariableDeclarationConfig evdConfig;
     evdConfig.needsVar      = true;
     evdConfig.isGlobalScope = mIndentLevel == 0;
-
+    evdConfig.isStructSpecifier = declNode->isStructSpecifier();
     if (TIntermSymbol *symbolNode = node.getAsSymbolNode())
     {
         const TVariable &var = symbolNode->variable();

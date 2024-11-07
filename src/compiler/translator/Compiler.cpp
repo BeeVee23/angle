@@ -83,19 +83,23 @@ namespace
 bool IsTopLevelNodeUnusedFunction(const CallDAG &callDag,
                                   const std::vector<TFunctionMetadata> &metadata,
                                   TIntermNode *node,
+                                  bool *isStructSpecifierOut,
                                   const TFunction **functionOut)
 {
     const TIntermFunctionPrototype *asFunctionPrototype   = node->getAsFunctionPrototypeNode();
     const TIntermFunctionDefinition *asFunctionDefinition = node->getAsFunctionDefinition();
 
+    *isStructSpecifierOut = false;
     *functionOut = nullptr;
 
     if (asFunctionDefinition)
     {
+        *isStructSpecifierOut = asFunctionDefinition->isStructSpecifier();
         *functionOut = asFunctionDefinition->getFunction();
     }
     else if (asFunctionPrototype)
     {
+        *isStructSpecifierOut = asFunctionPrototype->isStructSpecifier();
         *functionOut = asFunctionPrototype->getFunction();
     }
     if (*functionOut == nullptr)
@@ -1719,8 +1723,9 @@ bool TCompiler::pruneUnusedFunctions(TIntermBlock *root)
 
         // Keep anything that's not unused.
         const TFunction *function = nullptr;
-        const bool shouldPrune =
-            IsTopLevelNodeUnusedFunction(mCallDag, mFunctionMetadata, node, &function);
+        bool isStructSpecifier    = false;
+        const bool shouldPrune    = IsTopLevelNodeUnusedFunction(mCallDag, mFunctionMetadata, node,
+                                                                 &isStructSpecifier, &function);
         if (!shouldPrune)
         {
             (*sequence)[writeIndex++] = node;
@@ -1732,7 +1737,7 @@ bool TCompiler::pruneUnusedFunctions(TIntermBlock *root)
         // definition.
         ASSERT(function != nullptr);
         const TType &returnType = function->getReturnType();
-        if (!returnType.isStructSpecifier())
+        if (!isStructSpecifier)
         {
             continue;
         }

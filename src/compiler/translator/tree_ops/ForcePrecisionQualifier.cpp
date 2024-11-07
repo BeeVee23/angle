@@ -56,7 +56,7 @@ bool TPrecisionTraverser::visitDeclaration(Visit visit, TIntermDeclaration *node
         }
 
         // Visit the struct.
-        if (type.isStructSpecifier())
+        if (node->isStructSpecifier())
         {
             const TStructure *structure = type.getStruct();
             const TFieldList &fields    = structure->fields();

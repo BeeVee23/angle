@@ -596,8 +596,7 @@ void ValidateAST::visitVariableNeedingDeclaration(TIntermSymbol *node)
         return;
     }
 
-    const bool isStructDeclaration =
-        type.isStructSpecifier() && variable->symbolType() == SymbolType::Empty;
+    const bool isStructDeclaration = variable->symbolType() == SymbolType::Empty;
 
     if (!isStructDeclaration && !isVariableDeclared(variable))
     {
@@ -939,7 +938,7 @@ void ValidateAST::visitFunctionPrototype(TIntermFunctionPrototype *node)
     {
         bool needsProcessing =
             mStructUsageProcessedFunctions.find(function) == mStructUsageProcessedFunctions.end();
-        if (needsProcessing && returnType.isStructSpecifier())
+        if (needsProcessing && node->isStructSpecifier())
         {
             visitStructOrInterfaceBlockDeclaration(returnType, node->getLine());
             mStructUsageProcessedFunctions.insert(function);
@@ -1220,7 +1219,7 @@ bool ValidateAST::visitDeclaration(Visit visit, TIntermDeclaration *node)
                 // Only declare and/or validate the struct once.
                 validateStructUsage = false;
 
-                if (type.isStructSpecifier() || type.isInterfaceBlock())
+                if (node->isStructSpecifier() || type.isInterfaceBlock())
                 {
                     visitStructOrInterfaceBlockDeclaration(type, node->getLine());
                 }
@@ -1235,7 +1234,8 @@ bool ValidateAST::visitDeclaration(Visit visit, TIntermDeclaration *node)
                 visitBuiltInVariable(symbol);
             }
 
-            if (mOptions.validatePrecision && (type.isStructSpecifier() || type.isInterfaceBlock()))
+            if (mOptions.validatePrecision &&
+                (node->isStructSpecifier() || type.isInterfaceBlock()))
             {
                 const TFieldListCollection *structOrBlock = type.getStruct();
                 if (structOrBlock == nullptr)

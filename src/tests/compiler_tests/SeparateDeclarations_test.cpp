@@ -308,6 +308,16 @@ void main()
     const char kExpected[] = R"(#version 300 es
 out highp vec4 _uo;
 void main(){
+  struct _us2 {
+    mediump int _ui;
+  };
+  _us2 _us22 = _us2(8);
+  struct _us1 {
+    _us2 _uss;
+    highp mat4 _um;
+  };
+  _us1 _us11 = _us1(_us22, mat4(5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0));
+  if ((_us11._uss._ui > int(_uo.x)))
   {
     (_uo = vec4(1.0, 1.0, 1.0, 1.0));
   }

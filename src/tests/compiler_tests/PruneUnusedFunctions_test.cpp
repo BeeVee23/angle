@@ -79,4 +79,74 @@ TEST_F(PruneUnusedFunctionsTest, UsedFunction)
     EXPECT_TRUE(foundInCode("main(", 1));
 }
 
+// Check that unused functions with return structs that declare structs are replaced with struct
+// declarations.
+TEST_F(PruneUnusedFunctionsTest, UnusedStructDeclFunctionReplacedWithStructDecl1)
+{
+    const char kShader[] = R"(
+precision mediump float;
+struct S { float f; } unused(float a);
+void main() {
+    S s = S(1.0);
+    gl_FragColor = vec4(s.f);
+}
+S unused(float a) { return S(a); })";
+    compile(kShader);
+    const char kExpected[] = R"(struct _uS {
+  mediump float _uf;
+};
+void main(){
+  _uS _us = _uS(1.0);
+  (gl_FragColor = vec4(_us._uf));
+}
+)";
+    EXPECT_EQ(kExpected, outputCode(SH_ESSL_OUTPUT));
+}
+
+// Check that unused functions with return structs that declare structs are replaced with struct
+// declarations.
+TEST_F(PruneUnusedFunctionsTest, UnusedStructDeclFunctionReplacedWithStructDecl2)
+{
+    const char kShader[] = R"(
+precision mediump float;
+struct S { float f; } unused(float a) { return S(a); }
+void main() {
+    S s = S(1.0);
+    gl_FragColor = vec4(s.f);
+})";
+    compile(kShader);
+    const char kExpected[] = R"(struct _uS {
+  mediump float _uf;
+};
+void main(){
+  _uS _us = _uS(1.0);
+  (gl_FragColor = vec4(_us._uf));
+}
+)";
+    EXPECT_EQ(kExpected, outputCode(SH_ESSL_OUTPUT));
+}
+
+// Check that unused functions with return structs that declare structs are replaced with struct
+// declarations.
+TEST_F(PruneUnusedFunctionsTest, UnusedStructDeclFunctionPrototypeReplacedWithStructDecl)
+{
+    const char kShader[] = R"(
+precision mediump float;
+struct S { float f; } unused(float a);
+void main() {
+    S s = S(1.0);
+    gl_FragColor = vec4(s.f);
+})";
+    compile(kShader);
+    const char kExpected[] = R"(struct _uS {
+  mediump float _uf;
+};
+void main(){
+  _uS _us = _uS(1.0);
+  (gl_FragColor = vec4(_us._uf));
+}
+)";
+    EXPECT_EQ(kExpected, outputCode(SH_ESSL_OUTPUT));
+}
+
 }  // namespace

@@ -445,7 +445,7 @@ class RewriteRowMajorMatricesTraverser : public TIntermTraverser
 
         // If it's a struct declaration that has matrices, remember it.  If a row-major instance
         // of it is created, it will have to be converted.
-        if (type.isStructSpecifier() && type.isStructureContainingMatrices())
+        if (node->isStructSpecifier() && type.isStructureContainingMatrices())
         {
             const TStructure *structure = type.getStruct();
             ASSERT(structure);

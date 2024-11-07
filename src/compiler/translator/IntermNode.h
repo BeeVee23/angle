@@ -755,6 +755,8 @@ class TIntermFunctionPrototype : public TIntermTyped
 
     const TFunction *getFunction() const { return mFunction; }
 
+    bool isStructSpecifier() const { return getType().isStructSpecifier(); }
+
   protected:
     const TFunction *const mFunction;
 };
@@ -789,6 +791,8 @@ class TIntermFunctionDefinition : public TIntermNode
         UNREACHABLE();
         return nullptr;
     }
+
+    bool isStructSpecifier() const { return getFunctionPrototype()->getType().isStructSpecifier(); }
 
   private:
     TIntermFunctionPrototype *mPrototype;
@@ -833,6 +837,9 @@ class TIntermDeclaration : public TIntermNode, public TIntermAggregateBase
         // and TIntermLoop nodes.
         return new TIntermDeclaration(*this);
     }
+
+    const TType &getDeclarationType() const { return getChildNode(0)->getAsTyped()->getType(); }
+    bool isStructSpecifier() const { return getDeclarationType().isStructSpecifier(); }
 
   protected:
     TIntermDeclaration(const TIntermDeclaration &node);

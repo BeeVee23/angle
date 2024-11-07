@@ -48,13 +48,9 @@ class StructFinder : TIntermRebuild
 
     PreResult visitDeclarationPre(TIntermDeclaration &node) override
     {
-        Declaration decl     = ViewDeclaration(node);
-        const TVariable &var = decl.symbol.variable();
-        const TType &type    = var.getType();
-
-        if (var.symbolType() == SymbolType::Empty && type.isStructSpecifier())
+        if (node.isStructSpecifier())
         {
-            const TStructure *s = type.getStruct();
+            const TStructure *s = node.getDeclarationType().getStruct();
             ASSERT(s);
             const Name name(*s);
             const TStructure *&z = nameToStruct[name];

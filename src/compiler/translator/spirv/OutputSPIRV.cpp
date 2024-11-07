@@ -5994,7 +5994,7 @@ bool OutputSPIRVTraverser::visitDeclaration(Visit visit, TIntermDeclaration *nod
     // struct up-front and let it be lazily defined.  If the struct is only used inside an interface
     // block for example, this avoids it being doubly defined (once with the unspecified block
     // storage and once with interface block's).
-    if (type.isStructSpecifier() && variable->symbolType() == SymbolType::Empty)
+    if (node->isStructSpecifier() && variable->symbolType() == SymbolType::Empty)
     {
         return false;
     }
