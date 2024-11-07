@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33352692_386c7dfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-07T18:42:33Z",
+      "side": 1,
+      "message": "This CL is to compare alternative implementation (possible simpler) that does not use free thread tracking and thread notify optimizations.\n\n- **Patchset 1:** exactly the same as the original version here: https://chromium-review.googlesource.com/c/angle/angle/+/5941343/14\n- **Patchset 2:** contains the alternative version.\n\nWhile the original implementation may be more complex, it has positive side effect - reduced overhead from `notify_one()` calls. Currently, effect was only observed when posting tasks that are shorter than `16us`. However, because of limited testing, there is possibility to find other scenarios where effect from this optimization may be measurable.\n\nAlternative solution does not have any side effects - it does exactly what it was designed to do.",
+      "revId": "c85210f1e07aae017717a558a40f8247fdf5a360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
