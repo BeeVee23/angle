@@ -52,6 +52,24 @@
       "parentUuid": "fb0abb96_19ca3568",
       "revId": "c13e9963b20723f7d64f01033abe7078c74f8ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c7482d_0f2a6feb",
+        "filename": "infra/specs/test_suites.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-07T22:40:36Z",
+      "side": 0,
+      "message": "Tests still fail on Linux: https://ci.chromium.org/ui/p/angle/builders/try/linux-test/23912/overview. Driver version doesn\u0027t seem to change from last year\u0027s failure run: https://chromium-swarm.appspot.com/task?id\u003d634b889a12462810",
+      "parentUuid": "3e2a6dcf_7335635f",
+      "revId": "c13e9963b20723f7d64f01033abe7078c74f8ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
