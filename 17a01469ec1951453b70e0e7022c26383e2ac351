@@ -70,6 +70,24 @@
       "parentUuid": "8bd031d6_63178377",
       "revId": "17a01469ec1951453b70e0e7022c26383e2ac351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b84278c_e62f3976",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-07T19:04:47Z",
+      "side": 1,
+      "message": "@m.maiya@samsung.com, is there a way to programmatically upgrade S22 OS? Manually upgrading the S22 used in CI is not trivial and will likely mess up the CI.",
+      "parentUuid": "77a138ff_cd214219",
+      "revId": "17a01469ec1951453b70e0e7022c26383e2ac351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
