@@ -94,6 +94,30 @@
       },
       "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f37b4d3_ff6b05bf",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-11-07T23:51:43Z",
+      "side": 1,
+      "message": "Added `kExposeES32ForTestingSkippedMessages`, which contains the following:\n`VUID-VkSwapchainCreateInfoKHR-presentMode-01427`\nHowever, it seems to be failing before the list is added.\n\nIt is caused by `ColorNeedsInputAttachmentUsage()`, which also checks for `emulateAdvancedBlendEquations`.",
+      "parentUuid": "abd68716_77f62a5d",
+      "range": {
+        "startLine": 597,
+        "startChar": 8,
+        "endLine": 597,
+        "endChar": 94
+      },
+      "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
