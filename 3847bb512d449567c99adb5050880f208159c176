@@ -22,6 +22,30 @@
       },
       "revId": "3847bb512d449567c99adb5050880f208159c176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1784de_c7b40e42",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-07T19:13:45Z",
+      "side": 1,
+      "message": "I incorporated this and updated the help message, thanks",
+      "parentUuid": "96e9565f_df3e4196",
+      "range": {
+        "startLine": 745,
+        "startChar": 84,
+        "endLine": 745,
+        "endChar": 87
+      },
+      "revId": "3847bb512d449567c99adb5050880f208159c176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
