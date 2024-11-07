@@ -39,7 +39,7 @@ class Separator final : private TIntermRebuild
         const TStructure *structure = declaratorType.getStruct();
         // Rewrite variable declarations that specify structs AND variable(s) at the same
         // time.
-        if (!structure || !declaratorType.isStructSpecifier())
+        if (!structure || !node.isStructSpecifier())
         {
             return;
         }

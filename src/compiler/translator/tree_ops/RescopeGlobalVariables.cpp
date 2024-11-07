@@ -104,7 +104,7 @@ class Rescoper : public TIntermTraverser
             const TVariable &var       = decl.symbol.variable();
             const TType &nodeType      = var.getType();
             const TQualifier qualifier = nodeType.getQualifier();
-            if (qualifier == TQualifier::EvqGlobal && !nodeType.isStructSpecifier())
+            if (qualifier == TQualifier::EvqGlobal && !node->isStructSpecifier())
             {
                 mGlobalVarsNeedRescope.emplace(&var, VariableInfo());
                 mGlobalVarsNeedRescope.at(&var).declaration = node;

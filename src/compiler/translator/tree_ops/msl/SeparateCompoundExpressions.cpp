@@ -356,7 +356,7 @@ class Separator : public TIntermRebuild
     {
         Declaration decl = ViewDeclaration(node);
         ASSERT(decl.symbol.variable().symbolType() != SymbolType::Empty);
-        ASSERT(!decl.symbol.variable().getType().isStructSpecifier());
+        ASSERT(!node.isStructSpecifier());
 
         TIntermTyped *newInitExpr = pullMappedExpr(decl.initExpr, true);
         if (decl.initExpr == newInitExpr)

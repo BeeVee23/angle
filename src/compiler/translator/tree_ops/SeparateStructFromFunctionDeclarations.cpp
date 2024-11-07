@@ -33,7 +33,7 @@ class SeparateStructFromFunctionDeclarationsTraverser : public TIntermRebuild
                 new TIntermFunctionPrototype(mFunctionsToReplace[function]);
             return newFuncProto;
         }
-        else if (node.getType().isStructSpecifier())
+        else if (node.isStructSpecifier())
         {
             const TType &oldType        = node.getType();
             const TStructure *structure = oldType.getStruct();

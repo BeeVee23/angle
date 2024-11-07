@@ -3799,11 +3799,9 @@ bool ProgramPrelude::visitAggregate(Visit visit, TIntermAggregate *node)
 
 bool ProgramPrelude::visitDeclaration(Visit, TIntermDeclaration *node)
 {
-    Declaration decl  = ViewDeclaration(*node);
-    const TType &type = decl.symbol.getType();
-    if (type.isStructSpecifier())
+    if (node->isStructSpecifier())
     {
-        const TStructure *s = type.getStruct();
+        const TStructure *s = node->getDeclarationType().getStruct();
         ASSERT(s);
         visitStructure(*s);
     }

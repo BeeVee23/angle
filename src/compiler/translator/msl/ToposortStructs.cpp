@@ -231,23 +231,20 @@ struct DeclaredStructure
 
 bool GetAsDeclaredStructure(SymbolEnv &symbolEnv, TIntermNode &node, DeclaredStructure &out)
 {
-    if (TIntermDeclaration *declNode = node.getAsDeclarationNode())
+    if (TIntermDeclaration *declNode = node.getAsDeclarationNode();
+        declNode && declNode->isStructSpecifier())
     {
         ASSERT(declNode->getChildCount() == 1);
         TIntermNode &childNode = *declNode->getChildNode(0);
-
         if (TIntermSymbol *symbolNode = childNode.getAsSymbolNode())
         {
             const TVariable &var = symbolNode->variable();
             const TType &type    = var.getType();
             if (const TStructure *structure = symbolEnv.remap(type.getStruct()))
             {
-                if (type.isStructSpecifier())
-                {
-                    out.declNode  = declNode;
-                    out.structure = structure;
-                    return true;
-                }
+                out.declNode  = declNode;
+                out.structure = structure;
+                return true;
             }
         }
     }

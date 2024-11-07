@@ -117,7 +117,7 @@ class GenMetalTraverser : public TIntermTraverser
         bool isMainParameter            = false;
         bool emitPostQualifier          = false;
         bool isPacked                   = false;
-        bool disableStructSpecifier     = false;
+        bool isStructSpecifier          = false;
         bool isUBO                      = false;
         const AddressSpace *isPointer   = nullptr;
         const AddressSpace *isReference = nullptr;
@@ -1147,7 +1147,6 @@ void GenMetalTraverser::emitFieldDeclaration(const TField &field,
 
     EmitVariableDeclarationConfig evdConfig;
     evdConfig.emitPostQualifier      = true;
-    evdConfig.disableStructSpecifier = true;
     evdConfig.isPacked               = mSymbolEnv.isPacked(field);
     evdConfig.isUBO                  = mSymbolEnv.isUBO(field);
     evdConfig.isPointer              = mSymbolEnv.isPointer(field);
@@ -1383,7 +1382,6 @@ void GenMetalTraverser::emitAttributeDeclaration(const TField &field,
                                                  FieldAnnotationIndices &annotationIndices)
 {
     EmitVariableDeclarationConfig evdConfig;
-    evdConfig.disableStructSpecifier = true;
     emitVariableDeclaration(VarDecl(field), evdConfig);
     mOut << sh::kUnassignedAttributeString;
 }
@@ -1392,7 +1390,6 @@ void GenMetalTraverser::emitUniformBufferDeclaration(const TField &field,
                                                      FieldAnnotationIndices &annotationIndices)
 {
     EmitVariableDeclarationConfig evdConfig;
-    evdConfig.disableStructSpecifier = true;
     evdConfig.isUBO                  = mSymbolEnv.isUBO(field);
     evdConfig.isPointer              = mSymbolEnv.isPointer(field);
     emitVariableDeclaration(VarDecl(field), evdConfig);
@@ -1415,7 +1412,6 @@ void GenMetalTraverser::emitUniformBufferDeclaration(const TField &field,
 void GenMetalTraverser::emitStructDeclaration(const TType &type)
 {
     ASSERT(type.getBasicType() == TBasicType::EbtStruct);
-    ASSERT(type.isStructSpecifier());
 
     mOut << "struct ";
     emitBareTypeName(type, {});
@@ -1528,10 +1524,8 @@ void GenMetalTraverser::emitVariableDeclaration(const VarDecl &decl,
     {
         case TBasicType::EbtStruct:
         {
-            if (type.isStructSpecifier() && !evdConfig.disableStructSpecifier)
+            if (evdConfig.isStructSpecifier)
             {
-                // It's invalid to declare a struct inside a function argument. When emitting a
-                // function parameter, the callsite should set evdConfig.disableStructSpecifier.
                 ASSERT(!evdConfig.isParameter);
                 emitStructDeclaration(type);
                 if (symbolType != SymbolType::Empty)
@@ -2058,7 +2052,6 @@ void GenMetalTraverser::emitFunctionParameter(const TFunction &func, const TVari
 
     EmitVariableDeclarationConfig evdConfig;
     evdConfig.isParameter            = true;
-    evdConfig.disableStructSpecifier = true;  // It's invalid to declare a struct in a function arg.
     evdConfig.isMainParameter        = isMain;
     evdConfig.emitPostQualifier      = isMain;
     evdConfig.isUBO                  = mSymbolEnv.isUBO(param);
@@ -2412,14 +2405,7 @@ static bool NewlinePad(TIntermNode &node)
     }
     if (TIntermDeclaration *declNode = node.getAsDeclarationNode())
     {
-        ASSERT(declNode->getChildCount() == 1);
-        TIntermNode &childNode = *declNode->getChildNode(0);
-        if (TIntermSymbol *symbolNode = childNode.getAsSymbolNode())
-        {
-            const TVariable &var = symbolNode->variable();
-            return var.getType().isStructSpecifier();
-        }
-        return false;
+        return declNode->isStructSpecifier();
     }
     return false;
 }
@@ -2500,7 +2486,7 @@ bool GenMetalTraverser::visitDeclaration(Visit, TIntermDeclaration *declNode)
     TIntermNode &node = *declNode->getChildNode(0);
 
     EmitVariableDeclarationConfig evdConfig;
-
+    evdConfig.isStructSpecifier = declNode->isStructSpecifier();
     if (TIntermSymbol *symbolNode = node.getAsSymbolNode())
     {
         const TVariable &var = symbolNode->variable();

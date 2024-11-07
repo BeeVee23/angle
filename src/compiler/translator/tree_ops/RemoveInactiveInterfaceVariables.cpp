@@ -139,7 +139,7 @@ bool RemoveInactiveInterfaceVariablesTraverser::visitDeclaration(Visit visit,
         TIntermSequence replacement;
 
         // If the declaration was of a struct, keep the struct declaration itself.
-        if (type.isStructSpecifier())
+        if (node->isStructSpecifier())
         {
             TType *structSpecifierType      = new TType(type.getStruct(), true);
             TVariable *emptyVariable        = new TVariable(mSymbolTable, kEmptyImmutableString,

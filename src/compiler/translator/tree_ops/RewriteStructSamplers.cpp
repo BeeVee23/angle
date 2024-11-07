@@ -295,7 +295,7 @@ class RewriteStructSamplersTraverser final : public TIntermTraverser
 
         TIntermSequence newSequence;
 
-        if (type.isStructSpecifier())
+        if (decl->isStructSpecifier())
         {
             // If this is just a struct definition (not a uniform variable declaration of a
             // struct type), just remove the samplers.  They are not instantiated yet.
