@@ -46,6 +46,7 @@ enum class Feature
     AlwaysUseManagedStorageModeForBuffers,
     AlwaysUseSharedStorageModeForBuffers,
     AlwaysUseStagedBufferUpdates,
+    AmdAlwaysExpandStatements,
     AppendAliasedMemoryDecorations,
     AsyncCommandBufferReset,
     AsyncCommandQueue,
