@@ -46,6 +46,30 @@
       },
       "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4654d38a_b03f6a47",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-11-07T22:30:37Z",
+      "side": 1,
+      "message": "It looks like it caused some VVL errors on the bot.",
+      "parentUuid": "59a166e3_8a17df0b",
+      "range": {
+        "startLine": 597,
+        "startChar": 8,
+        "endLine": 597,
+        "endChar": 94
+      },
+      "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
