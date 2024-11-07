@@ -559,7 +559,11 @@ if (build_angle_trace_tests) {
       ]
     }
 
-    data = [ "$angle_root/src/tests/py_utils/android_helper.py" ]
+    data = [
+      "$angle_root/src/tests/py_utils/android_helper.py",
+      "$root_build_dir/restricted_trace_gold_tests",
+      "$root_build_dir/restricted_trace_perf",
+    ]
 
     if (is_android) {
       android_test_runner_script =
