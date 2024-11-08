@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57457f94_71f3baf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-11-08T00:38:46Z",
+      "side": 1,
+      "message": "With the flag `exposeES32ForTesting`, the ES version 3.2 will be force-enabled on the platforms included in it. This helps with the trace tests. However, a few GLES3/KHR-GLES1 tests have also been skipped due to certain ES 3.2 features being used in them (e.g., geometry shaders).",
+      "parentUuid": "270bc82e_ed0e6567",
+      "revId": "457b0c280c9a00cbe29710bf176dff5615592462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06ad9700_5529e124",
         "filename": "src/tests/deqp_support/deqp_khr_gles32_test_expectations.txt",
         "patchSetId": 7

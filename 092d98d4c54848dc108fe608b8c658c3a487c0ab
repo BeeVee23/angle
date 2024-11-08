@@ -159,6 +159,24 @@
       "parentUuid": "6b246267_a54626a5",
       "revId": "092d98d4c54848dc108fe608b8c658c3a487c0ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23ad2dc_2feb5b9c",
+        "filename": "src/tests/deqp_support/deqp_khr_noctx_gles32_test_expectations.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-11-08T00:38:46Z",
+      "side": 1,
+      "message": "The [change](https://chromium-review.googlesource.com/c/angle/angle/+/5980409) has now landed. Thanks!",
+      "parentUuid": "9ea9ce05_60d81d21",
+      "revId": "092d98d4c54848dc108fe608b8c658c3a487c0ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
