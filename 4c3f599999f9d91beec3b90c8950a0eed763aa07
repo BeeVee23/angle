@@ -142,6 +142,30 @@
       },
       "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f7750f_eb954069",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-11-08T22:30:21Z",
+      "side": 1,
+      "message": "Sorry, you are right. The list has been added before swapchain creation. However, it still issues the message and fails.",
+      "parentUuid": "87a679ba_e2a21cd1",
+      "range": {
+        "startLine": 597,
+        "startChar": 8,
+        "endLine": 597,
+        "endChar": 94
+      },
+      "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

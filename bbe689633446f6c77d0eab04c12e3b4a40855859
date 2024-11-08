@@ -106,6 +106,24 @@
       "parentUuid": "2add7f5b_6d96caa3",
       "revId": "bbe689633446f6c77d0eab04c12e3b4a40855859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc88e26_e12d60f7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4394,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-11-08T22:30:21Z",
+      "side": 0,
+      "message": "Using `exposeES32ForTesting`, ES 3.2 is force-enabled on specific platforms for testing purposes.",
+      "parentUuid": "0f1dadb8_4079f4bf",
+      "revId": "bbe689633446f6c77d0eab04c12e3b4a40855859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
