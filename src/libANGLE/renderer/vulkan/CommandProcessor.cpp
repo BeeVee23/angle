@@ -659,6 +659,7 @@ void CommandProcessor::processTasks()
 
 angle::Result CommandProcessor::processTasksImpl(bool *exitThread)
 {
+    double lastCleanupTime = angle::GetCurrentSystemTime();
     while (true)
     {
         std::unique_lock<std::mutex> enqueueLock(mTaskEnqueueMutex);
@@ -703,6 +704,20 @@ angle::Result CommandProcessor::processTasksImpl(bool *exitThread)
 
         if (mNeedCommandsAndGarbageCleanup.exchange(false))
         {
+            // Throttle cleanups to reduce lock contention
+            if (!mRenderer->isAsyncCommandQueueEnabled())
+            {
+                constexpr double maxDelaySeconds = 1 / 30.;
+
+                double sleepTime =
+                    maxDelaySeconds - (angle::GetCurrentSystemTime() - lastCleanupTime);
+                if (sleepTime > 0)
+                {
+                    std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
+                }
+                lastCleanupTime = angle::GetCurrentSystemTime();
+            }
+
             // Always check completed commands again in case anything new has been finished.
             ANGLE_TRY(mCommandQueue->checkCompletedCommands(this));
 
