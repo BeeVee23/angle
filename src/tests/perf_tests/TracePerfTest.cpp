@@ -1264,6 +1264,11 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
             skipTest("TODO: http://anglebug.com/42264560 Crashes on Linux Intel Vulkan");
         }
 
+        if (IsQualcomm() && mParams->isVulkan())
+        {
+            skipTest("TODO: http://anglebug.com/378464990 Crashes on Qualcomm (Pixel 4)");
+        }
+
         if (!Is64Bit())
         {
             skipTest("Genshin is too large to handle in 32-bit mode");
@@ -1581,6 +1586,11 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
 
     if (traceNameIs("diablo_immortal"))
     {
+        if (IsQualcomm() && mParams->isVulkan())
+        {
+            skipTest("TODO: http://anglebug.com/378464990 Crashes on Qualcomm (Pixel 4)");
+        }
+
         addExtensionPrerequisite("GL_EXT_shader_framebuffer_fetch");
     }
 
