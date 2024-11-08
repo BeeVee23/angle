@@ -16,6 +16,317 @@
       "message": "FYI there are other objects that are context-local; VAOs, PPOs, Transform Feedback Objects, and Query Objects. You\u0027d probably want to (in a future change) track all of those per context.",
       "revId": "71fcd933c6d464e670201cd100960826e2baf065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729ed548_56963c12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T16:37:07Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "7b786903_28674d1f",
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4e0cba_a6a479b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T16:37:07Z",
+      "side": 1,
+      "message": "Mark, thanks for digging on this.  Some feedback to dial it in.",
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359e9f82_529ec935",
+        "filename": "src/common/frame_capture_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T16:37:07Z",
+      "side": 1,
+      "message": "Let\u0027s go with `gFramebufferMap2`.  We\u0027ve established these aren\u0027t really hash maps, they are int arrays.  Since we\u0027re likely going to be migrating more of these over time, let\u0027s keep it simple and keep the naming, which is easy to understand.",
+      "range": {
+        "startLine": 350,
+        "startChar": 11,
+        "endLine": 350,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "821439c3_b9e7f1a1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/common/frame_capture_utils.cpp",
+              "range": {
+                "startLine": 350,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": "    os \u003c\u003c \"gFramebufferMap2[\" \u003c\u003c call.contextID.value \u003c\u003c \"][\" \u003c\u003c value.value \u003c\u003c \"]\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750bf163_af73377d",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T16:37:07Z",
+      "side": 1,
+      "message": "Ideally we could use `IsSharedObjectResource` here, but we\u0027re not ready for that.\n\nLet\u0027s make a helper called `IsTrackedPerContext(ResourceIDType)` and put a switch statement in there, since we\u0027ll likely need to put multiple types in there.  For now, we can gradually add things to it, and once everything has migrated, we can drop the \"2\" and remove the old",
+      "range": {
+        "startLine": 2264,
+        "startChar": 4,
+        "endLine": 2264,
+        "endChar": 54
+      },
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4cd7eb9_507dead4",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 8381,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T16:37:07Z",
+      "side": 1,
+      "message": "Same here, use `IsTrackedPerContext`, and we can eventually remove the \"2\", but keep the context parameter.",
+      "range": {
+        "startLine": 8381,
+        "startChar": 12,
+        "endLine": 8381,
+        "endChar": 29
+      },
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e1e3e2_4748cd6c",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T16:37:07Z",
+      "side": 1,
+      "message": "Suggest `UpdateResourceMapPerContext`",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5059ffc9_bdefdccf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/capture/trace_fixture.cpp",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "void UpdateResourceMapPerContext(GLuint *resourceArray[kMaxContextArrays],\n                                 GLuint contextId,\n                                 GLuint id,\n                                 GLsizei readBufferOffset)\n"
+            },
+            {
+              "path": "util/capture/trace_fixture.cpp",
+              "range": {
+                "startLine": 436,
+                "startChar": 0,
+                "endLine": 437,
+                "endChar": 0
+              },
+              "replacement": "    UpdateResourceMapPerContext(gFramebuffer2Arrays, contextId, id, readBufferOffset);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a482870c_3b1bfe28",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T16:37:07Z",
+      "side": 1,
+      "message": "So we have a choice here.  Do we follow the model of `gClientArrays`, like what you have here?  Can you find out if that\u0027s in the spec, the arrays limit?\n\nAlternatively, `gUniformLocations` is newed up based on max shader ID.  I think the other things we\u0027re going to migrate won\u0027t have a fixed upper limit, so we might as well explore this route.  Can you verify that `gUniformLocations` is actually freed correctly?",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73a4d41_bc40b588",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T16:37:07Z",
+      "side": 1,
+      "message": "What is the takeaway from this comment?\n\nIf we move to the `gUniformLocations` model, this becomes a memset.",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 61
+      },
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5444c990_734b4200",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T16:37:07Z",
+      "side": 1,
+      "message": "Let\u0027s keep the 2 at the end `UpdateFramebufferID2`",
+      "range": {
+        "startLine": 434,
+        "startChar": 5,
+        "endLine": 434,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20d8b7e5_5a5809e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/capture/trace_fixture.cpp",
+              "range": {
+                "startLine": 434,
+                "startChar": 0,
+                "endLine": 435,
+                "endChar": 0
+              },
+              "replacement": "void UpdateFramebufferID2(GLuint contextId, GLuint id, GLsizei readBufferOffset)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d92f750_69d007d5",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T16:37:07Z",
+      "side": 1,
+      "message": "Same here, 2 at the end `SetFramebufferID2`, and lowercase D for context, matching the rest of the file.",
+      "range": {
+        "startLine": 494,
+        "startChar": 5,
+        "endLine": 494,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ca7a8c5d_1e1b0923",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/capture/trace_fixture.cpp",
+              "range": {
+                "startLine": 494,
+                "startChar": 0,
+                "endLine": 495,
+                "endChar": 0
+              },
+              "replacement": "void SetFramebufferID2(GLuint contextId, GLuint id)\n"
+            },
+            {
+              "path": "util/capture/trace_fixture.cpp",
+              "range": {
+                "startLine": 496,
+                "startChar": 0,
+                "endLine": 497,
+                "endChar": 0
+              },
+              "replacement": "    glGenFramebuffers(1, \u0026gFramebuffer2Arrays[contextId][id]);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
