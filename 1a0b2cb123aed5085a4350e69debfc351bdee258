@@ -16,6 +16,24 @@
       "message": "Yuly, do you happen to see this error before: `/usr/lib/xorg/Xorg.wrap: Only console users are allowed to run the X server`? This is observed in this test run on Linux Nvidia: https://chromium-swarm.appspot.com/task?id\u003d6d218d2910351910.",
       "revId": "1a0b2cb123aed5085a4350e69debfc351bdee258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0ea079_bd3cdca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-08T00:09:01Z",
+      "side": 1,
+      "message": "I will land this (without enabling tests on Linux) first to unblock Amirali.",
+      "parentUuid": "272fd46f_3cecf0ba",
+      "revId": "1a0b2cb123aed5085a4350e69debfc351bdee258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
