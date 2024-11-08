@@ -659,6 +659,7 @@ void CommandProcessor::processTasks()
 
 angle::Result CommandProcessor::processTasksImpl(bool *exitThread)
 {
+    double lastCleanupTime = angle::GetCurrentSystemTime();
     while (true)
     {
         std::unique_lock<std::mutex> enqueueLock(mTaskEnqueueMutex);
@@ -678,6 +679,19 @@ angle::Result CommandProcessor::processTasksImpl(bool *exitThread)
         // Do submission with mTaskEnqueueMutex unlocked so that we still allow enqueue while we
         // process work.
         enqueueLock.unlock();
+
+        // Throttle cleanups to reduce lock contention
+        if (!mRenderer->isAsyncCommandQueueEnabled())
+        {
+            constexpr double maxDelaySeconds = 1 / 30.;
+
+            double sleepTime = maxDelaySeconds - (angle::GetCurrentSystemTime() - lastCleanupTime);
+            if (sleepTime > 0)
+            {
+                std::this_thread::sleep_for(std::chrono::duration<double>(sleepTime));
+            }
+            lastCleanupTime = angle::GetCurrentSystemTime();
+        }
 
         // Take submission lock to ensure the submission is in the same order as we received.
         std::lock_guard<angle::SimpleMutex> dequeueLock(mTaskDequeueMutex);
