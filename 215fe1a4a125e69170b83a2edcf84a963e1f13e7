@@ -33,6 +33,24 @@
       "message": "Can I ask why we need a separate flag `exposeES32ForTesting`? Why can\u0027t we use the `exposeNonConformantExtensionsAndVersions`?",
       "revId": "215fe1a4a125e69170b83a2edcf84a963e1f13e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2e6016_a3c56f0b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 5089,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-08T20:55:54Z",
+      "side": 1,
+      "message": "This was my suggestion. Downstream users have gotten used to setting `exposeNonConformantExtensionsAndVersions`, because prior to this change we\u0027d otherwise force them to ES3.1. We want to get away from that, and let ANGLE expose ES3.2 if it can, and drop to ES3.1 if it can\u0027t. Then downstream users should never need to force ANGLE to expose ES3.2, because then they\u0027d get a broken driver. The goal is to phase out `exposeNonConformantExtensionsAndVersions` eventually.\n\nAt the same time, our bots are ancient and we need to force them to expose ES3.2 for testing. The new flag explicitly says this is for testing only, and we can actively discourage downstream users from setting it. Once the bots are updated, the flag can be removed.",
+      "parentUuid": "67f4faaa_717a6273",
+      "revId": "215fe1a4a125e69170b83a2edcf84a963e1f13e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
