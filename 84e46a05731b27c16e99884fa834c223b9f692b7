@@ -70,6 +70,30 @@
       },
       "revId": "84e46a05731b27c16e99884fa834c223b9f692b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452da34c_0d63e16a",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-08T21:50:43Z",
+      "side": 1,
+      "message": "The race doesn\u0027t sound good, why would it race?\n\nWe solve 2 with anglebug.com/42265052 😊",
+      "parentUuid": "be8eba7e_eb7b3616",
+      "range": {
+        "startLine": 684,
+        "startChar": 44,
+        "endLine": 684,
+        "endChar": 55
+      },
+      "revId": "84e46a05731b27c16e99884fa834c223b9f692b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
