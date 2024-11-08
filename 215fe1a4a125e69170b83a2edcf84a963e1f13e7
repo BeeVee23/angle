@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27da572_88b33107",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-08T20:15:32Z",
+      "side": 1,
+      "message": "I removed the ES 3.2 dEQP tests from swiftshader bot: https://chromium-review.googlesource.com/c/angle/angle/+/5980409. You can consider remove this line from the commit message.",
+      "revId": "215fe1a4a125e69170b83a2edcf84a963e1f13e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f4faaa_717a6273",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 5089,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-08T20:15:32Z",
+      "side": 1,
+      "message": "Can I ask why we need a separate flag `exposeES32ForTesting`? Why can\u0027t we use the `exposeNonConformantExtensionsAndVersions`?",
+      "revId": "215fe1a4a125e69170b83a2edcf84a963e1f13e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
