@@ -46,6 +46,30 @@
       },
       "revId": "84e46a05731b27c16e99884fa834c223b9f692b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8eba7e_eb7b3616",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-08T21:46:15Z",
+      "side": 1,
+      "message": "That kinda works but\n1) results in subtle races (which we probably don\u0027t care about because it\u0027s just a missed cleanup)\n2) appears significantly less efficient than the current implementation. I\u0027m not sure why exactly, but note that the time wait on the cond var is interrupted on each flush, so we go through the multiple lock/unlock sequences below just to check that we need to skip cleanup again.",
+      "parentUuid": "bf8e183a_185fa014",
+      "range": {
+        "startLine": 684,
+        "startChar": 44,
+        "endLine": 684,
+        "endChar": 55
+      },
+      "revId": "84e46a05731b27c16e99884fa834c223b9f692b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
