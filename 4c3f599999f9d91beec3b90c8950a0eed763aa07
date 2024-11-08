@@ -118,6 +118,30 @@
       },
       "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a679ba_e2a21cd1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-08T16:09:53Z",
+      "side": 1,
+      "message": "Hmm, how is that? The list gets initialized in `Renderer::initializeValidationMessageSuppressions`, called from `Renderer::createDeviceAndQueue`, called from `Renderer::initialize`. The swapchain should be created after that, not before it.",
+      "parentUuid": "4f37b4d3_ff6b05bf",
+      "range": {
+        "startLine": 597,
+        "startChar": 8,
+        "endLine": 597,
+        "endChar": 94
+      },
+      "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "def1d584_11731b64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-08T16:09:53Z",
+      "side": 1,
+      "message": "Understood, that\u0027s reasonable. A blanket suppression of geometry/tessellation for Pixel4 and SwiftShader is fine (even if some tests pass because they don\u0027t actually run anything on the GPU, no point in trying to let them run).",
+      "parentUuid": "57457f94_71f3baf9",
+      "revId": "457b0c280c9a00cbe29710bf176dff5615592462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06ad9700_5529e124",
         "filename": "src/tests/deqp_support/deqp_khr_gles32_test_expectations.txt",
         "patchSetId": 7
