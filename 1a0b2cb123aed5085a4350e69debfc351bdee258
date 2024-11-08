@@ -34,6 +34,24 @@
       "parentUuid": "272fd46f_3cecf0ba",
       "revId": "1a0b2cb123aed5085a4350e69debfc351bdee258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10acf972_0683a72e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-08T19:31:06Z",
+      "side": 1,
+      "message": "It didn\u0027t pass \"--no-xvfb\" arg like it needs to.\nSee the other comment for the reason.",
+      "parentUuid": "2b0ea079_bd3cdca6",
+      "revId": "1a0b2cb123aed5085a4350e69debfc351bdee258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
