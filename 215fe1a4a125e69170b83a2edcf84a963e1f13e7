@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6a4c52_75f80391",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-11-08T21:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27da572_88b33107",
+      "revId": "215fe1a4a125e69170b83a2edcf84a963e1f13e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67f4faaa_717a6273",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-11-08T20:55:54Z",
       "side": 1,
       "message": "This was my suggestion. Downstream users have gotten used to setting `exposeNonConformantExtensionsAndVersions`, because prior to this change we\u0027d otherwise force them to ES3.1. We want to get away from that, and let ANGLE expose ES3.2 if it can, and drop to ES3.1 if it can\u0027t. Then downstream users should never need to force ANGLE to expose ES3.2, because then they\u0027d get a broken driver. The goal is to phase out `exposeNonConformantExtensionsAndVersions` eventually.\n\nAt the same time, our bots are ancient and we need to force them to expose ES3.2 for testing. The new flag explicitly says this is for testing only, and we can actively discourage downstream users from setting it. Once the bots are updated, the flag can be removed.",
+      "parentUuid": "67f4faaa_717a6273",
+      "revId": "215fe1a4a125e69170b83a2edcf84a963e1f13e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013bda23_14d9327f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 5089,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-11-08T21:30:29Z",
+      "side": 1,
+      "message": "As discussed offline, we use this flag to force-enable GLES 3.2 on these specific platforms for testing purposes (whic also use the non-conformant flag). However, as the testing infra is updated to support GLES 3.2, we can remove them from this list.",
       "parentUuid": "67f4faaa_717a6273",
       "revId": "215fe1a4a125e69170b83a2edcf84a963e1f13e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
