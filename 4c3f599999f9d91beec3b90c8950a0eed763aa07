@@ -214,6 +214,30 @@
       },
       "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f58aa9_bd058c43",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-11-08T22:39:18Z",
+      "side": 1,
+      "message": "Included Windows/Intel in `exposeES32ForTesting` as well. In this case, should we still enable `emulateAdvancedBlendEquations` for it using the non-conformant flag?",
+      "parentUuid": "8f078006_79ab12aa",
+      "range": {
+        "startLine": 597,
+        "startChar": 8,
+        "endLine": 597,
+        "endChar": 94
+      },
+      "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
