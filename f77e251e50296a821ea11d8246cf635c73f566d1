@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b47924_648a17bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T22:06:09Z",
+      "side": 1,
+      "message": "This is fantastic!  I\u0027ll try this on a few other platforms I have here (and Mohan should do the same), but this is a big leap forward in feature quality for Android.\n\nLooks like GLES1 and advanced emulation stuff to triage, but overall this LGTM.",
+      "revId": "f77e251e50296a821ea11d8246cf635c73f566d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9e3f74_6645e4d8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5157,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T22:06:09Z",
+      "side": 1,
+      "message": "Is there a bug with more details on this?  Took me a moment to tie together why you were updating it here.  It is because you are enabling `GL_KHR_blend_equation_advanced` with it too.\n\nGenerally this block is hard to parse if you could make the FEATURE_CONDITION lines jump out.",
+      "range": {
+        "startLine": 5157,
+        "startChar": 14,
+        "endLine": 5157,
+        "endChar": 67
+      },
+      "revId": "f77e251e50296a821ea11d8246cf635c73f566d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "952b475a_818eeef6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5187,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-08T22:06:09Z",
+      "side": 1,
+      "message": "You could pull this comment up with the new check to clearify.",
+      "range": {
+        "startLine": 5183,
+        "startChar": 16,
+        "endLine": 5187,
+        "endChar": 40
+      },
+      "revId": "f77e251e50296a821ea11d8246cf635c73f566d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
