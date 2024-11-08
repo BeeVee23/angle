@@ -426,9 +426,6 @@
           "-v",
           "--shard-timeout=500"
         ],
-        "linux-args": [
-          "--no-xvfb"
-        ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
         },
@@ -455,9 +452,6 @@
           "-v",
           "--shard-timeout=500"
         ],
-        "linux-args": [
-          "--no-xvfb"
-        ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
         },
@@ -483,9 +477,6 @@
           "--use-angle=vulkan",
           "-v",
           "--shard-timeout=500"
-        ],
-        "linux-args": [
-          "--no-xvfb"
         ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
@@ -1029,9 +1020,6 @@
           "-v",
           "--shard-timeout=500"
         ],
-        "linux-args": [
-          "--no-xvfb"
-        ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
         },
@@ -1057,9 +1045,6 @@
           "-v",
           "--shard-timeout=500"
         ],
-        "linux-args": [
-          "--no-xvfb"
-        ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
         },
@@ -1084,9 +1069,6 @@
           "--use-angle=vulkan",
           "-v",
           "--shard-timeout=500"
-        ],
-        "linux-args": [
-          "--no-xvfb"
         ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
@@ -1680,9 +1662,6 @@
           "-v",
           "--shard-timeout=500"
         ],
-        "linux-args": [
-          "--no-xvfb"
-        ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
         },
@@ -1708,9 +1687,6 @@
           "-v",
           "--shard-timeout=500"
         ],
-        "linux-args": [
-          "--no-xvfb"
-        ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
         },
@@ -1735,9 +1711,6 @@
           "--use-angle=vulkan",
           "-v",
           "--shard-timeout=500"
-        ],
-        "linux-args": [
-          "--no-xvfb"
         ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
@@ -2489,9 +2462,6 @@
           "-v",
           "--shard-timeout=500"
         ],
-        "linux-args": [
-          "--no-xvfb"
-        ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
         },
@@ -2517,9 +2487,6 @@
           "-v",
           "--shard-timeout=500"
         ],
-        "linux-args": [
-          "--no-xvfb"
-        ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
         },
@@ -2544,9 +2511,6 @@
           "--use-angle=vulkan",
           "-v",
           "--shard-timeout=500"
-        ],
-        "linux-args": [
-          "--no-xvfb"
         ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
@@ -8035,9 +7999,6 @@
         "args": [
           "--use-angle=vulkan"
         ],
-        "linux-args": [
-          "--no-xvfb"
-        ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
         },
@@ -8060,9 +8021,6 @@
         "args": [
           "--use-angle=vulkan"
         ],
-        "linux-args": [
-          "--no-xvfb"
-        ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
         },
@@ -8084,9 +8042,6 @@
       {
         "args": [
           "--use-angle=vulkan"
-        ],
-        "linux-args": [
-          "--no-xvfb"
         ],
         "merge": {
           "script": "//scripts/angle_deqp_test_merge.py"
