@@ -94,6 +94,30 @@
       },
       "revId": "84e46a05731b27c16e99884fa834c223b9f692b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e98a76e_19120abd",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-08T21:59:18Z",
+      "side": 1,
+      "message": "It races because the logic becomes conditional on the `mNeedCommandsAndGarbageCleanup` atomic which might change in-between such as:\n\nthread1: checks that mNeedCommandsAndGarbageCleanup is false so go into indefinite wait\nthread2: requestCommandsAndGarbageCleanup runs here, sets mNeedCommandsAndGarbageCleanup\u003dtrue and notifies the var but thread1 is not currently waiting on it\nthread1: starts waiting on the var indefinitely as per (1) despite mNeedCommandsAndGarbageCleanup\u003dtrue\n\n\n\u003e We solve 2 with anglebug.com/42265052\n\nWhat is preventing us from solving it now with this CL? It provides a significant improvement over the implementation you suggested, could you elaborate on the rationale? Can\u0027t we avoid holding `dequeueLock` through the sleep?",
+      "parentUuid": "452da34c_0d63e16a",
+      "range": {
+        "startLine": 684,
+        "startChar": 44,
+        "endLine": 684,
+        "endChar": 55
+      },
+      "revId": "84e46a05731b27c16e99884fa834c223b9f692b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
