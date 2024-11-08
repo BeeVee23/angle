@@ -16,6 +16,23 @@
       "message": "Thank you for the fix, would you please add a regression test?",
       "revId": "0100383b73f9e180f17e63382b05c8003ca66f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb110b48_d9a0516b",
+        "filename": "src/libANGLE/formatutils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2024-11-08T01:50:02Z",
+      "side": 1,
+      "message": "if underlying source\u0027s format is sRGB and EGLImage was created with `EGL_GL_COLORSPACE_LINEAR` we should override the format to a linear variant of the format and use that",
+      "revId": "0100383b73f9e180f17e63382b05c8003ca66f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
