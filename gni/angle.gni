@@ -177,11 +177,11 @@ declare_args() {
 
   angle_enable_vulkan =
       angle_has_build &&
-      !(is_android && build_with_chromium && is_official_build) &&
+      !(is_android && !is_desktop_android && build_with_chromium && is_official_build) &&
       ((is_win && !angle_is_winuwp) ||
        ((is_linux || is_chromeos) &&
         (angle_use_x11 || angle_use_wayland || angle_use_vulkan_display)) ||
-       is_android || is_fuchsia || is_ggp || is_mac)
+       is_android || is_desktop_android || is_fuchsia || is_ggp || is_mac)
 
   # When set to true, ANGLE will not use VK_KHR_surface and VK_KHR_swapchain
   # extensions. Content can be rendered only off-screen.
