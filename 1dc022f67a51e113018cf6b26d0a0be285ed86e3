@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "437a6a44_bf25ab42",
+        "filename": "src/tests/compiler_tests/CollectVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-11-08T01:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "554c2cae_e03d9696",
+      "range": {
+        "startLine": 1026,
+        "startChar": 40,
+        "endLine": 1026,
+        "endChar": 41
+      },
+      "revId": "1dc022f67a51e113018cf6b26d0a0be285ed86e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94917cec_988eb0ad",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-11-07T19:14:19Z",
       "side": 1,
       "message": "nit: I\u0027d prefer UnrollFlattenTestES3",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 31
+      },
+      "revId": "1dc022f67a51e113018cf6b26d0a0be285ed86e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25871b06_283eab04",
+        "filename": "src/tests/compiler_tests/UnrollFlatten_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-11-08T01:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94917cec_988eb0ad",
       "range": {
         "startLine": 204,
         "startChar": 6,
