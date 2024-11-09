@@ -262,6 +262,30 @@
       },
       "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9637037_d210ae1b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-09T03:26:12Z",
+      "side": 1,
+      "message": "Nice, thanks for fixing all this. I\u0027m going to land it as I have another change enabling FF that\u0027s hitting the same VVL error.",
+      "parentUuid": "074eebea_305a2586",
+      "range": {
+        "startLine": 597,
+        "startChar": 8,
+        "endLine": 597,
+        "endChar": 94
+      },
+      "revId": "4c3f599999f9d91beec3b90c8950a0eed763aa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
