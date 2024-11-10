@@ -239,6 +239,24 @@
       "message": "style: Please move this to the cpp file, place in the anonymous namespace at the top, and capitalize the first letter",
       "revId": "326de3c8e1fc05cba49dab1b7a167a2bd680931b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eeb17b1_e6edf4ee",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-10T10:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "524f253f_2d173e31",
+      "revId": "326de3c8e1fc05cba49dab1b7a167a2bd680931b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
