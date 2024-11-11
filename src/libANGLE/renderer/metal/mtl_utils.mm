@@ -936,7 +936,7 @@ AutoObjCPtr<id<MTLLibrary>> CreateShaderLibrary(
         double startTime = platform->currentTime(platform);
 
         auto library = [metalDevice newLibraryWithSource:nsSource options:options error:&nsError];
-        if (angle::GetEnvironmentVar(kANGLEPrintMSLEnv)[0] == '1')
+        if (angle::GetBoolEnvironmentVar(kANGLEPrintMSLEnv))
         {
             NSLog(@"%@\n", nsSource);
         }
