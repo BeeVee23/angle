@@ -944,7 +944,7 @@ AutoObjCPtr<id<MTLLibrary>> CreateShaderLibrary(
         *errorOut = std::move(nsError);
 
         double endTime = platform->currentTime(platform);
-        int us         = static_cast<int>((endTime - startTime) * 1000'000.0);
+        int us         = static_cast<int>((endTime - startTime) * 1000000.0);
         ANGLE_HISTOGRAM_COUNTS("GPU.ANGLE.MetalShaderCompilationTimeUs", us);
 
         return library;
