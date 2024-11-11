@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7aa87e6_5ee45195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-11T07:59:42Z",
+      "side": 1,
+      "message": "OK, I am working on it.",
+      "parentUuid": "a4c0f273_6abde1ab",
+      "revId": "0100383b73f9e180f17e63382b05c8003ca66f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb110b48_d9a0516b",
         "filename": "src/libANGLE/formatutils.h",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-08T01:50:02Z",
       "side": 1,
       "message": "if underlying source\u0027s format is sRGB and EGLImage was created with `EGL_GL_COLORSPACE_LINEAR` we should override the format to a linear variant of the format and use that",
+      "revId": "0100383b73f9e180f17e63382b05c8003ca66f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acddad3f_c5a48e76",
+        "filename": "src/libANGLE/formatutils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-11T07:59:42Z",
+      "side": 1,
+      "message": "Currently there is only linear to sRGB conversion. Do you mean we need to add another function like GetLinearFormat to convert sRGB format to linear format? If so, I could add it.",
+      "parentUuid": "cb110b48_d9a0516b",
       "revId": "0100383b73f9e180f17e63382b05c8003ca66f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
