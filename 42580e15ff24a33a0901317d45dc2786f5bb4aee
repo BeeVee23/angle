@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a94bae_7b9ec8f4",
+        "filename": "tools/flex-bison/update_flex_bison_binaries.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-11T16:13:37Z",
+      "side": 1,
+      "message": "or Mac?",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 53
+      },
+      "revId": "42580e15ff24a33a0901317d45dc2786f5bb4aee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
