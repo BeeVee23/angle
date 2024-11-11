@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b71f81_3cfd092b",
+        "filename": "src/libANGLE/renderer/metal/mtl_utils.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T20:52:36Z",
+      "side": 1,
+      "message": "This is objectively less obvious to be 1 million. I\u0027d rather file a bug with gerrit to fix their rendering instead.\n\nDeferring review to Geoff in the meantime, if he\u0027s ok landing this, I don\u0027t mind.",
+      "revId": "f8169b4f3e7ee2ee08b07790028c9ce281a8f134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
