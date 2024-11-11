@@ -105,6 +105,24 @@
       "parentUuid": "e49e89d4_d703e9b4",
       "revId": "745243caade3f451dc8fbe4e56e75f433a04cc02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f49815_fdefcd07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-11T23:29:24Z",
+      "side": 1,
+      "message": "Mathias verifies patchset 22 does not cause his app to crash.",
+      "parentUuid": "72bab222_b07dd11d",
+      "revId": "745243caade3f451dc8fbe4e56e75f433a04cc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
