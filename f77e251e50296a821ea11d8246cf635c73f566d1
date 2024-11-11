@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9d7377_fc387285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T21:26:06Z",
+      "side": 1,
+      "message": "The Intel/Windows failures are due to a VVL error that a related change of Amirali\u0027s that just landed suppresses. The Pixel 4 crash is particularly unexpected though, I\u0027ll have to look into it.",
+      "parentUuid": "97b47924_648a17bd",
+      "revId": "f77e251e50296a821ea11d8246cf635c73f566d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf9e3f74_6645e4d8",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee940d79_6e97ac5c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5157,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T21:26:06Z",
+      "side": 1,
+      "message": "Moved the relevant comments from advanced blend here. Hopefully clearer now.",
+      "parentUuid": "cf9e3f74_6645e4d8",
+      "range": {
+        "startLine": 5157,
+        "startChar": 14,
+        "endLine": 5157,
+        "endChar": 67
+      },
+      "revId": "f77e251e50296a821ea11d8246cf635c73f566d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "952b475a_818eeef6",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-11-08T22:06:09Z",
       "side": 1,
       "message": "You could pull this comment up with the new check to clearify.",
+      "range": {
+        "startLine": 5183,
+        "startChar": 16,
+        "endLine": 5187,
+        "endChar": 40
+      },
+      "revId": "f77e251e50296a821ea11d8246cf635c73f566d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d85132_303844ca",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5187,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T21:26:06Z",
+      "side": 1,
+      "message": "Removed from here, I already had this explanation up there.",
+      "parentUuid": "952b475a_818eeef6",
       "range": {
         "startLine": 5183,
         "startChar": 16,
