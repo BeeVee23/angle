@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad5e311_82941fb1",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T20:48:08Z",
+      "side": 1,
+      "message": "At some point you might want to consider adding staged updates like `ImageHelper` has, to avoid finishes like this.",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 32
+      },
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2adfa867_ecc16480",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T20:48:08Z",
+      "side": 1,
+      "message": "Is this finish necessary?",
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b71db1_b397de81",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T20:48:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t need this",
+      "fixSuggestions": [
+        {
+          "fixId": "9639fda5_147e0378",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 10,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1892f67f_9e7c5355",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T20:48:08Z",
+      "side": 1,
+      "message": "Should this be impossible given the first `if`?\n\nAlso, `static_cast` per our style",
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746651b2_22de1d13",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T20:48:08Z",
+      "side": 1,
+      "message": "`static_cast`",
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33adcdf_649b4ad6",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T20:48:08Z",
+      "side": 1,
+      "message": "Have you seen the helpers in `math_utils.h`? There are some you could probably use, maybe even making `NormalizeFloatValue` redundant",
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c261124_bbdb7d93",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T20:48:08Z",
+      "side": 1,
+      "message": "You should be able to use `\u0026packedColor` and get rid of the `switch`!\n\n```suggestion\n                memcpy(pixelPtr, \u0026packedColor, mElementSize);\n```",
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
