@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f190c8c_43c1cb1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-11T21:29:08Z",
+      "side": 1,
+      "message": "Deferring metal reviews to Geoff",
+      "revId": "4aa9b6c0e61b391cd3d53f2d7fe6a58f68cce809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
