@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f55cdf8_168987eb",
+        "filename": "src/common/frame_capture_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-11T18:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "359e9f82_529ec935",
+      "range": {
+        "startLine": 350,
+        "startChar": 11,
+        "endLine": 350,
+        "endChar": 30
+      },
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "750bf163_af73377d",
@@ -117,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e0afd6_66132c3b",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-11T18:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "750bf163_af73377d",
+      "range": {
+        "startLine": 2264,
+        "startChar": 4,
+        "endLine": 2264,
+        "endChar": 54
+      },
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4cd7eb9_507dead4",
@@ -130,6 +178,30 @@
       "writtenOn": "2024-11-08T16:37:07Z",
       "side": 1,
       "message": "Same here, use `IsTrackedPerContext`, and we can eventually remove the \"2\", but keep the context parameter.",
+      "range": {
+        "startLine": 8381,
+        "startChar": 12,
+        "endLine": 8381,
+        "endChar": 29
+      },
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b779de6_50544914",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 8381,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-11T18:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4cd7eb9_507dead4",
       "range": {
         "startLine": 8381,
         "startChar": 12,
@@ -191,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "380cc2d2_0e60eb66",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-11T18:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11e1e3e2_4748cd6c",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a482870c_3b1bfe28",
@@ -214,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "480da5ea_4b7f0ce9",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-11T18:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a482870c_3b1bfe28",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f73a4d41_bc40b588",
@@ -227,6 +347,30 @@
       "writtenOn": "2024-11-08T16:37:07Z",
       "side": 1,
       "message": "What is the takeaway from this comment?\n\nIf we move to the `gUniformLocations` model, this becomes a memset.",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 61
+      },
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af30618f_65c91c5e",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-11T18:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f73a4d41_bc40b588",
       "range": {
         "startLine": 201,
         "startChar": 4,
@@ -278,6 +422,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc84c474_93958777",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-11T18:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5444c990_734b4200",
+      "range": {
+        "startLine": 434,
+        "startChar": 5,
+        "endLine": 434,
+        "endChar": 25
+      },
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d92f750_69d007d5",
@@ -325,6 +493,30 @@
           ]
         }
       ],
+      "revId": "71fcd933c6d464e670201cd100960826e2baf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ed9ff5_5a9dfbc4",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-11T18:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d92f750_69d007d5",
+      "range": {
+        "startLine": 494,
+        "startChar": 5,
+        "endLine": 494,
+        "endChar": 22
+      },
       "revId": "71fcd933c6d464e670201cd100960826e2baf065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
