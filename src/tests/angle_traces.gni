@@ -138,4 +138,11 @@ template("angle_trace_libs") {
           _trace_lib_files + [ "${root_out_dir}/libangle_trace_interpreter.so" ]
     }
   }
+
+  group("trace_list_gen_json") {
+    _output_json_path = "$root_out_dir/trace_list.gen.json"
+    write_file(_output_json_path, invoker.trace_list, "json")
+
+    data = [ _output_json_path ]
+  }
 }
