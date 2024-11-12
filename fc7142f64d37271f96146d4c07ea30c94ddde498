@@ -16,6 +16,24 @@
       "message": "Can this be squashed into https://chromium-review.googlesource.com/c/angle/angle/+/5961949?",
       "revId": "fc7142f64d37271f96146d4c07ea30c94ddde498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a288b99c_929aacec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T09:28:33Z",
+      "side": 1,
+      "message": "Squashed the commit. Abandoning this review.",
+      "parentUuid": "d3b01b61_fc61c351",
+      "revId": "fc7142f64d37271f96146d4c07ea30c94ddde498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
