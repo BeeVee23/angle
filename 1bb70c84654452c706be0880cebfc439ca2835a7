@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d15bbce_d3cf11a1",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T09:50:52Z",
+      "side": 1,
+      "message": "I just cherry picked over and squashed into this commit a change regarding this. I think it should be fine now.",
+      "parentUuid": "128d4fce_19a00cce",
+      "revId": "1bb70c84654452c706be0880cebfc439ca2835a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3ec540f_0292cc1a",
