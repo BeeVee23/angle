@@ -1,0 +1,171 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7209959_27f3781e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-12T15:45:14Z",
+      "side": 1,
+      "message": "Mark, I think we can tighten this up just a tiny bit more, thanks for iterating on this.",
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8661c5_ed617ecd",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-12T15:45:14Z",
+      "side": 1,
+      "message": "Let\u0027s move this to just after mapName.",
+      "range": {
+        "startLine": 734,
+        "startChar": 28,
+        "endLine": 734,
+        "endChar": 51
+      },
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db29aa39_e942d111",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-12T15:45:14Z",
+      "side": 1,
+      "message": "Mark, I think this would be a lot cleaner if we just start passing the `ResourceIDType` in and check `IsTrackedPerContext`.  I think it is available to all callers.",
+      "range": {
+        "startLine": 746,
+        "startChar": 4,
+        "endLine": 746,
+        "endChar": 44
+      },
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97d6e39_10d9207c",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-12T15:45:14Z",
+      "side": 1,
+      "message": "Can we keep `out` as the first parameter here since it is really our output?",
+      "range": {
+        "startLine": 1118,
+        "startChar": 28,
+        "endLine": 1118,
+        "endChar": 51
+      },
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8fdcf4_26f86b4d",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-12T15:45:14Z",
+      "side": 1,
+      "message": "Let\u0027s call this once and re-use the result.",
+      "range": {
+        "startLine": 2260,
+        "startChar": 8,
+        "endLine": 2260,
+        "endChar": 27
+      },
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9342187_1705e504",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 6399,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-12T15:45:14Z",
+      "side": 1,
+      "message": "Let\u0027s tag this with the bug and a comment so we can track why we\u0027re special casing this.  Once we\u0027ve updated to code to correctly handle *all* per-context resources, then this whole function can go away.",
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e83e24e_789cb8dd",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-12T15:45:14Z",
+      "side": 1,
+      "message": "I know I\u0027m waffling on this, but let\u0027s formalize this per-context business.\nHow about `gFramebufferMapPerContext`",
+      "range": {
+        "startLine": 91,
+        "startChar": 16,
+        "endLine": 91,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0ab51271_7f4b5deb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "util/capture/trace_fixture.h",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "extern GLuint **gFramebufferMapPerContext;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
