@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070bff8f_53f4eb2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-12T16:03:34Z",
+      "side": 1,
+      "message": "Thank you for the contribution, could you please add some regression tests so we can be sure this is working as intended?",
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de0b826_79bb76c1",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-12T16:03:34Z",
+      "side": 1,
+      "message": "```suggestion\n            \"issue\": \"https://anglebug.com/372268711\"\n        },\n        {\n            \"name\": \"supports_astc_sliced_3d\",\n            \"category\": \"Features\",\n            \"description\": [\n                \"Enable use of sliced_3d\"\n            ],\n            \"issue\": \"https://anglebug.com/378507964\"\n```",
+      "range": {
+        "startLine": 1836,
+        "startChar": 0,
+        "endLine": 1844,
+        "endChar": 71
+      },
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
