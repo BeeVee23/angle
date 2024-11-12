@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "698e99d2_0cdeabb9",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T00:45:12Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "2adfa867_ecc16480",
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5b71db1_b397de81",
@@ -76,6 +94,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d0d568_bbb17077",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T00:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b71db1_b397de81",
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1892f67f_9e7c5355",
@@ -93,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e760c5_c21ba255",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T00:45:12Z",
+      "side": 1,
+      "message": "Removed. I tested that test_cl_fill_images works without.",
+      "parentUuid": "1892f67f_9e7c5355",
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "746651b2_22de1d13",
@@ -106,6 +160,24 @@
       "writtenOn": "2024-11-11T20:48:08Z",
       "side": 1,
       "message": "`static_cast`",
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf3848a_c934b753",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T00:45:12Z",
+      "side": 1,
+      "message": "Removed. I tested that test_cl_fill_images works without.",
+      "parentUuid": "746651b2_22de1d13",
       "revId": "e45102448331023ab51c19aab698937cdb09c99f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +212,24 @@
       "writtenOn": "2024-11-11T20:48:08Z",
       "side": 1,
       "message": "You should be able to use `\u0026packedColor` and get rid of the `switch`!\n\n```suggestion\n                memcpy(pixelPtr, \u0026packedColor, mElementSize);\n```",
+      "revId": "e45102448331023ab51c19aab698937cdb09c99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "908ea758_d8e45b81",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T00:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c261124_bbdb7d93",
       "revId": "e45102448331023ab51c19aab698937cdb09c99f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
