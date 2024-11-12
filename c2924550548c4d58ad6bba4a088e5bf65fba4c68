@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfe1c2af_5e37032c",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-12T20:10:20Z",
+      "side": 1,
+      "message": "Initial intent was caller is going to handle the error. See your point here, will update.",
+      "parentUuid": "db055d9b_a5f51594",
+      "revId": "c2924550548c4d58ad6bba4a088e5bf65fba4c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b928d3f2_55560ce5",
         "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.h",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-12T01:18:38Z",
       "side": 1,
       "message": "You shouldn\u0027t need these. Enough to put the instantiations in the cpp.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 46
+      },
+      "revId": "c2924550548c4d58ad6bba4a088e5bf65fba4c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a911ef4d_f5bac078",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-12T20:10:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b928d3f2_55560ce5",
       "range": {
         "startLine": 138,
         "startChar": 0,
