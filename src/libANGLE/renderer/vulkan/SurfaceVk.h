@@ -245,14 +245,18 @@ struct UnlockedTryAcquireResult : angle::NonCopyable
 
     // Image index that was acquired
     uint32_t imageIndex = std::numeric_limits<uint32_t>::max();
+
+    // True indicates that operation is complete and is ready to be processed.  Setting it to true
+    // is protected by |unlockedTryAcquireData::mutex| and only single thread can actually execute
+    // the vkAcquireNextImageKHR operation, while other threads will skip the call and synchronize
+    // with the result.  Setting it to false will allow executing the operation and must be properly
+    // synchronized.
+    bool isReady = false;
 };
 
 struct ImageAcquireOperation : angle::NonCopyable
 {
     ImageAcquireOperation();
-
-    // True when acquiring the next image is deferred.
-    std::atomic<bool> needToAcquireNextSwapchainImage;
 
     // Data used to call vkAcquireNextImageKHR without necessarily holding the share group lock.
     // The result of this operation can be found in mAcquireOperation.unlockedTryAcquireResult,
@@ -426,8 +430,6 @@ class WindowSurfaceVk : public SurfaceVk
     // Process the result of vkAcquireNextImageKHR, which may have been done previously without
     // holding a lock.
     VkResult postProcessUnlockedTryAcquire(vk::Context *context);
-    // Whether vkAcquireNextImageKHR needs to be called or its results processed
-    bool needsAcquireImageOrProcessResult() const;
     // This method is called when a swapchain image is presented.  It schedules
     // acquireNextSwapchainImage() to be called later.
     void deferAcquireNextImage();
@@ -530,8 +532,10 @@ class WindowSurfaceVk : public SurfaceVk
     vk::Framebuffer mFramebufferMS;
 
     impl::ImageAcquireOperation mAcquireOperation;
-    // True when |mAcquireOperation::needToAcquireNextSwapchainImage| is also true and need
-    // to call |prepareForAcquireNextSwapchainImage| method.
+    // Whether vkAcquireNextImageKHR needs to be called or its results processed.
+    bool mNeedToAcquireImageOrProcessResult;
+    // True when |mNeedToAcquireImageOrProcessResult| is also true and need to call
+    // |prepareForAcquireNextSwapchainImage| method.
     bool mNeedToPrepareForAcquire;
 
     // EGL_EXT_buffer_age: Track frame count.

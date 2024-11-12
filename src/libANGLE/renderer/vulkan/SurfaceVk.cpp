@@ -493,21 +493,16 @@ void TryAcquireNextImageUnlocked(VkDevice device,
 {
     ASSERT(*swapchain != VK_NULL_HANDLE);
 
-    // Check if need to acquire before taking the lock, in case it's unnecessary.
-    if (!acquire->needToAcquireNextSwapchainImage)
-    {
-        return;
-    }
-
     impl::UnlockedTryAcquireData *tryAcquire = &acquire->unlockedTryAcquireData;
     impl::UnlockedTryAcquireResult *result   = &acquire->unlockedTryAcquireResult;
 
     std::lock_guard<angle::SimpleMutex> lock(tryAcquire->mutex);
 
-    // Check again under lock if acquire is still needed.  Another thread might have done it before
-    // the lock is taken.
-    if (!acquire->needToAcquireNextSwapchainImage)
+    // Check under lock if acquire is needed (another thread might have done it already).
+    if (result->isReady)
     {
+        // Returning will unlock the mutex which will synchronize with the contents of *result that
+        // was written in other thread (thread that assigned |isReady| true).
         return;
     }
 
@@ -527,18 +522,19 @@ void TryAcquireNextImageUnlocked(VkDevice device,
 
     // Don't process the results.  It will be done later when the share group lock is held.
 
-    // The contents of *result can now be used by any thread.
-    acquire->needToAcquireNextSwapchainImage = false;
+    // The contents of *result can be used by any thread after it also calls this method.
+    result->isReady = true;
 }
 
-// Checks whether a call to TryAcquireNextImageUnlocked has been made whose result is pending
-// processing.  This function is called when the share group lock is taken, so no need for
-// UnlockedTryAcquireData::mutex.
-bool NeedToProcessAcquireNextImageResult(const impl::UnlockedTryAcquireResult &result)
+// Designed to be called from other threads where Surface is not current.
+void ResetUnlockedTryAcquireResult(impl::ImageAcquireOperation *acquire)
 {
-    // TryAcquireNextImageUnlocked always creates a new acquire semaphore, use that as indication
-    // that there's something to process.
-    return result.acquireSemaphore != VK_NULL_HANDLE;
+    impl::UnlockedTryAcquireData *tryAcquire = &acquire->unlockedTryAcquireData;
+    impl::UnlockedTryAcquireResult *result   = &acquire->unlockedTryAcquireResult;
+
+    std::lock_guard<angle::SimpleMutex> lock(tryAcquire->mutex);
+
+    result->isReady = false;
 }
 
 bool AreAllFencesSignaled(VkDevice device, const std::vector<vk::Fence> &fences)
@@ -987,7 +983,7 @@ SwapchainImage::SwapchainImage(SwapchainImage &&other)
       frameNumber(other.frameNumber)
 {}
 
-ImageAcquireOperation::ImageAcquireOperation() : needToAcquireNextSwapchainImage(false) {}
+ImageAcquireOperation::ImageAcquireOperation() = default;
 }  // namespace impl
 
 using namespace impl;
@@ -1008,6 +1004,7 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
       mCurrentSwapchainImageIndex(0),
       mDepthStencilImageBinding(this, kAnySurfaceImageSubjectIndex),
       mColorImageMSBinding(this, kAnySurfaceImageSubjectIndex),
+      mNeedToAcquireImageOrProcessResult(true),
       mNeedToPrepareForAcquire(false),
       mFrameCount(1),
       mBufferAgeQueryFrameNumber(0)
@@ -1040,11 +1037,12 @@ void WindowSurfaceVk::destroy(const egl::Display *display)
     (void)renderer->waitForPresentToBeSubmitted(&mSwapchainStatus);
     (void)finish(displayVk);
 
-    if (!needsAcquireImageOrProcessResult() && !mSwapchainImages.empty())
+    if (!mNeedToAcquireImageOrProcessResult)
     {
         // swapchain image doesn't own ANI semaphore. Release ANI semaphore from image so that it
         // can destroy cleanly without hitting assertion..
         // Only single swapchain image may have semaphore associated.
+        ASSERT(!mSwapchainImages.empty());
         ASSERT(mCurrentSwapchainImageIndex < mSwapchainImages.size());
         mSwapchainImages[mCurrentSwapchainImageIndex].image->resetAcquireNextImageSemaphore();
     }
@@ -1426,7 +1424,7 @@ angle::Result WindowSurfaceVk::getAttachmentRenderTarget(const gl::Context *cont
                                                          GLsizei samples,
                                                          FramebufferAttachmentRenderTarget **rtOut)
 {
-    if (needsAcquireImageOrProcessResult())
+    if (mNeedToAcquireImageOrProcessResult)
     {
         // Acquire the next image (previously deferred) before it is drawn to or read from.
         ContextVk *contextVk = vk::GetImpl(context);
@@ -1438,6 +1436,7 @@ angle::Result WindowSurfaceVk::getAttachmentRenderTarget(const gl::Context *cont
 
 angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl::Extents &extents)
 {
+    ASSERT(mNeedToAcquireImageOrProcessResult);
     ASSERT(!mSwapchainStatus.isPending);
 
     // If no present operation has been done on the new swapchain, it can be destroyed right away.
@@ -1581,6 +1580,7 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::Context *context,
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::createSwapchain");
 
+    ASSERT(mNeedToAcquireImageOrProcessResult);
     ASSERT(mSwapchain == VK_NULL_HANDLE);
 
     vk::Renderer *renderer = context->getRenderer();
@@ -1851,8 +1851,8 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::Context *context,
         // We will need to pass depth/stencil image views to the RenderTargetVk in the future.
     }
 
-    // Need to acquire a new image before the swapchain can be used.
-    mAcquireOperation.needToAcquireNextSwapchainImage = true;
+    // Reset previous ANI result to allow acquiring a new image before the swapchain can be used.
+    ResetUnlockedTryAcquireResult(&mAcquireOperation);
 
     return angle::Result::Continue;
 }
@@ -1913,6 +1913,8 @@ angle::Result WindowSurfaceVk::queryAndAdjustSurfaceCaps(ContextVk *contextVk,
 angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk,
                                                           bool presentOutOfDate)
 {
+    ASSERT(mNeedToAcquireImageOrProcessResult);
+
     bool swapIntervalChanged =
         !IsCompatiblePresentMode(mDesiredSwapchainPresentMode, mCompatiblePresentModes.data(),
                                  mCompatiblePresentModes.size());
@@ -2059,8 +2061,9 @@ egl::Error WindowSurfaceVk::prepareSwap(const gl::Context *context)
 {
     // Image is only required to be acquired here in case of a blocking present modes (FIFO).
     // However, we will acquire the image in any case, for simplicity and possibly for performance.
-    if (!mAcquireOperation.needToAcquireNextSwapchainImage)
+    if (!mNeedToAcquireImageOrProcessResult)
     {
+        ASSERT(!mNeedToPrepareForAcquire);
         return egl::NoError();
     }
 
@@ -2091,27 +2094,11 @@ egl::Error WindowSurfaceVk::prepareSwap(const gl::Context *context)
     // Call vkAcquireNextImageKHR without holding the share group lock.  The following are accessed
     // by this function:
     //
-    // - mAcquireOperation.needToAcquireNextSwapchainImage, which is atomic
     // - Contents of mAcquireOperation.unlockedTryAcquireData and
     //   mAcquireOperation.unlockedTryAcquireResult, which are protected by
     //   unlockedTryAcquireData.mutex
     // - context->getDevice(), which doesn't need external synchronization
     // - mSwapchain
-    //
-    // The latter two are also protected by unlockedTryAcquireData.mutex during this call.  Note
-    // that due to the presence of needToAcquireNextSwapchainImage, the threads may be in either of
-    // these states:
-    //
-    // 1. Calling eglPrepareSwapBuffersANGLE; in this case, they are accessing mSwapchain protected
-    //    by the aforementioned mutex
-    // 2. Calling doDeferredAcquireNextImage() through an EGL/GL call
-    //    * If needToAcquireNextSwapchainImage is true, these variables are protected by the same
-    //      mutex in the same TryAcquireNextImageUnlocked call.
-    //    * If needToAcquireNextSwapchainImage is false, these variables are not protected by this
-    //      mutex.  However, in this case no thread could be calling TryAcquireNextImageUnlocked
-    //      because needToAcquireNextSwapchainImage is false (and hence there is no data race).
-    //      Note that needToAcquireNextSwapchainImage's atomic store and load ensure
-    //      availability/visibility of changes to these variables between threads.
     //
     // The result of this call is processed in doDeferredAcquireNextImage() by whoever ends up
     // calling it (likely the eglSwapBuffers call that follows)
@@ -2304,8 +2291,7 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
                                        const void *pNextChain,
                                        bool *presentOutOfDate)
 {
-    ASSERT(!mAcquireOperation.needToAcquireNextSwapchainImage);
-    ASSERT(!NeedToProcessAcquireNextImageResult(mAcquireOperation.unlockedTryAcquireResult));
+    ASSERT(!mNeedToAcquireImageOrProcessResult);
 
     ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::present");
     vk::Renderer *renderer = contextVk->getRenderer();
@@ -2584,7 +2570,7 @@ angle::Result WindowSurfaceVk::swapImpl(const gl::Context *context,
     // previous vkAcquireNextImageKHR failed.
     // Note: this method may be called from |onSharedPresentContextFlush|, therefore can't assume
     // that image is always acquired at this point.
-    if (needsAcquireImageOrProcessResult())
+    if (mNeedToAcquireImageOrProcessResult)
     {
         ANGLE_TRY(doDeferredAcquireNextImage(context, false));
     }
@@ -2616,7 +2602,7 @@ angle::Result WindowSurfaceVk::onSharedPresentContextFlush(const gl::Context *co
 
 bool WindowSurfaceVk::hasStagedUpdates() const
 {
-    return !needsAcquireImageOrProcessResult() &&
+    return !mNeedToAcquireImageOrProcessResult &&
            mSwapchainImages[mCurrentSwapchainImageIndex].image->hasStagedUpdatesInAllocatedLevels();
 }
 
@@ -2628,11 +2614,19 @@ void WindowSurfaceVk::setTimestampsEnabled(bool enabled)
 
 void WindowSurfaceVk::deferAcquireNextImage()
 {
-    ASSERT(!needsAcquireImageOrProcessResult());
+    // This method may be called from |swapImpl| or |setAutoRefreshEnabled| (in case of shared
+    // present mode).  In both cases - access to |unlockedTryAcquireResult| does not need to be
+    // synchronized with the |prepareSwap| unlocked tail call.  In case of |swapImpl| - both
+    // methods can only be called from a thread where Surface is current, while accesses from other
+    // threads are protected by the share group lock.  In case of |setAutoRefreshEnabled| - unlocked
+    // ANI call is not used when in shared present mode.
+    ASSERT(!mNeedToAcquireImageOrProcessResult);
     ASSERT(!mNeedToPrepareForAcquire);
+    ASSERT(mAcquireOperation.unlockedTryAcquireResult.isReady || isSharedPresentMode());
 
-    mAcquireOperation.needToAcquireNextSwapchainImage = true;
-    mNeedToPrepareForAcquire                          = true;
+    mNeedToAcquireImageOrProcessResult                 = true;
+    mNeedToPrepareForAcquire                           = true;
+    mAcquireOperation.unlockedTryAcquireResult.isReady = false;
 
     // Set gl::Framebuffer::DIRTY_BIT_COLOR_BUFFER_CONTENTS_0 via subject-observer message-passing
     // to the front-end Surface, Framebuffer, and Context classes.  The DIRTY_BIT_COLOR_ATTACHMENT_0
@@ -2647,7 +2641,12 @@ void WindowSurfaceVk::deferAcquireNextImage()
 angle::Result WindowSurfaceVk::prepareForAcquireNextSwapchainImage(const gl::Context *context,
                                                                    bool presentOutOfDate)
 {
+    // Access to |unlockedTryAcquireResult| does not need to be synchronized, since it is not
+    // possible to have pending unlocked ANI call while |mNeedToPrepareForAcquire| is true, which
+    // is only updated under the share group lock.
+    ASSERT(mNeedToAcquireImageOrProcessResult);
     ASSERT(mNeedToPrepareForAcquire);
+    ASSERT(!mAcquireOperation.unlockedTryAcquireResult.isReady);
 
     ContextVk *contextVk   = vk::GetImpl(context);
     vk::Renderer *renderer = contextVk->getRenderer();
@@ -2673,6 +2672,7 @@ angle::Result WindowSurfaceVk::prepareForAcquireNextSwapchainImage(const gl::Con
 angle::Result WindowSurfaceVk::doDeferredAcquireNextImage(const gl::Context *context,
                                                           bool presentOutOfDate)
 {
+    ASSERT(mNeedToAcquireImageOrProcessResult);
     ASSERT(mNeedToPrepareForAcquire || !presentOutOfDate);
     // Skip the call if it was done already, possibly by other thread that currently may be calling
     // vkAcquireNextImageKHR in the unlocked tail call, to avoid recreating the Swapchain.
@@ -2686,6 +2686,9 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImage(const gl::Context *con
 angle::Result WindowSurfaceVk::doDeferredAcquireNextImageWithUsableSwapchain(
     const gl::Context *context)
 {
+    ASSERT(mNeedToAcquireImageOrProcessResult);
+    ASSERT(!mNeedToPrepareForAcquire);
+
     ContextVk *contextVk = vk::GetImpl(context);
 
     {
@@ -2761,11 +2764,16 @@ bool WindowSurfaceVk::skipAcquireNextSwapchainImageForSharedPresentMode() const
 // the return value won't be VK_SUBOPTIMAL_KHR.
 VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::Context *context)
 {
+    ASSERT(mNeedToAcquireImageOrProcessResult);
+    ASSERT(!mNeedToPrepareForAcquire);
+
     VkDevice device = context->getDevice();
 
     if (skipAcquireNextSwapchainImageForSharedPresentMode())
     {
-        ASSERT(!NeedToProcessAcquireNextImageResult(mAcquireOperation.unlockedTryAcquireResult));
+        // Access to |unlockedTryAcquireResult| does not need to be synchronized, since unlocked ANI
+        // call is not used when in shared present mode.
+        ASSERT(!mAcquireOperation.unlockedTryAcquireResult.isReady);
         // This will check for OUT_OF_DATE when in single image mode. and prevent
         // re-AcquireNextImage.
         VkResult result = vkGetSwapchainStatusKHR(device, mSwapchain);
@@ -2773,28 +2781,27 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::Context *context)
         {
             return result;
         }
-        // Note that an acquire is no longer needed.
-        mAcquireOperation.needToAcquireNextSwapchainImage = false;
+        // Note that an acquire and result processing is no longer needed.
+        mNeedToAcquireImageOrProcessResult = false;
         return VK_SUCCESS;
     }
 
-    // If calling vkAcquireNextImageKHR is necessary, do so first.
-    if (mAcquireOperation.needToAcquireNextSwapchainImage)
-    {
-        TryAcquireNextImageUnlocked(context->getDevice(), &mSwapchain, &mAcquireOperation);
-    }
+    // This will call vkAcquireNextImageKHR if it is necessary, or synchronize with the result of
+    // the operation made by other thread in the unlocked tail call.
+    TryAcquireNextImageUnlocked(context->getDevice(), &mSwapchain, &mAcquireOperation);
 
-    // If the result of vkAcquireNextImageKHR is not yet processed, do so now.
-    if (NeedToProcessAcquireNextImageResult(mAcquireOperation.unlockedTryAcquireResult))
-    {
-        return postProcessUnlockedTryAcquire(context);
-    }
-
-    return VK_SUCCESS;
+    // After the above call result is alway ready for processing.
+    return postProcessUnlockedTryAcquire(context);
 }
 
 VkResult WindowSurfaceVk::postProcessUnlockedTryAcquire(vk::Context *context)
 {
+    // Access to |unlockedTryAcquireResult| is synchronized in the previous
+    // |TryAcquireNextImageUnlocked| call.
+    ASSERT(mNeedToAcquireImageOrProcessResult);
+    ASSERT(!mNeedToPrepareForAcquire);
+    ASSERT(mAcquireOperation.unlockedTryAcquireResult.isReady);
+
     const VkResult result = mAcquireOperation.unlockedTryAcquireResult.result;
 
     // VK_SUBOPTIMAL_KHR is ok since we still have an Image that can be presented successfully
@@ -2876,20 +2883,10 @@ VkResult WindowSurfaceVk::postProcessUnlockedTryAcquire(vk::Context *context)
         onStateChange(angle::SubjectMessage::SwapchainImageChanged);
     }
 
-    // Mark that processing is complete after it is successful.
-    mAcquireOperation.unlockedTryAcquireResult.acquireSemaphore = VK_NULL_HANDLE;
-
-    ASSERT(!needsAcquireImageOrProcessResult());
+    // Note that an acquire and result processing is no longer needed.
+    mNeedToAcquireImageOrProcessResult = false;
 
     return VK_SUCCESS;
-}
-
-bool WindowSurfaceVk::needsAcquireImageOrProcessResult() const
-{
-    // Go down the acquireNextSwapchainImage() path if either vkAcquireNextImageKHR needs to be
-    // called, or its results processed
-    return mAcquireOperation.needToAcquireNextSwapchainImage ||
-           NeedToProcessAcquireNextImageResult(mAcquireOperation.unlockedTryAcquireResult);
 }
 
 egl::Error WindowSurfaceVk::postSubBuffer(const gl::Context *context,
@@ -3047,7 +3044,7 @@ angle::Result WindowSurfaceVk::getCurrentFramebuffer(ContextVk *contextVk,
     ASSERT(!contextVk->getFeatures().preferDynamicRendering.enabled);
 
     // FramebufferVk dirty-bit processing should ensure that a new image was acquired.
-    ASSERT(!needsAcquireImageOrProcessResult());
+    ASSERT(!mNeedToAcquireImageOrProcessResult);
 
     // Track the new fetch mode
     mFramebufferFetchMode = fetchMode;
@@ -3109,7 +3106,7 @@ angle::Result WindowSurfaceVk::initializeContents(const gl::Context *context,
 {
     ContextVk *contextVk = vk::GetImpl(context);
 
-    if (needsAcquireImageOrProcessResult())
+    if (mNeedToAcquireImageOrProcessResult)
     {
         // Acquire the next image (previously deferred).  Some tests (e.g.
         // GenerateMipmapWithRedefineBenchmark.Run/vulkan_webgl) cause this path to be taken,
@@ -3219,7 +3216,7 @@ egl::Error WindowSurfaceVk::setAutoRefreshEnabled(bool enabled)
         if (isSharedPresentMode() &&
             !IsCompatiblePresentMode(mDesiredSwapchainPresentMode, mCompatiblePresentModes.data(),
                                      mCompatiblePresentModes.size()) &&
-            !needsAcquireImageOrProcessResult())
+            !mNeedToAcquireImageOrProcessResult)
         {
             deferAcquireNextImage();
         }
@@ -3242,12 +3239,18 @@ egl::Error WindowSurfaceVk::getBufferAge(const gl::Context *context, EGLint *age
     }
 
     // Image must be already prepared for acquire and acquired in the |prepareSwap| call.
+    // Access synchronization to |unlockedTryAcquireResult| from |prepareSwap| unlocked tail call is
+    // not required, because both methods can only be called from a thread where Surface is current.
+    // Synchronization with accesses from other threads are protected by the share group lock.
     ASSERT(!mNeedToPrepareForAcquire);
-    ASSERT(!mAcquireOperation.needToAcquireNextSwapchainImage);
+    ASSERT(mAcquireOperation.unlockedTryAcquireResult.isReady || isSharedPresentMode());
 
     // If the result of vkAcquireNextImageKHR is not yet processed, do so now.
-    if (NeedToProcessAcquireNextImageResult(mAcquireOperation.unlockedTryAcquireResult))
+    if (mNeedToAcquireImageOrProcessResult)
     {
+        // In case of shared present mode |doDeferredAcquireNextImageWithUsableSwapchain| must be
+        // already called in the |prepareSwap| call.
+        ASSERT(!isSharedPresentMode());
         // Using this method and not |postProcessUnlockedTryAcquire|, in order to handle possible
         // VK_ERROR_OUT_OF_DATE_KHR error and recreate the swapchain, instead of failing.
         egl::Error result =
