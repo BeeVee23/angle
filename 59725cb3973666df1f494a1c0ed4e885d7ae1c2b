@@ -97,6 +97,30 @@
       },
       "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9dd8dc_2b5e8d48",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-12T19:47:09Z",
+      "side": 1,
+      "message": "Good catch. Will update.",
+      "parentUuid": "66f3c921_4a7f8194",
+      "range": {
+        "startLine": 619,
+        "startChar": 12,
+        "endLine": 619,
+        "endChar": 26
+      },
+      "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
