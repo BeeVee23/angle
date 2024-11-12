@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40737c46_ac879c14",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-12T01:07:22Z",
+      "side": 1,
+      "message": "Please associate TODOs with bugs like (`http://anglebug.com/NNNNNNN`) instead of people.",
+      "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97684cc_3648df3f",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-12T01:07:22Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2d8d90_3bc9ff85",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-12T01:07:22Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
