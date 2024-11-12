@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8640f336_3a0c1417",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-12T21:51:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08116706_a5d40f04",
+      "range": {
+        "startLine": 2264,
+        "startChar": 8,
+        "endLine": 2264,
+        "endChar": 33
+      },
+      "revId": "1da75c489abca8f05b1590a575821bbcd5fe529b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "956a4b0b_9f17f587",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4760819c_2459f6e6",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 6400,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-12T21:51:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956a4b0b_9f17f587",
+      "range": {
+        "startLine": 6397,
+        "startChar": 0,
+        "endLine": 6400,
+        "endChar": 33
+      },
+      "revId": "1da75c489abca8f05b1590a575821bbcd5fe529b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b55cf82e_d66dd755",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-11-12T21:32:17Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 8401,
+        "startChar": 12,
+        "endLine": 8401,
+        "endChar": 37
+      },
+      "revId": "1da75c489abca8f05b1590a575821bbcd5fe529b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da97ccb9_853bf6c4",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 8401,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-12T21:51:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b55cf82e_d66dd755",
       "range": {
         "startLine": 8401,
         "startChar": 12,
