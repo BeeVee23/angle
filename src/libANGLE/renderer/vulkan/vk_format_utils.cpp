@@ -500,6 +500,13 @@ bool IsBCFormat(angle::FormatID formatID)
            formatID <= angle::FormatID::BC7_RGBA_UNORM_SRGB_BLOCK;
 }
 
+// Checks if it is an ASTC texture format
+bool IsASTCFormat(angle::FormatID formatID)
+{
+    return formatID >= angle::FormatID::ASTC_10x10_SRGB_BLOCK &&
+           formatID <= angle::FormatID::ASTC_8x8_UNORM_BLOCK;
+}
+
 static constexpr int kNumETCFormats = 12;
 
 static_assert((int)angle::FormatID::ETC2_R8G8B8_UNORM_BLOCK ==

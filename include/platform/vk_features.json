@@ -1834,6 +1834,14 @@
                 "Whether cache the individual descriptorSet or not."
             ],
             "issue": "angleproject:372268711"
+        },
+        {
+            "name": "supports_astc_sliced_3d",
+            "category": "Features",
+            "description": [
+                "Enable use of sliced_3d"
+            ],
+            "issue": "https://issues.angleproject.org/issues/378507964"
         }
     ]
 }

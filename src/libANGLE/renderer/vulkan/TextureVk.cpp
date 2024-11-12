@@ -3807,6 +3807,11 @@ angle::Result TextureVk::initImage(ContextVk *contextVk,
         mImageCreateFlags |= VK_IMAGE_CREATE_PROTECTED_BIT;
     }
 
+    if (IsETCFormat(actualImageFormatID) || IsASTCFormat(actualImageFormatID))
+    {
+        mImageCreateFlags |= VK_IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT;
+    }
+
     if (renderer->getFeatures().supportsComputeTranscodeEtcToBc.enabled &&
         IsETCFormat(intendedImageFormatID) && IsBCFormat(actualImageFormatID))
     {
