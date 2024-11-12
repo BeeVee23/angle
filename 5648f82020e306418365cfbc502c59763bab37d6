@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49bc2a87_1553a676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-12T20:49:03Z",
+      "side": 1,
+      "message": "FWIW, ANGLE validation is tested with `CompressedTextureASTCSliced3DTest*`.",
+      "parentUuid": "070bff8f_53f4eb2e",
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3de0b826_79bb76c1",
         "filename": "include/platform/vk_features.json",
         "patchSetId": 1
@@ -37,6 +55,23 @@
         "endLine": 1844,
         "endChar": 71
       },
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52457bea_084b840e",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3810,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-12T20:49:03Z",
+      "side": 1,
+      "message": "OpenGL ES spec does not allow sliced 3D usage for ETC/EAC formats.",
       "revId": "5648f82020e306418365cfbc502c59763bab37d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
