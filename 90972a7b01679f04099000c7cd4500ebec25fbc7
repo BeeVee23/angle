@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7014801_54d7174e",
+        "filename": "src/libANGLE/CLContext.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-12T01:03:16Z",
+      "side": 1,
+      "message": "```suggestion\n        // there is at least one property - special property 0\n```",
+      "revId": "90972a7b01679f04099000c7cd4500ebec25fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7688985_22a160f3",
+        "filename": "src/libANGLE/CLContext.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-12T01:03:16Z",
+      "side": 1,
+      "message": "```suggestion\n        // there is at least one property - special property 0\n```",
+      "revId": "90972a7b01679f04099000c7cd4500ebec25fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
