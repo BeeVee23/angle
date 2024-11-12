@@ -15,6 +15,9 @@ angle_trace_libs("angle_restricted_traces") {
     _trace_json = read_file(json_path, "json")
     trace_list = _trace_json.traces
   }
+
+  _output_json_path = "$root_out_dir/trace_list.json"
+  write_file(_output_json_path, trace_list, "json")
 }
 
 group("goldctl") {
