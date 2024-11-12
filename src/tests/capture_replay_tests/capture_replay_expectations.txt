@@ -245,3 +245,6 @@
 
 # Crashes on win and linux trace bots
 372059358 : MultisampleTestES3.CopyTexImage2DFromMsaaDefaultFbo/* = SKIP_FOR_CAPTURE
+
+# Build failed on linux trace bots
+378507964 LINUX : CompressedTextureSamplerASTCSliced3DTest.* = SKIP_FOR_CAPTURE
