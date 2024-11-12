@@ -75,6 +75,30 @@
       },
       "revId": "1bb70c84654452c706be0880cebfc439ca2835a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7d4150_86817b51",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T10:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ec540f_0292cc1a",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 69
+      },
+      "revId": "1bb70c84654452c706be0880cebfc439ca2835a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
