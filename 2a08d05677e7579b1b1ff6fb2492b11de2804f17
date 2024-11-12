@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd19350f_c0b13924",
+        "filename": "src/tests/egl_tests/EGLSyncTestMetalSharedEvent.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-12T19:44:24Z",
+      "side": 1,
+      "message": "How about making this an even number of apostrophes to work around the gerrit issue?\n\n```suggestion\n    constexpr GLuint64 kTimeout \u003d 1000\u0027000\u0027000ul;  // 1 second\n```",
+      "revId": "2a08d05677e7579b1b1ff6fb2492b11de2804f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
