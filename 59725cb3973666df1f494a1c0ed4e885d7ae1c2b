@@ -73,6 +73,30 @@
       },
       "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f3c921_4a7f8194",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-11-12T17:29:39Z",
+      "side": 1,
+      "message": "Disregard the bug warning, should be fine. However, I believe we will never update `value` by setting `copyValue` to 0/nullptr - so I still suggest my above block.",
+      "parentUuid": "fbdb6d82_b3fb9361",
+      "range": {
+        "startLine": 619,
+        "startChar": 12,
+        "endLine": 619,
+        "endChar": 26
+      },
+      "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
