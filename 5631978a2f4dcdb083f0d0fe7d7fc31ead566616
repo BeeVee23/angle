@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7881b6a7_406064a1",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T08:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97483756_41a220cc",
+      "range": {
+        "startLine": 805,
+        "startChar": 0,
+        "endLine": 806,
+        "endChar": 26
+      },
+      "revId": "5631978a2f4dcdb083f0d0fe7d7fc31ead566616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c0bd784_2c9df2ac",
@@ -77,6 +101,30 @@
       "writtenOn": "2024-11-04T15:53:46Z",
       "side": 1,
       "message": "```suggestion\n    size_t rowPitch \u003d mDesc.rowPitch;\n    if (rowPitch \u003d\u003d 0)\n    {\n        rowPitch \u003d calculateRowPitch();\n    }\n\n    return rowPitch;\n```",
+      "range": {
+        "startLine": 815,
+        "startChar": 0,
+        "endLine": 821,
+        "endChar": 21
+      },
+      "revId": "5631978a2f4dcdb083f0d0fe7d7fc31ead566616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb55f0f9_daa0c54f",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T08:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c0bd784_2c9df2ac",
       "range": {
         "startLine": 815,
         "startChar": 0,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3df7496_41f73a4a",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T08:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b664a6a_f060b3d1",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 833,
+        "endChar": 23
+      },
+      "revId": "5631978a2f4dcdb083f0d0fe7d7fc31ead566616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bba46e35_a0effde1",
@@ -123,6 +195,30 @@
       "writtenOn": "2024-11-04T15:53:46Z",
       "side": 1,
       "message": "Can be `private`? At least the calculate ones make more sense as `private`.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 47
+      },
+      "revId": "5631978a2f4dcdb083f0d0fe7d7fc31ead566616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3bc3392_15642cff",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T08:44:21Z",
+      "side": 1,
+      "message": "I moved calculateRowPitch and calculateSlicePitch to private. It appears that getRowPitch and getSlicePitch aren\u0027t being utilized so went ahead and removed.",
+      "parentUuid": "bba46e35_a0effde1",
       "range": {
         "startLine": 148,
         "startChar": 0,
