@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84fedaf3_aaa1f954",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-12T19:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8661c5_ed617ecd",
+      "range": {
+        "startLine": 734,
+        "startChar": 28,
+        "endLine": 734,
+        "endChar": 51
+      },
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db29aa39_e942d111",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-12T15:45:14Z",
       "side": 1,
       "message": "Mark, I think this would be a lot cleaner if we just start passing the `ResourceIDType` in and check `IsTrackedPerContext`.  I think it is available to all callers.",
+      "range": {
+        "startLine": 746,
+        "startChar": 4,
+        "endLine": 746,
+        "endChar": 44
+      },
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46871ea0_eddcd37a",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-12T19:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db29aa39_e942d111",
       "range": {
         "startLine": 746,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08588f89_56ec92fb",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-12T19:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a97d6e39_10d9207c",
+      "range": {
+        "startLine": 1118,
+        "startChar": 28,
+        "endLine": 1118,
+        "endChar": 51
+      },
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c8fdcf4_26f86b4d",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a466c179_9aaaaa53",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-12T19:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c8fdcf4_26f86b4d",
+      "range": {
+        "startLine": 2260,
+        "startChar": 8,
+        "endLine": 2260,
+        "endChar": 27
+      },
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9342187_1705e504",
@@ -123,6 +219,24 @@
       "writtenOn": "2024-11-12T15:45:14Z",
       "side": 1,
       "message": "Let\u0027s tag this with the bug and a comment so we can track why we\u0027re special casing this.  Once we\u0027ve updated to code to correctly handle *all* per-context resources, then this whole function can go away.",
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9425ccef_74cdd89f",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 6399,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-12T19:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9342187_1705e504",
       "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -164,6 +278,30 @@
           ]
         }
       ],
+      "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dad5537_225560ca",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-11-12T19:51:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e83e24e_789cb8dd",
+      "range": {
+        "startLine": 91,
+        "startChar": 16,
+        "endLine": 91,
+        "endChar": 32
+      },
       "revId": "ed8b1a7649fad7a758f20e276849758337c68a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
