@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d546c86_01823ed1",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T09:05:32Z",
+      "side": 1,
+      "message": "Added StagingBufferCopyDirection enum.",
+      "parentUuid": "6bbe9088_dd75962d",
+      "range": {
+        "startLine": 338,
+        "startChar": 52,
+        "endLine": 338,
+        "endChar": 56
+      },
+      "revId": "5631978a2f4dcdb083f0d0fe7d7fc31ead566616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97483756_41a220cc",
