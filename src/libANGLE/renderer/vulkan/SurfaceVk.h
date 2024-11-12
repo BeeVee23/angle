@@ -241,13 +241,14 @@ struct UnlockedAcquireResult : angle::NonCopyable
 
     // Image index that was acquired
     uint32_t imageIndex = std::numeric_limits<uint32_t>::max();
+
+    // True indicates that operation is complete and is ready to be processed.
+    // Setting it to false will allow executing the operation.
+    bool isReady = false;
 };
 
 struct ImageAcquireOperation : angle::NonCopyable
 {
-    // True when acquiring the next image is deferred.
-    bool needToAcquireNextSwapchainImage = false;
-
     // No synchronization is necessary when making the vkAcquireNextImageKHR call since it is ONLY
     // possible on a thread where Surface is current.
     UnlockedAcquireData unlockedAcquireData;
@@ -410,8 +411,6 @@ class WindowSurfaceVk : public SurfaceVk
     VkResult acquireNextSwapchainImage(vk::Context *context);
     // Process the result of vkAcquireNextImageKHR.
     VkResult postProcessUnlockedAcquire(vk::Context *context);
-    // Whether vkAcquireNextImageKHR needs to be called or its results processed
-    bool needsAcquireImageOrProcessResult() const;
     // This method is called when a swapchain image is presented.  It schedules
     // acquireNextSwapchainImage() to be called later.
     void deferAcquireNextImage();
@@ -514,6 +513,8 @@ class WindowSurfaceVk : public SurfaceVk
     vk::Framebuffer mFramebufferMS;
 
     impl::ImageAcquireOperation mAcquireOperation;
+    // Whether vkAcquireNextImageKHR needs to be called or its results processed.
+    bool mNeedToAcquireImageOrProcessResult;
 
     // EGL_EXT_buffer_age: Track frame count.
     uint64_t mFrameCount;
