@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06f4256_78c523be",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-12T08:48:22Z",
+      "side": 1,
+      "message": "This code has disappeared with a recent merge that addressed host transfer syncs: https://chromium-review.googlesource.com/c/angle/angle/+/6001611",
+      "parentUuid": "0d5c70e9_d9f09400",
+      "revId": "5631978a2f4dcdb083f0d0fe7d7fc31ead566616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bbe9088_dd75962d",
