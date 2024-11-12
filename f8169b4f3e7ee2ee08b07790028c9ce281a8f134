@@ -16,6 +16,24 @@
       "message": "This is objectively less obvious to be 1 million. I\u0027d rather file a bug with gerrit to fix their rendering instead.\n\nDeferring review to Geoff in the meantime, if he\u0027s ok landing this, I don\u0027t mind.",
       "revId": "f8169b4f3e7ee2ee08b07790028c9ce281a8f134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5abec55_b1f059fb",
+        "filename": "src/libANGLE/renderer/metal/mtl_utils.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2024-11-12T13:13:23Z",
+      "side": 1,
+      "message": "\u003e  I\u0027d rather file a bug with gerrit to fix their rendering instead.\n\nIt\u0027s not exactly flying to the top of their kanban board:\nhttps://issues.gerritcodereview.com/issues/358137290",
+      "parentUuid": "77b71f81_3cfd092b",
+      "revId": "f8169b4f3e7ee2ee08b07790028c9ce281a8f134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
