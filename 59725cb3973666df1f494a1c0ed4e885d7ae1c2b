@@ -50,6 +50,29 @@
       "message": "ditto",
       "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdb6d82_b3fb9361",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-11-12T17:21:25Z",
+      "side": 1,
+      "message": "I smell a bug - Ln628 ... we perform `memcpy` for this case, we then blow up on a nullptr deref.\n\nI think instead we should declare a `cl_bool valBool` at the top of this method, then perform something similar to `case cl::ProgramInfo::NumKernels` here:\n```\n            valBool   \u003d CL_FALSE;\n            copyValue \u003d \u0026valBool;\n            copySize  \u003d sizeof(valBool);\n            break;\n```",
+      "range": {
+        "startLine": 619,
+        "startChar": 12,
+        "endLine": 619,
+        "endChar": 26
+      },
+      "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
