@@ -284,6 +284,8 @@ bool HasNonRenderableTextureFormatSupport(vk::Renderer *renderer, angle::FormatI
 bool IsETCFormat(angle::FormatID formatID);
 // Checks if it is a BC texture format
 bool IsBCFormat(angle::FormatID formatID);
+// Checks if it is an ASTC texture format
+bool IsASTCFormat(angle::FormatID formatID);
 
 angle::FormatID GetTranscodeBCFormatID(angle::FormatID formatID);
 
