@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c2fbce_284ccd3d",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-13T23:47:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1778bb38_1b4c0bdd",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "cc8a4ead218d7681a367238e31bfba15ebfeb2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b332a55a_2a491874",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34163e02_7e0a349e",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-13T23:47:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b332a55a_2a491874",
+      "revId": "cc8a4ead218d7681a367238e31bfba15ebfeb2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c14a17a_dc94365c",
@@ -54,6 +96,24 @@
       "writtenOn": "2024-11-13T21:16:10Z",
       "side": 1,
       "message": "```suggestion\n        {0, 0, 0},\n```",
+      "revId": "cc8a4ead218d7681a367238e31bfba15ebfeb2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c09d5ed_80f400af",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-13T23:47:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c14a17a_dc94365c",
       "revId": "cc8a4ead218d7681a367238e31bfba15ebfeb2ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
