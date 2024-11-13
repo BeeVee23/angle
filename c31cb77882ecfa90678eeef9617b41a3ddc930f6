@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5f53e61_f3092e2f",
+        "filename": "src/libANGLE/renderer/vulkan/CLSamplerVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-13T22:34:27Z",
+      "side": 1,
+      "message": "This is based on the expected masks values for clspv for the different addressing modes, filter modes, normalization, etc. at https://github.com/google/clspv/blob/main/include/clspv/Sampler.h#L22.",
+      "parentUuid": "56bbace3_500c74e7",
+      "revId": "c31cb77882ecfa90678eeef9617b41a3ddc930f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eb98542_0743d3b6",
         "filename": "src/libANGLE/renderer/vulkan/CLSamplerVk.h",
         "patchSetId": 2
