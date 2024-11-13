@@ -4380,12 +4380,7 @@ angle::Result DynamicDescriptorPool::init(Context *context,
 void DynamicDescriptorPool::destroy(Renderer *renderer)
 {
     mDescriptorSetCache.clear();
-    for (auto it = mLRUList.begin(); it != mLRUList.end();)
-    {
-        *(it->first).get() = nullptr;
-        it                 = mLRUList.erase(it);
-    }
-    ASSERT(mLRUList.empty());
+    mLRUList.clear();
 
     resetGarbage();
     ASSERT(mDescriptorSetGarbageList.empty());
@@ -4481,7 +4476,7 @@ bool DynamicDescriptorPool::evictAndAllocateDescriptorSet(
                 break;
             }
             // Evict it from the cache and remove it from LRU list.
-            bool removed = mDescriptorSetCache.eraseDescriptorSet((*it->first)->mDesc);
+            bool removed = mDescriptorSetCache.eraseDescriptorSet(it->first);
             ASSERT(removed);
 
             // Note that erase it from LRU list will "destroy" descriptorSet. Since we
@@ -4545,6 +4540,7 @@ angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     DescriptorSetPointer *descriptorSetOut,
     SharedDescriptorSetCacheKey *newSharedCacheKeyOut)
 {
+    *newSharedCacheKeyOut = nullptr;
     ASSERT(context->getFeatures().descriptorSetCache.enabled);
     bool success;
 
@@ -4552,8 +4548,7 @@ angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     DescriptorSetLRUListIterator listIterator;
     if (mDescriptorSetCache.getDescriptorSet(desc, &listIterator))
     {
-        *descriptorSetOut     = listIterator->second;
-        *newSharedCacheKeyOut = nullptr;
+        *descriptorSetOut = listIterator->second;
         // Move it to the front of the LRU list.
         mLRUList.splice(mLRUList.begin(), mLRUList, listIterator);
         mCacheStats.hit();
@@ -4584,16 +4579,11 @@ angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     ASSERT(descriptorSetOut->unique());
     ASSERT((*descriptorSetOut)->valid());
 
-    // Let pool know there is a shared cache key created and destroys the shared cache key
-    // when it destroys the pool.
-    SharedDescriptorSetCacheKey sharedCacheKey = CreateSharedDescriptorSetCacheKey(desc, this);
-
     // Add to the front of the LRU list and add list iterator to the cache
-    mLRUList.emplace_front(std::make_pair(sharedCacheKey, *descriptorSetOut));
+    mLRUList.emplace_front(std::make_pair(desc, *descriptorSetOut));
     mDescriptorSetCache.insertDescriptorSet(desc, mLRUList.begin());
     mCacheStats.missAndIncrementSize();
 
-    *newSharedCacheKeyOut = sharedCacheKey;
     return angle::Result::Continue;
 }
 

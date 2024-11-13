@@ -458,8 +458,8 @@ class DynamicDescriptorPool final : angle::NonCopyable
     DescriptorSetList mDescriptorSetGarbageList;
 
     // LRU list for cache eviction: most recent used at front, least used at back.
-    using DescriptorSetLRUEntry = std::pair<SharedDescriptorSetCacheKey, DescriptorSetPointer>;
-    using DescriptorSetLRUList  = std::list<DescriptorSetLRUEntry>;
+    using DescriptorSetLRUEntry        = std::pair<DescriptorSetDesc, DescriptorSetPointer>;
+    using DescriptorSetLRUList         = std::list<DescriptorSetLRUEntry>;
     using DescriptorSetLRUListIterator = DescriptorSetLRUList::iterator;
     DescriptorSetLRUList mLRUList;
     // Tracks cache for descriptorSet. Note that cached DescriptorSet can be reuse even if it is GPU
