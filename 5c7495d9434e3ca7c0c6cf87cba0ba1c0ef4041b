@@ -159,6 +159,24 @@
       "parentUuid": "d4ddd27d_ea9529de",
       "revId": "5c7495d9434e3ca7c0c6cf87cba0ba1c0ef4041b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bec75a3_3d8bb3d7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5367,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-13T21:53:53Z",
+      "side": 1,
+      "message": "I really wish this would have worked 😞\n\nBut given some other attempts I made with the WG (like make it possible to split the pipeline cache nicely) that was met with resistance, I suspect there\u0027s little hope in making vendors support this.\n\nSo yes unfortunately, it doesn\u0027t look like this CL is going to work out. At some point we should switch to VK_KHR_pipeline_binary and simplify all this.",
+      "parentUuid": "5e4af8ea_4ffd6d59",
+      "revId": "5c7495d9434e3ca7c0c6cf87cba0ba1c0ef4041b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
