@@ -1073,28 +1073,39 @@ angle::Result CommandProcessor::waitForPresentToBeSubmitted(SwapchainStatus *swa
     return angle::Result::Continue;
 }
 
-// CommandQueue public API implementation. These must be thread safe and never called from
-// CommandQueue class itself.
-CommandQueue::CommandQueue()
-    : mInFlightCommands(kInFlightCommandsLimit),
-      mFinishedCommandBatches(kMaxFinishedCommandsLimit),
-      mPerfCounters{}
-{}
+CommandPoolAccess::CommandPoolAccess()  = default;
+CommandPoolAccess::~CommandPoolAccess() = default;
 
-CommandQueue::~CommandQueue() = default;
-
-void CommandQueue::destroy(Context *context)
+// CommandPoolAccess public API implementation. These must be thread safe and never called from
+// CommandPoolAccess class itself.
+angle::Result CommandPoolAccess::initCommandPool(Context *context,
+                                                 ProtectionType protectionType,
+                                                 const uint32_t queueFamilyIndex)
 {
+    std::lock_guard<angle::SimpleMutex> cmdPoolAndCmdBufferLock(mCmdBufferAndCmdPoolMutex);
+    PersistentCommandPool &commandPool = mPrimaryCommandPoolMap[protectionType];
+    return commandPool.init(context, protectionType, queueFamilyIndex);
+}
+
+void CommandPoolAccess::handleDeviceLost(vk::Renderer *renderer, CommandBatch &batch)
+{
+    // Hold cmdBufferAndCmdPool lock to destroy command buffer.
+    std::lock_guard<angle::SimpleMutex> cmdPoolAndCmdBufferLock(mCmdBufferAndCmdPoolMutex);
+    VkDevice device = renderer->getDevice();
+    // On device lost, here simply destroy the CommandBuffer, it will fully cleared later
+    // by CommandPool::destroy
+    if (batch.primaryCommands.valid())
+    {
+        batch.primaryCommands.destroy(device);
+    }
+
+    batch.secondaryCommands.retireCommandBuffers();
+}
+
+void CommandPoolAccess::destroy(Context *context)
+{
+    std::lock_guard<angle::SimpleMutex> cmdPoolAndCmdBufferLock(mCmdBufferAndCmdPoolMutex);
     vk::Renderer *renderer = context->getRenderer();
-
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
-    std::lock_guard<angle::SimpleMutex> enqueuelock(mQueueSubmitMutex);
-
-    mQueueMap.destroy();
-
-    // Assigns an infinite "last completed" serial to force garbage to delete.
-    mLastCompletedSerials.fill(Serial::Infinite());
-
     for (auto &protectionMap : mCommandsStateMap)
     {
         for (CommandsState &state : protectionMap)
@@ -1110,6 +1121,199 @@ void CommandQueue::destroy(Context *context)
     {
         commandPool.destroy(renderer->getDevice());
     }
+}
+
+angle::Result CommandPoolAccess::flushOutsideRPCommands(
+    Context *context,
+    ProtectionType protectionType,
+    egl::ContextPriority priority,
+    OutsideRenderPassCommandBufferHelper **outsideRPCommands)
+{
+    std::lock_guard<angle::SimpleMutex> cmdPoolAndCmdBufferLock(mCmdBufferAndCmdPoolMutex);
+    ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, protectionType, priority));
+    CommandsState &state = mCommandsStateMap[priority][protectionType];
+    return (*outsideRPCommands)->flushToPrimary(context, &state);
+}
+
+angle::Result CommandPoolAccess::flushRenderPassCommands(
+    Context *context,
+    ProtectionType protectionType,
+    egl::ContextPriority priority,
+    const RenderPass &renderPass,
+    VkFramebuffer framebufferOverride,
+    RenderPassCommandBufferHelper **renderPassCommands)
+{
+    std::lock_guard<angle::SimpleMutex> cmdPoolAndCmdBufferLock(mCmdBufferAndCmdPoolMutex);
+    ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, protectionType, priority));
+    CommandsState &state = mCommandsStateMap[priority][protectionType];
+    return (*renderPassCommands)->flushToPrimary(context, &state, renderPass, framebufferOverride);
+}
+
+void CommandPoolAccess::flushWaitSemaphores(
+    ProtectionType protectionType,
+    egl::ContextPriority priority,
+    std::vector<VkSemaphore> &&waitSemaphores,
+    std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
+{
+    ASSERT(!waitSemaphores.empty());
+    ASSERT(waitSemaphores.size() == waitSemaphoreStageMasks.size());
+    std::lock_guard<angle::SimpleMutex> cmdPoolAndCmdBufferLock(mCmdBufferAndCmdPoolMutex);
+
+    CommandsState &state = mCommandsStateMap[priority][protectionType];
+
+    state.waitSemaphores.insert(state.waitSemaphores.end(), waitSemaphores.begin(),
+                                waitSemaphores.end());
+    state.waitSemaphoreStageMasks.insert(state.waitSemaphoreStageMasks.end(),
+                                         waitSemaphoreStageMasks.begin(),
+                                         waitSemaphoreStageMasks.end());
+
+    waitSemaphores.clear();
+    waitSemaphoreStageMasks.clear();
+}
+
+angle::Result CommandPoolAccess::retireFinishedCommands(Context *context, CommandBatch &batch)
+{
+    std::lock_guard<angle::SimpleMutex> cmdPoolAndCmdBufferLock(mCmdBufferAndCmdPoolMutex);
+    batch.releaseFence();
+
+    if (batch.primaryCommands.valid())
+    {
+        PersistentCommandPool &commandPool = mPrimaryCommandPoolMap[batch.protectionType];
+        ANGLE_TRY(commandPool.collect(context, std::move(batch.primaryCommands)));
+    }
+
+    batch.secondaryCommands.retireCommandBuffers();
+    return angle::Result::Continue;
+}
+
+angle::Result CommandPoolAccess::createQueueSubmitInfo(
+    Context *context,
+    const egl::ContextPriority priority,
+    const ProtectionType protectionType,
+    CommandBatch &batch,
+    SharedExternalFence &&externalFence,
+    VkSemaphore &signalSemaphore,
+    FenceRecycler &fenceRecycler,
+    std::vector<VkSemaphore> &waitSemaphores,
+    std::vector<VkPipelineStageFlags> &waitSemaphoreStageMasks,
+    VkSubmitInfo &submitInfo,
+    VkProtectedSubmitInfo &protectedSubmitInfo,
+    bool &needQueueSubmit)
+{
+    std::lock_guard<angle::SimpleMutex> cmdPoolAndCmdBufferLock(mCmdBufferAndCmdPoolMutex);
+    CommandsState &state = mCommandsStateMap[priority][protectionType];
+    // Store the primary CommandBuffer in the in-flight list.
+    batch.primaryCommands = std::move(state.primaryCommands);
+
+    // Store secondary Command Buffers.
+    batch.secondaryCommands = std::move(state.secondaryCommands);
+    ASSERT(batch.primaryCommands.valid() || batch.secondaryCommands.empty());
+
+    // Move to local copy of vectors since queueSubmit will release the lock.
+    waitSemaphores          = std::move(state.waitSemaphores);
+    waitSemaphoreStageMasks = std::move(state.waitSemaphoreStageMasks);
+
+    // Don't make a submission if there is nothing to submit.
+    const bool needsQueueSubmit = batch.primaryCommands.valid() ||
+                                  signalSemaphore != VK_NULL_HANDLE || externalFence ||
+                                  !waitSemaphores.empty();
+
+    if (needsQueueSubmit)
+    {
+        if (batch.primaryCommands.valid())
+        {
+            ANGLE_VK_TRY(context, batch.primaryCommands.end());
+        }
+
+        InitializeSubmitInfo(&submitInfo, batch.primaryCommands, waitSemaphores,
+                             waitSemaphoreStageMasks, signalSemaphore);
+
+        // No need protected submission if no commands to submit.
+        if (protectionType == ProtectionType::Protected && batch.primaryCommands.valid())
+        {
+            protectedSubmitInfo.sType           = VK_STRUCTURE_TYPE_PROTECTED_SUBMIT_INFO;
+            protectedSubmitInfo.pNext           = nullptr;
+            protectedSubmitInfo.protectedSubmit = true;
+            submitInfo.pNext                    = &protectedSubmitInfo;
+        }
+
+        if (!externalFence)
+        {
+            ANGLE_VK_TRY(context, batch.fence.init(context->getDevice(), &fenceRecycler));
+        }
+        else
+        {
+            batch.externalFence = std::move(externalFence);
+        }
+    }
+
+    needQueueSubmit = needsQueueSubmit;
+    return angle::Result::Continue;
+}
+
+angle::Result CommandPoolAccess::createOneOffQueueSubmitInfo(
+    Context *context,
+    const egl::ContextPriority priority,
+    const ProtectionType protectionType,
+    VkCommandBuffer &commandBufferHandle,
+    CommandBatch &batch,
+    FenceRecycler &fenceRecycler,
+    VkSemaphore &waitSemaphore,
+    VkPipelineStageFlags &waitSemaphoreStageMask,
+    VkSubmitInfo &submitInfo)
+{
+    std::lock_guard<angle::SimpleMutex> cmdPoolAndCmdBufferLock(mCmdBufferAndCmdPoolMutex);
+
+    ANGLE_VK_TRY(context, batch.fence.init(context->getDevice(), &fenceRecycler));
+
+    submitInfo.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+
+    VkProtectedSubmitInfo protectedSubmitInfo = {};
+    ASSERT(protectionType == ProtectionType::Unprotected ||
+           protectionType == ProtectionType::Protected);
+    if (protectionType == ProtectionType::Protected)
+    {
+        protectedSubmitInfo.sType           = VK_STRUCTURE_TYPE_PROTECTED_SUBMIT_INFO;
+        protectedSubmitInfo.pNext           = nullptr;
+        protectedSubmitInfo.protectedSubmit = true;
+        submitInfo.pNext                    = &protectedSubmitInfo;
+    }
+
+    if (commandBufferHandle != VK_NULL_HANDLE)
+    {
+        submitInfo.commandBufferCount = 1;
+        submitInfo.pCommandBuffers    = &commandBufferHandle;
+    }
+
+    if (waitSemaphore != VK_NULL_HANDLE)
+    {
+        submitInfo.waitSemaphoreCount = 1;
+        submitInfo.pWaitSemaphores    = &waitSemaphore;
+        submitInfo.pWaitDstStageMask  = &waitSemaphoreStageMask;
+    }
+
+    return angle::Result::Continue;
+}
+
+// CommandQueue public API implementation. These must be thread safe and never called from
+// CommandQueue class itself.
+CommandQueue::CommandQueue()
+    : mInFlightCommands(kInFlightCommandsLimit), mFinishedCommandBatches(kMaxFinishedCommandsLimit)
+{}
+
+CommandQueue::~CommandQueue() = default;
+
+void CommandQueue::destroy(Context *context)
+{
+    std::lock_guard<angle::SimpleMutex> cmdQueueResourcelock(mMutex);
+    std::lock_guard<angle::SimpleMutex> cmdQueueSubmitlock(mQueueSubmitMutex);
+
+    mQueueMap.destroy();
+
+    // Assigns an infinite "last completed" serial to force garbage to delete.
+    mLastCompletedSerials.fill(Serial::Infinite());
+
+    mCommandPoolAccess.destroy(context);
 
     mFenceRecycler.destroy(context);
 
@@ -1129,13 +1333,14 @@ angle::Result CommandQueue::init(Context *context,
 
     // Assign before initializing the command pools in order to get the queue family index.
     mQueueMap.initialize(context->getDevice(), queueFamily, enableProtectedContent, 0, queueCount);
-    ANGLE_TRY(initCommandPool(context, ProtectionType::Unprotected));
+    ANGLE_TRY(mCommandPoolAccess.initCommandPool(context, ProtectionType::Unprotected,
+                                                 mQueueMap.getQueueFamilyIndex()));
 
     if (mQueueMap.isProtected())
     {
-        ANGLE_TRY(initCommandPool(context, ProtectionType::Protected));
+        ANGLE_TRY(mCommandPoolAccess.initCommandPool(context, ProtectionType::Protected,
+                                                     mQueueMap.getQueueFamilyIndex()));
     }
-
     return angle::Result::Continue;
 }
 
@@ -1160,14 +1365,7 @@ void CommandQueue::handleDeviceLost(vk::Renderer *renderer)
             batch.destroyFence(device);
         }
 
-        // On device lost, here simply destroy the CommandBuffer, it will fully cleared later
-        // by CommandPool::destroy
-        if (batch.primaryCommands.valid())
-        {
-            batch.primaryCommands.destroy(device);
-        }
-
-        batch.secondaryCommands.retireCommandBuffers();
+        mCommandPoolAccess.handleDeviceLost(renderer, batch);
 
         mLastCompletedSerials.setQueueSerial(batch.queueSerial);
         mInFlightCommands.pop();
@@ -1192,8 +1390,8 @@ angle::Result CommandQueue::postSubmitCheck(Context *context)
         while (suballocationGarbageSize > kMaxBufferSuballocationGarbageSize &&
                mInFlightCommands.size() > 1)
         {
-            ANGLE_TRY(
-                finishOneCommandBatchAndCleanupImpl(context, renderer->getMaxFenceWaitTimeNs()));
+            ANGLE_TRY(finishOneCommandBatchAndCleanupImplLocked(context,
+                                                                renderer->getMaxFenceWaitTimeNs()));
             suballocationGarbageSize = renderer->getSuballocationGarbageSize();
         }
     }
@@ -1211,7 +1409,6 @@ angle::Result CommandQueue::finishResourceUse(Context *context,
                                               uint64_t timeout)
 {
     VkDevice device = context->getDevice();
-
     {
         std::unique_lock<angle::SimpleMutex> lock(mMutex);
         while (!mInFlightCommands.empty() && !hasResourceUseFinished(use))
@@ -1333,20 +1530,8 @@ void CommandQueue::flushWaitSemaphores(ProtectionType protectionType,
                                        std::vector<VkSemaphore> &&waitSemaphores,
                                        std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
 {
-    ASSERT(!waitSemaphores.empty());
-    ASSERT(waitSemaphores.size() == waitSemaphoreStageMasks.size());
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
-
-    CommandsState &state = mCommandsStateMap[priority][protectionType];
-
-    state.waitSemaphores.insert(state.waitSemaphores.end(), waitSemaphores.begin(),
-                                waitSemaphores.end());
-    state.waitSemaphoreStageMasks.insert(state.waitSemaphoreStageMasks.end(),
-                                         waitSemaphoreStageMasks.begin(),
-                                         waitSemaphoreStageMasks.end());
-
-    waitSemaphores.clear();
-    waitSemaphoreStageMasks.clear();
+    mCommandPoolAccess.flushWaitSemaphores(protectionType, priority, std::move(waitSemaphores),
+                                           std::move(waitSemaphoreStageMasks));
 }
 
 angle::Result CommandQueue::flushOutsideRPCommands(
@@ -1355,10 +1540,11 @@ angle::Result CommandQueue::flushOutsideRPCommands(
     egl::ContextPriority priority,
     OutsideRenderPassCommandBufferHelper **outsideRPCommands)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
-    ANGLE_TRY(ensurePrimaryCommandBufferValid(context, protectionType, priority));
-    CommandsState &state = mCommandsStateMap[priority][protectionType];
-    return (*outsideRPCommands)->flushToPrimary(context, &state);
+    INFO() << "Yuxin Debug CommandQueue::flushOutsideRPCommands thread id is: "
+           << std::this_thread::get_id();
+    ANGLE_TRY(mCommandPoolAccess.flushOutsideRPCommands(context, protectionType, priority,
+                                                        outsideRPCommands));
+    return angle::Result::Continue;
 }
 
 angle::Result CommandQueue::flushRenderPassCommands(
@@ -1369,10 +1555,11 @@ angle::Result CommandQueue::flushRenderPassCommands(
     VkFramebuffer framebufferOverride,
     RenderPassCommandBufferHelper **renderPassCommands)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
-    ANGLE_TRY(ensurePrimaryCommandBufferValid(context, protectionType, priority));
-    CommandsState &state = mCommandsStateMap[priority][protectionType];
-    return (*renderPassCommands)->flushToPrimary(context, &state, renderPass, framebufferOverride);
+    INFO() << "Yuxin Debug CommandQueue::flushRenderPassCommands thread id is: "
+           << std::this_thread::get_id();
+    ANGLE_TRY(mCommandPoolAccess.flushRenderPassCommands(
+        context, protectionType, priority, renderPass, framebufferOverride, renderPassCommands));
+    return angle::Result::Continue;
 }
 
 angle::Result CommandQueue::submitCommands(Context *context,
@@ -1383,7 +1570,8 @@ angle::Result CommandQueue::submitCommands(Context *context,
                                            const QueueSerial &submitQueueSerial)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::submitCommands");
-    std::unique_lock<angle::SimpleMutex> lock(mMutex);
+    std::unique_lock<angle::SimpleMutex> inFlightCommandLock(mMutex);
+
     vk::Renderer *renderer = context->getRenderer();
     VkDevice device        = renderer->getDevice();
 
@@ -1396,67 +1584,29 @@ angle::Result CommandQueue::submitCommands(Context *context,
     batch.queueSerial    = submitQueueSerial;
     batch.protectionType = protectionType;
 
-    CommandsState &state = mCommandsStateMap[priority][protectionType];
-    // Store the primary CommandBuffer in the in-flight list.
-    batch.primaryCommands = std::move(state.primaryCommands);
+    std::vector<VkSemaphore> waitSemaphores;
+    std::vector<VkPipelineStageFlags> waitSemaphoreStageMasks;
 
-    // Store secondary Command Buffers.
-    batch.secondaryCommands = std::move(state.secondaryCommands);
-    ASSERT(batch.primaryCommands.valid() || batch.secondaryCommands.empty());
-
-    // Move to local copy of vectors since queueSubmit will release the lock.
-    std::vector<VkSemaphore> waitSemaphores = std::move(state.waitSemaphores);
-    std::vector<VkPipelineStageFlags> waitSemaphoreStageMasks =
-        std::move(state.waitSemaphoreStageMasks);
-
-    mPerfCounters.commandQueueWaitSemaphoresTotal += waitSemaphores.size();
-
-    // Don't make a submission if there is nothing to submit.
-    const bool needsQueueSubmit = batch.primaryCommands.valid() ||
-                                  signalSemaphore != VK_NULL_HANDLE || externalFence ||
-                                  !waitSemaphores.empty();
     VkSubmitInfo submitInfo                   = {};
     VkProtectedSubmitInfo protectedSubmitInfo = {};
 
+    bool needsQueueSubmit = false;
+    ANGLE_TRY(mCommandPoolAccess.createQueueSubmitInfo(
+        context, priority, protectionType, batch, std::move(externalFence), signalSemaphore,
+        mFenceRecycler, waitSemaphores, waitSemaphoreStageMasks, submitInfo, protectedSubmitInfo,
+        needsQueueSubmit));
+
+    mPerfCounters.commandQueueWaitSemaphoresTotal += waitSemaphores.size();
+
     if (needsQueueSubmit)
     {
-        if (batch.primaryCommands.valid())
-        {
-            ANGLE_VK_TRY(context, batch.primaryCommands.end());
-        }
-
-        InitializeSubmitInfo(&submitInfo, batch.primaryCommands, waitSemaphores,
-                             waitSemaphoreStageMasks, signalSemaphore);
-
-        // No need protected submission if no commands to submit.
-        if (protectionType == ProtectionType::Protected && batch.primaryCommands.valid())
-        {
-            protectedSubmitInfo.sType           = VK_STRUCTURE_TYPE_PROTECTED_SUBMIT_INFO;
-            protectedSubmitInfo.pNext           = nullptr;
-            protectedSubmitInfo.protectedSubmit = true;
-            submitInfo.pNext                    = &protectedSubmitInfo;
-        }
-
-        if (!externalFence)
-        {
-            ANGLE_VK_TRY(context, batch.fence.init(context->getDevice(), &mFenceRecycler));
-        }
-        else
-        {
-            batch.externalFence = std::move(externalFence);
-        }
-
         ++mPerfCounters.vkQueueSubmitCallsTotal;
         ++mPerfCounters.vkQueueSubmitCallsPerFrame;
     }
 
-    // Note queueSubmit will release the lock.
-    ANGLE_TRY(queueSubmit(context, std::move(lock), priority, submitInfo, scopedBatch,
-                          submitQueueSerial));
-
-    // Clear local vector without lock.
-    waitSemaphores.clear();
-    waitSemaphoreStageMasks.clear();
+    // Note queueSubmit will release the inFlightCommandLock.
+    ANGLE_TRY(queueSubmit(context, std::move(inFlightCommandLock), priority, submitInfo,
+                          scopedBatch, submitQueueSerial));
 
     return angle::Result::Continue;
 }
@@ -1470,47 +1620,22 @@ angle::Result CommandQueue::queueSubmitOneOff(Context *context,
                                               SubmitPolicy submitPolicy,
                                               const QueueSerial &submitQueueSerial)
 {
-    std::unique_lock<angle::SimpleMutex> lock(mMutex);
+    std::unique_lock<angle::SimpleMutex> inFlightCommandLock(mMutex);
     DeviceScoped<CommandBatch> scopedBatch(context->getDevice());
     CommandBatch &batch  = scopedBatch.get();
     batch.queueSerial    = submitQueueSerial;
     batch.protectionType = protectionType;
 
-    ANGLE_VK_TRY(context, batch.fence.init(context->getDevice(), &mFenceRecycler));
-
     VkSubmitInfo submitInfo = {};
-    submitInfo.sType        = VK_STRUCTURE_TYPE_SUBMIT_INFO;
-
-    VkProtectedSubmitInfo protectedSubmitInfo = {};
-    ASSERT(protectionType == ProtectionType::Unprotected ||
-           protectionType == ProtectionType::Protected);
-    if (protectionType == ProtectionType::Protected)
-    {
-        protectedSubmitInfo.sType           = VK_STRUCTURE_TYPE_PROTECTED_SUBMIT_INFO;
-        protectedSubmitInfo.pNext           = nullptr;
-        protectedSubmitInfo.protectedSubmit = true;
-        submitInfo.pNext                    = &protectedSubmitInfo;
-    }
-
-    if (commandBufferHandle != VK_NULL_HANDLE)
-    {
-        submitInfo.commandBufferCount = 1;
-        submitInfo.pCommandBuffers    = &commandBufferHandle;
-    }
-
-    if (waitSemaphore != VK_NULL_HANDLE)
-    {
-        submitInfo.waitSemaphoreCount = 1;
-        submitInfo.pWaitSemaphores    = &waitSemaphore;
-        submitInfo.pWaitDstStageMask  = &waitSemaphoreStageMask;
-    }
-
+    ANGLE_TRY(mCommandPoolAccess.createOneOffQueueSubmitInfo(
+        context, contextPriority, protectionType, commandBufferHandle, batch, mFenceRecycler,
+        waitSemaphore, waitSemaphoreStageMask, submitInfo));
     ++mPerfCounters.vkQueueSubmitCallsTotal;
     ++mPerfCounters.vkQueueSubmitCallsPerFrame;
 
     // Note queueSubmit will release the lock.
-    return queueSubmit(context, std::move(lock), contextPriority, submitInfo, scopedBatch,
-                       submitQueueSerial);
+    return queueSubmit(context, std::move(inFlightCommandLock), contextPriority, submitInfo,
+                       scopedBatch, submitQueueSerial);
 }
 
 angle::Result CommandQueue::queueSubmit(Context *context,
@@ -1532,7 +1657,8 @@ angle::Result CommandQueue::queueSubmit(Context *context,
     // off-screen scenarios.
     if (mInFlightCommands.full())
     {
-        ANGLE_TRY(finishOneCommandBatchAndCleanupImpl(context, renderer->getMaxFenceWaitTimeNs()));
+        ANGLE_TRY(
+            finishOneCommandBatchAndCleanupImplLocked(context, renderer->getMaxFenceWaitTimeNs()));
     }
     // Release the dequeue lock while doing potentially lengthy vkQueueSubmit call.
     // Note: after this point, you can not reference anything that required mMutex lock.
@@ -1651,13 +1777,14 @@ angle::Result CommandQueue::finishOneCommandBatchAndCleanup(Context *context,
     *anyFinished = false;
     if (!mInFlightCommands.empty())
     {
-        ANGLE_TRY(finishOneCommandBatchAndCleanupImpl(context, timeout));
+        ANGLE_TRY(finishOneCommandBatchAndCleanupImplLocked(context, timeout));
         *anyFinished = true;
     }
     return angle::Result::Continue;
 }
 
-angle::Result CommandQueue::finishOneCommandBatchAndCleanupImpl(Context *context, uint64_t timeout)
+angle::Result CommandQueue::finishOneCommandBatchAndCleanupImplLocked(Context *context,
+                                                                      uint64_t timeout)
 {
     ASSERT(!mInFlightCommands.empty());
     CommandBatch &batch = mInFlightCommands.front();
@@ -1692,15 +1819,7 @@ angle::Result CommandQueue::retireFinishedCommandsLocked(Context *context)
         CommandBatch &batch = mFinishedCommandBatches.front();
         ASSERT(batch.queueSerial <= mLastCompletedSerials);
 
-        batch.releaseFence();
-
-        if (batch.primaryCommands.valid())
-        {
-            PersistentCommandPool &commandPool = mPrimaryCommandPoolMap[batch.protectionType];
-            ANGLE_TRY(commandPool.collect(context, std::move(batch.primaryCommands)));
-        }
-
-        batch.secondaryCommands.retireCommandBuffers();
+        ANGLE_TRY(mCommandPoolAccess.retireFinishedCommands(context, batch));
 
         mFinishedCommandBatches.pop();
     }
@@ -1719,27 +1838,6 @@ angle::Result CommandQueue::checkCompletedCommandsLocked(Context *context)
             break;
         }
     }
-    return angle::Result::Continue;
-}
-
-angle::Result CommandQueue::ensurePrimaryCommandBufferValid(Context *context,
-                                                            ProtectionType protectionType,
-                                                            egl::ContextPriority priority)
-{
-    CommandsState &state = mCommandsStateMap[priority][protectionType];
-
-    if (state.primaryCommands.valid())
-    {
-        return angle::Result::Continue;
-    }
-
-    ANGLE_TRY(mPrimaryCommandPoolMap[protectionType].allocate(context, &state.primaryCommands));
-    VkCommandBufferBeginInfo beginInfo = {};
-    beginInfo.sType                    = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
-    beginInfo.flags                    = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
-    beginInfo.pInheritanceInfo         = nullptr;
-    ANGLE_VK_TRY(context, state.primaryCommands.begin(beginInfo));
-
     return angle::Result::Continue;
 }
 
