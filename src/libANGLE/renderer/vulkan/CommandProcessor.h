@@ -508,7 +508,7 @@ class CommandQueue : angle::NonCopyable
     // finished
     angle::Result checkOneCommandBatch(Context *context, bool *finished);
     // Similar to checkOneCommandBatch, except we will wait for it to finish
-    angle::Result finishOneCommandBatchAndCleanupImpl(Context *context, uint64_t timeout);
+    angle::Result finishOneCommandBatchAndCleanupImplLocked(Context *context, uint64_t timeout);
     // Walk mFinishedCommands, reset and recycle all command buffers.
     angle::Result retireFinishedCommandsLocked(Context *context);
     // Walk mInFlightCommands, check and update mLastCompletedSerials for all commands that are
@@ -543,6 +543,14 @@ class CommandQueue : angle::NonCopyable
     // so that we can release mMutex while doing potential lengthy vkQueueSubmit and vkQueuePresent
     // call.
     angle::SimpleMutex mQueueSubmitMutex;
+
+    // This mutex ensures no two threads are operating on command buffers allocated from the same
+    // command pool at the same time. The operations that this mutex protect include:
+    // 1) recording commands on any command buffers allocated from the same command pool
+    // 2) allocate, free, reset command buffers from the same command pool.
+    // 3) any operations on the command pool itself
+    mutable angle::SimpleMutex mCmdBufferAndCmdPoolMutex;
+
     CommandBatchQueue mInFlightCommands;
     // Temporary storage for finished command batches that should be reset.
     CommandBatchQueue mFinishedCommandBatches;
