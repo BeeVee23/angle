@@ -16,6 +16,80 @@
       "message": "@geofflang@chromium.org Could you please review the code again? thx",
       "revId": "1859bccdcd3495aa42564dc7c66141cfb8cf42e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa495e63_c273b666",
+        "filename": "src/libANGLE/renderer/metal/mtl_command_buffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-13T18:08:01Z",
+      "side": 1,
+      "message": "I think this should be `popCmdBufferError` and clear the current error.\n\nSome errors are recoverable and we don\u0027t want the error to last forever.",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 88
+      },
+      "revId": "1859bccdcd3495aa42564dc7c66141cfb8cf42e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4e6d44_24e40dda",
+        "filename": "src/libANGLE/renderer/metal/mtl_command_buffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-13T18:08:01Z",
+      "side": 1,
+      "message": "It\u0027s only set on errors and not reset on successful command buffers so `mCmdBufferError` is more applicable.",
+      "range": {
+        "startLine": 156,
+        "startChar": 29,
+        "endLine": 156,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ffad500f_0b0c1900",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/metal/mtl_command_buffer.h",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "    MTLCommandBufferError getCmdBufferError() { return mCmdBufferError.load(); }\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/metal/mtl_command_buffer.h",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "    AtomicCommandBufferError mCmdBufferError;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1859bccdcd3495aa42564dc7c66141cfb8cf42e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

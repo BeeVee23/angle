@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7514a847_00761578",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-13T18:08:01Z",
+      "side": 1,
+      "message": "We should probably check on every submit too.",
+      "parentUuid": "d00305c4_55ed485e",
+      "range": {
+        "startLine": 276,
+        "startChar": 11,
+        "endLine": 276,
+        "endChar": 34
+      },
+      "revId": "8bf29aee6bfecfeb5082742de85ff0add3c47082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f0c4bd6_0ed5027f",
         "filename": "src/libANGLE/renderer/metal/mtl_command_buffer.mm",
         "patchSetId": 5
