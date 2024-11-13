@@ -16,6 +16,24 @@
       "message": "FWIW, I accidentally broke forwarding non-gtest command line arguments to the CTS here, but it should be an easy fix. Let me know if you\u0027d like me to fix that.\n\nI\u0027ve been thinking about the tests not running because of `clGetPlatformIDs` failing, maybe something to do with `rpath`?",
       "revId": "5d1ab27ee37e6f63cafba68ab673540834eee51a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b92b43_fc9bc8c4",
+        "filename": "src/tests/cl_support/angle_oclcts_gtest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-13T02:41:40Z",
+      "side": 1,
+      "message": "Left a TODO for args, unnecessary for now. Also, `rpath` is already set. I\u0027ve resolve the rest of the issues, this change now runs tests on Linux just fine.",
+      "parentUuid": "f0c9ae38_90c5f082",
+      "revId": "5d1ab27ee37e6f63cafba68ab673540834eee51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
