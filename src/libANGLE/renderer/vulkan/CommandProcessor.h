@@ -364,6 +364,76 @@ class DeviceQueueMap final
     angle::PackedEnumMap<egl::ContextPriority, QueueAndIndex> mQueueAndIndices;
 };
 
+class CommandPoolAccess : angle::NonCopyable
+{
+  public:
+    CommandPoolAccess();
+    ~CommandPoolAccess();
+    angle::Result initCommandPool(Context *context,
+                                  ProtectionType protectionType,
+                                  const uint32_t queueFamilyIndex);
+    void handleDeviceLost(vk::Renderer *renderer, CommandBatch &batch);
+    void destroy(Context *context);
+    angle::Result flushOutsideRPCommands(Context *context,
+                                         ProtectionType protectionType,
+                                         egl::ContextPriority priority,
+                                         OutsideRenderPassCommandBufferHelper **outsideRPCommands);
+    angle::Result flushRenderPassCommands(Context *context,
+                                          ProtectionType protectionType,
+                                          egl::ContextPriority priority,
+                                          const RenderPass &renderPass,
+                                          VkFramebuffer framebufferOverride,
+                                          RenderPassCommandBufferHelper **renderPassCommands);
+
+    void flushWaitSemaphores(ProtectionType protectionType,
+                             egl::ContextPriority priority,
+                             std::vector<VkSemaphore> &&waitSemaphores,
+                             std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks);
+    const angle::VulkanPerfCounters getPerfCounters() const;
+    void resetPerFramePerfCounters();
+
+    angle::Result retireFinishedCommands(Context *context, CommandBatch &batch);
+
+    CommandsState &getCommandState(const egl::ContextPriority priority,
+                                   const ProtectionType protectionType);
+
+  private:
+    angle::Result ensurePrimaryCommandBufferValidLocked(Context *context,
+                                                        ProtectionType protectionType,
+                                                        egl::ContextPriority priority)
+    {
+        CommandsState &state = mCommandsStateMap[priority][protectionType];
+        if (state.primaryCommands.valid())
+        {
+            return angle::Result::Continue;
+        }
+        ANGLE_TRY(mPrimaryCommandPoolMap[protectionType].allocate(context, &state.primaryCommands));
+        VkCommandBufferBeginInfo beginInfo = {};
+        beginInfo.sType                    = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
+        beginInfo.flags                    = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+        beginInfo.pInheritanceInfo         = nullptr;
+        ANGLE_VK_TRY(context, state.primaryCommands.begin(beginInfo));
+        return angle::Result::Continue;
+    }
+
+    // This mutex ensures no two threads are operating on command buffers allocated from the same
+    // command pool at the same time. The operations that this mutex protect include:
+    // 1) recording commands on any command buffers allocated from the same command pool
+    // 2) allocate, free, reset command buffers from the same command pool.
+    // 3) any operations on the command pool itself
+    mutable angle::SimpleMutex mCmdBufferAndCmdPoolMutex;
+
+    using PrimaryCommandPoolMap = angle::PackedEnumMap<ProtectionType, PersistentCommandPool>;
+
+    using CommandsStateMap =
+        angle::PackedEnumMap<egl::ContextPriority,
+                             angle::PackedEnumMap<ProtectionType, CommandsState>>;
+
+    CommandsStateMap mCommandsStateMap;
+    // Keeps a free list of reusable primary command buffers.
+    PrimaryCommandPoolMap mPrimaryCommandPoolMap;
+};
+
 // Note all public APIs of CommandQueue class must be thread safe.
 class CommandQueue : angle::NonCopyable
 {
@@ -508,7 +578,7 @@ class CommandQueue : angle::NonCopyable
     // finished
     angle::Result checkOneCommandBatch(Context *context, bool *finished);
     // Similar to checkOneCommandBatch, except we will wait for it to finish
-    angle::Result finishOneCommandBatchAndCleanupImpl(Context *context, uint64_t timeout);
+    angle::Result finishOneCommandBatchAndCleanupImplLocked(Context *context, uint64_t timeout);
     // Walk mFinishedCommands, reset and recycle all command buffers.
     angle::Result retireFinishedCommandsLocked(Context *context);
     // Walk mInFlightCommands, check and update mLastCompletedSerials for all commands that are
@@ -522,20 +592,7 @@ class CommandQueue : angle::NonCopyable
                               DeviceScoped<CommandBatch> &commandBatch,
                               const QueueSerial &submitQueueSerial);
 
-    angle::Result ensurePrimaryCommandBufferValid(Context *context,
-                                                  ProtectionType protectionType,
-                                                  egl::ContextPriority priority);
-
-    using CommandsStateMap =
-        angle::PackedEnumMap<egl::ContextPriority,
-                             angle::PackedEnumMap<ProtectionType, CommandsState>>;
-    using PrimaryCommandPoolMap = angle::PackedEnumMap<ProtectionType, PersistentCommandPool>;
-
-    angle::Result initCommandPool(Context *context, ProtectionType protectionType)
-    {
-        PersistentCommandPool &commandPool = mPrimaryCommandPoolMap[protectionType];
-        return commandPool.init(context, protectionType, mQueueMap.getQueueFamilyIndex());
-    }
+    CommandPoolAccess mCommandPoolAccess;
 
     // Protect multi-thread access to mInFlightCommands.pop and ensure ordering of submission.
     mutable angle::SimpleMutex mMutex;
@@ -543,13 +600,11 @@ class CommandQueue : angle::NonCopyable
     // so that we can release mMutex while doing potential lengthy vkQueueSubmit and vkQueuePresent
     // call.
     angle::SimpleMutex mQueueSubmitMutex;
+
     CommandBatchQueue mInFlightCommands;
     // Temporary storage for finished command batches that should be reset.
     CommandBatchQueue mFinishedCommandBatches;
 
-    CommandsStateMap mCommandsStateMap;
-    // Keeps a free list of reusable primary command buffers.
-    PrimaryCommandPoolMap mPrimaryCommandPoolMap;
 
     // Queue serial management.
     AtomicQueueSerialFixedArray mLastSubmittedSerials;
