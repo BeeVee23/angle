@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cba0709_ad7d5b4e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-13T22:04:28Z",
+      "side": 1,
+      "message": "Nack. The loop may process more bits than `dirtyBits`, because the handlers can `setLaterBits`.",
+      "parentUuid": "20cda2d7_f7d1a595",
+      "range": {
+        "startLine": 1634,
+        "startChar": 32,
+        "endLine": 1634,
+        "endChar": 44
+      },
+      "revId": "3f8c578f2d1d299f9353018b0bd82e2c2659b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "071392fe_ff78fd59",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-13T18:27:36Z",
       "side": 1,
       "message": "Shouldn\u0027t this also have the check `\u0026\u0026 hasColorFramebufferFetch`? Otherwise the dirty bit is always set.",
+      "range": {
+        "startLine": 5520,
+        "startChar": 0,
+        "endLine": 5520,
+        "endChar": 65
+      },
+      "revId": "3f8c578f2d1d299f9353018b0bd82e2c2659b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9036c700_ce237deb",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 5520,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-13T22:04:28Z",
+      "side": 1,
+      "message": "No actually, the bit is set to the value of `hasColorFramebufferFetch`, so it turns it _off_ ;)",
+      "parentUuid": "071392fe_ff78fd59",
       "range": {
         "startLine": 5520,
         "startChar": 0,
