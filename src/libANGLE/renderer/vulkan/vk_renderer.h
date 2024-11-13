@@ -1144,6 +1144,7 @@ ANGLE_INLINE void Renderer::requestAsyncCommandsAndGarbageCleanup(vk::Context *c
 
 ANGLE_INLINE angle::Result Renderer::checkCompletedCommands(vk::Context *context)
 {
+    ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::checkCompletedCommands");
     return mCommandQueue.checkAndCleanupCompletedCommands(context);
 }
 

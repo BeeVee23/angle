@@ -6478,6 +6478,7 @@ angle::Result Renderer::flushRenderPassCommands(
     VkFramebuffer framebufferOverride,
     vk::RenderPassCommandBufferHelper **renderPassCommands)
 {
+    INFO() << "Yuxin Debug Renderer::flushRenderPassCommands()";
     ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::flushRenderPassCommands");
     if (isAsyncCommandQueueEnabled())
     {

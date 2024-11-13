@@ -3170,6 +3170,7 @@ angle::Result RenderPassCommandBufferHelper::flushToPrimary(Context *context,
                                                             const RenderPass &renderPass,
                                                             VkFramebuffer framebufferOverride)
 {
+    INFO() << "Yuxin Debug RenderPassCommandBufferHelper::flushToPrimary() is called";
     // |framebufferOverride| must only be provided if the initial framebuffer the render pass was
     // started with is not usable (due to the addition of resolve attachments after the fact).
     ASSERT(framebufferOverride == VK_NULL_HANDLE ||

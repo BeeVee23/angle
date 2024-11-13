@@ -8254,6 +8254,7 @@ angle::Result ContextVk::onSyncObjectInit(vk::SyncHelper *syncHelper, SyncFenceS
     // pass).
     if (scope != SyncFenceScope::CurrentContextToShareGroup || !mRenderPassCommands->started())
     {
+        INFO() << "Yuxin Debug no render pass is open, submit EGL sync objects immediately!!!";
         ANGLE_TRY(flushImpl(nullptr, nullptr, RenderPassClosureReason::SyncObjectInit));
         // Even if no commands is generated, and flushImpl bails out, queueSerial is valid since
         // Context initialization. It will always test finished/signaled.
@@ -8279,6 +8280,7 @@ angle::Result ContextVk::onSyncObjectInit(vk::SyncHelper *syncHelper, SyncFenceS
 
     // Otherwise we must have a started render pass. The sync object will track the completion of
     // this render pass.
+    INFO() << "Yuxin Debug render pass is open, add sync to the same renderpass";
     mRenderPassCommands->retainResource(syncHelper);
 
     onRenderPassFinished(RenderPassClosureReason::SyncObjectInit);

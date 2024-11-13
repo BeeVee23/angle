@@ -450,6 +450,7 @@ class CommandQueue : angle::NonCopyable
 
     angle::Result checkCompletedCommands(Context *context)
     {
+        ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::checkCompletedCommands");
         std::lock_guard<angle::SimpleMutex> lock(mMutex);
         return checkCompletedCommandsLocked(context);
     }
@@ -458,6 +459,7 @@ class CommandQueue : angle::NonCopyable
 
     angle::Result checkAndCleanupCompletedCommands(Context *context)
     {
+        ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::checkAndCleanupCompletedCommands");
         ANGLE_TRY(checkCompletedCommands(context));
 
         if (!mFinishedCommandBatches.empty())
