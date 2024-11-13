@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a035b167_5bb4dcff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-13T15:50:02Z",
+      "side": 1,
+      "message": "LGTM, but do look into mathutils.h to see if there is duplicate code that can be removed.",
+      "revId": "c315787831e378a32b012d2340804667a1bebef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74cbd2e9_4cb96209",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-13T15:50:02Z",
+      "side": 1,
+      "message": "This magic needs an explanation.\n\n```suggestion\n        constexpr float kMagic[2] \u003d {0x1.0p23f, -0x1.0p23f};\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "c315787831e378a32b012d2340804667a1bebef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
