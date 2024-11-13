@@ -74,6 +74,24 @@
       "message": "OpenGL ES spec does not allow sliced 3D usage for ETC/EAC formats.",
       "revId": "5648f82020e306418365cfbc502c59763bab37d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01aace2_eca2f049",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3810,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-13T02:19:39Z",
+      "side": 1,
+      "message": "`VK_IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT` specifies that the image having a compressed format can be used to create a VkImageView with an uncompressed format where each texel in the image view corresponds to a compressed texel block of the image.\n\nSo, in addition to the astc format specified by sliced_3d, this flag can also be added when the format is ETC/EAC.",
+      "parentUuid": "52457bea_084b840e",
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
