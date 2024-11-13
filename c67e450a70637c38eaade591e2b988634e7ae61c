@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f27d280_5f25604a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2024-11-13T12:33:00Z",
+      "side": 1,
+      "message": "Patchset 1 is the reverted patch, Patchset 2 is the reland.",
+      "revId": "c67e450a70637c38eaade591e2b988634e7ae61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
