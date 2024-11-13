@@ -1355,7 +1355,7 @@ angle::Result CommandQueue::flushOutsideRPCommands(
     egl::ContextPriority priority,
     OutsideRenderPassCommandBufferHelper **outsideRPCommands)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
+    std::lock_guard<angle::SimpleMutex> lock(mVkCmdMutex);
     ANGLE_TRY(ensurePrimaryCommandBufferValid(context, protectionType, priority));
     CommandsState &state = mCommandsStateMap[priority][protectionType];
     return (*outsideRPCommands)->flushToPrimary(context, &state);
@@ -1369,7 +1369,7 @@ angle::Result CommandQueue::flushRenderPassCommands(
     VkFramebuffer framebufferOverride,
     RenderPassCommandBufferHelper **renderPassCommands)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
+    std::lock_guard<angle::SimpleMutex> lock(mVkCmdMutex);
     ANGLE_TRY(ensurePrimaryCommandBufferValid(context, protectionType, priority));
     CommandsState &state = mCommandsStateMap[priority][protectionType];
     return (*renderPassCommands)->flushToPrimary(context, &state, renderPass, framebufferOverride);
@@ -1594,6 +1594,7 @@ void CommandQueue::resetPerFramePerfCounters()
 
 angle::Result CommandQueue::retireFinishedCommandsAndCleanupGarbage(Context *context)
 {
+    ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::retireFinishedCommandsAndCleanupGarbage");
     vk::Renderer *renderer = context->getRenderer();
     if (renderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled())
     {
