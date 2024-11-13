@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43c8e95_8dffadf4",
+        "filename": "src/libANGLE/renderer/vulkan/CLSamplerVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-13T23:31:35Z",
+      "side": 1,
+      "message": "Done. I ended up including the clspv sampler header and referring to it.",
+      "parentUuid": "a5f53e61_f3092e2f",
+      "revId": "c31cb77882ecfa90678eeef9617b41a3ddc930f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eb98542_0743d3b6",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-11-13T15:58:50Z",
       "side": 1,
       "message": "Shouldn\u0027t need a bool, you can use `mSamplerHelperNormalized.valid()`",
+      "revId": "c31cb77882ecfa90678eeef9617b41a3ddc930f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87f9962_35891eff",
+        "filename": "src/libANGLE/renderer/vulkan/CLSamplerVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-13T23:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eb98542_0743d3b6",
       "revId": "c31cb77882ecfa90678eeef9617b41a3ddc930f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
