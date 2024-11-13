@@ -39,6 +39,30 @@
       },
       "revId": "c315787831e378a32b012d2340804667a1bebef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04964c14_78102313",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-11-13T22:21:24Z",
+      "side": 1,
+      "message": "It\u0027s a trick involving rounding floats to the nearest integer based on the IEEE 754 rounding arithmetic. Will send longer explanation in private message.",
+      "parentUuid": "74cbd2e9_4cb96209",
+      "range": {
+        "startLine": 46,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "c315787831e378a32b012d2340804667a1bebef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
