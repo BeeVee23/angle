@@ -530,6 +530,9 @@ class WindowSurfaceVk : public SurfaceVk
     vk::Framebuffer mFramebufferMS;
 
     impl::ImageAcquireOperation mAcquireOperation;
+    // True when |mAcquireOperation::needToAcquireNextSwapchainImage| is also true and need
+    // to call |prepareForAcquireNextSwapchainImage| method.
+    bool mNeedToPrepareForAcquire;
 
     // EGL_EXT_buffer_age: Track frame count.
     uint64_t mFrameCount;
