@@ -1139,11 +1139,13 @@ ANGLE_INLINE angle::Result Renderer::waitForPresentToBeSubmitted(
 
 ANGLE_INLINE void Renderer::requestAsyncCommandsAndGarbageCleanup(vk::Context *context)
 {
+    ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::requestAsyncCommandsAndGarbageCleanup");
     mCommandProcessor.requestCommandsAndGarbageCleanup();
 }
 
 ANGLE_INLINE angle::Result Renderer::checkCompletedCommands(vk::Context *context)
 {
+    ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::checkCompletedCommands");
     return mCommandQueue.checkAndCleanupCompletedCommands(context);
 }
 

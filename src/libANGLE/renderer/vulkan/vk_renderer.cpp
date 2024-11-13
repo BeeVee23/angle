@@ -6194,6 +6194,7 @@ bool Renderer::haveSameFormatFeatureBits(angle::FormatID formatID1, angle::Forma
 
 void Renderer::cleanupGarbage()
 {
+    ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::cleanupGarbage");
     // Clean up general garbage
     mSharedGarbageList.cleanupSubmittedGarbage(this);
     // Clean up suballocation garbages

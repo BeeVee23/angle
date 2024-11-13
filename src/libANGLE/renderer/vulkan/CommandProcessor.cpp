@@ -1355,6 +1355,7 @@ angle::Result CommandQueue::flushOutsideRPCommands(
     egl::ContextPriority priority,
     OutsideRenderPassCommandBufferHelper **outsideRPCommands)
 {
+    // INFO() << "Yuxin Debug CommandQueue::flushOutsideRPCommands";
     std::lock_guard<angle::SimpleMutex> lock(mMutex);
     ANGLE_TRY(ensurePrimaryCommandBufferValid(context, protectionType, priority));
     CommandsState &state = mCommandsStateMap[priority][protectionType];
@@ -1369,7 +1370,8 @@ angle::Result CommandQueue::flushRenderPassCommands(
     VkFramebuffer framebufferOverride,
     RenderPassCommandBufferHelper **renderPassCommands)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
+    // INFO() << "Yuxin Debug CommandQueue::flushRenderPassCommands";
+    std::lock_guard<angle::SimpleMutex> lock(mVkCmdMutex);
     ANGLE_TRY(ensurePrimaryCommandBufferValid(context, protectionType, priority));
     CommandsState &state = mCommandsStateMap[priority][protectionType];
     return (*renderPassCommands)->flushToPrimary(context, &state, renderPass, framebufferOverride);
@@ -1594,14 +1596,18 @@ void CommandQueue::resetPerFramePerfCounters()
 
 angle::Result CommandQueue::retireFinishedCommandsAndCleanupGarbage(Context *context)
 {
+    // INFO() << "Yuxin Debug retireFinishedCommandsAndCleanupGarbage()";
+    ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::retireFinishedCommandsAndCleanupGarbage");
     vk::Renderer *renderer = context->getRenderer();
     if (renderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled())
     {
+        // INFO() << "Yuxin Debug renderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled()";
         renderer->requestAsyncCommandsAndGarbageCleanup(context);
     }
     else
     {
-        // Do immediate command buffer reset and garbage cleanup
+        // INFO() << "Yuxin Debug renderer->isAsyncCommandBufferResetAndGarbageCleanupDisabled()";
+        //  Do immediate command buffer reset and garbage cleanup
         ANGLE_TRY(retireFinishedCommands(context));
         renderer->cleanupGarbage();
     }
