@@ -198,6 +198,7 @@ ANGLE_INLINE const CommandHeader *NextCommand(const CommandHeader *command)
 // Parse the cmds in this cmd buffer into given primary cmd buffer
 void SecondaryCommandBuffer::executeCommands(PrimaryCommandBuffer *primary)
 {
+    INFO() << "Yuxin Debug SecondaryCommandBuffer::executeCommands()";
     VkCommandBuffer cmdBuffer = primary->getHandle();
 
     ANGLE_TRACE_EVENT0("gpu.angle", "SecondaryCommandBuffer::executeCommands");

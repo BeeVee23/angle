@@ -18,6 +18,7 @@
 
 #include "common/FixedQueue.h"
 #include "common/SimpleMutex.h"
+#include "common/system_utils.h"
 #include "common/vulkan/vk_headers.h"
 #include "libANGLE/renderer/vulkan/PersistentCommandPool.h"
 #include "libANGLE/renderer/vulkan/vk_helpers.h"
@@ -450,7 +451,16 @@ class CommandQueue : angle::NonCopyable
 
     angle::Result checkCompletedCommands(Context *context)
     {
+        ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::checkCompletedCommands");
+        // timespec startTimeSpec = angle::GetCurrentSystemTimeInTimespec();
         std::lock_guard<angle::SimpleMutex> lock(mMutex);
+        // timespec endTimeSpec = angle::GetCurrentSystemTimeInTimespec();
+        // if (endTimeSpec.tv_sec*1e6 + endTimeSpec.tv_nsec*1e-3 - startTimeSpec.tv_sec*1e6 -
+        // startTimeSpec.tv_nsec*1e-3 > 250)
+        // {
+        //     //printf("BLOCKED ON LOCK FOR TOO LONG\n");
+        //     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::blocked for too long");
+        // }
         return checkCompletedCommandsLocked(context);
     }
 
@@ -458,6 +468,7 @@ class CommandQueue : angle::NonCopyable
 
     angle::Result checkAndCleanupCompletedCommands(Context *context)
     {
+        ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::checkAndCleanupCompletedCommands");
         ANGLE_TRY(checkCompletedCommands(context));
 
         if (!mFinishedCommandBatches.empty())
@@ -491,6 +502,7 @@ class CommandQueue : angle::NonCopyable
     angle::Result retireFinishedCommandsAndCleanupGarbage(Context *context);
     angle::Result retireFinishedCommands(Context *context)
     {
+        ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::retireFinishedCommands");
         std::lock_guard<angle::SimpleMutex> lock(mMutex);
         return retireFinishedCommandsLocked(context);
     }
@@ -543,6 +555,10 @@ class CommandQueue : angle::NonCopyable
     // so that we can release mMutex while doing potential lengthy vkQueueSubmit and vkQueuePresent
     // call.
     angle::SimpleMutex mQueueSubmitMutex;
+
+    // Protect vkCmd*
+    angle::SimpleMutex mVkCmdMutex;
+
     CommandBatchQueue mInFlightCommands;
     // Temporary storage for finished command batches that should be reset.
     CommandBatchQueue mFinishedCommandBatches;
