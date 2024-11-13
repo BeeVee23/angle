@@ -149,6 +149,18 @@ enum class UseVulkanSwapchain
     No,
 };
 
+// In some cases we want to clean up completed commands immediately after checking completed
+// commands. In case of SyncHelper::getStatus(), we choose to not clean up completed commands
+// immediately after checking completed commands, because the vkResetCommandBuffer() in cleanup step
+// can be blocked by command recording in another thread. This is against the egl spec of
+// eglClientWaitSync() with timeout == 0, where the call should return immediately after checking
+// status.
+enum class CleanupCompletedCommandsImmediately
+{
+    Yes,
+    No,
+};
+
 class Renderer : angle::NonCopyable
 {
   public:
@@ -468,7 +480,8 @@ class Renderer : angle::NonCopyable
                                                             const vk::ResourceUse &use,
                                                             uint64_t timeout,
                                                             VkResult *result);
-    angle::Result checkCompletedCommands(vk::Context *context);
+    angle::Result checkCompletedCommands(vk::Context *context,
+                                         const CleanupCompletedCommandsImmediately option);
     angle::Result retireFinishedCommands(vk::Context *context);
 
     angle::Result flushWaitSemaphores(vk::ProtectionType protectionType,
@@ -1142,9 +1155,21 @@ ANGLE_INLINE void Renderer::requestAsyncCommandsAndGarbageCleanup(vk::Context *c
     mCommandProcessor.requestCommandsAndGarbageCleanup();
 }
 
-ANGLE_INLINE angle::Result Renderer::checkCompletedCommands(vk::Context *context)
+ANGLE_INLINE angle::Result Renderer::checkCompletedCommands(
+    vk::Context *context,
+    const CleanupCompletedCommandsImmediately option)
 {
-    return mCommandQueue.checkAndCleanupCompletedCommands(context);
+    switch (option)
+    {
+        case CleanupCompletedCommandsImmediately::Yes:
+            return mCommandQueue.checkAndCleanupCompletedCommands(context);
+            break;
+        case CleanupCompletedCommandsImmediately::No:
+            return mCommandQueue.checkCompletedCommands(context);
+            break;
+        default:
+            UNREACHABLE();
+    }
 }
 
 ANGLE_INLINE angle::Result Renderer::retireFinishedCommands(vk::Context *context)
