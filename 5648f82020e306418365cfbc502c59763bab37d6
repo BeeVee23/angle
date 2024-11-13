@@ -92,6 +92,24 @@
       "parentUuid": "52457bea_084b840e",
       "revId": "5648f82020e306418365cfbc502c59763bab37d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e68026_d37d4ef8",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3810,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-13T15:52:13Z",
+      "side": 1,
+      "message": "The question is, why do we need this? This bit is added below already for ETC \u0026 BC when `supportsComputeTranscodeEtcToBc` is enabled, because we\u0027d use an aliased view in an internal compute shader. Without that emulation, we have no use for this bit.\n\nWhy does ASTC need this?",
+      "parentUuid": "c01aace2_eca2f049",
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
