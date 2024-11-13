@@ -150,6 +150,7 @@ angle::Result SyncHelper::prepareForClientWait(Context *context,
                                                uint64_t timeout,
                                                VkResult *resultOut)
 {
+    ANGLE_TRACE_EVENT0("gpu.angle", "SyncHelper::prepareForClientWait");
     // If the event is already set, don't wait
     bool alreadySignaled = false;
     ANGLE_TRY(getStatus(context, contextVk, &alreadySignaled));
@@ -248,6 +249,7 @@ angle::Result SyncHelper::serverWait(ContextVk *contextVk)
 
 angle::Result SyncHelper::getStatus(Context *context, ContextVk *contextVk, bool *signaledOut)
 {
+    ANGLE_TRACE_EVENT0("gpu.angle", "SyncHelper::getStatus");
     // Submit commands if it was deferred on the context that issued the sync object
     ANGLE_TRY(submitSyncIfDeferred(contextVk, RenderPassClosureReason::SyncObjectClientWait));
     ASSERT(mUse.valid());
@@ -288,6 +290,7 @@ angle::Result SyncHelper::submitSyncIfDeferred(ContextVk *contextVk, RenderPassC
     //
     // Deferring the submission is restricted to non-EGL sync objects, so it's sufficient to ensure
     // that the contexts in the share group issue their deferred flushes.
+    ANGLE_TRACE_EVENT0("gpu.angle", "SyncHelper::submitSyncIfDeferred");
     for (auto context : contextVk->getShareGroup()->getContexts())
     {
         ContextVk *sharedContextVk = vk::GetImpl(context.second);
