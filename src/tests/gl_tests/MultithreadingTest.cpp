@@ -1128,12 +1128,137 @@ TEST_P(MultithreadingTest, NoFlushNoContextReturnsTimeout)
         // We typically expect to get back TIMEOUT_EXPIRED since the sync object was never flushed.
         // However, the OpenGL ES backend returns CONDITION_SATISFIED, which is also a passing
         // result.
+        INFO() << "Yuxin Debug eglClientWaitSyncKHR() result is: " << result;
         ASSERT_TRUE(result == EGL_TIMEOUT_EXPIRED_KHR || result == EGL_CONDITION_SATISFIED_KHR);
     });
 
     thread.join();
 
     EXPECT_EGL_TRUE(eglDestroySyncKHR(dpy, sync));
+}
+
+// Test that eglClientWaitSync() should not be blocked by SecondaryCommandBuffer::executeCommands()
+TEST_P(MultithreadingTest, ClientWaitNotBlockedByCommandSubmit)
+{
+    ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!hasFenceSyncExtension() || !hasGLSyncExtension());
+
+    angle::SimpleMutex syncObjectsMutex;
+    std::vector<EGLSyncKHR> syncObjects;
+    std::atomic_int syncObjectCount = 0;
+    const int TOTAL_FRAME_COUNT     = 400;
+
+    EGLWindow *window = getEGLWindow();
+    EGLDisplay dpy    = window->getDisplay();
+    EGLConfig config  = window->getConfig();
+
+    std::thread renderThread = std::thread([&]() {
+        EGLint pbufferAttributes[] = {
+            EGL_WIDTH, 125, EGL_HEIGHT, 125, EGL_NONE, EGL_NONE,
+        };
+        EGLSurface renderThreadSurface = eglCreatePbufferSurface(dpy, config, pbufferAttributes);
+        EXPECT_EGL_SUCCESS();
+        EGLContext ctx1 = window->createContext(EGL_NO_CONTEXT, nullptr);
+        EXPECT_EGL_SUCCESS();
+        EGLContext ctx2 = window->createContext(EGL_NO_CONTEXT, nullptr);
+        EXPECT_EGL_SUCCESS();
+        constexpr char kCostlyVS[] =
+            "attribute highp vec4 position; varying highp vec4 testPos; void main(void)\n"
+            "{\n"
+            "    testPos     = position;\n"
+            "    gl_Position = position;\n"
+            "}\n";
+
+        constexpr char kCostlyFS[] =
+            "precision highp float; varying highp vec4 testPos; void main(void)\n"
+            "{\n"
+            "    vec4 test = testPos;\n"
+            "    for (int i = 0; i < 500; i++)\n"
+            "    {\n"
+            "        test = sqrt(test);\n"
+            "    }\n"
+            "    gl_FragColor = test;\n"
+            "}\n";
+
+        constexpr char kLightVS[] =
+            "attribute highp vec4 position; void main(void)\n"
+            "{\n"
+            "    gl_Position = position;\n"
+            "}\n";
+
+        constexpr char kLightFS[] =
+            "void main(void)\n"
+            "{\n"
+            "    gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0);\n"
+            "}\n";
+        // eglMakeCurrent(dpy, renderThreadSurface, renderThreadSurface, ctx1);
+        // EXPECT_EGL_SUCCESS();
+
+        // ANGLE_GL_PROGRAM(heavyProgram, kCostlyVS, kCostlyFS);
+        // ANGLE_GL_PROGRAM(lightProgram, kLightVS, kLightFS);
+
+        for (int frameCount = 0; frameCount < TOTAL_FRAME_COUNT; ++frameCount)
+        {
+            INFO() << "==========================================frameCount:====== " << frameCount;
+            // issue 1000 draw commands and flush
+            eglMakeCurrent(dpy, renderThreadSurface, renderThreadSurface, ctx1);
+            EXPECT_EGL_SUCCESS();
+            {
+                ANGLE_GL_PROGRAM(lightProgram, kLightVS, kLightFS);
+                for (int drawCount = 0; drawCount < 1000; ++drawCount)
+                {
+                    drawQuad(lightProgram.get(), "position", 0.0f);
+                }
+            }
+
+            eglMakeCurrent(dpy, renderThreadSurface, renderThreadSurface, ctx2);
+            EXPECT_EGL_SUCCESS();
+            {
+                ANGLE_GL_PROGRAM(heavyProgram, kCostlyVS, kCostlyFS);
+                // issue 1000 draw commands and flush with eglCreatSyncKHR
+                for (int drawCount = 0; drawCount < 1000; ++drawCount)
+                {
+                    drawQuad(heavyProgram.get(), "position", 0.0f);
+                }
+            }
+            // uint32_t pixels;
+            // glReadPixels(0, 0, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, &pixels);
+            EGLSyncKHR sync = eglCreateSyncKHR(dpy, EGL_SYNC_FENCE_KHR, nullptr);
+            EXPECT_NE(sync, EGL_NO_SYNC_KHR);
+            {
+                std::lock_guard<angle::SimpleMutex> lock(syncObjectsMutex);
+                syncObjects.push_back(sync);
+            }
+            ++syncObjectCount;
+            // eglSwapBuffers(dpy, renderThreadSurface);
+        }
+    });
+
+    std::thread waitSyncThread = std::thread([&]() {
+        eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+        EXPECT_EGL_SUCCESS();
+        while (syncObjectCount < TOTAL_FRAME_COUNT)
+        {
+            angle::Sleep(1);
+            if (syncObjectCount == 0)
+            {
+                continue;
+            }
+            EGLSyncKHR syncToCheck;
+            {
+                std::lock_guard<angle::SimpleMutex> lock(syncObjectsMutex);
+                syncToCheck = syncObjects.back();
+            }
+
+            double t0  = angle::GetCurrentSystemTime();
+            int result = eglClientWaitSyncKHR(dpy, syncToCheck, 0, 0);
+            printf("eglClientWaitSyncKHR result is %d", result);
+            printf("thread eglClientWaitSyncKHR took %.2lfs\n", angle::GetCurrentSystemTime() - t0);
+        }
+    });
+
+    renderThread.join();
+    waitSyncThread.join();
 }
 
 // Test that waiting on sync object that hasn't been flushed yet, but is later flushed by another
@@ -4249,7 +4374,8 @@ ANGLE_INSTANTIATE_TEST(
         .enable(Feature::PreferMonolithicPipelinesOverLibraries)
         .enable(Feature::SlowDownMonolithicPipelineCreationForTesting),
     ES2_D3D11(),
-    ES3_D3D11());
+    ES3_D3D11(),
+    ES3_EGL());
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(MultithreadingTestES3);
 ANGLE_INSTANTIATE_TEST(

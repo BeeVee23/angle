@@ -57,6 +57,9 @@ Optional<std::string> CreateTemporaryFileInDirectoryWithExtension(const std::str
 
 // Get absolute time in seconds.  Use this function to get an absolute time with an unknown origin.
 double GetCurrentSystemTime();
+
+timespec GetCurrentSystemTimeInTimespec();
+
 // Get CPU time for current process in seconds.
 double GetCurrentProcessCpuTime();
 
