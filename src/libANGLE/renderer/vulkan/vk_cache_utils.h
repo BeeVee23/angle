@@ -1857,50 +1857,6 @@ class DescriptorSetDesc
 };
 std::ostream &operator<<(std::ostream &os, const DescriptorSetDesc &desc);
 
-class DescriptorPoolHelper;
-
-// SharedDescriptorSetCacheKey.
-// Because DescriptorSet must associate with a pool, we need to define a structure that wraps both.
-class DescriptorSetDescAndPool final
-{
-  public:
-    DescriptorSetDescAndPool() : mPool(nullptr) {}
-    DescriptorSetDescAndPool(const DescriptorSetDesc &desc, DynamicDescriptorPool *pool)
-        : mDesc(desc), mPool(pool)
-    {}
-    DescriptorSetDescAndPool(DescriptorSetDescAndPool &&other)
-        : mDesc(other.mDesc), mPool(other.mPool)
-    {
-        other.mPool = nullptr;
-    }
-    ~DescriptorSetDescAndPool() { ASSERT(!valid()); }
-    void destroy(VkDevice /*device*/) { mPool = nullptr; }
-
-    void destroyCachedObject(Renderer *renderer);
-    void releaseCachedObject(ContextVk *contextVk) { UNREACHABLE(); }
-    void releaseCachedObject(Renderer *renderer);
-    bool valid() const { return mPool != nullptr; }
-    const DescriptorSetDesc &getDesc() const
-    {
-        ASSERT(valid());
-        return mDesc;
-    }
-    bool operator==(const DescriptorSetDescAndPool &other) const
-    {
-        return mDesc == other.mDesc && mPool == other.mPool;
-    }
-
-  private:
-    DescriptorSetDesc mDesc;
-    DynamicDescriptorPool *mPool;
-};
-using SharedDescriptorSetCacheKey = SharedPtr<DescriptorSetDescAndPool>;
-ANGLE_INLINE const SharedDescriptorSetCacheKey
-CreateSharedDescriptorSetCacheKey(const DescriptorSetDesc &desc, DynamicDescriptorPool *pool)
-{
-    return SharedDescriptorSetCacheKey::MakeShared(VK_NULL_HANDLE, desc, pool);
-}
-
 constexpr VkDescriptorType kStorageBufferDescriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
 
 // Manages a descriptor set desc with a few helper routines and also stores object handles.
@@ -2232,7 +2188,6 @@ class SharedCacheKeyManager
 };
 
 using FramebufferCacheManager   = SharedCacheKeyManager<SharedFramebufferCacheKey>;
-using DescriptorSetCacheManager = SharedCacheKeyManager<SharedDescriptorSetCacheKey>;
 }  // namespace vk
 }  // namespace rx
 

@@ -2696,11 +2696,6 @@ void MakeInvalidCachedObject(SharedFramebufferCacheKey *cacheKeyOut)
     (*cacheKeyOut)->destroy(VK_NULL_HANDLE);
 }
 
-void MakeInvalidCachedObject(SharedDescriptorSetCacheKey *cacheKeyOut)
-{
-    *cacheKeyOut = SharedDescriptorSetCacheKey::MakeShared(VK_NULL_HANDLE);
-}
-
 angle::Result InitializePipelineFromLibraries(Context *context,
                                               PipelineCacheAccess *pipelineCache,
                                               const vk::PipelineLayout &pipelineLayout,
@@ -6230,21 +6225,6 @@ std::ostream &operator<<(std::ostream &os, const DescriptorSetDesc &desc)
     return os;
 }
 
-// DescriptorSetDescAndPool implementation
-void DescriptorSetDescAndPool::destroyCachedObject(Renderer *renderer)
-{
-    ASSERT(valid());
-    mPool->destroyCachedDescriptorSet(renderer, mDesc);
-    mPool = nullptr;
-}
-
-void DescriptorSetDescAndPool::releaseCachedObject(Renderer *renderer)
-{
-    ASSERT(valid());
-    mPool->releaseCachedDescriptorSet(renderer, mDesc);
-    mPool = nullptr;
-}
-
 // DescriptorSetDescBuilder implementation.
 DescriptorSetDescBuilder::DescriptorSetDescBuilder() = default;
 DescriptorSetDescBuilder::DescriptorSetDescBuilder(size_t descriptorCount)
@@ -7107,8 +7087,6 @@ void SharedCacheKeyManager<SharedCacheKeyT>::assertAllEntriesDestroyed()
 
 // Explict instantiate for FramebufferCacheManager
 template class SharedCacheKeyManager<SharedFramebufferCacheKey>;
-// Explict instantiate for DescriptorSetCacheManager
-template class SharedCacheKeyManager<SharedDescriptorSetCacheKey>;
 
 // PipelineCacheAccess implementation.
 std::unique_lock<angle::SimpleMutex> PipelineCacheAccess::getLock()

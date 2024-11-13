@@ -2255,7 +2255,6 @@ void TextureVk::releaseAndDeleteImageAndViews(ContextVk *contextVk)
         onStateChange(angle::SubjectMessage::SubjectChanged);
     }
     mRedefinedLevels = {};
-    mDescriptorSetCacheManager.releaseKeys(contextVk->getRenderer());
 }
 
 void TextureVk::initImageUsageFlags(ContextVk *contextVk, angle::FormatID actualFormatID)
@@ -3592,7 +3591,6 @@ angle::Result TextureVk::syncState(const gl::Context *context,
 
         mBufferViews.release(contextVk);
         mBufferViews.init(renderer, offset, size);
-        mDescriptorSetCacheManager.releaseKeys(renderer);
         return angle::Result::Continue;
     }
 
@@ -4152,8 +4150,6 @@ void TextureVk::releaseImageViews(ContextVk *contextVk)
 {
     vk::Renderer *renderer = contextVk->getRenderer();
 
-    mDescriptorSetCacheManager.releaseKeys(renderer);
-
     if (mImage == nullptr)
     {
         if (mMultisampledImageViews)
@@ -4494,10 +4490,6 @@ angle::Result TextureVk::refreshImageViews(ContextVk *contextVk)
     {
         vk::Renderer *renderer = contextVk->getRenderer();
         imageView.release(renderer, mImage->getResourceUse());
-
-        // Since view has changed, some descriptorSet cache maybe obsolete. SO proactively release
-        // cache.
-        mDescriptorSetCacheManager.releaseKeys(renderer);
 
         for (auto &renderTargets : mSingleLayerRenderTargets)
         {
