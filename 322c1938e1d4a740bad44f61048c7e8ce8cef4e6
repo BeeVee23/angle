@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47776eef_d3fecd2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-13T19:22:27Z",
+      "side": 1,
+      "message": "I think this has a chance.\nWould be cool to see this running on our bots.",
+      "revId": "322c1938e1d4a740bad44f61048c7e8ce8cef4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ac732c_b7741218",
+        "filename": "src/tests/cl_support/openclcts_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-13T19:22:27Z",
+      "side": 1,
+      "message": "nit: we usually use expectations file for failures.\nI think if all of these pass, the file can be left empty?",
+      "range": {
+        "startLine": 7,
+        "startChar": 42,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "322c1938e1d4a740bad44f61048c7e8ce8cef4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61393e27_8a38c5b1",
+        "filename": "third_party/OpenCL-CTS/gn/angle_ocl_cts.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-13T19:22:27Z",
+      "side": 1,
+      "message": "Can we name this `source_set`?\n`binary` makes me think this is still executable.",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "322c1938e1d4a740bad44f61048c7e8ce8cef4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
