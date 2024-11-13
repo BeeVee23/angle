@@ -349,11 +349,6 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
 
     angle::Result onLabelUpdate(const gl::Context *context) override;
 
-    void onNewDescriptorSet(const vk::SharedDescriptorSetCacheKey &sharedCacheKey)
-    {
-        mDescriptorSetCacheManager.addKey(sharedCacheKey);
-    }
-
     // Check if the texture is consistently specified. Used for flushing mutable textures.
     bool isMutableTextureConsistentlySpecifiedForFlush();
     bool isMipImageDescDefined(gl::TextureTarget textureTarget, size_t level);
@@ -724,9 +719,6 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
     // Cached subresource indexes.
     vk::ImageOrBufferViewSubresourceSerial mCachedImageViewSubresourceSerialSRGBDecode;
     vk::ImageOrBufferViewSubresourceSerial mCachedImageViewSubresourceSerialSkipDecode;
-
-    // Manages the texture descriptor set cache that created with this texture
-    vk::DescriptorSetCacheManager mDescriptorSetCacheManager;
 };
 
 }  // namespace rx

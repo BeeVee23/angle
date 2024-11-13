@@ -786,46 +786,6 @@ bool QueueSerialsHaveDifferentIndexOrSmaller(const QueueSerial &queueSerial1,
     return queueSerial1.getIndex() != queueSerial2.getIndex() || queueSerial1 < queueSerial2;
 }
 
-void UpdateImagesWithSharedCacheKey(const gl::ActiveTextureArray<TextureVk *> &activeImages,
-                                    const std::vector<gl::ImageBinding> &imageBindings,
-                                    const vk::SharedDescriptorSetCacheKey &sharedCacheKey)
-{
-    for (const gl::ImageBinding &imageBinding : imageBindings)
-    {
-        uint32_t arraySize = static_cast<uint32_t>(imageBinding.boundImageUnits.size());
-        for (uint32_t arrayElement = 0; arrayElement < arraySize; ++arrayElement)
-        {
-            GLuint imageUnit = imageBinding.boundImageUnits[arrayElement];
-            // For simplicity, we do not check if uniform is active or duplicate. The worst case is
-            // we unnecessarily delete the cache entry when image bound to inactive uniform is
-            // destroyed.
-            activeImages[imageUnit]->onNewDescriptorSet(sharedCacheKey);
-        }
-    }
-}
-
-void UpdateBufferWithSharedCacheKey(const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding,
-                                    VkDescriptorType descriptorType,
-                                    const vk::SharedDescriptorSetCacheKey &sharedCacheKey)
-{
-    if (bufferBinding.get() != nullptr)
-    {
-        // For simplicity, we do not check if uniform is active or duplicate. The worst case is
-        // we unnecessarily delete the cache entry when buffer bound to inactive uniform is
-        // destroyed.
-        BufferVk *bufferVk             = vk::GetImpl(bufferBinding.get());
-        vk::BufferHelper &bufferHelper = bufferVk->getBuffer();
-        if (vk::IsDynamicDescriptor(descriptorType))
-        {
-            bufferHelper.getBufferBlock()->onNewDescriptorSet(sharedCacheKey);
-        }
-        else
-        {
-            bufferHelper.onNewDescriptorSet(sharedCacheKey);
-        }
-    }
-}
-
 void GenerateTextureUnitSamplerIndexMap(
     const std::vector<GLuint> &samplerBoundTextureUnits,
     std::unordered_map<size_t, uint32_t> *textureUnitSamplerIndexMapOut)
@@ -2914,17 +2874,9 @@ angle::Result ContextVk::handleDirtyShaderResourcesImpl(CommandBufferHelperT *co
 
     mDeferredMemoryBarriers = 0;
 
-    vk::SharedDescriptorSetCacheKey newSharedCacheKey;
     ANGLE_TRY(executableVk->updateShaderResourcesDescriptorSet(
         this, getCurrentFrameID(), mShareGroupVk->getUpdateDescriptorSetsBuilder(),
-        mShaderBufferWriteDescriptorDescs, mShaderBuffersDescriptorDesc, &newSharedCacheKey));
-
-    if (newSharedCacheKey)
-    {
-        // A new cache entry has been created. We record this cache key in the images and buffers so
-        // that the descriptorSet cache can be destroyed when buffer/image is destroyed.
-        updateShaderResourcesWithSharedCacheKey(newSharedCacheKey);
-    }
+        mShaderBufferWriteDescriptorDescs, mShaderBuffersDescriptorDesc));
 
     // Record usage of storage buffers and images in the command buffer to aid handling of
     // glMemoryBarrier.
@@ -2971,18 +2923,9 @@ angle::Result ContextVk::handleDirtyUniformBuffersImpl(CommandBufferT *commandBu
             mEmptyBuffer, mShaderBufferWriteDescriptorDescs, mDeferredMemoryBarriers);
     }
 
-    vk::SharedDescriptorSetCacheKey newSharedCacheKey;
     ANGLE_TRY(executableVk->updateShaderResourcesDescriptorSet(
         this, getCurrentFrameID(), mShareGroupVk->getUpdateDescriptorSetsBuilder(),
-        mShaderBufferWriteDescriptorDescs, mShaderBuffersDescriptorDesc, &newSharedCacheKey));
-
-    if (newSharedCacheKey)
-    {
-        // A new cache entry has been created. We record this cache key in the images and
-        // buffers so that the descriptorSet cache can be destroyed when buffer/image is
-        // destroyed.
-        updateShaderResourcesWithSharedCacheKey(newSharedCacheKey);
-    }
+        mShaderBufferWriteDescriptorDescs, mShaderBuffersDescriptorDesc));
 
     return angle::Result::Continue;
 }
@@ -3040,19 +2983,9 @@ angle::Result ContextVk::handleDirtyGraphicsTransformFeedbackBuffersEmulation(
         this, *executable, writeDescriptorDescs, currentUniformBuffer, mEmptyBuffer,
         mState.isTransformFeedbackActiveUnpaused(), transformFeedbackVk);
 
-    vk::SharedDescriptorSetCacheKey newSharedCacheKey;
     ANGLE_TRY(executableVk->updateUniformsAndXfbDescriptorSet(
         this, getCurrentFrameID(), mShareGroupVk->getUpdateDescriptorSetsBuilder(),
-        writeDescriptorDescs, currentUniformBuffer, &uniformsAndXfbDesc, &newSharedCacheKey));
-
-    if (newSharedCacheKey)
-    {
-        if (currentUniformBuffer)
-        {
-            currentUniformBuffer->getBufferBlock()->onNewDescriptorSet(newSharedCacheKey);
-        }
-        transformFeedbackVk->onNewDescriptorSet(*executable, newSharedCacheKey);
-    }
+        writeDescriptorDescs, currentUniformBuffer, &uniformsAndXfbDesc));
 
     return angle::Result::Continue;
 }
@@ -6454,52 +6387,6 @@ angle::Result ContextVk::invalidateCurrentShaderUniformBuffers(gl::Command comma
     return angle::Result::Continue;
 }
 
-void ContextVk::updateShaderResourcesWithSharedCacheKey(
-    const vk::SharedDescriptorSetCacheKey &sharedCacheKey)
-{
-    const gl::ProgramExecutable *executable = mState.getProgramExecutable();
-    ProgramExecutableVk *executableVk       = vk::GetImpl(executable);
-
-    if (executable->hasUniformBuffers())
-    {
-        const std::vector<gl::InterfaceBlock> &blocks = executable->getUniformBlocks();
-        for (uint32_t bufferIndex = 0; bufferIndex < blocks.size(); ++bufferIndex)
-        {
-            const GLuint binding = executable->getUniformBlockBinding(bufferIndex);
-            UpdateBufferWithSharedCacheKey(mState.getOffsetBindingPointerUniformBuffers()[binding],
-                                           executableVk->getUniformBufferDescriptorType(),
-                                           sharedCacheKey);
-        }
-    }
-    if (executable->hasStorageBuffers())
-    {
-        const std::vector<gl::InterfaceBlock> &blocks = executable->getShaderStorageBlocks();
-        for (uint32_t bufferIndex = 0; bufferIndex < blocks.size(); ++bufferIndex)
-        {
-            const GLuint binding = executable->getShaderStorageBlockBinding(bufferIndex);
-            UpdateBufferWithSharedCacheKey(
-                mState.getOffsetBindingPointerShaderStorageBuffers()[binding],
-                executableVk->getStorageBufferDescriptorType(), sharedCacheKey);
-        }
-    }
-    if (executable->hasAtomicCounterBuffers())
-    {
-        const std::vector<gl::AtomicCounterBuffer> &blocks = executable->getAtomicCounterBuffers();
-        for (uint32_t bufferIndex = 0; bufferIndex < blocks.size(); ++bufferIndex)
-        {
-            const GLuint binding = executable->getAtomicCounterBufferBinding(bufferIndex);
-            UpdateBufferWithSharedCacheKey(
-                mState.getOffsetBindingPointerAtomicCounterBuffers()[binding],
-                executableVk->getAtomicCounterBufferDescriptorType(), sharedCacheKey);
-        }
-    }
-    if (executable->hasImages())
-    {
-        UpdateImagesWithSharedCacheKey(mActiveImages, executable->getImageBindings(),
-                                       sharedCacheKey);
-    }
-}
-
 void ContextVk::invalidateGraphicsDriverUniforms()
 {
     mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
@@ -7413,7 +7300,7 @@ angle::Result ContextVk::initImageAllocation(vk::ImageHelper *imageHelper,
 
 angle::Result ContextVk::releaseBufferAllocation(vk::BufferHelper *bufferHelper)
 {
-    bufferHelper->releaseBufferAndDescriptorSetCache(mRenderer);
+    bufferHelper->release(mRenderer);
 
     if (ANGLE_UNLIKELY(hasExcessPendingGarbage()))
     {

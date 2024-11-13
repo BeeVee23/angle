@@ -4380,12 +4380,7 @@ angle::Result DynamicDescriptorPool::init(Context *context,
 void DynamicDescriptorPool::destroy(Renderer *renderer)
 {
     mDescriptorSetCache.clear();
-    for (auto it = mLRUList.begin(); it != mLRUList.end();)
-    {
-        *(it->first).get() = nullptr;
-        it                 = mLRUList.erase(it);
-    }
-    ASSERT(mLRUList.empty());
+    mLRUList.clear();
 
     resetGarbage();
     ASSERT(mDescriptorSetGarbageList.empty());
@@ -4481,7 +4476,7 @@ bool DynamicDescriptorPool::evictAndAllocateDescriptorSet(
                 break;
             }
             // Evict it from the cache and remove it from LRU list.
-            bool removed = mDescriptorSetCache.eraseDescriptorSet((*it->first)->mDesc);
+            bool removed = mDescriptorSetCache.eraseDescriptorSet(it->first);
             ASSERT(removed);
 
             // Note that erase it from LRU list will "destroy" descriptorSet. Since we
@@ -4543,7 +4538,7 @@ angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     const DescriptorSetDesc &desc,
     const DescriptorSetLayout &descriptorSetLayout,
     DescriptorSetPointer *descriptorSetOut,
-    SharedDescriptorSetCacheKey *newSharedCacheKeyOut)
+    bool *cacheHit)
 {
     ASSERT(context->getFeatures().descriptorSetCache.enabled);
     bool success;
@@ -4552,13 +4547,15 @@ angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     DescriptorSetLRUListIterator listIterator;
     if (mDescriptorSetCache.getDescriptorSet(desc, &listIterator))
     {
-        *descriptorSetOut     = listIterator->second;
-        *newSharedCacheKeyOut = nullptr;
+        *descriptorSetOut = listIterator->second;
+        *cacheHit         = true;
         // Move it to the front of the LRU list.
         mLRUList.splice(mLRUList.begin(), mLRUList, listIterator);
         mCacheStats.hit();
         return angle::Result::Continue;
     }
+
+    *cacheHit = false;
 
     // Try to allocate from the existing pool (or recycle from grabage list)
     success = allocateFromExistingPool(context, descriptorSetLayout, descriptorSetOut);
@@ -4584,16 +4581,11 @@ angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     ASSERT(descriptorSetOut->unique());
     ASSERT((*descriptorSetOut)->valid());
 
-    // Let pool know there is a shared cache key created and destroys the shared cache key
-    // when it destroys the pool.
-    SharedDescriptorSetCacheKey sharedCacheKey = CreateSharedDescriptorSetCacheKey(desc, this);
-
     // Add to the front of the LRU list and add list iterator to the cache
-    mLRUList.emplace_front(std::make_pair(sharedCacheKey, *descriptorSetOut));
+    mLRUList.emplace_front(std::make_pair(desc, *descriptorSetOut));
     mDescriptorSetCache.insertDescriptorSet(desc, mLRUList.begin());
     mCacheStats.missAndIncrementSize();
 
-    *newSharedCacheKeyOut = sharedCacheKey;
     return angle::Result::Continue;
 }
 
@@ -5535,7 +5527,6 @@ bool BufferHelper::onBufferUserSizeChange(Renderer *renderer)
 
 void BufferHelper::destroy(Renderer *renderer)
 {
-    mDescriptorSetCacheManager.destroyKeys(renderer);
     unmap(renderer);
     mBufferWithUserSize.destroy(renderer->getDevice());
     mSuballocation.destroy(renderer);
@@ -5548,17 +5539,10 @@ void BufferHelper::destroy(Renderer *renderer)
 
 void BufferHelper::release(Renderer *renderer)
 {
-    ASSERT(mDescriptorSetCacheManager.empty());
     unmap(renderer);
 
     if (mSuballocation.valid())
     {
-        if (!mSuballocation.isSuballocated())
-        {
-            // Destroy cacheKeys now to avoid getting into situation that having to destroy
-            // descriptorSet from garbage collection thread.
-            mSuballocation.getBufferBlock()->releaseAllCachedDescriptorSetCacheKeys(renderer);
-        }
         renderer->collectSuballocationGarbage(mUse, std::move(mSuballocation),
                                               std::move(mBufferWithUserSize));
     }
@@ -5571,20 +5555,6 @@ void BufferHelper::release(Renderer *renderer)
         ReleaseAndroidExternalMemory(renderer, mClientBuffer);
         mClientBuffer = nullptr;
     }
-}
-
-void BufferHelper::releaseBufferAndDescriptorSetCache(Renderer *renderer)
-{
-    if (renderer->hasResourceUseFinished(getResourceUse()))
-    {
-        mDescriptorSetCacheManager.destroyKeys(renderer);
-    }
-    else
-    {
-        mDescriptorSetCacheManager.releaseKeys(renderer);
-    }
-
-    release(renderer);
 }
 
 angle::Result BufferHelper::map(Context *context, uint8_t **ptrOut)

@@ -400,7 +400,7 @@ class DynamicDescriptorPool final : angle::NonCopyable
                                              const DescriptorSetDesc &desc,
                                              const DescriptorSetLayout &descriptorSetLayout,
                                              DescriptorSetPointer *descriptorSetOut,
-                                             SharedDescriptorSetCacheKey *sharedCacheKeyOut);
+                                             bool *cacheHit);
 
     void releaseCachedDescriptorSet(Renderer *renderer, const DescriptorSetDesc &desc);
     void destroyCachedDescriptorSet(Renderer *renderer, const DescriptorSetDesc &desc);
@@ -458,8 +458,8 @@ class DynamicDescriptorPool final : angle::NonCopyable
     DescriptorSetList mDescriptorSetGarbageList;
 
     // LRU list for cache eviction: most recent used at front, least used at back.
-    using DescriptorSetLRUEntry = std::pair<SharedDescriptorSetCacheKey, DescriptorSetPointer>;
-    using DescriptorSetLRUList  = std::list<DescriptorSetLRUEntry>;
+    using DescriptorSetLRUEntry        = std::pair<DescriptorSetDesc, DescriptorSetPointer>;
+    using DescriptorSetLRUList         = std::list<DescriptorSetLRUEntry>;
     using DescriptorSetLRUListIterator = DescriptorSetLRUList::iterator;
     DescriptorSetLRUList mLRUList;
     // Tracks cache for descriptorSet. Note that cached DescriptorSet can be reuse even if it is GPU
@@ -1006,7 +1006,6 @@ class BufferHelper : public ReadWriteResource
 
     void destroy(Renderer *renderer);
     void release(Renderer *renderer);
-    void releaseBufferAndDescriptorSetCache(Renderer *renderer);
 
     BufferSerial getBufferSerial() const { return mSerial; }
     BufferSerial getBlockSerial() const
@@ -1084,11 +1083,6 @@ class BufferHelper : public ReadWriteResource
                                           VkDeviceSize actualDataSize,
                                           VkDeviceSize *offsetOut);
 
-    void onNewDescriptorSet(const SharedDescriptorSetCacheKey &sharedCacheKey)
-    {
-        mDescriptorSetCacheManager.addKey(sharedCacheKey);
-    }
-
     angle::Result initializeNonZeroMemory(Context *context,
                                           VkBufferUsageFlags usage,
                                           VkDeviceSize size);
@@ -1129,8 +1123,6 @@ class BufferHelper : public ReadWriteResource
     VkPipelineStageFlags mCurrentReadStages;
 
     BufferSerial mSerial;
-    // Manages the descriptorSet cache that created with this BufferHelper object.
-    DescriptorSetCacheManager mDescriptorSetCacheManager;
     // For external buffer
     GLeglClientBufferEXT mClientBuffer;
 
