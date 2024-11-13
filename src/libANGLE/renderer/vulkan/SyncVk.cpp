@@ -260,6 +260,13 @@ angle::Result SyncHelper::getStatus(Context *context, ContextVk *contextVk, bool
     {
         // Check completed commands once before returning, perhaps the serial is actually already
         // finished.
+        // We don't call checkCompletedCommandsAndCleanup() to cleanup finished commands immediately
+        // because vkResetCommandBuffer() is called in cleanup step, and it must take the
+        // CommandPoolAccess::mCmdBufferAndCmdPoolMutex lock, see details in
+        // CommandPoolAccess::retireFinishedCommands. This means the cleanup step can
+        // be blocked by command buffer recording if another thread calls
+        // CommandPoolAccess::flushRenderPassCommands(), which is against EGL spec when
+        // eglClientWaitSync() should return immediately with timeout == 0.
         ANGLE_TRY(renderer->checkCompletedCommands(context));
         *signaledOut = renderer->hasResourceUseFinished(mUse);
     }
