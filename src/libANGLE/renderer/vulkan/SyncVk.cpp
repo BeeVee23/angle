@@ -260,7 +260,8 @@ angle::Result SyncHelper::getStatus(Context *context, ContextVk *contextVk, bool
     {
         // Check completed commands once before returning, perhaps the serial is actually already
         // finished.
-        ANGLE_TRY(renderer->checkCompletedCommands(context));
+        ANGLE_TRY(
+            renderer->checkCompletedCommands(context, CleanupCompletedCommandsImmediately::No));
         *signaledOut = renderer->hasResourceUseFinished(mUse);
     }
     return angle::Result::Continue;

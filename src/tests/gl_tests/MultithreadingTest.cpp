@@ -1128,6 +1128,7 @@ TEST_P(MultithreadingTest, NoFlushNoContextReturnsTimeout)
         // We typically expect to get back TIMEOUT_EXPIRED since the sync object was never flushed.
         // However, the OpenGL ES backend returns CONDITION_SATISFIED, which is also a passing
         // result.
+        INFO() << "Yuxin Debug eglClientWaitSyncKHR() result is: " << result;
         ASSERT_TRUE(result == EGL_TIMEOUT_EXPIRED_KHR || result == EGL_CONDITION_SATISFIED_KHR);
     });
 
