@@ -1263,6 +1263,19 @@ ContextVk::~ContextVk() {}
 
 void ContextVk::onDestroy(const gl::Context *context)
 {
+    std::chrono::duration<double> average_cache_miss_time = cache_miss_time / cache_miss_count;
+    std::chrono::nanoseconds average_cache_miss_time_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(average_cache_miss_time);
+    ALOG("cacheMissCount: %d, averageTime:%lld ns", cache_miss_count,
+         average_cache_miss_time_ns.count());
+    std::chrono::duration<double> average_cache_hit_time = cache_hit_time / cache_hit_count;
+    std::chrono::nanoseconds average_cache_hit_time_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(average_cache_hit_time);
+    ALOG("cacheHitCount: %d, averageTime:%lld ns", cache_hit_count,
+         average_cache_hit_time_ns.count());
+    ALOG("descriptorSetEvicted: %zu, descriptorSetPoolCount:%zu", mRenderer->descriptorSetEvicted,
+         mRenderer->descriptorSetPoolCount);
+
     // If there is a context lost, destroy all the command buffers and resources regardless of
     // whether they finished execution on GPU.
     if (mRenderer->isDeviceLost())
