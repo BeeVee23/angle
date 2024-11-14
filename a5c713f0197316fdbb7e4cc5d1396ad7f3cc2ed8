@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67c5424_110cdbd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-14T18:03:45Z",
+      "side": 1,
+      "message": "LGTM. Will +2 once comments are closed.",
+      "revId": "a5c713f0197316fdbb7e4cc5d1396ad7f3cc2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1c35b5f_bb227bc8",
