@@ -819,3 +819,11 @@ void f(out float r, out float)
     compile(kShader);
     EXPECT_EQ(kExpected, intermediateTree());
 }
+
+TEST_F(ParseTest, SeparateStructStructSpecificationFunctionNoCrash)
+{
+    mCompileOptions.validateAST = 1;
+    const char kShader[] =
+        R"(struct S{int f;};struct S2{S h;} o() { return S2(S(1)); } void main(){ S2 s2 = o(); })";
+    EXPECT_TRUE(compile(kShader));
+}
