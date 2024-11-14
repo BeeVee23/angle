@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e14f7f5c_30fde800",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8714,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-14T22:01:13Z",
+      "side": 0,
+      "message": "If the framebuffer has a deferred clear, you can\u0027t switch to read only without first have a dedicated render pas that does the clear. I think the right side change will lost that.",
+      "range": {
+        "startLine": 8714,
+        "startChar": 0,
+        "endLine": 8714,
+        "endChar": 58
+      },
+      "revId": "ce13a00a2b049a1ef5e0e70a3d333ce70838ef7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
