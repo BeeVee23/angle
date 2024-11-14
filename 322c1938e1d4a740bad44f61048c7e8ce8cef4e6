@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "457bdc54_f84a8c7d",
+        "filename": "src/tests/cl_support/openclcts_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T02:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30ac732c_b7741218",
+      "range": {
+        "startLine": 7,
+        "startChar": 42,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "322c1938e1d4a740bad44f61048c7e8ce8cef4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61393e27_8a38c5b1",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-13T19:22:27Z",
       "side": 1,
       "message": "Can we name this `source_set`?\n`binary` makes me think this is still executable.",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "322c1938e1d4a740bad44f61048c7e8ce8cef4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6c7cd7_c86bd216",
+        "filename": "third_party/OpenCL-CTS/gn/angle_ocl_cts.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T02:44:17Z",
+      "side": 1,
+      "message": "That\u0027s fair, but I\u0027ll follow up to keep this change smaller.",
+      "parentUuid": "61393e27_8a38c5b1",
       "range": {
         "startLine": 7,
         "startChar": 18,
