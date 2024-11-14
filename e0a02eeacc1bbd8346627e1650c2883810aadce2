@@ -1,0 +1,278 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687cfb41_c591fe63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "Needs a `Bug: angleproject:352364583` line",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06207061_88d22c52",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10076,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "nit: camelCase per our style (please apply everywhere else in the CL)\n\n```suggestion\n                                  const GLint *attribList)\n```",
+      "range": {
+        "startLine": 10076,
+        "startChar": 47,
+        "endLine": 10076,
+        "endChar": 58
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcecdb49_bcbcf636",
+        "filename": "src/libANGLE/ErrorStrings.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "```suggestion\nMSG kInvalidAttribList \u003d \"Invalid texture storage attrib list.\";\n```",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b4006a_720452b8",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "Instead of duplicating this logic, could you please move the contents of `setStorageMultisample` (merged with `setStorageAttribs`) into a `setStorageImpl` private function, and then have them call the new function with the right parameters? `setStorage` can also call `setStorageImpl`.",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74509f4a_59633492",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2027,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "I think we should also call this here first:\n\n```\nANGLE_TRY(ensureRenderableWithFormat(contextVk, format, nullptr));\n```",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "280a1359_3731199c",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "nits: Remove nesting + ASSERT (validation should stop the app from reaching here without the extension)\n\n```suggestion\n    if (!mOwnsImage)\n    {\n         return 0;\n    }\n\n    ASSERT(renderer-\u003egetFeatures().supportsImageCompressionControl.enabled);\n```",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684395e3_db9f9082",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "nit: explicit conversion to bool:\n\n```suggestion\n            if ((compressionProp.imageCompressionFlags \u0026\n                VK_IMAGE_COMPRESSION_FIXED_RATE_EXPLICIT_EXT) !\u003d 0)\n```",
+      "range": {
+        "startLine": 2098,
+        "startChar": 0,
+        "endLine": 2099,
+        "endChar": 61
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f34085c_e2090dc4",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4025,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "```suggestion\n    VkImageCompressionControlEXT compressionInfo \u003d {};\n```",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfeb5ec_f42a54eb",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4045,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "Looks like all this could be replaced with `if (getFormatSupportedCompressionRates(...) !\u003d 0)`",
+      "range": {
+        "startLine": 4031,
+        "startChar": 0,
+        "endLine": 4045,
+        "endChar": 13
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76011bf_312a7fd1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 11831,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "nits: camelCase + pointers for output parameters.\n\n```suggestion\nbool ImageHelper::getCompressionCtrl(VkImageCompressionControlEXT *compressionInfoOut,\n                                     VkImageCompressionFixedRateFlagsEXT *compressionRatesOut)\n```",
+      "range": {
+        "startLine": 11830,
+        "startChar": 0,
+        "endLine": 11831,
+        "endChar": 92
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516f6894_ae905621",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 11867,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "This function should really be a helper in `vk_utils.*` in namespace `gl_vk`. See the other comment about `TextureState` too, it shouldn\u0027t operate on the attrib_list directly, but rather what was stored in `TextureState`.",
+      "range": {
+        "startLine": 11833,
+        "startChar": 0,
+        "endLine": 11867,
+        "endChar": 15
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5fd72e_449c2589",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2200,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "nits: no `p` prefix\n\n```suggestion\n                               const void compressionControl);\n```",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c611aeb5_f845e59a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "Can\u0027t store the application\u0027s attrib_list directly here, once the `TexStorageAttribs*` call returns the pointee could go out of scope.\n\nMore fundamentally, I think caching this info in ImageHelper is incorrect; for example if the texture is later used as a storage image, we recreate the ImageHelper, and this info is lost.\n\nSince the attributes are \"texture state\", we should cache the value passed in `TexStorageAttribs*` in `TextureState` in the front-end. Then when `TextureVk::initImage` is called, it can get that state, convert it to Vulkan, and pass to `initExternal` (like the change already does),\n\nAs to what to store in `TextureState`, my suggestion is to define an `enum class SurfaceCompressionFixedRate` in `PackedEnums.h` for the `GL_SURFACE_COMPRESSION_FIXED_RATE_*` values, and store one of that in `TextureState` (with the default value being `SurfaceCompressionFixedRate::None` per spec)",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb44077f_65e984f9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4095,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T16:14:05Z",
+      "side": 1,
+      "message": "These functions belong in `vk_utils.*` in namespace `vk_gl`.",
+      "range": {
+        "startLine": 4092,
+        "startChar": 0,
+        "endLine": 4095,
+        "endChar": 18
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
