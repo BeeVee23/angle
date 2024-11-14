@@ -16,6 +16,23 @@
       "message": "@syoussefi@chromium.org\n\nI\u0027m not sure if we need to keep this \"future\" multi-threading support. Maybe just remove the mutex and atomic, do some refactoring and that is all?\n\nContinuing to support this multi-threading in future code changes adds complexity, while actual multi-threading is not tested.",
       "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725fc630_38ab3cf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-14T02:01:13Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org\n\nI noticed another threading problem, while was working on the fix (maybe you aware about it already). Calling `eglSurfaceAttrib()` does not require that Surface to be current on the calling thread.\n\nFor example, `eglSurfaceAttrib(..., EGL_FRONT_BUFFER_AUTO_REFRESH_ANDROID, ...)` will call `WindowSurfaceVk::setAutoRefreshEnabled()` which not only reads, but also updates `mDesiredSwapchainPresentMode`. It even can call `deferAcquireNextImage()` which updates other members and calls `onStateChange()`.\n\nSimilar story with `WindowSurfaceVk::setRenderBuffer()` and other attributes.\n\nAm I missing something, or we really have a bug here?\n\nIf I\u0027m right and we have a bug, one way to fix it would be to attach Context mutex to a Surface when it made current to a thread and Context. Then lock this Context mutex when calling `eglSurfaceAttrib()` that may access members, that are also may be accessed by Context.\n\n---\n\nNote: in this and the follow up CL I assumed that `eglSurfaceAttrib()` is called from the thread where Surface is current.",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
