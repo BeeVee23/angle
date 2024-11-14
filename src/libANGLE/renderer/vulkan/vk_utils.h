@@ -368,6 +368,11 @@ class Context : angle::NonCopyable
     }
     const DeviceQueueIndex &getDeviceQueueIndex() const { return mDeviceQueueIndex; }
 
+    int cache_miss_count = 0;
+    int cache_hit_count  = 0;
+    std::chrono::duration<double> cache_miss_time;
+    std::chrono::duration<double> cache_hit_time;
+
   protected:
     Renderer *const mRenderer;
     // Stash the ShareGroupVk's RefCountedEventRecycler here ImageHelper to conveniently access

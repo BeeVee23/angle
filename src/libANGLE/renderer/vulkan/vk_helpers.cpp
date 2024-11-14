@@ -4285,11 +4285,18 @@ angle::Result DescriptorPoolHelper::init(Context *context,
 
     ANGLE_VK_TRY(context, mDescriptorPool.init(renderer->getDevice(), descriptorPoolInfo));
 
+    renderer->descriptorSetPoolCount++;
+    renderer->descriptorSetPoolCountPeak =
+        std::max(renderer->descriptorSetPoolCountPeak, renderer->descriptorSetPoolCount);
     return angle::Result::Continue;
 }
 
 void DescriptorPoolHelper::destroy(Renderer *renderer)
 {
+    if (mDescriptorPool.valid())
+    {
+        renderer->descriptorSetPoolCount--;
+    }
     ASSERT(mValidDescriptorSets == 0);
     ASSERT(mPendingGarbageList.empty());
     ASSERT(mFinishedGarbageList.empty());
@@ -4549,6 +4556,7 @@ bool DynamicDescriptorPool::evictStaleDescriptorSets(Renderer *renderer,
 
     if (descriptorSetEvicted > 0)
     {
+        renderer->descriptorSetEvicted += descriptorSetEvicted;
         // If there is any pool that is completely empty, destroy it first so that we can allocate
         // from partial pool.
         checkAndDestroyUnusedPool(renderer);
