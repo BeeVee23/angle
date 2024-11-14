@@ -50,6 +50,24 @@
       "message": "@syoussefi@chromium.org\n\nI noticed another threading problem, while was working on the fix (maybe you aware about it already). Calling `eglSurfaceAttrib()` does not require that Surface to be current on the calling thread.\n\nFor example, `eglSurfaceAttrib(..., EGL_FRONT_BUFFER_AUTO_REFRESH_ANDROID, ...)` will call `WindowSurfaceVk::setAutoRefreshEnabled()` which not only reads, but also updates `mDesiredSwapchainPresentMode`. It even can call `deferAcquireNextImage()` which updates other members and calls `onStateChange()`.\n\nSimilar story with `WindowSurfaceVk::setRenderBuffer()` and other attributes.\n\nAm I missing something, or we really have a bug here?\n\nIf I\u0027m right and we have a bug, one way to fix it would be to attach Context mutex to a Surface when it made current to a thread and Context. Then lock this Context mutex when calling `eglSurfaceAttrib()` that may access members, that are also may be accessed by Context.\n\n---\n\nNote: in this and the follow up CL I assumed that `eglSurfaceAttrib()` is called from the thread where Surface is current.",
       "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16fc18d_790f7a85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T19:17:40Z",
+      "side": 1,
+      "message": "No I wasn\u0027t aware that this is possible, that\u0027s pretty bad. But there is hope for us!\n\nEGL_FRONT_BUFFER_AUTO_REFRESH_ANDROID comes from EGL_ANDROID_front_buffer_auto_refresh. First thing I\u0027m seeing missing is... does ANGLE even expose this extension?! I don\u0027t see anywhere a point where ANGLE decides to expose it. That\u0027s missing from https://chromium-review.googlesource.com/c/angle/angle/+/3707570 I believe, and there should probably be validation that rejects the token without the extension.\n\nOnce we have that, we can expose the extension only conditionally. That would be on Android and only where VK_EXT_swapchain_maintenance1 is exposed. We can\u0027t truly verify ahead of time that the two refresh modes are compatible, but we know it is on Android.\n\nThen, we can simply delete the `deferAcquireNextImage` call from `eglSurfaceAttrib`, maybe make `mDesiredSwapchainPresentMode` atomic or something.",
+      "parentUuid": "725fc630_38ab3cf4",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
