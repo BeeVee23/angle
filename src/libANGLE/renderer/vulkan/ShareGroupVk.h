@@ -113,8 +113,6 @@ class ShareGroupVk : public ShareGroupImpl
 
   private:
     angle::Result updateContextsPriority(ContextVk *contextVk, egl::ContextPriority newPriority);
-    void pruneDefaultBufferPools();
-    bool isDueForBufferPoolPrune();
 
     void pruneDefaultBufferPools();
     bool isDueForBufferPoolPrune();
@@ -169,10 +167,6 @@ class ShareGroupVk : public ShareGroupImpl
 
     // Holds RefCountedEvent that are free and ready to reuse
     vk::RefCountedEventsGarbageRecycler mRefCountedEventsGarbageRecycler;
-
-    // Monotonically incrementing integer number tracking user issued glFlush/glFinish/eglSwap i.e.
-    // frame boundary calls. It can be used for heuristic purpose.
-    FrameID mCurrentFrameID;
 };
 }  // namespace rx
 

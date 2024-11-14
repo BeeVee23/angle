@@ -1965,6 +1965,7 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
     {
         vk::SharedDescriptorSetCacheKey newSharedCacheKey;
 
+        const auto t1{std::chrono::steady_clock::now()};
         // We use textureSerial to optimize texture binding updates. Each permutation of a
         // {VkImage/VkSampler} generates a unique serial. These object ids are combined to form a
         // unique signature for each descriptor set. This allows us to keep a cache of descriptor
@@ -1991,6 +1992,18 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
                 ASSERT(textures[textureUnit] != nullptr);
                 textures[textureUnit]->onNewDescriptorSet(newSharedCacheKey);
             }
+        }
+        const auto t2{std::chrono::steady_clock::now()};
+        const std::chrono::duration<double> elapsed_seconds{t2 - t1};
+        if (newSharedCacheKey != nullptr)
+        {
+            context->cache_miss_count++;
+            context->cache_miss_time += elapsed_seconds;
+        }
+        else
+        {
+            context->cache_hit_count++;
+            context->cache_hit_time += elapsed_seconds;
         }
     }
     else
