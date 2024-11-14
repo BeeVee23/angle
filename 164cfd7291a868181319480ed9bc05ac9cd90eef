@@ -16,6 +16,24 @@
       "message": "It would be great to test if QCOM, IMG, Samsung, or Intel (pre-Arc) support this.",
       "revId": "164cfd7291a868181319480ed9bc05ac9cd90eef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d2d5c7_0989e8d4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5728,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-14T19:22:22Z",
+      "side": 1,
+      "message": "Fair, but not something we could ask the (ARM) author 😊 (You probably didn\u0027t mean that, I was clarifying for Robic\u0027s sake)",
+      "parentUuid": "8ce28584_1557846d",
+      "revId": "164cfd7291a868181319480ed9bc05ac9cd90eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
