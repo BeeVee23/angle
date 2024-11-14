@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce28584_1557846d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5728,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-14T10:07:42Z",
+      "side": 1,
+      "message": "It would be great to test if QCOM, IMG, Samsung, or Intel (pre-Arc) support this.",
+      "revId": "164cfd7291a868181319480ed9bc05ac9cd90eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
