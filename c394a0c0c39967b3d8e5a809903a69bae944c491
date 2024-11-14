@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c172d478_abe3b078",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-14T17:52:55Z",
+      "side": 1,
+      "message": "nit: it\u0027s much more readable to use inclusive ranges here. `\u003e\u003d cl::MemObjectType::Image2D` and `\u003c\u003d cl::MemObjectType::Image1D_Buffer`",
+      "range": {
+        "startLine": 189,
+        "startChar": 17,
+        "endLine": 189,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "de12a4ec_6493f74a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/cl_utils.cpp",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "    return (type \u003e\u003d cl::MemObjectType::Image2D \u0026\u0026 type \u003c\u003d cl::MemObjectType::Image1D_Buffer);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c394a0c0c39967b3d8e5a809903a69bae944c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
