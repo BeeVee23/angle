@@ -34,6 +34,24 @@
       "parentUuid": "cd19350f_c0b13924",
       "revId": "2a08d05677e7579b1b1ff6fb2492b11de2804f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f10fc8d_fdec70a0",
+        "filename": "src/tests/egl_tests/EGLSyncTestMetalSharedEvent.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2024-11-14T18:23:39Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3e67d770_dafaba2d",
+      "revId": "2a08d05677e7579b1b1ff6fb2492b11de2804f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
