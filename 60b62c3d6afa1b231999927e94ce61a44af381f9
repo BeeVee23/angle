@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de9a2a5_e9ce5aeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-14T01:50:16Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org\n\nI\u0027m not sure if we need to keep this \"future\" multi-threading support. Maybe just remove the mutex and atomic, do some refactoring and that is all?\n\nContinuing to support this multi-threading in future code changes adds complexity, while actual multi-threading is not tested.",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
