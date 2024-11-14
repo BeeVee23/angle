@@ -721,6 +721,10 @@ class Renderer : angle::NonCopyable
         return mPlaceHolderDescriptorSetLayout;
     }
 
+    size_t descriptorSetEvicted       = 0;
+    size_t descriptorSetPoolCount     = 0;
+    size_t descriptorSetPoolCountPeak = 0;
+
   private:
     angle::Result setupDevice(vk::Context *context,
                               const angle::FeatureOverrides &featureOverrides,
