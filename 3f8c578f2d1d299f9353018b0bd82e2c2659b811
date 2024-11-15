@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "484425de_9a9530c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-15T15:22:05Z",
+      "side": 1,
+      "message": "I\u0027ve tested this on a variety of devices and titles and it is working well.  One issue I\u0027m seeing is FBF with MSAA triggering vulkan validation errors.  If we can follow up and address those, okay to land this in the meantime given the value it provides.",
+      "revId": "3f8c578f2d1d299f9353018b0bd82e2c2659b811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20cda2d7_f7d1a595",
