@@ -40,6 +40,30 @@
       ],
       "revId": "93cf40367c93e6da20ba1647c51b860ec078550f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c9aca3_59bc06f4",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-15T19:56:16Z",
+      "side": 1,
+      "message": "Oops thanks. AI-generated fix applied B)",
+      "parentUuid": "455fe6af_5dd92066",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 43
+      },
+      "revId": "93cf40367c93e6da20ba1647c51b860ec078550f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
