@@ -270,6 +270,13 @@ vk::FramebufferNonResolveAttachmentMask MakeUnresolveAttachmentMask(const vk::Re
     return unresolveMask;
 }
 
+bool IsAttachment3DWithoutAllLayers(RenderTargetVk *renderTarget, uint32_t framebufferLayerCount)
+{
+    const vk::ImageHelper &image = renderTarget->getImageForRenderPass();
+
+    return image.getType() == VK_IMAGE_TYPE_3D && image.getExtents().depth > framebufferLayerCount;
+}
+
 bool IsAnyAttachment3DWithoutAllLayers(const RenderTargetCache<RenderTargetVk> &renderTargetCache,
                                        gl::DrawBufferMask colorAttachmentsMask,
                                        uint32_t framebufferLayerCount)
@@ -280,20 +287,15 @@ bool IsAnyAttachment3DWithoutAllLayers(const RenderTargetCache<RenderTargetVk> &
         RenderTargetVk *colorRenderTarget = colorRenderTargets[colorIndexGL];
         ASSERT(colorRenderTarget);
 
-        const vk::ImageHelper &image = colorRenderTarget->getImageForRenderPass();
-
-        if (image.getType() == VK_IMAGE_TYPE_3D && image.getExtents().depth > framebufferLayerCount)
+        if (IsAttachment3DWithoutAllLayers(colorRenderTarget, framebufferLayerCount))
         {
             return true;
         }
     }
 
-    // Depth/stencil attachments cannot be 3D.
-    ASSERT(renderTargetCache.getDepthStencil() == nullptr ||
-           renderTargetCache.getDepthStencil()->getImageForRenderPass().getType() !=
-               VK_IMAGE_TYPE_3D);
-
-    return false;
+    RenderTargetVk *depthStencilRenderTarget = renderTargetCache.getDepthStencil();
+    return depthStencilRenderTarget != nullptr &&
+           IsAttachment3DWithoutAllLayers(depthStencilRenderTarget, framebufferLayerCount);
 }
 
 // Should be called when the image type is VK_IMAGE_TYPE_3D.  Typically, the subresource, offsets

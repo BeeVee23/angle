@@ -33,6 +33,20 @@
 374797737 : EGLSurfaceTest.CreateMultiWindowsSurfaceNoDestroy/* = SKIP
 // Currently fails on WebGPU as it's not fully implemented yet.
 
+// Numerous drivers fail with 3D depth/stencil attachments one way or another
+// - Incomplete framebuffer
+379143308 NVIDIA OPENGL : ReadOnlyFeedbackLoopTest.ClearAndSwitchToReadOnlyDepthStencil3D/* = SKIP
+379143308 NVIDIA GLES : ReadOnlyFeedbackLoopTest.ClearAndSwitchToReadOnlyDepthStencil3D/* = SKIP
+379143308 INTEL OPENGL : ReadOnlyFeedbackLoopTest.ClearAndSwitchToReadOnlyDepthStencil3D/* = SKIP
+379143308 MAC AMD OPENGL : ReadOnlyFeedbackLoopTest.ClearAndSwitchToReadOnlyDepthStencil3D/* = SKIP
+// - Internal error in the backends
+379269832 MAC METAL : ReadOnlyFeedbackLoopTest.ClearAndSwitchToReadOnlyDepthStencil3D/* = SKIP
+379269832 WIN D3D11 : ReadOnlyFeedbackLoopTest.ClearAndSwitchToReadOnlyDepthStencil3D/* = SKIP
+// - Crashes on old Nvidia drivers
+379275920 NVIDIA INTEL VULKAN : ReadOnlyFeedbackLoopTest.ClearAndSwitchToReadOnlyDepthStencil3D/* = SKIP
+// - Prior to imageless framebuffers, 3D depth/stencil attachments were not allowed in Vulkan, Pixel 4 hits a validation error
+378058737 PIXEL4ORXL VULKAN : ReadOnlyFeedbackLoopTest.ClearAndSwitchToReadOnlyDepthStencil3D/* = SKIP
+
 // ES 3.2 tests are skipped on SwS.
 376899587 VULKAN SWIFTSHADER : */ES3_2* = SKIP
 
