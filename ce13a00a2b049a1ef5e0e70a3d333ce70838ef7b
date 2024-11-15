@@ -22,6 +22,30 @@
       },
       "revId": "ce13a00a2b049a1ef5e0e70a3d333ce70838ef7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e66e31_0b7c8231",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8714,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-15T03:45:10Z",
+      "side": 0,
+      "message": "Fixed, clears are flushed now if necessary. Also I should have used `onRenderPassFinished` and disallowed the render pass from getting reactivated.",
+      "parentUuid": "e14f7f5c_30fde800",
+      "range": {
+        "startLine": 8714,
+        "startChar": 0,
+        "endLine": 8714,
+        "endChar": 58
+      },
+      "revId": "ce13a00a2b049a1ef5e0e70a3d333ce70838ef7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
