@@ -11,6 +11,7 @@
 
 #include "common/spirv/spirv_instruction_builder_autogen.h"
 
+#include "common/mathutil.h"
 #include "libANGLE/renderer/vulkan/ContextVk.h"
 #include "libANGLE/renderer/vulkan/FramebufferVk.h"
 #include "libANGLE/renderer/vulkan/RenderTargetVk.h"
@@ -4979,16 +4980,22 @@ angle::Result LineLoopHelper::getIndexBufferForDrawArrays(ContextVk *contextVk,
                                                           GLint firstVertex,
                                                           vk::BufferHelper **bufferOut)
 {
-    size_t allocateBytes = sizeof(uint32_t) * (static_cast<size_t>(clampedVertexCount) + 1);
-    ANGLE_TRY(contextVk->initBufferForVertexConversion(&mDynamicIndexBuffer, allocateBytes,
-                                                       vk::MemoryHostVisibility::Visible));
+    angle::CheckedNumeric<size_t> allocateBytes(sizeof(uint32_t) *
+                                                (static_cast<size_t>(clampedVertexCount) + 1));
+    // Note: there could be an overflow in this addition.
+    uint32_t unsignedFirstVertex = static_cast<uint32_t>(firstVertex);
+    angle::CheckedNumeric<uint32_t> vertexCount(clampedVertexCount + unsignedFirstVertex);
+    if (!vertexCount.IsValid() || !allocateBytes.IsValid())
+    {
+        return angle::Result::Stop;
+    }
+    ANGLE_TRY(contextVk->initBufferForVertexConversion(
+        &mDynamicIndexBuffer, allocateBytes.ValueOrDie(), vk::MemoryHostVisibility::Visible));
     vk::BufferHelper *indexBuffer = mDynamicIndexBuffer.getBuffer();
     uint32_t *indices             = reinterpret_cast<uint32_t *>(indexBuffer->getMappedMemory());
 
-    // Note: there could be an overflow in this addition.
-    uint32_t unsignedFirstVertex = static_cast<uint32_t>(firstVertex);
-    uint32_t vertexCount         = (clampedVertexCount + unsignedFirstVertex);
-    for (uint32_t vertexIndex = unsignedFirstVertex; vertexIndex < vertexCount; vertexIndex++)
+    for (uint32_t vertexIndex = unsignedFirstVertex; vertexIndex < vertexCount.ValueOrDie();
+         vertexIndex++)
     {
         *indices++ = vertexIndex;
     }
