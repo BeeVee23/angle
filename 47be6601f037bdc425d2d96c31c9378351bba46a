@@ -34,6 +34,24 @@
       "parentUuid": "5c9c0b74_6cb917d7",
       "revId": "47be6601f037bdc425d2d96c31c9378351bba46a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f589198e_cc6bb2d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-15T21:45:45Z",
+      "side": 1,
+      "message": "FWIW, I don\u0027t expect the CL backend to be used _at all_ in the wild, it\u0027s rather pointless. We have it for local testing / verification; if the test running on CL backend passes, it means we implemented the CL front-end correctly 😊\n\nSo maybe I\u0027m contradicting myself, perhaps it doesn\u0027t really matter if this backend exposes a version it doesn\u0027t really support; and perhaps once you\u0027re done with the Vulkan backend, we could just delete it. We\u0027ll see when the time comes.",
+      "parentUuid": "47a74ab3_0440fafc",
+      "revId": "47be6601f037bdc425d2d96c31c9378351bba46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
