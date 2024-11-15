@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "416ae0b1_2b3beb2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-15T12:43:28Z",
+      "side": 1,
+      "message": "\u003e Do you think you can put this scenario in a test?\n\nNot in the current code and end2end tests. I guess, it may be possible only in white-box test.\n\n\u003e The surface can only be current on one thread, what could cause ANI on the surface when it\u0027s not current?\n\nCurrently nothing, as far as I know.\n\nThis scenario is for possible future change, that you suggested, when ANI is deferred until render pass command a flushed. But because any shared Context may flush commands of other shared Context - we may call ANI (`doDeferredAcquireNextImage()`) from other thread.\n\nUntil above changes in the code, it is not even possible to call `TryAcquireNextImageUnlocked()` from multiple threads. This makes the mutex and atomic redundant. However, because they are present, we need to support this thread-safety in other changes (like pre-ANI feature, for example).\n\nI discovered bugs, fixed by this CL, during implementation of pre-ANI feature, by doing deep code review. This is how I usually find new bugs - while implementing feature or fixing other bugs.",
+      "parentUuid": "b7ac9024_e024f2c4",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7de9a2a5_e9ce5aeb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "No I wasn\u0027t aware that this is possible, that\u0027s pretty bad. But there is hope for us!\n\nEGL_FRONT_BUFFER_AUTO_REFRESH_ANDROID comes from EGL_ANDROID_front_buffer_auto_refresh. First thing I\u0027m seeing missing is... does ANGLE even expose this extension?! I don\u0027t see anywhere a point where ANGLE decides to expose it. That\u0027s missing from https://chromium-review.googlesource.com/c/angle/angle/+/3707570 I believe, and there should probably be validation that rejects the token without the extension.\n\nOnce we have that, we can expose the extension only conditionally. That would be on Android and only where VK_EXT_swapchain_maintenance1 is exposed. We can\u0027t truly verify ahead of time that the two refresh modes are compatible, but we know it is on Android.\n\nThen, we can simply delete the `deferAcquireNextImage` call from `eglSurfaceAttrib`, maybe make `mDesiredSwapchainPresentMode` atomic or something.",
       "parentUuid": "725fc630_38ab3cf4",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ed6844_11ec8c26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-15T12:43:28Z",
+      "side": 1,
+      "message": "\u003e does ANGLE even expose this extension?!\n\nDid not think to check this.\n\n\u003e and there should probably be validation that rejects the token without the extension.\n\nIn this case how `EGLAndroidAutoRefreshTest.Basic` test should work?\n\nOur you telling that it is a bug that extension is not exposed and it should be exposed on Android if VK_EXT_swapchain_maintenance1 is exposed (asserting  refresh modes are compatible)?\n\n\u003e maybe make mDesiredSwapchainPresentMode atomic or something.\n\nNeed to check. I was also thinking about it.\n\nBut there may be other bug with attributes. I\u0027m not sure. Will check and then share a fix (or not - if this is not a bug). I do not want to write about it until I\u0027m sure it is a bug.",
+      "parentUuid": "b16fc18d_790f7a85",
       "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
