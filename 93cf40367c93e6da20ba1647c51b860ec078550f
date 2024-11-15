@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455fe6af_5dd92066",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-11-15T19:53:39Z",
+      "side": 1,
+      "message": "`TypeError: a bytes-like object is required, not \u0027str\u0027`",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "243f9cf5_69493097",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/py_utils/android_helper.py",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "        return output.replace(b\u0027\\r\\n\u0027, b\u0027\\n\u0027)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "93cf40367c93e6da20ba1647c51b860ec078550f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
