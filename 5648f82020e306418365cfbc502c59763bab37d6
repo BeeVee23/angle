@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0b8722_a5eef10a",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-15T21:14:59Z",
+      "side": 1,
+      "message": "Please mark unresolved comments as \"Done\" to indicate that you\u0027ve addressed feedback and the change is good to land. Otherwise it looks to us like you\u0027re still planning on working on this.\n\nI\u0027ve resolved this comment for you.",
+      "parentUuid": "3de0b826_79bb76c1",
+      "range": {
+        "startLine": 1836,
+        "startChar": 0,
+        "endLine": 1844,
+        "endChar": 71
+      },
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52457bea_084b840e",
