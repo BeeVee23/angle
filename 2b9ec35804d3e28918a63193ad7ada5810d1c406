@@ -22,6 +22,30 @@
       },
       "revId": "2b9ec35804d3e28918a63193ad7ada5810d1c406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7a94b1_ca2f5e5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-15T18:24:39Z",
+      "side": 1,
+      "message": "+1\n\nI did that for this change",
+      "parentUuid": "d838dd23_b22b2fe8",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "2b9ec35804d3e28918a63193ad7ada5810d1c406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
