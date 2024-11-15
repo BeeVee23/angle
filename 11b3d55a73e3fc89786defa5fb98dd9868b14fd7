@@ -16,6 +16,24 @@
       "message": "Super nit (to match the other links):\n\n```suggestion\n            \"issue\": \"https://anglebug.com/352364583\"\n```",
       "revId": "11b3d55a73e3fc89786defa5fb98dd9868b14fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375cc776_da240016",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T02:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e79c2c9c_0f0a8fab",
+      "revId": "11b3d55a73e3fc89786defa5fb98dd9868b14fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
