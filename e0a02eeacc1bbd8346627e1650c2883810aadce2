@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e4e51f_379387eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done, git cl upload have error, maybe same issue as last time.",
+      "parentUuid": "687cfb41_c591fe63",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06207061_88d22c52",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-14T16:14:05Z",
       "side": 1,
       "message": "nit: camelCase per our style (please apply everywhere else in the CL)\n\n```suggestion\n                                  const GLint *attribList)\n```",
+      "range": {
+        "startLine": 10076,
+        "startChar": 47,
+        "endLine": 10076,
+        "endChar": 58
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12fb41ae_51c9c980",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10076,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06207061_88d22c52",
       "range": {
         "startLine": 10076,
         "startChar": 47,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab53d7b7_6ea8f96d",
+        "filename": "src/libANGLE/ErrorStrings.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcecdb49_bcbcf636",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91b4006a_720452b8",
@@ -71,6 +131,24 @@
       "writtenOn": "2024-11-14T16:14:05Z",
       "side": 1,
       "message": "Instead of duplicating this logic, could you please move the contents of `setStorageMultisample` (merged with `setStorageAttribs`) into a `setStorageImpl` private function, and then have them call the new function with the right parameters? `setStorage` can also call `setStorageImpl`.",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf8cdae_ccc9e752",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91b4006a_720452b8",
       "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bfcca0d_11a96787",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2027,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74509f4a_59633492",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "280a1359_3731199c",
@@ -105,6 +201,24 @@
       "writtenOn": "2024-11-14T16:14:05Z",
       "side": 1,
       "message": "nits: Remove nesting + ASSERT (validation should stop the app from reaching here without the extension)\n\n```suggestion\n    if (!mOwnsImage)\n    {\n         return 0;\n    }\n\n    ASSERT(renderer-\u003egetFeatures().supportsImageCompressionControl.enabled);\n```",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2078233a_432ae7cc",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280a1359_3731199c",
       "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c89a022_d12378c5",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "684395e3_db9f9082",
+      "range": {
+        "startLine": 2098,
+        "startChar": 0,
+        "endLine": 2099,
+        "endChar": 61
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f34085c_e2090dc4",
@@ -149,6 +287,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ec7155_e74cb5f0",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4025,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f34085c_e2090dc4",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecfeb5ec_f42a54eb",
@@ -162,6 +318,30 @@
       "writtenOn": "2024-11-14T16:14:05Z",
       "side": 1,
       "message": "Looks like all this could be replaced with `if (getFormatSupportedCompressionRates(...) !\u003d 0)`",
+      "range": {
+        "startLine": 4031,
+        "startChar": 0,
+        "endLine": 4045,
+        "endChar": 13
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40fd970_883eb801",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4045,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecfeb5ec_f42a54eb",
       "range": {
         "startLine": 4031,
         "startChar": 0,
@@ -195,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4e9c69_5eb61244",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 11831,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a76011bf_312a7fd1",
+      "range": {
+        "startLine": 11830,
+        "startChar": 0,
+        "endLine": 11831,
+        "endChar": 92
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "516f6894_ae905621",
@@ -208,6 +412,30 @@
       "writtenOn": "2024-11-14T16:14:05Z",
       "side": 1,
       "message": "This function should really be a helper in `vk_utils.*` in namespace `gl_vk`. See the other comment about `TextureState` too, it shouldn\u0027t operate on the attrib_list directly, but rather what was stored in `TextureState`.",
+      "range": {
+        "startLine": 11833,
+        "startChar": 0,
+        "endLine": 11867,
+        "endChar": 15
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68dcb273_990f9595",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 11867,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "516f6894_ae905621",
       "range": {
         "startLine": 11833,
         "startChar": 0,
@@ -235,6 +463,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e03c40_b7c1c0fe",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2200,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b5fd72e_449c2589",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c611aeb5_f845e59a",
@@ -254,6 +500,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50bfa2a1_dec34a97",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "I think the texture cannot be used as storage image, according to https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_storage_compression.txt:\n\nAdd to the list of errors for BindImageTexture:\n\n    \"An INVALID_VALUE error is generated if the value of\n    SURFACE_COMPRESSION_EXT for \u003ctexture\u003e is not\n    SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT.\"\n\nCan I add a line \"mImage-\u003esetCompressionCtrl(nullptr);\" to the end of function \n\"TextureVk::setStorageAttribs\" just after initImage() ?\n\nThe idea is not store any info about attribs, if needed just query backend, we need query anyway.",
+      "parentUuid": "c611aeb5_f845e59a",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb44077f_65e984f9",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 1
@@ -265,6 +529,30 @@
       "writtenOn": "2024-11-14T16:14:05Z",
       "side": 1,
       "message": "These functions belong in `vk_utils.*` in namespace `vk_gl`.",
+      "range": {
+        "startLine": 4092,
+        "startChar": 0,
+        "endLine": 4095,
+        "endChar": 18
+      },
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725420dd_0e53d72b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4095,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-15T10:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb44077f_65e984f9",
       "range": {
         "startLine": 4092,
         "startChar": 0,
