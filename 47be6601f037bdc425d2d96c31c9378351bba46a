@@ -16,6 +16,24 @@
       "message": "Presumably this was done because the CL backend doesn\u0027t support newer versions? Wouldn\u0027t this break apps that try to use new features not supported by this backend?",
       "revId": "47be6601f037bdc425d2d96c31c9378351bba46a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a74ab3_0440fafc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-11-15T21:38:46Z",
+      "side": 1,
+      "message": "Great question (agreed) - I don\u0027t quite know the history or extent of CL passthrough used out in the wild.\n\nWe caught this during internal investigation (C/R tool Alex has been working on).\nUltimately, we want passthrough to allow \u003e1.2 - IIRC removing this chunk unblocked us at least - other apps likely different story maybe? Thoughts?",
+      "parentUuid": "5c9c0b74_6cb917d7",
+      "revId": "47be6601f037bdc425d2d96c31c9378351bba46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
