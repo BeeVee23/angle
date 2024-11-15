@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb863147_c8eebc61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-15T20:18:41Z",
+      "side": 1,
+      "message": "Could you please add a suppression for this test in `angle_end2end_tests_expectations.txt`? You can suppress it for all Vulkan configs, i.e. using the `VULKAN` condition.  Please attribute it to issue 376572258\n\nWe can then land this change while we figure out what to do about the bug.",
+      "revId": "69f61798fb522eac3e0cf97ae32df2663f4b51f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be7d5be_7d3c51b4",
+        "filename": "src/tests/gl_tests/FramebufferFetchTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4351,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-15T20:18:41Z",
+      "side": 1,
+      "message": "Please uncomment this",
+      "revId": "69f61798fb522eac3e0cf97ae32df2663f4b51f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
