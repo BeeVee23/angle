@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c848bd85_7bacb067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-15T21:36:03Z",
+      "side": 1,
+      "message": "FYI, the tests in `CompressedTextureASTCSliced3DTest*` cover texture uploads but they are not intended to check that texture sampling works correctly.",
+      "parentUuid": "873c7410_eb5edc8a",
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3de0b826_79bb76c1",
