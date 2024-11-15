@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d096f0c5_57228e09",
+        "filename": "src/libANGLE/renderer/vulkan/linux/headless/DisplayVkHeadless.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2024-11-15T08:54:58Z",
+      "side": 1,
+      "message": "Thanks a lot! Have removed the VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT.",
+      "parentUuid": "a1c35b5f_bb227bc8",
+      "range": {
+        "startLine": 54,
+        "startChar": 70,
+        "endLine": 55,
+        "endChar": 71
+      },
+      "revId": "a5c713f0197316fdbb7e4cc5d1396ad7f3cc2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73d30e93_e51ae4a9",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-14T15:21:58Z",
       "side": 1,
       "message": "Nit: no need to copy the D/S formats first?\n\n```suggestion\n    return egl_vk::GenerateConfigs(kColorFormats.data(), kColorFormats.size(),\n                                   egl_vk::kConfigDepthStencilFormats, ArraySize(egl_vk::kConfigDepthStencilFormats), this);\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 97
+      },
+      "revId": "a5c713f0197316fdbb7e4cc5d1396ad7f3cc2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5324719a_c53e64c8",
+        "filename": "src/libANGLE/renderer/vulkan/linux/headless/DisplayVkHeadless.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2024-11-15T08:54:58Z",
+      "side": 1,
+      "message": "Have modified the code.",
+      "parentUuid": "73d30e93_e51ae4a9",
       "range": {
         "startLine": 61,
         "startChar": 0,
