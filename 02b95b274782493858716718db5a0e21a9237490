@@ -16,6 +16,24 @@
       "message": "Rebased",
       "revId": "02b95b274782493858716718db5a0e21a9237490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d548da1_0da9f660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-15T18:32:53Z",
+      "side": 1,
+      "message": "Thanks. Looks like some more stubs are needed for the Capture tool",
+      "parentUuid": "6ad55aee_55466a9c",
+      "revId": "02b95b274782493858716718db5a0e21a9237490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
