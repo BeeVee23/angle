@@ -518,6 +518,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8060bb8_8540cf93",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-15T21:20:29Z",
+      "side": 1,
+      "message": "Thanks, though I still believe the right thing to do is to store the requested compression in `TextureState`. Even with `mImage-\u003esetCompressionCtrl(nullptr)`, the code is hard to verify (now and in the future), because a temporary state is set in one place, reset in another... it\u0027s easy to break this IMO.\n\nIf the attrib list is processed and the derived info is stored in `TextureState`, the code will be simpler to understand and maintain.",
+      "parentUuid": "50bfa2a1_dec34a97",
+      "revId": "e0a02eeacc1bbd8346627e1650c2883810aadce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb44077f_65e984f9",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 1
