@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1410e3_00483787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-15T02:05:15Z",
+      "side": 1,
+      "message": "Yes, Angle already has `CompressedTextureASTCSliced3DTest*` related tests.",
+      "parentUuid": "49bc2a87_1553a676",
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3de0b826_79bb76c1",
