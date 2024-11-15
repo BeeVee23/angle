@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "433f31f6_33695329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2024-11-15T09:01:22Z",
+      "side": 1,
+      "message": "Many thanks for your review, I have modified the code according to comments, and passed the CQ Dry run.",
+      "parentUuid": "a67c5424_110cdbd8",
+      "revId": "a5c713f0197316fdbb7e4cc5d1396ad7f3cc2ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1c35b5f_bb227bc8",
