@@ -52,6 +52,24 @@
       "parentUuid": "7d548da1_0da9f660",
       "revId": "02b95b274782493858716718db5a0e21a9237490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c8c41b_be32e1cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-16T02:43:05Z",
+      "side": 1,
+      "message": "It\u0027s the capture function for the `attrib_list` that\u0027s missing. Because it\u0027s a pointer, the autogen script doesn\u0027t know how to take data out of it. So it generates the header, but not the cpp. You\u0027d have to implement that in `capture_gles_ext_params.cpp`, which can be `UNIMPLEMENTED()` until we need to do one day support the extension for capture.",
+      "parentUuid": "69746d4f_64e7d1c2",
+      "revId": "02b95b274782493858716718db5a0e21a9237490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
