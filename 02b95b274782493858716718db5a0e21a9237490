@@ -34,6 +34,24 @@
       "parentUuid": "6ad55aee_55466a9c",
       "revId": "02b95b274782493858716718db5a0e21a9237490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69746d4f_64e7d1c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-16T02:20:24Z",
+      "side": 1,
+      "message": "Something wrong with ./scripts/run_code_generation.py? or need run other script? I noticed there is a capture function implementation missing, but it\u0027s auto generated.\nninja: Entering directory `out/android/\u0027\n[2014/2015] SOLINK ./libGLESv2_with_capture_angle.so\nFAILED: libGLESv2_with_capture_angle.so libGLESv2_with_capture_angle.so.TOC lib.unstripped/libGLESv2_with_capture_angle.so\n\"python3\" \"../../build/toolchain/gcc_solink_wrapper.py\" --readelf\u003d\"../../third_party/llvm-build/Release+Asserts/bin/llvm-readelf\" --nm\u003d\"../../third_party/llvm-build/Release+Asserts/bin/llvm-nm\" --strip\u003d../../third_party/llvm-build/Release+Asserts/bin/llvm-strip  --sofile\u003d\"./lib.unstripped/libGLESv2_with_capture_angle.so\" --tocfile\u003d\"./libGLESv2_with_capture_angle.so.TOC\" --output\u003d\"./libGLESv2_with_capture_angle.so\" -- ../../third_party/llvm-build/Release+Asserts/bin/clang++ -shared -Wl,-soname\u003d\"libGLESv2_with_capture_angle.so\" -Werror -fuse-ld\u003dlld -Wl,--fatal-warnings -Wl,--build-id\u003dfast -fPIC -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--color-diagnostics -fexperimental-relative-c++-abi-vtables -Wl,--no-rosegment -Wl,--undefined-version -Wl,--no-call-graph-profile-sort -Wl,--exclude-libs\u003dlibvpx_assembly_arm.a -Wl,-z,max-page-size\u003d16384 --target\u003daarch64-linux-android29 -Wl,-mllvm,-enable-machine-outliner\u003dnever -no-canonical-prefixes -Wl,--gc-sections -Wl,-z,defs -Wl,--as-needed --unwindlib\u003dnone -nostdlib++ --sysroot\u003d../../third_party/android_toolchain/ndk/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Wl,--build-id -o \"./lib.unstripped/libGLESv2_with_capture_angle.so\" @\"./libGLESv2_with_capture_angle.so.rsp\"\nld.lld: error: undefined symbol: gl::CaptureTexStorageAttribs2DEXT_attrib_list(gl::State const\u0026, bool, unsigned int, int, unsigned int, int, int, int const*, angle::ParamCapture*)\n\u003e\u003e\u003e referenced by capture_gles_ext_autogen.cpp:9237 (../../src/libANGLE/capture/capture_gles_ext_autogen.cpp:9237)\n\u003e\u003e\u003e               obj/libANGLE_with_capture/capture_gles_ext_autogen.o:(gl::CaptureTexStorageAttribs2DEXT(gl::State const\u0026, bool, unsigned int, int, unsigned int, int, int, int const*))\nld.lld: error: undefined symbol: gl::CaptureTexStorageAttribs3DEXT_attrib_list(gl::State const\u0026, bool, unsigned int, int, unsigned int, int, int, int, int const*, angle::ParamCapture*)\n\u003e\u003e\u003e referenced by capture_gles_ext_autogen.cpp:9277 (../../src/libANGLE/capture/capture_gles_ext_autogen.cpp:9277)\n\u003e\u003e\u003e               obj/libANGLE_with_capture/capture_gles_ext_autogen.o:(gl::CaptureTexStorageAttribs3DEXT(gl::State const\u0026, bool, unsigned int, int, unsigned int, int, int, int, int const*))\nclang++: error: linker command failed with exit code 1 (use -v to see invocation)\n[2015/2015] CXX obj/libANGLE_vulkan_secondaries_with_capture/capture_gles_ext_autogen.o\nninja: build stopped: subcommand failed.",
+      "parentUuid": "7d548da1_0da9f660",
+      "revId": "02b95b274782493858716718db5a0e21a9237490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
