@@ -35,8 +35,7 @@ namespace sh
 //        auto _3 = _1[_2] + 1; // Index operator remains in (+) expr here.
 //        foo(_3);
 //
-[[nodiscard]] bool SeparateCompoundExpressions(TCompiler &compiler,
-                                               TIntermBlock &root);
+[[nodiscard]] bool SeparateCompoundExpressions(TCompiler &compiler, TIntermBlock &root);
 
 }  // namespace sh
 

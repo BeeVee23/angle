@@ -258,7 +258,7 @@ class Separator : public TIntermRebuild
         }
         auto &bindingMap = getCurrBindingMap();
         auto *var        = CreateTempVariable(&mSymbolTable, &newExpr.getType(), EvqTemporary);
-        auto *decl = new TIntermDeclaration(var, &newExpr);
+        auto *decl       = new TIntermDeclaration(var, &newExpr);
         pushStmt(*decl);
         mExprMap[&oldExpr] = new TIntermSymbol(var);
         bindingMap[var]    = decl;
@@ -644,8 +644,7 @@ class Separator : public TIntermRebuild
 
 ////////////////////////////////////////////////////////////////////////////////
 
-bool sh::SeparateCompoundExpressions(TCompiler &compiler,
-                                     TIntermBlock &root)
+bool sh::SeparateCompoundExpressions(TCompiler &compiler, TIntermBlock &root)
 {
     if (!PrePass(compiler).rebuildRoot(root))
     {

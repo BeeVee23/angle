@@ -49,7 +49,7 @@ class ShaderCompileTreeTest : public testing::Test
     ShCompileOptions mCompileOptions;
 
     TranslatorESSL *mTranslator = nullptr;
-    TIntermBlock *mASTRoot = nullptr;
+    TIntermBlock *mASTRoot      = nullptr;
 
   private:
     angle::PoolAllocator mAllocator;
