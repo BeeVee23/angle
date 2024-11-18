@@ -1176,8 +1176,6 @@ void DisplayMtl::initializeTextureCaps() const
     mNativeExtensions.readDepthNV         = false;
     mNativeExtensions.readStencilNV       = false;
     mNativeExtensions.depthBufferFloat2NV = false;
-    // Not support GL_OES_required_internalformat on Mtl backend temporarily.
-    mNativeExtensions.requiredInternalformatOES = false;
 }
 
 void DisplayMtl::initializeLimitations()
