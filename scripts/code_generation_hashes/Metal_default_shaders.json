@@ -2,7 +2,7 @@
   "src/libANGLE/renderer/angle_format.py":
     "05a7b6a36cc256096f5f4da06fa339db",
   "src/libANGLE/renderer/angle_format_map.json":
-    "16c50a6c2e1ed3c647e11f8184d55006",
+    "80d49cc88ff75b7978d84778c532551f",
   "src/libANGLE/renderer/gen_angle_format_table.py":
     "dfaab1331e585707958f5dff7e766a03",
   "src/libANGLE/renderer/metal/shaders/blit.metal":
@@ -22,9 +22,9 @@
   "src/libANGLE/renderer/metal/shaders/gen_mtl_internal_shaders.py":
     "5208b2c20cbe03a06aa6278b41aa654d",
   "src/libANGLE/renderer/metal/shaders/mtl_internal_shaders_autogen.metal":
-    "80b5f038bdaf49369224c17ff4bc8702",
+    "d246e94969d3dc6703b73e83b1b2bb77",
   "src/libANGLE/renderer/metal/shaders/mtl_internal_shaders_src_autogen.h":
-    "1b6b81f167bce461840d151f465be321",
+    "2a85e6769571201e43e3c56054185de0",
   "src/libANGLE/renderer/metal/shaders/rewrite_indices.metal":
     "a29210b023ed3393e1342d94e338d449",
   "src/libANGLE/renderer/metal/shaders/visibility.metal":
