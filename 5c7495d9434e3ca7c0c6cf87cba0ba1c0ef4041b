@@ -213,6 +213,24 @@
       "parentUuid": "65828a17_2f58d9c1",
       "revId": "5c7495d9434e3ca7c0c6cf87cba0ba1c0ef4041b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e9b19b_29c61b7b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5367,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-18T14:10:26Z",
+      "side": 1,
+      "message": "I have removed `supportsPartialPipelineCacheData ` feature and `DecompressPartialBlob` from this CL.\n\nSo now this CL only improves usage of the `ErasePipelineCacheVkChunks()` method (this was a side effect of the original CL).\n\n`DecompressPartialBlob` was moved to a separate CL.",
+      "parentUuid": "7c8d6da4_a1c89997",
+      "revId": "5c7495d9434e3ca7c0c6cf87cba0ba1c0ef4041b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
