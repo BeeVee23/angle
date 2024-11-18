@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9162ea76_ea4ab9e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-18T15:09:16Z",
+      "side": 1,
+      "message": "Thank you for the fix! Would you please include an end2end test in `LineLoopTest.cpp` so this doesn\u0027t accidentally get broken in the future?",
+      "revId": "eb056498ba2643ef56f222e68f04bef389012bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
