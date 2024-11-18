@@ -314,6 +314,36 @@ void LoadL16FToRGBA16F(const ImageLoadContext &context,
     }
 }
 
+void LoadLA8ToRGBA4(const ImageLoadContext &context,
+                    size_t width,
+                    size_t height,
+                    size_t depth,
+                    const uint8_t *input,
+                    size_t inputRowPitch,
+                    size_t inputDepthPitch,
+                    uint8_t *output,
+                    size_t outputRowPitch,
+                    size_t outputDepthPitch)
+{
+    for (size_t z = 0; z < depth; z++)
+    {
+        for (size_t y = 0; y < height; y++)
+        {
+            const uint8_t *source =
+                priv::OffsetDataPointer<uint8_t>(input, y, z, inputRowPitch, inputDepthPitch);
+            uint8_t *dest =
+                priv::OffsetDataPointer<uint8_t>(output, y, z, outputRowPitch, outputDepthPitch);
+            for (size_t x = 0; x < width; x++)
+            {
+                uint8_t l       = source[2 * x + 0] >> 4;
+                uint8_t a       = source[2 * x + 1] >> 4;
+                dest[4 * x + 0] = l | l << 4;
+                dest[4 * x + 1] = l | a << 4;
+            }
+        }
+    }
+}
+
 void LoadLA8ToRGBA8(const ImageLoadContext &context,
                     size_t width,
                     size_t height,
