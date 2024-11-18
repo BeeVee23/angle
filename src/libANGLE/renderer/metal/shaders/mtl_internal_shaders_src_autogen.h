@@ -12,7 +12,7 @@ static char gDefaultMetallibSrc[] = R"(
 # 1 "temp_master_source.metal"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
-# 469 "<built-in>" 3
+# 435 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "temp_master_source.metal" 2
@@ -1600,6 +1600,7 @@ enum
     L16_FLOAT,
     L32A32_FLOAT,
     L32_FLOAT,
+    L4A4_UNORM,
     L8A8_UNORM,
     L8_UNORM,
     PALETTE4_R4G4B4A4_UNORM,

@@ -1842,15 +1842,6 @@
                 "VkDevice supports VK_EXT_image_compression_control"
             ],
             "issue": "https://anglebug.com/352364583"
-        },
-        {
-            "name": "supports_required_internalformat",
-            "category": "Features",
-            "description": [
-                "VkDevice supports GL_OES_required_internalformat extension."
-            ],
-            "issue": "https://anglebug.com/364069034"
-
         }
     ]
 }
