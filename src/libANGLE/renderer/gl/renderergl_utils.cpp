@@ -2039,9 +2039,6 @@ void GenerateCaps(const FunctionsGL *functions,
         extensions->renderSnormEXT = false;
     }
 
-    // Not support GL_OES_required_internalformat on GL backend temporarily.
-    extensions->requiredInternalformatOES = false;
-
     constexpr uint32_t kRequiredClipDistances                = 8;
     constexpr uint32_t kRequiredCullDistances                = 8;
     constexpr uint32_t kRequiredCombinedClipAndCullDistances = 8;

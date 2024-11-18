@@ -402,10 +402,6 @@ void Renderer::ensureCapsInitialized() const
     // Enable EXT_texture_type_2_10_10_10_REV
     mNativeExtensions.textureType2101010REVEXT = true;
 
-    // Enable GL_OES_required_internalformat
-    mNativeExtensions.requiredInternalformatOES =
-        getFeatures().supportsRequiredInternalformat.enabled;
-
     // Enable EXT_texture_mirror_clamp_to_edge
     mNativeExtensions.textureMirrorClampToEdgeEXT =
         getFeatures().supportsSamplerMirrorClampToEdge.enabled;
