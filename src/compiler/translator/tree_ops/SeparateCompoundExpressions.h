@@ -9,8 +9,6 @@
 
 #include "common/angleutils.h"
 #include "compiler/translator/Compiler.h"
-#include "compiler/translator/msl/IdGen.h"
-#include "compiler/translator/msl/SymbolEnv.h"
 
 namespace sh
 {
@@ -38,8 +36,6 @@ namespace sh
 //        foo(_3);
 //
 [[nodiscard]] bool SeparateCompoundExpressions(TCompiler &compiler,
-                                               SymbolEnv &symbolEnv,
-                                               IdGen &idGen,
                                                TIntermBlock &root);
 
 }  // namespace sh

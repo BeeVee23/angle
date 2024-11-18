@@ -131,21 +131,22 @@ void ShaderCompileTreeTest::TearDown()
     mAllocator.pop();
 }
 
-bool ShaderCompileTreeTest::compile(const std::string &shaderString)
+testing::AssertionResult ShaderCompileTreeTest::compile(const std::string &shaderString)
 {
     const char *shaderStrings[] = {shaderString.c_str()};
     mASTRoot            = mTranslator->compileTreeForTesting(shaderStrings, 1, mCompileOptions);
     TInfoSink &infoSink = mTranslator->getInfoSink();
     mInfoLog            = infoSink.info.c_str();
-    return mASTRoot != nullptr;
+    if (mASTRoot == nullptr)
+    {
+        return testing::AssertionFailure() << "Shader compilation failed:\n" << mInfoLog;
+    }
+    return testing::AssertionSuccess();
 }
 
 void ShaderCompileTreeTest::compileAssumeSuccess(const std::string &shaderString)
 {
-    if (!compile(shaderString))
-    {
-        FAIL() << "Shader compilation into ESSL failed, log:\n" << mInfoLog;
-    }
+    EXPECT_TRUE(compile(shaderString));
 }
 
 bool ShaderCompileTreeTest::hasWarning() const

@@ -32,8 +32,8 @@ class ShaderCompileTreeTest : public testing::Test
 
     void TearDown() override;
 
-    // Return true when compilation succeeds
-    bool compile(const std::string &shaderString);
+    // Return success when compilation succeeds.
+    testing::AssertionResult compile(const std::string &shaderString);
     void compileAssumeSuccess(const std::string &shaderString);
 
     bool hasWarning() const;
@@ -48,11 +48,10 @@ class ShaderCompileTreeTest : public testing::Test
     std::string mInfoLog;
     ShCompileOptions mCompileOptions;
 
-    TIntermBlock *mASTRoot;
+    TranslatorESSL *mTranslator = nullptr;
+    TIntermBlock *mASTRoot = nullptr;
 
   private:
-    TranslatorESSL *mTranslator;
-
     angle::PoolAllocator mAllocator;
 };
 
