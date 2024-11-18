@@ -5347,12 +5347,6 @@ void Context::texImage2D(TextureTarget target,
 {
     ANGLE_CONTEXT_TRY(syncStateForTexImage());
 
-    // Replace GL_RGB10_EXT with GL_RGB10_UNORM_ANGLEX, will fix the gap in other angle issue.
-    if (internalformat == GL_RGB10_EXT)
-    {
-        internalformat = GL_RGB10_UNORM_ANGLEX;
-    }
-
     gl::Buffer *unpackBuffer = mState.getTargetBuffer(gl::BufferBinding::PixelUnpack);
 
     Extents size(width, height, 1);
