@@ -430,7 +430,7 @@ static bool DetermineTextureFormat2101010Support(const TextureCapsMap &textureCa
     // GL_EXT_texture_type_2_10_10_10_REV specifies both RGBA and RGB support.
     constexpr GLenum requiredFormats[] = {
         GL_RGB10_A2,
-        GL_RGB10_UNORM_ANGLEX,
+        GL_RGB10_EXT,
     };
 
     return GetFormatSupport(textureCaps, requiredFormats, true, true, false, false, false);
