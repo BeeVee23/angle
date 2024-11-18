@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00578b66_f01238a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-18T18:52:39Z",
+      "side": 1,
+      "message": "Thanks for pointing it out, please take a look again.",
+      "parentUuid": "59c68fcd_3605db84",
+      "revId": "1042cea8745fe8685983b8753e38f92cdb768220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91aea12a_f2f0ab09",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-11-18T15:17:34Z",
       "side": 1,
       "message": "This should generate `INVALID_OPERATION` but it seems that the relevant validation is missing.",
+      "revId": "1042cea8745fe8685983b8753e38f92cdb768220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b2b56b_8ac487e4",
+        "filename": "src/tests/gl_tests/ReadOnlyFeedbackLoopTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-18T18:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91aea12a_f2f0ab09",
       "revId": "1042cea8745fe8685983b8753e38f92cdb768220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
