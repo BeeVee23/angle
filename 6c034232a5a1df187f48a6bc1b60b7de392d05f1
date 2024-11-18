@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "111dd247_53897d95",
+        "filename": "src/libANGLE/formatutils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-18T15:00:04Z",
+      "side": 1,
+      "message": "I suspect this is not what you\u0027d really want, is this trying to exclude d3d? What prompted this?",
+      "revId": "6c034232a5a1df187f48a6bc1b60b7de392d05f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
