@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ddbc4e_ef64ff9e",
+        "filename": "src/libANGLE/CLContext.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-18T20:11:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07d479c4_dcbca05f",
+      "revId": "90972a7b01679f04099000c7cd4500ebec25fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7688985_22a160f3",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Ack. Will update",
       "parentUuid": "f7688985_22a160f3",
+      "revId": "90972a7b01679f04099000c7cd4500ebec25fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4da7277_9766e000",
+        "filename": "src/libANGLE/CLContext.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-18T20:11:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f65ae8d_2f10b2d2",
       "revId": "90972a7b01679f04099000c7cd4500ebec25fbc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
