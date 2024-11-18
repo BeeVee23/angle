@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2327c0_9fbd06ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-18T20:37:44Z",
+      "side": 1,
+      "message": "Need third_party/rust/cxx in particular, but there doesn\u0027t seem to be a way to only pull that one in.",
+      "revId": "28847886f509f20930658933cbd658c6fe9d6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
