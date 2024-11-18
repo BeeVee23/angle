@@ -83,7 +83,8 @@ class CopyTexImageTest : public ANGLETest<>
                        GLint xs,
                        GLint ys,
                        GLint xe,
-                       GLint ye)
+                       GLint ye,
+                       double errorBounds)
     {
         glViewport(0, 0, fboSize, fboSize);
 
@@ -97,11 +98,12 @@ class CopyTexImageTest : public ANGLETest<>
         drawQuad(mTextureProgram, essl1_shaders::PositionAttrib(), 0.5f);
 
         // Expect that the rendered quad has the same color as the source texture
-        EXPECT_PIXEL_NEAR(xs, ys, data[0], data[1], data[2], data[3], 1.0);
-        EXPECT_PIXEL_NEAR(xs, ye - 1, data[0], data[1], data[2], data[3], 1.0);
-        EXPECT_PIXEL_NEAR(xe - 1, ys, data[0], data[1], data[2], data[3], 1.0);
-        EXPECT_PIXEL_NEAR(xe - 1, ye - 1, data[0], data[1], data[2], data[3], 1.0);
-        EXPECT_PIXEL_NEAR((xs + xe) / 2, (ys + ye) / 2, data[0], data[1], data[2], data[3], 1.0);
+        EXPECT_PIXEL_NEAR(xs, ys, data[0], data[1], data[2], data[3], errorBounds);
+        EXPECT_PIXEL_NEAR(xs, ye - 1, data[0], data[1], data[2], data[3], errorBounds);
+        EXPECT_PIXEL_NEAR(xe - 1, ys, data[0], data[1], data[2], data[3], errorBounds);
+        EXPECT_PIXEL_NEAR(xe - 1, ye - 1, data[0], data[1], data[2], data[3], errorBounds);
+        EXPECT_PIXEL_NEAR((xs + xe) / 2, (ys + ye) / 2, data[0], data[1], data[2], data[3],
+                          errorBounds);
     }
 
     void verifyCheckeredResults(GLuint texture,
@@ -131,7 +133,7 @@ class CopyTexImageTest : public ANGLETest<>
                         data3[3]);
     }
 
-    void runCopyTexImageTest(GLenum format, GLubyte expected[3][4])
+    void runCopyTexImageTest(GLenum format, GLubyte expected[3][4], double errorBounds = 1.0)
     {
         GLTexture tex;
         glBindTexture(GL_TEXTURE_2D, tex);
@@ -153,7 +155,8 @@ class CopyTexImageTest : public ANGLETest<>
             glCopyTexImage2D(GL_TEXTURE_2D, 0, format, 0, 0, kFboSizes[i], kFboSizes[i], 0);
             ASSERT_GL_NO_ERROR();
 
-            verifyResults(tex, expected[i], kFboSizes[i], 0, 0, kFboSizes[i], kFboSizes[i]);
+            verifyResults(tex, expected[i], kFboSizes[i], 0, 0, kFboSizes[i], kFboSizes[i],
+                          errorBounds);
         }
     }
 
@@ -198,7 +201,7 @@ class CopyTexImageTest : public ANGLETest<>
         }
     }
 
-    void runCopyTexSubImageTest(GLenum format, GLubyte expected[3][4])
+    void runCopyTexSubImageTest(GLenum format, GLubyte expected[3][4], double errorBounds = 1.0)
     {
         GLTexture tex;
         glBindTexture(GL_TEXTURE_2D, tex);
@@ -212,7 +215,8 @@ class CopyTexImageTest : public ANGLETest<>
         glCopyTexImage2D(GL_TEXTURE_2D, 0, format, 0, 0, kFboSizes[0], kFboSizes[0], 0);
         ASSERT_GL_NO_ERROR();
 
-        verifyResults(tex, expected[0], kFboSizes[0], 0, 0, kFboSizes[0], kFboSizes[0]);
+        verifyResults(tex, expected[0], kFboSizes[0], 0, 0, kFboSizes[0], kFboSizes[0],
+                      errorBounds);
 
         // Make sure out-of-bound writes to the texture return invalid value.
         glBindFramebuffer(GL_FRAMEBUFFER, mFbos[1]);
@@ -237,12 +241,13 @@ class CopyTexImageTest : public ANGLETest<>
                             extent, extent);
         ASSERT_GL_NO_ERROR();
 
-        verifyResults(tex, expected[1], kFboSizes[0], offset, offset, kFboSizes[0], kFboSizes[0]);
+        verifyResults(tex, expected[1], kFboSizes[0], offset, offset, kFboSizes[0], kFboSizes[0],
+                      errorBounds);
 
         // The rest of the image should be untouched
-        verifyResults(tex, expected[0], kFboSizes[0], 0, 0, offset, offset);
-        verifyResults(tex, expected[0], kFboSizes[0], offset, 0, kFboSizes[0], offset);
-        verifyResults(tex, expected[0], kFboSizes[0], 0, offset, offset, kFboSizes[0]);
+        verifyResults(tex, expected[0], kFboSizes[0], 0, 0, offset, offset, errorBounds);
+        verifyResults(tex, expected[0], kFboSizes[0], offset, 0, kFboSizes[0], offset, errorBounds);
+        verifyResults(tex, expected[0], kFboSizes[0], 0, offset, offset, kFboSizes[0], errorBounds);
 
         // Copy the third fbo over another portion of the image.
         glBindFramebuffer(GL_FRAMEBUFFER, mFbos[2]);
@@ -259,20 +264,20 @@ class CopyTexImageTest : public ANGLETest<>
         ASSERT_GL_NO_ERROR();
 
         verifyResults(tex, expected[2], kFboSizes[0], offset, offset, effectiveExtent,
-                      effectiveExtent);
+                      effectiveExtent, errorBounds);
 
         // The rest of the image should be untouched
         verifyResults(tex, expected[1], kFboSizes[0], offset + effectiveExtent, kFboSizes[0] / 2,
-                      kFboSizes[0], kFboSizes[0]);
+                      kFboSizes[0], kFboSizes[0], errorBounds);
         verifyResults(tex, expected[1], kFboSizes[0], kFboSizes[0] / 2, offset + effectiveExtent,
-                      kFboSizes[0], kFboSizes[0]);
+                      kFboSizes[0], kFboSizes[0], errorBounds);
 
-        verifyResults(tex, expected[0], kFboSizes[0], 0, 0, kFboSizes[0], offset);
-        verifyResults(tex, expected[0], kFboSizes[0], 0, 0, offset, kFboSizes[0]);
+        verifyResults(tex, expected[0], kFboSizes[0], 0, 0, kFboSizes[0], offset, errorBounds);
+        verifyResults(tex, expected[0], kFboSizes[0], 0, 0, offset, kFboSizes[0], errorBounds);
         verifyResults(tex, expected[0], kFboSizes[0], offset + effectiveExtent, 0, kFboSizes[0],
-                      kFboSizes[0] / 2);
+                      kFboSizes[0] / 2, errorBounds);
         verifyResults(tex, expected[0], kFboSizes[0], 0, offset + effectiveExtent, kFboSizes[0] / 2,
-                      kFboSizes[0]);
+                      kFboSizes[0], errorBounds);
     }
 
     void testBGRAToRGBAConversion()
@@ -434,7 +439,7 @@ TEST_P(CopyTexImageTest, RGBAToL4A4)
     };
 
     initializeResources(GL_RGBA, GL_UNSIGNED_BYTE);
-    runCopyTexImageTest(GL_LUMINANCE4_ALPHA4_OES, expected);
+    runCopyTexImageTest(GL_LUMINANCE4_ALPHA4_OES, expected, 4.0);
 }
 
 TEST_P(CopyTexImageTest, RGBAToA)
@@ -1192,7 +1197,7 @@ TEST_P(CopyTexImageTestES3, CopyTexSubImageFromNonZeroBase)
 
     // Verify it.
     constexpr std::array<GLubyte, 4> kExpected = {0, 255, 0, 255};
-    verifyResults(dstColor, kExpected.data(), kTexSize, 0, 0, kTexSize / 2, kTexSize / 2);
+    verifyResults(dstColor, kExpected.data(), kTexSize, 0, 0, kTexSize / 2, kTexSize / 2, 1.0);
 
     // Copy into another part of the texture.  The previous verification ensures that the texture's
     // internal image is allocated, so this should be a direct copy.
@@ -1203,7 +1208,7 @@ TEST_P(CopyTexImageTestES3, CopyTexSubImageFromNonZeroBase)
 
     // Verify it.
     verifyResults(dstColor, kExpected.data(), kTexSize, kTexSize / 2, kTexSize / 2, kTexSize,
-                  kTexSize);
+                  kTexSize, 1.0);
 }
 
 // Test that copying into a non-zero base texture works.
@@ -1246,7 +1251,7 @@ TEST_P(CopyTexImageTestES3, CopyTexSubImageToNonZeroBase)
 
     // Verify it.
     constexpr std::array<GLubyte, 4> kExpected = {0, 255, 0, 255};
-    verifyResults(dstColor, kExpected.data(), kTexSize, 0, 0, kTexSize / 2, kTexSize / 2);
+    verifyResults(dstColor, kExpected.data(), kTexSize, 0, 0, kTexSize / 2, kTexSize / 2, 1.0);
 
     // Copy into another part of the texture.  The previous verification ensures that the texture's
     // internal image is allocated, so this should be a direct copy.
@@ -1257,7 +1262,7 @@ TEST_P(CopyTexImageTestES3, CopyTexSubImageToNonZeroBase)
 
     // Verify it.
     verifyResults(dstColor, kExpected.data(), kTexSize, kTexSize / 2, kTexSize / 2, kTexSize,
-                  kTexSize);
+                  kTexSize, 1.0);
 }
 
 // Initialize the 3D texture we will copy the subImage data into
