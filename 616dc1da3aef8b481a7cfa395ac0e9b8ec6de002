@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61b82fd_86e58602",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-18T19:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8afff8fa_3e2bf5dd",
+      "range": {
+        "startLine": 14,
+        "startChar": 50,
+        "endLine": 14,
+        "endChar": 68
+      },
+      "revId": "616dc1da3aef8b481a7cfa395ac0e9b8ec6de002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dda8a9cb_542c6fb3",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-18T19:03:01Z",
       "side": 1,
       "message": "This list should also include `GL_DEPTH_COMPONENT32_OES` but it\u0027s better to replace it with `formatInfo.isDepthOrStencil()`.",
+      "range": {
+        "startLine": 1539,
+        "startChar": 8,
+        "endLine": 1541,
+        "endChar": 86
+      },
+      "revId": "616dc1da3aef8b481a7cfa395ac0e9b8ec6de002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bdb45f4_a90646b6",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-18T19:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dda8a9cb_542c6fb3",
       "range": {
         "startLine": 1539,
         "startChar": 8,
