@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e515d3e_8e0f0ce2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-18T19:37:49Z",
+      "side": 1,
+      "message": "nit: extra underscore",
+      "range": {
+        "startLine": 14,
+        "startChar": 50,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "ed39daafbe0d9a2add706eb8d93647d0d0f2798b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
