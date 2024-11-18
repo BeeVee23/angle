@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194a40e7_c587fb2f",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-18T15:28:38Z",
+      "side": 0,
+      "message": "I have a question, should `GL_MIN_SAMPLE_SAHDING_VALUE` keep its value after `glDisable(GL_SAMPLE_SHADING)`. Or should it be reset to 0?",
+      "revId": "7483897cc3b7530601f01307b4ddea4382f9e972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

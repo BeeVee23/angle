@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e600fca8_cfbdb9f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-18T15:28:38Z",
+      "side": 1,
+      "message": "Thanks for the fix, please add a regression test.",
+      "revId": "79cb3bf0994e7e9ce9a04e49f95a087ba1412477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
