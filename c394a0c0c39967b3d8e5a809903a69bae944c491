@@ -40,6 +40,30 @@
       ],
       "revId": "c394a0c0c39967b3d8e5a809903a69bae944c491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598f30ee_5d7dcc54",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-18T20:00:15Z",
+      "side": 1,
+      "message": "Done + Rebased.",
+      "parentUuid": "c172d478_abe3b078",
+      "range": {
+        "startLine": 189,
+        "startChar": 17,
+        "endLine": 189,
+        "endChar": 44
+      },
+      "revId": "c394a0c0c39967b3d8e5a809903a69bae944c491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
