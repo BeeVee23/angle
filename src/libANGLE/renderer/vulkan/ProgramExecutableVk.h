@@ -311,6 +311,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
                                  bool isTransformFeedbackActiveUnpaused,
                                  TransformFeedbackVk *transformFeedbackVk);
     void onProgramBind();
+    void onProgramUnbind();
 
     const ShaderInterfaceVariableInfoMap &getVariableInfoMap() const { return mVariableInfoMap; }
 

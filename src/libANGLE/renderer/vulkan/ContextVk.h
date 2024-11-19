@@ -1582,6 +1582,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // at the end of the command buffer to make that write available to the host.
     bool mIsAnyHostVisibleBufferWritten;
 
+    ProgramExecutableVk *mCurrentProgramExecutable;
+
     // This info is used in the descriptor update step.
     gl::ActiveTextureArray<TextureVk *> mActiveTextures;
 
