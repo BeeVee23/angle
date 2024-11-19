@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "327005f8_3899eba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T19:42:06Z",
+      "side": 1,
+      "message": "What happens for uses cases where there is no particular frame to tie things to? For example Chromium only does offscreen rendering, OpenCL doesn\u0027t have frames, etc.",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfa5334_08864051",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 4447,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T19:42:06Z",
+      "side": 1,
+      "message": "Super nit: \"nuke\" is redundant with destroy in the same sentence\n\n```suggestion\n    // Destroy LRU list and the SharedDescriptorSetCacheKey.\n```",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7f1ed3a_9d92aaff",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 23
@@ -14,6 +48,40 @@
       "writtenOn": "2024-11-19T18:58:25Z",
       "side": 1,
       "message": "Do we want to use `continue` here instead? Is it guaranteed that if one descriptoSet resource used in the same frame is not finished execution on GPU, then all other descriptorSet resources used in the same frame are not finished by GPU, either?",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eddc5dc1_3330c372",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 4541,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T19:42:06Z",
+      "side": 1,
+      "message": "Unless this is also marked as used in \"current frame\", doesn\u0027t this reordering break LRU?\n\nA good helper function could be one that walks the list and makes sure the timestamps are monotonic, and you can `ASSERT(that_function())` in a few places where the list is manipulated to make sure LRU-ness is never broken.",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79666da_659b47ef",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T19:42:06Z",
+      "side": 1,
+      "message": "Please use a real struct, `pair` ends up hurting readability with `.first`, `.second` everywhere",
       "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
