@@ -16,6 +16,24 @@
       "message": "I haven\u0027t missed this, but assumed we need to wait for a resolution on the previous change. Is that right, or is this change independent?",
       "revId": "234507439633099c8e08318b0056cc5a9f82271c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db39c168_e30ae2e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-19T16:34:43Z",
+      "side": 1,
+      "message": "You are right.\n\nThis change requires the previous fix and assumes that ANI may be called from multiple threads.\n\nIf we decide to remove multi threading support (since it is not required in the current code and has bugs) then both CLs may be replaced with a single CL that removes mutex and atomic plus some refactoring (because current code makes harder to implement future changes).",
+      "parentUuid": "12406867_28b77b19",
+      "revId": "234507439633099c8e08318b0056cc5a9f82271c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
