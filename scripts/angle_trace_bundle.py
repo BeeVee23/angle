@@ -28,6 +28,7 @@ import os
 import subprocess
 import sys
 import zipfile
+from datetime import datetime
 
 # {gn_dir}/angle_trace_tests has vpython in wrapper shebangs, call our runner directly
 RUN_TESTS_TEMPLATE = r'''#!/bin/bash
@@ -44,6 +45,66 @@ RUN_TRACE_TEMPLATE = r'''#!/bin/bash
 cd "$(dirname "$0")"
 ./_run_tests.sh --filter='TraceTest.{trace_name}' --verbose --fixed-test-time-with-warmup 10
 '''
+
+
+RUN_TRACE_BUNDLE_TEMPLATE = """
+import os
+import json
+import subprocess
+import time
+from datetime import datetime
+
+def run_test():
+    \"\"\"Executes the performance test script and measures its execution time.
+
+    Reads 'angle_version' from 'bundle_info.json' if available and passes it
+    to the test script.
+    \"\"\"
+
+    angle_version_arg = ""
+    bundle_info_path = "bundle_info.json"
+    with open(bundle_info_path, 'r') as f:
+	bundle_info = json.load(f)
+	angle_version = bundle_info.get("bundle_version_id")
+	if angle_version:
+	    angle_version_arg = f"--angle-version=\\\"{angle_version}\\\" "
+    print(f"angle_version_arg: {angle_version_arg}")
+
+    start_time = time.time()
+    current_date = datetime.now().strftime("%Y%m%d")
+
+    test_command = [
+        "python3",
+        "src/tests/restricted_traces/restricted_trace_perf.py",
+        "--fixedtime", "5",
+        "--custom-throttling-temp", "40",
+        "--min-battery-level", "50",
+        "--output-tag", f"onscreen.{current_date}",
+        "--loop-count", "5",
+        "--build-dir", "out/AndroidPerformance"
+    ]
+    if angle_version_arg:
+        test_command.append(angle_version_arg)
+
+    subprocess.run(test_command, check=True)
+
+    end_time = time.time()
+    execution_time = end_time - start_time
+    print(f"Test execution time: {execution_time:.2f} seconds")
+
+
+if __name__ == "__main__":
+    run_test()
+"""
+
+
+def get_git_revision_hash():
+    return subprocess.check_output(['git', 'rev-parse', 'HEAD']).decode('utf-8').strip()
+
+
+def get_gn_args(gn_dir):
+    with open(os.path.join(gn_dir, "args.gn"), "r") as f:
+        return f.read()
 
 
 def main():
@@ -84,7 +145,19 @@ def main():
     if not args.include_unstripped_libs:
         skipped_prefixes.append(os.path.join(gn_dir, 'lib.unstripped/'))
 
+    bundle_info = {
+        "bundle_version_id": get_git_revision_hash(),
+        "build_date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "gn_dir": args.gn_dir,
+        "gn_args": get_gn_args(args.gn_dir),
+        "trace_name": args.trace_name if args.trace_name else "None",
+        "included_unstripped_libs": args.include_unstripped_libs
+    }
+
     with zipfile.ZipFile(args.output_zip_file, 'w', zipfile.ZIP_DEFLATED, allowZip64=True) as fzip:
+        fzip.writestr('bundle_info.json', json.dumps(bundle_info, indent=4))
+        fzip.writestr('run_trace_tests.py', RUN_TRACE_TESTS_TEMPLATE)
+
         for fn in isolate_file_paths:
             path = os.path.normpath(os.path.join(gn_dir, fn))
             if any(path.startswith(p) for p in skipped_prefixes):
