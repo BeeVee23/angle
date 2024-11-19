@@ -20,6 +20,7 @@ void ReplayFrame1(void)
 {
     eglGetError();
     glGetError();
+    eglMakeCurrent(gEGLDisplay, gSurfaceMap2[1], gSurfaceMap2[1], gContextMap2[3]);
     glGetIntegerv(GL_CURRENT_PROGRAM, (GLint *)gReadBuffer);
     glGetIntegerv(GL_ARRAY_BUFFER_BINDING, (GLint *)gReadBuffer);
     glGetAttribLocation(gShaderProgramMap[1], "a_position");
