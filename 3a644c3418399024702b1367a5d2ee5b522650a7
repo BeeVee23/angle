@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "286319b5_658fd362",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T20:04:12Z",
+      "side": 1,
+      "message": "Thanks a lot!",
+      "parentUuid": "84d25250_3cfbfa27",
+      "revId": "3a644c3418399024702b1367a5d2ee5b522650a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2565be1f_5731f441",
@@ -65,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f9cbab_c3451aa4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5217,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T20:04:12Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "87d22e21_5ed43426",
+      "range": {
+        "startLine": 5217,
+        "startChar": 89,
+        "endLine": 5217,
+        "endChar": 99
+      },
+      "revId": "3a644c3418399024702b1367a5d2ee5b522650a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67e588fe_3fdaaece",
@@ -102,6 +144,30 @@
           ]
         }
       ],
+      "revId": "3a644c3418399024702b1367a5d2ee5b522650a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ff2b57_a33c15ff",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5220,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T20:04:12Z",
+      "side": 1,
+      "message": "Added some more details.",
+      "parentUuid": "67e588fe_3fdaaece",
+      "range": {
+        "startLine": 5219,
+        "startChar": 37,
+        "endLine": 5220,
+        "endChar": 57
+      },
       "revId": "3a644c3418399024702b1367a5d2ee5b522650a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
