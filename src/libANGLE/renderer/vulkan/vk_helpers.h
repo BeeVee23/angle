@@ -309,6 +309,18 @@ class DescriptorSetHelper final : public Resource
     void updateLastUsedFrame(uint32_t frame) { mLastUsedFrame = frame; }
     uint32_t getLastUsedFrame() const { return mLastUsedFrame; }
 
+    void setSharedCacheKey(const SharedDescriptorSetCacheKey &sharedCacheKey)
+    {
+        ASSERT(!mSharedCacheKey);
+        mSharedCacheKey = sharedCacheKey;
+    }
+    void clearSharedCacheKey() { mSharedCacheKey.reset(); }
+    const DescriptorSetDesc &getDesc() const
+    {
+        ASSERT(mSharedCacheKey);
+        return mSharedCacheKey->get()->mDesc;
+    }
+
   private:
     VkDescriptorSet mDescriptorSet;
     // So that DescriptorPoolHelper::resetGarbage can clear mPool weak pointer here
@@ -319,6 +331,8 @@ class DescriptorSetHelper final : public Resource
     DescriptorPoolPointer mPool;
     // The frame that it was last used.
     uint32_t mLastUsedFrame;
+    // The shared cache key associated with this
+    SharedDescriptorSetCacheKey mSharedCacheKey;
 };
 using DescriptorSetPointer = SharedPtr<DescriptorSetHelper>;
 using DescriptorSetList    = std::deque<DescriptorSetPointer>;
@@ -473,8 +487,7 @@ class DynamicDescriptorPool final : angle::NonCopyable
     VkDescriptorSetLayout mCachedDescriptorSetLayout;
 
     // LRU list for cache eviction: most recent used at front, least used at back.
-    using DescriptorSetLRUEntry = std::pair<SharedDescriptorSetCacheKey, DescriptorSetPointer>;
-    using DescriptorSetLRUList  = std::list<DescriptorSetLRUEntry>;
+    using DescriptorSetLRUList         = std::list<DescriptorSetPointer>;
     using DescriptorSetLRUListIterator = DescriptorSetLRUList::iterator;
     DescriptorSetLRUList mLRUList;
     // Tracks cache for descriptorSet. Note that cached DescriptorSet can be reuse even if it is GPU

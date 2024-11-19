@@ -4447,8 +4447,8 @@ void DynamicDescriptorPool::destroy(Renderer *renderer)
     // Destroy LRU list and SharedDescriptorSetCacheKey.
     for (auto it = mLRUList.begin(); it != mLRUList.end();)
     {
-        *(it->first).get() = nullptr;
-        it                 = mLRUList.erase(it);
+        (*it)->clearSharedCacheKey();
+        it = mLRUList.erase(it);
     }
     ASSERT(mLRUList.empty());
 
@@ -4505,7 +4505,7 @@ bool DynamicDescriptorPool::evictStaleDescriptorSets(Renderer *renderer, uint32_
     auto it = mLRUList.rbegin();
     while (it != mLRUList.rend())
     {
-        DescriptorSetPointer &descriptorSet = it->second;
+        DescriptorSetPointer &descriptorSet = *it;
         if (descriptorSet.unique())
         {
             // Stop if it is recently being used.
@@ -4519,7 +4519,7 @@ bool DynamicDescriptorPool::evictStaleDescriptorSets(Renderer *renderer, uint32_
                 break;
             }
             // Evict it from the cache and remove it from LRU list.
-            bool removed = mDescriptorSetCache.eraseDescriptorSet((*it->first)->mDesc);
+            bool removed = mDescriptorSetCache.eraseDescriptorSet((*it)->getDesc());
             ASSERT(removed);
 
             // Note that erase it from LRU list will "destroy" descriptorSet. Since we
@@ -4597,7 +4597,7 @@ angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     DescriptorSetLRUListIterator listIterator;
     if (mDescriptorSetCache.getDescriptorSet(desc, &listIterator))
     {
-        *descriptorSetOut     = listIterator->second;
+        *descriptorSetOut     = *listIterator;
         *newSharedCacheKeyOut = nullptr;
         // Move it to the front of the LRU list.
         mLRUList.splice(mLRUList.begin(), mLRUList, listIterator);
@@ -4642,7 +4642,8 @@ angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     SharedDescriptorSetCacheKey sharedCacheKey = CreateSharedDescriptorSetCacheKey(desc, this);
 
     // Add to the front of the LRU list and add list iterator to the cache
-    mLRUList.emplace_front(std::make_pair(sharedCacheKey, *descriptorSetOut));
+    (*descriptorSetOut)->setSharedCacheKey(sharedCacheKey);
+    mLRUList.emplace_front(*descriptorSetOut);
     mDescriptorSetCache.insertDescriptorSet(desc, mLRUList.begin());
     mCacheStats.missAndIncrementSize();
 
@@ -4675,7 +4676,7 @@ void DynamicDescriptorPool::releaseCachedDescriptorSet(Renderer *renderer,
     // Remove from the cache hash map. Note that we can't delete it until refcount goes to 0
     if (mDescriptorSetCache.eraseDescriptorSet(desc, &listIter))
     {
-        DescriptorSetPointer descriptorSet = std::move(listIter->second);
+        DescriptorSetPointer descriptorSet = std::move(*listIter);
         mCacheStats.decrementSize();
         mLRUList.erase(listIter);
 
@@ -4695,7 +4696,7 @@ void DynamicDescriptorPool::destroyCachedDescriptorSet(Renderer *renderer,
     // Remove from the cache hash map. Note that we can't delete it until refcount goes to 0
     if (mDescriptorSetCache.eraseDescriptorSet(desc, &listIter))
     {
-        DescriptorSetPointer descriptorSet = std::move(listIter->second);
+        DescriptorSetPointer descriptorSet = std::move(*listIter);
         mCacheStats.decrementSize();
         mLRUList.erase(listIter);
 
