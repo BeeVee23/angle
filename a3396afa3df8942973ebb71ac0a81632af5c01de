@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6342dd41_b679a78a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-19T21:29:02Z",
+      "side": 1,
+      "message": "If you look at the CL before this https://chromium-review.googlesource.com/c/angle/angle/+/6022549, If it is single buffered, glFlush/glFinish will trigger the frame boundary. I need to double check no surface at all and OpenCL case again. The fix should be in the earlier CL as well.",
+      "parentUuid": "327005f8_3899eba4",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cfa5334_08864051",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 23
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "028328c3_91bea6e5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 4519,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-19T21:29:02Z",
+      "side": 1,
+      "message": "Since the list is LRU ordered, if you hit an unfinished object, the rest supposedly should also not finished. So break out is correct here. Otherwise it will hurt performance if you have to walk entire list every time.",
+      "parentUuid": "a7f1ed3a_9d92aaff",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eddc5dc1_3330c372",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 23
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c42b8322_16110b6c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 4541,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-19T21:29:02Z",
+      "side": 1,
+      "message": "This is try to catch the following case where there are two contexts in the share group, and context A uses program A which uses descriptor set A. Context B uses program B which uses descriptor set B. If We keep drawing using context B and hit the eviction, we do not want to evict descriptor set A. If we do not move it to the front of LRU and context A is static (i.e. never draw again), then every time you get to this eviction code you will hit this set A first, which you cant evict. Moving it to front avoid this. The other way to think about it is that if set A is bound to context A, it means is is current \"in use\". So move it to front does not violate the LRU order.\n\nNow there is one cavet here which I would like to fix (maybe in separate CL given this CL already big). If program A and program B used by same context, unbind program A will cause set A still bound to progrom A. This means you may have quite some descriptor sets whose refcount is greater than one and you hit this line of code, even though they are not actually currently bound to any context. Fix this will greatly reduce this chance you hit this line 4541.",
+      "parentUuid": "eddc5dc1_3330c372",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e79666da_659b47ef",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 23
@@ -82,6 +136,24 @@
       "writtenOn": "2024-11-19T19:42:06Z",
       "side": 1,
       "message": "Please use a real struct, `pair` ends up hurting readability with `.first`, `.second` everywhere",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c928f7f_d2a48d60",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-19T21:29:02Z",
+      "side": 1,
+      "message": "+1 as well. I am thinking to let DescriptorSetHelper keep the Desc itself. WIll do it in next CL.",
+      "parentUuid": "e79666da_659b47ef",
       "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
