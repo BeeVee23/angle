@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4867207b_b2456af9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-19T21:40:12Z",
+      "side": 1,
+      "message": "crrev.com/c/6022549 has been updated to take care of no surface attached case.\nOpenCL does not use descriptor set cache, so it does not affected right now. If they decided to use cache, you can trigger onFramebufferBoundary from one of the clFlush/clQUeueSubmit calls.",
+      "parentUuid": "6342dd41_b679a78a",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cfa5334_08864051",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 23
