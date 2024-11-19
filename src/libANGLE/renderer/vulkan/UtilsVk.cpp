@@ -1652,7 +1652,7 @@ angle::Result UtilsVk::ensureImageCopyResourcesInitializedWithSampler(
         return angle::Result::Continue;
     }
 
-    vk::SamplerBinding sampler;
+    vk::SharedSamplerPtr sampler;
     ANGLE_TRY(
         contextVk->getRenderer()->getSamplerCache().getSampler(contextVk, samplerDesc, &sampler));
 
