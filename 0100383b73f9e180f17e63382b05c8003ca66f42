@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bad0e5a2_bf293d93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-19T09:20:13Z",
+      "side": 1,
+      "message": "Test is now added.",
+      "parentUuid": "e7aa87e6_5ee45195",
+      "revId": "0100383b73f9e180f17e63382b05c8003ca66f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb110b48_d9a0516b",
         "filename": "src/libANGLE/formatutils.h",
         "patchSetId": 1
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "yes, the vulkan backend doesn\u0027t rely on the frontend to perform format conversions, it is taken care of here -\u003e https://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/libANGLE/renderer/vulkan/TextureVk.cpp;l\u003d2053\n\nbut with the change in this CL the frontend will error out for this usecase which is not expected behavior. Once you update the change to account for this usecase could you also add an end2end test for this usecase?",
       "parentUuid": "acddad3f_c5a48e76",
+      "revId": "0100383b73f9e180f17e63382b05c8003ca66f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b460a4b8_86ab4f95",
+        "filename": "src/libANGLE/formatutils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-19T09:20:13Z",
+      "side": 1,
+      "message": "Test is now added. Function that convert sRGB to linear format also added.",
+      "parentUuid": "70b94843_d8934f55",
       "revId": "0100383b73f9e180f17e63382b05c8003ca66f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
