@@ -16,6 +16,23 @@
       "message": "Need third_party/rust/cxx in particular, but there doesn\u0027t seem to be a way to only pull that one in.",
       "revId": "28847886f509f20930658933cbd658c6fe9d6925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8fc5875_96d4df71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-19T15:34:16Z",
+      "side": 1,
+      "message": "Could you make sure it isn\u0027t rolled into AOSP?\nSomething like https://chromium-review.googlesource.com/c/angle/angle/+/5741434/2/scripts/roll_aosp.sh",
+      "revId": "28847886f509f20930658933cbd658c6fe9d6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
