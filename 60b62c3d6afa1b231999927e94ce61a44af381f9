@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bfa845f_d965b7a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T16:06:05Z",
+      "side": 1,
+      "message": "\u003e Currently nothing, as far as I know.\n\nOk thanks, I\u0027ll wait for your investigations about AUTO_REFRESH. I\u0027d much rather we delete the swapchain recreation path from `WindowSurfaceVk::setAutoRefreshEnabled`, that was really an unnecessary operation because VK_EXT_swapchain_maintenance1 didn\u0027t exist 😞\n\nI\u0027m also inclined to say let\u0027s make a point to _never_ let ANI be called from multiple threads. If that means doing ANI-at-end-of-render-pass somehow differently to avoid it, I\u0027d like to do that instead. TBH, we thought about doing that for many years and it hasn\u0027t happened, perhaps it\u0027s not that important to do and may never actually be done.\n\n\u003e However, because they are present, we need to support this thread-safety in other changes (like pre-ANI feature, for example).\n\nIs `pre-ANI` the feature you are working on to do ANI at the end of `eglSwapBuffers`? Would you please split out any changes you need for that, and leave the threading fixes separately? Like I said, I\u0027d prefer to not have multithreaded ANI in the first place.",
+      "parentUuid": "416ae0b1_2b3beb2b",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7de9a2a5_e9ce5aeb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
