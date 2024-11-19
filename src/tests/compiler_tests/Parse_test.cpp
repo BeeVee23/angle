@@ -827,3 +827,60 @@ void f(out float r, out float)
     compile(kShader);
     EXPECT_EQ(kExpected, intermediateTree());
 }
+
+TEST_F(ParseTest, ConstInSamplerParamNoCrash)
+{
+    mCompileOptions.validateAST = 1;
+    const char kShader[]        = R"(void n(const in sampler2D){2;} void main(){})";
+    EXPECT_TRUE(compile(kShader));
+}
+
+TEST_F(ParseTest, ConstInSamplerParam2NoCrash)
+{
+    mCompileOptions.validateAST = 1;
+    const char kShader[]        = R"(void n(in const sampler2D){2;} void main(){})";
+    EXPECT_TRUE(compile(kShader));
+}
+
+TEST_F(ParseTest, ConstInParam)
+{
+    mCompileOptions.validateAST = 1;
+    const char kShader[]        = R"(void n(const highp float a){2;} void main(){})";
+    EXPECT_TRUE(compile(kShader));
+}
+
+TEST_F(ParseTest, ConstConstSamplerParamIsError)
+{
+    mCompileOptions.validateAST = 1;
+    const char kShader[]        = R"(void n(const const sampler2D){2;} void main(){})";
+    EXPECT_FALSE(compile(kShader));
+    EXPECT_TRUE(foundErrorInIntermediateTree());
+    EXPECT_TRUE(foundInIntermediateTree("'qualifier sequence' : const specified multiple times"));
+}
+
+TEST_F(ParseTest, InInSamplerParamIsError)
+{
+    mCompileOptions.validateAST = 1;
+    const char kShader[]        = R"(void n(in in sampler2D){2;} void main(){})";
+    EXPECT_FALSE(compile(kShader));
+    EXPECT_TRUE(foundErrorInIntermediateTree());
+    EXPECT_TRUE(foundInIntermediateTree("'qualifier sequence' : in specified multiple times"));
+}
+
+TEST_F(ParseTest, InConstInSamplerParamIsError)
+{
+    mCompileOptions.validateAST = 1;
+    const char kShader[]        = R"(void n(in const in sampler2D){2;} void main(){})";
+    EXPECT_FALSE(compile(kShader));
+    EXPECT_TRUE(foundErrorInIntermediateTree());
+    EXPECT_TRUE(foundInIntermediateTree("'qualifier sequence' : in specified multiple times"));
+}
+
+TEST_F(ParseTest, ConstInConstSamplerParamIsError)
+{
+    mCompileOptions.validateAST = 1;
+    const char kShader[]        = R"(void n(const in const sampler2D){2;} void main() { })";
+    EXPECT_FALSE(compile(kShader));
+    EXPECT_TRUE(foundErrorInIntermediateTree());
+    EXPECT_TRUE(foundInIntermediateTree("'qualifier sequence' : const specified multiple times"));
+}
