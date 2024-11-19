@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd08b2eb_b2e9650b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 4447,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-19T23:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cfa5334_08864051",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7f1ed3a_9d92aaff",
@@ -190,6 +208,24 @@
       "side": 1,
       "message": "+1 as well. I am thinking to let DescriptorSetHelper keep the Desc itself. WIll do it in next CL.",
       "parentUuid": "e79666da_659b47ef",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f302f43d_530db101",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-19T23:46:18Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/6036302",
+      "parentUuid": "6c928f7f_d2a48d60",
       "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
