@@ -16,6 +16,23 @@
       "message": "Not sure if need to merge this.\n\nNothing is wrong with the CL, it is just it does not fix all the race conditions...\n\nMaybe it is better to take a mutex lock of a Context to which surface is Current instead?\n\nThis should fix all possible race conditions (current and in future changes) without the need to limiting the extension support (even if it is just technical).",
       "revId": "727fd4c4f7505107ce44032eeb1a8b5d17950733",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229098e6_06f560c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T20:26:35Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "727fd4c4f7505107ce44032eeb1a8b5d17950733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
