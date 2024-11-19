@@ -569,6 +569,20 @@ bool JoinParameterStorageQualifier(TQualifier *joinedQualifier, TQualifier stora
             }
             break;
         }
+        case EvqParamIn:
+        {
+            switch (storageQualifier)
+            {
+                case EvqConst:
+                {
+                    *joinedQualifier = EvqParamConst;
+                    break;
+                }
+                default:
+                    return false;
+            }
+            break;
+        }
         default:
             return false;
     }
@@ -730,11 +744,10 @@ TTypeQualifier GetParameterTypeQualifierFromSortedSequence(
     switch (typeQualifier.qualifier)
     {
         case EvqParamIn:
-        case EvqParamConst:  // const in
         case EvqParamOut:
         case EvqParamInOut:
             break;
-        case EvqConst:
+        case EvqParamConst:  // const in
             // Opaque parameters can only be |in|.  |const| is allowed, but is meaningless and is
             // dropped.
             typeQualifier.qualifier = IsOpaqueType(parameterBasicType) ? EvqParamIn : EvqParamConst;
