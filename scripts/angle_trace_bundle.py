@@ -117,6 +117,9 @@ def main():
         # Include bundle information as a JSON file
         fzip.writestr('bundle_info.json', json.dumps(bundle_info, indent=4))
 
+        # Add scripts/run_trace_tests.py to the root of the bundle
+        fzip.write('scripts/run_trace_tests.py', 'run_trace_tests.py')
+
         for fn in isolate_file_paths:
             path = os.path.normpath(os.path.join(gn_dir, fn))
             if any(path.startswith(p) for p in skipped_prefixes):
