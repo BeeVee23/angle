@@ -34,6 +34,24 @@
       "parentUuid": "af46e3c0_b78d8159",
       "revId": "452a4e2978942bc37f5f4ee1c1402539fb94de42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69db4e31_aca0709a",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-19T01:02:43Z",
+      "side": 1,
+      "message": "Ended up initializing the async event as that was cleaner as per original suggestion.",
+      "parentUuid": "1989d685_156da55a",
+      "revId": "452a4e2978942bc37f5f4ee1c1402539fb94de42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
