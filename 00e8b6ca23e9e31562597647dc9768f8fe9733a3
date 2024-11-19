@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8781c3_f0600fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-19T23:45:44Z",
+      "side": 1,
+      "message": "LGTM, although if you want it to show up in the CSV, you\u0027ll need to update restricted_trace_perf.py to do something similar",
+      "revId": "00e8b6ca23e9e31562597647dc9768f8fe9733a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
