@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bdfa9cc_6a30ada4",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-19T00:39:45Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "40737c46_ac879c14",
+      "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d97684cc_3648df3f",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "183b365a_e0b4ce04",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-19T00:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d97684cc_3648df3f",
+      "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa2d8d90_3bc9ff85",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-11-12T01:07:22Z",
       "side": 1,
       "message": "ditto",
+      "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f911862_304829d8",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-19T00:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa2d8d90_3bc9ff85",
       "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -113,6 +167,30 @@
       "side": 1,
       "message": "Good catch. Will update.",
       "parentUuid": "66f3c921_4a7f8194",
+      "range": {
+        "startLine": 619,
+        "startChar": 12,
+        "endLine": 619,
+        "endChar": 26
+      },
+      "revId": "59725cb3973666df1f494a1c0ed4e885d7ae1c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9455ae93_71171dc0",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-19T00:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c9dd8dc_2b5e8d48",
       "range": {
         "startLine": 619,
         "startChar": 12,
