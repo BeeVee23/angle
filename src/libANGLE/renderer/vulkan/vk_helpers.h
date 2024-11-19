@@ -268,7 +268,6 @@ class DynamicBuffer : angle::NonCopyable
 
 // Class DescriptorSetHelper. This is a wrapper of VkDescriptorSet with GPU resource use tracking.
 using DescriptorPoolPointer     = SharedPtr<DescriptorPoolHelper>;
-using DescriptorPoolWeakPointer = WeakPtr<DescriptorPoolHelper>;
 class DescriptorSetHelper final : public Resource
 {
   public:
@@ -303,7 +302,7 @@ class DescriptorSetHelper final : public Resource
     void destroy();
 
     VkDescriptorSet getDescriptorSet() const { return mDescriptorSet; }
-    DescriptorPoolWeakPointer &getPool() { return mPool; }
+    DescriptorPoolPointer &getPool() { return mPool; }
 
     bool valid() const { return mDescriptorSet != VK_NULL_HANDLE; }
 
@@ -317,7 +316,7 @@ class DescriptorSetHelper final : public Resource
     // We hold weak pointer here due to DynamicDescriptorPool::allocateNewPool() and
     // DynamicDescriptorPool::checkAndReleaseUnusedPool() rely on pool's refcount to tell if it is
     // eligible for eviction or not.
-    DescriptorPoolWeakPointer mPool;
+    DescriptorPoolPointer mPool;
     // The frame that it was last used.
     uint32_t mLastUsedFrame;
 };
@@ -446,7 +445,7 @@ class DynamicDescriptorPool final : angle::NonCopyable
     }
 
     // Release the pool if it is no longer been used and contains no valid descriptorSet.
-    void destroyUnusedPool(Renderer *renderer, const DescriptorPoolWeakPointer &pool);
+    void destroyUnusedPool(Renderer *renderer, const DescriptorPoolPointer &pool);
     void checkAndDestroyUnusedPool(Renderer *renderer);
 
     // For testing only!
