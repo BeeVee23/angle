@@ -51,6 +51,16 @@ void ReplayFrame1(void)
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, gTextureMap[2]);
     glTexImage2D(GL_TEXTURE_2D, 0, 6408, 4, 4, 0, GL_RGBA, GL_UNSIGNED_BYTE, (const GLubyte *)&gBinaryData[160]);
+    eglGetCurrentContext();
+    eglGetCurrentSurface(12377);
+    eglGetCurrentSurface(12378);
+    eglCreateContext(gEGLDisplay, EGL_NO_CONFIG_KHR, gContextMap2[0], (EGLint *)&gBinaryData[224]);
+    eglGetError();
+    CreatePbufferSurface(gEGLDisplay, EGL_NO_CONFIG_KHR, (EGLint *)&gBinaryData[240], 2);
+    eglGetError();
+    CreatePbufferSurface(gEGLDisplay, EGL_NO_CONFIG_KHR, (EGLint *)&gBinaryData[272], 3);
+    eglGetError();
+    eglMakeCurrent(gEGLDisplay, gSurfaceMap2[1], gSurfaceMap2[1], gContextMap2[3]);
 }
 
 void ReplayFrame2(void)
@@ -69,7 +79,7 @@ void ResetReplayContextShared(void)
     glBindTexture(GL_TEXTURE_2D, gTextureMap[2]);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, 9728);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, 9728);
-    glTexImage2D(GL_TEXTURE_2D, 0, 6408, 4, 4, 0, GL_RGBA, GL_UNSIGNED_BYTE, (const GLubyte *)&gBinaryData[224]);
+    glTexImage2D(GL_TEXTURE_2D, 0, 6408, 4, 4, 0, GL_RGBA, GL_UNSIGNED_BYTE, (const GLubyte *)&gBinaryData[304]);
 }
 
 void ResetReplayContext3(void)
