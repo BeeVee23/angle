@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f1ed3a_9d92aaff",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 4519,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-19T18:58:25Z",
+      "side": 1,
+      "message": "Do we want to use `continue` here instead? Is it guaranteed that if one descriptoSet resource used in the same frame is not finished execution on GPU, then all other descriptorSet resources used in the same frame are not finished by GPU, either?",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
