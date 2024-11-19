@@ -28,6 +28,7 @@ import os
 import subprocess
 import sys
 import zipfile
+from datetime import datetime
 
 # {gn_dir}/angle_trace_tests has vpython in wrapper shebangs, call our runner directly
 RUN_TESTS_TEMPLATE = r'''#!/bin/bash
@@ -44,6 +45,25 @@ RUN_TRACE_TEMPLATE = r'''#!/bin/bash
 cd "$(dirname "$0")"
 ./_run_tests.sh --filter='TraceTest.{trace_name}' --verbose --fixed-test-time-with-warmup 10
 '''
+
+
+def get_git_revision_hash():
+    try:
+        return subprocess.check_output(['git', 'rev-parse', 'HEAD']).decode('utf-8').strip()
+    except subprocess.CalledProcessError:
+        return "unknown"
+
+
+def get_gn_args(gn_dir):
+    try:
+        with open(os.path.join(gn_dir, "args.gn"), "r") as f:
+            return f.read()
+    except FileNotFoundError:
+        return "args.gn not found"
+
+
+def get_build_date():
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
 def main():
@@ -84,7 +104,22 @@ def main():
     if not args.include_unstripped_libs:
         skipped_prefixes.append(os.path.join(gn_dir, 'lib.unstripped/'))
 
+    bundle_info = {
+        "bundle_version_id": get_git_revision_hash(),
+        "build_date": get_build_date(),
+        "gn_dir": args.gn_dir,
+        "gn_args": get_gn_args(args.gn_dir),
+        "trace_name": args.trace_name if args.trace_name else "None",
+        "included_unstripped_libs": args.include_unstripped_libs
+    }
+
     with zipfile.ZipFile(args.output_zip_file, 'w', zipfile.ZIP_DEFLATED, allowZip64=True) as fzip:
+        # Include bundle information as a JSON file
+        fzip.writestr('bundle_info.json', json.dumps(bundle_info, indent=4))
+
+        # Add scripts/run_trace_tests.py to the root of the bundle
+        fzip.write('scripts/run_trace_tests.py', 'run_trace_tests.py')
+
         for fn in isolate_file_paths:
             path = os.path.normpath(os.path.join(gn_dir, fn))
             if any(path.startswith(p) for p in skipped_prefixes):
