@@ -34,6 +34,24 @@
       "parentUuid": "c6f52f7a_99c179e8",
       "revId": "00b3227272e6b1ce4f85190e05782c5342e60dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec78c6d_799c5988",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-19T00:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6a252b5_2295d8dd",
+      "revId": "00b3227272e6b1ce4f85190e05782c5342e60dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
