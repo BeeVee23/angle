@@ -202,6 +202,14 @@ def run_from_dir(dir):
         os.chdir(cwd)
 
 
+def get_angle_version() -> str:
+    angle_version = run_command('git rev-parse HEAD').stdout.strip()
+    origin_main_version = run_command('git rev-parse origin/main').stdout.strip()
+    if origin_main_version != angle_version:
+        angle_version += ' (origin/main %s)' % origin_main_version
+    return angle_version
+
+
 def run_trace(trace, args):
     mode = get_mode(args)
 
