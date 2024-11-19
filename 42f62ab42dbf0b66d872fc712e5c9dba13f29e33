@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf37a94_1d627f11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-19T19:43:54Z",
+      "side": 1,
+      "message": "Sorry for the previous CL, should have also fixed `ASSERT`s.",
+      "revId": "42f62ab42dbf0b66d872fc712e5c9dba13f29e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
