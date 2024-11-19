@@ -2236,6 +2236,14 @@ void ProgramExecutableVk::onProgramBind()
     setAllDefaultUniformsDirty();
 }
 
+void ProgramExecutableVk::onProgramUnbind()
+{
+    for (auto &descriportSet : mDescriptorSets)
+    {
+        descriportSet.reset();
+    }
+}
+
 angle::Result ProgramExecutableVk::resizeUniformBlockMemory(
     vk::Context *context,
     const gl::ShaderMap<size_t> &requiredBufferSize)
