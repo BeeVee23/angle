@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12406867_28b77b19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T16:18:20Z",
+      "side": 1,
+      "message": "I haven\u0027t missed this, but assumed we need to wait for a resolution on the previous change. Is that right, or is this change independent?",
+      "revId": "234507439633099c8e08318b0056cc5a9f82271c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
