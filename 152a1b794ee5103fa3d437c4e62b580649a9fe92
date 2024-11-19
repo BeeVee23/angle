@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4db3dd_15f446c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-19T16:06:24Z",
+      "side": 1,
+      "message": "I missed updating `ASSERT`s that are present in `ConcurrentPushPop` test, while similar `ASSERT`s were not present in the `ConcurrentPushPopWithResize`.\n\nLet\u0027s revert this. I will prepare alternative fix.",
+      "revId": "152a1b794ee5103fa3d437c4e62b580649a9fe92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
