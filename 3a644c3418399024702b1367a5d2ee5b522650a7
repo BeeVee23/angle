@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87d22e21_5ed43426",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5217,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-19T19:56:25Z",
+      "side": 1,
+      "message": "```suggestion\n    // but the Vulkan extension cannot be exposed.  This is because the Vulkan extension guarantees\n```",
+      "parentUuid": "2565be1f_5731f441",
+      "range": {
+        "startLine": 5217,
+        "startChar": 89,
+        "endLine": 5217,
+        "endChar": 99
+      },
+      "revId": "3a644c3418399024702b1367a5d2ee5b522650a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67e588fe_3fdaaece",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 1
