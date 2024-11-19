@@ -4526,7 +4526,7 @@ bool DynamicDescriptorPool::evictStaleDescriptorSets(Renderer *renderer, uint32_
             // never actually destroy descriptorSet, it will just add to the garbage list. Here we
             // want more explicit control to add it to the front of list (because we know it is
             // already GPU completed) instead to the end of the list, so we do it explicitly.
-            DescriptorPoolWeakPointer pool = descriptorSet->getPool();
+            DescriptorPoolPointer &pool = descriptorSet->getPool();
             pool->addFinishedGarbage(std::move(descriptorSet));
             descriptorSetEvicted++;
 
@@ -4681,7 +4681,7 @@ void DynamicDescriptorPool::releaseCachedDescriptorSet(Renderer *renderer,
 
         if (descriptorSet.unique())
         {
-            DescriptorPoolWeakPointer pool = descriptorSet->getPool();
+            DescriptorPoolPointer &pool = descriptorSet->getPool();
             pool->addPendingGarbage(std::move(descriptorSet));
         }
     }
@@ -4701,7 +4701,7 @@ void DynamicDescriptorPool::destroyCachedDescriptorSet(Renderer *renderer,
 
         if (descriptorSet.unique())
         {
-            DescriptorPoolWeakPointer pool = descriptorSet->getPool();
+            DescriptorPoolPointer pool = descriptorSet->getPool();
             pool->addFinishedGarbage(std::move(descriptorSet));
             if (pool->canDestroy())
             {
@@ -4711,8 +4711,7 @@ void DynamicDescriptorPool::destroyCachedDescriptorSet(Renderer *renderer,
     }
 }
 
-void DynamicDescriptorPool::destroyUnusedPool(Renderer *renderer,
-                                              const DescriptorPoolWeakPointer &pool)
+void DynamicDescriptorPool::destroyUnusedPool(Renderer *renderer, const DescriptorPoolPointer &pool)
 {
     ASSERT(renderer->getFeatures().descriptorSetCache.enabled);
     ASSERT(pool->canDestroy());
