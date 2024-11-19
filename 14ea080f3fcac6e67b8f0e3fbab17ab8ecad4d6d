@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4514ab1_36c2af8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-19T09:17:15Z",
+      "side": 1,
+      "message": "I add my name to the CONTRIBUTORS file. I think we are just contributors, not authors.\nTest has been added.",
+      "parentUuid": "03e586b5_e6f66897",
+      "revId": "14ea080f3fcac6e67b8f0e3fbab17ab8ecad4d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2e6f076_7fb69e6c",
         "filename": "src/libANGLE/Surface.cpp",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2024-11-04T15:19:18Z",
       "side": 1,
       "message": "nit: You can use `void` where no error is possible.\n\n```suggestion\nvoid Surface::setRequestedRenderBuffer(EGLint requestedRenderBuffer)\n{\n    mRequestedRenderBuffer \u003d requestedRenderBuffer;\n}\n\n```",
+      "range": {
+        "startLine": 799,
+        "startChar": 0,
+        "endLine": 804,
+        "endChar": 0
+      },
+      "revId": "14ea080f3fcac6e67b8f0e3fbab17ab8ecad4d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfab218f_76635ad3",
+        "filename": "src/libANGLE/Surface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-19T09:17:15Z",
+      "side": 1,
+      "message": "Thanks, I changed it.",
+      "parentUuid": "c2e6f076_7fb69e6c",
       "range": {
         "startLine": 799,
         "startChar": 0,
