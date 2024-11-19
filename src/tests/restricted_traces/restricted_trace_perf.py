@@ -227,6 +227,14 @@ def run_from_dir(dir):
         os.chdir(cwd)
 
 
+def get_angle_version() -> str:
+    angle_version = run_command('git rev-parse HEAD').stdout.strip()
+    origin_main_version = run_command('git rev-parse origin/main').stdout.strip()
+    if origin_main_version != angle_version:
+        angle_version += ' (origin/main %s)' % origin_main_version
+    return angle_version
+
+
 def run_trace(trace, args):
     mode = get_mode(args)
 
@@ -710,6 +718,7 @@ def main():
         action='store_true',
         default=False)
     parser.add_argument('--output-tag', help='Tag for output files.', required=True)
+    parser.add_argument('--angle-version', help='Specify ANGLE version string.', default='')
     parser.add_argument(
         '--loop-count', help='How many times to loop through the traces', default=5)
     parser.add_argument(
@@ -872,10 +881,7 @@ def run_traces(args):
     summary_writer = csv.writer(summary_file)
 
     android_version = run_adb_command('shell getprop ro.build.fingerprint').stdout.strip()
-    angle_version = run_command('git rev-parse HEAD').stdout.strip()
-    origin_main_version = run_command('git rev-parse origin/main').stdout.strip()
-    if origin_main_version != angle_version:
-        angle_version += ' (origin/main %s)' % origin_main_version
+    angle_version = args.angle_version or get_angle_version()
     # test_time = run_command('date \"+%Y%m%d\"').stdout.read().strip()
 
     summary_writer.writerow([
