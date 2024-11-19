@@ -33,6 +33,24 @@
       "message": "Could you make sure it isn\u0027t rolled into AOSP?\nSomething like https://chromium-review.googlesource.com/c/angle/angle/+/5741434/2/scripts/roll_aosp.sh",
       "revId": "28847886f509f20930658933cbd658c6fe9d6925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "626c058b_ef712d0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T18:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8fc5875_96d4df71",
+      "revId": "28847886f509f20930658933cbd658c6fe9d6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
