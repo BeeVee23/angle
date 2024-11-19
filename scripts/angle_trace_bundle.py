@@ -85,6 +85,9 @@ def main():
         skipped_prefixes.append(os.path.join(gn_dir, 'lib.unstripped/'))
 
     with zipfile.ZipFile(args.output_zip_file, 'w', zipfile.ZIP_DEFLATED, allowZip64=True) as fzip:
+        # Add scripts/run_trace_tests.py to the root of the bundle
+        fzip.write('scripts/run_trace_tests.py', 'run_trace_tests.py')
+
         for fn in isolate_file_paths:
             path = os.path.normpath(os.path.join(gn_dir, fn))
             if any(path.startswith(p) for p in skipped_prefixes):
