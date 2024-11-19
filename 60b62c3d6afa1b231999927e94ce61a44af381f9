@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70ac6409_55f4341a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-19T16:30:02Z",
+      "side": 1,
+      "message": "\u003e Ok thanks, I\u0027ll wait for your investigations about AUTO_REFRESH.\n\nExtension is not supported. I prepared a CL (not pushed yet) that will expose the extension and add necessary validation.\n\nAnother CL will expose extension only if VK_EXT_swapchain_maintenance1 is supported. I will refer to this issue for this CL: angleproject:379762019\n\nHowever, I\u0027m not sure if simply making `mDesiredSwapchainPresentMode` atomic will fix bugs with all other attributes. Also there are other backends that may have similar bugs. I wrote about this in the issue.\n\n\u003e I\u0027m also inclined to say let\u0027s make a point to never let ANI be called from multiple threads. If that means doing ANI-at-end-of-render-pass somehow differently to avoid it, I\u0027d like to do that instead.\n\nSorry not follow..\n\nYou still want to do ANI-at-end-of-render-pass but without calling ANI from multiple threads? Not sure if this is possible.\n\n\u003e TBH, we thought about doing that for many years and it hasn\u0027t happened, perhaps it\u0027s not that important to do and may never actually be done.\n\nWith pre-ANI doing ANI-at-end-of-render-pass is not possible.\nBut this feature may be implemented for other platforms where pre-ANI will not be used.\n\u003e Is pre-ANI the feature you are working on to do ANI at the end of eglSwapBuffers? \n \nYes.\n\n\u003e Would you please split out any changes you need for that, and leave the threading fixes separately?\n\nIt is already split. Current CL fixes existing bugs.\n\nCL with pre-ANI will simply respect the fact that ANI may be called from multiple threads - because current code states this (have mutex, atomic - bunch of comments)\n\n\u003e Like I said, I\u0027d prefer to not have multithreaded ANI in the first place.\n\nI\u0027m confused.\n\nWhy then keep mutex and atomic and all these comments in the code?\n\nAlternative to this CL is to remove all of the above and add new comment instead, that saying that unlocked call may be possible only from a thread where Surface is current - so no need for additional synchronization.",
+      "parentUuid": "5bfa845f_d965b7a8",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7de9a2a5_e9ce5aeb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
