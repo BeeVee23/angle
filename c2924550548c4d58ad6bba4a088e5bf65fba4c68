@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "554b68fe_9ba6faf5",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-19T00:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe1c2af_5e37032c",
+      "revId": "c2924550548c4d58ad6bba4a088e5bf65fba4c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b928d3f2_55560ce5",
@@ -83,6 +101,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef11bbd8_911cb816",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-19T00:41:55Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "a911ef4d_f5bac078",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 46
+      },
+      "revId": "c2924550548c4d58ad6bba4a088e5bf65fba4c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2db4133f_05cf4111",
@@ -96,6 +138,30 @@
       "writtenOn": "2024-11-12T01:18:38Z",
       "side": 1,
       "message": "I think you can remove this. If anyone tries a non-specialized type, they get a compile error instead of runtime error.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 1
+      },
+      "revId": "c2924550548c4d58ad6bba4a088e5bf65fba4c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff6a432_bf316213",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-19T00:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2db4133f_05cf4111",
       "range": {
         "startLine": 181,
         "startChar": 0,
