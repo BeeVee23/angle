@@ -16,6 +16,23 @@
       "message": "Thanks.",
       "revId": "84b175546ec95af14b6a85def7d5b2e81ae5a88a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf8ef6a_d8561783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-19T15:52:00Z",
+      "side": 1,
+      "message": "Seeing flaky failures now with:\nFATAL: FixedQueue_unittest.cpp:174 (operator()): \t! Assert failed in operator() (../../src/common/FixedQueue_unittest.cpp:174): difftime(std::time(nullptr), t1) \u003e\u003d timeOut || expectedValue \u003e\u003d kMaxLoop\n\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-test/6343/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-test/6349/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-s22-test/1627/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-s22-test/1632/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-s22-test/1637/overview\n\nLooks like this increased flakiness instead of decreasing, at least on Pixel 6 and Samsung S22.\nI\u0027ll revert.",
+      "revId": "84b175546ec95af14b6a85def7d5b2e81ae5a88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
