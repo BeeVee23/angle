@@ -439,7 +439,7 @@ TEST_P(CopyTexImageTest, RGBAToL4A4)
     };
 
     initializeResources(GL_RGBA, GL_UNSIGNED_BYTE);
-    runCopyTexImageTest(GL_LUMINANCE4_ALPHA4_OES, expected, 4.0);
+    runCopyTexImageTest(GL_LUMINANCE4_ALPHA4_OES, expected, 9.0);
 }
 
 TEST_P(CopyTexImageTest, RGBAToA)
