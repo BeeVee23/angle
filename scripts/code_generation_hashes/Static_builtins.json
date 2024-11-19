@@ -1,6 +1,6 @@
 {
   "src/compiler/translator/ImmutableString_autogen.cpp":
-    "736c03d38e0431fe417be4f5bf418047",
+    "41ece15ff9c06a4b564ff99d9780b99b",
   "src/compiler/translator/Operator_autogen.h":
     "41096b767b263dd73172a0f0cbead070",
   "src/compiler/translator/SymbolTable_autogen.cpp":
@@ -12,7 +12,7 @@
   "src/compiler/translator/builtin_variables.json":
     "e1995c9828b7943e47dc2846c2d071c0",
   "src/compiler/translator/gen_builtin_symbols.py":
-    "9f561e4345d34eb6939feb766122813c",
+    "39f6b97fde9f85677856f5ed4d0e7f98",
   "src/compiler/translator/tree_util/BuiltIn_autogen.h":
     "1f199752d6777b1ec535b77059503039",
   "src/tests/compiler_tests/ImmutableString_test_autogen.cpp":
