@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67896123_17e4540c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2024-11-19T16:59:13Z",
+      "side": 1,
+      "message": "commit message needs an update",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "6cd2e8b7650669b85146a5edf52893c155a7ed8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca21058b_1bbce4e4",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7467,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2024-11-19T16:59:13Z",
+      "side": 1,
+      "message": "you are not performing any rendering validation, can just pass `nullptr` instead",
+      "range": {
+        "startLine": 7467,
+        "startChar": 39,
+        "endLine": 7467,
+        "endChar": 51
+      },
+      "revId": "6cd2e8b7650669b85146a5edf52893c155a7ed8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

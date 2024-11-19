@@ -123,6 +123,24 @@
       "parentUuid": "70b94843_d8934f55",
       "revId": "0100383b73f9e180f17e63382b05c8003ca66f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a08c6a_9cd3bcce",
+        "filename": "src/libANGLE/formatutils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2024-11-19T16:59:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b460a4b8_86ab4f95",
+      "revId": "0100383b73f9e180f17e63382b05c8003ca66f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
