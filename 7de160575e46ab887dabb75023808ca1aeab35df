@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47738f7_6ad7f2a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-19T16:11:06Z",
+      "side": 1,
+      "message": "To fix the presubmit error, please use `chromium:365320653` instead. Also, shouldn\u0027t this line go above `Change-Id`?",
+      "revId": "7de160575e46ab887dabb75023808ca1aeab35df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
