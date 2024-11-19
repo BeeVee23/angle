@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "380db821_313fc016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-19T13:14:12Z",
+      "side": 1,
+      "message": "The `CompressedTextureFormatsTest` suite was originally intended only for testing ANGLE frontend validation and it does not contain sampling tests for any other formats.\n\nFor consistency, we should either eventually add sampling tests for other formats there or move the ASTC sliced 3D sampling tests to a more appropriate location.\n\nShahbaz, WDYT?",
+      "parentUuid": "3be5c0ef_ae701381",
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3de0b826_79bb76c1",
         "filename": "include/platform/vk_features.json",
         "patchSetId": 1
