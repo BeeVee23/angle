@@ -167,6 +167,10 @@ class PixelLocalStorage
     void interrupt(Context *);
     void restore(Context *);
 
+    // Returns true if the given draw buffer is currently in use as a pixel local storage plane (and
+    // therefore hidden from the client).
+    virtual bool isDrawBufferReserved(const State &, GLuint drawbuffer) const = 0;
+
   protected:
     PixelLocalStorage(const ShPixelLocalStorageOptions &, const Caps &);
 

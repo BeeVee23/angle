@@ -13,7 +13,6 @@
 
 #include "common/bitset_utils.h"
 #include "common/mathutil.h"
-#include "common/matrix_utils.h"
 #include "libANGLE/Buffer.h"
 #include "libANGLE/Caps.h"
 #include "libANGLE/Context.h"
@@ -367,6 +366,7 @@ PrivateState::PrivateState(const Version &clientVersion,
       mLogicOp(LogicalOperation::Copy),
       mPatchVertices(3),
       mPixelLocalStorageActivePlanes(0),
+      mFirstPLSReservedDrawBuffer(std::numeric_limits<GLuint>::max()),
       mNoSimultaneousConstantColorAndAlphaBlendFunc(false),
       mSetBlendIndexedInvoked(false),
       mSetBlendFactorsIndexedInvoked(false),
@@ -507,21 +507,144 @@ void PrivateState::setStencilClearValue(int stencil)
     mDirtyBits.set(state::DIRTY_BIT_CLEAR_STENCIL);
 }
 
+void PrivateState::beginPLSDrawBuffersOverride(GLuint firstReservedDrawBuffer)
+{
+    // Stash the current blend and color mask states to restore when PLS ends.
+    mPLSDeferredBlendIndexed = mSetBlendIndexedInvoked;
+    mPLSDeferredBlendMask    = mBlendStateExt.getEnabledMask();
+    mPLSDeferredColorMasks   = mBlendStateExt.getColorMaskBits();
+
+    // Disable blending and enable the full color mask on the draw buffers reserved for PLS.
+    if (firstReservedDrawBuffer == 0)
+    {
+        setBlend(false);
+        setColorMask(true, true, true, true);
+    }
+    else
+    {
+        ASSERT(mExtensions.drawBuffersIndexedAny());
+        for (GLuint i = firstReservedDrawBuffer; i < static_cast<GLuint>(mCaps.maxDrawBuffers); ++i)
+        {
+            if (mBlendStateExt.getEnabledMask().test(i))
+            {
+                setBlendIndexed(false, i);
+            }
+            if (mBlendStateExt.getColorMaskIndexed(i) != 0xf)
+            {
+                setColorMaskIndexed(true, true, true, true, i);
+            }
+        }
+    }
+    mFirstPLSReservedDrawBuffer = firstReservedDrawBuffer;
+}
+
+void PrivateState::endPLSDrawBuffersOverride()
+{
+    GLuint firstPreviouslyReservedDrawBuffer = mFirstPLSReservedDrawBuffer;
+    mFirstPLSReservedDrawBuffer              = std::numeric_limits<GLuint>::max();
+
+    // Restore the blend states and/or apply deferred updates.
+    if (!mPLSDeferredBlendIndexed)
+    {
+        setBlend(mPLSDeferredBlendMask.test(0));
+    }
+    else
+    {
+        ASSERT(mExtensions.drawBuffersIndexedAny());
+        for (GLuint i = firstPreviouslyReservedDrawBuffer;
+             i < static_cast<GLuint>(mCaps.maxDrawBuffers); ++i)
+        {
+            if (mBlendStateExt.getEnabledMask().test(i) != mPLSDeferredBlendMask.test(i))
+            {
+                setBlendIndexed(mPLSDeferredBlendMask.test(i), i);
+            }
+        }
+    }
+
+    // Restore the color mask states and/or apply deferred updates.
+    bool r, g, b, a;
+    if (!mExtensions.drawBuffersIndexedAny())
+    {
+        uint8_t colorMask =
+            BlendStateExt::ColorMaskStorage::GetValueIndexed(0, mPLSDeferredColorMasks);
+        BlendStateExt::UnpackColorMask(colorMask, &r, &g, &b, &a);
+        setColorMask(r, g, b, a);
+    }
+    else
+    {
+        for (GLuint i = firstPreviouslyReservedDrawBuffer;
+             i < static_cast<GLuint>(mCaps.maxDrawBuffers); ++i)
+        {
+            uint8_t colorMask =
+                BlendStateExt::ColorMaskStorage::GetValueIndexed(i, mPLSDeferredColorMasks);
+            if (mBlendStateExt.getColorMaskIndexed(i) != colorMask)
+            {
+                BlendStateExt::UnpackColorMask(colorMask, &r, &g, &b, &a);
+                setColorMaskIndexed(r, g, b, a, i);
+            }
+        }
+    }
+}
+
+void PrivateState::getColorMaskIndexed(uint32_t index, GLboolean data[4]) const
+{
+    bool r, g, b, a;
+    if (index >= mFirstPLSReservedDrawBuffer)
+    {
+        // The indexed draw buffer is reserved for pixel local storage. Its client-facing color mask
+        // is stashed away in mPLSDeferredColorMasks.
+        BlendStateExt::UnpackColorMask(
+            BlendStateExt::ColorMaskStorage::GetValueIndexed(index, mPLSDeferredColorMasks), &r, &g,
+            &b, &a);
+    }
+    else
+    {
+        mBlendStateExt.getColorMaskIndexed(index, &r, &g, &b, &a);
+    }
+    data[0] = r;
+    data[1] = g;
+    data[2] = b;
+    data[3] = a;
+}
+
 void PrivateState::setColorMask(bool red, bool green, bool blue, bool alpha)
 {
+    // Update legacy blend state for ES1.
     mBlendState.colorMaskRed   = red;
     mBlendState.colorMaskGreen = green;
     mBlendState.colorMaskBlue  = blue;
     mBlendState.colorMaskAlpha = alpha;
 
-    mBlendStateExt.setColorMask(red, green, blue, alpha);
-    mDirtyBits.set(state::DIRTY_BIT_COLOR_MASK);
+    if (mFirstPLSReservedDrawBuffer < static_cast<GLuint>(mCaps.maxDrawBuffers))
+    {
+        // Some or all draw buffers are reserved for pixel local storage. Update the masks
+        // one by one and let setColorMaskIndexed() decide whether to update now or defer.
+        for (GLuint i = 0; i < static_cast<GLuint>(mCaps.maxDrawBuffers); ++i)
+        {
+            setColorMaskIndexed(red, green, blue, alpha, i);
+        }
+    }
+    else
+    {
+        mBlendStateExt.setColorMask(red, green, blue, alpha);
+        mDirtyBits.set(state::DIRTY_BIT_COLOR_MASK);
+    }
 }
 
 void PrivateState::setColorMaskIndexed(bool red, bool green, bool blue, bool alpha, GLuint index)
 {
-    mBlendStateExt.setColorMaskIndexed(index, red, green, blue, alpha);
-    mDirtyBits.set(state::DIRTY_BIT_COLOR_MASK);
+    if (index >= mFirstPLSReservedDrawBuffer)
+    {
+        // The indexed draw buffer is reserved for pixel local storage. Don't apply this color mask
+        // until it ends.
+        BlendStateExt::ColorMaskStorage::SetValueIndexed(
+            index, BlendStateExt::PackColorMask(red, green, blue, alpha), &mPLSDeferredColorMasks);
+    }
+    else
+    {
+        mBlendStateExt.setColorMaskIndexed(index, red, green, blue, alpha);
+        mDirtyBits.set(state::DIRTY_BIT_COLOR_MASK);
+    }
 }
 
 void PrivateState::setDepthMask(bool mask)
@@ -638,12 +761,60 @@ void PrivateState::setClipControl(ClipOrigin origin, ClipDepthMode depth)
     }
 }
 
+bool PrivateState::isBlendEnabled() const
+{
+    if (mFirstPLSReservedDrawBuffer == 0)
+    {
+        // Every draw buffer is reserved for pixel local storage. The client-facing blend state is
+        // stashed away in mPLSDeferredBlendMask.
+        return mPLSDeferredBlendMask.test(0);
+    }
+    else
+    {
+        return mBlendStateExt.getEnabledMask().test(0);
+    }
+}
+
+bool PrivateState::isBlendEnabledIndexed(GLuint index) const
+{
+    ASSERT(static_cast<size_t>(index) < mBlendStateExt.getDrawBufferCount());
+    if (index >= mFirstPLSReservedDrawBuffer)
+    {
+        // The indexed draw buffer is reserved for pixel local storage. Its client-facing blend
+        // state is stashed away in mPLSDeferredBlendMask.
+        return mPLSDeferredBlendMask.test(index);
+    }
+    else
+    {
+        return mBlendStateExt.getEnabledMask().test(index);
+    }
+}
+
 void PrivateState::setBlend(bool enabled)
 {
-    if (mSetBlendIndexedInvoked || mBlendState.blend != enabled)
-    {
-        mBlendState.blend = enabled;
+    // Update legacy blend state for ES1.
+    mBlendState.blend = enabled;
 
+    if (mFirstPLSReservedDrawBuffer < static_cast<GLuint>(mCaps.maxDrawBuffers))
+    {
+        // Some or all draw buffers are reserved for pixel local storage. Don't apply this blend
+        // state to those buffers until after PLS ends.
+        mPLSDeferredBlendIndexed = false;
+        mPLSDeferredBlendMask =
+            enabled ? mBlendStateExt.getAllEnabledMask() : DrawBufferMask::Zero();
+        if (mFirstPLSReservedDrawBuffer > 0)
+        {
+            // Some draw buffers are still available to the client. Update the blend state for those
+            // ones only. (This can only happen when draw_buffers_indexed is supported.)
+            ASSERT(mExtensions.drawBuffersIndexedAny());
+            for (GLuint i = 0; i < mFirstPLSReservedDrawBuffer; ++i)
+            {
+                setBlendIndexed(enabled, i);
+            }
+        }
+    }
+    else if (mSetBlendIndexedInvoked || mBlendStateExt.getEnabledMask().test(0) != enabled)
+    {
         mSetBlendIndexedInvoked = false;
         mBlendStateExt.setEnabled(enabled);
         mDirtyBits.set(state::DIRTY_BIT_BLEND_ENABLED);
@@ -652,9 +823,19 @@ void PrivateState::setBlend(bool enabled)
 
 void PrivateState::setBlendIndexed(bool enabled, GLuint index)
 {
-    mSetBlendIndexedInvoked = true;
-    mBlendStateExt.setEnabledIndexed(index, enabled);
-    mDirtyBits.set(state::DIRTY_BIT_BLEND_ENABLED);
+    if (index >= mFirstPLSReservedDrawBuffer)
+    {
+        // The indexed draw buffer is reserved for pixel local storage. Don't apply this blend state
+        // until it ends.
+        mPLSDeferredBlendIndexed = true;
+        mPLSDeferredBlendMask.set(index, enabled);
+    }
+    else
+    {
+        mSetBlendIndexedInvoked = true;
+        mBlendStateExt.setEnabledIndexed(index, enabled);
+        mDirtyBits.set(state::DIRTY_BIT_BLEND_ENABLED);
+    }
 }
 
 ANGLE_INLINE bool PrivateState::hasConstantColor(GLenum sourceRGB, GLenum destRGB) const
@@ -1149,11 +1330,6 @@ void PrivateState::setPatchVertices(GLuint value)
     }
 }
 
-void PrivateState::setPixelLocalStorageActivePlanes(GLsizei n)
-{
-    mPixelLocalStorageActivePlanes = n;
-}
-
 void PrivateState::setLineWidth(GLfloat width)
 {
     mLineWidth = width;
@@ -1629,12 +1805,7 @@ void PrivateState::getBooleanv(GLenum pname, GLboolean *params) const
         case GL_COLOR_WRITEMASK:
         {
             // non-indexed get returns the state of draw buffer zero
-            bool r, g, b, a;
-            mBlendStateExt.getColorMaskIndexed(0, &r, &g, &b, &a);
-            params[0] = r;
-            params[1] = g;
-            params[2] = b;
-            params[3] = a;
+            getColorMaskIndexed(0, params);
             break;
         }
         case GL_CULL_FACE:
@@ -2171,12 +2342,7 @@ void PrivateState::getBooleani_v(GLenum target, GLuint index, GLboolean *data) c
         case GL_COLOR_WRITEMASK:
         {
             ASSERT(static_cast<size_t>(index) < mBlendStateExt.getDrawBufferCount());
-            bool r, g, b, a;
-            mBlendStateExt.getColorMaskIndexed(index, &r, &g, &b, &a);
-            data[0] = r;
-            data[1] = g;
-            data[2] = b;
-            data[3] = a;
+            getColorMaskIndexed(index, data);
             break;
         }
         default:
