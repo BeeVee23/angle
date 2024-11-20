@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab3742b_f052383e",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T04:55:17Z",
+      "side": 1,
+      "message": "No big deal, we generally don\u0027t try to catch OOM coming out of `malloc`/`new`, crash and burn is the way 😎 You can delete this (think about all the other places there\u0027s a new and no check is done)\n\nFWIW, Linux\u0027s memory overcommit strategy means `malloc` never fails anyway.",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 5
+      },
+      "revId": "d566dccaf484aa93dc8eab0d7284836e50bcae09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
