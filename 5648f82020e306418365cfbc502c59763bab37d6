@@ -182,6 +182,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fabe5216_ed981d7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T14:23:35Z",
+      "side": 1,
+      "message": "TBH it\u0027s not a big deal in my opinion where the test lives really. I\u0027ll defer to Alexey if he feels strongly about it.",
+      "parentUuid": "c552c7da_e0f1297a",
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3de0b826_79bb76c1",
         "filename": "include/platform/vk_features.json",
         "patchSetId": 1
