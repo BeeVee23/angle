@@ -390,6 +390,15 @@ struct Caps
     GLuint maxPixelLocalStoragePlanes                       = 0;
     GLuint maxColorAttachmentsWithActivePixelLocalStorage   = 0;
     GLuint maxCombinedDrawBuffersAndPixelLocalStoragePlanes = 0;
+    // When pixel local storage is active, draw buffers get overridden from the client. The exact
+    // starting index is a function of MAX_COLOR_ATTACHMENTS_WITH_ACTIVE_PIXEL_LOCAL_STORAGE_ANGLE,
+    // MAX_COMBINED_DRAW_BUFFERS_AND_PIXEL_LOCAL_STORAGE_PLANES_ANGLE, and the number of active
+    // planes.
+    GLuint firstPLSReservedDrawBuffer(GLuint numActivePlanes) const
+    {
+        return std::min(maxColorAttachmentsWithActivePixelLocalStorage,
+                        maxCombinedDrawBuffersAndPixelLocalStoragePlanes - numActivePlanes);
+    }
 
     // GL_EXT_shader_pixel_local_storage.
     GLuint maxShaderPixelLocalStorageFastSizeEXT = 0;
