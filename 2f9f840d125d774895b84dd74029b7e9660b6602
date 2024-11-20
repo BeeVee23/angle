@@ -88,6 +88,24 @@
       "parentUuid": "83377bf9_244741d0",
       "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d3113e_52febef1",
+        "filename": "src/common/FixedQueue_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T15:59:48Z",
+      "side": 1,
+      "message": "Note that `ASSERT_EQ` is fatal, `EXPECT_EQ` is not fatal. If you switch to `EXPECT_EQ` it\u0027ll probably be fine.\n\nI suspected double evaluation because `EXPECT_EQ` is a macro, but maybe it\u0027s implemented well.",
+      "parentUuid": "d129c2a4_072f94cf",
+      "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
