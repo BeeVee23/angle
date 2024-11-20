@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cffc2b6_beabe15e",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T05:34:59Z",
+      "side": 1,
+      "message": "In a follow up, you may want to introduce a different Offset/Extents for CL that uses unsigned int or size_t, these casts are not pretty.\n\nFor this CL, please replace with `static_cast` per ANGLE\u0027s style.",
+      "revId": "0671a5e46e6c43d0fc93f3a2ac7b4d76ff872f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
