@@ -1863,19 +1863,44 @@ class DescriptorPoolHelper;
 
 // SharedDescriptorSetCacheKey.
 // Because DescriptorSet must associate with a pool, we need to define a structure that wraps both.
-struct DescriptorSetDescAndPool
+class DescriptorSetDescAndPool final
 {
+  public:
+    DescriptorSetDescAndPool() : mPool(nullptr) {}
+    DescriptorSetDescAndPool(const DescriptorSetDesc &desc, DynamicDescriptorPool *pool)
+        : mDesc(desc), mPool(pool)
+    {}
+    DescriptorSetDescAndPool(DescriptorSetDescAndPool &&other)
+        : mDesc(other.mDesc), mPool(other.mPool)
+    {
+        other.mPool = nullptr;
+    }
+    ~DescriptorSetDescAndPool() { ASSERT(!valid()); }
+    void destroy() { mPool = nullptr; }
+
+    void destroyCachedObject(Renderer *renderer);
+    void releaseCachedObject(ContextVk *contextVk) { UNREACHABLE(); }
+    void releaseCachedObject(Renderer *renderer);
+    bool valid() const { return mPool != nullptr; }
+    const DescriptorSetDesc &getDesc() const
+    {
+        ASSERT(valid());
+        return mDesc;
+    }
+    bool operator==(const DescriptorSetDescAndPool &other) const
+    {
+        return mDesc == other.mDesc && mPool == other.mPool;
+    }
+
+  private:
     DescriptorSetDesc mDesc;
     DynamicDescriptorPool *mPool;
 };
-using DescriptorSetAndPoolPointer = std::unique_ptr<DescriptorSetDescAndPool>;
-using SharedDescriptorSetCacheKey = std::shared_ptr<DescriptorSetAndPoolPointer>;
+using SharedDescriptorSetCacheKey = SharedPtr<DescriptorSetDescAndPool>;
 ANGLE_INLINE const SharedDescriptorSetCacheKey
 CreateSharedDescriptorSetCacheKey(const DescriptorSetDesc &desc, DynamicDescriptorPool *pool)
 {
-    DescriptorSetAndPoolPointer DescriptorAndPoolPointer =
-        std::make_unique<DescriptorSetDescAndPool>(DescriptorSetDescAndPool{desc, pool});
-    return std::make_shared<DescriptorSetAndPoolPointer>(std::move(DescriptorAndPoolPointer));
+    return SharedDescriptorSetCacheKey::MakeShared(desc, pool);
 }
 
 constexpr VkDescriptorType kStorageBufferDescriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
@@ -2107,13 +2132,31 @@ static_assert(kFramebufferDescSize == 156, "Size check failed");
 ANGLE_DISABLE_STRUCT_PADDING_WARNINGS
 
 // SharedFramebufferCacheKey
-using FramebufferDescPointer    = std::unique_ptr<FramebufferDesc>;
-using SharedFramebufferCacheKey = std::shared_ptr<FramebufferDescPointer>;
+class FramebufferDescAndBool final
+{
+  public:
+    FramebufferDescAndBool() : mValid(false) {}
+    FramebufferDescAndBool(const FramebufferDesc &desc) : mDesc(desc), mValid(true) {}
+    ~FramebufferDescAndBool() { ASSERT(!valid()); }
+    void destroy() { mValid = false; }
+    void destroyCachedObject(Renderer *renderer);
+    void releaseCachedObject(Renderer *renderer) { UNREACHABLE(); }
+    void releaseCachedObject(ContextVk *contextVk);
+    bool valid() const { return mValid; }
+    bool operator==(const FramebufferDescAndBool &other) const
+    {
+        return mDesc == other.mDesc && mValid == other.mValid;
+    }
+
+  private:
+    FramebufferDesc mDesc;
+    bool mValid;
+};
+using SharedFramebufferCacheKey = SharedPtr<FramebufferDescAndBool>;
 ANGLE_INLINE const SharedFramebufferCacheKey
 CreateSharedFramebufferCacheKey(const FramebufferDesc &desc)
 {
-    FramebufferDescPointer framebufferDescPointer = std::make_unique<FramebufferDesc>(desc);
-    return std::make_shared<FramebufferDescPointer>(std::move(framebufferDescPointer));
+    return SharedFramebufferCacheKey::MakeShared(desc);
 }
 
 // The SamplerHelper allows a Sampler to be coupled with a serial.
