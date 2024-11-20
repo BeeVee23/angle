@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d33673d_4ee78c33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T15:03:49Z",
+      "side": 1,
+      "message": "I originally thought that the optimization is just to further delay ANI call (in which case it is not possible to avoid ANI from other thread). But now I see that it was only intended if raster discard is enabled - to avoid ANI call.\n\nI was thinking that even if we do a draw call - we still do not call ANI, but rather use some virtual handle in the secondary command buffer. Then at the time of render pass flush we would do ANI and replace that virtual handle with real one. And I thought that this is very complicated and not worth it just to delay ANI a little bit more.\n\nBut avoiding ANI with discard enabled makes more sense. And I agree it is looks possible to do without multi-threaded ANI.",
+      "parentUuid": "b7ca197b_4c95ba9e",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7de9a2a5_e9ce5aeb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
