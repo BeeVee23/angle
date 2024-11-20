@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4b38cd0_084a57b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T13:58:29Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "5c29c87a_c9f61a1e",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7de9a2a5_e9ce5aeb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -156,6 +174,42 @@
       "side": 1,
       "message": "\u003e does ANGLE even expose this extension?!\n\nDid not think to check this.\n\n\u003e and there should probably be validation that rejects the token without the extension.\n\nIn this case how `EGLAndroidAutoRefreshTest.Basic` test should work?\n\nOur you telling that it is a bug that extension is not exposed and it should be exposed on Android if VK_EXT_swapchain_maintenance1 is exposed (asserting  refresh modes are compatible)?\n\n\u003e maybe make mDesiredSwapchainPresentMode atomic or something.\n\nNeed to check. I was also thinking about it.\n\nBut there may be other bug with attributes. I\u0027m not sure. Will check and then share a fix (or not - if this is not a bug). I do not want to write about it until I\u0027m sure it is a bug.",
       "parentUuid": "b16fc18d_790f7a85",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c6c663_4ea13427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T13:58:29Z",
+      "side": 1,
+      "message": "Preoblem with `deferAcquireNextImage()` is fixed here: https://chromium-review.googlesource.com/c/angle/angle/+/6035187\n\nCreated issue to track other problems: https://issues.angleproject.org/issues/379762019",
+      "parentUuid": "73ed6844_11ec8c26",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13699a57_16d275a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T13:58:29Z",
+      "side": 1,
+      "message": "Resolved, because this answers my question:\n\n\u003e So I\u0027d say let\u0027s go with your suggestion:\n\u003e\u003e remove all of the above and add new comment instead, that saying that unlocked call may be possible only from a thread where Surface is current - so no need for additional synchronization.",
+      "parentUuid": "7de9a2a5_e9ce5aeb",
       "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
