@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76084290_58885bfd",
+        "filename": "src/common/FixedQueue_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T14:31:43Z",
+      "side": 1,
+      "message": "nit: if you take `q.front()` out and put it in a variable (to avoid double evaluation, which is what I assume was a problem?), `EXPECT_EQ` would print both the expected and front value in case of failure.",
+      "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
