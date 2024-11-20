@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e831765_111ac301",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T21:01:02Z",
+      "side": 1,
+      "message": "Could you move this to a helper instead, like `flushIfNecessary()`?",
+      "range": {
+        "startLine": 1525,
+        "startChar": 0,
+        "endLine": 1557,
+        "endChar": 20
+      },
+      "revId": "1359c60c0c1cf0681e075654e7526f154917d1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ccae964_f2e71045",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2133,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T21:01:02Z",
+      "side": 1,
+      "message": "Was this really necessary? `swapImpl` doesn\u0027t have an early return success path, so the code was fine already I think",
+      "range": {
+        "startLine": 2129,
+        "startChar": 0,
+        "endLine": 2133,
+        "endChar": 5
+      },
+      "revId": "1359c60c0c1cf0681e075654e7526f154917d1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
