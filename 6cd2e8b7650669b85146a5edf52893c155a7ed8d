@@ -45,6 +45,30 @@
       },
       "revId": "6cd2e8b7650669b85146a5edf52893c155a7ed8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8871a6a7_376ad44c",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7467,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T05:37:44Z",
+      "side": 1,
+      "message": "Or at least make the buffer large enough to contain 4x4 values (it\u0027s accessing out of bounds now, which is why ASAN builds are failing).\n\nDoing rendering and validating results would be great to prove that everything is working correctly.",
+      "parentUuid": "ca21058b_1bbce4e4",
+      "range": {
+        "startLine": 7467,
+        "startChar": 39,
+        "endLine": 7467,
+        "endChar": 51
+      },
+      "revId": "6cd2e8b7650669b85146a5edf52893c155a7ed8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
