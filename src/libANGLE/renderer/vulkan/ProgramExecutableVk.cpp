@@ -1887,7 +1887,7 @@ angle::Result ProgramExecutableVk::getOrAllocateDescriptorSet(
             newSharedCacheKeyOut));
         ASSERT(mDescriptorSets[setIndex]);
 
-        if (*newSharedCacheKeyOut != nullptr)
+        if ((*newSharedCacheKeyOut)->valid())
         {
             // Cache miss. A new cache entry has been created.
             descriptorSetDesc.updateDescriptorSet(renderer, writeDescriptorDescs, updateBuilder,
@@ -1978,7 +1978,7 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
             &mDescriptorSets[DescriptorSetIndex::Texture], &newSharedCacheKey));
         ASSERT(mDescriptorSets[DescriptorSetIndex::Texture]);
 
-        if (newSharedCacheKey != nullptr)
+        if (newSharedCacheKey)
         {
             ANGLE_TRY(UpdateFullTexturesDescriptorSet(
                 context, mVariableInfoMap, mTextureWriteDescriptorDescs, updateBuilder,

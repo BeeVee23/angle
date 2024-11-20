@@ -4671,10 +4671,8 @@ angle::Result DynamicDescriptorPool::allocateNewPool(Context *context)
     return angle::Result::Continue;
 }
 
-void DynamicDescriptorPool::releaseCachedDescriptorSet(Renderer *renderer,
-                                                       const DescriptorSetDesc &desc)
+void DynamicDescriptorPool::releaseCachedDescriptorSet(const DescriptorSetDesc &desc)
 {
-    ASSERT(renderer->getFeatures().descriptorSetCache.enabled);
     DescriptorSetLRUListIterator listIter;
     // Remove from the cache hash map. Note that we can't delete it until refcount goes to 0
     if (mDescriptorSetCache.eraseDescriptorSet(desc, &listIter))
@@ -4691,10 +4689,8 @@ void DynamicDescriptorPool::releaseCachedDescriptorSet(Renderer *renderer,
     }
 }
 
-void DynamicDescriptorPool::destroyCachedDescriptorSet(Renderer *renderer,
-                                                       const DescriptorSetDesc &desc)
+void DynamicDescriptorPool::destroyCachedDescriptorSet(const DescriptorSetDesc &desc)
 {
-    ASSERT(renderer->getFeatures().descriptorSetCache.enabled);
     DescriptorSetLRUListIterator listIter;
     // Remove from the cache hash map. Note that we can't delete it until refcount goes to 0
     if (mDescriptorSetCache.eraseDescriptorSet(desc, &listIter))

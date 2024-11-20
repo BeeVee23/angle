@@ -431,8 +431,8 @@ class DynamicDescriptorPool final : angle::NonCopyable
                                              DescriptorSetPointer *descriptorSetOut,
                                              SharedDescriptorSetCacheKey *sharedCacheKeyOut);
 
-    void releaseCachedDescriptorSet(Renderer *renderer, const DescriptorSetDesc &desc);
-    void destroyCachedDescriptorSet(Renderer *renderer, const DescriptorSetDesc &desc);
+    void releaseCachedDescriptorSet(const DescriptorSetDesc &desc);
+    void destroyCachedDescriptorSet(const DescriptorSetDesc &desc);
 
     template <typename Accumulator>
     void accumulateDescriptorCacheStats(VulkanCacheType cacheType, Accumulator *accum) const
