@@ -882,7 +882,15 @@ class SharedPtr final
     static SharedPtr<T> MakeShared()
     {
         SharedPtr<T> newObject;
-        newObject.mRefCounted = new RefCountedStorage;
+        newObject.mRefCounted = new RefCountedStorage();
+        newObject.mRefCounted->addRef();
+        return newObject;
+    }
+
+    static SharedPtr<T> MakeShared(T &&args)
+    {
+        SharedPtr<T> newObject;
+        newObject.mRefCounted = new RefCountedStorage(std::move(args));
         newObject.mRefCounted->addRef();
         return newObject;
     }
