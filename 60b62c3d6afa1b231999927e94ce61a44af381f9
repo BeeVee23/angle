@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc021455_20cedf08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T18:26:55Z",
+      "side": 1,
+      "message": "Updated this CL and its message.\n\nFollow up CL is now outdated (will update it later).",
+      "parentUuid": "1d33673d_4ee78c33",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7de9a2a5_e9ce5aeb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
