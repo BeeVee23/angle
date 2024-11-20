@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7ca197b_4c95ba9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T14:50:01Z",
+      "side": 1,
+      "message": "Thanks. I thought about the problem by the way, there\u0027s a way to implement that optimization if needed that wouldn\u0027t need ANI called from other threads, so we shouldn\u0027t need to ever get back to locks and atomics 😊 http://anglebug.com/42265507#comment15",
+      "parentUuid": "d4b38cd0_084a57b8",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7de9a2a5_e9ce5aeb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
