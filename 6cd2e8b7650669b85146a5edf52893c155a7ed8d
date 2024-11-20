@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e74ff5c_e92e0c05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-20T10:07:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "67896123_17e4540c",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "6cd2e8b7650669b85146a5edf52893c155a7ed8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca21058b_1bbce4e4",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Or at least make the buffer large enough to contain 4x4 values (it\u0027s accessing out of bounds now, which is why ASAN builds are failing).\n\nDoing rendering and validating results would be great to prove that everything is working correctly.",
       "parentUuid": "ca21058b_1bbce4e4",
+      "range": {
+        "startLine": 7467,
+        "startChar": 39,
+        "endLine": 7467,
+        "endChar": 51
+      },
+      "revId": "6cd2e8b7650669b85146a5edf52893c155a7ed8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d580446_a2ccf021",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7467,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-20T10:07:21Z",
+      "side": 1,
+      "message": "Thanks. I just pass nullptr instead. What I want to do in this test is just to check that sRGB could be converted to linear format in linear colorspace and linear format can be converted to sRGB format in sRGB colorspace. I notice that there are already some sRGB texture rendering tests in end2end tests, so the rendering and validating should have been checked by those tests. I think we don\u0027t need them in this test.",
+      "parentUuid": "8871a6a7_376ad44c",
       "range": {
         "startLine": 7467,
         "startChar": 39,
