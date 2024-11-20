@@ -70,6 +70,24 @@
       "parentUuid": "4a620c80_00d05e1e",
       "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d129c2a4_072f94cf",
+        "filename": "src/common/FixedQueue_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T15:57:35Z",
+      "side": 1,
+      "message": "**Patches 3 is for debugging.**\n\nTo check if suspected cause of the flakiness is more likely was indeed fixed by this CL. I have reduced `timeOut` of the dequeue thread to `0.1` second and removed the fix.\n\n**`mac-test` result:**\n```\n[991/6670] FixedQueue.ConcurrentPushPop (CRASH)\n[ RUN      ] FixedQueue.ConcurrentPushPop\nCompleted batch with config: default\n```\nSo no `ASSERT` - just CRASH. We have broken asserts on mac? Or is this some kind of platform limitation?\n\n**`linux-test` result:**\n```\n[2037/6608] FixedQueue.ConcurrentPushPop (CRASH)\n\n[ RUN      ] FixedQueue.ConcurrentPushPop\nFATAL: FixedQueue.h:133 (front): \t! Assert failed in front (../../src/common/FixedQueue.h:133): mSize \u003e 0\nangle::PrintStackBacktrace() at crash_handler_posix.cpp:498\nangle::Handler(int) at crash_handler_posix.cpp:659\nkillpg at ??:?\ngl::LogMessage::~LogMessage() at debug.cpp:212\nfront at FixedQueue.h:134\nstart_thread at pthread_create.c:463\nclone at clone.S:97\nCompleted batch with config: default\n```\nHit the `ASSERT` as expected.\n\n**`win-test` result:**\n```\n[2/6626] FixedQueue.ConcurrentPushPop (CRASH)\n\n[ RUN      ] FixedQueue.ConcurrentPushPop\n\nFATAL: FixedQueue.h:133 (angle::FixedQueue\u003cunsigned long long\u003e::front): \t! Assert failed in angle::FixedQueue\u003cunsigned long long\u003e::front (..\\..\\src\\common\\FixedQueue.h:133): mSize \u003e 0\n\nWriting test results to C:\\b\\s\\w\\itykm68fuw\\ANGA263.tmp\n\n\n\nCaught exception 3221225477 EXCEPTION_ACCESS_VIOLATION\n\nBacktrace:\n\n    gl::LogMessage::~LogMessage (o:\\src\\common\\debug.cpp:212)\n\n    std::__Cr::__thread_proxy\u003cstd::__Cr::tuple\u003cstd::__Cr::unique_ptr\u003cstd::__Cr::__thread_struct,std::__Cr::default_delete\u003cstd::__Cr::__thread_struct\u003e \u003e,`lambda at ..\\..\\src\\common\\FixedQueue_unittest.cpp:163:45\u0027\u003e \u003e (o:\\third_party\\libc++\\src\\include\\__thread\\thread.h:205)\n\n    beginthreadex - 00007FFF712A10B2 (ucrtbase): (filename not available)\n\n    BaseThreadInitThunk - 00007FFF71F57C24 (KERNEL32): (filename not available)\n\n    RtlUserThreadStart - 00007FFF73EAD721 (ntdll): (filename not available)\n\nCompleted batch with config: default\n```\nAlso have the `ASSERT` message.\n\nIf we had `ASSERT` message on mac we already fixed this flakiness long time ago.",
+      "parentUuid": "83377bf9_244741d0",
+      "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
