@@ -269,7 +269,18 @@ class PrivateState : angle::NonCopyable
     float getDepthClearValue() const { return mDepthClearValue; }
     int getStencilClearValue() const { return mStencilClearValue; }
 
+    // GL_ANGLE_shader_pixel_local_storage
+    void setPixelLocalStorageActivePlanes(GLsizei n) { mPixelLocalStorageActivePlanes = n; }
+    GLsizei getPixelLocalStorageActivePlanes() const { return mPixelLocalStorageActivePlanes; }
+    // Overrides all draw buffers at or beyond firstReservedDrawBuffer for pixel local storage.
+    // Internally disables blending and sets a full color mask on these buffers, but continues to
+    // return the old state from queries as well as accepting new state. Restores the blend and
+    // color mask set by the client once endPLSDrawBuffersOverride() is called.
+    void beginPLSDrawBuffersOverride(GLuint firstReservedDrawBuffer);
+    void endPLSDrawBuffersOverride();
+
     // Write mask manipulation
+    void getColorMaskIndexed(uint32_t index, GLboolean data[4]) const;
     void setColorMask(bool red, bool green, bool blue, bool alpha);
     void setColorMaskIndexed(bool red, bool green, bool blue, bool alpha, GLuint index);
     void setDepthMask(bool mask);
@@ -308,12 +319,8 @@ class PrivateState : angle::NonCopyable
     bool isClipDepthModeZeroToOne() const { return mClipDepthMode == ClipDepthMode::ZeroToOne; }
 
     // Blend state manipulation
-    bool isBlendEnabled() const { return mBlendStateExt.getEnabledMask().test(0); }
-    bool isBlendEnabledIndexed(GLuint index) const
-    {
-        ASSERT(static_cast<size_t>(index) < mBlendStateExt.getDrawBufferCount());
-        return mBlendStateExt.getEnabledMask().test(index);
-    }
+    bool isBlendEnabled() const;
+    bool isBlendEnabledIndexed(GLuint index) const;
     DrawBufferMask getBlendEnabledDrawBufferMask() const { return mBlendStateExt.getEnabledMask(); }
     void setBlend(bool enabled);
     void setBlendIndexed(bool enabled, GLuint index);
@@ -470,10 +477,6 @@ class PrivateState : angle::NonCopyable
     // GL_EXT_tessellation_shader
     void setPatchVertices(GLuint value);
     GLuint getPatchVertices() const { return mPatchVertices; }
-
-    // GL_ANGLE_shader_pixel_local_storage
-    void setPixelLocalStorageActivePlanes(GLsizei n);
-    GLsizei getPixelLocalStorageActivePlanes() const { return mPixelLocalStorageActivePlanes; }
 
     // Line width state setter
     void setLineWidth(GLfloat width);
@@ -704,6 +707,13 @@ class PrivateState : angle::NonCopyable
 
     // GL_ANGLE_shader_pixel_local_storage
     GLsizei mPixelLocalStorageActivePlanes;
+    // Pixel local storage may reserve draw buffers for internal use. When this is the case, we
+    // automatically disable blend on these buffers when PLS begins, and then restore it when PLS
+    // ends.
+    GLuint mFirstPLSReservedDrawBuffer;
+    bool mPLSDeferredBlendIndexed;
+    DrawBufferMask mPLSDeferredBlendMask;
+    BlendStateExt::ColorMaskStorage::Type mPLSDeferredColorMasks;
 
     // GLES1 emulation: state specific to GLES1
     GLES1State mGLES1State;
