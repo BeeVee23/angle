@@ -16,6 +16,24 @@
       "message": "nit: if you take `q.front()` out and put it in a variable (to avoid double evaluation, which is what I assume was a problem?), `EXPECT_EQ` would print both the expected and front value in case of failure.",
       "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ad84dd_5c6c07ba",
+        "filename": "src/common/FixedQueue_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T14:51:50Z",
+      "side": 1,
+      "message": "\u003e  if you take q.front() out and put it in a variable (to avoid double evaluation, which is what I assume was a problem?),\n\nSorry, but I do not see a double evaluation here...\n\nBut I still do not know true source of flakiness on mac. There is `ASSERT(mSize \u003e 0)` in the `FixedQueue\u003c\u003e` methods. So we should have asserts on mac, but we simple have crash. Maybe asserts are not showing in logs on mac?\n\n\u003e `EXPECT_EQ` would print both the expected and front value in case of failure.\nThe `ConcurrentPushPop` used `EXPECT_EQ`, while `ConcurrentPushPopWithResize` used `ASSERT`. I want to make both tests consistent.\n\nI do not know why `ASSERT` was used in `ConcurrentPushPopWithResize` and not in `ConcurrentPushPop`, maybe to avoid printing thousand of possible error messages? If so, then we can use `ASSERT_EQ` instead. But it will simply `return` from the function without setting `dequeueThreadFinished \u003d true`. I\u0027m not sure (may check) can this cause deadlock in the `enqueueThread`, since it may wait until queue is not full?",
+      "parentUuid": "76084290_58885bfd",
+      "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
