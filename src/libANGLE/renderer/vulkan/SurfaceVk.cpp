@@ -2125,7 +2125,13 @@ egl::Error WindowSurfaceVk::swapWithDamage(const gl::Context *context,
                                            const EGLint *rects,
                                            EGLint n_rects)
 {
-    const angle::Result result = swapImpl(context, rects, n_rects, nullptr);
+    angle::Result result = swapImpl(context, rects, n_rects, nullptr);
+    if (result == angle::Result::Continue)
+    {
+        ContextVk *contextVk = vk::GetImpl(context);
+        result               = contextVk->onFramebufferBoundary(context);
+    }
+
     return angle::ToEGL(result, EGL_BAD_SURFACE);
 }
 
@@ -2595,12 +2601,15 @@ angle::Result WindowSurfaceVk::swapImpl(const gl::Context *context,
         ANGLE_TRY(doDeferredAcquireNextImage(context, presentOutOfDate));
     }
 
-    return contextVk->onFramebufferBoundary(context);
+    return angle::Result::Continue;
 }
 
 angle::Result WindowSurfaceVk::onSharedPresentContextFlush(const gl::Context *context)
 {
-    return swapImpl(context, nullptr, 0, nullptr);
+    ANGLE_TRY(swapImpl(context, nullptr, 0, nullptr));
+
+    ContextVk *contextVk = vk::GetImpl(context);
+    return contextVk->onFramebufferBoundary(context);
 }
 
 bool WindowSurfaceVk::hasStagedUpdates() const
