@@ -16,6 +16,29 @@
       "message": "Rebased the change.",
       "revId": "97fdb67fc7d9e300979ea9cd39ac1068fed74419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c29dbaf_6febcd1e",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T04:51:07Z",
+      "side": 1,
+      "message": "For future reference, this is identical:\n\n```suggestion\n    return mBufferViews.getView(\n        mContext, parent-\u003egetBuffer(), parent-\u003egetOffset(),\n        mContext-\u003egetRenderer()-\u003egetFormat(CLImageFormatToAngleFormat(getFormat())), viewOut);\n```",
+      "range": {
+        "startLine": 832,
+        "startChar": 0,
+        "endLine": 836,
+        "endChar": 35
+      },
+      "revId": "97fdb67fc7d9e300979ea9cd39ac1068fed74419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
