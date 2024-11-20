@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "401bcce5_8ddde32c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T04:49:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4867207b_b2456af9",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cfa5334_08864051",
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "This is try to catch the following case where there are two contexts in the share group, and context A uses program A which uses descriptor set A. Context B uses program B which uses descriptor set B. If We keep drawing using context B and hit the eviction, we do not want to evict descriptor set A. If we do not move it to the front of LRU and context A is static (i.e. never draw again), then every time you get to this eviction code you will hit this set A first, which you cant evict. Moving it to front avoid this. The other way to think about it is that if set A is bound to context A, it means is is current \"in use\". So move it to front does not violate the LRU order.\n\nNow there is one cavet here which I would like to fix (maybe in separate CL given this CL already big). If program A and program B used by same context, unbind program A will cause set A still bound to progrom A. This means you may have quite some descriptor sets whose refcount is greater than one and you hit this line of code, even though they are not actually currently bound to any context. Fix this will greatly reduce this chance you hit this line 4541.",
       "parentUuid": "eddc5dc1_3330c372",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de11e1b_c00bb214",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 4541,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T04:49:21Z",
+      "side": 1,
+      "message": "Move to front is perfectly fine, I\u0027m just saying you\u0027d probably want to also set the timestamp to \"this frame\" (or whatever\u0027s the timestamp of the element in the front of the list) so that the monotonic-ity of the LRU list is maintained.\n\nThen the ASSERT would be possible and we can make sure the LRU is always really LRU.",
+      "parentUuid": "c42b8322_16110b6c",
       "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
