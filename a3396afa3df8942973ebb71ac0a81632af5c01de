@@ -213,6 +213,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bdf39f3_8b9788af",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 4541,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-20T17:37:05Z",
+      "side": 1,
+      "message": "I see. Updated the entry with currentFrame now.",
+      "parentUuid": "6de11e1b_c00bb214",
+      "revId": "a3396afa3df8942973ebb71ac0a81632af5c01de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e79666da_659b47ef",
