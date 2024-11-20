@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd09386_9d9d487e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-20T16:41:04Z",
+      "side": 1,
+      "message": "LGTM, one formatting request",
+      "revId": "af409d849024bc6dfa007bfd4afddc3f4cc24633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aebf84b9_56dc0dbc",
+        "filename": "src/tests/restricted_traces/retrace_restricted_traces.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-20T16:41:04Z",
+      "side": 1,
+      "message": "Can this move up top after `extension_deny_list` so we can easily see special extension handling?  Maybe keep the first sentence of the comment here.",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 84
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "27883f8a_90086fdb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/restricted_traces/retrace_restricted_traces.py",
+              "range": {
+                "startLine": 392,
+                "startChar": 0,
+                "endLine": 392,
+                "endChar": 0
+              },
+              "replacement": "    # Handle extensions which de facto imply others. Remove implied extensions from the\n    # RequiredExtensions list for wider platform support: http://anglebug.com/380026310\n    implied_extension_filter \u003d [(\"GL_OES_compressed_ETC1_RGB8_texture\",\n                                 \"GL_EXT_compressed_ETC1_RGB8_sub_texture\")]\n"
+            },
+            {
+              "path": "src/tests/restricted_traces/retrace_restricted_traces.py",
+              "range": {
+                "startLine": 518,
+                "startChar": 0,
+                "endLine": 522,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "af409d849024bc6dfa007bfd4afddc3f4cc24633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
