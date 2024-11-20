@@ -22,6 +22,30 @@
       },
       "revId": "d566dccaf484aa93dc8eab0d7284836e50bcae09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82af747_26eed376",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-20T16:44:55Z",
+      "side": 1,
+      "message": "Debated this -- had this thinking that the api has a out of host memory error code. Deleting is ok with me too -- will update.",
+      "parentUuid": "eab3742b_f052383e",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 5
+      },
+      "revId": "d566dccaf484aa93dc8eab0d7284836e50bcae09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
