@@ -52,6 +52,24 @@
       "parentUuid": "74ad84dd_5c6c07ba",
       "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83377bf9_244741d0",
+        "filename": "src/common/FixedQueue_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T15:41:47Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure (may check) can this cause deadlock in the enqueueThread, since it may wait until queue is not full?\n\nI checked. Using `ASSERT_EQ()` causes deadlock in case if it triggers. I have moved code containing the assert into another lambda to prevent it.",
+      "parentUuid": "4a620c80_00d05e1e",
+      "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
