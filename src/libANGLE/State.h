@@ -472,7 +472,7 @@ class PrivateState : angle::NonCopyable
     GLuint getPatchVertices() const { return mPatchVertices; }
 
     // GL_ANGLE_shader_pixel_local_storage
-    void setPixelLocalStorageActivePlanes(GLsizei n);
+    void setPixelLocalStorageActivePlanes(GLsizei n) { mPixelLocalStorageActivePlanes = n; }
     GLsizei getPixelLocalStorageActivePlanes() const { return mPixelLocalStorageActivePlanes; }
 
     // Line width state setter

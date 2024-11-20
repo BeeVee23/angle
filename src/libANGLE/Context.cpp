@@ -4802,6 +4802,17 @@ bool Context::noopClearBuffer(GLenum buffer, GLint drawbuffer) const
 {
     Framebuffer *framebufferObject = mState.getDrawFramebuffer();
 
+    // If pixel local storage is internally overriding the draw buffer, do nothing. From the
+    // client's perspective, there is effectively no buffer bound.
+    if (mState.getPixelLocalStorageActivePlanes() != 0 && buffer == GL_COLOR)
+    {
+        if (static_cast<GLuint>(drawbuffer) >=
+            getCaps().firstPLSReservedDrawBuffer(mState.getPixelLocalStorageActivePlanes()))
+        {
+            return true;  // Don't clear PLS buffers.
+        }
+    }
+
     return !IsClearBufferEnabled(framebufferObject->getState(), buffer, drawbuffer) ||
            mState.isRasterizerDiscardEnabled() ||
            isClearBufferMaskedOut(buffer, drawbuffer, framebufferObject->getStencilBitCount());

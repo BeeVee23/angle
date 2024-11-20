@@ -13,7 +13,6 @@
 
 #include "common/bitset_utils.h"
 #include "common/mathutil.h"
-#include "common/matrix_utils.h"
 #include "libANGLE/Buffer.h"
 #include "libANGLE/Caps.h"
 #include "libANGLE/Context.h"
@@ -509,10 +508,29 @@ void PrivateState::setStencilClearValue(int stencil)
 
 void PrivateState::setColorMask(bool red, bool green, bool blue, bool alpha)
 {
+    // Update legacy blend state for ES1.
     mBlendState.colorMaskRed   = red;
     mBlendState.colorMaskGreen = green;
     mBlendState.colorMaskBlue  = blue;
     mBlendState.colorMaskAlpha = alpha;
+
+    if (mPixelLocalStorageActivePlanes > 0)
+    {
+        GLint firstPLSDrawBuffer = mCaps.firstPLSReservedDrawBuffer(mPixelLocalStorageActivePlanes);
+        if (firstPLSDrawBuffer < mCaps.maxDrawBuffers)
+        {
+            // Some draw buffers are currently overridden by pixel local storage. Update only the
+            // buffers that are still visible to the client.
+            for (GLint i = 0; i < firstPLSDrawBuffer; ++i)
+            {
+                // When we don't have drawBuffersIndexed, the implementation reserves all draw
+                // buffers for PLS.
+                ASSERT(mExtensions.drawBuffersIndexedAny());
+                setColorMaskIndexed(red, green, blue, alpha, i);
+            }
+            return;
+        }
+    }
 
     mBlendStateExt.setColorMask(red, green, blue, alpha);
     mDirtyBits.set(state::DIRTY_BIT_COLOR_MASK);
@@ -520,6 +538,14 @@ void PrivateState::setColorMask(bool red, bool green, bool blue, bool alpha)
 
 void PrivateState::setColorMaskIndexed(bool red, bool green, bool blue, bool alpha, GLuint index)
 {
+    if (mPixelLocalStorageActivePlanes > 0 &&
+        index >= mCaps.firstPLSReservedDrawBuffer(mPixelLocalStorageActivePlanes))
+    {
+        // The indexed draw buffer is currently overridden by pixel local storage. Setting the color
+        // mask has no effect.
+        return;
+    }
+
     mBlendStateExt.setColorMaskIndexed(index, red, green, blue, alpha);
     mDirtyBits.set(state::DIRTY_BIT_COLOR_MASK);
 }
@@ -640,10 +666,29 @@ void PrivateState::setClipControl(ClipOrigin origin, ClipDepthMode depth)
 
 void PrivateState::setBlend(bool enabled)
 {
-    if (mSetBlendIndexedInvoked || mBlendState.blend != enabled)
-    {
-        mBlendState.blend = enabled;
+    // Update legacy blend state for ES1.
+    mBlendState.blend = enabled;
 
+    if (mPixelLocalStorageActivePlanes > 0)
+    {
+        GLint firstPLSDrawBuffer = mCaps.firstPLSReservedDrawBuffer(mPixelLocalStorageActivePlanes);
+        if (firstPLSDrawBuffer < mCaps.maxDrawBuffers)
+        {
+            // Some draw buffers are currently overridden by pixel local storage. Update only the
+            // buffers that are still visible to the client.
+            for (GLint i = 0; i < firstPLSDrawBuffer; ++i)
+            {
+                // When we don't have drawBuffersIndexed, the implementation reserves all draw
+                // buffers for PLS.
+                ASSERT(mExtensions.drawBuffersIndexedAny());
+                setBlendIndexed(enabled, i);
+            }
+            return;
+        }
+    }
+
+    if (mSetBlendIndexedInvoked || mBlendStateExt.getEnabledMask().test(0) != enabled)
+    {
         mSetBlendIndexedInvoked = false;
         mBlendStateExt.setEnabled(enabled);
         mDirtyBits.set(state::DIRTY_BIT_BLEND_ENABLED);
@@ -652,6 +697,14 @@ void PrivateState::setBlend(bool enabled)
 
 void PrivateState::setBlendIndexed(bool enabled, GLuint index)
 {
+    if (mPixelLocalStorageActivePlanes > 0 &&
+        index >= mCaps.firstPLSReservedDrawBuffer(mPixelLocalStorageActivePlanes))
+    {
+        // The indexed draw buffer is currently overridden by pixel local storage. Enabling
+        // blend has no effect.
+        return;
+    }
+
     mSetBlendIndexedInvoked = true;
     mBlendStateExt.setEnabledIndexed(index, enabled);
     mDirtyBits.set(state::DIRTY_BIT_BLEND_ENABLED);
@@ -1147,11 +1200,6 @@ void PrivateState::setPatchVertices(GLuint value)
         mPatchVertices = value;
         mDirtyBits.set(state::DIRTY_BIT_PATCH_VERTICES);
     }
-}
-
-void PrivateState::setPixelLocalStorageActivePlanes(GLsizei n)
-{
-    mPixelLocalStorageActivePlanes = n;
 }
 
 void PrivateState::setLineWidth(GLfloat width)
