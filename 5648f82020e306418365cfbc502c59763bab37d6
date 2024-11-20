@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c552c7da_e0f1297a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-20T06:07:39Z",
+      "side": 1,
+      "message": "I think it is appropriate to put the relevant test in `CompressedTextureFormatsTest.cpp`. This file already has a lot of usable code. If the relevant test is moved to another file, the relevant code will have to be rewritten. This test is consistent with the relevant suite and is intuitive. Of course, if you insist, I will try to move it to another file.",
+      "parentUuid": "7b2dff5d_8ae7ff85",
+      "revId": "5648f82020e306418365cfbc502c59763bab37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3de0b826_79bb76c1",
         "filename": "include/platform/vk_features.json",
         "patchSetId": 1
