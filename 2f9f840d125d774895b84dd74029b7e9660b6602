@@ -106,6 +106,24 @@
       "parentUuid": "d129c2a4_072f94cf",
       "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a43f4f18_cbc0c556",
+        "filename": "src/common/FixedQueue_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T16:13:50Z",
+      "side": 1,
+      "message": "\u003e We have broken asserts on mac?\n\nYes I believe the stack unwinding code doesn\u0027t work for it (or we don\u0027t catch the interrupt)",
+      "parentUuid": "e2d3113e_52febef1",
+      "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
