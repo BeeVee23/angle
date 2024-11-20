@@ -34,6 +34,24 @@
       "parentUuid": "1cffc2b6_beabe15e",
       "revId": "0671a5e46e6c43d0fc93f3a2ac7b4d76ff872f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a57f2fb_6aa1ca1c",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-20T19:45:53Z",
+      "side": 1,
+      "message": "Updated the patch with different Offset/Extents for CL and GL, and had the casting in vk_cl_utils helper function.",
+      "parentUuid": "2bb51f45_4ab4d04a",
+      "revId": "0671a5e46e6c43d0fc93f3a2ac7b4d76ff872f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
