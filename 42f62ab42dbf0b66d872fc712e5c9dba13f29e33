@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "54fcb646_e860cf96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T13:38:24Z",
+      "side": 1,
+      "message": "Done: https://chromium-review.googlesource.com/c/angle/angle/+/6038334/1..2",
+      "parentUuid": "50b9e3a5_1bff1491",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "42f62ab42dbf0b66d872fc712e5c9dba13f29e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "faf37a94_1d627f11",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
