@@ -46,6 +46,30 @@
       },
       "revId": "d566dccaf484aa93dc8eab0d7284836e50bcae09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b0296a_74ceecd3",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-20T16:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d82af747_26eed376",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 5
+      },
+      "revId": "d566dccaf484aa93dc8eab0d7284836e50bcae09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
