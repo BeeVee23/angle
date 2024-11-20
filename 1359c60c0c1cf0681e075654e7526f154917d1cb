@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06ff578d_bd0ccbfa",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-20T21:31:26Z",
+      "side": 1,
+      "message": "What does that gives us? Thee is no code duplication here. Another helper func just adds extra jump when reading the code. Maybe adding comment at line 1524 will help here?",
+      "parentUuid": "0e831765_111ac301",
+      "range": {
+        "startLine": 1525,
+        "startChar": 0,
+        "endLine": 1557,
+        "endChar": 20
+      },
+      "revId": "1359c60c0c1cf0681e075654e7526f154917d1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ccae964_f2e71045",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-20T21:01:02Z",
       "side": 1,
       "message": "Was this really necessary? `swapImpl` doesn\u0027t have an early return success path, so the code was fine already I think",
+      "range": {
+        "startLine": 2129,
+        "startChar": 0,
+        "endLine": 2133,
+        "endChar": 5
+      },
+      "revId": "1359c60c0c1cf0681e075654e7526f154917d1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7428f5_9d532b10",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2133,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-20T21:31:26Z",
+      "side": 1,
+      "message": "The reason is that onSharedPresentContextFlush() also calls swapImpl. So in the shared present case, we are calling onFramebufferBoundary twice: once from ContextVk::flush() and second time on swapImpl. So I moved onFramebufferBoundary call out of swapImpl, into the caller (which is swap and swapWithDamage).",
+      "parentUuid": "6ccae964_f2e71045",
       "range": {
         "startLine": 2129,
         "startChar": 0,
