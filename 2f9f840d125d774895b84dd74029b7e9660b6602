@@ -34,6 +34,24 @@
       "parentUuid": "76084290_58885bfd",
       "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a620c80_00d05e1e",
+        "filename": "src/common/FixedQueue_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T15:08:41Z",
+      "side": 1,
+      "message": "I will push few DEBUG patchsets to try to reproduce suspected crash that causing flakiness on mac.",
+      "parentUuid": "74ad84dd_5c6c07ba",
+      "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
