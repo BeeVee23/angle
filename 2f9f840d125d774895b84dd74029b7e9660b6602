@@ -124,6 +124,24 @@
       "parentUuid": "e2d3113e_52febef1",
       "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd992830_4b70d638",
+        "filename": "src/common/FixedQueue_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T16:17:03Z",
+      "side": 1,
+      "message": "\u003e Note that `ASSERT_EQ` is fatal, `EXPECT_EQ` is not fatal. If you switch to EXPECT_EQ it\u0027ll probably be fine.\n\nYeah, but using `ASSERT_EQ` in some cases may cause another fatality, because it simply returns which may cause unexpected behaviors (like deadlock in this case). So need to be carefull to not bring down the entire test process if single test fails)\n\n\u003e I suspected double evaluation because EXPECT_EQ is a macro, but maybe it\u0027s implemented well.\n\nI see.\n\nEven if there is multiple evaluations - it is not what was causing the flakiness.\nFrom my test in the patchset 3 I\u0027m almost sure that this CL fixes the root cause of the flakiness.\n\n---\n\nI pushed patches 4 (that removes test code). It uses `ASSERT_EQ` but in a safe way. Previous tests are passing now.",
+      "parentUuid": "e2d3113e_52febef1",
+      "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
