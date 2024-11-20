@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a536e71d_97b65a0f",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T21:50:12Z",
+      "side": 1,
+      "message": "Just the `while(false)` + `break` is a glorified `goto`, it\u0027s a bit of a red flag.\n\nIt\u0027s also quite clearer that `onFramebufferBoundary` should always be called, wouldn\u0027t you say? (like, you don\u0027t need to check that there\u0027s a `return` in the middle of `while (false)` or not.\n\n```\n    ANGLE_TRY(flushIfNecessary());\n\n    if (!mCurrentWindowSurface || isSingleBufferedWindow)\n    {\n        ANGLE_TRY(onFramebufferBoundary(context));\n    }\n```",
+      "parentUuid": "06ff578d_bd0ccbfa",
+      "range": {
+        "startLine": 1525,
+        "startChar": 0,
+        "endLine": 1557,
+        "endChar": 20
+      },
+      "revId": "1359c60c0c1cf0681e075654e7526f154917d1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ccae964_f2e71045",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 2
