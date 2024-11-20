@@ -51,6 +51,24 @@
       "parentUuid": "d42403a9_db2b804d",
       "revId": "6d64e8d61cd81a11d01fd314181486428aea091a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dfb18c4_6ee2248e",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5517,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T14:27:23Z",
+      "side": 1,
+      "message": "Ack, looks like that\u0027s used with GL validation only. Weird :shrug:",
+      "parentUuid": "95c35c04_4acc6c1d",
+      "revId": "6d64e8d61cd81a11d01fd314181486428aea091a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
