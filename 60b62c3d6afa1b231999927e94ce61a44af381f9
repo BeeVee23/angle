@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c29c87a_c9f61a1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-20T05:29:36Z",
+      "side": 1,
+      "message": "\u003e Also there are other backends that may have similar bugs.\n\nFYI, only the Vulkan backend claims to be thread safe. So, please don\u0027t worry about the other backends.\n\n\u003e You still want to do ANI-at-end-of-render-pass but without calling ANI from multiple threads?\n\n\u003e I\u0027m confused.\n\n\u003e Why then keep mutex and atomic and all these comments in the code?\n\nYou know what, you\u0027re right. I went back to see why I did this and we had a similar conversation in the past: https://chromium-review.googlesource.com/c/angle/angle/+/4445495/comment/9ce81fdb_bb797b52/\n\n1.5 years ago, I still thought we\u0027d one day do the ANI-at-end-of-RP change. Time\u0027s passed, and it\u0027s become more evident that\u0027s not really needed and it\u0027s not worth complicating this code over. Your Pre-ANI change for example makes that unnecessary too.\n\nSo I\u0027d say let\u0027s go with your suggestion:\n\n\u003e remove all of the above and add new comment instead, that saying that unlocked call may be possible only from a thread where Surface is current - so no need for additional synchronization.",
+      "parentUuid": "70ac6409_55f4341a",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7de9a2a5_e9ce5aeb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
