@@ -34,6 +34,24 @@
       "parentUuid": "12406867_28b77b19",
       "revId": "234507439633099c8e08318b0056cc5a9f82271c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5760b9d2_b983d57e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T22:03:12Z",
+      "side": 1,
+      "message": "I have updated the CL. It is mostly a refactoring.\n\nReasoning is mostly the same as before - reduce accesses to `mAcquireOperation` in the code, so it is easier to search for race conditions (since some Surface methods may be called from any thread).\n\nAlso IMO code is cleaner and easier to understand thanks to added assertions.",
+      "parentUuid": "db39c168_e30ae2e4",
+      "revId": "234507439633099c8e08318b0056cc5a9f82271c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
