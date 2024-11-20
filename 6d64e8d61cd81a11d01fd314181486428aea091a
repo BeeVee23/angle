@@ -33,6 +33,24 @@
       "message": "nit: Feel free to simplify the message and put it in `ErrorStrings.h`, something similar to `kYUVTargetExtensionRequired`",
       "revId": "6d64e8d61cd81a11d01fd314181486428aea091a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c35c04_4acc6c1d",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5517,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T12:46:06Z",
+      "side": 1,
+      "message": "Thanks for suggestion. I tried, but `validationEGL.cpp` does not even include the `ErrorStrings.h`.\n\nThere are 15 times construction like `\"X cannot be used without Y support\"` is used.\n\nChanging only this validation to use `ErrorStrings.h` will be inconsistent - need to update the entire file.",
+      "parentUuid": "d42403a9_db2b804d",
+      "revId": "6d64e8d61cd81a11d01fd314181486428aea091a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
