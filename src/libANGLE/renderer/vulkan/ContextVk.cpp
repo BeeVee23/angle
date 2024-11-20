@@ -1520,36 +1520,41 @@ bool ContextVk::hasSomethingToFlush() const
 
 angle::Result ContextVk::flush(const gl::Context *context)
 {
-    // Skip if there's nothing to flush.
-    if (!hasSomethingToFlush())
-    {
-        return angle::Result::Continue;
-    }
-
-    // Don't defer flushes when performing front buffer rendering. This can happen when -
-    // 1. we have a single-buffered window, in this mode the application is not required to
-    //    call eglSwapBuffers(), and glFlush() is expected to ensure that work is submitted.
-    // 2. the framebuffer attachment has FRONT_BUFFER usage. Attachments being rendered to with such
-    //    usage flags are expected to behave similar to a single-buffered window
-    FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
-    ASSERT(drawFramebufferVk == vk::GetImpl(mState.getDrawFramebuffer()));
     const bool isSingleBufferedWindow = isSingleBufferedWindowCurrent();
-    const bool frontBufferRenderingEnabled =
-        isSingleBufferedWindow || drawFramebufferVk->hasFrontBufferUsage();
 
-    if (hasActiveRenderPass() && !frontBufferRenderingEnabled)
+    do
     {
-        mHasDeferredFlush = true;
-        return angle::Result::Continue;
-    }
+        // Skip if there's nothing to flush.
+        if (!hasSomethingToFlush())
+        {
+            break;
+        }
 
-    if (isSingleBufferedWindow &&
-        mRenderer->getFeatures().swapbuffersOnFlushOrFinishWithSingleBuffer.enabled)
-    {
-        return mCurrentWindowSurface->onSharedPresentContextFlush(context);
-    }
+        // Don't defer flushes when performing front buffer rendering. This can happen when -
+        // 1. we have a single-buffered window, in this mode the application is not required to
+        //    call eglSwapBuffers(), and glFlush() is expected to ensure that work is submitted.
+        // 2. the framebuffer attachment has FRONT_BUFFER usage. Attachments being rendered to with
+        // such
+        //    usage flags are expected to behave similar to a single-buffered window
+        FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
+        ASSERT(drawFramebufferVk == vk::GetImpl(mState.getDrawFramebuffer()));
+        const bool frontBufferRenderingEnabled =
+            isSingleBufferedWindow || drawFramebufferVk->hasFrontBufferUsage();
 
-    ANGLE_TRY(flushImpl(nullptr, nullptr, RenderPassClosureReason::GLFlush));
+        if (hasActiveRenderPass() && !frontBufferRenderingEnabled)
+        {
+            mHasDeferredFlush = true;
+            break;
+        }
+
+        if (isSingleBufferedWindow &&
+            mRenderer->getFeatures().swapbuffersOnFlushOrFinishWithSingleBuffer.enabled)
+        {
+            ANGLE_TRY(mCurrentWindowSurface->onSharedPresentContextFlush(context));
+        }
+
+        ANGLE_TRY(flushImpl(nullptr, nullptr, RenderPassClosureReason::GLFlush));
+    } while (false);
 
     if (!mCurrentWindowSurface || isSingleBufferedWindow)
     {
