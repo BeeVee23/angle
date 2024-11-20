@@ -160,6 +160,24 @@
       "parentUuid": "fd992830_4b70d638",
       "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6d9b04_49abc8ca",
+        "filename": "src/common/FixedQueue_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-20T17:09:11Z",
+      "side": 1,
+      "message": "You win)\n\nReverted to **patchers 2** but with `ASSERT` replaced to `EXPECT_EQ`.",
+      "parentUuid": "3c36c3c0_4231cc40",
+      "revId": "2f9f840d125d774895b84dd74029b7e9660b6602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
