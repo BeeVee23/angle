@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b744e9ed_2c2ce5e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-21T16:43:20Z",
+      "side": 1,
+      "message": "\u003e But avoiding ANI with discard enabled makes more sense. And I agree it is looks possible to do without multi-threaded ANI.\n\nWhat the app does is start a render pass with rasterizer discard (on default surface), do transform feedback, then do everything on FBOs until the end of the frame, so yeah that optimization would delay ANI by almost the whole (CPU cost of) frame.",
+      "parentUuid": "bc021455_20cedf08",
+      "revId": "60b62c3d6afa1b231999927e94ce61a44af381f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7de9a2a5_e9ce5aeb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
