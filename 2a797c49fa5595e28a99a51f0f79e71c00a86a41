@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2dcc58_040f5a49",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-21T00:24:16Z",
+      "side": 1,
+      "message": "This could also just be done in restricted_trace_perf.py if we choose not to add an extra python script.\n\nOr maybe we keep this script, move the variable parameters back to instructions, and pass them through to the next script.  Then the version lookup could remain here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "2a797c49fa5595e28a99a51f0f79e71c00a86a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
