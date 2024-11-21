@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ed59d3_3e382ad1",
+        "filename": "src/tests/gl_tests/CompressedTextureFormatsTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-21T02:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff0efdcb_7c4d74a9",
+      "revId": "9183ed51664900af41e53d1c5d4b7325ff5ea311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c250d0e6_afdd86e9",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-20T05:03:56Z",
       "side": 1,
       "message": "```suggestion\n    void testSamplerASTCSliced3Dtest()\n```",
+      "revId": "9183ed51664900af41e53d1c5d4b7325ff5ea311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8903e0f4_66330735",
+        "filename": "src/tests/gl_tests/CompressedTextureFormatsTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-21T02:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c250d0e6_afdd86e9",
       "revId": "9183ed51664900af41e53d1c5d4b7325ff5ea311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
