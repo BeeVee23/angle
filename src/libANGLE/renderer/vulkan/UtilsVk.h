@@ -588,7 +588,7 @@ class UtilsVk : angle::NonCopyable
     angle::Result setupComputeProgram(
         ContextVk *contextVk,
         Function function,
-        vk::RefCounted<vk::ShaderModule> *csShader,
+        const vk::ShaderModulePtr &csShader,
         ComputeShaderProgramAndPipelines *programAndPipelines,
         const VkDescriptorSet descriptorSet,
         const void *pushConstants,
@@ -597,8 +597,8 @@ class UtilsVk : angle::NonCopyable
     angle::Result setupGraphicsProgramWithLayout(
         ContextVk *contextVk,
         const vk::PipelineLayout &pipelineLayout,
-        vk::RefCounted<vk::ShaderModule> *vsShader,
-        vk::RefCounted<vk::ShaderModule> *fsShader,
+        const vk::ShaderModulePtr &vsShader,
+        const vk::ShaderModulePtr &fsShader,
         GraphicsShaderProgramAndPipelines *programAndPipelines,
         const vk::GraphicsPipelineDesc *pipelineDesc,
         const VkDescriptorSet descriptorSet,

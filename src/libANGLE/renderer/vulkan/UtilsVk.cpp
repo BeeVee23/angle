@@ -1146,7 +1146,7 @@ angle::Result GetUnresolveFrag(
     gl::DrawBuffersArray<UnresolveColorAttachmentType> &colorAttachmentTypes,
     bool unresolveDepth,
     bool unresolveStencil,
-    vk::RefCounted<vk::ShaderModule> *shader)
+    vk::ShaderModulePtr *shader)
 {
     if (shader->get().valid())
     {
@@ -1160,7 +1160,7 @@ angle::Result GetUnresolveFrag(
     ASSERT(spirv::Validate(shaderCode));
 
     // Create shader lazily. Access will need to be locked for multi-threading.
-    return vk::InitShaderModule(context, &shader->get(), shaderCode.data(), shaderCode.size() * 4);
+    return vk::InitShaderModule(context, (*shader).get(), shaderCode.data(), shaderCode.size() * 4);
 }
 
 gl::DrawBufferMask MakeColorBufferMask(uint32_t colorAttachmentIndexGL)
@@ -1447,8 +1447,8 @@ void UtilsVk::destroy(ContextVk *contextVk)
 
     for (auto &shaderIter : mUnresolveFragShaders)
     {
-        vk::RefCounted<vk::ShaderModule> &shader = shaderIter.second;
-        shader.get().destroy(device);
+        vk::ShaderModulePtr &shader = shaderIter.second;
+        shader->destroy(device);
     }
     mUnresolveFragShaders.clear();
 
@@ -1875,7 +1875,7 @@ angle::Result UtilsVk::ensureGenerateFragmentShadingRateResourcesInitialized(Con
 angle::Result UtilsVk::setupComputeProgram(
     ContextVk *contextVk,
     Function function,
-    vk::RefCounted<vk::ShaderModule> *csShader,
+    const vk::ShaderModulePtr &csShader,
     ComputeShaderProgramAndPipelines *programAndPipelines,
     const VkDescriptorSet descriptorSet,
     const void *pushConstants,
@@ -1928,8 +1928,8 @@ angle::Result UtilsVk::setupComputeProgram(
 angle::Result UtilsVk::setupGraphicsProgramWithLayout(
     ContextVk *contextVk,
     const vk::PipelineLayout &pipelineLayout,
-    vk::RefCounted<vk::ShaderModule> *vsShader,
-    vk::RefCounted<vk::ShaderModule> *fsShader,
+    const vk::ShaderModulePtr &vsShader,
+    const vk::ShaderModulePtr &fsShader,
     GraphicsShaderProgramAndPipelines *programAndPipelines,
     const vk::GraphicsPipelineDesc *pipelineDesc,
     const VkDescriptorSet descriptorSet,
@@ -2053,7 +2053,7 @@ angle::Result UtilsVk::convertIndexBuffer(ContextVk *contextVk,
         flags |= vk::InternalShader::ConvertIndex_comp::kIsPrimitiveRestartEnabled;
     }
 
-    vk::RefCounted<vk::ShaderModule> *shader = nullptr;
+    vk::ShaderModulePtr shader;
     ANGLE_TRY(contextVk->getShaderLibrary().getConvertIndex_comp(contextVk, flags, &shader));
 
     ANGLE_TRY(setupComputeProgram(contextVk, Function::ConvertIndexBuffer, shader,
@@ -2123,7 +2123,7 @@ angle::Result UtilsVk::convertIndexIndirectBuffer(ContextVk *contextVk,
         flags |= vk::InternalShader::ConvertIndex_comp::kIsPrimitiveRestartEnabled;
     }
 
-    vk::RefCounted<vk::ShaderModule> *shader = nullptr;
+    vk::ShaderModulePtr shader;
     ANGLE_TRY(contextVk->getShaderLibrary().getConvertIndex_comp(contextVk, flags, &shader));
 
     ANGLE_TRY(setupComputeProgram(contextVk, Function::ConvertIndexIndirectBuffer, shader,
@@ -2193,7 +2193,7 @@ angle::Result UtilsVk::convertLineLoopIndexIndirectBuffer(
 
     uint32_t flags = GetConvertIndexIndirectLineLoopFlag(params.indicesBitsWidth);
 
-    vk::RefCounted<vk::ShaderModule> *shader = nullptr;
+    vk::ShaderModulePtr shader;
     ANGLE_TRY(contextVk->getShaderLibrary().getConvertIndexIndirectLineLoop_comp(contextVk, flags,
                                                                                  &shader));
 
@@ -2255,7 +2255,7 @@ angle::Result UtilsVk::convertLineLoopArrayIndirectBuffer(
 
     uint32_t flags = 0;
 
-    vk::RefCounted<vk::ShaderModule> *shader = nullptr;
+    vk::ShaderModulePtr shader;
     ANGLE_TRY(
         contextVk->getShaderLibrary().getConvertIndirectLineLoop_comp(contextVk, flags, &shader));
 
@@ -2480,7 +2480,7 @@ angle::Result UtilsVk::convertVertexBufferImpl(
 
     vkUpdateDescriptorSets(contextVk->getDevice(), 1, &writeInfo, 0, nullptr);
 
-    vk::RefCounted<vk::ShaderModule> *shader = nullptr;
+    vk::ShaderModulePtr shader;
     ANGLE_TRY(contextVk->getShaderLibrary().getConvertVertex_comp(contextVk, flags, &shader));
 
     ANGLE_TRY(setupComputeProgram(contextVk, Function::ConvertVertexBuffer, shader,
