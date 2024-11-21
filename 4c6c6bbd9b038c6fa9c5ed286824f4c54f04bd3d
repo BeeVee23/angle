@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "235d650c_92520cf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-21T14:52:31Z",
+      "side": 1,
+      "message": "After rebasing, there are new errors, but they are not related to my changes.",
+      "parentUuid": "230b814d_4da74a6b",
+      "revId": "4c6c6bbd9b038c6fa9c5ed286824f4c54f04bd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ac4a5c5_cdda8377",
         "filename": "src/tests/gl_tests/CompressedTextureFormatsTest.cpp",
         "patchSetId": 5
