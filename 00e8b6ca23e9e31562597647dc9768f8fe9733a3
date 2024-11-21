@@ -198,6 +198,30 @@
       },
       "revId": "00e8b6ca23e9e31562597647dc9768f8fe9733a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eeee62f_8c6aef07",
+        "filename": "scripts/angle_trace_bundle.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ca275ae_2998afe3",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 51
+      },
+      "revId": "00e8b6ca23e9e31562597647dc9768f8fe9733a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
