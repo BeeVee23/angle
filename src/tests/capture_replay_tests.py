@@ -614,6 +614,7 @@ def RunReplayTestsInParallel(args, replay_build_dir, replay_tests, expected_resu
         output_lines = stdout.splitlines()
         for output_line in output_lines:
             words = output_line.split(" ")
+            result = None
             if len(words) == 3 and words[0] == RESULT_TAG:
                 test_name = labels_to_tests[words[1]]
                 result = int(words[2])
@@ -641,6 +642,9 @@ def RunReplayTestsInParallel(args, replay_build_dir, replay_tests, expected_resu
                     replay_failed = True
                     logging.error('Replay failed. Unknown result code: %s -> %d' %
                                   (test_name, result))
+
+        if result is None:
+            logging.error('Replay missing result tag (crash?). Stdout: %s' % stdout)
 
     return not replay_failed
 
