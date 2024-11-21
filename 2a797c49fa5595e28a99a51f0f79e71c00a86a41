@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b17eeced_904e48b6",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T18:36:15Z",
+      "side": 1,
+      "message": "I also suggest an independent script that is specially for the partners.  Just in case there are some special settings under the context of partner running trace testing.",
+      "parentUuid": "dbe86b0a_89abd1ab",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "2a797c49fa5595e28a99a51f0f79e71c00a86a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ab53c6b_4ba74212",
         "filename": "scripts/run_trace_tests.py",
         "patchSetId": 6
@@ -78,6 +102,30 @@
       "writtenOn": "2024-11-21T14:14:58Z",
       "side": 1,
       "message": "This is one more reason to not have this script in `scripts/`. We shouldn\u0027t be checking for file presence, we should be assuming it\u0027s there, as this should always be the case when running from the bundle.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "2a797c49fa5595e28a99a51f0f79e71c00a86a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3ac5f2_274c2896",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T18:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab53c6b_4ba74212",
       "range": {
         "startLine": 16,
         "startChar": 4,
@@ -111,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df0a7ca_ad6321a5",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T18:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a65e1aa8_0b760740",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 88
+      },
+      "revId": "2a797c49fa5595e28a99a51f0f79e71c00a86a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4765604d_b3f1c466",
@@ -124,6 +196,30 @@
       "writtenOn": "2024-11-21T14:14:58Z",
       "side": 1,
       "message": "Suggest this instead: `args.angle_version or get_angle_version()`",
+      "range": {
+        "startLine": 893,
+        "startChar": 20,
+        "endLine": 893,
+        "endChar": 42
+      },
+      "revId": "2a797c49fa5595e28a99a51f0f79e71c00a86a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6c3d43_50789ccd",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T18:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4765604d_b3f1c466",
       "range": {
         "startLine": 893,
         "startChar": 20,
