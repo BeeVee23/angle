@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a30bbc_76c2d7ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-21T03:54:21Z",
+      "side": 1,
+      "message": "Try adding the new test `capture_replay_expectations.txt` for now:\n```\n378507964 LINUX : CompressedTextureSamplerASTCSliced3DTest.* \u003d SKIP_FOR_CAPTURE\n\n```",
+      "parentUuid": "b662c83b_2283c344",
+      "revId": "4c6c6bbd9b038c6fa9c5ed286824f4c54f04bd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ac4a5c5_cdda8377",
