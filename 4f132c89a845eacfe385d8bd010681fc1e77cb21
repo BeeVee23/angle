@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6629757b_b1bfb61b",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T18:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98571ba9_7f3d19d3",
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05013660_f3f4bf95",
@@ -101,6 +119,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25e0ca7c_c39b9342",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T18:27:44Z",
+      "side": 1,
+      "message": "what noise could this bring?  If the partner is comparing ANGLE with Native using the same setting, is that okay?",
+      "parentUuid": "86987065_9435140c",
+      "range": {
+        "startLine": 14,
+        "startChar": 50,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d5aec6_c6d505a8",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T18:27:44Z",
+      "side": 1,
+      "message": "should this be another flag? something like \"is-samsung\"?  default as false, and then in the instructions for samsung, we enable the flag?",
+      "parentUuid": "05013660_f3f4bf95",
+      "range": {
+        "startLine": 14,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec77c3d5_76563fa2",
         "filename": "scripts/run_trace_tests.py",
         "patchSetId": 5
@@ -146,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bd16bf_c6d99ad3",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T18:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed25332_e05a1eba",
+      "range": {
+        "startLine": 15,
+        "startChar": 47,
+        "endLine": 15,
+        "endChar": 55
+      },
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e37bf80_62555dae",
@@ -159,6 +249,30 @@
       "writtenOn": "2024-11-21T13:51:40Z",
       "side": 1,
       "message": "Best practice is to split the args manually instead of relying on `shell\u003dTrue`. You can always do `cmd.split(\u0027 \u0027)` but really just making a list is fine.",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9077162_1ca97010",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T18:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e37bf80_62555dae",
       "range": {
         "startLine": 17,
         "startChar": 37,
@@ -192,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8752daf5_ae07c32a",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T18:27:44Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "84ffed09_9972cb6e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02787ccf_2ffc3500",
@@ -205,6 +343,30 @@
       "writtenOn": "2024-11-21T13:51:40Z",
       "side": 1,
       "message": "Why is this added? If we want this, we should probably just make `restricted_trace_perf.py` print this information, not here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 67
+      },
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a286a88_17448732",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T18:27:44Z",
+      "side": 1,
+      "message": "remove.  I was finding something to init the script.",
+      "parentUuid": "02787ccf_2ffc3500",
       "range": {
         "startLine": 22,
         "startChar": 0,
