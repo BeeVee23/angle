@@ -1472,7 +1472,15 @@ const gl::TextureCapsMap &ContextMtl::getNativeTextureCaps() const
 }
 const gl::Extensions &ContextMtl::getNativeExtensions() const
 {
-    return getDisplay()->getNativeExtensions();
+    gl::Extensions extensions = getDisplay()->getNativeExtensions();
+
+    if (mState.isWebGL())
+    {
+        // crbug.com/376174085: disable EXT_multisampled_render_to_texture in WebGL context.
+        extensions.multisampledRenderToTextureEXT = false;
+    }
+
+    return extensions;
 }
 const gl::Limitations &ContextMtl::getNativeLimitations() const
 {
