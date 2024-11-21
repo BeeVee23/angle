@@ -16,6 +16,24 @@
       "message": "Can we name the class `FramebufferDesc`? It is not clear what does `Bool` here mean when reading the class name `FramebufferDescAndBool`.",
       "revId": "55c0752fbec8cce6f705dd70bc434a568bb7480f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8fd23f_c2447202",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-21T20:44:11Z",
+      "side": 1,
+      "message": "FramebufferDesc is already taken. This essentially is a wrapper of FramebufferDesc with a boolean to indicate it is valid or not. I can rename it to \nLooking closely on FramebufferDesc, maybe I can borrow one bit from FramebufferDescWrapper, but dont really have a preference here.\n\nThe alternative is that I just use `FramebufferDesc`. I just noticed that  `FramebufferDesc::mIsRenderToTexture` only really needs one bit, so I can just borrow one bit from it to indicate it is valid or not. Then I don\u0027t need this new class. This can be just merge into `FramebufferDesc` class.",
+      "parentUuid": "fc542bb2_af0e533c",
+      "revId": "55c0752fbec8cce6f705dd70bc434a568bb7480f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
