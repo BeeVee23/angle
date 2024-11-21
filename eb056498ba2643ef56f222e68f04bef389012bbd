@@ -16,6 +16,24 @@
       "message": "Thank you for the fix! Would you please include an end2end test in `LineLoopTest.cpp` so this doesn\u0027t accidentally get broken in the future?",
       "revId": "eb056498ba2643ef56f222e68f04bef389012bbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a585ff_68c13a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-11-21T09:28:35Z",
+      "side": 1,
+      "message": "Thank you for your quick reply.\nI\u0027ll come to this end2end test later because:\nI need transformfeedback for the test but seems there are some other bugs that it does now work well.\nWithout xfb, my first thought was to refine the existing TEST_P(LineLoopPrimitiveRestartTest, LineLoopWithPrimitiveRestart) a little bit to generate a new test. But even without my patch, and then the vertices data passed to vulkan are wrong in some corner cases(indices data like {0, 0, primitive_restart_index} will be generated for vulkan line strip draw), the draw results would not be affected because vkCmdDrawIndexed with index data {0, 0, primitive_restart_index} for line strip draws nothing. Thus the error cannot be reflected.",
+      "parentUuid": "9162ea76_ea4ab9e3",
+      "revId": "eb056498ba2643ef56f222e68f04bef389012bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
