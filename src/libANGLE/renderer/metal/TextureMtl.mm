@@ -1011,7 +1011,7 @@ angle::Result TextureMtl::ensureNativeStorageCreated(const gl::Context *context)
 
 angle::Result TextureMtl::createNativeStorage(const gl::Context *context,
                                               gl::TextureType type,
-                                              GLuint mips,
+                                              GLuint mipsOrSamples,
                                               const gl::Extents &size)
 {
     ContextMtl *contextMtl = mtl::GetImpl(context);
@@ -1026,24 +1026,29 @@ angle::Result TextureMtl::createNativeStorage(const gl::Context *context,
     {
         case gl::TextureType::_2D:
             ANGLE_TRY(mtl::Texture::Make2DTexture(
-                contextMtl, mFormat, size.width, size.height, mips,
+                contextMtl, mFormat, size.width, size.height, mipsOrSamples,
                 /** renderTargetOnly */ false, allowFormatView, &nativeTextureStorage));
             break;
         case gl::TextureType::CubeMap:
             mSlices = 6;
-            ANGLE_TRY(mtl::Texture::MakeCubeTexture(contextMtl, mFormat, size.width, mips,
+            ANGLE_TRY(mtl::Texture::MakeCubeTexture(contextMtl, mFormat, size.width, mipsOrSamples,
                                                     /** renderTargetOnly */ false, allowFormatView,
                                                     &nativeTextureStorage));
             break;
         case gl::TextureType::_3D:
             ANGLE_TRY(mtl::Texture::Make3DTexture(
-                contextMtl, mFormat, size.width, size.height, size.depth, mips,
+                contextMtl, mFormat, size.width, size.height, size.depth, mipsOrSamples,
                 /** renderTargetOnly */ false, allowFormatView, &nativeTextureStorage));
             break;
         case gl::TextureType::_2DArray:
             mSlices = size.depth;
             ANGLE_TRY(mtl::Texture::Make2DArrayTexture(
-                contextMtl, mFormat, size.width, size.height, mips, mSlices,
+                contextMtl, mFormat, size.width, size.height, mipsOrSamples, mSlices,
+                /** renderTargetOnly */ false, allowFormatView, &nativeTextureStorage));
+            break;
+        case gl::TextureType::_2DMultisample:
+            ANGLE_TRY(mtl::Texture::Make2DMSTexture(
+                contextMtl, mFormat, size.width, size.height, mipsOrSamples,
                 /** renderTargetOnly */ false, allowFormatView, &nativeTextureStorage));
             break;
         default:
@@ -1569,7 +1574,7 @@ angle::Result TextureMtl::setStorage(const gl::Context *context,
         angle::Format::InternalFormatToID(formatInfo.sizedInternalFormat);
     const mtl::Format &mtlFormat = contextMtl->getPixelFormat(angleFormatId);
 
-    return setStorageImpl(context, type, mipmaps, mtlFormat, size);
+    return setStorageImpl(context, type, mState.getImmutableLevels(), mtlFormat, size);
 }
 
 angle::Result TextureMtl::setStorageExternalMemory(const gl::Context *context,
@@ -1591,13 +1596,17 @@ angle::Result TextureMtl::setStorageExternalMemory(const gl::Context *context,
 angle::Result TextureMtl::setStorageMultisample(const gl::Context *context,
                                                 gl::TextureType type,
                                                 GLsizei samples,
-                                                GLint internalformat,
+                                                GLint internalFormat,
                                                 const gl::Extents &size,
                                                 bool fixedSampleLocations)
 {
-    UNIMPLEMENTED();
+    ContextMtl *contextMtl               = mtl::GetImpl(context);
+    const gl::InternalFormat &formatInfo = gl::GetSizedInternalFormatInfo(internalFormat);
+    angle::FormatID angleFormatId =
+        angle::Format::InternalFormatToID(formatInfo.sizedInternalFormat);
+    const mtl::Format &mtlFormat = contextMtl->getPixelFormat(angleFormatId);
 
-    return angle::Result::Stop;
+    return setStorageImpl(context, type, mState.getLevelZeroDesc().samples, mtlFormat, size);
 }
 
 angle::Result TextureMtl::setEGLImageTarget(const gl::Context *context,
@@ -2087,10 +2096,9 @@ angle::Result TextureMtl::redefineImage(const gl::Context *context,
     return angle::Result::Continue;
 }
 
-// If mipmaps = 0, this function will create full mipmaps texture.
 angle::Result TextureMtl::setStorageImpl(const gl::Context *context,
                                          gl::TextureType type,
-                                         size_t mipmaps,
+                                         GLuint mipsOrSamples,
                                          const mtl::Format &mtlFormat,
                                          const gl::Extents &size)
 {
@@ -2104,7 +2112,7 @@ angle::Result TextureMtl::setStorageImpl(const gl::Context *context,
 
     mFormat = mtlFormat;
 
-    ANGLE_TRY(createNativeStorage(context, type, mState.getImmutableLevels(), size));
+    ANGLE_TRY(createNativeStorage(context, type, mipsOrSamples, size));
     ANGLE_TRY(createViewFromBaseToMaxLevel());
 
     return angle::Result::Continue;
