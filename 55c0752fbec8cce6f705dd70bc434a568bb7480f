@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc542bb2_af0e533c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-21T20:36:07Z",
+      "side": 1,
+      "message": "Can we name the class `FramebufferDesc`? It is not clear what does `Bool` here mean when reading the class name `FramebufferDescAndBool`.",
+      "revId": "55c0752fbec8cce6f705dd70bc434a568bb7480f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
