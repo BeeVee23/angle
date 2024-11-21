@@ -190,6 +190,8 @@ void InitializeReplay4(const char *binaryDataFileName,
                        uint32_t maxVertexArray,
                        GLuint maxEGLSyncID)
 {
+    printf("InitializeReplay4\n");
+    fflush(stdout);
     InitializeReplay3(binaryDataFileName, maxClientArraySize, readBufferSize, resourceIDBufferSize,
                       contextId, maxBuffer, maxContext, maxFenceNV, maxFramebuffer, maxImage,
                       maxMemoryObject, maxProgramPipeline, maxQuery, maxRenderbuffer, maxSampler,
@@ -205,6 +207,8 @@ void InitializeReplay4(const char *binaryDataFileName,
     {
         gFramebufferMapPerContext[i] = AllocateZeroedValues<GLuint>(maxFramebuffer);
     }
+    printf("InitializeReplay4 finished\n");
+    fflush(stdout);
 }
 
 void InitializeReplay3(const char *binaryDataFileName,

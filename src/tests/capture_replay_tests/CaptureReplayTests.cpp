@@ -15,6 +15,7 @@
 #include "util/EGLWindow.h"
 #include "util/OSWindow.h"
 #include "util/shader_utils.h"
+#include "util/test_utils.h"
 
 #if defined(ANGLE_PLATFORM_ANDROID)
 #    include "util/android/AndroidWindow.h"
@@ -203,11 +204,17 @@ class CaptureReplayTests
   public:
     CaptureReplayTests()
     {
+        printf("CaptureReplayTests class\n");
+        fflush(stdout);
         // Load EGL library so we can initialize the display.
         mEntryPointsLib.reset(
             angle::OpenSharedLibrary(ANGLE_EGL_LIBRARY_NAME, angle::SearchType::ModuleDir));
 
+        printf("loaded egl\n");
+        fflush(stdout);
         mOSWindow = OSWindow::New();
+        printf("created new window\n");
+        fflush(stdout);
         mOSWindow->disableErrorMessageDialog();
     }
 
@@ -219,6 +226,8 @@ class CaptureReplayTests
 
     bool initializeTest(const std::string &execDir, const angle::TraceInfo &traceInfo)
     {
+        printf("initializeTest\n");
+        fflush(stdout);
         if (!mOSWindow->initialize(traceInfo.name, traceInfo.drawSurfaceWidth,
                                    traceInfo.drawSurfaceHeight))
         {
@@ -234,12 +243,17 @@ class CaptureReplayTests
             EGLWindow::Delete(&mEGLWindow);
             mEGLWindow = nullptr;
         }
+        printf("initializeTest 2\n");
+        fflush(stdout);
 
         if (!mEGLWindow)
         {
             mEGLWindow = EGLWindow::New(traceInfo.contextClientMajorVersion,
                                         traceInfo.contextClientMinorVersion);
         }
+
+        printf("initializeTest 3\n");
+        fflush(stdout);
 
         ConfigParameters configParams;
         configParams.redBits     = traceInfo.configRedBits;
@@ -273,10 +287,16 @@ class CaptureReplayTests
             mOSWindow->destroy();
             return false;
         }
+        printf("initializeTest 4\n");
+        fflush(stdout);
 
         gEGLWindow = mEGLWindow;
         LoadTraceEGL(TraceLoadProc);
+        printf("initializeTest 5\n");
+        fflush(stdout);
         LoadTraceGLES(TraceLoadProc);
+        printf("initializeTest 6\n");
+        fflush(stdout);
 
         // Disable vsync
         if (!mEGLWindow->setSwapInterval(0))
@@ -284,6 +304,9 @@ class CaptureReplayTests
             cleanupTest();
             return false;
         }
+
+        printf("initializeTest 7\n");
+        fflush(stdout);
 
 #if defined(ANGLE_ENABLE_ASSERTS)
         if (IsGLExtensionEnabled("GL_KHR_debug"))
@@ -297,20 +320,31 @@ class CaptureReplayTests
         baseDir += AndroidWindow::GetApplicationDirectory() + "/angle_traces/";
 #endif
         // Load trace
+        printf("initializeTest 8\n");
+        fflush(stdout);
         mTraceLibrary.reset(new angle::TraceLibrary(traceInfo.name, traceInfo, baseDir));
+        printf("initializeTest 9\n");
+        fflush(stdout);
         if (!mTraceLibrary->valid())
         {
             std::cout << "Failed to load trace library: " << traceInfo.name << "\n";
             return false;
         }
 
+        printf("initializeTest 10\n");
+        fflush(stdout);
+
         std::stringstream binaryPathStream;
         binaryPathStream << execDir << angle::GetPathSeparator()
                          << ANGLE_CAPTURE_REPLAY_TEST_DATA_DIR;
 
         mTraceLibrary->setBinaryDataDir(binaryPathStream.str().c_str());
+        printf("initializeTest 11\n");
+        fflush(stdout);
 
         mTraceLibrary->setupReplay();
+        printf("initializeTest 12\n");
+        fflush(stdout);
         return true;
     }
 
@@ -419,6 +453,8 @@ class CaptureReplayTests
         }
         else
         {
+            std::cout << "Running test: " << traceInfo.name << "\n";
+            fflush(stdout);
             result = runTest(exeDir, traceInfo);
         }
         std::cout << kResultTag << " " << trace << " " << result << "\n";
@@ -439,11 +475,18 @@ class CaptureReplayTests
 
 int main(int argc, char **argv)
 {
+    printf("CaptureReplayTests::main\n");
+    fflush(stdout);
     if (argc != 2)
     {
         printf("Usage: capture_replay_tests {trace_label}\n");
         return -1;
     }
+    angle::CrashCallback crashCallback = []() {};
+    angle::InitCrashHandler(&crashCallback);
+    printf("with handler\n");
+    fflush(stdout);
+
     CaptureReplayTests app;
     return app.run(argv[1]);
 }
