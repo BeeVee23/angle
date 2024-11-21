@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52c966ac_607fb4b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T14:14:58Z",
+      "side": 1,
+      "message": "Solti, could you merge the 3 CLs into a single one? It really is one addition. Having these bits separately makes it more difficult to review the change.",
+      "revId": "2a797c49fa5595e28a99a51f0f79e71c00a86a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d2dcc58_040f5a49",
         "filename": "scripts/run_trace_tests.py",
         "patchSetId": 6
@@ -19,6 +36,99 @@
         "startChar": 0,
         "endLine": 11,
         "endChar": 23
+      },
+      "revId": "2a797c49fa5595e28a99a51f0f79e71c00a86a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe86b0a_89abd1ab",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T14:14:58Z",
+      "side": 1,
+      "message": "\u003e if we choose not to add an extra python script\n\nI think we should be adding an extra script at the very least to simplify instructions: \"unzip file, run this script\" is simpler than \"unzip file, cd to this dir, run this script\". It\u0027s also an opportunity to add things like bundle info an explicit arg which is better than relying on e.g. file presence as the latter can lead to accidents.",
+      "parentUuid": "4d2dcc58_040f5a49",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "2a797c49fa5595e28a99a51f0f79e71c00a86a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab53c6b_4ba74212",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T14:14:58Z",
+      "side": 1,
+      "message": "This is one more reason to not have this script in `scripts/`. We shouldn\u0027t be checking for file presence, we should be assuming it\u0027s there, as this should always be the case when running from the bundle.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "2a797c49fa5595e28a99a51f0f79e71c00a86a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65e1aa8_0b760740",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T14:14:58Z",
+      "side": 1,
+      "message": "Don\u0027t need error handling here, just let it bubble up",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 88
+      },
+      "revId": "2a797c49fa5595e28a99a51f0f79e71c00a86a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4765604d_b3f1c466",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T14:14:58Z",
+      "side": 1,
+      "message": "Suggest this instead: `args.angle_version or get_angle_version()`",
+      "range": {
+        "startLine": 893,
+        "startChar": 20,
+        "endLine": 893,
+        "endChar": 42
       },
       "revId": "2a797c49fa5595e28a99a51f0f79e71c00a86a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
