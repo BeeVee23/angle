@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a39868ee_88e151e8",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-21T18:21:52Z",
+      "side": 1,
+      "message": "nit: formatting error to revert",
+      "revId": "ca36171babf1e568b8e4cb1aa23dd7dbd244a1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4125157_35eee9b8",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-21T18:21:52Z",
+      "side": 1,
+      "message": "Can this be `private` now so it\u0027s not accidentally called?",
+      "revId": "ca36171babf1e568b8e4cb1aa23dd7dbd244a1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
