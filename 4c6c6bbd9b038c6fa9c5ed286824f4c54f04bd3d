@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2daf813_c96e028b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T18:55:55Z",
+      "side": 1,
+      "message": "Still looking. I narrowed it down to `InitializeReplay` in trace_fixture but past `LoadBinaryData`. Something odd is going on, as crash handler is not catching it but there isn\u0027t an explicit exit. Could be hitting a signal we\u0027re not catching. Can\u0027t tell how this CL could be triggering this but it\u0027s very consistent on the bot.",
+      "parentUuid": "f4e6b770_03011e2d",
+      "revId": "4c6c6bbd9b038c6fa9c5ed286824f4c54f04bd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ac4a5c5_cdda8377",
         "filename": "src/tests/gl_tests/CompressedTextureFormatsTest.cpp",
         "patchSetId": 5
