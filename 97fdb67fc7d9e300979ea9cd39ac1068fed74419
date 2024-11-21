@@ -39,6 +39,30 @@
       },
       "revId": "97fdb67fc7d9e300979ea9cd39ac1068fed74419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02042cb7_b83022d5",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-11-21T18:06:37Z",
+      "side": 1,
+      "message": "Force of habit with a fixed template here. Updated.",
+      "parentUuid": "1c29dbaf_6febcd1e",
+      "range": {
+        "startLine": 832,
+        "startChar": 0,
+        "endLine": 836,
+        "endChar": 35
+      },
+      "revId": "97fdb67fc7d9e300979ea9cd39ac1068fed74419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
