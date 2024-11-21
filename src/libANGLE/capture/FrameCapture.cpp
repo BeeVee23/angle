@@ -1110,6 +1110,7 @@ void WriteInitReplayCall(bool compression,
     for (ResourceIDType resourceID : AllEnums<ResourceIDType>())
     {
         out << ", " << maxIDs[resourceID];
+        ASSERT(maxIDs[resourceID] < 1000000);  // sanity check, catching e.g. uninitialized values
     }
 
     out << ");\n";
