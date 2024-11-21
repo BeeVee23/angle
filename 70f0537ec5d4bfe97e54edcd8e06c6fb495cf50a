@@ -16,6 +16,24 @@
       "message": "Igor what\u0027s the plan for this? Since drivers started crashing with partial data and it doesn\u0027t look like I can get that feature in Vulkan, will this have a use? Do you want to keep it as WIP until there\u0027s a usecase for it?",
       "revId": "70f0537ec5d4bfe97e54edcd8e06c6fb495cf50a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4327790d_0e86dc58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-21T19:40:08Z",
+      "side": 1,
+      "message": "I asked you in the previous CL:\n\n\u003e Maybe I can rework this CL to only add tests and functionality for partial decompress?\nOr just add tests for existing decompress functionality?\n\nYour answer was just:\n\u003e Sure, that would be useful\n\nThere are were multiple questions, but only a single answer. So I assumes yes to \"partial decompress\".\n\n\u003e Igor what\u0027s the plan for this? \n\nMy plan was just keep work that was already done instead of throwing it away.\n\n\u003e will this have a use?\n\nI do not know. It is not big change. Who knows when it can be useful. Maybe even just for local testing.\n\n\u003e Do you want to keep it as WIP until there\u0027s a usecase for it?\n\nI\u0027d rather submit it (or part of it). For example, I can only submit tests that applicable for the existing functionality. The \"partial decompress\" part can be WIP.",
+      "parentUuid": "e5ff6769_452e95db",
+      "revId": "70f0537ec5d4bfe97e54edcd8e06c6fb495cf50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
