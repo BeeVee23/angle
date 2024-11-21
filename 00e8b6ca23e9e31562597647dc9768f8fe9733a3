@@ -34,6 +34,98 @@
       "parentUuid": "2a8781c3_f0600fae",
       "revId": "00e8b6ca23e9e31562597647dc9768f8fe9733a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d67318_f4b92cf9",
+        "filename": "scripts/angle_trace_bundle.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T13:37:45Z",
+      "side": 1,
+      "message": "We don\u0027t need error handling here, let the script raise if git cannot be executed",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "00e8b6ca23e9e31562597647dc9768f8fe9733a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd810df3_8f4c69b9",
+        "filename": "scripts/angle_trace_bundle.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T13:37:45Z",
+      "side": 1,
+      "message": "Also no error handling here, if args.gn cannot be found an explicit breakage is better than a hidden error message",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "00e8b6ca23e9e31562597647dc9768f8fe9733a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0f43b5_374a8efc",
+        "filename": "scripts/angle_trace_bundle.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T13:37:45Z",
+      "side": 1,
+      "message": "Generally recommend inlining tiny helpers like this, unless the name adds significant value (in this case it doesn\u0027t and is actually misleading as it says \"date\" and the format also includes time). The inlined version is both readable and unambiguous.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "00e8b6ca23e9e31562597647dc9768f8fe9733a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca275ae_2998afe3",
+        "filename": "scripts/angle_trace_bundle.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T13:37:45Z",
+      "side": 1,
+      "message": "Don\u0027t need this comment, the next line says exactly what the comment says.",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 51
+      },
+      "revId": "00e8b6ca23e9e31562597647dc9768f8fe9733a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
