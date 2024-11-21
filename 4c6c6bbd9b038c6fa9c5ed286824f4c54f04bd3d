@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b662c83b_2283c344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-21T03:08:09Z",
+      "side": 1,
+      "message": "The `linux-trace` failure seems unrelated to this change.",
+      "revId": "4c6c6bbd9b038c6fa9c5ed286824f4c54f04bd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac4a5c5_cdda8377",
+        "filename": "src/tests/gl_tests/CompressedTextureFormatsTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-21T03:08:09Z",
+      "side": 1,
+      "message": "Looking at the failures on the GLES backend, the values that are returned are (253, 0, 0, 254) (at least looking at `CompressedTextureSamplerASTCSliced3DTest.Test/ES3_OpenGLES__SRGB8_ALPHA8_ASTC_10x10`). Is the pattern here expected to be completely red or almost red?\n\nIf imprecision is expected, you can use `EXPECT_PIXEL_COLOR_NEAR` for a few pixels (like at `(0, 0)`, `(desc.blockX-1, desc.blockY-1)`, maybe the middle point of the image) with a tolerance of 2 for example.\n\nIf on the other hand imprecision is _not_ expected, you can skip the tests for Pixel4/GLES in `angle_end2end_tests_expectations.txt`",
+      "revId": "4c6c6bbd9b038c6fa9c5ed286824f4c54f04bd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
