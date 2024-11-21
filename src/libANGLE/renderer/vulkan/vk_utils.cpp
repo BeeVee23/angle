@@ -616,7 +616,7 @@ VkResult AllocateBufferMemoryWithRequirements(Context *context,
 }
 
 angle::Result InitShaderModule(Context *context,
-                               ShaderModule *shaderModule,
+                               ShaderModulePtr *shaderModulePtr,
                                const uint32_t *shaderCode,
                                size_t shaderCodeSize)
 {
@@ -626,7 +626,9 @@ angle::Result InitShaderModule(Context *context,
     createInfo.codeSize                 = shaderCodeSize;
     createInfo.pCode                    = shaderCode;
 
-    ANGLE_VK_TRY(context, shaderModule->init(context->getDevice(), createInfo));
+    ASSERT(!(*shaderModulePtr));
+    *shaderModulePtr = ShaderModulePtr::MakeShared();
+    ANGLE_VK_TRY(context, (*shaderModulePtr)->init(context->getDevice(), createInfo));
     return angle::Result::Continue;
 }
 
