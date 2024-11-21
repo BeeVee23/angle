@@ -85,7 +85,7 @@ class ProgramPipelineTest31 : public ProgramPipelineTest
 
     GLuint mVertProg;
     GLuint mFragProg;
-    GLuint mPipeline;
+    GLuint mPipeline = 1684105299;
 };
 
 class ProgramPipelineXFBTest31 : public ProgramPipelineTest31
