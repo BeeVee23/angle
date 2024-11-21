@@ -22,6 +22,213 @@
       },
       "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d633b7_8c1ef6a5",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-21T19:55:53Z",
+      "side": 1,
+      "message": "nit: capitalize to match the enum",
+      "range": {
+        "startLine": 402,
+        "startChar": 54,
+        "endLine": 402,
+        "endChar": 71
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93156caa_6d806a9c",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-21T19:55:53Z",
+      "side": 1,
+      "message": "nit: same capitalization",
+      "range": {
+        "startLine": 426,
+        "startChar": 50,
+        "endLine": 426,
+        "endChar": 66
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d6ce5c_2513aee6",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-21T19:55:53Z",
+      "side": 1,
+      "message": "nit: same capitalization",
+      "range": {
+        "startLine": 447,
+        "startChar": 50,
+        "endLine": 447,
+        "endChar": 89
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9946265_ed8bfe48",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-21T19:55:53Z",
+      "side": 1,
+      "message": "Please pass `EGLenum type` to this function too and validate that the parameters match the type they are meant for. eg when validating `EGL_SYNC_NATIVE_FENCE_FD_ANDROID`, make sure type is `EGL_SYNC_NATIVE_FENCE_ANDROID`",
+      "range": {
+        "startLine": 1376,
+        "startChar": 27,
+        "endLine": 1378,
+        "endChar": 46
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acbb9075_15508273",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-21T19:55:53Z",
+      "side": 1,
+      "message": "These are not allowed for eglCreateSync (just eglGetSyncAttrib, they are validated below in `ValidateGetSyncAttribBase`)",
+      "range": {
+        "startLine": 1382,
+        "startChar": 0,
+        "endLine": 1385,
+        "endChar": 18
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a75afea_26b993b8",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-21T19:55:53Z",
+      "side": 1,
+      "message": "Can be removed.",
+      "range": {
+        "startLine": 1423,
+        "startChar": 4,
+        "endLine": 1423,
+        "endChar": 42
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9653ddd2_39ff31b1",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-21T19:55:53Z",
+      "side": 1,
+      "message": "Please remove this after making sure it\u0027s replicated in `ValidateSyncAttribute`",
+      "range": {
+        "startLine": 1503,
+        "startChar": 0,
+        "endLine": 1516,
+        "endChar": 13
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c89be45_b204f700",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-21T19:55:53Z",
+      "side": 1,
+      "message": "Same for this.",
+      "range": {
+        "startLine": 1564,
+        "startChar": 0,
+        "endLine": 1591,
+        "endChar": 17
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9977057a_b34bdfcf",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-21T19:55:53Z",
+      "side": 1,
+      "message": "nit: camelCase",
+      "range": {
+        "startLine": 2931,
+        "startChar": 15,
+        "endLine": 2931,
+        "endChar": 33
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
