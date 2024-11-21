@@ -74,7 +74,10 @@ class ProgramPipelineTest31 : public ProgramPipelineTest
     {
         glDeleteProgram(mVertProg);
         glDeleteProgram(mFragProg);
-        glDeleteProgramPipelines(1, &mPipeline);
+        if (mPipeline)
+        {
+            glDeleteProgramPipelines(1, &mPipeline);
+        }
     }
 
     void bindProgramPipeline(const GLchar *vertString, const GLchar *fragString);
@@ -85,7 +88,7 @@ class ProgramPipelineTest31 : public ProgramPipelineTest
 
     GLuint mVertProg;
     GLuint mFragProg;
-    GLuint mPipeline;
+    GLuint mPipeline = 0;
 };
 
 class ProgramPipelineXFBTest31 : public ProgramPipelineTest31
