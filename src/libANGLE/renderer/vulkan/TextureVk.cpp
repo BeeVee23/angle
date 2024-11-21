@@ -3819,9 +3819,10 @@ angle::Result TextureVk::initImage(ContextVk *contextVk,
     mImageCreateFlags |=
         vk::GetMinimalImageCreateFlags(renderer, mState.getType(), mImageUsageFlags);
 
-    const VkFormat actualImageFormat = rx::vk::GetVkFormatFromFormatID(actualImageFormatID);
-    const VkImageType imageType      = gl_vk::GetImageType(mState.getType());
-    const VkImageTiling imageTiling  = mImage->getTilingMode();
+    const VkFormat actualImageFormat = GetVkFormatFromFormatIDWithRenderer(
+        renderer, rx::vk::GetVkFormatFromFormatID(actualImageFormatID));
+    const VkImageType imageType     = gl_vk::GetImageType(mState.getType());
+    const VkImageTiling imageTiling = mImage->getTilingMode();
 
     // The MSRTSS bit is included in the create flag for all textures if the feature flag
     // corresponding to its preference is enabled. Otherwise, it is enabled for a texture if it is
