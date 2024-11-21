@@ -279,6 +279,7 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
     if (fp == 0)
     {
         fprintf(stderr, "Error loading binary data file: %s\n", fileName);
+        fflush(stderr);
         exit(1);
     }
     fseek(fp, 0, SEEK_END);
@@ -289,6 +290,7 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
         if (!strstr(fileName, ".gz"))
         {
             fprintf(stderr, "Filename does not end in .gz");
+            fflush(stderr);
             exit(1);
         }
 
@@ -297,6 +299,7 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
         if (bytesRead != static_cast<size_t>(size))
         {
             std::cerr << "Failed to read binary data: " << bytesRead << " != " << size << "\n";
+            fflush(stderr);
             exit(1);
         }
 
@@ -311,6 +314,7 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
             if (!secondResult)
             {
                 std::cerr << "Uncompress retry failed\n";
+                fflush(stderr);
                 exit(1);
             }
             std::cerr << "Uncompress retry succeeded, moving to mBinaryData\n";
@@ -322,6 +326,7 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
         if (!strstr(fileName, ".angledata"))
         {
             fprintf(stderr, "Filename does not end in .angledata");
+            fflush(stderr);
             exit(1);
         }
         mBinaryData.resize(size + 1);
