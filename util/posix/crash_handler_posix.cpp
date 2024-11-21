@@ -647,6 +647,7 @@ void PrintStackBacktrace()
 static void Handler(int sig)
 {
     printf("\nSignal %d [%s]:\n", sig, strsignal(sig));
+    fflush(stdout);
 
     if (gCrashHandlerCallback)
     {
@@ -654,6 +655,7 @@ static void Handler(int sig)
     }
 
     PrintStackBacktrace();
+    fflush(stdout);
 
     // Exit NOW.  Don't notify other threads, don't call anything registered with atexit().
     _Exit(sig);
