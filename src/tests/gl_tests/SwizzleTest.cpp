@@ -190,7 +190,7 @@ void main()
     GLuint mProgram;
     GLint mTextureUniformLocation;
 
-    GLuint mTexture;
+    GLuint mTexture = 0;
 
     struct swizzlePermutation
     {

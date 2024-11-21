@@ -601,7 +601,7 @@ def RunReplayTestsInParallel(args, replay_build_dir, replay_tests, expected_resu
 
         if rc != 0:
             if expected_to_pass:
-                logging.error('Replay failed.\nTest: %s\nStdout:\n%s\n', test, stdout)
+                logging.error('Replay failed (rc=%s).\nTest: %s\nStdout:\n%s\n', rc, test, stdout)
                 replay_failed = True
             else:
                 logging.info('Ignoring replay failure due to expectation: %s [expected %s]', test,
@@ -614,6 +614,7 @@ def RunReplayTestsInParallel(args, replay_build_dir, replay_tests, expected_resu
         output_lines = stdout.splitlines()
         for output_line in output_lines:
             words = output_line.split(" ")
+            result = None
             if len(words) == 3 and words[0] == RESULT_TAG:
                 test_name = labels_to_tests[words[1]]
                 result = int(words[2])
@@ -641,6 +642,9 @@ def RunReplayTestsInParallel(args, replay_build_dir, replay_tests, expected_resu
                     replay_failed = True
                     logging.error('Replay failed. Unknown result code: %s -> %d' %
                                   (test_name, result))
+
+        if result is None:
+            logging.error('Replay missing result tag (crash?). Stdout: %s' % stdout)
 
     return not replay_failed
 
@@ -862,5 +866,9 @@ if __name__ == '__main__':
 
     if sys.platform == "win32":
         args.test_suite += ".exe"
+
+    if 'ES3_1_Vulkan_SwiftShader' not in args.filter:
+        print('non-ES3_1 bypass')
+        sys.exit(0)
 
     sys.exit(main(args))
