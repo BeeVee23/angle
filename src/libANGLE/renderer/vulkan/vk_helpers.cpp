@@ -6291,7 +6291,8 @@ angle::Result ImageHelper::initExternal(Context *context,
 
     const angle::Format &actualFormat   = angle::Format::Get(actualFormatID);
     const angle::Format &intendedFormat = angle::Format::Get(intendedFormatID);
-    VkFormat actualVkFormat             = GetVkFormatFromFormatID(actualFormatID);
+    VkFormat actualVkFormat =
+        GetVkFormatFromFormatIDWithRenderer(renderer, GetVkFormatFromFormatID(actualFormatID));
 
     ANGLE_TRACE_EVENT_INSTANT("gpu.angle.texture_metrics", "ImageHelper::initExternal",
                               "intended_format", intendedFormat.glInternalFormat, "actual_format",
@@ -6380,8 +6381,10 @@ const void *ImageHelper::DeriveCreateInfoPNext(
     const angle::Format &actualFormat = angle::Format::Get(actualFormatID);
     angle::FormatID additionalFormat =
         actualFormat.isSRGB ? ConvertToLinear(actualFormatID) : ConvertToSRGB(actualFormatID);
-    (*imageListFormatsStorage)[0] = vk::GetVkFormatFromFormatID(actualFormatID);
-    (*imageListFormatsStorage)[1] = vk::GetVkFormatFromFormatID(additionalFormat);
+    (*imageListFormatsStorage)[0] =
+        GetVkFormatFromFormatIDWithRenderer(renderer, vk::GetVkFormatFromFormatID(actualFormatID));
+    (*imageListFormatsStorage)[1] = GetVkFormatFromFormatIDWithRenderer(
+        renderer, vk::GetVkFormatFromFormatID(additionalFormat));
 
     if (renderer->getFeatures().supportsImageFormatList.enabled &&
         renderer->haveSameFormatFeatureBits(actualFormatID, additionalFormat))
@@ -6888,6 +6891,8 @@ angle::Result ImageHelper::initLayerImageViewImpl(Context *context,
                                                   VkImageUsageFlags usageFlags,
                                                   gl::YuvSamplingMode yuvSamplingMode) const
 {
+    vk::Renderer *renderer         = context->getRenderer();
+    imageFormat                    = GetVkFormatFromFormatIDWithRenderer(renderer, imageFormat);
     VkImageViewCreateInfo viewInfo = {};
     viewInfo.sType                 = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
     viewInfo.flags                 = 0;
