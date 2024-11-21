@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "230b814d_4da74a6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-21T14:30:02Z",
+      "side": 1,
+      "message": "If you can rebase your change on main (`git pull --rebase`) this fix will correct the error output:  https://crrev.com/c/6039443",
+      "parentUuid": "a13ae4e3_0bb19c1f",
+      "revId": "4c6c6bbd9b038c6fa9c5ed286824f4c54f04bd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ac4a5c5_cdda8377",
         "filename": "src/tests/gl_tests/CompressedTextureFormatsTest.cpp",
         "patchSetId": 5
