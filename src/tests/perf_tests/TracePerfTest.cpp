@@ -939,16 +939,6 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
         }
     }
 
-    if (isIntelLinuxANGLE && traceNameIs("octopath_traveler"))
-    {
-        skipTest("TODO: http://anglebug.com/378666645 Non-deterministic image on Ubuntu 22.04");
-    }
-
-    if (isIntelLinuxANGLE && traceNameIs("dead_by_daylight"))
-    {
-        skipTest("TODO: http://anglebug.com/378666645 Non-deterministic image on Ubuntu 22.04");
-    }
-
     if (isIntelWinANGLE && traceNameIs("black_desert_mobile"))
     {
         skipTest(

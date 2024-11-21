@@ -5196,14 +5196,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // due to lack of input attachment support for swapchain images, and Intel/mesa before mesa
     // 22.0 for the same reason.  Without VK_GOOGLE_surfaceless_query, there is no way to
     // automatically deduce this support.
-    //
-    // http://issuetracker.google.com/376899587
-    // Advanced blend emulation depends on this functionaly, lack of which prevents support for
-    // ES 3.2; exposeNonConformantExtensionsAndVersions is used to force this.
     const bool isMesaAtLeast22_0_0 = mesaVersion.major >= 22;
     const bool supportsFramebufferFetchInSurface =
-        IsAndroid() || !isIntel || (isIntel && IsLinux() && isMesaAtLeast22_0_0) ||
-        mFeatures.exposeNonConformantExtensionsAndVersions.enabled;
+        IsAndroid() || !isIntel || (isIntel && IsLinux() && isMesaAtLeast22_0_0);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsShaderFramebufferFetch,
                             supportsFramebufferFetchInSurface);
@@ -5227,9 +5222,17 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // GL_KHR_blend_equation_advanced is emulated when the equivalent Vulkan extension is not
     // usable.
-    ANGLE_FEATURE_CONDITION(
-        &mFeatures, emulateAdvancedBlendEquations,
-        !mFeatures.supportsBlendOperationAdvanced.enabled && supportsFramebufferFetchInSurface);
+    // http://anglebug.com/340942999
+    // Emulating advanced blend emulation functionally depends on shader framebuffer fetch, which
+    // requires the input attachment flag for the surface.
+    // http://issuetracker.google.com/376899587
+    // Lack of this extension prevents support for ES 3.2. Therefore, for testing purposes, the flag
+    // exposeNonConformantExtensionsAndVersions is used to enforce this.
+    ANGLE_FEATURE_CONDITION(&mFeatures, emulateAdvancedBlendEquations,
+                            !mFeatures.supportsBlendOperationAdvanced.enabled &&
+                                (supportsFramebufferFetchInSurface ||
+                                 (isIntel && IsWindows() &&
+                                  mFeatures.exposeNonConformantExtensionsAndVersions.enabled)));
 
     // GL_KHR_blend_equation_advanced_coherent ensures that the blending operations are performed in
     // API primitive order.
