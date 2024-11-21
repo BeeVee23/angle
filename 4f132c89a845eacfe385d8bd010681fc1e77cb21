@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98571ba9_7f3d19d3",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T13:51:40Z",
+      "side": 1,
+      "message": "Consider inlining this script into angle_trace_bundle.py similarly to `RUN_TRACE_TEMPLATE`, if the only purpose is to be added to the bundle. If not, we should find a name for this file that better describes what it does. `scripts/` is a directory where scripts that might be useful to devs can be found. If this isn\u0027t generally useful to others we should probably just inline it into the bundler, at least for now.",
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05013660_f3f4bf95",
         "filename": "scripts/run_trace_tests.py",
         "patchSetId": 5
@@ -55,6 +72,29 @@
           ]
         }
       ],
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86987065_9435140c",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T13:51:40Z",
+      "side": 1,
+      "message": "40 is too high for devices where we can\u0027t disable the build-in throttling (like we do on Pixels). The phone itself will be throttling way before it reaches 40C.",
+      "range": {
+        "startLine": 14,
+        "startChar": 50,
+        "endLine": 14,
+        "endChar": 52
+      },
       "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +141,75 @@
         "startChar": 47,
         "endLine": 15,
         "endChar": 55
+      },
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e37bf80_62555dae",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T13:51:40Z",
+      "side": 1,
+      "message": "Best practice is to split the args manually instead of relying on `shell\u003dTrue`. You can always do `cmd.split(\u0027 \u0027)` but really just making a list is fine.",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ffed09_9972cb6e",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T13:51:40Z",
+      "side": 1,
+      "message": "Please do not add error \"wrapping\" like this, python prints unhandled exceptions clearly on its own and this adds unnecessary clutter.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02787ccf_2ffc3500",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-21T13:51:40Z",
+      "side": 1,
+      "message": "Why is this added? If we want this, we should probably just make `restricted_trace_perf.py` print this information, not here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 67
       },
       "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
