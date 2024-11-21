@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ca0b35_a738e9f0",
+        "filename": "scripts/angle_trace_bundle.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T17:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48d67318_f4b92cf9",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "00e8b6ca23e9e31562597647dc9768f8fe9733a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd810df3_8f4c69b9",
@@ -82,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0e5fc0_a7777ca6",
+        "filename": "scripts/angle_trace_bundle.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T17:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd810df3_8f4c69b9",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "00e8b6ca23e9e31562597647dc9768f8fe9733a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f0f43b5_374a8efc",
@@ -95,6 +143,30 @@
       "writtenOn": "2024-11-21T13:37:45Z",
       "side": 1,
       "message": "Generally recommend inlining tiny helpers like this, unless the name adds significant value (in this case it doesn\u0027t and is actually misleading as it says \"date\" and the format also includes time). The inlined version is both readable and unambiguous.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "00e8b6ca23e9e31562597647dc9768f8fe9733a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7687e9_0d231ccc",
+        "filename": "scripts/angle_trace_bundle.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-11-21T17:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f0f43b5_374a8efc",
       "range": {
         "startLine": 64,
         "startChar": 0,
