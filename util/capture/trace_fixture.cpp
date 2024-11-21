@@ -190,11 +190,15 @@ void InitializeReplay4(const char *binaryDataFileName,
                        uint32_t maxVertexArray,
                        GLuint maxEGLSyncID)
 {
+    printf("InitializeReplay4\n");
+    fflush(stdout);
     InitializeReplay3(binaryDataFileName, maxClientArraySize, readBufferSize, resourceIDBufferSize,
                       contextId, maxBuffer, maxContext, maxFenceNV, maxFramebuffer, maxImage,
                       maxMemoryObject, maxProgramPipeline, maxQuery, maxRenderbuffer, maxSampler,
                       maxSemaphore, maxShaderProgram, maxSurface, maxSync, maxTexture,
                       maxTransformFeedback, maxVertexArray);
+    printf("InitializeReplay4 2\n");
+    fflush(stdout);
     gEGLSyncMap = AllocateZeroedValues<EGLSync>(maxEGLSyncID);
     gEGLDisplay = eglGetCurrentDisplay();
 
@@ -205,6 +209,8 @@ void InitializeReplay4(const char *binaryDataFileName,
     {
         gFramebufferMapPerContext[i] = AllocateZeroedValues<GLuint>(maxFramebuffer);
     }
+    printf("InitializeReplay4 finished\n");
+    fflush(stdout);
 }
 
 void InitializeReplay3(const char *binaryDataFileName,
@@ -230,6 +236,8 @@ void InitializeReplay3(const char *binaryDataFileName,
                        uint32_t maxTransformFeedback,
                        uint32_t maxVertexArray)
 {
+    printf("InitializeReplay3\n");
+    fflush(stdout);
     InitializeReplay2(binaryDataFileName, maxClientArraySize, readBufferSize, contextId, maxBuffer,
                       maxContext, maxFenceNV, maxFramebuffer, maxImage, maxMemoryObject,
                       maxProgramPipeline, maxQuery, maxRenderbuffer, maxSampler, maxSemaphore,
@@ -238,6 +246,8 @@ void InitializeReplay3(const char *binaryDataFileName,
 
     gSyncMap2         = AllocateZeroedValues<GLsync>(maxSync);
     gResourceIDBuffer = AllocateZeroedUints(resourceIDBufferSize);
+    printf("InitializeReplay3 finished\n");
+    fflush(stdout);
 }
 
 void InitializeReplay2(const char *binaryDataFileName,
@@ -261,6 +271,9 @@ void InitializeReplay2(const char *binaryDataFileName,
                        uint32_t maxTransformFeedback,
                        uint32_t maxVertexArray)
 {
+    printf("InitializeReplay3\n");
+    fflush(stdout);
+
     InitializeReplay(binaryDataFileName, maxClientArraySize, readBufferSize, maxBuffer, maxFenceNV,
                      maxFramebuffer, maxMemoryObject, maxProgramPipeline, maxQuery, maxRenderbuffer,
                      maxSampler, maxSemaphore, maxShaderProgram, maxTexture, maxTransformFeedback,
@@ -274,6 +287,8 @@ void InitializeReplay2(const char *binaryDataFileName,
     gContextMap2[0]         = EGL_NO_CONTEXT;
     gShareContextId         = contextId;
     gContextMap2[contextId] = eglGetCurrentContext();
+    printf("InitializeReplay2 finished\n");
+    fflush(stdout);
 }
 
 void InitializeReplay(const char *binaryDataFileName,
@@ -293,14 +308,23 @@ void InitializeReplay(const char *binaryDataFileName,
                       uint32_t maxTransformFeedback,
                       uint32_t maxVertexArray)
 {
+    printf("InitializeReplay\n");
+    fflush(stdout);
+
     gBinaryData = gTraceCallbacks->LoadBinaryData(binaryDataFileName);
+    printf("InitializeReplay loaded binary data\n");
+    fflush(stdout);
 
     for (uint8_t *&clientArray : gClientArrays)
     {
         clientArray = new uint8_t[maxClientArraySize];
     }
+    printf("InitializeReplay 2\n");
+    fflush(stdout);
 
     gReadBuffer = new uint8_t[readBufferSize];
+    printf("InitializeReplay 3\n");
+    fflush(stdout);
 
     gBufferMap            = AllocateZeroedUints(maxBuffer);
     gFenceNVMap           = AllocateZeroedUints(maxFenceNV);
@@ -309,6 +333,8 @@ void InitializeReplay(const char *binaryDataFileName,
     gProgramPipelineMap   = AllocateZeroedUints(maxProgramPipeline);
     gQueryMap             = AllocateZeroedUints(maxQuery);
     gRenderbufferMap      = AllocateZeroedUints(maxRenderbuffer);
+    printf("InitializeReplay 3a\n");
+    fflush(stdout);
     gSamplerMap           = AllocateZeroedUints(maxSampler);
     gSemaphoreMap         = AllocateZeroedUints(maxSemaphore);
     gShaderProgramMap     = AllocateZeroedUints(maxShaderProgram);
@@ -316,10 +342,19 @@ void InitializeReplay(const char *binaryDataFileName,
     gTransformFeedbackMap = AllocateZeroedUints(maxTransformFeedback);
     gVertexArrayMap       = AllocateZeroedUints(maxVertexArray);
 
+    printf("InitializeReplay 4\n");
+    fflush(stdout);
+
     gUniformLocations = new GLint *[maxShaderProgram + 1];
     memset(gUniformLocations, 0, sizeof(GLint *) * (maxShaderProgram + 1));
 
+    printf("InitializeReplay 5\n");
+    fflush(stdout);
+
     gContextMap[0] = EGL_NO_CONTEXT;
+
+    printf("InitializeReplay finished\n");
+    fflush(stdout);
 }
 
 void FinishReplay()
