@@ -1,6 +1,64 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f235f935_d46d4225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-21T00:21:26Z",
+      "side": 1,
+      "message": "Note we already have `run_trace.sh` that could be expanded to run multiple traces.\n\nI\u0027m not sure it is work having this extra script vs. specifying the flags to use, since they will vary.",
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05013660_f3f4bf95",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-21T00:21:26Z",
+      "side": 1,
+      "message": "Recall this doesn\u0027t work everywhere.",
+      "range": {
+        "startLine": 14,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2ae5bad2_b058ca05",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "scripts/run_trace_tests.py",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "                        \"--min-battery-level 50 \"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec77c3d5_76563fa2",
@@ -14,6 +72,30 @@
       "writtenOn": "2024-11-20T23:06:24Z",
       "side": 1,
       "message": "should this be dynamic? like using the execution date?",
+      "range": {
+        "startLine": 15,
+        "startChar": 47,
+        "endLine": 15,
+        "endChar": 55
+      },
+      "revId": "4f132c89a845eacfe385d8bd010681fc1e77cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed25332_e05a1eba",
+        "filename": "scripts/run_trace_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-21T00:21:26Z",
+      "side": 1,
+      "message": "Yes, that was just for the initial bundle to keep things simple.",
+      "parentUuid": "ec77c3d5_76563fa2",
       "range": {
         "startLine": 15,
         "startChar": 47,
