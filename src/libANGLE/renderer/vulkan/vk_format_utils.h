@@ -287,6 +287,8 @@ bool IsBCFormat(angle::FormatID formatID);
 
 angle::FormatID GetTranscodeBCFormatID(angle::FormatID formatID);
 
+VkFormat GetVkFormatFromFormatIDWithRenderer(vk::Renderer *renderer, VkFormat vkFormat);
+
 // Get Etc format cpu transcoding to Bc function.
 LoadImageFunctionInfo GetEtcToBcTransCodingFunc(angle::FormatID formatID);
 
