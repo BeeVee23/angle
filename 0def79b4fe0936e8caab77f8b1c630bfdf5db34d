@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41430e5_e2bb32c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-22T18:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0904be47_5a864db2",
+      "revId": "0def79b4fe0936e8caab77f8b1c630bfdf5db34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50880452_21913b57",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-22T18:09:45Z",
       "side": 1,
       "message": "Why shouldn\u0027t this be a validation check?",
+      "revId": "0def79b4fe0936e8caab77f8b1c630bfdf5db34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07292000_17622a3a",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-22T18:19:46Z",
+      "side": 1,
+      "message": "If the feature is unsupported/disabled, the validation would fail earlier, on L3235.\n\nAll other cases will be cleaned up a later CL.",
+      "parentUuid": "50880452_21913b57",
       "revId": "0def79b4fe0936e8caab77f8b1c630bfdf5db34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
