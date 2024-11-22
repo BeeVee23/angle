@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0904be47_5a864db2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T18:09:45Z",
+      "side": 1,
+      "message": "ANGLE_texture_multisample",
+      "revId": "0def79b4fe0936e8caab77f8b1c630bfdf5db34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50880452_21913b57",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T18:09:45Z",
+      "side": 1,
+      "message": "Why shouldn\u0027t this be a validation check?",
+      "revId": "0def79b4fe0936e8caab77f8b1c630bfdf5db34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
