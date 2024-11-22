@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158ddb40_453393ce",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T17:15:11Z",
+      "side": 1,
+      "message": "Driving by:\n\nThe right thing to do here would be to change the autogen script so that `GetVkFormatFromFormatID` and `GetFormatIDFromVkFormat` take the renderer and automatically handle ASTC HDR, instead of adding another call to fix up the format.",
+      "revId": "f66a3a265761a9acb73302bfb104512024aae710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
