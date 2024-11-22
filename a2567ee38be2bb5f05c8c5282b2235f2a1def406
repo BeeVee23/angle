@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ebcda3_18e3bf55",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-22T22:14:21Z",
+      "side": 1,
+      "message": "Only skip on Intel? afaict it\u0027s always Intel. X errors might be just a red herring, I wouldn\u0027t say \"due to X errors\" unless there is a reason to believe so",
+      "range": {
+        "startLine": 1456,
+        "startChar": 10,
+        "endLine": 1456,
+        "endChar": 14
+      },
+      "revId": "a2567ee38be2bb5f05c8c5282b2235f2a1def406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
