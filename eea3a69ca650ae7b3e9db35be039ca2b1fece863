@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ef4a63_af9755a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T18:29:50Z",
+      "side": 1,
+      "message": "\u003e I think it is only possible in WindowSurfaceVkWayland::getAttachmentRenderTarget()\n\nHmm.. ok that backend might need some redesigning, it\u0027s weird that it\u0027s the only case that would need this.\n\nWe don\u0027t run tests on wayland anyway, so agreed, no need for a test here.\n\n\u003e I interested how this can be done.\n\nJust calling `mOSWindow-\u003eresize()` followed by `eglSwapBuffers` should do it, same with `eglSwapInterval` followed by `eglSwapBuffers`.",
+      "parentUuid": "8bad79dc_9a4a2fac",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "eea3a69ca650ae7b3e9db35be039ca2b1fece863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d5258a_ec2e5024",
