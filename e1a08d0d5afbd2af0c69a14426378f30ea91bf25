@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc128059_325ffc95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T17:53:09Z",
+      "side": 1,
+      "message": "Igor, I\u0027d appreciate it if you could take a look at the change too.",
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b77222_0239b842",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T17:53:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t need a lock? This is the init code, it\u0027s only called once from the renderer.\n\nProbably the mutex at the top of this and `destroy()` functions are both unnecessary too.",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1145,
+        "endChar": 0
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acdab552_4beda2ac",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T17:53:09Z",
+      "side": 1,
+      "message": "Side comment: you can delete these two lines, vector automatically cleans up",
+      "range": {
+        "startLine": 1469,
+        "startChar": 0,
+        "endLine": 1471,
+        "endChar": 36
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12a74b4_99333199",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T17:53:09Z",
+      "side": 1,
+      "message": "```suggestion\n        // Do immediate command buffer reset and garbage cleanup\n```",
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d6d739_9fd37c2d",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T17:53:09Z",
+      "side": 1,
+      "message": "You should be able to move this to the beginning of the function and reduce the cost of lock. The cost of stuff around this (especially with ANGLE\u0027s secondary command buffers) should be minimal.",
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d91c68_13918e0d",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T17:53:09Z",
+      "side": 1,
+      "message": "super nit: probably sufficient to just mention command pool, but I\u0027ll leave it to your judgement (hence why the comment is resolved, no action needed if you don\u0027t want to take this)\n\n```suggestion\n    mutable angle::SimpleMutex mCmdPoolMutex;\n```",
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24d03b5_f60afd64",
+        "filename": "src/libANGLE/renderer/vulkan/SyncVk.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T17:53:09Z",
+      "side": 1,
+      "message": "Please add in the comments why cleanup is not done.",
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7145a251_0bb37ec8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T17:53:09Z",
+      "side": 1,
+      "message": "nit: a little less wordy perhaps:\n\n```suggestion\nenum class CleanupCompletedCommands\n{\n    No,\n    Immediately,\n};\n```",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 2
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc79850b_b1881719",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T17:53:09Z",
+      "side": 1,
+      "message": "Probably best to just pass `option` (or maybe call it `cleanup`) to `checkAndCleanupCompletedCommands`, and let it deal with it. It could add a condition to its existing `if`.",
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
