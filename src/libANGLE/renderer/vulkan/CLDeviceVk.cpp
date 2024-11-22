@@ -72,9 +72,18 @@ CLDeviceVk::CLDeviceVk(const cl::Device &device, vk::Renderer *renderer)
     };
     mInfoUInt = {
         {cl::DeviceInfo::VendorID, props.vendorID},
-        {cl::DeviceInfo::MaxReadImageArgs, props.limits.maxPerStageDescriptorSampledImages},
-        {cl::DeviceInfo::MaxWriteImageArgs, props.limits.maxPerStageDescriptorStorageImages},
-        {cl::DeviceInfo::MaxReadWriteImageArgs, props.limits.maxPerStageDescriptorStorageImages},
+        {cl::DeviceInfo::MaxReadImageArgs,
+         props.limits.maxPerStageDescriptorSampledImages == UINT_MAX
+             ? 128
+             : props.limits.maxPerStageDescriptorSampledImages},
+        {cl::DeviceInfo::MaxWriteImageArgs,
+         props.limits.maxPerStageDescriptorStorageImages == UINT_MAX
+             ? 128
+             : props.limits.maxPerStageDescriptorStorageImages},
+        {cl::DeviceInfo::MaxReadWriteImageArgs,
+         props.limits.maxPerStageDescriptorStorageImages == UINT_MAX
+             ? 128
+             : props.limits.maxPerStageDescriptorStorageImages},
         {cl::DeviceInfo::GlobalMemCachelineSize,
          static_cast<cl_uint>(props.limits.nonCoherentAtomSize)},
         {cl::DeviceInfo::Available, CL_TRUE},
@@ -131,6 +140,12 @@ CLDeviceVk::CLDeviceVk(const cl::Device &device, vk::Renderer *renderer)
         {cl::DeviceInfo::SubGroupIndependentForwardProgress, CL_FALSE},
         {cl::DeviceInfo::WorkGroupCollectiveFunctionsSupport, CL_FALSE},
     };
+
+    // "Max number of image objects arguments of a kernel declared
+    // with the read_only qualifier. The minimum value is 128 if
+    // CL_DEVICE_IMAGE_SUPPORT is CL_TRUE, the value is 0 otherwise."
+    ASSERT(mInfoUInt.at(cl::DeviceInfo::MaxReadImageArgs) >= 128);
+    ASSERT(mInfoUInt.at(cl::DeviceInfo::MaxWriteImageArgs) >= 128);
 }
 
 CLDeviceVk::~CLDeviceVk() = default;
