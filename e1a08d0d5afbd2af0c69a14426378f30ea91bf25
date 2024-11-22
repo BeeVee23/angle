@@ -117,6 +117,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9901ee9_f696d82d",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-22T18:07:25Z",
+      "side": 1,
+      "message": "Suggest to create another class wrap these two data and the new lock you added. Add new interfaces to protect the access with the new lock. That way it is well encapsulated by APIs. Something like this:\n```\nclass CommandBufferPool\n{\npublic:\n    initPool(context, ProtectionType protectionType)\n    {\n        std::lock_guard\u003cangle::SimpleMutex\u003e cmdPoolAndCmdBufferLock(mCmdBufferAndCmdPoolMutex);\n        ANGLE_TRY(initCommandPool(context, protectionType));\n    }\n    flushWaitSemaphores(...) {...}\n    flushOutsideRPCommands(...){...}\n    flushRenderPassCommands(...}{...}\n     getCommandBufferToSubmit(...){...}\n     \t    \nprivate:\n    // This mutex ensures no two threads are operating on command buffers allocated from the same\n    // command pool at the same time. The operations that this mutex protect include:\n    // 1) recording commands on any command buffers allocated from the same command pool\n    // 2) allocate, free, reset command buffers from the same command pool.\n    // 3) any operations on the command pool itself\n    mutable angle::SimpleMutex mCmdBufferAndCmdPoolMutex;\n    CommandsStateMap mCommandsStateMap;\n    // Keeps a free list of reusable primary command buffers.\n    PrimaryCommandPoolMap mPrimaryCommandPoolMap;\n}\n```",
+      "range": {
+        "startLine": 558,
+        "startChar": 4,
+        "endLine": 561,
+        "endChar": 0
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f24d03b5_f60afd64",
         "filename": "src/libANGLE/renderer/vulkan/SyncVk.cpp",
         "patchSetId": 15
@@ -150,6 +173,29 @@
         "startChar": 0,
         "endLine": 162,
         "endChar": 2
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675c2f63_118a1340",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-22T18:07:25Z",
+      "side": 1,
+      "message": "Just make two APIs should be simpler (and avoid having  CleanupCompletedCommandsImmediately enum class)\n```\ncheckCompletedCommands\ncheckCompletedCommandsAndCleanup\n```",
+      "range": {
+        "startLine": 1158,
+        "startChar": 0,
+        "endLine": 1161,
+        "endChar": 0
       },
       "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
