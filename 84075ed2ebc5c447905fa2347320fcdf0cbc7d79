@@ -46,6 +46,30 @@
       },
       "revId": "84075ed2ebc5c447905fa2347320fcdf0cbc7d79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca290b65_db9d9521",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-22T16:04:02Z",
+      "side": 1,
+      "message": "aand the bots confirmed it\u0027s working :)\nadded the test fixes",
+      "parentUuid": "e533df97_d25a9905",
+      "range": {
+        "startLine": 1113,
+        "startChar": 8,
+        "endLine": 1113,
+        "endChar": 14
+      },
+      "revId": "84075ed2ebc5c447905fa2347320fcdf0cbc7d79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
