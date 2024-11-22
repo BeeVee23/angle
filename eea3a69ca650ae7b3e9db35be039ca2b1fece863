@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bad79dc_9a4a2fac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-22T16:42:07Z",
+      "side": 1,
+      "message": "\u003e Would it be possible to recreate this in a test?\n\nI think it is only possible in `WindowSurfaceVkWayland::getAttachmentRenderTarget()`. This is the only place where `doDeferredAcquireNextImage()` is called with `true` and present is not out of date.\n\nIn case of call from `WindowSurfaceVk::swapImpl()` the `doDeferredAcquireNextImage()` may only be called with `true` if `presentOutOfDate` is `true` - which can only be possible if `asyncCommandQueue` **disabled**.\n\nI do not have true Linux machine to try test on Wayland.\n\nI think this fix does not worth it.\n\n\u003e you should be able to trigger out-of-date swapchains from tests.\n\nI interested how this can be done.",
+      "parentUuid": "861973f9_96f07ae9",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "eea3a69ca650ae7b3e9db35be039ca2b1fece863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7d5258a_ec2e5024",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2024-11-22T16:29:51Z",
       "side": 1,
       "message": "Same suggestion as previous CL with `./hello_triangle --use-angle\u003dvulkan`. Please give it a try to stress test swapchain recreation.",
+      "revId": "eea3a69ca650ae7b3e9db35be039ca2b1fece863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10903c81_1ccb73ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-22T16:42:07Z",
+      "side": 1,
+      "message": "Yes, of course.",
+      "parentUuid": "f7d5258a_ec2e5024",
       "revId": "eea3a69ca650ae7b3e9db35be039ca2b1fece863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
