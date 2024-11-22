@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5894476f_dc952c40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-22T20:09:09Z",
+      "side": 1,
+      "message": "On the second thought, I think I will change it to enum. It will be only for the ANI operation (future pre-ANI will have its own state).\n\nAll places in the code that access `mNeedToAcquireImageOrProcessResult` also accesses `mAcquireOperation` (or may access in the next function call). So limiting uses of `mAcquireOperation` is not really working.\n\nExample:\n```\nenum ImageAcquireState\n{\n    Idle, // Image is acquired and processed or no need\n    NeedToAcquire,\n    NeedToProcessResult,\n};\n\nImageAcquireState mImageAcquireState;\n\n// Commented code is before, commented - after.\n\n// ASSERT(mNeedToAcquireImageOrProcessResult);\n\n   ASSERT(mImageAcquireState !\u003d Idle);\n\n// ASSERT(!mNeedToAcquireImageOrProcessResult);\n\n   ASSERT(mImageAcquireState \u003d\u003d Idle);\n\n// ASSERT(!mNeedToAcquireImageOrProcessResult);\n// ASSERT(!mAcquireOperation.unlockedAcquireResult.isReady);\n\n   ASSERT(mImageAcquireState \u003d\u003d Idle);\n\n// ASSERT(mNeedToAcquireImageOrProcessResult);\n// ASSERT(!mAcquireOperation.unlockedAcquireResult.isReady);\n\n   ASSERT(mImageAcquireState \u003d\u003d NeedToAcquire);\n\n// ASSERT(mNeedToAcquireImageOrProcessResult);\n// ASSERT(!mAcquireOperation.unlockedAcquireResult.isReady || !forceSwapchainRecreate);\n\n   ASSERT(mImageAcquireState \u003d\u003d NeedToAcquire ||\n          mImageAcquireState \u003d\u003d NeedToProcessResult \u0026\u0026 !forceSwapchainRecreate);\n\n// ASSERT(mNeedToAcquireImageOrProcessResult);\n// ASSERT(mAcquireOperation.unlockedAcquireResult.isReady);\n\n   ASSERT(mImageAcquireState1 \u003d\u003d NeedToProcessResult);\n\n// !mNeedToAcquireImageOrProcessResult || mAcquireOperation.unlockedAcquireResult.isReady\n\n   mImageAcquireState !\u003d NeedToAcquire\n```",
+      "parentUuid": "040d03dc_7875d07d",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "0d4cb7092bfab33ca88546fe6320a38ec0a55728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a7a62c7_195fd068",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
