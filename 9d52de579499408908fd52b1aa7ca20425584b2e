@@ -16,6 +16,24 @@
       "message": "I feel like there should be a compiler feature for something like this 😐",
       "revId": "9d52de579499408908fd52b1aa7ca20425584b2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1caafe_25d3a33e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-22T21:40:40Z",
+      "side": 1,
+      "message": "100%. I did search for some way to make compiler force or complain about intialization of primitives and couldn\u0027t find anything.. I guess performance \u003e\u003e safety, always! ._.",
+      "parentUuid": "98db87fc_6cf741c7",
+      "revId": "9d52de579499408908fd52b1aa7ca20425584b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
