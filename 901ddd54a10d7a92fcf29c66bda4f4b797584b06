@@ -16,6 +16,24 @@
       "message": "Tests would be appreciated!",
       "revId": "901ddd54a10d7a92fcf29c66bda4f4b797584b06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d40109e_524b63f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-22T20:58:18Z",
+      "side": 1,
+      "message": "The `draw_buffers_indexed` functionality became core in OpenGL ES 3.2. In practice, the issue is observable only if an app creates a 3.2 context with all extensions disabled and then calls, e.g., `GetIntegeri_v` with `BLEND_EQUATION_RGB`.\n\nUnfortunately, there are many places in ANGLE that do not explicitly check for 3.2 client context version with regards to promoted extensions. A dedicated set of 3.2 tests with all extensions explicitly disabled is needed to catch them all (coming later).",
+      "parentUuid": "8a48c9b7_5145ef16",
+      "revId": "901ddd54a10d7a92fcf29c66bda4f4b797584b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
