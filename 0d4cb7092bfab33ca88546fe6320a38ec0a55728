@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "040d03dc_7875d07d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-22T16:33:56Z",
+      "side": 1,
+      "message": "Yes. I was thinking about the enum, but it can\u0027t be in two places at the same time (in `WindowSurfaceVk` and in `UnlockedTryAcquireResult`)\n\nI do not want that `TryAcquireNextImageUnlocked()` accessing anything other than `mAcquireOperation`.\n\nSo this means that need to add enum into the `mAcquireOperation` itself. But I do not want that either, because in that case a lot of code will again use `mAcquireOperation` as before.\n\nI see each bool as separate operation just on a different level. `mNeedToAcquireImageOrProcessResult` - is high level logic, `isReady` - low level logic only for the ANI operation.\n\nAlso, I did not imagine enum when I thinking about the logic - it is just naturally emerged from the code and I enforced this with ASSERTs. In future code updates we may find that this enum is not working and we need to add new items - this may case a lot of unnecessary code changes.\n\nIn the future commit we will have pre-ANI operation that will have \nits own `isReady` boolean. And we may need 4 enums for all 4 possible \nstates.\n\nI would like to stick with separate booleans for now.",
+      "parentUuid": "d398c1eb_b54edbcb",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "0d4cb7092bfab33ca88546fe6320a38ec0a55728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a7a62c7_195fd068",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc72de89_cba9b6a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-22T16:33:56Z",
+      "side": 1,
+      "message": "Thanks. Will try.",
+      "parentUuid": "3a7a62c7_195fd068",
+      "revId": "0d4cb7092bfab33ca88546fe6320a38ec0a55728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "440f8ede_7dbf55c8",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 5
@@ -54,6 +96,24 @@
       "writtenOn": "2024-11-22T15:56:20Z",
       "side": 1,
       "message": "The comment reads like `mNeedToAcquireImageOrProcessResult` should be true. Maybe worth `ASSERT`ing it again here. There\u0027s one at the top of the function, but not obvious that it stays true throughout the function.",
+      "revId": "0d4cb7092bfab33ca88546fe6320a38ec0a55728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964e6827_aac3f6ea",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-22T16:33:56Z",
+      "side": 1,
+      "message": "\u003e There\u0027s one at the top of the function, but not obvious that it stays true throughout the function.\n\nDo not think that it is necessary, but will add since function is quite large.",
+      "parentUuid": "440f8ede_7dbf55c8",
       "revId": "0d4cb7092bfab33ca88546fe6320a38ec0a55728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
