@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6a8d3e3_547805b3",
+        "filename": "src/libANGLE/Decompress_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-22T19:20:35Z",
+      "side": 1,
+      "message": "Yes. I will try to split up to multiple independent tests.",
+      "parentUuid": "1126e298_b9661e40",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "1f83b026f0f8ee57b6f6a669f59fc9217f6c5828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc8ce38a_80d54a33",
         "filename": "src/libANGLE/Decompress_unittest.cpp",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-22T18:26:37Z",
       "side": 1,
       "message": "Could you add an explanation why these tests are always expected to fail?",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 68
+      },
+      "revId": "1f83b026f0f8ee57b6f6a669f59fc9217f6c5828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b89df2a_69a336c0",
+        "filename": "src/libANGLE/Decompress_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-22T19:20:35Z",
+      "side": 1,
+      "message": "Yes. Will try to add comments for tests if this is not obvious.\n\nSorry, my goal was to write tests but without making them clear to read.",
+      "parentUuid": "fc8ce38a_80d54a33",
       "range": {
         "startLine": 86,
         "startChar": 7,
