@@ -52,6 +52,24 @@
       "parentUuid": "7d40109e_524b63f1",
       "revId": "901ddd54a10d7a92fcf29c66bda4f4b797584b06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58359e8_32770adc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-22T21:47:57Z",
+      "side": 1,
+      "message": "\u003e we can simply assert that if ES3.2 the extension string is also exposed so extension check is enough everywhere\n\nIf a 3.1/3.2 test uses `setExtensionsEnabled(false)`, such an assertion would fail.",
+      "parentUuid": "384be757_fabbbed9",
+      "revId": "901ddd54a10d7a92fcf29c66bda4f4b797584b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
