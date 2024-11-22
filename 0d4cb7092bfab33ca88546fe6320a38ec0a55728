@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d398c1eb_b54edbcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T15:56:20Z",
+      "side": 1,
+      "message": "Thanks for the cleanup, very nice.\n\nOne suggestion I have is to use an `enum class` here instead of 2 bools to encode different state. That would make the assertions easier to read, and the logic easier to follow.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "0d4cb7092bfab33ca88546fe6320a38ec0a55728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "440f8ede_7dbf55c8",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T15:56:20Z",
+      "side": 1,
+      "message": "The comment reads like `mNeedToAcquireImageOrProcessResult` should be true. Maybe worth `ASSERT`ing it again here. There\u0027s one at the top of the function, but not obvious that it stays true throughout the function.",
+      "revId": "0d4cb7092bfab33ca88546fe6320a38ec0a55728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
