@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "181c17cc_c33a411b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T16:50:46Z",
+      "side": 1,
+      "message": "Thank you for the contribution. This situation should be impossible, as VK_EXT_swapchain_maintenance1 depends on VK_EXT_surface_maintenance1 and should not be exposed otherwise.\n\nSee the dependencies here: https://registry.khronos.org/vulkan/specs/1.3-extensions/man/html/VK_EXT_swapchain_maintenance1.html\n\nI\u0027m still going to take the change, as correctness is more obvious.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "cfd9c4db44bbb8918a186990e5a119100a9cd69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
