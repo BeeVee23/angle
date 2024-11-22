@@ -22,6 +22,30 @@
       },
       "revId": "84075ed2ebc5c447905fa2347320fcdf0cbc7d79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e533df97_d25a9905",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-11-22T15:51:01Z",
+      "side": 1,
+      "message": "Yes. https://crsrc.org/c/third_party/angle/src/tests/capture_replay_tests.py;drc\u003d99d5d4d5b432e6ad2054cffc6be04673582bbcf1;l\u003d113\nAnd I did verify that this catches the issue on bots.",
+      "parentUuid": "c674d1ce_16c5a221",
+      "range": {
+        "startLine": 1113,
+        "startChar": 8,
+        "endLine": 1113,
+        "endChar": 14
+      },
+      "revId": "84075ed2ebc5c447905fa2347320fcdf0cbc7d79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
