@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a7a62c7_195fd068",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T16:12:40Z",
+      "side": 1,
+      "message": "Also, I suggest running `./hello_triangle --use-angle\u003dvulkan` and resizing the window like crazy. That could flush out any bugs with swapchain recreation, if any.\n\nIf you\u0027re trying on Linux, need to comment out `XSetWMNormalHints` in `setWindowSizeHints` (in `X11Window.cpp`) so the window is resizable.",
+      "revId": "0d4cb7092bfab33ca88546fe6320a38ec0a55728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "440f8ede_7dbf55c8",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 5
