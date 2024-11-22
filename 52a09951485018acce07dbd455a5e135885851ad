@@ -16,6 +16,24 @@
       "message": "nit: it\u0027s ANGLE_texture_multisample",
       "revId": "52a09951485018acce07dbd455a5e135885851ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd40247_d2945238",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-22T18:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "259395a9_39673eda",
+      "revId": "52a09951485018acce07dbd455a5e135885851ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
