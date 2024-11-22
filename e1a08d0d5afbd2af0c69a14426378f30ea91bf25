@@ -164,6 +164,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c081e19d_fa0c88b7",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T18:47:09Z",
+      "side": 1,
+      "message": "We talked about doing something like this for the command buffers too the other day, similar to `PipelineCacheAccess`. +1 to doing the same for command pools. They can follow the same name pattern: `CommandPoolAccess` (and `CommandBufferAccess` in a follow up perhaps)",
+      "parentUuid": "53984b58_420f0a0d",
+      "range": {
+        "startLine": 558,
+        "startChar": 4,
+        "endLine": 561,
+        "endChar": 0
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f24d03b5_f60afd64",
         "filename": "src/libANGLE/renderer/vulkan/SyncVk.cpp",
         "patchSetId": 15
