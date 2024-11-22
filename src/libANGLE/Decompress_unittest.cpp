@@ -43,6 +43,12 @@ class DecompressTest : public ::testing::Test
                               &mUncompressedData);
     }
 
+    bool decompressPartial(size_t compressedSize, size_t uncompressedSize, bool *partialOut)
+    {
+        return DecompressPartialBlob(mCompressedData.data(), compressedSize, uncompressedSize,
+                                     &mUncompressedData, partialOut);
+    }
+
     bool checkUncompressedData()
     {
         return (mTestData.size() == mUncompressedData.size()) &&
@@ -59,12 +65,54 @@ TEST_F(DecompressTest, FullData)
 {
     EXPECT_TRUE(decompress(mCompressedData.size(), mTestData.size()));
     EXPECT_TRUE(checkUncompressedData());
+
+    bool partial = false;
+    EXPECT_TRUE(decompressPartial(mCompressedData.size(), mTestData.size(), &partial));
+    EXPECT_FALSE(partial);
+    EXPECT_TRUE(checkUncompressedData());
+
+    // Pass |uncompressedSize| more than test data size.
+    EXPECT_TRUE(decompressPartial(mCompressedData.size(), mTestData.size() + 1, &partial));
+    // Despite passing invalid value, function will succeed and uncompressedData will be valid.
+    EXPECT_FALSE(partial);
+    EXPECT_TRUE(checkUncompressedData());
+}
+
+// Tests that decompressing partial data has no errors.
+TEST_F(DecompressTest, PartialData)
+{
+    // Decompress partial data where only last dword is missing.
+    bool partial = false;
+    EXPECT_TRUE(decompressPartial(mCompressedData.size() - 1, mTestData.size(), &partial));
+    EXPECT_TRUE(partial);
+
+    // Despite decompress is partial, we should still get full data because compressed data was only
+    // missing last dword with uncompressed data size.
+    EXPECT_TRUE(checkUncompressedData());
+
+    // Decompress half of the data.
+    partial = false;
+    EXPECT_TRUE(decompressPartial(mCompressedData.size() / 2, mTestData.size(), &partial));
+    EXPECT_TRUE(partial);
+
+    // Decompressed partial data should match beginning of the test data.
+    EXPECT_GT(mTestData.size(), mUncompressedData.size());
+    EXPECT_EQ(memcmp(mTestData.data(), mUncompressedData.data(),
+                     std::min(mTestData.size(), mUncompressedData.size())),
+              0);
 }
 
 // Tests expected failure if |maxUncompressedDataSize| is less than actual uncompressed size.
 TEST_F(DecompressTest, InsufficientMaxUncompressedDataSize)
 {
     EXPECT_FALSE(decompress(mCompressedData.size(), mTestData.size() - 1));
+}
+
+// Tests expected failure if |uncompressedSize| is less than actual uncompressed size.
+TEST_F(DecompressTest, InsufficientUncompressedSize)
+{
+    bool partial = false;
+    EXPECT_FALSE(decompressPartial(mCompressedData.size(), mTestData.size() - 1, &partial));
 }
 
 // Tests expected failure if try to decompress partial compressed data.
