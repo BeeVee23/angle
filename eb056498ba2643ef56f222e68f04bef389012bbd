@@ -34,6 +34,24 @@
       "parentUuid": "9162ea76_ea4ab9e3",
       "revId": "eb056498ba2643ef56f222e68f04bef389012bbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267e4112_4f2d07df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T16:47:55Z",
+      "side": 1,
+      "message": "Let me try to understand better what the fix is really doing. I imagine this failed on one of your tests because of transform feedback, is that so? Are you saying that `LINE_LOOP` given `{0, restart}` with transform feedback should capture nothing? What if the entire index buffer is simply `{0}`?\n\nLooking at the spec, it generally says incomplete primitives are ignored. For `LINE_STRIP` it says:\n\n\u003e If only one vertex is specified, then no primitive is generated.\n\nFor `LINE_LOOP` it says:\n\n\u003e 10.1.3 Line Loops\n\u003e\n\u003e A line loop is specified with mode LINE_LOOP. Loops are the same as line strips except that a final segment is added from the final specified vertex to the first vertex.\n\nIt doesn\u0027t say if there is a case where a vertex can be ignored. It sounds to me like simply dropping single-vertex loops is not correct either.\n\nI imagine now the problem you mentioned with transform feedback is that we capture the first vertex twice, is that right? That would be a bug, sure. If we fix that, it also fixes single-vertex loops, no?",
+      "parentUuid": "03a585ff_68c13a7c",
+      "revId": "eb056498ba2643ef56f222e68f04bef389012bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
