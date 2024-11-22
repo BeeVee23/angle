@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861973f9_96f07ae9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T16:29:51Z",
+      "side": 1,
+      "message": "Would it be possible to recreate this in a test? Between eglSwapInterval and `mOSWindow-\u003eresize` calls, you should be able to trigger out-of-date swapchains from tests.",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "eea3a69ca650ae7b3e9db35be039ca2b1fece863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d5258a_ec2e5024",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-22T16:29:51Z",
+      "side": 1,
+      "message": "Same suggestion as previous CL with `./hello_triangle --use-angle\u003dvulkan`. Please give it a try to stress test swapchain recreation.",
+      "revId": "eea3a69ca650ae7b3e9db35be039ca2b1fece863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
