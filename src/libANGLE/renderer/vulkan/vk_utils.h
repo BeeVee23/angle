@@ -793,6 +793,7 @@ class AtomicRefCounted : angle::NonCopyable
     // Warning: method does not perform any synchronization.  See `releaseRef()` for details.
     // Method may be only used after external synchronization.
     bool isReferenced() const { return mRefCount.load(std::memory_order_relaxed) != 0; }
+    uint32_t getRefCount() const { return mRefCount.load(std::memory_order_relaxed); }
 
     T &get() { return mObject; }
     const T &get() const { return mObject; }
@@ -963,7 +964,8 @@ class SharedPtr final
 template <typename T>
 using AtomicSharedPtr = SharedPtr<T, AtomicRefCounted<T>>;
 
-using PipelineLayoutPtr = AtomicSharedPtr<PipelineLayout>;
+using PipelineLayoutPtr      = AtomicSharedPtr<PipelineLayout>;
+using DescriptorSetLayoutPtr = AtomicSharedPtr<DescriptorSetLayout>;
 
 // This is intended to have same interface as std::weak_ptr
 template <typename T>
