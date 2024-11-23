@@ -16,6 +16,24 @@
       "message": "Driving by:\n\nThe right thing to do here would be to change the autogen script so that `GetVkFormatFromFormatID` and `GetFormatIDFromVkFormat` take the renderer and automatically handle ASTC HDR, instead of adding another call to fix up the format.",
       "revId": "f66a3a265761a9acb73302bfb104512024aae710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a000e1f9_b7c4c359",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-23T03:47:09Z",
+      "side": 1,
+      "message": "The ideal situation is this:\n```\ngles_format-\u003eangle_format-\u003evk_format\n```\nBut based on the current Angle, if we want to add an angle_format, we must add the corresponding gles_format and vk_foramt. But under LDR and HDR, gles_format is the same, so there is no way to add angle_format.(The same gles_format corresponds to two different angle_formats.) We can only convert vk_format_unorm to vk_format_sfloat when the extension is enabled.",
+      "parentUuid": "158ddb40_453393ce",
+      "revId": "f66a3a265761a9acb73302bfb104512024aae710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
