@@ -383,6 +383,9 @@ class ProgramExecutableVk : public ProgramExecutableImpl
     class WarmUpComputeTask;
     class WarmUpGraphicsTask;
 
+    class OutstandingWarmUpTask;
+    using OutstandingWarmUpTaskSharedPtr = vk::AtomicSharedPtr<OutstandingWarmUpTask>;
+
     friend class ProgramVk;
     friend class ProgramPipelineVk;
 

@@ -411,7 +411,6 @@ class ProgramExecutableVk::WarmUpTaskCommon : public vk::Context, public LinkSub
         return angle::Result::Continue;
     }
 
-  protected:
     void mergeProgramExecutablePipelineCacheToRenderer()
     {
         angle::Result mergeResult = mExecutableVk->mergePipelineCacheToRenderer(this);
@@ -423,6 +422,7 @@ class ProgramExecutableVk::WarmUpTaskCommon : public vk::Context, public LinkSub
         }
     }
 
+  protected:
     // The front-end ensures that the program is not modified while the subtask is running, so it is
     // safe to directly access the executable from this parallel job.  Note that this is the reason
     // why the front-end does not let the parallel job continue when a relink happens or the first
@@ -460,7 +460,29 @@ class ProgramExecutableVk::WarmUpComputeTask : public WarmUpTaskCommon
     }
 };
 
-using SharedRenderPass = vk::AtomicRefCounted<vk::RenderPass>;
+class ProgramExecutableVk::OutstandingWarmUpTask
+{
+  public:
+    OutstandingWarmUpTask(WarmUpTaskCommon *warmUpTask) : mWarmUpTask(warmUpTask) {}
+    void destroy(VkDevice device)
+    {
+        // This is the last reference:
+        // 1. merge ProgramExecutableVk's pipeline cache into the Renderer's cache
+        // 2. cleanup temporary render pass
+        //
+        // Note: with dynamic rendering, |mCompatibleRenderPass| holds a VK_NULL_HANDLE, and it's
+        // just used as a ref count for this purpose.
+        mWarmUpTask->mergeProgramExecutablePipelineCacheToRenderer();
+        mCompatibleRenderPass.destroy(device);
+    }
+    const vk::RenderPass &getRenderPass() const { return mCompatibleRenderPass; }
+    bool valid() const { return mCompatibleRenderPass.valid(); }
+
+  private:
+    WarmUpTaskCommon *mWarmUpTask;
+    vk::RenderPass mCompatibleRenderPass;
+};
+
 class ProgramExecutableVk::WarmUpGraphicsTask : public WarmUpTaskCommon
 {
   public:
@@ -471,41 +493,34 @@ class ProgramExecutableVk::WarmUpGraphicsTask : public WarmUpTaskCommon
                        vk::GraphicsPipelineSubset subset,
                        const bool isSurfaceRotated,
                        const vk::GraphicsPipelineDesc &graphicsPipelineDesc,
-                       SharedRenderPass *compatibleRenderPass,
+                       OutstandingWarmUpTaskSharedPtr *outstandingWarmUpTaskSharedPtr,
                        vk::PipelineHelper *placeholderPipelineHelper)
         : WarmUpTaskCommon(renderer, executableVk, pipelineRobustness, pipelineProtectedAccess),
           mPipelineSubset(subset),
           mIsSurfaceRotated(isSurfaceRotated),
           mGraphicsPipelineDesc(graphicsPipelineDesc),
-          mWarmUpPipelineHelper(placeholderPipelineHelper),
-          mCompatibleRenderPass(compatibleRenderPass)
+          mWarmUpPipelineHelper(placeholderPipelineHelper)
     {
-        ASSERT(mCompatibleRenderPass);
-        mCompatibleRenderPass->addRef();
+        if (!(*outstandingWarmUpTaskSharedPtr))
+        {
+            *outstandingWarmUpTaskSharedPtr =
+                OutstandingWarmUpTaskSharedPtr::MakeShared(renderer->getDevice(), this);
+        }
+        mOutstandingWarmUpTaskSharedPtr = *outstandingWarmUpTaskSharedPtr;
+        ASSERT(mOutstandingWarmUpTaskSharedPtr);
     }
-    ~WarmUpGraphicsTask() override = default;
+    ~WarmUpGraphicsTask() override { ASSERT(!mOutstandingWarmUpTaskSharedPtr); }
 
     void operator()() override
     {
         angle::Result result = mExecutableVk->warmUpGraphicsPipelineCache(
             this, mPipelineRobustness, mPipelineProtectedAccess, mPipelineSubset, mIsSurfaceRotated,
-            mGraphicsPipelineDesc, mCompatibleRenderPass->get(), mWarmUpPipelineHelper);
+            mGraphicsPipelineDesc, mOutstandingWarmUpTaskSharedPtr->getRenderPass(),
+            mWarmUpPipelineHelper);
         ASSERT((result == angle::Result::Continue) == (mErrorCode == VK_SUCCESS));
-
-        // Release reference to shared renderpass. If this is the last reference -
-        // 1. merge ProgramExecutableVk's pipeline cache into the Renderer's cache
-        // 2. cleanup temporary renderpass
-        //
-        // Note: with dynamic rendering, |mCompatibleRenderPass| holds a VK_NULL_HANDLE, and it's
-        // just used as a ref count for this purpose.
-        const bool isLastWarmUpTask = mCompatibleRenderPass->getAndReleaseRef() == 1;
-        if (isLastWarmUpTask)
-        {
-            mergeProgramExecutablePipelineCacheToRenderer();
-
-            mCompatibleRenderPass->get().destroy(getDevice());
-            SafeDelete(mCompatibleRenderPass);
-        }
+        // Release reference to mOutstandingWarmUpTaskSharedPtr to indicate we are done with this
+        // warm up task.
+        mOutstandingWarmUpTaskSharedPtr.reset();
     }
 
   private:
@@ -514,8 +529,10 @@ class ProgramExecutableVk::WarmUpGraphicsTask : public WarmUpTaskCommon
     vk::GraphicsPipelineDesc mGraphicsPipelineDesc;
     vk::PipelineHelper *mWarmUpPipelineHelper;
 
-    // Temporary objects to clean up at the end
-    SharedRenderPass *mCompatibleRenderPass;
+    // Track outstanding warm up task. Each WarmUpGraphicsTask holds one reference count to it. When
+    // last reference count goes away, it means we have completed warm up and pipeline cache cache
+    // will be merged into the Renderer's cache.
+    OutstandingWarmUpTaskSharedPtr mOutstandingWarmUpTaskSharedPtr;
 };
 
 // ShaderInfo implementation.
@@ -906,7 +923,7 @@ angle::Result ProgramExecutableVk::getPipelineCacheWarmUpTasks(
     else
     {
         ProgramTransformOptions transformOptions = {};
-        SharedRenderPass *sharedRenderPass = new SharedRenderPass(std::move(compatibleRenderPass));
+        OutstandingWarmUpTaskSharedPtr outstandingWarmUpTaskSharedPtr;
         for (bool surfaceRotation : surfaceRotationVariations)
         {
             // Add a placeholder entry in GraphicsPipelineCache
@@ -927,7 +944,8 @@ angle::Result ProgramExecutableVk::getPipelineCacheWarmUpTasks(
 
             warmUpSubTasks.push_back(std::make_shared<WarmUpGraphicsTask>(
                 renderer, this, pipelineRobustness, pipelineProtectedAccess, subset,
-                surfaceRotation, *graphicsPipelineDesc, sharedRenderPass, pipelineHelper));
+                surfaceRotation, *graphicsPipelineDesc, &outstandingWarmUpTaskSharedPtr,
+                pipelineHelper));
         }
     }
 
