@@ -803,49 +803,6 @@ class AtomicRefCounted : angle::NonCopyable
     T mObject;
 };
 
-template <typename T, typename RC = RefCounted<T>>
-class BindingPointer final : angle::NonCopyable
-{
-  public:
-    BindingPointer() = default;
-    ~BindingPointer() { reset(); }
-
-    BindingPointer(BindingPointer &&other) : mRefCounted(other.mRefCounted)
-    {
-        other.mRefCounted = nullptr;
-    }
-
-    void set(RC *refCounted)
-    {
-        if (mRefCounted)
-        {
-            mRefCounted->releaseRef();
-        }
-
-        mRefCounted = refCounted;
-
-        if (mRefCounted)
-        {
-            mRefCounted->addRef();
-        }
-    }
-
-    void reset() { set(nullptr); }
-
-    T &get() { return mRefCounted->get(); }
-    const T &get() const { return mRefCounted->get(); }
-
-    bool valid() const { return mRefCounted != nullptr; }
-
-    RC *getRefCounted() { return mRefCounted; }
-
-  private:
-    RC *mRefCounted = nullptr;
-};
-
-template <typename T>
-using AtomicBindingPointer = BindingPointer<T, AtomicRefCounted<T>>;
-
 // This is intended to have same interface as std::shared_ptr except this must used in thread safe
 // environment.
 template <typename>
