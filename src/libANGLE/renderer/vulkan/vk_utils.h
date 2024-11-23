@@ -849,12 +849,10 @@ using AtomicBindingPointer = BindingPointer<T, AtomicRefCounted<T>>;
 // environment.
 template <typename>
 class WeakPtr;
-template <typename T>
+template <typename T, class RefCountedStorage = RefCounted<T>>
 class SharedPtr final
 {
   public:
-    using RefCountedStorage = RefCounted<T>;
-
     SharedPtr() : mRefCounted(nullptr) {}
     SharedPtr(T &&object)
     {
@@ -878,9 +876,9 @@ class SharedPtr final
     SharedPtr(SharedPtr &&other) : mRefCounted(nullptr) { *this = std::move(other); }
 
     template <class... Args>
-    static SharedPtr<T> MakeShared(Args &&...args)
+    static SharedPtr<T, RefCountedStorage> MakeShared(Args &&...args)
     {
-        SharedPtr<T> newObject;
+        SharedPtr<T, RefCountedStorage> newObject;
         newObject.mRefCounted = new RefCountedStorage(std::forward<Args>(args)...);
         newObject.mRefCounted->addRef();
         return newObject;
@@ -950,8 +948,8 @@ class SharedPtr final
     void releaseRef()
     {
         ASSERT(mRefCounted != nullptr);
-        mRefCounted->releaseRef();
-        if (!mRefCounted->isReferenced())
+        unsigned int refCount = mRefCounted->getAndReleaseRef();
+        if (refCount == 1)
         {
             mRefCounted->get().destroy();
             SafeDelete(mRefCounted);
@@ -961,6 +959,9 @@ class SharedPtr final
     friend class WeakPtr<T>;
     RefCountedStorage *mRefCounted;
 };
+
+template <typename T>
+using AtomicSharedPtr = SharedPtr<T, AtomicRefCounted<T>>;
 
 // This is intended to have same interface as std::weak_ptr
 template <typename T>
