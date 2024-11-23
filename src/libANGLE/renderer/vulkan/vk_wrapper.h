@@ -560,6 +560,8 @@ class RenderPass final : public WrappedObject<RenderPass, VkRenderPass>
   public:
     RenderPass() = default;
     void destroy(VkDevice device);
+    // Owner must explicitly call destroy(device) before last reference count goes away.
+    void destroy() { ASSERT(!valid()); }
 
     VkResult init(VkDevice device, const VkRenderPassCreateInfo &createInfo);
     VkResult init2(VkDevice device, const VkRenderPassCreateInfo2 &createInfo);
