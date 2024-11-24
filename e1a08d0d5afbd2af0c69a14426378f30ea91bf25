@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1accff54_fe682cb8",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-24T19:50:18Z",
+      "side": 1,
+      "message": "`initCommandPool()` calls `vkCreateCommandPool()`, according to vulkan spec:  \"Command pools are externally synchronized, meaning that a command pool must not be used concurrently in multiple threads. That includes use via recording commands on any command buffers allocated from the pool, as well as operations that allocate, free, and reset command buffers **or the pool itself**.\" For correctness, I think we should use the `mCmdBufferAndCmdPoolMutex` to prevent 2 threads calling `vkCreateCommandPool()` and `vkDestroyCommandPool()` at the same time.",
+      "parentUuid": "52b77222_0239b842",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1145,
+        "endChar": 0
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acdab552_4beda2ac",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 15
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-22T17:53:09Z",
       "side": 1,
       "message": "Side comment: you can delete these two lines, vector automatically cleans up",
+      "range": {
+        "startLine": 1469,
+        "startChar": 0,
+        "endLine": 1471,
+        "endChar": 36
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18e4170_ced1b1e3",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-24T19:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acdab552_4beda2ac",
       "range": {
         "startLine": 1469,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd838aa2_ef5e7c87",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-24T19:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c12a74b4_99333199",
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29d6d739_9fd37c2d",
@@ -94,6 +160,24 @@
       "writtenOn": "2024-11-22T17:53:09Z",
       "side": 1,
       "message": "You should be able to move this to the beginning of the function and reduce the cost of lock. The cost of stuff around this (especially with ANGLE\u0027s secondary command buffers) should be minimal.",
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf8423b_83109c8d",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-24T19:50:18Z",
+      "side": 1,
+      "message": "After I moved the lock inside the `retireFinishedCommands()` API of the new class `CommandPoolAccess`, it is hard to move the lock to the beginning of the function, since the `retireFinishedCommands()` must be called after checking `mFinishedCommandBatches.empty()`. Is it ok to keep the lock position as it is?",
+      "parentUuid": "29d6d739_9fd37c2d",
       "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -186,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c47231_e4d7e555",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-24T19:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c081e19d_fa0c88b7",
+      "range": {
+        "startLine": 558,
+        "startChar": 4,
+        "endLine": 561,
+        "endChar": 0
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24d03b5_f60afd64",
@@ -203,6 +311,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf11ba1_72e4bb71",
+        "filename": "src/libANGLE/renderer/vulkan/SyncVk.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-24T19:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24d03b5_f60afd64",
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7145a251_0bb37ec8",
@@ -216,6 +342,30 @@
       "writtenOn": "2024-11-22T17:53:09Z",
       "side": 1,
       "message": "nit: a little less wordy perhaps:\n\n```suggestion\nenum class CleanupCompletedCommands\n{\n    No,\n    Immediately,\n};\n```",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 2
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9352dc7a_75b58f9c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-24T19:50:18Z",
+      "side": 1,
+      "message": "This enum class is deleted after I created a separate function `Renderer::checkCompletedCommandsAndCleanup()`.",
+      "parentUuid": "7145a251_0bb37ec8",
       "range": {
         "startLine": 158,
         "startChar": 0,
@@ -249,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d2a3e84_99d83859",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-24T19:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "675c2f63_118a1340",
+      "range": {
+        "startLine": 1158,
+        "startChar": 0,
+        "endLine": 1161,
+        "endChar": 0
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc79850b_b1881719",
@@ -262,6 +436,24 @@
       "writtenOn": "2024-11-22T17:53:09Z",
       "side": 1,
       "message": "Probably best to just pass `option` (or maybe call it `cleanup`) to `checkAndCleanupCompletedCommands`, and let it deal with it. It could add a condition to its existing `if`.",
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d3322c_90136e20",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-24T19:50:18Z",
+      "side": 1,
+      "message": "The `option` parameter is removed after I created a new function `Renderer::checkCompletedCommandsAndCleanup()`.",
+      "parentUuid": "bc79850b_b1881719",
       "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
