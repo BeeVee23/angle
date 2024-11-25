@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19a002c1_2ce8470d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-11-25T23:59:32Z",
+      "side": 1,
+      "message": "#2 sounds easiest and simplest. I\u0027ll give it a try.\n\n`glBlendFunci` et.al., bring up another question though: do we just leave the behavior the same as when PLS is disabled for these functions? Or do we block them too? Blocking is unnecessary since blend is disabled already, but it\u0027s kind of weird if some get blocked and some don\u0027t.\n\nActually, here\u0027s another idea: what if beginPLS just completely resets all blend \u0026 color mask state on all draw buffers past a certain point (disables blend, enables color mask, resets blend func and blend equation to default values)? Then there\u0027s nothing to restore. It\u0027s just spec\u0027d that beginPLS resets all blend and color mask state on these draw buffers, and trying to change these values has no effect until endPLS.",
+      "parentUuid": "2df65b3b_fa6ca5d0",
+      "revId": "6dd60bd72e561ff73c065818811fa91414fc123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0989d366_0043fab4",
         "filename": "src/libANGLE/State.cpp",
         "patchSetId": 4
