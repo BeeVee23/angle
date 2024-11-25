@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2df65b3b_fa6ca5d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2024-11-25T21:03:48Z",
+      "side": 1,
+      "message": "I think it might be confusing to developers if their legitimate attempts to enable blending for draw buffers that they control were dropped on the floor, so if #2 is OK then that sounds good to me. #3 sounds more like it\u0027s going to cause the same problems with deferring calls that this current CL has.",
+      "parentUuid": "84c1731e_895f2cad",
+      "revId": "6dd60bd72e561ff73c065818811fa91414fc123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0989d366_0043fab4",
         "filename": "src/libANGLE/State.cpp",
         "patchSetId": 4
