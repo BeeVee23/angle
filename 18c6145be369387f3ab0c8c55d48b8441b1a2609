@@ -16,6 +16,24 @@
       "message": "I don\u0027t know if it\u0027s intentional or not, but when you want this to be operational, this `and False` should be then removed.",
       "revId": "18c6145be369387f3ab0c8c55d48b8441b1a2609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e392efbf_07cb943d",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 5462,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-25T15:50:28Z",
+      "side": 1,
+      "message": "whoops, done.",
+      "parentUuid": "2a2c4e6b_d5ec5ef9",
+      "revId": "18c6145be369387f3ab0c8c55d48b8441b1a2609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
