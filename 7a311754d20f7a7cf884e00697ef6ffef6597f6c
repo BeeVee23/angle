@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52afb7c5_2a74ef5d",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-25T09:57:44Z",
+      "side": 1,
+      "message": "I think ValidatexxxAttribute functions just validate if the attribute is a known possible attribute for the API. It won\u0027t check if attribute matches the sync type since it will check later in ValidateCreateSyncBase. What I want in this function is just to prevent using unknown, impossible attributes like EGL_RENDERABLE_TYPE.\n\nWe found that, for example, if attrib_list \u003d { EGL_SYNC_CONDITION_KHR, EGL_SYNC_PRIOR_COMMANDS_COMPLETE_KHR, EGL_RENDERABLE_TYPE } in eglCreateSync, ANGLE would get stuck in an infinite loop. Therefore, I add this ValidateSyncAttribute for early out.",
+      "parentUuid": "d9946265_ed8bfe48",
+      "range": {
+        "startLine": 1376,
+        "startChar": 27,
+        "endLine": 1378,
+        "endChar": 46
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acbb9075_15508273",
         "filename": "src/libANGLE/validationEGL.cpp",
         "patchSetId": 2
@@ -129,6 +153,30 @@
       "writtenOn": "2024-11-21T19:55:53Z",
       "side": 1,
       "message": "These are not allowed for eglCreateSync (just eglGetSyncAttrib, they are validated below in `ValidateGetSyncAttribBase`)",
+      "range": {
+        "startLine": 1382,
+        "startChar": 0,
+        "endLine": 1385,
+        "endChar": 18
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a358e897_6264b38a",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-25T09:57:44Z",
+      "side": 1,
+      "message": "Same as above. From the spec, they are allowed if type is EGL_SYNC_FENCE, so they are also known, possible attributes for eglCreateSync",
+      "parentUuid": "acbb9075_15508273",
       "range": {
         "startLine": 1382,
         "startChar": 0,
@@ -175,6 +223,30 @@
       "writtenOn": "2024-11-21T19:55:53Z",
       "side": 1,
       "message": "Please remove this after making sure it\u0027s replicated in `ValidateSyncAttribute`",
+      "range": {
+        "startLine": 1503,
+        "startChar": 0,
+        "endLine": 1516,
+        "endChar": 13
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54ff70a_a12e3db2",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-25T09:57:44Z",
+      "side": 1,
+      "message": "Same as above. This should be kept as ValidateSyncAttribute won\u0027t check it.",
+      "parentUuid": "9653ddd2_39ff31b1",
       "range": {
         "startLine": 1503,
         "startChar": 0,
