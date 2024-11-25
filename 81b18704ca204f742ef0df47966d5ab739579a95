@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946fd6e8_13226023",
+        "filename": "src/libANGLE/renderer/metal/DisplayMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-25T12:56:50Z",
+      "side": 1,
+      "message": "Drive-by: is this needed for macOS on Apple silicon? Based on the code below, this limit would be 124 on iOS.",
+      "revId": "81b18704ca204f742ef0df47966d5ab739579a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
