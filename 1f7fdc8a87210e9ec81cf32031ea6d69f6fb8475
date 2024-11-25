@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ade97c_918ffda7",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-25T22:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4580fd77_415c59f3",
+      "range": {
+        "startLine": 1085,
+        "startChar": 40,
+        "endLine": 1085,
+        "endChar": 67
+      },
+      "revId": "1f7fdc8a87210e9ec81cf32031ea6d69f6fb8475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2b24d63_2e55b75c",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-25T21:08:42Z",
       "side": 1,
       "message": "Suggest to pass in reference of primraryCommands and secondaryCommands here instead of batch to limit the scope of data access.\n\nIf you want, you can even wrap these two data into one class and then CommandBatch will privately from it. That way you ensure only CommandPoolAccess will access these two variables. Something like (feel free to do it in separate CL):\n```\nclass CommandBatchBase\n{\nprivate:\nfriend class CommandPoolAccess;\n    PrimaryCommandBuffer primaryCommands;\n    SecondaryCommandBufferCollector secondaryCommands;\n}\n\nstruct CommandBatch final : private CommandBatchBase\n{\n...\n    SharedFence fence;\n    SharedExternalFence externalFence;\n    QueueSerial queueSerial;\n    ProtectionType protectionType;\n\n}\n```\nAnd then this will be \n```\nvoid CommandPoolAccess::handleDeviceLost(vk::Renderer *renderer, CommandBatchBase \u0026batch)\n```",
+      "range": {
+        "startLine": 1090,
+        "startChar": 65,
+        "endLine": 1090,
+        "endChar": 84
+      },
+      "revId": "1f7fdc8a87210e9ec81cf32031ea6d69f6fb8475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bdb267_1114a18d",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-25T22:57:54Z",
+      "side": 1,
+      "message": "Thank you! I will add the new class in a separate CL.",
+      "parentUuid": "a2b24d63_2e55b75c",
       "range": {
         "startLine": 1090,
         "startChar": 65,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b09483e_42d9d346",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-25T22:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75466501_fcd77a05",
+      "range": {
+        "startLine": 1105,
+        "startChar": 32,
+        "endLine": 1105,
+        "endChar": 48
+      },
+      "revId": "1f7fdc8a87210e9ec81cf32031ea6d69f6fb8475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4047ec5f_83156f08",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-11-25T21:08:42Z",
       "side": 1,
       "message": "Suggest to pass in reference to primaryCommands and secondaryCommands directly to avoid possibility to touch anything else other than these two data of batch.",
+      "range": {
+        "startLine": 1174,
+        "startChar": 74,
+        "endLine": 1174,
+        "endChar": 93
+      },
+      "revId": "1f7fdc8a87210e9ec81cf32031ea6d69f6fb8475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abbd865_210672b3",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-25T22:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4047ec5f_83156f08",
       "range": {
         "startLine": 1174,
         "startChar": 74,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d792ad_9b2b2058",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-25T22:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc872c3a_14db8653",
+      "range": {
+        "startLine": 1177,
+        "startChar": 0,
+        "endLine": 1177,
+        "endChar": 25
+      },
+      "revId": "1f7fdc8a87210e9ec81cf32031ea6d69f6fb8475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13e4cab9_65154936",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-11-25T21:08:42Z",
       "side": 1,
       "message": "Suggest move fence related work out of this lock and into the caller protected under CommandQueue::mMutex. Similar suggestion to other APIs.",
+      "range": {
+        "startLine": 1239,
+        "startChar": 0,
+        "endLine": 1247,
+        "endChar": 9
+      },
+      "revId": "1f7fdc8a87210e9ec81cf32031ea6d69f6fb8475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ea1658_34bddd96",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-25T22:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13e4cab9_65154936",
       "range": {
         "startLine": 1239,
         "startChar": 0,

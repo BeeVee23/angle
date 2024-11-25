@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6364d4_e2e55ef9",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-25T22:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e583f64c_d4f9daa1",
+      "range": {
+        "startLine": 1574,
+        "startChar": 0,
+        "endLine": 1576,
+        "endChar": 35
+      },
+      "revId": "85d71c46cf4e522061238aa0589c4563eb5bc52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7deb42a_8c098fd4",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77295bb9_ebf434e3",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-25T22:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7deb42a_8c098fd4",
+      "range": {
+        "startLine": 1587,
+        "startChar": 0,
+        "endLine": 1589,
+        "endChar": 35
+      },
+      "revId": "85d71c46cf4e522061238aa0589c4563eb5bc52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54123803_2472ee2e",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-11-25T15:53:22Z",
       "side": 1,
       "message": "```suggestion\n    return queueSubmit(context, std::move(inFlightCommandLock), priority, submitInfo,\n                          scopedBatch, submitQueueSerial);\n```",
+      "range": {
+        "startLine": 1611,
+        "startChar": 0,
+        "endLine": 1614,
+        "endChar": 35
+      },
+      "revId": "85d71c46cf4e522061238aa0589c4563eb5bc52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788c0012_17d51960",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-25T22:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54123803_2472ee2e",
       "range": {
         "startLine": 1611,
         "startChar": 0,
