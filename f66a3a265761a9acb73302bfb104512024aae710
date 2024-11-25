@@ -34,6 +34,24 @@
       "parentUuid": "158ddb40_453393ce",
       "revId": "f66a3a265761a9acb73302bfb104512024aae710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fce7c30_2c70bc1f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T02:49:06Z",
+      "side": 1,
+      "message": "Yes, I understand the reason for the change. What I was referring to is that, instead of having `GetVkFormatFromFormatID` convert `angle_format` to `vk_format` unconditionally, you can make the autogen script add the renderer param, and stick this fixup right after the table look up. Then at call site we don\u0027t have to remember to call `GetVkFormatFromFormatIDWithRenderer`.",
+      "parentUuid": "a000e1f9_b7c4c359",
+      "revId": "f66a3a265761a9acb73302bfb104512024aae710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
