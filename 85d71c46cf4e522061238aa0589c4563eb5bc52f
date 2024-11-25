@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e583f64c_d4f9daa1",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1576,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T15:53:22Z",
+      "side": 1,
+      "message": "Simpler code; also please move these functions that simply forward to the command pool in the header to be inlined.\n\n```suggestion\n    return mCommandPoolAccess.flushOutsideRPCommands(context, protectionType, priority,\n                                                        outsideRPCommands);\n```",
+      "range": {
+        "startLine": 1574,
+        "startChar": 0,
+        "endLine": 1576,
+        "endChar": 35
+      },
+      "revId": "85d71c46cf4e522061238aa0589c4563eb5bc52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7deb42a_8c098fd4",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T15:53:22Z",
+      "side": 1,
+      "message": "```suggestion\n    return mCommandPoolAccess.flushRenderPassCommands(\n        context, protectionType, priority, renderPass, framebufferOverride, renderPassCommands);\n```",
+      "range": {
+        "startLine": 1587,
+        "startChar": 0,
+        "endLine": 1589,
+        "endChar": 35
+      },
+      "revId": "85d71c46cf4e522061238aa0589c4563eb5bc52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54123803_2472ee2e",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T15:53:22Z",
+      "side": 1,
+      "message": "```suggestion\n    return queueSubmit(context, std::move(inFlightCommandLock), priority, submitInfo,\n                          scopedBatch, submitQueueSerial);\n```",
+      "range": {
+        "startLine": 1611,
+        "startChar": 0,
+        "endLine": 1614,
+        "endChar": 35
+      },
+      "revId": "85d71c46cf4e522061238aa0589c4563eb5bc52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

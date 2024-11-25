@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff03cf2_da0777b1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 8648,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T15:53:22Z",
+      "side": 1,
+      "message": "If intending to preserve the previous behavior:\n\n```suggestion\n        ANGLE_TRY(renderer-\u003echeckCompletedCommandsAndCleanup(context));\n```",
+      "revId": "20c679f3cacd73eaba44e24094ef0bf1a28637d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af3cfe5_9f29c284",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T15:53:22Z",
+      "side": 1,
+      "message": "Ack, lock doesn\u0027t hurt here, but FWIW, I don\u0027t believe multiple threads could init or destroy the renderer, it\u0027s a unique object.",
+      "parentUuid": "1accff54_fe682cb8",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1145,
+        "endChar": 0
+      },
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acdab552_4beda2ac",
@@ -178,6 +202,24 @@
       "side": 1,
       "message": "After I moved the lock inside the `retireFinishedCommands()` API of the new class `CommandPoolAccess`, it is hard to move the lock to the beginning of the function, since the `retireFinishedCommands()` must be called after checking `mFinishedCommandBatches.empty()`. Is it ok to keep the lock position as it is?",
       "parentUuid": "29d6d739_9fd37c2d",
+      "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d723c75e_6b39a8d3",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T15:53:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7bf8423b_83109c8d",
       "revId": "e1a08d0d5afbd2af0c69a14426378f30ea91bf25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
