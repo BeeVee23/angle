@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55208d8a_fc396b03",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-25T12:17:34Z",
+      "side": 1,
+      "message": "This and the other extension should probably go into the `gles1_extensions` array.",
+      "revId": "aa9576cf3068ff70d1ab8a72f4011830d7aaac41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
