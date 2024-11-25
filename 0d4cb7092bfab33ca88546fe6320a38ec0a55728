@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ae85d0_be510036",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-25T17:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5894476f_dc952c40",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "0d4cb7092bfab33ca88546fe6320a38ec0a55728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a7a62c7_195fd068",
@@ -138,6 +162,24 @@
       "side": 1,
       "message": "\u003e There\u0027s one at the top of the function, but not obvious that it stays true throughout the function.\n\nDo not think that it is necessary, but will add since function is quite large.",
       "parentUuid": "440f8ede_7dbf55c8",
+      "revId": "0d4cb7092bfab33ca88546fe6320a38ec0a55728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f1c164_9553e9c4",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-25T17:09:32Z",
+      "side": 1,
+      "message": "No longer relevant, since using enum.",
+      "parentUuid": "964e6827_aac3f6ea",
       "revId": "0d4cb7092bfab33ca88546fe6320a38ec0a55728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
