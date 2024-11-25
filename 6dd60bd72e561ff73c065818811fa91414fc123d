@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13dfe1d9_787149d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2024-11-25T20:51:49Z",
+      "side": 1,
+      "message": "Fine by me to ignore the calls - let\u0027s just tell the other WebGL WG members some time that we implemented the deferral and it turned out to be quite complicated, so we decided to ignore them.",
+      "parentUuid": "5f62c68f_193c6200",
+      "revId": "6dd60bd72e561ff73c065818811fa91414fc123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0989d366_0043fab4",
