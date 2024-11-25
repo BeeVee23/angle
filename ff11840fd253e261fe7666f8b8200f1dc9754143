@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5633daa6_6a44efb5",
+        "filename": "src/libANGLE/renderer/vulkan/gen_vk_internal_shaders.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-25T23:44:10Z",
+      "side": 1,
+      "message": "Shall we remove line 76? It is duplicated from line 71.",
+      "fixSuggestions": [
+        {
+          "fixId": "66d2a14b_467ffa8e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/gen_vk_internal_shaders.py",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ff11840fd253e261fe7666f8b8200f1dc9754143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5251b16_67379ba5",
+        "filename": "src/libANGLE/renderer/vulkan/gen_vk_internal_shaders.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-25T23:44:10Z",
+      "side": 1,
+      "message": "Same as above, this is duplicated as line 71. Shall we remove this line?",
+      "fixSuggestions": [
+        {
+          "fixId": "9ebc5611_81a54197",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/gen_vk_internal_shaders.py",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ff11840fd253e261fe7666f8b8200f1dc9754143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
