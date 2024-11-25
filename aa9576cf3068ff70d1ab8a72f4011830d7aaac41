@@ -16,6 +16,24 @@
       "message": "This and the other extension should probably go into the `gles1_extensions` array.",
       "revId": "aa9576cf3068ff70d1ab8a72f4011830d7aaac41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b5bef8_b7154798",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2024-11-25T13:34:09Z",
+      "side": 1,
+      "message": "Have modified it, thanks a lot!",
+      "parentUuid": "55208d8a_fc396b03",
+      "revId": "aa9576cf3068ff70d1ab8a72f4011830d7aaac41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
