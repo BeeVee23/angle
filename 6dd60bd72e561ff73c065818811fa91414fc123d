@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84c1731e_895f2cad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-11-25T21:00:00Z",
+      "side": 1,
+      "message": "Thanks Ken, ignoring sounds simpler. Just one more thought though -- ignoring gets complicated with glEnable(GL_BLEND). Do we:\n\n1) Ignore the entire glEnable(GL_BLEND)?\n2) Call glEnablei(GL_BLEND, n) for all n not overridden by PLS? (So when PLS ends, some draw buffer have blend enabled and others get restored to whatever they were before PLS began)\n3) Or do #2, and then enable the rest when PLS ends? (While still ignoring the indexed ones)\n\nAlso, what does glIsEnabledi(GL_BLEND) return? Just whatever the current state is, meaning, not enabled while PLS is active?",
+      "parentUuid": "13dfe1d9_787149d4",
+      "revId": "6dd60bd72e561ff73c065818811fa91414fc123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0989d366_0043fab4",
         "filename": "src/libANGLE/State.cpp",
         "patchSetId": 4
