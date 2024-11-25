@@ -124,6 +124,24 @@
       "parentUuid": "648d6fae_92617e2e",
       "revId": "eb056498ba2643ef56f222e68f04bef389012bbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4079cf53_c26c6244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T15:57:24Z",
+      "side": 1,
+      "message": "Hmm.. yes ok, I was reading this like the first vertex is repeated, but you\u0027re right it doesn\u0027t actually say that:\n\n\u003e Loops are the same as line strips except that a final segment is added from the final specified vertex to the first vertex.\n\nYour change is good. We should still add a test though, xfb capturing the first vertex twice is a bug, but test is still possible? Basically check that `{0}` and `{0, restart}` capture _nothing_ instead of (incorrect) something.",
+      "parentUuid": "4948e4ed_104794b2",
+      "revId": "eb056498ba2643ef56f222e68f04bef389012bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
