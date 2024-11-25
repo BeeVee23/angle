@@ -52,6 +52,24 @@
       "parentUuid": "03a585ff_68c13a7c",
       "revId": "eb056498ba2643ef56f222e68f04bef389012bbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c15d387_6af2a71a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-11-25T01:20:04Z",
+      "side": 1,
+      "message": "Yes, this failed on one of our tests with transformfeedback.\nYes, I\u0027m saying that line loop give {0, restart} should capture nothing. But without my patch, angle sends {0, 0, restart} to vulkan line strip. That\u0027s what I\u0027m trying to fix.\n\"I imagine now the problem you mentioned with transform feedback is that we capture the first vertex twice, is that right?\" -\u003e Yes. That\u0027s the problem. In fact, in a draw without transform feedback, it also captures the first vertex twice. It\u0027s just that vkCmdDrawIndexed for line strip draws nothing for line strip with two points with the same index ({0, 0, restart}). So renderedPixels is same as expectedPixels.\n\"What if the entire index buffer is simply {0}?\" -? This is good point and in fact, I\u0027ve done nothing for this.",
+      "parentUuid": "267e4112_4f2d07df",
+      "revId": "eb056498ba2643ef56f222e68f04bef389012bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
