@@ -106,6 +106,24 @@
       "parentUuid": "7ef7e147_46fd3156",
       "revId": "eb056498ba2643ef56f222e68f04bef389012bbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4948e4ed_104794b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-11-25T04:20:24Z",
+      "side": 1,
+      "message": "As you have already pointed out in spec 10.1.3 line loops:\n\u003e Loops are the same as line strips except that ...\n\u003e\nSo the statements for line strip are true for line loop?\nHow do you think about this?",
+      "parentUuid": "648d6fae_92617e2e",
+      "revId": "eb056498ba2643ef56f222e68f04bef389012bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
