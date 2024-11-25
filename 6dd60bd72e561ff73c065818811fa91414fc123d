@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c0ff762_a7931265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T17:56:07Z",
+      "side": 1,
+      "message": "Is it necessary for these calls to be deferred (as opposed to e.g. ignored)? Does it have to do with Chrome interleaving its own rendering with webgl\u0027s? If so, could chrome be made not to interrupt webgl\u0027s commands until the end of PLS? That\u0027ll produce more efficient render passes on tilers anyway.\n\nIt\u0027s making state set / check convoluted, which is a bit concerning.",
+      "revId": "6dd60bd72e561ff73c065818811fa91414fc123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0989d366_0043fab4",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T17:56:07Z",
+      "side": 1,
+      "message": "Nit: you could use `mFirstPLSReservedDrawBuffer` directly below and reset at the end of the function",
+      "revId": "6dd60bd72e561ff73c065818811fa91414fc123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79bb78be_8bf82704",
         "filename": "src/libANGLE/State.cpp",
         "patchSetId": 4
@@ -14,6 +48,24 @@
       "writtenOn": "2024-11-25T16:56:34Z",
       "side": 1,
       "message": "I see this legacy state used in what appears to be ES1, and FrameCapture. If it just affects ES1 we might not need to worry about deferring this legacy state along with the main color mask state, but do you know if it\u0027s important to defer it for FrameCapture?",
+      "revId": "6dd60bd72e561ff73c065818811fa91414fc123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257b9484_63477e86",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T17:56:07Z",
+      "side": 1,
+      "message": "@cnorthrop@google.com",
+      "parentUuid": "79bb78be_8bf82704",
       "revId": "6dd60bd72e561ff73c065818811fa91414fc123d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
