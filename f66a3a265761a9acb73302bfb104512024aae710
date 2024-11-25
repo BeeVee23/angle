@@ -70,6 +70,24 @@
       "parentUuid": "6fce7c30_2c70bc1f",
       "revId": "f66a3a265761a9acb73302bfb104512024aae710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4659236b_0881f7ae",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-25T16:05:07Z",
+      "side": 1,
+      "message": "\u003e Some functions are parameterless\n\nIt\u0027s our code, we can change it as needed 😊\n\nNow that you brought up getActualRenderableImageVkFormat(), I took a look and getActualImageVkFormat() also calls `GetVkFormatFromFormatID`, but this change does not call `GetVkFormatFromFormatIDWithRenderer` to fix it up at call site. That is a potential bug. This is why it\u0027s better to change `GetVkFormatFromFormatID` itself and be mistake free.\n\nI took a quick look at the places `GetVkFormatFromFormatID` and `getActual*VkFormat` are called, the renderer is available in all of them, so adding and passing this parameter around shouldn\u0027t be a problem.",
+      "parentUuid": "cdcc6344_c72e19ce",
+      "revId": "f66a3a265761a9acb73302bfb104512024aae710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
