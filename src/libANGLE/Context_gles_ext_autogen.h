@@ -300,6 +300,7 @@
     /* GL_OES_EGL_image_external */                                                                \
     /* GL_OES_EGL_image_external_essl3 */                                                          \
     /* GL_OES_EGL_sync */                                                                          \
+    /* GL_OES_blend_subtract */                                                                    \
     /* GL_OES_compressed_EAC_R11_signed_texture */                                                 \
     /* GL_OES_compressed_EAC_R11_unsigned_texture */                                               \
     /* GL_OES_compressed_EAC_RG11_signed_texture */                                                \
@@ -348,6 +349,7 @@
     /* GL_OES_texture_float_linear */                                                              \
     /* GL_OES_texture_half_float */                                                                \
     /* GL_OES_texture_half_float_linear */                                                         \
+    /* GL_OES_texture_mirrored_repeat */                                                           \
     /* GL_OES_texture_npot */                                                                      \
     /* GL_OES_texture_stencil8 */                                                                  \
     /* GL_OES_texture_storage_multisample_2d_array */                                              \
