@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b8336d2_6c3b4c58",
+        "filename": "src/libANGLE/Decompress_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-25T15:34:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e6a8d3e3_547805b3",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "1f83b026f0f8ee57b6f6a669f59fc9217f6c5828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc8ce38a_80d54a33",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Not aiming to make it super readable, just information that can be useful in case this ever blows up. Thanks!",
       "parentUuid": "8b89df2a_69a336c0",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 68
+      },
+      "revId": "1f83b026f0f8ee57b6f6a669f59fc9217f6c5828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb85135_dcbdf93f",
+        "filename": "src/libANGLE/Decompress_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-25T15:34:53Z",
+      "side": 1,
+      "message": "Added the explanation into the new `CorruptedLastDWord` test.",
+      "parentUuid": "37a34ff2_5fbb54e1",
       "range": {
         "startLine": 86,
         "startChar": 7,
