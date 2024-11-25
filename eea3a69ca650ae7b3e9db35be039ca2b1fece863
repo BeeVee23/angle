@@ -105,6 +105,24 @@
       "parentUuid": "f7d5258a_ec2e5024",
       "revId": "eea3a69ca650ae7b3e9db35be039ca2b1fece863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89570e94_02bcba24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-25T18:12:02Z",
+      "side": 1,
+      "message": "Tried. Similar app on Android and the `hello_triangle` on Windows. Everything seems working fine.",
+      "parentUuid": "10903c81_1ccb73ec",
+      "revId": "eea3a69ca650ae7b3e9db35be039ca2b1fece863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
