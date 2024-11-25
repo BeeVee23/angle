@@ -52,6 +52,24 @@
       "parentUuid": "a000e1f9_b7c4c359",
       "revId": "f66a3a265761a9acb73302bfb104512024aae710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdcc6344_c72e19ce",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-25T06:45:16Z",
+      "side": 1,
+      "message": "Some functions are parameterless, such as `getActualRenderableImageVkFormat`, `getActualVkFormat`, so there is no way to pass the render parameter to the `GetVkFormatFromFormatID` function. In addition, some functions related to `GetVkFormatFromFormatID` do not require this conversion. So it is not appropriate to add parameters to `GetVkFormatFromFormatID` and perform corresponding format conversion.",
+      "parentUuid": "6fce7c30_2c70bc1f",
+      "revId": "f66a3a265761a9acb73302bfb104512024aae710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
