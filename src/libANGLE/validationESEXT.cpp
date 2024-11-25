@@ -939,6 +939,20 @@ bool ValidateReadnPixelsKHR(const Context *context,
                                   nullptr, nullptr, nullptr, data);
 }
 
+bool ValidateBlendEquationOES(const PrivateState &state,
+                              ErrorSet *errors,
+                              angle::EntryPoint entryPoint,
+                              GLenum mode)
+{
+    if (!state.getExtensions().drawBuffersIndexedEXT)
+    {
+        errors->validationError(entryPoint, GL_INVALID_OPERATION, kExtensionNotEnabled);
+        return false;
+    }
+
+    return ValidateBlendEquation(state, errors, entryPoint, mode);
+}
+
 bool ValidateBlendEquationSeparateiEXT(const PrivateState &state,
                                        ErrorSet *errors,
                                        angle::EntryPoint entryPoint,
