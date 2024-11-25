@@ -1293,6 +1293,12 @@ void Renderer::ensureCapsInitialized() const
     // GL_QCOM_texture_foveated
     mNativeExtensions.textureFoveatedQCOM = mFeatures.supportsFoveatedRendering.enabled;
 
+    // GL_OES_texture_mirrored_repeat
+    mNativeExtensions.textureMirroredRepeatOES = true;
+
+    // GL_OES_blend_subtract
+    mNativeExtensions.blendSubtractOES = true;
+
     // GL_ANGLE_shader_pixel_local_storage
     mNativeExtensions.shaderPixelLocalStorageANGLE = true;
     if (getFeatures().supportsShaderFramebufferFetch.enabled && mIsColorFramebufferFetchCoherent)

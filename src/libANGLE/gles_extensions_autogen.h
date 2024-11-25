@@ -98,6 +98,9 @@ struct Extensions
     // GL_EXT_blend_minmax
     bool blendMinmaxEXT = false;
 
+    // GL_OES_blend_subtract
+    bool blendSubtractOES = false;
+
     // GL_EXT_buffer_storage
     bool bufferStorageEXT = false;
 
@@ -568,6 +571,9 @@ struct Extensions
 
     // GL_EXT_texture_mirror_clamp_to_edge
     bool textureMirrorClampToEdgeEXT = false;
+
+    // GL_OES_texture_mirrored_repeat
+    bool textureMirroredRepeatOES = false;
 
     // GL_EXT_texture_norm16
     bool textureNorm16EXT = false;
