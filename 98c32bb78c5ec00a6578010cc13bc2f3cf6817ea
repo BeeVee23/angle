@@ -22,6 +22,190 @@
       },
       "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46bce202_3d0eda95",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-26T18:17:39Z",
+      "side": 1,
+      "message": "Similar to `retireFinishedCommandsLocked()` - no need to protect `secondaryCommands`.",
+      "range": {
+        "startLine": 1092,
+        "startChar": 74,
+        "endLine": 1092,
+        "endChar": 91
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd3226d_55dcbe82",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-26T18:17:39Z",
+      "side": 1,
+      "message": "`secondaryCommands` does not need to be protected by the `mCmdPoolMutex`.\n\n`mCollectedCommandBuffers`\n will be non empty only if using `VulkanSecondaryCommandBuffer` \n(enabling `enable_custom_outside_render_pass_cmd_buffers` and/or \n`enable_custom_render_pass_cmd_buffers`). In this case command buffers \nare allocated from `SecondaryCommandPool` which are separate for each \n`ContextVk` (in `mCommandPools`) and are thread safe.\n\nIn other words, `secondaryCommands` are not allocated from one of the `mPrimaryCommandPoolMap` pools.",
+      "range": {
+        "startLine": 1178,
+        "startChar": 37,
+        "endLine": 1178,
+        "endChar": 54
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49655b07_bbd2a651",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-26T18:17:39Z",
+      "side": 1,
+      "message": "I think this method is too complex than really needed.\n\nSuggest replacing with:\n```\nangle::Result CommandPoolAccess::getCommandsAndWaitSemaphores(\n    Context *context,\n    ProtectionType protectionType,\n    egl::ContextPriority priority,\n    CommandBatch *batchOut,\n    std::vector\u003cVkSemaphore\u003e *waitSemaphoresOut,\n    std::vector\u003cVkPipelineStageFlags\u003e *waitSemaphoreStageMasksOut)\n{\n    CommandsState \u0026state \u003d mCommandsStateMap[priority][protectionType];\n\n    if (state.primaryCommands.valid())\n    {\n        ANGLE_VK_TRY(context, state.primaryCommands.end());\n    }\n\n    // Store the primary CommandBuffer in the in-flight list.\n    batchOut-\u003eprimaryCommands \u003d std::move(state.primaryCommands);\n\n    // Store secondary Command Buffers.\n    batchOut-\u003esecondaryCommands \u003d std::move(state.secondaryCommands);\n    ASSERT(batchOut-\u003eprimaryCommands.valid() || batchOut-\u003esecondaryCommands.empty());\n\n    // Store wait semaphores.\n    *waitSemaphoresOut          \u003d std::move(state.waitSemaphores);\n    *waitSemaphoreStageMasksOut \u003d std::move(state.waitSemaphoreStageMasks);\n\n    return angle::Result::Continue;\n}\n```\n\nThen in the `CommandQueue::submitCommands()` need to replace old code with this:\n```\n// Using local copy of vectors since queueSubmit will release the lock.\nstd::vector\u003cVkSemaphore\u003e waitSemaphores;\nstd::vector\u003cVkPipelineStageFlags\u003e waitSemaphoreStageMasks;\nANGLE_TRY(getCommandsAndWaitSemaphores(context, protectionType, priority, \u0026batch,\n                                       \u0026waitSemaphores, \u0026waitSemaphoreStageMasks));\n```\n\nAnd remove this (since it will be done in the `getCommandsAndWaitSemaphores()`):\n```\nif (batch.primaryCommands.valid())\n{\n    ANGLE_VK_TRY(context, batch.primaryCommands.end());\n}\n```\n\nAccesses to `primaryCommands` member that will left in the `CommandQueue::submitCommands()` are only checking the handle value, which is fine.",
+      "range": {
+        "startLine": 1192,
+        "startChar": 33,
+        "endLine": 1192,
+        "endChar": 54
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95469d2a_c8c8e003",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-26T18:17:39Z",
+      "side": 1,
+      "message": "This method is not required, since it does not access anything in `this`.",
+      "range": {
+        "startLine": 1247,
+        "startChar": 33,
+        "endLine": 1247,
+        "endChar": 60
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe11c00_115697d5",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-26T18:17:39Z",
+      "side": 1,
+      "message": "Missing `mPerfCounters` initialization -\u003e `mPerfCounters{}`.",
+      "range": {
+        "startLine": 1287,
+        "startChar": 14,
+        "endLine": 1287,
+        "endChar": 26
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ece39f9_c7df9023",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-26T18:17:39Z",
+      "side": 1,
+      "message": "Possible race condition in case of a failure and `DeviceScoped` will call `CommandBatch::destroy()` without holding the `mCmdPoolMutex` lock.\n\nMaybe we can store `mCmdPoolMutex` pointer in the `CommandBatch` and use it to protect `primaryCommands`? This can be done in the suggested `getCommandsAndWaitSemaphores()` method.\n\nThis way we can also avoid adding `CommandPoolAccess::handleDeviceLost()` and `CommandPoolAccess::retireFinishedCommands()`. Instead, we can add `destroyPrimaryCommands()` and `releasePrimaryCommands()` into the `CommandBatch`, which will only lock the `mCmdPoolMutex` pointer if really needed (buffer is valid).",
+      "range": {
+        "startLine": 1531,
+        "startChar": 3,
+        "endLine": 1531,
+        "endChar": 30
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8c36bb_a092f1ca",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-26T18:17:39Z",
+      "side": 1,
+      "message": "Suggest to also add `Locked` -\u003e `checkOneCommandBatchLocked()`.",
+      "range": {
+        "startLine": 615,
+        "startChar": 18,
+        "endLine": 615,
+        "endChar": 38
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1c5ef8_b4d13db9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-26T18:17:39Z",
+      "side": 1,
+      "message": "Maybe it is worth to check if `isAsyncCommandBufferResetAndGarbageCleanupEnabled()` and call `checkAndCleanupCompletedCommands()`?\n\nWhen the feature is enabled, `retireFinishedCommandsAndCleanupGarbage()` will not actually retire any commands but call `requestAsyncCommandsAndGarbageCleanup()` instead.",
+      "range": {
+        "startLine": 1149,
+        "startChar": 25,
+        "endLine": 1149,
+        "endChar": 47
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
