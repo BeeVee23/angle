@@ -1018,6 +1018,8 @@ Caps GenerateMinimumCaps(const Version &clientVersion, const Extensions &extensi
         caps.maxAliasedPointSize   = 1;
         caps.minAliasedLineWidth   = 1;
         caps.maxAliasedLineWidth   = 1;
+        caps.maxDrawBuffers        = 1;
+        caps.maxColorAttachments   = 1;
 
         // Table 6.19
         caps.vertexHighpFloat.setSimulatedFloat(62, 16);
@@ -1149,7 +1151,7 @@ Caps GenerateMinimumCaps(const Version &clientVersion, const Extensions &extensi
         // Table 20.45
         caps.maxComputeWorkGroupCount                        = {{65535, 65535, 65535}};
         caps.maxComputeWorkGroupSize                         = {{128, 128, 64}};
-        caps.maxComputeWorkGroupInvocations                  = 12;
+        caps.maxComputeWorkGroupInvocations                  = 128;
         caps.maxShaderUniformBlocks[ShaderType::Compute]     = limits::kMinimumShaderUniformBlocks;
         caps.maxShaderTextureImageUnits[ShaderType::Compute] = 16;
         caps.maxComputeSharedMemorySize                      = 16384;

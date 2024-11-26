@@ -3977,6 +3977,7 @@ void Context::initCaps()
 
     // TODO (http://anglebug.com/42264543): mSupportedExtensions should not be modified here
     mSupportedExtensions = generateSupportedExtensions();
+    *caps                = GenerateMinimumCaps(getClientVersion(), mSupportedExtensions);
 
     if (!mDisplay->getFrontendFeatures().allowCompressedFormats.enabled)
     {
