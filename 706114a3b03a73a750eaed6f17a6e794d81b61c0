@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58855591_86c01c6f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-26T14:01:07Z",
+      "side": 1,
+      "message": "Let\u0027s make the function name clearer then since it\u0027s staying, how about `AdjustASTCFormatForHDR`?",
+      "range": {
+        "startLine": 575,
+        "startChar": 9,
+        "endLine": 575,
+        "endChar": 44
+      },
+      "revId": "706114a3b03a73a750eaed6f17a6e794d81b61c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
