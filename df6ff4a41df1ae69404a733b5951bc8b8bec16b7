@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "728cca66_0c3e2e46",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-26T00:26:10Z",
+      "side": 1,
+      "message": "should this be wrapped within the `if(mCompatibleRenderPass.unique())` statement?",
+      "revId": "df6ff4a41df1ae69404a733b5951bc8b8bec16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
