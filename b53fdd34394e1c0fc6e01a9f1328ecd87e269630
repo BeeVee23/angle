@@ -16,6 +16,24 @@
       "message": "Maybe it is better to rename the CL title and description to:\n\n```\nSwitch PipelineLayout from using AtomicBindingPointer to AtomicSharedPtr\n\n\nAtomicSharedPtr has better semantics and safer to use. This will allow deleting BindingPointer in later CL.\n```",
       "revId": "b53fdd34394e1c0fc6e01a9f1328ecd87e269630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8acd9c4_6967f079",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-26T01:18:22Z",
+      "side": 1,
+      "message": "Except that this will exceeds 62 character limit.",
+      "parentUuid": "acf244cb_d862bb48",
+      "revId": "b53fdd34394e1c0fc6e01a9f1328ecd87e269630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
