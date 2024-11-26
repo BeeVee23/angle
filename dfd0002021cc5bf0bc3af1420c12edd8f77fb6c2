@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84db6e33_082a5c8a",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-26T15:05:34Z",
+      "side": 1,
+      "message": "It might be a bug in our validation, I expected there to be a check and `MIRRORED_REPEAT` be rejected for GLES1, at which point this change would instead change the check to the existence of the extension.\n\nCould you please add test in `TextureParameterTest.cpp` (in the `SetFixedPoint` test for example) like this and make sure it passes?\n\n```\n    if (IsGLExtensionEnabled(\"GL_OES_texture_mirrored_repeat\"))\n    {\n        glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);\n        EXPECT_GL_NO_ERROR();\n    }\n    else\n    {\n        glTexParameterx(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);\n        EXPECT_GL_ERROR(...);\n    }\n```\n\nIf you remove `supportedExtensions.textureMirroredRepeatOES \u003d true;` from your change, the test should still pass (generating error in the else path). If the `else` path fails, you can just open a new issue (anglebug.com/new) about it, but it\u0027s not critical to fix it right away (after your change, it will never be hit!). We _should_ make sure the `if` path passes validation though.",
+      "parentUuid": "aef73bad_0e6bc224",
+      "revId": "dfd0002021cc5bf0bc3af1420c12edd8f77fb6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "361150d8_2b9638cb",
         "filename": "src/libANGLE/validationESEXT.cpp",
         "patchSetId": 3
@@ -149,6 +167,24 @@
       "side": 1,
       "message": "In function ValidateBlendEquation, there are validation for parameters FUNC_ADD, FUNC_SUBTRACT, and FUNC_REVERSE_SUBTRACT. And the value are the same with: \nGL_FUNC_ADD_OES                   0x8006\nGL_FUNC_SUBTRACT_OES              0x800A\nGL_FUNC_REVERSE_SUBTRACT_OES      0x800B\nSo I think it\u0027s may be duplicated to add new validation for *_OES.",
       "parentUuid": "4d276691_1f70d1f9",
+      "revId": "dfd0002021cc5bf0bc3af1420c12edd8f77fb6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870f827b_3603c83a",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-26T15:05:34Z",
+      "side": 1,
+      "message": "Ah ok, that may be a bit risky, that function also does other checks (like for advanced blend, which doesn\u0027t apply), and I guess it\u0027s lucky that ES2 has exactly the same blend modes as this extension. The risky part is that `ValidateBlendEquation` assumes an ES2+ context. Maybe better to not call `ValidateBlendEquation`, and instead replicate this here?\n\n```\n    switch (mode)\n    {\n        case GL_FUNC_ADD:\n        case GL_FUNC_SUBTRACT:\n        case GL_FUNC_REVERSE_SUBTRACT:\n            return true;\n        default:\n            errors-\u003evalidationError(entryPoint, GL_INVALID_ENUM, kInvalidBlendEquation);\n            return false;\n    }\n```",
+      "parentUuid": "3d9946f7_e9204609",
       "revId": "dfd0002021cc5bf0bc3af1420c12edd8f77fb6c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
