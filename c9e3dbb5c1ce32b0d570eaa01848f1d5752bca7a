@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5c8fcb_ce0e3bbb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cl_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-26T15:21:36Z",
+      "side": 1,
+      "message": "nit: const ref for the parameters",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "c9e3dbb5c1ce32b0d570eaa01848f1d5752bca7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
