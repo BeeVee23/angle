@@ -206,6 +206,30 @@
       },
       "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4be7156_2362fb58",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-26T18:22:45Z",
+      "side": 1,
+      "message": "It is possible triggering GC when checking for sync object status wouldn\u0027t really matter. If it does, this would be a good suggestion, yes! Maybe something to check and adjust in a follow up?",
+      "parentUuid": "fe1c5ef8_b4d13db9",
+      "range": {
+        "startLine": 1149,
+        "startChar": 25,
+        "endLine": 1149,
+        "endChar": 47
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
