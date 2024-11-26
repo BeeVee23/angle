@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fa5364a_c970cdc5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-26T22:14:49Z",
+      "side": 1,
+      "message": "I am trying to name it consistently: this class is calling out reference count explicitly, like `releaseRef`/`addRef`/`isReferenced` etc, so `isLastReference` is more consistent. `SharedPtr` was try to be consistent with `std:shared_ptr`, so `unique` is chosen.",
+      "parentUuid": "d74c9738_33978cf2",
+      "range": {
+        "startLine": 799,
+        "startChar": 9,
+        "endLine": 799,
+        "endChar": 29
+      },
+      "revId": "25108e7552cfcffeeb6aa37776e5a32468f84b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f035eded_452a9904",
         "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
         "patchSetId": 7
@@ -37,6 +61,24 @@
       "writtenOn": "2024-11-26T14:39:23Z",
       "side": 1,
       "message": "Could there be a TOCTOU race with AtomicSharedPtr? That is, another thread adding a ref between `unique` and `do_something`:\n\n```\nif (ptr-\u003eunique())\n   // Another thread adds ref here\n   do_something(ptr);\n```",
+      "revId": "25108e7552cfcffeeb6aa37776e5a32468f84b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb41078_619d9e0e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-26T22:14:49Z",
+      "side": 1,
+      "message": "If unique is true, no one else should have a pointer to this except \"me\", so in theory it is impossible that there will be another thread try to add a reference count.",
+      "parentUuid": "f035eded_452a9904",
       "revId": "25108e7552cfcffeeb6aa37776e5a32468f84b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
