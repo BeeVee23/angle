@@ -1008,6 +1008,8 @@ Caps GenerateMinimumCaps(const Version &clientVersion, const Extensions &extensi
         caps.maxAliasedPointSize   = 1;
         caps.minAliasedLineWidth   = 1;
         caps.maxAliasedLineWidth   = 1;
+        caps.maxDrawBuffers        = 1;
+        caps.maxColorAttachments   = 1;
 
         // Table 6.19
         caps.vertexHighpFloat.setSimulatedFloat(62, 16);
