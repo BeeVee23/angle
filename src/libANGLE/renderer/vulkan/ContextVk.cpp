@@ -7297,23 +7297,23 @@ angle::Result ContextVk::initBufferAllocation(vk::BufferHelper *bufferHelper,
 
     // If memory allocation fails, it is possible to retry the allocation after waiting for
     // submitted commands to finish and cleaning the garbage.
-    bool anyBatchCleaned             = false;
-    uint32_t batchesWaitedAndCleaned = 0;
+    size_t batchesCleanedLastCall = 0;
+    size_t batchesCleaned         = 0;
     do
     {
-        ANGLE_TRY(mRenderer->finishOneCommandBatchAndCleanup(this, &anyBatchCleaned));
-        if (anyBatchCleaned)
+        ANGLE_TRY(mRenderer->finishOneCommandBatchAndCleanup(this, &batchesCleanedLastCall));
+        if (batchesCleanedLastCall > 0)
         {
-            batchesWaitedAndCleaned++;
+            batchesCleaned += batchesCleanedLastCall;
             result = bufferHelper->initSuballocation(this, memoryTypeIndex, allocationSize,
                                                      alignment, bufferUsageType, pool);
         }
-    } while (result != VK_SUCCESS && anyBatchCleaned);
+    } while (result != VK_SUCCESS && batchesCleanedLastCall > 0);
 
-    if (batchesWaitedAndCleaned > 0)
+    if (batchesCleaned > 0)
     {
-        INFO() << "Initial allocation failed. Waited for " << batchesWaitedAndCleaned
-               << " commands to finish and free garbage | Allocation result: "
+        INFO() << "Initial allocation failed. Cleaned " << batchesCleaned
+               << " finished commands and free garbage | Allocation result: "
                << ((result == VK_SUCCESS) ? "SUCCESS" : "FAIL");
     }
 
@@ -7383,24 +7383,24 @@ angle::Result ContextVk::initImageAllocation(vk::ImageHelper *imageHelper,
 
     // If memory allocation fails, it is possible to retry the allocation after waiting for
     // submitted commands to finish and cleaning the garbage.
-    bool anyBatchCleaned             = false;
-    uint32_t batchesWaitedAndCleaned = 0;
+    size_t batchesCleanedLastCall = 0;
+    size_t batchesCleaned         = 0;
     do
     {
-        ANGLE_TRY(mRenderer->finishOneCommandBatchAndCleanup(this, &anyBatchCleaned));
-        if (anyBatchCleaned)
+        ANGLE_TRY(mRenderer->finishOneCommandBatchAndCleanup(this, &batchesCleanedLastCall));
+        if (batchesCleanedLastCall > 0)
         {
-            batchesWaitedAndCleaned++;
+            batchesCleaned += batchesCleanedLastCall;
             result = imageHelper->initMemory(this, memoryProperties, flags, oomExcludedFlags,
                                              &memoryRequirements, allocateDedicatedMemory,
                                              allocationType, &outputFlags, &outputSize);
         }
-    } while (result != VK_SUCCESS && anyBatchCleaned);
+    } while (result != VK_SUCCESS && batchesCleanedLastCall > 0);
 
-    if (batchesWaitedAndCleaned > 0)
+    if (batchesCleaned > 0)
     {
-        INFO() << "Initial allocation failed. Waited for " << batchesWaitedAndCleaned
-               << " commands to finish and free garbage | Allocation result: "
+        INFO() << "Initial allocation failed. Cleaned " << batchesCleaned
+               << " finished commands and free garbage | Allocation result: "
                << ((result == VK_SUCCESS) ? "SUCCESS" : "FAIL");
     }
 

@@ -496,19 +496,25 @@ class CommandQueue : angle::NonCopyable
     }
     angle::Result postSubmitCheck(Context *context);
 
-    // Similar to finishOneCommandBatchAndCleanupImpl(), but returns if no command exists in the
-    // queue.
     angle::Result finishOneCommandBatchAndCleanup(Context *context,
                                                   uint64_t timeout,
-                                                  bool *anyFinished);
+                                                  size_t *batchesCleanedOut)
+    {
+        std::lock_guard<angle::SimpleMutex> lock(mMutex);
+        return finishOneCommandBatchAndCleanupImpl(context, timeout, batchesCleanedOut);
+    }
 
     // All these private APIs are called with mutex locked, so we must not take lock again.
   private:
     // Check the first command buffer in mInFlightCommands and update mLastCompletedSerials if
     // finished
     angle::Result checkOneCommandBatch(Context *context, bool *finished);
-    // Similar to checkOneCommandBatch, except we will wait for it to finish
-    angle::Result finishOneCommandBatchAndCleanupImpl(Context *context, uint64_t timeout);
+    // Wait the first command buffer in mInFlightCommands (if it is not empty) and update
+    // mLastCompletedSerials, then retire finished commands and clean up garbage (regardless if
+    // mInFlightCommands was empty or not).
+    angle::Result finishOneCommandBatchAndCleanupImpl(Context *context,
+                                                      uint64_t timeout,
+                                                      size_t *batchesCleanedOut);
     // Walk mFinishedCommands, reset and recycle all command buffers.
     angle::Result retireFinishedCommandsLocked(Context *context);
     // Walk mInFlightCommands, check and update mLastCompletedSerials for all commands that are
