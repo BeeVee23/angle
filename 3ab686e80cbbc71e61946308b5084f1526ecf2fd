@@ -16,6 +16,24 @@
       "message": "This is very specific to `glTexStorageAttribs*`, so lets make the name specify that, like `ValidateTexStorageAttribs`.",
       "revId": "3ab686e80cbbc71e61946308b5084f1526ecf2fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d301f5c1_a77a4a23",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 4670,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-26T14:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c391d31_b1763dbc",
+      "revId": "3ab686e80cbbc71e61946308b5084f1526ecf2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
