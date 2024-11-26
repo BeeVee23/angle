@@ -370,6 +370,8 @@ class WindowSurfaceVk : public SurfaceVk
 
     void setTimestampsEnabled(bool enabled) override;
 
+    EGLint getCompressionRate(const egl::Display *display) const override;
+
   protected:
     angle::Result swapImpl(const gl::Context *context,
                            const EGLint *rects,

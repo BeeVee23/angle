@@ -710,6 +710,9 @@ struct DisplayExtensions
 
     // EGL_ANGLE_global_fence_sync
     bool globalFenceSyncANGLE = false;
+
+    // EGL_EXT_surface_compression
+    bool surfaceCompressionEXT = false;
 };
 
 struct DeviceExtensions
