@@ -908,7 +908,7 @@ angle::Result ProgramExecutableVk::getPipelineCacheWarmUpTasks(
     {
         ProgramTransformOptions transformOptions = {};
         SharedRenderPass sharedRenderPass =
-            SharedRenderPass::MakeShared(std::move(compatibleRenderPass));
+            SharedRenderPass::MakeShared(renderer->getDevice(), std::move(compatibleRenderPass));
         for (bool surfaceRotation : surfaceRotationVariations)
         {
             // Add a placeholder entry in GraphicsPipelineCache
