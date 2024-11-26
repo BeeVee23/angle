@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3336207c_450b9d2e",
+        "filename": "src/libANGLE/Caps.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-11-26T22:55:01Z",
+      "side": 1,
+      "message": "I don\u0027t see a precedent for including functions in this struct, but I thought it fit really nicely here. Should I put it somewhere else?",
+      "revId": "bfa4f3467835540254dfae2cf20882e4b3486e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

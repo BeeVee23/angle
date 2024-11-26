@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1cdbdb_466e54ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-11-26T22:55:01Z",
+      "side": 1,
+      "message": "This version is MUCH simpler. I decided to only block glEnable(GL_BLEND) and glColorMask. I left glBlendEquation and glBlendFunc since they won\u0027t affect PLS while blend is disabled.\n\nIf this change looks good I\u0027ll go back and edit the spec.",
+      "revId": "abf9841eb3799028c1924f555420987c2fd1f008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
