@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf244cb_d862bb48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-26T00:07:45Z",
+      "side": 1,
+      "message": "Maybe it is better to rename the CL title and description to:\n\n```\nSwitch PipelineLayout from using AtomicBindingPointer to AtomicSharedPtr\n\n\nAtomicSharedPtr has better semantics and safer to use. This will allow deleting BindingPointer in later CL.\n```",
+      "revId": "b53fdd34394e1c0fc6e01a9f1328ecd87e269630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
