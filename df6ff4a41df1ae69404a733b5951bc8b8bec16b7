@@ -16,6 +16,24 @@
       "message": "should this be wrapped within the `if(mCompatibleRenderPass.unique())` statement?",
       "revId": "df6ff4a41df1ae69404a733b5951bc8b8bec16b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22b68ea_882ced39",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-26T01:18:43Z",
+      "side": 1,
+      "message": "No this should remove one ref count regardless of above if check.",
+      "parentUuid": "728cca66_0c3e2e46",
+      "revId": "df6ff4a41df1ae69404a733b5951bc8b8bec16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
