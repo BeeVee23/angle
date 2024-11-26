@@ -16,6 +16,24 @@
       "message": "FYI, this is not in the spirit of \"packed\" enums. Packed enums are used so we can have small values (like 0..N) to use as bit positions, array indices etc. If it\u0027s better for these values to stay unpacked, you might as well store the `GLenum` directly in `TextureState`.",
       "revId": "cecb8603ad978c66932d84b5b86a7bc52c430691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f8b29b_7bfcd400",
+        "filename": "src/common/PackedEnums.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-26T07:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73a8e432_500b9b10",
+      "revId": "cecb8603ad978c66932d84b5b86a7bc52c430691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
