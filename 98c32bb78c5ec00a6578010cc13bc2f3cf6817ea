@@ -188,6 +188,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c35e66e0_1429752c",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-26T20:21:14Z",
+      "side": 1,
+      "message": "\u003e which breaks the encapsulation.\n\nHow?\n\n`CommandPoolAccess::getCommandsAndWaitSemaphores()` will assign some mutex to the `batchOut` parameter. `CommandBatch` does not know where this mutex is comming from. It only knows, that this mutex is to protect `primaryCommands` destruction.\n\nThe `CommandQueue` does not care about this mutex at all.\n\nFor example, we can update `CommandPoolAccess` in the future to use separate mutexes per pool, and nothing outside of `CommandPoolAccess` needs to be changed. Mutex pointer is already an abstraction.\n\nBut if use `CommandAccessScoped\u003c\u003e` we then need to store `ProtectionType` in the `CommandBatch` so that `CommandPoolAccess` know from what pool we need to use a mutex.",
+      "parentUuid": "fd36ce34_2dec3792",
+      "range": {
+        "startLine": 1531,
+        "startChar": 3,
+        "endLine": 1531,
+        "endChar": 30
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe8c36bb_a092f1ca",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
         "patchSetId": 28
