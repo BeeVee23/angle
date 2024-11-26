@@ -260,6 +260,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "047faa90_71209c07",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-26T19:57:27Z",
+      "side": 1,
+      "message": "ref",
+      "range": {
+        "startLine": 1432,
+        "startChar": 16,
+        "endLine": 1432,
+        "endChar": 34
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9653ddd2_39ff31b1",
         "filename": "src/libANGLE/validationEGL.cpp",
         "patchSetId": 2
