@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559548b6_3f9051bf",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-26T16:37:10Z",
+      "side": 1,
+      "message": "Let\u0027s split this out into a separate parameter.",
+      "range": {
+        "startLine": 1014,
+        "startChar": 53,
+        "endLine": 1014,
+        "endChar": 66
+      },
+      "revId": "516d7c4f5965597f492c8e9a68d59bd97134fae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
