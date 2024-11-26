@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc24a1c5_a4593106",
+        "filename": "src/libANGLE/renderer/vulkan/gen_vk_internal_shaders.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-26T01:18:06Z",
+      "side": 1,
+      "message": "Good catch. Line 71 is removed.",
+      "parentUuid": "5633daa6_6a44efb5",
+      "revId": "ff11840fd253e261fe7666f8b8200f1dc9754143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5251b16_67379ba5",
@@ -67,6 +85,24 @@
           ]
         }
       ],
+      "revId": "ff11840fd253e261fe7666f8b8200f1dc9754143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba0af1bb_b9426528",
+        "filename": "src/libANGLE/renderer/vulkan/gen_vk_internal_shaders.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-26T01:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5251b16_67379ba5",
       "revId": "ff11840fd253e261fe7666f8b8200f1dc9754143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
