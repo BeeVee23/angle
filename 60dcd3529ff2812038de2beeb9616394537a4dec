@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f862149_209a5549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-11-26T20:10:43Z",
+      "side": 1,
+      "message": "This looks correct to me based on the types accepted by the extension:\nhttps://chromium.googlesource.com/angle/angle/+/main/extensions/ANGLE_get_tex_level_parameter.txt",
+      "revId": "60dcd3529ff2812038de2beeb9616394537a4dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
