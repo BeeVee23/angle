@@ -142,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5e00c72_4caeca7b",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-26T19:56:32Z",
+      "side": 1,
+      "message": "Ah, right, we only have the attribute here and not the value. Given that each sync type has very different parameters and all the validation below verifies that unknown parameters are invalid, you can change this function to always just `return true;`. That will fix the infinite loop case.",
+      "parentUuid": "52afb7c5_2a74ef5d",
+      "range": {
+        "startLine": 1376,
+        "startChar": 27,
+        "endLine": 1378,
+        "endChar": 46
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acbb9075_15508273",
         "filename": "src/libANGLE/validationEGL.cpp",
         "patchSetId": 2
@@ -177,6 +201,30 @@
       "side": 1,
       "message": "Same as above. From the spec, they are allowed if type is EGL_SYNC_FENCE, so they are also known, possible attributes for eglCreateSync",
       "parentUuid": "acbb9075_15508273",
+      "range": {
+        "startLine": 1382,
+        "startChar": 0,
+        "endLine": 1385,
+        "endChar": 18
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6beba5_d4a6f6f5",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-26T19:56:32Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be the case right now though `EGL_SYNC_FENCE_KHR` validates that attribs is empty (see ref). One of these cases should be updated.\n\nFrom the EGl 1.5 spec I see:\n```\n3.8.1.1 Creating Fence Sync Objects\nIf type is EGL_SYNC_FENCE, a fence sync object is created. In this case attrib list\nmust be NULL or empty (containing only EGL_NONE)\n```\n\nand the extension spec is similar.",
+      "parentUuid": "a358e897_6264b38a",
       "range": {
         "startLine": 1382,
         "startChar": 0,
