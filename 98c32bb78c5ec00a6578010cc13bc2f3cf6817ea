@@ -230,6 +230,30 @@
       },
       "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d0592c_3ced4a8a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-26T19:02:09Z",
+      "side": 1,
+      "message": "\u003e Maybe something to check and adjust in a follow up?\n\nI just wanted to keep the original behavior - that is it.\n\nI think searching for scenarios where it will really matter may take a lot of time. Also do not see any harm to trigger the GC. It is only happens if we really have finished commands. So do not see any harm to GC it as soon as we can.",
+      "parentUuid": "d4be7156_2362fb58",
+      "range": {
+        "startLine": 1149,
+        "startChar": 25,
+        "endLine": 1149,
+        "endChar": 47
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
