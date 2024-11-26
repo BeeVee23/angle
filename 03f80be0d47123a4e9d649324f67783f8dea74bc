@@ -16,6 +16,24 @@
       "message": "Suggests changing the CL description to:\n\n```\nSwitch DescriptorSetLayout from using AtomicBindingPointer to AtomicSharedPtr\n\nAtomicSharedPtr has better semantics and safer to use. This CL removes direct\nexposure of RefCounted object and also allows me to delete\nBindingPointer class in later CL.\n```",
       "revId": "03f80be0d47123a4e9d649324f67783f8dea74bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20136a2b_6ed16789",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-26T01:18:29Z",
+      "side": 1,
+      "message": "Same thing, it will exceed 62 character limit",
+      "parentUuid": "8bf31731_67e6c5ba",
+      "revId": "03f80be0d47123a4e9d649324f67783f8dea74bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
