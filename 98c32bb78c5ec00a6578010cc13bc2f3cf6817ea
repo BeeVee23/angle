@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa5857f5_f90b4162",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-26T21:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1fc4f66_df57fc1d",
+      "range": {
+        "startLine": 1091,
+        "startChar": 0,
+        "endLine": 1092,
+        "endChar": 98
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd800aa4_13d0a08b",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-26T21:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46bce202_3d0eda95",
+      "range": {
+        "startLine": 1092,
+        "startChar": 74,
+        "endLine": 1092,
+        "endChar": 91
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcd3226d_55dcbe82",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-11-26T18:17:39Z",
       "side": 1,
       "message": "`secondaryCommands` does not need to be protected by the `mCmdPoolMutex`.\n\n`mCollectedCommandBuffers`\n will be non empty only if using `VulkanSecondaryCommandBuffer` \n(enabling `enable_custom_outside_render_pass_cmd_buffers` and/or \n`enable_custom_render_pass_cmd_buffers`). In this case command buffers \nare allocated from `SecondaryCommandPool` which are separate for each \n`ContextVk` (in `mCommandPools`) and are thread safe.\n\nIn other words, `secondaryCommands` are not allocated from one of the `mPrimaryCommandPoolMap` pools.",
+      "range": {
+        "startLine": 1178,
+        "startChar": 37,
+        "endLine": 1178,
+        "endChar": 54
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dca8630_c4fe6046",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-26T21:52:03Z",
+      "side": 1,
+      "message": "Thank you for the detailed explanations.",
+      "parentUuid": "fcd3226d_55dcbe82",
       "range": {
         "startLine": 1178,
         "startChar": 37,
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3a68e4_17f7e018",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-26T21:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49655b07_bbd2a651",
+      "range": {
+        "startLine": 1192,
+        "startChar": 33,
+        "endLine": 1192,
+        "endChar": 54
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95469d2a_c8c8e003",
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c85a2161_61a33746",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-26T21:52:03Z",
+      "side": 1,
+      "message": "I removed this function from `CommandPoolAccess` class and restored the code in `CommandQueue::queueSubmitOneOff()`.",
+      "parentUuid": "95469d2a_c8c8e003",
+      "range": {
+        "startLine": 1247,
+        "startChar": 33,
+        "endLine": 1247,
+        "endChar": 60
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fe11c00_115697d5",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-11-26T18:17:39Z",
       "side": 1,
       "message": "Missing `mPerfCounters` initialization -\u003e `mPerfCounters{}`.",
+      "range": {
+        "startLine": 1287,
+        "startChar": 14,
+        "endLine": 1287,
+        "endChar": 26
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da59290_13119f90",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-26T21:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fe11c00_115697d5",
       "range": {
         "startLine": 1287,
         "startChar": 14,
@@ -247,6 +391,30 @@
       "writtenOn": "2024-11-26T18:17:39Z",
       "side": 1,
       "message": "Suggest to also add `Locked` -\u003e `checkOneCommandBatchLocked()`.",
+      "range": {
+        "startLine": 615,
+        "startChar": 18,
+        "endLine": 615,
+        "endChar": 38
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c731e283_bf2ec8ef",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-26T21:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe8c36bb_a092f1ca",
       "range": {
         "startLine": 615,
         "startChar": 18,
