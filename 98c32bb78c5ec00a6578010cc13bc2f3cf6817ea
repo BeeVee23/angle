@@ -212,6 +212,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58f7389a_4db21a33",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-26T21:19:12Z",
+      "side": 1,
+      "message": "\u003e will assign some mutex to the batchOut parameter. \nThat essentially breaks encapsulation: you allow a data memebr to leave the class.\n\nIf in future you have multiple pools, I would image you will have multiple CommandPoolAccess objects. You don\u0027t need to store ProtectionType into CommandBatch, you may store mCommandPoolAccess to the CommandBatch.\n\nOr alternatively, you just always store a reference of mCommandPoolAccess in CommandBatch and in CommandBatch::destroy(), if primmary command buffer is valid,  you hand primrary command buffer to mCommandPoolAccess to destroy. This probably is the easiest.",
+      "parentUuid": "c35e66e0_1429752c",
+      "range": {
+        "startLine": 1531,
+        "startChar": 3,
+        "endLine": 1531,
+        "endChar": 30
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe8c36bb_a092f1ca",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
         "patchSetId": 28
