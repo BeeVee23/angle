@@ -6746,10 +6746,11 @@ void Renderer::releaseQueueSerialIndex(SerialIndex index)
     mQueueSerialIndexAllocator.release(index);
 }
 
-angle::Result Renderer::finishOneCommandBatchAndCleanup(vk::Context *context, bool *anyBatchCleaned)
+angle::Result Renderer::finishOneCommandBatchAndCleanup(vk::Context *context,
+                                                        size_t *batchesCleanedOut)
 {
     return mCommandQueue.finishOneCommandBatchAndCleanup(context, getMaxFenceWaitTimeNs(),
-                                                         anyBatchCleaned);
+                                                         batchesCleanedOut);
 }
 
 // static
