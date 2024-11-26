@@ -16,6 +16,24 @@
       "message": "Is there a way to avoid this? I see the next changes add more of this to other types, if the compiler can enforce this instead it would be better.\n\nThis is because `SharedPtr` calls `destroy()` right? One solution could be to pass `VkDevice` to `SharedPtr` at construction time, so that it can call `destroy(mDevice)` on release. No need to manually call destroy anymore, or add these asserts. The types that don\u0027t need a device would take it anyway and just not use it.",
       "revId": "154464ba187429d25c46c6a4906c01c2bf8a479d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa19253_6af5282c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_wrapper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-26T22:08:52Z",
+      "side": 1,
+      "message": "My understanding is that we want to avoid this? That will be the obvious solution for this. If this is acceptable solution, lets do it in a separate follow up CL. It will make a lot of code simpler, I think.",
+      "parentUuid": "ed75c633_fd95b5e7",
+      "revId": "154464ba187429d25c46c6a4906c01c2bf8a479d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
