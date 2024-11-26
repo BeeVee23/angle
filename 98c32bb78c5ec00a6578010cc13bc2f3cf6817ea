@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1fc4f66_df57fc1d",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-26T14:47:45Z",
+      "side": 1,
+      "message": "nit: per our (old) style, please avoid non-const `\u0026`. Since this function is modifying these parameters, pass these by pointer so it\u0027s obvious at call site.",
+      "range": {
+        "startLine": 1091,
+        "startChar": 0,
+        "endLine": 1092,
+        "endChar": 98
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
