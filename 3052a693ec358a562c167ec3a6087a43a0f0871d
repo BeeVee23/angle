@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf7ee39_c9a498d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-26T21:10:04Z",
+      "side": 1,
+      "message": "Is this supposed to land before or after @yuxinhu@google.com\u0027s change?",
+      "revId": "3052a693ec358a562c167ec3a6087a43a0f0871d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a28035_e3b43da9",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7304,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-26T21:10:04Z",
+      "side": 1,
+      "message": "Probably not worth pipling this info out just for the `INFO()`. Maybe the debug `INFO()` can just be changed to say \"Cleaned some commands to free garbage\" and keep the API cleaner?",
+      "range": {
+        "startLine": 7304,
+        "startChar": 67,
+        "endLine": 7304,
+        "endChar": 90
+      },
+      "revId": "3052a693ec358a562c167ec3a6087a43a0f0871d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
