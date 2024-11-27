@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "08fbf7ed_bcd7517b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T13:44:39Z",
+      "side": 1,
+      "message": "One of the tests failed because `mFinishedCommandBatches` was already full. See patchset 1 tests.\n\n\n\n\n\n\nAnd what about fixing the `finishOneCommandBatchAndCleanupImpl()`?\n\n\u003e  My suggestion is a simple fix: bail out if mFinishedCommandBatches is full.\n\nYou want to generate a failure? Then we will have failed tests.\n\n\u003e  If we find under normal use it is full we should make the queue longer.\n\nSo if we get the failure - we increase the queue size? I do not think crashing apps and then update ANGLE in response is a good idea.\n\nAlso, in some use case patterns we may need very long queue. But even then - there is no 100% guarantee that it will be enough.\n\n\u003e See the Ref link.\n\nWhat Ref link?",
+      "parentUuid": "ee41e79c_892b369a",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "3052a693ec358a562c167ec3a6087a43a0f0871d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fdf7ee39_c9a498d5",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "357582fb_c9f9fad3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T13:44:39Z",
+      "side": 1,
+      "message": "After.",
+      "parentUuid": "fdf7ee39_c9a498d5",
+      "revId": "3052a693ec358a562c167ec3a6087a43a0f0871d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71a28035_e3b43da9",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-11-26T21:10:04Z",
       "side": 1,
       "message": "Probably not worth pipling this info out just for the `INFO()`. Maybe the debug `INFO()` can just be changed to say \"Cleaned some commands to free garbage\" and keep the API cleaner?",
+      "range": {
+        "startLine": 7304,
+        "startChar": 67,
+        "endLine": 7304,
+        "endChar": 90
+      },
+      "revId": "3052a693ec358a562c167ec3a6087a43a0f0871d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6939d0db_df8834f1",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7304,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T13:44:39Z",
+      "side": 1,
+      "message": "I agree. I simply tried to preserve the original behavior.",
+      "parentUuid": "71a28035_e3b43da9",
       "range": {
         "startLine": 7304,
         "startChar": 67,
