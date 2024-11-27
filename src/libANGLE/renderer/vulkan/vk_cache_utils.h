@@ -2734,6 +2734,18 @@ class PipelineLayoutCache final : public HasCacheStats<VulkanCacheType::Pipeline
                                     vk::PipelineLayoutPtr *pipelineLayoutOut);
 
   private:
+    bool allEntriesHaveUniqueReference() const
+    {
+        bool unique = true;
+        for (auto &item : mPayload)
+        {
+            if (!item.second.unique())
+            {
+                unique = false;
+            }
+        }
+        return unique;
+    }
     mutable angle::SimpleMutex mMutex;
     std::unordered_map<vk::PipelineLayoutDesc, vk::PipelineLayoutPtr> mPayload;
 };
