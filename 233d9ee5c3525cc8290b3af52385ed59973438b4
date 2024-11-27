@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc7000e_2ae50192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T15:46:32Z",
+      "side": 1,
+      "message": "Sorry about the revert Yuxiang. I know it feels bad, nothing personal, it\u0027s just policy to revert first on errors then fix 😊\n\nThere are instructions about how to reland a change: https://chromium.googlesource.com/angle/angle/+/main/doc/ContributingCode.md#relanding-a-reverted-cl\n\nIn particular, it\u0027s important to keep Patchset 1 as the original change being relanded, then update it. As reviewers, we can then see the diff between the latest Patchset and Patchset 1 to see what changes since the revert.\n\nFeel free to use the \"CREATE RELAND\" button on gerrit to create the reland, then use \"DOWNLOAD\" + cherry-pick to get the reland CL locally for modification.",
+      "revId": "233d9ee5c3525cc8290b3af52385ed59973438b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
