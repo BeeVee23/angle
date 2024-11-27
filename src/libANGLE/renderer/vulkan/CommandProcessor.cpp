@@ -457,7 +457,7 @@ CommandProcessorTask &CommandProcessorTask::operator=(CommandProcessorTask &&rhs
 
 // CommandBatch implementation.
 CommandBatch::CommandBatch()
-    : commandPoolAccess(nullptr), protectionType(ProtectionType::InvalidEnum)
+    : commandPoolAccess(nullptr), protectionType(ProtectionType::InvalidEnum), isFinished(false)
 {}
 
 CommandBatch::~CommandBatch() = default;
@@ -476,6 +476,7 @@ CommandBatch &CommandBatch::operator=(CommandBatch &&other)
     std::swap(queueSerial, other.queueSerial);
     std::swap(protectionType, other.protectionType);
     std::swap(commandPoolAccess, other.commandPoolAccess);
+    std::swap(isFinished, other.isFinished);
     return *this;
 }
 
@@ -1293,20 +1294,20 @@ void CommandQueue::handleDeviceLost(vk::Renderer *renderer)
     {
         CommandBatch &batch = mInFlightCommands.front();
         // On device loss we need to wait for fence to be signaled before destroying it
-        if (batch.hasFence())
+        if (!batch.isFinished)
         {
             VkResult status = batch.waitFence(device, renderer->getMaxFenceWaitTimeNs());
             // If the wait times out, it is probably not possible to recover from lost device
             ASSERT(status == VK_SUCCESS || status == VK_ERROR_DEVICE_LOST);
 
-            batch.destroyFence(device);
+            mLastCompletedSerials.setQueueSerial(batch.queueSerial);
         }
+        batch.destroyFence(device);
 
         mCommandPoolAccess.handleDeviceLost(device, &(batch.primaryCommands));
 
         batch.secondaryCommands.retireCommandBuffers();
 
-        mLastCompletedSerials.setQueueSerial(batch.queueSerial);
         mInFlightCommands.pop();
     }
 }
@@ -1387,7 +1388,7 @@ angle::Result CommandQueue::waitIdle(Context *context, uint64_t timeout)
     vk::ResourceUse use;
     {
         std::lock_guard<angle::SimpleMutex> lock(mMutex);
-        if (mInFlightCommands.empty())
+        if (mInFlightCommands.empty() || mInFlightCommands.back().isFinished)
         {
             return angle::Result::Continue;
         }
@@ -1482,9 +1483,6 @@ angle::Result CommandQueue::submitCommands(Context *context,
     DeviceScoped<CommandBatch> scopedBatch(device);
     CommandBatch &batch = scopedBatch.get();
 
-    batch.queueSerial    = submitQueueSerial;
-    batch.protectionType = protectionType;
-
     // Move to local copy of vectors since queueSubmit will release the lock.
     std::vector<VkSemaphore> waitSemaphores;
     std::vector<VkPipelineStageFlags> waitSemaphoreStageMasks;
@@ -1494,41 +1492,48 @@ angle::Result CommandQueue::submitCommands(Context *context,
 
     ASSERT(batch.commandPoolAccess != nullptr);
 
-    mPerfCounters.commandQueueWaitSemaphoresTotal += waitSemaphores.size();
-
     // Don't make a submission if there is nothing to submit.
     const bool needsQueueSubmit = batch.primaryCommands.valid() ||
                                   signalSemaphore != VK_NULL_HANDLE || externalFence ||
                                   !waitSemaphores.empty();
+    if (!needsQueueSubmit)
+    {
+        // Update last submitted serial in any case to avoid hitting assertion somewhere.
+        mLastSubmittedSerials.setQueueSerial(submitQueueSerial);
+        return angle::Result::Continue;
+    }
+
+    batch.queueSerial    = submitQueueSerial;
+    batch.protectionType = protectionType;
+
+    mPerfCounters.commandQueueWaitSemaphoresTotal += waitSemaphores.size();
+
     VkSubmitInfo submitInfo                   = {};
     VkProtectedSubmitInfo protectedSubmitInfo = {};
 
-    if (needsQueueSubmit)
+    InitializeSubmitInfo(&submitInfo, batch.primaryCommands, waitSemaphores,
+                         waitSemaphoreStageMasks, signalSemaphore);
+
+    // No need protected submission if no commands to submit.
+    if (protectionType == ProtectionType::Protected && batch.primaryCommands.valid())
     {
-        InitializeSubmitInfo(&submitInfo, batch.primaryCommands, waitSemaphores,
-                             waitSemaphoreStageMasks, signalSemaphore);
-
-        // No need protected submission if no commands to submit.
-        if (protectionType == ProtectionType::Protected && batch.primaryCommands.valid())
-        {
-            protectedSubmitInfo.sType           = VK_STRUCTURE_TYPE_PROTECTED_SUBMIT_INFO;
-            protectedSubmitInfo.pNext           = nullptr;
-            protectedSubmitInfo.protectedSubmit = true;
-            submitInfo.pNext                    = &protectedSubmitInfo;
-        }
-
-        if (!externalFence)
-        {
-            ANGLE_VK_TRY(context, batch.fence.init(context->getDevice(), &mFenceRecycler));
-        }
-        else
-        {
-            batch.externalFence = std::move(externalFence);
-        }
-
-        ++mPerfCounters.vkQueueSubmitCallsTotal;
-        ++mPerfCounters.vkQueueSubmitCallsPerFrame;
+        protectedSubmitInfo.sType           = VK_STRUCTURE_TYPE_PROTECTED_SUBMIT_INFO;
+        protectedSubmitInfo.pNext           = nullptr;
+        protectedSubmitInfo.protectedSubmit = true;
+        submitInfo.pNext                    = &protectedSubmitInfo;
     }
+
+    if (!externalFence)
+    {
+        ANGLE_VK_TRY(context, batch.fence.init(context->getDevice(), &mFenceRecycler));
+    }
+    else
+    {
+        batch.externalFence = std::move(externalFence);
+    }
+
+    ++mPerfCounters.vkQueueSubmitCallsTotal;
+    ++mPerfCounters.vkQueueSubmitCallsPerFrame;
 
     // Note queueSubmit will release the lock.
     return queueSubmit(context, std::move(lock), priority, submitInfo, scopedBatch,
@@ -1614,28 +1619,26 @@ angle::Result CommandQueue::queueSubmit(Context *context,
     // Note: after this point, you can not reference anything that required mMutex lock.
     dequeueLock.unlock();
 
-    if (submitInfo.sType == VK_STRUCTURE_TYPE_SUBMIT_INFO)
+    ASSERT(submitInfo.sType == VK_STRUCTURE_TYPE_SUBMIT_INFO);
+    CommandBatch &batch = commandBatch.get();
+
+    VkQueue queue = getQueue(contextPriority);
+    VkFence fence = batch.getFenceHandle();
+    ASSERT(fence != VK_NULL_HANDLE);
+    ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, &submitInfo, fence));
+
+    if (batch.externalFence)
     {
-        CommandBatch &batch = commandBatch.get();
-
-        VkQueue queue = getQueue(contextPriority);
-        VkFence fence = batch.getFenceHandle();
-        ASSERT(fence != VK_NULL_HANDLE);
-        ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, &submitInfo, fence));
-
-        if (batch.externalFence)
-        {
-            // exportFd is exporting VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT_KHR type handle which
-            // obeys copy semantics. This means that the fence must already be signaled or the work
-            // to signal it is in the graphics pipeline at the time we export the fd.
-            // In other words, must call exportFd() after successful vkQueueSubmit() call.
-            ExternalFence &externalFence       = *batch.externalFence;
-            VkFenceGetFdInfoKHR fenceGetFdInfo = {};
-            fenceGetFdInfo.sType               = VK_STRUCTURE_TYPE_FENCE_GET_FD_INFO_KHR;
-            fenceGetFdInfo.fence               = externalFence.getHandle();
-            fenceGetFdInfo.handleType          = VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT_KHR;
-            externalFence.exportFd(renderer->getDevice(), fenceGetFdInfo);
-        }
+        // exportFd is exporting VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT_KHR type handle which
+        // obeys copy semantics. This means that the fence must already be signaled or the work
+        // to signal it is in the graphics pipeline at the time we export the fd.
+        // In other words, must call exportFd() after successful vkQueueSubmit() call.
+        ExternalFence &externalFence       = *batch.externalFence;
+        VkFenceGetFdInfoKHR fenceGetFdInfo = {};
+        fenceGetFdInfo.sType               = VK_STRUCTURE_TYPE_FENCE_GET_FD_INFO_KHR;
+        fenceGetFdInfo.fence               = externalFence.getHandle();
+        fenceGetFdInfo.handleType          = VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT_KHR;
+        externalFence.exportFd(renderer->getDevice(), fenceGetFdInfo);
     }
 
     mInFlightCommands.push(commandBatch.release());
@@ -1692,7 +1695,7 @@ angle::Result CommandQueue::checkOneCommandBatchLocked(Context *context, bool *f
 
     CommandBatch &batch = mInFlightCommands.front();
     *finished           = false;
-    if (batch.hasFence())
+    if (!batch.isFinished)
     {
         VkResult status = batch.getFenceStatus(context->getDevice());
         if (status == VK_NOT_READY)
@@ -1700,18 +1703,18 @@ angle::Result CommandQueue::checkOneCommandBatchLocked(Context *context, bool *f
             return angle::Result::Continue;
         }
         ANGLE_VK_TRY(context, status);
+
+        // Finished.
+        mLastCompletedSerials.setQueueSerial(batch.queueSerial);
+        batch.isFinished = true;
     }
 
-    // Finished.
-    mLastCompletedSerials.setQueueSerial(batch.queueSerial);
-
-    // Move command batch to mFinishedCommandBatches.
-    if (mFinishedCommandBatches.full())
+    // Try to move command batch to mFinishedCommandBatches.
+    if (!mFinishedCommandBatches.full())
     {
-        ANGLE_TRY(retireFinishedCommandsLocked(context));
+        mFinishedCommandBatches.push(std::move(batch));
+        mInFlightCommands.pop();
     }
-    mFinishedCommandBatches.push(std::move(batch));
-    mInFlightCommands.pop();
     *finished = true;
 
     return angle::Result::Continue;
@@ -1724,13 +1727,16 @@ angle::Result CommandQueue::finishOneCommandBatchAndCleanupImplLocked(Context *c
     if (!mInFlightCommands.empty())
     {
         CommandBatch &batch = mInFlightCommands.front();
-        if (batch.hasFence())
+        if (!batch.isFinished)
         {
             VkResult status = batch.waitFence(context->getDevice(), timeout);
             ANGLE_VK_TRY(context, status);
+
+            // Finished.
+            mLastCompletedSerials.setQueueSerial(batch.queueSerial);
+            batch.isFinished = true;
         }
 
-        mLastCompletedSerials.setQueueSerial(batch.queueSerial);
         // Move command batch to mFinishedCommandBatches.
         if (mFinishedCommandBatches.full())
         {
