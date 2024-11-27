@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baab3882_81fd400e",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2024-11-27T09:32:52Z",
+      "side": 1,
+      "message": "Thanks Shahbaz, I have added the related test in TextureParameterTest.cpp. \nRun test with `supportedExtensions.textureMirroredRepeatOES \u003d true;`, the test passed. \nAnd when remove `supportedExtensions.textureMirroredRepeatOES \u003d true;`, test failed with:\n```\n../../src/tests/gl_tests/gles1/TextureParameterTest.cpp:173: Failure\nExpected equality of these values:\n  static_cast\u003cGLenum\u003e(0x0500)\n    Which is: 1280\n  l_glGetError()\n    Which is: 0\n```\nI have created a new issue about it: https://issues.angleproject.org/issues/381164180.",
+      "parentUuid": "84db6e33_082a5c8a",
+      "revId": "dfd0002021cc5bf0bc3af1420c12edd8f77fb6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "361150d8_2b9638cb",
@@ -185,6 +203,24 @@
       "side": 1,
       "message": "Ah ok, that may be a bit risky, that function also does other checks (like for advanced blend, which doesn\u0027t apply), and I guess it\u0027s lucky that ES2 has exactly the same blend modes as this extension. The risky part is that `ValidateBlendEquation` assumes an ES2+ context. Maybe better to not call `ValidateBlendEquation`, and instead replicate this here?\n\n```\n    switch (mode)\n    {\n        case GL_FUNC_ADD:\n        case GL_FUNC_SUBTRACT:\n        case GL_FUNC_REVERSE_SUBTRACT:\n            return true;\n        default:\n            errors-\u003evalidationError(entryPoint, GL_INVALID_ENUM, kInvalidBlendEquation);\n            return false;\n    }\n```",
       "parentUuid": "3d9946f7_e9204609",
+      "revId": "dfd0002021cc5bf0bc3af1420c12edd8f77fb6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b6a885_b18d1643",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2024-11-27T09:32:52Z",
+      "side": 1,
+      "message": "Have modified related code.",
+      "parentUuid": "870f827b_3603c83a",
       "revId": "dfd0002021cc5bf0bc3af1420c12edd8f77fb6c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
