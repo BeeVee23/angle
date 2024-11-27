@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a21c7f12_66224d3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-27T18:40:27Z",
+      "side": 1,
+      "message": "@i.nazarov@samsung.com, thank you very much for the detailed feedback. I landed this yesterday to avoid submitting the change on the day before holiday break (in case things break). If you have more feedback I did not address properly, feel free to comment and I will do in a follow-up change. Thank you.",
+      "revId": "2e25ea1e727e3f111ed8f465b728ea01cfc1612b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
