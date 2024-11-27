@@ -46,6 +46,30 @@
       },
       "revId": "ea6e6b9fbd5fa69e095b7cd25aa026ad2bb6d6df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb4a156_47f7a3ed",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T16:22:59Z",
+      "side": 0,
+      "message": "\u003e but encapsulate mFenceStatus into the CommandBatch (becase we also need to check it before waitFence()).\n\nI tried to do this, but it is turns out more complicated that I thought, so abandoned the idea.\n\n\u003e Not sure what exact situation will have no fence.\n\nIt may be possible in case of empty submissions. The `CommandBatch` is still added to the `mInFlightCommands`. I think it was previously used for garbage collection. I removed this scenario in this CL.\n\nI have updated the CL. It is using `isFinished` boolean instead of caching the `mFenceStatus`. With this boolean the duality of `mInFlightCommands` is now more obvious. I do not like this. Now `mInFlightCommands` may store items that should go to the `mFinishedCommandBatches`.\n\nI also think that this CL has a bug:\n- The `CommandQueue::waitIdle()` calls `finishResourceUse()` with the last serial from the `mInFlightCommands`.\n- `finishResourceUse()` calls `checkOneCommandBatchLocked()`\n- `checkOneCommandBatchLocked()` **skips** moving items into `mFinishedCommandBatches` because it is full.\n- `finishResourceUse()` then calls `retireFinishedCommandsAndCleanupGarbage()` that clear everything in the `mFinishedCommandBatches`.\n- the `mInFlightCommands` still has finished items, which may trigger assert in `destroy()`.\n\nI think we can fix this bug by also iteratin over finished items in `mInFlightCommands` in the `retireFinishedCommandsLocked()`. This is once again shows duality of the `mInFlightCommands` items.\n\nAll of this is a lot more complicated than simply always having space in the `mFinishedCommandBatches` for all items in the `mInFlightCommands`. Only change is in the `CommandQueue::queueSubmit()` conditional call to `finishOneCommandBatchAndCleanupImplLocked()`.",
+      "parentUuid": "f055897e_0358de69",
+      "range": {
+        "startLine": 1633,
+        "startChar": 3,
+        "endLine": 1638,
+        "endChar": 28
+      },
+      "revId": "ea6e6b9fbd5fa69e095b7cd25aa026ad2bb6d6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
