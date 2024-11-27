@@ -39,6 +39,30 @@
       },
       "revId": "e694b7ebca4f83312321e3452b60cda1a6fdf3d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beac73dc_aa82615e",
+        "filename": "src/libANGLE/renderer/vulkan/SyncVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-27T00:26:28Z",
+      "side": 1,
+      "message": "Ack. This was added to accommodate request from Igor in https://chromium-review.googlesource.com/c/angle/angle/+/6020895/comment/fe1c5ef8_b4d13db9/. I will ask him what the problem is if we don\u0027t trigger garbage collection here.",
+      "parentUuid": "8c452845_2410c943",
+      "range": {
+        "startLine": 263,
+        "startChar": 8,
+        "endLine": 277,
+        "endChar": 9
+      },
+      "revId": "e694b7ebca4f83312321e3452b60cda1a6fdf3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
