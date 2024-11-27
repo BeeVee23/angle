@@ -190,6 +190,30 @@
       },
       "revId": "ea6e6b9fbd5fa69e095b7cd25aa026ad2bb6d6df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2abac34_cc0dcab6",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-27T22:05:35Z",
+      "side": 0,
+      "message": "How about make `checkOneCommandBatchLocked(Context *context, bool *anyNewCommandFinished)` return true only if there is new things finished? I think that is the original intent of the function anyway. Usually anyNewCommandFinished is true also means new commands added to mFinishedCommands. The only exception is when mFinishedCommands is full. Yes, you will have to fix checkOneCommandBatchLocked to not just look for front, but the first unfinished command.\n\nYea, maybe your original change not bad.",
+      "parentUuid": "75e6a6ec_ec726de1",
+      "range": {
+        "startLine": 1633,
+        "startChar": 3,
+        "endLine": 1638,
+        "endChar": 28
+      },
+      "revId": "ea6e6b9fbd5fa69e095b7cd25aa026ad2bb6d6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
