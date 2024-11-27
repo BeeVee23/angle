@@ -378,6 +378,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb69e96_9a5f2b67",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-11-27T00:21:45Z",
+      "side": 1,
+      "message": "Thank you both. I implemented what Charlie suggests to avoid exposing `CommandPoolAccess::mCmdPoolMutex`: https://chromium-review.googlesource.com/c/angle/angle/+/6020895/32/src/libANGLE/renderer/vulkan/CommandProcessor.cpp#487.",
+      "parentUuid": "58f7389a_4db21a33",
+      "range": {
+        "startLine": 1531,
+        "startChar": 3,
+        "endLine": 1531,
+        "endChar": 30
+      },
+      "revId": "98c32bb78c5ec00a6578010cc13bc2f3cf6817ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe8c36bb_a092f1ca",
