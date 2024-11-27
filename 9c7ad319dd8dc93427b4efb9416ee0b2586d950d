@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a928f5_67883e67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-27T13:47:15Z",
+      "side": 1,
+      "message": "I reverted, since I think even if tests are wrong, user code shouldn\u0027t trigger an ASSERT in ANGLE.\nWhen you reland, please add linux-exp-test using \"CHOOSE TRYJOBS\" button.",
+      "revId": "9c7ad319dd8dc93427b4efb9416ee0b2586d950d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
