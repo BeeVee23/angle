@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dedf1620_c39ed4f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T22:32:28Z",
+      "side": 1,
+      "message": "\u003e Does step 2) actually help? I thought retireFinishedCommandsLocked won\u0027t help any memory allocation since all it does is return some command buffer back to the pool?\n\nYou are right. Sorry, I\u0027m just a bit tired (past 12AM here)\n\nIt may only affect freeing some system memory. I doubt it will affect allocation that failed before to succeed after that (but who knows).\n\nBut anyway, I still do not like current implementation of `finishOneCommandBatchAndCleanupImplLocked()` that skips everything if there is nothing to finish. It is just that function behavior is heavily depends on chance: if there is something to finish - do cleanup (old and new), but if for some reason everything is finished - skip everything.\n\nAlso it looks like in almost all places we need to also use explicit cleanup...\n\nI guess the main purpose of this function was to finish one batch to make space for the new one. The cleanup is just optional optimization at this point. But then it was used primarily for cleanup (only single place to actually free space in the queue).\n\nCurrently I can\u0027t think anything simple than always do cleanup part (as I was originally thinking the function will do).\n\nAlso, we really have bug in the code where we call `finishOneCommandBatchAndCleanupImplLocked` hoping to cleanup garbage. Depending on the chance we may skip it.\n\nThe fact that `finishOneCommandBatchAndCleanupImplLocked()` may do extra finish when it may be not required is not a new thing - it exists in the current code. This CL tries to only fix the bug. I suggest to optimize it further in a follow up (avoid finish if just cleanup is sufficient).",
+      "parentUuid": "19a0c199_7e7ad249",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82230516_30ba3d73",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 1
