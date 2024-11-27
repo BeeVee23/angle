@@ -123,6 +123,24 @@
       "parentUuid": "2cb41078_619d9e0e",
       "revId": "25108e7552cfcffeeb6aa37776e5a32468f84b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a60de68_166b6d79",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-27T19:04:34Z",
+      "side": 1,
+      "message": "We don\u0027t have this usage case. For AtomicSharedPtr, the only two places are 1) when cache is destroyed, we are checking that cache is the last reference. We could make this API only available for ASSERT. 2) isLastWarmUpTask in the following link. I think we can wrap it around with a temporary object and call that cache merge code in destroy() function. I suggest we deal with this in a seperate CL since there is no correctness issue here, but we could remove unique API for AtomicSharedPtr to avoid potential misuse. \n https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp;l\u003d501;",
+      "parentUuid": "f4a536c5_c65808db",
+      "revId": "25108e7552cfcffeeb6aa37776e5a32468f84b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
