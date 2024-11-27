@@ -52,6 +52,24 @@
       "parentUuid": "5fa19253_6af5282c",
       "revId": "154464ba187429d25c46c6a4906c01c2bf8a479d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c21b61_cacc5f16",
+        "filename": "src/libANGLE/renderer/vulkan/vk_wrapper.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T15:13:30Z",
+      "side": 1,
+      "message": "Hmmm no looking at that change, I can\u0027t say it\u0027s an improvement. I thought at least some explicit destroys would be gone, but they are all still there.\n\nThanks for going through the exercise, but let\u0027s not take that then.",
+      "parentUuid": "28d2e67a_c7721f5f",
+      "revId": "154464ba187429d25c46c6a4906c01c2bf8a479d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
