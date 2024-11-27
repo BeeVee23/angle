@@ -213,6 +213,41 @@ angle::Result CLBufferVk::create(void *hostPtr)
     return angle::Result::Continue;
 }
 
+angle::Result CLBufferVk::copyToWithPitch(void *hostPtr,
+                                          size_t srcOffset,
+                                          size_t size,
+                                          size_t rowPitch,
+                                          size_t slicePitch,
+                                          cl::Coordinate region,
+                                          const size_t elementSize)
+{
+    uint8_t *ptrInBase  = nullptr;
+    uint8_t *ptrOutBase = nullptr;
+    cl::BufferBox stagingBufferRect{
+        {static_cast<int>(0), static_cast<int>(0), static_cast<int>(0)},
+        {static_cast<int>(region.x), static_cast<int>(region.y), static_cast<int>(region.z)},
+        0,
+        0,
+        elementSize};
+
+    ptrOutBase = static_cast<uint8_t *>(hostPtr);
+    ANGLE_TRY(getBuffer().map(mContext, &ptrInBase));
+
+    for (size_t slice = 0; slice < region.z; slice++)
+    {
+        for (size_t row = 0; row < region.y; row++)
+        {
+            size_t stagingBufferOffset = stagingBufferRect.getRowOffset(slice, row);
+            size_t hostPtrOffset       = (slice * slicePitch + row * rowPitch);
+            uint8_t *dst               = ptrOutBase + hostPtrOffset;
+            uint8_t *src               = ptrInBase + stagingBufferOffset;
+            memcpy(dst, src, region.x * elementSize);
+        }
+    }
+    getBuffer().unmap(mContext->getRenderer());
+    return angle::Result::Continue;
+}
+
 angle::Result CLBufferVk::mapImpl()
 {
     ASSERT(!isMapped());
