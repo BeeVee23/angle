@@ -190,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e3e7b1a_2c68aa92",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-27T20:10:56Z",
+      "side": 1,
+      "message": "`*curAttrib` and `curAttrib[0]` are equivalent and both invalid if they point past the end of the attribute array. The case you\u0027re describing with an unterminated attribute array is invalid EGL that cannot be validated, the same way we cannot validate if any pointer is valid before trying to use it.\n\nEGL has this problem where if an attribute list like `attrib_list \u003d { EGL_SYNC_CONDITION_KHR, EGL_SYNC_PRIOR_COMMANDS_COMPLETE_KHR, EGL_RENDERABLE_TYPE }` is provided, it will generate an error and then return right away even though the list is not terminated. The purpose of this function is to do that early validation, you don\u0027t even need to check for extensions since that is done below in the sync type validation.\n\nAll you need to do here is:\n\n```\n    switch (attribute)\n    {\n        case EGL_SYNC_NATIVE_FENCE_FD_ANDROID:\n        case EGL_SYNC_METAL_SHARED_EVENT_OBJECT_ANGLE:\n        case EGL_SYNC_METAL_SHARED_EVENT_SIGNAL_VALUE_LO_ANGLE:\n        case EGL_SYNC_METAL_SHARED_EVENT_SIGNAL_VALUE_HI_ANGLE:\n        \tbreak;\n        default:\n            val-\u003esetError(EGL_BAD_ATTRIBUTE, \"Unknown attribute: 0x%04\" PRIxPTR \"X\", attribute);\n            return false;\n    }\n```",
+      "parentUuid": "3b88e395_48b819d4",
+      "range": {
+        "startLine": 1376,
+        "startChar": 27,
+        "endLine": 1378,
+        "endChar": 46
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acbb9075_15508273",
         "filename": "src/libANGLE/validationEGL.cpp",
         "patchSetId": 2
