@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3f92478_5ce17eb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T22:09:33Z",
+      "side": 1,
+      "message": "Trying to follow you suggestion...\n\nBut there is other problem.\n\nWe also may want to call `retireFinishedCommandsLocked()` and then `mRenderer-\u003ecleanupGarbage()` before calling finish...\n\nSo we need to try 3 things:\n1. `Renderer-\u003ecleanupGarbage()`\n2. `retireFinishedCommandsLocked` followed by `mRenderer-\u003ecleanupGarbage()`\n3. then finish one command and then the above.\n\nI guess we can combine 1+2...",
+      "parentUuid": "7c28c982_56db5a05",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82230516_30ba3d73",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 1
