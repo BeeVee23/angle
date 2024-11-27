@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d80fa1_7a62e0a0",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-27T00:52:16Z",
+      "side": 0,
+      "message": "Suggest this simple fix:\n```\nclass CommandBatch\n{\n...\n   VkResult mFenceStatus;\n};\n\nangle::Result CommandQueue::checkOneCommandBatch()\n{\n    if (batch.hasFence() \u0026\u0026 batch.mFenceStatus !\u003d VK_COMPLETED)\n    {\n        batch.mFenceStatus \u003d batch.getFenceStatus(context-\u003egetDevice());\n        if (batch.mFenceStatus \u003d\u003d VK_NOT_READY)\n        {\n            return angle::Result::Continue;\n        }\n        ANGLE_VK_TRY(context, batch.mFenceStatus);\n        \n        // Finished.\n        ASSERT(batch.mFenceStatus \u003d\u003d VK_COMPLETED);\n        mLastCompletedSerials.setQueueSerial(batch.queueSerial);\n    }\n\n    // You need to handle no fence case. Not sure what exact situation will have no fence.\n    \n    if(!mFinishedCommandBatches.full())\n    {\n       mFinishedCommandBatches.push(std::move(batch));\n       mInFlightCommands.pop();\n    }\n```\nSyncHelper really only needs mLastCompletedSerials to be updated in order for it to tell if an operation is completed or not. So line 1630 should be sufficient. if mFinishedCommandBatches is full and you do not have to move completed commands out of mInFlightCommands. It should will automatically processed next time when checkOneCommandBatch is called.\n\nThis is better since it detach mLastCompletedSerials updating from mInFlightCommands/mFinishedCommandBatches processing, since they are two orthogonal things.",
+      "range": {
+        "startLine": 1633,
+        "startChar": 3,
+        "endLine": 1638,
+        "endChar": 28
+      },
+      "revId": "ea6e6b9fbd5fa69e095b7cd25aa026ad2bb6d6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
