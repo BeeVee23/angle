@@ -22,6 +22,30 @@
       },
       "revId": "706114a3b03a73a750eaed6f17a6e794d81b61c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0c91f2_8648ff45",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-27T01:44:19Z",
+      "side": 1,
+      "message": "Good name.",
+      "parentUuid": "58855591_86c01c6f",
+      "range": {
+        "startLine": 575,
+        "startChar": 9,
+        "endLine": 575,
+        "endChar": 44
+      },
+      "revId": "706114a3b03a73a750eaed6f17a6e794d81b61c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
