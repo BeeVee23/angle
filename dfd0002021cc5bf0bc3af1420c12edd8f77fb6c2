@@ -119,6 +119,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71200a18_dac7b557",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T15:32:41Z",
+      "side": 1,
+      "message": "Thank you 😊",
+      "parentUuid": "baab3882_81fd400e",
+      "revId": "dfd0002021cc5bf0bc3af1420c12edd8f77fb6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "361150d8_2b9638cb",
