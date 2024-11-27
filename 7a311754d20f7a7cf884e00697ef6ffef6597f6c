@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b88e395_48b819d4",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-27T09:50:07Z",
+      "side": 1,
+      "message": "Oh so I checked again, the test I mentioned above gets segmentation fault, not infinite loop. Because the attrib_list doesn\u0027t end with EGL_NONE, this for loop in AttributeMap::validate would not meet the end condition and then access out-of-bound memory:\n\nfor (const EGLAttrib *curAttrib \u003d mAttribPointer; curAttrib[0] !\u003d EGL_NONE; curAttrib +\u003d 2)\n\nCould I change the for loop condition to this:\n\nfor (const EGLAttrib *curAttrib \u003d mAttribPointer; *curAttrib \u0026\u0026 *curAttrib !\u003d EGL_NONE; curAttrib +\u003d 2)\n\nThis is safer. Accessing the out-of-bound value using index would trigger segfault, but dereferencing would not. After changing this, my test could pass.",
+      "parentUuid": "b5e00c72_4caeca7b",
+      "range": {
+        "startLine": 1376,
+        "startChar": 27,
+        "endLine": 1378,
+        "endChar": 46
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acbb9075_15508273",
         "filename": "src/libANGLE/validationEGL.cpp",
         "patchSetId": 2
