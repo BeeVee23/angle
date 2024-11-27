@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abda774f_dd1e5819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-27T00:07:25Z",
+      "side": 1,
+      "message": "Looks good to me. Very nice work!",
+      "revId": "e694b7ebca4f83312321e3452b60cda1a6fdf3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c452845_2410c943",
+        "filename": "src/libANGLE/renderer/vulkan/SyncVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-27T00:07:25Z",
+      "side": 1,
+      "message": "Suggest delete this. No need to do clean up here, since getStatus is only needed to see if something has completed. Since this is not your regression (original code was doing clean up), so I suggest you remove these code in the follow up CL.",
+      "range": {
+        "startLine": 263,
+        "startChar": 8,
+        "endLine": 277,
+        "endChar": 9
+      },
+      "revId": "e694b7ebca4f83312321e3452b60cda1a6fdf3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
