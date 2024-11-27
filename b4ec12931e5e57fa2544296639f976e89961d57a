@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4161bd2_a12a4ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "Thanks for the tests too! I left some suggestions, mostly about the code style.",
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c251cdf_0778ef20",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "nit: preferred way is to just check the extension in the test itself.\n\n```suggestion\n  protected:\n```",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541b2540_e74cee31",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "Per our style, `camelCase` for member functions, `CamelCase` for static/global functions:\n\n```suggestion\n    void invalidTestHelper(const GLint *attribs);\n    void basicTestHelper(const GLint *attribs);\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 47
+      },
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb096c60_4485f10e",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "```suggestion\n    GLint compressRate;\n```",
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89706e2_3630811e",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "```suggestion\n    GLFramebuffer fbo;\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 31
+      },
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5ee75f_c7de8e33",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "```suggestion\n    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);\n```",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 88
+      },
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0824e3_07c538f7",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "With GLFramebuffer, delete is automatic.  More importantly, could you please add a basic draw call and make sure rendering actually works? Something like this:\n\n```suggestion\n    ANGLE_GL_PROGRAM(drawRed, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());\n    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0);\n    EXPECT_PIXEL_RECT_EQ(0, 0, 16, 16, GLColor::red);\n    ASSERT_GL_NO_ERROR();\n```",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 25
+      },
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d582b7f_cf999183",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "```suggestion\n    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(\"GL_EXT_texture_storage_compression\"));\n```",
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478b0205_8e7eb9e2",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "Can be simplified:\n\n```suggestion\n    for (const GLint *attribs : kDefaultAttribList)\n```",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 37
+      },
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2faa7aa9_80be8a4f",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "A little less roundabout!\n\n```suggestion\n    for (size_t i \u003d 0; i \u003c max; i++)\n    {\n        invalidTestHelper(kDefaultAttribList[i]);\n    }\n    invalidTestHelper(nullptr);\n```",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 5
+      },
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ea5050_c175b390",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "```suggestion\n    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(\"GL_EXT_texture_storage_compression\"));\n```",
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a892b0a_7cad0235",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T16:04:14Z",
+      "side": 1,
+      "message": "ditto:\n\n```suggestion\n    for (const GLint *attribs : kDefaultAttribList)\n```",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 36
+      },
+      "revId": "b4ec12931e5e57fa2544296639f976e89961d57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
