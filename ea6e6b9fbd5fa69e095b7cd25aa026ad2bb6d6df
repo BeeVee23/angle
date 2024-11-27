@@ -166,6 +166,30 @@
       },
       "revId": "ea6e6b9fbd5fa69e095b7cd25aa026ad2bb6d6df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87649991_e6748f40",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T21:43:09Z",
+      "side": 0,
+      "message": "Reverted to the original solution.\n\nThe only real change it makes is replacing\n```\nif (mInFlightCommands.full())\n```\nwith\n```\nif (numInFlightCommands \u003d\u003d mInFlightCommands.capacity() ||\n    numAllCommands \u003d\u003d mFinishedCommandBatches.capacity())\n```\n\nOther changes are assertions and removal of now dead code calling `retireFinishedCommandsLocked()`.\n\nI do not know how complex is this change, but I do know that this change can\u0027t break any of the existing logic. You even do not need to investigate the code to check this. All what matter is that `CommandQueue::queueSubmit()` is the only place in the code that ever pushes new items to the `mInFlightCommands()`, therefore - it is the only place in the code that needs attention in order to preserve the assserion `ASSERT(numAllCommands \u003c\u003d mFinishedCommandBatches.capacity());`",
+      "parentUuid": "75e6a6ec_ec726de1",
+      "range": {
+        "startLine": 1633,
+        "startChar": 3,
+        "endLine": 1638,
+        "endChar": 28
+      },
+      "revId": "ea6e6b9fbd5fa69e095b7cd25aa026ad2bb6d6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
