@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "819a9ee1_dda180e1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T15:09:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0fa5364a_c970cdc5",
+      "range": {
+        "startLine": 799,
+        "startChar": 9,
+        "endLine": 799,
+        "endChar": 29
+      },
+      "revId": "25108e7552cfcffeeb6aa37776e5a32468f84b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f035eded_452a9904",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "If unique is true, no one else should have a pointer to this except \"me\", so in theory it is impossible that there will be another thread try to add a reference count.",
       "parentUuid": "f035eded_452a9904",
+      "revId": "25108e7552cfcffeeb6aa37776e5a32468f84b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a536c5_c65808db",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-27T15:09:15Z",
+      "side": 1,
+      "message": "Yes, but what if another thread looks up in a cache that\u0027s holding \"me\", hits the cache and obtains a new reference?",
+      "parentUuid": "2cb41078_619d9e0e",
       "revId": "25108e7552cfcffeeb6aa37776e5a32468f84b7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
