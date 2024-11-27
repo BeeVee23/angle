@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41eb0d77_7e408a5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-27T21:49:59Z",
+      "side": 1,
+      "message": "For the same reason, this probably should also updated to:\n```\n    if (suballocationGarbageSize \u003e kMaxBufferSuballocationGarbageSize)\n    {\n        mRenderer-\u003ecleanupGarbage();\n        \n        std::unique_lock\u003cangle::SimpleMutex\u003e lock(mMutex);\n        while (suballocationGarbageSize \u003e kMaxBufferSuballocationGarbageSize \u0026\u0026\n               mInFlightCommands.size() \u003e 1)\n        {...}\n     }\n```\nBasically we should always try the easy thing first, which is a simple immediate cleanup. If that doesn\u0027t help then try to wait for something to finish and clean up.",
+      "parentUuid": "fe140cf5_d9465eba",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82230516_30ba3d73",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 1
