@@ -286,6 +286,7 @@ struct CommandBatch final : angle::NonCopyable
     SharedExternalFence externalFence;
     QueueSerial queueSerial;
     ProtectionType protectionType;
+    bool isFinished;
 };
 using CommandBatchQueue = angle::FixedQueue<CommandBatch>;
 

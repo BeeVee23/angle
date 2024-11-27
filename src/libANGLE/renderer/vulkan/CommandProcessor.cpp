@@ -457,7 +457,7 @@ CommandProcessorTask &CommandProcessorTask::operator=(CommandProcessorTask &&rhs
 
 // CommandBatch implementation.
 CommandBatch::CommandBatch()
-    : commandPoolAccess(nullptr), protectionType(ProtectionType::InvalidEnum)
+    : commandPoolAccess(nullptr), protectionType(ProtectionType::InvalidEnum), isFinished(false)
 {}
 
 CommandBatch::~CommandBatch() = default;
@@ -476,6 +476,7 @@ CommandBatch &CommandBatch::operator=(CommandBatch &&other)
     std::swap(queueSerial, other.queueSerial);
     std::swap(protectionType, other.protectionType);
     std::swap(commandPoolAccess, other.commandPoolAccess);
+    std::swap(isFinished, other.isFinished);
     return *this;
 }
 
@@ -1306,7 +1307,10 @@ void CommandQueue::handleDeviceLost(vk::Renderer *renderer)
 
         batch.secondaryCommands.retireCommandBuffers();
 
-        mLastCompletedSerials.setQueueSerial(batch.queueSerial);
+        if (!batch.isFinished)
+        {
+            mLastCompletedSerials.setQueueSerial(batch.queueSerial);
+        }
         mInFlightCommands.pop();
     }
 }
@@ -1387,7 +1391,7 @@ angle::Result CommandQueue::waitIdle(Context *context, uint64_t timeout)
     vk::ResourceUse use;
     {
         std::lock_guard<angle::SimpleMutex> lock(mMutex);
-        if (mInFlightCommands.empty())
+        if (mInFlightCommands.empty() || mInFlightCommands.back().isFinished)
         {
             return angle::Result::Continue;
         }
@@ -1692,7 +1696,7 @@ angle::Result CommandQueue::checkOneCommandBatchLocked(Context *context, bool *f
 
     CommandBatch &batch = mInFlightCommands.front();
     *finished           = false;
-    if (batch.hasFence())
+    if (batch.hasFence() && !batch.isFinished)
     {
         VkResult status = batch.getFenceStatus(context->getDevice());
         if (status == VK_NOT_READY)
@@ -1702,16 +1706,19 @@ angle::Result CommandQueue::checkOneCommandBatchLocked(Context *context, bool *f
         ANGLE_VK_TRY(context, status);
     }
 
-    // Finished.
-    mLastCompletedSerials.setQueueSerial(batch.queueSerial);
-
-    // Move command batch to mFinishedCommandBatches.
-    if (mFinishedCommandBatches.full())
+    if (!batch.isFinished)
     {
-        ANGLE_TRY(retireFinishedCommandsLocked(context));
+        // Finished.
+        mLastCompletedSerials.setQueueSerial(batch.queueSerial);
+        batch.isFinished = true;
     }
-    mFinishedCommandBatches.push(std::move(batch));
-    mInFlightCommands.pop();
+
+    // Try to move command batch to mFinishedCommandBatches.
+    if (!mFinishedCommandBatches.full())
+    {
+        mFinishedCommandBatches.push(std::move(batch));
+        mInFlightCommands.pop();
+    }
     *finished = true;
 
     return angle::Result::Continue;
@@ -1724,13 +1731,19 @@ angle::Result CommandQueue::finishOneCommandBatchAndCleanupImplLocked(Context *c
     if (!mInFlightCommands.empty())
     {
         CommandBatch &batch = mInFlightCommands.front();
-        if (batch.hasFence())
+        if (batch.hasFence() && !batch.isFinished)
         {
             VkResult status = batch.waitFence(context->getDevice(), timeout);
             ANGLE_VK_TRY(context, status);
         }
 
-        mLastCompletedSerials.setQueueSerial(batch.queueSerial);
+        if (!batch.isFinished)
+        {
+            // Finished.
+            mLastCompletedSerials.setQueueSerial(batch.queueSerial);
+            batch.isFinished = true;
+        }
+
         // Move command batch to mFinishedCommandBatches.
         if (mFinishedCommandBatches.full())
         {
