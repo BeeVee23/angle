@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe140cf5_d9465eba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T21:44:51Z",
+      "side": 1,
+      "message": "What about this code?\n```\n        std::unique_lock\u003cangle::SimpleMutex\u003e lock(mMutex);\n        while (suballocationGarbageSize \u003e kMaxBufferSuballocationGarbageSize \u0026\u0026\n               mInFlightCommands.size() \u003e 1)\n        {\n            ANGLE_TRY(finishOneCommandBatchAndCleanupImplLocked(\n                context, renderer-\u003egetMaxFenceWaitTimeNs(), nullptr));\n            suballocationGarbageSize \u003d renderer-\u003egetSuballocationGarbageSize();\n        }\n```",
+      "parentUuid": "5ead8526_60f62ec0",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82230516_30ba3d73",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 1
