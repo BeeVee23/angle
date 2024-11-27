@@ -7295,27 +7295,24 @@ angle::Result ContextVk::initBufferAllocation(vk::BufferHelper *bufferHelper,
     bool shouldTryFallback = (result == VK_ERROR_OUT_OF_DEVICE_MEMORY);
     ANGLE_VK_CHECK(this, shouldTryFallback, result);
 
-    // If memory allocation fails, it is possible to retry the allocation after waiting for
-    // submitted commands to finish and cleaning the garbage.
-    bool anyBatchCleaned             = false;
-    uint32_t batchesWaitedAndCleaned = 0;
+    // If memory allocation fails, it is possible to retry the allocation after cleaning the garbage
+    // and waiting for submitted commands to finish if needed.
+    bool anyBatchFinished    = false;
+    uint32_t batchesFinished = 0;
     do
     {
-        ANGLE_TRY(mRenderer->finishOneCommandBatchAndCleanup(this, &anyBatchCleaned));
-        if (anyBatchCleaned)
+        mRenderer->cleanupGarbage();
+        result = bufferHelper->initSuballocation(this, memoryTypeIndex, allocationSize, alignment,
+                                                 bufferUsageType, pool);
+        if (result != VK_SUCCESS)
         {
-            batchesWaitedAndCleaned++;
-            result = bufferHelper->initSuballocation(this, memoryTypeIndex, allocationSize,
-                                                     alignment, bufferUsageType, pool);
+            ANGLE_TRY(mRenderer->finishOneCommandBatch(this, &anyBatchFinished));
+            batchesFinished += anyBatchFinished;
         }
-    } while (result != VK_SUCCESS && anyBatchCleaned);
+    } while (result != VK_SUCCESS && anyBatchFinished);
 
-    if (batchesWaitedAndCleaned > 0)
-    {
-        INFO() << "Initial allocation failed. Waited for " << batchesWaitedAndCleaned
-               << " commands to finish and free garbage | Allocation result: "
-               << ((result == VK_SUCCESS) ? "SUCCESS" : "FAIL");
-    }
+    INFO() << "Initial allocation failed. Cleaned garbage and waited for " << batchesFinished
+           << " commands | Allocation result: " << ((result == VK_SUCCESS) ? "SUCCESS" : "FAIL");
 
     // If memory allocation fails, it is possible retry after flushing the context and cleaning all
     // the garbage.
@@ -7381,28 +7378,25 @@ angle::Result ContextVk::initImageAllocation(vk::ImageHelper *imageHelper,
     bool shouldTryFallback = (result == VK_ERROR_OUT_OF_DEVICE_MEMORY);
     ANGLE_VK_CHECK(this, shouldTryFallback, result);
 
-    // If memory allocation fails, it is possible to retry the allocation after waiting for
-    // submitted commands to finish and cleaning the garbage.
-    bool anyBatchCleaned             = false;
-    uint32_t batchesWaitedAndCleaned = 0;
+    // If memory allocation fails, it is possible to retry the allocation after cleaning the garbage
+    // and waiting for submitted commands to finish if needed.
+    bool anyBatchFinished    = false;
+    uint32_t batchesFinished = 0;
     do
     {
-        ANGLE_TRY(mRenderer->finishOneCommandBatchAndCleanup(this, &anyBatchCleaned));
-        if (anyBatchCleaned)
+        mRenderer->cleanupGarbage();
+        result = imageHelper->initMemory(this, memoryProperties, flags, oomExcludedFlags,
+                                         &memoryRequirements, allocateDedicatedMemory,
+                                         allocationType, &outputFlags, &outputSize);
+        if (result != VK_SUCCESS)
         {
-            batchesWaitedAndCleaned++;
-            result = imageHelper->initMemory(this, memoryProperties, flags, oomExcludedFlags,
-                                             &memoryRequirements, allocateDedicatedMemory,
-                                             allocationType, &outputFlags, &outputSize);
+            ANGLE_TRY(mRenderer->finishOneCommandBatch(this, &anyBatchFinished));
+            batchesFinished += anyBatchFinished;
         }
-    } while (result != VK_SUCCESS && anyBatchCleaned);
+    } while (result != VK_SUCCESS && anyBatchFinished);
 
-    if (batchesWaitedAndCleaned > 0)
-    {
-        INFO() << "Initial allocation failed. Waited for " << batchesWaitedAndCleaned
-               << " commands to finish and free garbage | Allocation result: "
-               << ((result == VK_SUCCESS) ? "SUCCESS" : "FAIL");
-    }
+    INFO() << "Initial allocation failed. Cleaned garbage and waited for " << batchesFinished
+           << " commands | Allocation result: " << ((result == VK_SUCCESS) ? "SUCCESS" : "FAIL");
 
     // If memory allocation fails, it is possible retry after flushing the context and cleaning all
     // the garbage.

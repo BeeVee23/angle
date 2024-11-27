@@ -592,11 +592,8 @@ class CommandQueue : angle::NonCopyable
     }
     angle::Result postSubmitCheck(Context *context);
 
-    // Similar to finishOneCommandBatchAndCleanupImpl(), but returns if no command exists in the
-    // queue.
-    angle::Result finishOneCommandBatchAndCleanup(Context *context,
-                                                  uint64_t timeout,
-                                                  bool *anyFinished);
+    // Similar to finishOneCommandBatchLocked(), but returns if no command exists in the queue.
+    angle::Result finishOneCommandBatch(Context *context, uint64_t timeout, bool *anyFinished);
 
     // All these private APIs are called with mutex locked, so we must not take lock again.
   private:
@@ -604,7 +601,7 @@ class CommandQueue : angle::NonCopyable
     // finished
     angle::Result checkOneCommandBatchLocked(Context *context, bool *finished);
     // Similar to checkOneCommandBatch, except we will wait for it to finish
-    angle::Result finishOneCommandBatchAndCleanupImplLocked(Context *context, uint64_t timeout);
+    angle::Result finishOneCommandBatchLocked(Context *context, uint64_t timeout);
     // Walk mFinishedCommands, reset and recycle all command buffers.
     angle::Result retireFinishedCommandsLocked(Context *context);
     // Walk mInFlightCommands, check and update mLastCompletedSerials for all commands that are

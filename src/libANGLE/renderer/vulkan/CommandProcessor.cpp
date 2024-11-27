@@ -1319,19 +1319,23 @@ angle::Result CommandQueue::postSubmitCheck(Context *context)
     ANGLE_TRY(checkAndCleanupCompletedCommands(context));
 
     VkDeviceSize suballocationGarbageSize = renderer->getSuballocationGarbageSize();
-    if (suballocationGarbageSize > kMaxBufferSuballocationGarbageSize)
+    while (suballocationGarbageSize > kMaxBufferSuballocationGarbageSize)
     {
+        // Try to cleanup the garbage first in case if no CPU throttling is required (or after it).
+        renderer->cleanupGarbage();
+        suballocationGarbageSize = renderer->getSuballocationGarbageSize();
         // CPU should be throttled to avoid accumulating too much memory garbage waiting to be
         // destroyed. This is important to keep peak memory usage at check when game launched and a
         // lot of staging buffers used for textures upload and then gets released. But if there is
         // only one command buffer in flight, we do not wait here to ensure we keep GPU busy.
-        std::unique_lock<angle::SimpleMutex> lock(mMutex);
-        while (suballocationGarbageSize > kMaxBufferSuballocationGarbageSize &&
-               mInFlightCommands.size() > 1)
+        if (suballocationGarbageSize > kMaxBufferSuballocationGarbageSize)
         {
-            ANGLE_TRY(finishOneCommandBatchAndCleanupImplLocked(context,
-                                                                renderer->getMaxFenceWaitTimeNs()));
-            suballocationGarbageSize = renderer->getSuballocationGarbageSize();
+            std::unique_lock<angle::SimpleMutex> lock(mMutex);
+            if (mInFlightCommands.size() <= 1)
+            {
+                break;
+            }
+            ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
         }
     }
 
@@ -1606,9 +1610,9 @@ angle::Result CommandQueue::queueSubmit(Context *context,
     // off-screen scenarios.
     if (mInFlightCommands.full())
     {
-        ANGLE_TRY(
-            finishOneCommandBatchAndCleanupImplLocked(context, renderer->getMaxFenceWaitTimeNs()));
+        ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
     }
+    ASSERT(!mInFlightCommands.full());
     // Release the dequeue lock while doing potentially lengthy vkQueueSubmit call.
     // Note: after this point, you can not reference anything that required mMutex lock.
     dequeueLock.unlock();
@@ -1716,9 +1720,9 @@ angle::Result CommandQueue::checkOneCommandBatchLocked(Context *context, bool *f
     return angle::Result::Continue;
 }
 
-angle::Result CommandQueue::finishOneCommandBatchAndCleanup(Context *context,
-                                                            uint64_t timeout,
-                                                            bool *anyFinished)
+angle::Result CommandQueue::finishOneCommandBatch(Context *context,
+                                                  uint64_t timeout,
+                                                  bool *anyFinished)
 {
     std::lock_guard<angle::SimpleMutex> lock(mMutex);
 
@@ -1726,14 +1730,13 @@ angle::Result CommandQueue::finishOneCommandBatchAndCleanup(Context *context,
     *anyFinished = false;
     if (!mInFlightCommands.empty())
     {
-        ANGLE_TRY(finishOneCommandBatchAndCleanupImplLocked(context, timeout));
+        ANGLE_TRY(finishOneCommandBatchLocked(context, timeout));
         *anyFinished = true;
     }
     return angle::Result::Continue;
 }
 
-angle::Result CommandQueue::finishOneCommandBatchAndCleanupImplLocked(Context *context,
-                                                                      uint64_t timeout)
+angle::Result CommandQueue::finishOneCommandBatchLocked(Context *context, uint64_t timeout)
 {
     ASSERT(!mInFlightCommands.empty());
     CommandBatch &batch = mInFlightCommands.front();
@@ -1751,10 +1754,6 @@ angle::Result CommandQueue::finishOneCommandBatchAndCleanupImplLocked(Context *c
     }
     mFinishedCommandBatches.push(std::move(batch));
     mInFlightCommands.pop();
-
-    // Immediately clean up finished batches.
-    ANGLE_TRY(retireFinishedCommandsLocked(context));
-    context->getRenderer()->cleanupGarbage();
 
     return angle::Result::Continue;
 }

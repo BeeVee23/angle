@@ -687,9 +687,9 @@ class Renderer : angle::NonCopyable
 
     void requestAsyncCommandsAndGarbageCleanup(vk::Context *context);
 
-    // Try to finish a command batch from the queue and free garbage memory in the event of an OOM
-    // error.
-    angle::Result finishOneCommandBatchAndCleanup(vk::Context *context, bool *anyBatchCleaned);
+    // Try to finish a command batch from the queue (in the event of an OOM error).
+    // Note: garbage or commands still need to be explicitly cleaned.
+    angle::Result finishOneCommandBatch(vk::Context *context, bool *anyFinished);
 
     // Static function to get Vulkan object type name.
     static const char *GetVulkanObjectTypeName(VkObjectType type);
