@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c28c982_56db5a05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T21:53:40Z",
+      "side": 1,
+      "message": "\u003e Basically we should always try the easy thing first, which is a simple \nimmediate cleanup. If that doesn\u0027t help then try to wait for something \n\nto finish and clean up.\n\nSo basically duplicate same pattern...\n\nI still think that there is nothing wrong to finish last batch for simplicity...\n\nShahbaz told me recently - try not to fix the problem if there is no problem)",
+      "parentUuid": "1165ef27_c38a3014",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82230516_30ba3d73",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 1
