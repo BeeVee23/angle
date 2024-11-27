@@ -500,7 +500,6 @@ class ProgramExecutableVk::WarmUpGraphicsTask : public WarmUpTaskCommon
         if (mCompatibleRenderPass.unique())
         {
             mergeProgramExecutablePipelineCacheToRenderer();
-            mCompatibleRenderPass->destroy(getDevice());
         }
         mCompatibleRenderPass.reset();
     }
@@ -635,10 +634,6 @@ void ProgramInfo::release(ContextVk *contextVk)
 
     for (vk::ShaderModulePtr &shader : mShaders)
     {
-        if (shader)
-        {
-            shader->destroy(contextVk->getDevice());
-        }
         shader.reset();
     }
 }
