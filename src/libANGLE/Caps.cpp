@@ -1135,18 +1135,18 @@ Caps GenerateMinimumCaps(const Version &clientVersion, const Extensions &extensi
         // Table 20.43
         caps.maxShaderAtomicCounterBuffers[ShaderType::Vertex] = 0;
         caps.maxShaderAtomicCounters[ShaderType::Vertex]       = 0;
-        caps.maxShaderImageUniforms[ShaderType::Vertex]        = 0;
-        caps.maxShaderStorageBlocks[ShaderType::Vertex]        = 0;
+        caps.maxShaderImageUniforms[ShaderType::Vertex]        = 4;
+        caps.maxShaderStorageBlocks[ShaderType::Vertex]        = 4;
 
         // Table 20.44
         caps.maxShaderUniformComponents[ShaderType::Fragment]    = 1024;
         caps.maxFragmentUniformVectors                           = 256;
         caps.maxShaderAtomicCounterBuffers[ShaderType::Fragment] = 0;
         caps.maxShaderAtomicCounters[ShaderType::Fragment]       = 0;
-        caps.maxShaderImageUniforms[ShaderType::Fragment]        = 0;
-        caps.maxShaderStorageBlocks[ShaderType::Fragment]        = 0;
-        caps.minProgramTextureGatherOffset                       = 0;
-        caps.maxProgramTextureGatherOffset                       = 0;
+        caps.maxShaderImageUniforms[ShaderType::Fragment]        = 4;
+        caps.maxShaderStorageBlocks[ShaderType::Fragment]        = 4;
+        caps.minProgramTextureGatherOffset                       = caps.minProgramTexelOffset;
+        caps.maxProgramTextureGatherOffset                       = caps.maxProgramTexelOffset;
 
         // Table 20.45
         caps.maxComputeWorkGroupCount                        = {{65535, 65535, 65535}};
