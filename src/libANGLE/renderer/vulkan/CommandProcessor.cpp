@@ -1643,13 +1643,20 @@ angle::Result CommandQueue::queueSubmit(Context *context,
     // submission order.
     std::lock_guard<angle::SimpleMutex> queueSubmitLock(mQueueSubmitMutex);
     // CPU should be throttled to avoid mInFlightCommands from growing too fast. Important for
-    // off-screen scenarios.
-    if (mInFlightCommands.full())
+    // off-screen scenarios.  Also ensure that all mInFlightCommands may be moved into the
+    // mFinishedCommandBatches without need of the releaseFinishedCommandsLocked() call.
+    const size_t numInFlightCommands = mInFlightCommands.size();
+    const size_t numAllCommands      = mFinishedCommandBatches.size() + numInFlightCommands;
+    ASSERT(numAllCommands <= mFinishedCommandBatches.capacity());
+    if (numInFlightCommands == mInFlightCommands.capacity() ||
+        numAllCommands == mFinishedCommandBatches.capacity())
     {
         ANGLE_TRY(finishOneCommandBatchAndCleanupLocked(context, renderer->getMaxFenceWaitTimeNs(),
                                                         nullptr));
     }
     ASSERT(!mInFlightCommands.full());
+    ASSERT(mInFlightCommands.size() + mFinishedCommandBatches.size() <
+           mFinishedCommandBatches.capacity());
     // Release the dequeue lock while doing potentially lengthy vkQueueSubmit call.
     // Note: after this point, you can not reference anything that required mMutex lock.
     dequeueLock.unlock();
@@ -1745,11 +1752,9 @@ angle::Result CommandQueue::checkOneCommandBatchLocked(Context *context, bool *f
     // Finished.
     mLastCompletedSerials.setQueueSerial(batch.getQueueSerial());
 
+    // This must not happen, since we always leave space in the queue during queueSubmit.
+    ASSERT(!mFinishedCommandBatches.full());
     // Move command batch to mFinishedCommandBatches.
-    if (mFinishedCommandBatches.full())
-    {
-        ANGLE_TRY(releaseFinishedCommandsLocked(context));
-    }
     mFinishedCommandBatches.push(std::move(batch));
     mInFlightCommands.pop();
     *finished = true;
@@ -1770,12 +1775,12 @@ angle::Result CommandQueue::finishOneCommandBatchAndCleanupLocked(Context *conte
             ANGLE_VK_TRY(context, status);
         }
 
+        // Finished.
         mLastCompletedSerials.setQueueSerial(batch.getQueueSerial());
+
+        // This must not happen, since we always leave space in the queue during queueSubmit.
+        ASSERT(!mFinishedCommandBatches.full());
         // Move command batch to mFinishedCommandBatches.
-        if (mFinishedCommandBatches.full())
-        {
-            ANGLE_TRY(releaseFinishedCommandsLocked(context));
-        }
         mFinishedCommandBatches.push(std::move(batch));
         mInFlightCommands.pop();
     }
