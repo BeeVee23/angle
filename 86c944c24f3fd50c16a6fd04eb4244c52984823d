@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19a0c199_7e7ad249",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-27T22:15:13Z",
+      "side": 1,
+      "message": "Does step 2) actually help? I thought retireFinishedCommandsLocked won\u0027t help any memory allocation since all it does is return some command buffer back to the pool?",
+      "parentUuid": "f3f92478_5ce17eb9",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82230516_30ba3d73",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 1
@@ -181,6 +199,30 @@
       "side": 1,
       "message": "At line 1750 `mFinishedCommandBatches` will be empty after the `retireFinishedCommandsLocked()`, so `*anyBatchCleaned \u003d false`...\n\nI also can\u0027t simply assign `true` either...",
       "parentUuid": "82230516_30ba3d73",
+      "range": {
+        "startLine": 1743,
+        "startChar": 4,
+        "endLine": 1746,
+        "endChar": 5
+      },
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc01cdf_68db2da8",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1746,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-27T22:15:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b4445a13_405b4c64",
       "range": {
         "startLine": 1743,
         "startChar": 4,
