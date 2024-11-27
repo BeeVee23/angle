@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1165ef27_c38a3014",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T21:50:28Z",
+      "side": 1,
+      "message": "\u003e So for that purpose, I think what we should do is adding another pass before finishOneCommandBatchAndCleanup. finishOneCommandBatchAndCleanup might be slow due to wait to finish.\n\nThis sound complicated. Also this is the last batch, it is probably already finished.\n\n\u003e If we do that, then finishOneCommandBatchAndCleanup actually is doing right thing\n\nI used this function assuming it will always do a cleanup... I guess function then need to be renamed.\n\nI think it is not doing right if it is skips `getRenderer()-\u003ecleanupGarbage()` call just because `mInFlightCommands` is happens to be empty.\n\nMaybe just split the function?",
+      "parentUuid": "fe140cf5_d9465eba",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82230516_30ba3d73",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 1
