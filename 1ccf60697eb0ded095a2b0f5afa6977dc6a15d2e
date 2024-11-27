@@ -16,6 +16,24 @@
       "message": "Is there any tests to follow?",
       "revId": "1ccf60697eb0ded095a2b0f5afa6977dc6a15d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9e50f1_e6179ce5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2024-11-27T15:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b77ee351_6b702ab2",
+      "revId": "1ccf60697eb0ded095a2b0f5afa6977dc6a15d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
