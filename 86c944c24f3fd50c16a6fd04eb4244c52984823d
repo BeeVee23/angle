@@ -34,6 +34,47 @@
       "parentUuid": "d30482e3_0856d1ea",
       "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ead8526_60f62ec0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-27T21:38:41Z",
+      "side": 1,
+      "message": "`finishOneCommandBatchAndCleanup` is called from places where memory allocation failed. We try to do clean up and then retry and hopefully allocation will success. So for that purpose, I think what we should do is adding another pass before finishOneCommandBatchAndCleanup. finishOneCommandBatchAndCleanup might be slow due to wait to finish. If we add \nmRenderer-\u003ecleanupGarbage() first and then try initSuballocation again, and if it still failed, then call finishOneCommandBatchAndCleanup, this will make more sense. If we do that, then finishOneCommandBatchAndCleanup actually is doing right thing, you have to have new things finished in order for it to be meaningful. The benefit of adding another pass of cleanupGarbage is that you may not have to \"wait\" to get allocation succeed.\n\n(Maybe this was added before async clean up was added. But with current code, the point Igor is making does make sense to me)",
+      "parentUuid": "475ac5ae_fef082d9",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82230516_30ba3d73",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1746,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-11-27T21:38:41Z",
+      "side": 1,
+      "message": "nit: move this after line 1750 to make it obvious that this should return true if we have done some clean up.",
+      "range": {
+        "startLine": 1743,
+        "startChar": 4,
+        "endLine": 1746,
+        "endChar": 5
+      },
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
