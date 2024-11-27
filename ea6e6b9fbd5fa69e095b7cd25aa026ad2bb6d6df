@@ -118,6 +118,30 @@
       },
       "revId": "ea6e6b9fbd5fa69e095b7cd25aa026ad2bb6d6df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b5b28e_a99940a8",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T19:48:41Z",
+      "side": 0,
+      "message": "I found a dead lock\n\n```\nangle::Result CommandQueue::checkCompletedCommandsLocked(Context *context)\n{\n    while (!mInFlightCommands.empty())\n    {\n        bool finished;\n        ANGLE_TRY(checkOneCommandBatchLocked(context, \u0026finished));\n        if (!finished)\n        {\n            break;\n        }\n    }\n    return angle::Result::Continue;\n}\n```\n\nproblem is that `checkOneCommandBatchLocked()` only checks very first item. After it is finished but there is no space in the `mFinishedCommandBatches`it is checked again and again and again - deadlock.\n\nIt is possible to fix this by changing the condition:\n```\n    while (!mInFlightCommands.empty() \u0026\u0026\n           (!mInFlightCommands.front().isFinished || !mFinishedCommandBatches.full()))\n```\nbut this is very complicated.\n\nBut this is not the only problem.\n\n`CommandQueue::finishResourceUse` also has a problem. It checks `while (!mInFlightCommands.empty() \u0026\u0026 !hasResourceUseFinished(use))`, but because `checkOneCommandBatchLocked()` is only checking first item (limitation of the `FixedQueue`) the condition may always be true - deadlock.\n\nI guess it is not possible to fix this without updating `FixedQueue` to allow iterating over elements. I will revert to my original solution.",
+      "parentUuid": "fdbc816a_b8c5fa8d",
+      "range": {
+        "startLine": 1633,
+        "startChar": 3,
+        "endLine": 1638,
+        "endChar": 28
+      },
+      "revId": "ea6e6b9fbd5fa69e095b7cd25aa026ad2bb6d6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
