@@ -70,6 +70,30 @@
       },
       "revId": "ea6e6b9fbd5fa69e095b7cd25aa026ad2bb6d6df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf15348_6bd955ba",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-27T17:02:21Z",
+      "side": 0,
+      "message": "\u003e Not sure what exact situation will have no fence.\n\nGot many failures after tried to skip adding `CommandBatch` into the `mInFlightCommands` without a fence: https://chromium-review.googlesource.com/c/angle/angle/+/6048803?checksPatchset\u003d4\u0026tab\u003dchecks\n\nAssert `ASSERT(hasResourceUseFinished(use));` in `CommandQueue::finishResourceUse()`.\n\nIt turns out that \"empty\" batches are used to properly update the `mLastCompletedSerials`.\n\nSo we have a situation with trailing \"phantom\" submissions that can\u0027t be checked since `mInFlightCommands.empty() \u003d\u003d true`.\n\nI still think it is still possible to get rid of empty batches, but this change deserves a separate CL.",
+      "parentUuid": "ecb4a156_47f7a3ed",
+      "range": {
+        "startLine": 1633,
+        "startChar": 3,
+        "endLine": 1638,
+        "endChar": 28
+      },
+      "revId": "ea6e6b9fbd5fa69e095b7cd25aa026ad2bb6d6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
