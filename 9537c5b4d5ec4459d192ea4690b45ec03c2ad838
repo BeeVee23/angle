@@ -38,6 +38,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c0b2ec1_28f4edbd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-28T20:48:40Z",
+      "side": 1,
+      "message": "Super nit: `const bool hdrEnabled`",
+      "range": {
+        "startLine": 578,
+        "startChar": 4,
+        "endLine": 578,
+        "endChar": 20
+      },
+      "revId": "9537c5b4d5ec4459d192ea4690b45ec03c2ad838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b96263c_da7482e4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-28T20:48:40Z",
+      "side": 1,
+      "message": "It\u0027s possible to reduce the amount of the source code and the generated assembly size by replacing this `switch` with an expression that relies on the enum value patterns.\n\nFor example:\n```\n    if (vkFormat \u003e\u003d VK_FORMAT_ASTC_4x4_UNORM_BLOCK \u0026\u0026 \n        vkFormat \u003c\u003d VK_FORMAT_ASTC_12x12_UNORM_BLOCK \u0026\u0026\n        (vkFormat \u0026 1) \u003d\u003d 1)\n    {\n        return ((vkFormat - VK_FORMAT_ASTC_4x4_UNORM_BLOCK) \u003e\u003e 1) + VK_FORMAT_ASTC_4x4_SFLOAT_BLOCK;\n    }\n    return vkFormat;\n```",
+      "revId": "9537c5b4d5ec4459d192ea4690b45ec03c2ad838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a87c8c02_8eead798",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 5
