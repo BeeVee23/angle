@@ -52,6 +52,24 @@
       "parentUuid": "c7bfd263_06de0c3f",
       "revId": "bfa4f3467835540254dfae2cf20882e4b3486e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "494f9afc_5246645b",
+        "filename": "src/libANGLE/Caps.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-28T19:57:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d00f62a3_ed583e7b",
+      "revId": "bfa4f3467835540254dfae2cf20882e4b3486e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
