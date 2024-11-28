@@ -182,6 +182,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61f52da8_decbd3a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-28T01:24:05Z",
+      "side": 1,
+      "message": "This is the actual change that adds cleanup part: crrev.com/c/angle/angle/+/4300098\n\nAnd this is I who suggested this change)\ncrrev.com/c/angle/angle/+/4244823/21..23/src/libANGLE/renderer/vulkan/CommandProcessor.cpp#1102\nI\u0027m sorry for that.\n\nHowever I believe that function was added with the bug. Before `finishOneCommandBatchAndCleanup` change, cleanup was always called in the `CommandQueue::postSubmitCheck()`. Or skipping cleanup was intentional?\n\nSo I guess correct behavior should be to always do cleanup.\n\nRegardless. I pushed updated patchset where `finishOneCommandBatchAndCleanup` is now again just `finishOneCommandBatch` without cleanup. Please compare if you like it better.",
+      "parentUuid": "dedf1620_c39ed4f2",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82230516_30ba3d73",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 1
