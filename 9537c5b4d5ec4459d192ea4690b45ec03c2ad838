@@ -78,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2e89bdb_367ce015",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-28T21:08:35Z",
+      "side": 1,
+      "message": "If you do this, please add a comment _and_ `static_assert`s for all 14 pairs that ensures this formula is correct for all of them.",
+      "parentUuid": "9b96263c_da7482e4",
+      "revId": "9537c5b4d5ec4459d192ea4690b45ec03c2ad838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a87c8c02_8eead798",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 5
