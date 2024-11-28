@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d33181_49027939",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-28T16:42:27Z",
+      "side": 1,
+      "message": "We have utilities to track when barriers are necessary, by assigning serials to command buffers and resources, see for example `CommandBufferHelperCommon::bufferRead`. We insert barriers efficiently thanks to this tracking, and reorder and bundle them if possible. `CommandBufferAccess` is one utility that ensures this.\n\nOther than being inefficient, fundamentally this barrier is in the wrong place. Who\u0027s to say the next usage of the image is going to be in a compute shader? What if another transfer follows? Because of the `CommandBufferAccess` above, the image (and buffer) already know what they are being used for now (i.e. `src` stage/mask of the following barrier). Only on the _next_ usage of the image/buffer can you know what the `dst` stage/access are. The barrier should be issued then.",
+      "revId": "0b5327bdc90e7cf77e2b56bbaf04e80abd87efc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
