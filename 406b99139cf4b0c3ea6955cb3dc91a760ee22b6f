@@ -16,6 +16,24 @@
       "message": "Please update the `src/tests/gl_tests/GetTexLevelParameterTest.cpp` file as described below.\n\nAdd `#include \"common/gl_enum_utils.h\"` to includes.\n\nAdd the following test\n```\n// Test level validity\nTEST_P(GetTexLevelParameterTest, Levels)\n{\n    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(\"GL_ANGLE_get_tex_level_parameter\"));\n\n    const auto getMaxLevel \u003d [](GLenum type, int *level) {\n        int tmp \u003d 0;\n        glGetIntegerv(type, \u0026tmp);\n        ASSERT_GL_NO_ERROR();\n        ASSERT_GT(tmp, 0);\n        *level \u003d gl::log2(tmp);\n    };\n\n    int maxLevel2D   \u003d 0;\n    int maxLevel3D   \u003d 0;\n    int maxLevelCube \u003d 0;\n    getMaxLevel(GL_MAX_TEXTURE_SIZE, \u0026maxLevel2D);\n    getMaxLevel(GL_MAX_CUBE_MAP_TEXTURE_SIZE, \u0026maxLevelCube);\n    if (getClientMajorVersion() \u003e\u003d 3)\n    {\n        getMaxLevel(GL_MAX_3D_TEXTURE_SIZE, \u0026maxLevel3D);\n    }\n\n    const auto test \u003d [](GLenum target, int maxValid) {\n        GLint result \u003d 0;\n        glGetTexLevelParameterivANGLE(target, 0, GL_TEXTURE_WIDTH, \u0026result);\n        EXPECT_GL_NO_ERROR() \u003c\u003c \"Target \" \u003c\u003c gl::GLenumToString(gl::GLESEnum::TextureTarget, target)\n                             \u003c\u003c \" Level \" \u003c\u003c 0;\n        glGetTexLevelParameterivANGLE(target, maxValid, GL_TEXTURE_WIDTH, \u0026result);\n        EXPECT_GL_NO_ERROR() \u003c\u003c \"Target \" \u003c\u003c gl::GLenumToString(gl::GLESEnum::TextureTarget, target)\n                             \u003c\u003c \" Level \" \u003c\u003c maxValid;\n        glGetTexLevelParameterivANGLE(target, -1, GL_TEXTURE_WIDTH, \u0026result);\n        EXPECT_GL_ERROR(GL_INVALID_VALUE)\n            \u003c\u003c \"Target \" \u003c\u003c gl::GLenumToString(gl::GLESEnum::TextureTarget, target) \u003c\u003c \" Level \"\n            \u003c\u003c -1;\n        glGetTexLevelParameterivANGLE(target, maxValid + 1, GL_TEXTURE_WIDTH, \u0026result);\n        EXPECT_GL_ERROR(GL_INVALID_VALUE)\n            \u003c\u003c \"Target \" \u003c\u003c gl::GLenumToString(gl::GLESEnum::TextureTarget, target) \u003c\u003c \" Level \"\n            \u003c\u003c (maxValid + 1);\n    };\n\n    test(GL_TEXTURE_2D, maxLevel2D);\n    test(GL_TEXTURE_CUBE_MAP_NEGATIVE_X, maxLevelCube);\n\n    if (getClientMajorVersion() \u003e\u003d 3 || EnsureGLExtensionEnabled(\"GL_OES_texture_3d\"))\n    {\n        test(GL_TEXTURE_3D, maxLevel3D);\n    }\n\n    if ((getClientMajorVersion() \u003e\u003d 3 \u0026\u0026 getClientMinorVersion() \u003e\u003d 1) ||\n        EnsureGLExtensionEnabled(\"GL_ANGLE_texture_multisample\"))\n    {\n        test(GL_TEXTURE_2D_MULTISAMPLE, 0);\n    }\n\n    if ((getClientMajorVersion() \u003e\u003d 3 \u0026\u0026 getClientMinorVersion() \u003e\u003d 2) ||\n        EnsureGLExtensionEnabled(\"GL_OES_texture_storage_multisample_2d_array\"))\n    {\n        test(GL_TEXTURE_2D_MULTISAMPLE_ARRAY, 0);\n    }\n\n    if ((getClientMajorVersion() \u003e\u003d 3 \u0026\u0026 getClientMinorVersion() \u003e\u003d 2) ||\n        (EnsureGLExtensionEnabled(\"GL_EXT_texture_buffer\") ||\n         EnsureGLExtensionEnabled(\"GL_OES_texture_buffer\")))\n    {\n        test(GL_TEXTURE_BUFFER, 0);\n    }\n\n    if ((getClientMajorVersion() \u003e\u003d 3 \u0026\u0026 getClientMinorVersion() \u003e\u003d 2) ||\n        (EnsureGLExtensionEnabled(\"GL_EXT_texture_cube_map_array\") ||\n         EnsureGLExtensionEnabled(\"GL_OES_texture_cube_map_array\")))\n    {\n        test(GL_TEXTURE_CUBE_MAP_ARRAY, maxLevelCube);\n    }\n}\n```",
       "revId": "406b99139cf4b0c3ea6955cb3dc91a760ee22b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a628587e_cbaaac38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-11-28T12:43:07Z",
+      "side": 1,
+      "message": "Oops, I forgot to include a 2D array case, please add it before the 3D case.\n```\n    if (getClientMajorVersion() \u003e\u003d 3)\n    {\n        test(GL_TEXTURE_2D_ARRAY, maxLevel2D);\n    }\n```",
+      "parentUuid": "3aee47a2_beca8659",
+      "revId": "406b99139cf4b0c3ea6955cb3dc91a760ee22b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
