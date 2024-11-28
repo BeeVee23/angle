@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f47168_c823cdfe",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-28T15:56:43Z",
+      "side": 1,
+      "message": "Unfortunate, but I don\u0027t have a good solution 😞",
+      "revId": "29ef2533ddfb1ccedb0cd731bdc415a387eb98c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a90dac4_46ab3f93",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-28T15:56:43Z",
+      "side": 1,
+      "message": "`WeakPtr` never `destroy()`s, it shouldn\u0027t need the device, no?",
+      "revId": "29ef2533ddfb1ccedb0cd731bdc415a387eb98c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
