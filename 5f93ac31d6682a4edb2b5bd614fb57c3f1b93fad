@@ -16,6 +16,24 @@
       "message": "Thanks Yuly. I talked with Nico about this, and apparently this is already fixed upstream. I decided to wait for llvm to roll more in Chromium and this should have fixed itself. It didn\u0027t get fixed, or did llvm not roll?",
       "revId": "5f93ac31d6682a4edb2b5bd614fb57c3f1b93fad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cce94a_97da2e8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-28T16:27:36Z",
+      "side": 1,
+      "message": "I understand the fix is https://github.com/llvm/llvm-project/pull/117764?\nLooks like it didn\u0027t land yet.",
+      "parentUuid": "e5cea1e0_c63eee05",
+      "revId": "5f93ac31d6682a4edb2b5bd614fb57c3f1b93fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
