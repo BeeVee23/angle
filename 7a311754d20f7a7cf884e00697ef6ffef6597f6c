@@ -214,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29b0c49b_c00174ea",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-11-28T09:47:06Z",
+      "side": 1,
+      "message": "Thanks, it works now. Could I also add EGL_SYNC_CONDITION to the switch case? It is a valid attribute if type \u003d\u003d EGL_SYNC_METAL_SHARED_EVENT_ANGLE.",
+      "parentUuid": "2e3e7b1a_2c68aa92",
+      "range": {
+        "startLine": 1376,
+        "startChar": 27,
+        "endLine": 1378,
+        "endChar": 46
+      },
+      "revId": "7a311754d20f7a7cf884e00697ef6ffef6597f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acbb9075_15508273",
         "filename": "src/libANGLE/validationEGL.cpp",
         "patchSetId": 2
