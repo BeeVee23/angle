@@ -10,7 +10,7 @@
   "scripts/gl_angle_ext.xml":
     "b63b35cce3edd88219d2ffd0a78c708d",
   "scripts/registry_xml.py":
-    "ab677891251017311bb85befb0f07233",
+    "8e24ba4305f7a5fcb1b4536725379b3d",
   "src/common/entry_points_enum_autogen.cpp":
     "66dfe8e3599d74090c53d52e1e774600",
   "src/common/entry_points_enum_autogen.h":
@@ -30,7 +30,7 @@
   "src/libANGLE/Context_gles_3_2_autogen.h":
     "cf9900e0067812fc6773e8ae4664da33",
   "src/libANGLE/Context_gles_ext_autogen.h":
-    "33f092848b07673056525ce9943f6751",
+    "73145b89d5ed0bf9f980e5f3d30029a5",
   "src/libANGLE/capture/capture_egl_autogen.cpp":
     "330861bd692183c0973402af31adbcd6",
   "src/libANGLE/capture/capture_egl_autogen.h":
@@ -58,7 +58,7 @@
   "src/libANGLE/capture/capture_gles_ext_autogen.cpp":
     "e272db5131e0e73ada9a36cd5ec8bf16",
   "src/libANGLE/capture/capture_gles_ext_autogen.h":
-    "ad8eedd24f3534afe89076de7ecb86fd",
+    "37804f4249cd08d04655e8084abbf61b",
   "src/libANGLE/context_private_call_autogen.h":
     "faa8cc9fc573c8f138d6c057a50467be",
   "src/libANGLE/validationCL_autogen.h":
@@ -76,7 +76,7 @@
   "src/libANGLE/validationES3_autogen.h":
     "29b3f384a582a4ffd45a898a481839fd",
   "src/libANGLE/validationESEXT_autogen.h":
-    "988b85257c8531af445a0bc3f404b97a",
+    "c622282997e8d5a17155b6973b8d1905",
   "src/libEGL/libEGL_autogen.cpp":
     "9f99287bd11f1080c4419406a84e43f8",
   "src/libEGL/libEGL_autogen.def":
@@ -124,17 +124,17 @@
   "src/libGLESv2/entry_points_gles_3_2_autogen.h":
     "647f932a299cdb4726b60bbba059f0d2",
   "src/libGLESv2/entry_points_gles_ext_autogen.cpp":
-    "ea5df3276e3592bcbb4b0402ce34b57e",
+    "106f799c810d35f7f9e6bfe48f39432a",
   "src/libGLESv2/entry_points_gles_ext_autogen.h":
-    "89e928f43309e0dca5603ee1ca1c7b45",
+    "c82d083a2daa8bd3ca443ddb839db6b6",
   "src/libGLESv2/libGLESv2_autogen.cpp":
-    "759e5aa6ecfa3b025aba4b29ad1e3845",
+    "7a27e053b7d3e1cae08276cb33fc23c9",
   "src/libGLESv2/libGLESv2_autogen.def":
-    "edaefbcbbed23e44ca49fa4b9b061061",
+    "03c44761ea49ef3ca7005843a9e91451",
   "src/libGLESv2/libGLESv2_no_capture_autogen.def":
-    "2113401b3928073e82aaf6edf01fa2e3",
+    "447ae6cad042853be2222702397f69bb",
   "src/libGLESv2/libGLESv2_with_capture_autogen.def":
-    "7b271937cb3e361d085b56ff7e73f09a",
+    "9ad06e149e106e3a462fdb843de1e513",
   "src/libOpenCL/libOpenCL_autogen.cpp":
     "10849978c910dc1af5dd4f0c815d1581",
   "third_party/EGL-Registry/src/api/egl.xml":
