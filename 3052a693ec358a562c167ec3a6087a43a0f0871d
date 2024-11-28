@@ -200,6 +200,30 @@
       },
       "revId": "3052a693ec358a562c167ec3a6087a43a0f0871d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc284f0_721de3d9",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7304,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-28T01:23:22Z",
+      "side": 1,
+      "message": "Mark resolved since change is in other CL.",
+      "parentUuid": "bee63950_e7c43c4d",
+      "range": {
+        "startLine": 7304,
+        "startChar": 67,
+        "endLine": 7304,
+        "endChar": 90
+      },
+      "revId": "3052a693ec358a562c167ec3a6087a43a0f0871d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
