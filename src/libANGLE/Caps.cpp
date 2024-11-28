@@ -1052,11 +1052,11 @@ Caps GenerateMinimumCaps(const Version &clientVersion, const Extensions &extensi
     {
         // Table 6.28
         caps.maxElementIndex       = (1 << 24) - 1;
-        caps.max3DTextureSize      = 256;
-        caps.max2DTextureSize      = 2048;
+        caps.max3DTextureSize      = 4096;
+        caps.max2DTextureSize      = 4096;
         caps.maxArrayTextureLayers = 256;
         caps.maxLODBias            = 2.0f;
-        caps.maxCubeMapTextureSize = 2048;
+        caps.maxCubeMapTextureSize = 4096;
         caps.maxRenderbufferSize   = 2048;
         caps.maxDrawBuffers        = 4;
         caps.maxColorAttachments   = 4;
@@ -1107,7 +1107,7 @@ Caps GenerateMinimumCaps(const Version &clientVersion, const Extensions &extensi
         caps.uniformBufferOffsetAlignment = 256;
         caps.maxCombinedUniformBlocks     = 24;
         caps.maxVaryingComponents         = 60;
-        caps.maxVaryingVectors            = 15;
+        caps.maxVaryingVectors            = 17;
         caps.maxCombinedTextureImageUnits = 32;
 
         // Table 6.34
@@ -1164,7 +1164,7 @@ Caps GenerateMinimumCaps(const Version &clientVersion, const Extensions &extensi
         // Table 20.46
         caps.maxUniformBufferBindings         = 36;
         caps.maxCombinedTextureImageUnits     = 48;
-        caps.maxCombinedShaderOutputResources = 4;
+        caps.maxCombinedShaderOutputResources = 16;
 
         // Table 20.47
         caps.maxUniformLocations                = 1024;
@@ -1173,10 +1173,10 @@ Caps GenerateMinimumCaps(const Version &clientVersion, const Extensions &extensi
         caps.maxCombinedAtomicCounterBuffers    = 1;
         caps.maxCombinedAtomicCounters          = 8;
         caps.maxImageUnits                      = 4;
-        caps.maxCombinedImageUniforms           = 4;
+        caps.maxCombinedImageUniforms           = 8;
         caps.maxShaderStorageBufferBindings     = 4;
         caps.maxShaderStorageBlockSize          = 1 << 27;
-        caps.maxCombinedShaderStorageBlocks     = 4;
+        caps.maxCombinedShaderStorageBlocks     = 8;
         caps.shaderStorageBufferOffsetAlignment = 256;
     }
 
