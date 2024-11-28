@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38fee64f_d251d4b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2024-11-28T09:45:42Z",
+      "side": 1,
+      "message": "Hi Shahbaz and Charlie, \nSeems before +1/+2 there are new merge conflicts(only related with hash values in *.json files) generated and the patch did not merged. Now I have rebased the patch and pushed it again，and maybe you need to add an extra +1/+2. Thanks a lot!",
+      "revId": "b3ace24013189db0c11099b175820b1cf55b0df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
