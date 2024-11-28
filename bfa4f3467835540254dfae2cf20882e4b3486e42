@@ -34,6 +34,24 @@
       "parentUuid": "3336207c_450b9d2e",
       "revId": "bfa4f3467835540254dfae2cf20882e4b3486e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00f62a3_ed583e7b",
+        "filename": "src/libANGLE/Caps.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-11-28T02:34:53Z",
+      "side": 1,
+      "message": "Moved it!\n\nThe spec is updated and everything else is cleaned up, so I think this CL is ready for a serious review now.",
+      "parentUuid": "c7bfd263_06de0c3f",
+      "revId": "bfa4f3467835540254dfae2cf20882e4b3486e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
