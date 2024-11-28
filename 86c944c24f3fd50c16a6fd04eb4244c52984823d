@@ -200,6 +200,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b30fa892_f8507356",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-28T17:09:59Z",
+      "side": 1,
+      "message": "\u003e I used this function assuming it will always do a cleanup...\n\nThat\u0027s my understanding as well, same as what Charlie said \"finishOneCommandBatchAndCleanup is called from places where memory allocation failed. We try to do clean up and then retry and hopefully allocation will success.\"\n\nIt looks like we all agree here.\n\n\u003e  I think it is not doing right if it is skips getRenderer()-\u003ecleanupGarbage() call just because mInFlightCommands is happens to be empty.\n\nI believe we all agree on this too.\n\n\u003e I still think that there is nothing wrong to finish last batch for simplicity...\n\u003e\n\u003e Shahbaz told me recently - try not to fix the problem if there is no problem)\n\nIndeed, it\u0027s probably not a big deal to finish a batch anyway; we\u0027re already in OOM situation. Patchset 3 was fine for that purpose, I prefer that over Patchset 4.\n\n---\n\nIf I may suggest, we could probably do what everyone wants and also make the code cleaner. The purpose of the function is to free up memory, but the name forcefully suggests it must finish a batch. How about making the function something like this (pseudocode)?\n\n```\n... freeUpMemory(..., bool *anyMemoryFreed)\n{\n    collect_garbage(anyMemoryFreed);\n    \n    while (!*anyMemoryFreed \u0026\u0026 !mInFlightCommands.empty())\n    {\n        // No garbage to clean up, forcefully finish the oldest batch\n        finish_oldest_batch();\n        collect_garbage(anyMemoryFreed);\n    }\n}\n```\n\nThat means no `finish` is done if there\u0027s memory to be freed right away (what Charlie suggests), cleanup is called regardless of whether there are in-flight commands (what Igor was trying to do), and the function is clear about what it does; free up memory.",
+      "parentUuid": "61f52da8_decbd3a6",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82230516_30ba3d73",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 1
