@@ -16,6 +16,41 @@
       "message": "If it\u0027s okay, could you give me a +2?",
       "revId": "9537c5b4d5ec4459d192ea4690b45ec03c2ad838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "669fa2e1_6184497b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-28T16:47:01Z",
+      "side": 1,
+      "message": "The change LGTM, I\u0027ve pinged Alexey for his +2",
+      "parentUuid": "7de595f9_3f1a90cc",
+      "revId": "9537c5b4d5ec4459d192ea4690b45ec03c2ad838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87c8c02_8eead798",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2859,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-11-28T16:47:01Z",
+      "side": 1,
+      "message": "Super nit:\n\n```suggestion\n// - VK_EXT_texture_compression_astc_hdr:    textureCompressionASTC_HDR (feature)\n```",
+      "revId": "9537c5b4d5ec4459d192ea4690b45ec03c2ad838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
