@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f41091_7040aaf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-29T16:34:43Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e24c22c8951cc811be8d2e9ea6d1015c9e2effa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eccebe7_700bc6ca",
@@ -31,6 +48,24 @@
       "writtenOn": "2024-11-29T14:41:54Z",
       "side": 1,
       "message": "@geofflang@chromium.org, doesn\u0027t this need `ExtsOnly(\"GL_OES_required_internalformat\")` here too?",
+      "revId": "e24c22c8951cc811be8d2e9ea6d1015c9e2effa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91d26ea_c71e6177",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-11-29T16:34:43Z",
+      "side": 1,
+      "message": "Yes, `ExtsOnly(\"GL_EXT_texture_type_2_10_10_10_REV\")` should become `ExtsOnly(\"GL_EXT_texture_type_2_10_10_10_REV GL_OES_required_internalformat\")`",
+      "parentUuid": "8eccebe7_700bc6ca",
       "revId": "e24c22c8951cc811be8d2e9ea6d1015c9e2effa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
