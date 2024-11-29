@@ -1184,7 +1184,7 @@ void Context::deleteTexture(TextureID textureID)
             {
                 if (pls->getPlane(i).getTextureID() == textureID)
                 {
-                    endPixelLocalStorageWithStoreOpsStore();
+                    endPixelLocalStorageImplicit();
                     break;
                 }
             }
@@ -1255,8 +1255,12 @@ void Context::deleteFramebuffer(FramebufferID framebufferID)
     std::unique_ptr<PixelLocalStorage> plsToDelete;
 
     Framebuffer *framebuffer = mState.mFramebufferManager->getFramebuffer(framebufferID);
-    if (framebuffer)
+    if (framebuffer != nullptr)
     {
+        if (framebuffer == mState.getDrawFramebuffer())
+        {
+            endPixelLocalStorageImplicit();
+        }
         plsToDelete = framebuffer->detachPixelLocalStorage();
         detachFramebuffer(framebufferID);
     }
@@ -1265,7 +1269,7 @@ void Context::deleteFramebuffer(FramebufferID framebufferID)
 
     // Delete the pixel local storage GL objects after the framebuffer, in order to avoid any
     // potential trickyness with orphaning.
-    if (plsToDelete)
+    if (plsToDelete != nullptr)
     {
         plsToDelete->deleteContextObjects(this);
     }
@@ -1478,6 +1482,7 @@ void Context::bindReadFramebuffer(FramebufferID framebufferHandle)
 
 void Context::bindDrawFramebuffer(FramebufferID framebufferHandle)
 {
+    endPixelLocalStorageImplicit();
     endTilingImplicit();
     Framebuffer *framebuffer = mState.mFramebufferManager->checkFramebufferAllocation(
         mImplementation.get(), this, framebufferHandle);
@@ -5138,6 +5143,11 @@ void Context::framebufferTexture2D(GLenum target,
                                    TextureID texture,
                                    GLint level)
 {
+    if (target != GL_READ_FRAMEBUFFER)
+    {
+        endPixelLocalStorageImplicit();
+    }
+
     Framebuffer *framebuffer = mState.getTargetFramebuffer(target);
     ASSERT(framebuffer);
 
@@ -5162,6 +5172,11 @@ void Context::framebufferTexture3D(GLenum target,
                                    GLint level,
                                    GLint zoffset)
 {
+    if (target != GL_READ_FRAMEBUFFER)
+    {
+        endPixelLocalStorageImplicit();
+    }
+
     Framebuffer *framebuffer = mState.getTargetFramebuffer(target);
     ASSERT(framebuffer);
 
@@ -5184,6 +5199,11 @@ void Context::framebufferRenderbuffer(GLenum target,
                                       GLenum renderbuffertarget,
                                       RenderbufferID renderbuffer)
 {
+    if (target != GL_READ_FRAMEBUFFER)
+    {
+        endPixelLocalStorageImplicit();
+    }
+
     Framebuffer *framebuffer = mState.getTargetFramebuffer(target);
     ASSERT(framebuffer);
 
@@ -5209,6 +5229,11 @@ void Context::framebufferTextureLayer(GLenum target,
                                       GLint level,
                                       GLint layer)
 {
+    if (target != GL_READ_FRAMEBUFFER)
+    {
+        endPixelLocalStorageImplicit();
+    }
+
     Framebuffer *framebuffer = mState.getTargetFramebuffer(target);
     ASSERT(framebuffer);
 
@@ -5233,6 +5258,11 @@ void Context::framebufferTextureMultiview(GLenum target,
                                           GLint baseViewIndex,
                                           GLsizei numViews)
 {
+    if (target != GL_READ_FRAMEBUFFER)
+    {
+        endPixelLocalStorageImplicit();
+    }
+
     Framebuffer *framebuffer = mState.getTargetFramebuffer(target);
     ASSERT(framebuffer);
 
@@ -5264,6 +5294,11 @@ void Context::framebufferTextureMultiview(GLenum target,
 
 void Context::framebufferTexture(GLenum target, GLenum attachment, TextureID texture, GLint level)
 {
+    if (target != GL_READ_FRAMEBUFFER)
+    {
+        endPixelLocalStorageImplicit();
+    }
+
     Framebuffer *framebuffer = mState.getTargetFramebuffer(target);
     ASSERT(framebuffer);
 
@@ -5285,6 +5320,7 @@ void Context::framebufferTexture(GLenum target, GLenum attachment, TextureID tex
 
 void Context::drawBuffers(GLsizei n, const GLenum *bufs)
 {
+    endPixelLocalStorageImplicit();
     Framebuffer *framebuffer = mState.getDrawFramebuffer();
     ASSERT(framebuffer);
     framebuffer->setDrawBuffers(n, bufs);
@@ -6421,6 +6457,11 @@ void Context::framebufferTexture2DMultisample(GLenum target,
                                               GLint level,
                                               GLsizei samples)
 {
+    if (target != GL_READ_FRAMEBUFFER)
+    {
+        endPixelLocalStorageImplicit();
+    }
+
     Framebuffer *framebuffer = mState.getTargetFramebuffer(target);
     ASSERT(framebuffer);
 
@@ -6471,6 +6512,11 @@ void Context::getFramebufferParameterivRobust(GLenum target,
 
 void Context::framebufferParameteri(GLenum target, GLenum pname, GLint param)
 {
+    if (target != GL_READ_FRAMEBUFFER)
+    {
+        endPixelLocalStorageImplicit();
+    }
+
     Framebuffer *framebuffer = mState.getTargetFramebuffer(target);
     SetFramebufferParameteri(this, framebuffer, pname, param);
 }
@@ -8926,6 +8972,7 @@ void Context::importSemaphoreZirconHandle(SemaphoreID semaphore,
 
 void Context::framebufferMemorylessPixelLocalStorage(GLint plane, GLenum internalformat)
 {
+    endPixelLocalStorageImplicit();
     Framebuffer *framebuffer = mState.getDrawFramebuffer();
     ASSERT(framebuffer);
     PixelLocalStorage &pls = framebuffer->getPixelLocalStorage(this);
@@ -8945,6 +8992,7 @@ void Context::framebufferTexturePixelLocalStorage(GLint plane,
                                                   GLint level,
                                                   GLint layer)
 {
+    endPixelLocalStorageImplicit();
     Framebuffer *framebuffer = mState.getDrawFramebuffer();
     ASSERT(framebuffer);
     PixelLocalStorage &pls = framebuffer->getPixelLocalStorage(this);
@@ -9001,17 +9049,20 @@ void Context::endPixelLocalStorage(GLsizei n, const GLenum storeops[])
     ASSERT(framebuffer);
     PixelLocalStorage &pls = framebuffer->getPixelLocalStorage(this);
 
-    pls.end(this, storeops);
+    ASSERT(n == mState.getPixelLocalStorageActivePlanes());
     mState.setPixelLocalStorageActivePlanes(0);
+    pls.end(this, n, storeops);
 }
 
-void Context::endPixelLocalStorageWithStoreOpsStore()
+void Context::endPixelLocalStorageImplicit()
 {
     GLsizei n = mState.getPixelLocalStorageActivePlanes();
-    ASSERT(n >= 1);
-    angle::FixedVector<GLenum, IMPLEMENTATION_MAX_PIXEL_LOCAL_STORAGE_PLANES> storeops(
-        n, GL_STORE_OP_STORE_ANGLE);
-    endPixelLocalStorage(n, storeops.data());
+    if (n != 0)
+    {
+        angle::FixedVector<GLenum, IMPLEMENTATION_MAX_PIXEL_LOCAL_STORAGE_PLANES> storeops(
+            n, GL_STORE_OP_STORE_ANGLE);
+        endPixelLocalStorage(n, storeops.data());
+    }
 }
 
 bool Context::areBlobCacheFuncsSet() const

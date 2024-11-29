@@ -104,6 +104,10 @@ PLS_ALLOW_LIST = {
     "ProvokingVertexANGLE",
     "FenceSync",
     "FlushMappedBufferRange",
+    "BindFramebuffer",
+    "FramebufferMemorylessPixelLocalStorageANGLE",
+    "FramebufferRenderbuffer",
+    "DrawBuffers",
 }
 PLS_ALLOW_WILDCARDS = [
     "BlendEquationSeparatei*",
@@ -134,6 +138,8 @@ PLS_ALLOW_WILDCARDS = [
     "TexParameter*",
     "Uniform*",
     "VertexAttrib*",
+    "FramebufferTexture*",
+    "FramebufferParameter*",
 ]
 
 # These are the entry points which purely set state in the current context with
