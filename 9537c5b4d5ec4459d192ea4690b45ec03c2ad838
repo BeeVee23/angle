@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0870d92a_0e271ccf",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-29T10:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c0b2ec1_28f4edbd",
+      "range": {
+        "startLine": 578,
+        "startChar": 4,
+        "endLine": 578,
+        "endChar": 20
+      },
+      "revId": "9537c5b4d5ec4459d192ea4690b45ec03c2ad838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b96263c_da7482e4",
@@ -94,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15a60c9_8209afda",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-29T10:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e89bdb_367ce015",
+      "revId": "9537c5b4d5ec4459d192ea4690b45ec03c2ad838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a87c8c02_8eead798",
@@ -107,6 +149,24 @@
       "writtenOn": "2024-11-28T16:47:01Z",
       "side": 1,
       "message": "Super nit:\n\n```suggestion\n// - VK_EXT_texture_compression_astc_hdr:    textureCompressionASTC_HDR (feature)\n```",
+      "revId": "9537c5b4d5ec4459d192ea4690b45ec03c2ad838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69b40a6_8149a896",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2859,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2024-11-29T10:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a87c8c02_8eead798",
       "revId": "9537c5b4d5ec4459d192ea4690b45ec03c2ad838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
