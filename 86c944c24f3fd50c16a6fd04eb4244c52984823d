@@ -218,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf4230b3_33368dea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-29T12:48:13Z",
+      "side": 1,
+      "message": "\u003e It looks like we all agree here.\n\nIt is because of the below, I assumed Charlie wanted to keep `finishOneCommandBatchAndCleanup` as it is - \"doing right thing\".\n\n\u003e If we do that, then finishOneCommandBatchAndCleanup actually is doing \nright thing, you have to have new things finished in order for it to be meaningful. \n\nI guess I misunderstood the message.\n\n\u003e How about making the function something like this (pseudocode)?\n\nActually I was also thinking about this, but I guess did not propose it.\n\nI believe I rejected this idea because it also requires modifying the `Renderer::cleanupGarbage()` to return the `anyMemoryFreed` - which is adding complexity (and I was afraid that you may not like it). IMO this change deserves a separate CL.\n\nI will revert to patchset 3 for now. Let\u0027s just fix the bug in `finishOneCommandBatchAndCleanupImplLocked()` and do the optimization in a separate CL.",
+      "parentUuid": "b30fa892_f8507356",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82230516_30ba3d73",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 1
