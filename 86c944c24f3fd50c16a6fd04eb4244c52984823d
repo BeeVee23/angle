@@ -236,6 +236,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acf78a79_76ecf3e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-11-29T13:10:21Z",
+      "side": 1,
+      "message": "\u003e Indeed, it\u0027s probably not a big deal to finish a batch anyway; we\u0027re already in OOM situation. Patchset 3 was fine for that purpose, I prefer that over Patchset 4.\n\nThere is a point in favor of the Patchset 4.\n\nWhen functions are separate, `Renderer::cleanupGarbage()` is called without holding the `CommandQueue::mMutex`. Look at `CommandQueue::postSubmitCheck()` in the Patchset 4 for example.\n\nI will still go with Patchset 3 as it is just fixes the bug and do any refactoring/optimization in a separate CL.",
+      "parentUuid": "bf4230b3_33368dea",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82230516_30ba3d73",
         "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
         "patchSetId": 1
