@@ -1083,14 +1083,13 @@ bool Framebuffer::detachMatchingAttachment(Context *context,
     if (attachment->isAttached() && attachment->type() == matchType && attachment->id() == matchId)
     {
         const State &contextState = context->getState();
-        if (contextState.getPixelLocalStorageActivePlanes() != 0 &&
-            this == contextState.getDrawFramebuffer())
+        if (this == contextState.getDrawFramebuffer())
         {
             // If a (renderbuffer, texture) object is deleted while its image is attached to the
             // currently bound draw framebuffer object, and pixel local storage is active, then it
             // is as if EndPixelLocalStorageANGLE() had been called with
             // <n>=PIXEL_LOCAL_STORAGE_ACTIVE_PLANES_ANGLE and <storeops> of STORE_OP_STORE_ANGLE.
-            context->endPixelLocalStorageWithStoreOpsStore();
+            context->endPixelLocalStorageImplicit();
         }
         // We go through resetAttachment to make sure that all the required bookkeeping will be done
         // such as updating enabled draw buffer state.
