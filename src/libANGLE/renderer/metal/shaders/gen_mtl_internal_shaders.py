@@ -100,7 +100,7 @@ def generate_combined_metal_src(metal_src_files):
     args = [clang]
     if not os.name == 'nt':
         args += ['-xc++']
-    args += ['-E', temp_fname]
+    args += ['-E', '-P', temp_fname]
 
     combined_source = subprocess.check_output(args)
     os.remove(temp_fname)
