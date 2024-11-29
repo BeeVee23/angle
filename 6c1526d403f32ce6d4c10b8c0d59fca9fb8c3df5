@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb05d006_20c0e319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-11-29T18:42:12Z",
+      "side": 1,
+      "message": "Shabi, PTAL.\nI think this is ready to go.\nLast PS only had 1 failing test, because I\u0027ve skipped it only on OPENGL but not GLES.\nhttps://ci.chromium.org/ui/p/angle/builders/try/win-exp-test/47/overview",
+      "revId": "6c1526d403f32ce6d4c10b8c0d59fca9fb8c3df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
