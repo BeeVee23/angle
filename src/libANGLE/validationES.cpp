@@ -1752,15 +1752,39 @@ bool ValidateBlitFramebufferParameters(const Context *context,
 
     if (mask & GL_COLOR_BUFFER_BIT)
     {
-        const FramebufferAttachment *readColorBuffer = readFramebuffer->getReadColorAttachment();
-        const Extensions &extensions                 = context->getExtensions();
+        const Extensions &extensions = context->getExtensions();
+
+        size_t drawBufferStateCount =
+            static_cast<GLint>(drawFramebuffer->getDrawbufferStateCount());
+        GLint firstActivePLSDrawBuffer;
+        if (context->getPrivateState().hasActivelyOverriddenPLSDrawBuffers(
+                &firstActivePLSDrawBuffer))
+        {
+            // If pixel local stoage is active, it will be implicitly disabled and the overridden
+            // draw buffers will be detached. So only validate the non-PLS draw buffers.
+            drawBufferStateCount = firstActivePLSDrawBuffer;
+        }
+
+        const FramebufferAttachment *readColorBuffer;
+        if (readFramebuffer == context->getState().getDrawFramebuffer() &&
+            context->getPrivateState().isActivelyOverriddenPLSDrawBuffer(
+                readFramebuffer->getState().getReadIndex()))
+        {
+            // Pixel local storage does not allow color attachments on or after
+            // firstActivePLSDrawBuffer. So from the clien't perspective, there is no read buffer
+            // here (even if internally the draw buffer is being used for pixel local storage).
+            readColorBuffer = nullptr;
+        }
+        else
+        {
+            readColorBuffer = readFramebuffer->getReadColorAttachment();
+        }
 
         if (readColorBuffer)
         {
             const Format &readFormat = readColorBuffer->getFormat();
 
-            for (size_t drawbufferIdx = 0;
-                 drawbufferIdx < drawFramebuffer->getDrawbufferStateCount(); ++drawbufferIdx)
+            for (size_t drawbufferIdx = 0; drawbufferIdx < drawBufferStateCount; ++drawbufferIdx)
             {
                 const FramebufferAttachment *attachment =
                     drawFramebuffer->getDrawBuffer(drawbufferIdx);
@@ -3142,7 +3166,21 @@ bool ValidateStateQuery(const Context *context,
                 return false;
             }
 
-            const FramebufferAttachment *attachment = readFramebuffer->getReadColorAttachment();
+            const FramebufferAttachment *attachment;
+            if (readFramebuffer == context->getState().getDrawFramebuffer() &&
+                context->getPrivateState().isActivelyOverriddenPLSDrawBuffer(
+                    readFramebuffer->getState().getReadIndex()))
+            {
+                // Pixel local storage does not allow color attachments on or after
+                // firstActivePLSDrawBuffer. So from the clien't perspective, there is no read
+                // buffer here (even if internally the draw buffer is being used for pixel local
+                // storage).
+                attachment = nullptr;
+            }
+            else
+            {
+                attachment = readFramebuffer->getReadColorAttachment();
+            }
             if (!attachment)
             {
                 ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kReadBufferNotAttached);
@@ -4012,7 +4050,20 @@ bool ValidateCopyTexImageParametersBase(const Context *context,
     // In OpenGL ES it is undefined what happens when an operation tries to read from a missing
     // attachment and WebGL defines it to be an error. We do the check unconditionally as the
     // situation is an application error that would lead to a crash in ANGLE.
-    const FramebufferAttachment *source = readFramebuffer->getReadColorAttachment();
+    const FramebufferAttachment *source;
+    if (readFramebuffer == context->getState().getDrawFramebuffer() &&
+        context->getPrivateState().isActivelyOverriddenPLSDrawBuffer(
+            readFramebuffer->getState().getReadIndex()))
+    {
+        // Pixel local storage does not allow color attachments on or after
+        // firstActivePLSDrawBuffer. So from the clien't perspective, there is no read buffer here
+        // (even if internally the draw buffer is being used for pixel local storage).
+        source = nullptr;
+    }
+    else
+    {
+        source = readFramebuffer->getReadColorAttachment();
+    }
     if (source == nullptr)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kMissingReadAttachment);
@@ -7590,7 +7641,7 @@ bool ValidateReadPixelsBase(const Context *context,
         return false;
     }
 
-    const FramebufferAttachment *readBuffer = nullptr;
+    const FramebufferAttachment *readBuffer;
     switch (format)
     {
         case GL_DEPTH_COMPONENT:
@@ -7601,7 +7652,20 @@ bool ValidateReadPixelsBase(const Context *context,
             readBuffer = readFramebuffer->getStencilOrDepthStencilAttachment();
             break;
         default:
-            readBuffer = readFramebuffer->getReadColorAttachment();
+            if (readFramebuffer == context->getState().getDrawFramebuffer() &&
+                context->getPrivateState().isActivelyOverriddenPLSDrawBuffer(
+                    readFramebuffer->getState().getReadIndex()))
+            {
+                // Pixel local storage does not allow color attachments on or after
+                // firstActivePLSDrawBuffer. So from the clien't perspective, there is no read
+                // buffer here (even if internally the draw buffer is being used for pixel local
+                // storage).
+                readBuffer = nullptr;
+            }
+            else
+            {
+                readBuffer = readFramebuffer->getReadColorAttachment();
+            }
             break;
     }
 
