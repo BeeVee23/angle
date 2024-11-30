@@ -212,6 +212,24 @@
       "parentUuid": "79bb78be_8bf82704",
       "revId": "6dd60bd72e561ff73c065818811fa91414fc123d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cca001_08f08a07",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-11-30T01:20:30Z",
+      "side": 1,
+      "message": "I just put these back where the were and instead converted:\n\n```\nglEnable(GL_BLEND);\n```\n\nLiterally to:\n\n```\nfor (int i \u003d 0; i \u003c firstPLSDrawBuffer; ++i)\n    glEnablei(GL_BLEND, i);\n```\n\nWhile PLS is active.",
+      "parentUuid": "257b9484_63477e86",
+      "revId": "6dd60bd72e561ff73c065818811fa91414fc123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
