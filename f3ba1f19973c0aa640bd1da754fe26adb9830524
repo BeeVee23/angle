@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1915c00d_f6ce33f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-02T18:42:47Z",
+      "side": 1,
+      "message": "```suggestion\nBug: angleproject:42266581\n```",
+      "revId": "f3ba1f19973c0aa640bd1da754fe26adb9830524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c77403b_19863a21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-02T18:42:47Z",
+      "side": 1,
+      "message": "Thanks! The change is good to land and harmless, let\u0027s land it.\n\nI wonder if throttling with single-buffer mode is correct though? If the app does tiny `glFlush`es, it _looks_ to ANGLE like it\u0027s \"presenting\", and we throttle it, but probably shouldn\u0027t. Maybe we should disable throttling for single-buffer mode in a follow up?",
+      "revId": "f3ba1f19973c0aa640bd1da754fe26adb9830524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
