@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfef545a_b8f4006c",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-02T16:37:03Z",
+      "side": 1,
+      "message": "Is this condition inverted?\n\n```suggestion\n            if (display-\u003egetExtensions().mutableRenderBufferKHR)\n```",
+      "revId": "358200c76ccaf70f641aa541705fdb7e00876dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
