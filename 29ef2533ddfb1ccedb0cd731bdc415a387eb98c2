@@ -51,6 +51,24 @@
       "parentUuid": "0a90dac4_46ab3f93",
       "revId": "29ef2533ddfb1ccedb0cd731bdc415a387eb98c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d51b9a_fdebb643",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-02T19:13:26Z",
+      "side": 1,
+      "message": "Device is now removed from WeakPtr. It is passed in from `SharedPtr(VkDevice device, const WeakPtr\u003cT\u003e \u0026other)` directly.",
+      "parentUuid": "1a5db14f_30cbfe78",
+      "revId": "29ef2533ddfb1ccedb0cd731bdc415a387eb98c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
