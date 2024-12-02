@@ -72,9 +72,18 @@ CLDeviceVk::CLDeviceVk(const cl::Device &device, vk::Renderer *renderer)
     };
     mInfoUInt = {
         {cl::DeviceInfo::VendorID, props.vendorID},
-        {cl::DeviceInfo::MaxReadImageArgs, props.limits.maxPerStageDescriptorSampledImages},
-        {cl::DeviceInfo::MaxWriteImageArgs, props.limits.maxPerStageDescriptorStorageImages},
-        {cl::DeviceInfo::MaxReadWriteImageArgs, props.limits.maxPerStageDescriptorStorageImages},
+        {cl::DeviceInfo::MaxReadImageArgs,
+         props.limits.maxPerStageDescriptorSampledImages == UINT_MAX
+             ? cl::IMPLEMENATION_MAX_READ_IMAGES
+             : props.limits.maxPerStageDescriptorSampledImages},
+        {cl::DeviceInfo::MaxWriteImageArgs,
+         props.limits.maxPerStageDescriptorStorageImages == UINT_MAX
+             ? cl::IMPLEMENATION_MAX_WRITE_IMAGES
+             : props.limits.maxPerStageDescriptorStorageImages},
+        {cl::DeviceInfo::MaxReadWriteImageArgs,
+         props.limits.maxPerStageDescriptorStorageImages == UINT_MAX
+             ? cl::IMPLEMENATION_MAX_WRITE_IMAGES
+             : props.limits.maxPerStageDescriptorStorageImages},
         {cl::DeviceInfo::GlobalMemCachelineSize,
          static_cast<cl_uint>(props.limits.nonCoherentAtomSize)},
         {cl::DeviceInfo::Available, CL_TRUE},
@@ -131,6 +140,22 @@ CLDeviceVk::CLDeviceVk(const cl::Device &device, vk::Renderer *renderer)
         {cl::DeviceInfo::SubGroupIndependentForwardProgress, CL_FALSE},
         {cl::DeviceInfo::WorkGroupCollectiveFunctionsSupport, CL_FALSE},
     };
+
+    if (props.limits.maxPerStageDescriptorSampledImages == UINT_MAX)
+    {
+        WARN() << "CL_DEVICE_MAX_READ_IMAGE_ARGS: Reported UINT_MAX for max read image args, "
+                  "setting the limit to CL spec minimum - "
+               << cl::IMPLEMENATION_MAX_READ_IMAGES;
+    }
+    if (props.limits.maxPerStageDescriptorStorageImages == UINT_MAX)
+    {
+        WARN() << "CL_DEVICE_MAX_WRITE_IMAGE_ARGS: Reported UINT_MAX for max write image args, "
+                  "setting the limit to CL spec minimum - "
+               << cl::IMPLEMENATION_MAX_WRITE_IMAGES;
+        WARN() << "CL_DEVICE_MAX_READ_WRITE_IMAGE_ARGS: Reported UINT_MAX for max read/write image "
+                  "args, setting the limit to CL spec minimum - "
+               << cl::IMPLEMENATION_MAX_WRITE_IMAGES;
+    }
 }
 
 CLDeviceVk::~CLDeviceVk() = default;
