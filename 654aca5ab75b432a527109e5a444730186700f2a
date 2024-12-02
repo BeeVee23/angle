@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6167442b_10c40781",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-12-02T07:15:37Z",
+      "side": 1,
+      "message": "Would it be easier to just make these blanket disables with no conditions?\n\nFor example, glBindFramebuffer still ends PLS if you bind the same framebuffer, and glDrawBuffers still ends PLS if you give it the same draw buffers.",
+      "range": {
+        "startLine": 535,
+        "startChar": 53,
+        "endLine": 537,
+        "endChar": 52
+      },
+      "revId": "654aca5ab75b432a527109e5a444730186700f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
