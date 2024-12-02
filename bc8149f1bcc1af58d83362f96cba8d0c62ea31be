@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dab0a87_9055580c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-02T16:25:47Z",
+      "side": 1,
+      "message": "Thank you for the contribution. Would you please add a regression test to make sure we don\u0027t break this in the future? `src/tests/gl_tests/ImageTest.cpp` would probably the right place for it.",
+      "revId": "bc8149f1bcc1af58d83362f96cba8d0c62ea31be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
