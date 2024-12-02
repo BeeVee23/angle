@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5c88df_742c482d",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-02T17:39:09Z",
+      "side": 1,
+      "message": "Nit: This sounds more like a `release` function to be consistent with other classes\u0027s release/destroy methods.",
+      "range": {
+        "startLine": 495,
+        "startChar": 28,
+        "endLine": 495,
+        "endChar": 34
+      },
+      "revId": "8c13d502207eb67ff10098bb408ea2c7a7978c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
