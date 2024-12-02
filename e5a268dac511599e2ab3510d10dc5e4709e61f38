@@ -16,6 +16,23 @@
       "message": "@syoussefi@chromium.org\n\nInteresting failure:\nhttps://ci.chromium.org/ui/p/angle/builders/try/win-test/b8729927965730758657/test-results?q\u003dExactID%3Aninja%3A%2F%2Fsrc%2Ftests%3Aangle_end2end_tests%2FVulkanMemoryTest.AllocateBufferAfterFreeing2DGarbageWhenDeviceOOM%2FES3_Vulkan_EnableParallelCompileAndLink+VHash%3A0b194e43a9d7041d\u0026clean\u003d\u0026sortby\u003d\u0026groupby\u003d\u0026cols\u003d\n\nSome logs:\n```\n* Available memory budget and usage per heap:\n0 | Heap budget: 5339715993 | Heap usage: 6120079360\n1 | Heap budget: 15418248192 | Heap usage: 44175360\n2 | Heap budget: 255328256 | Heap usage: 2621440\n....\n\nWARN: Debug.cpp:186 (gl::Debug::insertMessage): GL error: HIGH: Error:\n  0x00000507, in ..\\..\\src\\libANGLE\\renderer\\vulkan\\CommandProcessor.cpp,\n  rx::vk::CommandQueue::queueSubmit:1624. Internal Vulkan error (-4):\n  The logical or physical device has been lost.\n```\n\nI do not know if this change caused this or it is just a coincidence. Regardless, I think someone who know this code/test should take a look.",
       "revId": "e5a268dac511599e2ab3510d10dc5e4709e61f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41781b8_81510aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-02T17:24:53Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e5a268dac511599e2ab3510d10dc5e4709e61f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
