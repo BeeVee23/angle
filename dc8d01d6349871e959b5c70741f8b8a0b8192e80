@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2318cde_4462dead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2024-12-02T16:49:44Z",
+      "side": 1,
+      "message": "lgtm conceptually, apologies, I didn\u0027t have time to review all of it.",
+      "revId": "dc8d01d6349871e959b5c70741f8b8a0b8192e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
