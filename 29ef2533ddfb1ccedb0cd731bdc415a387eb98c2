@@ -33,6 +33,24 @@
       "message": "`WeakPtr` never `destroy()`s, it shouldn\u0027t need the device, no?",
       "revId": "29ef2533ddfb1ccedb0cd731bdc415a387eb98c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5db14f_30cbfe78",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-02T18:41:37Z",
+      "side": 1,
+      "message": "Its because you can create a SharedPtr out of WeakPtr. SInce SharedPtr needs device, we need WeakPtr to carry device information as well.\nMaybe I can explicitly  provide device as an argument when creating sharedPtr out of WeakPtr for now. (There is another CL that I am also trying to remove WeakPtr as well, but was paused a bit due to other priorities.)",
+      "parentUuid": "0a90dac4_46ab3f93",
+      "revId": "29ef2533ddfb1ccedb0cd731bdc415a387eb98c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
