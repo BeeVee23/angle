@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ad87ab_26e0adf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-02T19:00:08Z",
+      "side": 1,
+      "message": "I waned to use new bug name, but was not sure. With new bug number it is harder to find older CL with the same bug.\n\nDone.",
+      "parentUuid": "1915c00d_f6ce33f4",
+      "revId": "f3ba1f19973c0aa640bd1da754fe26adb9830524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c77403b_19863a21",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-02T18:42:47Z",
       "side": 1,
       "message": "Thanks! The change is good to land and harmless, let\u0027s land it.\n\nI wonder if throttling with single-buffer mode is correct though? If the app does tiny `glFlush`es, it _looks_ to ANGLE like it\u0027s \"presenting\", and we throttle it, but probably shouldn\u0027t. Maybe we should disable throttling for single-buffer mode in a follow up?",
+      "revId": "f3ba1f19973c0aa640bd1da754fe26adb9830524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "300c9909_65d12df9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-02T19:00:08Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this.\n\nApps use single buffered mode to improve latency - not for performance. Removing throttling may increase latency if GPU submissions are heavy. Latency will be limited by the CommandQueue\u0027s in flight queue capacity.\n\nAlso, some logic in the `WindowSurfaceVk` depends on the `kSwapHistorySize`, so we can\u0027t simply skip the throttling. But I\u0027m not saying that it is not possible to do.\n\nI think I can compare the behavior of Mali/Adreno native GLES drivers. If they has no throttling, then the apps should already perform necessary throttling on their own in order to fix the run-away latency problem.\n\nWill mark as resolved. Will report back once have the info regarding apps and native GLES drivers behaviors.",
+      "parentUuid": "8c77403b_19863a21",
       "revId": "f3ba1f19973c0aa640bd1da754fe26adb9830524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
