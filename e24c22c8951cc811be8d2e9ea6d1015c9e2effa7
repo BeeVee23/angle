@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "194161e3_5b1a4673",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2024-12-02T02:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "76c1cac7_3956e885",
+      "revId": "e24c22c8951cc811be8d2e9ea6d1015c9e2effa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "16f41091_7040aaf6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Yes, `ExtsOnly(\"GL_EXT_texture_type_2_10_10_10_REV\")` should become `ExtsOnly(\"GL_EXT_texture_type_2_10_10_10_REV GL_OES_required_internalformat\")`",
       "parentUuid": "8eccebe7_700bc6ca",
+      "revId": "e24c22c8951cc811be8d2e9ea6d1015c9e2effa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2968427a_46730b44",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2024-12-02T02:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b91d26ea_c71e6177",
       "revId": "e24c22c8951cc811be8d2e9ea6d1015c9e2effa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
