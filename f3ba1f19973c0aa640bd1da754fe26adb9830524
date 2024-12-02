@@ -87,6 +87,24 @@
       "parentUuid": "300c9909_65d12df9",
       "revId": "f3ba1f19973c0aa640bd1da754fe26adb9830524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c20e91_591b38b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-02T22:51:51Z",
+      "side": 1,
+      "message": "\u003e and ANGLE\u0027s throttling should never hit (in a good app) in the first place.\n\nWell, it did (and not only single app). That is how this issue was found) I will not write app names here.\n\nI was also surprised that actual throttling was happening despite the app using egl fences for something. I did not have time to investigate. Maybe it simply uses `glFlush()` to often and hitting ANGLEs throttling sooner that it\u0027s own. Anyway, I will investigate this later.\n\n\u003e I don\u0027t have it all in my head right now, but IIRC all that is for dealing with ANI, which you only do once in shared present mode so skipping it should be safe.\n\nYes, but there is always corner cases, like if switch present mode for each swap. I want a solution that will work regardless of how the API is used.",
+      "parentUuid": "ba09bb3e_212aae15",
+      "revId": "f3ba1f19973c0aa640bd1da754fe26adb9830524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
