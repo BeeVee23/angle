@@ -69,6 +69,24 @@
       "parentUuid": "8c77403b_19863a21",
       "revId": "f3ba1f19973c0aa640bd1da754fe26adb9830524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba09bb3e_212aae15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-02T22:37:03Z",
+      "side": 1,
+      "message": "Thanks. Technically the app is supposed to throttle, and ANGLE\u0027s throttling should never hit (in a good app) in the first place.\n\n\u003e Also, some logic in the WindowSurfaceVk depends on the kSwapHistorySize\n\nI don\u0027t have it all in my head right now, but IIRC all that is for dealing with ANI, which you only do once in shared present mode so skipping it _should_ be safe.\n\n\u003e Will mark as resolved. Will report back once have the info regarding apps and native GLES drivers behaviors.\n\n👍",
+      "parentUuid": "300c9909_65d12df9",
+      "revId": "f3ba1f19973c0aa640bd1da754fe26adb9830524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
