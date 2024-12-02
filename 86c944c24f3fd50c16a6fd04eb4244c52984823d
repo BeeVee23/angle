@@ -270,6 +270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ac7683_78541f3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-02T18:33:45Z",
+      "side": 1,
+      "message": "\u003e Let\u0027s just fix the bug in finishOneCommandBatchAndCleanupImplLocked() and do the optimization in a separate CL.\n\nSounds good!",
+      "parentUuid": "85df230c_945664fc",
+      "revId": "86c944c24f3fd50c16a6fd04eb4244c52984823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82230516_30ba3d73",
