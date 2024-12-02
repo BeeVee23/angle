@@ -46,6 +46,30 @@
       },
       "revId": "8c13d502207eb67ff10098bb408ea2c7a7978c74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae6d78b_0f5d3e3f",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-02T18:32:34Z",
+      "side": 1,
+      "message": "Either way sounds good to me.",
+      "parentUuid": "e095a95f_49163048",
+      "range": {
+        "startLine": 495,
+        "startChar": 28,
+        "endLine": 495,
+        "endChar": 34
+      },
+      "revId": "8c13d502207eb67ff10098bb408ea2c7a7978c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
