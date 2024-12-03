@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c281c4_a3709d36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-12-03T18:19:45Z",
+      "side": 1,
+      "message": "Small drive-by suggestion.",
+      "revId": "cfe500f923a0d7ae5dcb8afbca38e671f531f3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7bb8414_6d1c0453",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4098,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2024-12-03T18:19:45Z",
+      "side": 1,
+      "message": "Ideally turn this into a loop, it lets us add more attributes later.\n```\nfor (const GLint *attrib \u003d attrib_list; attrib \u0026\u0026 attrib[0] !\u003d GL_NONE; attrib +\u003d 2)\n{\n    switch (attrib[0])\n    {\n        case GL_SURFACE_COMPRESSION_EXT:\n            ...\n        default:\n            ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kAttributeNotValid);\n            return false;\n    }\n}\n```",
+      "range": {
+        "startLine": 4078,
+        "startChar": 0,
+        "endLine": 4098,
+        "endChar": 5
+      },
+      "revId": "cfe500f923a0d7ae5dcb8afbca38e671f531f3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
