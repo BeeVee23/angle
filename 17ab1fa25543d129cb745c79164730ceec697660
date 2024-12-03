@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d6bb19_6b3e8e22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-03T17:57:26Z",
+      "side": 1,
+      "message": "LGTM with Alexey\u0027s comment addressed. Moving Alexey to reviewer.",
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd10ed1b_9e092ba8",
