@@ -140,20 +140,34 @@ const char *gTestExpectationsFiles[] = {
 
 using APIInfo = std::pair<const char *, GPUTestConfig::API>;
 
-constexpr APIInfo kEGLDisplayAPIs[] = {
-    {"angle-d3d9", GPUTestConfig::kAPID3D9},
-    {"angle-d3d11", GPUTestConfig::kAPID3D11},
-    {"angle-d3d11-ref", GPUTestConfig::kAPID3D11},
-    {"angle-gl", GPUTestConfig::kAPIGLDesktop},
-    {"angle-gles", GPUTestConfig::kAPIGLES},
-    {"angle-metal", GPUTestConfig::kAPIMetal},
-    {"angle-null", GPUTestConfig::kAPIUnknown},
-    {"angle-swiftshader", GPUTestConfig::kAPISwiftShader},
-    {"angle-vulkan", GPUTestConfig::kAPIVulkan},
-    {"angle-webgpu", GPUTestConfig::kAPIWgpu},
-    {"win32", GPUTestConfig::kAPIUnknown},
-    {"x11", GPUTestConfig::kAPIUnknown},
-};
+#if defined(ANGLE_PLATFORM_ANDROID)
+constexpr APIInfo kEGLDisplayAPIs[] = {{"angle-d3d9", GPUTestConfig::kAPID3D9},
+                                       {"angle-d3d11", GPUTestConfig::kAPID3D11},
+                                       {"angle-d3d11-ref", GPUTestConfig::kAPID3D11},
+                                       {"angle-gl", GPUTestConfig::kAPIGLDesktop},
+                                       {"angle-gles", GPUTestConfig::kAPIGLES},
+                                       {"angle-metal", GPUTestConfig::kAPIMetal},
+                                       {"angle-null", GPUTestConfig::kAPIUnknown},
+                                       {"angle-swiftshader", GPUTestConfig::kAPISwiftShader},
+                                       {"angle-vulkan", GPUTestConfig::kAPIVulkan},
+                                       {"angle-webgpu", GPUTestConfig::kAPIWgpu},
+                                       {"win32", GPUTestConfig::kAPIUnknown},
+                                       {"x11", GPUTestConfig::kAPIUnknown},
+                                       {"native-gles", GPUTestConfig::kAPIGLES}};
+#else
+constexpr APIInfo kEGLDisplayAPIs[] = {{"angle-d3d9", GPUTestConfig::kAPID3D9},
+                                       {"angle-d3d11", GPUTestConfig::kAPID3D11},
+                                       {"angle-d3d11-ref", GPUTestConfig::kAPID3D11},
+                                       {"angle-gl", GPUTestConfig::kAPIGLDesktop},
+                                       {"angle-gles", GPUTestConfig::kAPIGLES},
+                                       {"angle-metal", GPUTestConfig::kAPIMetal},
+                                       {"angle-null", GPUTestConfig::kAPIUnknown},
+                                       {"angle-swiftshader", GPUTestConfig::kAPISwiftShader},
+                                       {"angle-vulkan", GPUTestConfig::kAPIVulkan},
+                                       {"angle-webgpu", GPUTestConfig::kAPIWgpu},
+                                       {"win32", GPUTestConfig::kAPIUnknown},
+                                       {"x11", GPUTestConfig::kAPIUnknown}};
+#endif
 
 constexpr char kdEQPEGLString[]             = "--deqp-egl-display-type=";
 constexpr char kANGLEEGLString[]            = "--use-angle=";
@@ -168,6 +182,9 @@ constexpr char kdEQPSurfaceWidth[]          = "--deqp-surface-width=";
 constexpr char kdEQPSurfaceHeight[]         = "--deqp-surface-height=";
 constexpr char kdEQPBaseSeed[]              = "--deqp-base-seed";
 constexpr const char gdEQPLogImagesString[] = "--deqp-log-images=";
+#if defined(ANGLE_PLATFORM_ANDROID)
+constexpr char kdEQPDriverOption[] = "--driver-option=";
+#endif
 
 // Use the config name defined in gTestSuiteConfigParameters by default
 // If gEGLConfigNameFromCmdLine is overwritten by --deqp-gl-config-name passed from command
@@ -199,10 +216,13 @@ constexpr bool kEnableRenderDocCapture = true;
 constexpr bool kEnableRenderDocCapture = false;
 #endif
 
+constexpr dEQPDriverOption kDeqpDriverOption = dEQPDriverOption::ANGLE;
+
 const APIInfo *gInitAPI = nullptr;
 dEQPOptions gOptions    = {
     kDefaultPreRotation,      // preRotation
     kEnableRenderDocCapture,  // enableRenderDocCapture
+    kDeqpDriverOption,        // useANGLE
 };
 
 std::vector<const char *> gdEQPForwardFlags;
@@ -762,6 +782,15 @@ void dEQPTest::TestBody()
     }
 }
 
+#if defined(ANGLE_PLATFORM_ANDROID)
+void HandleDisplayTypeForNativeGLES()
+{
+    ASSERT(gOptions.driverOption == dEQPDriverOption::NATIVE);
+    gInitAPI = FindAPIInfo("native-gles");
+    return;
+}
+#endif
+
 void HandleDisplayType(const char *displayTypeString)
 {
     std::stringstream argStream;
@@ -888,9 +917,45 @@ int RunGLCTSTests(int *argc, char **argv)
     int argIndex = 0;
     while (argIndex < *argc)
     {
+#if defined(ANGLE_PLATFORM_ANDROID)
+        if (strncmp(argv[argIndex], kdEQPDriverOption, strlen(kdEQPDriverOption)) == 0)
+        {
+            if (strcmp(argv[argIndex] + strlen(kdEQPDriverOption), "angle") == 0)
+            {
+                gOptions.driverOption = dEQPDriverOption::ANGLE;
+            }
+            else if (strcmp(argv[argIndex] + strlen(kdEQPDriverOption), "native") == 0)
+            {
+                gOptions.driverOption = dEQPDriverOption::NATIVE;
+            }
+            else
+            {
+                std::cout << "invalid --deqp-driver-option value, supported values are: "
+                             "--deqp-driver-option=angle "
+                             "--deqp-driver-option=native"
+                          << std::endl;
+                exit(1);
+            }
+        }
+
+        if (gOptions.driverOption == dEQPDriverOption::NATIVE)
+        {
+            HandleDisplayTypeForNativeGLES();
+        }
+#endif
+
         if (strncmp(argv[argIndex], kdEQPEGLString, strlen(kdEQPEGLString)) == 0)
         {
-            HandleDisplayType(argv[argIndex] + strlen(kdEQPEGLString));
+            if (gOptions.driverOption == dEQPDriverOption::ANGLE)
+            {
+                HandleDisplayType(argv[argIndex] + strlen(kdEQPEGLString));
+            }
+            else
+            {
+                std::cout << "if arg --deqp-driver-option is set to native, argument passed to "
+                             "--deqp-egl-display-type is ignored"
+                          << std::endl;
+            }
         }
         else if (strncmp(argv[argIndex], kANGLEEGLString, strlen(kANGLEEGLString)) == 0)
         {
