@@ -34,6 +34,24 @@
       "parentUuid": "34e9d68e_8f1be31b",
       "revId": "55eeaf12513b9750325dba8f0ee6c29b847487d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d400b2_bb493b2f",
+        "filename": "src/third_party/ceval/README.chromium",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-03T19:26:50Z",
+      "side": 1,
+      "message": "Yeah, and even if we can\u0027t control what goes in ceval functions (we probably don\u0027t), it doesn\u0027t matter for Chromium because the capture tool doesn\u0027t ship with Chromium, so it\u0027s not security critical.",
+      "parentUuid": "66a64842_3404ab54",
+      "revId": "55eeaf12513b9750325dba8f0ee6c29b847487d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
