@@ -16,6 +16,24 @@
       "message": "This should be `no` I believe, it\u0027s only used by the capture tool.",
       "revId": "55eeaf12513b9750325dba8f0ee6c29b847487d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a64842_3404ab54",
+        "filename": "src/third_party/ceval/README.chromium",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-03T19:12:31Z",
+      "side": 1,
+      "message": "I see. Only `FrameCapture.cpp` includes the header, and no actual apps will pass any complex expressions to functions in ceval.h. I updated the `Security Critical` field to `no`. Thank you Shabi.",
+      "parentUuid": "34e9d68e_8f1be31b",
+      "revId": "55eeaf12513b9750325dba8f0ee6c29b847487d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
