@@ -50,44 +50,6 @@ struct Error
     uint32_t line;
 };
 
-class FenceRecycler;
-// This is a RAII class manages refcounted vkfence object with auto-release and recycling.
-class SharedFence final
-{
-  public:
-    SharedFence();
-    SharedFence(const SharedFence &other);
-    SharedFence(SharedFence &&other);
-    ~SharedFence();
-    // Copy assignment will add reference count to the underlying object
-    SharedFence &operator=(const SharedFence &other);
-    // Move assignment will move reference count from other to this object
-    SharedFence &operator=(SharedFence &&other);
-
-    // Initialize it with a new vkFence either from recycler or create a new one.
-    VkResult init(VkDevice device, FenceRecycler *recycler);
-    // Destroy it immediately (will not recycle).
-    void destroy(VkDevice device);
-    // Release the vkFence (to recycler)
-    void release();
-    // Return true if the underlying VkFence is valid
-    operator bool() const;
-    const Fence &get() const
-    {
-        ASSERT(mRefCountedFence != nullptr && mRefCountedFence->isReferenced());
-        return mRefCountedFence->get();
-    }
-
-    // The following three APIs can call without lock. Since fence is refcounted and this object has
-    // a refcount to VkFence, No one is able to come in and destroy the VkFence.
-    VkResult getStatus(VkDevice device) const;
-    VkResult wait(VkDevice device, uint64_t timeout) const;
-
-  private:
-    RefCounted<Fence> *mRefCountedFence;
-    FenceRecycler *mRecycler;
-};
-
 class FenceRecycler
 {
   public:
@@ -100,7 +62,7 @@ class FenceRecycler
 
   private:
     angle::SimpleMutex mMutex;
-    Recycler<Fence> mRecyler;
+    Recycler<Fence> mRecycler;
 };
 
 struct SwapchainStatus
@@ -108,6 +70,24 @@ struct SwapchainStatus
     std::atomic<bool> isPending;
     VkResult lastPresentResult = VK_NOT_READY;
 };
+
+class RecyclableFence final : angle::NonCopyable
+{
+  public:
+    RecyclableFence();
+    ~RecyclableFence();
+
+    VkResult init(VkDevice device, FenceRecycler *recycler);
+    // No destroy method to allow getStatus/wait without lock.
+
+    const Fence &get() const { return mFence; }
+
+  private:
+    Fence mFence;
+    FenceRecycler *mRecycler;
+};
+
+using SharedFence = std::shared_ptr<RecyclableFence>;
 
 enum class CustomTask
 {
@@ -542,7 +522,7 @@ class CommandQueue : angle::NonCopyable
 
     angle::Result checkCompletedCommands(Context *context)
     {
-        std::lock_guard<angle::SimpleMutex> lock(mMutex);
+        std::lock_guard<angle::SimpleMutex> lock(mCmdCompleteMutex);
         return checkCompletedCommandsLocked(context);
     }
 
@@ -599,7 +579,7 @@ class CommandQueue : angle::NonCopyable
     angle::Result releaseFinishedCommandsAndCleanupGarbage(Context *context);
     angle::Result releaseFinishedCommands(Context *context)
     {
-        std::lock_guard<angle::SimpleMutex> lock(mMutex);
+        std::lock_guard<angle::SimpleMutex> lock(mCmdReleaseMutex);
         return releaseFinishedCommandsLocked(context);
     }
     angle::Result postSubmitCheck(Context *context);
@@ -624,26 +604,32 @@ class CommandQueue : angle::NonCopyable
     // finished
     angle::Result checkCompletedCommandsLocked(Context *context);
 
-    angle::Result queueSubmit(Context *context,
-                              std::unique_lock<angle::SimpleMutex> &&dequeueLock,
-                              egl::ContextPriority contextPriority,
-                              const VkSubmitInfo &submitInfo,
-                              DeviceScoped<CommandBatch> &commandBatch,
-                              const QueueSerial &submitQueueSerial);
+    angle::Result queueSubmitLocked(Context *context,
+                                    egl::ContextPriority contextPriority,
+                                    const VkSubmitInfo &submitInfo,
+                                    DeviceScoped<CommandBatch> &commandBatch,
+                                    const QueueSerial &submitQueueSerial);
 
     CommandPoolAccess mCommandPoolAccess;
 
-    // Protect multi-thread access to mInFlightCommands.pop and ensure ordering of submission.
-    mutable angle::SimpleMutex mMutex;
-    // Protect multi-thread access to mInFlightCommands.push as well as does lock relay for mMutex
-    // so that we can release mMutex while doing potential lengthy vkQueueSubmit and vkQueuePresent
-    // call.
-    angle::SimpleMutex mQueueSubmitMutex;
+    // Warning: Mutexes must be locked in the order as declared below.
+    // Protect multi-thread access to mInFlightCommands.push/back and ensure ordering of submission.
+    // Also protects mPerfCounters.
+    mutable angle::SimpleMutex mQueueSubmitMutex;
+    // Protect multi-thread access to mInFlightCommands.pop/front and
+    // mFinishedCommandBatches.push/back.
+    angle::SimpleMutex mCmdCompleteMutex;
+    // Protect multi-thread access to mFinishedCommandBatches.pop/front.
+    angle::SimpleMutex mCmdReleaseMutex;
 
     CommandBatchQueue mInFlightCommands;
     // Temporary storage for finished command batches that should be reset.
     CommandBatchQueue mFinishedCommandBatches;
 
+    // Combined number of batches in mInFlightCommands and mFinishedCommandBatches queues.
+    // Used instead of calculating the sum because doing this is not thread safe and will require
+    // the mCmdCompleteMutex lock.
+    std::atomic_size_t mNumAllCommands;
 
     // Queue serial management.
     AtomicQueueSerialFixedArray mLastSubmittedSerials;

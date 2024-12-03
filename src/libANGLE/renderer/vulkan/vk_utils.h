@@ -847,9 +847,6 @@ class BindingPointer final : angle::NonCopyable
     RC *mRefCounted = nullptr;
 };
 
-template <typename T>
-using AtomicBindingPointer = BindingPointer<T, AtomicRefCounted<T>>;
-
 // This is intended to have same interface as std::shared_ptr except this must used in thread safe
 // environment.
 template <typename>
