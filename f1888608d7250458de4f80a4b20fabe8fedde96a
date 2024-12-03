@@ -57,6 +57,30 @@
       ],
       "revId": "f1888608d7250458de4f80a4b20fabe8fedde96a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c26f36e_daab326d",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-03T17:07:55Z",
+      "side": 1,
+      "message": "Ah yes, missed that one. Thanks",
+      "parentUuid": "f3ab3814_a7bd7d75",
+      "range": {
+        "startLine": 555,
+        "startChar": 10,
+        "endLine": 555,
+        "endChar": 91
+      },
+      "revId": "f1888608d7250458de4f80a4b20fabe8fedde96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
