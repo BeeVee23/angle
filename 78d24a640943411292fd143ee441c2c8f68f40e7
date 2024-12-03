@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09ef7c3_f40d1342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-03T20:19:15Z",
+      "side": 1,
+      "message": "That repeated failure is weird, but I\u0027ve seen something similar before. I didn\u0027t figure out what exactly was happening but I think sometimes we don\u0027t get counters we expect out of those `glGetPerfMonitorCountersAMD` calls. Also we silently duck in case of errors: https://crsrc.org/c/third_party/angle/util/shader_utils.cpp;drc\u003d5108636c70c0b08fdbeb57de2640a22e138f6685;l\u003d393\nNot sure if we hit the assertion because of an error or incomplete data though, seems like could be either.",
+      "revId": "78d24a640943411292fd143ee441c2c8f68f40e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
