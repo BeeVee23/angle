@@ -168,6 +168,7 @@ constexpr char kdEQPSurfaceWidth[]          = "--deqp-surface-width=";
 constexpr char kdEQPSurfaceHeight[]         = "--deqp-surface-height=";
 constexpr char kdEQPBaseSeed[]              = "--deqp-base-seed";
 constexpr const char gdEQPLogImagesString[] = "--deqp-log-images=";
+constexpr char kdEQPDriverOption[]          = "--driver-option=";
 
 // Use the config name defined in gTestSuiteConfigParameters by default
 // If gEGLConfigNameFromCmdLine is overwritten by --deqp-gl-config-name passed from command
@@ -199,10 +200,13 @@ constexpr bool kEnableRenderDocCapture = true;
 constexpr bool kEnableRenderDocCapture = false;
 #endif
 
+constexpr dEQPDriverOption kDeqpDriverOption = dEQPDriverOption::ANGLE;
+
 const APIInfo *gInitAPI = nullptr;
 dEQPOptions gOptions    = {
     kDefaultPreRotation,      // preRotation
     kEnableRenderDocCapture,  // enableRenderDocCapture
+    kDeqpDriverOption,        // useANGLE
 };
 
 std::vector<const char *> gdEQPForwardFlags;
@@ -703,6 +707,7 @@ void dEQPTest::SetUpTestSuite()
 // static function called once after running all of dEQPTest under the same test suite
 void dEQPTest::TearDownTestSuite()
 {
+    std::cout << "dEQPTest::TearDownTestSuite()\n";
     sTestSuiteData.printTestStats();
     deqp_libtester_shutdown_platform();
 }
@@ -945,6 +950,25 @@ int RunGLCTSTests(int *argc, char **argv)
         else if (strncmp(argv[argIndex], kdEQPBaseSeed, strlen(kdEQPBaseSeed)) == 0)
         {
             gdEQPForwardFlags.push_back(argv[argIndex]);
+        }
+        else if (strncmp(argv[argIndex], kdEQPDriverOption, strlen(kdEQPDriverOption)) == 0)
+        {
+            if (strcmp(argv[argIndex] + strlen(kdEQPDriverOption), "angle") == 0)
+            {
+                gOptions.driverOption = dEQPDriverOption::ANGLE;
+            }
+            else if (strcmp(argv[argIndex] + strlen(kdEQPDriverOption), "native") == 0)
+            {
+                gOptions.driverOption = dEQPDriverOption::NATIVE;
+            }
+            else
+            {
+                std::cout << "invalid --deqp-driver-option value, supported values are: "
+                             "--deqp-driver-option=angle "
+                             "--deqp-driver-option=native"
+                          << std::endl;
+                exit(1);
+            }
         }
         argIndex++;
     }
