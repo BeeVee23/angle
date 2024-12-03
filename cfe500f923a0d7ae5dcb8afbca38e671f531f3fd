@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "22dfe498_3c1b94e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-03T18:52:02Z",
+      "side": 1,
+      "message": "```suggestion\nVulkan: Implement GL_EXT_EGL_image_storage_compression\n```",
+      "revId": "cfe500f923a0d7ae5dcb8afbca38e671f531f3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e5c281c4_a3709d36",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-12-03T18:19:45Z",
       "side": 1,
       "message": "Small drive-by suggestion.",
+      "revId": "cfe500f923a0d7ae5dcb8afbca38e671f531f3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b486328_ed555d59",
+        "filename": "src/libANGLE/Image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-03T18:52:02Z",
+      "side": 1,
+      "message": "This should be handled differently. See how for example `Image::initialize` caches `ImageState.samples`, we should similarly cache whether the texture has storage compression in `ImageState`. That information is already available in `TextureState`, so no need to query the backend or make Vulkan calls.",
       "revId": "cfe500f923a0d7ae5dcb8afbca38e671f531f3fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
