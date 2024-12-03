@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd10ed1b_9e092ba8",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11090,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-12-03T16:07:37Z",
+      "side": 1,
+      "message": "Since `GL_OES_sample_shading` is supported with ES 3.0, please use `StateChangeTestES3`.",
+      "range": {
+        "startLine": 11090,
+        "startChar": 7,
+        "endLine": 11090,
+        "endChar": 26
+      },
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88d3374_bdffed08",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11093,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-12-03T16:07:37Z",
+      "side": 1,
+      "message": "Please remove this line as the test does not use this extension.",
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
