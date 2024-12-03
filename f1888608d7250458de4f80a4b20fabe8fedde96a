@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9ad69b_65cb8298",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-03T02:45:53Z",
+      "side": 1,
+      "message": "Roman, this is working for me with one fix.",
+      "revId": "f1888608d7250458de4f80a4b20fabe8fedde96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ab3814_a7bd7d75",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-03T02:45:53Z",
+      "side": 1,
+      "message": "This is throwing an error on Windows:\n```\n  File \"C:\\tmp\\angle_30_traces.20241202\\src\\tests\\restricted_traces\\restricted_trace_perf.py\", line 555, in get_thermal_info\n    out \u003d run_adb_shell_command(\u0027dumpsys android.hardware.thermal.IThermal/default\u0027).stdout\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: \u0027str\u0027 object has no attribute \u0027stdout\u0027\n```\nIf I drop the `stdout` the error goes away and script completes.",
+      "range": {
+        "startLine": 555,
+        "startChar": 10,
+        "endLine": 555,
+        "endChar": 91
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e930050a_87ed25a9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/restricted_traces/restricted_trace_perf.py",
+              "range": {
+                "startLine": 555,
+                "startChar": 0,
+                "endLine": 556,
+                "endChar": 0
+              },
+              "replacement": "    out \u003d run_adb_shell_command(\u0027dumpsys android.hardware.thermal.IThermal/default\u0027)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f1888608d7250458de4f80a4b20fabe8fedde96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
