@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c2e6be_1e1541c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-03T19:29:22Z",
+      "side": 1,
+      "message": "Thank you",
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd10ed1b_9e092ba8",
@@ -54,6 +71,75 @@
       "writtenOn": "2024-12-03T16:07:37Z",
       "side": 1,
       "message": "Please remove this line as the test does not use this extension.",
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86702cbc_0f17f121",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11101,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-03T19:29:22Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 11101,
+        "startChar": 26,
+        "endLine": 11101,
+        "endChar": 55
+      },
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c97e33_45b84335",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11102,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-03T19:29:22Z",
+      "side": 1,
+      "message": "Suggestion: A new check that if `GL_SAMPLE_SHADING_OES` is enabled here, the value remains 0.5.",
+      "range": {
+        "startLine": 11102,
+        "startChar": 4,
+        "endLine": 11102,
+        "endChar": 31
+      },
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6dbb41_96fdef01",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11105,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-03T19:29:22Z",
+      "side": 1,
+      "message": "nit: Please separate different groups of checks by new line? (e.g., clamping checks)",
+      "range": {
+        "startLine": 11105,
+        "startChar": 4,
+        "endLine": 11105,
+        "endChar": 31
+      },
       "revId": "17ab1fa25543d129cb745c79164730ceec697660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
