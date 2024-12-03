@@ -16,6 +16,23 @@
       "message": "@cclao@google.com\n\nThis CL was significantly updated since September 16. Please take a look when you have time. Thanks.",
       "revId": "6315465ab79ed55d4552ec2e9d28e9f3ecc07506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5bdd040_a9532320",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-03T17:47:51Z",
+      "side": 1,
+      "message": "LGTM with commit message fix.",
+      "revId": "6315465ab79ed55d4552ec2e9d28e9f3ecc07506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
