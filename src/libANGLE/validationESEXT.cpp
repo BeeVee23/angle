@@ -4078,8 +4078,23 @@ bool ValidateEGLImageTargetTexStorageEXT(const Context *context,
     // attrib list validation
     if (attrib_list != nullptr && attrib_list[0] != GL_NONE)
     {
-        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kAttributeListNotNull);
-        return false;
+        if (attrib_list[0] != GL_SURFACE_COMPRESSION_EXT)
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kAttributeNotValid);
+            return false;
+        }
+        if (attrib_list[1] != GL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT &&
+            attrib_list[1] != GL_SURFACE_COMPRESSION_FIXED_RATE_DEFAULT_EXT)
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kAttributeNotValid);
+            return false;
+        }
+        if (attrib_list[1] == GL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT &&
+            imageObject->isFixedRatedCompression(context))
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kAttributeNotMatch);
+            return false;
+        }
     }
 
     GLsizei levelCount    = imageObject->getLevelCount();
