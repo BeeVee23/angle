@@ -33,6 +33,24 @@
       "message": "Do you want to log `name` above this too?",
       "revId": "2c1e9621bd4ba67aef12e697d878d37942ac4d3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e40929_be328193",
+        "filename": "util/shader_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-03T22:24:26Z",
+      "side": 1,
+      "message": "Good idea, logged more stuff in this function.",
+      "parentUuid": "bc24e971_27c2fa6c",
+      "revId": "2c1e9621bd4ba67aef12e697d878d37942ac4d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
