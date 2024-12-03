@@ -69,137 +69,42 @@ void GetDeviceQueue(VkDevice device,
 }
 }  // namespace
 
-// SharedFence implementation
-SharedFence::SharedFence() : mRefCountedFence(nullptr), mRecycler(nullptr) {}
-SharedFence::SharedFence(const SharedFence &other)
-    : mRefCountedFence(other.mRefCountedFence), mRecycler(other.mRecycler)
+// RecyclableFence implementation
+RecyclableFence::RecyclableFence() : mRecycler(nullptr) {}
+
+RecyclableFence::~RecyclableFence()
 {
-    if (mRefCountedFence != nullptr)
+    if (mFence.valid())
     {
-        mRefCountedFence->addRef();
+        ASSERT(mRecycler != nullptr);
+        mRecycler->recycle(std::move(mFence));
+        ASSERT(!mFence.valid());
     }
 }
-SharedFence::SharedFence(SharedFence &&other)
-    : mRefCountedFence(other.mRefCountedFence), mRecycler(other.mRecycler)
-{
-    other.mRecycler        = nullptr;
-    other.mRefCountedFence = nullptr;
-}
 
-SharedFence::~SharedFence()
+VkResult RecyclableFence::init(VkDevice device, FenceRecycler *recycler)
 {
-    release();
-}
-
-VkResult SharedFence::init(VkDevice device, FenceRecycler *recycler)
-{
-    ASSERT(mRecycler == nullptr && mRefCountedFence == nullptr);
-    Fence fence;
+    ASSERT(!mFence.valid());
+    ASSERT(mRecycler == nullptr);
 
     // First try to fetch from recycler. If that failed, try to create a new VkFence
-    recycler->fetch(device, &fence);
-    if (!fence.valid())
+    recycler->fetch(device, &mFence);
+    if (!mFence.valid())
     {
         VkFenceCreateInfo fenceCreateInfo = {};
         fenceCreateInfo.sType             = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
         fenceCreateInfo.flags             = 0;
-        VkResult result                   = fence.init(device, fenceCreateInfo);
+        VkResult result                   = mFence.init(device, fenceCreateInfo);
         if (result != VK_SUCCESS)
         {
+            ASSERT(!mFence.valid());
             return result;
         }
+        ASSERT(mFence.valid());
     }
 
-    // Create a new refcounted object to hold onto VkFence
-    mRefCountedFence = new RefCounted<Fence>(std::move(fence));
-    mRefCountedFence->addRef();
     mRecycler = recycler;
 
-    return VK_SUCCESS;
-}
-
-SharedFence &SharedFence::operator=(const SharedFence &other)
-{
-    release();
-
-    mRecycler = other.mRecycler;
-    if (other.mRefCountedFence != nullptr)
-    {
-        mRefCountedFence = other.mRefCountedFence;
-        mRefCountedFence->addRef();
-    }
-    return *this;
-}
-
-SharedFence &SharedFence::operator=(SharedFence &&other)
-{
-    release();
-    mRecycler              = other.mRecycler;
-    mRefCountedFence       = other.mRefCountedFence;
-    other.mRecycler        = nullptr;
-    other.mRefCountedFence = nullptr;
-    return *this;
-}
-
-void SharedFence::destroy(VkDevice device)
-{
-    if (mRefCountedFence != nullptr)
-    {
-        mRefCountedFence->releaseRef();
-        if (!mRefCountedFence->isReferenced())
-        {
-            mRefCountedFence->get().destroy(device);
-            SafeDelete(mRefCountedFence);
-        }
-        else
-        {
-            mRefCountedFence = nullptr;
-        }
-        mRecycler = nullptr;
-    }
-}
-
-void SharedFence::release()
-{
-    if (mRefCountedFence != nullptr)
-    {
-        mRefCountedFence->releaseRef();
-        if (!mRefCountedFence->isReferenced())
-        {
-            mRecycler->recycle(std::move(mRefCountedFence->get()));
-            ASSERT(!mRefCountedFence->get().valid());
-            SafeDelete(mRefCountedFence);
-        }
-        else
-        {
-            mRefCountedFence = nullptr;
-        }
-        mRecycler = nullptr;
-    }
-}
-
-SharedFence::operator bool() const
-{
-    ASSERT(mRefCountedFence == nullptr || mRefCountedFence->isReferenced());
-    return mRefCountedFence != nullptr;
-}
-
-VkResult SharedFence::getStatus(VkDevice device) const
-{
-    if (mRefCountedFence != nullptr)
-    {
-        return mRefCountedFence->get().getStatus(device);
-    }
-    return VK_SUCCESS;
-}
-
-VkResult SharedFence::wait(VkDevice device, uint64_t timeout) const
-{
-    if (mRefCountedFence != nullptr)
-    {
-        ANGLE_TRACE_EVENT0("gpu.angle", "SharedFence::wait");
-        return mRefCountedFence->get().wait(device, timeout);
-    }
     return VK_SUCCESS;
 }
 
@@ -207,16 +112,16 @@ VkResult SharedFence::wait(VkDevice device, uint64_t timeout) const
 void FenceRecycler::destroy(Context *context)
 {
     std::lock_guard<angle::SimpleMutex> lock(mMutex);
-    mRecyler.destroy(context->getDevice());
+    mRecycler.destroy(context->getDevice());
 }
 
 void FenceRecycler::fetch(VkDevice device, Fence *fenceOut)
 {
     ASSERT(fenceOut != nullptr && !fenceOut->valid());
     std::lock_guard<angle::SimpleMutex> lock(mMutex);
-    if (!mRecyler.empty())
+    if (!mRecycler.empty())
     {
-        mRecyler.fetch(fenceOut);
+        mRecycler.fetch(fenceOut);
         fenceOut->reset(device);
     }
 }
@@ -224,7 +129,7 @@ void FenceRecycler::fetch(VkDevice device, Fence *fenceOut)
 void FenceRecycler::recycle(Fence &&fence)
 {
     std::lock_guard<angle::SimpleMutex> lock(mMutex);
-    mRecyler.recycle(std::move(fence));
+    mRecycler.recycle(std::move(fence));
 }
 
 // CommandProcessorTask implementation
@@ -487,7 +392,7 @@ void CommandBatch::destroy(VkDevice device)
         mCommandPoolAccess->destroyPrimaryCommandBuffer(device, &mPrimaryCommands);
     }
     mSecondaryCommands.releaseCommandBuffers();
-    mFence.destroy(device);
+    mFence.reset();
     mExternalFence.reset();
     // Do not clean other members to catch invalid reuse attempt with ASSERTs.
 }
@@ -501,7 +406,7 @@ angle::Result CommandBatch::release(Context *context)
                                                                   &mPrimaryCommands));
     }
     mSecondaryCommands.releaseCommandBuffers();
-    mFence.release();
+    mFence.reset();
     mExternalFence.reset();
     // Do not clean other members to catch invalid reuse attempt with ASSERTs.
     return angle::Result::Continue;
@@ -542,7 +447,14 @@ void CommandBatch::setSecondaryCommands(SecondaryCommandBufferCollector &&second
 VkResult CommandBatch::initFence(VkDevice device, FenceRecycler *recycler)
 {
     ASSERT(!hasFence());
-    return mFence.init(device, recycler);
+    auto fence            = std::make_shared<RecyclableFence>();
+    const VkResult result = fence->init(device, recycler);
+    if (result == VK_SUCCESS)
+    {
+        ASSERT(fence->get().valid());
+        mFence = std::move(fence);
+    }
+    return result;
 }
 
 void CommandBatch::setExternalFence(SharedExternalFence &&externalFence)
@@ -570,25 +482,26 @@ const SharedExternalFence &CommandBatch::getExternalFence()
 bool CommandBatch::hasFence() const
 {
     ASSERT(!mExternalFence || !mFence);
+    ASSERT(!mFence || mFence->get().valid());
     return mFence || mExternalFence;
 }
 
 VkFence CommandBatch::getFenceHandle() const
 {
     ASSERT(hasFence());
-    return mFence ? mFence.get().getHandle() : mExternalFence->getHandle();
+    return mFence ? mFence->get().getHandle() : mExternalFence->getHandle();
 }
 
 VkResult CommandBatch::getFenceStatus(VkDevice device) const
 {
     ASSERT(hasFence());
-    return mFence ? mFence.getStatus(device) : mExternalFence->getStatus(device);
+    return mFence ? mFence->get().getStatus(device) : mExternalFence->getStatus(device);
 }
 
 VkResult CommandBatch::waitFence(VkDevice device, uint64_t timeout) const
 {
     ASSERT(hasFence());
-    return mFence ? mFence.wait(device, timeout) : mExternalFence->wait(device, timeout);
+    return mFence ? mFence->get().wait(device, timeout) : mExternalFence->wait(device, timeout);
 }
 
 VkResult CommandBatch::waitFenceUnlocked(VkDevice device,
@@ -603,7 +516,7 @@ VkResult CommandBatch::waitFenceUnlocked(VkDevice device,
     {
         const SharedFence localFenceToWaitOn = mFence;
         lock->unlock();
-        status = localFenceToWaitOn.wait(device, timeout);
+        status = localFenceToWaitOn->get().wait(device, timeout);
         lock->lock();
     }
     else
@@ -1283,6 +1196,7 @@ angle::Result CommandPoolAccess::getCommandsAndWaitSemaphores(
 CommandQueue::CommandQueue()
     : mInFlightCommands(kInFlightCommandsLimit),
       mFinishedCommandBatches(kMaxFinishedCommandsLimit),
+      mNumAllCommands(0),
       mPerfCounters{}
 {}
 
@@ -1290,8 +1204,9 @@ CommandQueue::~CommandQueue() = default;
 
 void CommandQueue::destroy(Context *context)
 {
-    std::lock_guard<angle::SimpleMutex> cmdQueueResourcelock(mMutex);
-    std::lock_guard<angle::SimpleMutex> cmdQueueSubmitlock(mQueueSubmitMutex);
+    std::lock_guard<angle::SimpleMutex> queueSubmitLock(mQueueSubmitMutex);
+    std::lock_guard<angle::SimpleMutex> cmdCompleteLock(mCmdCompleteMutex);
+    std::lock_guard<angle::SimpleMutex> cmdReleaseLock(mCmdReleaseMutex);
 
     mQueueMap.destroy();
 
@@ -1304,6 +1219,7 @@ void CommandQueue::destroy(Context *context)
 
     ASSERT(mInFlightCommands.empty());
     ASSERT(mFinishedCommandBatches.empty());
+    ASSERT(mNumAllCommands == 0);
 }
 
 angle::Result CommandQueue::init(Context *context,
@@ -1311,7 +1227,10 @@ angle::Result CommandQueue::init(Context *context,
                                  bool enableProtectedContent,
                                  uint32_t queueCount)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
+    std::lock_guard<angle::SimpleMutex> queueSubmitLock(mQueueSubmitMutex);
+    std::lock_guard<angle::SimpleMutex> cmdCompleteLock(mCmdCompleteMutex);
+    std::lock_guard<angle::SimpleMutex> cmdReleaseLock(mCmdReleaseMutex);
+
     // In case Renderer gets re-initialized, we can't rely on constructor to do initialization.
     mLastSubmittedSerials.fill(kZeroSerial);
     mLastCompletedSerials.fill(kZeroSerial);
@@ -1333,9 +1252,10 @@ void CommandQueue::handleDeviceLost(vk::Renderer *renderer)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::handleDeviceLost");
     VkDevice device = renderer->getDevice();
-    // Hold both locks while clean up mInFlightCommands.
-    std::lock_guard<angle::SimpleMutex> dequeuelock(mMutex);
-    std::lock_guard<angle::SimpleMutex> enqueuelock(mQueueSubmitMutex);
+    // Hold all locks while clean up mInFlightCommands.
+    std::lock_guard<angle::SimpleMutex> queueSubmitLock(mQueueSubmitMutex);
+    std::lock_guard<angle::SimpleMutex> cmdCompleteLock(mCmdCompleteMutex);
+    std::lock_guard<angle::SimpleMutex> cmdReleaseLock(mCmdReleaseMutex);
 
     while (!mInFlightCommands.empty())
     {
@@ -1350,6 +1270,8 @@ void CommandQueue::handleDeviceLost(vk::Renderer *renderer)
         mLastCompletedSerials.setQueueSerial(batch.getQueueSerial());
         batch.destroy(device);
         mInFlightCommands.pop();
+        ASSERT(mNumAllCommands > 0);
+        --mNumAllCommands;
     }
 }
 
@@ -1391,7 +1313,7 @@ angle::Result CommandQueue::finishResourceUse(Context *context,
 {
     VkDevice device = context->getDevice();
     {
-        std::unique_lock<angle::SimpleMutex> lock(mMutex);
+        std::unique_lock<angle::SimpleMutex> lock(mCmdCompleteMutex);
         while (!mInFlightCommands.empty() && !hasResourceUseFinished(use))
         {
             bool finished;
@@ -1428,7 +1350,7 @@ angle::Result CommandQueue::waitIdle(Context *context, uint64_t timeout)
     // Fill the local variable with lock
     vk::ResourceUse use;
     {
-        std::lock_guard<angle::SimpleMutex> lock(mMutex);
+        std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
         if (mInFlightCommands.empty())
         {
             return angle::Result::Continue;
@@ -1455,7 +1377,7 @@ angle::Result CommandQueue::waitForResourceUseToFinishWithUserTimeout(Context *c
     VkDevice device      = context->getDevice();
     size_t finishedCount = 0;
     {
-        std::unique_lock<angle::SimpleMutex> lock(mMutex);
+        std::unique_lock<angle::SimpleMutex> lock(mCmdCompleteMutex);
         *result = hasResourceUseFinished(use) ? VK_SUCCESS : VK_NOT_READY;
         while (!mInFlightCommands.empty() && !hasResourceUseFinished(use))
         {
@@ -1514,7 +1436,7 @@ angle::Result CommandQueue::submitCommands(Context *context,
                                            const QueueSerial &submitQueueSerial)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::submitCommands");
-    std::unique_lock<angle::SimpleMutex> lock(mMutex);
+    std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
     vk::Renderer *renderer = context->getRenderer();
     VkDevice device        = renderer->getDevice();
 
@@ -1527,7 +1449,6 @@ angle::Result CommandQueue::submitCommands(Context *context,
     batch.setQueueSerial(submitQueueSerial);
     batch.setProtectionType(protectionType);
 
-    // Move to local copy of vectors since queueSubmit will release the lock.
     std::vector<VkSemaphore> waitSemaphores;
     std::vector<VkPipelineStageFlags> waitSemaphoreStageMasks;
 
@@ -1570,9 +1491,7 @@ angle::Result CommandQueue::submitCommands(Context *context,
         ++mPerfCounters.vkQueueSubmitCallsPerFrame;
     }
 
-    // Note queueSubmit will release the lock.
-    return queueSubmit(context, std::move(lock), priority, submitInfo, scopedBatch,
-                       submitQueueSerial);
+    return queueSubmitLocked(context, priority, submitInfo, scopedBatch, submitQueueSerial);
 }
 
 angle::Result CommandQueue::queueSubmitOneOff(Context *context,
@@ -1584,7 +1503,7 @@ angle::Result CommandQueue::queueSubmitOneOff(Context *context,
                                               SubmitPolicy submitPolicy,
                                               const QueueSerial &submitQueueSerial)
 {
-    std::unique_lock<angle::SimpleMutex> lock(mMutex);
+    std::unique_lock<angle::SimpleMutex> lock(mQueueSubmitMutex);
     DeviceScoped<CommandBatch> scopedBatch(context->getDevice());
     CommandBatch &batch  = scopedBatch.get();
     batch.setQueueSerial(submitQueueSerial);
@@ -1622,46 +1541,42 @@ angle::Result CommandQueue::queueSubmitOneOff(Context *context,
     ++mPerfCounters.vkQueueSubmitCallsTotal;
     ++mPerfCounters.vkQueueSubmitCallsPerFrame;
 
-    // Note queueSubmit will release the lock.
-    return queueSubmit(context, std::move(lock), contextPriority, submitInfo, scopedBatch,
-                       submitQueueSerial);
+    return queueSubmitLocked(context, contextPriority, submitInfo, scopedBatch, submitQueueSerial);
 }
 
-angle::Result CommandQueue::queueSubmit(Context *context,
-                                        std::unique_lock<angle::SimpleMutex> &&dequeueLock,
-                                        egl::ContextPriority contextPriority,
-                                        const VkSubmitInfo &submitInfo,
-                                        DeviceScoped<CommandBatch> &commandBatch,
-                                        const QueueSerial &submitQueueSerial)
+angle::Result CommandQueue::queueSubmitLocked(Context *context,
+                                              egl::ContextPriority contextPriority,
+                                              const VkSubmitInfo &submitInfo,
+                                              DeviceScoped<CommandBatch> &commandBatch,
+                                              const QueueSerial &submitQueueSerial)
 {
-    ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::queueSubmit");
+    ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::queueSubmitLocked");
     vk::Renderer *renderer = context->getRenderer();
 
-    // Lock relay to ensure the ordering of submission strictly follow the context's submission
-    // order. This lock relay (first take mMutex and then mQueueSubmitMutex, and then release
-    // mMutex) ensures we always have a lock covering the entire call which ensures the strict
-    // submission order.
-    std::lock_guard<angle::SimpleMutex> queueSubmitLock(mQueueSubmitMutex);
     // CPU should be throttled to avoid mInFlightCommands from growing too fast. Important for
     // off-screen scenarios.
     if (mInFlightCommands.full())
     {
-        ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
+        std::lock_guard<angle::SimpleMutex> lock(mCmdCompleteMutex);
+        // Check once more inside the lock in case other thread already finished some/all commands.
+        if (mInFlightCommands.full())
+        {
+            ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
+        }
     }
+    // Assert will succeed since new batch is pushed only in this method below.
     ASSERT(!mInFlightCommands.full());
+
     // Also ensure that all mInFlightCommands may be moved into the mFinishedCommandBatches without
     // need of the releaseFinishedCommandsLocked() call.
-    const size_t numAllCommands = mInFlightCommands.size() + mFinishedCommandBatches.size();
-    ASSERT(numAllCommands <= mFinishedCommandBatches.capacity());
-    if (numAllCommands == mFinishedCommandBatches.capacity())
+    ASSERT(mNumAllCommands <= mFinishedCommandBatches.capacity());
+    if (mNumAllCommands == mFinishedCommandBatches.capacity())
     {
+        std::lock_guard<angle::SimpleMutex> lock(mCmdReleaseMutex);
         ANGLE_TRY(releaseFinishedCommandsLocked(context));
     }
-    ASSERT(mInFlightCommands.size() + mFinishedCommandBatches.size() <
-           mFinishedCommandBatches.capacity());
-    // Release the dequeue lock while doing potentially lengthy vkQueueSubmit call.
-    // Note: after this point, you can not reference anything that required mMutex lock.
-    dequeueLock.unlock();
+    // Assert will succeed since mNumAllCommands is incremented only in this method below.
+    ASSERT(mNumAllCommands < mFinishedCommandBatches.capacity());
 
     if (submitInfo.sType == VK_STRUCTURE_TYPE_SUBMIT_INFO)
     {
@@ -1687,6 +1602,8 @@ angle::Result CommandQueue::queueSubmit(Context *context,
         }
     }
 
+    // Need to increment before the push to prevent possible decrement from 0.
+    ++mNumAllCommands;
     mInFlightCommands.push(commandBatch.release());
 
     // This must set last so that when this submission appears submitted, it actually already
@@ -1699,20 +1616,20 @@ void CommandQueue::queuePresent(egl::ContextPriority contextPriority,
                                 const VkPresentInfoKHR &presentInfo,
                                 SwapchainStatus *swapchainStatus)
 {
-    std::lock_guard<angle::SimpleMutex> queueSubmitLock(mQueueSubmitMutex);
+    std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
     VkQueue queue                      = getQueue(contextPriority);
     swapchainStatus->lastPresentResult = vkQueuePresentKHR(queue, &presentInfo);
 }
 
 const angle::VulkanPerfCounters CommandQueue::getPerfCounters() const
 {
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
+    std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
     return mPerfCounters;
 }
 
 void CommandQueue::resetPerFramePerfCounters()
 {
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
+    std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
     mPerfCounters.commandQueueSubmitCallsPerFrame = 0;
     mPerfCounters.vkQueueSubmitCallsPerFrame      = 0;
 }
@@ -1747,7 +1664,7 @@ angle::Result CommandQueue::cleanupSomeGarbage(Context *context,
     while (!anyGarbageCleaned)
     {
         {
-            std::lock_guard<angle::SimpleMutex> lock(mMutex);
+            std::lock_guard<angle::SimpleMutex> lock(mCmdCompleteMutex);
             if (mInFlightCommands.size() <= minInFlightBatchesToKeep)
             {
                 break;
@@ -1785,11 +1702,12 @@ angle::Result CommandQueue::checkOneCommandBatchLocked(Context *context, bool *f
     // Finished.
     mLastCompletedSerials.setQueueSerial(batch.getQueueSerial());
 
-    // This must not happen, since we always leave space in the queue during queueSubmit.
+    // This must not happen, since we always leave space in the queue during queueSubmitLocked.
     ASSERT(!mFinishedCommandBatches.full());
     // Move command batch to mFinishedCommandBatches.
     mFinishedCommandBatches.push(std::move(batch));
     mInFlightCommands.pop();
+    // No mNumAllCommands update since batch was simply moved to the other queue.
     *finished = true;
 
     return angle::Result::Continue;
@@ -1809,11 +1727,12 @@ angle::Result CommandQueue::finishOneCommandBatchLocked(Context *context, uint64
     // Finished.
     mLastCompletedSerials.setQueueSerial(batch.getQueueSerial());
 
-    // This must not happen, since we always leave space in the queue during queueSubmit.
+    // This must not happen, since we always leave space in the queue during queueSubmitLocked.
     ASSERT(!mFinishedCommandBatches.full());
     // Move command batch to mFinishedCommandBatches.
     mFinishedCommandBatches.push(std::move(batch));
     mInFlightCommands.pop();
+    // No mNumAllCommands update since batch was simply moved to the other queue.
 
     return angle::Result::Continue;
 }
@@ -1828,6 +1747,9 @@ angle::Result CommandQueue::releaseFinishedCommandsLocked(Context *context)
         ASSERT(batch.getQueueSerial() <= mLastCompletedSerials);
         ANGLE_TRY(batch.release(context));
         mFinishedCommandBatches.pop();
+        // Need to decrement after the pop to prevent possible push over the limit.
+        ASSERT(mNumAllCommands > 0);
+        --mNumAllCommands;
     }
 
     return angle::Result::Continue;
