@@ -16,6 +16,24 @@
       "message": "I have a question, should `GL_MIN_SAMPLE_SAHDING_VALUE` keep its value after `glDisable(GL_SAMPLE_SHADING)`. Or should it be reset to 0?",
       "revId": "7483897cc3b7530601f01307b4ddea4382f9e972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d117e69_fd225a12",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-03T08:31:12Z",
+      "side": 0,
+      "message": "Keep its value.",
+      "parentUuid": "194a40e7_c587fb2f",
+      "revId": "7483897cc3b7530601f01307b4ddea4382f9e972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
