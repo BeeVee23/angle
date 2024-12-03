@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b1b8db_6a224898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-03T22:08:20Z",
+      "side": 1,
+      "message": "LGTM, though I doubt any of these commands fail.",
+      "revId": "2c1e9621bd4ba67aef12e697d878d37942ac4d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc24e971_27c2fa6c",
+        "filename": "util/shader_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-03T22:08:20Z",
+      "side": 1,
+      "message": "Do you want to log `name` above this too?",
+      "revId": "2c1e9621bd4ba67aef12e697d878d37942ac4d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
