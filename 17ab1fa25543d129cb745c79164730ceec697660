@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f14918a_8d5d1289",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11090,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-04T07:55:52Z",
+      "side": 1,
+      "message": "I change it back to StateChangeTestES31 because it failed the dry run if it is ES3 here, while it passes if it is ES31.\nFor ES3: please check patchset 8.\nFor ES31: please check patchset 7 or this patchset (patchset 9).\nI guess the failure on ES3 is not my problem because this dry run failure on ES3 has happened for https://chromium-review.googlesource.com/c/angle/angle/+/4544591/. That\u0027s why that patch uses TEST_P(StateChangeTestES31, SampleShading) at last.",
+      "parentUuid": "b676bd46_c0fb4475",
+      "range": {
+        "startLine": 11090,
+        "startChar": 7,
+        "endLine": 11090,
+        "endChar": 26
+      },
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d88d3374_bdffed08",
@@ -149,6 +173,24 @@
       "side": 1,
       "message": "Then the test should assert it like this:\n```\nASSERT_TRUE(IsGLExtensionEnabled(\"GL_OES_sample_variables\"));\n```",
       "parentUuid": "4d2631fd_9920890c",
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e2cd3a_1dc2f7fd",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11093,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-04T07:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68cb5041_8d4b6d9a",
       "revId": "17ab1fa25543d129cb745c79164730ceec697660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
