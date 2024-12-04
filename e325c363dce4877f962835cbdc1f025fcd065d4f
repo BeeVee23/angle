@@ -22,6 +22,30 @@
       },
       "revId": "e325c363dce4877f962835cbdc1f025fcd065d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac2a372_92beb469",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-04T20:49:35Z",
+      "side": 1,
+      "message": "Check must be performed under the lock because other thread may already finish some batches.\n\nWe can do double check: check atomic before lock and once more after the lock. But since this method is not performance critical and only used in case of OOM, I deiced do not do premature optimization and keep the code simpler.",
+      "parentUuid": "ef463e58_7faf940c",
+      "range": {
+        "startLine": 1701,
+        "startChar": 0,
+        "endLine": 1704,
+        "endChar": 13
+      },
+      "revId": "e325c363dce4877f962835cbdc1f025fcd065d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
