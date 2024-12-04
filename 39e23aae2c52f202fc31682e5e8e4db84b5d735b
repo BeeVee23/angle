@@ -39,6 +39,30 @@
       },
       "revId": "39e23aae2c52f202fc31682e5e8e4db84b5d735b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef74d994_f0c1bb5a",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 11107,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-04T01:27:13Z",
+      "side": 1,
+      "message": "I think it should. glEnable(GL_SAMPLE_SHADING_OES) should not change the value which was set by glMinSampleShadingOES. Just like in the first place, after calling glEnable(GL_SAMPLE_SHADING_OES), the GL_MIN_SAMPLE_SHADING_VALUE_OES remains 0.",
+      "parentUuid": "384b5ce2_24323361",
+      "range": {
+        "startLine": 11107,
+        "startChar": 4,
+        "endLine": 11107,
+        "endChar": 26
+      },
+      "revId": "39e23aae2c52f202fc31682e5e8e4db84b5d735b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
