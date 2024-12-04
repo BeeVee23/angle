@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f38412_2e402dc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2024-12-04T05:43:28Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "6b868555_8cba3e31",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 119
+      },
+      "revId": "7c459cdf4f5c79c017ebb389ccfd5d13c027f0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d65138f_a5ec3c93",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-04T05:41:32Z",
       "side": 1,
       "message": "```suggestion\nBug: chromium:365320508\n```",
+      "revId": "7c459cdf4f5c79c017ebb389ccfd5d13c027f0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c7f239_e8a89080",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2024-12-04T05:43:28Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "5d65138f_a5ec3c93",
       "revId": "7c459cdf4f5c79c017ebb389ccfd5d13c027f0a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +131,23 @@
       "writtenOn": "2024-12-04T05:41:32Z",
       "side": 1,
       "message": "Thank you. A few updates to the commit message is needed to land this.",
+      "revId": "7c459cdf4f5c79c017ebb389ccfd5d13c027f0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b9a81d5_72813290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2024-12-04T05:43:28Z",
+      "side": 1,
+      "message": "Thank you, sorry for not formatting the title correctly!",
       "revId": "7c459cdf4f5c79c017ebb389ccfd5d13c027f0a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
