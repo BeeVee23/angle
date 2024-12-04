@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79197a56_f6aff3cf",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-04T21:09:19Z",
+      "side": 1,
+      "message": "FYI, `onHostVisibleBufferWrite` serves to support this use case without needing to issue multiple device-\u003ehost barriers.",
+      "revId": "7aad8b25f9143491e18f88383da2592d172cc39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
