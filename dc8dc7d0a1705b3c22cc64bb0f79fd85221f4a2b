@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a9dfa8_5910c2cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-04T19:20:30Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand this part. If it is not thread safe, doesn\u0027t it mean that the assertion is not accurate, either?",
+      "revId": "dc8dc7d0a1705b3c22cc64bb0f79fd85221f4a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
