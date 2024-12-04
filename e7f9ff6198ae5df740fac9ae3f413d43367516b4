@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86a6695_dca589a1",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7873,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-04T21:17:54Z",
+      "side": 1,
+      "message": "Might be better to check the `descriptorSetCache` feature here and still `EXPECT_EQ(1` with the cache? That would make sure the cache path doesn\u0027t regress.",
+      "revId": "e7f9ff6198ae5df740fac9ae3f413d43367516b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
