@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b868555_8cba3e31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-04T05:41:32Z",
+      "side": 1,
+      "message": "```suggestion\nUpdate xxHash metadata\n\nPopulating version as 0.8.2 based on:\n\nhttps://github.com/Cyan4973/xxHash/commit/0f2dd4a1cb103e3fc8c55c855b821eb24c6d82c3\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 119
+      },
+      "revId": "7c459cdf4f5c79c017ebb389ccfd5d13c027f0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d65138f_a5ec3c93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-04T05:41:32Z",
+      "side": 1,
+      "message": "```suggestion\nBug: chromium:365320508\n```",
+      "revId": "7c459cdf4f5c79c017ebb389ccfd5d13c027f0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "055388ce_d9f8d773",
@@ -32,6 +72,23 @@
       "side": 1,
       "message": "I mean cr+2 and cq+2 :)",
       "parentUuid": "055388ce_d9f8d773",
+      "revId": "7c459cdf4f5c79c017ebb389ccfd5d13c027f0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90f0f14_5fc81079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-04T05:41:32Z",
+      "side": 1,
+      "message": "Thank you. A few updates to the commit message is needed to land this.",
       "revId": "7c459cdf4f5c79c017ebb389ccfd5d13c027f0a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
