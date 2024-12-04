@@ -46,6 +46,30 @@
       },
       "revId": "7e97b4654513e6a77618b0803f5ca25bbabb4e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e804b6_44aaef6f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-04T18:33:35Z",
+      "side": 1,
+      "message": "I am okay either way. Will leave it to you and shabi to decide.",
+      "parentUuid": "907c12cf_1f311517",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 52
+      },
+      "revId": "7e97b4654513e6a77618b0803f5ca25bbabb4e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
