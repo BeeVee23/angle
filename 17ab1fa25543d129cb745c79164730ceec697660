@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b676bd46_c0fb4475",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11090,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-04T00:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd10ed1b_9e092ba8",
+      "range": {
+        "startLine": 11090,
+        "startChar": 7,
+        "endLine": 11090,
+        "endChar": 26
+      },
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d88d3374_bdffed08",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b35bfb_13a0868a",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11093,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-04T00:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d88d3374_bdffed08",
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86702cbc_0f17f121",
@@ -88,6 +130,30 @@
       "writtenOn": "2024-12-03T19:29:22Z",
       "side": 1,
       "message": "Remove",
+      "range": {
+        "startLine": 11101,
+        "startChar": 26,
+        "endLine": 11101,
+        "endChar": 55
+      },
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d1245b_d62a7d87",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11101,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-04T00:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86702cbc_0f17f121",
       "range": {
         "startLine": 11101,
         "startChar": 26,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c74413_6897443e",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11102,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-04T00:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71c97e33_45b84335",
+      "range": {
+        "startLine": 11102,
+        "startChar": 4,
+        "endLine": 11102,
+        "endChar": 31
+      },
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c6dbb41_96fdef01",
@@ -134,6 +224,30 @@
       "writtenOn": "2024-12-03T19:29:22Z",
       "side": 1,
       "message": "nit: Please separate different groups of checks by new line? (e.g., clamping checks)",
+      "range": {
+        "startLine": 11105,
+        "startChar": 4,
+        "endLine": 11105,
+        "endChar": 31
+      },
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91bae232_274e4346",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11105,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-04T00:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c6dbb41_96fdef01",
       "range": {
         "startLine": 11105,
         "startChar": 4,
