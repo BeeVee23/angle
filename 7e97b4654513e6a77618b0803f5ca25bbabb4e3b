@@ -22,6 +22,30 @@
       },
       "revId": "7e97b4654513e6a77618b0803f5ca25bbabb4e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907c12cf_1f311517",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-04T14:04:56Z",
+      "side": 1,
+      "message": "Because bool is not clear. It maybe success/fail or some cleaned/or not.\nBetter to use enum class as return value. But I did not want to add another enum, so went with the output parameter that has a clear name.\n\nAlso this way it is consistent with `cleanupSomeGarbage()`.\n\nI\u0027m not 100% sure about this, so will do as the majority will vote)",
+      "parentUuid": "770897b5_6d7b5c06",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 52
+      },
+      "revId": "7e97b4654513e6a77618b0803f5ca25bbabb4e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
