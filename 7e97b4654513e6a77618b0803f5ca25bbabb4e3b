@@ -118,6 +118,30 @@
       },
       "revId": "7e97b4654513e6a77618b0803f5ca25bbabb4e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb902492_3a0e394b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-04T20:52:07Z",
+      "side": 1,
+      "message": "Sorry, I did not notice your reply...\n\nWill keep as is.",
+      "parentUuid": "1b0ba2c5_66cc70ea",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 52
+      },
+      "revId": "7e97b4654513e6a77618b0803f5ca25bbabb4e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
