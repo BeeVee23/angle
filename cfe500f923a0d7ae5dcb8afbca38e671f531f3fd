@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3632bc_ba849909",
+        "filename": "src/libANGLE/Image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-04T21:23:43Z",
+      "side": 1,
+      "message": "Hmm.. I misremembered perhaps, I thought the application\u0027s compression rate may not be satisfied but changed to another compression rate (rather than entirely disabled).\n\nBut the AHB one does mean we don\u0027t readily have this information. Let\u0027s just go with this query.",
+      "parentUuid": "1cd6e902_1258fb1a",
+      "revId": "cfe500f923a0d7ae5dcb8afbca38e671f531f3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7bb8414_6d1c0453",
