@@ -16,6 +16,24 @@
       "message": "One test you may want to follow up with (though it may already exist from the time I was doing the same thing for SPIR-V) is to make a local copy of `unis` in a local `Uniforms` variable in main (like `Uniforms copy \u003d unis; ... copy.nested.b ...`).",
       "revId": "6050d643893f8378f0c6db3efa983b5b44471f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9b51dd_84499a5f",
+        "filename": "src/tests/gl_tests/UniformTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-04T22:15:46Z",
+      "side": 1,
+      "message": "Good idea, will do!",
+      "parentUuid": "cb2d9e36_dee1e956",
+      "revId": "6050d643893f8378f0c6db3efa983b5b44471f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
