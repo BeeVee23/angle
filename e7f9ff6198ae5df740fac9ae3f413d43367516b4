@@ -34,6 +34,24 @@
       "parentUuid": "f86a6695_dca589a1",
       "revId": "e7f9ff6198ae5df740fac9ae3f413d43367516b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a8abef_e92af7e4",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7873,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-04T23:49:33Z",
+      "side": 1,
+      "message": "Yes we do, see all the `isFeatureEnabled` calls in the test suite class, like this one:\n\n```\n    bool hasPreferDrawOverClearAttachments() const\n    {\n        return isFeatureEnabled(Feature::PreferDrawClearOverVkCmdClearAttachments);\n    }\n```",
+      "parentUuid": "d9676ac4_87f7ec33",
+      "revId": "e7f9ff6198ae5df740fac9ae3f413d43367516b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
