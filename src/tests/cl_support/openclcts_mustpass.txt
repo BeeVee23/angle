@@ -127,3 +127,6 @@ buffers.mem_alloc_ref_flags
 buffers.buffer_read_long
 buffers.buffer_write_char
 profiling.copy_array_to_image
+cl_copy_images.1D
+cl_fill_images.2D
+cl_get_info.2D
