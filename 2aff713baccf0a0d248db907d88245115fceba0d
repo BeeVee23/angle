@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5514a3df_1285c167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-04T00:59:34Z",
+      "side": 1,
+      "message": "I end up not touching SharedRenderPass. It is working properly and does not stop me from deleting BindingPointer. If I have to switch to AtomicSharedPtr, I will have to create a class and implement the pipelineCacheMerge in that class\u0027s destroy() call, which takes more work. So I just leave it as is and simply delete BindingPointer here.",
+      "revId": "2aff713baccf0a0d248db907d88245115fceba0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
