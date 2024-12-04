@@ -16,6 +16,24 @@
       "message": "Might be better to check the `descriptorSetCache` feature here and still `EXPECT_EQ(1` with the cache? That would make sure the cache path doesn\u0027t regress.",
       "revId": "e7f9ff6198ae5df740fac9ae3f413d43367516b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9676ac4_87f7ec33",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7873,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-04T21:30:38Z",
+      "side": 1,
+      "message": "The problem is that this is end2end test, do we have a way to check internal feature flag? Right now the way I am doing the check is at line 7862. if cache is enabled, you would expect the cache size is not 0. If cache size is 0 it means cache disabled. So the cache code path is still validated as is, no change here.",
+      "parentUuid": "f86a6695_dca589a1",
+      "revId": "e7f9ff6198ae5df740fac9ae3f413d43367516b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
