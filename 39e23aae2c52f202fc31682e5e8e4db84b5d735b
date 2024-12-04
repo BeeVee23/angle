@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba266068_15def7aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-04T01:15:46Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "39e23aae2c52f202fc31682e5e8e4db84b5d735b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "384b5ce2_24323361",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 11107,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-04T01:15:46Z",
+      "side": 1,
+      "message": "If `GL_SAMPLE_SHADING_OES` is enabled after this line, should the value from `GL_MIN_SAMPLE_SHADING_VALUE_OES` remain 0.5?",
+      "range": {
+        "startLine": 11107,
+        "startChar": 4,
+        "endLine": 11107,
+        "endChar": 26
+      },
+      "revId": "39e23aae2c52f202fc31682e5e8e4db84b5d735b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
