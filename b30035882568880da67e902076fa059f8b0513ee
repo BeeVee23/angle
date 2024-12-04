@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af0b0cb_10cfe2d5",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-04T21:12:24Z",
+      "side": 1,
+      "message": "As I was telling Alexander in https://chromium-review.googlesource.com/c/angle/angle/+/6055704, these barriers seem to be in the wrong place. You should really look into having the compute calls correctly issue the barriers they need when they are issued, instead of proactively trying to issue barriers for a compute call that may not happen any time soon.",
+      "revId": "b30035882568880da67e902076fa059f8b0513ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
