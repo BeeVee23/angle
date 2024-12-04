@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d955354_dfd3c68d",
+        "filename": "src/libANGLE/CLDevice.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-04T21:14:08Z",
+      "side": 1,
+      "message": "We should really have a set of bools to check, instead of needing a string search. Like this would accidentally match a hypothetical `cl_arm_non_uniform_work_group_size_foobar`",
+      "revId": "e1afea94bd7d305294a4f076fea152f189a39d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
