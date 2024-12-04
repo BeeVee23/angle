@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7b388ef4_da77b713",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2024-12-04T08:37:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22dfe498_3c1b94e8",
+      "revId": "cfe500f923a0d7ae5dcb8afbca38e671f531f3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e5c281c4_a3709d36",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cd6e902_1258fb1a",
+        "filename": "src/libANGLE/Image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2024-12-04T08:37:00Z",
+      "side": 1,
+      "message": "Thanks for your review.\nI have some questions about it.\nThe egl image(ImageSibling) could come from different kinds of resources.\n1. If the client buffer is Android hardware buffer, we still need to query if it\u0027s fix rated compression when create egl image.\n2. If the client buffer is renderbuffer, I think we can just return false(non fix rated compression);\n3. The most important thing is that, if the client buffer is gles texture, according to the implementation of GL_EXT_texture_storage_compression: https://chromium-review.googlesource.com/c/angle/angle/+/6011055/15/src/libANGLE/Texture.cpp\nIt seems that mCompressionFixedRate in TextureState is the attribute when call glTexStorageAttribs2DEXT, not the actual status of vulkan backend compression rate status, if the hardware or vulkan backend doesn\u0027t support fix rated compression, and app set attribute to fix rated compression, mCompressionFixedRate is mismatched with its actual vulkan image status. But from spec GL_EXT_EGL_image_storage_compression https://registry.khronos.org/OpenGL/extensions/EXT/EXT_EGL_image_storage_compression.txt we need to check its actual status:\n\"If its value is SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT, then \u003cimage\u003e must not use fixed-rate compression.\", which means that we still need to query the vulkan backend to get the fix rated compression info.\nIf so, why we don\u0027t delay querying the backend?",
+      "parentUuid": "5b486328_ed555d59",
+      "revId": "cfe500f923a0d7ae5dcb8afbca38e671f531f3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7bb8414_6d1c0453",
         "filename": "src/libANGLE/validationESEXT.cpp",
         "patchSetId": 1
@@ -65,6 +101,30 @@
       "writtenOn": "2024-12-03T18:19:45Z",
       "side": 1,
       "message": "Ideally turn this into a loop, it lets us add more attributes later.\n```\nfor (const GLint *attrib \u003d attrib_list; attrib \u0026\u0026 attrib[0] !\u003d GL_NONE; attrib +\u003d 2)\n{\n    switch (attrib[0])\n    {\n        case GL_SURFACE_COMPRESSION_EXT:\n            ...\n        default:\n            ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kAttributeNotValid);\n            return false;\n    }\n}\n```",
+      "range": {
+        "startLine": 4078,
+        "startChar": 0,
+        "endLine": 4098,
+        "endChar": 5
+      },
+      "revId": "cfe500f923a0d7ae5dcb8afbca38e671f531f3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a603ec_a5cdf5cc",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4098,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2024-12-04T08:37:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7bb8414_6d1c0453",
       "range": {
         "startLine": 4078,
         "startChar": 0,
