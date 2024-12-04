@@ -117,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2631fd_9920890c",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11093,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-04T01:43:53Z",
+      "side": 1,
+      "message": "I add this back because this is required:\nhttps://registry.khronos.org/OpenGL/extensions/OES/OES_sample_shading.txt\nThis extension requires OES_sample_variables.",
+      "parentUuid": "40b35bfb_13a0868a",
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86702cbc_0f17f121",
