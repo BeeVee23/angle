@@ -83,6 +83,8 @@ def write_blueprint_key_value(output, name, value, indent=1):
 
     if isinstance(value, set) or isinstance(value, list):
         value = list(sorted(set(value)))
+        if (name == 'cflags'):
+            value = insert_undefine_fortify_source_flag(value)
 
     if isinstance(value, list):
         output.append(tabs(indent) + '%s: [' % name)
@@ -732,6 +734,18 @@ def handle_angle_non_conformant_extensions_and_versions(
         if 'cflags' in bp and non_conform_cflag in bp['cflags']:
             bp['cflags'] = list(set(bp['cflags']) - {non_conform_cflag})
             bp['defaults'].append(non_conform_defaults)
+
+
+def insert_undefine_fortify_source(original_cflag_list):
+    # search if there is any cflag starts with '-D_FORTIFY_SOURCE'
+    d_fortify_source_flag = [
+        cflag for cflag in original_cflag_list if '-D_FORTIFY_SOURCE' in cflag
+    ]
+    # insert -U_FORTIFY_SOURCE before any -D_FORTIFY_SOURCE flag to workaround https://b.corp.google.com/issues/291762537#comment2
+    if d_fortify_source_flag:
+        original_cflag_list.insert(
+            original_cflag_list.index(d_fortify_source_flag[0]), '-U_FORTIFY_SOURCE')
+    return original_cflag_list
 
 
 def main():
