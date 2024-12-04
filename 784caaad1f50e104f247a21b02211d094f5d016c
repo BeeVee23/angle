@@ -16,6 +16,29 @@
       "message": "Thanks. LGTM.",
       "revId": "784caaad1f50e104f247a21b02211d094f5d016c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a69094_78dd397a",
+        "filename": "src/tests/gl_tests/CopyCompressedTextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-04T18:36:59Z",
+      "side": 1,
+      "message": "You need a vector of red here.",
+      "range": {
+        "startLine": 252,
+        "startChar": 80,
+        "endLine": 252,
+        "endChar": 93
+      },
+      "revId": "784caaad1f50e104f247a21b02211d094f5d016c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
