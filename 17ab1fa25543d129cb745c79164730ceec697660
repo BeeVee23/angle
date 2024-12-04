@@ -137,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68cb5041_8d4b6d9a",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11093,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-12-04T06:12:11Z",
+      "side": 1,
+      "message": "Then the test should assert it like this:\n```\nASSERT_TRUE(IsGLExtensionEnabled(\"GL_OES_sample_variables\"));\n```",
+      "parentUuid": "4d2631fd_9920890c",
+      "revId": "17ab1fa25543d129cb745c79164730ceec697660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86702cbc_0f17f121",
         "filename": "src/tests/gl_tests/StateChangeTest.cpp",
         "patchSetId": 3
