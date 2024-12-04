@@ -34,6 +34,24 @@
       "parentUuid": "99d33181_49027939",
       "revId": "0b5327bdc90e7cf77e2b56bbaf04e80abd87efc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8307f9e_e81f8b78",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-04T21:04:44Z",
+      "side": 1,
+      "message": "\u003e I know the src and dst,\n\nSorry, how do you know dst? I see `copyImageToFromBuffer` called from a number of places, none of them seem \"right before compute\" to me.\n\n\u003e Also, see onResourceAccess. This calls either bufferRead or bufferWrite for buffer accesses and is called by getCommandBuffer.\n\nThat (above in line 388) generates the barrier needed _before_ this command. My argument is, the barrier needed after _this_ command, should be issued with something similar to `onResourceAccess` before _the next_ command (that needs the resource).",
+      "parentUuid": "3769e9b4_a07b08f1",
+      "revId": "0b5327bdc90e7cf77e2b56bbaf04e80abd87efc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
