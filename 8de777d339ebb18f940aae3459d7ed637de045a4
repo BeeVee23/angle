@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1245668c_01046b2f",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-05T20:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4abd5d34_a98b6802",
+      "range": {
+        "startLine": 738,
+        "startChar": 40,
+        "endLine": 738,
+        "endChar": 59
+      },
+      "revId": "8de777d339ebb18f940aae3459d7ed637de045a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5db4272_96ce75ac",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-05T20:20:46Z",
       "side": 1,
       "message": "I think this check actually makes more sense the way you did it originally, at the call spot, as it makes it clear that only cflags are affected",
+      "range": {
+        "startLine": 739,
+        "startChar": 4,
+        "endLine": 739,
+        "endChar": 28
+      },
+      "revId": "8de777d339ebb18f940aae3459d7ed637de045a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20046b54_c98c9642",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-05T20:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5db4272_96ce75ac",
       "range": {
         "startLine": 739,
         "startChar": 4,
