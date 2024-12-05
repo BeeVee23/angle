@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c7a961e_ec6252ab",
+        "filename": "src/tests/deqp_support/angle_deqp_gtest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-05T23:06:11Z",
+      "side": 1,
+      "message": "by \"first\" did you mean a second `while (argIndex \u003c *argc)` loop? Looks like if you reorder the cmdline args so `--deqp-egl-display-type` goes first, this won\u0027t work.",
+      "range": {
+        "startLine": 911,
+        "startChar": 11,
+        "endLine": 911,
+        "endChar": 59
+      },
+      "revId": "845e078d5dab4513a2955e92f98029a48d08bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2fcf7ee_58630e42",
         "filename": "src/tests/deqp_support/tcuANGLEPlatform.cpp",
         "patchSetId": 6
