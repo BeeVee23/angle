@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf53640_14e1ae44",
+        "filename": "src/compiler/translator/Types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-05T15:46:17Z",
+      "side": 1,
+      "message": "nit: Maybe just call it `isSignedInt()`. (A type is not a value)",
+      "revId": "35612f649c0bf97e27d4a6640b0a25047a2421fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc522e34_ba91a5be",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21320,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-05T15:46:17Z",
+      "side": 1,
+      "message": "If this is only about WebGL, you need to use the `WebGL2GLSLTest` suite instead of `GLSLTest_ES3`",
+      "revId": "35612f649c0bf97e27d4a6640b0a25047a2421fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
