@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5aa163_3ce1d9e7",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-05T15:03:49Z",
+      "side": 1,
+      "message": "Please add `ASSERT_GL_NO_ERROR()` here to make sure nothing failed in the end.\n\nAlso, the test is failing on Pixel 4. I ran the other Qualcomm based bots to see if this is because of old drivers or something related to Qualcomm.\n\nIf only Pixel 4 fails and you can\u0027t figure out what is failing, please open a new bug (anglebug.com/new) saying that the test fails on Pixel 4, then skip it in `angle_end2end_tests_expectations.txt`.",
+      "revId": "73a8fa4d090ae3266fc2033bf2cd14f95f35baef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
