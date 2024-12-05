@@ -52,6 +52,24 @@
       "parentUuid": "5387e669_b978f652",
       "revId": "2cac1efeb1cf665a1edccb31f0b56a5f75ed072b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8c1c04_3160474b",
+        "filename": "extensions/ANGLE_texture_multisample.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-12-05T15:04:49Z",
+      "side": 1,
+      "message": "Since codegen hashes are involved here, let\u0027s land as-is.",
+      "parentUuid": "5cb5a822_d9461e9b",
+      "revId": "2cac1efeb1cf665a1edccb31f0b56a5f75ed072b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
