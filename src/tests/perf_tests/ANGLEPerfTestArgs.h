@@ -37,6 +37,7 @@ extern const char *gPerfCounters;
 extern const char *gUseANGLE;
 extern const char *gUseGL;
 extern bool gOffscreen;
+extern int gOffscreenFpsLimit;
 extern bool gVsync;
 extern const char *gPrintExtensionsToFile;
 extern const char *gRequestedExtensions;

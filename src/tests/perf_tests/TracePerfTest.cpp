@@ -229,6 +229,7 @@ class TracePerfTest : public ANGLERenderTest
     std::array<GLuint, mMaxOffscreenBufferCount> mOffscreenFramebuffers = {0, 0};
     std::array<GLuint, mMaxOffscreenBufferCount> mOffscreenTextures     = {0, 0};
     std::array<GLsync, mMaxOffscreenBufferCount> mOffscreenSyncs        = {0, 0};
+    std::array<double, mMaxOffscreenBufferCount> mOffscreenSyncStart    = {0, 0};
     GLuint mOffscreenDepthStencil                                       = 0;
     int mWindowWidth                                                    = 0;
     int mWindowHeight                                                   = 0;
@@ -2178,6 +2179,7 @@ void TracePerfTest::drawBenchmark()
 
     bool gles1           = mParams->traceInfo.contextClientMajorVersion == 1;
     auto bindFramebuffer = gles1 ? glBindFramebufferOES : glBindFramebuffer;
+    int offscreenBufferIndex = mTotalFrameCount % mMaxOffscreenBufferCount;
 
     if (mParams->surfaceType == SurfaceType::Offscreen)
     {
@@ -2187,7 +2189,7 @@ void TracePerfTest::drawBenchmark()
         // glFlush call we issued at end of frame will get skipped. To overcome this (and also
         // matches what onscreen double buffering behavior as well), we use two offscreen FBOs and
         // ping pong between them for each frame.
-        GLuint buffer = mOffscreenFramebuffers[mTotalFrameCount % mMaxOffscreenBufferCount];
+        GLuint buffer = mOffscreenFramebuffers[offscreenBufferIndex];
 
         if (gles1 && mOffscreenFrameCount == kFramesPerSwap - 1)
         {
@@ -2195,7 +2197,7 @@ void TracePerfTest::drawBenchmark()
         }
         bindFramebuffer(GL_FRAMEBUFFER, buffer);
 
-        GLsync sync = mOffscreenSyncs[mTotalFrameCount % mMaxOffscreenBufferCount];
+        GLsync sync = mOffscreenSyncs[offscreenBufferIndex];
         if (sync)
         {
             constexpr GLuint64 kTimeout = 2'000'000'000;  // 2 seconds
@@ -2230,8 +2232,7 @@ void TracePerfTest::drawBenchmark()
         }
         else
         {
-            GLuint offscreenBuffer =
-                mOffscreenFramebuffers[mTotalFrameCount % mMaxOffscreenBufferCount];
+            GLuint offscreenBuffer = mOffscreenFramebuffers[offscreenBufferIndex];
             GLint currentDrawFBO, currentReadFBO;
             if (gles1)
             {
@@ -2263,12 +2264,25 @@ void TracePerfTest::drawBenchmark()
 
             if (!gles1)  // gles1: no glBlitFramebuffer, a single frame is rendered to buffer 0
             {
-                mOffscreenSyncs[mTotalFrameCount % mMaxOffscreenBufferCount] =
+                mOffscreenSyncs[offscreenBufferIndex] =
                     glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
 
                 glBlitFramebuffer(0, 0, mWindowWidth, mWindowHeight, windowX, windowY,
                                   windowX + kOffscreenFrameWidth, windowY + kOffscreenFrameHeight,
                                   GL_COLOR_BUFFER_BIT, GL_NEAREST);
+
+                if (gOffscreenFpsLimit)
+                {
+                    double twoFrameInterval = mMaxOffscreenBufferCount * (1. / gOffscreenFpsLimit);
+                    double dt =
+                        angle::GetCurrentSystemTime() - mOffscreenSyncStart[offscreenBufferIndex];
+                    if (dt < twoFrameInterval)
+                    {
+                        std::this_thread::sleep_for(
+                            std::chrono::duration<double>(twoFrameInterval - dt));
+                    }
+                }
+                mOffscreenSyncStart[offscreenBufferIndex] = angle::GetCurrentSystemTime();
             }
 
             // GL_READ_FRAMEBUFFER is already set correctly for glReadPixels
