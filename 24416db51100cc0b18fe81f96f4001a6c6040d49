@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ae1305_d89147f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-05T21:05:43Z",
+      "side": 1,
+      "message": "LGTM with some nits.\n\nCould probably also expand to onscreen fps limiter, but that gets tricky if trying to establish a smooth fps.",
+      "revId": "24416db51100cc0b18fe81f96f4001a6c6040d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a1d919_9baf07fe",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-05T21:05:43Z",
+      "side": 1,
+      "message": "Some comments would help here. Can you explain why the buffer count matters here?",
+      "range": {
+        "startLine": 2277,
+        "startChar": 16,
+        "endLine": 2277,
+        "endChar": 87
+      },
+      "revId": "24416db51100cc0b18fe81f96f4001a6c6040d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026f79b3_ac8a3d39",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-05T21:05:43Z",
+      "side": 1,
+      "message": "Typically don\u0027t see two letter variables in ANGLE.  Maybe `interval` could become `requiredInteval`, this can become `actualInterval`?",
+      "range": {
+        "startLine": 2278,
+        "startChar": 23,
+        "endLine": 2278,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a83a79ca_1ba2f95a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/perf_tests/TracePerfTest.cpp",
+              "range": {
+                "startLine": 2277,
+                "startChar": 0,
+                "endLine": 2280,
+                "endChar": 0
+              },
+              "replacement": "                double requiredInterval \u003d mMaxOffscreenBufferCount * (1. / gOffscreenFpsLimit);\n                double actualInterval \u003d\n                    angle::GetCurrentSystemTime() - mOffscreenFpsTime[offscreenBufferIndex];\n                if (actualInterval \u003c requiredInterval)\n"
+            },
+            {
+              "path": "src/tests/perf_tests/TracePerfTest.cpp",
+              "range": {
+                "startLine": 2281,
+                "startChar": 0,
+                "endLine": 2282,
+                "endChar": 0
+              },
+              "replacement": "                    std::this_thread::sleep_for(\n                        std::chrono::duration\u003cdouble\u003e(requiredInterval - actualInterval));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "24416db51100cc0b18fe81f96f4001a6c6040d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
