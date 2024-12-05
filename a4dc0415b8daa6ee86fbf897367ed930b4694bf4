@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c5a517_360e7ae8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-05T20:09:12Z",
+      "side": 1,
+      "message": "This sounds reasonable to me. But with more and more locks added, I am not sure if I am able to catch all potential bugs here.",
+      "revId": "a4dc0415b8daa6ee86fbf897367ed930b4694bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2de2526_911df616",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-05T20:09:12Z",
+      "side": 1,
+      "message": "Suggest: split out SharedFence change to separate CL for ease of review (and use vk::AtomicSharedPtr\u003cRecyclableFence\u003e).",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 53
+      },
+      "revId": "a4dc0415b8daa6ee86fbf897367ed930b4694bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
