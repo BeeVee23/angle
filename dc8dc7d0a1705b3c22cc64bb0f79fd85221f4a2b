@@ -69,6 +69,24 @@
       "message": "This should be sufficient:\n\n```suggestion\n#if defined(ANGLE_ENABLE_ASSERTS)\n```",
       "revId": "dc8dc7d0a1705b3c22cc64bb0f79fd85221f4a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e83ee3_42006f61",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-05T00:42:36Z",
+      "side": 1,
+      "message": "I suspect that our bots are always compiling with ASSERT enabled. Because in my local build, if I set dcheck_always_on to false, I am seeing build failure.",
+      "parentUuid": "b874891d_a5e1994e",
+      "revId": "dc8dc7d0a1705b3c22cc64bb0f79fd85221f4a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
