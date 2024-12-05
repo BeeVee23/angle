@@ -34,6 +34,24 @@
       "parentUuid": "6f1ebbcd_8b952a62",
       "revId": "2cac1efeb1cf665a1edccb31f0b56a5f75ed072b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb5a822_d9461e9b",
+        "filename": "extensions/ANGLE_texture_multisample.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-05T14:58:25Z",
+      "side": 1,
+      "message": "I don\u0027t know honestly, and Geoff is away. If this can wait for new year, we can wait and see what he thinks.\n\nOtherwise, I think it\u0027s a safe change, ANGLE exposes both anyway and supposedly Chrome enables both too so there\u0027s little risk IMO. You have my +2 regardless.",
+      "parentUuid": "5387e669_b978f652",
+      "revId": "2cac1efeb1cf665a1edccb31f0b56a5f75ed072b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
