@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d395157_5c7ba26c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-05T22:21:17Z",
+      "side": 1,
+      "message": "Ah you\u0027re right, updated so it works both offscreen and onscreen, see an example in cl description.",
+      "parentUuid": "a4ae1305_d89147f6",
+      "revId": "24416db51100cc0b18fe81f96f4001a6c6040d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1a1d919_9baf07fe",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-05T21:05:43Z",
       "side": 1,
       "message": "Some comments would help here. Can you explain why the buffer count matters here?",
+      "range": {
+        "startLine": 2277,
+        "startChar": 16,
+        "endLine": 2277,
+        "endChar": 87
+      },
+      "revId": "24416db51100cc0b18fe81f96f4001a6c6040d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6b9d40_b27e2d42",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-05T22:21:17Z",
+      "side": 1,
+      "message": "Decoupled from offscreen \u0026 buffer count, using `kFpsNumFrames` now. The count matters as this is averaging over that many frames (reduces overhead). This makes results a bit closer to requested. PTAL, does the comment make sense?",
+      "parentUuid": "d1a1d919_9baf07fe",
       "range": {
         "startLine": 2277,
         "startChar": 16,
@@ -88,6 +130,30 @@
           ]
         }
       ],
+      "revId": "24416db51100cc0b18fe81f96f4001a6c6040d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ad2511_aa7447c0",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-05T22:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "026f79b3_ac8a3d39",
+      "range": {
+        "startLine": 2278,
+        "startChar": 23,
+        "endLine": 2278,
+        "endChar": 25
+      },
       "revId": "24416db51100cc0b18fe81f96f4001a6c6040d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
