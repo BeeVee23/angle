@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2fcf7ee_58630e42",
+        "filename": "src/tests/deqp_support/tcuANGLEPlatform.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-05T23:00:27Z",
+      "side": 1,
+      "message": "Is it correct that this is using `EGL_PLATFORM_ANGLE_TYPE_VULKAN_ANGLE`?",
+      "range": {
+        "startLine": 188,
+        "startChar": 84,
+        "endLine": 188,
+        "endChar": 93
+      },
+      "revId": "845e078d5dab4513a2955e92f98029a48d08bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
