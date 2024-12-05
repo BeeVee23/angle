@@ -52,6 +52,24 @@
       "parentUuid": "d9676ac4_87f7ec33",
       "revId": "e7f9ff6198ae5df740fac9ae3f413d43367516b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8866ac58_0dabbef8",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7873,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-05T00:50:00Z",
+      "side": 1,
+      "message": "Thanks. That is exactly what I was looking for.",
+      "parentUuid": "41a8abef_e92af7e4",
+      "revId": "e7f9ff6198ae5df740fac9ae3f413d43367516b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
