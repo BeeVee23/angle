@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "839209c2_9972e33d",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-05T20:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8387eee5_24fa5e45",
+      "range": {
+        "startLine": 86,
+        "startChar": 11,
+        "endLine": 86,
+        "endChar": 12
+      },
+      "revId": "669497a945969c5b9542244b30cfbf6a460cbb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a3d171_c4ed681f",
@@ -118,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d769f82_4d571074",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-05T20:13:17Z",
+      "side": 1,
+      "message": "Thank you, I have made the change to change the list in place.",
+      "parentUuid": "c2e26382_52f29fea",
+      "range": {
+        "startLine": 739,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 56
+      },
+      "revId": "669497a945969c5b9542244b30cfbf6a460cbb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad1c4c5c_7ad3e9a8",
@@ -131,6 +179,30 @@
       "writtenOn": "2024-12-05T19:30:35Z",
       "side": 1,
       "message": "Could you clarify this comment as the linked comment doesn\u0027t seem to explain why ordering matters? Maybe there is official documentation somewhere or use the link I posted above?",
+      "range": {
+        "startLine": 744,
+        "startChar": 65,
+        "endLine": 744,
+        "endChar": 130
+      },
+      "revId": "669497a945969c5b9542244b30cfbf6a460cbb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7c003b_6b31d0e8",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-05T20:13:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad1c4c5c_7ad3e9a8",
       "range": {
         "startLine": 744,
         "startChar": 65,
