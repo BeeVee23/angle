@@ -87,6 +87,24 @@
       "parentUuid": "b874891d_a5e1994e",
       "revId": "dc8dc7d0a1705b3c22cc64bb0f79fd85221f4a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c7f118_755c9a13",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-05T04:22:48Z",
+      "side": 1,
+      "message": "They do, and build failure makes sense. I guess what you\u0027d want is to define these as `return 0/false` in `#else` so it still builds, but is compiled out.",
+      "parentUuid": "a3e83ee3_42006f61",
+      "revId": "dc8dc7d0a1705b3c22cc64bb0f79fd85221f4a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
