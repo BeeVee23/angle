@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8387eee5_24fa5e45",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-05T19:30:35Z",
+      "side": 1,
+      "message": "nit: no need for parenthesis here",
+      "range": {
+        "startLine": 86,
+        "startChar": 11,
+        "endLine": 86,
+        "endChar": 12
+      },
+      "revId": "669497a945969c5b9542244b30cfbf6a460cbb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76a3d171_c4ed681f",
         "filename": "scripts/generate_android_bp.py",
         "patchSetId": 2
@@ -43,6 +66,76 @@
         "startChar": 0,
         "endLine": 370,
         "endChar": 31
+      },
+      "revId": "669497a945969c5b9542244b30cfbf6a460cbb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0f2fb0_6f1f2886",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-05T19:30:35Z",
+      "side": 1,
+      "message": "ewww order indeed appears to matter, found here as well: https://github.com/ossf/wg-best-practices-os-developers/issues/658",
+      "parentUuid": "a60560cc_b5d34e30",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 31
+      },
+      "revId": "669497a945969c5b9542244b30cfbf6a460cbb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e26382_52f29fea",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-05T19:30:35Z",
+      "side": 1,
+      "message": "Name suggestion: `fix_fortify_source_cflags`\n\nAlso you\u0027re currently modifying the list in place despite the `x \u003d f(x)` invocation and \"original\" in the arg name. Lists (and other objects) are effectively passed by reference in python:\n\n```\n\u003e\u003e\u003e def f(x):\n...   x.append(1)\n... \n\u003e\u003e\u003e x\u003d[0]\n\u003e\u003e\u003e f(x)\n\u003e\u003e\u003e x\n[0, 1]\n```\n\nSo I recommend just:\n```\ndef fix_fortify_source_cflags(cflags):\n  ...\n  if condition:\n    cflags.insert(...)\n```\n\nwith the caller\n\n```\nfix_fortify_source_cflags(value)\n```",
+      "range": {
+        "startLine": 739,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 56
+      },
+      "revId": "669497a945969c5b9542244b30cfbf6a460cbb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1c4c5c_7ad3e9a8",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-05T19:30:35Z",
+      "side": 1,
+      "message": "Could you clarify this comment as the linked comment doesn\u0027t seem to explain why ordering matters? Maybe there is official documentation somewhere or use the link I posted above?",
+      "range": {
+        "startLine": 744,
+        "startChar": 65,
+        "endLine": 744,
+        "endChar": 130
       },
       "revId": "669497a945969c5b9542244b30cfbf6a460cbb67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
