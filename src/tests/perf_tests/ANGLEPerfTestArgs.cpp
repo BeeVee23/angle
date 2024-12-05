@@ -41,6 +41,7 @@ const char *gPerfCounters          = nullptr;
 const char *gUseANGLE              = nullptr;
 const char *gUseGL                 = nullptr;
 bool gOffscreen                    = false;
+int gOffscreenFpsLimit             = 0;
 bool gVsync                        = false;
 bool gRunToKeyFrame                = false;
 int gFixedTestTime                 = 0;
@@ -83,6 +84,7 @@ bool TraceTestArg(int *argc, char **argv, int argIndex)
            ParseFlag("--minimize-gpu-work", argc, argv, argIndex, &gMinimizeGPUWork) ||
            ParseCStringArg("--trace-interpreter", argc, argv, argIndex, &gTraceInterpreter) ||
            ParseIntArg("--screenshot-frame", argc, argv, argIndex, &gScreenshotFrame) ||
+           ParseIntArg("--offscreen-fps-limit", argc, argv, argIndex, &gOffscreenFpsLimit) ||
            ParseCStringArgWithHandling("--render-test-output-dir", argc, argv, argIndex,
                                        &gRenderTestOutputDir, ArgHandling::Preserve) ||
            ParseCStringArg("--screenshot-dir", argc, argv, argIndex, &gScreenshotDir) ||
