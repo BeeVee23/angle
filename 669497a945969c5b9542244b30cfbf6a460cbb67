@@ -22,6 +22,30 @@
       },
       "revId": "669497a945969c5b9542244b30cfbf6a460cbb67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60560cc_b5d34e30",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-05T18:06:20Z",
+      "side": 1,
+      "message": "At line 85 we sort the values in each category, if we add `-U_FORTIFY_SOURCE` here, after sorting, `-U_FORTIFY_SOURCE` will appear after `-D_FORTIFY_SOURCE\u003d2`. We need the `-U_FORTIFY_SOURCE` before `-D_FORTIFY_SOURCE\u003d2` to avoid redefinition: aosp/3132819",
+      "parentUuid": "76a3d171_c4ed681f",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 31
+      },
+      "revId": "669497a945969c5b9542244b30cfbf6a460cbb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
