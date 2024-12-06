@@ -1574,12 +1574,17 @@ angle::Result CommandQueue::queueSubmitLocked(Context *context,
     // off-screen scenarios.
     if (mInFlightCommands.full())
     {
-        std::lock_guard<angle::SimpleMutex> lock(mCmdCompleteMutex);
-        // Check once more inside the lock in case other thread already finished some/all commands.
-        if (mInFlightCommands.full())
         {
-            ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
+            std::lock_guard<angle::SimpleMutex> lock(mCmdCompleteMutex);
+            // Check once more inside the lock in case other thread already finished some/all
+            // commands.
+            if (mInFlightCommands.full())
+            {
+                ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
+            }
         }
+        // Also cleanup garbage to potentially reduce peak memory consumption.
+        renderer->cleanupGarbage(nullptr);
     }
     // Assert will succeed since new batch is pushed only in this method below.
     ASSERT(!mInFlightCommands.full());
