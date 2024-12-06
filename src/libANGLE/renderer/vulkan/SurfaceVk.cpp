@@ -2208,6 +2208,7 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
     bool imageResolved = false;
     if (contextVk->hasStartedRenderPassWithDefaultFramebuffer())
     {
+        FATAL();
         ANGLE_TRY(contextVk->optimizeRenderPassForPresent(&image.imageViews, image.image.get(),
                                                           &mColorImageMS, mSwapchainPresentMode,
                                                           &imageResolved));
