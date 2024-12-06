@@ -590,12 +590,16 @@ class CommandQueue : angle::NonCopyable
 
     // Try to cleanup garbage and return if something was cleaned.  Otherwise, wait for the
     // mInFlightCommands and retry.
-    angle::Result cleanupSomeGarbage(Context *context,
-                                     size_t minInFlightBatchesToKeep,
+    angle::Result cleanupSomeGarbage(Context *context, bool *anyGarbageCleanedOut);
+
+  private:
+    // The needFinishOneCommandBatch accepts bool indicating if any garbage was cleaned so far and
+    // is protected by the mCmdCompleteMutex.
+    template <class NeedFinishOneCommandBatch>
+    angle::Result cleanupGarbageImpl(Context *context,
+                                     NeedFinishOneCommandBatch &&needFinishOneCommandBatch,
                                      bool *anyGarbageCleanedOut);
 
-    // All these private APIs are called with mutex locked, so we must not take lock again.
-  private:
     // Check the first command buffer in mInFlightCommands and update mLastCompletedSerials if
     // finished
     angle::Result checkOneCommandBatchLocked(Context *context, bool *finished);

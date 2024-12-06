@@ -6792,7 +6792,7 @@ void Renderer::releaseQueueSerialIndex(SerialIndex index)
 
 angle::Result Renderer::cleanupSomeGarbage(Context *context, bool *anyGarbageCleanedOut)
 {
-    return mCommandQueue.cleanupSomeGarbage(context, 0, anyGarbageCleanedOut);
+    return mCommandQueue.cleanupSomeGarbage(context, anyGarbageCleanedOut);
 }
 
 // static

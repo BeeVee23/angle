@@ -1306,9 +1306,13 @@ angle::Result CommandQueue::postSubmitCheck(Context *context)
         // destroyed. This is important to keep peak memory usage at check when game launched and a
         // lot of staging buffers used for textures upload and then gets released. But if there is
         // only one command buffer in flight, we do not wait here to ensure we keep GPU busy.
-        constexpr size_t kMinInFlightBatchesToKeep = 1;
-        bool anyGarbageCleaned                     = false;
-        ANGLE_TRY(cleanupSomeGarbage(context, kMinInFlightBatchesToKeep, &anyGarbageCleaned));
+        bool anyGarbageCleaned = false;
+        ANGLE_TRY(cleanupGarbageImpl(
+            context,
+            [this](bool anyGarbageCleanedSoFar) {
+                return !anyGarbageCleanedSoFar && mInFlightCommands.size() > 1;
+            },
+            &anyGarbageCleaned));
         if (!anyGarbageCleaned)
         {
             break;
@@ -1571,28 +1575,17 @@ angle::Result CommandQueue::queueSubmitLocked(Context *context,
     Renderer *renderer = context->getRenderer();
 
     // CPU should be throttled to avoid mInFlightCommands from growing too fast. Important for
-    // off-screen scenarios.
-    if (mInFlightCommands.full())
-    {
-        std::lock_guard<angle::SimpleMutex> lock(mCmdCompleteMutex);
-        // Check once more inside the lock in case other thread already finished some/all commands.
-        if (mInFlightCommands.full())
-        {
-            ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
-        }
-    }
-    // Assert will succeed since new batch is pushed only in this method below.
-    ASSERT(!mInFlightCommands.full());
-
-    // Also ensure that all mInFlightCommands may be moved into the mFinishedCommandBatches without
-    // need of the releaseFinishedCommandsLocked() call.
+    // off-screen scenarios.  Also ensure that all mInFlightCommands may be moved into the
+    // mFinishedCommandBatches without need of the releaseFinishedCommandsLocked() call.
     ASSERT(mNumAllCommands <= mFinishedCommandBatches.capacity());
-    if (mNumAllCommands == mFinishedCommandBatches.capacity())
+    if (mInFlightCommands.full() || mNumAllCommands == mFinishedCommandBatches.capacity())
     {
-        std::lock_guard<angle::SimpleMutex> lock(mCmdReleaseMutex);
-        ANGLE_TRY(releaseFinishedCommandsLocked(context));
+        // Cleanup garbage to potentially reduce peak memory consumption in case of throttling.
+        ANGLE_TRY(cleanupGarbageImpl(
+            context, [this](bool) { return mInFlightCommands.full(); }, nullptr));
     }
-    // Assert will succeed since mNumAllCommands is incremented only in this method below.
+    // Asserts will succeed since new batch is pushed only in this method below.
+    ASSERT(!mInFlightCommands.full());
     ASSERT(mNumAllCommands < mFinishedCommandBatches.capacity());
 
     if (submitInfo.sType == VK_STRUCTURE_TYPE_SUBMIT_INFO)
@@ -1668,9 +1661,21 @@ angle::Result CommandQueue::releaseFinishedCommandsAndCleanupGarbage(Context *co
     return angle::Result::Continue;
 }
 
-angle::Result CommandQueue::cleanupSomeGarbage(Context *context,
-                                               size_t minInFlightBatchesToKeep,
-                                               bool *anyGarbageCleanedOut)
+angle::Result CommandQueue::cleanupSomeGarbage(Context *context, bool *anyGarbageCleanedOut)
+{
+    return cleanupGarbageImpl(
+        context,
+        [this](bool anyGarbageCleanedSoFar) {
+            return !anyGarbageCleanedSoFar && !mInFlightCommands.empty();
+        },
+        anyGarbageCleanedOut);
+}
+
+template <class NeedFinishOneCommandBatch>
+angle::Result CommandQueue::cleanupGarbageImpl(
+    Context *context,
+    NeedFinishOneCommandBatch &&needFinishOneCommandBatch,
+    bool *anyGarbageCleanedOut)
 {
     Renderer *renderer = context->getRenderer();
 
@@ -1678,17 +1683,24 @@ angle::Result CommandQueue::cleanupSomeGarbage(Context *context,
 
     renderer->cleanupGarbage(&anyGarbageCleaned);
 
-    while (!anyGarbageCleaned)
+    while (true)
     {
         {
             std::lock_guard<angle::SimpleMutex> lock(mCmdCompleteMutex);
-            if (mInFlightCommands.size() <= minInFlightBatchesToKeep)
+            if (!needFinishOneCommandBatch(anyGarbageCleaned))
             {
                 break;
             }
             ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
         }
         renderer->cleanupGarbage(&anyGarbageCleaned);
+    }
+
+    // Release any finished batches because this is required by the queueSubmitLocked method and
+    // also to potentially reduce peak memory consumption.
+    if (!mFinishedCommandBatches.empty())
+    {
+        ANGLE_TRY(releaseFinishedCommands(context));
     }
 
     if (anyGarbageCleanedOut != nullptr)
