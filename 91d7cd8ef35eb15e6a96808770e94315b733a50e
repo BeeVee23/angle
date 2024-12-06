@@ -70,6 +70,30 @@
       },
       "revId": "91d7cd8ef35eb15e6a96808770e94315b733a50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc90b7e_e7fa1011",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-06T22:26:14Z",
+      "side": 1,
+      "message": "But Yuxin\u0027s CL removes the need for it. So I think now we can take mQueueSubmitMutex early. Agreed.",
+      "parentUuid": "a92f2ded_c20bbe48",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "91d7cd8ef35eb15e6a96808770e94315b733a50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
