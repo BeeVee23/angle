@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb83727_7c8fca3f",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-06T00:11:32Z",
+      "side": 1,
+      "message": "This is still checking elapsed time every frame though, I don\u0027t see how it reduces overhead.  Should it be checking every `kFpsNumFrames`?",
+      "range": {
+        "startLine": 2323,
+        "startChar": 61,
+        "endLine": 2323,
+        "endChar": 86
+      },
+      "revId": "98910d330e2ecf289c4f01979485ac0115df1a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c28df6b8_f64cddfb",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-06T00:11:32Z",
+      "side": 1,
+      "message": "Arguably we should emit this when the frame ends rather than when we\u0027re done pacing.",
+      "range": {
+        "startLine": 2337,
+        "startChar": 4,
+        "endLine": 2337,
+        "endChar": 37
+      },
+      "revId": "98910d330e2ecf289c4f01979485ac0115df1a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
