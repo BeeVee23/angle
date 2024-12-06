@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8090d15e_1a8ef119",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-06T19:56:56Z",
+      "side": 1,
+      "message": "I am limiting it to Android for now, for these reasons:\n\n1. Not every platform has a native GLES driver.\n\n2. I am not sure what is the name of the native GLES driver lib for non-android platform is. For Android, I assume it is `libEGL.so`: https://chromium-review.googlesource.com/c/angle/angle/+/6068187/8/src/tests/deqp_support/tcuANGLENativeDisplayFactory.cpp#56. It works for Pixel devices.",
+      "parentUuid": "8ed4ad8f_3f7ea9cd",
+      "range": {
+        "startLine": 15,
+        "startChar": 45,
+        "endLine": 15,
+        "endChar": 59
+      },
+      "revId": "845e078d5dab4513a2955e92f98029a48d08bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9dd14929_a4b4ba89",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb3ea02_d447d23e",
+        "filename": "src/tests/deqp_support/angle_deqp_gtest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-06T19:56:56Z",
+      "side": 1,
+      "message": "Thank you Roman, you are absolutely correct.\n\nCody, I implemented what you suggested in patchset 8, and it is indeed cleaner. Thank you.",
+      "parentUuid": "646db59e_22d5eb6f",
+      "range": {
+        "startLine": 911,
+        "startChar": 11,
+        "endLine": 911,
+        "endChar": 59
+      },
+      "revId": "845e078d5dab4513a2955e92f98029a48d08bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2fcf7ee_58630e42",
@@ -101,6 +149,30 @@
       "writtenOn": "2024-12-05T23:00:27Z",
       "side": 1,
       "message": "Is it correct that this is using `EGL_PLATFORM_ANGLE_TYPE_VULKAN_ANGLE`?",
+      "range": {
+        "startLine": 188,
+        "startChar": 84,
+        "endLine": 188,
+        "endChar": 93
+      },
+      "revId": "845e078d5dab4513a2955e92f98029a48d08bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182f21da_2e4c0342",
+        "filename": "src/tests/deqp_support/tcuANGLEPlatform.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-06T19:56:56Z",
+      "side": 1,
+      "message": "Thank you. I have changed the attribute to `{EGL_NONE}` for native GLES display factory.",
+      "parentUuid": "e2fcf7ee_58630e42",
       "range": {
         "startLine": 188,
         "startChar": 84,
