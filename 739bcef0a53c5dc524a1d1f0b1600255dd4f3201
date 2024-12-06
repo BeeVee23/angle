@@ -34,6 +34,24 @@
       "parentUuid": "7ae222f2_6d4dec7a",
       "revId": "739bcef0a53c5dc524a1d1f0b1600255dd4f3201",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d429590_a1ac8d43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-06T18:44:35Z",
+      "side": 1,
+      "message": "Looks like there are some traces peak memory reduced and some increased. Overall more traces seeing peak memory reduced than increased. I think this is good, no need to fix.",
+      "parentUuid": "422096e9_d6d8ace7",
+      "revId": "739bcef0a53c5dc524a1d1f0b1600255dd4f3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
