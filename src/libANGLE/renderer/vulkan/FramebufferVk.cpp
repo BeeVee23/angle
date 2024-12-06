@@ -3395,6 +3395,11 @@ angle::Result FramebufferVk::getSamplePosition(const gl::Context *context,
     return angle::Result::Continue;
 }
 
+void FramebufferVk::moveDeferredClearValues(vk::ClearValuesArray &&deferredClearValues)
+{
+    mDeferredClears = std::move(deferredClearValues);
+}
+
 angle::Result FramebufferVk::startNewRenderPass(ContextVk *contextVk,
                                                 const gl::Rectangle &renderArea,
                                                 vk::RenderPassCommandBuffer **commandBufferOut,

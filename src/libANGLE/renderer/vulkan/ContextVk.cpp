@@ -4647,6 +4647,13 @@ angle::Result ContextVk::multiDrawElementsInstancedBaseVertexBaseInstance(
         drawcount);
 }
 
+void ContextVk::moveDeferredClearValues(vk::ClearValuesArray &&deferredClearValues)
+{
+    FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
+
+    drawFramebufferVk->moveDeferredClearValues(std::move(deferredClearValues));
+}
+
 angle::Result ContextVk::optimizeRenderPassForPresent(vk::ImageViewHelper *colorImageView,
                                                       vk::ImageHelper *colorImage,
                                                       vk::ImageHelper *colorImageMS,
@@ -4714,6 +4721,7 @@ angle::Result ContextVk::optimizeRenderPassForPresent(vk::ImageViewHelper *color
                 mState, 0, vk::PackedAttachmentIndex(0), invalidateArea);
         }
 
+        // FATAL();
         ANGLE_TRY(
             flushCommandsAndEndRenderPass(RenderPassClosureReason::AlreadySpecifiedElsewhere));
 
