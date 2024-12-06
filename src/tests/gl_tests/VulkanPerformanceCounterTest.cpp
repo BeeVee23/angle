@@ -8446,12 +8446,10 @@ GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest_ES31)
 ANGLE_INSTANTIATE_TEST(VulkanPerformanceCounterTest_ES31, ES31_VULKAN(), ES31_VULKAN_SWIFTSHADER());
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest_MSAA);
-ANGLE_INSTANTIATE_TEST(VulkanPerformanceCounterTest_MSAA,
-                       ES3_VULKAN(),
-                       ES3_VULKAN_SWIFTSHADER(),
-                       ES3_VULKAN().enable(Feature::EmulatedPrerotation90),
-                       ES3_VULKAN().enable(Feature::EmulatedPrerotation180),
-                       ES3_VULKAN().enable(Feature::EmulatedPrerotation270));
+ANGLE_INSTANTIATE_TEST_ES3_AND_ES31_AND(VulkanPerformanceCounterTest_MSAA,
+                                        ES3_VULKAN().enable(Feature::EmulatedPrerotation90),
+                                        ES3_VULKAN().enable(Feature::EmulatedPrerotation180),
+                                        ES3_VULKAN().enable(Feature::EmulatedPrerotation270));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest_SingleBuffer);
 ANGLE_INSTANTIATE_TEST(VulkanPerformanceCounterTest_SingleBuffer, ES3_VULKAN());
