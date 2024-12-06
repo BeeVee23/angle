@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e417822f_63947290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-12-06T16:52:10Z",
+      "side": 1,
+      "message": "When the shareContext is passed into `eglCreateContext` the trace appears to work correctly and the clearcolor/clear calls show up in the trace.",
+      "revId": "0296901feb7a2f7015dfc7d8476167d4dcaffafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f378e83_c74d6e78",
+        "filename": "src/tests/capture_tests/CapturedTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-12-06T16:52:10Z",
+      "side": 1,
+      "message": "```suggestion\n    bool createContext(EGLDisplay dpy, EGLConfig config, EGLContext shareContext, EGLContext *context)\n```",
+      "revId": "0296901feb7a2f7015dfc7d8476167d4dcaffafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89f3988_a7bd0c8d",
+        "filename": "src/tests/capture_tests/CapturedTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-12-06T16:52:10Z",
+      "side": 1,
+      "message": "```suggestion\n        *context \u003d eglCreateContext(dpy, config, shareContext, attribs);\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 49,
+        "endLine": 77,
+        "endChar": 56
+      },
+      "revId": "0296901feb7a2f7015dfc7d8476167d4dcaffafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306b7d67_fda824ee",
+        "filename": "src/tests/capture_tests/CapturedTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-12-06T16:52:10Z",
+      "side": 1,
+      "message": "```suggestion\n    EXPECT_TRUE(createContext(dpy, config, origContext, \u0026context));\n```",
+      "revId": "0296901feb7a2f7015dfc7d8476167d4dcaffafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
