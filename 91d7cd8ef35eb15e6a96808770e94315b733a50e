@@ -94,6 +94,30 @@
       },
       "revId": "91d7cd8ef35eb15e6a96808770e94315b733a50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5517c607_e9ec6d50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-06T22:58:37Z",
+      "side": 1,
+      "message": "\u003e But Yuxin\u0027s CL removes the need for it. So I think now we can take mQueueSubmitMutex early. Agreed.\n\n;) I spend almost an hour preparing an explanation)\n\nI also already split the CLs.\n\n---\n\nThis is my explanation. Maybe it will be useful.\n\n**without** the relay:\n1. Thread `F1`: `flush*Commands()` -\u003e lock `mCmdPoolMutex`.\n2. Thread `S1`: `submitCommands()` -\u003e lock `mQueueSubmitMutex` -\u003e block on `mCmdPoolMutex` (wait for `F1`)\n3. Thread `S2`: `submitCommands()` -\u003e block `mQueueSubmitMutex` until `S1` finishes.\n4. Thread `S3`: `submitCommands()` -\u003e block `mQueueSubmitMutex` until `S1` finishes.\n5. Thread `F1`: finished -\u003e unlock `mCmdPoolMutex`.\n6. Thread `S1`: lock `mCmdPoolMutex` during `getCommandsAndWaitSemaphores()` -\u003e `queueSubmitLocked()`\n7. Thread `F1`: `flush*Commands()` -\u003e lock `mCmdPoolMutex` (while `S1` performs submit).\n8. Thread `S1`: unlock `mQueueSubmitMutex`.\n9. Thread `S2`: lock `mQueueSubmitMutex` and do the same as `S1`\n10. Thread `S3`: lock `mQueueSubmitMutex` and do the same as `S1`\n\nIn the above scenario:\n- `S1` waits in (2) for `F1` until (5). This is required. Need to end and get already flushed command buffer -\u003e Vulkan limitation.\n- `S2` waits in (3) for `S1` until (8). This is logical, since `S1` also performing submit.\n- `F1` allowed to flush commands while `S1` performs submission.\n- `S2` and `S3` have same experience.\n\nAnd here **with** the relay:\n1. Thread `F1`: `flush*Commands()` -\u003e lock `mCmdPoolMutex`.\n2. Thread `S1`: `submitCommands()` -\u003e lock `mMutex` -\u003e block on `mCmdPoolMutex` (wait for `F1`)\n3. Thread `S2`: `submitCommands()` -\u003e block `mMutex` until `S1` unlocks it.\n4. Thread `S3`: `submitCommands()` -\u003e block `mMutex` until `S1 or `S2` unlocks it.\n5. Thread `F1`: finished -\u003e unlock `mCmdPoolMutex`.\n6. Thread `S1`: lock `mCmdPoolMutex` during `getCommandsAndWaitSemaphores()` -\u003e lock `mQueueSubmitMutex` unlock `mMutex` in `queueSubmitLocked()`\n7. Thread `S2`: lock `mMutex` -\u003e lock `mCmdPoolMutex` during `getCommandsAndWaitSemaphores()` -\u003e block on `mQueueSubmitMutex` (wait for `S1`)\n8. Thread `F1`: `flush*Commands()` -\u003e lock `mCmdPoolMutex` (while `S1` performs submit and `S2` waits to submit).\n9. Thread `S1`: unlock `mQueueSubmitMutex`.\n10. Thread `S2`: lock `mQueueSubmitMutex` unlock `mMutex` in `queueSubmitLocked()`\n11. Thread `S3`: lock `mMutex` -\u003e lock `mCmdPoolMutex` during `getCommandsAndWaitSemaphores()` -\u003e block on `mQueueSubmitMutex` (wait for `S2`)\n12. Thread `S2`: unlock `mQueueSubmitMutex`.\n13. Thread `S3`: lock `mQueueSubmitMutex` unlock `mMutex` in `queueSubmitLocked()`\n\nDifference:\n- `S2` can call `getCommandsAndWaitSemaphores()` (7) while `S1` performs submit (6). But is this a benefit?\n- `S2` holds `mMutex` (7) while waiting on `S1` submissions, **preventing other operations** that use `mMutex` until (10), so until `S1` finish submission (9).\n- `S2` submits not the most actual commands (9). This is because `S2` was allowed to get commands until it could actually submit something. IMO it is better to submit most actual commands if we already going to submit.\n- `S3` waits in (4) for `S2` until (11) essentially for `S1` submit end in (9). This is different from `S2` that was not waiting for submission and was able to get commands in (7). Without the relay all threads wait like `S3`.",
+      "parentUuid": "2dc90b7e_e7fa1011",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "91d7cd8ef35eb15e6a96808770e94315b733a50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
