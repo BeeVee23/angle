@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ed4ad8f_3f7ea9cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-06T16:15:14Z",
+      "side": 1,
+      "message": "Why limit this to Android?",
+      "range": {
+        "startLine": 15,
+        "startChar": 45,
+        "endLine": 15,
+        "endChar": 59
+      },
+      "revId": "845e078d5dab4513a2955e92f98029a48d08bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd14929_a4b4ba89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-06T16:15:14Z",
+      "side": 1,
+      "message": "Cool stuff Yuxin, thanks for exploring this.",
+      "revId": "845e078d5dab4513a2955e92f98029a48d08bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c7a961e_ec6252ab",
         "filename": "src/tests/deqp_support/angle_deqp_gtest.cpp",
         "patchSetId": 6
@@ -14,6 +54,30 @@
       "writtenOn": "2024-12-05T23:06:11Z",
       "side": 1,
       "message": "by \"first\" did you mean a second `while (argIndex \u003c *argc)` loop? Looks like if you reorder the cmdline args so `--deqp-egl-display-type` goes first, this won\u0027t work.",
+      "range": {
+        "startLine": 911,
+        "startChar": 11,
+        "endLine": 911,
+        "endChar": 59
+      },
+      "revId": "845e078d5dab4513a2955e92f98029a48d08bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646db59e_22d5eb6f",
+        "filename": "src/tests/deqp_support/angle_deqp_gtest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-06T16:15:14Z",
+      "side": 1,
+      "message": "Rather than try to convert `--driver-option` to other flags, can you just use `--deqp-egl-display-type` with the correct options?",
+      "parentUuid": "0c7a961e_ec6252ab",
       "range": {
         "startLine": 911,
         "startChar": 11,
