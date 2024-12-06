@@ -2169,6 +2169,94 @@ vk::Framebuffer &WindowSurfaceVk::chooseFramebuffer()
                : mSwapchainImages[mCurrentSwapchainImageIndex].framebuffer;
 }
 
+angle::Result startRenderPass(ContextVk *contextVk,
+                              vk::ImageHelper *image,
+                              const vk::ImageView *imageView,
+                              const vk::RenderPassDesc &renderPassDesc,
+                              const gl::Rectangle &renderArea,
+                              const VkImageAspectFlags aspectFlags,
+                              const VkClearValue *clearValue,
+                              vk::RenderPassSource renderPassSource,
+                              vk::RenderPassCommandBuffer **commandBufferOut)
+{
+    ASSERT(aspectFlags == VK_IMAGE_ASPECT_COLOR_BIT ||
+           (aspectFlags & (VK_IMAGE_ASPECT_DEPTH_BIT | VK_IMAGE_ASPECT_STENCIL_BIT)) != 0);
+    vk::ImageLayout imageLayout = aspectFlags == VK_IMAGE_ASPECT_COLOR_BIT
+                                      ? vk::ImageLayout::ColorWrite
+                                      : vk::ImageLayout::DepthWriteStencilWrite;
+    vk::Framebuffer framebuffer;
+    vk::Framebuffer framebufferHandle;
+    vk::RenderPassFramebuffer renderPassFramebuffer;
+
+    const uint32_t framebufferWidth    = renderArea.x + renderArea.width;
+    const uint32_t framebufferHeight   = renderArea.y + renderArea.height;
+    const uint32_t framebufferLayers   = 1;
+    vk::ImagelessFramebuffer imageless = vk::ImagelessFramebuffer::Yes;
+
+    if (!contextVk->getFeatures().preferDynamicRendering.enabled)
+    {
+        imageless = vk::ImagelessFramebuffer::No;
+
+        const vk::RenderPass *compatibleRenderPass = nullptr;
+        ANGLE_TRY(contextVk->getCompatibleRenderPass(renderPassDesc, &compatibleRenderPass));
+
+        VkFramebufferCreateInfo framebufferInfo = {};
+
+        // Minimize the framebuffer coverage to only cover up to the render area.
+        framebufferInfo.sType           = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
+        framebufferInfo.flags           = 0;
+        framebufferInfo.renderPass      = compatibleRenderPass->getHandle();
+        framebufferInfo.attachmentCount = 1;
+        framebufferInfo.pAttachments    = imageView->ptr();
+        framebufferInfo.width           = framebufferWidth;
+        framebufferInfo.height          = framebufferHeight;
+        framebufferInfo.layers          = framebufferLayers;
+
+        ANGLE_VK_TRY(contextVk, framebuffer.init(contextVk->getDevice(), framebufferInfo));
+
+        framebufferHandle.setHandle(framebuffer.getHandle());
+    }
+
+    renderPassFramebuffer.setFramebuffer(
+        contextVk, std::move(framebufferHandle), {imageView->getHandle()}, framebufferWidth,
+        framebufferHeight, framebufferLayers, imageless, renderPassSource);
+
+    // If a clear value has been provided, the load op is set to clear.
+    vk::AttachmentOpsArray renderPassAttachmentOps;
+    vk::PackedClearValuesArray clearValues;
+    VkClearValue attachmentClearValue = {};
+
+    if (clearValue == nullptr)
+    {
+        renderPassAttachmentOps.initWithLoadStore(vk::kAttachmentIndexZero, imageLayout,
+                                                  imageLayout);
+    }
+    else
+    {
+        attachmentClearValue = *clearValue;
+        renderPassAttachmentOps.setLayouts(vk::kAttachmentIndexZero, imageLayout, imageLayout);
+        renderPassAttachmentOps.setClearOp(vk::kAttachmentIndexZero);
+        renderPassAttachmentOps.setClearStencilOp(vk::kAttachmentIndexZero);
+    }
+
+    if (aspectFlags == VK_IMAGE_ASPECT_COLOR_BIT)
+    {
+        clearValues.storeColor(vk::kAttachmentIndexZero, attachmentClearValue);
+    }
+    else
+    {
+        clearValues.storeDepthStencil(vk::kAttachmentIndexZero, attachmentClearValue);
+    }
+
+    ANGLE_TRY(contextVk->beginNewRenderPass(
+        std::move(renderPassFramebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
+        vk::PackedAttachmentCount(1), vk::kAttachmentIndexInvalid, clearValues, commandBufferOut));
+
+    contextVk->addGarbage(&framebuffer);
+
+    return angle::Result::Continue;
+}
+
 angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
                                                 const vk::Semaphore &presentSemaphore)
 {
@@ -2179,8 +2267,31 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
     // Make sure deferred clears are applied, if any.
     if (mColorImageMS.valid())
     {
-        ANGLE_TRY(mColorImageMS.flushStagedUpdates(contextVk, gl::LevelIndex(0), gl::LevelIndex(1),
-                                                   0, 1, {}));
+        // ANGLE_TRY(mColorImageMS.flushStagedUpdates(contextVk, gl::LevelIndex(0),
+        // gl::LevelIndex(1), 0, 1, {}));
+        vk::ClearValuesArray deferredClearValues;
+        ANGLE_TRY(mColorImageMS.flushSingleSubresourceStagedUpdates(contextVk, gl::LevelIndex(0), 0,
+                                                                    1, &deferredClearValues, 0));
+        if (deferredClearValues.any())
+        {
+            vk::RenderPassDesc renderPassDesc;
+            renderPassDesc.setSamples(mColorImageMS.getSamples());
+            renderPassDesc.packColorAttachment(0, mColorImageMS.getActualFormatID());
+
+            gl::Rectangle renderArea;
+            renderArea.x                          = 0;
+            renderArea.y                          = 0;
+            const gl::Extents rotatedExtents      = mColorRenderTarget.getRotatedExtents();
+            renderArea.width                      = rotatedExtents.width;
+            renderArea.height                     = rotatedExtents.height;
+            const vk::ImageView *colorImageMSView = nullptr;
+            ANGLE_TRY(mColorRenderTarget.getImageView(contextVk, &colorImageMSView));
+            vk::RenderPassCommandBuffer *commandBuffer;
+            ANGLE_TRY(startRenderPass(contextVk, &mColorImageMS, colorImageMSView, renderPassDesc,
+                                      renderArea, VK_IMAGE_ASPECT_COLOR_BIT,
+                                      &deferredClearValues[0],
+                                      vk::RenderPassSource::DefaultFramebuffer, &commandBuffer));
+        }
     }
     else
     {
