@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f065d5_6a2ea16d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-06T21:36:05Z",
+      "side": 1,
+      "message": "Maybe you could just do the same thing as here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/deqp_support/tcuANGLENativeDisplayFactory.cpp;drc\u003d62cdd74a82e9ca306ede52b5262bd0aa9e9f43dd;l\u003d39\n\n(I don\u0027t think you _have_ to ensure it works everywhere, if anyone cares they\u0027ll run into a failure and complain or fix themselves)",
+      "parentUuid": "8090d15e_1a8ef119",
+      "range": {
+        "startLine": 15,
+        "startChar": 45,
+        "endLine": 15,
+        "endChar": 59
+      },
+      "revId": "845e078d5dab4513a2955e92f98029a48d08bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9dd14929_a4b4ba89",

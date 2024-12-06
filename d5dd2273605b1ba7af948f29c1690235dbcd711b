@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289d2448_ae15516c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-06T21:36:05Z",
+      "side": 1,
+      "message": "Description got out of sync with CL?",
+      "range": {
+        "startLine": 9,
+        "startChar": 28,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "d5dd2273605b1ba7af948f29c1690235dbcd711b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b38d75e_be6ee84d",
+        "filename": "src/tests/deqp_support/angle_deqp_gtest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-06T21:36:05Z",
+      "side": 1,
+      "message": "A comment or a named variable for `gInitAPI-\u003efirst` would be useful here as the meaning isn\u0027t obvious.",
+      "range": {
+        "startLine": 964,
+        "startChar": 8,
+        "endLine": 964,
+        "endChar": 56
+      },
+      "revId": "d5dd2273605b1ba7af948f29c1690235dbcd711b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
