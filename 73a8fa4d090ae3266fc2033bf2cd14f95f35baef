@@ -1,6 +1,125 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "829b8e95_a409d9bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-06T02:17:25Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "73a8fa4d090ae3266fc2033bf2cd14f95f35baef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebff9b1_95a3f500",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-06T02:17:25Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 536,
+        "startChar": 68,
+        "endLine": 536,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3362a8b5_d952b3d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/LineLoopTest.cpp",
+              "range": {
+                "startLine": 536,
+                "startChar": 0,
+                "endLine": 537,
+                "endChar": 0
+              },
+              "replacement": "// Test that it works when there is only one vertex before or after restart index.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73a8fa4d090ae3266fc2033bf2cd14f95f35baef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611f17d4_2192cf33",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-06T02:17:25Z",
+      "side": 1,
+      "message": "nit: `NULL` --\u003e `nullptr` (also for the others)",
+      "range": {
+        "startLine": 671,
+        "startChar": 65,
+        "endLine": 671,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "11ecf352_4016c0c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/LineLoopTest.cpp",
+              "range": {
+                "startLine": 671,
+                "startChar": 0,
+                "endLine": 672,
+                "endChar": 0
+              },
+              "replacement": "    glBufferData(GL_TRANSFORM_FEEDBACK_BUFFER, sizeof(expected), nullptr, GL_STATIC_READ);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/LineLoopTest.cpp",
+              "range": {
+                "startLine": 696,
+                "startChar": 0,
+                "endLine": 697,
+                "endChar": 0
+              },
+              "replacement": "    GLfloat *mappedBufferData \u003d nullptr;\n"
+            },
+            {
+              "path": "src/tests/gl_tests/LineLoopTest.cpp",
+              "range": {
+                "startLine": 700,
+                "startChar": 0,
+                "endLine": 701,
+                "endChar": 0
+              },
+              "replacement": "    if (mappedBufferData !\u003d nullptr)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73a8fa4d090ae3266fc2033bf2cd14f95f35baef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c5aa163_3ce1d9e7",
