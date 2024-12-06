@@ -148,6 +148,8 @@ class FramebufferVk : public FramebufferImpl
 
     bool isFoveationEnabled() { return mFoveationState.isFoveated(); }
 
+    void moveDeferredClearValues(vk::ClearValuesArray &&deferredClearValues);
+
   private:
     enum class ClearWithCommand
     {
