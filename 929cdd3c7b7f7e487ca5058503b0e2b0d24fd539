@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b874c3_061b83ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-06T21:15:47Z",
+      "side": 1,
+      "message": "Those parallel runs are done in multiple processes, so shouldn\u0027t affect the variable. Multithreaded tests also wouldn\u0027t run their threads parallel to other tests. The change is fine as a defensive check, but I highly doubt this could the issue.",
+      "revId": "929cdd3c7b7f7e487ca5058503b0e2b0d24fd539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
