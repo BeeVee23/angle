@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808e512c_254352c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-06T20:32:34Z",
+      "side": 1,
+      "message": "Can you make below test run configuration change?\n\n```\ndiff --git a/src/tests/gl_tests/VulkanPerformanceCounterTest.cpp b/src/tests/gl_tests/VulkanPerformanceCounterTest.cpp\nindex ceb97ea70e..062227dde0 100644\n--- a/src/tests/gl_tests/VulkanPerformanceCounterTest.cpp\n+++ b/src/tests/gl_tests/VulkanPerformanceCounterTest.cpp\n@@ -8441,12 +8441,10 @@ GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest_ES31)\n ANGLE_INSTANTIATE_TEST(VulkanPerformanceCounterTest_ES31, ES31_VULKAN(), ES31_VULKAN_SWIFTSHADER());\n \n GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest_MSAA);\n-ANGLE_INSTANTIATE_TEST(VulkanPerformanceCounterTest_MSAA,\n-                       ES3_VULKAN(),\n-                       ES3_VULKAN_SWIFTSHADER(),\n-                       ES3_VULKAN().enable(Feature::EmulatedPrerotation90),\n-                       ES3_VULKAN().enable(Feature::EmulatedPrerotation180),\n-                       ES3_VULKAN().enable(Feature::EmulatedPrerotation270));\n+ANGLE_INSTANTIATE_TEST_ES3_AND_ES31_AND(VulkanPerformanceCounterTest_MSAA,\n+                                        ES3_VULKAN().enable(Feature::EmulatedPrerotation90),\n+                                        ES3_VULKAN().enable(Feature::EmulatedPrerotation180),\n+                                        ES3_VULKAN().enable(Feature::EmulatedPrerotation270));\n\n```\n\nThis adds a test run configuration `ES3_Vulkan_SwiftShader_EnableParallelCompileAndLink_AsyncCommandQueue_NoSupportsGraphicsPipelineLibrary` that revealed this bug.",
+      "revId": "95b3f405ea240996ba0802ee6cd34e166bf69a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
