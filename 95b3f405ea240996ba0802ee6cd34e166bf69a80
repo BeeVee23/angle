@@ -69,6 +69,24 @@
       "parentUuid": "34938839_d44b7861",
       "revId": "95b3f405ea240996ba0802ee6cd34e166bf69a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc2f159_63da8256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-06T23:06:15Z",
+      "side": 1,
+      "message": "I see.. What about this change:\n\n```\ndiff --git a/src/tests/gl_tests/VulkanPerformanceCounterTest.cpp b/src/tests/gl_tests/VulkanPerformanceCounterTest.cpp\nindex ceb97ea70e..3025b9ad6f 100644\n--- a/src/tests/gl_tests/VulkanPerformanceCounterTest.cpp\n+++ b/src/tests/gl_tests/VulkanPerformanceCounterTest.cpp\n@@ -8444,6 +8444,10 @@ GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest_MSAA)\n ANGLE_INSTANTIATE_TEST(VulkanPerformanceCounterTest_MSAA,\n                        ES3_VULKAN(),\n                        ES3_VULKAN_SWIFTSHADER(),\n+                       ES3_VULKAN_SWIFTSHADER()\n+                           .enable(Feature::EnableParallelCompileAndLink)\n+                           .enable(Feature::AsyncCommandQueue)\n+                           .disable(Feature::SupportsGraphicsPipelineLibrary),\n                        ES3_VULKAN().enable(Feature::EmulatedPrerotation90),\n                        ES3_VULKAN().enable(Feature::EmulatedPrerotation180),\n                        ES3_VULKAN().enable(Feature::EmulatedPrerotation270));\n\n```",
+      "parentUuid": "e83b12d4_a8f4750c",
+      "revId": "95b3f405ea240996ba0802ee6cd34e166bf69a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
