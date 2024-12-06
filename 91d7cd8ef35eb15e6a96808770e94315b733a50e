@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2b42fe_8d9700ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-06T20:02:39Z",
+      "side": 1,
+      "message": "Thinking about this a bit more: Isn\u0027t this whole problem here is that we are holding mMutex while calling `mCommandPoolAccess.getCommandsAndWaitSemaphores()`? Instead, we should defer taking mMutex lock after we call getCommandsAndWaitSemaphores(). That way you will not hold two locks at the same time. My understanding is that there is no need to hold both locks.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "91d7cd8ef35eb15e6a96808770e94315b733a50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
