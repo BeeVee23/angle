@@ -2179,8 +2179,25 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
     // Make sure deferred clears are applied, if any.
     if (mColorImageMS.valid())
     {
-        ANGLE_TRY(mColorImageMS.flushStagedUpdates(contextVk, gl::LevelIndex(0), gl::LevelIndex(1),
-                                                   0, 1, {}));
+        // ANGLE_TRY(mColorImageMS.flushStagedUpdates(contextVk, gl::LevelIndex(0),
+        // gl::LevelIndex(1), 0, 1, {}));
+        vk::ClearValuesArray deferredClearValues;
+        ANGLE_TRY(mColorImageMS.flushSingleSubresourceStagedUpdates(contextVk, gl::LevelIndex(0), 0,
+                                                                    1, &deferredClearValues, 0));
+        if (deferredClearValues.any())
+        {
+            contextVk->moveDeferredClearValues(std::move(deferredClearValues));
+            EGLint surfaceWidth  = getWidth();
+            EGLint surfaceHeight = getHeight();
+            if (contextVk->isRotatedAspectRatioForDrawFBO())
+            {
+                // The surface is rotated 90/270 degrees.  This changes the aspect ratio of the
+                // surface.
+                std::swap(surfaceWidth, surfaceHeight);
+            }
+            gl::Rectangle clearRegion(0, 0, surfaceWidth, surfaceHeight);
+            ANGLE_TRY(contextVk->startRenderPass(clearRegion, nullptr, nullptr));
+        }
     }
     else
     {
