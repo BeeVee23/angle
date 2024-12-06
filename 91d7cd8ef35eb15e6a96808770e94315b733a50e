@@ -118,6 +118,30 @@
       },
       "revId": "91d7cd8ef35eb15e6a96808770e94315b733a50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba41fe6a_f9643325",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-06T23:02:36Z",
+      "side": 1,
+      "message": "Here is removal of releay: https://chromium-review.googlesource.com/c/angle/angle/+/6078263\n\nPatchset 11 of this CL is exactly the same as 10, except the updated commit message.",
+      "parentUuid": "5517c607_e9ec6d50",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "91d7cd8ef35eb15e6a96808770e94315b733a50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
