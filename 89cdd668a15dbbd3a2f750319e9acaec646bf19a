@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326a696c_586c7715",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-12-06T17:05:23Z",
+      "side": 1,
+      "message": "Already called by ValidateCreateWindowSurface(), maybe call this from ValidateQuerySupportedCompressionRatesEXT() directly instead and remove here?",
+      "range": {
+        "startLine": 2366,
+        "startChar": 0,
+        "endLine": 2366,
+        "endChar": 63
+      },
+      "revId": "89cdd668a15dbbd3a2f750319e9acaec646bf19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
