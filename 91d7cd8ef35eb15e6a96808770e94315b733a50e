@@ -22,6 +22,30 @@
       },
       "revId": "91d7cd8ef35eb15e6a96808770e94315b733a50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3fa2749_7024c0a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-06T20:43:43Z",
+      "side": 1,
+      "message": "Problem not only in `mCommandPoolAccess.getCommandsAndWaitSemaphores()`.\n\n- `mCommandPoolAccess.getCommandsAndWaitSemaphores()` -\u003e `CommandQueue::submitCommands()`\n- `mCommandPoolAccess-\u003ecollectPrimaryCommandBuffer()` -\u003e `CommandBatch::release()` -\u003e `CommandQueue::releaseFinishedCommandsLocked()`\n\nRegarding `getCommandsAndWaitSemaphores()`.\nWe can\u0027t defer `mMutex` (or `mQueueSubmitMutex` after this change). Otherwise we may have incorrect submission order from 2 threads:\n- Thread 1: calls `getCommandsAndWaitSemaphores()` and goes to lock `mMutex`. It may block on `mMutex` if some other thread doing something.\n- Thread 2: also calls `getCommandsAndWaitSemaphores()` and locks `mMutex` (some other thread done using `mMutex` at the right time) and then `mQueueSubmitMutex`.\n- Thread 2: makes submission.\n- Thread 1: locks `mMutex` and then `mQueueSubmitMutex`\n- Thread 1: submits commands that was chronologically before commands submitted by the \"Thread 2\".\n\n---\n\nRegarding the lock relay. I think it may be removed in a separate CL without splitting the mutexes. I really do not see a reason to delay `mQueueSubmitMutex` lock.  Let me try to do this so it will be even easier to review.\n\nPossible reason for adding a relay was:\nBefore adding `mCmdPoolMutex` the `mMutex` was used to flush commands. And before adding `mQueueSubmitMutex` the `mMutex` was used for submission. But then, to allow remove `mMutex` blocking on submit - relay was added as one possible solution. But after adding `mCmdPoolMutex` the `mMutex` is no longer used to flush commands, making `mMutex` completely independent. I guess we should have also replaced `mMutex` lock with `mCmdPoolMutex` lock and then relay to `mQueueSubmitMutex`.\n\nBut I think that relay itself is not the only solution. Originally, instead of adding a relay, we could lock `mQueueSubmitMutex` at the beginning, and then temporarily lock `mMutex` to get flushed commands and semaphores. Whoever decides to submit - will always submit everything that was flushed before. Thanks to `mQueueSubmitMutex` submission order will be preserved. Other threads will still be allowed to flush commands while multiple threads want to submit at the same time.",
+      "parentUuid": "ae2b42fe_8d9700ab",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "91d7cd8ef35eb15e6a96808770e94315b733a50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
