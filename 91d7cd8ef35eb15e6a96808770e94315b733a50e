@@ -46,6 +46,30 @@
       },
       "revId": "91d7cd8ef35eb15e6a96808770e94315b733a50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92f2ded_c20bbe48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-06T21:45:30Z",
+      "side": 1,
+      "message": "\u003e We can\u0027t defer mMutex (or mQueueSubmitMutex after this change). Otherwise we may have incorrect submission order from 2 threads\n\nAgreed.\n\n\u003e Regarding the lock relay. I think it may be removed in a separate CL without splitting the mutexes. I really do not see a reason to delay `mQueueSubmitMutex` lock.\n\nThis was mainly try to allow `queueSubmit` and `flushToPrimary` able to overlap. Both of these two operations are potentially lengthy. So allow them to overlap and achieve pipeline effect is beneficial. But if you move mQueueSubmitMutex to earlier, now you would prevent another thread comes in try to flushToPrimary() while this thread is doing queueSubmit. I think the relay is still useful here, so that you only take lock for the work you are doing.",
+      "parentUuid": "c3fa2749_7024c0a7",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "91d7cd8ef35eb15e6a96808770e94315b733a50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
