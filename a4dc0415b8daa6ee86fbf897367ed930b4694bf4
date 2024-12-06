@@ -39,6 +39,30 @@
       },
       "revId": "a4dc0415b8daa6ee86fbf897367ed930b4694bf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43807991_9f222737",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-06T15:15:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c2de2526_911df616",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 53
+      },
+      "revId": "a4dc0415b8daa6ee86fbf897367ed930b4694bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
