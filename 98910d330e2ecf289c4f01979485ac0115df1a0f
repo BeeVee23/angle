@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b773a7_569857cb",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-06T16:19:32Z",
+      "side": 1,
+      "message": "It\u0027s reducing overhead in the sense it\u0027s only sleeping when the whole 4 frame block went too fast. So it may not sleep in some cases when a single or a few frames went too fast but the entire block didn\u0027t. This makes the observed wall_time closer to requested, while allowing a bit more jitter in individual frames.\n\nIf we reduce `kFpsNumFrames` to 1, we\u0027ll be increasing the interval between each two consecutive frames, and end up having an \"overhead\" in wall_time (small but noticeable, like 5.3ms instead of 5.13ms for this test).\n\nI expanded the comment a bit.",
+      "parentUuid": "ebb83727_7c8fca3f",
+      "range": {
+        "startLine": 2323,
+        "startChar": 61,
+        "endLine": 2323,
+        "endChar": 86
+      },
+      "revId": "98910d330e2ecf289c4f01979485ac0115df1a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c28df6b8_f64cddfb",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-06T00:11:32Z",
       "side": 1,
       "message": "Arguably we should emit this when the frame ends rather than when we\u0027re done pacing.",
+      "range": {
+        "startLine": 2337,
+        "startChar": 4,
+        "endLine": 2337,
+        "endChar": 37
+      },
+      "revId": "98910d330e2ecf289c4f01979485ac0115df1a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7992333_9bdfba2f",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-06T16:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c28df6b8_f64cddfb",
       "range": {
         "startLine": 2337,
         "startChar": 4,
