@@ -1571,28 +1571,26 @@ angle::Result CommandQueue::queueSubmitLocked(Context *context,
     Renderer *renderer = context->getRenderer();
 
     // CPU should be throttled to avoid mInFlightCommands from growing too fast. Important for
-    // off-screen scenarios.
-    if (mInFlightCommands.full())
-    {
-        std::lock_guard<angle::SimpleMutex> lock(mCmdCompleteMutex);
-        // Check once more inside the lock in case other thread already finished some/all commands.
-        if (mInFlightCommands.full())
-        {
-            ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
-        }
-    }
-    // Assert will succeed since new batch is pushed only in this method below.
-    ASSERT(!mInFlightCommands.full());
-
-    // Also ensure that all mInFlightCommands may be moved into the mFinishedCommandBatches without
-    // need of the releaseFinishedCommandsLocked() call.
+    // off-screen scenarios.  Also ensure that all mInFlightCommands may be moved into the
+    // mFinishedCommandBatches without need of the releaseFinishedCommandsLocked() call.
     ASSERT(mNumAllCommands <= mFinishedCommandBatches.capacity());
-    if (mNumAllCommands == mFinishedCommandBatches.capacity())
+    if (mInFlightCommands.full() || mNumAllCommands == mFinishedCommandBatches.capacity())
     {
-        std::lock_guard<angle::SimpleMutex> lock(mCmdReleaseMutex);
-        ANGLE_TRY(releaseFinishedCommandsLocked(context));
+        {
+            std::lock_guard<angle::SimpleMutex> lock(mCmdCompleteMutex);
+            // Check once more inside the lock in case other thread already finished some/all
+            // commands.
+            if (mInFlightCommands.full())
+            {
+                ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
+            }
+        }
+        ANGLE_TRY(releaseFinishedCommands(context));
+        // Also cleanup garbage to potentially reduce peak memory consumption.
+        renderer->cleanupGarbage(nullptr);
     }
-    // Assert will succeed since mNumAllCommands is incremented only in this method below.
+    // Asserts will succeed since new batch is pushed only in this method below.
+    ASSERT(!mInFlightCommands.full());
     ASSERT(mNumAllCommands < mFinishedCommandBatches.capacity());
 
     if (submitInfo.sType == VK_STRUCTURE_TYPE_SUBMIT_INFO)
@@ -1689,6 +1687,12 @@ angle::Result CommandQueue::cleanupSomeGarbage(Context *context,
             ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
         }
         renderer->cleanupGarbage(&anyGarbageCleaned);
+    }
+
+    // Release any finished batches to potentially reduce peak memory consumption.
+    if (!mFinishedCommandBatches.empty())
+    {
+        ANGLE_TRY(releaseFinishedCommands(context));
     }
 
     if (anyGarbageCleanedOut != nullptr)
