@@ -2181,6 +2181,16 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
     {
         ANGLE_TRY(mColorImageMS.flushStagedUpdates(contextVk, gl::LevelIndex(0), gl::LevelIndex(1),
                                                    0, 1, {}));
+        // vk::ClearValuesArray deferredClearValues;
+        // ANGLE_TRY(mColorImageMS.flushSingleSubresourceStagedUpdates(contextVk, gl::LevelIndex(0),
+        //     0, 1, &deferredClearValues, 0));
+        // if (deferredClearValues.any())
+        // {
+        //     EGLint surfaceWidth = getWidth();
+        //     EGLint surfaceHeight = getHeight();
+        //     gl::Rectangle clearRegion(0, 0, surfaceWidth, surfaceHeight);
+        //     ANGLE_TRY(contextVk->startRenderPass(clearRegion, nullptr, nullptr));
+        // }
     }
     else
     {

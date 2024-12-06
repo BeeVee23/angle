@@ -4714,6 +4714,7 @@ angle::Result ContextVk::optimizeRenderPassForPresent(vk::ImageViewHelper *color
                 mState, 0, vk::PackedAttachmentIndex(0), invalidateArea);
         }
 
+        FATAL();
         ANGLE_TRY(
             flushCommandsAndEndRenderPass(RenderPassClosureReason::AlreadySpecifiedElsewhere));
 
