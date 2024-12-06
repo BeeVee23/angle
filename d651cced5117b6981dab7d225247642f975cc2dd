@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6734f5b1_387ee367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-06T16:34:13Z",
+      "side": 1,
+      "message": "Please note that patchsets 1, 2 and 3 are special:\n1. Only adds `renderer-\u003ecleanupGarbage()` call to the `queueSubmitLocked()` CPU throttling.\n2. Adds `releaseFinishedCommands()` call to `CommandQueue::cleanupSomeGarbage()`. The `queueSubmitLocked()` CPU throttling is combined with `mNumAllCommands` handling.\n3. Refactoring of (2). Same end result, except one moment -\u003e `renderer-\u003ecleanupGarbage()` will be called twice in case of CPU throttling: one time to clean all existing garbage and second time after finish one command.",
+      "revId": "d651cced5117b6981dab7d225247642f975cc2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
