@@ -22,6 +22,30 @@
       },
       "revId": "bebcdd126c4f028692ed6f52f56ed9d7af1e1712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89c31d7_c02db8bd",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2187,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2024-12-06T18:16:14Z",
+      "side": 1,
+      "message": "Seems like saving the read/draw surfaces is unnecessary and for the time being this is likely sufficient.",
+      "parentUuid": "abd10ed0_8ddaa8f2",
+      "range": {
+        "startLine": 2186,
+        "startChar": 31,
+        "endLine": 2187,
+        "endChar": 61
+      },
+      "revId": "bebcdd126c4f028692ed6f52f56ed9d7af1e1712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
