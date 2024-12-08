@@ -207,6 +207,7 @@ class PLSTestTexture
         }
     }
     operator GLuint() const { return mID; }
+    GLuint id() const { return mID; }
 
   private:
     PLSTestTexture &operator=(const PLSTestTexture &) = delete;
@@ -3065,6 +3066,187 @@ TEST_P(PixelLocalStorageTest, BlitFramebuffer)
 
     attachTexture2DToScratchFBO(tex1);
     EXPECT_PIXEL_RECT32UI_EQ(0, 0, W, H, GLColor32UI(123, 0, 0, 1));
+}
+
+// Check that glClear does not clear PLS planes.
+TEST_P(PixelLocalStorageTest, Clear)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_ANGLE_shader_pixel_local_storage"));
+
+    PLSTestTexture pls0(GL_RGBA8);
+    PLSTestTexture pls1(GL_RGBA8);
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexturePixelLocalStorageANGLE(0, pls0, 0, 0);
+    glFramebufferTexturePixelLocalStorageANGLE(1, pls1, 0, 0);
+
+    constexpr static int NUM_PLANES = 2;
+    int maxColorAttachmentsWith2PLSPlanes =
+        std::min(MAX_COMBINED_DRAW_BUFFERS_AND_PIXEL_LOCAL_STORAGE_PLANES - 2,
+                 MAX_COLOR_ATTACHMENTS_WITH_ACTIVE_PIXEL_LOCAL_STORAGE);
+    int numColorAttachments = std::min(maxColorAttachmentsWith2PLSPlanes, 2);
+
+    PLSTestTexture colorAttachment0(GL_RGBA8);
+    PLSTestTexture colorAttachment1(GL_RGBA8);
+
+    for (int colorAttachmentMask = 0; colorAttachmentMask < (1 << numColorAttachments);
+         ++colorAttachmentMask)
+    {
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        if (numColorAttachments >= 2)
+        {
+            glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D,
+                                   colorAttachment1, 0);
+        }
+        if (numColorAttachments >= 1)
+        {
+            glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                                   colorAttachment0, 0);
+        }
+
+        // Clear color attachments.
+        glDrawBuffers(2, GLenumArray({GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1}));
+        if (numColorAttachments >= 2)
+        {
+            float green[4] = {0, 1, 0, 1};
+            glClearBufferfv(GL_COLOR, 1, green);
+            glReadBuffer(GL_COLOR_ATTACHMENT1);
+            EXPECT_PIXEL_RECT_EQ(0, 0, W, H, GLColor::green);
+        }
+        if (numColorAttachments >= 1)
+        {
+            float red[4] = {1, 0, 0, 1};
+            glClearBufferfv(GL_COLOR, 0, red);
+            glReadBuffer(GL_COLOR_ATTACHMENT0);
+            EXPECT_PIXEL_RECT_EQ(0, 0, W, H, GLColor::red);
+        }
+
+        // Only enable draw buffers that are in colorAttachmentMask.
+        GLenum drawBuffers[2];
+        for (int i = 0; i < 2; ++i)
+        {
+            drawBuffers[i] = (colorAttachmentMask & (1 << i)) ? GL_COLOR_ATTACHMENT0 + i : GL_NONE;
+        }
+        glDrawBuffers(2, drawBuffers);
+
+        glFramebufferPixelLocalClearValuefvANGLE(0, ClearF(0, 0, 1, 1));
+        glFramebufferPixelLocalClearValuefvANGLE(1, ClearF(0, 1, 1, 1));
+        glBeginPixelLocalStorageANGLE(
+            NUM_PLANES, GLenumArray({GL_LOAD_OP_CLEAR_ANGLE, GL_LOAD_OP_CLEAR_ANGLE}));
+        EXPECT_GL_NO_ERROR();
+        EXPECT_GL_INTEGER(GL_PIXEL_LOCAL_STORAGE_ACTIVE_PLANES_ANGLE, NUM_PLANES);
+
+        glClearColor(1, 1, 1, 1);
+        glEnable(GL_SCISSOR_TEST);
+        glScissor(0, 0, 10, H);
+        if (numColorAttachments != 0)
+        {
+            glClear(GL_COLOR_BUFFER_BIT);
+            EXPECT_GL_NO_ERROR();
+        }
+
+        glEndPixelLocalStorageANGLE(
+            NUM_PLANES, GLenumArray({GL_STORE_OP_STORE_ANGLE, GL_STORE_OP_STORE_ANGLE}));
+
+        // Make sure glClear worked on the enabled color attachments, and did not clear the disabled
+        // ones.
+        if (numColorAttachments >= 2)
+        {
+            glReadBuffer(GL_COLOR_ATTACHMENT1);
+            EXPECT_PIXEL_RECT_EQ(0, 0, 10, H,
+                                 (colorAttachmentMask & 2) ? GLColor::white : GLColor::green);
+            EXPECT_PIXEL_RECT_EQ(10, 0, W - 10, H, GLColor::green);
+        }
+        if (numColorAttachments >= 1)
+        {
+            glReadBuffer(GL_COLOR_ATTACHMENT0);
+            EXPECT_PIXEL_RECT_EQ(0, 0, 10, H,
+                                 (colorAttachmentMask & 1) ? GLColor::white : GLColor::red);
+            EXPECT_PIXEL_RECT_EQ(10, 0, W - 10, H, GLColor::red);
+        }
+
+        // Make sure glClear did not touch the PLS planes.
+        attachTexture2DToScratchFBO(pls0);
+        EXPECT_PIXEL_RECT_EQ(0, 0, W, H, GLColor::blue);
+
+        attachTexture2DToScratchFBO(pls1);
+        EXPECT_PIXEL_RECT_EQ(0, 0, W, H, GLColor::cyan);
+
+        // Clear to check that the draw buffers were properly restored after we cleared with PLS
+        // active.
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        glClearColor(0, 0, 0, 1);
+        glScissor(0, 0, 10, H);
+        if (numColorAttachments >= 1)
+        {
+            glClear(GL_COLOR_BUFFER_BIT);
+        }
+        EXPECT_GL_NO_ERROR();
+
+        // Make sure glClear worked on the enabled color attachments, and did not clear the disabled
+        // ones.
+        if (numColorAttachments >= 2)
+        {
+            glReadBuffer(GL_COLOR_ATTACHMENT1);
+            EXPECT_PIXEL_RECT_EQ(0, 0, 10, H,
+                                 (colorAttachmentMask & 2) ? GLColor::black : GLColor::green);
+            EXPECT_PIXEL_RECT_EQ(10, 0, W - 10, H, GLColor::green);
+        }
+        if (numColorAttachments >= 1)
+        {
+            glReadBuffer(GL_COLOR_ATTACHMENT0);
+            EXPECT_PIXEL_RECT_EQ(0, 0, 10, H,
+                                 (colorAttachmentMask & 1) ? GLColor::black : GLColor::red);
+            EXPECT_PIXEL_RECT_EQ(10, 0, W - 10, H, GLColor::red);
+        }
+
+        // Make sure glClear still did not touch the PLS planes.
+        attachTexture2DToScratchFBO(pls0);
+        EXPECT_PIXEL_RECT_EQ(0, 0, W, H, GLColor::blue);
+
+        attachTexture2DToScratchFBO(pls1);
+        EXPECT_PIXEL_RECT_EQ(0, 0, W, H, GLColor::cyan);
+        EXPECT_GL_NO_ERROR();
+
+        // Check that glClear doesn't accidentally turn off draw buffers when there is no color
+        // attachment.
+        if (colorAttachmentMask != 0 && colorAttachmentMask != 3)
+        {
+            glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+            glDrawBuffers(2, GLenumArray({GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1}));
+            if (numColorAttachments >= 2)
+            {
+                glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                                       (colorAttachmentMask & 2) ? colorAttachment1.id() : 0, 0);
+            }
+            if (numColorAttachments >= 1)
+            {
+                glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D,
+                                       (colorAttachmentMask & 1) ? colorAttachment0.id() : 0, 0);
+            }
+            glDisable(GL_SCISSOR_TEST);
+            glClearColor(1, 1, 0, 1);
+            glBeginPixelLocalStorageANGLE(
+                NUM_PLANES, GLenumArray({GL_LOAD_OP_CLEAR_ANGLE, GL_LOAD_OP_CLEAR_ANGLE}));
+            EXPECT_GL_NO_ERROR();
+            EXPECT_GL_INTEGER(GL_PIXEL_LOCAL_STORAGE_ACTIVE_PLANES_ANGLE, NUM_PLANES);
+            EXPECT_GL_INTEGER(GL_DRAW_BUFFER1,
+                              numColorAttachments >= 2 ? GL_COLOR_ATTACHMENT1 : GL_NONE);
+            EXPECT_GL_INTEGER(GL_DRAW_BUFFER0,
+                              numColorAttachments >= 1 ? GL_COLOR_ATTACHMENT0 : GL_NONE);
+            glClear(GL_COLOR_BUFFER_BIT);
+            // Check that glClear didn't turn off any draw buffers. We have to do this check now
+            // because glEndPixelLocalStorageANGLE restores them anyway.
+            EXPECT_GL_INTEGER(GL_DRAW_BUFFER1,
+                              numColorAttachments >= 2 ? GL_COLOR_ATTACHMENT1 : GL_NONE);
+            EXPECT_GL_INTEGER(GL_DRAW_BUFFER0,
+                              numColorAttachments >= 1 ? GL_COLOR_ATTACHMENT0 : GL_NONE);
+            glEndPixelLocalStorageANGLE(
+                NUM_PLANES, GLenumArray({GL_STORE_OP_STORE_ANGLE, GL_STORE_OP_STORE_ANGLE}));
+        }
+    }
+
+    ASSERT_GL_NO_ERROR();
 }
 
 // Check that PLS and EXT_shader_framebuffer_fetch can be used together.
