@@ -527,6 +527,57 @@ bool CanSupportAEP(const gl::Version &version, const gl::Extensions &extensions)
 
     return result;
 }
+
+// Temporarily turns off draw buffers being used for pixel local storage, and only if the PLS
+// implementation is framebuffer fetch.
+//
+// NOTE: This is a little nonstandard because the glDrawBuffers entrypoint is supposed to disable
+// PLS, but since we only call it when the implementation is
+// ShPixelLocalStorageType::FramebufferFetch, it's not a problem.
+class ScopedPLSFbFetchDrawBuffersDisable
+{
+  public:
+    ScopedPLSFbFetchDrawBuffersDisable(Context *context) : mContext(context)
+    {
+        GLsizei nonPLSDrawBufferCount;
+        if (mContext->getImplementation()->getNativePixelLocalStorageOptions().type ==
+                ShPixelLocalStorageType::FramebufferFetch &&
+            mContext->getPrivateState().hasActivelyOverriddenPLSDrawBuffers(&nonPLSDrawBufferCount))
+        {
+            // Turn off the PLS draw buffers.
+            mHasPLSDrawBuffersWithFbFetch = true;
+            mOriginalDrawBufferMask =
+                mContext->getState().getDrawFramebuffer()->getDrawBufferMask();
+            setOriginalDrawBuffers(nonPLSDrawBufferCount);
+        }
+    }
+
+    ~ScopedPLSFbFetchDrawBuffersDisable()
+    {
+        if (mHasPLSDrawBuffersWithFbFetch)
+        {
+            // Restore the PLS draw buffers.
+            setOriginalDrawBuffers(mContext->getCaps().maxDrawBuffers);
+        }
+    }
+
+  private:
+    void setOriginalDrawBuffers(GLsizei n)
+    {
+        // PLS isn't supported on the default framebuffer.
+        assert(!mContext->getState().getDrawFramebuffer()->isDefault());
+        GLenum drawBuffers[IMPLEMENTATION_MAX_DRAW_BUFFERS];
+        for (GLsizei i = 0; i < n; ++i)
+        {
+            drawBuffers[i] = mOriginalDrawBufferMask.test(i) ? GL_COLOR_ATTACHMENT0 + i : GL_NONE;
+        }
+        mContext->drawBuffers(n, drawBuffers);
+    }
+
+    Context *const mContext;
+    bool mHasPLSDrawBuffersWithFbFetch = false;
+    DrawBufferMask mOriginalDrawBufferMask;
+};
 }  // anonymous namespace
 
 #if defined(ANGLE_PLATFORM_APPLE)
@@ -4781,6 +4832,10 @@ void Context::clear(GLbitfield mask)
     {
         return;
     }
+
+    // If we have active PLS using framebuffer fetch, disable those draw buffers so we don't clear
+    // the pixel local store.
+    ScopedPLSFbFetchDrawBuffersDisable scopedPLSFbFetchDrawBuffersDisable(this);
 
     // Remove clear bits that are ineffective. An effective clear changes at least one fragment. If
     // color/depth/stencil masks make the clear ineffective we skip it altogether.
