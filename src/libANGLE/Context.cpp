@@ -527,6 +527,33 @@ bool CanSupportAEP(const gl::Version &version, const gl::Extensions &extensions)
 
     return result;
 }
+
+// Temporarily disable and restore pixel local storage.
+class ScopedPLSInterrupt
+{
+  public:
+    ScopedPLSInterrupt(Context *context)
+        : mContext(context),
+          mWasPLSActive(context->getState().getPixelLocalStorageActivePlanes() != 0)
+    {
+        if (mWasPLSActive)
+        {
+            mContext->framebufferPixelLocalStorageInterrupt();
+        }
+    }
+
+    ~ScopedPLSInterrupt()
+    {
+        if (mWasPLSActive)
+        {
+            mContext->framebufferPixelLocalStorageRestore();
+        }
+    }
+
+  private:
+    Context *const mContext;
+    const bool mWasPLSActive;
+};
 }  // anonymous namespace
 
 #if defined(ANGLE_PLATFORM_APPLE)
@@ -4781,6 +4808,9 @@ void Context::clear(GLbitfield mask)
     {
         return;
     }
+
+    // Make sure we don't clear PLS planes.
+    ScopedPLSInterrupt scopedPLSInterrupt(this);
 
     // Remove clear bits that are ineffective. An effective clear changes at least one fragment. If
     // color/depth/stencil masks make the clear ineffective we skip it altogether.
