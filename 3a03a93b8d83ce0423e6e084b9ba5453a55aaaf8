@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1982fe_4c0cf8b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T21:09:28Z",
+      "side": 1,
+      "message": "\u003e It is hard for me to imagine what the test should do.\n\nHmm... for scenario 1, I think something like this would do:\n\n* Thread 1: Loop 10 times, issue 1000 single-pixel draw calls in each, then insert `eglCreateSync` -\u003e lot of time is spent in command flush\n* Thread 2: Until thread 1 finishes, loop. Issue a single-pixel draw call and read back -\u003e lots of time spent in `vkQueueSubmit`\n* Thread 3: Loop, get sync query (latest sync created by thread 1) with `EGL_SYNC_STATUS_KHR`, and then call `eglClientWaitSync` with a very tiny timeout (just to avoid busy loop).\n\nFor scenario 2, I think the test can be very similar, just make thread1\u0027s workload be similar to thread 2\u0027s (+ eglCreateSync), so time is spent more on `vkQueueSubmit` than command flushing.",
+      "parentUuid": "c641e2a6_3e14b8d9",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "3a03a93b8d83ce0423e6e084b9ba5453a55aaaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4893098e_3c3e9f12",
