@@ -5746,6 +5746,37 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // Check if VK implementation needs to strip-out non-semantic reflection info from shader module
     // (Default is to assume not supported)
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsShaderNonSemanticInfo, false);
+
+#if defined(ANGLE_PLATFORM_ANDROID)
+    {
+        constexpr char kHwPropAndroidDesktop[] = "android-desktop";
+        std::string hardware =
+            angle::GetEnvironmentVarOrAndroidProperty("ANGLE_HARDWARE", "ro.hardware");
+        const bool isAndroidDesktop = hardware == kHwPropAndroidDesktop;
+
+        if (isAndroidDesktop)
+        {
+            std::string pkgName = angle::GetExecutableName();
+            if (isIntel)
+            {
+                // Global
+                // b/352351135: Avoid exposing non-conformant features on production.
+                ANGLE_FEATURE_CONDITION(&mFeatures, exposeNonConformantExtensionsAndVersions,
+                                        false);
+
+                // SurfaceFlinger
+                // b/340993156: Avoid warming up SF RE shaders which would persist in memory.
+                ANGLE_FEATURE_CONDITION(&mFeatures, warmUpPipelineCacheAtLink,
+                                        pkgName == "surfaceflinger");
+
+                // Dota Underlords
+                // b/352351135: Disable SSO
+                ANGLE_FEATURE_CONDITION(&mFeatures, disableSeparateShaderObjects,
+                                        pkgName == "com.valvesoftware.underlords");
+            }
+        }
+    }
+#endif  // ANGLE_PLATFORM_ANDROID
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
