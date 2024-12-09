@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df859a29_e342d298",
+        "filename": "src/tests/gl_tests/VulkanImageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-09T14:03:58Z",
+      "side": 1,
+      "message": "With this being part of this CL and me in the author field, looks like this was an accidental --amend to my CL",
+      "range": {
+        "startLine": 585,
+        "startChar": 66,
+        "endLine": 585,
+        "endChar": 69
+      },
+      "revId": "9dc10e98b7353074f0b91bf25cb68b4a707add07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
