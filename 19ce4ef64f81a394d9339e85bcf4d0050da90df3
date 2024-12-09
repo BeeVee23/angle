@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d06bb19c_f959074c",
+        "filename": "src/libANGLE/renderer/metal/shaders/gen_mtl_internal_shaders.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-09T12:29:35Z",
+      "side": 1,
+      "message": "nit: The line markers were useful for debugging the internal shaders in the past. However the build script now compiles the shaders to binary without debugging info. So they\u0027re only useful for local build\u0027s debugging now. I think we could put some comments here saying -P is added to remove line markers and those are only useful for shader debugging.",
+      "revId": "19ce4ef64f81a394d9339e85bcf4d0050da90df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
