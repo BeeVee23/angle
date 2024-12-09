@@ -22,6 +22,30 @@
       },
       "revId": "9dc10e98b7353074f0b91bf25cb68b4a707add07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca981515_14f58a87",
+        "filename": "src/tests/gl_tests/VulkanImageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-09T17:17:50Z",
+      "side": 1,
+      "message": "Sorry Roman! Probably some kind of mistake I made while doing rebase. Will fix.",
+      "parentUuid": "df859a29_e342d298",
+      "range": {
+        "startLine": 585,
+        "startChar": 66,
+        "endLine": 585,
+        "endChar": 69
+      },
+      "revId": "9dc10e98b7353074f0b91bf25cb68b4a707add07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
