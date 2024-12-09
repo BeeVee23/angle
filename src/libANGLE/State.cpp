@@ -534,13 +534,6 @@ void PrivateState::setColorMask(bool red, bool green, bool blue, bool alpha)
 
 void PrivateState::setColorMaskIndexed(bool red, bool green, bool blue, bool alpha, GLuint index)
 {
-    if (isActivelyOverriddenPLSDrawBuffer(index))
-    {
-        // The indexed draw buffer is currently overridden by pixel local storage. Setting the color
-        // mask has no effect.
-        return;
-    }
-
     mBlendStateExt.setColorMaskIndexed(index, red, green, blue, alpha);
     mDirtyBits.set(state::DIRTY_BIT_COLOR_MASK);
 }
@@ -687,13 +680,6 @@ void PrivateState::setBlend(bool enabled)
 
 void PrivateState::setBlendIndexed(bool enabled, GLuint index)
 {
-    if (isActivelyOverriddenPLSDrawBuffer(index))
-    {
-        // The indexed draw buffer is currently overridden by pixel local storage. Enabling
-        // blend has no effect.
-        return;
-    }
-
     mSetBlendIndexedInvoked = true;
     mBlendStateExt.setEnabledIndexed(index, enabled);
     mDirtyBits.set(state::DIRTY_BIT_BLEND_ENABLED);

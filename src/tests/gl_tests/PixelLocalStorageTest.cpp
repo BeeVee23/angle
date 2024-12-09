@@ -2681,6 +2681,7 @@ TEST_P(PixelLocalStorageTest, BlendColorMaskAndClear)
         glBlendFunc(GL_ZERO, GL_ZERO);
         // Color mask should not affect pixel local storage.
         glColorMask(GL_FALSE, GL_TRUE, GL_FALSE, GL_FALSE);
+        EXPECT_GL_NO_ERROR();
 
         mProgram.compile(R"(
         layout(binding=0, rgba8) uniform lowp pixelLocalANGLE pls1;
@@ -2707,6 +2708,7 @@ TEST_P(PixelLocalStorageTest, BlendColorMaskAndClear)
         // Blend should not affect pixel local storage.
         EXPECT_FALSE(glIsEnabled(GL_BLEND));
         glEnable(GL_BLEND);
+        EXPECT_GL_NO_ERROR();
 
         // Enabling GL_BLEND is ignored while PLS is active.
         EXPECT_FALSE(glIsEnabled(GL_BLEND));
@@ -2719,6 +2721,7 @@ TEST_P(PixelLocalStorageTest, BlendColorMaskAndClear)
         // Color is ignored when PLS is active.
         EXPECT_GL_COLOR_MASK(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
         glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+        EXPECT_GL_NO_ERROR();
         EXPECT_GL_COLOR_MASK(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
 
         EXPECT_GL_NO_ERROR();
@@ -2746,6 +2749,7 @@ TEST_P(PixelLocalStorageTest, BlendColorMaskAndClear)
 
         // Blend should not affect pixel local storage.
         glEnablei(GL_BLEND, 0);
+        EXPECT_GL_NO_ERROR();
         glBlendEquationi(0, GL_FUNC_REVERSE_SUBTRACT);
         glBlendFunci(0, GL_ONE, GL_ONE);
 
@@ -2768,6 +2772,7 @@ TEST_P(PixelLocalStorageTest, BlendColorMaskAndClear)
 
         // Color mask should not affect pixel local storage.
         glColorMask(GL_FALSE, GL_TRUE, GL_TRUE, GL_FALSE);
+        EXPECT_GL_NO_ERROR();
         EXPECT_GL_COLOR_MASK_INDEXED(0, GL_FALSE, GL_TRUE, GL_TRUE, GL_FALSE);
         EXPECT_GL_COLOR_MASK_INDEXED(1, GL_FALSE, GL_TRUE, GL_TRUE, GL_FALSE);
 
@@ -2778,15 +2783,18 @@ TEST_P(PixelLocalStorageTest, BlendColorMaskAndClear)
             // Blend cannot be enabled on an overridden PLS plane.
             EXPECT_FALSE(glIsEnabledi(GL_BLEND, i));
             glEnablei(GL_BLEND, i);
-            glBlendFunci(i, GL_ZERO, GL_ONE);
             if (i >= firstPLSOverriddenDrawBuffer)
             {
+                EXPECT_GL_SINGLE_ERROR(GL_INVALID_OPERATION);
                 EXPECT_FALSE(glIsEnabledi(GL_BLEND, i));
             }
             else
             {
+                EXPECT_GL_NO_ERROR();
                 EXPECT_TRUE(glIsEnabledi(GL_BLEND, i));
             }
+            glBlendFunci(i, GL_ZERO, GL_ONE);
+            EXPECT_GL_NO_ERROR();
 
             // Color mask cannot be enabled on an overridden PLS plane.
             if (i >= firstPLSOverriddenDrawBuffer)
@@ -2800,10 +2808,12 @@ TEST_P(PixelLocalStorageTest, BlendColorMaskAndClear)
             glColorMaski(i, GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
             if (i >= firstPLSOverriddenDrawBuffer)
             {
+                EXPECT_GL_ERROR(GL_INVALID_OPERATION);
                 EXPECT_GL_COLOR_MASK_INDEXED(i, GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
             }
             else
             {
+                EXPECT_GL_NO_ERROR();
                 EXPECT_GL_COLOR_MASK_INDEXED(i, GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
             }
         }
@@ -2886,9 +2896,11 @@ TEST_P(PixelLocalStorageTest, BlendColorMaskAndClear)
 
         constexpr static GLfloat one[4] = {1, 1, 1, 1};
         glColorMaski(0, GL_FALSE, GL_FALSE, GL_TRUE, GL_FALSE);
+        EXPECT_GL_NO_ERROR();
         glClearBufferfv(GL_COLOR, 0, one);
 
         glColorMaski(1, GL_TRUE, GL_TRUE, GL_FALSE, GL_TRUE);
+        EXPECT_GL_NO_ERROR();
         glClearBufferfv(GL_COLOR, 1, one);
 
         ASSERT_GL_NO_ERROR();
@@ -4494,40 +4506,6 @@ TEST_P(PixelLocalStorageValidationTest, glFramebufferPixelLocalClearValuesANGLE)
 #define EXPECT_BANNED_DEFAULT_MSG(cmd) \
     EXPECT_BANNED(cmd, "Operation not permitted while pixel local storage is active.")
 
-static std::vector<char> FormatBannedCapMsg(GLenum cap)
-{
-    constexpr char format[] =
-        "Cap 0x%04X cannot be enabled or disabled while pixel local storage is active.";
-    std::vector<char> msg(std::snprintf(nullptr, 0, format, cap) + 1);
-    std::snprintf(msg.data(), msg.size(), format, cap);
-    return msg;
-}
-
-#define EXPECT_ALLOWED_CAP(cap) \
-    {                           \
-        glEnable(cap);          \
-        glDisable(cap);         \
-        glIsEnabled(cap);       \
-        EXPECT_GL_NO_ERROR();   \
-    }
-
-#define EXPECT_BANNED_CAP(cap)                           \
-    {                                                    \
-        std::vector<char> msg = FormatBannedCapMsg(cap); \
-        EXPECT_BANNED(glEnable(cap), msg.data());        \
-        EXPECT_BANNED(glDisable(cap), msg.data());       \
-        glIsEnabled(cap);                                \
-        EXPECT_GL_NO_ERROR();                            \
-    }
-
-#define EXPECT_BANNED_CAP_INDEXED(cap)                   \
-    {                                                    \
-        std::vector<char> msg = FormatBannedCapMsg(cap); \
-        EXPECT_BANNED(glEnablei(cap, 0), msg.data());    \
-        EXPECT_BANNED(glDisablei(cap, 0), msg.data());   \
-        EXPECT_GL_NO_ERROR();                            \
-    }
-
 // Check that glBeginPixelLocalStorageANGLE validates non-PLS context state as specified.
 TEST_P(PixelLocalStorageValidationTest, BeginPixelLocalStorageANGLE_context_state)
 {
@@ -5728,34 +5706,26 @@ TEST_P(PixelLocalStorageValidationTest, BannedCommands)
     EXPECT_BANNED_DEFAULT_MSG(glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, 0, 0));
     EXPECT_BANNED_DEFAULT_MSG(glBlitFramebuffer(0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
 
-    // INVALID_OPERATION is generated by Enable(), Disable() if <cap> is not one of: CULL_FACE,
-    // DEPTH_CLAMP_EXT, DEPTH_TEST, POLYGON_OFFSET_POINT_NV, POLYGON_OFFSET_LINE_NV,
-    // POLYGON_OFFSET_LINE_ANGLE, POLYGON_OFFSET_FILL, PRIMITIVE_RESTART_FIXED_INDEX,
-    // SCISSOR_TEST, STENCIL_TEST, CLIP_DISTANCE[0..7]_EXT
-    EXPECT_ALLOWED_CAP(GL_CULL_FACE);
-    if (EnsureGLExtensionEnabled("GL_KHR_debug"))
-    {
-        EXPECT_ALLOWED_CAP(GL_DEBUG_OUTPUT);
-        EXPECT_ALLOWED_CAP(GL_DEBUG_OUTPUT_SYNCHRONOUS);
-        // Now turn them back on since the test actually uses these caps...
-        glEnable(GL_DEBUG_OUTPUT);
-        glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
-    }
-    EXPECT_ALLOWED_CAP(GL_DEPTH_TEST);
-    if (EnsureGLExtensionEnabled("GL_EXT_depth_clamp"))
-    {
-        EXPECT_ALLOWED_CAP(GL_DEPTH_CLAMP_EXT);
-    }
+    // INVALID_OPERATION is generated by Enable(DITHER) and Enable(RASTERIZER_DISCARD).
+    EXPECT_BANNED(glEnable(GL_DITHER),
+                  "GL_DITHER cannot be enabled while pixel local storage is active.");
+    EXPECT_BANNED(glEnable(GL_RASTERIZER_DISCARD),
+                  "GL_RASTERIZER_DISCARD cannot be enabled while pixel local storage is active.");
+    // Disabling is fine.
+    glDisable(GL_DITHER);
+    glDisable(GL_RASTERIZER_DISCARD);
+    EXPECT_GL_NO_ERROR();
+
     if (EnsureGLExtensionEnabled("GL_ANGLE_polygon_mode"))
     {
-        EXPECT_ALLOWED_CAP(GL_POLYGON_OFFSET_LINE_ANGLE);
+        glEnable(GL_POLYGON_OFFSET_LINE_ANGLE);
         glPolygonModeANGLE(GL_FRONT_AND_BACK, GL_FILL_ANGLE);
         EXPECT_GL_NO_ERROR();
     }
     if (EnsureGLExtensionEnabled("GL_NV_polygon_mode"))
     {
-        EXPECT_ALLOWED_CAP(GL_POLYGON_OFFSET_POINT_NV);
-        EXPECT_ALLOWED_CAP(GL_POLYGON_OFFSET_LINE_NV);
+        glEnable(GL_POLYGON_OFFSET_POINT_NV);
+        glEnable(GL_POLYGON_OFFSET_LINE_NV);
         glPolygonModeNV(GL_FRONT_AND_BACK, GL_FILL_NV);
         EXPECT_GL_NO_ERROR();
     }
@@ -5764,46 +5734,6 @@ TEST_P(PixelLocalStorageValidationTest, BannedCommands)
         glPolygonOffsetClampEXT(0.0f, 0.0f, 0.0f);
         EXPECT_GL_NO_ERROR();
     }
-    EXPECT_ALLOWED_CAP(GL_POLYGON_OFFSET_FILL);
-    EXPECT_ALLOWED_CAP(GL_PRIMITIVE_RESTART_FIXED_INDEX);
-    EXPECT_ALLOWED_CAP(GL_SCISSOR_TEST);
-    EXPECT_ALLOWED_CAP(GL_STENCIL_TEST);
-    if (EnsureGLExtensionEnabled("GL_EXT_clip_cull_distance"))
-    {
-        for (GLenum i = 0; i < 8; ++i)
-        {
-            EXPECT_ALLOWED_CAP(GL_CLIP_DISTANCE0_EXT + i);
-        }
-    }
-    EXPECT_BANNED_CAP(GL_SAMPLE_ALPHA_TO_COVERAGE);
-    EXPECT_BANNED_CAP(GL_SAMPLE_COVERAGE);
-    EXPECT_BANNED_CAP(GL_DITHER);
-    EXPECT_BANNED_CAP(GL_RASTERIZER_DISCARD);
-    if (isContextVersionAtLeast(3, 1))
-    {
-        EXPECT_BANNED_CAP(GL_SAMPLE_MASK);
-    }
-    if (EnsureGLExtensionEnabled("GL_EXT_multisample_compatibility"))
-    {
-        EXPECT_BANNED_CAP(GL_MULTISAMPLE_EXT);
-        EXPECT_BANNED_CAP(GL_SAMPLE_ALPHA_TO_ONE_EXT);
-    }
-    if (EnsureGLExtensionEnabled("GL_OES_sample_shading"))
-    {
-        EXPECT_BANNED_CAP(GL_SAMPLE_SHADING);
-    }
-    if (EnsureGLExtensionEnabled("GL_QCOM_shading_rate"))
-    {
-        EXPECT_BANNED_CAP(GL_SHADING_RATE_PRESERVE_ASPECT_RATIO_QCOM);
-    }
-    if (EnsureGLExtensionEnabled("GL_ANGLE_logic_op"))
-    {
-        EXPECT_BANNED_CAP(GL_COLOR_LOGIC_OP);
-    }
-    // BLEND is the only indexed capability in ANGLE, but we can at least use SHADING_RATE_IMAGE_NV
-    // to check the debug output and verify that PLS validation is banning it, which ensures it is
-    // future proof against hypothetical future extensions that add indexed capabilities.
-    EXPECT_BANNED_CAP_INDEXED(GL_SHADING_RATE_IMAGE_NV);
 
     // The validation tests are expected to run in a configuration where the draw buffers are
     // restricted by PLS (e.g., not shader images).
@@ -5841,17 +5771,17 @@ TEST_P(PixelLocalStorageValidationTest, BannedCommands)
 
     if (IsGLExtensionEnabled("GL_OES_draw_buffers_indexed"))
     {
-        // Enabling and disabling GL_BLEND is valid while PLS is active.
+        // Indexed GL_BLEND can be disabled but not enabled.
         {
-            glEnableiOES(GL_BLEND, bannedColorAttachment);
+            EXPECT_BANNED_DEFAULT_MSG(glEnableiOES(GL_BLEND, bannedColorAttachment));
+            EXPECT_BANNED_DEFAULT_MSG(glEnableiOES(GL_BLEND, MAX_DRAW_BUFFERS - 1));
             glDisableiOES(GL_BLEND, bannedColorAttachment);
-            glEnableiOES(GL_BLEND, MAX_DRAW_BUFFERS - 1);
             glDisableiOES(GL_BLEND, MAX_DRAW_BUFFERS - 1);
             EXPECT_GL_NO_ERROR();
         }
         if (bannedCombinedAttachment < bannedColorAttachment)
         {
-            glEnableiOES(GL_BLEND, bannedCombinedAttachment);
+            EXPECT_BANNED_DEFAULT_MSG(glEnableiOES(GL_BLEND, bannedCombinedAttachment));
             glDisableiOES(GL_BLEND, bannedCombinedAttachment);
             EXPECT_GL_NO_ERROR();
         }
@@ -6076,6 +6006,7 @@ TEST_P(PixelLocalStorageValidationTest, BlendMaskDuringPLS)
 
     // Set before.
     glEnable(GL_BLEND);
+    EXPECT_GL_NO_ERROR();
     EXPECT_TRUE(glIsEnabled(GL_BLEND));
     beginPLS();
     EXPECT_NON_OVERRIDDEN_BLEND_MASK(GL_TRUE);
@@ -6086,6 +6017,7 @@ TEST_P(PixelLocalStorageValidationTest, BlendMaskDuringPLS)
     // Blend & color mask shouldn't change after endPLS().
     EXPECT_NON_OVERRIDDEN_BLEND_MASK(GL_TRUE);
     glColorMask(GL_TRUE, GL_TRUE, GL_FALSE, GL_FALSE);
+    EXPECT_GL_NO_ERROR();
     glDisable(GL_BLEND);
     glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
     EXPECT_GL_NO_ERROR();
@@ -6095,6 +6027,7 @@ TEST_P(PixelLocalStorageValidationTest, BlendMaskDuringPLS)
     EXPECT_NON_OVERRIDDEN_BLEND_MASK(GL_FALSE);
     EXPECT_NON_OVERRIDDEN_COLOR_MASK(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
     glEnable(GL_BLEND);
+    EXPECT_GL_NO_ERROR();
     glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_FALSE);
     EXPECT_GL_NO_ERROR();
     EXPECT_NON_OVERRIDDEN_BLEND_MASK(GL_TRUE);
@@ -6116,9 +6049,13 @@ TEST_P(PixelLocalStorageValidationTest, BlendMaskDuringPLS)
 
         // Indexed before, non-indexed during.
         glEnablei(GL_BLEND, 0);
+        EXPECT_GL_NO_ERROR();
         glEnablei(GL_BLEND, highestPLSDrawBuffer);
+        EXPECT_GL_NO_ERROR();
         glColorMaski(0, GL_FALSE, GL_FALSE, GL_TRUE, GL_FALSE);
+        EXPECT_GL_NO_ERROR();
         glColorMaski(highestPLSDrawBuffer, GL_FALSE, GL_FALSE, GL_TRUE, GL_FALSE);
+        EXPECT_GL_NO_ERROR();
 
         beginPLS();
 
@@ -6137,6 +6074,7 @@ TEST_P(PixelLocalStorageValidationTest, BlendMaskDuringPLS)
         CHECK_OVERRIDDEN_COLOR_MASKS_INDEXED();
 
         glEnable(GL_BLEND);
+        EXPECT_GL_NO_ERROR();
         EXPECT_TRUE(glIsEnabled(GL_BLEND));
         EXPECT_TRUE(glIsEnabledi(GL_BLEND, 0));
         if (firstOverriddenDrawBuffer > 1)
@@ -6146,6 +6084,7 @@ TEST_P(PixelLocalStorageValidationTest, BlendMaskDuringPLS)
         CHECK_OVERRIDDEN_BLEND_MASKS_INDEXED();
 
         glColorMask(GL_FALSE, GL_TRUE, GL_FALSE, GL_TRUE);
+        EXPECT_GL_NO_ERROR();
         EXPECT_GL_COLOR_MASK(GL_FALSE, GL_TRUE, GL_FALSE, GL_TRUE);
         EXPECT_GL_COLOR_MASK_INDEXED(0, GL_FALSE, GL_TRUE, GL_FALSE, GL_TRUE);
         if (firstOverriddenDrawBuffer > 1)
@@ -6174,12 +6113,15 @@ TEST_P(PixelLocalStorageValidationTest, BlendMaskDuringPLS)
 
         glDisable(GL_BLEND);
         glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+        EXPECT_GL_NO_ERROR();
 
         EXPECT_GL_NO_ERROR();
 
         // Non-indexed before, indexed during.
         glColorMaski(1, GL_TRUE, GL_TRUE, GL_FALSE, GL_TRUE);
+        EXPECT_GL_NO_ERROR();
         glEnable(GL_BLEND);
+        EXPECT_GL_NO_ERROR();
 
         beginPLS();
 
@@ -6203,19 +6145,38 @@ TEST_P(PixelLocalStorageValidationTest, BlendMaskDuringPLS)
         glDisablei(GL_BLEND, highestPLSDrawBuffer);
         EXPECT_TRUE(glIsEnabled(GL_BLEND));
         EXPECT_TRUE(glIsEnabledi(GL_BLEND, 0));
-        if (firstOverriddenDrawBuffer > 1)
+
+        EXPECT_GL_COLOR_MASK(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+        EXPECT_GL_COLOR_MASK_INDEXED(0, GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+
+        // Cannot enable blend on overridden PLS planes.
+        for (int i = firstOverriddenDrawBuffer; i < MAX_DRAW_BUFFERS; ++i)
         {
-            EXPECT_FALSE(glIsEnabledi(GL_BLEND, 1));
+            glEnablei(GL_BLEND, i);
+            EXPECT_GL_SINGLE_ERROR(GL_INVALID_OPERATION);
+            EXPECT_GL_SINGLE_ERROR_MSG(
+                "Operation not permitted while pixel local storage is active.");
+            // Disabling blend is fine.
+            glDisablei(GL_BLEND, i);
+            EXPECT_GL_NO_ERROR();
+            // Other indexed state is fine too.
+            glBlendFunci(i, GL_ZERO, GL_CONSTANT_COLOR);
+            glBlendEquationi(i, GL_FUNC_REVERSE_SUBTRACT);
+            EXPECT_GL_NO_ERROR();
         }
         CHECK_OVERRIDDEN_BLEND_MASKS_INDEXED();
 
-        glColorMaski(2, GL_FALSE, GL_FALSE, GL_TRUE, GL_FALSE);
-        glColorMaski(highestPLSDrawBuffer, GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
-        EXPECT_GL_COLOR_MASK(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
-        EXPECT_GL_COLOR_MASK_INDEXED(0, GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
-        if (firstOverriddenDrawBuffer > 2)
+        // Cannot set color mask on overridden PLS planes, even if leaving it all "true".
+        for (int i = firstOverriddenDrawBuffer; i < MAX_DRAW_BUFFERS; ++i)
         {
-            EXPECT_GL_COLOR_MASK_INDEXED(2, GL_FALSE, GL_FALSE, GL_TRUE, GL_FALSE);
+            glColorMaski(i, GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+            EXPECT_GL_SINGLE_ERROR(GL_INVALID_OPERATION);
+            EXPECT_GL_SINGLE_ERROR_MSG(
+                "Operation not permitted while pixel local storage is active.");
+            glColorMaski(i, GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+            EXPECT_GL_SINGLE_ERROR(GL_INVALID_OPERATION);
+            EXPECT_GL_SINGLE_ERROR_MSG(
+                "Operation not permitted while pixel local storage is active.");
         }
         CHECK_OVERRIDDEN_COLOR_MASKS_INDEXED();
 
@@ -6239,7 +6200,6 @@ TEST_P(PixelLocalStorageValidationTest, BlendMaskDuringPLS)
 
         glDisable(GL_BLEND);
         glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
-
         EXPECT_GL_NO_ERROR();
     }
 
