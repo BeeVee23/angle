@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f9a7ecc_2e15793a",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-12-09T20:25:10Z",
+      "side": 1,
+      "message": "Thanks for the heads-up on http://anglebug.com/42267102 . I don\u0027t particularly care if the disable doesn\u0027t happen on a no-op, but @lexa.grydnistiy123@gmail.com and @kbr@chromium.org might have thoughts.\n\nI also considered disabling at the entry-point level, but the issue is that sometimes the disable is conditional, i.e., for framebuffer calls we might not disable if `target` is `GL_READ_FRAMEBUFFER`, and for texture calls we will only disable if modifying a texture attached to PLS. Trying to work these conditions into the autogen step seemed pretty complex. Would you rather work out a way to do this conditionally at the entry-point level?",
+      "parentUuid": "83129761_16f84eca",
+      "revId": "891439fea1f69679b46c482355eee0978e549867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5c81e57_e34bac53",
         "filename": "src/libANGLE/validationES.cpp",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-09T20:05:21Z",
       "side": 1,
       "message": "(There\u0027s a meme here)\n\n```suggestion\n            // firstActivePLSDrawBuffer. So from the client\u0027s perspective, there is no read buffer\n```",
+      "revId": "891439fea1f69679b46c482355eee0978e549867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32069665_d7d7ca46",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-12-09T20:25:10Z",
+      "side": 1,
+      "message": "What\u0027s the meme? I want to see it!",
+      "parentUuid": "e5c81e57_e34bac53",
       "revId": "891439fea1f69679b46c482355eee0978e549867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
