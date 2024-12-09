@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0880162_26cf2bd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T20:18:41Z",
+      "side": 1,
+      "message": "Thanks for the follow up, (repeating here for posterity) let\u0027s wait a month for the Chrome experiment to stabilize, and then change this; if it breaks in the wild it\u0027s easier to spot the change.",
+      "revId": "057a6483158d903dbd3ac81b9596b8ad8858e4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
