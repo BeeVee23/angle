@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83129761_16f84eca",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T20:05:21Z",
+      "side": 1,
+      "message": "This pattern is repetitive, why not autogenerate it at the entry-point level? Then you also have the option to for example end PLS even if call is invalid, i.e. before validation (or after validation, making that change would be easy). That would be necessary anyway once http://anglebug.com/42267102 is implemented if you intend to end PLS even if the call is no-op.",
+      "revId": "891439fea1f69679b46c482355eee0978e549867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c81e57_e34bac53",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T20:05:21Z",
+      "side": 1,
+      "message": "(There\u0027s a meme here)\n\n```suggestion\n            // firstActivePLSDrawBuffer. So from the client\u0027s perspective, there is no read buffer\n```",
+      "revId": "891439fea1f69679b46c482355eee0978e549867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
