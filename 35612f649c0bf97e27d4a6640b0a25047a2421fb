@@ -87,6 +87,24 @@
       "parentUuid": "204ad028_5b559d5f",
       "revId": "35612f649c0bf97e27d4a6640b0a25047a2421fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f099956e_7af27532",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21320,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-12-09T16:59:11Z",
+      "side": 1,
+      "message": "Non-WebGL apps likely do not care about encountering UB regardless of the backend used. At the same time, it would make sense to try to avoid UB in all backends for WebGL apps. So instead of doing `ANGLE_SKIP_TEST_IF(!IsMetal())`, I\u0027d file per-backend issues and add proper test expectations so they could be fixed later.\n\n\u003e WebGL does not either.\n\nI\u0027d expect the WebGL spec to address those at some point.\n\nOf course, we could tweak the tests later if landing this is time-critical.",
+      "parentUuid": "e7133e88_ed77a96b",
+      "revId": "35612f649c0bf97e27d4a6640b0a25047a2421fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
