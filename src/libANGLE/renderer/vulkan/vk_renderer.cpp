@@ -3743,6 +3743,10 @@ angle::Result Renderer::enableDeviceExtensions(vk::Context *context,
     // App based feature overrides.
     appBasedFeatureOverrides(deviceExtensionNames);
 
+    // App based feature overrides for Desktop devices.
+    // TODO (b/372694741): Remove once run-time control is supported.
+    appBasedFeatureOverridesDesktop(deviceExtensionNames);
+
     // Enable extensions that could be used
     enableDeviceExtensionsNotPromoted(deviceExtensionNames);
     enableDeviceExtensionsPromotedTo11(deviceExtensionNames);
@@ -5756,6 +5760,28 @@ void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions)
     // b/309028728: Disable SSO on Android
     ANGLE_FEATURE_CONDITION(&mFeatures, disableSeparateShaderObjects,
                             pkgName == "com.valvesoftware.underlords" && IsAndroid());
+}
+
+// TODO (b/372694741): Remove once run-time control is supported.
+void Renderer::appBasedFeatureOverridesDesktop(const vk::ExtensionNameList &extensions)
+{
+    constexpr char kHwPropAndroidDesktop[] = "android-desktop";
+    std::string hardware =
+        angle::GetEnvironmentVarOrAndroidProperty("ANGLE_HARDWARE", "ro.hardware");
+    if (hardware != kHwPropAndroidDesktop)
+    {
+        return;
+    }
+
+    const bool isIntel  = IsIntel(mPhysicalDeviceProperties.vendorID);
+    std::string pkgName = angle::GetExecutableName();
+
+    if (isIntel)
+    {
+        // SurfaceFlinger
+        // b/340993156: Avoid warming up SF RE shaders which would persist in memory.
+        ANGLE_FEATURE_CONDITION(&mFeatures, warmUpPipelineCacheAtLink, pkgName == "surfaceflinger");
+    }
 }
 
 angle::Result Renderer::initPipelineCache(vk::Context *context,
