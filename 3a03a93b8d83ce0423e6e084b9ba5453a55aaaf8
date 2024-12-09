@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e26952_a785ec86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T15:53:38Z",
+      "side": 1,
+      "message": "Could you please put both these scenarios to test?\n\nI don\u0027t think we can realistically catch if thread 3 gets blocked (putting it in perf tests would probably have way too much jitter, and a \"check status didn\u0027t take \u003e 1ms assertion\" would likely just be flaky).\n\nHowever, the tests would be great at making sure these scenarios don\u0027t deadlock, as otherwise there\u0027s little multithreading test/content out there.\n\nThe tests might spawn the three threads, iterate 10~20 times each and hope for getting into a scenario like these.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "3a03a93b8d83ce0423e6e084b9ba5453a55aaaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4893098e_3c3e9f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T15:53:38Z",
+      "side": 1,
+      "message": "LGTM, would prefer to have some test coverage to go with this.",
+      "revId": "3a03a93b8d83ce0423e6e084b9ba5453a55aaaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc957bfc_9709784f",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T15:53:38Z",
+      "side": 1,
+      "message": "Might want to consider renaming `mMutex` now; `mQueueSubmitMutex` protects all that _add_ to in-flight batches, may we can call this `mBatchFinishMutex` (or a better name?), signifying that it protects all that _remove_ in-flight batches?",
+      "revId": "3a03a93b8d83ce0423e6e084b9ba5453a55aaaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
