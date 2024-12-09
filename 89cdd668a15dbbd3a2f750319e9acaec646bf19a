@@ -22,6 +22,30 @@
       },
       "revId": "89cdd668a15dbbd3a2f750319e9acaec646bf19a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbaad8dd_d5e9cb91",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-09T07:01:59Z",
+      "side": 1,
+      "message": "Thanks. It is removed here and added in ValidateQuerySupportedCompressionRatesEXT",
+      "parentUuid": "326a696c_586c7715",
+      "range": {
+        "startLine": 2366,
+        "startChar": 0,
+        "endLine": 2366,
+        "endChar": 63
+      },
+      "revId": "89cdd668a15dbbd3a2f750319e9acaec646bf19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
