@@ -51,6 +51,24 @@
       "parentUuid": "fc522e34_ba91a5be",
       "revId": "35612f649c0bf97e27d4a6640b0a25047a2421fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204ad028_5b559d5f",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21320,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-12-09T13:45:53Z",
+      "side": 1,
+      "message": "Strictly speaking, regular GLSL does not try to eliminate UB (just like MSL) so this test should be moved to the WebGL test suite.",
+      "parentUuid": "a15abbf2_2748cf68",
+      "revId": "35612f649c0bf97e27d4a6640b0a25047a2421fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
