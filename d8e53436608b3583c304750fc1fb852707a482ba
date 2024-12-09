@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69f7fd5_66a3d63a",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T14:45:00Z",
+      "side": 1,
+      "message": "This is 0.5 seconds of sleep! But also, sleep for scheduling is not a great tool:\n\n1. The thread is not awakened if the thread finishes a job right after\n2. The OS scheduler is unaware of the dependency between the threads, so cannot schedule optimally.\n\nPlease use a condition variable that `finishLoop` signals. Simply wait for it to fire to check `mQueueSerials.full()` again.",
+      "revId": "d8e53436608b3583c304750fc1fb852707a482ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "029ed436_4cee69a3",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T14:45:00Z",
+      "side": 1,
+      "message": "`std::scoped_lock` is expensive, please use `std::lock_guard` or `std::unique_lock`.",
+      "revId": "d8e53436608b3583c304750fc1fb852707a482ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4653f500_dd31b749",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T14:45:00Z",
+      "side": 1,
+      "message": "If possible:\n\n```suggestion\nusing CommandsStateMap \u003d angle::HashMap\u003cQueueSerial, CommandsState\u003e;\n```",
+      "revId": "d8e53436608b3583c304750fc1fb852707a482ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
