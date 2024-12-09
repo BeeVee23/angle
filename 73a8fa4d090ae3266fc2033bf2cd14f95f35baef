@@ -201,6 +201,24 @@
       "parentUuid": "8c5aa163_3ce1d9e7",
       "revId": "73a8fa4d090ae3266fc2033bf2cd14f95f35baef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41d04b3_01336467",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:51:43Z",
+      "side": 1,
+      "message": "The newer Qualcomm-based phones did pass, this really looks like an old driver issue. My suggestion is to just suppress it for Pixel 4 and not waste time 😊",
+      "parentUuid": "352ed51b_e88d5cfe",
+      "revId": "73a8fa4d090ae3266fc2033bf2cd14f95f35baef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
