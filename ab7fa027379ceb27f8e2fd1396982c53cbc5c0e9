@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01affd0_66a2e903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-09T07:04:35Z",
+      "side": 1,
+      "message": "Hi, could you first help merge this patch? This simple autogen part could be submitted first to avoid doing rebase frequently.",
+      "revId": "ab7fa027379ceb27f8e2fd1396982c53cbc5c0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
