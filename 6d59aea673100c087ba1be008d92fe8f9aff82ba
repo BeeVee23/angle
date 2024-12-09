@@ -1,0 +1,301 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19281f85_e1f85cd8",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "This misses the extension check:\n\n```suggestion\n    outExtensions-\u003esurfaceCompressionEXT \u003d getFeatures().supportsImageCompressionControlSwapchain.enabled;\n```",
+      "range": {
+        "startLine": 615,
+        "startChar": 43,
+        "endLine": 615,
+        "endChar": 47
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da18cb2_f9a54d0d",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "This can turn to `ASSERT`, right? This function should be unreachable without the extension.",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902ddf5a_e161fde0",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "Same here, validation should catch these.",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b23f65_43024cc9",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "`\u003d {}` already zero-inits the struct\n\n```suggestion\n    imageFormatInfo.usage  \u003d VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT |\n                            VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;\n```",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 718,
+        "endChar": 30
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f26a3b8_18a9024f",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "We don\u0027t try to hide Vulkan failures. If this query fails, something has gone wrong. If this command doesn\u0027t fail, the next one would.\n\nIt\u0027s preferable to fail as soon as an error is generated instead, so the stack trace would show the right culprit.\n\n```suggestion\n    ANGLE_VK_TRY(this, vkGetPhysicalDeviceImageFormatProperties2(\n        mRenderer-\u003egetPhysicalDevice(), \u0026imageFormatInfo, \u0026imageFormatProperties2);\n```\n\nHowever, just in case this was done for example to account for `VK_ERROR_FORMAT_NOT_SUPPORTED`, the right thing to do would be:\n\n```suggestion\n    VkResult result \u003d vkGetPhysicalDeviceImageFormatProperties2(\n        mRenderer-\u003egetPhysicalDevice(), \u0026imageFormatInfo, \u0026imageFormatProperties2);\n\n    if (result \u003d\u003d VK_ERROR_FORMAT_NOT_SUPPORTED)\n    {\n        *num_rates \u003d 0;\n        return egl::NoError();\n    }\n    ANGLE_VK_TRY(this, result);\n\n    *num_rates \u003d vk::convertCompressionFlagsToEGLFixedRate(\n            compressionProperties.imageCompressionFixedRateFlags, static_cast\u003csize_t\u003e(rate_size),\n            rates);\n    return egl::NoError();\n```",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 83
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8c98a1_59f2c00d",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "Similarly, this can be `ASSERT`",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8dbb43d_a859aa1c",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "All swapchain images have the same metadata:\n\n```suggestion\n        mSwapchainImages[0].image-\u003egetAspectFlags();\n```",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe8fca9_d547c151",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3391,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "By convention / for readability:\n\n```suggestion\n\n    VkImageCompressionPropertiesEXT compressionProperties \u003d {};\n    compressionProperties.sType               \u003d VK_STRUCTURE_TYPE_IMAGE_COMPRESSION_PROPERTIES_EXT;\n\n    VkSubresourceLayout2EXT subresourceLayout \u003d {};\n```",
+      "range": {
+        "startLine": 3389,
+        "startChar": 0,
+        "endLine": 3391,
+        "endChar": 51
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0f7c39_35d777d1",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3397,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "```suggestion\n        mSwapchainImages[0].image-\u003egetImage().getHandle(),\n```",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2cf2f5_c8fe5f5f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 13277,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "If count is 0, is ANGLE expected to still output `EGL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT`?",
+      "range": {
+        "startLine": 13276,
+        "startChar": 0,
+        "endLine": 13277,
+        "endChar": 17
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36c6751_b66b4ab0",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 13294,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "It\u0027s probably best to have this function return `std::vector` directly, and let the caller cast / copy to EGL stuff.",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5618f9a0_3a45d61b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4120,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "These belong in `vk_utils.h`. The ones converting from GL to Vulkan go in `namespace gl_vk`. The ones converting from Vulkan to GL in `namespace vk_gl`.\n\nThe names can be simplified:\n\n```\nnamespace gl_vk {\nVkImageCompressionFixedRateFlagsEXT GetFixedRate(...);\n}\n\nnamespace vk_gl {\nEGLenum GetFixedRate(...);\nsize_t GetFixedRates(...);\n}\n```",
+      "range": {
+        "startLine": 4112,
+        "startChar": 0,
+        "endLine": 4120,
+        "endChar": 19
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc81f2a_4e69bd39",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5358,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "This call allows a lot more attributes to be accepted by this function, no? Should we instead have the body of `case EGL_SURFACE_COMPRESSION_EXT:` in a helper, and have a loop here that only checks that case with the same body?",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294b7bab_085391f8",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3183,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "Not a big deal at all, just an FYI: In gtest, test expectations are checked with either `EXPECT*` or `ASSERT*`. The main difference is that `ASSERT*` aborts the test right away on failure.\n\nSo if something is checked and the test could continue to check more things even on failure, the right macro to use is `EXPECT*`, like here. If a failure is fatal (such that the rest of the test doesn\u0027t make sense if there\u0027s a failure), use `ASSERT` (for example when making sure there are no GL errors, or a framebuffer is complete).",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1343359_e7f1d8c4",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3234,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:47:18Z",
+      "side": 1,
+      "message": "nit:\n\n```suggestion\n        winSurfaceAttribs.back() \u003d EGL_SURFACE_COMPRESSION_FIXED_RATE_DEFAULT_EXT);\n```",
+      "range": {
+        "startLine": 3233,
+        "startChar": 0,
+        "endLine": 3234,
+        "endChar": 84
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
