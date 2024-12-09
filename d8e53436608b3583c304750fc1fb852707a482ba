@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03670a7c_401b31c3",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-09T23:42:06Z",
+      "side": 1,
+      "message": "See your point and like the suggestion. Wil update.",
+      "parentUuid": "c69f7fd5_66a3d63a",
+      "revId": "d8e53436608b3583c304750fc1fb852707a482ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "029ed436_4cee69a3",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-09T14:45:00Z",
       "side": 1,
       "message": "`std::scoped_lock` is expensive, please use `std::lock_guard` or `std::unique_lock`.",
+      "revId": "d8e53436608b3583c304750fc1fb852707a482ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ff9991_1581ea4d",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-09T23:42:06Z",
+      "side": 1,
+      "message": "Interesting, i am not aware of this -- curious -- is there a reference to this",
+      "parentUuid": "029ed436_4cee69a3",
       "revId": "d8e53436608b3583c304750fc1fb852707a482ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
