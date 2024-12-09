@@ -69,6 +69,24 @@
       "parentUuid": "a15abbf2_2748cf68",
       "revId": "35612f649c0bf97e27d4a6640b0a25047a2421fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7133e88_ed77a96b",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 21320,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2024-12-09T16:22:07Z",
+      "side": 1,
+      "message": "WebGL does not either. UB is undefined behavior, nothing specifies what UB results should be.\n\nThe intention here is to trigger the UB and encode the result as intended for the backends that intend to take a stance on the UB. Other backends will be skipped. Since only Metal backend is taking a stance at the moment, and the proposal is that hardcoding these expected results is workable for the moment.\n\nI hope this is ok approach.",
+      "parentUuid": "204ad028_5b559d5f",
+      "revId": "35612f649c0bf97e27d4a6640b0a25047a2421fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
