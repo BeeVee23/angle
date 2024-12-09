@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc8d91a_de5b31e2",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T15:04:23Z",
+      "side": 1,
+      "message": "Instead of caching `deviceVk` only to recalculate this value over and over, might I suggest calculating it once when `CLDeviceVk` is initialized, cache it there, and put the version in `deviceProgramData` instead of `deviceVk`?",
+      "range": {
+        "startLine": 943,
+        "startChar": 41,
+        "endLine": 943,
+        "endChar": 88
+      },
+      "revId": "773011cdd604ef9bad73309c07cf90786cd18086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8896af35_0093c415",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T15:04:23Z",
+      "side": 1,
+      "message": "FYI, ANGLE doesn\u0027t support Vulkan 1.0, minimum requirements are Vulkan 1.1.\n\nAlso, since this project (ANCLE) is forward-looking, you might want to consider at some point requiring Vulkan 1.3 for example and simplify your life.",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 5
+      },
+      "revId": "773011cdd604ef9bad73309c07cf90786cd18086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
