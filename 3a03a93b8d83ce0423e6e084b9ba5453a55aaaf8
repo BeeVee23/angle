@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e241c5c3_a34e61ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:21:22Z",
+      "side": 1,
+      "message": "To make sure there are no misunderstandings, I\u0027m not asking for tests to prove your implementation, rather to make sure these scenarios that you\u0027ve spent time thinking about aren\u0027t accidentally broken in the future (so you\u0027d end up spending more time fixing them again).",
+      "parentUuid": "c4ba071f_9d72274b",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "3a03a93b8d83ce0423e6e084b9ba5453a55aaaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4893098e_3c3e9f12",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "See the next CL. You may suggest better names in that CL.",
       "parentUuid": "cc957bfc_9709784f",
+      "revId": "3a03a93b8d83ce0423e6e084b9ba5453a55aaaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9905ad_3cf790cb",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:21:22Z",
+      "side": 1,
+      "message": "Ack, just saw it.",
+      "parentUuid": "e8c50a21_2dc00e00",
       "revId": "3a03a93b8d83ce0423e6e084b9ba5453a55aaaf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
