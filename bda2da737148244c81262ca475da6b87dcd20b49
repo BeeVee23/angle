@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72640411_f7a26531",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:31:43Z",
+      "side": 1,
+      "message": "Same as previous CL, a test that attempts to recreate this scenario is needed.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 60
+      },
+      "revId": "bda2da737148244c81262ca475da6b87dcd20b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008aba41_79e80785",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T19:31:43Z",
+      "side": 1,
+      "message": "Suggest adding two helpers for push/pop of `mInFlightCommands` that do the right thing with size tracking and contain the logic / comments to that.",
+      "revId": "bda2da737148244c81262ca475da6b87dcd20b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
