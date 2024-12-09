@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c641e2a6_3e14b8d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-09T20:39:50Z",
+      "side": 1,
+      "message": "It is hard for me to imagine what the test should do. If compare this change with the base, then this change makes things simpler. We did not have a test for a complex case, but need for a simpler one. But this is irrelevant, since I really can\u0027t be distracted by these CLs at this moment and spend time thinking how to write tests that I do not fully understand how to write. So unfortunately, this CL will wait until I have this time, or until someone else decides to add such tests.\n\n\u003e  (putting it in perf tests would probably have way too much jitter, and a\n \"check status didn\u0027t take \u003e 1ms assertion\" would likely just be flaky).\n\nAs I understand, we can\u0027t measure time, because it is not very robust.\n\n\u003e However, the tests would be great at making sure these scenarios don\u0027t deadlock, as otherwise there\u0027s little multithreading test/content out there.\n\nI think such scenarios are happening on their own in existing tests. I may add some logs (not now but in the future) that will print if such scenarios occur (if it is possible). Then we just check if it happens in existing tests. If it happens - then we already have such test.\n\n\u003e  rather to make sure these scenarios that you\u0027ve spent time thinking about aren\u0027t accidentally broken in the future\n\nI will spend more time writing tests this is I\u0027m sure)",
+      "parentUuid": "e241c5c3_a34e61ef",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "3a03a93b8d83ce0423e6e084b9ba5453a55aaaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4893098e_3c3e9f12",
