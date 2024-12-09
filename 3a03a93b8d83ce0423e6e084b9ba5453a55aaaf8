@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ba071f_9d72274b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-09T15:59:54Z",
+      "side": 1,
+      "message": "Writing these tests will require time, which unfortunately I do not have. So this CLs may sit and wait here a long time.",
+      "parentUuid": "05e26952_a785ec86",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "3a03a93b8d83ce0423e6e084b9ba5453a55aaaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4893098e_3c3e9f12",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-12-09T15:53:38Z",
       "side": 1,
       "message": "Might want to consider renaming `mMutex` now; `mQueueSubmitMutex` protects all that _add_ to in-flight batches, may we can call this `mBatchFinishMutex` (or a better name?), signifying that it protects all that _remove_ in-flight batches?",
+      "revId": "3a03a93b8d83ce0423e6e084b9ba5453a55aaaf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c50a21_2dc00e00",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-09T15:59:54Z",
+      "side": 1,
+      "message": "See the next CL. You may suggest better names in that CL.",
+      "parentUuid": "cc957bfc_9709784f",
       "revId": "3a03a93b8d83ce0423e6e084b9ba5453a55aaaf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
