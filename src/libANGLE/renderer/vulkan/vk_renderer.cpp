@@ -3743,6 +3743,16 @@ angle::Result Renderer::enableDeviceExtensions(vk::Context *context,
     // App based feature overrides.
     appBasedFeatureOverrides(deviceExtensionNames);
 
+    // App based feature overrides for Desktop devices.
+    // TODO (b/372694741): Remove once run-time control is supported.
+    constexpr char kHwPropAndroidDesktop[] = "android-desktop";
+    std::string hardware =
+        angle::GetEnvironmentVarOrAndroidProperty("ANGLE_HARDWARE", "ro.hardware");
+    if (hardware == kHwPropAndroidDesktop)
+    {
+        appBasedFeatureOverridesDesktop(deviceExtensionNames);
+    }
+
     // Enable extensions that could be used
     enableDeviceExtensionsNotPromoted(deviceExtensionNames);
     enableDeviceExtensionsPromotedTo11(deviceExtensionNames);
@@ -5749,6 +5759,30 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
+
+// TODO (b/372694741): Remove once run-time control is supported.
+void Renderer::appBasedFeatureOverridesDesktop(const vk::ExtensionNameList &extensions)
+{
+    const bool isIntel  = IsIntel(mPhysicalDeviceProperties.vendorID);
+    std::string pkgName = angle::GetExecutableName();
+
+    if (isIntel)
+    {
+        // Global
+        // b/352351135: Avoid exposing non-conformant features on production.
+        // TODO (b/376899587): Remove this check once the flag is removed.
+        ANGLE_FEATURE_CONDITION(&mFeatures, exposeNonConformantExtensionsAndVersions, false);
+
+        // SurfaceFlinger
+        // b/340993156: Avoid warming up SF RE shaders which would persist in memory.
+        ANGLE_FEATURE_CONDITION(&mFeatures, warmUpPipelineCacheAtLink, pkgName == "surfaceflinger");
+
+        // Dota Underlords
+        // b/352351135: Disable SSO
+        ANGLE_FEATURE_CONDITION(&mFeatures, disableSeparateShaderObjects,
+                                pkgName == "com.valvesoftware.underlords");
+    }
+}
 
 angle::Result Renderer::initPipelineCache(vk::Context *context,
                                           vk::PipelineCache *pipelineCache,
