@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07246d1e_4811c6d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T23:22:38Z",
+      "side": 1,
+      "message": "Thanks for putting this together Tim",
+      "revId": "fd7d284270f4d3a71cfa58afa982e7a980e059d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e103d7c3_1269745c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5750,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T23:22:38Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to put this behind an ifdef.  You\u0027ll need to test it on desktop anyway.  The property will only be set on Android, or where you decide to turn it on.",
+      "range": {
+        "startLine": 5750,
+        "startChar": 0,
+        "endLine": 5750,
+        "endChar": 35
+      },
+      "revId": "fd7d284270f4d3a71cfa58afa982e7a980e059d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13bc106f_b74019d8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5763,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T23:22:38Z",
+      "side": 1,
+      "message": "There\u0027s been some work here to try to get rid of this flag: https://b.corp.google.com/issues/376899587#comment2\n\nMight be able to drop it from Android.bp instead, I haven\u0027t tried it.",
+      "range": {
+        "startLine": 5763,
+        "startChar": 21,
+        "endLine": 5763,
+        "endChar": 30
+      },
+      "revId": "fd7d284270f4d3a71cfa58afa982e7a980e059d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07783710_25e000d1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5782,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T23:22:38Z",
+      "side": 1,
+      "message": "Can we add an `appBasedFeatureOverridesDesktop()` and put your code in there?  Then it is clearly isolated, easier to maintain.",
+      "range": {
+        "startLine": 5782,
+        "startChar": 15,
+        "endLine": 5782,
+        "endChar": 39
+      },
+      "revId": "fd7d284270f4d3a71cfa58afa982e7a980e059d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
