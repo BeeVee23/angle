@@ -16,6 +16,24 @@
       "message": "Sorry my updated patchset outdated your +2 votes.\nPer my understanding, my patch should not introduce an error like this: ```MultithreadingTest.ProgramLinkAndBind/ES3_Vulkan```. My fix only touches the validation of GLCopyImageSubData* and the multithreading test does not even call that API. So I add some ```ASSERT_GL_NO_ERROR();``` in that test to help debug (Maybe there are already some logs that can locate the root cause of the problem? Sorry I\u0027m not quite familiar with the test and log system).\nRun for patchset 7:\nhttps://chromium-swarm.appspot.com/task?id\u003d6dc32a3a7d04f111\u0026o\u003dtrue\u0026w\u003dtrue\nIt shows that rebinding the program (glUseProgram(program)) in thread1 return invalid operation, which is not expected.\nMy idea is that my patch changed timing so that the test \nMultithreadingTest.ProgramLinkAndBind (which is sensible to timing) failed. I have add my test to expectations txt file, but it still failed. Same error:\nRun for patchset 8:\nhttps://ci.chromium.org/ui/p/angle/builders/try/linux-test/24589/overview\nStill trying to debug this issue.",
       "revId": "00c55cb1831a5c4d08dbf5d5a03c1e0386e18be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd1340f_9832bcf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-09T20:31:17Z",
+      "side": 1,
+      "message": "It\u0027s a strange failure for sure, but unlikely to be timing related, it\u0027s a reliable failure coming out of validation. It\u0027s particularly strange that it\u0027s only reproduced on one platform, it could be due to the new test changing the order of tests and that\u0027s somehow causing trouble.\n\nI couldn\u0027t reproduce this locally, my suggestion is to file a bug (anglebug.com/new) and suppress `MultithreadingTest.ProgramLinkAndBind/ES3_Vulkan` on Linux/Nvidia.",
+      "parentUuid": "d1502092_e59db2b6",
+      "revId": "00c55cb1831a5c4d08dbf5d5a03c1e0386e18be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
