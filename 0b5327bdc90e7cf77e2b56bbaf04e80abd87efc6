@@ -52,6 +52,24 @@
       "parentUuid": "3769e9b4_a07b08f1",
       "revId": "0b5327bdc90e7cf77e2b56bbaf04e80abd87efc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8cb104f_0d2caa58",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-09T19:54:50Z",
+      "side": 1,
+      "message": "Understand. As said in Austin\u0027s comment in https://chromium-review.googlesource.com/c/angle/angle/+/6068288, we are working on wrapping up these cherry picks from our internal branch. Will do a proper rework in the near future.",
+      "parentUuid": "a8307f9e_e81f8b78",
+      "revId": "0b5327bdc90e7cf77e2b56bbaf04e80abd87efc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
