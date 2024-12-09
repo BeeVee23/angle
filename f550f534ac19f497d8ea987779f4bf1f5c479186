@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60fe6ad3_ecc330d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T19:26:55Z",
+      "side": 1,
+      "message": "First pass quick feedback, haven\u0027t dug into big code chunks yet.  Need to try it locally.  You\u0027ll also need some documentation for this.",
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef85c5d_c35f6cf5",
+        "filename": "gni/angle.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T19:26:55Z",
+      "side": 1,
+      "message": "Can we switch the terminology to `angle_standalone_benchmark` or similar?  We benchmark ANGLE all the time, so having a \"mode\" sounds more like a config (or doing something fishy).",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9c577b_d8d8001c",
+        "filename": "src/tests/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T19:26:55Z",
+      "side": 1,
+      "message": "One thing to be aware of now is - the replayer uses `out/\u003cconfig\u003e/gen/trace_list.json` instead of the one in source tree.  That reflects what you put in `restricted_traces` GN args.",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 78
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0400e680_6585f0a5",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T19:26:55Z",
+      "side": 1,
+      "message": "Rather than ifdefing this, let\u0027s create a constexpr somewhere else that is only true when the mode is definied, so as to not proliferate ifdefs.",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 387,
+        "endChar": 41
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4cda11_5ddbe671",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T19:26:55Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be ifdef\u0027d",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 33
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a31a47_501ff153",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T19:26:55Z",
+      "side": 1,
+      "message": "What\u0027s the reason for ifdefing any of this code?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7efbf30_00b70a8a",
+        "filename": "src/tests/perf_tests/ANGLEPerfTestArgs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T19:26:55Z",
+      "side": 1,
+      "message": "Same here, let\u0027s add a const expr to gate this.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 33
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0698b3bb_3f8dd892",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T19:26:55Z",
+      "side": 1,
+      "message": "Let\u0027s discuss this offline, see if there\u0027s a way to avoid it.",
+      "range": {
+        "startLine": 841,
+        "startChar": 75,
+        "endLine": 841,
+        "endChar": 94
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26013fda_65a40bb4",
+        "filename": "src/tests/test_utils/runner/android/java/BenchmarkAndroidManifest.xml.jinja2",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T19:26:55Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 14
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9c9db4_5eb7985d",
+        "filename": "src/tests/test_utils/runner/android/java/src/com/android/angle/test/BenchmarkAngleUnitTestActivity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-09T19:26:55Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
