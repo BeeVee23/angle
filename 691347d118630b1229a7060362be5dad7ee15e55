@@ -87,6 +87,24 @@
       "parentUuid": "325d40e7_ac36ebb7",
       "revId": "691347d118630b1229a7060362be5dad7ee15e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f992c394_360a4cfd",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-10T20:23:32Z",
+      "side": 1,
+      "message": "Updated the change. Added a new function `finishQueueSerial(QueueSerial)` -- as an extension of the renderer function with the addition that it processes the command state associated with this queueserial.",
+      "parentUuid": "4dc518e9_f6fdfe21",
+      "revId": "691347d118630b1229a7060362be5dad7ee15e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
