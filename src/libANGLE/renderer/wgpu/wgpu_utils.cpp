@@ -417,7 +417,6 @@ wgpu::PrimitiveTopology GetPrimitiveTopology(gl::PrimitiveMode mode)
         case gl::PrimitiveMode::Lines:
             return wgpu::PrimitiveTopology::LineList;
         case gl::PrimitiveMode::LineLoop:
-            UNIMPLEMENTED();
             return wgpu::PrimitiveTopology::LineList;  // Emulated
         case gl::PrimitiveMode::LineStrip:
             return wgpu::PrimitiveTopology::LineStrip;
