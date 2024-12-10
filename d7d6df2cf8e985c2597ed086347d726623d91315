@@ -16,6 +16,24 @@
       "message": "Same as with other CL, this belongs in `angle_end2end_tests_expectations.txt`",
       "revId": "d7d6df2cf8e985c2597ed086347d726623d91315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53727f0_238f88f1",
+        "filename": "src/tests/gl_tests/MultithreadingTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 3876,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-10T06:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88fd3e11_f6eef2e8",
+      "revId": "d7d6df2cf8e985c2597ed086347d726623d91315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
