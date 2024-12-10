@@ -99,6 +99,24 @@
       "parentUuid": "42e075b2_666a36df",
       "revId": "bda2da737148244c81262ca475da6b87dcd20b49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0411cf0_e5575b01",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-10T14:44:18Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "95bc74b8_6d425c85",
+      "revId": "bda2da737148244c81262ca475da6b87dcd20b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
