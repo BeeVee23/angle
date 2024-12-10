@@ -16,6 +16,41 @@
       "message": "Hi, I found that when EGL_ROBUST_RESOURCE_INITIALIZATION_ANGLE is on, in glGetTexImage calls the robust resource init logic is missing, and it returns un-initialized result. Please help review whether it\u0027s a proper fix.",
       "revId": "dd971334c3c5c5f6b19eada3517d2579509cb5d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26bfdbf_3af371ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-10T15:12:31Z",
+      "side": 1,
+      "message": "Thank you, the change is reasonable I believe. Would you be able to write a test for this?\n\nThe test would go in `src/tests/gl_tests/GetImageTest.cpp`, there are many similar tests there already you can copy from. You would need a new class derived from `GetImageTest` (see for example how `GetImageTestES31` is defined), and inside it\u0027s constructor, call `setRobustResourceInit(true);` (see how the `RobustResourceInitTest` class in `RobustResourceInitTest.cpp` does it).\n\nThen you can write very simple tests like `TEST_P(GetImageTestRobust, Uninitialized)` and `TEST_P(GetImageTestRobust, UninitializedCompressed)` to exercise the fixes.",
+      "parentUuid": "4b841ce8_f95ad63e",
+      "revId": "dd971334c3c5c5f6b19eada3517d2579509cb5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2ca019_fd9972b5",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-10T15:12:31Z",
+      "side": 1,
+      "message": "Looks like that\u0027s missing from this function too!",
+      "revId": "dd971334c3c5c5f6b19eada3517d2579509cb5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
