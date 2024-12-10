@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4d2835_146a8038",
+        "filename": "extensions/EGL_ANGLE_memory_usage_report.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-10T16:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c00d6919_f0b431e7",
+      "revId": "29c227acba6cf290f848713a37c982fb4d420b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46a8c504_e2e19b5a",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-10T15:52:35Z",
       "side": 1,
       "message": "Share group contexts share their object allocators:\n\n```suggestion\n   to the given context\u0027s share group.\n```",
+      "revId": "29c227acba6cf290f848713a37c982fb4d420b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f339dd82_ae81c313",
+        "filename": "extensions/EGL_ANGLE_memory_usage_report.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-10T16:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46a8c504_e2e19b5a",
       "revId": "29c227acba6cf290f848713a37c982fb4d420b09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6d29404_c20a7cf2",
+        "filename": "src/libANGLE/ResourceManager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-10T16:05:54Z",
+      "side": 1,
+      "message": "I think the implementation of BufferManager \u0026 RenderbufferManager\u0027s getTotalMemorysize are the same. Hence it would be useful to have common class for them. Otherwise we would have needed two duplicated implementations.",
+      "parentUuid": "fbebf7b2_2ee5c045",
+      "revId": "29c227acba6cf290f848713a37c982fb4d420b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea92bdac_03b6b852",
         "filename": "src/tests/egl_tests/EGLMemoryUsageReportTest.cpp",
         "patchSetId": 8
@@ -65,6 +119,30 @@
       "writtenOn": "2024-12-10T15:52:35Z",
       "side": 1,
       "message": "nit: values are already 32-bit, no `\u0026` needed:\n\n```suggestion\n        return static_cast\u003cuint64_t\u003e(parts[0]) |\n               (static_cast\u003cuint64_t\u003e(parts[1]) \u003c\u003c 32);\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 70
+      },
+      "revId": "29c227acba6cf290f848713a37c982fb4d420b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be108e7c_e3cecc9a",
+        "filename": "src/tests/egl_tests/EGLMemoryUsageReportTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-10T16:05:54Z",
+      "side": 1,
+      "message": "values are signed integer. So if it\u0027s negative, casting it to 64 bits will get sign extended. For example, 0xffffffff would become 0xffffffffffffffff.",
+      "parentUuid": "ea92bdac_03b6b852",
       "range": {
         "startLine": 36,
         "startChar": 0,
