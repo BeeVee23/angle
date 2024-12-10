@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88fd3e11_f6eef2e8",
+        "filename": "src/tests/gl_tests/MultithreadingTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 3876,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-10T03:08:23Z",
+      "side": 1,
+      "message": "Same as with other CL, this belongs in `angle_end2end_tests_expectations.txt`",
+      "revId": "d7d6df2cf8e985c2597ed086347d726623d91315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
