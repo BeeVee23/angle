@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbe9e8d8_984d9dcf",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-10T03:02:20Z",
+      "side": 1,
+      "message": "Just cppreference.com. `std::scoped_lock` does deadlock avoidance and such.. completely unnecessary stuff for this mutex!",
+      "parentUuid": "f2ff9991_1581ea4d",
+      "revId": "d8e53436608b3583c304750fc1fb852707a482ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4653f500_dd31b749",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
         "patchSetId": 6
