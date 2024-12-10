@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26da60d2_1f3a3481",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-10T20:42:18Z",
+      "side": 1,
+      "message": "Shabi, this will cause downstream merge conflicts, but should be okay, one time work through.\n\nAn alternative could be we also add appBasedFeatureOverridesAndroid and leave this func empty as the place for downstream mods.",
+      "revId": "42ae5125cd89b6eedbb8c9a88e77d4a9c7aac535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e954d4bc_53a8e77f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5756,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-10T20:42:18Z",
+      "side": 1,
+      "message": "I think b/309028728 is a better one to tag.  For those following along at home, the developer asked us to work around it in ANGLE.",
+      "range": {
+        "startLine": 5756,
+        "startChar": 9,
+        "endLine": 5756,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1abf1c5_020eb6f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+              "range": {
+                "startLine": 5756,
+                "startChar": 0,
+                "endLine": 5757,
+                "endChar": 0
+              },
+              "replacement": "    // b/309028728: Disable SSO on Android\n"
+            }
+          ]
+        }
+      ],
+      "revId": "42ae5125cd89b6eedbb8c9a88e77d4a9c7aac535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
