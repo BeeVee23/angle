@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b6359da_a6b37335",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-12-10T21:51:50Z",
+      "side": 1,
+      "message": "Any thoughts @lexa.knyazev@gmail.com ?",
+      "parentUuid": "fbbac0dd_5b5e0400",
+      "revId": "891439fea1f69679b46c482355eee0978e549867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5c81e57_e34bac53",
         "filename": "src/libANGLE/validationES.cpp",
         "patchSetId": 5
