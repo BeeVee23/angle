@@ -7485,9 +7485,12 @@ bool ValidatePixelPack(const Context *context,
 
     if (bufSize >= 0)
     {
-        if (pixelPackBuffer == nullptr && static_cast<size_t>(bufSize) < endByte)
+        if (static_cast<size_t>(bufSize) < endByte)
         {
+            std::cout << "bufSize: " << bufSize << std::endl;
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInsufficientBufferSize);
+            std::cout << "__function__: " << __FUNCTION__ << std::endl;
+            std::cout << "__builtin_FUNCTION(): " << __builtin_FUNCTION() << std::endl;
             return false;
         }
     }
