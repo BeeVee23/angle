@@ -5748,7 +5748,15 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsShaderNonSemanticInfo, false);
 }
 
-void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
+void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions)
+{
+    std::string pkgName = angle::GetExecutableName();
+
+    // Dota Underlords
+    // b/352351135: Disable SSO on Android
+    ANGLE_FEATURE_CONDITION(&mFeatures, disableSeparateShaderObjects,
+                            pkgName == "com.valvesoftware.underlords" && IsAndroid());
+}
 
 angle::Result Renderer::initPipelineCache(vk::Context *context,
                                           vk::PipelineCache *pipelineCache,
