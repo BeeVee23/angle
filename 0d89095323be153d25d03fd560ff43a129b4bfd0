@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75c09a6_dfd428a7",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-10T03:07:43Z",
+      "side": 1,
+      "message": "This needs to go in `angle_end2end_tests_expectations.txt` (newer/better method of skips)",
+      "revId": "0d89095323be153d25d03fd560ff43a129b4bfd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
