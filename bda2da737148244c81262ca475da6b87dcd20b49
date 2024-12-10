@@ -81,6 +81,24 @@
       "parentUuid": "008aba41_79e80785",
       "revId": "bda2da737148244c81262ca475da6b87dcd20b49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95bc74b8_6d425c85",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-10T05:03:43Z",
+      "side": 1,
+      "message": "There are not 2 but 4 cases, and all unique:\n\n\n1. push into `mInFlightCommands` -\u003e happens only from `CommandQueue::queueSubmitLocked()`\n```\n    // Need to increment before the push to prevent possible decrement from 0.\n    ++mNumAllCommands;\n    mInFlightCommands.push(commandBatch.release());\n```\n\n2. Moved from `mInFlightCommands` to `mFinishedCommandBatches` -\u003e happens only in `onCommandBatchFinishedLocked()`\n```\n    // Move command batch to mFinishedCommandBatches.\n    mFinishedCommandBatches.push(std::move(batch));\n    mInFlightCommands.pop();\n    // No mNumAllCommands update since batch was simply moved to the other queue.\n```\n\n3. Pop from `mFinishedCommandBatches()` -\u003e happens only in `releaseFinishedCommandsLocked()`.\n```\n        mFinishedCommandBatches.pop();\n        // Need to decrement after the pop to prevent possible push over the limit.\n        ASSERT(mNumAllCommands \u003e 0);\n        --mNumAllCommands;\n```\n\n4. Pop from `mInFlightCommands` -\u003e happens only in `handleDeviceLost()`\n```\n        mInFlightCommands.pop();\n        // Need to decrement after the pop to prevent possible push over the limit.\n        ASSERT(mNumAllCommands \u003e 0);\n        --mNumAllCommands;\n```\n\nYes, there is assert duplication in (3) and (4), but different queues.\n\nI have added 4 methods.",
+      "parentUuid": "42e075b2_666a36df",
+      "revId": "bda2da737148244c81262ca475da6b87dcd20b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
