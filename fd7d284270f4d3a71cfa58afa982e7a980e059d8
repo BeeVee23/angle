@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdb506a8_f52429d8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5763,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-10T18:29:53Z",
+      "side": 1,
+      "message": "Need to test it locally before we land, but yes, drop the GN arg entirely:\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6082669",
+      "parentUuid": "51d4b2f7_d2ba5a1a",
+      "range": {
+        "startLine": 5763,
+        "startChar": 21,
+        "endLine": 5763,
+        "endChar": 30
+      },
+      "revId": "fd7d284270f4d3a71cfa58afa982e7a980e059d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07783710_25e000d1",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 1

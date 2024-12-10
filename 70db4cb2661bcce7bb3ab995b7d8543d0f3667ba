@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2056f7_194060f6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5782,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-10T18:29:53Z",
+      "side": 1,
+      "message": "Now that we\u0027re crossing the bridge of putting app checking upstream, we actually need to disable this on a number of  platforms.  We could move this to a general \"Disable on Android\" I think.",
+      "range": {
+        "startLine": 5782,
+        "startChar": 44,
+        "endLine": 5782,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0944f8da_7ef22333",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+              "range": {
+                "startLine": 5780,
+                "startChar": 0,
+                "endLine": 5784,
+                "endChar": 0
+              },
+              "replacement": "        // Disable SSO on Android\n        ANGLE_FEATURE_CONDITION(\u0026mFeatures, disableSeparateShaderObjects, IsAndroid());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "70db4cb2661bcce7bb3ab995b7d8543d0f3667ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
