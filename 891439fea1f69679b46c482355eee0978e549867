@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbbac0dd_5b5e0400",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-12-10T21:51:24Z",
+      "side": 1,
+      "message": "I think that sounds doable if we automatically disable on all calls to glBindFramebuffer, glFramebufferTexture2D, etc. Even if only touching the read framebuffer. I would go for that! It simplifies the spec anyway. Any issue there?",
+      "parentUuid": "315e519f_1769f960",
+      "revId": "891439fea1f69679b46c482355eee0978e549867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5c81e57_e34bac53",
         "filename": "src/libANGLE/validationES.cpp",
         "patchSetId": 5
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Lol, I thought it would be hard to find, but it wasn\u0027t actually. Search for `meme n\u0027t` in google images.\n\nIt\u0027s silly stuff, like `yesn\u0027t`, just `n\u0027t` on nouns to make opposites. (Unfortunately `clie` isn\u0027t a word, otherwise it might have actually been funny 😊)",
       "parentUuid": "32069665_d7d7ca46",
+      "revId": "891439fea1f69679b46c482355eee0978e549867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1461766f_eec36205",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-12-10T21:51:24Z",
+      "side": 1,
+      "message": "Saving this for later 😂",
+      "parentUuid": "16a3f838_ff950b2b",
       "revId": "891439fea1f69679b46c482355eee0978e549867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
