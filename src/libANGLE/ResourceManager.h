@@ -122,7 +122,25 @@ class TypedResourceManager : public ResourceManagerBase
     }
 };
 
-class BufferManager : public TypedResourceManager<Buffer, BufferManager, BufferID>
+template <typename ResourceType, typename ImplT, typename IDType>
+class TypedResourceManagerWithTotalMemorySize
+    : public TypedResourceManager<ResourceType, ImplT, IDType>
+{
+  public:
+    size_t getTotalMemorySize() const
+    {
+        size_t totalBytes = 0;
+
+        for (const auto &rb : UnsafeResourceMapIter(this->mObjectMap))
+        {
+            totalBytes += static_cast<size_t>(rb.second->getMemorySize());
+        }
+        return totalBytes;
+    }
+};
+
+class BufferManager
+    : public TypedResourceManagerWithTotalMemorySize<Buffer, BufferManager, BufferID>
 {
   public:
     BufferID createBuffer();
@@ -182,7 +200,8 @@ class ShaderProgramManager : public ResourceManagerBase
     ResourceMap<Program, ShaderProgramID> mPrograms;
 };
 
-class TextureManager : public TypedResourceManager<Texture, TextureManager, TextureID>
+class TextureManager
+    : public TypedResourceManagerWithTotalMemorySize<Texture, TextureManager, TextureID>
 {
   public:
     TextureID createTexture();
@@ -212,8 +231,9 @@ class TextureManager : public TypedResourceManager<Texture, TextureManager, Text
     ~TextureManager() override;
 };
 
-class RenderbufferManager
-    : public TypedResourceManager<Renderbuffer, RenderbufferManager, RenderbufferID>
+class RenderbufferManager : public TypedResourceManagerWithTotalMemorySize<Renderbuffer,
+                                                                           RenderbufferManager,
+                                                                           RenderbufferID>
 {
   public:
     RenderbufferID createRenderbuffer();
