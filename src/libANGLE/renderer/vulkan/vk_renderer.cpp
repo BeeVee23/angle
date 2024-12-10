@@ -6528,36 +6528,43 @@ void Renderer::handleDeviceLost()
     }
 }
 
-angle::Result Renderer::finishResourceUse(vk::Context *context, const vk::ResourceUse &use)
+angle::Result Renderer::finishResourceUse(vk::Context *context,
+                                          const vk::ResourceUse &use,
+                                          const char *operation)
 {
     if (isAsyncCommandQueueEnabled())
     {
         ANGLE_TRY(mCommandProcessor.waitForResourceUseToBeSubmitted(context, use));
     }
-    return mCommandQueue.finishResourceUse(context, use, getMaxFenceWaitTimeNs());
+    return mCommandQueue.finishResourceUse(context, use, getMaxFenceWaitTimeNs(), operation);
 }
 
-angle::Result Renderer::finishQueueSerial(vk::Context *context, const QueueSerial &queueSerial)
+angle::Result Renderer::finishQueueSerial(vk::Context *context,
+                                          const QueueSerial &queueSerial,
+                                          const char *operation)
 {
     ASSERT(queueSerial.valid());
     if (isAsyncCommandQueueEnabled())
     {
         ANGLE_TRY(mCommandProcessor.waitForQueueSerialToBeSubmitted(context, queueSerial));
     }
-    return mCommandQueue.finishQueueSerial(context, queueSerial, getMaxFenceWaitTimeNs());
+    return mCommandQueue.finishQueueSerial(context, queueSerial, getMaxFenceWaitTimeNs(),
+                                           operation);
 }
 
 angle::Result Renderer::waitForResourceUseToFinishWithUserTimeout(vk::Context *context,
                                                                   const vk::ResourceUse &use,
                                                                   uint64_t timeout,
-                                                                  VkResult *result)
+                                                                  VkResult *result,
+                                                                  const char *operation)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::waitForResourceUseToFinishWithUserTimeout");
     if (isAsyncCommandQueueEnabled())
     {
         ANGLE_TRY(mCommandProcessor.waitForResourceUseToBeSubmitted(context, use));
     }
-    return mCommandQueue.waitForResourceUseToFinishWithUserTimeout(context, use, timeout, result);
+    return mCommandQueue.waitForResourceUseToFinishWithUserTimeout(context, use, timeout, result,
+                                                                   operation);
 }
 
 angle::Result Renderer::flushWaitSemaphores(
@@ -6813,9 +6820,11 @@ void Renderer::releaseQueueSerialIndex(SerialIndex index)
     mQueueSerialIndexAllocator.release(index);
 }
 
-angle::Result Renderer::cleanupSomeGarbage(Context *context, bool *anyGarbageCleanedOut)
+angle::Result Renderer::cleanupSomeGarbage(Context *context,
+                                           const char *operation,
+                                           bool *anyGarbageCleanedOut)
 {
-    return mCommandQueue.cleanupSomeGarbage(context, 0, anyGarbageCleanedOut);
+    return mCommandQueue.cleanupSomeGarbage(context, 0, operation, anyGarbageCleanedOut);
 }
 
 // static

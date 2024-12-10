@@ -1750,7 +1750,8 @@ angle::Result CLCommandQueueVk::finishInternal()
     {
         // Submit and wait for fence
         ANGLE_TRY(submitCommands());
-        ANGLE_TRY(mContext->getRenderer()->finishQueueSerial(mContext, mLastSubmittedQueueSerial));
+        ANGLE_TRY(mContext->getRenderer()->finishQueueSerial(mContext, mLastSubmittedQueueSerial,
+                                                             "CLCommandQueueVk::finishInternal()"));
 
         // Ensure any resources are synced back to host on GPU completion
         ANGLE_TRY(syncHostBuffers());

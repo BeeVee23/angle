@@ -6213,7 +6213,8 @@ angle::Result ImageHelper::copyToBufferOneOff(Context *context,
         egl::ContextPriority::Medium, acquireNextImageSemaphore,
         kSwapchainAcquireImageWaitStageFlags, SubmitPolicy::AllowDeferred, &submitQueueSerial));
 
-    return renderer->finishQueueSerial(context, submitQueueSerial);
+    return renderer->finishQueueSerial(context, submitQueueSerial,
+                                       "ImageHelper::initFromCreateInfo()");
 }
 
 angle::Result ImageHelper::initMSAASwapchain(Context *context,
@@ -8801,7 +8802,8 @@ angle::Result ImageHelper::updateSubresourceOnHost(Context *context,
     // The image should be unused by the GPU.
     if (!renderer->hasResourceUseFinished(getResourceUse()))
     {
-        ANGLE_TRY(renderer->checkCompletedCommandsAndCleanup(context));
+        ANGLE_TRY(renderer->checkCompletedCommandsAndCleanup(
+            context, "ImageHelper::updateSubresourceOnHost()"));
         if (!renderer->hasResourceUseFinished(getResourceUse()))
         {
             return angle::Result::Continue;
@@ -10895,7 +10897,8 @@ angle::Result ImageHelper::copySurfaceImageToBuffer(DisplayVk *displayVk,
         egl::ContextPriority::Medium, acquireNextImageSemaphore,
         kSwapchainAcquireImageWaitStageFlags, vk::SubmitPolicy::AllowDeferred, &submitQueueSerial));
 
-    return renderer->finishQueueSerial(displayVk, submitQueueSerial);
+    return renderer->finishQueueSerial(displayVk, submitQueueSerial,
+                                       "ImageHelper::copySurfaceImageToBuffer()");
 }
 
 angle::Result ImageHelper::copyBufferToSurfaceImage(DisplayVk *displayVk,
@@ -10947,7 +10950,8 @@ angle::Result ImageHelper::copyBufferToSurfaceImage(DisplayVk *displayVk,
         egl::ContextPriority::Medium, acquireNextImageSemaphore,
         kSwapchainAcquireImageWaitStageFlags, vk::SubmitPolicy::AllowDeferred, &submitQueueSerial));
 
-    return renderer->finishQueueSerial(displayVk, submitQueueSerial);
+    return renderer->finishQueueSerial(displayVk, submitQueueSerial,
+                                       "ImageHelper::copyBufferToSurfaceImage()");
 }
 
 // static

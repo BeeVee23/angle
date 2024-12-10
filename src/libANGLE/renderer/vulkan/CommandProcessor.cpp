@@ -704,13 +704,15 @@ angle::Result CommandProcessor::processTasksImpl(bool *exitThread)
         if (mNeedCommandsAndGarbageCleanup.exchange(false))
         {
             // Always check completed commands again in case anything new has been finished.
-            ANGLE_TRY(mCommandQueue->checkCompletedCommands(this));
+            ANGLE_TRY(mCommandQueue->checkCompletedCommands(
+                this, "CommandProcessor::processTasksImpl()"));
 
             // Reset command buffer and clean up garbage
             if (mRenderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled() &&
                 mCommandQueue->hasFinishedCommands())
             {
-                ANGLE_TRY(mCommandQueue->releaseFinishedCommands(this));
+                ANGLE_TRY(mCommandQueue->releaseFinishedCommands(
+                    this, "CommandProcessor::processTasksImpl()"));
             }
             mRenderer->cleanupGarbage(nullptr);
         }
@@ -825,7 +827,8 @@ angle::Result CommandProcessor::waitForAllWorkToBeSubmitted(Context *context)
 
     if (mRenderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled())
     {
-        ANGLE_TRY(mCommandQueue->releaseFinishedCommands(context));
+        ANGLE_TRY(mCommandQueue->releaseFinishedCommands(
+            context, "CommandProcessor::waitForAllWorkToBeSubmitted()"));
         mRenderer->cleanupGarbage(nullptr);
     }
 
@@ -1082,14 +1085,16 @@ angle::Result CommandPoolAccess::initCommandPool(Context *context,
                                                  ProtectionType protectionType,
                                                  const uint32_t queueFamilyIndex)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+    std::lock_guard<std::mutex> lock(mCmdPoolMutex);
+    ScopedAtomic<const char *> operationScope(&mCurrentCmdPoolMutexOperation, "initCommandPool()");
     PersistentCommandPool &commandPool = mPrimaryCommandPoolMap[protectionType];
     return commandPool.init(context, protectionType, queueFamilyIndex);
 }
 
 void CommandPoolAccess::destroy(VkDevice device)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+    std::lock_guard<std::mutex> lock(mCmdPoolMutex);
+    ScopedAtomic<const char *> operationScope(&mCurrentCmdPoolMutexOperation, "destroy()");
     for (auto &protectionMap : mCommandsStateMap)
     {
         for (CommandsState &state : protectionMap)
@@ -1111,7 +1116,20 @@ void CommandPoolAccess::destroyPrimaryCommandBuffer(VkDevice device,
                                                     PrimaryCommandBuffer *primaryCommands) const
 {
     ASSERT(primaryCommands->valid());
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+    bool locked = mCmdPoolMutex.try_lock();
+    ScopedAtomic<const char *> stateScope(
+        &mCmdPoolMutexStateUnderCQMutexLock,
+        locked ? "locked `mCmdPoolMutex` to run `destroyPrimaryCommandBuffer()`"
+               : "waiting `mCmdPoolMutex` to run `destroyPrimaryCommandBuffer()`");
+    auto lock = locked ? std::unique_lock<std::mutex>(mCmdPoolMutex, std::adopt_lock)
+                       : std::unique_lock<std::mutex>(mCmdPoolMutex);
+    if (!locked)
+    {
+        stateScope.set(
+            "locked after waiting `mCmdPoolMutex` to run `destroyPrimaryCommandBuffer()`");
+    }
+    ScopedAtomic<const char *> operationScope(&mCurrentCmdPoolMutexOperation,
+                                              "destroyPrimaryCommandBuffer()");
 
     primaryCommands->destroy(device);
 }
@@ -1121,7 +1139,20 @@ angle::Result CommandPoolAccess::collectPrimaryCommandBuffer(Context *context,
                                                              PrimaryCommandBuffer *primaryCommands)
 {
     ASSERT(primaryCommands->valid());
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+    bool locked = mCmdPoolMutex.try_lock();
+    ScopedAtomic<const char *> stateScope(
+        &mCmdPoolMutexStateUnderCQMutexLock,
+        locked ? "locked `mCmdPoolMutex` to run `collectPrimaryCommandBuffer()`"
+               : "waiting `mCmdPoolMutex` to run `collectPrimaryCommandBuffer()`");
+    auto lock = locked ? std::unique_lock<std::mutex>(mCmdPoolMutex, std::adopt_lock)
+                       : std::unique_lock<std::mutex>(mCmdPoolMutex);
+    if (!locked)
+    {
+        stateScope.set(
+            "locked after waiting `mCmdPoolMutex` to run `collectPrimaryCommandBuffer()`");
+    }
+    ScopedAtomic<const char *> operationScope(&mCurrentCmdPoolMutexOperation,
+                                              "collectPrimaryCommandBuffer()");
 
     PersistentCommandPool &commandPool = mPrimaryCommandPoolMap[protectionType];
     ANGLE_TRY(commandPool.collect(context, std::move(*primaryCommands)));
@@ -1135,9 +1166,12 @@ angle::Result CommandPoolAccess::flushOutsideRPCommands(
     egl::ContextPriority priority,
     OutsideRenderPassCommandBufferHelper **outsideRPCommands)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+    std::lock_guard<std::mutex> lock(mCmdPoolMutex);
+    ScopedAtomic<const char *> operationScope(&mCurrentCmdPoolMutexOperation,
+                                              "flushOutsideRPCommands()");
     ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, protectionType, priority));
     CommandsState &state = mCommandsStateMap[priority][protectionType];
+    std::this_thread::sleep_for(std::chrono::microseconds(1000));
     return (*outsideRPCommands)->flushToPrimary(context, &state);
 }
 
@@ -1149,9 +1183,12 @@ angle::Result CommandPoolAccess::flushRenderPassCommands(
     VkFramebuffer framebufferOverride,
     RenderPassCommandBufferHelper **renderPassCommands)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+    std::lock_guard<std::mutex> lock(mCmdPoolMutex);
+    ScopedAtomic<const char *> operationScope(&mCurrentCmdPoolMutexOperation,
+                                              "flushRenderPassCommands()");
     ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, protectionType, priority));
     CommandsState &state = mCommandsStateMap[priority][protectionType];
+    std::this_thread::sleep_for(std::chrono::microseconds(1000));
     return (*renderPassCommands)->flushToPrimary(context, &state, renderPass, framebufferOverride);
 }
 
@@ -1163,7 +1200,9 @@ void CommandPoolAccess::flushWaitSemaphores(
 {
     ASSERT(!waitSemaphores.empty());
     ASSERT(waitSemaphores.size() == waitSemaphoreStageMasks.size());
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+    std::lock_guard<std::mutex> lock(mCmdPoolMutex);
+    ScopedAtomic<const char *> operationScope(&mCurrentCmdPoolMutexOperation,
+                                              "flushWaitSemaphores()");
 
     CommandsState &state = mCommandsStateMap[priority][protectionType];
 
@@ -1185,7 +1224,20 @@ angle::Result CommandPoolAccess::getCommandsAndWaitSemaphores(
     std::vector<VkSemaphore> *waitSemaphoresOut,
     std::vector<VkPipelineStageFlags> *waitSemaphoreStageMasksOut)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+    bool locked = mCmdPoolMutex.try_lock();
+    ScopedAtomic<const char *> stateScope(
+        &mCmdPoolMutexStateUnderCQMutexLock,
+        locked ? "locked `mCmdPoolMutex` to run `getCommandsAndWaitSemaphores()`"
+               : "waiting `mCmdPoolMutex` to run `getCommandsAndWaitSemaphores()`");
+    auto lock = locked ? std::unique_lock<std::mutex>(mCmdPoolMutex, std::adopt_lock)
+                       : std::unique_lock<std::mutex>(mCmdPoolMutex);
+    if (!locked)
+    {
+        stateScope.set(
+            "locked after waiting `mCmdPoolMutex` to run `getCommandsAndWaitSemaphores()`");
+    }
+    ScopedAtomic<const char *> operationScope(&mCurrentCmdPoolMutexOperation,
+                                              "getCommandsAndWaitSemaphores()");
 
     CommandsState &state = mCommandsStateMap[priority][protectionType];
     ASSERT(state.primaryCommands.valid() || state.secondaryCommands.empty());
@@ -1220,7 +1272,7 @@ CommandQueue::~CommandQueue() = default;
 void CommandQueue::destroy(Context *context)
 {
     std::lock_guard<angle::SimpleMutex> cmdQueueResourcelock(mMutex);
-    std::lock_guard<angle::SimpleMutex> cmdQueueSubmitlock(mQueueSubmitMutex);
+    std::lock_guard<std::mutex> cmdQueueSubmitlock(mQueueSubmitMutex);
 
     mQueueMap.destroy();
 
@@ -1264,7 +1316,7 @@ void CommandQueue::handleDeviceLost(Renderer *renderer)
     VkDevice device = renderer->getDevice();
     // Hold both locks while clean up mInFlightCommands.
     std::lock_guard<angle::SimpleMutex> dequeuelock(mMutex);
-    std::lock_guard<angle::SimpleMutex> enqueuelock(mQueueSubmitMutex);
+    std::lock_guard<std::mutex> enqueuelock(mQueueSubmitMutex);
 
     while (!mInFlightCommands.empty())
     {
@@ -1287,7 +1339,7 @@ angle::Result CommandQueue::postSubmitCheck(Context *context)
     Renderer *renderer = context->getRenderer();
 
     // Update mLastCompletedQueueSerial immediately in case any command has been finished.
-    ANGLE_TRY(checkAndCleanupCompletedCommands(context));
+    ANGLE_TRY(checkAndCleanupCompletedCommands(context, "CommandQueue::postSubmitCheck()"));
 
     VkDeviceSize suballocationGarbageSize = renderer->getSuballocationGarbageSize();
     while (suballocationGarbageSize > kMaxBufferSuballocationGarbageSize)
@@ -1298,7 +1350,8 @@ angle::Result CommandQueue::postSubmitCheck(Context *context)
         // only one command buffer in flight, we do not wait here to ensure we keep GPU busy.
         constexpr size_t kMinInFlightBatchesToKeep = 1;
         bool anyGarbageCleaned                     = false;
-        ANGLE_TRY(cleanupSomeGarbage(context, kMinInFlightBatchesToKeep, &anyGarbageCleaned));
+        ANGLE_TRY(cleanupSomeGarbage(context, kMinInFlightBatchesToKeep,
+                                     "CommandQueue::postSubmitCheck()", &anyGarbageCleaned));
         if (!anyGarbageCleaned)
         {
             break;
@@ -1316,11 +1369,12 @@ angle::Result CommandQueue::postSubmitCheck(Context *context)
 
 angle::Result CommandQueue::finishResourceUse(Context *context,
                                               const ResourceUse &use,
-                                              uint64_t timeout)
+                                              uint64_t timeout,
+                                              const char *operation)
 {
     VkDevice device = context->getDevice();
     {
-        std::unique_lock<angle::SimpleMutex> lock(mMutex);
+        auto lock = acquireMutexLock(operation);
         while (!mInFlightCommands.empty() && !hasResourceUseFinished(use))
         {
             bool finished;
@@ -1338,7 +1392,7 @@ angle::Result CommandQueue::finishResourceUse(Context *context,
 
     if (!mFinishedCommandBatches.empty())
     {
-        ANGLE_TRY(releaseFinishedCommandsAndCleanupGarbage(context));
+        ANGLE_TRY(releaseFinishedCommandsAndCleanupGarbage(context, operation));
     }
 
     return angle::Result::Continue;
@@ -1346,32 +1400,18 @@ angle::Result CommandQueue::finishResourceUse(Context *context,
 
 angle::Result CommandQueue::finishQueueSerial(Context *context,
                                               const QueueSerial &queueSerial,
-                                              uint64_t timeout)
+                                              uint64_t timeout,
+                                              const char *operation)
 {
     ResourceUse use(queueSerial);
-    return finishResourceUse(context, use, timeout);
-}
-
-angle::Result CommandQueue::waitIdle(Context *context, uint64_t timeout)
-{
-    // Fill the local variable with lock
-    ResourceUse use;
-    {
-        std::lock_guard<angle::SimpleMutex> lock(mMutex);
-        if (mInFlightCommands.empty())
-        {
-            return angle::Result::Continue;
-        }
-        use.setQueueSerial(mInFlightCommands.back().getQueueSerial());
-    }
-
-    return finishResourceUse(context, use, timeout);
+    return finishResourceUse(context, use, timeout, operation);
 }
 
 angle::Result CommandQueue::waitForResourceUseToFinishWithUserTimeout(Context *context,
                                                                       const ResourceUse &use,
                                                                       uint64_t timeout,
-                                                                      VkResult *result)
+                                                                      VkResult *result,
+                                                                      const char *operation)
 {
     // Serial is not yet submitted. This is undefined behaviour, so we can do anything.
     if (!hasResourceUseSubmitted(use))
@@ -1384,7 +1424,7 @@ angle::Result CommandQueue::waitForResourceUseToFinishWithUserTimeout(Context *c
     VkDevice device      = context->getDevice();
     size_t finishedCount = 0;
     {
-        std::unique_lock<angle::SimpleMutex> lock(mMutex);
+        auto lock = acquireMutexLock(operation);
         *result = hasResourceUseFinished(use) ? VK_SUCCESS : VK_NOT_READY;
         while (!mInFlightCommands.empty() && !hasResourceUseFinished(use))
         {
@@ -1415,7 +1455,7 @@ angle::Result CommandQueue::waitForResourceUseToFinishWithUserTimeout(Context *c
 
     if (finishedCount > 0)
     {
-        ANGLE_TRY(releaseFinishedCommandsAndCleanupGarbage(context));
+        ANGLE_TRY(releaseFinishedCommandsAndCleanupGarbage(context, operation));
     }
 
     return angle::Result::Continue;
@@ -1443,7 +1483,7 @@ angle::Result CommandQueue::submitCommands(Context *context,
                                            const QueueSerial &submitQueueSerial)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::submitCommands");
-    std::unique_lock<angle::SimpleMutex> lock(mMutex);
+    auto lock          = acquireMutexLock("CommandQueue::submitCommands()");
     Renderer *renderer = context->getRenderer();
     VkDevice device    = renderer->getDevice();
 
@@ -1513,7 +1553,7 @@ angle::Result CommandQueue::queueSubmitOneOff(Context *context,
                                               SubmitPolicy submitPolicy,
                                               const QueueSerial &submitQueueSerial)
 {
-    std::unique_lock<angle::SimpleMutex> lock(mMutex);
+    auto lock = acquireMutexLock("CommandQueue::queueSubmitOneOff()");
     DeviceScoped<CommandBatch> scopedBatch(context->getDevice());
     CommandBatch &batch  = scopedBatch.get();
     batch.setQueueSerial(submitQueueSerial);
@@ -1570,11 +1610,23 @@ angle::Result CommandQueue::queueSubmit(Context *context,
     // order. This lock relay (first take mMutex and then mQueueSubmitMutex, and then release
     // mMutex) ensures we always have a lock covering the entire call which ensures the strict
     // submission order.
-    std::lock_guard<angle::SimpleMutex> queueSubmitLock(mQueueSubmitMutex);
+    bool locked = mQueueSubmitMutex.try_lock();
+    ScopedAtomic<const char *> stateScope(
+        &mQueueSubmitMutexStateUnderTheMutexLock,
+        locked ? "locked `mQueueSubmitMutex` to run `vkQueueSubmit()`"
+               : "waiting `mQueueSubmitMutex` to run `vkQueueSubmit()`");
+    auto queueSubmitLock = locked ? std::unique_lock<std::mutex>(mQueueSubmitMutex, std::adopt_lock)
+                                  : std::unique_lock<std::mutex>(mQueueSubmitMutex);
+    if (!locked)
+    {
+        stateScope.set("locked after waiting `mQueueSubmitMutex` to run `vkQueueSubmit()`");
+    }
     // CPU should be throttled to avoid mInFlightCommands from growing too fast. Important for
     // off-screen scenarios.
     if (mInFlightCommands.full())
     {
+        ScopedAtomic<const char *> operationScope(&mCurrentQueueSubmitMutexOperation,
+                                                  "finishOneCommandBatchLocked()");
         ANGLE_TRY(finishOneCommandBatchLocked(context, renderer->getMaxFenceWaitTimeNs()));
     }
     ASSERT(!mInFlightCommands.full());
@@ -1584,13 +1636,18 @@ angle::Result CommandQueue::queueSubmit(Context *context,
     ASSERT(numAllCommands <= mFinishedCommandBatches.capacity());
     if (numAllCommands == mFinishedCommandBatches.capacity())
     {
+        ScopedAtomic<const char *> operationScope(&mCurrentQueueSubmitMutexOperation,
+                                                  "releaseFinishedCommandsLocked()");
         ANGLE_TRY(releaseFinishedCommandsLocked(context));
     }
     ASSERT(mInFlightCommands.size() + mFinishedCommandBatches.size() <
            mFinishedCommandBatches.capacity());
     // Release the dequeue lock while doing potentially lengthy vkQueueSubmit call.
     // Note: after this point, you can not reference anything that required mMutex lock.
+    stateScope.close();
     dequeueLock.unlock();
+    ScopedAtomic<const char *> operationScope(&mCurrentQueueSubmitMutexOperation,
+                                              "vkQueueSubmit()");
 
     if (submitInfo.sType == VK_STRUCTURE_TYPE_SUBMIT_INFO)
     {
@@ -1600,6 +1657,7 @@ angle::Result CommandQueue::queueSubmit(Context *context,
         VkFence fence = batch.getFenceHandle();
         ASSERT(fence != VK_NULL_HANDLE);
         ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, &submitInfo, fence));
+        std::this_thread::sleep_for(std::chrono::microseconds(10000));
 
         if (batch.getExternalFence())
         {
@@ -1628,25 +1686,28 @@ void CommandQueue::queuePresent(egl::ContextPriority contextPriority,
                                 const VkPresentInfoKHR &presentInfo,
                                 SwapchainStatus *swapchainStatus)
 {
-    std::lock_guard<angle::SimpleMutex> queueSubmitLock(mQueueSubmitMutex);
+    std::lock_guard<std::mutex> queueSubmitLock(mQueueSubmitMutex);
+    ScopedAtomic<const char *> operationScope(&mCurrentQueueSubmitMutexOperation,
+                                              "vkQueuePresentKHR()");
     VkQueue queue                      = getQueue(contextPriority);
     swapchainStatus->lastPresentResult = vkQueuePresentKHR(queue, &presentInfo);
 }
 
 const angle::VulkanPerfCounters CommandQueue::getPerfCounters() const
 {
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
+    auto lock = acquireMutexLock("CommandQueue::getPerfCounters()");
     return mPerfCounters;
 }
 
 void CommandQueue::resetPerFramePerfCounters()
 {
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
+    auto lock = acquireMutexLock("CommandQueue::resetPerFramePerfCounters()");
     mPerfCounters.commandQueueSubmitCallsPerFrame = 0;
     mPerfCounters.vkQueueSubmitCallsPerFrame      = 0;
 }
 
-angle::Result CommandQueue::releaseFinishedCommandsAndCleanupGarbage(Context *context)
+angle::Result CommandQueue::releaseFinishedCommandsAndCleanupGarbage(Context *context,
+                                                                     const char *operation)
 {
     Renderer *renderer = context->getRenderer();
     if (renderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled())
@@ -1656,7 +1717,7 @@ angle::Result CommandQueue::releaseFinishedCommandsAndCleanupGarbage(Context *co
     else
     {
         // Do immediate command buffer reset and garbage cleanup
-        ANGLE_TRY(releaseFinishedCommands(context));
+        ANGLE_TRY(releaseFinishedCommands(context, operation));
         renderer->cleanupGarbage(nullptr);
     }
 
@@ -1665,6 +1726,7 @@ angle::Result CommandQueue::releaseFinishedCommandsAndCleanupGarbage(Context *co
 
 angle::Result CommandQueue::cleanupSomeGarbage(Context *context,
                                                size_t minInFlightBatchesToKeep,
+                                               const char *operation,
                                                bool *anyGarbageCleanedOut)
 {
     Renderer *renderer = context->getRenderer();
@@ -1676,7 +1738,7 @@ angle::Result CommandQueue::cleanupSomeGarbage(Context *context,
     while (!anyGarbageCleaned)
     {
         {
-            std::lock_guard<angle::SimpleMutex> lock(mMutex);
+            auto lock = acquireMutexLock(operation);
             if (mInFlightCommands.size() <= minInFlightBatchesToKeep)
             {
                 break;
@@ -1774,6 +1836,49 @@ angle::Result CommandQueue::checkCompletedCommandsLocked(Context *context)
         }
     }
     return angle::Result::Continue;
+}
+
+std::unique_lock<angle::SimpleMutex> CommandQueue::acquireMutexLock(const char *operation) const
+{
+    std::this_thread::sleep_for(std::chrono::microseconds(100));
+    const char *queueSubmitMutexStateUnderTheMutexLock = mQueueSubmitMutexStateUnderTheMutexLock;
+    const char *cmdPoolMutexStateUnderCQMutexLock =
+        mCommandPoolAccess.mCmdPoolMutexStateUnderCQMutexLock;
+    const char *currentQueueSubmitMutexOperation = mCurrentQueueSubmitMutexOperation;
+    const char *currentCmdPoolMutexOperation     = mCommandPoolAccess.mCurrentCmdPoolMutexOperation;
+
+    bool mutexBusy = (queueSubmitMutexStateUnderTheMutexLock != nullptr ||
+                      cmdPoolMutexStateUnderCQMutexLock != nullptr);
+    if (mutexBusy)
+    {
+        WARN() << "Performing: '" << operation << "' -> locking `mMutex` that is busy:";
+    }
+    if (queueSubmitMutexStateUnderTheMutexLock != nullptr)
+    {
+        WARN() << "    ... " << queueSubmitMutexStateUnderTheMutexLock;
+        if (currentQueueSubmitMutexOperation != nullptr)
+        {
+            WARN() << "        ... other thread performing '" << currentQueueSubmitMutexOperation
+                   << "' under the `mQueueSubmitMutex` lock.";
+        }
+    }
+    if (cmdPoolMutexStateUnderCQMutexLock != nullptr)
+    {
+        WARN() << "    ... " << cmdPoolMutexStateUnderCQMutexLock;
+        if (currentCmdPoolMutexOperation != nullptr)
+        {
+            WARN() << "        ... other thread performing '" << currentCmdPoolMutexOperation
+                   << "' under the `mCmdPoolMutex` lock.";
+        }
+    }
+    const double t1 = mutexBusy ? angle::GetCurrentSystemTime() : 0.0;
+    auto lock       = std::unique_lock<angle::SimpleMutex>{mMutex};
+    const double t2 = mutexBusy ? angle::GetCurrentSystemTime() : 0.0;
+    if (mutexBusy)
+    {
+        WARN() << "    `mMutex` locked. Time waiting: " << (t2 - t1) * 1000.0 << " ms";
+    }
+    return lock;
 }
 
 // QueuePriorities:

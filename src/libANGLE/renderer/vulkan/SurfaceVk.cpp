@@ -2011,7 +2011,7 @@ angle::Result WindowSurfaceVk::finish(vk::Context *context)
         mUse.merge(swapchainImage.image->getResourceUse());
     }
 
-    return renderer->finishResourceUse(context, mUse);
+    return renderer->finishResourceUse(context, mUse, "WindowSurfaceVk::finish()");
 }
 
 void WindowSurfaceVk::destroySwapChainImages(DisplayVk *displayVk)
@@ -2452,7 +2452,8 @@ angle::Result WindowSurfaceVk::throttleCPU(vk::Context *context,
             [context, swapSerial](void *resultOut) {
                 ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::throttleCPU");
                 ANGLE_UNUSED_VARIABLE(resultOut);
-                (void)context->getRenderer()->finishQueueSerial(context, swapSerial);
+                (void)context->getRenderer()->finishQueueSerial(context, swapSerial,
+                                                                "WindowSurfaceVk::throttleCPU()");
             });
     }
 

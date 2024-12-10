@@ -204,8 +204,8 @@ angle::Result SyncHelper::clientWait(Context *context,
         ANGLE_TRACE_EVENT0("gpu.angle", "SyncHelper::clientWait block (unlocked)");
 
         VkResult status = VK_INCOMPLETE;
-        angle::Result angleResult =
-            renderer->waitForResourceUseToFinishWithUserTimeout(context, use, timeout, &status);
+        angle::Result angleResult = renderer->waitForResourceUseToFinishWithUserTimeout(
+            context, use, timeout, &status, "SyncHelper::clientWait()");
         // Note: resultOut may be nullptr through the glFinishFenceNV path, which does not have a
         // return value.
         if (resultOut != nullptr)
@@ -271,11 +271,12 @@ angle::Result SyncHelper::getStatus(Context *context, ContextVk *contextVk, bool
         // eglClientWaitSync() should return immediately with timeout == 0.
         if (renderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled())
         {
-            ANGLE_TRY(renderer->checkCompletedCommandsAndCleanup(context));
+            ANGLE_TRY(
+                renderer->checkCompletedCommandsAndCleanup(context, "SyncHelper::getStatus()"));
         }
         else
         {
-            ANGLE_TRY(renderer->checkCompletedCommands(context));
+            ANGLE_TRY(renderer->checkCompletedCommands(context, "SyncHelper::getStatus()"));
         }
 
         *signaledOut = renderer->hasResourceUseFinished(mUse);

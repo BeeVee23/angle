@@ -1330,7 +1330,7 @@ void ContextVk::onDestroy(const gl::Context *context)
     {
         // This will also reset Primary command buffers which is REQUIRED on some buggy Vulkan
         // implementations.
-        (void)mRenderer->releaseFinishedCommands(this);
+        (void)mRenderer->releaseFinishedCommands(this, "ContextVk::onDestroy()");
     }
 
     mCommandPools.outsideRenderPassPool.destroy(device);
@@ -3996,7 +3996,8 @@ angle::Result ContextVk::synchronizeCpuGpuTime()
         double TeS = platform->monotonicallyIncreasingTime(platform);
 
         // Get the query results
-        ANGLE_TRY(mRenderer->finishQueueSerial(this, submitSerial));
+        ANGLE_TRY(
+            mRenderer->finishQueueSerial(this, submitSerial, "ContextVk::synchronizeCpuGpuTime()"));
 
         vk::QueryResult gpuTimestampCycles(1);
         ANGLE_TRY(timestampQuery.getUint64Result(this, &gpuTimestampCycles));
@@ -7301,7 +7302,8 @@ angle::Result ContextVk::initBufferAllocation(vk::BufferHelper *bufferHelper,
     bool someGarbageCleaned = false;
     do
     {
-        ANGLE_TRY(mRenderer->cleanupSomeGarbage(this, &anyGarbageCleaned));
+        ANGLE_TRY(mRenderer->cleanupSomeGarbage(this, "ContextVk::initBufferAllocation()",
+                                                &anyGarbageCleaned));
         if (anyGarbageCleaned)
         {
             someGarbageCleaned = true;
@@ -7386,7 +7388,8 @@ angle::Result ContextVk::initImageAllocation(vk::ImageHelper *imageHelper,
     bool someGarbageCleaned = false;
     do
     {
-        ANGLE_TRY(mRenderer->cleanupSomeGarbage(this, &anyGarbageCleaned));
+        ANGLE_TRY(mRenderer->cleanupSomeGarbage(this, "ContextVk::initImageAllocation()",
+                                                &anyGarbageCleaned));
         if (anyGarbageCleaned)
         {
             someGarbageCleaned = true;
@@ -7885,7 +7888,7 @@ angle::Result ContextVk::finishImpl(RenderPassClosureReason renderPassClosureRea
     // You must have to wait for all queue indices ever used to finish. Just wait for
     // mLastSubmittedQueueSerial (which only contains current index) to finish is not enough, if it
     // has ever became unCurrent and then Current again.
-    ANGLE_TRY(mRenderer->finishResourceUse(this, mSubmittedResourceUse));
+    ANGLE_TRY(mRenderer->finishResourceUse(this, mSubmittedResourceUse, "ContextVk::finishImpl()"));
 
     clearAllGarbage();
 
@@ -7994,7 +7997,7 @@ angle::Result ContextVk::getTimestamp(uint64_t *timestampOut)
 
     // Wait for the submission to finish.  Given no semaphores, there is hope that it would execute
     // in parallel with what's already running on the GPU.
-    ANGLE_TRY(mRenderer->finishQueueSerial(this, submitQueueSerial));
+    ANGLE_TRY(mRenderer->finishQueueSerial(this, submitQueueSerial, "ContextVk::getTimestamp()"));
 
     // Get the query results
     vk::QueryResult result(1);

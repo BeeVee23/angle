@@ -34,7 +34,7 @@ angle::Result Resource::waitForIdle(ContextVk *contextVk,
         {
             ANGLE_VK_PERF_WARNING(contextVk, GL_DEBUG_SEVERITY_HIGH, "%s", debugMessage);
         }
-        ANGLE_TRY(renderer->finishResourceUse(contextVk, mUse));
+        ANGLE_TRY(renderer->finishResourceUse(contextVk, mUse, "Resource::waitForIdle()"));
     }
 
     ASSERT(renderer->hasResourceUseFinished(mUse));

@@ -469,16 +469,21 @@ class Renderer : angle::NonCopyable
                                            SerialIndex index);
 
     void handleDeviceLost();
-    angle::Result finishResourceUse(vk::Context *context, const vk::ResourceUse &use);
-    angle::Result finishQueueSerial(vk::Context *context, const QueueSerial &queueSerial);
+    angle::Result finishResourceUse(vk::Context *context,
+                                    const vk::ResourceUse &use,
+                                    const char *operation);
+    angle::Result finishQueueSerial(vk::Context *context,
+                                    const QueueSerial &queueSerial,
+                                    const char *operation);
     angle::Result waitForResourceUseToFinishWithUserTimeout(vk::Context *context,
                                                             const vk::ResourceUse &use,
                                                             uint64_t timeout,
-                                                            VkResult *result);
-    angle::Result checkCompletedCommands(vk::Context *context);
+                                                            VkResult *result,
+                                                            const char *operation);
+    angle::Result checkCompletedCommands(vk::Context *context, const char *operation);
 
-    angle::Result checkCompletedCommandsAndCleanup(vk::Context *context);
-    angle::Result releaseFinishedCommands(vk::Context *context);
+    angle::Result checkCompletedCommandsAndCleanup(vk::Context *context, const char *operation);
+    angle::Result releaseFinishedCommands(vk::Context *context, const char *operation);
 
     angle::Result flushWaitSemaphores(vk::ProtectionType protectionType,
                                       egl::ContextPriority priority,
@@ -690,7 +695,9 @@ class Renderer : angle::NonCopyable
 
     // Cleanup garbage and finish command batches from the queue if necessary in the event of an OOM
     // error.
-    angle::Result cleanupSomeGarbage(Context *context, bool *anyGarbageCleanedOut);
+    angle::Result cleanupSomeGarbage(Context *context,
+                                     const char *operation,
+                                     bool *anyGarbageCleanedOut);
 
     // Static function to get Vulkan object type name.
     static const char *GetVulkanObjectTypeName(VkObjectType type);
@@ -1172,19 +1179,22 @@ ANGLE_INLINE void Renderer::requestAsyncCommandsAndGarbageCleanup(vk::Context *c
     mCommandProcessor.requestCommandsAndGarbageCleanup();
 }
 
-ANGLE_INLINE angle::Result Renderer::checkCompletedCommands(vk::Context *context)
+ANGLE_INLINE angle::Result Renderer::checkCompletedCommands(vk::Context *context,
+                                                            const char *operation)
 {
-    return mCommandQueue.checkCompletedCommands(context);
+    return mCommandQueue.checkCompletedCommands(context, operation);
 }
 
-ANGLE_INLINE angle::Result Renderer::checkCompletedCommandsAndCleanup(vk::Context *context)
+ANGLE_INLINE angle::Result Renderer::checkCompletedCommandsAndCleanup(vk::Context *context,
+                                                                      const char *operation)
 {
-    return mCommandQueue.checkAndCleanupCompletedCommands(context);
+    return mCommandQueue.checkAndCleanupCompletedCommands(context, operation);
 }
 
-ANGLE_INLINE angle::Result Renderer::releaseFinishedCommands(vk::Context *context)
+ANGLE_INLINE angle::Result Renderer::releaseFinishedCommands(vk::Context *context,
+                                                             const char *operation)
 {
-    return mCommandQueue.releaseFinishedCommands(context);
+    return mCommandQueue.releaseFinishedCommands(context, operation);
 }
 
 template <typename ArgT, typename... ArgsT>

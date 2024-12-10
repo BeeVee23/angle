@@ -365,9 +365,41 @@ class DeviceQueueMap final
     angle::PackedEnumMap<egl::ContextPriority, QueueAndIndex> mQueueAndIndices;
 };
 
+class CommandQueue;
+
+template <class T>
+class ScopedAtomic : angle::NonCopyable
+{
+  public:
+    ScopedAtomic(std::atomic<T> *atomic, T value) : mAtomic(atomic) { set(value); }
+    ~ScopedAtomic() { close(); }
+
+    void set(T value)
+    {
+        if (mAtomic != nullptr)
+        {
+            mAtomic->store(value);
+        }
+    }
+    void close()
+    {
+        if (mAtomic != nullptr)
+        {
+            mAtomic->store({});
+            mAtomic = nullptr;
+        }
+    }
+
+  private:
+    std::atomic<T> *mAtomic;
+};
+
 class CommandPoolAccess : angle::NonCopyable
 {
   public:
+    mutable std::atomic<const char *> mCmdPoolMutexStateUnderCQMutexLock{nullptr};
+    mutable std::atomic<const char *> mCurrentCmdPoolMutexOperation{nullptr};
+
     CommandPoolAccess();
     ~CommandPoolAccess();
     angle::Result initCommandPool(Context *context,
@@ -428,7 +460,7 @@ class CommandPoolAccess : angle::NonCopyable
     // 1) recording commands on any command buffers allocated from the same command pool
     // 2) allocate, free, reset command buffers from the same command pool.
     // 3) any operations on the command pool itself
-    mutable angle::SimpleMutex mCmdPoolMutex;
+    mutable std::mutex mCmdPoolMutex;
 
     using PrimaryCommandPoolMap = angle::PackedEnumMap<ProtectionType, PersistentCommandPool>;
     using CommandsStateMap =
@@ -492,15 +524,19 @@ class CommandQueue : angle::NonCopyable
     }
 
     // Wait until the desired serial has been completed.
-    angle::Result finishResourceUse(Context *context, const ResourceUse &use, uint64_t timeout);
+    angle::Result finishResourceUse(Context *context,
+                                    const ResourceUse &use,
+                                    uint64_t timeout,
+                                    const char *operation);
     angle::Result finishQueueSerial(Context *context,
                                     const QueueSerial &queueSerial,
-                                    uint64_t timeout);
-    angle::Result waitIdle(Context *context, uint64_t timeout);
+                                    uint64_t timeout,
+                                    const char *operation);
     angle::Result waitForResourceUseToFinishWithUserTimeout(Context *context,
                                                             const ResourceUse &use,
                                                             uint64_t timeout,
-                                                            VkResult *result);
+                                                            VkResult *result,
+                                                            const char *operation);
     bool isBusy(Renderer *renderer) const;
 
     angle::Result submitCommands(Context *context,
@@ -524,21 +560,21 @@ class CommandQueue : angle::NonCopyable
                       const VkPresentInfoKHR &presentInfo,
                       SwapchainStatus *swapchainStatus);
 
-    angle::Result checkCompletedCommands(Context *context)
+    angle::Result checkCompletedCommands(Context *context, const char *operation)
     {
-        std::lock_guard<angle::SimpleMutex> lock(mMutex);
+        auto lock = acquireMutexLock(operation);
         return checkCompletedCommandsLocked(context);
     }
 
     bool hasFinishedCommands() const { return !mFinishedCommandBatches.empty(); }
 
-    angle::Result checkAndCleanupCompletedCommands(Context *context)
+    angle::Result checkAndCleanupCompletedCommands(Context *context, const char *operation)
     {
-        ANGLE_TRY(checkCompletedCommands(context));
+        ANGLE_TRY(checkCompletedCommands(context, operation));
 
         if (!mFinishedCommandBatches.empty())
         {
-            ANGLE_TRY(releaseFinishedCommandsAndCleanupGarbage(context));
+            ANGLE_TRY(releaseFinishedCommandsAndCleanupGarbage(context, operation));
         }
 
         return angle::Result::Continue;
@@ -580,10 +616,10 @@ class CommandQueue : angle::NonCopyable
 
     // Release finished commands and clean up garbage immediately, or request async clean up if
     // enabled.
-    angle::Result releaseFinishedCommandsAndCleanupGarbage(Context *context);
-    angle::Result releaseFinishedCommands(Context *context)
+    angle::Result releaseFinishedCommandsAndCleanupGarbage(Context *context, const char *operation);
+    angle::Result releaseFinishedCommands(Context *context, const char *operation)
     {
-        std::lock_guard<angle::SimpleMutex> lock(mMutex);
+        auto lock = acquireMutexLock(operation);
         return releaseFinishedCommandsLocked(context);
     }
     angle::Result postSubmitCheck(Context *context);
@@ -592,6 +628,7 @@ class CommandQueue : angle::NonCopyable
     // mInFlightCommands and retry.
     angle::Result cleanupSomeGarbage(Context *context,
                                      size_t minInFlightBatchesToKeep,
+                                     const char *operation,
                                      bool *anyGarbageCleanedOut);
 
     // All these private APIs are called with mutex locked, so we must not take lock again.
@@ -622,7 +659,7 @@ class CommandQueue : angle::NonCopyable
     // Protect multi-thread access to mInFlightCommands.push as well as does lock relay for mMutex
     // so that we can release mMutex while doing potential lengthy vkQueueSubmit and vkQueuePresent
     // call.
-    angle::SimpleMutex mQueueSubmitMutex;
+    std::mutex mQueueSubmitMutex;
 
     CommandBatchQueue mInFlightCommands;
     // Temporary storage for finished command batches that should be reset.
@@ -642,6 +679,11 @@ class CommandQueue : angle::NonCopyable
     FenceRecycler mFenceRecycler;
 
     angle::VulkanPerfCounters mPerfCounters;
+
+    std::atomic<const char *> mQueueSubmitMutexStateUnderTheMutexLock{nullptr};
+    std::atomic<const char *> mCurrentQueueSubmitMutexOperation{nullptr};
+
+    std::unique_lock<angle::SimpleMutex> acquireMutexLock(const char *operation) const;
 };
 
 // CommandProcessor is used to dispatch work to the GPU when the asyncCommandQueue feature is

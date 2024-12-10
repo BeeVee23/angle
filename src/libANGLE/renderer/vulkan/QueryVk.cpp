@@ -452,7 +452,8 @@ angle::Result QueryVk::finishRunningCommands(ContextVk *contextVk)
     // Caller already made sure query has been submitted.
     if (!renderer->hasResourceUseFinished(mQueryHelper.get().getResourceUse()))
     {
-        ANGLE_TRY(renderer->finishResourceUse(contextVk, mQueryHelper.get().getResourceUse()));
+        ANGLE_TRY(renderer->finishResourceUse(contextVk, mQueryHelper.get().getResourceUse(),
+                                              "QueryVk::finishRunningCommands()"));
     }
 
     // Since mStashedQueryHelpers are older than mQueryHelper, these must also finished.
@@ -514,7 +515,7 @@ angle::Result QueryVk::getResult(const gl::Context *context, bool wait)
         // recently. Do that now and see if the query is still busy.  If the application is
         // looping until the query results become available, there wouldn't be any forward
         // progress without this.
-        ANGLE_TRY(renderer->checkCompletedCommandsAndCleanup(contextVk));
+        ANGLE_TRY(renderer->checkCompletedCommandsAndCleanup(contextVk, "QueryVk::getResult()"));
 
         if (isCurrentlyInUse(renderer))
         {

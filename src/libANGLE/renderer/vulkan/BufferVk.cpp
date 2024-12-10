@@ -806,7 +806,8 @@ angle::Result BufferVk::mapRangeImpl(ContextVk *contextVk,
                 ANGLE_TRY(contextVk->flushAndSubmitCommands(
                     nullptr, nullptr, RenderPassClosureReason::BufferWriteThenMap));
             }
-            ANGLE_TRY(renderer->finishResourceUse(contextVk, mBuffer.getWriteResourceUse()));
+            ANGLE_TRY(renderer->finishResourceUse(contextVk, mBuffer.getWriteResourceUse(),
+                                                  "BufferVk::mapRangeImpl()"));
         }
         if (hostVisible)
         {
