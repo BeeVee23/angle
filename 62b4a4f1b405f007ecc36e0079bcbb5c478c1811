@@ -16,6 +16,23 @@
       "message": "Verified locally that we still get ES 3.2 on devices that have enough functionality.",
       "revId": "62b4a4f1b405f007ecc36e0079bcbb5c478c1811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b98fba_4a6b73e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-10T23:51:44Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "62b4a4f1b405f007ecc36e0079bcbb5c478c1811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
