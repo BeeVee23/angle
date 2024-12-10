@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acdee7f0_3ffea84f",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-10T16:40:47Z",
+      "side": 1,
+      "message": "Interesting, we definitely deadlock in ANGLE code using `std::scoped_lock` if trying to lock recursively. Is it deadlock-avoidance for multi-lock scenarios?\n\nMy understanding of that article was that `std::lock()` performs the algorithm on 2 or more locks, perhaps overloaded `std::scoped_lock sl(m1, m2)` ctor is just syntactic sugar for that?",
+      "parentUuid": "fbe9e8d8_984d9dcf",
+      "revId": "d8e53436608b3583c304750fc1fb852707a482ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4653f500_dd31b749",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
         "patchSetId": 6
