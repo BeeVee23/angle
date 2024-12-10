@@ -16,6 +16,86 @@
       "message": "Geoff is out, Austin would you +1 or +2 if you can?",
       "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e36cbf_2bc46200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-10T16:54:06Z",
+      "side": 1,
+      "message": "Just a few comments, otherwise LGTM",
+      "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7954b492_50c018dc",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-10T16:54:06Z",
+      "side": 1,
+      "message": "What\u0027s the IWYU here? If not used, lets remove this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7d1dd1_865c6ad1",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-10T16:54:06Z",
+      "side": 1,
+      "message": "Super-Nit: I dont think this newline is necessary",
+      "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a63c33_84832d5d",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-10T16:54:06Z",
+      "side": 1,
+      "message": "Does it make sense to instead have a `Is2DImage` util instead? Will be more readable if so.",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
