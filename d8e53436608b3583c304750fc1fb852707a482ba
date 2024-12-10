@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c91012_ddb3b23c",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-10T17:14:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03670a7c_401b31c3",
+      "revId": "d8e53436608b3583c304750fc1fb852707a482ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "029ed436_4cee69a3",
@@ -120,6 +138,24 @@
       "writtenOn": "2024-12-09T14:45:00Z",
       "side": 1,
       "message": "If possible:\n\n```suggestion\nusing CommandsStateMap \u003d angle::HashMap\u003cQueueSerial, CommandsState\u003e;\n```",
+      "revId": "d8e53436608b3583c304750fc1fb852707a482ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce2b3a5_f831a594",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-10T17:14:27Z",
+      "side": 1,
+      "message": "Noticed that it needs hash definition for the QueueSerial. Added that by using the index and serial values and combined them using `angle::HashCombine`.",
+      "parentUuid": "4653f500_dd31b749",
       "revId": "d8e53436608b3583c304750fc1fb852707a482ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
