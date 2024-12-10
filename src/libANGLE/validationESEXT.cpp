@@ -18,6 +18,7 @@
 #include "libANGLE/validationES31.h"
 #include "libANGLE/validationES32.h"
 
+#include <iostream>
 #include <optional>
 
 namespace gl
@@ -935,6 +936,7 @@ bool ValidateReadnPixelsKHR(const Context *context,
         return false;
     }
 
+    std::cout << "In func ValidateReadnPixelsKHR, bufSize: " << bufSize << std::endl;
     return ValidateReadPixelsBase(context, entryPoint, x, y, width, height, format, type, bufSize,
                                   nullptr, nullptr, nullptr, data);
 }

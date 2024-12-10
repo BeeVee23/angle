@@ -5950,6 +5950,7 @@ bool ValidateReadPixels(const Context *context,
                         GLenum type,
                         const void *pixels)
 {
+    std::cout << "In func ValidateReadPixels" << std::endl;
     return ValidateReadPixelsBase(context, entryPoint, x, y, width, height, format, type, -1,
                                   nullptr, nullptr, nullptr, pixels);
 }
