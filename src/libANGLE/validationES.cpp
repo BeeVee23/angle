@@ -7442,9 +7442,10 @@ bool ValidatePixelPack(const Context *context,
         return false;
     }
 
-    if (bufSize >= 0)
+    if ((bufSize > 0) ||
+        ((bufSize == 0) && angle::EntryPoint::GLReadPixelsRobustANGLE != entryPoint))
     {
-        if (pixelPackBuffer == nullptr && static_cast<size_t>(bufSize) < endByte)
+        if (static_cast<size_t>(bufSize) < endByte)
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInsufficientBufferSize);
             return false;
