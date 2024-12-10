@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a090c26_5b5c4056",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19281f85_e1f85cd8",
+      "range": {
+        "startLine": 615,
+        "startChar": 43,
+        "endLine": 615,
+        "endChar": 47
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1da18cb2_f9a54d0d",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-09T19:47:18Z",
       "side": 1,
       "message": "This can turn to `ASSERT`, right? This function should be unreachable without the extension.",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321e426c_527a2e10",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Many tests and customer app would use compression apis on platforms that do not have those extensions. Turn this to assert would make them crash. I think we should just return here.",
+      "parentUuid": "1da18cb2_f9a54d0d",
       "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5dd5765a_b91e054d",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "According to spec and our internal implementation. rates can be nullptr and rate_size can be 0. Only when rate_size \u003e 0 and rates\u003d\u003dnullptr would raise error, which is caught in validation. This part should be fine.",
+      "parentUuid": "902ddf5a_e161fde0",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0b23f65_43024cc9",
         "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
         "patchSetId": 3
@@ -71,6 +131,30 @@
       "writtenOn": "2024-12-09T19:47:18Z",
       "side": 1,
       "message": "`\u003d {}` already zero-inits the struct\n\n```suggestion\n    imageFormatInfo.usage  \u003d VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT |\n                            VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;\n```",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 718,
+        "endChar": 30
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fdb9d5_2635c50c",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b23f65_43024cc9",
       "range": {
         "startLine": 716,
         "startChar": 0,
@@ -106,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "806fcfbb_9e27b9e0",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "I cannot use ANGLE_VK_TRY here because the function return type is egl:Error, not angle:Result. I think we can assert the return to be VK_SUCCESS. It cannot have other results when it reaches here.",
+      "parentUuid": "9f26a3b8_18a9024f",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 83
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd8c98a1_59f2c00d",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 3
@@ -123,6 +231,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f926727_11fad808",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Many tests and customer app would try to get compression rate on platforms that\n do not have those extensions. Turn this to assert would make them \ncrash. I think we should just return here.",
+      "parentUuid": "bd8c98a1_59f2c00d",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8dbb43d_a859aa1c",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 3
@@ -134,6 +260,24 @@
       "writtenOn": "2024-12-09T19:47:18Z",
       "side": 1,
       "message": "All swapchain images have the same metadata:\n\n```suggestion\n        mSwapchainImages[0].image-\u003egetAspectFlags();\n```",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17f4c19_e52033e8",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8dbb43d_a859aa1c",
       "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -161,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6cf8b5c_2600f1d3",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3391,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe8fca9_d547c151",
+      "range": {
+        "startLine": 3389,
+        "startChar": 0,
+        "endLine": 3391,
+        "endChar": 51
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca0f7c39_35d777d1",
@@ -174,6 +342,24 @@
       "writtenOn": "2024-12-09T19:47:18Z",
       "side": 1,
       "message": "```suggestion\n        mSwapchainImages[0].image-\u003egetImage().getHandle(),\n```",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed34b75_32347169",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3397,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0f7c39_35d777d1",
       "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -201,6 +387,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee84682b_f759dd5b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 13277,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Early return now when rateSize \u003d\u003d 0",
+      "parentUuid": "cb2cf2f5_c8fe5f5f",
+      "range": {
+        "startLine": 13276,
+        "startChar": 0,
+        "endLine": 13277,
+        "endChar": 17
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d36c6751_b66b4ab0",
@@ -214,6 +424,24 @@
       "writtenOn": "2024-12-09T19:47:18Z",
       "side": 1,
       "message": "It\u0027s probably best to have this function return `std::vector` directly, and let the caller cast / copy to EGL stuff.",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862910ea_f1ea0971",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 13294,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Change to return vector directly.",
+      "parentUuid": "d36c6751_b66b4ab0",
       "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +469,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b3fa5e5_3e12c0ef",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4120,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Move them to vk_utils.h now but keep the function name. My colleagues also add functions ConvertVkFixedRateToGLFixedRate and convertCompressionFlagsToGLFixedRates in vk_utils.h. To distinguish those functions, I need to keep the function name to be specific.",
+      "parentUuid": "5618f9a0_3a45d61b",
+      "range": {
+        "startLine": 4112,
+        "startChar": 0,
+        "endLine": 4120,
+        "endChar": 19
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dc81f2a_4e69bd39",
@@ -254,6 +506,24 @@
       "writtenOn": "2024-12-09T19:47:18Z",
       "side": 1,
       "message": "This call allows a lot more attributes to be accepted by this function, no? Should we instead have the body of `case EGL_SURFACE_COMPRESSION_EXT:` in a helper, and have a loop here that only checks that case with the same body?",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6418f119_d2c19b55",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5358,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "The spec describes that the accepted attributes are the same as for eglCreatePlatformWindowSurface. I don\u0027t think it needs a special case when using compression.",
+      "parentUuid": "9dc81f2a_4e69bd39",
       "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -275,6 +545,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e832fc_e842a958",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3183,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Change some ASSERT* to EXPECT* now.",
+      "parentUuid": "294b7bab_085391f8",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1343359_e7f1d8c4",
@@ -288,6 +576,30 @@
       "writtenOn": "2024-12-09T19:47:18Z",
       "side": 1,
       "message": "nit:\n\n```suggestion\n        winSurfaceAttribs.back() \u003d EGL_SURFACE_COMPRESSION_FIXED_RATE_DEFAULT_EXT);\n```",
+      "range": {
+        "startLine": 3233,
+        "startChar": 0,
+        "endLine": 3234,
+        "endChar": 84
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b84e0b0_c27ad3d4",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3234,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-10T09:13:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1343359_e7f1d8c4",
       "range": {
         "startLine": 3233,
         "startChar": 0,
