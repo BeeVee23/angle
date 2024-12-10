@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52059678_9059f24c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5750,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-12-10T18:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e103d7c3_1269745c",
+      "range": {
+        "startLine": 5750,
+        "startChar": 0,
+        "endLine": 5750,
+        "endChar": 35
+      },
+      "revId": "fd7d284270f4d3a71cfa58afa982e7a980e059d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13bc106f_b74019d8",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51d4b2f7_d2ba5a1a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5763,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-12-10T18:24:21Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like that work is done yet, so I\u0027ll add b/376899587 the TODO here also.\n\n\u003e Might be able to drop it from Android.bp instead, I haven\u0027t tried it.\n\nWhat do you mean by this? Disable the feature in ANGLE\u0027s `Android.bp` for all devices in Android (with the `angle_expose_non_conformant_extensions_and_versions` GN flag)?\n\nI\u0027m not seeing a Desktop-specific build flag, so I don\u0027t think we can do something like:\n\n`-DANGLE_EXPOSE_NON_CONFORMANT_EXTENSIONS_AND_VERSIONS\u003d$ANDROID_DESKTOP`",
+      "parentUuid": "13bc106f_b74019d8",
+      "range": {
+        "startLine": 5763,
+        "startChar": 21,
+        "endLine": 5763,
+        "endChar": 30
+      },
+      "revId": "fd7d284270f4d3a71cfa58afa982e7a980e059d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07783710_25e000d1",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2024-12-09T23:22:38Z",
       "side": 1,
       "message": "Can we add an `appBasedFeatureOverridesDesktop()` and put your code in there?  Then it is clearly isolated, easier to maintain.",
+      "range": {
+        "startLine": 5782,
+        "startChar": 15,
+        "endLine": 5782,
+        "endChar": 39
+      },
+      "revId": "fd7d284270f4d3a71cfa58afa982e7a980e059d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c2c7ee_29574729",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5782,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-12-10T18:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07783710_25e000d1",
       "range": {
         "startLine": 5782,
         "startChar": 15,
