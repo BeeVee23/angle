@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618e65dd_f4cbf6a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-10T20:45:49Z",
+      "side": 1,
+      "message": "List is out of date now",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "e03b7a4756464aa9d3859c606a03da83c014d3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2eb3c0_0a4a1e98",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3750,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-10T20:45:49Z",
+      "side": 1,
+      "message": "Cleaner to have the hardware checks inside the function.  Others beyond your hardware might want to use it.",
+      "range": {
+        "startLine": 3748,
+        "startChar": 0,
+        "endLine": 3750,
+        "endChar": 83
+      },
+      "revId": "e03b7a4756464aa9d3859c606a03da83c014d3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
