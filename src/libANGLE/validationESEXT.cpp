@@ -874,6 +874,7 @@ bool ValidateReadnPixelsKHR(const Context *context,
                             GLsizei bufSize,
                             const void *data)
 {
+    std::cout << "In func ValidateReadnPixelsKHR, bufSize: " << bufSize << std::endl;
     if (context->getClientVersion() < ES_2_0)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kES2Required);

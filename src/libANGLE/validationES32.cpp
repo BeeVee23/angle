@@ -605,6 +605,7 @@ bool ValidateReadnPixels(const Context *context,
                          GLsizei bufSize,
                          const void *data)
 {
+    std::cout << "In func ValidateReadnPixels, bufSize: " << bufSize << std::endl;
     if (bufSize < 0)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kNegativeBufSize);

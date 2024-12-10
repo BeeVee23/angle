@@ -9,6 +9,8 @@
 #ifndef LIBANGLE_VALIDATION_ES_H_
 #define LIBANGLE_VALIDATION_ES_H_
 
+#include <iostream>
+
 #include "common/PackedEnums.h"
 #include "common/mathutil.h"
 #include "common/utilities.h"
