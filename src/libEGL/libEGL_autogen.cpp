@@ -508,6 +508,13 @@ EGLBoolean EGLAPIENTRY eglQueryDisplayAttribANGLE(EGLDisplay dpy,
     return EGL_QueryDisplayAttribANGLE(dpy, attribute, value);
 }
 
+// EGL_ANGLE_memory_usage_report
+EGLuint64ANGLE EGLAPIENTRY eglGetContextMemoryUsageANGLE(EGLDisplay dpy, EGLContext context)
+{
+    EnsureEGLLoaded();
+    return EGL_GetContextMemoryUsageANGLE(dpy, context);
+}
+
 // EGL_ANGLE_metal_shared_event_sync
 void *EGLAPIENTRY eglCopyMetalSharedEventANGLE(EGLDisplay dpy, EGLSyncKHR sync)
 {

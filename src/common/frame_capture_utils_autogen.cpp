@@ -185,6 +185,10 @@ void WriteParamCaptureReplay(std::ostream &os, const CallCapture &call, const Pa
             WriteParamValueReplay<ParamType::TEGLnsecsANDROIDPointer>(
                 os, call, param.value.EGLnsecsANDROIDPointerVal);
             break;
+        case ParamType::TEGLuint64ANGLE:
+            WriteParamValueReplay<ParamType::TEGLuint64ANGLE>(os, call,
+                                                              param.value.EGLuint64ANGLEVal);
+            break;
         case ParamType::TEGLuint64KHR:
             WriteParamValueReplay<ParamType::TEGLuint64KHR>(os, call, param.value.EGLuint64KHRVal);
             break;
@@ -715,6 +719,8 @@ const char *ParamTypeToString(ParamType paramType)
             return "EGLnsecsANDROID";
         case ParamType::TEGLnsecsANDROIDPointer:
             return "EGLnsecsANDROID *";
+        case ParamType::TEGLuint64ANGLE:
+            return "EGLuint64ANGLE";
         case ParamType::TEGLuint64KHR:
             return "EGLuint64KHR";
         case ParamType::TEGLuint64KHRPointer:

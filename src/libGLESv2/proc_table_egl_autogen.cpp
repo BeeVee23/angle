@@ -72,6 +72,7 @@ const ProcEntry g_procTable[] = {
     {"eglGetCompositorTimingSupportedANDROID", P(EGL_GetCompositorTimingSupportedANDROID)},
     {"eglGetConfigAttrib", P(EGL_GetConfigAttrib)},
     {"eglGetConfigs", P(EGL_GetConfigs)},
+    {"eglGetContextMemoryUsageANGLE", P(EGL_GetContextMemoryUsageANGLE)},
     {"eglGetCurrentContext", P(EGL_GetCurrentContext)},
     {"eglGetCurrentDisplay", P(EGL_GetCurrentDisplay)},
     {"eglGetCurrentSurface", P(EGL_GetCurrentSurface)},

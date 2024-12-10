@@ -279,6 +279,13 @@ CallCapture ParseCallCapture(const Token &nameToken,
             ParseParameters<std::remove_pointer<PFNEGLGETCONFIGSPROC>::type>(paramTokens, strings);
         return CallCapture(EntryPoint::EGLGetConfigs, std::move(params));
     }
+    if (strcmp(nameToken, "eglGetContextMemoryUsageANGLE") == 0)
+    {
+        ParamBuffer params =
+            ParseParameters<std::remove_pointer<PFNEGLGETCONTEXTMEMORYUSAGEANGLEPROC>::type>(
+                paramTokens, strings);
+        return CallCapture(EntryPoint::EGLGetContextMemoryUsageANGLE, std::move(params));
+    }
     if (strcmp(nameToken, "eglGetCurrentContext") == 0)
     {
         ParamBuffer params =

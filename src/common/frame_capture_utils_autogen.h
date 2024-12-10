@@ -64,6 +64,7 @@ enum class ParamType
     TEGLintPointer,
     TEGLnsecsANDROID,
     TEGLnsecsANDROIDPointer,
+    TEGLuint64ANGLE,
     TEGLuint64KHR,
     TEGLuint64KHRPointer,
     TFenceNVID,
@@ -182,7 +183,7 @@ enum class ParamType
     TvoidPointerPointer,
 };
 
-constexpr uint32_t kParamTypeCount = 163;
+constexpr uint32_t kParamTypeCount = 164;
 
 union ParamValue
 {
@@ -233,6 +234,7 @@ union ParamValue
     EGLint *EGLintPointerVal;
     EGLnsecsANDROID EGLnsecsANDROIDVal;
     EGLnsecsANDROID *EGLnsecsANDROIDPointerVal;
+    EGLuint64ANGLE EGLuint64ANGLEVal;
     EGLuint64KHR EGLuint64KHRVal;
     EGLuint64KHR *EGLuint64KHRPointerVal;
     gl::FenceNVID FenceNVIDVal;
@@ -658,6 +660,13 @@ inline EGLnsecsANDROID *GetParamVal<ParamType::TEGLnsecsANDROIDPointer, EGLnsecs
     const ParamValue &value)
 {
     return value.EGLnsecsANDROIDPointerVal;
+}
+
+template <>
+inline EGLuint64ANGLE GetParamVal<ParamType::TEGLuint64ANGLE, EGLuint64ANGLE>(
+    const ParamValue &value)
+{
+    return value.EGLuint64ANGLEVal;
 }
 
 template <>
@@ -1533,6 +1542,8 @@ T AccessParamValue(ParamType paramType, const ParamValue &value)
             return GetParamVal<ParamType::TEGLnsecsANDROID, T>(value);
         case ParamType::TEGLnsecsANDROIDPointer:
             return GetParamVal<ParamType::TEGLnsecsANDROIDPointer, T>(value);
+        case ParamType::TEGLuint64ANGLE:
+            return GetParamVal<ParamType::TEGLuint64ANGLE, T>(value);
         case ParamType::TEGLuint64KHR:
             return GetParamVal<ParamType::TEGLuint64KHR, T>(value);
         case ParamType::TEGLuint64KHRPointer:
@@ -2067,6 +2078,12 @@ inline void SetParamVal<ParamType::TEGLnsecsANDROIDPointer>(EGLnsecsANDROID *val
                                                             ParamValue *valueOut)
 {
     valueOut->EGLnsecsANDROIDPointerVal = valueIn;
+}
+
+template <>
+inline void SetParamVal<ParamType::TEGLuint64ANGLE>(EGLuint64ANGLE valueIn, ParamValue *valueOut)
+{
+    valueOut->EGLuint64ANGLEVal = valueIn;
 }
 
 template <>
@@ -2967,6 +2984,9 @@ void InitParamValue(ParamType paramType, T valueIn, ParamValue *valueOut)
             break;
         case ParamType::TEGLnsecsANDROIDPointer:
             SetParamVal<ParamType::TEGLnsecsANDROIDPointer>(valueIn, valueOut);
+            break;
+        case ParamType::TEGLuint64ANGLE:
+            SetParamVal<ParamType::TEGLuint64ANGLE>(valueIn, valueOut);
             break;
         case ParamType::TEGLuint64KHR:
             SetParamVal<ParamType::TEGLuint64KHR>(valueIn, valueOut);

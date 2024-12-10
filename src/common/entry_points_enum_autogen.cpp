@@ -330,6 +330,8 @@ const char *GetEntryPointName(EntryPoint ep)
             return "eglGetConfigAttrib";
         case EntryPoint::EGLGetConfigs:
             return "eglGetConfigs";
+        case EntryPoint::EGLGetContextMemoryUsageANGLE:
+            return "eglGetContextMemoryUsageANGLE";
         case EntryPoint::EGLGetCurrentContext:
             return "eglGetCurrentContext";
         case EntryPoint::EGLGetCurrentDisplay:
