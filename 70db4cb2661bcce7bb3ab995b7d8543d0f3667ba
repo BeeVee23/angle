@@ -40,6 +40,30 @@
       ],
       "revId": "70db4cb2661bcce7bb3ab995b7d8543d0f3667ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f955fd14_db82d198",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5782,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-10T18:35:21Z",
+      "side": 1,
+      "message": "I take that back.  We don\u0027t want it disabled on Android globally, just for this app in general.",
+      "parentUuid": "dc2056f7_194060f6",
+      "range": {
+        "startLine": 5782,
+        "startChar": 44,
+        "endLine": 5782,
+        "endChar": 72
+      },
+      "revId": "70db4cb2661bcce7bb3ab995b7d8543d0f3667ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
