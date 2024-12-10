@@ -1380,6 +1380,9 @@ EXPORTS
     EGL_QueryDisplayAttribANGLE
     EGL_QueryStringiANGLE
 
+    ; EGL_ANGLE_memory_usage_report
+    EGL_GetContextMemoryUsageANGLE
+
     ; EGL_ANGLE_metal_shared_event_sync
     EGL_CopyMetalSharedEventANGLE
 

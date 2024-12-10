@@ -12,6 +12,7 @@
     <!-- SECTION: EGL type definitions. -->
     <types>
         <type requires="khrplatform">typedef khronos_uint64_t <name>EGLFrameTokenANGLE</name>;</type>
+        <type requires="khrplatform">typedef khronos_uint64_t <name>EGLuint64ANGLE</name>;</type>
     </types>
 
     <!-- SECTION: EGL command definitions. -->
@@ -152,6 +153,11 @@
         <command>
             <proto>void <name>eglSetValidationEnabledANGLE</name></proto>
             <param><ptype>EGLBoolean</ptype> <name>validationState</name></param>
+        </command>
+        <command>
+            <proto><ptype>EGLuint64ANGLE</ptype> <name>eglGetContextMemoryUsageANGLE</name></proto>
+            <param><ptype>EGLDisplay</ptype> <name>dpy</name></param>
+            <param><ptype>EGLContext</ptype> <name>context</name></param>
         </command>
     </commands>
     <!-- SECTION: ANGLE extension interface definitions -->
@@ -527,6 +533,11 @@
         <extension name="EGL_ANGLE_no_error" supported="egl">
             <require>
                 <command name="eglSetValidationEnabledANGLE"/>
+            </require>
+        </extension>
+        <extension name="EGL_ANGLE_memory_usage_report" supported="egl">
+            <require>
+                <command name="eglGetContextMemoryUsageANGLE"/>
             </require>
         </extension>
     </extensions>

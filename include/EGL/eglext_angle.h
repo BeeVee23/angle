@@ -444,6 +444,15 @@ EGLAPI void EGLAPIENTRY eglSetValidationEnabledANGLE(EGLBoolean validationState)
 #endif
 #endif /* EGL_ANGLE_no_error */
 
+#ifndef EGL_ANGLE_memory_usage_report
+#define EGL_ANGLE_memory_usage_report 1
+typedef khronos_uint64_t EGLuint64ANGLE;
+typedef EGLuint64ANGLE(EGLAPIENTRYP PFNEGLGETCONTEXTMEMORYUSAGEANGLEPROC) (EGLDisplay dpy, EGLContext context);
+#ifdef EGL_EGLEXT_PROTOTYPES
+EGLAPI EGLuint64ANGLE EGLAPIENTRY eglGetContextMemoryUsageANGLE(EGLDisplay dpy, EGLContext context);
+#endif
+#endif /* EGL_ANGLE_wait_until_work_scheduled */
+
 // clang-format on
 
 #endif  // INCLUDE_EGL_EGLEXT_ANGLE_

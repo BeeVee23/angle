@@ -613,6 +613,44 @@ EGLBoolean EGLAPIENTRY EGL_QueryDisplayAttribANGLE(EGLDisplay dpy,
     return returnValue;
 }
 
+// EGL_ANGLE_memory_usage_report
+EGLuint64ANGLE EGLAPIENTRY EGL_GetContextMemoryUsageANGLE(EGLDisplay dpy, EGLContext context)
+{
+
+    Thread *thread = egl::GetCurrentThread();
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    EGLuint64ANGLE returnValue;
+    {
+        ANGLE_SCOPED_GLOBAL_LOCK();
+        EGL_EVENT(GetContextMemoryUsageANGLE,
+                  "dpy = 0x%016" PRIxPTR ", context = 0x%016" PRIxPTR "", (uintptr_t)dpy,
+                  (uintptr_t)context);
+
+        egl::Display *dpyPacked     = PackParam<egl::Display *>(dpy);
+        gl::ContextID contextPacked = PackParam<gl::ContextID>(context);
+
+        {
+            ANGLE_EGL_SCOPED_CONTEXT_LOCK(GetContextMemoryUsageANGLE, thread, dpyPacked,
+                                          contextPacked);
+            if (IsEGLValidationEnabled())
+            {
+                ANGLE_EGL_VALIDATE(thread, GetContextMemoryUsageANGLE, GetDisplayIfValid(dpyPacked),
+                                   EGLuint64ANGLE, dpyPacked, contextPacked);
+            }
+            else
+            {
+            }
+
+            returnValue = GetContextMemoryUsageANGLE(thread, dpyPacked, contextPacked);
+        }
+
+        ANGLE_CAPTURE_EGL(GetContextMemoryUsageANGLE, true, thread, dpyPacked, contextPacked,
+                          returnValue);
+    }
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    return returnValue;
+}
+
 // EGL_ANGLE_metal_shared_event_sync
 void *EGLAPIENTRY EGL_CopyMetalSharedEventANGLE(EGLDisplay dpy, EGLSyncKHR sync)
 {

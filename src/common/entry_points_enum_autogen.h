@@ -171,6 +171,7 @@ enum class EntryPoint
     EGLGetCompositorTimingSupportedANDROID,
     EGLGetConfigAttrib,
     EGLGetConfigs,
+    EGLGetContextMemoryUsageANGLE,
     EGLGetCurrentContext,
     EGLGetCurrentDisplay,
     EGLGetCurrentSurface,

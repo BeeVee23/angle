@@ -6203,6 +6203,15 @@ bool ValidateCreateNativeClientBufferANDROID(const ValidationContext *val,
     return true;
 }
 
+bool ValidateGetContextMemoryUsageANGLE(const ValidationContext *val,
+                                        const egl::Display *display,
+                                        gl::ContextID contextID)
+{
+    ANGLE_VALIDATION_TRY(ValidateDisplay(val, display));
+    ANGLE_VALIDATION_TRY(ValidateContext(val, display, contextID));
+    return true;
+}
+
 bool ValidateCopyMetalSharedEventANGLE(const ValidationContext *val,
                                        const Display *display,
                                        SyncID sync)
