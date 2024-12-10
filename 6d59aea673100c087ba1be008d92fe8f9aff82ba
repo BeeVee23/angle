@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62db4073_83d65704",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-10T15:32:40Z",
+      "side": 1,
+      "message": "But wouldn\u0027t validation already fail when the GL extension is not exposed? the app shouldn\u0027t reach here in that case, no?",
+      "parentUuid": "321e426c_527a2e10",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "902ddf5a_e161fde0",
         "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
         "patchSetId": 3
@@ -114,6 +132,24 @@
       "side": 1,
       "message": "According to spec and our internal implementation. rates can be nullptr and rate_size can be 0. Only when rate_size \u003e 0 and rates\u003d\u003dnullptr would raise error, which is caught in validation. This part should be fine.",
       "parentUuid": "902ddf5a_e161fde0",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a2af56_c83530f9",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-10T15:32:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5dd5765a_b91e054d",
       "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +238,30 @@
       "side": 1,
       "message": "I cannot use ANGLE_VK_TRY here because the function return type is egl:Error, not angle:Result. I think we can assert the return to be VK_SUCCESS. It cannot have other results when it reaches here.",
       "parentUuid": "9f26a3b8_18a9024f",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 83
+      },
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a571b226_70d25ffa",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-10T15:32:40Z",
+      "side": 1,
+      "message": "\u003e It cannot have other results when it reaches here.\n\nThe (vulkan) spec outline a few possible error codes. Let\u0027s try to account for them, I added another suggestion below",
+      "parentUuid": "806fcfbb_9e27b9e0",
       "range": {
         "startLine": 727,
         "startChar": 0,
