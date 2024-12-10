@@ -2696,6 +2696,8 @@ angle::Result Texture::getTexImage(const Context *context,
         return angle::Result::Continue;
     }
 
+    ANGLE_TRY(ensureInitialized(context));
+
     return mTexture->getTexImage(context, packState, packBuffer, target, level, format, type,
                                  pixels);
 }
@@ -2712,6 +2714,8 @@ angle::Result Texture::getCompressedTexImage(const Context *context,
     {
         return angle::Result::Continue;
     }
+
+    ANGLE_TRY(ensureInitialized(context));
 
     return mTexture->getCompressedTexImage(context, packState, packBuffer, target, level, pixels);
 }

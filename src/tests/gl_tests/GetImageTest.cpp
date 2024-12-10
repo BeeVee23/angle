@@ -68,6 +68,20 @@ class GetImageTestES32 : public GetImageTest
     GetImageTestES32() {}
 };
 
+class GetImageTestRobust : public GetImageTest
+{
+  protected:
+    constexpr static int kWidth   = 128;
+    constexpr static int kHeight  = 128;
+    constexpr static int kEtcSize = 8192;
+
+    GetImageTestRobust() { setRobustResourceInit(true); }
+
+    void setupTexture(bool compressed);
+
+    void checkNonZeroPixels(const std::vector<uint8_t> &data);
+};
+
 GLTexture InitTextureWithFormatAndSize(GLenum format, uint32_t size, void *pixelData)
 {
     GLTexture tex;
@@ -1213,6 +1227,70 @@ TEST_P(GetImageTestES1, PalettedTexImage)
     }
 }
 
+void GetImageTestRobust::checkNonZeroPixels(const std::vector<uint8_t> &data)
+{
+    int k = 0;
+    for (uint8_t value : data)
+    {
+        k += (value != 0) ? 1 : 0;
+    }
+
+    EXPECT_EQ(0, k);
+}
+
+void GetImageTestRobust::setupTexture(bool compressed)
+{
+    GLuint texture;
+    glGenTextures(1, &texture);
+    glBindTexture(GL_TEXTURE_2D, texture);
+
+    if (!compressed)
+    {
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kWidth, kHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     nullptr);
+    }
+    else
+    {
+        glCompressedTexImage2D(GL_TEXTURE_2D, 0, GL_ETC1_RGB8_OES, kWidth, kHeight, 0, kEtcSize,
+                               nullptr);
+    }
+}
+
+// Test that glGetTexImageANGLE should return all 0 with an uninitialized texture when
+// GL_ANGLE_robust_resource_initialization is enabled.
+TEST_P(GetImageTestRobust, Uninitialized)
+{
+    ASSERT_TRUE(IsGLExtensionEnabled(kExtensionName));
+
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_ANGLE_robust_resource_initialization"));
+
+    setupTexture(false);
+
+    std::vector<uint8_t> data(kWidth * kHeight * 4);
+    glGetTexImageANGLE(GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE, data.data());
+
+    checkNonZeroPixels(data);
+    EXPECT_GL_NO_ERROR();
+}
+
+// Test that glGetCompressedTexImageANGLE should return all 0 with an uninitialized compressed
+// texture when GL_ANGLE_robust_resource_initialization is enabled.
+TEST_P(GetImageTestRobust, UninitializedCompressed)
+{
+    ASSERT_TRUE(IsGLExtensionEnabled(kExtensionName));
+
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_ANGLE_robust_resource_initialization"));
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_OES_compressed_ETC1_RGB8_texture"));
+
+    setupTexture(true);
+
+    std::vector<uint8_t> data(kEtcSize);
+    glGetCompressedTexImageANGLE(GL_TEXTURE_2D, 0, data.data());
+
+    checkNonZeroPixels(data);
+    EXPECT_GL_NO_ERROR();
+}
+
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(GetImageTest);
 ANGLE_INSTANTIATE_TEST(GetImageTest,
                        ES2_VULKAN(),
@@ -1237,5 +1315,8 @@ ANGLE_INSTANTIATE_TEST(GetImageTestNoExtensions,
                        ES3_VULKAN(),
                        ES2_VULKAN_SWIFTSHADER(),
                        ES3_VULKAN_SWIFTSHADER());
+
+ANGLE_INSTANTIATE_TEST_ES2_AND(GetImageTestRobust,
+                               ES2_VULKAN().enable(Feature::AllocateNonZeroMemory));
 
 }  // namespace
