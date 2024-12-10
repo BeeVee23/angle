@@ -1556,6 +1556,30 @@ TEST_P(ReadPixelsErrorTest, ColorBufferSnorm16)
                                    {GL_BYTE, GL_UNSIGNED_BYTE, GL_UNSIGNED_SHORT});
 }
 
+// a test class to be used for error checking of glReadPixels
+class ReadPixelsES32ErrorTest : public ReadPixelsErrorTest
+{
+  protected:
+    ReadPixelsES32ErrorTest() : ReadPixelsErrorTest() {}
+};
+
+//  The test verifies that glReadnPixels generates a GL_INVALID_OPERATION error if
+//  the buffer size required to store the requested data is greater than bufSize
+//  Reference: GLES 3.2, Section 16.1 Reading Pixels
+TEST_P(ReadPixelsES32ErrorTest, BufSizeTest)
+{
+    GLuint PBO;
+    glGenBuffers(1, &PBO);
+    glBindBuffer(GL_PIXEL_PACK_BUFFER, PBO);
+    glBufferData(GL_PIXEL_PACK_BUFFER, 4, nullptr, GL_STATIC_DRAW);
+    glBindFramebuffer(GL_FRAMEBUFFER, mFBO);
+
+    glReadnPixels(0, 0, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, 2, 0);
+    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+
+    glDeleteBuffers(1, &PBO);
+}
+
 // texture internal format is GL_RGBA32F
 class ReadPixelsFloat32TypePBOTest : public ReadPixelsPBOTest
 {
@@ -1700,6 +1724,9 @@ ANGLE_INSTANTIATE_TEST_ES3(ReadPixelsTextureTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(ReadPixelsErrorTest);
 ANGLE_INSTANTIATE_TEST_ES3(ReadPixelsErrorTest);
+
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(ReadPixelsES32ErrorTest);
+ANGLE_INSTANTIATE_TEST_ES32(ReadPixelsES32ErrorTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(ReadPixelsWebGLErrorTest);
 ANGLE_INSTANTIATE_TEST_ES3(ReadPixelsWebGLErrorTest);
