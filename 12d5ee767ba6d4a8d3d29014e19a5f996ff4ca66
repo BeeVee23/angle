@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b9beec_373a7d16",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-10T18:03:37Z",
+      "side": 1,
+      "message": "IDE addition here. Ack.",
+      "parentUuid": "7954b492_50c018dc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b7d1dd1_865c6ad1",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7a1466_03a296d8",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-10T18:03:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b7d1dd1_865c6ad1",
+      "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41a63c33_84832d5d",
@@ -88,6 +130,30 @@
       "writtenOn": "2024-12-10T16:54:06Z",
       "side": 1,
       "message": "Does it make sense to instead have a `Is2DImage` util instead? Will be more readable if so.",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4681e8bc_fc29f2b1",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-10T18:03:37Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "41a63c33_84832d5d",
       "range": {
         "startLine": 71,
         "startChar": 24,
