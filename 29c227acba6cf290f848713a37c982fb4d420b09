@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e04f35_af66b4c9",
+        "filename": "src/libANGLE/ResourceManager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-10T16:09:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f6d29404_c20a7cf2",
+      "revId": "29c227acba6cf290f848713a37c982fb4d420b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea92bdac_03b6b852",
@@ -143,6 +161,30 @@
       "side": 1,
       "message": "values are signed integer. So if it\u0027s negative, casting it to 64 bits will get sign extended. For example, 0xffffffff would become 0xffffffffffffffff.",
       "parentUuid": "ea92bdac_03b6b852",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 70
+      },
+      "revId": "29c227acba6cf290f848713a37c982fb4d420b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ecf5627_0c125b7c",
+        "filename": "src/tests/egl_tests/EGLMemoryUsageReportTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-10T16:09:11Z",
+      "side": 1,
+      "message": "Cast to _unsigned_ sign extends too? 🤮",
+      "parentUuid": "be108e7c_e3cecc9a",
       "range": {
         "startLine": 36,
         "startChar": 0,
