@@ -178,7 +178,7 @@ ANGLE_INLINE void StateCache::onBufferBindingChange(Context *context)
 ANGLE_INLINE void Context::bindBuffer(BufferBinding target, BufferID buffer)
 {
     Buffer *bufferObject =
-        mState.mBufferManager->checkBufferAllocation(mImplementation.get(), buffer);
+        mState.mBufferManager->checkBufferAllocation(mImplementation.get(), buffer, id());
 
     // Early return if rebinding the same buffer
     if (bufferObject == mState.getTargetBuffer(target))
