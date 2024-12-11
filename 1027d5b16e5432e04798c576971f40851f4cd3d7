@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8a19cf94_cd0ece4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2024-12-11T14:26:37Z",
+      "side": 1,
+      "message": "it does shine in driver overhead benchmarks but the functional instability far outweighs any perf improvements. So, directionally agree with the comment",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 48
+      },
+      "revId": "1027d5b16e5432e04798c576971f40851f4cd3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "19c6a73f_f00e467a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
