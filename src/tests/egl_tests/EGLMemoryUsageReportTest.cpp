@@ -31,7 +31,8 @@ class EGLMemoryUsageReportTest : public ANGLETest<>
     uint64_t getMemoryUsage(EGLDisplay display, EGLContext context)
     {
         GLint parts[2];
-        EXPECT_EGL_TRUE(eglQueryContext(display, context, EGL_CONTEXT_MEMORY_USAGE_ANGLE, parts));
+        EXPECT_EGL_TRUE(
+            eglQueryContext(display, context, EGL_CONTEXT_OWN_MEMORY_USAGE_ANGLE, parts));
 
         return (static_cast<uint64_t>(parts[0]) & 0xffffffff) |
                ((static_cast<uint64_t>(parts[1]) & 0xffffffff) << 32);
@@ -107,6 +108,49 @@ TEST_P(EGLMemoryUsageReportTest, QueryNonCurrentContext)
         // Query 2nd context's memory size
         uint64_t context2MemorySize2 = getMemoryUsage(display, context2);
 
+        EXPECT_EQ(context2MemorySize2 - context2MemorySize1, kTextureSize);
+    }
+
+    EXPECT_EGL_TRUE(eglDestroyContext(display, context2));
+}
+
+// Test that querying memory usage owned by a context won't account for the resources in the shared
+// group that are not allocated by the given context.
+TEST_P(EGLMemoryUsageReportTest, QueryContextInASharedGroup)
+{
+    ANGLE_SKIP_TEST_IF(!hasMemoryUsageReportExtension());
+
+    constexpr GLint kTextureDim   = 1024;
+    constexpr GLuint kTextureSize = kTextureDim * kTextureDim * 4;
+
+    EGLWindow *window      = getEGLWindow();
+    EGLDisplay display     = window->getDisplay();
+    EGLContext mainContext = window->getContext();
+
+    // Create a 2nd context.
+    EGLContext context2 = window->createContext(mainContext, nullptr);
+
+    uint64_t context2MemorySize1 = getMemoryUsage(display, context2);
+
+    {
+        EXPECT_EGL_TRUE(eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, context2));
+        GLTexture texture;
+        glBindTexture(GL_TEXTURE_2D, texture);
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kTextureDim, kTextureDim);
+
+        // Make default context current.
+        EXPECT_TRUE(window->makeCurrent());
+        EXPECT_NE(eglGetCurrentContext(), context2);
+
+        // Create another texture when the main context is current.
+        GLTexture texture2;
+        glBindTexture(GL_TEXTURE_2D, texture2);
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kTextureDim, kTextureDim);
+
+        // Query 2nd context's memory size
+        uint64_t context2MemorySize2 = getMemoryUsage(display, context2);
+
+        // Make sure that the query doesn't count the texture allocated by the main context.
         EXPECT_EQ(context2MemorySize2 - context2MemorySize1, kTextureSize);
     }
 

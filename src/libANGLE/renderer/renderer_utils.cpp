@@ -751,8 +751,8 @@ angle::Result IncompleteTextureSet::getIncompleteTexture(
     // If a texture is external use a 2D texture for the incomplete texture
     gl::TextureType createType = (type == gl::TextureType::External) ? gl::TextureType::_2D : type;
 
-    gl::Texture *tex =
-        new gl::Texture(implFactory, {std::numeric_limits<GLuint>::max()}, createType);
+    gl::Texture *tex = new gl::Texture(implFactory, {std::numeric_limits<GLuint>::max()},
+                                       createType, context->id());
     angle::UniqueObjectPointer<gl::Texture, gl::Context> t(tex, context);
     gl::Buffer *incompleteTextureBufferAttachment = nullptr;
 
@@ -763,7 +763,7 @@ angle::Result IncompleteTextureSet::getIncompleteTexture(
     {
         constexpr uint32_t kBufferInitData = 0;
         incompleteTextureBufferAttachment =
-            new gl::Buffer(implFactory, {std::numeric_limits<GLuint>::max()});
+            new gl::Buffer(implFactory, {std::numeric_limits<GLuint>::max()}, context->id());
         ANGLE_TRY(incompleteTextureBufferAttachment->bufferData(
             mutableContext, gl::BufferBinding::Texture, &kBufferInitData, sizeof(kBufferInitData),
             gl::BufferUsage::StaticDraw));
