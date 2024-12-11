@@ -156,6 +156,11 @@ class BufferManager
         return checkObjectAllocation(factory, handle, currentContextId);
     }
 
+    void dumpMemoryAllocatedByContext(ContextID contextID,
+                                      EGLMEMDUMPADDOBJECT addObjectFunc,
+                                      EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                                      const void *userdata);
+
     // TODO(jmadill): Investigate design which doesn't expose these methods publicly.
     static Buffer *AllocateNewObject(rx::GLImplFactory *factory,
                                      BufferID handle,
@@ -236,6 +241,10 @@ class TextureManager : public TypedResourceManager<Texture, TextureManager, Text
     void enableHandleAllocatorLogging();
 
     size_t getTotalMemoryAllocatedByContext(ContextID contextId) const;
+    void dumpMemoryAllocatedByContext(ContextID contextID,
+                                      EGLMEMDUMPADDOBJECT addObjectFunc,
+                                      EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                                      const void *userdata);
 
   protected:
     ~TextureManager() override;
@@ -260,6 +269,11 @@ class RenderbufferManager : public TypedResourceManagerWithTotalMemorySize<Rende
                                            RenderbufferID handle,
                                            ContextID creatorId);
     static void DeleteObject(const Context *context, Renderbuffer *renderbuffer);
+
+    void dumpMemoryAllocatedByContext(ContextID contextID,
+                                      EGLMEMDUMPADDOBJECT addObjectFunc,
+                                      EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                                      const void *userdata);
 
   protected:
     ~RenderbufferManager() override;

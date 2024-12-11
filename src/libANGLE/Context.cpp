@@ -10110,6 +10110,18 @@ size_t Context::getMemoryUsage() const
     return memoryUsage;
 }
 
+void Context::dumpMemory(EGLMEMDUMPADDOBJECT addObjectFunc,
+                         EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                         const void *userdata) const
+{
+    mState.mBufferManager->dumpMemoryAllocatedByContext(id(), addObjectFunc, addStringPropertyFunc,
+                                                        userdata);
+    mState.mRenderbufferManager->dumpMemoryAllocatedByContext(id(), addObjectFunc,
+                                                              addStringPropertyFunc, userdata);
+    mState.mTextureManager->dumpMemoryAllocatedByContext(id(), addObjectFunc, addStringPropertyFunc,
+                                                         userdata);
+}
+
 // ErrorSet implementation.
 ErrorSet::ErrorSet(Debug *debug,
                    const angle::FrontendFeatures &frontendFeatures,

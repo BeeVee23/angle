@@ -1098,4 +1098,20 @@ EGLBoolean QuerySupportedCompressionRatesEXT(Thread *thread,
     return EGL_TRUE;
 }
 
+void MemoryDumpANGLE(Thread *thread,
+                     egl::Display *display,
+                     gl::ContextID contextID,
+                     EGLMEMDUMPADDOBJECT addObjectFunc,
+                     EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                     const void *userdata)
+{
+    gl::Context *context = display->getContext(contextID);
+    ANGLE_EGL_TRY_PREPARE_FOR_CALL(thread, display->prepareForCall(),
+                                   "eglGetContextMemoryUsageANGLE", GetDisplayIfValid(display));
+
+    context->dumpMemory(addObjectFunc, addStringPropertyFunc, userdata);
+
+    thread->setSuccess();
+}
+
 }  // namespace egl

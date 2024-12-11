@@ -6213,6 +6213,23 @@ bool ValidateCreateNativeClientBufferANDROID(const ValidationContext *val,
     return true;
 }
 
+bool ValidateMemoryDumpANGLE(const ValidationContext *val,
+                             const egl::Display *display,
+                             gl::ContextID context,
+                             EGLMEMDUMPADDOBJECT addObjectFunc,
+                             EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                             const void *userdata)
+{
+    ANGLE_VALIDATION_TRY(ValidateDisplay(val, display));
+    ANGLE_VALIDATION_TRY(ValidateContext(val, display, context));
+    if (addObjectFunc == nullptr || addStringPropertyFunc == nullptr)
+    {
+        val->setError(EGL_BAD_PARAMETER, "callbacks must be non-null");
+        return false;
+    }
+    return true;
+}
+
 bool ValidateCopyMetalSharedEventANGLE(const ValidationContext *val,
                                        const Display *display,
                                        SyncID sync)

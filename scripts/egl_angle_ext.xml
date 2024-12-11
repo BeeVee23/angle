@@ -12,6 +12,8 @@
     <!-- SECTION: EGL type definitions. -->
     <types>
         <type requires="khrplatform">typedef khronos_uint64_t <name>EGLFrameTokenANGLE</name>;</type>
+        <type>typedef void* (<apientry/> *<name>EGLMEMDUMPADDOBJECT</name>)(const void* userdata, const char *name, size_t size);</type>
+        <type>typedef void (<apientry/> *<name>EGLMEMDUMPADDSTRINGPROPERTY</name>)(const void* userdata, void* object, const char *name, const char* value);</type>
     </types>
 
     <!-- SECTION: EGL command definitions. -->
@@ -152,6 +154,14 @@
         <command>
             <proto>void <name>eglSetValidationEnabledANGLE</name></proto>
             <param><ptype>EGLBoolean</ptype> <name>validationState</name></param>
+        </command>
+        <command>
+            <proto>void <name>eglMemoryDumpANGLE</name></proto>
+            <param><ptype>EGLDisplay</ptype> <name>dpy</name></param>
+            <param><ptype>EGLContext</ptype> <name>context</name></param>
+            <param><ptype>EGLMEMDUMPADDOBJECT</ptype> <name>addObjectFunc</name></param>
+            <param><ptype>EGLMEMDUMPADDSTRINGPROPERTY</ptype> <name>addStringPropertyFunc</name></param>
+            <param>const void *<name>userdata</name></param>
         </command>
     </commands>
     <!-- SECTION: ANGLE extension interface definitions -->
@@ -532,6 +542,7 @@
         <extension name="EGL_ANGLE_memory_usage_report" supported="egl">
             <require>
                 <enum name="EGL_CONTEXT_OWN_MEMORY_USAGE_ANGLE"/>
+                <command name="eglMemoryDumpANGLE"/>
             </require>
         </extension>
     </extensions>

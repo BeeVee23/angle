@@ -342,6 +342,13 @@ angle::CallCapture CaptureQueryDisplayAttribANGLE(egl::Thread *thread,
                                                   EGLint attribute,
                                                   EGLAttrib *value,
                                                   EGLBoolean returnValue);
+angle::CallCapture CaptureMemoryDumpANGLE(egl::Thread *thread,
+                                          bool isCallValid,
+                                          egl::Display *dpyPacked,
+                                          gl::ContextID contextPacked,
+                                          EGLMEMDUMPADDOBJECT addObjectFunc,
+                                          EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                                          const void *userdata);
 angle::CallCapture CaptureCopyMetalSharedEventANGLE(egl::Thread *thread,
                                                     bool isCallValid,
                                                     egl::Display *dpyPacked,

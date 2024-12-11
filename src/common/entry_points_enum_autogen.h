@@ -192,6 +192,7 @@ enum class EntryPoint
     EGLLabelObjectKHR,
     EGLLockSurfaceKHR,
     EGLMakeCurrent,
+    EGLMemoryDumpANGLE,
     EGLPostSubBufferNV,
     EGLPrepareSwapBuffersANGLE,
     EGLPresentationTimeANDROID,

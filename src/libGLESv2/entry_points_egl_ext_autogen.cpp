@@ -613,6 +613,50 @@ EGLBoolean EGLAPIENTRY EGL_QueryDisplayAttribANGLE(EGLDisplay dpy,
     return returnValue;
 }
 
+// EGL_ANGLE_memory_usage_report
+void EGLAPIENTRY EGL_MemoryDumpANGLE(EGLDisplay dpy,
+                                     EGLContext context,
+                                     EGLMEMDUMPADDOBJECT addObjectFunc,
+                                     EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                                     const void *userdata)
+{
+
+    Thread *thread = egl::GetCurrentThread();
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    {
+        ANGLE_SCOPED_GLOBAL_LOCK();
+        EGL_EVENT(MemoryDumpANGLE,
+                  "dpy = 0x%016" PRIxPTR ", context = 0x%016" PRIxPTR
+                  ", addObjectFunc = 0x%016" PRIxPTR ", addStringPropertyFunc = 0x%016" PRIxPTR
+                  ", userdata = 0x%016" PRIxPTR "",
+                  (uintptr_t)dpy, (uintptr_t)context, (uintptr_t)addObjectFunc,
+                  (uintptr_t)addStringPropertyFunc, (uintptr_t)userdata);
+
+        egl::Display *dpyPacked     = PackParam<egl::Display *>(dpy);
+        gl::ContextID contextPacked = PackParam<gl::ContextID>(context);
+
+        {
+            ANGLE_EGL_SCOPED_CONTEXT_LOCK(MemoryDumpANGLE, thread, dpyPacked, contextPacked);
+            if (IsEGLValidationEnabled())
+            {
+                ANGLE_EGL_VALIDATE_VOID(thread, MemoryDumpANGLE, GetDisplayIfValid(dpyPacked),
+                                        dpyPacked, contextPacked, addObjectFunc,
+                                        addStringPropertyFunc, userdata);
+            }
+            else
+            {
+            }
+
+            MemoryDumpANGLE(thread, dpyPacked, contextPacked, addObjectFunc, addStringPropertyFunc,
+                            userdata);
+        }
+
+        ANGLE_CAPTURE_EGL(MemoryDumpANGLE, true, thread, dpyPacked, contextPacked, addObjectFunc,
+                          addStringPropertyFunc, userdata);
+    }
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+}
+
 // EGL_ANGLE_metal_shared_event_sync
 void *EGLAPIENTRY EGL_CopyMetalSharedEventANGLE(EGLDisplay dpy, EGLSyncKHR sync)
 {

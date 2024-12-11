@@ -446,7 +446,13 @@ EGLAPI void EGLAPIENTRY eglSetValidationEnabledANGLE(EGLBoolean validationState)
 
 #ifndef EGL_ANGLE_memory_usage_report
 #define EGL_ANGLE_memory_usage_report 1
+typedef void* (EGLAPIENTRYP EGLMEMDUMPADDOBJECT)(const void* userdata, const char *name, size_t size);
+typedef void (EGLAPIENTRYP EGLMEMDUMPADDSTRINGPROPERTY)(const void* userdata, void* object, const char *name, const char* value);
 #define EGL_CONTEXT_OWN_MEMORY_USAGE_ANGLE 0x3462
+typedef void (EGLAPIENTRYP PFNEGLMEMORYDUMPANGLEPROC)(EGLDisplay dpy, EGLContext ctx, EGLMEMDUMPADDOBJECT addObjFunc, EGLMEMDUMPADDSTRINGPROPERTY addPropFunc, const void* userdata);
+#ifdef EGL_EGLEXT_PROTOTYPES
+EGLAPI void EGLAPIENTRY eglMemoryDumpANGLE(EGLDisplay dpy, EGLContext ctx, EGLMEMDUMPADDOBJECT addObjFunc, EGLMEMDUMPADDSTRINGPROPERTY addPropFunc, const void* userdata);
+#endif
 #endif /* EGL_ANGLE_memory_usage_report */
 
 // clang-format on

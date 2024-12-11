@@ -372,6 +372,8 @@ const char *GetEntryPointName(EntryPoint ep)
             return "eglLockSurfaceKHR";
         case EntryPoint::EGLMakeCurrent:
             return "eglMakeCurrent";
+        case EntryPoint::EGLMemoryDumpANGLE:
+            return "eglMemoryDumpANGLE";
         case EntryPoint::EGLPostSubBufferNV:
             return "eglPostSubBufferNV";
         case EntryPoint::EGLPrepareSwapBuffersANGLE:
