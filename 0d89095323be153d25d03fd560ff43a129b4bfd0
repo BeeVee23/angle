@@ -16,6 +16,24 @@
       "message": "This needs to go in `angle_end2end_tests_expectations.txt` (newer/better method of skips)",
       "revId": "0d89095323be153d25d03fd560ff43a129b4bfd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d56749_aa318254",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-11T06:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d75c09a6_dfd428a7",
+      "revId": "0d89095323be153d25d03fd560ff43a129b4bfd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
