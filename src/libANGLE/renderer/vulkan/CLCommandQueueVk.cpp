@@ -221,10 +221,13 @@ CLCommandQueueVk::~CLCommandQueueVk()
     ASSERT(mComputePassCommands->empty());
     ASSERT(!mNeedPrintfHandling);
 
-    if (mPrintfBuffer)
+    if (mPrintfBuffer && mPrintfBuffer->release())
     {
-        mPrintfBuffer->release();
+        // The lifetime of printf buffer is scoped to command queue, release and destroy.
+        delete mPrintfBuffer;
+        mPrintfBuffer = nullptr;
     }
+    ASSERT(!mPrintfBuffer);
 
     VkDevice vkDevice = mContext->getDevice();
 
@@ -1459,16 +1462,11 @@ angle::Result CLCommandQueueVk::processKernelResources(CLKernelVk &kernelVk,
                                         mContext, kernelVk.getDescriptorSetLayoutDesc(index),
                                         &kernelVk.getDescriptorSetLayouts()[*layoutIndex]),
                                     CL_INVALID_OPERATION);
-
-            ANGLE_CL_IMPL_TRY_ERROR(
-                kernelVk.getProgram()->getMetaDescriptorPool(index).bindCachedDescriptorPool(
-                    mContext, kernelVk.getDescriptorSetLayoutDesc(index), 1,
-                    mContext->getDescriptorSetLayoutCache(),
-                    &kernelVk.getProgram()->getDynamicDescriptorPoolPointer(index)),
-                CL_INVALID_OPERATION);
+            ASSERT(kernelVk.getDescriptorSetLayouts()[*layoutIndex]->valid());
 
             // Allocate descriptor set
-            ANGLE_TRY(kernelVk.allocateDescriptorSet(index, layoutIndex, mComputePassCommands));
+            ANGLE_TRY(mContext->allocateDescriptorSet(&kernelVk, index, layoutIndex,
+                                                      mComputePassCommands));
             ++layoutIndex;
         }
     }
@@ -1730,7 +1728,7 @@ angle::Result CLCommandQueueVk::processKernelResources(CLKernelVk &kernelVk,
         UpdateDescriptorSetsBuilder &printfDescSetBuilder =
             updateDescriptorSetsBuilders[DescriptorSetIndex::Printf];
 
-        cl::Memory *clMem   = cl::Buffer::Cast(getOrCreatePrintfBuffer());
+        cl::MemoryPtr clMem = getOrCreatePrintfBuffer();
         CLBufferVk &vkMem   = clMem->getImpl<CLBufferVk>();
         uint8_t *mapPointer = nullptr;
         ANGLE_TRY(vkMem.map(mapPointer, 0));
@@ -2088,7 +2086,7 @@ angle::Result CLCommandQueueVk::processPrintfBuffer()
     ASSERT(mNeedPrintfHandling);
     ASSERT(mPrintfInfos);
 
-    cl::Memory *clMem = cl::Buffer::Cast(getOrCreatePrintfBuffer());
+    cl::MemoryPtr clMem = getOrCreatePrintfBuffer();
     CLBufferVk &vkMem = clMem->getImpl<CLBufferVk>();
 
     unsigned char *data = nullptr;
@@ -2101,14 +2099,14 @@ angle::Result CLCommandQueueVk::processPrintfBuffer()
 
 // A single CL buffer is setup for every command queue of size kPrintfBufferSize. This can be
 // expanded later, if more storage is needed.
-cl_mem CLCommandQueueVk::getOrCreatePrintfBuffer()
+cl::MemoryPtr CLCommandQueueVk::getOrCreatePrintfBuffer()
 {
     if (!mPrintfBuffer)
     {
         mPrintfBuffer = cl::Buffer::Cast(mContext->getFrontendObject().createBuffer(
             nullptr, cl::MemFlags(CL_MEM_READ_WRITE), kPrintfBufferSize, nullptr));
     }
-    return mPrintfBuffer;
+    return cl::MemoryPtr(mPrintfBuffer);
 }
 
 bool CLCommandQueueVk::hasUserEventDependency() const
