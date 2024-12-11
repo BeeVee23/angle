@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d3524d_88d07682",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-11T08:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50795369_9a16f236",
+      "revId": "749c94ad775eb1af8941934347e2e7b9c271031a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b1d0201_89bddb7f",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f63e7722_8d1dacfa",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-11T08:46:38Z",
+      "side": 1,
+      "message": "Add error handling now.",
+      "parentUuid": "5b1d0201_89bddb7f",
+      "revId": "749c94ad775eb1af8941934347e2e7b9c271031a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f86bcfc0_40649303",
@@ -48,6 +84,30 @@
       "writtenOn": "2024-12-10T15:32:40Z",
       "side": 1,
       "message": "This should be the same:\n\n```suggestion\n    std::copy(eglFixedRates.begin(), eglFixedRates.end(), rates);\n    *num_rates \u003d static_cast\u003cEGLint\u003e(eglFixedRates.size());\n```",
+      "range": {
+        "startLine": 733,
+        "startChar": 0,
+        "endLine": 741,
+        "endChar": 5
+      },
+      "revId": "749c94ad775eb1af8941934347e2e7b9c271031a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db9b558_4b31fec0",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-11T08:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86bcfc0_40649303",
       "range": {
         "startLine": 733,
         "startChar": 0,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c8b96b_0236845f",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3411,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-11T08:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19dd33a2_913dc577",
+      "range": {
+        "startLine": 3399,
+        "startChar": 0,
+        "endLine": 3411,
+        "endChar": 27
+      },
+      "revId": "749c94ad775eb1af8941934347e2e7b9c271031a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff8eebdf_44f672a3",
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6703d3a8_74a126b9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-11T08:46:38Z",
+      "side": 1,
+      "message": "Modified, also modify the above ConvertCompressionFlagsToGLFixedRates",
+      "parentUuid": "ff8eebdf_44f672a3",
+      "range": {
+        "startLine": 1904,
+        "startChar": 20,
+        "endLine": 1904,
+        "endChar": 21
+      },
+      "revId": "749c94ad775eb1af8941934347e2e7b9c271031a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3df625ec_0499fbf3",
@@ -117,6 +225,30 @@
       "writtenOn": "2024-12-10T15:32:40Z",
       "side": 1,
       "message": "We have some utilities for this 😊 (untested code):\n\n```suggestion\n    std::vector\u003cEGLint\u003e EGLRates;\n\n    for (size_t bit : angle::BitSet\u003c32\u003e(imageCompressionFixedRateFlags))\n    {\n        EGLRates.push_back(ConvertVkFixedRateToEGLFixedRate(angle::BitMask\u003cuint32_t\u003e(bit)));\n    }\n\n    return EGLRates;\n```",
+      "range": {
+        "startLine": 1908,
+        "startChar": 0,
+        "endLine": 1927,
+        "endChar": 20
+      },
+      "revId": "749c94ad775eb1af8941934347e2e7b9c271031a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1e8f9a_366c53cb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-11T08:46:38Z",
+      "side": 1,
+      "message": "Thanks. Use that now. Still check rateSize in the loop.\nI tried and found that it should be angle::Bit\u003cuint32_t\u003e(bit), not bitmask. Here it just needs each bit value.",
+      "parentUuid": "3df625ec_0499fbf3",
       "range": {
         "startLine": 1908,
         "startChar": 0,

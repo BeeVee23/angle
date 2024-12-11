@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e922e868_0abe62c6",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-11T08:46:38Z",
+      "side": 1,
+      "message": "Yes, you are right. In validation it will check outExtensions-\u003esurfaceCompressionEXT, which depends on these vk extensions now.\nChange to assert now.",
+      "parentUuid": "62db4073_83d65704",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "902ddf5a_e161fde0",
@@ -303,6 +321,24 @@
       "side": 1,
       "message": "Many tests and customer app would try to get compression rate on platforms that\n do not have those extensions. Turn this to assert would make them \ncrash. I think we should just return here.",
       "parentUuid": "bd8c98a1_59f2c00d",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "450c9245_07825439",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-11T08:46:38Z",
+      "side": 1,
+      "message": "Change to ASSERT now.",
+      "parentUuid": "7f926727_11fad808",
       "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -584,6 +620,24 @@
       "side": 1,
       "message": "The spec describes that the accepted attributes are the same as for eglCreatePlatformWindowSurface. I don\u0027t think it needs a special case when using compression.",
       "parentUuid": "9dc81f2a_4e69bd39",
+      "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674ed0dd_038ab9d9",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5358,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-11T08:46:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6418f119_d2c19b55",
       "revId": "6d59aea673100c087ba1be008d92fe8f9aff82ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
