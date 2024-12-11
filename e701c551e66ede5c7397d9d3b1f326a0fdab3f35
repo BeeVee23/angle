@@ -16,6 +16,24 @@
       "message": "I know this one was flaking, but please don\u0027t suppress it in this change.",
       "revId": "e701c551e66ede5c7397d9d3b1f326a0fdab3f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223a54c0_cf118293",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2024-12-11T00:44:56Z",
+      "side": 1,
+      "message": "Uh, ok.\nBut what should I do for this? I have another change which has the same issue:\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6083471\nRun results for patchset 1:\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6083471?checksPatchset\u003d1\u0026tab\u003dchecks",
+      "parentUuid": "52f1e587_7797dca5",
+      "revId": "e701c551e66ede5c7397d9d3b1f326a0fdab3f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
