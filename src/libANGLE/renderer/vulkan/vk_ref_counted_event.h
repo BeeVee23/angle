@@ -106,7 +106,8 @@ static constexpr PipelineStageAccessHeuristic kPipelineStageAccessPreFragmentOnl
 // strict rules that waitEvent and setEvent must have matching VkPipelineStageFlags, it is desirable
 // to keep VkEvent per VkPipelineStageFlags combination. This enum table enumerates all possible
 // pipeline stage combinations that VkEvent used with. The enum maps to VkPipelineStageFlags via
-// Renderer::getPipelineStageMask call.
+// Renderer::getPipelineStageMask call. All stages are for images except TransformFeedbackWrite
+// which is for buffer.
 enum class EventStage : uint32_t
 {
     Transfer                                          = 0,
@@ -124,7 +125,8 @@ enum class EventStage : uint32_t
     AllFragmentTestAndFragmentShader                  = 12,
     AllFragmentTestAndAllShaders                      = 13,
     TransferAndComputeShader                          = 14,
-    InvalidEnum                                       = 15,
+    TransformFeedbackWrite                            = 15,
+    InvalidEnum                                       = 16,
     EnumCount                                         = InvalidEnum,
 };
 
@@ -504,6 +506,17 @@ class EventBarrierArray final
                         const RefCountedEvent &waitEvent,
                         VkPipelineStageFlags dstStageMask,
                         VkAccessFlags dstAccess);
+
+    void addMemoryEvent(const RefCountedEvent &waitEvent,
+                        VkPipelineStageFlags srcStageMask,
+                        VkPipelineStageFlags dstStageMask,
+                        VkAccessFlags srcAccess,
+                        VkAccessFlags dstAccess)
+    {
+        ASSERT(waitEvent.valid());
+        mBarriers.emplace_back(srcStageMask, dstStageMask, srcAccess, dstAccess,
+                               waitEvent.getEvent().getHandle());
+    }
 
     void addImageEvent(Renderer *renderer,
                        const RefCountedEvent &waitEvent,

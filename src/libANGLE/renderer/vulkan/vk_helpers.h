@@ -1083,12 +1083,17 @@ class BufferHelper : public ReadWriteResource
     void recordReadBarrier(VkAccessFlags readAccessType,
                            VkPipelineStageFlags readStage,
                            PipelineStage stageIndex,
-                           PipelineBarrierArray *barriers);
+                           PipelineBarrierArray *barriers,
+                           EventBarrierArray *eventBarriers,
+                           RefCountedEventCollector *eventCollector);
 
     void recordWriteBarrier(VkAccessFlags writeAccessType,
                             VkPipelineStageFlags writeStage,
                             PipelineStage stageIndex,
                             PipelineBarrierArray *barriers);
+
+    // Create event if needed and record the event in BufferHelper::mCurrentEvent.
+    void setCurrentRefCountedEvent(Context *context, EventStage eventStage, EventMaps &eventMaps);
 
     void fillWithColor(const angle::Color<uint8_t> &color,
                        const gl::InternalFormat &internalFormat);
@@ -1145,6 +1150,8 @@ class BufferHelper : public ReadWriteResource
     VkFlags mCurrentReadAccess;
     VkPipelineStageFlags mCurrentWriteStages;
     VkPipelineStageFlags mCurrentReadStages;
+    // The current refCounted event. When barrier is needed, we should wait for this event.
+    RefCountedEvent mCurrentEvent;
 
     BufferSerial mSerial;
     // Manages the descriptorSet cache that created with this BufferHelper object.
@@ -1396,6 +1403,7 @@ class CommandBufferHelperCommon : angle::NonCopyable
 {
   public:
     void bufferWrite(VkAccessFlags writeAccessType, PipelineStage writeStage, BufferHelper *buffer);
+    void transformFeedbackBufferWrite(Context *context, BufferHelper *buffer);
 
     void bufferRead(VkAccessFlags readAccessType, PipelineStage readStage, BufferHelper *buffer)
     {

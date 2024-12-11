@@ -1844,6 +1844,17 @@ void CommandBufferHelperCommon::bufferWrite(VkAccessFlags writeAccessType,
     }
 }
 
+void CommandBufferHelperCommon::transformFeedbackBufferWrite(Context *context, BufferHelper *buffer)
+{
+    bufferWrite(VK_ACCESS_TRANSFORM_FEEDBACK_WRITE_BIT_EXT, vk::PipelineStage::TransformFeedback,
+                buffer);
+    if (context->getFeatures().useVkEventForImageBarrier.enabled)
+    {
+        buffer->setCurrentRefCountedEvent(context, EventStage::TransformFeedbackWrite,
+                                          mRefCountedEvents);
+    }
+}
+
 void CommandBufferHelperCommon::executeBarriers(Renderer *renderer, CommandsState *commandsState)
 {
     // Add ANI semaphore to the command submission.
@@ -1862,7 +1873,8 @@ void CommandBufferHelperCommon::bufferReadImpl(VkAccessFlags readAccessType,
                                                BufferHelper *buffer)
 {
     VkPipelineStageFlagBits stageBits = kPipelineStageFlagBitMap[readStage];
-    buffer->recordReadBarrier(readAccessType, stageBits, readStage, &mPipelineBarriers);
+    buffer->recordReadBarrier(readAccessType, stageBits, readStage, &mPipelineBarriers,
+                              &mEventBarriers, &mRefCountedEventCollector);
     ASSERT(!usesBufferForWrite(*buffer));
 }
 
@@ -5818,20 +5830,37 @@ bool BufferHelper::isReleasedToExternal() const
 void BufferHelper::recordReadBarrier(VkAccessFlags readAccessType,
                                      VkPipelineStageFlags readStage,
                                      PipelineStage stageIndex,
-                                     PipelineBarrierArray *barriers)
+                                     PipelineBarrierArray *pipelineBarriers,
+                                     EventBarrierArray *eventBarriers,
+                                     RefCountedEventCollector *eventCollector)
 {
-    // If there was a prior write and we are making a read that is either a new access type or from
-    // a new stage, we need a barrier
-    if (mCurrentWriteAccess != 0 && (((mCurrentReadAccess & readAccessType) != readAccessType) ||
-                                     ((mCurrentReadStages & readStage) != readStage)))
+    if (mCurrentEvent.valid())
     {
-        barriers->mergeMemoryBarrier(stageIndex, mCurrentWriteStages, readStage,
-                                     mCurrentWriteAccess, readAccessType);
+        // Right now we oly use event for transform feedback write buffers. If this ever expand to
+        // other buffer access, we should build a mapping from EventStage to VkPipelineStage and
+        // VkAccessFlags.
+        eventBarriers->addMemoryEvent(mCurrentEvent, VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT,
+                                      readStage, VK_ACCESS_TRANSFORM_FEEDBACK_WRITE_BIT_EXT,
+                                      readAccessType);
+        // Garbage collect the event, which tracks GPU completion automatically.
+        eventCollector->emplace_back(std::move(mCurrentEvent));
     }
+    else
+    {
+        // If there was a prior write and we are making a read that is either a new access type or
+        // from a new stage, we need a barrier
+        if (mCurrentWriteAccess != 0 &&
+            (((mCurrentReadAccess & readAccessType) != readAccessType) ||
+             ((mCurrentReadStages & readStage) != readStage)))
+        {
+            pipelineBarriers->mergeMemoryBarrier(stageIndex, mCurrentWriteStages, readStage,
+                                                 mCurrentWriteAccess, readAccessType);
+        }
 
-    // Accumulate new read usage.
-    mCurrentReadAccess |= readAccessType;
-    mCurrentReadStages |= readStage;
+        // Accumulate new read usage.
+        mCurrentReadAccess |= readAccessType;
+        mCurrentReadStages |= readStage;
+    }
 }
 
 void BufferHelper::recordWriteBarrier(VkAccessFlags writeAccessType,
@@ -5839,6 +5868,10 @@ void BufferHelper::recordWriteBarrier(VkAccessFlags writeAccessType,
                                       PipelineStage stageIndex,
                                       PipelineBarrierArray *barriers)
 {
+    // Always use pipelineBrrier for now since VkEvent is used for transform feedback buffer write
+    // only for now. And we expect the normal use will be followed by vertex buffer read.
+    //    mCurrentEvent.release(context);
+
     // We don't need to check mCurrentReadStages here since if it is not zero, mCurrentReadAccess
     // must not be zero as well. stage is finer grain than accessType.
     ASSERT((!mCurrentReadStages && !mCurrentReadAccess) ||
@@ -5855,6 +5888,31 @@ void BufferHelper::recordWriteBarrier(VkAccessFlags writeAccessType,
     mCurrentReadAccess  = 0;
     mCurrentWriteStages = writeStage;
     mCurrentReadStages  = 0;
+}
+
+void BufferHelper::setCurrentRefCountedEvent(Context *context,
+                                             EventStage eventStage,
+                                             EventMaps &eventMaps)
+{
+    ASSERT(context->getFeatures().useVkEventForImageBarrier.enabled);
+
+    // If there is already an event, release it first.
+    mCurrentEvent.release(context);
+
+    // Create the event if we have not yet so. Otherwise just use the already created event.
+    if (!eventMaps.map[eventStage].valid())
+    {
+        if (!eventMaps.map[eventStage].init(context, eventStage))
+        {
+            // If VkEvent creation fail, we fallback to pipelineBarrier
+            return;
+        }
+        eventMaps.mask.set(eventStage);
+    }
+
+    // Copy the event to mCurrentEvent so that we can wait for it in future. This will add extra
+    // refcount to the underlying VkEvent.
+    mCurrentEvent = eventMaps.map[eventStage];
 }
 
 void BufferHelper::fillWithColor(const angle::Color<uint8_t> &color,
