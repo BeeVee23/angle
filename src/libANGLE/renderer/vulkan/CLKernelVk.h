@@ -145,6 +145,9 @@ class CLKernelVk : public CLKernelImpl
   private:
     static constexpr std::array<size_t, 3> kEmptyWorkgroupSize = {0, 0, 0};
 
+    // Initialize the descriptor pools for this kernel resources
+    angle::Result initializeDescriptorPools();
+
     CLProgramVk *mProgram;
     CLContextVk *mContext;
     std::string mName;
@@ -160,7 +163,9 @@ class CLKernelVk : public CLKernelImpl
     vk::PipelineLayoutPtr mPipelineLayout;
     vk::DescriptorSetLayoutPointerArray mDescriptorSetLayouts{};
 
+    // Descriptor sets and pools for kernel resources
     vk::DescriptorSetArray<vk::DescriptorSetPointer> mDescriptorSets;
+    vk::DescriptorSetArray<vk::DynamicDescriptorPoolPointer> mDynamicDescriptorPools;
 
     vk::DescriptorSetArray<vk::DescriptorSetLayoutDesc> mDescriptorSetLayoutDescs;
     vk::PipelineLayoutDesc mPipelineLayoutDesc;

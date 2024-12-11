@@ -13112,6 +13112,7 @@ void MetaDescriptorPool::destroy(Renderer *renderer)
     for (auto &iter : mPayload)
     {
         DynamicDescriptorPoolPointer &pool = iter.second;
+        pool->destroy(renderer->getDevice());
         ASSERT(pool.unique());
     }
     mPayload.clear();

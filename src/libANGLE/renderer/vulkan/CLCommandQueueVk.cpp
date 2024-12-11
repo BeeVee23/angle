@@ -223,7 +223,9 @@ CLCommandQueueVk::~CLCommandQueueVk()
 
     if (mPrintfBuffer)
     {
-        mPrintfBuffer->release();
+        // The lifetime of printf buffer is scoped to command queue, release and destroy.
+        ASSERT(mPrintfBuffer->release());
+        delete mPrintfBuffer;
     }
 
     VkDevice vkDevice = mContext->getDevice();
@@ -1459,16 +1461,11 @@ angle::Result CLCommandQueueVk::processKernelResources(CLKernelVk &kernelVk,
                                         mContext, kernelVk.getDescriptorSetLayoutDesc(index),
                                         &kernelVk.getDescriptorSetLayouts()[*layoutIndex]),
                                     CL_INVALID_OPERATION);
-
-            ANGLE_CL_IMPL_TRY_ERROR(
-                kernelVk.getProgram()->getMetaDescriptorPool(index).bindCachedDescriptorPool(
-                    mContext, kernelVk.getDescriptorSetLayoutDesc(index), 1,
-                    mContext->getDescriptorSetLayoutCache(),
-                    &kernelVk.getProgram()->getDynamicDescriptorPoolPointer(index)),
-                CL_INVALID_OPERATION);
+            ASSERT(kernelVk.getDescriptorSetLayouts()[*layoutIndex]->valid());
 
             // Allocate descriptor set
-            ANGLE_TRY(kernelVk.allocateDescriptorSet(index, layoutIndex, mComputePassCommands));
+            ANGLE_TRY(mContext->allocateDescriptorSet(&kernelVk, index, layoutIndex,
+                                                      mComputePassCommands));
             ++layoutIndex;
         }
     }
