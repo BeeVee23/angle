@@ -16,6 +16,23 @@
       "message": "Thanks Geoff for the reviews, swapping reviewers as he\u0027s on vacation now.",
       "revId": "a9b75e2f2beb03803387a0079cdde4ceb8320dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321fabb7_e8109413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-11T18:43:08Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a9b75e2f2beb03803387a0079cdde4ceb8320dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
