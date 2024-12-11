@@ -162,6 +162,30 @@
       },
       "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958c7bc8_0f33ccf1",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-11T04:25:02Z",
+      "side": 1,
+      "message": "Isn\u0027t this incorrect for 3D images now?",
+      "parentUuid": "4681e8bc_fc29f2b1",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
