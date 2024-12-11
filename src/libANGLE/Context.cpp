@@ -713,34 +713,34 @@ void Context::initializeDefaultResources()
     // In order that access to these initial textures not be lost, they are treated as texture
     // objects all of whose names are 0.
 
-    Texture *zeroTexture2D = new Texture(mImplementation.get(), {0}, TextureType::_2D);
+    Texture *zeroTexture2D = new Texture(mImplementation.get(), {0}, TextureType::_2D, id());
     mZeroTextures[TextureType::_2D].set(this, zeroTexture2D);
 
-    Texture *zeroTextureCube = new Texture(mImplementation.get(), {0}, TextureType::CubeMap);
+    Texture *zeroTextureCube = new Texture(mImplementation.get(), {0}, TextureType::CubeMap, id());
     mZeroTextures[TextureType::CubeMap].set(this, zeroTextureCube);
 
     if (getClientVersion() >= Version(3, 0) || mSupportedExtensions.texture3DOES)
     {
-        Texture *zeroTexture3D = new Texture(mImplementation.get(), {0}, TextureType::_3D);
+        Texture *zeroTexture3D = new Texture(mImplementation.get(), {0}, TextureType::_3D, id());
         mZeroTextures[TextureType::_3D].set(this, zeroTexture3D);
     }
     if (getClientVersion() >= Version(3, 0))
     {
         Texture *zeroTexture2DArray =
-            new Texture(mImplementation.get(), {0}, TextureType::_2DArray);
+            new Texture(mImplementation.get(), {0}, TextureType::_2DArray, id());
         mZeroTextures[TextureType::_2DArray].set(this, zeroTexture2DArray);
     }
     if (getClientVersion() >= Version(3, 1) || mSupportedExtensions.textureMultisampleANGLE)
     {
         Texture *zeroTexture2DMultisample =
-            new Texture(mImplementation.get(), {0}, TextureType::_2DMultisample);
+            new Texture(mImplementation.get(), {0}, TextureType::_2DMultisample, id());
         mZeroTextures[TextureType::_2DMultisample].set(this, zeroTexture2DMultisample);
     }
     if (getClientVersion() >= Version(3, 2) ||
         mSupportedExtensions.textureStorageMultisample2dArrayOES)
     {
         Texture *zeroTexture2DMultisampleArray =
-            new Texture(mImplementation.get(), {0}, TextureType::_2DMultisampleArray);
+            new Texture(mImplementation.get(), {0}, TextureType::_2DMultisampleArray, id());
         mZeroTextures[TextureType::_2DMultisampleArray].set(this, zeroTexture2DMultisampleArray);
     }
 
@@ -760,20 +760,21 @@ void Context::initializeDefaultResources()
     if (getClientVersion() >= Version(3, 2) || mSupportedExtensions.textureCubeMapArrayAny())
     {
         Texture *zeroTextureCubeMapArray =
-            new Texture(mImplementation.get(), {0}, TextureType::CubeMapArray);
+            new Texture(mImplementation.get(), {0}, TextureType::CubeMapArray, id());
         mZeroTextures[TextureType::CubeMapArray].set(this, zeroTextureCubeMapArray);
     }
 
     if (getClientVersion() >= Version(3, 2) || mSupportedExtensions.textureBufferAny())
     {
-        Texture *zeroTextureBuffer = new Texture(mImplementation.get(), {0}, TextureType::Buffer);
+        Texture *zeroTextureBuffer =
+            new Texture(mImplementation.get(), {0}, TextureType::Buffer, id());
         mZeroTextures[TextureType::Buffer].set(this, zeroTextureBuffer);
     }
 
     if (mSupportedExtensions.textureRectangleANGLE)
     {
         Texture *zeroTextureRectangle =
-            new Texture(mImplementation.get(), {0}, TextureType::Rectangle);
+            new Texture(mImplementation.get(), {0}, TextureType::Rectangle, id());
         mZeroTextures[TextureType::Rectangle].set(this, zeroTextureRectangle);
     }
 
@@ -781,7 +782,7 @@ void Context::initializeDefaultResources()
         mSupportedExtensions.EGLStreamConsumerExternalNV)
     {
         Texture *zeroTextureExternal =
-            new Texture(mImplementation.get(), {0}, TextureType::External);
+            new Texture(mImplementation.get(), {0}, TextureType::External, id());
         mZeroTextures[TextureType::External].set(this, zeroTextureExternal);
     }
 
@@ -791,7 +792,7 @@ void Context::initializeDefaultResources()
     if (mSupportedExtensions.videoTextureWEBGL)
     {
         Texture *zeroTextureVideoImage =
-            new Texture(mImplementation.get(), {0}, TextureType::VideoImage);
+            new Texture(mImplementation.get(), {0}, TextureType::VideoImage, id());
         mZeroTextures[TextureType::VideoImage].set(this, zeroTextureVideoImage);
     }
 
@@ -1462,8 +1463,8 @@ void Context::bindTexture(TextureType target, TextureID handle)
     }
     else
     {
-        texture =
-            mState.mTextureManager->checkTextureAllocation(mImplementation.get(), handle, target);
+        texture = mState.mTextureManager->checkTextureAllocation(mImplementation.get(), handle,
+                                                                 target, id());
     }
 
     ASSERT(texture);
@@ -1513,7 +1514,7 @@ void Context::bindVertexBuffer(GLuint bindingIndex,
                                GLsizei stride)
 {
     Buffer *buffer =
-        mState.mBufferManager->checkBufferAllocation(mImplementation.get(), bufferHandle);
+        mState.mBufferManager->checkBufferAllocation(mImplementation.get(), bufferHandle, id());
     mState.bindVertexBuffer(this, bindingIndex, buffer, offset, stride);
     mStateCache.onVertexArrayStateChange(this);
 }
@@ -6302,7 +6303,8 @@ void Context::bindBufferRange(BufferBinding target,
                               GLintptr offset,
                               GLsizeiptr size)
 {
-    Buffer *object = mState.mBufferManager->checkBufferAllocation(mImplementation.get(), buffer);
+    Buffer *object =
+        mState.mBufferManager->checkBufferAllocation(mImplementation.get(), buffer, id());
     ANGLE_CONTEXT_TRY(mState.setIndexedBufferBinding(this, target, index, object, offset, size));
     if (target == BufferBinding::Uniform)
     {
@@ -6348,7 +6350,7 @@ void Context::bindRenderbuffer(GLenum target, RenderbufferID renderbuffer)
 {
     ASSERT(target == GL_RENDERBUFFER);
     Renderbuffer *object = mState.mRenderbufferManager->checkRenderbufferAllocation(
-        mImplementation.get(), renderbuffer);
+        mImplementation.get(), renderbuffer, id());
     mState.setRenderbufferBinding(this, object);
 }
 
@@ -10101,9 +10103,9 @@ size_t Context::getMemoryUsage() const
 {
     size_t memoryUsage = 0;
 
-    memoryUsage += mState.mBufferManager->getTotalMemorySize();
-    memoryUsage += mState.mRenderbufferManager->getTotalMemorySize();
-    memoryUsage += mState.mTextureManager->getTotalMemorySize();
+    memoryUsage += mState.mBufferManager->getTotalMemoryAllocatedByContext(id());
+    memoryUsage += mState.mRenderbufferManager->getTotalMemoryAllocatedByContext(id());
+    memoryUsage += mState.mTextureManager->getTotalMemoryAllocatedByContext(id());
 
     return memoryUsage;
 }
