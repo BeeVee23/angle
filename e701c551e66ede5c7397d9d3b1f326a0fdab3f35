@@ -34,6 +34,24 @@
       "parentUuid": "52f1e587_7797dca5",
       "revId": "e701c551e66ede5c7397d9d3b1f326a0fdab3f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebb1350_7100f60e",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-11T05:08:38Z",
+      "side": 1,
+      "message": "It should be fixed by https://chromium-review.googlesource.com/c/angle/angle/+/6072350 no?",
+      "parentUuid": "223a54c0_cf118293",
+      "revId": "e701c551e66ede5c7397d9d3b1f326a0fdab3f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
