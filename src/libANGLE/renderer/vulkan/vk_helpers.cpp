@@ -47,25 +47,40 @@ constexpr VkClearDepthStencilValue kRobustInitDepthStencilValue = {1.0f, 0};
 constexpr VkImageAspectFlags kDepthStencilAspects =
     VK_IMAGE_ASPECT_STENCIL_BIT | VK_IMAGE_ASPECT_DEPTH_BIT;
 
-constexpr angle::PackedEnumMap<PipelineStage, VkPipelineStageFlagBits> kPipelineStageFlagBitMap = {
-    {PipelineStage::TopOfPipe, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT},
-    {PipelineStage::DrawIndirect, VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT},
-    {PipelineStage::VertexInput, VK_PIPELINE_STAGE_VERTEX_INPUT_BIT},
-    {PipelineStage::VertexShader, VK_PIPELINE_STAGE_VERTEX_SHADER_BIT},
-    {PipelineStage::TessellationControl, VK_PIPELINE_STAGE_TESSELLATION_CONTROL_SHADER_BIT},
-    {PipelineStage::TessellationEvaluation, VK_PIPELINE_STAGE_TESSELLATION_EVALUATION_SHADER_BIT},
-    {PipelineStage::GeometryShader, VK_PIPELINE_STAGE_GEOMETRY_SHADER_BIT},
-    {PipelineStage::TransformFeedback, VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT},
+struct BufferMemoryBarrierData
+{
+    VkPipelineStageFlagBits stageFlagBit;
+    // EventStage::InvalidEnum indicates use pipelineBarrier
+    EventStage eventStage;
+};
+constexpr angle::PackedEnumMap<PipelineStage, BufferMemoryBarrierData> kBufferMemoryBarrierData = {
+    {PipelineStage::TopOfPipe, {VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, EventStage::InvalidEnum}},
+    {PipelineStage::DrawIndirect, {VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT, EventStage::DrawIndirect}},
+    {PipelineStage::VertexInput, {VK_PIPELINE_STAGE_VERTEX_INPUT_BIT, EventStage::VertexInput}},
+    {PipelineStage::VertexShader, {VK_PIPELINE_STAGE_VERTEX_SHADER_BIT, EventStage::VertexShader}},
+    {PipelineStage::TessellationControl,
+     {VK_PIPELINE_STAGE_TESSELLATION_CONTROL_SHADER_BIT, EventStage::InvalidEnum}},
+    {PipelineStage::TessellationEvaluation,
+     {VK_PIPELINE_STAGE_TESSELLATION_EVALUATION_SHADER_BIT, EventStage::InvalidEnum}},
+    {PipelineStage::GeometryShader,
+     {VK_PIPELINE_STAGE_GEOMETRY_SHADER_BIT, EventStage::InvalidEnum}},
+    {PipelineStage::TransformFeedback,
+     {VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT, EventStage::TransformFeedbackWrite}},
     {PipelineStage::FragmentShadingRate,
-     VK_PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR},
-    {PipelineStage::EarlyFragmentTest, VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT},
-    {PipelineStage::FragmentShader, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT},
-    {PipelineStage::LateFragmentTest, VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT},
-    {PipelineStage::ColorAttachmentOutput, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT},
-    {PipelineStage::ComputeShader, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT},
-    {PipelineStage::Transfer, VK_PIPELINE_STAGE_TRANSFER_BIT},
-    {PipelineStage::BottomOfPipe, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT},
-    {PipelineStage::Host, VK_PIPELINE_STAGE_HOST_BIT}};
+     {VK_PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR, EventStage::InvalidEnum}},
+    {PipelineStage::EarlyFragmentTest,
+     {VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT, EventStage::InvalidEnum}},
+    {PipelineStage::FragmentShader,
+     {VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, EventStage::FragmentShader}},
+    {PipelineStage::LateFragmentTest,
+     {VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT, EventStage::InvalidEnum}},
+    {PipelineStage::ColorAttachmentOutput,
+     {VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, EventStage::InvalidEnum}},
+    {PipelineStage::ComputeShader,
+     {VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, EventStage::ComputeShader}},
+    {PipelineStage::Transfer, {VK_PIPELINE_STAGE_TRANSFER_BIT, EventStage::InvalidEnum}},
+    {PipelineStage::BottomOfPipe, {VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, EventStage::InvalidEnum}},
+    {PipelineStage::Host, {VK_PIPELINE_STAGE_HOST_BIT, EventStage::InvalidEnum}}};
 
 constexpr gl::ShaderMap<PipelineStage> kPipelineStageShaderMap = {
     {gl::ShaderType::Vertex, PipelineStage::VertexShader},
@@ -1826,24 +1841,6 @@ void CommandBufferHelperCommon::assertCanBeRecycledImpl()
     ASSERT(!DerivedT::ExecutesInline() || derived->getCommandBuffer().empty());
 }
 
-void CommandBufferHelperCommon::bufferWrite(VkAccessFlags writeAccessType,
-                                            PipelineStage writeStage,
-                                            BufferHelper *buffer)
-{
-    buffer->setWriteQueueSerial(mQueueSerial);
-
-    VkPipelineStageFlagBits stageBits = kPipelineStageFlagBitMap[writeStage];
-    buffer->recordWriteBarrier(writeAccessType, stageBits, writeStage, &mPipelineBarriers);
-
-    // Make sure host-visible buffer writes result in a barrier inserted at the end of the frame to
-    // make the results visible to the host.  The buffer may be mapped by the application in the
-    // future.
-    if (buffer->isHostVisible())
-    {
-        mIsAnyHostVisibleBufferWritten = true;
-    }
-}
-
 void CommandBufferHelperCommon::executeBarriers(Renderer *renderer, CommandsState *commandsState)
 {
     // Add ANI semaphore to the command submission.
@@ -1857,12 +1854,14 @@ void CommandBufferHelperCommon::executeBarriers(Renderer *renderer, CommandsStat
     mEventBarriers.execute(renderer, &commandsState->primaryCommands);
 }
 
-void CommandBufferHelperCommon::bufferReadImpl(VkAccessFlags readAccessType,
+void CommandBufferHelperCommon::bufferReadImpl(Context *context,
+                                               VkAccessFlags readAccessType,
                                                PipelineStage readStage,
                                                BufferHelper *buffer)
 {
-    VkPipelineStageFlagBits stageBits = kPipelineStageFlagBitMap[readStage];
-    buffer->recordReadBarrier(readAccessType, stageBits, readStage, &mPipelineBarriers);
+    VkPipelineStageFlagBits stageBits = kBufferMemoryBarrierData[readStage].stageFlagBit;
+    buffer->recordReadBarrier(context, readAccessType, stageBits, readStage, &mPipelineBarriers,
+                              &mEventBarriers, &mRefCountedEventCollector);
     ASSERT(!usesBufferForWrite(*buffer));
 }
 
@@ -1875,6 +1874,27 @@ void CommandBufferHelperCommon::imageReadImpl(Context *context,
     if (image->isReadBarrierNecessary(context->getRenderer(), imageLayout))
     {
         updateImageLayoutAndBarrier(context, image, aspectFlags, imageLayout, barrierType);
+    }
+}
+
+void CommandBufferHelperCommon::bufferWriteImpl(Context *context,
+                                                VkAccessFlags writeAccessType,
+                                                PipelineStage writeStage,
+                                                BufferHelper *buffer)
+{
+    buffer->setWriteQueueSerial(mQueueSerial);
+    buffer->updatePipelineStageWriteHistory(writeStage);
+
+    VkPipelineStageFlagBits stageBits = kBufferMemoryBarrierData[writeStage].stageFlagBit;
+    buffer->recordWriteBarrier(context, writeAccessType, stageBits, writeStage, &mPipelineBarriers,
+                               &mEventBarriers, &mRefCountedEventCollector);
+
+    // Make sure host-visible buffer writes result in a barrier inserted at the end of the frame to
+    // make the results visible to the host.  The buffer may be mapped by the application in the
+    // future.
+    if (buffer->isHostVisible())
+    {
+        mIsAnyHostVisibleBufferWritten = true;
     }
 }
 
@@ -2011,6 +2031,32 @@ angle::Result OutsideRenderPassCommandBufferHelper::reset(
     mQueueSerial = QueueSerial();
 
     return initializeCommandBuffer(context);
+}
+
+void OutsideRenderPassCommandBufferHelper::bufferRead(Context *context,
+                                                      VkAccessFlags readAccessType,
+                                                      PipelineStage readStage,
+                                                      BufferHelper *buffer)
+{
+    bufferReadImpl(context, readAccessType, readStage, buffer);
+    setBufferReadQueueSerial(buffer);
+}
+
+void OutsideRenderPassCommandBufferHelper::bufferRead(Context *context,
+                                                      VkAccessFlags readAccessType,
+                                                      const gl::ShaderBitSet &readShaderStages,
+                                                      BufferHelper *buffer)
+{
+    bufferReadImpl(context, readAccessType, readShaderStages, buffer);
+    setBufferReadQueueSerial(buffer);
+}
+
+void OutsideRenderPassCommandBufferHelper::bufferWrite(Context *context,
+                                                       VkAccessFlags writeAccessType,
+                                                       PipelineStage writeStage,
+                                                       BufferHelper *buffer)
+{
+    bufferWriteImpl(context, writeAccessType, writeStage, buffer);
 }
 
 void OutsideRenderPassCommandBufferHelper::imageRead(Context *context,
@@ -2321,6 +2367,42 @@ angle::Result RenderPassCommandBufferHelper::reset(
     mQueueSerial = QueueSerial();
 
     return initializeCommandBuffer(context);
+}
+
+void RenderPassCommandBufferHelper::bufferRead(Context *context,
+                                               VkAccessFlags readAccessType,
+                                               PipelineStage readStage,
+                                               BufferHelper *buffer)
+{
+    bufferReadImpl(context, readAccessType, readStage, buffer);
+    setBufferReadQueueSerial(buffer);
+
+    if (context->getFeatures().useVkEventForImageBarrier.enabled)
+    {
+        buffer->setCurrentRefCountedEvent(context, readStage, mRefCountedEvents);
+    }
+}
+
+void RenderPassCommandBufferHelper::bufferRead(Context *context,
+                                               VkAccessFlags readAccessType,
+                                               const gl::ShaderBitSet &readShaderStages,
+                                               BufferHelper *buffer)
+{
+    bufferReadImpl(context, readAccessType, readShaderStages, buffer);
+    setBufferReadQueueSerial(buffer);
+}
+
+void RenderPassCommandBufferHelper::bufferWrite(Context *context,
+                                                VkAccessFlags writeAccessType,
+                                                PipelineStage writeStage,
+                                                BufferHelper *buffer)
+{
+    bufferWriteImpl(context, writeAccessType, writeStage, buffer);
+
+    if (context->getFeatures().useVkEventForImageBarrier.enabled)
+    {
+        buffer->setCurrentRefCountedEvent(context, writeStage, mRefCountedEvents);
+    }
 }
 
 void RenderPassCommandBufferHelper::imageRead(ContextVk *contextVk,
@@ -5792,18 +5874,32 @@ bool BufferHelper::isReleasedToExternal() const
     return mIsReleasedToExternal;
 }
 
-void BufferHelper::recordReadBarrier(VkAccessFlags readAccessType,
+void BufferHelper::recordReadBarrier(Context *context,
+                                     VkAccessFlags readAccessType,
                                      VkPipelineStageFlags readStage,
                                      PipelineStage stageIndex,
-                                     PipelineBarrierArray *barriers)
+                                     PipelineBarrierArray *pipelineBarriers,
+                                     EventBarrierArray *eventBarriers,
+                                     RefCountedEventCollector *eventCollector)
 {
-    // If there was a prior write and we are making a read that is either a new access type or from
-    // a new stage, we need a barrier
-    if (mCurrentWriteAccess != 0 && (((mCurrentReadAccess & readAccessType) != readAccessType) ||
-                                     ((mCurrentReadStages & readStage) != readStage)))
+    if (mCurrentEvent.valid())
     {
-        barriers->mergeMemoryBarrier(stageIndex, mCurrentWriteStages, readStage,
-                                     mCurrentWriteAccess, readAccessType);
+        eventBarriers->addMemoryEvent(context->getRenderer(), mCurrentEvent, readStage,
+                                      readAccessType);
+        // Garbage collect the event, which tracks GPU completion automatically.
+        eventCollector->emplace_back(std::move(mCurrentEvent));
+    }
+    else
+    {
+        // If there was a prior write and we are making a read that is either a new access type or
+        // from a new stage, we need a barrier
+        if (mCurrentWriteAccess != 0 &&
+            (((mCurrentReadAccess & readAccessType) != readAccessType) ||
+             ((mCurrentReadStages & readStage) != readStage)))
+        {
+            pipelineBarriers->mergeMemoryBarrier(stageIndex, mCurrentWriteStages, readStage,
+                                                 mCurrentWriteAccess, readAccessType);
+        }
     }
 
     // Accumulate new read usage.
@@ -5811,20 +5907,33 @@ void BufferHelper::recordReadBarrier(VkAccessFlags readAccessType,
     mCurrentReadStages |= readStage;
 }
 
-void BufferHelper::recordWriteBarrier(VkAccessFlags writeAccessType,
+void BufferHelper::recordWriteBarrier(Context *context,
+                                      VkAccessFlags writeAccessType,
                                       VkPipelineStageFlags writeStage,
                                       PipelineStage stageIndex,
-                                      PipelineBarrierArray *barriers)
+                                      PipelineBarrierArray *pipelineBarriers,
+                                      EventBarrierArray *eventBarriers,
+                                      RefCountedEventCollector *eventCollector)
 {
-    // We don't need to check mCurrentReadStages here since if it is not zero, mCurrentReadAccess
-    // must not be zero as well. stage is finer grain than accessType.
-    ASSERT((!mCurrentReadStages && !mCurrentReadAccess) ||
-           (mCurrentReadStages && mCurrentReadAccess));
-    if (mCurrentReadAccess != 0 || mCurrentWriteAccess != 0)
+    if (mCurrentEvent.valid())
     {
-        VkPipelineStageFlags srcStageMask = mCurrentWriteStages | mCurrentReadStages;
-        barriers->mergeMemoryBarrier(stageIndex, srcStageMask, writeStage, mCurrentWriteAccess,
-                                     writeAccessType);
+        eventBarriers->addMemoryEvent(context->getRenderer(), mCurrentEvent, writeStage,
+                                      writeAccessType);
+        // Garbage collect the event, which tracks GPU completion automatically.
+        eventCollector->emplace_back(std::move(mCurrentEvent));
+    }
+    else
+    {
+        // We don't need to check mCurrentReadStages here since if it is not zero,
+        // mCurrentReadAccess must not be zero as well. stage is finer grain than accessType.
+        ASSERT((!mCurrentReadStages && !mCurrentReadAccess) ||
+               (mCurrentReadStages && mCurrentReadAccess));
+        if (mCurrentReadAccess != 0 || mCurrentWriteAccess != 0)
+        {
+            VkPipelineStageFlags srcStageMask = mCurrentWriteStages | mCurrentReadStages;
+            pipelineBarriers->mergeMemoryBarrier(stageIndex, srcStageMask, writeStage,
+                                                 mCurrentWriteAccess, writeAccessType);
+        }
     }
 
     // Reset usages on the new write.
@@ -5832,6 +5941,47 @@ void BufferHelper::recordWriteBarrier(VkAccessFlags writeAccessType,
     mCurrentReadAccess  = 0;
     mCurrentWriteStages = writeStage;
     mCurrentReadStages  = 0;
+}
+
+void BufferHelper::setCurrentRefCountedEvent(Context *context,
+                                             PipelineStage pipelineStage,
+                                             EventMaps &eventMaps)
+{
+    ASSERT(context->getFeatures().useVkEventForImageBarrier.enabled);
+
+    // If there is already an event, release it first.
+    mCurrentEvent.release(context);
+
+    // VkCmdSetEvent can remove the unnecessary GPU pipeline bubble that comes from false dependency
+    // between fragment and vertex/transfer/compute stages. But it also comes with higher overhead.
+    // In order to strike the balance, right now we only trak it with VkEvent if it ever written by
+    // transform feedback.
+    if (mTransformFeedbackWriteHeuristicBits.none())
+    {
+        return;
+    }
+
+    EventStage eventStage = kBufferMemoryBarrierData[pipelineStage].eventStage;
+    // Limit to pipeline stages that transform feedback buffer likely will be used.
+    if (eventStage == EventStage::InvalidEnum)
+    {
+        return;
+    }
+
+    // Create the event if we have not yet so. Otherwise just use the already created event.
+    if (!eventMaps.map[eventStage].valid())
+    {
+        if (!eventMaps.map[eventStage].init(context, eventStage))
+        {
+            // If VkEvent creation fail, we fallback to pipelineBarrier
+            return;
+        }
+        eventMaps.mask.set(eventStage);
+    }
+
+    // Copy the event to mCurrentEvent so that we can wait for it in future. This will add extra
+    // refcount to the underlying VkEvent.
+    mCurrentEvent = eventMaps.map[eventStage];
 }
 
 void BufferHelper::fillWithColor(const angle::Color<uint8_t> &color,
