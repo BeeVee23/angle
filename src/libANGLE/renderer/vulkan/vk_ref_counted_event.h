@@ -106,7 +106,8 @@ static constexpr PipelineStageAccessHeuristic kPipelineStageAccessPreFragmentOnl
 // strict rules that waitEvent and setEvent must have matching VkPipelineStageFlags, it is desirable
 // to keep VkEvent per VkPipelineStageFlags combination. This enum table enumerates all possible
 // pipeline stage combinations that VkEvent used with. The enum maps to VkPipelineStageFlags via
-// Renderer::getPipelineStageMask call.
+// Renderer::getPipelineStageMask call. All stages are for images except TransformFeedbackWrite
+// which is for buffer.
 enum class EventStage : uint32_t
 {
     Transfer                                          = 0,
@@ -124,8 +125,12 @@ enum class EventStage : uint32_t
     AllFragmentTestAndFragmentShader                  = 12,
     AllFragmentTestAndAllShaders                      = 13,
     TransferAndComputeShader                          = 14,
-    InvalidEnum                                       = 15,
-    EnumCount                                         = InvalidEnum,
+    // For buffers only
+    DrawIndirect           = 15,
+    VertexInput            = 16,
+    TransformFeedbackWrite = 17,
+    InvalidEnum            = 18,
+    EnumCount              = InvalidEnum,
 };
 
 // Initialize EventStage to VkPipelineStageFlags mapping table.
@@ -209,6 +214,7 @@ class RefCountedEvent final
     void destroy(VkDevice device);
 
     bool valid() const { return mHandle != nullptr; }
+    operator bool() const { return valid(); }
 
     // Only intended for assertion in recycler
     bool validAndNoReference() const { return mHandle != nullptr && !mHandle->isReferenced(); }
@@ -238,8 +244,54 @@ class RefCountedEvent final
 using RefCountedEventCollector = std::deque<RefCountedEvent>;
 
 // Tracks a list of RefCountedEvents per EventStage.
-struct EventMaps
+class EventMaps final
 {
+  public:
+    EventMaps &operator=(EventMaps &&other)
+    {
+        for (EventStage stage : other.mask)
+        {
+            map[stage] = std::move(other.map[stage]);
+        }
+        mask = std::move(other.mask);
+        other.mask.reset();
+        vkEvents = std::move(other.vkEvents);
+        return *this;
+    }
+
+    void release(Renderer *renderer);
+    void release(Context *context);
+
+    void releaseEventWithStage(Context *context, EventStage eventStage)
+    {
+        if (mask[eventStage])
+        {
+            map[eventStage].release(context);
+            mask.reset(eventStage);
+        }
+    }
+    void setEventWithStage(EventStage eventStage, const RefCountedEvent &event)
+    {
+        ASSERT(!map[eventStage].valid());
+        map[eventStage] = event;
+        mask.set(eventStage);
+    }
+
+    bool initEventWithStage(Context *context, EventStage eventStage)
+    {
+        if (!map[eventStage].init(context, eventStage))
+        {
+            // If VkEvent creation fail, we fallback to pipelineBarrier
+            return false;
+        }
+        mask.set(eventStage);
+        return true;
+    }
+
+    operator bool() const { return mask.any(); }
+    bool hasEventWithStage(EventStage eventStage) const { return mask[eventStage]; }
+
+  public:
     angle::PackedEnumMap<EventStage, RefCountedEvent> map;
     // The mask is used to accelerate the loop of map
     angle::PackedEnumBitSet<EventStage, uint64_t> mask;
@@ -504,6 +556,16 @@ class EventBarrierArray final
                         const RefCountedEvent &waitEvent,
                         VkPipelineStageFlags dstStageMask,
                         VkAccessFlags dstAccess);
+
+    void addBufferReadEvent(Renderer *renderer,
+                            const RefCountedEvent &readEvent,
+                            VkPipelineStageFlags dstStageMask,
+                            VkAccessFlags dstAccess);
+
+    void addBufferWriteEvent(Renderer *renderer,
+                             const RefCountedEvent &writeEvent,
+                             VkPipelineStageFlags dstStageMask,
+                             VkAccessFlags dstAccess);
 
     void addImageEvent(Renderer *renderer,
                        const RefCountedEvent &waitEvent,
