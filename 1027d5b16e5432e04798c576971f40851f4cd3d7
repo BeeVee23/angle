@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "234ab41f_bfadb341",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-11T21:56:32Z",
+      "side": 1,
+      "message": "I figured GC is common enough, done",
+      "parentUuid": "b9785c6b_6366b8c3",
+      "range": {
+        "startLine": 382,
+        "startChar": 39,
+        "endLine": 382,
+        "endChar": 41
+      },
+      "revId": "1027d5b16e5432e04798c576971f40851f4cd3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05645b94_c1ed7c9c",
@@ -136,6 +160,30 @@
           ]
         }
       ],
+      "revId": "1027d5b16e5432e04798c576971f40851f4cd3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2826031_334ba786",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-11T21:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05645b94_c1ed7c9c",
+      "range": {
+        "startLine": 135,
+        "startChar": 25,
+        "endLine": 135,
+        "endChar": 31
+      },
       "revId": "1027d5b16e5432e04798c576971f40851f4cd3d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
