@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4eb9ec9_38991d91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-11T05:03:10Z",
+      "side": 1,
+      "message": "We made `appBasedFeatureOverrides` intentionally empty for downstream to fill in and avoid getting merge conflicts. I\u0027d rather we didn\u0027t start putting stuff in it.\n\nAt the same time, we always operated on the assumption that whenever we _do_ do app workarounds, that the workarounds aren\u0027t baked in code, so this function should always be unused in upstream anyway. Isn\u0027t that the feature you are working on? 😊",
+      "revId": "e602e3b87057c267e2a27f08ca878cd6de6d453e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
