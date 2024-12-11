@@ -416,6 +416,12 @@ CallCapture ParseCallCapture(const Token &nameToken,
             ParseParameters<std::remove_pointer<PFNEGLMAKECURRENTPROC>::type>(paramTokens, strings);
         return CallCapture(EntryPoint::EGLMakeCurrent, std::move(params));
     }
+    if (strcmp(nameToken, "eglMemoryDumpANGLE") == 0)
+    {
+        ParamBuffer params = ParseParameters<std::remove_pointer<PFNEGLMEMORYDUMPANGLEPROC>::type>(
+            paramTokens, strings);
+        return CallCapture(EntryPoint::EGLMemoryDumpANGLE, std::move(params));
+    }
     if (strcmp(nameToken, "eglPostSubBufferNV") == 0)
     {
         ParamBuffer params = ParseParameters<std::remove_pointer<PFNEGLPOSTSUBBUFFERNVPROC>::type>(

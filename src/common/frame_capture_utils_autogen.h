@@ -47,6 +47,8 @@ enum class ParamType
     TEGLImage,
     TEGLImageKHR,
     TEGLLabelKHR,
+    TEGLMEMDUMPADDOBJECT,
+    TEGLMEMDUMPADDSTRINGPROPERTY,
     TEGLNativeDisplayType,
     TEGLNativePixmapType,
     TEGLNativeWindowType,
@@ -182,7 +184,7 @@ enum class ParamType
     TvoidPointerPointer,
 };
 
-constexpr uint32_t kParamTypeCount = 163;
+constexpr uint32_t kParamTypeCount = 165;
 
 union ParamValue
 {
@@ -216,6 +218,8 @@ union ParamValue
     EGLImage EGLImageVal;
     EGLImageKHR EGLImageKHRVal;
     EGLLabelKHR EGLLabelKHRVal;
+    EGLMEMDUMPADDOBJECT EGLMEMDUMPADDOBJECTVal;
+    EGLMEMDUMPADDSTRINGPROPERTY EGLMEMDUMPADDSTRINGPROPERTYVal;
     EGLNativeDisplayType EGLNativeDisplayTypeVal;
     EGLNativePixmapType EGLNativePixmapTypeVal;
     EGLNativeWindowType EGLNativeWindowTypeVal;
@@ -549,6 +553,20 @@ template <>
 inline EGLLabelKHR GetParamVal<ParamType::TEGLLabelKHR, EGLLabelKHR>(const ParamValue &value)
 {
     return value.EGLLabelKHRVal;
+}
+
+template <>
+inline EGLMEMDUMPADDOBJECT GetParamVal<ParamType::TEGLMEMDUMPADDOBJECT, EGLMEMDUMPADDOBJECT>(
+    const ParamValue &value)
+{
+    return value.EGLMEMDUMPADDOBJECTVal;
+}
+
+template <>
+inline EGLMEMDUMPADDSTRINGPROPERTY GetParamVal<ParamType::TEGLMEMDUMPADDSTRINGPROPERTY,
+                                               EGLMEMDUMPADDSTRINGPROPERTY>(const ParamValue &value)
+{
+    return value.EGLMEMDUMPADDSTRINGPROPERTYVal;
 }
 
 template <>
@@ -1499,6 +1517,10 @@ T AccessParamValue(ParamType paramType, const ParamValue &value)
             return GetParamVal<ParamType::TEGLImageKHR, T>(value);
         case ParamType::TEGLLabelKHR:
             return GetParamVal<ParamType::TEGLLabelKHR, T>(value);
+        case ParamType::TEGLMEMDUMPADDOBJECT:
+            return GetParamVal<ParamType::TEGLMEMDUMPADDOBJECT, T>(value);
+        case ParamType::TEGLMEMDUMPADDSTRINGPROPERTY:
+            return GetParamVal<ParamType::TEGLMEMDUMPADDSTRINGPROPERTY, T>(value);
         case ParamType::TEGLNativeDisplayType:
             return GetParamVal<ParamType::TEGLNativeDisplayType, T>(value);
         case ParamType::TEGLNativePixmapType:
@@ -1960,6 +1982,21 @@ template <>
 inline void SetParamVal<ParamType::TEGLLabelKHR>(EGLLabelKHR valueIn, ParamValue *valueOut)
 {
     valueOut->EGLLabelKHRVal = valueIn;
+}
+
+template <>
+inline void SetParamVal<ParamType::TEGLMEMDUMPADDOBJECT>(EGLMEMDUMPADDOBJECT valueIn,
+                                                         ParamValue *valueOut)
+{
+    valueOut->EGLMEMDUMPADDOBJECTVal = valueIn;
+}
+
+template <>
+inline void SetParamVal<ParamType::TEGLMEMDUMPADDSTRINGPROPERTY>(
+    EGLMEMDUMPADDSTRINGPROPERTY valueIn,
+    ParamValue *valueOut)
+{
+    valueOut->EGLMEMDUMPADDSTRINGPROPERTYVal = valueIn;
 }
 
 template <>
@@ -2916,6 +2953,12 @@ void InitParamValue(ParamType paramType, T valueIn, ParamValue *valueOut)
             break;
         case ParamType::TEGLLabelKHR:
             SetParamVal<ParamType::TEGLLabelKHR>(valueIn, valueOut);
+            break;
+        case ParamType::TEGLMEMDUMPADDOBJECT:
+            SetParamVal<ParamType::TEGLMEMDUMPADDOBJECT>(valueIn, valueOut);
+            break;
+        case ParamType::TEGLMEMDUMPADDSTRINGPROPERTY:
+            SetParamVal<ParamType::TEGLMEMDUMPADDSTRINGPROPERTY>(valueIn, valueOut);
             break;
         case ParamType::TEGLNativeDisplayType:
             SetParamVal<ParamType::TEGLNativeDisplayType>(valueIn, valueOut);

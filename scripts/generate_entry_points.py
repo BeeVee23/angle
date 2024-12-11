@@ -1061,6 +1061,8 @@ FORMAT_DICT = {
     "EGLImageKHR": POINTER_FORMAT,
     "EGLStreamKHR": POINTER_FORMAT,
     "EGLFrameTokenANGLE": HEX_LONG_LONG_FORMAT,
+    "EGLMEMDUMPADDOBJECT": POINTER_FORMAT,
+    "EGLMEMDUMPADDSTRINGPROPERTY": POINTER_FORMAT,
     # CL-specific types
     "size_t": "%zu",
     "cl_char": "%hhd",

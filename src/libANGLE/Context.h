@@ -828,6 +828,9 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     bool areBlobCacheFuncsSet() const;
 
     size_t getMemoryUsage() const;
+    void dumpMemory(EGLMEMDUMPADDOBJECT addObjectFunc,
+                    EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                    void *userdata) const;
 
   private:
     void initializeDefaultResources();

@@ -142,6 +142,11 @@ ScopedContextMutexLock GetContextLock_QueryDisplayAttribANGLE(Thread *thread,
                                                               egl::Display *dpyPacked,
                                                               EGLint attribute);
 
+// EGL_ANGLE_memory_usage_report
+ScopedContextMutexLock GetContextLock_MemoryDumpANGLE(Thread *thread,
+                                                      egl::Display *dpyPacked,
+                                                      gl::ContextID contextPacked);
+
 // EGL_ANGLE_metal_shared_event_sync
 ScopedContextMutexLock GetContextLock_CopyMetalSharedEventANGLE(Thread *thread,
                                                                 egl::Display *dpyPacked);

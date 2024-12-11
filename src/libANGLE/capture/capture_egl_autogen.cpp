@@ -1128,6 +1128,26 @@ CallCapture CaptureQueryDisplayAttribANGLE(egl::Thread *thread,
     return CallCapture(angle::EntryPoint::EGLQueryDisplayAttribANGLE, std::move(paramBuffer));
 }
 
+CallCapture CaptureMemoryDumpANGLE(egl::Thread *thread,
+                                   bool isCallValid,
+                                   egl::Display *dpyPacked,
+                                   gl::ContextID contextPacked,
+                                   EGLMEMDUMPADDOBJECT addObjectFunc,
+                                   EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                                   void *userdata)
+{
+    ParamBuffer paramBuffer;
+
+    paramBuffer.addValueParam("dpyPacked", ParamType::Tegl_DisplayPointer, dpyPacked);
+    paramBuffer.addValueParam("contextPacked", ParamType::TContextID, contextPacked);
+    paramBuffer.addValueParam("addObjectFunc", ParamType::TEGLMEMDUMPADDOBJECT, addObjectFunc);
+    paramBuffer.addValueParam("addStringPropertyFunc", ParamType::TEGLMEMDUMPADDSTRINGPROPERTY,
+                              addStringPropertyFunc);
+    paramBuffer.addValueParam("userdata", ParamType::TvoidPointer, userdata);
+
+    return CallCapture(angle::EntryPoint::EGLMemoryDumpANGLE, std::move(paramBuffer));
+}
+
 CallCapture CaptureCopyMetalSharedEventANGLE(egl::Thread *thread,
                                              bool isCallValid,
                                              egl::Display *dpyPacked,

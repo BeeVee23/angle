@@ -412,6 +412,14 @@ ANGLE_INLINE ScopedContextMutexLock GetContextLock_QueryDisplayAttribANGLE(Threa
     return {};
 }
 
+// EGL_ANGLE_memory_usage_report
+ANGLE_INLINE ScopedContextMutexLock GetContextLock_MemoryDumpANGLE(Thread *thread,
+                                                                   egl::Display *dpyPacked,
+                                                                   gl::ContextID contextPacked)
+{
+    return TryLockContext(dpyPacked, contextPacked);
+}
+
 // EGL_ANGLE_metal_shared_event_sync
 ANGLE_INLINE ScopedContextMutexLock
 GetContextLock_CopyMetalSharedEventANGLE(Thread *thread, egl::Display *dpyPacked)

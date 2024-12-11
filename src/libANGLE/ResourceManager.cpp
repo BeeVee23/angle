@@ -23,6 +23,8 @@
 #include "libANGLE/Texture.h"
 #include "libANGLE/renderer/ContextImpl.h"
 
+#include <sstream>
+
 namespace gl
 {
 
@@ -135,6 +137,25 @@ BufferID BufferManager::createBuffer()
 Buffer *BufferManager::getBuffer(BufferID handle) const
 {
     return mObjectMap.query(handle);
+}
+
+void BufferManager::dumpMemoryAllocatedByContext(ContextID contextID,
+                                                 EGLMEMDUMPADDOBJECT addObjectFunc,
+                                                 EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                                                 void *userdata)
+{
+    for (const auto &buffer : UnsafeResourceMapIter(mObjectMap))
+    {
+        if (buffer.second->getCreatorId() != contextID)
+        {
+            continue;
+        }
+        std::ostringstream ss;
+        ss << "buffer_" << buffer.second;
+        void *object = addObjectFunc(userdata, /*name=*/ss.str().c_str(),
+                                     static_cast<size_t>(buffer.second->getMemorySize()));
+        addStringPropertyFunc(userdata, object, "label", buffer.second->getLabel().c_str());
+    }
 }
 
 // ShaderProgramManager Implementation.
@@ -291,6 +312,48 @@ size_t TextureManager::getTotalMemoryAllocatedByContext(ContextID contextId) con
     return totalBytes;
 }
 
+void TextureManager::dumpMemoryAllocatedByContext(ContextID contextID,
+                                                  EGLMEMDUMPADDOBJECT addObjectFunc,
+                                                  EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+                                                  void *userdata)
+{
+    for (const auto &obj : UnsafeResourceMapIter(mObjectMap))
+    {
+        if (obj.second->getCreatorId() != contextID)
+        {
+            continue;
+        }
+
+        size_t bytes;
+        if (obj.second->getBoundSurface() || obj.second->isEGLImageTarget())
+        {
+            // Treat external texture as zero size.
+            bytes = 0;
+        }
+        else
+        {
+            bytes = static_cast<size_t>(obj.second->getMemorySize());
+        }
+        std::ostringstream nameSs;
+        nameSs << "texture_" << obj.second;
+        void *object = addObjectFunc(userdata, nameSs.str().c_str(), bytes);
+
+        addStringPropertyFunc(userdata, object, "label", obj.second->getLabel().c_str());
+        if (obj.second->isMipmapComplete())
+        {
+            const gl::ImageDesc &desc = obj.second->getState().getLevelZeroDesc();
+            std::ostringstream dimsSs;
+            dimsSs << desc.size.width << "x" << desc.size.height << "x" << desc.size.depth;
+            addStringPropertyFunc(userdata, object, "dimensions", dimsSs.str().c_str());
+            {
+                std::ostringstream formatSs;
+                formatSs << std::hex << desc.format.info->sizedInternalFormat;
+                addStringPropertyFunc(userdata, object, "format", formatSs.str().c_str());
+            }
+        }
+    }
+}
+
 // RenderbufferManager Implementation.
 
 RenderbufferManager::~RenderbufferManager() = default;
@@ -319,6 +382,42 @@ RenderbufferID RenderbufferManager::createRenderbuffer()
 Renderbuffer *RenderbufferManager::getRenderbuffer(RenderbufferID handle) const
 {
     return mObjectMap.query(handle);
+}
+
+void RenderbufferManager::dumpMemoryAllocatedByContext(
+    ContextID contextID,
+    EGLMEMDUMPADDOBJECT addObjectFunc,
+    EGLMEMDUMPADDSTRINGPROPERTY addStringPropertyFunc,
+    void *userdata)
+{
+    for (const auto &obj : UnsafeResourceMapIter(mObjectMap))
+    {
+        if (obj.second->getCreatorId() != contextID)
+        {
+            continue;
+        }
+        std::ostringstream nameSs;
+        nameSs << "renderbuffer_" << obj.second;
+        void *object = addObjectFunc(userdata, nameSs.str().c_str(),
+                                     static_cast<size_t>(obj.second->getMemorySize()));
+
+        addStringPropertyFunc(userdata, object, "label", obj.second->getLabel().c_str());
+        {
+            std::ostringstream dimsSs;
+            dimsSs << obj.second->getWidth() << "x" << obj.second->getHeight();
+            addStringPropertyFunc(userdata, object, "dimensions", dimsSs.str().c_str());
+        }
+        {
+            std::ostringstream formatSs;
+            formatSs << std::hex << obj.second->getFormat().info->sizedInternalFormat;
+            addStringPropertyFunc(userdata, object, "format", formatSs.str().c_str());
+        }
+        {
+            std::ostringstream samplesSs;
+            samplesSs << obj.second->getSamples();
+            addStringPropertyFunc(userdata, object, "sample_count", samplesSs.str().c_str());
+        }
+    }
 }
 
 // SamplerManager Implementation.

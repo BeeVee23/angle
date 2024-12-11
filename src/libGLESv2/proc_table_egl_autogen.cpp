@@ -93,6 +93,7 @@ const ProcEntry g_procTable[] = {
     {"eglLabelObjectKHR", P(EGL_LabelObjectKHR)},
     {"eglLockSurfaceKHR", P(EGL_LockSurfaceKHR)},
     {"eglMakeCurrent", P(EGL_MakeCurrent)},
+    {"eglMemoryDumpANGLE", P(EGL_MemoryDumpANGLE)},
     {"eglPostSubBufferNV", P(EGL_PostSubBufferNV)},
     {"eglPrepareSwapBuffersANGLE", P(EGL_PrepareSwapBuffersANGLE)},
     {"eglPresentationTimeANDROID", P(EGL_PresentationTimeANDROID)},
