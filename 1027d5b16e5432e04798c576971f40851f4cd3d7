@@ -39,6 +39,105 @@
       "message": "+Mohan +Sen, FYI",
       "revId": "1027d5b16e5432e04798c576971f40851f4cd3d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d46fbb_ae5aa06a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-11T21:45:26Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "1027d5b16e5432e04798c576971f40851f4cd3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9785c6b_6366b8c3",
+        "filename": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-11T21:45:26Z",
+      "side": 1,
+      "message": "nit: More description? (e.g., GarbageCleanup)",
+      "range": {
+        "startLine": 382,
+        "startChar": 39,
+        "endLine": 382,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12b21220_379b7a8d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/CommandProcessor.cpp",
+              "range": {
+                "startLine": 382,
+                "startChar": 0,
+                "endLine": 383,
+                "endChar": 0
+              },
+              "replacement": "    angle::SetCurrentThreadName(\"ANGLE-GarbageCleanup\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1027d5b16e5432e04798c576971f40851f4cd3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05645b94_c1ed7c9c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-11T21:45:26Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 135,
+        "startChar": 25,
+        "endLine": 135,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "77389436_652ff2ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.cpp",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "    // This should never be called from async clean up thread since the refcount is not atomic. It is\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1027d5b16e5432e04798c576971f40851f4cd3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
