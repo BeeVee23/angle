@@ -623,6 +623,23 @@ void KHRONOS_APIENTRY BeginTransformFeedbackMinimizedProc(GLenum primitiveMode)
     glBeginTransformFeedback(GL_POINTS);
 }
 
+// Scoped tracing
+// TODO: Is it possible to make it a macro to make it more scalable? (To forward the arg list
+// directly to the function instead of naming and passing each arg separately)
+void KHRONOS_APIENTRY TexSubImage2DProc(GLenum target,
+                                        GLint level,
+                                        GLint xoffset,
+                                        GLint yoffset,
+                                        GLsizei width,
+                                        GLsizei height,
+                                        GLenum format,
+                                        GLenum type,
+                                        const void *pixels)
+{
+    ANGLEScopedTraceEvent scopedTraceEvent("glTexSubImage2D");
+    glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels);
+}
+
 angle::GenericProc KHRONOS_APIENTRY TraceLoadProc(const char *procName)
 {
     // EGL
@@ -825,6 +842,12 @@ angle::GenericProc KHRONOS_APIENTRY TraceLoadProc(const char *procName)
         {
             return reinterpret_cast<angle::GenericProc>(BeginTransformFeedbackMinimizedProc);
         }
+    }
+
+    // Scoped tracing
+    if (strcmp(procName, "glTexSubImage2D") == 0)
+    {
+        return reinterpret_cast<angle::GenericProc>(TexSubImage2DProc);
     }
 
     return gCurrentTracePerfTest->getGLWindow()->getProcAddress(procName);

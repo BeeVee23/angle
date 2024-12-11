@@ -60,6 +60,18 @@ struct TraceEvent final
     uint32_t tid             = 0;
 };
 
+class ANGLEScopedTraceEvent
+{
+  public:
+    ANGLEScopedTraceEvent() = delete;
+    ANGLEScopedTraceEvent(const char *sectionName) { BeginSection(sectionName); }
+    ~ANGLEScopedTraceEvent() { EndSection(); }
+
+  private:
+    void BeginSection(const char *sectionName);
+    void EndSection();
+};
+
 class ANGLEPerfTest : public testing::Test, angle::NonCopyable
 {
   public:

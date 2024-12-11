@@ -11,6 +11,8 @@
 
 #if defined(ANGLE_PLATFORM_ANDROID)
 #    include <android/log.h>
+// TODO: Not needed?
+// #    include <android/trace.h>
 #    include <dlfcn.h>
 #endif
 #include "ANGLEPerfTestArgs.h"
@@ -243,6 +245,8 @@ constexpr bool kHasATrace = true;
 void *gLibAndroid = nullptr;
 bool (*gATraceIsEnabled)(void);
 bool (*gATraceSetCounter)(const char *counterName, int64_t counterValue);
+void *(*gATraceBeginSection)(const char *sectionName);
+void *(*gATraceEndSection)(void);
 
 void SetupATrace()
 {
@@ -251,6 +255,9 @@ void SetupATrace()
         gLibAndroid       = dlopen("libandroid.so", RTLD_NOW | RTLD_LOCAL);
         gATraceIsEnabled  = (decltype(gATraceIsEnabled))dlsym(gLibAndroid, "ATrace_isEnabled");
         gATraceSetCounter = (decltype(gATraceSetCounter))dlsym(gLibAndroid, "ATrace_setCounter");
+        gATraceBeginSection =
+            (decltype(gATraceBeginSection))(dlsym(gLibAndroid, "ATrace_beginSection"));
+        gATraceEndSection = (decltype(gATraceEndSection))(dlsym(gLibAndroid, "ATrace_endSection"));
     }
 }
 
@@ -267,6 +274,20 @@ bool ATraceEnabled()
 }
 #endif
 }  // anonymous namespace
+
+void ANGLEScopedTraceEvent::BeginSection(const char *sectionName)
+{
+#if defined(ANGLE_PLATFORM_ANDROID)
+    gATraceBeginSection(sectionName);
+#endif
+}
+
+void ANGLEScopedTraceEvent::EndSection()
+{
+#if defined(ANGLE_PLATFORM_ANDROID)
+    gATraceEndSection();
+#endif
+}
 
 TraceEvent::TraceEvent(char phaseIn,
                        const char *categoryNameIn,
