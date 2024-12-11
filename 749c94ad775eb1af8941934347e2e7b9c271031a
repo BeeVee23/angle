@@ -257,6 +257,30 @@
       },
       "revId": "749c94ad775eb1af8941934347e2e7b9c271031a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "768e94b4_f48a4aae",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-11T14:25:37Z",
+      "side": 1,
+      "message": "As for rate size, I was thinking you\u0027d just return the entire thing, and let the caller pick only rate size of them, but not a big deal either way",
+      "parentUuid": "0d1e8f9a_366c53cb",
+      "range": {
+        "startLine": 1908,
+        "startChar": 0,
+        "endLine": 1927,
+        "endChar": 20
+      },
+      "revId": "749c94ad775eb1af8941934347e2e7b9c271031a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
