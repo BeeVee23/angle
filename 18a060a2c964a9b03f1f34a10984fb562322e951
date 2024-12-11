@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d92fbf52_7c4b6945",
+        "filename": "src/tests/gl_tests/FramebufferFetchTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-11T19:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8e244c6_45f6ef6c",
+      "range": {
+        "startLine": 2617,
+        "startChar": 28,
+        "endLine": 2617,
+        "endChar": 41
+      },
+      "revId": "18a060a2c964a9b03f1f34a10984fb562322e951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35dcac5c_63576371",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-11T18:40:26Z",
       "side": 1,
       "message": "any reason that we need the program to be processed once?",
+      "revId": "18a060a2c964a9b03f1f34a10984fb562322e951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6556b2_c85805d8",
+        "filename": "src/tests/gl_tests/FramebufferFetchTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2685,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-11T19:22:05Z",
+      "side": 1,
+      "message": "Added explanation.",
+      "parentUuid": "35dcac5c_63576371",
       "revId": "18a060a2c964a9b03f1f34a10984fb562322e951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
