@@ -42,7 +42,10 @@ constexpr angle::PackedEnumMap<EventStage, VkPipelineStageFlags>
         {EventStage::AllFragmentTestAndAllShaders,
          kAllShadersPipelineStageFlags | kAllDepthStencilPipelineStageFlags},
         {EventStage::TransferAndComputeShader,
-         VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT}};
+         VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT},
+        {EventStage::DrawIndirect, VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT},
+        {EventStage::VertexInput, VK_PIPELINE_STAGE_VERTEX_INPUT_BIT},
+        {EventStage::TransformFeedbackWrite, VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT}};
 
 void DestroyRefCountedEvents(VkDevice device, RefCountedEventCollector &events)
 {
@@ -397,6 +400,18 @@ void EventBarrierArray::addMemoryEvent(Renderer *renderer,
     // event's stageMask. Otherwise you should get into addImageEvent.
     ASSERT(stageFlags == dstStageMask);
     mBarriers.emplace_back(stageFlags, dstStageMask, dstAccess, dstAccess,
+                           waitEvent.getEvent().getHandle());
+}
+
+void EventBarrierArray::addBufferMemoryEvent(Renderer *renderer,
+                                             const RefCountedEvent &waitEvent,
+                                             VkAccessFlags srcAccess,
+                                             VkPipelineStageFlags dstStageMask,
+                                             VkAccessFlags dstAccess)
+{
+    ASSERT(waitEvent.valid());
+    VkPipelineStageFlags srcStageFlags = renderer->getEventPipelineStageMask(waitEvent);
+    mBarriers.emplace_back(srcStageFlags, dstStageMask, srcAccess, dstAccess,
                            waitEvent.getEvent().getHandle());
 }
 
