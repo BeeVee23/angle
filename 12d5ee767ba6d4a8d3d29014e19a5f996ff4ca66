@@ -210,6 +210,30 @@
       },
       "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2e43d9_e56a2cd6",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-11T16:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4da9453e_3f9d3c75",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "12d5ee767ba6d4a8d3d29014e19a5f996ff4ca66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
