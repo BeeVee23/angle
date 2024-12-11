@@ -1004,7 +1004,6 @@ void WindowSurfaceVk::destroy(const egl::Display *display)
     VkInstance instance    = renderer->getInstance();
 
     // flush the pipe.
-    (void)renderer->waitForPresentToBeSubmitted(&mSwapchainStatus);
     (void)finish(displayVk);
 
     if (mAcquireOperation.state == impl::ImageAcquireState::Ready)
@@ -2626,21 +2625,6 @@ angle::Result WindowSurfaceVk::prepareForAcquireNextSwapchainImage(const gl::Con
     ASSERT(mAcquireOperation.state == impl::ImageAcquireState::NeedToAcquire);
 
     ContextVk *contextVk   = vk::GetImpl(context);
-    vk::Renderer *renderer = contextVk->getRenderer();
-
-    // TODO(jmadill): Expose in CommandQueueInterface, or manage in CommandQueue. b/172704839
-    if (renderer->isAsyncCommandQueueEnabled())
-    {
-        ANGLE_TRY(renderer->waitForPresentToBeSubmitted(&mSwapchainStatus));
-        VkResult result = mSwapchainStatus.lastPresentResult;
-
-        // Now that we have the result from the last present need to determine if it's out of date
-        // or not.
-        bool presentOutOfDate = false;
-        ANGLE_TRY(computePresentOutOfDate(contextVk, result, &presentOutOfDate));
-        forceSwapchainRecreate = forceSwapchainRecreate || presentOutOfDate;
-    }
-
     return checkForOutOfDateSwapchain(contextVk, forceSwapchainRecreate);
 }
 
@@ -2829,7 +2813,6 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::Context *context)
             if (renderer->queueSubmitOneOff(context, std::move(primaryCommandBuffer),
                                             protectionType, egl::ContextPriority::Medium, semaphore,
                                             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
-                                            vk::SubmitPolicy::EnsureSubmitted,
                                             &queueSerial) != angle::Result::Continue)
             {
                 mDesiredSwapchainPresentMode = vk::PresentMode::FifoKHR;
