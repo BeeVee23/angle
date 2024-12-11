@@ -531,7 +531,7 @@
         </extension>
         <extension name="EGL_ANGLE_memory_usage_report" supported="egl">
             <require>
-                <enum name="EGL_CONTEXT_MEMORY_USAGE_ANGLE"/>
+                <enum name="EGL_CONTEXT_OWN_MEMORY_USAGE_ANGLE"/>
             </require>
         </extension>
     </extensions>

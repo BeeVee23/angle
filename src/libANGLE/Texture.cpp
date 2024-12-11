@@ -786,8 +786,9 @@ void TextureBufferContentsObservers::disableForBuffer(Buffer *buffer)
     buffer->removeContentsObserver(mTexture);
 }
 
-Texture::Texture(rx::GLImplFactory *factory, TextureID id, TextureType type)
+Texture::Texture(rx::GLImplFactory *factory, TextureID id, TextureType type, ContextID creatorId)
     : RefCountObject(factory->generateSerial(), id),
+      ContextChild(creatorId),
       mState(type),
       mTexture(factory->createTexture(mState)),
       mImplObserver(this, rx::kTextureImageImplObserverMessageIndex),

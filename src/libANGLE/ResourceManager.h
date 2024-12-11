@@ -127,13 +127,16 @@ class TypedResourceManagerWithTotalMemorySize
     : public TypedResourceManager<ResourceType, ImplT, IDType>
 {
   public:
-    size_t getTotalMemorySize() const
+    size_t getTotalMemoryAllocatedByContext(ContextID contextID) const
     {
         size_t totalBytes = 0;
 
-        for (const auto &rb : UnsafeResourceMapIter(this->mObjectMap))
+        for (const auto &obj : UnsafeResourceMapIter(this->mObjectMap))
         {
-            totalBytes += static_cast<size_t>(rb.second->getMemorySize());
+            if (obj.second->getCreatorId() == contextID)
+            {
+                totalBytes += static_cast<size_t>(obj.second->getMemorySize());
+            }
         }
         return totalBytes;
     }
@@ -146,13 +149,17 @@ class BufferManager
     BufferID createBuffer();
     Buffer *getBuffer(BufferID handle) const;
 
-    ANGLE_INLINE Buffer *checkBufferAllocation(rx::GLImplFactory *factory, BufferID handle)
+    ANGLE_INLINE Buffer *checkBufferAllocation(rx::GLImplFactory *factory,
+                                               BufferID handle,
+                                               ContextID currentContextId)
     {
-        return checkObjectAllocation(factory, handle);
+        return checkObjectAllocation(factory, handle, currentContextId);
     }
 
     // TODO(jmadill): Investigate design which doesn't expose these methods publicly.
-    static Buffer *AllocateNewObject(rx::GLImplFactory *factory, BufferID handle);
+    static Buffer *AllocateNewObject(rx::GLImplFactory *factory,
+                                     BufferID handle,
+                                     ContextID creatorId);
     static void DeleteObject(const Context *context, Buffer *buffer);
 
   protected:
@@ -214,19 +221,21 @@ class TextureManager : public TypedResourceManager<Texture, TextureManager, Text
 
     ANGLE_INLINE Texture *checkTextureAllocation(rx::GLImplFactory *factory,
                                                  TextureID handle,
-                                                 TextureType type)
+                                                 TextureType type,
+                                                 ContextID currentContextId)
     {
-        return checkObjectAllocation(factory, handle, type);
+        return checkObjectAllocation(factory, handle, type, currentContextId);
     }
 
     static Texture *AllocateNewObject(rx::GLImplFactory *factory,
                                       TextureID handle,
-                                      TextureType type);
+                                      TextureType type,
+                                      ContextID creatorId);
     static void DeleteObject(const Context *context, Texture *texture);
 
     void enableHandleAllocatorLogging();
 
-    size_t getTotalMemorySize() const;
+    size_t getTotalMemoryAllocatedByContext(ContextID contextId) const;
 
   protected:
     ~TextureManager() override;
@@ -240,12 +249,16 @@ class RenderbufferManager : public TypedResourceManagerWithTotalMemorySize<Rende
     RenderbufferID createRenderbuffer();
     Renderbuffer *getRenderbuffer(RenderbufferID handle) const;
 
-    Renderbuffer *checkRenderbufferAllocation(rx::GLImplFactory *factory, RenderbufferID handle)
+    Renderbuffer *checkRenderbufferAllocation(rx::GLImplFactory *factory,
+                                              RenderbufferID handle,
+                                              ContextID currentContextId)
     {
-        return checkObjectAllocation(factory, handle);
+        return checkObjectAllocation(factory, handle, currentContextId);
     }
 
-    static Renderbuffer *AllocateNewObject(rx::GLImplFactory *factory, RenderbufferID handle);
+    static Renderbuffer *AllocateNewObject(rx::GLImplFactory *factory,
+                                           RenderbufferID handle,
+                                           ContextID creatorId);
     static void DeleteObject(const Context *context, Renderbuffer *renderbuffer);
 
   protected:

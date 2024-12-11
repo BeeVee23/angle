@@ -43,8 +43,9 @@ BufferState::BufferState()
 
 BufferState::~BufferState() {}
 
-Buffer::Buffer(rx::GLImplFactory *factory, BufferID id)
+Buffer::Buffer(rx::GLImplFactory *factory, BufferID id, ContextID creatorId)
     : RefCountObject(factory->generateSerial(), id),
+      ContextChild(creatorId),
       mImpl(factory->createBuffer(mState)),
       mImplObserver(this, kImplementationSubjectIndex)
 {
