@@ -13,6 +13,7 @@
 
 #include "angle_gl.h"
 #include "common/angleutils.h"
+#include "libANGLE/ContextChild.h"
 #include "libANGLE/Debug.h"
 #include "libANGLE/Error.h"
 #include "libANGLE/FramebufferAttachment.h"
@@ -69,10 +70,11 @@ class RenderbufferState final : angle::NonCopyable
 
 class Renderbuffer final : public RefCountObject<RenderbufferID>,
                            public egl::ImageSibling,
-                           public LabeledObject
+                           public LabeledObject,
+                           public ContextChild
 {
   public:
-    Renderbuffer(rx::GLImplFactory *implFactory, RenderbufferID id);
+    Renderbuffer(rx::GLImplFactory *implFactory, RenderbufferID id, ContextID creatorId);
     ~Renderbuffer() override;
 
     void onDestroy(const Context *context) override;

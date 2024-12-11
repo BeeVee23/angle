@@ -254,6 +254,7 @@ libangle_headers = [
   "src/libANGLE/Config.h",
   "src/libANGLE/Constants.h",
   "src/libANGLE/Context.h",
+  "src/libANGLE/ContextChild.h",
   "src/libANGLE/Context.inl.h",
   "src/libANGLE/Context_gles_1_0_autogen.h",
   "src/libANGLE/Context_gles_2_0_autogen.h",

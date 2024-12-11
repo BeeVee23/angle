@@ -112,9 +112,11 @@ template class TypedResourceManager<ProgramPipeline, ProgramPipelineManager, Pro
 BufferManager::~BufferManager() = default;
 
 // static
-Buffer *BufferManager::AllocateNewObject(rx::GLImplFactory *factory, BufferID handle)
+Buffer *BufferManager::AllocateNewObject(rx::GLImplFactory *factory,
+                                         BufferID handle,
+                                         ContextID creatorId)
 {
-    Buffer *buffer = new Buffer(factory, handle);
+    Buffer *buffer = new Buffer(factory, handle, creatorId);
     buffer->addRef();
     return buffer;
 }
@@ -230,9 +232,10 @@ TextureManager::~TextureManager() = default;
 // static
 Texture *TextureManager::AllocateNewObject(rx::GLImplFactory *factory,
                                            TextureID handle,
-                                           TextureType type)
+                                           TextureType type,
+                                           ContextID creatorId)
 {
-    Texture *texture = new Texture(factory, handle, type);
+    Texture *texture = new Texture(factory, handle, type, creatorId);
     texture->addRef();
     return texture;
 }
@@ -268,7 +271,7 @@ void TextureManager::enableHandleAllocatorLogging()
     mHandleAllocator.enableLogging(true);
 }
 
-size_t TextureManager::getTotalMemorySize() const
+size_t TextureManager::getTotalMemoryAllocatedByContext(ContextID contextId) const
 {
     size_t totalBytes = 0;
 
@@ -277,6 +280,10 @@ size_t TextureManager::getTotalMemorySize() const
         if (texture.second->getBoundSurface() || texture.second->isEGLImageTarget())
         {
             // Skip external texture
+            continue;
+        }
+        if (texture.second->getCreatorId() != contextId)
+        {
             continue;
         }
         totalBytes += static_cast<size_t>(texture.second->getMemorySize());
@@ -290,9 +297,10 @@ RenderbufferManager::~RenderbufferManager() = default;
 
 // static
 Renderbuffer *RenderbufferManager::AllocateNewObject(rx::GLImplFactory *factory,
-                                                     RenderbufferID handle)
+                                                     RenderbufferID handle,
+                                                     ContextID creatorId)
 {
-    Renderbuffer *renderbuffer = new Renderbuffer(factory, handle);
+    Renderbuffer *renderbuffer = new Renderbuffer(factory, handle, creatorId);
     renderbuffer->addRef();
     return renderbuffer;
 }

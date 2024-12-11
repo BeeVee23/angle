@@ -13,6 +13,7 @@
 
 #include "common/PackedEnums.h"
 #include "common/angleutils.h"
+#include "libANGLE/ContextChild.h"
 #include "libANGLE/Debug.h"
 #include "libANGLE/Error.h"
 #include "libANGLE/IndexRangeCache.h"
@@ -96,10 +97,11 @@ ANGLE_INLINE bool operator==(const ContentsObserver &lhs, const ContentsObserver
 class Buffer final : public ThreadSafeRefCountObject<BufferID>,
                      public LabeledObject,
                      public angle::ObserverInterface,
-                     public angle::Subject
+                     public angle::Subject,
+                     public ContextChild
 {
   public:
-    Buffer(rx::GLImplFactory *factory, BufferID id);
+    Buffer(rx::GLImplFactory *factory, BufferID id, ContextID creatorId);
     ~Buffer() override;
     void onDestroy(const Context *context) override;
 

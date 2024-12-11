@@ -97,8 +97,9 @@ void RenderbufferState::setProtectedContent(bool hasProtectedContent)
 }
 
 // Renderbuffer implementation.
-Renderbuffer::Renderbuffer(rx::GLImplFactory *implFactory, RenderbufferID id)
+Renderbuffer::Renderbuffer(rx::GLImplFactory *implFactory, RenderbufferID id, ContextID creatorId)
     : RefCountObject(implFactory->generateSerial(), id),
+      ContextChild(creatorId),
       mState(),
       mImplementation(implFactory->createRenderbuffer(mState)),
       mLabel(),

@@ -18,6 +18,7 @@
 #include "common/utilities.h"
 #include "libANGLE/Caps.h"
 #include "libANGLE/Constants.h"
+#include "libANGLE/ContextChild.h"
 #include "libANGLE/Debug.h"
 #include "libANGLE/Error.h"
 #include "libANGLE/FramebufferAttachment.h"
@@ -305,10 +306,11 @@ class TextureBufferContentsObservers final : angle::NonCopyable
 
 class Texture final : public RefCountObject<TextureID>,
                       public egl::ImageSibling,
-                      public LabeledObject
+                      public LabeledObject,
+                      public ContextChild
 {
   public:
-    Texture(rx::GLImplFactory *factory, TextureID id, TextureType type);
+    Texture(rx::GLImplFactory *factory, TextureID id, TextureType type, ContextID creatorContextId);
     ~Texture() override;
 
     void onDestroy(const Context *context) override;
