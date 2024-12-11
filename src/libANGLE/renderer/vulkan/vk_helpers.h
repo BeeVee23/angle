@@ -1080,15 +1080,56 @@ class BufferHelper : public ReadWriteResource
     // Returns true if the image is owned by an external API or instance.
     bool isReleasedToExternal() const;
 
-    void recordReadBarrier(VkAccessFlags readAccessType,
+    // Record barrier for buffer read into pipelineBarriers or eventBarriers
+    void recordReadBarrier(Context *context,
+                           VkAccessFlags readAccessType,
                            VkPipelineStageFlags readStage,
                            PipelineStage stageIndex,
-                           PipelineBarrierArray *barriers);
+                           PipelineBarrierArray *pipelineBarriers,
+                           EventBarrierArray *eventBarriers,
+                           RefCountedEventCollector *eventCollector);
 
-    void recordWriteBarrier(VkAccessFlags writeAccessType,
+    // Record barrier for buffer write into pipelineBarriers or eventBarriers
+    void recordWriteBarrier(Context *context,
+                            VkAccessFlags writeAccessType,
                             VkPipelineStageFlags writeStage,
                             PipelineStage stageIndex,
-                            PipelineBarrierArray *barriers);
+                            PipelineBarrierArray *pipelineBarriers,
+                            EventBarrierArray *eventBarriers,
+                            RefCountedEventCollector *eventCollector);
+
+    // Record information tracks the write for future barriers against it.
+    void trackWrite(Context *context,
+                    const QueueSerial &queueSerial,
+                    VkAccessFlags writeAccessType,
+                    PipelineStage writeStage,
+                    EventMaps &eventMaps);
+
+    // Record information tracks the read for future barriers against it.
+    void trackRead(Context *context,
+                   const QueueSerial &queueSerial,
+                   VkAccessFlags readAccessType,
+                   PipelineStage readStage,
+                   EventMaps &eventMaps);
+    void trackReads(Context *context,
+                    const QueueSerial &queueSerial,
+                    VkAccessFlags readAccessType,
+                    const gl::ShaderBitSet &readShaderStages);
+
+    // Create event if needed and record the event in BufferHelper::mCurrentEvent. Returns true if
+    // VkEvent is successfully set.
+    bool setCurrentRefCountedEvent(Context *context,
+                                   PipelineStage pipelineStage,
+                                   EventMaps &eventMaps);
+
+    void updatePipelineStageWriteHistory(PipelineStage writeStage)
+    {
+        mTransformFeedbackWriteHeuristicBits <<= 1;
+        if (writeStage == PipelineStage::TransformFeedback)
+        {
+            mTransformFeedbackWriteHeuristicBits |= 1;
+        }
+    }
 
     void fillWithColor(const angle::Color<uint8_t> &color,
                        const gl::InternalFormat &internalFormat);
@@ -1131,6 +1172,8 @@ class BufferHelper : public ReadWriteResource
         mSuballocation.setOffsetAndSize(offset, size);
     }
 
+    void setReadQueueSerial(const QueueSerial &queueSerial);
+
     // Suballocation object.
     BufferSuballocation mSuballocation;
     // This normally is invalid. We always use the BufferBlock's buffer and offset combination. But
@@ -1145,6 +1188,8 @@ class BufferHelper : public ReadWriteResource
     VkFlags mCurrentReadAccess;
     VkPipelineStageFlags mCurrentWriteStages;
     VkPipelineStageFlags mCurrentReadStages;
+    // The current refCounted event. When barrier is needed, we should wait for this event.
+    RefCountedEvent mCurrentEvent;
 
     BufferSerial mSerial;
     // Manages the descriptorSet cache that created with this BufferHelper object.
@@ -1154,6 +1199,11 @@ class BufferHelper : public ReadWriteResource
 
     // Whether ANGLE currently has ownership of this resource or it's released to external.
     bool mIsReleasedToExternal;
+
+    // Track history of pipeline stages being used. This information provides
+    // heuristic for making decisions if a VkEvent should be used to track the operation.
+    PipelineStageAccessHeuristic mPipelineStageAccessHeuristic;
+    angle::BitSet16<16> mTransformFeedbackWriteHeuristicBits;
 };
 
 class BufferPool : angle::NonCopyable
@@ -1394,20 +1444,30 @@ constexpr uint32_t kInfiniteCmdCount = 0xFFFFFFFF;
 class CommandBufferHelperCommon : angle::NonCopyable
 {
   public:
-    void bufferWrite(VkAccessFlags writeAccessType, PipelineStage writeStage, BufferHelper *buffer);
-
-    void bufferRead(VkAccessFlags readAccessType, PipelineStage readStage, BufferHelper *buffer)
-    {
-        bufferReadImpl(readAccessType, readStage, buffer);
-        setBufferReadQueueSerial(buffer);
-    }
-
-    void bufferRead(VkAccessFlags readAccessType,
-                    const gl::ShaderBitSet &readShaderStages,
+    void bufferWrite(Context *context,
+                     VkAccessFlags writeAccessType,
+                     PipelineStage writeStage,
+                     BufferHelper *buffer);
+    void bufferRead(Context *context,
+                    VkAccessFlags readAccessType,
+                    PipelineStage readStage,
                     BufferHelper *buffer)
     {
-        bufferReadImpl(readAccessType, readShaderStages, buffer);
-        setBufferReadQueueSerial(buffer);
+        bufferReadImpl(context, readAccessType, readStage, buffer);
+        buffer->trackRead(context, mQueueSerial, readAccessType, readStage, mRefCountedEvents);
+    }
+
+    void bufferReads(Context *context,
+                     VkAccessFlags readAccessType,
+                     const gl::ShaderBitSet &readShaderStages,
+                     BufferHelper *buffer)
+    {
+        for (gl::ShaderType shaderType : readShaderStages)
+        {
+            const vk::PipelineStage readStage = vk::GetPipelineStage(shaderType);
+            bufferReadImpl(context, readAccessType, readStage, buffer);
+        }
+        buffer->trackReads(context, mQueueSerial, readAccessType, readShaderStages);
     }
 
     bool usesBuffer(const BufferHelper &buffer) const
@@ -1496,19 +1556,11 @@ class CommandBufferHelperCommon : angle::NonCopyable
     template <class DerivedT>
     void assertCanBeRecycledImpl();
 
-    void bufferReadImpl(VkAccessFlags readAccessType,
+    void bufferReadImpl(Context *context,
+                        VkAccessFlags readAccessType,
                         PipelineStage readStage,
                         BufferHelper *buffer);
-    void bufferReadImpl(VkAccessFlags readAccessType,
-                        const gl::ShaderBitSet &readShaderStages,
-                        BufferHelper *buffer)
-    {
-        for (gl::ShaderType shaderType : readShaderStages)
-        {
-            const vk::PipelineStage readStage = vk::GetPipelineStage(shaderType);
-            bufferReadImpl(readAccessType, readStage, buffer);
-        }
-    }
+
     void imageReadImpl(Context *context,
                        VkImageAspectFlags aspectFlags,
                        ImageLayout imageLayout,
