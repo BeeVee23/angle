@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f7f151_3d50ad54",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-12T17:05:54Z",
+      "side": 1,
+      "message": "@r.khurram@samsung.com - Please remove this, support for this is not yet ready (this comes from my PR from a different commit in internal branch).",
+      "range": {
+        "startLine": 370,
+        "startChar": 4,
+        "endLine": 370,
+        "endChar": 54
+      },
+      "revId": "9187beffd5c46424006ab45f9d925bfe5c233932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "35261392_09d5b5ed",
@@ -37,6 +60,24 @@
       "writtenOn": "2024-12-12T14:32:02Z",
       "side": 1,
       "message": "Please associate TODOs with a bug (like `http://anglebug.com/NNNNNNN`) otherwise the context usually gets lost over time.",
+      "revId": "9187beffd5c46424006ab45f9d925bfe5c233932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a241a5_6100abe0",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-12T17:05:54Z",
+      "side": 1,
+      "message": "@r.khurram@samsung.com - This is from a different commit in our internal branch. This was supposed to be reworked when pushed upstream (internal branch did not pass `CLDeviceVk *device` to `ClspvGetCompilerOptions` at that time).\n\nCan you remove this comment block and do something like this instead\n(now that we have the device object here):\n```\n    if (device-\u003egetFrontendObject().getInfo().imageSupport)\n    {\n        featureMacros.push_back(\"__opencl_c_images\");\n        featureMacros.push_back(\"__opencl_c_3d_image_writes\");\n        featureMacros.push_back(\"__opencl_c_read_write_images\");\n    }\n```",
+      "parentUuid": "17a76b26_4ef0f2ce",
       "revId": "9187beffd5c46424006ab45f9d925bfe5c233932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
