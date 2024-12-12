@@ -7914,6 +7914,79 @@ TEST_P(VulkanPerformanceCounterTest, CreateDestroyTextureDoesNotIncreaseDescript
     EXPECT_EQ(0, textureDescriptorSetCacheTotalSizeIncrease);
 }
 
+// Similar to CreateDestroyTextureDoesNotIncreaseDescriptporSetCache, except that two textures are
+// used.
+TEST_P(VulkanPerformanceCounterTest,
+       CreateDestroyTextureBWhileKeepTextureABoundDoesNotIncreaseDescriptporSetCache)
+{
+    constexpr char kDoubleTextureFSSource[] = R"(precision mediump float;
+uniform sampler2D u_tex2D_A;
+uniform sampler2D u_tex2D_B;
+varying vec2 v_texCoord;
+
+void main()
+{
+    gl_FragColor = texture2D(u_tex2D_A, v_texCoord) + texture2D(u_tex2D_B, v_texCoord);
+})";
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Texture2D(), kDoubleTextureFSSource);
+
+    GLint location_Tex2D_A = glGetUniformLocation(program, "u_tex2D_A");
+    GLint location_Tex2D_B = glGetUniformLocation(program, "u_tex2D_B");
+    ASSERT(location_Tex2D_A != -1);
+    ASSERT(location_Tex2D_B != -1);
+
+    // Bind the uniform samplers to texture units:
+    glUseProgram(program);
+    glUniform1i(location_Tex2D_A, 0);
+    glUniform1i(location_Tex2D_B, 1);
+
+    // Create a 2D texture and bind to texture unit 0
+    glActiveTexture(GL_TEXTURE0);
+    GLubyte kLinearColor_A[] = {132, 55, 0, 0};
+    GLTexture sourceTexture_A;
+    glBindTexture(GL_TEXTURE_2D, sourceTexture_A);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 static_cast<void *>(&kLinearColor_A));
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    ASSERT_GL_NO_ERROR();
+
+    // Respecify texture_B in a loop
+    glActiveTexture(GL_TEXTURE1);
+    GLubyte kLinearColor_B[]  = {0, 0, 219, 255};
+    constexpr size_t kMaxLoop = 20;
+    GLint textureDescriptorSetCacheTotalSizeBefore =
+        getPerfCounters().textureDescriptorSetCacheTotalSize;
+    GLubyte kLinearColor_Expected[4];
+    for (size_t i = 0; i < 4; i++)
+    {
+        kLinearColor_Expected[i] = kLinearColor_A[i] + kLinearColor_B[i];
+    }
+    for (size_t loop = 0; loop < kMaxLoop; loop++)
+    {
+        // Create a 2D texture
+        GLTexture sourceTexture_B;
+        glBindTexture(GL_TEXTURE_2D, sourceTexture_B);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     static_cast<void *>(&kLinearColor_B));
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        ASSERT_GL_NO_ERROR();
+
+        drawQuad(program, std::string(essl1_shaders::PositionAttrib()), 0.0f);
+        // Expect that the rendered quad's color is the same as the reference color with a tolerance
+        // of 1
+        EXPECT_PIXEL_NEAR(0, 0, kLinearColor_Expected[0], kLinearColor_Expected[1],
+                          kLinearColor_Expected[2], kLinearColor_Expected[3], 1);
+    }
+    GLint textureDescriptorSetCacheTotalSizeIncrease =
+        getPerfCounters().textureDescriptorSetCacheTotalSize -
+        textureDescriptorSetCacheTotalSizeBefore;
+
+    // We don't expect descriptorSet cache to keep growing
+    EXPECT_EQ(0, textureDescriptorSetCacheTotalSizeIncrease);
+}
+
 // Similar to CreateDestroyTextureDoesNotIncreaseDescriptporSetCache, but for shader image.
 TEST_P(VulkanPerformanceCounterTest_ES31,
        CreateDestroyTextureDoesNotIncreaseComputeShaderDescriptporSetCache)
