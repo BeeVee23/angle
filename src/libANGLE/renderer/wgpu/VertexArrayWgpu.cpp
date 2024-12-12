@@ -325,29 +325,50 @@ angle::Result VertexArrayWgpu::handleLineLoop(const gl::Context *context,
                                               const void *indices,
                                               uint32_t *indexCountOut)
 {
-    if (mDirtyLineLoopTranslation)
+    if (indexTypeOrInvalid != gl::DrawElementsType::InvalidEnum)
     {
-        // Handle GL_LINE_LOOP drawElements.
-        gl::Buffer *elementArrayBuffer = mState.getElementArrayBuffer();
+        if (mDirtyLineLoopTranslation)
+        {
+            // Handle GL_LINE_LOOP drawElements.
+            gl::Buffer *elementArrayBuffer = mState.getElementArrayBuffer();
 
-        if (!elementArrayBuffer)
-        {
-            ANGLE_TRY(streamIndices(context, indexTypeOrInvalid, vertexOrIndexCount,
-                                    reinterpret_cast<const uint8_t *>(indices), indexCountOut));
+            if (!elementArrayBuffer)
+            {
+                ANGLE_TRY(streamIndices(context, indexTypeOrInvalid, vertexOrIndexCount,
+                                        reinterpret_cast<const uint8_t *>(indices), indexCountOut));
+            }
+            else
+            {
+                // When using an element array buffer, 'indices' is an offset to the first element.
+                intptr_t offset                    = reinterpret_cast<intptr_t>(indices);
+                BufferWgpu *elementArrayBufferWgpu = GetImplAs<BufferWgpu>(elementArrayBuffer);
+                ANGLE_TRY(getIndexBufferForElementArrayBuffer(
+                    context, elementArrayBufferWgpu, indexTypeOrInvalid, vertexOrIndexCount, offset,
+                    indexCountOut));
+            }
+            mDirtyLineLoopTranslation = false;
         }
-        else
-        {
-            // When using an element array buffer, 'indices' is an offset to the first element.
-            intptr_t offset                    = reinterpret_cast<intptr_t>(indices);
-            BufferWgpu *elementArrayBufferWgpu = GetImplAs<BufferWgpu>(elementArrayBuffer);
-            ANGLE_TRY(getIndexBufferForElementArrayBuffer(context, elementArrayBufferWgpu,
-                                                          indexTypeOrInvalid, vertexOrIndexCount,
-                                                          offset, indexCountOut));
-        }
-        mDirtyLineLoopTranslation = false;
+        mLineLoopBufferFirstIndex.reset();
+        mLineLoopBufferLastIndex.reset();
+        return angle::Result::Continue;
     }
 
-    // TODO(anglebug.com/383356846): add line loop emulation for drawArrays.
+    uint32_t clampedVertexCount = gl::clampCast<uint32_t>(vertexOrIndexCount);
+    size_t lastVertex           = static_cast<size_t>(firstVertex + clampedVertexCount);
+
+    if (!mLineLoopBufferFirstIndex.valid() || !mLineLoopBufferLastIndex.valid() ||
+        mLineLoopBufferFirstIndex != firstVertex || mLineLoopBufferLastIndex != lastVertex)
+    {
+        ANGLE_TRY(getIndexBufferForDrawArrays(context, clampedVertexCount, firstVertex));
+
+        mLineLoopBufferFirstIndex = firstVertex;
+        mLineLoopBufferLastIndex  = lastVertex;
+    }
+    else
+    {
+        mCurrentIndexBuffer = &mLineLoopIndexBuffer;
+    }
+    *indexCountOut = vertexOrIndexCount + 1;
     return angle::Result::Continue;
 }
 
@@ -441,6 +462,34 @@ angle::Result VertexArrayWgpu::getIndexBufferForElementArrayBuffer(
     commandEncoder.CopyBufferToBuffer(sourceBuffer->getBuffer(), sourceOffset,
                                       mCurrentIndexBuffer->getBuffer(), dstOffset, indexDataSize);
 
+    return angle::Result::Continue;
+}
+
+angle::Result VertexArrayWgpu::getIndexBufferForDrawArrays(const gl::Context *context,
+                                                           uint32_t clampedVertexCount,
+                                                           GLint firstVertex)
+{
+    ContextWgpu *contextWgpu = webgpu::GetImpl(context);
+    size_t unitSize =
+        static_cast<size_t>(gl::GetDrawElementsTypeSize(gl::DrawElementsType::UnsignedInt));
+    size_t numIndices = static_cast<size_t>(clampedVertexCount + 1);
+    size_t indexBufferSize =
+        rx::roundUpPow2(unitSize * numIndices, webgpu::kBufferCopyToBufferAlignment);
+    ANGLE_TRY(ensureBufferCreated(context, mLineLoopIndexBuffer, indexBufferSize,
+                                  wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Index, true));
+
+    std::vector<uint32_t> drawArraysIndices;
+    uint32_t unsignedFirstVertex = static_cast<uint32_t>(firstVertex);
+    for (uint32_t i = 0; i < clampedVertexCount; i++)
+    {
+        drawArraysIndices.push_back(unsignedFirstVertex + i);
+    }
+
+    ANGLE_TRY(contextWgpu->flush(webgpu::RenderPassClosureReason::VertexArrayLineLoop));
+    wgpu::Queue &queue = contextWgpu->getQueue();
+    queue.WriteBuffer(mCurrentIndexBuffer->getBuffer(), 0, drawArraysIndices.data(),
+                      indexBufferSize);
+    ANGLE_TRY(contextWgpu->flush(webgpu::RenderPassClosureReason::VertexArrayLineLoop));
     return angle::Result::Continue;
 }
 

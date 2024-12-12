@@ -68,6 +68,10 @@ class VertexArrayWgpu : public VertexArrayImpl
                                                       intptr_t elementArrayOffset,
                                                       uint32_t *indexCountOut);
 
+    angle::Result getIndexBufferForDrawArrays(const gl::Context *context,
+                                              uint32_t clampedVertexCount,
+                                              GLint firstVertex);
+
     angle::Result ensureBufferCreated(const gl::Context *context,
                                       webgpu::BufferHelper &buffer,
                                       size_t size,
@@ -77,6 +81,8 @@ class VertexArrayWgpu : public VertexArrayImpl
     gl::AttribArray<webgpu::PackedVertexAttribute> mCurrentAttribs;
     gl::AttribArray<webgpu::BufferHelper> mStreamingArrayBuffers;
     gl::AttribArray<webgpu::BufferHelper *> mCurrentArrayBuffers;
+    Optional<GLint> mLineLoopBufferFirstIndex;
+    Optional<size_t> mLineLoopBufferLastIndex;
     bool mDirtyLineLoopTranslation = true;
 
     webgpu::BufferHelper mStreamingIndexBuffer;

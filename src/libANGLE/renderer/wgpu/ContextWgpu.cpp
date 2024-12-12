@@ -9,6 +9,7 @@
 
 #include "libANGLE/renderer/wgpu/ContextWgpu.h"
 
+#include "common/PackedEnums.h"
 #include "common/debug.h"
 
 #include "compiler/translator/wgsl/OutputUniformBlocks.h"
@@ -204,7 +205,11 @@ angle::Result ContextWgpu::drawArrays(const gl::Context *context,
 {
     if (mode == gl::PrimitiveMode::LineLoop)
     {
-        UNIMPLEMENTED();
+        uint32_t firstVertex = 0;
+        uint32_t indexCount  = 0;
+        ANGLE_TRY(setupLineLoopDraw(context, mode, 0, count, 1, gl::DrawElementsType::InvalidEnum,
+                                    nullptr, 0, &indexCount, &firstVertex));
+        mCommandBuffer.drawIndexed(indexCount, 1, firstVertex, 0, 0);
         return angle::Result::Continue;
     }
     else if (mode == gl::PrimitiveMode::TriangleFan)
@@ -1123,7 +1128,8 @@ angle::Result ContextWgpu::setupDraw(const gl::Context *context,
                     break;
 
                 case DIRTY_BIT_INDEX_BUFFER:
-                    if (indexTypeOrInvalid != gl::DrawElementsType::InvalidEnum)
+                    if (indexTypeOrInvalid != gl::DrawElementsType::InvalidEnum ||
+                        mode == gl::PrimitiveMode::LineLoop)
                     {
                         ANGLE_TRY(handleDirtyIndexBuffer(indexTypeOrInvalid, &dirtyBitIter));
                     }
@@ -1175,7 +1181,7 @@ angle::Result ContextWgpu::setupLineLoopDraw(const gl::Context *context,
                                   : gl::DrawElementsType::UnsignedInt;
 
     return setupDraw(context, mode, firstVertexOrInvalid, vertexOrIndexCount, instanceCount,
-                     indexTypeOrInvalid, indices, baseVertex, outFirstIndex);
+                     mCurrentIndexBufferType, indices, baseVertex, outFirstIndex);
 }
 
 angle::Result ContextWgpu::handleDirtyRenderPipelineDesc(DirtyBits::Iterator *dirtyBitsIterator)
