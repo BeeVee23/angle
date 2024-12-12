@@ -16,6 +16,24 @@
       "message": "2025 can\u0027t be correct, is it? I see `v2024-08-08-00` as the latest release on github, but maybe github is not the right place.",
       "revId": "8272eba91578d8d4a8ec48cf06abcbdfba312c1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bbebbd_54c97587",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-12T18:07:40Z",
+      "side": 1,
+      "message": "Agreed - I would expect to be lastest date tag (`v2024-08-08-00`) from here:\nhttps://github.com/KhronosGroup/OpenCL-CTS/tags\n\nThere is also conformace submission implications like the tag not being older than 6 months from time of testing, etc.\n\nAlso, not sure we want (or ready) to claim this yet? It is a bit of a catch-22 given that its a CTS test itself as well as also claiming full conformancy.",
+      "parentUuid": "2f3f852e_53d13c74",
+      "revId": "8272eba91578d8d4a8ec48cf06abcbdfba312c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
