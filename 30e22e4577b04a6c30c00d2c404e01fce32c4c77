@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d21894e_072059ea",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-12T21:35:07Z",
+      "side": 1,
+      "message": "Not quite sure if there are some hidden nasty side-effects to this?\nAlso, would we need something equivalent for MSVC?\n\nMaybe best to have this mutex declared at the top of this source file?",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 25
+      },
+      "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
