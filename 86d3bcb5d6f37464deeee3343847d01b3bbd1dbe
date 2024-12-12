@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e10fa70_3b3559f5",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-12T01:29:27Z",
+      "side": 1,
+      "message": "This can be a const function, right?",
+      "range": {
+        "startLine": 684,
+        "startChar": 11,
+        "endLine": 688,
+        "endChar": 71
+      },
+      "revId": "86d3bcb5d6f37464deeee3343847d01b3bbd1dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f92975_30a644ec",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-12T01:29:27Z",
+      "side": 1,
+      "message": "All this only needs to calculate once instead of every time swapchain is recreated? If yes, suggest you move it to `WindowSurfaceVk::initializeImpl` and store mCompressionInfo in SurfaceVk (nullptr inidcates not using compression).",
+      "range": {
+        "startLine": 1598,
+        "startChar": 4,
+        "endLine": 1624,
+        "endChar": 5
+      },
+      "revId": "86d3bcb5d6f37464deeee3343847d01b3bbd1dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9513c7_f74f80d8",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3375,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-12T01:29:27Z",
+      "side": 1,
+      "message": "Should it assert or return EGL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT?",
+      "range": {
+        "startLine": 3375,
+        "startChar": 0,
+        "endLine": 3375,
+        "endChar": 38
+      },
+      "revId": "86d3bcb5d6f37464deeee3343847d01b3bbd1dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
