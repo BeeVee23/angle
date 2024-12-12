@@ -52,6 +52,24 @@
       "parentUuid": "76bbebbd_54c97587",
       "revId": "8272eba91578d8d4a8ec48cf06abcbdfba312c1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6b3cac_88dd2bbd",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-12T20:09:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5d37fb3b_e7b483bb",
+      "revId": "8272eba91578d8d4a8ec48cf06abcbdfba312c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
