@@ -16,6 +16,23 @@
       "message": "The clspv is rebased to the below CLSPV commit to fix test_vectors vec_align_struct failure of OpenCL CTS with the spir64/phy_addressing option\n\n- 60f822e8 fix LongVectorLoweringPass when removing dead long-vector globals\nthat were lowered. (#1423)\nThe CLSPV fix I had uploaded has been merged. \nhttps://github.com/google/clspv/commit/60f822e8123ca414dddc0e0f944440c99cb3c04d\n\nTherefore, this PR is for applying CLSPV(#1423) through the angle GN infra to prepare for OpenCL in ANGLE to work properly.",
       "revId": "35bcc6e72ce207f6919945530b1664b22b2ede07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b56283_24b9056d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-12T14:44:03Z",
+      "side": 1,
+      "message": "Change doesn\u0027t build FYI",
+      "revId": "35bcc6e72ce207f6919945530b1664b22b2ede07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
