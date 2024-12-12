@@ -32,7 +32,7 @@ CLDeviceVk::CLDeviceVk(const cl::Device &device, vk::Renderer *renderer)
         {cl::DeviceInfo::Version, std::string("OpenCL 3.0 " + mRenderer->getVersionString(true))},
         {cl::DeviceInfo::Profile, std::string("FULL_PROFILE")},
         {cl::DeviceInfo::OpenCL_C_Version, std::string("OpenCL C 1.2 ")},
-        {cl::DeviceInfo::LatestConformanceVersionPassed, std::string("FIXME")}};
+        {cl::DeviceInfo::LatestConformanceVersionPassed, std::string("v2025-01-01-00")}};
     mInfoSizeT = {
         {cl::DeviceInfo::MaxWorkGroupSize, props.limits.maxComputeWorkGroupInvocations},
         {cl::DeviceInfo::MaxGlobalVariableSize, 0},
