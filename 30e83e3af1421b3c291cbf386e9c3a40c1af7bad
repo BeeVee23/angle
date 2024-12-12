@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7164885_a0c282bc",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4991,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-12T23:44:40Z",
+      "side": 1,
+      "message": "Will always be valid because there\u0027s no math performed on `vertexCount`, the operation `clampedVertexCount + unsignedFirstVertex` will have already overflowed if it was going to.",
+      "range": {
+        "startLine": 4991,
+        "startChar": 21,
+        "endLine": 4991,
+        "endChar": 28
+      },
+      "revId": "30e83e3af1421b3c291cbf386e9c3a40c1af7bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8e2663_f602b86d",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4995,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-12T23:44:40Z",
+      "side": 1,
+      "message": "nit: Can use `AssignIfValid()` above if you want to avoid the scary `OrDie()` part here.",
+      "range": {
+        "startLine": 4995,
+        "startChar": 79,
+        "endLine": 4995,
+        "endChar": 89
+      },
+      "revId": "30e83e3af1421b3c291cbf386e9c3a40c1af7bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
