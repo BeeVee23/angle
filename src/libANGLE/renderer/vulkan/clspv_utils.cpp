@@ -318,6 +318,7 @@ std::string ClspvGetCompilerOptions(const CLDeviceVk *device)
     ASSERT(device && device->getRenderer());
     const vk::Renderer *rendererVk = device->getRenderer();
     std::string options{""};
+    std::vector<std::string> featureMacros;
 
     cl_uint addressBits;
     if (IsError(device->getInfoUInt(cl::DeviceInfo::AddressBits, &addressBits)))
@@ -358,6 +359,68 @@ std::string ClspvGetCompilerOptions(const CLDeviceVk *device)
     if (!rendererVk->getFeatures().supports16BitPushConstant.enabled)
     {
         options += " --no-16bit-storage=pushconstant";
+    }
+
+    // Enable support for global offsets
+    options += " --global-offset";
+
+    // Produce kernel argument info
+    options += " --cl-kernel-arg-info";
+
+    options += " -cl-arm-non-uniform-work-group-size";
+
+    std::vector<std::string> rteModes;
+    if (rendererVk->getFeatures().supportsRoundingModeRteFp32.enabled)
+    {
+        rteModes.push_back("32");
+    }
+    if (rendererVk->getFeatures().supportsShaderFloat16.enabled)
+    {
+        options += " --fp16";
+        if (rendererVk->getFeatures().supportsRoundingModeRteFp16.enabled)
+        {
+            rteModes.push_back("16");
+        }
+    }
+    if (rendererVk->getFeatures().supportsShaderFloat64.enabled)
+    {
+        options += " --fp64";
+        featureMacros.push_back("__opencl_c_fp64");
+        if (rendererVk->getFeatures().supportsRoundingModeRteFp64.enabled)
+        {
+            rteModes.push_back("64");
+        }
+    }
+    else
+    {
+        options += " --fp64=0";
+    }
+
+    // TODO: Rework the entirety of options and feature marco handing to happen all in one place.
+    // This function is the best place to process feature macros yet we cannot query the support of
+    // these macros because we only have the vk_renderer object to work with here. For now, hardcode
+    // as supported and redo this option handling routine later/soon.
+    featureMacros.push_back("__opencl_c_images");
+    featureMacros.push_back("__opencl_c_3d_image_writes");
+    featureMacros.push_back("__opencl_c_read_write_images");
+
+    if (rendererVk->getEnabledFeatures().features.shaderInt64)
+    {
+        featureMacros.push_back("__opencl_c_int64");
+    }
+
+    if (!rteModes.empty())
+    {
+        options += " --rounding-mode-rte=";
+        options += std::reduce(std::next(rteModes.begin()), rteModes.end(), rteModes[0],
+                               [](const auto a, const auto b) { return a + "," + b; });
+    }
+    if (!featureMacros.empty())
+    {
+        options += " --enable-feature-macros=";
+        options +=
+            std::reduce(std::next(featureMacros.begin()), featureMacros.end(), featureMacros[0],
+                        [](const std::string a, const std::string b) { return a + "," + b; });
     }
 
     return options;
