@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99f3aecf_fa810dd8",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-12T17:10:23Z",
+      "side": 1,
+      "message": "Nit: Lets also move these up to Line 332 with the other `needed/required` flags\n(and drop the existing comments for these two).",
+      "range": {
+        "startLine": 364,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 39
+      },
+      "revId": "9187beffd5c46424006ab45f9d925bfe5c233932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88f7f151_3d50ad54",
         "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
         "patchSetId": 1
