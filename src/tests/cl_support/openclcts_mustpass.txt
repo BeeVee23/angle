@@ -105,6 +105,7 @@ compiler.pragma_unroll
 compiler.simple_library_only
 compiler.simple_library_with_link
 compiler.two_file_link
+compiler.features_macro
 events.event_get_execute_status
 events.event_get_write_array_status
 events.event_get_read_array_status
