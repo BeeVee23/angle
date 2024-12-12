@@ -6991,6 +6991,16 @@ void SharedCacheKeyManager<SharedCacheKeyT>::addKey(const SharedCacheKeyT &key)
         return;
     }
 
+    // Limit the sharedCacheKey tracking to 256 entries. If exceed we will not track it. The
+    // downside is that when the buffer/texture gets destroyed, the untracked cache will not gets
+    // destroyed. It will rely on the eviction system to eventually destroy it. Most usage should
+    // not exceed this limit. But in some case we are seeing huge number of cache and the
+    // sharedCacheKey itself becomes a burden.
+    if (mSharedCacheKeys.size() > 256)
+    {
+        return;
+    }
+
     // No slot available, expand mSharedCacheKeys
     ASSERT(mSharedCacheKeys.size() == mEmptySlotBits.size() * kSlotBitCount);
     if (!mEmptySlotBits.empty())
