@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35261392_09d5b5ed",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-12T14:35:12Z",
+      "side": 1,
+      "message": "What does the query look like? The query should probably be done in renderer initialization time and placed in angle features, then you _would_ have access to them through the renderer object.",
+      "range": {
+        "startLine": 400,
+        "startChar": 65,
+        "endLine": 401,
+        "endChar": 19
+      },
+      "revId": "9187beffd5c46424006ab45f9d925bfe5c233932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17a76b26_4ef0f2ce",
