@@ -388,7 +388,8 @@ fn wgslMain() -> ANGLE_Output_Annotated
 TEST_F(WGSLOutputTest, UniformsWithNestedStructs)
 {
     const std::string &shaderString =
-        R"(precision mediump float;
+        R"(#version 300 es
+precision mediump float;
 struct NestedUniforms {
     float x;
 };
@@ -398,10 +399,14 @@ struct Uniforms {
     float c;
     float[5] d;
     float e;
+    vec3 f[7];
+    float[5] g;
 };
 uniform Uniforms unis;
+out vec4 fragColor;
 void main() {
-    gl_FragColor = vec4(unis.a.x, unis.b, unis.c, 1.0);
+    fragColor = vec4(unis.a.x, unis.b, unis.c, 1.0);
+    fragColor += vec4(unis.d[2], unis.e, unis.f[0][2], (unis.e > 0.5 ? unis.d : unis.g)[1]);
 })";
     const std::string &outputString =
         R"(Output_Global {
