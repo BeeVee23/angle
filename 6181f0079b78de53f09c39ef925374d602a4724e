@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3dc4d6d_5acd939e",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-12T14:24:20Z",
+      "side": 1,
+      "message": "This is keeping a pointer to a local variable, definitely a bug. The `pFixedRateFlags` field is also referencing a local variable with the same problem.\n\nMy suggestion is to add this to the class instead:\n\n```\n+    VkImageCompressionFlagBitsEXT mCompressionFlags \u003d 0;\n+    VkImageCompressionFixedRateFlagsEXT mFixedRate \u003d 0;\n-    VkImageCompressionControlEXT *mCompressionInfo;\n```\n\nAnd later, instead of:\n\n```\n    swapchainInfo.pNext                    \u003d mCompressionInfo;\n```\n\ndo this:\n\n```\n    VkImageCompressionControlEXT compressionInfo \u003d {};\n    compressionInfo.sType \u003d VK_STRUCTURE_TYPE_IMAGE_COMPRESSION_CONTROL_EXT;\n    compressionInfo.flags \u003d mCompressionFlags;\n    compressionInfo.compressionControlPlaneCount \u003d 1;\n    compressionInfo.pFixedRateFlags \u003d \u0026mFixedRate;\n    if (mFixedRate !\u003d 0)\n    {\n        vk::AddToPNextChain(\u0026swapchainInfo, \u0026compressionInfo);\n    }\n```",
+      "revId": "6181f0079b78de53f09c39ef925374d602a4724e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
