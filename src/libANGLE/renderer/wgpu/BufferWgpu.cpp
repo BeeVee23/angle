@@ -190,7 +190,8 @@ angle::Result BufferWgpu::getIndexRange(const gl::Context *context,
     // Copy the source buffer to staging and flush the commands
     contextWgpu->ensureCommandEncoderCreated();
     wgpu::CommandEncoder &commandEncoder = contextWgpu->getCurrentCommandEncoder();
-    commandEncoder.CopyBufferToBuffer(mBuffer.getBuffer(), offset, stagingBuffer.getBuffer(), 0,
+    size_t srcOffset = rx::roundUpPow2(offset, webgpu::kBufferCopyToBufferAlignment);
+    commandEncoder.CopyBufferToBuffer(mBuffer.getBuffer(), srcOffset, stagingBuffer.getBuffer(), 0,
                                       stagingBufferSize);
 
     ANGLE_TRY(contextWgpu->flush(webgpu::RenderPassClosureReason::IndexRangeReadback));
