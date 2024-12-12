@@ -4,6 +4,7 @@
 // found in the LICENSE file.
 //
 
+#include "GLES/gl.h"
 #include "test_utils/ANGLETest.h"
 
 #include "test_utils/angle_test_configs.h"
@@ -222,6 +223,34 @@ TEST_P(LineLoopTest, LineLoopUIntIndexBuffer)
 
 // Test that drawing elements between line loop arrays using the same array buffer does not result
 // in incorrect rendering.
+TEST_P(LineLoopTest, DrawArraysUIntIndices)
+{
+    // http://anglebug.com/42265165: Disable D3D11 SDK Layers warnings checks.
+    ignoreD3D11SDKLayersWarnings();
+
+    /* static const GLfloat loopPositions[] = {-0.5f, -0.5f, -0.5f, 0.5f,  0.5f,  0.5f,
+                                             0.5f,  -0.5f, -0.5f, -0.5f, -0.1f, 0.1f,
+                                             -0.1f, -0.1f, 0.1f,  -0.1f, 0.1f,  0.1f};*/
+    static const GLuint indices[] = {5, 6, 7, 5, 7, 8};
+
+    GLBuffer indexBuffer;
+    glBindBuffer(GL_ARRAY_BUFFER, indexBuffer);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+
+    glClear(GL_COLOR_BUFFER_BIT);
+    glUseProgram(mProgram);
+    glEnableVertexAttribArray(mPositionLocation);
+    glVertexAttribPointer(mPositionLocation, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glEnable(GL_BLEND);
+
+    glUniform4f(mColorLocation, 0.0f, 0.0f, 1.0f, 1.0f);
+    glDrawArrays(GL_LINE_LOOP, 0, 4);
+
+    checkPixels();
+}
+
+// Test that drawing elements between line loop arrays using the same array buffer does not result
+// in incorrect rendering.
 TEST_P(LineLoopTest, DrawTriangleElementsBetweenArrays)
 {
     // http://anglebug.com/42265165: Disable D3D11 SDK Layers warnings checks.
@@ -230,7 +259,7 @@ TEST_P(LineLoopTest, DrawTriangleElementsBetweenArrays)
     static const GLfloat positions[] = {-0.5f, -0.5f, -0.5f, 0.5f,  0.5f,  0.5f,
                                         0.5f,  -0.5f, -0.5f, -0.5f, -0.1f, 0.1f,
                                         -0.1f, -0.1f, 0.1f,  -0.1f, 0.1f,  0.1f};
-    static const GLubyte indices[]   = {5, 6, 7, 5, 7, 8};
+    static const GLuint indices[]    = {5, 6, 7, 5, 7, 8};
 
     GLBuffer arrayBuffer;
     glBindBuffer(GL_ARRAY_BUFFER, arrayBuffer);
