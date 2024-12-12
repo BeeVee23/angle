@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe2d758_74c75b66",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-12T00:42:27Z",
+      "side": 1,
+      "message": "Instead of startRenderPass, what you can do is stage this deferred clear to `image.image`. See `FramebufferVk::restageDeferredClearsImpl` for examples how to do that. Then make it go through line 2302 (or just call `image.image-\u003eflushStagedUpdates` here), the rest of code should handle it correctly.",
+      "range": {
+        "startLine": 2294,
+        "startChar": 22,
+        "endLine": 2294,
+        "endChar": 37
+      },
+      "revId": "eb4cd8aaa1083f7c5571bcf00d83a17ad1a0c8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
