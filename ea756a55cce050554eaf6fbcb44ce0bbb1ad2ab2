@@ -16,6 +16,29 @@
       "message": "thanks charlie, will take a look",
       "revId": "ea756a55cce050554eaf6fbcb44ce0bbb1ad2ab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad896c2_b96e240e",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7957,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-12T20:21:24Z",
+      "side": 1,
+      "message": "You can make the loop longer and should see unordered_set (if you switch from queue to unordered_set) grow size.",
+      "range": {
+        "startLine": 7957,
+        "startChar": 32,
+        "endLine": 7957,
+        "endChar": 34
+      },
+      "revId": "ea756a55cce050554eaf6fbcb44ce0bbb1ad2ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
