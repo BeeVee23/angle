@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "883f33f9_236b5d53",
+        "filename": "src/common/uniform_type_info_autogen.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-13T21:47:55Z",
+      "side": 1,
+      "message": "So.. I actually tried exactly this before, and the static version looked a bit _faster_ so I went with it. Now that you mentioned it too, I went and checked the assembly - and it is indeed slightly different between the two optoins, but I don\u0027t see a good reason why one would be better than the other. Also it\u0027s now less clear if there is a perf difference between the two, so it might have been a fluke. Going with the extern.",
+      "parentUuid": "839da44b_1def6dee",
+      "revId": "07ca32be2917bc7c7ad7e806cd344418aee38702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "97a05607_a5705783",
         "filename": "src/libANGLE/Uniform.h",
         "patchSetId": 3
