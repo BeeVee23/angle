@@ -88,6 +88,24 @@
       "parentUuid": "a5d6c7fa_1f801cf2",
       "revId": "40b00c7e9c0d59735ea4cf6affe1ac41c8d73680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27231cd_140c6f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2024-12-13T22:15:18Z",
+      "side": 1,
+      "message": "I\u0027m going to avoid teaching these to understand EGL_DONT_CARE, and just treat NULL (or unspecified) as \"don\u0027t care\" since these are pointers.",
+      "parentUuid": "a6c4aabc_40c8d2a1",
+      "revId": "40b00c7e9c0d59735ea4cf6affe1ac41c8d73680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
