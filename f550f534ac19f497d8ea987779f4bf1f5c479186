@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5935734_fb575a87",
+        "filename": "gni/angle.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2024-12-13T21:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef85c5d_c35f6cf5",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af9c577b_d8d8001c",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-09T19:26:55Z",
       "side": 1,
       "message": "One thing to be aware of now is - the replayer uses `out/\u003cconfig\u003e/gen/trace_list.json` instead of the one in source tree.  That reflects what you put in `restricted_traces` GN args.",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 78
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d53500b_14c3434f",
+        "filename": "src/tests/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2024-12-13T21:16:53Z",
+      "side": 1,
+      "message": "Yes, I made this change in line 30. Included `sources \u003d [ \"$root_gen_dir/trace_list.json\" ]`",
+      "parentUuid": "af9c577b_d8d8001c",
       "range": {
         "startLine": 35,
         "startChar": 17,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7920bde_1a6e6d4d",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2024-12-13T21:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0400e680_6585f0a5",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 387,
+        "endChar": 41
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d4cda11_5ddbe671",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-12-09T19:26:55Z",
       "side": 1,
       "message": "This doesn\u0027t need to be ifdef\u0027d",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 33
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee5b592_f9e9ed37",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2024-12-13T21:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4cda11_5ddbe671",
       "range": {
         "startLine": 393,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf9d010_47978f68",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2024-12-13T21:16:53Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "97a31a47_501ff153",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7efbf30_00b70a8a",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-12-09T19:26:55Z",
       "side": 1,
       "message": "Same here, let\u0027s add a const expr to gate this.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 33
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d27624_fdcd5540",
+        "filename": "src/tests/perf_tests/ANGLEPerfTestArgs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2024-12-13T21:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7efbf30_00b70a8a",
       "range": {
         "startLine": 183,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a04ea1d_d113d8cd",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2024-12-13T21:16:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0698b3bb_3f8dd892",
+      "range": {
+        "startLine": 841,
+        "startChar": 75,
+        "endLine": 841,
+        "endChar": 94
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26013fda_65a40bb4",
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "973ea7f0_18ad759e",
+        "filename": "src/tests/test_utils/runner/android/java/BenchmarkAndroidManifest.xml.jinja2",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2024-12-13T21:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26013fda_65a40bb4",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 14
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c9c9db4_5eb7985d",
@@ -215,6 +407,30 @@
       "writtenOn": "2024-12-09T19:26:55Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc6b7e1_1418240f",
+        "filename": "src/tests/test_utils/runner/android/java/src/com/android/angle/test/BenchmarkAngleUnitTestActivity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2024-12-13T21:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c9c9db4_5eb7985d",
       "range": {
         "startLine": 1,
         "startChar": 13,
