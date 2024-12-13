@@ -22,6 +22,30 @@
       },
       "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76c5359_68a59352",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-13T01:08:01Z",
+      "side": 1,
+      "message": "\u003e some hidden nasty side-effects to this?\n\ncurious...what would be it here?\n\n\u003e would we need something equivalent for MSVC?\n\nIf compiler doesn\u0027t recognize a particular attribute, they are ignored. That\u0027s my read. Ran a quick run for MSVC. Shows up clean.",
+      "parentUuid": "9d21894e_072059ea",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 25
+      },
+      "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
