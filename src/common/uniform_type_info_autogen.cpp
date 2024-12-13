@@ -380,10 +380,9 @@ const UniformTypeInfo &GetUniformTypeInfo(GLenum uniformType)
     return kInfoTable[GetIndex(uniformType)];
 }
 
-const UniformTypeInfo &GetUniformTypeInfoFromIndex(UniformTypeIndex index)
+const std::array<UniformTypeInfo, 77> *GetUniformTypeInfoTable()
 {
-    ASSERT(index.value >= 0 && index.value < 77);
-    return kInfoTable[index.value];
+    return &kInfoTable;
 }
 
 }  // namespace gl
