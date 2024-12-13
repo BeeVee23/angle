@@ -16,6 +16,104 @@
       "message": "@syoussefi it looks like the test of `UniformStruct copy \u003d uniforms;` fails on vulkan. I can disable it on Vulkan but I\u0027m not sure I have the knowledge to debug the SPIR-V. 😊",
       "revId": "7f3304855402f5e652336edb2c842d61b1797d0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f175af_19699356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-13T19:11:41Z",
+      "side": 1,
+      "message": "Yeap, just suppress it for Vulkan",
+      "parentUuid": "813984b5_634e06fe",
+      "revId": "7f3304855402f5e652336edb2c842d61b1797d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35945c5f_6c0184e1",
+        "filename": "src/compiler/translator/wgsl/OutputUniformBlocks.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-13T19:11:41Z",
+      "side": 1,
+      "message": "No need for `#ifdef`, `ASSERT` already compiles out and the type copy gets DCE\u0027d.\n\n```suggestion\n        // Should be a subset of the types that have had wrapper structs generated above, otherwise\n        // it\u0027s impossible to unwrap them!\n        TType innerType \u003d type;\n        innerType.toArrayElementType();\n        ASSERT(wgslGenerationMetadataForUniforms.arrayElementTypesInUniforms.count(innerType) !\u003d 0);\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 6
+      },
+      "revId": "7f3304855402f5e652336edb2c842d61b1797d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700cb0de_127dd5ec",
+        "filename": "src/compiler/translator/wgsl/OutputUniformBlocks.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-13T19:11:41Z",
+      "side": 1,
+      "message": "For readability, maybe generate more `_`, like imagine if struct name is `this` or `maybe_this`\n\n```suggestion\n    return BuildConcatenatedImmutableString(\"ANGLE_Convert_\", MakeUniformWrapperStructName(type),\n                                            \"_ElementsTo_\", type-\u003egetBuiltInTypeNameString(),\n                                            \"_Elements\");\n```",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 56
+      },
+      "revId": "7f3304855402f5e652336edb2c842d61b1797d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4264d627_2f2d8eb5",
+        "filename": "src/compiler/translator/wgsl/OutputUniformBlocks.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-13T19:11:41Z",
+      "side": 1,
+      "message": "`enum class` instead of comment for even more clarity",
+      "revId": "7f3304855402f5e652336edb2c842d61b1797d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fc74c5_7223cc83",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-13T19:11:41Z",
+      "side": 1,
+      "message": "Comment is unclear? Also please associate TODO\u0027s with a bug link (http://anglebug.com/NNNNN)",
+      "revId": "7f3304855402f5e652336edb2c842d61b1797d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
