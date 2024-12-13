@@ -1930,6 +1930,30 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, 
             // for whether the size and/or rotation have changed since the swapchain was created.
             uint32_t swapchainWidth  = getWidth();
             uint32_t swapchainHeight = getHeight();
+
+            // Assume mSurfaceCaps.currentExtent.width = 16, mSurfaceCaps.currentExtent.height = 8
+            // mEmulatedPreTransform & k90DegreeRotationVariants != 0:
+            // getWidth() == 8
+            // getHeight() == 16
+            // actual swapchain width == 16
+            // actual Swapchain height == 8
+
+            // mPreTransform & k90DegreeRotationVariants != 0:
+            // getWidth() == 16
+            // getHeight() == 8
+            // actual swapchain width == 8
+            // actual swapchain height == 16
+
+            // in the case of mEmulatedPreTransform & k90DegreeRotationVariants != 0,
+            // we should swap getWidth() and getHeight() before comparing to
+            // mSurfaceCaps.currentExtent.width and mSurfaceCaps.currentExtent.height to determine
+            // if swapchain changed and needs recreate.
+
+            if (Is90DegreeRotation(mEmulatedPreTransform))
+            {
+                std::swap(swapchainWidth, swapchainHeight);
+            }
+
             needRecreate             = mSurfaceCaps.currentTransform != mPreTransform ||
                            mSurfaceCaps.currentExtent.width != swapchainWidth ||
                            mSurfaceCaps.currentExtent.height != swapchainHeight;
