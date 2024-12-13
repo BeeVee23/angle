@@ -34,6 +34,24 @@
       "parentUuid": "cb2d9e36_dee1e956",
       "revId": "6050d643893f8378f0c6db3efa983b5b44471f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a377729_fee5c37a",
+        "filename": "src/tests/gl_tests/UniformTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-13T01:33:57Z",
+      "side": 1,
+      "message": "Err, maybe this test doesn\u0027t exist because I wrote one and it seems to fail on Vulkan: CopyOfUniformsWithArrays/ES3_Vulkan in https://chromium-swarm.appspot.com/task?id\u003d6dd60b53f5e1fb10 (from CL https://chromium-review.googlesource.com/c/angle/angle/+/6092038?checksPatchset\u003d1\u0026tab\u003dchecks)",
+      "parentUuid": "9e9b51dd_84499a5f",
+      "revId": "6050d643893f8378f0c6db3efa983b5b44471f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
