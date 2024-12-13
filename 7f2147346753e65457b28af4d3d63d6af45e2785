@@ -22,6 +22,30 @@
       },
       "revId": "7f2147346753e65457b28af4d3d63d6af45e2785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "375fe3a5_fe8929ed",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-13T04:00:24Z",
+      "side": 1,
+      "message": "I had these here as they were running (have workstation with amd gpu - w5500 and w6300 ). Should be fine as long as we know it runs i think.",
+      "parentUuid": "6bd5b382_36c0d8bc",
+      "range": {
+        "startLine": 292,
+        "startChar": 29,
+        "endLine": 292,
+        "endChar": 42
+      },
+      "revId": "7f2147346753e65457b28af4d3d63d6af45e2785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
