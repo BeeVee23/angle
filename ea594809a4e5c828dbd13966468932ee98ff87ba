@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bf5413_f6d60824",
+        "filename": "src/tests/egl_tests/EGLDisplaySelectionTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-13T23:28:24Z",
+      "side": 1,
+      "message": "nit: driver IDs?",
+      "range": {
+        "startLine": 796,
+        "startChar": 43,
+        "endLine": 796,
+        "endChar": 55
+      },
+      "revId": "ea594809a4e5c828dbd13966468932ee98ff87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
