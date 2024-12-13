@@ -2063,7 +2063,8 @@ angle::Result Renderer::initialize(vk::Context *context,
                                    const char *wsiExtension,
                                    const char *wsiLayer,
                                    angle::NativeWindowSystem nativeWindowSystem,
-                                   const angle::FeatureOverrides &featureOverrides)
+                                   const angle::FeatureOverrides &featureOverrides,
+                                   TranslatedAPI api)
 {
     bool canLoadDebugUtils = true;
 #if defined(ANGLE_SHARED_LIBVULKAN)
@@ -2181,7 +2182,7 @@ angle::Result Renderer::initialize(vk::Context *context,
     mApplicationInfo.sType              = VK_STRUCTURE_TYPE_APPLICATION_INFO;
     mApplicationInfo.pApplicationName   = appName.c_str();
     mApplicationInfo.applicationVersion = 1;
-    mApplicationInfo.pEngineName        = "ANGLE";
+    mApplicationInfo.pEngineName        = api == vk::TranslatedAPI::CL ? "ANGLE-CL" : "ANGLE";
     mApplicationInfo.engineVersion      = 1;
     mApplicationInfo.apiVersion         = highestApiVersion;
 

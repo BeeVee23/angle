@@ -184,7 +184,7 @@ egl::Error DisplayVk::initialize(egl::Display *display)
     angle::Result result = mRenderer->initialize(
         this, this, desiredICD, preferredVendorId, preferredDeviceId, preferredDeviceUuid,
         preferredDriverUuid, preferredDriverId, useDebugLayers, getWSIExtension(), getWSILayer(),
-        getWindowSystem(), mState.featureOverrides);
+        getWindowSystem(), mState.featureOverrides, vk::TranslatedAPI::GL);
     ANGLE_TRY(angle::ToEGL(result, EGL_NOT_INITIALIZED));
 
     mDeviceQueueIndex = mRenderer->getDeviceQueueIndex(egl::ContextPriority::Medium);

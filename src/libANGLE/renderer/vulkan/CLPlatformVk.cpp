@@ -47,7 +47,8 @@ angle::Result CLPlatformVk::initBackendRenderer()
 
     ANGLE_TRY(mRenderer->initialize(this, this, angle::vk::ICD::Default, 0, 0, nullptr, nullptr,
                                     static_cast<VkDriverId>(0), kUseDebugLayers, getWSIExtension(),
-                                    getWSILayer(), getWindowSystem(), featureOverrides));
+                                    getWSILayer(), getWindowSystem(), featureOverrides,
+                                    vk::TranslatedAPI::CL));
 
     return angle::Result::Continue;
 }
