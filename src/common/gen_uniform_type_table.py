@@ -104,10 +104,9 @@ const UniformTypeInfo &GetUniformTypeInfo(GLenum uniformType)
     return kInfoTable[GetIndex(uniformType)];
 }}
 
-const UniformTypeInfo &GetUniformTypeInfoFromIndex(UniformTypeIndex index)
+const std::array<UniformTypeInfo, {total_count}> *GetUniformTypeInfoTable()
 {{
-    ASSERT(index.value >= 0 && index.value < {total_count});
-    return kInfoTable[index.value];
+    return &kInfoTable;
 }}
 
 }}  // namespace gl
@@ -137,6 +136,16 @@ inline GLint GetUniformElementComponents(UniformTypeIndex index)
     static constexpr std::array<uint8_t, {total_count}> kElementComponents = {{ {uniform_element_components} }};
     ASSERT(index.value >= 0 && index.value < {total_count});
     return kElementComponents[index.value];
+}}
+
+const std::array<gl::UniformTypeInfo, {total_count}> *GetUniformTypeInfoTable();
+
+inline const UniformTypeInfo &GetUniformTypeInfoFromIndex(UniformTypeIndex index)
+{{
+    static auto &infoTable = *GetUniformTypeInfoTable();
+
+    ASSERT(index.value >= 0 && index.value < {total_count});
+    return infoTable[index.value];
 }}
 
 }}  // namespace gl

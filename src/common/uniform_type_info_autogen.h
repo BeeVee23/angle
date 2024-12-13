@@ -27,5 +27,15 @@ inline GLint GetUniformElementComponents(UniformTypeIndex index)
     return kElementComponents[index.value];
 }
 
+const std::array<gl::UniformTypeInfo, 77> *GetUniformTypeInfoTable();
+
+inline const UniformTypeInfo &GetUniformTypeInfoFromIndex(UniformTypeIndex index)
+{
+    static auto &infoTable = *GetUniformTypeInfoTable();
+
+    ASSERT(index.value >= 0 && index.value < 77);
+    return infoTable[index.value];
+}
+
 }  // namespace gl
 #endif  // COMMON_UNIFORM_TYPE_INFO_AUTOGEN_H_
