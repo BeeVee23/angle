@@ -34,6 +34,24 @@
       "parentUuid": "3c898bee_722949a0",
       "revId": "43d98c1b40472e840b847558e58e1f88b4578231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0264698_baed3a71",
+        "filename": "src/common/gen_uniform_type_table.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-13T22:12:37Z",
+      "side": 1,
+      "message": "fwiw looks like `const` inside namespace defaults to internal linkage https://stackoverflow.com/a/65813716",
+      "parentUuid": "c7e8ca9c_6b569914",
+      "revId": "43d98c1b40472e840b847558e58e1f88b4578231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
