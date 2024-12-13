@@ -16,6 +16,24 @@
       "message": "Igor, did you expect this change to affect performance? Our Intel/Linux bots report that the performance of the `InterleavedAttributeData` perf test (baseline_story) has improved, it makes me wonder if some unintended change happened here.",
       "revId": "cecefe53430a27306777fa700fdf0e2d32e96318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd21f967_4e69436d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-13T13:51:16Z",
+      "side": 1,
+      "message": "Sorry, missed the question.\n\nNo, I did not expected any performance change.\n\nOne real change is that I added\n```\nANGLE_TRY(cleanUpOldSwapchains(contextVk))\n```\ncall **afater** adding old swapchain into the `mOldSwapchains`. You may try to remove this call to see if premorace regresses back.",
+      "parentUuid": "ae54f390_c1c383b9",
+      "revId": "cecefe53430a27306777fa700fdf0e2d32e96318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
