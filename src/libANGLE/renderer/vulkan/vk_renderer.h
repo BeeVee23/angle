@@ -149,6 +149,15 @@ enum class UseVulkanSwapchain
     No,
 };
 
+enum class TranslatedAPI : uint8_t
+{
+    GL = 0,
+    CL = 1,
+
+    InvalidEnum = 2,
+    EnumCount   = 2,
+};
+
 class Renderer : angle::NonCopyable
 {
   public:
@@ -167,7 +176,8 @@ class Renderer : angle::NonCopyable
                              const char *wsiExtension,
                              const char *wsiLayer,
                              angle::NativeWindowSystem nativeWindowSystem,
-                             const angle::FeatureOverrides &featureOverrides);
+                             const angle::FeatureOverrides &featureOverrides,
+                             TranslatedAPI api);
 
     // Reload volk vk* function ptrs if needed for an already initialized Renderer
     void reloadVolkIfNeeded() const;
