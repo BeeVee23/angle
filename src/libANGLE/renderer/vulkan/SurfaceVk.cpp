@@ -2195,11 +2195,23 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
 
     SwapchainImage &image = mSwapchainImages[mCurrentSwapchainImageIndex];
 
+    bool imageResolved = false;
     // Make sure deferred clears are applied, if any.
     if (mColorImageMS.valid())
     {
-        ANGLE_TRY(mColorImageMS.flushStagedUpdates(contextVk, gl::LevelIndex(0), gl::LevelIndex(1),
-                                                   0, 1, {}));
+        // ANGLE_TRY(mColorImageMS.flushStagedUpdates(contextVk, gl::LevelIndex(0),
+        // gl::LevelIndex(1), 0, 1, {}));
+        vk::ClearValuesArray deferredClearValues;
+        ANGLE_TRY(mColorImageMS.flushSingleSubresourceStagedUpdates(contextVk, gl::LevelIndex(0), 0,
+                                                                    1, &deferredClearValues, 0));
+        if (deferredClearValues.any())
+        {
+            gl::ImageIndex imageIndex = gl::ImageIndex::Make2D(gl::LevelIndex(0).get());
+            image.image->stageClear(imageIndex, VK_IMAGE_ASPECT_COLOR_BIT, deferredClearValues[0]);
+            ANGLE_TRY(image.image->flushStagedUpdates(contextVk, gl::LevelIndex(0),
+                                                      gl::LevelIndex(1), 0, 1, {}));
+            imageResolved = true;
+        }
     }
     else
     {
@@ -2224,7 +2236,6 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
     // We can only do present related optimization if this is the last renderpass that touches the
     // swapchain image. MSAA resolve and overlay will insert another renderpass which disqualifies
     // the optimization.
-    bool imageResolved = false;
     if (contextVk->hasStartedRenderPassWithDefaultFramebuffer())
     {
         ANGLE_TRY(contextVk->optimizeRenderPassForPresent(&image.imageViews, image.image.get(),
