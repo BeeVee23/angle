@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3100cbe8_37b8063b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-13T23:50:11Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "91e2cd41e9b7dbca5dbfa2ee2254af736219aa3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f7c37a_5b3a1d54",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-13T23:50:11Z",
+      "side": 1,
+      "message": "nit: \u003d\n(and the rest)",
+      "range": {
+        "startLine": 1936,
+        "startChar": 26,
+        "endLine": 1936,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c427ccb_312831a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+              "range": {
+                "startLine": 1936,
+                "startChar": 0,
+                "endLine": 1940,
+                "endChar": 0
+              },
+              "replacement": "            // getWidth() \u003d 8\n            // getHeight() \u003d 16\n            // actual swapchain width \u003d 16\n            // actual Swapchain height \u003d 8\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+              "range": {
+                "startLine": 1942,
+                "startChar": 0,
+                "endLine": 1946,
+                "endChar": 0
+              },
+              "replacement": "            // getWidth() \u003d 16\n            // getHeight() \u003d 8\n            // actual swapchain width \u003d 8\n            // actual swapchain height \u003d 16\n"
+            }
+          ]
+        }
+      ],
+      "revId": "91e2cd41e9b7dbca5dbfa2ee2254af736219aa3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
