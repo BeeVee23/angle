@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2f64e9_82cf41bf",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-12-13T18:55:51Z",
+      "side": 1,
+      "message": "Rasterizer discard is problematic because it\u0027s cached in the browser.",
+      "revId": "73c308939816585bacfa94587ba118473292b54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410a25dc_b732b0fc",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-12-13T18:55:51Z",
+      "side": 1,
+      "message": "Color mask for the draw buffer zero is also cached in the browser.",
+      "revId": "73c308939816585bacfa94587ba118473292b54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
