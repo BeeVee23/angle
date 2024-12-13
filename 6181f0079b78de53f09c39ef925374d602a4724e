@@ -34,6 +34,24 @@
       "parentUuid": "b3dc4d6d_5acd939e",
       "revId": "6181f0079b78de53f09c39ef925374d602a4724e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1603571_aaad9f06",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-13T08:11:27Z",
+      "side": 1,
+      "message": "Follow the suggestion. mCompressionFlags cannot be 0. Instead I initialize it to VK_IMAGE_COMPRESSION_DISABLED_EXT. Only when it\u0027s not VK_IMAGE_COMPRESSION_DISABLED_EXT, compressionInfo will added to pnext. mFixedRate could be 0 when using fix rate default.",
+      "parentUuid": "bcf4709a_24baf362",
+      "revId": "6181f0079b78de53f09c39ef925374d602a4724e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
