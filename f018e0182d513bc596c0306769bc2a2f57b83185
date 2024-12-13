@@ -85,6 +85,30 @@
       },
       "revId": "f018e0182d513bc596c0306769bc2a2f57b83185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf4cbe0_d5b51854",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-13T18:44:25Z",
+      "side": 1,
+      "message": "We usually use an `enum class` for the boolean parameters, just so you don\u0027t have to resort to comments to make it clear.",
+      "parentUuid": "b592eb5d_4de3ee65",
+      "range": {
+        "startLine": 382,
+        "startChar": 89,
+        "endLine": 382,
+        "endChar": 93
+      },
+      "revId": "f018e0182d513bc596c0306769bc2a2f57b83185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
