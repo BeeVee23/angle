@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f98468aa_5e525bd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-13T18:49:18Z",
+      "side": 1,
+      "message": "```suggestion\nThe clspv compiler uses llvm backend to perform source code\n```",
+      "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d21894e_072059ea",
         "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
         "patchSetId": 1
@@ -44,6 +61,47 @@
         "endLine": 377,
         "endChar": 25
       },
+      "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4b01f2_aa27716e",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-13T18:49:18Z",
+      "side": 1,
+      "message": "I also find this sort of weird, but I don\u0027t believe there\u0027s truly a global object you could put the mutex in and pass around, right? This is probably fine...",
+      "parentUuid": "b76c5359_68a59352",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 25
+      },
+      "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6babbcf7_76629ffa",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-13T18:49:18Z",
+      "side": 1,
+      "message": "```suggestion\n    [[clang::no_destroy]] static angle::SimpleMutex mtx;\n```",
       "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
