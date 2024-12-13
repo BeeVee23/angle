@@ -16,6 +16,24 @@
       "message": "I think you don\u0027t need this extern",
       "revId": "43d98c1b40472e840b847558e58e1f88b4578231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e8ca9c_6b569914",
+        "filename": "src/common/gen_uniform_type_table.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-13T22:09:48Z",
+      "side": 1,
+      "message": "That\u0027s what I thought too but clang wants it!",
+      "parentUuid": "3c898bee_722949a0",
+      "revId": "43d98c1b40472e840b847558e58e1f88b4578231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
