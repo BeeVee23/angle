@@ -52,6 +52,24 @@
       "parentUuid": "9e9b51dd_84499a5f",
       "revId": "6050d643893f8378f0c6db3efa983b5b44471f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced1faf6_c68c456f",
+        "filename": "src/tests/gl_tests/UniformTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-13T18:56:25Z",
+      "side": 1,
+      "message": "Well that\u0027s just great, more work for me :P\n\n(please suppress for Vulkan in your change and open a bug about it in anglebug.com/new)",
+      "parentUuid": "3a377729_fee5c37a",
+      "revId": "6050d643893f8378f0c6db3efa983b5b44471f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
