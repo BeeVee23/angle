@@ -2183,11 +2183,56 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
 
     SwapchainImage &image = mSwapchainImages[mCurrentSwapchainImageIndex];
 
+    bool imageResolved = false;
     // Make sure deferred clears are applied, if any.
     if (mColorImageMS.valid())
     {
-        ANGLE_TRY(mColorImageMS.flushStagedUpdates(contextVk, gl::LevelIndex(0), gl::LevelIndex(1),
-                                                   0, 1, {}));
+        // anglebug:382006939
+        // If app calls:
+        // glClear(GL_COLOR_BUFFER_BIT);
+        // eglSwapBuffers();
+
+        // For double buffered EGL surface, or when EGL_SWAP_BEHAVIOR is EGL_BUFFER_DESTROYED,
+        // we do an optimization to directly apply the clear color value to the resolved
+        // single sampled image. This avoids the extra gpu work of
+        // 1) applying clear color to multisampled image, 2) read back from
+        // multisampled image, 3) resolve to the single-sampled image for display.
+
+        // For single buffered EGL surface, or when EGL_SWAP_BEHAVIOR is EGL_BUFFER_PRESERVED,
+        // glReadPixels() after the eglSwapBuffer() call is required to read back the valid data.
+        // If the surface framebuffer attachment is multisampled, glReadPixels() will read from the
+        // multisampled attachment and resolve to final value, which requires the mColorImageMS to
+        // preserve the correct clear color value. In this case we keep the code path of applying
+        // clear color to multisampled image and then resolve to single-sampled image.
+
+        vk::ClearValuesArray deferredClearValues;
+        ANGLE_TRY(mColorImageMS.flushSingleSubresourceStagedUpdates(contextVk, gl::LevelIndex(0), 0,
+                                                                    1, &deferredClearValues, 0));
+        if (deferredClearValues.any())
+        {
+            // Apply clear color directly to the single sampled image if the EGL surface is
+            // double buffered or when EGL_SWAP_BEHAVIOR is EGL_BUFFER_DESTROYED
+            if (!isSharedPresentMode() &&
+                (mState.swapBehavior == EGL_BUFFER_DESTROYED && mBufferAgeQueryFrameNumber == 0))
+            {
+                // Apply clear color directly to the single sampled image if the EGL surface is
+                // double buffered and when EGL_SWAP_BEHAVIOR is EGL_BUFFER_DESTROYED
+                gl::ImageIndex imageIndex = gl::ImageIndex::Make2D(gl::LevelIndex(0).get());
+                image.image->stageClear(imageIndex, VK_IMAGE_ASPECT_COLOR_BIT,
+                                        deferredClearValues[0]);
+                ANGLE_TRY(image.image->flushStagedUpdates(contextVk, gl::LevelIndex(0),
+                                                          gl::LevelIndex(1), 0, 1, {}));
+                imageResolved = true;
+            }
+            else
+            {
+                // Apply clear value to multisampled mColorImageMS and then resolve to single
+                // sampled image later if EGL surface is single buffered or when EGL_SWAP_BEHAVIOR
+                // is EGL_BUFFER_PRESERVED
+                ANGLE_TRY(mColorImageMS.flushStagedUpdates(contextVk, gl::LevelIndex(0),
+                                                           gl::LevelIndex(1), 0, 1, {}));
+            }
+        }
     }
     else
     {
@@ -2212,7 +2257,6 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
     // We can only do present related optimization if this is the last renderpass that touches the
     // swapchain image. MSAA resolve and overlay will insert another renderpass which disqualifies
     // the optimization.
-    bool imageResolved = false;
     if (contextVk->hasStartedRenderPassWithDefaultFramebuffer())
     {
         ANGLE_TRY(contextVk->optimizeRenderPassForPresent(&image.imageViews, image.image.get(),
