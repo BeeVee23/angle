@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "839da44b_1def6dee",
+        "filename": "src/common/uniform_type_info_autogen.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-13T19:38:50Z",
+      "side": 1,
+      "message": "Even better might be forward declaring `kInfoTable` with extern in the header here, pull it out of anonymous namespace, and inline the getter too.",
+      "revId": "07ca32be2917bc7c7ad7e806cd344418aee38702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "97a05607_a5705783",
