@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a8039a_86e037fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-13T14:58:32Z",
+      "side": 1,
+      "message": "Regarding if it is possible to write a test.\n\nOnly a white-box test and only if add some code to force failure.\n\nI know, that you mainly ignore possibilities of failures that never actually happens. But this is my personal demand. Writing new change I can\u0027t leave intentionally unhandled cases. But sometimes, I can\u0027t add new change without also fixing exisitng code (for example, like unlocked ANI multithreading bugs) in order for that new change to cover all possible cases.",
+      "revId": "68d68ca87198318713c039c39d88bd9567c9a6be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
