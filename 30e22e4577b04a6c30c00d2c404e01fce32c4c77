@@ -104,6 +104,30 @@
       "message": "```suggestion\n    [[clang::no_destroy]] static angle::SimpleMutex mtx;\n```",
       "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0beb17de_d30d4167",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-13T20:22:31Z",
+      "side": 1,
+      "message": "\u003e curious...what would be it here?\n\nLeak perspective if any (not sure what mutex dtor does)?\n```\nThe no_destroy attribute specifies that a variable with \nstatic or thread storage duration shouldn’t have its \nexit-time destructor run.\n```\nPerhaps making it a bigger deal than it really is.",
+      "parentUuid": "4b4b01f2_aa27716e",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 25
+      },
+      "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
