@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b72281e5_628a6df5",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-12-13T20:58:19Z",
+      "side": 1,
+      "message": "Not yet in this CL. I want to work those out in a separate one. This CL handles the simple calls whose disable logic is not dependent on things like whether or not the object being by PLS.",
+      "parentUuid": "8633608d_0843ee7c",
+      "revId": "fc9185579bdc0826e0b6ba8f068458cef7f6a1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28cae243_bb5a7a0a",
         "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-13T19:15:49Z",
       "side": 1,
       "message": "For completeness, replace `FramebufferTexture2D` and `FramebufferTextureLayer` with `FramebufferTexture*` because there are many other similar commands.",
+      "revId": "fc9185579bdc0826e0b6ba8f068458cef7f6a1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55fcaf28_2e2cfa45",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-12-13T20:58:19Z",
+      "side": 1,
+      "message": "Done. I also took out the \"etc.\" Do you have a preference on whether we use \"etc.\" or not?",
+      "parentUuid": "28cae243_bb5a7a0a",
       "revId": "fc9185579bdc0826e0b6ba8f068458cef7f6a1ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
