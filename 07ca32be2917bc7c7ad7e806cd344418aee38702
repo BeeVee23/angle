@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a05607_a5705783",
+        "filename": "src/libANGLE/Uniform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-13T18:05:38Z",
+      "side": 1,
+      "message": "note: this is the only caller",
+      "range": {
+        "startLine": 104,
+        "startChar": 15,
+        "endLine": 104,
+        "endChar": 42
+      },
+      "revId": "07ca32be2917bc7c7ad7e806cd344418aee38702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
