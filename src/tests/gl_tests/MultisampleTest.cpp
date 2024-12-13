@@ -482,6 +482,15 @@ void main()
     EXPECT_PIXEL_COLOR_NEAR(kCopyWidth / 2, kCopyHeight / 2, kResult, 1);
 }
 
+// Test swap after clear uses optmized resolve path
+TEST_P(MultisampleTestES3, ClearFollowedBySwap)
+{
+    glClearColor(1.0, 1.0, 1.0, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    swapBuffers();
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::white);
+}
+
 class MultisampleResolveTest : public ANGLETest<>
 {
   protected:
