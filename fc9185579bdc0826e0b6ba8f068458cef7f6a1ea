@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7732c979_117fb73a",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-12-13T21:36:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b72281e5_628a6df5",
+      "revId": "fc9185579bdc0826e0b6ba8f068458cef7f6a1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28cae243_bb5a7a0a",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Done. I also took out the \"etc.\" Do you have a preference on whether we use \"etc.\" or not?",
       "parentUuid": "28cae243_bb5a7a0a",
+      "revId": "fc9185579bdc0826e0b6ba8f068458cef7f6a1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3796315_c2e0aa8b",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2024-12-13T21:36:10Z",
+      "side": 1,
+      "message": "Since these are examples (as designated by the \"e.g.\"), the list is not necessarily exhaustive so \"etc.\" would be appropriate.",
+      "parentUuid": "55fcaf28_2e2cfa45",
       "revId": "fc9185579bdc0826e0b6ba8f068458cef7f6a1ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
