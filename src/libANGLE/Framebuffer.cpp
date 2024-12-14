@@ -1218,11 +1218,6 @@ ComponentTypeMask Framebuffer::getDrawBufferTypeMask() const
     return mState.mDrawBufferTypeMask;
 }
 
-DrawBufferMask Framebuffer::getDrawBufferMask() const
-{
-    return mState.mEnabledDrawBuffers;
-}
-
 bool Framebuffer::hasEnabledDrawBuffer() const
 {
     for (size_t drawbufferIdx = 0; drawbufferIdx < mState.mDrawBufferStates.size(); ++drawbufferIdx)
@@ -2695,11 +2690,6 @@ Box Framebuffer::getDimensions() const
 Extents Framebuffer::getExtents() const
 {
     return mState.getExtents();
-}
-
-bool Framebuffer::isFoveationEnabled() const
-{
-    return (mState.mFoveationState.getFoveatedFeatureBits() & GL_FOVEATION_ENABLE_BIT_QCOM);
 }
 
 GLuint Framebuffer::getFoveatedFeatureBits() const

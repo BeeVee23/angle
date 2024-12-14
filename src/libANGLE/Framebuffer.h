@@ -280,7 +280,7 @@ class Framebuffer final : public angle::ObserverInterface,
     const FramebufferAttachment *getDrawBuffer(size_t drawBuffer) const;
     ComponentType getDrawbufferWriteType(size_t drawBuffer) const;
     ComponentTypeMask getDrawBufferTypeMask() const;
-    DrawBufferMask getDrawBufferMask() const;
+    DrawBufferMask getDrawBufferMask() const { return mState.mEnabledDrawBuffers; }
     bool hasEnabledDrawBuffer() const;
 
     GLenum getReadBufferState() const;
@@ -313,7 +313,10 @@ class Framebuffer final : public angle::ObserverInterface,
     void setDefaultLayers(GLint defaultLayers);
     void setFlipY(bool flipY);
 
-    bool isFoveationEnabled() const;
+    bool isFoveationEnabled() const
+    {
+        return (mState.mFoveationState.getFoveatedFeatureBits() & GL_FOVEATION_ENABLE_BIT_QCOM);
+    }
     void setFoveatedFeatureBits(const GLuint features);
     GLuint getFoveatedFeatureBits() const;
     bool isFoveationConfigured() const;
