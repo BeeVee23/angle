@@ -1205,8 +1205,13 @@ Error Display::destroyInvalidEglObjects()
     return NoError();
 }
 
+extern "C" void __llvm_profile_set_filename(const char *Name);
+extern "C" int __llvm_profile_dump(void);
+
 Error Display::terminate(Thread *thread, TerminateReason terminateReason)
 {
+    // __llvm_profile_set_filename("/sdcard/Download/reg_do3.profraw");
+    // __llvm_profile_dump();
 
     if (terminateReason == TerminateReason::Api)
     {
