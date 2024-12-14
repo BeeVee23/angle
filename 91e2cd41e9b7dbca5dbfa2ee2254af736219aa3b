@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2299ee66_983c347c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-14T02:06:16Z",
+      "side": 1,
+      "message": "Could you please, in this or a follow up add a test so we don\u0027t break this in the future? We\u0027d need a perf counter to really test this, you can add one (see `swapchainResolveOutsideSubpass` for an example) that gets incremented every time a swapchain is created, then a test that enables `perFrameWindowSizeQuery` and uses pre-rotation (you can use the emulated ones, so like `ES3_VULKAN().enable(Feature::EmulatedPrerotation90).enable(Feature::PerFrameWindowSizeQuery)`). The test itself would basically call eglSwapBuffers 10 times, then make sure that counter shows the swapchain is really only created once (not 10 times).\n\nYou can verify that undoing your change makes the test fail.",
+      "revId": "91e2cd41e9b7dbca5dbfa2ee2254af736219aa3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38f7c37a_5b3a1d54",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 4
@@ -65,6 +82,30 @@
           ]
         }
       ],
+      "revId": "91e2cd41e9b7dbca5dbfa2ee2254af736219aa3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3301588d_15b6f1b6",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-14T02:06:16Z",
+      "side": 1,
+      "message": "Also, the comment is a bit wordy for something relatively simple, a short description to the effect of \"getWidth() and getHeight() are swapped with 90 degree rotations, swap them back before comparing with surface properties to avoid a size mismatch\" is enough IMO.",
+      "parentUuid": "38f7c37a_5b3a1d54",
+      "range": {
+        "startLine": 1936,
+        "startChar": 26,
+        "endLine": 1936,
+        "endChar": 28
+      },
       "revId": "91e2cd41e9b7dbca5dbfa2ee2254af736219aa3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
