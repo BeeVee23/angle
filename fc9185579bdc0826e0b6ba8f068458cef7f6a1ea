@@ -105,6 +105,24 @@
       "parentUuid": "55fcaf28_2e2cfa45",
       "revId": "fc9185579bdc0826e0b6ba8f068458cef7f6a1ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0f5a8d_9f60d812",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2024-12-14T02:03:44Z",
+      "side": 1,
+      "message": "Agreed. Added it back!",
+      "parentUuid": "d3796315_c2e0aa8b",
+      "revId": "fc9185579bdc0826e0b6ba8f068458cef7f6a1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
