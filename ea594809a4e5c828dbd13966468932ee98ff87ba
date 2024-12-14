@@ -22,6 +22,30 @@
       },
       "revId": "ea594809a4e5c828dbd13966468932ee98ff87ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee29362_e508b7dc",
+        "filename": "src/tests/egl_tests/EGLDisplaySelectionTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2024-12-14T01:42:50Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "d0bf5413_f6d60824",
+      "range": {
+        "startLine": 796,
+        "startChar": 43,
+        "endLine": 796,
+        "endChar": 55
+      },
+      "revId": "ea594809a4e5c828dbd13966468932ee98ff87ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
