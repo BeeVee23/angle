@@ -152,6 +152,30 @@
       },
       "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e38573_6b824976",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-16T20:09:39Z",
+      "side": 1,
+      "message": "It\u0027s ok to leak the mutex on destruction, it\u0027s a tiny one and destruction is useless (OS cleans it up anyway). We do this for example when creating EGL threads (see global_state.cpp, search for `leak`)",
+      "parentUuid": "ee24d783_5d43d346",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 25
+      },
+      "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
