@@ -134,6 +134,7 @@ class CLKernelVk : public CLKernelImpl
     }
 
     std::vector<uint8_t> &getPodArgumentsData() { return mPodArgumentsData; }
+    std::vector<uint8_t> &getPodBufferData() { return mPodBufferData; }
 
     bool usesPrintf() const;
 
@@ -153,6 +154,7 @@ class CLKernelVk : public CLKernelImpl
 
     // Copy of the pod data
     std::vector<uint8_t> mPodArgumentsData;
+    std::vector<uint8_t> mPodBufferData;
 
     vk::ShaderProgramHelper mShaderProgramHelper;
     vk::ComputePipelineCache mComputePipelineCache;

@@ -321,6 +321,8 @@ class CLCommandQueueVk : public CLCommandQueueImpl
 
     cl_mem getOrCreatePrintfBuffer();
 
+    cl_mem createPodBuffer(std::vector<uint8_t> &podData);
+
     angle::Result finishQueueSerial(const QueueSerial queueSerial);
 
     SerialIndex getQueueSerialIndex() const { return mQueueSerialIndex; }
@@ -382,6 +384,7 @@ class CLCommandQueueVk : public CLCommandQueueImpl
     CLContextVk *mContext;
     const CLDeviceVk *mDevice;
     cl::Memory *mPrintfBuffer;
+    cl::Memory *mPODUniformBuffer;
 
     vk::SecondaryCommandPools mCommandPool;
     vk::OutsideRenderPassCommandBufferHelper *mComputePassCommands;
