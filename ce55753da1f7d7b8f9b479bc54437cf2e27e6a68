@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5d6a7a_c0b200f7",
+        "filename": "src/libANGLE/renderer/vulkan/CLContextVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-16T21:58:05Z",
+      "side": 1,
+      "message": "Suggest moving next to `mDescriptorSets` in `CLKernelVk.h` and calling it `mDescriptorSetMutex`. Otherwise it risks turning into an uber lock for a bunch of unrelated things.",
+      "revId": "ce55753da1f7d7b8f9b479bc54437cf2e27e6a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
