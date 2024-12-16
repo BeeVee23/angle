@@ -16,6 +16,40 @@
       "message": "Hi, GetImageTestRobust tests has been added and verified on a Windows Nvidia GPU platform. Please check it.",
       "revId": "22be6fa4e4ffa57064164f46c357295a09448ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c3a304_e99561ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-16T15:29:46Z",
+      "side": 1,
+      "message": "Thanks for the fix and the tests! LGTM with a minor suggestion",
+      "revId": "22be6fa4e4ffa57064164f46c357295a09448ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4457fe_16582978",
+        "filename": "src/tests/gl_tests/GetImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-16T15:29:46Z",
+      "side": 1,
+      "message": "```suggestion\nvoid GetImageTestRobust::checkNonZeroPixels(const std::vector\u003cuint8_t\u003e \u0026data)\n```",
+      "revId": "22be6fa4e4ffa57064164f46c357295a09448ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
