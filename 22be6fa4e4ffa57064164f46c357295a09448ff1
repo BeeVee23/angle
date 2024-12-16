@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75cdea43_e7cfcf13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3487027
+      },
+      "writtenOn": "2024-12-16T09:19:02Z",
+      "side": 1,
+      "message": "Hi, GetImageTestRobust tests has been added and verified on a Windows Nvidia GPU platform. Please check it.",
+      "revId": "22be6fa4e4ffa57064164f46c357295a09448ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
