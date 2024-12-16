@@ -52,6 +52,24 @@
       "parentUuid": "cc1775fc_f54e7f0f",
       "revId": "193c7bf177de924a62ad1fd6b953f29bd9dd7203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db3542c_103e6e76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-16T20:00:36Z",
+      "side": 1,
+      "message": "Looks like the `linux-chromeos-rel` bot reproduces the issue here too, so you can try that bot to verify the fix.",
+      "parentUuid": "788d744d_b816a7aa",
+      "revId": "193c7bf177de924a62ad1fd6b953f29bd9dd7203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
