@@ -50,6 +50,23 @@
       ],
       "revId": "15ffbcc45a8a2965ce953337db397b6ecf8244de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a505275_655b9c04",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8475,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-16T20:05:25Z",
+      "side": 1,
+      "message": "For completeness, do no-retation, 180 and 270 too. Makes sure we don\u0027t recreate swapchains for no reason in all configs, not just one.",
+      "revId": "15ffbcc45a8a2965ce953337db397b6ecf8244de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
