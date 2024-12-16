@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6364755c_1f542fa9",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-12-16T23:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f2b076c_d15d23c9",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 365,
+        "endChar": 34
+      },
+      "revId": "9187beffd5c46424006ab45f9d925bfe5c233932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99f3aecf_fa810dd8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30e2432_c515825a",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-12-16T23:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f3aecf_fa810dd8",
+      "range": {
+        "startLine": 364,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 39
+      },
+      "revId": "9187beffd5c46424006ab45f9d925bfe5c233932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88f7f151_3d50ad54",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-12-12T17:05:54Z",
       "side": 1,
       "message": "@r.khurram@samsung.com - Please remove this, support for this is not yet ready (this comes from my PR from a different commit in internal branch).",
+      "range": {
+        "startLine": 370,
+        "startChar": 4,
+        "endLine": 370,
+        "endChar": 54
+      },
+      "revId": "9187beffd5c46424006ab45f9d925bfe5c233932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46704fd_ccf6726c",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-12-16T23:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88f7f151_3d50ad54",
       "range": {
         "startLine": 370,
         "startChar": 4,
@@ -124,6 +196,24 @@
       "side": 1,
       "message": "@r.khurram@samsung.com - This is from a different commit in our internal branch. This was supposed to be reworked when pushed upstream (internal branch did not pass `CLDeviceVk *device` to `ClspvGetCompilerOptions` at that time).\n\nCan you remove this comment block and do something like this instead\n(now that we have the device object here):\n```\n    if (device-\u003egetFrontendObject().getInfo().imageSupport)\n    {\n        featureMacros.push_back(\"__opencl_c_images\");\n        featureMacros.push_back(\"__opencl_c_3d_image_writes\");\n        featureMacros.push_back(\"__opencl_c_read_write_images\");\n    }\n```",
       "parentUuid": "17a76b26_4ef0f2ce",
+      "revId": "9187beffd5c46424006ab45f9d925bfe5c233932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d07ff85_4569d1e5",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 3319458
+      },
+      "writtenOn": "2024-12-16T23:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66a241a5_6100abe0",
       "revId": "9187beffd5c46424006ab45f9d925bfe5c233932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
