@@ -34,6 +34,24 @@
       "parentUuid": "1074eae2_dcf65394",
       "revId": "193c7bf177de924a62ad1fd6b953f29bd9dd7203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788d744d_b816a7aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-16T17:26:17Z",
+      "side": 1,
+      "message": "Thanks to Victor, the failure is likely due to this: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/null/DisplayNULL.cpp;l\u003d71;drc\u003df5e280b6c11f41545154266cd2317d3c730e9b30\n\nThe test uses the \"null\" backend, which sets maxPBufferWidth/Height to 0. Yuxiang, could you please set those to a sensible value (like 4096 each, there\u0027s also `maxPBufferPixels` that might need a good default?) and we can reland this?",
+      "parentUuid": "cc1775fc_f54e7f0f",
+      "revId": "193c7bf177de924a62ad1fd6b953f29bd9dd7203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
