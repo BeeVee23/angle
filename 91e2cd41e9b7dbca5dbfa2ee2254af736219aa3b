@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee6683b_d7ef2ceb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-16T17:44:57Z",
+      "side": 1,
+      "message": "LGTM once the comment is addressed.",
+      "revId": "91e2cd41e9b7dbca5dbfa2ee2254af736219aa3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38f7c37a_5b3a1d54",
@@ -100,6 +117,30 @@
       "side": 1,
       "message": "Also, the comment is a bit wordy for something relatively simple, a short description to the effect of \"getWidth() and getHeight() are swapped with 90 degree rotations, swap them back before comparing with surface properties to avoid a size mismatch\" is enough IMO.",
       "parentUuid": "38f7c37a_5b3a1d54",
+      "range": {
+        "startLine": 1936,
+        "startChar": 26,
+        "endLine": 1936,
+        "endChar": 28
+      },
+      "revId": "91e2cd41e9b7dbca5dbfa2ee2254af736219aa3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c462e34e_ebccec13",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-16T17:44:57Z",
+      "side": 1,
+      "message": "+1. The example you listed here is still very useful, but it\u0027s more suitable to put in the bug instead of code.",
+      "parentUuid": "3301588d_15b6f1b6",
       "range": {
         "startLine": 1936,
         "startChar": 26,
