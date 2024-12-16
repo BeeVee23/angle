@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41225727_93a4c0ed",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-16T21:54:10Z",
+      "side": 1,
+      "message": "Note: we prefer explicit types, easier for the reader to know what the type is.\n\n```suggestion\n        VkDescriptorBufferInfo \u0026bufferInfo  \u003d kernelArgDescSetBuilder.allocDescriptorBufferInfo();\n```",
+      "revId": "c3e254a62a1621e3c7ee8d4dec8421327cf0d679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c23c73_bd8319d3",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-16T21:54:10Z",
+      "side": 1,
+      "message": "```suggestion\n    cl_mem createPodBuffer(const std::vector\u003cuint8_t\u003e \u0026podData);\n```",
+      "revId": "c3e254a62a1621e3c7ee8d4dec8421327cf0d679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
