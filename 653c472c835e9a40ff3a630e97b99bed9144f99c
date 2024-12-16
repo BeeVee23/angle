@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93908927_2b8c0f18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-12-16T22:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28bb4e44_4354a04f",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "653c472c835e9a40ff3a630e97b99bed9144f99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49f473f1_61242fbf",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-25T14:13:52Z",
       "side": 1,
       "message": "As discussed on the other CL, `--custom-throttling-temp` relies on `android.hardware.thermal.IThermal` which apparently isn\u0027t universal, might be limited to Pixels only. This just won\u0027t work (I only have an S24 where I know it doesn\u0027t work but likely other devices too). `--custom-throttling-thermalservice-temp` is the alternative relying on `thermalservice` instead, but unlike Pixels we don\u0027t disable vendor throttling, in which case 40C is too high to avoid throttling and should be closer to 30C. Not sure what Cody\u0027s plan for this is though.",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "653c472c835e9a40ff3a630e97b99bed9144f99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135340f9_9bbcb30e",
+        "filename": "scripts/angle_trace_bundle.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2024-12-16T22:35:10Z",
+      "side": 1,
+      "message": "updating throttling programming based on https://chat.google.com/room/AAAAXjNlgIU/V59hJ2DR4JM",
+      "parentUuid": "49f473f1_61242fbf",
       "range": {
         "startLine": 73,
         "startChar": 8,
