@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e463249b_8e06b1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-16T17:47:32Z",
+      "side": 1,
+      "message": "I assume this fixes the genshin_impact trace perf regression?",
+      "revId": "daae4d04b668a62d07947b63fd5bae05ac0c43ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
