@@ -128,6 +128,30 @@
       },
       "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee24d783_5d43d346",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-16T16:40:27Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t believe there\u0027s truly a global object you could put the mutex in and pass around, right?\n\nYes. At the time debated on its scope (function vs file), had it this way so as to keep this specific to this function itself.\n\n\u003e Leak perspective if any (not sure what mutex dtor does)?\n\nAh I see. There was `[[clang::always_destroy]] attribute as well. My read was this attribute was default. And angle by default sets up to disable the running of the exit time destructors leading to compile time errors\n\n```\n$ gn desc out/gn //:libGLESv2 cflags --blame | rg exit\n  -Wexit-time-destructors\n```\n\nSaw that the mutex constructor was `constexpr` -- https://en.cppreference.com/w/cpp/thread/mutex/mutex -- so reasoned there\u0027s nothing on the dynamic allocation and should be ok to not call it in here.",
+      "parentUuid": "0beb17de_d30d4167",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 25
+      },
+      "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
