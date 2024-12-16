@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096a8c40_d4613071",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8473,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-16T19:19:45Z",
+      "side": 1,
+      "message": "`GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST`",
+      "range": {
+        "startLine": 8473,
+        "startChar": 0,
+        "endLine": 8473,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "22d59fd2_dc42fd5b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+              "range": {
+                "startLine": 8438,
+                "startChar": 0,
+                "endLine": 8439,
+                "endChar": 0
+              },
+              "replacement": "// Test that swapchain does not get necessary recreation with 90 or 270 emulated pre-rotation.\n"
+            },
+            {
+              "path": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+              "range": {
+                "startLine": 8473,
+                "startChar": 0,
+                "endLine": 8473,
+                "endChar": 0
+              },
+              "replacement": "GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest_Prerotation);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "15ffbcc45a8a2965ce953337db397b6ecf8244de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
