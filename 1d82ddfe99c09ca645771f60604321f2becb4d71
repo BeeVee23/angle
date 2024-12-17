@@ -152,6 +152,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bfa54b8_517daaa1",
+        "filename": "src/tests/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-17T21:59:29Z",
+      "side": 1,
+      "message": "This should also avoid the need for the new manifest? If not, please add comments explaining why it is needed.",
+      "parentUuid": "6e5cc4ec_ad4e6115",
+      "range": {
+        "startLine": 60,
+        "startChar": 78,
+        "endLine": 60,
+        "endChar": 99
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86715142_955f224f",
         "filename": "src/tests/BUILD.gn",
         "patchSetId": 6
@@ -319,6 +343,29 @@
         "startChar": 0,
         "endLine": 102,
         "endChar": 31
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2d2dad_57ca4ade",
+        "filename": "src/tests/test_utils/runner/android/java/src/com/android/angle/test/BenchmarkAngleUnitTestActivity.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-17T21:59:29Z",
+      "side": 1,
+      "message": "Would it be feasible to access the files directly from apk resources from C++ via JNI, without copying them elsewhere?",
+      "range": {
+        "startLine": 130,
+        "startChar": 28,
+        "endLine": 130,
+        "endChar": 46
       },
       "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
