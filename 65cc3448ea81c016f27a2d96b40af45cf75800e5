@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77c2cb21_669ef792",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-17T23:43:03Z",
+      "side": 1,
+      "message": "By \"iterations\" do you mean \"trials\" (https://crsrc.org/c/third_party/angle/src/tests/perf_tests/ANGLEPerfTest.cpp;drc\u003db16d105fc63a7365d6809d5033cb1b2172d8d311;l\u003d345) or something else?\n\nIf so, you could implement the custom logic by overriding `startTest`: https://crsrc.org/c/third_party/angle/src/tests/perf_tests/ANGLEPerfTest.cpp;drc\u003ddd73812bb7bca5b8fb5105127573bcfd4f226a27;l\u003d397\n\nIf you are doing something else, could you show what you\u0027re adding to this example flow:\n\n```\nSetupReplay()\n\n-- trial1 --\nstartTest()\nframe1\nframe2\nframe3\nResetReplay()\nframe1\nframe2\nframe3\nResetReplay()\n\n-- trial2 --\nstartTest()\nframe1\nframe2\nframe3\nResetReplay()\nframe1\nframe2\nframe3\nResetReplay()\n```",
+      "parentUuid": "aab35609_1a3f99e0",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "Understandable, but seems like sort-of an unnecessarily large change considering the desired functionality can be achieved by a few if statements.",
       "parentUuid": "da33445a_6dd42448",
+      "range": {
+        "startLine": 886,
+        "startChar": 0,
+        "endLine": 893,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21628171_c3503cfa",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-17T23:43:03Z",
+      "side": 1,
+      "message": "The issue is with future maintanance. This adds complexity to an already convoluted flow and future changes will have to be aware whether the changed or added code requires another `if (mTestParams.isCL)`. I wonder how much of those ifs are actually just fighting the existing structure because this code \"doesn\u0027t fit\" in here, and how much of this structure is actually useful. With some small preliminary refactoring the change might not be that large. We can discuss the possible class structure during the call.",
+      "parentUuid": "26860ca3_bc73e69a",
       "range": {
         "startLine": 886,
         "startChar": 0,
