@@ -70,6 +70,24 @@
       "parentUuid": "788d744d_b816a7aa",
       "revId": "193c7bf177de924a62ad1fd6b953f29bd9dd7203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc02dfa5_6ed0266d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2024-12-17T06:37:28Z",
+      "side": 1,
+      "message": "Thanks. Change max width/height to 4096 and max pixels to 4096 * 4096. However, I could not choose tryjob for the test linux_chromeos-rel or linux_chromium_tsan_rel_ng. It shows the build failed. How could we choose those tests?",
+      "parentUuid": "3db3542c_103e6e76",
+      "revId": "193c7bf177de924a62ad1fd6b953f29bd9dd7203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
