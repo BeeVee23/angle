@@ -347,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6d4d4c_46bea6ee",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2024-12-17T18:06:48Z",
+      "side": 1,
+      "message": "Removed as OSWindow.cpp contains the same search path.",
+      "parentUuid": "3a04ea1d_d113d8cd",
+      "range": {
+        "startLine": 841,
+        "startChar": 75,
+        "endLine": 841,
+        "endChar": 94
+      },
+      "revId": "f550f534ac19f497d8ea987779f4bf1f5c479186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26013fda_65a40bb4",
