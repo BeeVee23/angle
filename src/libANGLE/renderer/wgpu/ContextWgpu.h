@@ -343,6 +343,17 @@ class ContextWgpu : public ContextImpl
                             GLint baseVertex,
                             uint32_t *outFirstIndex);
 
+    angle::Result setupLineLoopDraw(const gl::Context *context,
+                                    gl::PrimitiveMode mode,
+                                    GLint firstVertexOrInvalid,
+                                    GLsizei vertexOrIndexCount,
+                                    GLsizei instanceCount,
+                                    gl::DrawElementsType indexTypeOrInvalid,
+                                    const void *indices,
+                                    GLint baseVertex,
+                                    uint32_t *indexCountOut,
+                                    uint32_t *outFirstIndex);
+
     angle::Result handleDirtyRenderPipelineDesc(DirtyBits::Iterator *dirtyBitsIterator);
     angle::Result handleDirtyRenderPipelineBinding(DirtyBits::Iterator *dirtyBitsIterator);
     angle::Result handleDirtyViewport(DirtyBits::Iterator *dirtyBitsIterator);
