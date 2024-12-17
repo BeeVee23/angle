@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbce760_7c99c956",
+        "filename": "src/tests/gl_tests/MultisampleTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-17T17:46:01Z",
+      "side": 1,
+      "message": "The test is double buffered, correct? If yes, then I think the test is incorrect. After swapBuffer, the back buffer is undefined. See  https://registry.khronos.org/EGL/specs/eglspec.1.5.pdf\n section `3.10.1 Posting to a Window`.",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 48
+      },
+      "revId": "a084e9c67c866e0ed3c4261e8d94d22c26a5b323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
