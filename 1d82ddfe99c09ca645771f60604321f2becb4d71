@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f92567_ea174bcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "Need some docs.  You can add it to `restricted_traces/README.md` or create a new file in `doc`.  Need to know how to populate the args correctly, invoke the build (what targets?), how to run/gather/interpret results.",
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8206f927_311c8962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "Shashank, looking good, a few suggestions and requests.",
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb94a4b_3f46da10",
+        "filename": "gni/angle.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "Let\u0027s move this to `declare_args` and set it ourselves similar to `restricted_traces_outside_of_apk`, one less thing to require in GN args.\n\nIt can be true when `angle_standalone_benchmark_traces !\u003d []`",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aecf3061_76af8211",
+        "filename": "gni/angle.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "```suggestion\n  angle_standalone_benchmark_traces \u003d []\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb676c4_c93b7ad3",
+        "filename": "gni/angle.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "```suggestion\n  angle_standalone_benchmark_goldens_dir \u003d \"\"\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab407f9_44b8e4b9",
+        "filename": "src/tests/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "```suggestion\n    android_assets(\"angle_standalone_benchmark_assets\") {\n```",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5cc4ec_ad4e6115",
+        "filename": "src/tests/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "Looking at the contents of this file (quite sparse), I think it would be okay to migrate the contents of `BenchmarkAngleUnitTestActivity` there, then you don\u0027t need to select a different file.",
+      "range": {
+        "startLine": 60,
+        "startChar": 78,
+        "endLine": 60,
+        "endChar": 99
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86715142_955f224f",
+        "filename": "src/tests/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "```suggestion\nconfig(\"angle_standalone_benchmark_config\") {\n```",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 37
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d05a2d_163f7c59",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "Another spot to use `FindTestDataPath`, then this becomes a cross platform helper.",
+      "range": {
+        "startLine": 398,
+        "startChar": 22,
+        "endLine": 398,
+        "endChar": 56
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "956b6af3_42b830e2",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "Let\u0027s make this virtual and then define it in `TracePerfTest.cpp`",
+      "range": {
+        "startLine": 106,
+        "startChar": 9,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d360f26c_e309bdf3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/perf_tests/ANGLEPerfTest.h",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "    virtual void logResults(const char *test, double mean_time);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db24532_e8a7b58d",
+        "filename": "src/tests/perf_tests/ANGLEPerfTestArgs.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "Note that not all traces have the best frame 1.  For some we specify `\"KeyFrames\": [ 20 ],` in the trace JSON.  See handling of `mParams-\u003etraceInfo.keyFrames` in `TracePerfTest.cpp`.  Not a huge deal, but if you want to match what is tracked elsewhere, it would be an improvement.",
+      "range": {
+        "startLine": 189,
+        "startChar": 8,
+        "endLine": 189,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "da0937a6_0eeff842",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/perf_tests/ANGLEPerfTestArgs.cpp",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629664d8_ab3afcc7",
+        "filename": "src/tests/test_utils/runner/android/java/src/com/android/angle/test/BenchmarkAngleUnitTestActivity.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "suggest: `StandaloneBenchmarkActivity`",
+      "range": {
+        "startLine": 33,
+        "startChar": 13,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696cefb5_0d6af0bf",
+        "filename": "src/tests/test_utils/runner/android/java/src/com/android/angle/test/BenchmarkAngleUnitTestActivity.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-17T21:48:15Z",
+      "side": 1,
+      "message": "This could use a few comments explaining the steps at a high level.  Very cool approach to gettings things on disk.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
