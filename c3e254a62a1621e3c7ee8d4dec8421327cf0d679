@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eccad04c_ab3dfd14",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-17T19:42:26Z",
+      "side": 1,
+      "message": "Great catch, just added to the destructor of CLCommandQueueVk:\n```\n    if (mPODUniformBuffer)\n    {\n        mPODUniformBuffer-\u003erelease();\n    }\n```",
+      "parentUuid": "0f33c8f9_06ebce1e",
+      "revId": "c3e254a62a1621e3c7ee8d4dec8421327cf0d679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41225727_93a4c0ed",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9708a157_8c13f9ec",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-17T19:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41225727_93a4c0ed",
+      "revId": "c3e254a62a1621e3c7ee8d4dec8421327cf0d679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77c23c73_bd8319d3",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-12-16T21:54:10Z",
       "side": 1,
       "message": "```suggestion\n    cl_mem createPodBuffer(const std::vector\u003cuint8_t\u003e \u0026podData);\n```",
+      "revId": "c3e254a62a1621e3c7ee8d4dec8421327cf0d679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "734328e1_b27eb0ca",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-17T19:42:26Z",
+      "side": 1,
+      "message": "Can\u0027t be ```const```. Looking in the function:\n```\ncl_mem CLCommandQueueVk::createPodBuffer(std::vector\u003cuint8_t\u003e \u0026podData)\n{\n    if (!mPODUniformBuffer)\n    {\n        mPODUniformBuffer \u003d cl::Buffer::Cast(this-\u003emContext-\u003egetFrontendObject().createBuffer(\n            nullptr, cl::MemFlags(CL_MEM_READ_ONLY | CL_MEM_COPY_HOST_PTR), podData.size(),\n            podData.data()));\n    }\n    return mPODUniformBuffer;\n}\n```\n\nI call ```createBuffer```. The last parameter of this is a ```void *```. Making the change you mentioned causes errors because I use ```podData.data()```. Making ```podData``` const would mean I\u0027m trying to pass a ```const void *``` into ```createBuffer```.",
+      "parentUuid": "77c23c73_bd8319d3",
       "revId": "c3e254a62a1621e3c7ee8d4dec8421327cf0d679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
