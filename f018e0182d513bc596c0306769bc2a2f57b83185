@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "173ea612_ebbca299",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2024-12-17T18:07:45Z",
+      "side": 1,
+      "message": "Hmm, that\u0027s a good point. I think since this implementation does care about restart values (as opposed to other helper methods that close line loops without checking for those) the name should still indicate that, something like `CloseLineLoopsWithRestart()` maybe?",
+      "parentUuid": "d56eb56e_219ee065",
+      "range": {
+        "startLine": 441,
+        "startChar": 5,
+        "endLine": 441,
+        "endChar": 27
+      },
+      "revId": "f018e0182d513bc596c0306769bc2a2f57b83185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d5c0cf3_9ad86dbd",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-13T01:05:35Z",
       "side": 1,
       "message": "I think this sizing is wrong, the out buffer will need to store this # of indices: indexCount + 1 + numberOfRestartValues. That\u0027s calculated below by `GetLineLoopWithRestartIndexCount()`",
+      "range": {
+        "startLine": 367,
+        "startChar": 24,
+        "endLine": 367,
+        "endChar": 48
+      },
+      "revId": "f018e0182d513bc596c0306769bc2a2f57b83185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e980588_85bbcf7e",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2024-12-17T18:07:45Z",
+      "side": 1,
+      "message": "Ah yes you\u0027re right, good catch, this is only correct if primitive restart isn\u0027t enabled. I\u0027m just gonna recalcualte the buffer sizing after getting the new count of indices, it\u0027s a little janky since it\u0027s reusing the same line but alas.",
+      "parentUuid": "4d5c0cf3_9ad86dbd",
       "range": {
         "startLine": 367,
         "startChar": 24,
@@ -101,6 +149,30 @@
       "side": 1,
       "message": "We usually use an `enum class` for the boolean parameters, just so you don\u0027t have to resort to comments to make it clear.",
       "parentUuid": "b592eb5d_4de3ee65",
+      "range": {
+        "startLine": 382,
+        "startChar": 89,
+        "endLine": 382,
+        "endChar": 93
+      },
+      "revId": "f018e0182d513bc596c0306769bc2a2f57b83185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6d3392_eff9611e",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2024-12-17T18:07:45Z",
+      "side": 1,
+      "message": "Added an enum BufferType to use instead of the bool",
+      "parentUuid": "4bf4cbe0_d5b51854",
       "range": {
         "startLine": 382,
         "startChar": 89,
