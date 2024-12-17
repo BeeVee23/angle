@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aab35609_1a3f99e0",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-17T22:49:15Z",
+      "side": 1,
+      "message": "This is slightly different logic compared to replaying GL.\nSetupReplay() is only called at the very start of an iteration of replay.\nIf an iteration runs through the replay multiple times, I want SetupReplayCL to be called at the start every time. So, I added that ResetReplay is called at both the start and end of a single run-through of a CL replay. I can explain it more during our call. Honestly understandable that I may move the logic to trace_fixture.",
+      "parentUuid": "4339c380_70c8910f",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
@@ -72,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8a6c679_974aeea0",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-17T22:49:15Z",
+      "side": 1,
+      "message": "Would be A LOT to add to trace_fixture. Theoretically, I would need to add every call defined in include/CL/cl_ext.h to trace_fixture.\n\nDoing it the current way makes it dynamic, so that only the extension functions that are used during the capture process are created as global variables.",
+      "parentUuid": "d0799485_5e1b02d7",
+      "range": {
+        "startLine": 24,
+        "startChar": 33,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da33445a_6dd42448",
         "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
         "patchSetId": 1
@@ -83,6 +131,30 @@
       "writtenOn": "2024-12-17T20:57:40Z",
       "side": 1,
       "message": "Let\u0027s consider splitting CL logic into its own classes as there are significant differences with the current behavior; refactor where necessary, but some duplication is also fine where it simplifies things. Subclass of `ANGLEPerfTest` or event its parent `testing::Test` if functionality is not used / has to bypassed. This applies to changes made to `TracePerfTest` as well.",
+      "range": {
+        "startLine": 886,
+        "startChar": 0,
+        "endLine": 893,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26860ca3_bc73e69a",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-17T22:49:15Z",
+      "side": 1,
+      "message": "Understandable, but seems like sort-of an unnecessarily large change considering the desired functionality can be achieved by a few if statements.",
+      "parentUuid": "da33445a_6dd42448",
       "range": {
         "startLine": 886,
         "startChar": 0,
