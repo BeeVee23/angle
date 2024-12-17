@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ab497e_5082c9c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-17T02:06:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f98468aa_5e525bd4",
+      "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d21894e_072059ea",
@@ -198,6 +216,24 @@
         "endLine": 377,
         "endChar": 25
       },
+      "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6bbb740_91d3f3b4",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-17T02:06:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6babbcf7_76629ffa",
       "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
