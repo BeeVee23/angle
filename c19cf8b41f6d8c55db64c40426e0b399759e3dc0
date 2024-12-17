@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f40b0df_6630297e",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 2241,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-17T23:45:58Z",
+      "side": 1,
+      "message": "Suggest to leave details (and comments in line 2247/2252/2263) to the bug. A more succint explainantion should be enough here. \"As an optimization, deferred clear could skip msaa buffer and applied to back buffer directly instead of clearing msaa buffer and then resolve. The exception is that when we back buffer data has to be preserved under certain situations, we must also ensure msaa buffer contains the right content. Under that situation, this optimization will not apply.\"",
+      "range": {
+        "startLine": 2224,
+        "startChar": 9,
+        "endLine": 2241,
+        "endChar": 0
+      },
+      "revId": "c19cf8b41f6d8c55db64c40426e0b399759e3dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
