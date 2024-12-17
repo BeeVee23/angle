@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e11b5a_210236eb",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-17T19:58:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "374ec806_5d5d38b4",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "ce55753da1f7d7b8f9b479bc54437cf2e27e6a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a489a80e_a72dac67",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "It should, otherwise you will hit various assertion in `DynamicDescriptorPool::~DynamicDescriptorPool()`",
       "parentUuid": "e6895fd4_ad64038a",
+      "range": {
+        "startLine": 13115,
+        "startChar": 0,
+        "endLine": 13115,
+        "endChar": 45
+      },
+      "revId": "ce55753da1f7d7b8f9b479bc54437cf2e27e6a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07cf059_3e133fab",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13115,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-17T19:58:16Z",
+      "side": 1,
+      "message": "I see it was part of releaseRef() -- https://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/libANGLE/renderer/vulkan/vk_utils.h#942\n\nAck. will update.",
+      "parentUuid": "c67e84dc_dd40bb84",
       "range": {
         "startLine": 13115,
         "startChar": 0,
