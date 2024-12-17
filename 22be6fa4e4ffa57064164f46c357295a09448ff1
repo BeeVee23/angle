@@ -67,6 +67,24 @@
       "message": "```suggestion\nvoid GetImageTestRobust::checkNonZeroPixels(const std::vector\u003cuint8_t\u003e \u0026data)\n```",
       "revId": "22be6fa4e4ffa57064164f46c357295a09448ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efcf9944_388141a4",
+        "filename": "src/tests/gl_tests/GetImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 3487027
+      },
+      "writtenOn": "2024-12-17T03:11:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac4457fe_16582978",
+      "revId": "22be6fa4e4ffa57064164f46c357295a09448ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
