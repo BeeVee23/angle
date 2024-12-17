@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f33c8f9_06ebce1e",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-17T02:05:05Z",
+      "side": 1,
+      "message": "Where is this being released/freed?",
+      "revId": "c3e254a62a1621e3c7ee8d4dec8421327cf0d679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41225727_93a4c0ed",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
         "patchSetId": 1
