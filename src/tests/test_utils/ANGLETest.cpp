@@ -486,7 +486,7 @@ void ANGLETestBase::operator delete(void *ptr)
     free(ptr);
 }
 
-ANGLETestBase::ANGLETestBase(const PlatformParameters &params)
+ANGLETestBase::ANGLETestBase(const PlatformParameters &params, bool isCL)
     : mWidth(16),
       mHeight(16),
       mIgnoreD3D11SDKLayersWarnings(false),
@@ -538,10 +538,15 @@ ANGLETestBase::ANGLETestBase(const PlatformParameters &params)
     auto insertIter = gFixtures.emplace(withMethods, platform);
     mCurrentParams  = &insertIter.first->first;
 
+    mIsCL = isCL;
+
     if (!params.noFixture)
     {
         mFixture = &insertIter.first->second;
-        initOSWindow();
+        if (!mIsCL)
+        {
+            initOSWindow();
+        }
     }
 }
 
@@ -707,6 +712,11 @@ void ANGLETestBase::ANGLETestSetUp()
         SetupEnvironmentVarsForCaptureReplay();
     }
 
+    if (mIsCL)
+    {
+        return;
+    }
+
     if (!mFixture->osWindow->valid())
     {
         mIsSetUp = true;
@@ -817,7 +827,7 @@ void ANGLETestBase::ANGLETestSetUp()
 void ANGLETestBase::ANGLETestPreTearDown()
 {
     // We swap an extra time before we call "tearDown" to capture resources before they're freed.
-    if (gEnableANGLEPerTestCaptureLabel)
+    if (gEnableANGLEPerTestCaptureLabel && !mIsCL)
     {
         swapBuffers();
     }
@@ -834,44 +844,47 @@ void ANGLETestBase::ANGLETestTearDown()
         WriteDebugMessage("Exiting %s.%s\n", info->test_suite_name(), info->name());
     }
 
-    if (mCurrentParams->noFixture || !mFixture->osWindow->valid())
+    if (!mIsCL)
     {
-        mRenderDoc.endFrame();
-        return;
-    }
-
-    swapBuffers();
-    mFixture->osWindow->messageLoop();
-
-    mRenderDoc.endFrame();
-
-    if (mFixture->eglWindow)
-    {
-        checkD3D11SDKLayersMessages();
-    }
-
-    if (mFixture->reuseCounter++ >= kWindowReuseLimit || mForceNewDisplay)
-    {
-        if (!mForceNewDisplay)
+        if (mCurrentParams->noFixture || !mFixture->osWindow->valid())
         {
-            printf("Recreating test window because of reuse limit of %d\n", kWindowReuseLimit);
+            mRenderDoc.endFrame();
+            return;
         }
 
-        mFixture->reuseCounter = 0;
-        getGLWindow()->destroyGL();
-    }
-    else
-    {
-        mFixture->eglWindow->destroyContext();
-        mFixture->eglWindow->destroySurface();
-    }
+        swapBuffers();
+        mFixture->osWindow->messageLoop();
 
-    Event myEvent;
-    while (mFixture->osWindow->popEvent(&myEvent))
-    {
-        if (myEvent.Type == Event::EVENT_CLOSED)
+        mRenderDoc.endFrame();
+
+        if (mFixture->eglWindow)
         {
-            exit(0);
+            checkD3D11SDKLayersMessages();
+        }
+
+        if (mFixture->reuseCounter++ >= kWindowReuseLimit || mForceNewDisplay)
+        {
+            if (!mForceNewDisplay)
+            {
+                printf("Recreating test window because of reuse limit of %d\n", kWindowReuseLimit);
+            }
+
+            mFixture->reuseCounter = 0;
+            getGLWindow()->destroyGL();
+        }
+        else
+        {
+            mFixture->eglWindow->destroyContext();
+            mFixture->eglWindow->destroySurface();
+        }
+
+        Event myEvent;
+        while (mFixture->osWindow->popEvent(&myEvent))
+        {
+            if (myEvent.Type == Event::EVENT_CLOSED)
+            {
+                exit(0);
+            }
         }
     }
 }
