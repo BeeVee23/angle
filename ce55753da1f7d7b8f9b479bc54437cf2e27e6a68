@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2dca931_3268ed32",
+        "filename": "src/libANGLE/renderer/vulkan/CLContextVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-17T02:18:46Z",
+      "side": 1,
+      "message": "\u003e Suggest moving next to mDescriptorSets in CLKernelVk.h and calling it mDescriptorSetMutex\n\nThe issue was that the for similar kernels, there might be contention as the `DynamicDescriptorPool` would be the same shared ptr. \n\n\u003e Otherwise it risks turning into an uber lock for a bunch of unrelated things.\n\nSee your point. I can rename this to `mDescriptorSetMutex`, or make this static mutex similar to the other change.\n\nI was also looking at adding the lock to the `DynamicDescriptorPool` interface itself, but held off for now.",
+      "parentUuid": "1c5d6a7a_c0b200f7",
+      "revId": "ce55753da1f7d7b8f9b479bc54437cf2e27e6a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "374ec806_5d5d38b4",
         "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
         "patchSetId": 1
@@ -64,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82a1d82_d475efb3",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-17T02:18:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a489a80e_a72dac67",
+      "range": {
+        "startLine": 357,
+        "startChar": 30,
+        "endLine": 357,
+        "endChar": 66
+      },
+      "revId": "ce55753da1f7d7b8f9b479bc54437cf2e27e6a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a2602b1_410dd725",
@@ -77,6 +119,30 @@
       "writtenOn": "2024-12-16T22:11:37Z",
       "side": 1,
       "message": "Should not needed. The assertion bellow indicates this is the last reference. So line 13118 should automatically trigger destroy() call.",
+      "range": {
+        "startLine": 13115,
+        "startChar": 0,
+        "endLine": 13115,
+        "endChar": 45
+      },
+      "revId": "ce55753da1f7d7b8f9b479bc54437cf2e27e6a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6895fd4_ad64038a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13115,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-17T02:18:46Z",
+      "side": 1,
+      "message": "Thanks for looking at this change. Wanted to ping you.\n\n\u003e So line 13118 should automatically trigger destroy() call.\n\nI think this is where i got confused. I couldn\u0027t quite convince myself that it was happening at that place.",
+      "parentUuid": "5a2602b1_410dd725",
       "range": {
         "startLine": 13115,
         "startChar": 0,
