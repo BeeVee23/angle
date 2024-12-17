@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f24cf9f3_ef34598e",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-17T17:57:21Z",
+      "side": 1,
+      "message": "You probbaly still want to keep the old code around for this single buffered or when swapHevaor is PRESERVE. See https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/SurfaceVk.cpp;l\u003d2716 for reference.\n\nSomething like this:\n```\n    if (!isSharedPresentMode() \u0026\u0026 (mState.swapBehavior \u003d\u003d EGL_BUFFER_DESTROYED \u0026\u0026 mBufferAgeQueryFrameNumber \u003d\u003d 0))\n    {\n     // do optimization\n    }\n    else\n    {\n     // old code path.\n    }\n```",
+      "range": {
+        "startLine": 2190,
+        "startChar": 7,
+        "endLine": 2202,
+        "endChar": 9
+      },
+      "revId": "a084e9c67c866e0ed3c4261e8d94d22c26a5b323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dbce760_7c99c956",
         "filename": "src/tests/gl_tests/MultisampleTest.cpp",
         "patchSetId": 18
