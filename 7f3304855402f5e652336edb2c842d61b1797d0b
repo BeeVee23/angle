@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeac6917_a4017016",
+        "filename": "src/compiler/translator/wgsl/OutputUniformBlocks.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-17T22:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35945c5f_6c0184e1",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 6
+      },
+      "revId": "7f3304855402f5e652336edb2c842d61b1797d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "700cb0de_127dd5ec",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-12-13T19:11:41Z",
       "side": 1,
       "message": "For readability, maybe generate more `_`, like imagine if struct name is `this` or `maybe_this`\n\n```suggestion\n    return BuildConcatenatedImmutableString(\"ANGLE_Convert_\", MakeUniformWrapperStructName(type),\n                                            \"_ElementsTo_\", type-\u003egetBuiltInTypeNameString(),\n                                            \"_Elements\");\n```",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 56
+      },
+      "revId": "7f3304855402f5e652336edb2c842d61b1797d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b88479_83904cea",
+        "filename": "src/compiler/translator/wgsl/OutputUniformBlocks.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-17T22:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "700cb0de_127dd5ec",
       "range": {
         "startLine": 141,
         "startChar": 0,
@@ -99,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a139952_33822093",
+        "filename": "src/compiler/translator/wgsl/OutputUniformBlocks.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-17T22:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4264d627_2f2d8eb5",
+      "revId": "7f3304855402f5e652336edb2c842d61b1797d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01fc74c5_7223cc83",
@@ -112,6 +178,24 @@
       "writtenOn": "2024-12-13T19:11:41Z",
       "side": 1,
       "message": "Comment is unclear? Also please associate TODO\u0027s with a bug link (http://anglebug.com/NNNNN)",
+      "revId": "7f3304855402f5e652336edb2c842d61b1797d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "724a9d04_4c8aba2a",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-17T22:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01fc74c5_7223cc83",
       "revId": "7f3304855402f5e652336edb2c842d61b1797d0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
