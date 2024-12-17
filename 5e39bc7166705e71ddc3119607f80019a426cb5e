@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bede73b_79904984",
+        "filename": "src/libANGLE/CLContext.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-17T21:16:34Z",
+      "side": 1,
+      "message": "nit:\n```suggestion\ninline bool Context::supportsImage2DFromBuffer() const\n```",
+      "revId": "5e39bc7166705e71ddc3119607f80019a426cb5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
