@@ -151,6 +151,30 @@
       },
       "revId": "ce55753da1f7d7b8f9b479bc54437cf2e27e6a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67e84dc_dd40bb84",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13115,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-17T17:31:29Z",
+      "side": 1,
+      "message": "It should, otherwise you will hit various assertion in `DynamicDescriptorPool::~DynamicDescriptorPool()`",
+      "parentUuid": "e6895fd4_ad64038a",
+      "range": {
+        "startLine": 13115,
+        "startChar": 0,
+        "endLine": 13115,
+        "endChar": 45
+      },
+      "revId": "ce55753da1f7d7b8f9b479bc54437cf2e27e6a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
