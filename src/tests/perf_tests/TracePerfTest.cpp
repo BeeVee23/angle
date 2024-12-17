@@ -66,6 +66,7 @@ struct TracePerfParams final : public RenderTestParams
         windowWidth  = traceInfo.drawSurfaceWidth;
         windowHeight = traceInfo.drawSurfaceHeight;
         colorSpace   = traceInfo.drawSurfaceColorSpace;
+        isCL         = traceInfo.isCL;
 
         // Display the frame after every drawBenchmark invocation
         iterationsPerStep = 1;
@@ -2017,8 +2018,11 @@ void TracePerfTest::initializeBenchmark()
         mTraceReplay.reset(new TraceLibrary(traceNameStr.str(), traceInfo, baseDir));
     }
 
-    LoadTraceEGL(TraceLoadProc);
-    LoadTraceGLES(TraceLoadProc);
+    if (!traceInfo.isCL)
+    {
+        LoadTraceEGL(TraceLoadProc);
+        LoadTraceGLES(TraceLoadProc);
+    }
 
     if (!mTraceReplay->valid())
     {
@@ -2109,13 +2113,13 @@ void TracePerfTest::initializeBenchmark()
 
     // Potentially slow. Can load a lot of resources.
     mTraceReplay->setupReplay();
-
-    glFinish();
-
     ASSERT_GE(mEndFrame, mStartFrame);
-
-    getWindow()->ignoreSizeEvents();
-    getWindow()->setVisible(true);
+    if (!traceInfo.isCL)
+    {
+        glFinish();
+        getWindow()->ignoreSizeEvents();
+        getWindow()->setVisible(true);
+    }
 
     // If we're re-tracing, trigger capture start after setup. This ensures the Setup function gets
     // recaptured into another Setup function and not merged with the first frame.
@@ -2187,6 +2191,10 @@ void TracePerfTest::drawBenchmark()
     // Add a time sample from GL and the host.
     if (mCurrentFrame == mStartFrame)
     {
+        if (mParams->traceInfo.isCL && mStartFrame > 1)
+        {
+            mTraceReplay->resetReplayStart();
+        }
         sampleTime();
     }
 
@@ -2336,7 +2344,7 @@ void TracePerfTest::drawBenchmark()
             }
         }
     }
-    else
+    else if (!mParams->traceInfo.isCL)
     {
         bindFramebuffer(GL_FRAMEBUFFER, 0);
         saveScreenshotIfEnabled(ScreenshotType::kFrame);

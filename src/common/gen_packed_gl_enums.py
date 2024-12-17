@@ -79,6 +79,8 @@ header_template = """// GENERATED FILE - DO NOT EDIT.
 //   Declares ANGLE-specific enums classes for {api_enum_name}s and functions operating
 //   on them.
 
+#undef Status
+#undef None
 #ifndef COMMON_{include_guard}_
 #define COMMON_{include_guard}_
 

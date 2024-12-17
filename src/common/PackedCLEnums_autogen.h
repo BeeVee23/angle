@@ -9,6 +9,8 @@
 //   Declares ANGLE-specific enums classes for CLenums and functions operating
 //   on them.
 
+#undef Status
+#undef None
 #ifndef COMMON_PACKEDCLENUMS_AUTOGEN_H_
 #define COMMON_PACKEDCLENUMS_AUTOGEN_H_
 

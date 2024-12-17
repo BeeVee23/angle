@@ -6,7 +6,7 @@
   "scripts/entry_point_packed_gl_enums.json":
     "57a3a729fd25032bc336f4b6a55bc238",
   "scripts/generate_entry_points.py":
-    "45523f949dabe814d582ac8d210c8282",
+    "36f1f2e0fdf3be50f6d8923975cf8c69",
   "scripts/gl_angle_ext.xml":
     "ef111314bcf6e8c9cdc1a391080f1d80",
   "scripts/registry_xml.py":
@@ -16,9 +16,9 @@
   "src/common/entry_points_enum_autogen.h":
     "52e4e3a82091dcfe65f0d52ddde6e48c",
   "src/common/frame_capture_utils_autogen.cpp":
-    "f5dc057d49cdbbfd875fda6bb726161c",
+    "ee5a0294f5b1d33a8a12639923ee60f9",
   "src/common/frame_capture_utils_autogen.h":
-    "7c5fa2a738625602eda6cd44d880093d",
+    "eea02f387a102eb85e79a60e30dace46",
   "src/libANGLE/Context_gles_1_0_autogen.h":
     "cb1cfe652972d301a5a98b4f233fcc4f",
   "src/libANGLE/Context_gles_2_0_autogen.h":
@@ -31,6 +31,10 @@
     "cf9900e0067812fc6773e8ae4664da33",
   "src/libANGLE/Context_gles_ext_autogen.h":
     "b2937a9e8393aeaa54b51fecfd029fd0",
+  "src/libANGLE/capture/capture_cl_autogen.cpp":
+    "61d0f45a33fd68e27df602c150436dcb",
+  "src/libANGLE/capture/capture_cl_autogen.h":
+    "cf5b8b4c17a4924ec8d820e8d97aa394",
   "src/libANGLE/capture/capture_egl_autogen.cpp":
     "77400ed49e4bc079e02b2f03b785b119",
   "src/libANGLE/capture/capture_egl_autogen.h":
@@ -92,7 +96,7 @@
   "src/libGLESv2/egl_stubs_autogen.h":
     "66ee6957861e78ae4090ef6dd735202a",
   "src/libGLESv2/entry_points_cl_autogen.cpp":
-    "09d22bca1c1fc96778d28fd9abc6257a",
+    "68bc14dceb6620ef3502fe114419bb8e",
   "src/libGLESv2/entry_points_cl_autogen.h":
     "dde2f94c3004874a7da995dae69da811",
   "src/libGLESv2/entry_points_egl_autogen.cpp":

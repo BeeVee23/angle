@@ -121,6 +121,7 @@ def main():
     parser.add_argument('--log', help='Logging level.', default='info')
     parser.add_argument(
         '--overwrite-expected', help='Overwrite contents of expected/', action='store_true')
+    parser.add_argument('--api', type=str, default='OpenGL')
     args, extra_flags = parser.parse_known_args()
 
     logging.basicConfig(level=args.log.upper())
@@ -128,6 +129,8 @@ def main():
     angle_test_util.Initialize('angle_end2end_tests')
 
     test_name = 'CapturedTest*/ES3_Vulkan'
+    if args.api == 'OpenCL':
+        test_name = 'CapturedTestCL.MultiFrameCL/ES3_Vulkan'
     had_error = False
     try:
         if not run_test(test_name, args.overwrite_expected):
