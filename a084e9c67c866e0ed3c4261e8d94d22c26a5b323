@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9902ada4_9de810c1",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-17T22:29:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24cf9f3_ef34598e",
+      "range": {
+        "startLine": 2190,
+        "startChar": 7,
+        "endLine": 2202,
+        "endChar": 9
+      },
+      "revId": "a084e9c67c866e0ed3c4261e8d94d22c26a5b323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dbce760_7c99c956",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Note that this test is also failing on ARM native GLES driver. SO it is the test bug. Your fix looks correct to me.",
       "parentUuid": "8dbce760_7c99c956",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 48
+      },
+      "revId": "a084e9c67c866e0ed3c4261e8d94d22c26a5b323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ef02d8_3efb44e6",
+        "filename": "src/tests/gl_tests/MultisampleTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-17T22:29:13Z",
+      "side": 1,
+      "message": "Thank you Charlie 👍",
+      "parentUuid": "0012f027_5710dca0",
       "range": {
         "startLine": 491,
         "startChar": 0,

@@ -70,6 +70,30 @@
       },
       "revId": "eb4cd8aaa1083f7c5571bcf00d83a17ad1a0c8af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd4b909_d70211b0",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-17T22:29:13Z",
+      "side": 1,
+      "message": "\u003e I think you are referring to your newly added test failing with this CL?\n\nYes. Thank you very much for pointing out the problem in the test.",
+      "parentUuid": "56cbae7c_2531a15c",
+      "range": {
+        "startLine": 2294,
+        "startChar": 22,
+        "endLine": 2294,
+        "endChar": 37
+      },
+      "revId": "eb4cd8aaa1083f7c5571bcf00d83a17ad1a0c8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
