@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c08766e_23fb7df5",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-17T23:59:47Z",
+      "side": 1,
+      "message": "Yes I meant to say trials. So what I am doing looks something like this:\n```\nSetupReplay()\n\n-- trial1 --\nstartTest()\nResetReplay(startReplay\u003dtrue) -\u003e SetupReplayCL()\nframe1\nframe2\nframe3\nResetReplay(startReplay\u003dfalse)\nResetReplay(startReplay\u003dtrue) -\u003e SetupReplayCL()\nframe1\nframe2\nframe3\nResetReplay(startReplay\u003dfalse)\n\n-- trial2 --\nstartTest()\nResetReplay(startReplay\u003dtrue) -\u003e SetupReplayCL()\nframe1\nframe2\nframe3\nResetReplay(startReplay\u003dfalse)\nResetReplay(startReplay\u003dtrue) -\u003e SetupReplayCL()\nframe1\nframe2\nframe3\nResetReplay(startReplay\u003dfalse)\n```\nSo as can be seen ```ResetReplay(startReplay\u003dtrue)``` runs at the start of every \"cycle\" within a trial.",
+      "parentUuid": "77c2cb21_669ef792",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "The issue is with future maintanance. This adds complexity to an already convoluted flow and future changes will have to be aware whether the changed or added code requires another `if (mTestParams.isCL)`. I wonder how much of those ifs are actually just fighting the existing structure because this code \"doesn\u0027t fit\" in here, and how much of this structure is actually useful. With some small preliminary refactoring the change might not be that large. We can discuss the possible class structure during the call.",
       "parentUuid": "26860ca3_bc73e69a",
+      "range": {
+        "startLine": 886,
+        "startChar": 0,
+        "endLine": 893,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe438d4_67b2662e",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-17T23:59:47Z",
+      "side": 1,
+      "message": "Ok understandable. I see how having a separate subclass of ANGLEPerfTest definitely could be helpful for future changes. If we have time we can talk about it in the call. Will honestly probably be a good amount of duplicated code, but we will see.",
+      "parentUuid": "21628171_c3503cfa",
       "range": {
         "startLine": 886,
         "startChar": 0,
