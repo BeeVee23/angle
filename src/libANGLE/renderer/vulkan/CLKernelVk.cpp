@@ -57,20 +57,36 @@ angle::Result CLKernelVk::init()
     vk::DescriptorSetLayoutDesc &descriptorSetLayoutDesc =
         mDescriptorSetLayoutDescs[DescriptorSetIndex::KernelArguments];
     VkPushConstantRange pcRange = mProgram->getDeviceProgramData(mName.c_str())->pushConstRange;
+    size_t podBufferSize        = 0;
+
+    bool podFound = false;
     for (const auto &arg : getArgs())
     {
         VkDescriptorType descType = VK_DESCRIPTOR_TYPE_MAX_ENUM;
         switch (arg.type)
         {
             case NonSemanticClspvReflectionArgumentStorageBuffer:
-            case NonSemanticClspvReflectionArgumentPodStorageBuffer:
                 descType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
                 break;
             case NonSemanticClspvReflectionArgumentUniform:
-            case NonSemanticClspvReflectionArgumentPodUniform:
             case NonSemanticClspvReflectionArgumentPointerUniform:
                 descType = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
                 break;
+            case NonSemanticClspvReflectionArgumentPodUniform:
+            case NonSemanticClspvReflectionArgumentPodStorageBuffer:
+            {
+                uint32_t newPodBufferSize = arg.podStorageBufferOffset + arg.podStorageBufferSize;
+                podBufferSize = newPodBufferSize > podBufferSize ? newPodBufferSize : podBufferSize;
+                if (podFound)
+                {
+                    continue;
+                }
+                descType = arg.type == NonSemanticClspvReflectionArgumentPodUniform
+                               ? VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER
+                               : VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
+                podFound = true;
+                break;
+            }
             case NonSemanticClspvReflectionArgumentPodPushConstant:
                 // Get existing push constant range and see if we need to update
                 if (arg.pushConstOffset + arg.pushConstantSize > pcRange.offset + pcRange.size)
@@ -110,6 +126,8 @@ angle::Result CLKernelVk::init()
                 ->reflectionData.printfBufferStorage.binding,
             VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_COMPUTE_BIT, nullptr);
     }
+
+    mPodBufferData.resize(podBufferSize);
 
     // Get pipeline layout from cache (creates if missed)
     // A given kernel need not have resulted in use of all the descriptor sets. Unless the
@@ -152,6 +170,14 @@ angle::Result CLKernelVk::setArg(cl_uint argIndex, size_t argSize, const void *a
         {
             ASSERT(mPodArgumentsData.size() >= arg.pushConstantSize + arg.pushConstOffset);
             memcpy(&mPodArgumentsData[arg.pushConstOffset], argValue, argSize);
+        }
+
+        if ((arg.type == NonSemanticClspvReflectionArgumentPodUniform ||
+             arg.type == NonSemanticClspvReflectionArgumentPodStorageBuffer) &&
+            argSize > 0 && argValue != nullptr)
+        {
+            ASSERT(mPodBufferData.size() >= argSize + arg.podUniformOffset);
+            std::memcpy(mPodBufferData.data() + arg.podStorageBufferOffset, argValue, argSize);
         }
 
         if (arg.type == NonSemanticClspvReflectionArgumentWorkgroup)
