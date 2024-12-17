@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15bd0c09_4809fe38",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-17T20:57:40Z",
+      "side": 1,
+      "message": "Could you add the use of these callbacks to the test?",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4339c380_70c8910f",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-17T20:57:40Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right. The logic would be in trace_fixture, not here, but also the sequence `startReplay\u003dtrue; ResetReplay(); startReplay\u003dfalse` seems odd. Why isn\u0027t `SetupReplayCL` just called by `SetupReplay()`?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0799485_5e1b02d7",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-17T20:57:40Z",
+      "side": 1,
+      "message": "Can this be moved to trace_fixture? Generally global state goes there to minimize trace complexity",
+      "range": {
+        "startLine": 24,
+        "startChar": 33,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da33445a_6dd42448",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-17T20:57:40Z",
+      "side": 1,
+      "message": "Let\u0027s consider splitting CL logic into its own classes as there are significant differences with the current behavior; refactor where necessary, but some duplication is also fine where it simplifies things. Subclass of `ANGLEPerfTest` or event its parent `testing::Test` if functionality is not used / has to bypassed. This applies to changes made to `TracePerfTest` as well.",
+      "range": {
+        "startLine": 886,
+        "startChar": 0,
+        "endLine": 893,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
