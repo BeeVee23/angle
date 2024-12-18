@@ -8,6 +8,7 @@
 //    Also contains the structures for the packed descriptions for the RenderPass and Pipeline.
 //
 
+#include "android/log.h"
 #include "libANGLE/renderer/vulkan/vk_cache_utils.h"
 
 #include "common/aligned_memory.h"
@@ -6964,6 +6965,9 @@ void SharedCacheKeyManager<SharedCacheKeyT>::addKey(const SharedCacheKeyT &key)
 {
     // Search for available slots and use that if any
     size_t slot = 0;
+
+    std::stringstream str;
+    const auto startTime1{std::chrono::steady_clock::now()};
     for (SlotBitMask &emptyBits : mEmptySlotBits)
     {
         if (emptyBits.any())
@@ -6973,13 +6977,31 @@ void SharedCacheKeyManager<SharedCacheKeyT>::addKey(const SharedCacheKeyT &key)
             ASSERT(!sharedCacheKey->valid());
             sharedCacheKey = key;
             emptyBits.reset(slot % kSlotBitCount);
+
+            const auto finishTime1{std::chrono::steady_clock::now()};
+            const std::chrono::duration<double> elapsed_seconds1{finishTime1 - startTime1};
+            std::chrono::nanoseconds elapsed_nanosec1 = std::chrono::duration_cast<std::chrono::nanoseconds>(elapsed_seconds1);
+            str <<  "duration1: " << ", nanosec: " << elapsed_nanosec1.count();
+            __android_log_print(ANDROID_LOG_DEBUG, "ANGLE-JISUN", "[pid: %d] %s (%d), %s", getpid(), __func__, __LINE__, str.str().c_str());
             return;
         }
         slot += kSlotBitCount;
     }
+    const auto finishTime1{std::chrono::steady_clock::now()};
+    const std::chrono::duration<double> elapsed_seconds1{finishTime1 - startTime1};
+    std::chrono::nanoseconds elapsed_nanosec1 = std::chrono::duration_cast<std::chrono::nanoseconds>(elapsed_seconds1);
+    str <<  "duration1: " << ", nanosec: " << elapsed_nanosec1.count();
+    __android_log_print(ANDROID_LOG_DEBUG, "ANGLE-JISUN", "[pid: %d] %s (%d), %s", getpid(), __func__, __LINE__, str.str().c_str());
 
     // Some cached entries may have been released. Try to update and use any available slot if any.
+    const auto startTime2{std::chrono::steady_clock::now()};
     slot = updateEmptySlotBits();
+    const auto finishTime2{std::chrono::steady_clock::now()};
+    const std::chrono::duration<double> elapsed_seconds2{finishTime2 - startTime2};
+    std::chrono::nanoseconds elapsed_nanosec2 = std::chrono::duration_cast<std::chrono::nanoseconds>(elapsed_seconds2);
+    str <<  ", duration2: " << ", nanosec: " << elapsed_nanosec2.count() << ", emptySlot_from_updateEmptySlotBits: " << slot << ", mSharedCacheKeys_size: " << mSharedCacheKeys.size();
+    __android_log_print(ANDROID_LOG_DEBUG, "ANGLE-JISUN", "[pid: %d] %s (%d), %s", getpid(), __func__, __LINE__, str.str().c_str());
+
     if (slot != kInvalidSlot)
     {
         SharedCacheKeyT &sharedCacheKey = mSharedCacheKeys[slot];
@@ -6987,6 +7009,12 @@ void SharedCacheKeyManager<SharedCacheKeyT>::addKey(const SharedCacheKeyT &key)
         sharedCacheKey         = key;
         SlotBitMask &emptyBits = mEmptySlotBits[slot / kSlotBitCount];
         emptyBits.reset(slot % kSlotBitCount);
+
+        const auto finishTime3{std::chrono::steady_clock::now()};
+        const std::chrono::duration<double> elapsed_seconds3{finishTime3 - startTime1};
+        std::chrono::nanoseconds elapsed_nanosec3 = std::chrono::duration_cast<std::chrono::nanoseconds>(elapsed_seconds3);
+        str <<  ", duration3: " << ", nanosec: " << elapsed_nanosec3.count();
+        __android_log_print(ANDROID_LOG_DEBUG, "ANGLE-JISUN", "[pid: %d] %s (%d), %s", getpid(), __func__, __LINE__, str.str().c_str());
         return;
     }
 
@@ -7009,6 +7037,12 @@ void SharedCacheKeyManager<SharedCacheKeyT>::addKey(const SharedCacheKeyT &key)
         MakeInvalidCachedObject(&sharedCacheKey);
         ASSERT(!sharedCacheKey->valid());
     }
+
+    const auto finishTime3{std::chrono::steady_clock::now()};
+    const std::chrono::duration<double> elapsed_seconds3{finishTime3 - startTime1};
+    std::chrono::nanoseconds elapsed_nanosec3 = std::chrono::duration_cast<std::chrono::nanoseconds>(elapsed_seconds3);
+    str <<  ", duration3: " << ", nanosec: " << elapsed_nanosec3.count();
+    __android_log_print(ANDROID_LOG_DEBUG, "ANGLE-JISUN", "[pid: %d] %s (%d), %s", getpid(), __func__, __LINE__, str.str().c_str());
 }
 
 template <class SharedCacheKeyT>
