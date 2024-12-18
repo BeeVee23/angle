@@ -104,6 +104,24 @@
       "parentUuid": "77aa72b3_9a8e1279",
       "revId": "0d6103b05a1c7d10a7137e2eb899b7fa3cb2a784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3555a0_df2dc33d",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-18T23:17:50Z",
+      "side": 1,
+      "message": "I am reading that the `podBufferSize` here is kernel dependent, if it is you would have to keep recycling the buffer for any size variations on the commandqueue. printf buffer is little different, the size is fixed and is same for all kernels.",
+      "parentUuid": "f4c1d3b0_ab24595f",
+      "revId": "0d6103b05a1c7d10a7137e2eb899b7fa3cb2a784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
