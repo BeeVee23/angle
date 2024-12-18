@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85de55c2_ddf0c8e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2024-12-18T17:01:32Z",
+      "side": 1,
+      "message": "Here are failed `BlockingOnSubmitCPUThrottling` tests if not use the `waitFenceUnlocked()`: https://chromium-review.googlesource.com/c/angle/angle/+/6098256/2..3?checksPatchset\u003d2\u0026tab\u003dchecks",
+      "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
