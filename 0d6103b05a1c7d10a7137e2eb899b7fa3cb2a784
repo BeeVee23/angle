@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b638a1b9_951a416b",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-18T18:43:24Z",
+      "side": 1,
+      "message": "In the case one is already present, it might not contain the same data.\n\nThis might be better placed in the kernel class, create a buffer as part of pod data setup and get that handle here.",
+      "revId": "0d6103b05a1c7d10a7137e2eb899b7fa3cb2a784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d87f17_62d11ad1",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-18T18:43:24Z",
+      "side": 1,
+      "message": "From the change, the contents of the buffer look specific to the kernel. Is better off this being in the kernel.",
+      "revId": "0d6103b05a1c7d10a7137e2eb899b7fa3cb2a784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77aa72b3_9a8e1279",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-18T18:43:24Z",
+      "side": 1,
+      "message": "as the pod data is setup here, might be worthwhile to create/update the buffer here itself.",
+      "revId": "0d6103b05a1c7d10a7137e2eb899b7fa3cb2a784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
