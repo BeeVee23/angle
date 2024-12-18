@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e39c2e_528114cb",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-18T23:44:47Z",
+      "side": 1,
+      "message": "```suggestion\n        mPODUniformBuffer-\u003erelease();\n        delete mPODUniformBuffer;\n```",
+      "revId": "4cc3d2a839d27e61cd1fea2f803aede6e2038dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
