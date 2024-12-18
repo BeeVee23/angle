@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5179fb01_61d8caa9",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-18T21:31:52Z",
+      "side": 1,
+      "message": "Yeah, agree that it should be put in the kernel class.",
+      "parentUuid": "b638a1b9_951a416b",
+      "revId": "0d6103b05a1c7d10a7137e2eb899b7fa3cb2a784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02d87f17_62d11ad1",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bff5c9_04f2e95e",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-18T21:31:52Z",
+      "side": 1,
+      "message": "Yeah, agree that it should be put in the kernel class.",
+      "parentUuid": "02d87f17_62d11ad1",
+      "revId": "0d6103b05a1c7d10a7137e2eb899b7fa3cb2a784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77aa72b3_9a8e1279",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-12-18T18:43:24Z",
       "side": 1,
       "message": "as the pod data is setup here, might be worthwhile to create/update the buffer here itself.",
+      "revId": "0d6103b05a1c7d10a7137e2eb899b7fa3cb2a784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c1d3b0_ab24595f",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-18T21:31:52Z",
+      "side": 1,
+      "message": "To be honest, I would rather keep how it is. Similar to how the printf buffer is created in processKernelResources.",
+      "parentUuid": "77aa72b3_9a8e1279",
       "revId": "0d6103b05a1c7d10a7137e2eb899b7fa3cb2a784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
