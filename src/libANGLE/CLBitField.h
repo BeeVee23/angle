@@ -9,6 +9,7 @@
 #define LIBANGLE_CLBITFIELD_H_
 
 #include <angle_cl.h>
+#include <ostream>
 
 namespace cl
 {
@@ -29,6 +30,12 @@ class BitField
     bool operator!=(cl_bitfield bits) const { return mBits != bits; }
     bool operator==(const BitField &other) const { return mBits == other.mBits; }
     bool operator!=(const BitField &other) const { return mBits != other.mBits; }
+
+    friend std::ostream &operator<<(std::ostream &os, const BitField &BF)
+    {
+        os << BF.get();
+        return os;
+    }
 
     cl_bitfield get() const { return mBits; }
 

@@ -27,6 +27,11 @@
 #include "common/system_utils.h"
 #include "gpu_info_util/SystemInfo.h"
 #include "image_util/storeimage.h"
+#include "libANGLE/CLBuffer.h"
+#include "libANGLE/CLCommandQueue.h"
+#include "libANGLE/CLContext.h"
+#include "libANGLE/CLImage.h"
+#include "libANGLE/CLProgram.h"
 #include "libANGLE/Config.h"
 #include "libANGLE/Context.h"
 #include "libANGLE/Context.inl.h"
@@ -40,6 +45,7 @@
 #include "libANGLE/Shader.h"
 #include "libANGLE/Surface.h"
 #include "libANGLE/VertexArray.h"
+#include "libANGLE/capture/capture_cl_autogen.h"
 #include "libANGLE/capture/capture_egl_autogen.h"
 #include "libANGLE/capture/capture_gles_1_0_autogen.h"
 #include "libANGLE/capture/capture_gles_2_0_autogen.h"
@@ -48,11 +54,13 @@
 #include "libANGLE/capture/capture_gles_3_2_autogen.h"
 #include "libANGLE/capture/capture_gles_ext_autogen.h"
 #include "libANGLE/capture/serialize.h"
+#include "libANGLE/cl_utils.h"
 #include "libANGLE/entry_points_utils.h"
 #include "libANGLE/queryconversions.h"
 #include "libANGLE/queryutils.h"
 #include "libANGLE/renderer/driver_utils.h"
 #include "libANGLE/validationEGL.h"
+#include "libGLESv2/cl_stubs_autogen.h"
 #include "third_party/ceval/ceval.h"
 
 #define USE_SYSTEM_ZLIB
@@ -263,6 +271,7 @@ enum class ReplayFunc
     Setup,
     SetupInactive,
     Reset,
+    SetupReplayCL,
 };
 
 constexpr uint32_t kNoPartId = std::numeric_limits<uint32_t>::max();
@@ -334,7 +343,12 @@ struct FmtSetupFunction
 
 std::ostream &operator<<(std::ostream &os, const FmtSetupFunction &fmt)
 {
-    os << "SetupReplayContext";
+    os << "SetupReplay";
+
+    if (fmt.contextId != kNoContextId)
+    {
+        os << "Context";
+    }
 
     if (fmt.contextId == kSharedContextId)
     {
@@ -350,6 +364,24 @@ std::ostream &operator<<(std::ostream &os, const FmtSetupFunction &fmt)
         os << "Part" << fmt.partId;
     }
     os << fmt.usage;
+    return os;
+}
+
+struct FmtSetupReplayCLFunction
+{
+    FmtSetupReplayCLFunction(uint32_t partIdIn = kNoPartId) : partId(partIdIn) {}
+
+    uint32_t partId;
+};
+
+std::ostream &operator<<(std::ostream &os, const FmtSetupReplayCLFunction &fmt)
+{
+    os << "SetupReplayCL";
+    if (fmt.partId != kNoPartId)
+    {
+        os << "Part" << fmt.partId;
+    }
+    os << "()";
     return os;
 }
 
@@ -370,7 +402,12 @@ std::ostream &operator<<(std::ostream &os, const FmtSetupInactiveFunction &fmt)
     {
         os << "if (gReplayResourceMode == angle::ReplayResourceMode::All)\n    {\n        ";
     }
-    os << "SetupReplayContext";
+    os << "SetupReplay";
+
+    if (fmt.contextId != kNoContextId)
+    {
+        os << "Context";
+    }
 
     if (fmt.contextId == kSharedContextId)
     {
@@ -468,6 +505,10 @@ std::ostream &operator<<(std::ostream &os, const FmtFunction &fmt)
 
         case ReplayFunc::Reset:
             os << FmtResetFunction(fmt.partId, fmt.contextId, fmt.usage);
+            break;
+
+        case ReplayFunc::SetupReplayCL:
+            os << FmtSetupReplayCLFunction(fmt.partId);
             break;
 
         default:
@@ -798,7 +839,7 @@ void WriteBinaryParamReplay(ReplayWriter &replayWriter,
     {
         overrideType = ParamType::TGLubyteConstPointer;
     }
-    if (overrideType == ParamType::TGLcharPointer)
+    if (overrideType == ParamType::TGLcharPointer || overrideType == ParamType::TcharConstPointer)
     {
         // Inline if data is of type string
         std::string paramTypeString = ParamTypeToString(param.type);
@@ -846,6 +887,66 @@ void WriteCppReplayForCall(const CallCapture &call,
     }
 
     std::ostringstream callOut;
+    std::ostringstream postCallAdditions;
+
+    const ParamCapture &returnValue = call.params.getReturnValue();
+    switch (returnValue.type)
+    {
+        case ParamType::Tcl_context:
+            callOut << "clContextsMap["
+                    << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                           &returnValue.value.cl_contextVal)
+                    << "] = ";
+            break;
+        case ParamType::Tcl_command_queue:
+            callOut << "clCommandQueuesMap["
+                    << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                           &returnValue.value.cl_command_queueVal)
+                    << "] = ";
+            break;
+        case ParamType::Tcl_mem:
+            callOut << "clMemMap["
+                    << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                           &returnValue.value.cl_memVal)
+                    << "] = ";
+            break;
+        case ParamType::Tcl_sampler:
+            callOut << "clSamplerMap["
+                    << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                           &returnValue.value.cl_samplerVal)
+                    << "] = ";
+            break;
+        case ParamType::Tcl_program:
+            callOut << "clProgramsMap["
+                    << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                           &returnValue.value.cl_programVal)
+                    << "] = ";
+            break;
+        case ParamType::Tcl_kernel:
+            callOut << "clKernelsMap["
+                    << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                           &returnValue.value.cl_kernelVal)
+                    << "] = ";
+            break;
+        case ParamType::Tcl_event:
+            callOut << "clEventsMap["
+                    << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                           &returnValue.value.cl_eventVal)
+                    << "] = ";
+            break;
+        case ParamType::TvoidPointer:
+            if (cl::Platform::GetDefault()->getFrameCaptureShared()->getCLVoidIndex(
+                    returnValue.value.voidPointerVal) != SIZE_MAX)
+            {
+                callOut << "clVoidMap["
+                        << cl::Platform::GetDefault()->getFrameCaptureShared()->getCLVoidIndex(
+                               returnValue.value.voidPointerVal)
+                        << "] = ";
+            }
+            break;
+        default:
+            break;
+    }
 
     callOut << call.name() << "(";
 
@@ -888,6 +989,300 @@ void WriteCppReplayForCall(const CallCapture &call,
                 if (param.value.GLuint64Val == GL_TIMEOUT_IGNORED)
                 {
                     callOut << "GL_TIMEOUT_IGNORED";
+                }
+                else
+                {
+                    WriteParamCaptureReplay(callOut, call, param);
+                }
+            }
+            else if (param.type == ParamType::Tcl_platform_idPointer &&
+                     param.value.cl_platform_idPointerVal)
+            {
+                callOut << "clPlatformsMap";
+            }
+            else if (param.type == ParamType::Tcl_platform_id)
+            {
+                callOut << "clPlatformsMap["
+                        << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                               &param.value.cl_platform_idVal)
+                        << "]";
+            }
+            else if (param.type == ParamType::Tcl_device_idPointer &&
+                     param.value.cl_device_idPointerVal)
+            {
+                std::vector<size_t> tempDeviceIndices =
+                    cl::Platform::GetDefault()->getFrameCaptureShared()->getCLObjVector(&param);
+
+                cl_uint numDevices = call.params.getParamCaptures()[2].value.cl_uintVal;
+                out << "temporaryDevicesList.clear();\n    temporaryDevicesList.resize("
+                    << numDevices << ");\n    ";
+                callOut << "temporaryDevicesList.data()";
+                for (cl_uint i = 0; i < numDevices; ++i)
+                {
+                    postCallAdditions << ";\n    clDevicesMap[" << tempDeviceIndices[i]
+                                      << "] = temporaryDevicesList[" << i << "]";
+                }
+            }
+            else if (param.type == ParamType::Tcl_device_id)
+            {
+                callOut << "clDevicesMap["
+                        << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                               &param.value.cl_device_idVal)
+                        << "]";
+            }
+            else if (param.type == ParamType::Tcl_context)
+            {
+                callOut << "clContextsMap["
+                        << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                               &param.value.cl_contextVal)
+                        << "]";
+            }
+            else if (param.type == ParamType::Tcl_command_queue)
+            {
+                callOut << "clCommandQueuesMap["
+                        << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                               &param.value.cl_command_queueVal)
+                        << "]";
+            }
+            else if (param.type == ParamType::Tcl_mem)
+            {
+                callOut << "clMemMap["
+                        << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                               &param.value.cl_memVal)
+                        << "]";
+            }
+            else if (param.type == ParamType::Tcl_sampler)
+            {
+                callOut << "clSamplerMap["
+                        << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                               &param.value.cl_samplerVal)
+                        << "]";
+            }
+            else if (param.type == ParamType::Tcl_program)
+            {
+                callOut << "clProgramsMap["
+                        << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                               &param.value.cl_programVal)
+                        << "]";
+            }
+            else if (param.type == ParamType::Tcl_kernel)
+            {
+                callOut << "clKernelsMap["
+                        << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                               &param.value.cl_kernelVal)
+                        << "]";
+            }
+            else if (param.type == ParamType::Tcl_event)
+            {
+                callOut << "clEventsMap["
+                        << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                               &param.value.cl_eventVal)
+                        << "]";
+            }
+            else if (param.type == ParamType::Tcl_eventPointer)
+            {
+                if (param.value.cl_eventPointerVal)
+                {
+                    callOut << "&clEventsMap["
+                            << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                                   &param.value.cl_eventVal)
+                            << "]";
+                }
+                else
+                {
+                    callOut << "NULL";
+                }
+            }
+            else if (param.type == ParamType::TvoidConstPointer)
+            {
+                if (cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                        &param.value.cl_memVal) != SIZE_MAX)
+                {
+                    callOut << "(const void *)" << "&clMemMap["
+                            << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                                   &param.value.cl_memVal)
+                            << "]";
+                }
+                else if (cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                             &param.value.cl_samplerVal) != SIZE_MAX)
+                {
+                    callOut << "(const void *)" << "&clSamplerMap["
+                            << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                                   &param.value.cl_samplerVal)
+                            << "]";
+                }
+                else if (cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                             &param.value.cl_command_queueVal) != SIZE_MAX)
+                {
+                    callOut << "(const void *)" << "&clCommandQueuesMap["
+                            << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                                   &param.value.cl_command_queueVal)
+                            << "]";
+                }
+                else if (cl::Platform::GetDefault()->getFrameCaptureShared()->getCLVoidIndex(
+                             param.value.voidConstPointerVal) != SIZE_MAX)
+                {
+                    callOut << "clVoidMap["
+                            << cl::Platform::GetDefault()->getFrameCaptureShared()->getCLVoidIndex(
+                                   param.value.voidConstPointerVal)
+                            << "]";
+                }
+                else
+                {
+                    WriteParamCaptureReplay(callOut, call, param);
+                }
+            }
+            else if (param.type == ParamType::TvoidPointer)
+            {
+                if (cl::Platform::GetDefault()->getFrameCaptureShared()->getCLVoidIndex(
+                        param.value.voidPointerVal) != SIZE_MAX)
+                {
+                    callOut << "clVoidMap["
+                            << cl::Platform::GetDefault()->getFrameCaptureShared()->getCLVoidIndex(
+                                   param.value.voidPointerVal)
+                            << "]";
+                }
+                else
+                {
+                    WriteParamCaptureReplay(callOut, call, param);
+                }
+            }
+            else if ((param.type == ParamType::Tcl_mem_destructor_func_type ||
+                      param.type == ParamType::Tcl_callback_func_type ||
+                      param.type == ParamType::Tcl_svm_free_callback_func_type ||
+                      param.type == ParamType::Tcl_program_func_type ||
+                      param.type == ParamType::Tcl_context_destructor_func_type ||
+                      param.type == ParamType::Tcl_context_func_type ||
+                      param.type == ParamType::Tcl_void_func_type) &&
+                     (param.value.cl_mem_destructor_func_typeVal ||
+                      param.value.cl_callback_func_typeVal ||
+                      param.value.cl_svm_free_callback_func_typeVal ||
+                      param.value.cl_program_func_typeVal ||
+                      param.value.cl_context_destructor_func_typeVal ||
+                      param.value.cl_context_func_typeVal || param.value.cl_void_func_typeVal))
+            {
+                callOut << "callbackFunc";
+            }
+            else if (param.type == ParamType::Tcl_memConstPointer && cl::Platform::GetDefault()
+                                                                         ->getFrameCaptureShared()
+                                                                         ->getCLObjVector(&param)
+                                                                         .size())
+            {
+                std::vector<size_t> tempBufferIndices =
+                    cl::Platform::GetDefault()->getFrameCaptureShared()->getCLObjVector(&param);
+                out << "temporaryBuffersList = {";
+                for (uint32_t i = 0; i < tempBufferIndices.size(); ++i)
+                {
+                    out << (i != 0 ? ", " : "") << "clMemMap[" << tempBufferIndices.at(i) << "]";
+                }
+                out << "};\n    ";
+                callOut << "temporaryBuffersList.data()";
+            }
+            else if (param.type == ParamType::Tcl_eventConstPointer)
+            {
+                std::vector<size_t> tempEventIndices =
+                    cl::Platform::GetDefault()->getFrameCaptureShared()->getCLObjVector(&param);
+                if (tempEventIndices.empty())
+                {
+                    callOut << "NULL";
+                }
+                else
+                {
+                    out << "temporaryEventsList = {";
+                    for (uint32_t i = 0; i < tempEventIndices.size(); ++i)
+                    {
+                        out << (i != 0 ? ", " : "") << "clEventsMap[" << tempEventIndices.at(i)
+                            << "]";
+                    }
+                    out << "};\n    ";
+                    callOut << "temporaryEventsList.data()";
+                }
+            }
+            else if (param.type == ParamType::Tcl_device_idConstPointer)
+            {
+                std::vector<size_t> tempDeviceIndices =
+                    cl::Platform::GetDefault()->getFrameCaptureShared()->getCLObjVector(&param);
+                if (tempDeviceIndices.empty())
+                {
+                    callOut << "NULL";
+                }
+                else
+                {
+                    out << "temporaryDevicesList = {";
+                    for (uint32_t i = 0; i < tempDeviceIndices.size(); ++i)
+                    {
+                        if (i != 0)
+                        {
+                            out << ", ";
+                        }
+                        out << "clDevicesMap[" << tempDeviceIndices.at(i) << "]";
+                    }
+                    out << "};\n    ";
+                    callOut << "temporaryDevicesList.data()";
+                }
+            }
+            else if (param.type == ParamType::Tcl_kernelPointer)
+            {
+                std::vector<size_t> tempKernelIndices =
+                    cl::Platform::GetDefault()->getFrameCaptureShared()->getCLObjVector(&param);
+                cl_uint numKernels = call.params.getParamCaptures()[1].value.cl_uintVal;
+                out << "temporaryKernelsList.clear();\ntemporaryKernelsList.resize(" << numKernels
+                    << ");\n    ";
+                callOut << "temporaryKernelsList.data()";
+                for (cl_uint i = 0; i < numKernels; ++i)
+                {
+                    postCallAdditions << ";\n    clKernelsMap[" << tempKernelIndices[i]
+                                      << "] = temporaryKernelsList[" << i << "]";
+                }
+            }
+            else if (param.type == ParamType::TvoidConstPointerPointer &&
+                     cl::Platform::GetDefault()
+                         ->getFrameCaptureShared()
+                         ->getCLObjVector(&param)
+                         .size())
+            {
+                std::vector<size_t> offsets =
+                    cl::Platform::GetDefault()->getFrameCaptureShared()->getCLObjVector(&param);
+                out << "temporaryVoidPtrList = {";
+                for (size_t i = 0; i < offsets.size(); ++i)
+                {
+                    out << (i != 0 ? ", " : "") << "&((char*)temporaryVoidPtr)[" << offsets.at(i)
+                        << "]";
+                }
+                out << "};\n    ";
+                callOut << "temporaryVoidPtrList.data()";
+            }
+            else if (param.type == ParamType::TvoidPointerPointer ||
+                     param.type == ParamType::TvoidConstPointerPointer)
+            {
+                std::vector<size_t> tempVoidIndices =
+                    cl::Platform::GetDefault()->getFrameCaptureShared()->getCLObjVector(&param);
+                out << "temporaryVoidPtrList = {";
+                for (uint32_t i = 0; i < tempVoidIndices.size(); ++i)
+                {
+                    out << (i != 0 ? ", " : "") << "clVoidMap[" << tempVoidIndices.at(i) << "]";
+                }
+                out << "};\n    ";
+                callOut << "temporaryVoidPtrList.data()";
+            }
+            else if (param.type == ParamType::Tcl_programConstPointer && param.value.size_tVal)
+            {
+                std::vector<size_t> tempProgramIndices =
+                    cl::Platform::GetDefault()->getFrameCaptureShared()->getCLObjVector(&param);
+                out << "temporaryProgramsList = {";
+                for (uint32_t i = 0; i < tempProgramIndices.size(); ++i)
+                {
+                    out << (i != 0 ? ", " : "") << "clProgramsMap[" << tempProgramIndices.at(i)
+                        << "]";
+                }
+                out << "};\n    ";
+                callOut << "temporaryProgramsList.data()";
+            }
+            else if (param.type == ParamType::Tcl_context_propertiesConstPointer)
+            {
+                if (param.value.cl_context_propertiesConstPointerVal)
+                {
+                    callOut << "temporaryContextProps.data()";
                 }
                 else
                 {
@@ -957,6 +1352,79 @@ void WriteCppReplayForCall(const CallCapture &call,
                     WriteResourceIDPointerParamReplay<gl::VertexArrayID>(
                         replayWriter, callOut, out, call, param, maxResourceIDBufferSize);
                     break;
+                case ParamType::Tcl_device_idPointer:
+                    callOut << "clDevicesMap";
+                    break;
+                case ParamType::TcharConstPointerPointer:
+                case ParamType::TcharUnsignedConstPointerPointer:
+                {
+                    std::string tempStructureName = "temporaryCharPointerList";
+                    std::string tempStructureType = "(const char *)";
+                    if (param.type == ParamType::TcharUnsignedConstPointerPointer)
+                    {
+                        tempStructureName = "temporaryUnsignedCharPointerList";
+                        tempStructureType = "(const unsigned char *)";
+                    }
+                    const std::vector<uint8_t> *data;
+                    out << tempStructureName << " = {";
+                    for (size_t i = 0; i < param.data.size(); ++i)
+                    {
+                        if (i != 0)
+                        {
+                            out << ", ";
+                        }
+                        data          = &param.data[i];
+                        size_t offset = rx::roundUpPow2(binaryData->size(), kBinaryAlignment);
+                        binaryData->resize(offset + data->size());
+                        memcpy(binaryData->data() + offset, data->data(), data->size());
+                        out << tempStructureType << "&gBinaryData[" << offset << "]";
+                    }
+                    out << "};\n    ";
+                    callOut << tempStructureName << ".data()";
+                    break;
+                }
+                case ParamType::Tcl_image_descConstPointer:
+                    cl_image_desc tempImageDesc;
+                    std::memcpy(&tempImageDesc, param.data[0].data(), sizeof(cl_image_desc));
+                    if (tempImageDesc.mem_object)
+                    {
+                        out << "    std::memcpy(&temporaryImageDesc, ";
+                        WriteBinaryParamReplay(replayWriter, out, header, call, param, binaryData);
+                        out << ", sizeof(cl_image_desc));\ntemporaryImageDesc.mem_object = "
+                               "clMemMap["
+                            << cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
+                                   &tempImageDesc.mem_object)
+                            << "];\n    ";
+                        callOut << "&temporaryImageDesc";
+                    }
+                    else
+                    {
+                        WriteBinaryParamReplay(replayWriter, callOut, header, call, param,
+                                               binaryData);
+                    }
+                    break;
+                case ParamType::TvoidPointer:
+                {
+                    // For clEnqueueNativeKernel
+                    if (call.entryPoint == EntryPoint::CLEnqueueNativeKernel)
+                    {
+                        std::vector<size_t> bufferIndices =
+                            cl::Platform::GetDefault()->getFrameCaptureShared()->getCLObjVector(
+                                &param);
+                        size_t totalSize = call.params.getParamCaptures()[3].value.size_tVal;
+                        out << "temporaryVoidPtr = (void *)std::malloc(" << totalSize
+                            << ");\nstd::memcpy(&temporaryVoidPtr, ";
+                        WriteBinaryParamReplay(replayWriter, out, header, call, param, binaryData);
+                        out << ", " << totalSize << ");\n    ";
+                        callOut << "temporaryVoidPtr";
+                    }
+                    else
+                    {
+                        WriteBinaryParamReplay(replayWriter, callOut, header, call, param,
+                                               binaryData);
+                    }
+                    break;
+                }
                 default:
                     WriteBinaryParamReplay(replayWriter, callOut, header, call, param, binaryData);
                     break;
@@ -968,7 +1436,7 @@ void WriteCppReplayForCall(const CallCapture &call,
 
     callOut << ")";
 
-    out << callOut.str();
+    out << callOut.str() << postCallAdditions.str();
 }
 
 void AddComment(std::vector<CallCapture> *outCalls, const std::string &comment)
@@ -1087,31 +1555,64 @@ void WriteInitReplayCall(bool compression,
                          size_t maxClientArraySize,
                          size_t readBufferSize,
                          size_t resourceIDBufferSize,
-                         const PackedEnumMap<ResourceIDType, uint32_t> &maxIDs)
+                         const PackedEnumMap<ResourceIDType, uint32_t> &maxIDs,
+                         const std::map<ParamType, uint32_t> &maxCLParamsSize)
 {
     std::string binaryDataFileName = GetBinaryDataFilePath(compression, captureLabel);
 
-    out << "    // binaryDataFileName = " << binaryDataFileName << "\n";
-    out << "    // maxClientArraySize = " << maxClientArraySize << "\n";
-    out << "    // maxClientArraySize = " << maxClientArraySize << "\n";
-    out << "    // readBufferSize = " << readBufferSize << "\n";
-    out << "    // resourceIDBufferSize = " << resourceIDBufferSize << "\n";
-    out << "    // contextID = " << contextID << "\n";
-
-    for (ResourceIDType resourceID : AllEnums<ResourceIDType>())
+    if (contextID != kNoContextId)
     {
-        const char *name = GetResourceIDTypeName(resourceID);
-        out << "    // max" << name << " = " << maxIDs[resourceID] << "\n";
+        out << "    // binaryDataFileName = " << binaryDataFileName << "\n";
+        out << "    // maxClientArraySize = " << maxClientArraySize << "\n";
+        out << "    // readBufferSize = " << readBufferSize << "\n";
+        out << "    // resourceIDBufferSize = " << resourceIDBufferSize << "\n";
+        out << "    // contextID = " << contextID << "\n";
+        for (ResourceIDType resourceID : AllEnums<ResourceIDType>())
+        {
+            const char *name = GetResourceIDTypeName(resourceID);
+            out << "    // max" << name << " = " << maxIDs[resourceID] << "\n";
+        }
+        out << "    InitializeReplay4(\"" << binaryDataFileName << "\", " << maxClientArraySize
+            << ", " << readBufferSize << ", " << resourceIDBufferSize << ", " << contextID;
+
+        for (ResourceIDType resourceID : AllEnums<ResourceIDType>())
+        {
+            // Sanity check for catching e.g. uninitialized memory reads like b/380296979
+            ASSERT(maxIDs[resourceID] < 1000000);
+            out << ", " << maxIDs[resourceID];
+        }
     }
-
-    out << "    InitializeReplay4(\"" << binaryDataFileName << "\", " << maxClientArraySize << ", "
-        << readBufferSize << ", " << resourceIDBufferSize << ", " << contextID;
-
-    for (ResourceIDType resourceID : AllEnums<ResourceIDType>())
+    else
     {
-        // Sanity check for catching e.g. uninitialized memory reads like b/380296979
-        ASSERT(maxIDs[resourceID] < 1000000);
-        out << ", " << maxIDs[resourceID];
+        out << "    // binaryDataFileName = " << binaryDataFileName << "\n";
+        out << "    // maxClientArraySize = " << maxClientArraySize << "\n";
+        out << "    // readBufferSize = " << readBufferSize << "\n";
+        out << "    // clPlatformsMapSize = "
+            << maxCLParamsSize.at(ParamType::Tcl_platform_idPointer) << "\n";
+        out << "    // clDevicesMapSize = " << maxCLParamsSize.at(ParamType::Tcl_device_idPointer)
+            << "\n";
+        out << "    // clContextsMapSize = " << maxCLParamsSize.at(ParamType::Tcl_context) << "\n";
+        out << "    // clCommandQueuesMapSize = "
+            << maxCLParamsSize.at(ParamType::Tcl_command_queue) << "\n";
+        out << "    // clMemMapSize = " << maxCLParamsSize.at(ParamType::Tcl_mem) << "\n";
+        out << "    // clEventsMapSize = " << maxCLParamsSize.at(ParamType::Tcl_eventPointer)
+            << "\n";
+        out << "    // clProgramsMapSize = " << maxCLParamsSize.at(ParamType::Tcl_program) << "\n";
+        out << "    // clKernelsMapSize = " << maxCLParamsSize.at(ParamType::Tcl_kernel) << "\n";
+        out << "    // clSamplerMapSize = " << maxCLParamsSize.at(ParamType::Tcl_sampler) << "\n";
+        out << "    // clVoidMapSize = " << maxCLParamsSize.at(ParamType::TvoidPointer) << "\n";
+        out << "    InitializeReplayCL(\"" << binaryDataFileName << "\", " << maxClientArraySize
+            << ", " << readBufferSize << ", "
+            << maxCLParamsSize.at(ParamType::Tcl_platform_idPointer) << ", "
+            << maxCLParamsSize.at(ParamType::Tcl_device_idPointer) << ", "
+            << maxCLParamsSize.at(ParamType::Tcl_context) << ", "
+            << maxCLParamsSize.at(ParamType::Tcl_command_queue) << ", "
+            << maxCLParamsSize.at(ParamType::Tcl_mem) << ", "
+            << maxCLParamsSize.at(ParamType::Tcl_eventPointer) << ", "
+            << maxCLParamsSize.at(ParamType::Tcl_program) << ", "
+            << maxCLParamsSize.at(ParamType::Tcl_kernel) << ", "
+            << maxCLParamsSize.at(ParamType::Tcl_sampler) << ", "
+            << maxCLParamsSize.at(ParamType::TvoidPointer);
     }
 
     out << ");\n";
@@ -1825,6 +2326,10 @@ void MaybeResetContextState(ReplayWriter &replayWriter,
     }
 
     // Restore texture bindings to initial state
+    if (!context)
+    {
+        return;
+    }
     size_t activeTexture                 = context->getState().getActiveSampler();
     const TextureResetMap &resetBindings = stateResetHelper.getResetTextureBindings();
     for (const auto &textureBinding : stateResetHelper.getDirtyTextureBindings())
@@ -6399,6 +6904,17 @@ FrameCaptureShared::FrameCaptureShared()
             mOutDirectory += '/';
         }
     }
+
+    mMaxCLParamsSize[ParamType::Tcl_device_idPointer]   = 0;
+    mMaxCLParamsSize[ParamType::Tcl_context]            = 0;
+    mMaxCLParamsSize[ParamType::Tcl_platform_idPointer] = 0;
+    mMaxCLParamsSize[ParamType::Tcl_command_queue]      = 0;
+    mMaxCLParamsSize[ParamType::Tcl_program]            = 0;
+    mMaxCLParamsSize[ParamType::Tcl_kernel]             = 0;
+    mMaxCLParamsSize[ParamType::Tcl_mem]                = 0;
+    mMaxCLParamsSize[ParamType::Tcl_eventPointer]       = 0;
+    mMaxCLParamsSize[ParamType::Tcl_sampler]            = 0;
+    mMaxCLParamsSize[ParamType::TvoidPointer]           = 0;
 }
 
 FrameCaptureShared::~FrameCaptureShared() = default;
@@ -7264,6 +7780,596 @@ void FrameCaptureShared::trackVertexArrayUpdate(const gl::Context *context, cons
         .setModifiedResource(id.value);
 }
 
+void FrameCaptureShared::trackCLMemUpdate(const cl_mem *mem, bool referenced)
+{
+    // retained or created cl mem object
+    if (referenced)
+    {
+        // Potentially mark as dirty
+        auto it = std::find(mCLDirtyMem.begin(), mCLDirtyMem.end(), *mem);
+        if (it == mCLDirtyMem.end())
+        {
+            mCLDirtyMem.push_back(*mem);
+        }
+    }
+    else
+    {
+        if ((*mem)->cast<cl::Memory>().getRefCount() == 1)
+        {
+            auto it = std::find(mCLDirtyMem.begin(), mCLDirtyMem.end(), *mem);
+            if (it != mCLDirtyMem.end())
+            {
+                mCLDirtyMem.erase(it);
+            }
+
+            if (removeUnneededOpenCLCalls)
+            {
+                removeCLMemOccurrences(mem, &mFrameCalls);
+            }
+            mCLSubBufferToParent.erase(*mem);
+            (*mem)->cast<cl::Memory>().release();
+        }
+        if (mCLSubBufferToParent.find(*mem) != mCLSubBufferToParent.end())
+        {
+            trackCLMemUpdate(&mCLSubBufferToParent[*mem], false);
+        }
+    }
+}
+
+void FrameCaptureShared::trackCLProgramUpdate(const cl_program *program,
+                                              bool referenced,
+                                              cl_uint numLinkedPrograms,
+                                              const cl_program *linkedPrograms)
+{
+    // retained or created cl program object
+    if (referenced)
+    {
+        // Increment link count for this program
+        if (mCLProgramLinkCounter.find(*program) == mCLProgramLinkCounter.end())
+        {
+            mCLProgramLinkCounter[*program] = 0;
+        }
+        ++mCLProgramLinkCounter[*program];
+
+        // Setup the linked programs if this call is from capturing clCompileProgram or
+        // clLinkProgram
+        if (numLinkedPrograms)
+        {
+            mCLLinkedPrograms[*program] = std::vector<cl_program>();
+            for (cl_uint i = 0; i < numLinkedPrograms; ++i)
+            {
+                mCLLinkedPrograms[*program].push_back(linkedPrograms[i]);
+            }
+        }
+
+        // Go through the linked programs and increment their link counts
+        for (size_t i = 0; mCLLinkedPrograms.find(*program) != mCLLinkedPrograms.end() &&
+                           i < mCLLinkedPrograms[*program].size();
+             ++i)
+        {
+            trackCLProgramUpdate(&mCLLinkedPrograms[*program].at(i), true, 0, nullptr);
+        }
+    }
+    else
+    {
+        // Decrement link count for this program and the linked programs
+        --mCLProgramLinkCounter[*program];
+        for (size_t i = 0; mCLLinkedPrograms.find(*program) != mCLLinkedPrograms.end() &&
+                           i < mCLLinkedPrograms[*program].size();
+             ++i)
+        {
+            trackCLProgramUpdate(&mCLLinkedPrograms[*program].at(i), false, 0, nullptr);
+        }
+
+        // Remove the calls containing this object if the link count is 0
+        if (mCLProgramLinkCounter[*program] == 0)
+        {
+            mCLProgramLinkCounter.erase(*program);
+            if (mCLLinkedPrograms.find(*program) != mCLLinkedPrograms.end())
+            {
+                mCLLinkedPrograms.erase(*program);
+            }
+
+            if (removeUnneededOpenCLCalls)
+            {
+                removeCLProgramOccurrences(program, &mFrameCalls);
+            }
+        }
+    }
+}
+
+void FrameCaptureShared::injectMemcpy(void *src,
+                                      void *dest,
+                                      size_t size,
+                                      std::vector<CallCapture> *calls)
+{
+    // Inject memcpy call before unmap
+
+    // Create param buffer
+    ParamBuffer paramBuffer;
+
+    // Create dest parameter
+    ParamCapture destParam("dest", ParamType::TvoidConstPointer);
+    InitParamValue(ParamType::TvoidPointer, dest, &destParam.value);
+    paramBuffer.addParam(std::move(destParam));
+
+    // Create src param
+    ParamCapture updateMemory("src", ParamType::TvoidConstPointer);
+    CaptureMemory(src, size, &updateMemory);
+    paramBuffer.addParam(std::move(updateMemory));
+
+    paramBuffer.addValueParam<size_t>("size", ParamType::Tsize_t, size);
+
+    calls->emplace(calls->end() - 1, "std::memcpy", std::move(paramBuffer));
+}
+
+void FrameCaptureShared::captureUpdateCLObjs(std::vector<CallCapture> *calls)
+{
+    for (uint32_t i = 0; i < mCLDirtyMem.size(); ++i)
+    {
+        cl_mem_object_type memType;
+        if (IsError(mCLDirtyMem.at(i)->cast<cl::Memory>().getInfo(
+                cl::MemInfo::Type, sizeof(cl_mem_object_type), &memType, nullptr)))
+        {
+            continue;
+        }
+        if (memType == CL_MEM_OBJECT_BUFFER)
+        {
+            void *ptr;
+
+            if (calls->back().entryPoint == EntryPoint::CLEnqueueUnmapMemObject)
+            {
+                CallCapture *mapCall =
+                    &mCLMapCall.at(calls->back()
+                                       .params.getParam("mapped_ptr", ParamType::TvoidPointer, 2)
+                                       .value.voidPointerVal);
+                size_t offset =
+                    mapCall->params.getParam("offset", ParamType::Tsize_t, 4).value.size_tVal;
+                size_t size =
+                    mapCall->params.getParam("size", ParamType::Tsize_t, 5).value.size_tVal;
+                ptr = malloc(size);
+
+                // Call clEnqueueReadBuffer to get the current data in the buffer
+                EnqueueReadBuffer(mCLCurrentCommandQueue, mCLDirtyMem.at(i), true, offset, size,
+                                  ptr, 0, nullptr, nullptr);
+
+                // Inject memcpy call BEFORE unmap
+                injectMemcpy(ptr,
+                             calls->back()
+                                 .params.getParam("mapped_ptr", ParamType::TvoidPointer, 2)
+                                 .value.voidPointerVal,
+                             size, calls);
+            }
+            else
+            {
+                size_t bufferSize = mCLDirtyMem.at(i)->cast<cl::Buffer>().getSize();
+                ptr               = malloc(bufferSize);
+
+                // Call clEnqueueReadBuffer to get the current data in the buffer
+                EnqueueReadBuffer(mCLCurrentCommandQueue, mCLDirtyMem.at(i), true, 0, bufferSize,
+                                  ptr, 0, nullptr, nullptr);
+
+                // Pretend that a "clEnqueueWriteBuffer" was called with the above data retrieved
+                calls->push_back(CaptureEnqueueWriteBuffer(true, mCLCurrentCommandQueue,
+                                                           mCLDirtyMem.at(i), true, 0, bufferSize,
+                                                           ptr, 0, nullptr, nullptr, CL_SUCCESS));
+
+                // Implicit release, so going into the starting frame the buffer has the correct
+                // reference count
+                mCLDirtyMem.at(i)->cast<cl::Memory>().release();
+            }
+            free(ptr);
+        }
+        else if (memType == CL_MEM_OBJECT_PIPE)
+        {
+            UNIMPLEMENTED();
+        }
+        else
+        {
+            cl::Image *clImg = &mCLDirtyMem.at(i)->cast<cl::Image>();
+            void *ptr;
+
+            if (calls->back().entryPoint == EntryPoint::CLEnqueueUnmapMemObject)
+            {
+                CallCapture *mapCall =
+                    &mCLMapCall.at(calls->back()
+                                       .params.getParam("mapped_ptr", ParamType::TvoidPointer, 2)
+                                       .value.voidPointerVal);
+                const size_t *origin = (const size_t *)mapCall->params
+                                           .getParam("origin", ParamType::Tsize_tConstPointer, 4)
+                                           .data.back()
+                                           .data();
+                const size_t *region = (const size_t *)mapCall->params
+                                           .getParam("region", ParamType::Tsize_tConstPointer, 5)
+                                           .data.back()
+                                           .data();
+
+                size_t rowPitch = mapCall->params.getParam("image_row_pitch", ParamType::Tsize_t, 6)
+                                      .value.size_tVal;
+                size_t slicePitch =
+                    mapCall->params.getParam("image_slice_pitch", ParamType::Tsize_t, 7)
+                        .value.size_tVal;
+
+                // Get the image size to allocate the size of ptr
+                size_t totalSize = (region[2] - 1) * slicePitch + (region[1] - 1) * rowPitch +
+                                   region[0] * clImg->getElementSize();
+                ptr = malloc(totalSize);
+
+                // Call clEnqueueReadBuffer to get the current data in the image
+                EnqueueReadImage(mCLCurrentCommandQueue, mCLDirtyMem.at(i), true, origin, region,
+                                 rowPitch, slicePitch, ptr, 0, nullptr, nullptr);
+
+                // Inject memcpy call BEFORE unmap
+                injectMemcpy(ptr,
+                             calls->back()
+                                 .params.getParam("mapped_ptr", ParamType::TvoidPointer, 2)
+                                 .value.voidPointerVal,
+                             totalSize, calls);
+            }
+            else
+            {
+                ptr              = malloc(clImg->getSize());
+                size_t origin[3] = {0, 0, 0};
+                size_t region[3] = {clImg->getWidth(), clImg->getHeight(), clImg->getDepth()};
+
+                // Call clEnqueueReadBuffer to get the current data in the image
+                EnqueueReadImage(mCLCurrentCommandQueue, mCLDirtyMem.at(i), true, origin, region,
+                                 clImg->getRowSize(), clImg->getSliceSize(), ptr, 0, nullptr,
+                                 nullptr);
+
+                // Pretend that a "clEnqueueWriteImage" was called with the above data retrieved
+                calls->push_back(CaptureEnqueueWriteImage(
+                    true, mCLCurrentCommandQueue, mCLDirtyMem.at(i), true, origin, region,
+                    clImg->getRowSize(), clImg->getSliceSize(), ptr, 0, nullptr, nullptr,
+                    CL_SUCCESS));
+
+                // Implicit release, so going into the starting frame the buffer has the correct
+                // reference count
+                mCLDirtyMem.at(i)->cast<cl::Memory>().release();
+            }
+
+            free(ptr);
+        }
+    }
+    for (uint32_t i = 0; i < mCLDirtySVM.size(); ++i)
+    {
+        size_t SVMSize = SVMToSize[mCLDirtySVM.at(i)];
+
+        // Call clEnqueueSVMMap to get the current data in the SVM pointer
+        cl::MemFlags flags;
+        flags.set(CL_MAP_READ);
+        EnqueueSVMMap(mCLCurrentCommandQueue, true, flags, mCLDirtySVM.at(i), SVMSize, 0, nullptr,
+                      nullptr);
+
+        // Pretend that a "clEnqueueSVMMemcpy" was called with the above data retrieved
+        calls->push_back(CaptureEnqueueSVMMemcpy(true, mCLCurrentCommandQueue, true,
+                                                 mCLDirtySVM.at(i), mCLDirtySVM.at(i), SVMSize, 0,
+                                                 nullptr, nullptr, CL_SUCCESS));
+
+        // Call clEnqueueSVMUnmap to get the current data in the SVM pointer
+        EnqueueSVMUnmap(mCLCurrentCommandQueue, mCLDirtySVM.at(i), 0, nullptr, nullptr);
+    }
+    mCLDirtyMem.clear();
+    mCLDirtySVM.clear();
+}
+
+void FrameCaptureShared::removeCLMemOccurrences(const cl_mem *mem, std::vector<CallCapture> *calls)
+{
+    // This function gets called when it captures a clReleaseMemObj prior to the starting frame
+    // that sets the reference count to 0, meaning that this cl_mem object isn't necessary for
+    // the wanted frames. So, we can remove the calls that use it.
+
+    for (size_t i = 0; i < calls->size(); ++i)
+    {
+        CallCapture *call = &calls->at(i);
+        cl_mem foundMem;
+        switch (call->entryPoint)
+        {
+            case EntryPoint::CLCreateBuffer:
+            case EntryPoint::CLCreateBufferWithProperties:
+            case EntryPoint::CLCreateImage:
+            case EntryPoint::CLCreateImageWithProperties:
+            case EntryPoint::CLCreateImage2D:
+            case EntryPoint::CLCreateImage3D:
+            case EntryPoint::CLCreatePipe:
+            {
+                foundMem = call->params.getReturnValue().value.cl_memVal;
+                break;
+            }
+            case EntryPoint::CLCreateSubBuffer:
+            {
+                foundMem = call->params.getReturnValue().value.cl_memVal;
+                if (foundMem != *mem)
+                {
+                    foundMem =
+                        call->params.getParam("buffer", ParamType::Tcl_mem, 0).value.cl_memVal;
+                }
+                break;
+            }
+            case EntryPoint::CLEnqueueReadBuffer:
+            case EntryPoint::CLEnqueueWriteBuffer:
+            case EntryPoint::CLEnqueueReadBufferRect:
+            case EntryPoint::CLEnqueueWriteBufferRect:
+            case EntryPoint::CLEnqueueMapBuffer:
+            {
+                // Can get rid of these calls because the buffer is no longer needed
+                foundMem = call->params.getParam("buffer", ParamType::Tcl_mem, 1).value.cl_memVal;
+                break;
+            }
+            case EntryPoint::CLEnqueueReadImage:
+            case EntryPoint::CLEnqueueWriteImage:
+            case EntryPoint::CLEnqueueMapImage:
+            {
+                // Can get rid of these calls because the image is no longer needed
+                foundMem = call->params.getParam("image", ParamType::Tcl_mem, 1).value.cl_memVal;
+                break;
+            }
+            case EntryPoint::CLEnqueueCopyBuffer:
+            case EntryPoint::CLEnqueueCopyBufferRect:
+            case EntryPoint::CLEnqueueCopyImage:
+            case EntryPoint::CLEnqueueCopyBufferToImage:
+            case EntryPoint::CLEnqueueCopyImageToBuffer:
+            {
+                // Can get rid of these calls because the obj is no longer needed
+                std::string srcType = "src_";
+                srcType += ((call->entryPoint == EntryPoint::CLEnqueueCopyImage ||
+                             call->entryPoint == EntryPoint::CLEnqueueCopyImageToBuffer)
+                                ? "image"
+                                : "buffer");
+                std::string dstType = "dst_";
+                dstType += ((call->entryPoint == EntryPoint::CLEnqueueCopyImage ||
+                             call->entryPoint == EntryPoint::CLEnqueueCopyBufferToImage)
+                                ? "image"
+                                : "buffer");
+                foundMem =
+                    call->params.getParam(srcType.c_str(), ParamType::Tcl_mem, 1).value.cl_memVal;
+                if (foundMem != *mem)
+                {
+                    foundMem = call->params.getParam(dstType.c_str(), ParamType::Tcl_mem, 2)
+                                   .value.cl_memVal;
+                }
+                break;
+            }
+            case EntryPoint::CLReleaseMemObject:
+            case EntryPoint::CLRetainMemObject:
+            case EntryPoint::CLGetMemObjectInfo:
+            case EntryPoint::CLSetMemObjectDestructorCallback:
+            case EntryPoint::CLEnqueueUnmapMemObject:
+            {
+                foundMem =
+                    call->params
+                        .getParam("memobj", ParamType::Tcl_mem,
+                                  call->entryPoint == EntryPoint::CLEnqueueUnmapMemObject ? 1 : 0)
+                        .value.cl_memVal;
+                break;
+            }
+            case EntryPoint::CLGetImageInfo:
+            {
+                foundMem = call->params.getParam("image", ParamType::Tcl_mem, 0).value.cl_memVal;
+                break;
+            }
+            case EntryPoint::CLSetKernelArg:
+            {
+                foundMem = call->params.getParam("arg_value", ParamType::TvoidConstPointer, 3)
+                               .value.cl_memVal;
+                if (cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(&foundMem) ==
+                    SIZE_MAX)
+                {
+                    continue;
+                }
+                break;
+            }
+            // Leave commented until external memory is upstream
+            // case EntryPoint::CLEnqueueAcquireExternalMemObjectsKHR:
+            // case EntryPoint::CLEnqueueReleaseExternalMemObjectsKHR:
+            case EntryPoint::CLEnqueueMigrateMemObjects:
+            {
+                const cl_mem *memObjs =
+                    call->params.getParam("mem_objects", ParamType::Tcl_memConstPointer, 2)
+                        .value.cl_memConstPointerVal;
+                cl_uint numMemObjs =
+                    call->params.getParam("num_mem_objects", ParamType::Tcl_uint, 1)
+                        .value.cl_uintVal;
+
+                std::vector<cl_mem> newMemObjs;
+                for (cl_uint memObjIndex = 0; i < numMemObjs; ++i)
+                {
+                    if (memObjs[memObjIndex] != *mem)
+                    {
+                        newMemObjs.push_back(memObjs[memObjIndex]);
+                    }
+                }
+
+                // If all the mem objects used in this array are released, I can remove this call
+                if (newMemObjs.empty())
+                {
+                    foundMem = *mem;
+                }
+                else
+                {
+                    call->params.setValueParamAtIndex("num_mem_objects", ParamType::Tcl_uint,
+                                                      newMemObjs.size(), 1);
+                    setCLObjVectorMap(
+                        newMemObjs.data(), newMemObjs.size(),
+                        &call->params.getParam("mem_objects", ParamType::Tcl_memConstPointer, 2),
+                        &angle::FrameCaptureShared::getIndex);
+                    continue;
+                }
+                break;
+            }
+            default:
+                continue;
+        }
+
+        if (foundMem == *mem)
+        {
+            removeCLCall(calls, i);
+            --i;
+        }
+    }
+}
+
+void FrameCaptureShared::removeCLKernelOccurrences(const cl_kernel *kernel,
+                                                   std::vector<CallCapture> *calls)
+{
+    // This function gets called when it captures a clReleaseProgram prior to the starting frame
+    // that sets the program's reference count to 0. This ensures that the kernels in that program
+    // are/should be released as well, meaning that this cl_kernel object isn't necessary for
+    // the wanted frames. So, we can remove the calls that use it.
+    // We cannot remove cl_kernel occurrences at the time of clReleaseKernel because the kernel may
+    // be an input to clCloneKernel and clCreateKernelsInProgram.
+
+    for (size_t i = 0; i < calls->size(); ++i)
+    {
+        CallCapture *call = &calls->at(i);
+        cl_kernel foundKernel;
+        switch (call->entryPoint)
+        {
+            case EntryPoint::CLCreateKernel:
+            {
+                foundKernel = call->params.getReturnValue().value.cl_kernelVal;
+                break;
+            }
+            case EntryPoint::CLCloneKernel:
+            {
+                foundKernel = call->params.getReturnValue().value.cl_kernelVal;
+                if (foundKernel != *kernel)
+                {
+                    foundKernel = call->params.getParam("source_kernel", ParamType::Tcl_kernel, 0)
+                                      .value.cl_kernelVal;
+                }
+                break;
+            }
+            case EntryPoint::CLRetainKernel:
+            case EntryPoint::CLReleaseKernel:
+            case EntryPoint::CLSetKernelArg:
+            case EntryPoint::CLSetKernelArgSVMPointer:
+            case EntryPoint::CLSetKernelExecInfo:
+            case EntryPoint::CLGetKernelInfo:
+            case EntryPoint::CLGetKernelArgInfo:
+            case EntryPoint::CLGetKernelWorkGroupInfo:
+            case EntryPoint::CLGetKernelSubGroupInfo:
+            {
+                foundKernel =
+                    call->params.getParam("kernel", ParamType::Tcl_kernel, 0).value.cl_kernelVal;
+                break;
+            }
+            case EntryPoint::CLEnqueueNDRangeKernel:
+            case EntryPoint::CLEnqueueTask:
+            {
+                foundKernel =
+                    call->params.getParam("kernel", ParamType::Tcl_kernel, 1).value.cl_kernelVal;
+                break;
+            }
+
+            default:
+                continue;
+        }
+
+        if (foundKernel == *kernel)
+        {
+            removeCLCall(calls, i);
+            --i;
+        }
+    }
+}
+
+void FrameCaptureShared::removeCLProgramOccurrences(const cl_program *program,
+                                                    std::vector<CallCapture> *calls)
+{
+    // This function gets called when it captures a clReleaseMemObj prior to the starting frame
+    // that sets the reference count to 0, and the program is not linked to any other program,
+    // meaning that this cl_mem object isn't necessary for the wanted frames. So, we can
+    // remove the calls that use it.
+
+    for (size_t i = 0; i < calls->size(); ++i)
+    {
+        CallCapture *call = &calls->at(i);
+        cl_program foundProgram;
+        switch (call->entryPoint)
+        {
+            case EntryPoint::CLCreateProgramWithSource:
+            case EntryPoint::CLCreateProgramWithBinary:
+            case EntryPoint::CLCreateProgramWithBuiltInKernels:
+            case EntryPoint::CLCreateProgramWithIL:
+            case EntryPoint::CLLinkProgram:
+            {
+                foundProgram = call->params.getReturnValue().value.cl_programVal;
+                break;
+            }
+            case EntryPoint::CLRetainProgram:
+            case EntryPoint::CLReleaseProgram:
+            case EntryPoint::CLBuildProgram:
+            case EntryPoint::CLGetProgramInfo:
+            case EntryPoint::CLGetProgramBuildInfo:
+            case EntryPoint::CLCreateKernel:
+            case EntryPoint::CLCreateKernelsInProgram:
+            case EntryPoint::CLUnloadPlatformCompiler:
+            case EntryPoint::CLCompileProgram:
+            {
+                uint8_t programIndex = call->entryPoint == EntryPoint::CLCompileProgram ? 1 : 0;
+                foundProgram =
+                    call->params.getParam("program", ParamType::Tcl_program, programIndex)
+                        .value.cl_programVal;
+                break;
+            }
+            default:
+                continue;
+        }
+
+        if (foundProgram == *program)
+        {
+            removeCLCall(calls, i);
+            --i;
+        }
+    }
+
+    if (mCLProgramToKernels.find(*program) != mCLProgramToKernels.end())
+    {
+        for (size_t i = 0; i < mCLProgramToKernels[*program].size(); ++i)
+        {
+            removeCLKernelOccurrences(&mCLProgramToKernels[*program].at(i), calls);
+        }
+        mCLProgramToKernels.erase(*program);
+    }
+}
+
+void FrameCaptureShared::removeCLCall(std::vector<CallCapture> *callVector, size_t &callIndex)
+{
+    CallCapture *call                       = &callVector->at(callIndex);
+    const std::vector<ParamCapture> *params = &call->params.getParamCaptures();
+    cl_context context                      = nullptr;
+
+    // Checks if there is an event that is implicitly created during the deleted call.
+    // If there is, need to inject a clCreateUserEvent call and a clSetUserEventStatus call.
+    for (auto &param : *params)
+    {
+        if (param.type == ParamType::Tcl_context)
+        {
+            context = param.value.cl_contextVal;
+        }
+        else if (param.type == ParamType::Tcl_command_queue)
+        {
+            context =
+                param.value.cl_command_queueVal->cast<cl::CommandQueue>().getContext().getNative();
+        }
+        else if (param.type == ParamType::Tcl_eventPointer && param.value.cl_eventVal != nullptr &&
+                 context)
+        {
+            // Capture the creation of a successful event if the CL call being removed created an
+            // event (ex: clEnqueueReadBuffer)
+            cl_event event = param.value.cl_eventVal;
+            callVector->insert(callVector->begin() + callIndex,
+                               CaptureSetUserEventStatus(true, event, CL_COMPLETE, CL_SUCCESS));
+            callVector->insert(callVector->begin() + callIndex,
+                               CaptureCreateUserEvent(true, context, nullptr, event));
+            callIndex += 2;
+            break;
+        }
+    }
+    callVector->erase(callVector->begin() + callIndex);
+}
+
 void FrameCaptureShared::updateCopyImageSubData(CallCapture &call)
 {
     // This call modifies srcName and dstName to no longer be object IDs (GLuint), but actual
@@ -7285,7 +8391,6 @@ void FrameCaptureShared::updateCopyImageSubData(CallCapture &call)
         case GL_TEXTURE_2D_ARRAY:
         case GL_TEXTURE_3D:
         case GL_TEXTURE_CUBE_MAP:
-        case GL_TEXTURE_EXTERNAL_OES:
         {
             // Convert the GLuint to TextureID
             gl::TextureID srcTextureID = {static_cast<GLuint>(srcName)};
@@ -7315,7 +8420,6 @@ void FrameCaptureShared::updateCopyImageSubData(CallCapture &call)
         case GL_TEXTURE_2D_ARRAY:
         case GL_TEXTURE_3D:
         case GL_TEXTURE_CUBE_MAP:
-        case GL_TEXTURE_EXTERNAL_OES:
         {
             // Convert the GLuint to TextureID
             gl::TextureID dstTextureID = {static_cast<GLuint>(dstName)};
@@ -8342,6 +9446,95 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
             }
             break;
         }
+        case EntryPoint::CLGetExtensionFunctionAddress:
+        case EntryPoint::CLGetExtensionFunctionAddressForPlatform:
+        {
+            uint32_t index = call.entryPoint == EntryPoint::CLGetExtensionFunctionAddress ? 0 : 1;
+            std::string funcName =
+                (const char *)call.params.getParam("func_name", ParamType::TcharConstPointer, index)
+                    .value.charConstPointerPointerVal;
+            call.customFunctionName =
+                funcName + " = (" + funcName + "_fn)" + GetEntryPointName(call.entryPoint);
+
+            if (std::find(mExtFuncsAdded.begin(), mExtFuncsAdded.end(), funcName) ==
+                mExtFuncsAdded.end())
+            {
+                mExtFuncsAdded.push_back(funcName);
+            }
+            break;
+        }
+        case EntryPoint::CLCreateContext:
+        case EntryPoint::CLCreateContextFromType:
+        {
+            if (call.params.getParam("properties", ParamType::Tcl_context_propertiesConstPointer, 0)
+                    .value.cl_context_propertiesConstPointerVal)
+            {
+                size_t propSize        = 0;
+                size_t platformIDIndex = 0;
+                const cl_context_properties *propertiesData =
+                    (cl_context_properties *)call.params
+                        .getParam("properties", ParamType::Tcl_context_propertiesConstPointer, 0)
+                        .data[0]
+                        .data();
+                while (propertiesData[propSize] != 0)
+                {
+                    if (propertiesData[propSize] == CL_CONTEXT_PLATFORM)
+                    {
+                        // "Each property name is immediately followed by the corresponding desired
+                        // value"
+                        platformIDIndex = propSize + 1;
+                    }
+                    ++propSize;
+                }
+                ++propSize;
+
+                if (platformIDIndex == 0)
+                {
+                    ParamBuffer params;
+
+                    params.addValueParam("propSize", ParamType::Tsize_t, propSize);
+
+                    ParamCapture propertiesParam("propData",
+                                                 ParamType::Tcl_context_propertiesConstPointer);
+                    InitParamValue(ParamType::Tcl_context_propertiesConstPointer, propertiesData,
+                                   &propertiesParam.value);
+                    CaptureMemory(propertiesData, propSize * sizeof(cl_context_properties),
+                                  &propertiesParam);
+                    params.addParam(std::move(propertiesParam));
+                    mFrameCalls.emplace_back(
+                        CallCapture("UpdateCLContextPropertiesNoPlatform", std::move(params)));
+
+                    call.params
+                        .getParam("properties", ParamType::Tcl_context_propertiesConstPointer, 0)
+                        .data.clear();
+                    break;
+                }
+
+                // Create call to UpdateCLContextProperties
+                ParamBuffer params;
+
+                params.addValueParam("propSize", ParamType::Tsize_t, propSize);
+
+                ParamCapture propertiesParam("propData",
+                                             ParamType::Tcl_context_propertiesConstPointer);
+                InitParamValue(ParamType::Tcl_context_propertiesConstPointer, propertiesData,
+                               &propertiesParam.value);
+                CaptureMemory(propertiesData, propSize * sizeof(cl_context_properties),
+                              &propertiesParam);
+                params.addParam(std::move(propertiesParam));
+
+                params.addValueParam("platformIdxInProps", ParamType::Tsize_t, platformIDIndex);
+                params.addValueParam("platformIdxInMap", ParamType::Tsize_t,
+                                     getIndex((cl_platform_id *)&propertiesData[platformIDIndex]));
+
+                call.params.getParam("properties", ParamType::Tcl_context_propertiesConstPointer, 0)
+                    .data.clear();
+
+                mFrameCalls.emplace_back(
+                    CallCapture("UpdateCLContextPropertiesWithPlatform", std::move(params)));
+            }
+            break;
+        }
         default:
             break;
     }
@@ -8434,8 +9627,126 @@ void FrameCaptureShared::maybeGenResourceOnBind(const gl::Context *context, Call
     }
 }
 
+void FrameCaptureShared::addCLResetObj(const ParamCapture &param)
+{
+    mCLResetObjs.push_back(angle::ParamCapture("resetObj", param.type));
+    auto paramValue = &mCLResetObjs.at(mCLResetObjs.size() - 1).value;
+    switch (param.type)
+    {
+        case ParamType::Tcl_device_id:
+            InitParamValue(param.type, param.value.cl_device_idVal, paramValue);
+            break;
+        case ParamType::Tcl_mem:
+            InitParamValue(param.type, param.value.cl_memVal, paramValue);
+            break;
+        case ParamType::Tcl_kernel:
+            InitParamValue(param.type, param.value.cl_kernelVal, paramValue);
+            break;
+        case ParamType::Tcl_program:
+            InitParamValue(param.type, param.value.cl_programVal, paramValue);
+            break;
+        case ParamType::Tcl_command_queue:
+            InitParamValue(param.type, param.value.cl_command_queueVal, paramValue);
+            break;
+        case ParamType::Tcl_context:
+            InitParamValue(param.type, param.value.cl_contextVal, paramValue);
+            break;
+        case ParamType::Tcl_sampler:
+            InitParamValue(param.type, param.value.cl_samplerVal, paramValue);
+            break;
+        case ParamType::Tcl_event:
+            InitParamValue(param.type, param.value.cl_eventVal, paramValue);
+            break;
+        default:
+            break;
+    }
+}
+
+void FrameCaptureShared::removeCLResetObj(const ParamCapture &param)
+{
+    for (size_t i = 0; i < mCLResetObjs.size(); ++i)
+    {
+        bool foundCLObj =
+            param.type == mCLResetObjs.at(i).type &&
+            ((param.type == ParamType::Tcl_device_id &&
+              param.value.cl_device_idVal == mCLResetObjs.at(i).value.cl_device_idVal) ||
+             (param.type == ParamType::Tcl_mem &&
+              param.value.cl_memVal == mCLResetObjs.at(i).value.cl_memVal) ||
+             (param.type == ParamType::Tcl_kernel &&
+              param.value.cl_kernelVal == mCLResetObjs.at(i).value.cl_kernelVal) ||
+             (param.type == ParamType::Tcl_program &&
+              param.value.cl_programVal == mCLResetObjs.at(i).value.cl_programVal) ||
+             (param.type == ParamType::Tcl_command_queue &&
+              param.value.cl_command_queueVal == mCLResetObjs.at(i).value.cl_command_queueVal) ||
+             (param.type == ParamType::Tcl_context &&
+              param.value.cl_contextVal == mCLResetObjs.at(i).value.cl_contextVal) ||
+             (param.type == ParamType::Tcl_sampler &&
+              param.value.cl_samplerVal == mCLResetObjs.at(i).value.cl_samplerVal) ||
+             (param.type == ParamType::Tcl_event &&
+              param.value.cl_eventVal == mCLResetObjs.at(i).value.cl_eventVal));
+
+        if (foundCLObj)
+        {
+            mCLResetObjs.erase(mCLResetObjs.begin() + i);
+            break;
+        }
+    }
+}
+
+void FrameCaptureShared::printCLResetObjs(std::stringstream &stream)
+{
+    for (size_t i = 0; i < mCLResetObjs.size(); ++i)
+    {
+        stream << "    ";
+        switch (mCLResetObjs.at(i).type)
+        {
+            case ParamType::Tcl_device_id:
+                stream << "clReleaseDevice(clDevicesMap["
+                       << std::to_string(getIndex(&mCLResetObjs.at(i).value.cl_device_idVal))
+                       << "]);";
+                break;
+            case ParamType::Tcl_mem:
+                stream << "clReleaseMemObject(clMemMap["
+                       << std::to_string(getIndex(&mCLResetObjs.at(i).value.cl_memVal)) << "]);";
+                break;
+            case ParamType::Tcl_kernel:
+                stream << "clReleaseKernel(clKernelsMap["
+                       << std::to_string(getIndex(&mCLResetObjs.at(i).value.cl_kernelVal)) << "]);";
+                break;
+            case ParamType::Tcl_program:
+                stream << "clReleaseProgram(clProgramsMap["
+                       << std::to_string(getIndex(&mCLResetObjs.at(i).value.cl_programVal))
+                       << "]);";
+                break;
+            case ParamType::Tcl_command_queue:
+                stream << "clReleaseCommandQueue(clCommandQueuesMap["
+                       << std::to_string(getIndex(&mCLResetObjs.at(i).value.cl_command_queueVal))
+                       << "]);";
+                break;
+            case ParamType::Tcl_context:
+                stream << "clReleaseContext(clContextsMap["
+                       << std::to_string(getIndex(&mCLResetObjs.at(i).value.cl_contextVal))
+                       << "]);";
+                break;
+            case ParamType::Tcl_sampler:
+                stream << "clReleaseSampler(clSamplersMap["
+                       << std::to_string(getIndex(&mCLResetObjs.at(i).value.cl_samplerVal))
+                       << "]);";
+                break;
+            case ParamType::Tcl_event:
+                stream << "clReleaseEvent(clEventsMap["
+                       << std::to_string(getIndex(&mCLResetObjs.at(i).value.cl_eventVal)) << "]);";
+                break;
+            default:
+                break;
+        }
+        stream << "\n";
+    }
+}
+
 void FrameCaptureShared::updateResourceCountsFromParamCapture(const ParamCapture &param,
-                                                              ResourceIDType idType)
+                                                              ResourceIDType idType,
+                                                              const CallCapture &call)
 {
     if (idType != ResourceIDType::InvalidEnum)
     {
@@ -8467,35 +9778,235 @@ void FrameCaptureShared::updateResourceCountsFromParamCapture(const ParamCapture
                 std::max(mMaxAccessedResourceIDs[idType], param.value.GLuintVal);
         }
     }
+    switch (param.type)
+    {
+        case ParamType::Tcl_platform_idPointer:
+            if (call.entryPoint == EntryPoint::CLIcdGetPlatformIDsKHR ||
+                call.entryPoint == EntryPoint::CLGetPlatformIDs)
+            {
+                mMaxCLParamsSize[param.type] +=
+                    sizeof(cl_platform_id) * ((call.params.getParamCaptures()[0]).value.cl_uintVal);
+            }
+            break;
+        case ParamType::Tcl_device_idPointer:
+            if (call.entryPoint == EntryPoint::CLGetDeviceIDs)
+            {
+                mMaxCLParamsSize[param.type] +=
+                    sizeof(cl_device_id) * ((call.params.getParamCaptures()[2]).value.cl_uintVal);
+            }
+            break;
+        case ParamType::Tcl_context:
+            if (call.entryPoint == EntryPoint::CLCreateContext ||
+                call.entryPoint == EntryPoint::CLCreateContextFromType)
+            {
+                if ((getIndex(&param.value.cl_contextVal) + 1) * sizeof(cl_context) >
+                    mMaxCLParamsSize[param.type])
+                {
+                    mMaxCLParamsSize[param.type] =
+                        (uint32_t)((getIndex(&param.value.cl_contextVal) + 1) * sizeof(cl_context));
+                }
+                addCLResetObj(param);
+            }
+            break;
+        case ParamType::Tcl_command_queue:
+            if (call.entryPoint == EntryPoint::CLCreateCommandQueueWithProperties ||
+                call.entryPoint == EntryPoint::CLCreateCommandQueue)
+            {
+                if ((getIndex(&param.value.cl_command_queueVal) + 1) * sizeof(cl_command_queue) >
+                    mMaxCLParamsSize[param.type])
+                {
+                    mMaxCLParamsSize[param.type] =
+                        (uint32_t)((getIndex(&param.value.cl_command_queueVal) + 1) *
+                                   sizeof(cl_command_queue));
+                }
+                addCLResetObj(param);
+            }
+            break;
+        case ParamType::Tcl_mem:
+            if (call.entryPoint == EntryPoint::CLCreateBufferWithProperties ||
+                call.entryPoint == EntryPoint::CLCreateBuffer ||
+                call.entryPoint == EntryPoint::CLCreateSubBuffer ||
+                call.entryPoint == EntryPoint::CLCreateImageWithProperties ||
+                call.entryPoint == EntryPoint::CLCreateImage ||
+                call.entryPoint == EntryPoint::CLCreateImage2D ||
+                call.entryPoint == EntryPoint::CLCreateImage3D)
+            {
+                if ((getIndex(&param.value.cl_memVal) + 1) * sizeof(cl_mem) >
+                    mMaxCLParamsSize[param.type])
+                {
+                    mMaxCLParamsSize[param.type] =
+                        (uint32_t)((getIndex(&param.value.cl_memVal) + 1) * sizeof(cl_mem));
+                }
+                addCLResetObj(param);
+            }
+            break;
+        case ParamType::Tcl_eventPointer:
+        {
+            if (param.value.cl_eventVal)
+            {
+                if ((getIndex(&param.value.cl_eventVal) + 1) * sizeof(cl_event) >
+                    mMaxCLParamsSize[param.type])
+                {
+                    mMaxCLParamsSize[param.type] =
+                        (uint32_t)((getIndex(&param.value.cl_eventVal) + 1) * sizeof(cl_event));
+                }
+                angle::ParamCapture eventParam("event", angle::ParamType::Tcl_event);
+                InitParamValue(angle::ParamType::Tcl_event, param.value.cl_eventVal,
+                               &eventParam.value);
+                addCLResetObj(eventParam);
+            }
+            break;
+        }
+        case ParamType::Tcl_program:
+            if (call.entryPoint == EntryPoint::CLCreateProgramWithSource ||
+                call.entryPoint == EntryPoint::CLCreateProgramWithBinary ||
+                call.entryPoint == EntryPoint::CLCreateProgramWithBuiltInKernels ||
+                call.entryPoint == EntryPoint::CLLinkProgram ||
+                call.entryPoint == EntryPoint::CLCreateProgramWithIL)
+            {
+                if ((getIndex(&param.value.cl_programVal) + 1) * sizeof(cl_program) >
+                    mMaxCLParamsSize[param.type])
+                {
+                    mMaxCLParamsSize[param.type] =
+                        (uint32_t)((getIndex(&param.value.cl_programVal) + 1) * sizeof(cl_program));
+                }
+                addCLResetObj(param);
+            }
+            break;
+        case ParamType::Tcl_kernel:
+            if (call.entryPoint == EntryPoint::CLCreateKernel ||
+                call.entryPoint == EntryPoint::CLCloneKernel)
+            {
+                if ((getIndex(&param.value.cl_kernelVal) + 1) * sizeof(cl_kernel) >
+                    mMaxCLParamsSize[param.type])
+                {
+                    mMaxCLParamsSize[param.type] =
+                        (uint32_t)((getIndex(&param.value.cl_kernelVal) + 1) * sizeof(cl_kernel));
+                }
+                addCLResetObj(param);
+            }
+            break;
+        case ParamType::Tcl_sampler:
+            if (call.entryPoint == EntryPoint::CLCreateSampler ||
+                call.entryPoint == EntryPoint::CLCreateSamplerWithProperties)
+            {
+                if ((getIndex(&param.value.cl_samplerVal) + 1) * sizeof(cl_sampler) >
+                    mMaxCLParamsSize[param.type])
+                {
+                    mMaxCLParamsSize[param.type] =
+                        (uint32_t)((getIndex(&param.value.cl_samplerVal) + 1) * sizeof(cl_sampler));
+                }
+                addCLResetObj(param);
+            }
+            break;
+        case ParamType::TvoidPointer:
+            if (call.entryPoint == EntryPoint::CLEnqueueMapImage ||
+                call.entryPoint == EntryPoint::CLEnqueueMapBuffer)
+            {
+                mMaxCLParamsSize[param.type] += sizeof(void *);
+            }
+            break;
+        default:
+            break;
+    }
 }
 
 void FrameCaptureShared::updateResourceCountsFromCallCapture(const CallCapture &call)
 {
+
     for (const ParamCapture &param : call.params.getParamCaptures())
     {
         ResourceIDType idType = GetResourceIDTypeFromParamType(param.type);
-        updateResourceCountsFromParamCapture(param, idType);
+        updateResourceCountsFromParamCapture(param, idType, call);
     }
 
-    // Update resource IDs in the return value. Return values types are not stored as resource IDs,
-    // but instead are stored as GLuints. Therefore we need to explicitly label the resource ID type
-    // when we call update. Currently only shader and program creation are explicitly tracked.
+    // Update resource IDs in the return value. GL return values types are not stored as resource
+    // IDs, but instead are stored as GLuints. Therefore we need to explicitly label the resource ID
+    // type when we call update. Currently only shader and program creation are explicitly tracked.
     switch (call.entryPoint)
     {
         case EntryPoint::GLCreateShader:
         case EntryPoint::GLCreateProgram:
             updateResourceCountsFromParamCapture(call.params.getReturnValue(),
-                                                 ResourceIDType::ShaderProgram);
+                                                 ResourceIDType::ShaderProgram, call);
             break;
 
         case EntryPoint::GLFenceSync:
-            updateResourceCountsFromParamCapture(call.params.getReturnValue(),
-                                                 ResourceIDType::Sync);
+            updateResourceCountsFromParamCapture(call.params.getReturnValue(), ResourceIDType::Sync,
+                                                 call);
             break;
         case EntryPoint::EGLCreateSync:
         case EntryPoint::EGLCreateSyncKHR:
             updateResourceCountsFromParamCapture(call.params.getReturnValue(),
-                                                 ResourceIDType::egl_Sync);
+                                                 ResourceIDType::egl_Sync, call);
+            break;
+        case EntryPoint::CLCreateContext:
+        case EntryPoint::CLCreateContextFromType:
+            setIndex(&call.params.getReturnValue().value.cl_contextVal);
+            updateResourceCountsFromParamCapture(call.params.getReturnValue(),
+                                                 ResourceIDType::InvalidEnum, call);
+            break;
+        case EntryPoint::CLCreateBuffer:
+        case EntryPoint::CLCreateBufferWithProperties:
+        case EntryPoint::CLCreateSubBuffer:
+        case EntryPoint::CLCreateImageWithProperties:
+        case EntryPoint::CLCreateImage:
+        case EntryPoint::CLCreateImage2D:
+        case EntryPoint::CLCreateImage3D:
+        case EntryPoint::CLCreatePipe:
+            setIndex(&call.params.getReturnValue().value.cl_memVal);
+            updateResourceCountsFromParamCapture(call.params.getReturnValue(),
+                                                 ResourceIDType::InvalidEnum, call);
+            break;
+        case EntryPoint::CLCreateSampler:
+        case EntryPoint::CLCreateSamplerWithProperties:
+            setIndex(&call.params.getReturnValue().value.cl_samplerVal);
+            updateResourceCountsFromParamCapture(call.params.getReturnValue(),
+                                                 ResourceIDType::InvalidEnum, call);
+            break;
+        case EntryPoint::CLCreateCommandQueue:
+        case EntryPoint::CLCreateCommandQueueWithProperties:
+            setIndex(&call.params.getReturnValue().value.cl_command_queueVal);
+            updateResourceCountsFromParamCapture(call.params.getReturnValue(),
+                                                 ResourceIDType::InvalidEnum, call);
+            break;
+        case EntryPoint::CLCreateProgramWithSource:
+        case EntryPoint::CLCreateProgramWithBinary:
+        case EntryPoint::CLCreateProgramWithBuiltInKernels:
+        case EntryPoint::CLLinkProgram:
+        case EntryPoint::CLCreateProgramWithIL:
+            setIndex(&call.params.getReturnValue().value.cl_programVal);
+            updateResourceCountsFromParamCapture(call.params.getReturnValue(),
+                                                 ResourceIDType::InvalidEnum, call);
+            break;
+        case EntryPoint::CLCreateKernel:
+        case EntryPoint::CLCloneKernel:
+            setIndex(&call.params.getReturnValue().value.cl_kernelVal);
+            updateResourceCountsFromParamCapture(call.params.getReturnValue(),
+                                                 ResourceIDType::InvalidEnum, call);
+            break;
+        case EntryPoint::CLEnqueueMapBuffer:
+        case EntryPoint::CLEnqueueMapImage:
+        case EntryPoint::CLSVMAlloc:
+            if (call.params.getReturnValue().value.voidPointerVal)
+            {
+                setCLVoidIndex(call.params.getReturnValue().value.voidPointerVal);
+                updateResourceCountsFromParamCapture(call.params.getReturnValue(),
+                                                     ResourceIDType::InvalidEnum, call);
+            }
+            break;
+        case EntryPoint::CLCreateUserEvent:
+            setIndex(&call.params.getReturnValue().value.cl_eventVal);
+            break;
+        case EntryPoint::CLReleaseDevice:
+        case EntryPoint::CLReleaseCommandQueue:
+        case EntryPoint::CLReleaseContext:
+        case EntryPoint::CLReleaseEvent:
+        case EntryPoint::CLReleaseKernel:
+        case EntryPoint::CLReleaseMemObject:
+        case EntryPoint::CLReleaseProgram:
+        case EntryPoint::CLReleaseSampler:
+            removeCLResetObj(call.params.getParamCaptures()[0]);
             break;
         default:
             break;
@@ -8586,6 +10097,83 @@ void FrameCaptureShared::captureCall(gl::Context *context, CallCapture &&inCall,
                  << " with error: "
                  << gl::GLenumToString(gl::GLESEnum::ErrorCode, context->getErrorForCapture());
         AddComment(&mFrameCalls, skipCall.str());
+    }
+}
+
+void FrameCaptureShared::captureCLCall(CallCapture &&inCall, bool isCallValid)
+{
+    if (!mCallCaptured)
+    {
+        mReplayWriter.captureAPI = CaptureAPI::CL;
+        mBinaryData.clear();
+        mCallCaptured = true;
+        std::atexit(onCLProgramEnd);
+    }
+
+    // GL context isn't needed for OpenCL, but to reuse some functions,
+    // context should be set to nullptr
+    gl::Context *context = nullptr;
+
+    if (mFrameIndex <= mCaptureEndFrame)
+    {
+
+        // Keep track of return values from OpenCL calls
+        updateResourceCountsFromCallCapture(inCall);
+
+        // Set to true if the call signifies the end of a frame
+        // ex: clEnqueueNDRangeKernel
+        bool frameEnd = false;
+
+        // Covers pre call updates, like updating the read buffer size
+        maybeCapturePreCallUpdates(context, inCall, nullptr, nullptr);
+
+        // If it's an unnecessary call for replay (ex: clGetDeviceInfo)
+        if (mCLOptionalCalls.find(inCall.entryPoint) == mCLOptionalCalls.end())
+        {
+            if (mCLEndFrameCalls.find(inCall.entryPoint) != mCLEndFrameCalls.end())
+            {
+                frameEnd = true;
+            }
+
+            mFrameCalls.emplace_back(std::move(inCall));
+        }
+        else
+        {
+            return;
+        }
+
+        // For kernel argument memory snapshots
+        maybeCapturePostCallUpdates(context);
+        if (mFrameIndex >= mCaptureStartFrame ||
+            (mFrameIndex + 1 == mCaptureStartFrame && frameEnd))
+        {
+            // Maybe add clEnqueueWrite* or memcpy for memory snapshots
+            captureUpdateCLObjs(&mFrameCalls);
+        }
+
+        if (frameEnd && mFrameIndex >= mCaptureStartFrame)
+        {
+            mActiveFrameIndices.push_back(mFrameIndex);
+            const std::vector<CallCapture> tempCalls;
+            StateResetHelper stateResetHelper;
+            writeMainContextCppReplay(context, tempCalls, stateResetHelper);
+            if (mFrameIndex == mCaptureEndFrame)
+            {
+                writeCppReplayIndexFiles(context, false);
+                SaveBinaryData(mCompression, mOutDirectory, kSharedContextId, mCaptureLabel,
+                               mBinaryData);
+            }
+            reset();
+        }
+
+        if (frameEnd)
+        {
+            if (mFrameIndex == (mCaptureStartFrame == 0 ? 0 : mCaptureStartFrame - 1))
+            {
+                mCLSetupCalls = std::move(mFrameCalls);
+            }
+            ++mFrameIndex;
+        }
     }
 }
 
@@ -8699,8 +10287,304 @@ void FrameCaptureShared::maybeCapturePostCallUpdates(const gl::Context *context)
             }
             break;
         }
+        case EntryPoint::CLEnqueueMapBuffer:
+        {
+            // Recreate the map call to store in the mCLMapCall unordered_map
+            // so later upon the unmap call, the original map data will be available
+            cl_command_queue command_queue =
+                lastCall.params.getParam("command_queue", ParamType::Tcl_command_queue, 0)
+                    .value.cl_command_queueVal;
+            cl_mem buffer =
+                lastCall.params.getParam("buffer", ParamType::Tcl_mem, 1).value.cl_memVal;
+            cl_bool blocking_map =
+                lastCall.params.getParam("blocking_map", ParamType::Tcl_bool, 2).value.cl_boolVal;
+            cl::MapFlags map_flags =
+                lastCall.params.getParam("map_flagsPacked", ParamType::TMapFlags, 3)
+                    .value.MapFlagsVal;
+            size_t offset =
+                lastCall.params.getParam("offset", ParamType::Tsize_t, 4).value.size_tVal;
+            size_t size = lastCall.params.getParam("size", ParamType::Tsize_t, 5).value.size_tVal;
+
+            mCLMapCall.emplace(
+                lastCall.params.getReturnValue().value.voidPointerVal,
+                CaptureEnqueueMapBuffer(true, command_queue, buffer, blocking_map, map_flags,
+                                        offset, size, 0, nullptr, nullptr, nullptr, nullptr));
+            break;
+        }
+        case EntryPoint::CLEnqueueMapImage:
+        {
+            // Recreate the map call to store in the mCLMapCall unordered_map
+            // so later upon the unmap call, the original map data will be available
+            cl_command_queue command_queue =
+                lastCall.params.getParam("command_queue", ParamType::Tcl_command_queue, 0)
+                    .value.cl_command_queueVal;
+            cl_mem image = lastCall.params.getParam("image", ParamType::Tcl_mem, 1).value.cl_memVal;
+            cl_bool blocking_map =
+                lastCall.params.getParam("blocking_map", ParamType::Tcl_bool, 2).value.cl_boolVal;
+            cl::MapFlags map_flags =
+                lastCall.params.getParam("map_flagsPacked", ParamType::TMapFlags, 3)
+                    .value.MapFlagsVal;
+            const size_t *origin =
+                lastCall.params.getParam("origin", ParamType::Tsize_tConstPointer, 4)
+                    .value.size_tConstPointerVal;
+            const size_t *region =
+                lastCall.params.getParam("region", ParamType::Tsize_tConstPointer, 5)
+                    .value.size_tConstPointerVal;
+            size_t *image_row_pitch =
+                lastCall.params.getParam("image_row_pitch", ParamType::Tsize_tPointer, 6)
+                    .value.size_tPointerVal;
+            size_t *image_slice_pitch =
+                lastCall.params.getParam("image_slice_pitch", ParamType::Tsize_tPointer, 7)
+                    .value.size_tPointerVal;
+
+            mCLMapCall.emplace(
+                lastCall.params.getReturnValue().value.voidPointerVal,
+                CaptureEnqueueMapImage(true, command_queue, image, blocking_map, map_flags, origin,
+                                       region, image_row_pitch, image_slice_pitch, 0, nullptr,
+                                       nullptr, nullptr, nullptr));
+            mCLMapCall.at(lastCall.params.getReturnValue().value.voidPointerVal)
+                .params.setValueParamAtIndex("image_row_pitch", ParamType::Tsize_t,
+                                             *image_row_pitch, 6);
+            mCLMapCall.at(lastCall.params.getReturnValue().value.voidPointerVal)
+                .params.setValueParamAtIndex("image_slice_pitch", ParamType::Tsize_t,
+                                             image_slice_pitch == nullptr ? 0 : *image_slice_pitch,
+                                             7);
+            break;
+        }
+        case EntryPoint::CLEnqueueUnmapMemObject:
+        {
+            if (mFrameIndex >= mCaptureStartFrame)
+            {
+                // Mark as dirty
+                cl_mem *mem =
+                    &lastCall.params.getParam("memobj", ParamType::Tcl_mem, 1).value.cl_memVal;
+                mCLCurrentCommandQueue =
+                    lastCall.params.getParam("command_queue", ParamType::Tcl_command_queue, 0)
+                        .value.cl_command_queueVal;
+                CallCapture *mapCall = &mCLMapCall.at(
+                    lastCall.params.getParam("mapped_ptr", ParamType::TvoidPointer, 2)
+                        .value.voidPointerVal);
+                auto it = std::find(mCLDirtyMem.begin(), mCLDirtyMem.end(), *mem);
+                if (it == mCLDirtyMem.end() &&
+                    mapCall->params.getParam("map_flagsPacked", ParamType::TMapFlags, 3)
+                            .value.MapFlagsVal.mask(CL_MAP_WRITE |
+                                                    CL_MAP_WRITE_INVALIDATE_REGION) != 0u)
+                {
+                    mCLDirtyMem.push_back(*mem);
+                }
+            }
+            break;
+        }
+        case EntryPoint::CLEnqueueSVMUnmap:
+        {
+            // Mark as dirty
+            void *svm = &lastCall.params.getParam("svm_ptr", ParamType::TvoidPointer, 1)
+                             .value.voidPointerVal;
+            mCLCurrentCommandQueue =
+                lastCall.params.getParam("command_queue", ParamType::Tcl_command_queue, 0)
+                    .value.cl_command_queueVal;
+            mCLDirtySVM.push_back(svm);
+            break;
+        }
         default:
             break;
+    }
+
+    // OpenCL calls that come before the starting frame
+    if (mFrameIndex < mCaptureStartFrame)
+    {
+        switch (lastCall.entryPoint)
+        {
+            // There should be no unnecessary enqueue functions prior to the starting frame.
+            // captureUpdateCLObjs accounts for it by dynamically adding
+            // CLEnqueueWriteBuffer/CLEnqueueWriteImage to ensure the cl_mem objects
+            // have the needed info upon replay
+            case EntryPoint::CLEnqueueNDRangeKernel:
+            case EntryPoint::CLEnqueueNativeKernel:
+            case EntryPoint::CLEnqueueTask:
+            case EntryPoint::CLEnqueueReadBuffer:
+            case EntryPoint::CLEnqueueWriteBuffer:
+            case EntryPoint::CLEnqueueReadBufferRect:
+            case EntryPoint::CLEnqueueWriteBufferRect:
+            case EntryPoint::CLEnqueueReadImage:
+            case EntryPoint::CLEnqueueWriteImage:
+            case EntryPoint::CLEnqueueCopyBuffer:
+            case EntryPoint::CLEnqueueCopyBufferRect:
+            case EntryPoint::CLEnqueueCopyImage:
+            case EntryPoint::CLEnqueueCopyBufferToImage:
+            case EntryPoint::CLEnqueueCopyImageToBuffer:
+            case EntryPoint::CLEnqueueFillBuffer:
+            case EntryPoint::CLEnqueueFillImage:
+            case EntryPoint::CLEnqueueWaitForEvents:
+            case EntryPoint::CLEnqueueMarkerWithWaitList:
+            case EntryPoint::CLEnqueueBarrierWithWaitList:
+            case EntryPoint::CLEnqueueBarrier:
+            case EntryPoint::CLEnqueueMarker:
+            case EntryPoint::CLEnqueueMigrateMemObjects:
+            case EntryPoint::CLEnqueueSVMMemcpy:
+            case EntryPoint::CLEnqueueSVMMemFill:
+            case EntryPoint::CLEnqueueSVMMigrateMem:
+            {
+                size_t index = mFrameCalls.size() - 1;
+                removeCLCall(&mFrameCalls, index);
+                break;
+            }
+            case EntryPoint::CLCreateBuffer:
+            case EntryPoint::CLCreateBufferWithProperties:
+            case EntryPoint::CLCreateImage:
+            case EntryPoint::CLCreateImageWithProperties:
+            case EntryPoint::CLCreateImage2D:
+            case EntryPoint::CLCreateImage3D:
+            case EntryPoint::CLCreatePipe:
+            case EntryPoint::CLCreateSubBuffer:
+            {
+                const cl_mem *newBuff = &lastCall.params.getReturnValue().value.cl_memVal;
+
+                // Set the parent
+                if (lastCall.entryPoint == EntryPoint::CLCreateSubBuffer)
+                {
+                    cl_mem parent =
+                        lastCall.params.getParam("buffer", ParamType::Tcl_mem, 0).value.cl_memVal;
+                    mCLSubBufferToParent[*newBuff] = parent;
+                }
+
+                // Implicit retain
+                (*newBuff)->cast<cl::Memory>().retain();
+
+                // Add buffer as tracked
+                trackCLMemUpdate(newBuff, true);
+                break;
+            }
+            case EntryPoint::CLReleaseMemObject:
+            {
+                // Potentially remove buffer/image (and potentially parents) as tracked
+                trackCLMemUpdate(
+                    &lastCall.params.getParam("memobj", ParamType::Tcl_mem, 0).value.cl_memVal,
+                    false);
+                break;
+            }
+            case EntryPoint::CLCreateCommandQueue:
+            case EntryPoint::CLCreateCommandQueueWithProperties:
+            {
+                mCLCurrentCommandQueue = lastCall.params.getReturnValue().value.cl_command_queueVal;
+                break;
+            }
+            case EntryPoint::CLCreateProgramWithSource:
+            case EntryPoint::CLCreateProgramWithBinary:
+            case EntryPoint::CLCreateProgramWithBuiltInKernels:
+            case EntryPoint::CLCreateProgramWithIL:
+            {
+                mCLProgramToKernels[lastCall.params.getReturnValue().value.cl_programVal] =
+                    std::vector<cl_kernel>();
+                trackCLProgramUpdate(&lastCall.params.getReturnValue().value.cl_programVal, true, 0,
+                                     nullptr);
+                break;
+            }
+            case EntryPoint::CLRetainProgram:
+            {
+                trackCLProgramUpdate(&lastCall.params.getParam("program", ParamType::Tcl_program, 0)
+                                          .value.cl_programVal,
+                                     true, 0, nullptr);
+                break;
+            }
+            case EntryPoint::CLCompileProgram:
+            {
+                const cl_program *program =
+                    &lastCall.params.getParam("program", ParamType::Tcl_program, 0)
+                         .value.cl_programVal;
+                trackCLProgramUpdate(
+                    program, true,
+                    lastCall.params.getParam("num_input_headers", ParamType::Tcl_uint, 4)
+                        .value.cl_uintVal,
+                    lastCall.params.getParam("input_headers", ParamType::Tcl_programConstPointer, 5)
+                        .value.cl_programConstPointerVal);
+                break;
+            }
+            case EntryPoint::CLLinkProgram:
+            {
+                const cl_program *program = &lastCall.params.getReturnValue().value.cl_programVal;
+                mCLProgramToKernels[*program] = std::vector<cl_kernel>();
+                trackCLProgramUpdate(
+                    program, true,
+                    lastCall.params.getParam("num_input_programs", ParamType::Tcl_uint, 4)
+                        .value.cl_uintVal,
+                    lastCall.params
+                        .getParam("input_programs", ParamType::Tcl_programConstPointer, 5)
+                        .value.cl_programConstPointerVal);
+                break;
+            }
+            case EntryPoint::CLReleaseProgram:
+            {
+                trackCLProgramUpdate(&lastCall.params.getParam("program", ParamType::Tcl_program, 0)
+                                          .value.cl_programVal,
+                                     false, 0, nullptr);
+                break;
+            }
+            case EntryPoint::CLCreateKernel:
+            {
+                cl_program *program =
+                    &lastCall.params.getParam("program", ParamType::Tcl_program, 0)
+                         .value.cl_programVal;
+                const cl_kernel *kernel = &lastCall.params.getReturnValue().value.cl_kernelVal;
+                mCLProgramToKernels[*program].push_back(*kernel);
+                mCLKernelToProgram[*kernel] = *program;
+                break;
+            }
+            case EntryPoint::CLCloneKernel:
+            {
+                cl_program *program =
+                    &mCLKernelToProgram[lastCall.params
+                                            .getParam("source_kernel", ParamType::Tcl_kernel, 0)
+                                            .value.cl_kernelVal];
+                const cl_kernel *kernel = &lastCall.params.getReturnValue().value.cl_kernelVal;
+                mCLProgramToKernels[*program].push_back(*kernel);
+                mCLKernelToProgram[*kernel] = *program;
+                break;
+            }
+            case EntryPoint::CLSVMAlloc:
+            {
+                void *svm = lastCall.params.getReturnValue().value.voidPointerVal;
+
+                // Potentially mark as dirty
+                auto it = std::find(mCLDirtySVM.begin(), mCLDirtySVM.end(), svm);
+                if (it == mCLDirtySVM.end())
+                {
+                    mCLDirtySVM.push_back(svm);
+                }
+                break;
+            }
+            case EntryPoint::CLSVMFree:
+            {
+                void *svm = lastCall.params.getParam("svm_pointer", ParamType::TvoidPointer, 1)
+                                .value.voidPointerVal;
+                auto it = std::find(mCLDirtySVM.begin(), mCLDirtySVM.end(), svm);
+                if (it != mCLDirtySVM.end())
+                {
+                    mCLDirtySVM.erase(it);
+                }
+                break;
+            }
+            case EntryPoint::CLEnqueueSVMFree:
+            {
+                for (cl_uint svmIndex = 0;
+                     svmIndex < lastCall.params.getParam("num_svm_pointers", ParamType::Tcl_uint, 1)
+                                    .value.cl_uintVal;
+                     ++svmIndex)
+                {
+                    void *svm =
+                        lastCall.params.getParam("svm_pointers", ParamType::TvoidPointerPointer, 1)
+                            .value.voidPointerPointerVal[svmIndex];
+                    auto it = std::find(mCLDirtySVM.begin(), mCLDirtySVM.end(), svm);
+                    if (it != mCLDirtySVM.end())
+                    {
+                        mCLDirtySVM.erase(it);
+                    }
+                }
+                break;
+            }
+            default:
+                break;
+        }
     }
 }
 
@@ -9139,6 +11023,30 @@ void FrameCaptureShared::onDestroyContext(const gl::Context *context)
     }
 }
 
+void FrameCaptureShared::onCLProgramEnd()
+{
+    if (cl::Platform::GetDefault()->getFrameCaptureShared()->onEndCLCapture())
+    {
+        delete cl::Platform::GetDefault()->getFrameCaptureShared();
+    }
+}
+
+bool FrameCaptureShared::onEndCLCapture()
+{
+    if (mFrameIndex >= mCaptureStartFrame && mFrameIndex <= mCaptureEndFrame)
+    {
+        mActiveFrameIndices.push_back(mFrameIndex);
+        const std::vector<CallCapture> tempCalls;
+        StateResetHelper stateResetHelper;
+        mCaptureEndFrame = mFrameIndex;
+        writeMainContextCppReplay(nullptr, tempCalls, stateResetHelper);
+        writeCppReplayIndexFiles(nullptr, false);
+        SaveBinaryData(mCompression, mOutDirectory, kSharedContextId, mCaptureLabel, mBinaryData);
+        return true;
+    }
+    return false;
+}
+
 void FrameCaptureShared::onMakeCurrent(const gl::Context *context, const egl::Surface *drawSurface)
 {
     if (!drawSurface)
@@ -9465,6 +11373,145 @@ uint32_t FrameCaptureShared::getReplayFrameIndex() const
     return mFrameIndex - mCaptureStartFrame + 1;
 }
 
+void FrameCaptureShared::setCLPlatformIndices(cl_platform_id *platforms, size_t numPlatforms)
+{
+    for (uint32_t i = 0; i < numPlatforms; ++i)
+    {
+        setIndex(&platforms[i]);
+    }
+}
+
+void FrameCaptureShared::setCLDeviceIndices(cl_device_id *devices, size_t numDevices)
+{
+    for (uint32_t i = 0; i < numDevices; ++i)
+    {
+        setIndex(&devices[i]);
+    }
+}
+
+size_t FrameCaptureShared::getCLVoidIndex(const void *v)
+{
+    if (mCLVoidIndices.find(v) == mCLVoidIndices.end())
+    {
+        return SIZE_MAX;
+    }
+    return mCLVoidIndices[v];
+}
+
+void FrameCaptureShared::setCLVoidIndex(const void *v)
+{
+    if (mCLVoidIndices.find(v) == mCLVoidIndices.end())
+    {
+        size_t tempSize   = mCLVoidIndices.size();
+        mCLVoidIndices[v] = tempSize;
+    }
+}
+
+void FrameCaptureShared::setCLVoidVectorIndex(const void *pointers[],
+                                              size_t numPointers,
+                                              const angle::ParamCapture *paramCaptureKey)
+{
+    mCLParamIDToIndexVector[paramCaptureKey->uniqueID] = std::vector<size_t>();
+    for (size_t i = 0; i < numPointers; ++i)
+    {
+        mCLParamIDToIndexVector[paramCaptureKey->uniqueID].push_back(getCLVoidIndex(pointers[i]));
+    }
+}
+
+void FrameCaptureShared::setOffsetsVector(const void *args,
+                                          const void **argsLocations,
+                                          size_t numLocations,
+                                          const angle::ParamCapture *paramCaptureKey)
+{
+    mCLParamIDToIndexVector[paramCaptureKey->uniqueID] = std::vector<size_t>();
+    for (size_t i = 0; i < numLocations; ++i)
+    {
+        mCLParamIDToIndexVector[paramCaptureKey->uniqueID].push_back((char *)argsLocations[i] -
+                                                                     (char *)args);
+    }
+}
+
+std::vector<size_t> FrameCaptureShared::getCLObjVector(const angle::ParamCapture *paramCaptureKey)
+{
+    if (mCLParamIDToIndexVector.find(paramCaptureKey->uniqueID) != mCLParamIDToIndexVector.end())
+    {
+        return mCLParamIDToIndexVector[paramCaptureKey->uniqueID];
+    }
+    return std::vector<size_t>();
+}
+
+template <typename T>
+size_t FrameCaptureShared::getIndex(const T *object)
+{
+    if (getMap<T>().find(*object) == getMap<T>().end())
+    {
+        return SIZE_MAX;
+    }
+    return getMap<T>()[*object];
+}
+
+template <typename T>
+void FrameCaptureShared::setIndex(const T *object)
+{
+    if (getMap<T>().find(*object) == getMap<T>().end())
+    {
+        size_t tempSize      = getMap<T>().size();
+        getMap<T>()[*object] = tempSize;
+    }
+}
+
+template <typename T>
+std::unordered_map<T, size_t> &FrameCaptureShared::getMap()
+{
+    ASSERT(false);
+    return std::unordered_map<T, size_t>();
+}
+template <>
+std::unordered_map<cl_platform_id, size_t> &FrameCaptureShared::getMap<cl_platform_id>()
+{
+    return mCLPlatformIDIndices;
+}
+template <>
+std::unordered_map<cl_device_id, size_t> &FrameCaptureShared::getMap<cl_device_id>()
+{
+    return mCLDeviceIDIndices;
+}
+template <>
+std::unordered_map<cl_context, size_t> &FrameCaptureShared::getMap<cl_context>()
+{
+    return mCLContextIndices;
+}
+template <>
+std::unordered_map<cl_event, size_t> &FrameCaptureShared::getMap<cl_event>()
+{
+    return mCLEventsIndices;
+}
+template <>
+std::unordered_map<cl_command_queue, size_t> &FrameCaptureShared::getMap<cl_command_queue>()
+{
+    return mCLCommandQueueIndices;
+}
+template <>
+std::unordered_map<cl_mem, size_t> &FrameCaptureShared::getMap<cl_mem>()
+{
+    return mCLMemIndices;
+}
+template <>
+std::unordered_map<cl_sampler, size_t> &FrameCaptureShared::getMap<cl_sampler>()
+{
+    return mCLSamplerIndices;
+}
+template <>
+std::unordered_map<cl_program, size_t> &FrameCaptureShared::getMap<cl_program>()
+{
+    return mCLProgramIndices;
+}
+template <>
+std::unordered_map<cl_kernel, size_t> &FrameCaptureShared::getMap<cl_kernel>()
+{
+    return mCLKernelIndices;
+}
+
 // Serialize trace metadata into a JSON file. The JSON file will be named "trace_prefix.json".
 //
 // As of writing, it will have the format like so:
@@ -9476,50 +11523,64 @@ uint32_t FrameCaptureShared::getReplayFrameIndex() const
 // ... etc ...
 void FrameCaptureShared::writeJSON(const gl::Context *context)
 {
-    const gl::ContextID contextId           = context->id();
-    const SurfaceParams &surfaceParams      = mDrawSurfaceParams.at(contextId);
-    const gl::State &glState                = context->getState();
-    const egl::Config *config               = context->getConfig();
-    const egl::AttributeMap &displayAttribs = context->getDisplay()->getAttributeMap();
 
     unsigned int frameCount = getFrameCount();
 
     JsonSerializer json;
     json.startGroup("TraceMetadata");
+    json.addBool("IsBinaryDataCompressed", mCompression);
     json.addScalar("CaptureRevision", GetANGLERevision());
-    json.addScalar("ContextClientMajorVersion", context->getClientMajorVersion());
-    json.addScalar("ContextClientMinorVersion", context->getClientMinorVersion());
-    json.addHexValue("DisplayPlatformType", displayAttribs.getAsInt(EGL_PLATFORM_ANGLE_TYPE_ANGLE));
-    json.addHexValue("DisplayDeviceType",
-                     displayAttribs.getAsInt(EGL_PLATFORM_ANGLE_DEVICE_TYPE_ANGLE));
-    json.addScalar("FrameStart", 1);
-    json.addScalar("FrameEnd", frameCount);
-    json.addScalar("DrawSurfaceWidth", surfaceParams.extents.width);
-    json.addScalar("DrawSurfaceHeight", surfaceParams.extents.height);
-    json.addHexValue("DrawSurfaceColorSpace", ToEGLenum(surfaceParams.colorSpace));
-    if (config)
+    if (context)
     {
-        json.addScalar("ConfigRedBits", config->redSize);
-        json.addScalar("ConfigGreenBits", config->greenSize);
-        json.addScalar("ConfigBlueBits", config->blueSize);
-        json.addScalar("ConfigAlphaBits", config->alphaSize);
-        json.addScalar("ConfigDepthBits", config->depthSize);
-        json.addScalar("ConfigStencilBits", config->stencilSize);
+        json.addScalar("FrameStart", 1);
+        json.addScalar("FrameEnd", frameCount);
+        const gl::ContextID contextId           = context->id();
+        const SurfaceParams &surfaceParams      = mDrawSurfaceParams.at(contextId);
+        const gl::State &glState                = context->getState();
+        const egl::Config *config               = context->getConfig();
+        const egl::AttributeMap &displayAttribs = context->getDisplay()->getAttributeMap();
+
+        json.addScalar("ContextClientMajorVersion", context->getClientMajorVersion());
+        json.addScalar("ContextClientMinorVersion", context->getClientMinorVersion());
+        json.addHexValue("DisplayPlatformType",
+                         displayAttribs.getAsInt(EGL_PLATFORM_ANGLE_TYPE_ANGLE));
+        json.addHexValue("DisplayDeviceType",
+                         displayAttribs.getAsInt(EGL_PLATFORM_ANGLE_DEVICE_TYPE_ANGLE));
+
+        json.addScalar("DrawSurfaceWidth", surfaceParams.extents.width);
+        json.addScalar("DrawSurfaceHeight", surfaceParams.extents.height);
+        json.addHexValue("DrawSurfaceColorSpace", ToEGLenum(surfaceParams.colorSpace));
+        if (config)
+        {
+            json.addScalar("ConfigRedBits", config->redSize);
+            json.addScalar("ConfigGreenBits", config->greenSize);
+            json.addScalar("ConfigBlueBits", config->blueSize);
+            json.addScalar("ConfigAlphaBits", config->alphaSize);
+            json.addScalar("ConfigDepthBits", config->depthSize);
+            json.addScalar("ConfigStencilBits", config->stencilSize);
+        }
+        else
+        {
+            json.addScalar("ConfigRedBits", EGL_DONT_CARE);
+            json.addScalar("ConfigGreenBits", EGL_DONT_CARE);
+            json.addScalar("ConfigBlueBits", EGL_DONT_CARE);
+            json.addScalar("ConfigAlphaBits", EGL_DONT_CARE);
+            json.addScalar("ConfigDepthBits", EGL_DONT_CARE);
+            json.addScalar("ConfigStencilBits", EGL_DONT_CARE);
+        }
+
+        json.addBool("AreClientArraysEnabled", glState.areClientArraysEnabled());
+        json.addBool("IsBindGeneratesResourcesEnabled", glState.isBindGeneratesResourceEnabled());
+        json.addBool("IsWebGLCompatibilityEnabled", glState.isWebGL());
+        json.addBool("IsRobustResourceInitEnabled", glState.isRobustResourceInitEnabled());
+        json.addBool("IsOpenCL", false);
     }
     else
     {
-        json.addScalar("ConfigRedBits", EGL_DONT_CARE);
-        json.addScalar("ConfigGreenBits", EGL_DONT_CARE);
-        json.addScalar("ConfigBlueBits", EGL_DONT_CARE);
-        json.addScalar("ConfigAlphaBits", EGL_DONT_CARE);
-        json.addScalar("ConfigDepthBits", EGL_DONT_CARE);
-        json.addScalar("ConfigStencilBits", EGL_DONT_CARE);
+        json.addScalar("FrameStart", mCaptureStartFrame);
+        json.addScalar("FrameEnd", mFrameIndex);
+        json.addScalar("IsOpenCL", true);
     }
-    json.addBool("IsBinaryDataCompressed", mCompression);
-    json.addBool("AreClientArraysEnabled", glState.areClientArraysEnabled());
-    json.addBool("IsBindGeneratesResourcesEnabled", glState.isBindGeneratesResourceEnabled());
-    json.addBool("IsWebGLCompatibilityEnabled", glState.isWebGL());
-    json.addBool("IsRobustResourceInitEnabled", glState.isRobustResourceInitEnabled());
     json.endGroup();
 
     {
@@ -9527,7 +11588,10 @@ void FrameCaptureShared::writeJSON(const gl::Context *context)
         json.addVectorOfStrings("TraceFiles", traceFiles);
     }
 
-    json.addScalar("WindowSurfaceContextID", contextId.value);
+    if (context)
+    {
+        json.addScalar("WindowSurfaceContextID", context->id().value);
+    }
 
     {
         std::stringstream jsonFileNameStream;
@@ -9546,14 +11610,26 @@ void FrameCaptureShared::writeCppReplayIndexFiles(const gl::Context *context,
     // Ensure the last frame is written. This will no-op if the frame is already written.
     mReplayWriter.saveFrame();
 
-    const gl::ContextID contextId = context->id();
+    gl::ContextID contextId = kNoContextId;
+    if (context)
+    {
+        contextId = context->id();
+    }
 
     {
         std::stringstream header;
 
         header << "#pragma once\n";
         header << "\n";
-        header << "#include <EGL/egl.h>\n";
+        if (context)
+        {
+            header << "#include <EGL/egl.h>\n";
+        }
+        else
+        {
+            header << "#define CL_NO_EXTENSION_PROTOTYPES\n";
+            header << "#include <angle_cl.h>\n";
+        }
         header << "#include <stdint.h>\n";
 
         std::string includes = header.str();
@@ -9577,9 +11653,9 @@ void FrameCaptureShared::writeCppReplayIndexFiles(const gl::Context *context,
         std::stringstream source;
         source << proto << "\n";
         source << "{\n";
-        WriteInitReplayCall(mCompression, source, context->id(), mCaptureLabel,
+        WriteInitReplayCall(mCompression, source, contextId, mCaptureLabel,
                             MaxClientArraySize(mClientArraySizes), mReadBufferSize,
-                            mResourceIDBufferSize, mMaxAccessedResourceIDs);
+                            mResourceIDBufferSize, mMaxAccessedResourceIDs, mMaxCLParamsSize);
         source << "}\n";
 
         mReplayWriter.addPrivateFunction(proto, std::stringstream(), source);
@@ -9609,6 +11685,48 @@ void FrameCaptureShared::writeCppReplayIndexFiles(const gl::Context *context,
         mReplayWriter.addPublicFunction(proto, std::stringstream(), source);
     }
 
+    if (!context)
+    {
+        {
+            std::string tempCLCallbackFuncs[] = {
+                "void callbackFunc(cl_mem memobj, void* user_data)",
+                "void callbackFunc(cl_event event, cl_int event_command_status, void "
+                "*user_data)",
+                "void callbackFunc(void *args)",
+                "void callbackFunc(const char *errinfo, const void *private_info, size_t cb, "
+                "void *user_data)",
+                "void callbackFunc(cl_program program, void *user_data)",
+                "void callbackFunc(cl_context context, cl_uint printf_data_len, char "
+                "*printf_data_ptr, void *user_data)"};
+
+            for (int i = 0; i < 6; ++i)
+            {
+                std::string protoCallback = tempCLCallbackFuncs[i];
+                std::stringstream source;
+                source << protoCallback << "{}";
+                mReplayWriter.addPrivateFunction(protoCallback, std::stringstream(), source);
+            }
+
+            for (auto extFuncName : mExtFuncsAdded)
+            {
+                mReplayWriter.addGlobalVariable(extFuncName + "_fn", extFuncName);
+            }
+        }
+        if (!mCLSetupCalls.empty())
+        {
+            std::stringstream protoSetupStream;
+            protoSetupStream << "void SetupReplayCL(void)";
+            std::string protoSetup = protoSetupStream.str();
+            std::stringstream headerStreamSetup;
+            std::stringstream bodyStreamSetup;
+            WriteCppReplayFunctionWithParts(contextId, ReplayFunc::SetupReplayCL, mReplayWriter,
+                                            mCaptureStartFrame, &mBinaryData, mCLSetupCalls,
+                                            headerStreamSetup, bodyStreamSetup,
+                                            &mResourceIDBufferSize);
+            mReplayWriter.addPublicFunction(protoSetup, headerStreamSetup, bodyStreamSetup);
+        }
+    }
+
     if (writeResetContextCall)
     {
         std::string proto = "void ResetReplay(void)";
@@ -9621,6 +11739,31 @@ void FrameCaptureShared::writeCppReplayIndexFiles(const gl::Context *context,
                   "frame is reached\n";
         source << "}\n";
 
+        mReplayWriter.addPublicFunction(proto, std::stringstream(), source);
+    }
+    else if (!context)
+    {
+        std::string proto = "void ResetReplay(void)";
+        std::stringstream source;
+        if (mCaptureStartFrame > 1)
+        {
+            source << proto << "\n"
+                   << "{\n"
+                   << "    if (startReplay)\n"
+                   << "    {\n"
+                   << "        SetupReplayCL();\n"
+                   << "    }\n"
+                   << "    else\n"
+                   << "    {\n";
+            printCLResetObjs(source);
+            source << "    }\n" << "}\n";
+        }
+        else
+        {
+            source << proto << "\n" << "{\n";
+            printCLResetObjs(source);
+            source << "}\n";
+        }
         mReplayWriter.addPublicFunction(proto, std::stringstream(), source);
     }
 
@@ -9666,12 +11809,17 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
                                                    const std::vector<CallCapture> &setupCalls,
                                                    StateResetHelper &stateResetHelper)
 {
-    ASSERT(mWindowSurfaceContextID == context->id());
+    gl::ContextID contextID = kNoContextId;
+    if (context)
+    {
+        contextID = context->id();
+        ASSERT(mWindowSurfaceContextID == contextID);
+    }
 
     {
         std::stringstream header;
 
-        header << "#include \"" << FmtCapturePrefix(context->id(), mCaptureLabel) << ".h\"\n";
+        header << "#include \"" << FmtCapturePrefix(contextID, mCaptureLabel) << ".h\"\n";
         header << "#include \"angle_trace_gl.h\"\n";
 
         std::string headerString = header.str();
@@ -9693,66 +11841,69 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
 
             // Setup all of the shared objects.
             out << "    InitReplay();\n";
-            if (usesMidExecutionCapture())
+            if (context)
             {
-                out << "    " << FmtSetupFunction(kNoPartId, kSharedContextId, FuncUsage::Call)
-                    << ";\n";
-                out << "    "
-                    << FmtSetupInactiveFunction(kNoPartId, kSharedContextId, FuncUsage::Call)
-                    << "\n";
-                // Make sure that the current context is mapped correctly
-                out << "    SetCurrentContextID(" << context->id() << ");\n";
-            }
-
-            // Setup each of the auxiliary contexts.
-            egl::ShareGroup *shareGroup            = context->getShareGroup();
-            const egl::ContextMap &shareContextMap = shareGroup->getContexts();
-            for (auto shareContext : shareContextMap)
-            {
-                if (shareContext.first == context->id().value)
-                {
-                    if (usesMidExecutionCapture())
-                    {
-                        // Setup the presentation (this) context first.
-                        out << "    " << FmtSetupFunction(kNoPartId, context->id(), FuncUsage::Call)
-                            << ";\n";
-                        out << "\n";
-                    }
-
-                    continue;
-                }
-
-                // The SetupReplayContextXX() calls only exist if this is a mid-execution capture
-                // and we can only call them if they exist, so only output the calls if this is a
-                // MEC.
                 if (usesMidExecutionCapture())
                 {
-                    // Only call SetupReplayContext for secondary contexts that were current before
-                    // MEC started
-                    if (mActiveContexts.find(shareContext.first) != mActiveContexts.end())
-                    {
-                        // TODO(http://anglebug.com/42264418): Support capture/replay of
-                        // eglCreateContext() so this block can be moved into SetupReplayContextXX()
-                        // by injecting them into the beginning of the setup call stream.
-                        out << "    CreateContext(" << shareContext.first << ");\n";
+                    out << "    " << FmtSetupFunction(kNoPartId, kSharedContextId, FuncUsage::Call)
+                        << ";\n";
+                    out << "    "
+                        << FmtSetupInactiveFunction(kNoPartId, kSharedContextId, FuncUsage::Call)
+                        << "\n";
+                    // Make sure that the current context is mapped correctly
+                    out << "    SetCurrentContextID(" << contextID << ");\n";
+                }
 
-                        out << "    "
-                            << FmtSetupFunction(kNoPartId, shareContext.second->id(),
-                                                FuncUsage::Call)
-                            << ";\n";
+                // Setup each of the auxiliary contexts.
+                egl::ShareGroup *shareGroup            = context->getShareGroup();
+                const egl::ContextMap &shareContextMap = shareGroup->getContexts();
+                for (auto shareContext : shareContextMap)
+                {
+                    if (shareContext.first == contextID.value)
+                    {
+                        if (usesMidExecutionCapture())
+                        {
+                            // Setup the presentation (this) context first.
+                            out << "    " << FmtSetupFunction(kNoPartId, contextID, FuncUsage::Call)
+                                << ";\n";
+                            out << "\n";
+                        }
+
+                        continue;
+                    }
+
+                    // The SetupReplayContextXX() calls only exist if this is a mid-execution
+                    // capture and we can only call them if they exist, so only output the calls if
+                    // this is a MEC.
+                    if (usesMidExecutionCapture())
+                    {
+                        // Only call SetupReplayContext for secondary contexts that were current
+                        // before MEC started
+                        if (mActiveContexts.find(shareContext.first) != mActiveContexts.end())
+                        {
+                            // TODO(http://anglebug.com/5878): Support capture/replay of
+                            // eglCreateContext() so this block can be moved into
+                            // SetupReplayContextXX() by injecting them into the beginning of the
+                            // setup call stream.
+                            out << "    CreateContext(" << shareContext.first << ");\n";
+
+                            out << "    "
+                                << FmtSetupFunction(kNoPartId, shareContext.second->id(),
+                                                    FuncUsage::Call)
+                                << ";\n";
+                        }
                     }
                 }
-            }
 
-            // If there are other contexts that were initialized, we need to make the main context
-            // current again.
-            if (shareContextMap.size() > 1)
-            {
-                out << "\n";
-                out << "    eglMakeCurrent(NULL, NULL, NULL, gContextMap2[" << context->id()
-                    << "]);\n";
+                // If there are other contexts that were initialized, we need to make the main
+                // context current again.
+                if (shareContextMap.size() > 1)
+                {
+                    out << "\n";
+                    out << "    eglMakeCurrent(NULL, NULL, NULL, gContextMap2[" << contextID
+                        << "]);\n";
+                }
             }
-
             out << "}\n";
 
             mReplayWriter.addPublicFunction(proto, std::stringstream(), out);
@@ -9760,7 +11911,7 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
     }
 
     // Emit code to reset back to starting state
-    if (frameIndex == frameCount)
+    if (frameIndex == frameCount && context)
     {
         std::stringstream resetProtoStream;
         std::stringstream resetHeaderStream;
@@ -9804,9 +11955,9 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
                     continue;
                 }
                 // Use current context for shared reset
-                MaybeResetResources(context->getDisplay(), context->id(), resourceType,
-                                    mReplayWriter, bodyStream, headerStream, &mResourceTracker,
-                                    &mBinaryData, anyResourceReset, &mResourceIDBufferSize);
+                MaybeResetResources(context->getDisplay(), contextID, resourceType, mReplayWriter,
+                                    bodyStream, headerStream, &mResourceTracker, &mBinaryData,
+                                    anyResourceReset, &mResourceIDBufferSize);
             }
 
             // Reset opaque type objects that don't have IDs, so are not ResourceIDTypes.
@@ -9826,7 +11977,7 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
         anyResourceReset = false;
 
         // Walk through all contexts that need Reset
-        for (const gl::ContextID &contextID : contextIDs)
+        for (const gl::ContextID &contextIDTemp : contextIDs)
         {
             // Create a function to reset each context's non-shared objects
             {
@@ -9835,7 +11986,7 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
                 std::stringstream bodyStream;
 
                 protoStream << "void "
-                            << FmtResetFunction(kNoPartId, contextID, FuncUsage::Prototype);
+                            << FmtResetFunction(kNoPartId, contextIDTemp, FuncUsage::Prototype);
                 bodyStream << protoStream.str() << "\n";
                 bodyStream << "{\n";
 
@@ -9848,18 +11999,18 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
                     {
                         continue;
                     }
-                    MaybeResetResources(context->getDisplay(), contextID, resourceType,
+                    MaybeResetResources(context->getDisplay(), contextIDTemp, resourceType,
                                         mReplayWriter, resetStream, headerStream, &mResourceTracker,
                                         &mBinaryData, anyResourceReset, &mResourceIDBufferSize);
                 }
 
                 // Only call eglMakeCurrent if anything was actually reset in the function and the
                 // context differs from current
-                if (anyResourceReset && contextID != context->id())
+                if (anyResourceReset && contextIDTemp != contextID)
                 {
                     contextChanged = true;
                     bodyStream << "    eglMakeCurrent(NULL, NULL, NULL, gContextMap2["
-                               << contextID.value << "]);\n\n";
+                               << contextIDTemp.value << "]);\n\n";
                 }
 
                 // Then append the Reset calls
@@ -9870,7 +12021,7 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
             }
 
             // Emit a call to reset each context's non-shared objects
-            resetBodyStream << "    " << FmtResetFunction(kNoPartId, contextID, FuncUsage::Call)
+            resetBodyStream << "    " << FmtResetFunction(kNoPartId, contextIDTemp, FuncUsage::Call)
                             << ";\n";
         }
 
@@ -9895,24 +12046,26 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
     {
         std::stringstream protoStream;
         protoStream << "void "
-                    << FmtReplayFunction(context->id(), FuncUsage::Prototype, frameIndex);
+                    << FmtReplayFunction(contextID, FuncUsage::Prototype,
+                                         context == nullptr ? mFrameIndex : frameIndex);
         std::string proto = protoStream.str();
         std::stringstream headerStream;
         std::stringstream bodyStream;
 
-        if (context->getShareGroup()->getContexts().size() > 1)
+        if (context && context->getShareGroup()->getContexts().size() > 1)
         {
             // Only ReplayFunc::Replay trace file output functions are affected by multi-context
             // call grouping so they can safely be special-cased here.
             WriteCppReplayFunctionWithPartsMultiContext(
-                context->id(), ReplayFunc::Replay, mReplayWriter, frameIndex, &mBinaryData,
-                mFrameCalls, headerStream, bodyStream, &mResourceIDBufferSize);
+                contextID, ReplayFunc::Replay, mReplayWriter, frameIndex, &mBinaryData, mFrameCalls,
+                headerStream, bodyStream, &mResourceIDBufferSize);
         }
         else
         {
-            WriteCppReplayFunctionWithParts(context->id(), ReplayFunc::Replay, mReplayWriter,
-                                            frameIndex, &mBinaryData, mFrameCalls, headerStream,
-                                            bodyStream, &mResourceIDBufferSize);
+            WriteCppReplayFunctionWithParts(contextID, ReplayFunc::Replay, mReplayWriter,
+                                            context == nullptr ? mFrameIndex : frameIndex,
+                                            &mBinaryData, mFrameCalls, headerStream, bodyStream,
+                                            &mResourceIDBufferSize);
         }
         mReplayWriter.addPrivateFunction(proto, headerStream, bodyStream);
     }
@@ -9925,7 +12078,7 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
         {
             std::stringstream protoStream;
             protoStream << "const char *"
-                        << FmtGetSerializedContextStateFunction(context->id(), FuncUsage::Prototype,
+                        << FmtGetSerializedContextStateFunction(contextID, FuncUsage::Prototype,
                                                                 frameIndex);
             std::string proto = protoStream.str();
 
@@ -9941,7 +12094,7 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
 
     {
         std::stringstream fnamePatternStream;
-        fnamePatternStream << mOutDirectory << FmtCapturePrefix(context->id(), mCaptureLabel);
+        fnamePatternStream << mOutDirectory << FmtCapturePrefix(contextID, mCaptureLabel);
         std::string fnamePattern = fnamePatternStream.str();
 
         mReplayWriter.setFilenamePattern(fnamePattern);
@@ -9951,7 +12104,7 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
     {
         mReplayWriter.saveFrame();
     }
-    else
+    else if (context)
     {
         mReplayWriter.saveFrameIfFull();
     }
@@ -10006,6 +12159,9 @@ void FrameCaptureShared::markResourceSetupCallsInactive(std::vector<CallCapture>
 
     mResourceIDToSetupCalls[type][id] = range;
 }
+
+bool FrameCaptureShared::mRuntimeEnabled     = false;
+bool FrameCaptureShared::mRuntimeInitialized = false;
 
 void CaptureMemory(const void *source, size_t size, ParamCapture *paramCapture)
 {
@@ -10262,6 +12418,13 @@ std::string ReplayWriter::getInlineStringSetVariableName(EntryPoint entryPoint,
     }
 }
 
+void ReplayWriter::addGlobalVariable(const std::string &customVarType,
+                                     const std::string &customVarName)
+{
+    std::string decl = customVarType + " " + customVarName;
+    mGlobalVariableDeclarations.push_back(decl);
+}
+
 size_t ReplayWriter::getStoredReplaySourceSize() const
 {
     size_t sum = 0;
@@ -10300,10 +12463,15 @@ void ReplayWriter::saveFrame()
     ASSERT(!mSourceFileExtension.empty());
 
     std::stringstream strstr;
-    strstr << mFilenamePattern << "_" << std::setfill('0') << std::setw(3) << mFrameIndex++ << "."
+    strstr << mFilenamePattern << "_" << std::setfill('0') << std::setw(3) << mFrameIndex << "."
            << mSourceFileExtension;
 
     std::string frameFilePath = strstr.str();
+
+    if (captureAPI == CaptureAPI::GL)
+    {
+        ++mFrameIndex;
+    }
 
     writeReplaySource(frameFilePath);
 }
@@ -10346,7 +12514,7 @@ void ReplayWriter::saveHeader()
 
     for (const std::string &globalVar : mGlobalVariableDeclarations)
     {
-        saveH << "extern " << globalVar << ";\n";
+        saveH << (captureAPI == CaptureAPI::CL ? "static " : "extern ") << globalVar << ";\n";
     }
 
     mPublicFunctionPrototypes.clear();
@@ -10439,6 +12607,46 @@ std::vector<std::string> ReplayWriter::getAndResetWrittenFiles()
     ASSERT(mWrittenFiles.empty());
     return results;
 }
+
+bool FrameCaptureShared::isRuntimeEnabled()
+{
+    if (!mRuntimeEnabled && mRuntimeInitialized)
+    {
+        return false;
+    }
+    if (mRuntimeEnabled)
+    {
+        return true;
+    }
+
+    uint32_t mCaptureStartFrame = 1;
+    uint32_t mCaptureEndFrame   = 0;
+    std::string enabledFromEnv =
+        GetEnvironmentVarOrUnCachedAndroidProperty(kEnabledVarName, kAndroidEnabled);
+
+    std::string startFromEnv =
+        GetEnvironmentVarOrUnCachedAndroidProperty(kFrameStartVarName, kAndroidFrameStart);
+    if (!startFromEnv.empty())
+    {
+        mCaptureStartFrame = atoi(startFromEnv.c_str());
+    }
+    if (mCaptureStartFrame < 1)
+    {
+        WARN() << "Cannot use a capture start frame less than 1.";
+        mCaptureStartFrame = 1;
+    }
+
+    std::string endFromEnv =
+        GetEnvironmentVarOrUnCachedAndroidProperty(kFrameEndVarName, kAndroidFrameEnd);
+    if (!endFromEnv.empty())
+    {
+        mCaptureEndFrame = atoi(endFromEnv.c_str());
+    }
+    mRuntimeEnabled =
+        enabledFromEnv != "0" && mCaptureEndFrame != 0 && mCaptureEndFrame >= mCaptureStartFrame;
+    return mRuntimeEnabled;
+}
+
 }  // namespace angle
 
 namespace egl
