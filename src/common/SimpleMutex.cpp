@@ -17,6 +17,9 @@
 #        include <linux/futex.h>
 #        include <sys/syscall.h>
 #        include <unistd.h>
+#        if !defined(SYS_futex) && defined(SYS_futex_time64)
+#           define SYS_futex SYS_futex_time64
+#        endif
 #    endif  // defined(ANGLE_PLATFORM_LINUX) || defined(ANGLE_PLATFORM_ANDROID)
 
 #    if defined(ANGLE_PLATFORM_WINDOWS)
