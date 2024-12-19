@@ -541,6 +541,65 @@ class CleanUpThread : public Context
     std::condition_variable mWorkAvailableCondition;
     std::atomic<bool> mNeedCleanUp;
 };
+
+// Provides access to the PrimaryCommandBuffer while also locking the corresponding CommandPool
+class [[nodiscard]] ScopedPrimaryCommandBuffer final
+{
+  public:
+    ScopedPrimaryCommandBuffer() = default;
+    ScopedPrimaryCommandBuffer(VkDevice device,
+                               std::unique_lock<angle::SimpleMutex> &&poolLock,
+                               vk::PrimaryCommandBuffer &&commandBuffer)
+        : mDevice(device), mPoolLock(std::move(poolLock)), mCommandBuffer(std::move(commandBuffer))
+    {
+        ASSERT(mDevice != VK_NULL_HANDLE);
+        ASSERT(mPoolLock.owns_lock());
+        ASSERT(mCommandBuffer.valid());
+    }
+    ScopedPrimaryCommandBuffer(ScopedPrimaryCommandBuffer &&other) { *this = std::move(other); }
+    ~ScopedPrimaryCommandBuffer()
+    {
+        if (mCommandBuffer.valid())
+        {
+            ensurePoolLocked();
+            mCommandBuffer.destroy(mDevice);
+        }
+    }
+
+    ScopedPrimaryCommandBuffer &operator=(ScopedPrimaryCommandBuffer &&other)
+    {
+        ASSERT(mPoolLock.mutex() == nullptr);
+        ASSERT(!mCommandBuffer.valid());
+        mDevice        = other.mDevice;
+        mPoolLock      = std::move(other.mPoolLock);
+        mCommandBuffer = std::move(other.mCommandBuffer);
+        return *this;
+    }
+
+    void ensurePoolUnlocked()
+    {
+        if (mPoolLock.owns_lock())
+        {
+            mPoolLock.unlock();
+        }
+    }
+
+    void ensurePoolLocked()
+    {
+        if (!mPoolLock.owns_lock())
+        {
+            ASSERT(mPoolLock.mutex() != nullptr);
+            mPoolLock.lock();
+        }
+    }
+
+    vk::PrimaryCommandBuffer &get() { return mCommandBuffer; }
+
+  private:
+    VkDevice mDevice = VK_NULL_HANDLE;
+    std::unique_lock<angle::SimpleMutex> mPoolLock;
+    vk::PrimaryCommandBuffer mCommandBuffer;
+};
 }  // namespace vk
 
 }  // namespace rx
