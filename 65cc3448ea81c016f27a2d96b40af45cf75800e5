@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f04555_7e6dd3a6",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-19T17:30:07Z",
+      "side": 1,
+      "message": "Yes they will always be empty. Good thinking, I\u0027ll move them in the next patchset.",
+      "parentUuid": "ae04bbac_8f1f522d",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4339c380_70c8910f",
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "This looks like you could:\nSetupReplay -\u003e SetupReplayCL()\nResetReplay: do the startReplay\u003dfalse part + SetupReplayCL()\n\nOr are you trying to avoid SetupReplayCL at the end of the last loop, and if so, why?",
       "parentUuid": "5c08766e_23fb7df5",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55aa4bef_4b72941f",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-19T17:30:07Z",
+      "side": 1,
+      "message": "I am trying to avoid SetupReplayCL at the end of the last loop because it will execute unnecessary CL commands. SetupReplayCL contains the OpenCL commands that are captured before the starting frame which are deemed necessary for the execution of the desired frames during replay.",
+      "parentUuid": "fbf9862f_b007a3da",
       "range": {
         "startLine": 76,
         "startChar": 0,
@@ -347,6 +395,30 @@
       "side": 1,
       "message": "\u003e a good amount of duplicated code\n\nI would like to see what this would look like to understand what you\u0027re actually looking to do. Then I can help with refactoring, might also be a good opportunity to change the current class structure for non-CL stuff as I find it too convoluted. FWIW this is minor compared to what Cody commented on, we could focus on that in the call and continue this offline.",
       "parentUuid": "9fe438d4_67b2662e",
+      "range": {
+        "startLine": 886,
+        "startChar": 0,
+        "endLine": 893,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569f6518_9b32db87",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-19T17:30:07Z",
+      "side": 1,
+      "message": "True, I agree with your points. We can continue this offline.",
+      "parentUuid": "8d34f296_e08d78c8",
       "range": {
         "startLine": 886,
         "startChar": 0,
