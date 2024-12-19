@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd3a3db_3b21ca42",
+        "filename": "src/tests/capture_tests/capture_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-19T01:56:35Z",
+      "side": 1,
+      "message": "This is already running the CL tests, no need for the additional argument.\n\nIt actually fails the GL tests with:\n`frame_capture_utils_autogen.h:4083 (SetParamVal): \t! Unreachable reached: SetParamVal(../../src/common/frame_capture_utils_autogen.h:4083)`\n\nSo there\u0027s likely some additional work needed on the change to preserve functionality.  Another good reason to separate out as much as we can.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 42
+      },
+      "revId": "79779c9dd7ac7d62733c1c78a074fed10a4de207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da807710_8454f331",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-19T01:56:35Z",
+      "side": 1,
+      "message": "We should try to tease this apart so the kernel source gets added to an inline string as opposed to pulled from binary data.  On the GL side, they show up in `\u003ctrace_name\u003e_shared.cpp`.  Unless they are compiled midstream, then they show in the files where they are consumed.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 64
+      },
+      "revId": "79779c9dd7ac7d62733c1c78a074fed10a4de207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

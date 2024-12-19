@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d20ad39_e515e241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-19T01:56:35Z",
+      "side": 1,
+      "message": "Alex, thanks for sharing this ahead of time.  I\u0027ve left some comments, but we can discuss it tomorrow.  Generally I\u0027m focused on how to make this maintainable.",
+      "revId": "0f4e1e3cafff32fcbeabad9a20eb0cf2157e4a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57407701_f5adceb1",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-19T01:56:35Z",
+      "side": 1,
+      "message": "This will be easier to maintain with `WriteCLInitReplayCall` or similar.",
+      "range": {
+        "startLine": 1551,
+        "startChar": 5,
+        "endLine": 1551,
+        "endChar": 24
+      },
+      "revId": "0f4e1e3cafff32fcbeabad9a20eb0cf2157e4a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22bafb0_ae9e6267",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7783,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-19T01:56:35Z",
+      "side": 1,
+      "message": "One open question we\u0027re going to have is - is there any crossover here, or can we move these to another CL specific file?  I think we\u0027ll want to have an eye towards isolating as much as we can, while still preserving interoperability (i.e. a future where you can record CL and GL at the same time, in the same trace)",
+      "range": {
+        "startLine": 7783,
+        "startChar": 5,
+        "endLine": 7783,
+        "endChar": 23
+      },
+      "revId": "0f4e1e3cafff32fcbeabad9a20eb0cf2157e4a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb73bfd4_00a0b54c",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 9781,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-19T01:56:35Z",
+      "side": 1,
+      "message": "This looks like it could live in its own `updateCLResourceCountsFromParamCapture` function.",
+      "range": {
+        "startLine": 9781,
+        "startChar": 0,
+        "endLine": 9781,
+        "endChar": 23
+      },
+      "revId": "0f4e1e3cafff32fcbeabad9a20eb0cf2157e4a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3046eb39_e757d29e",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 9914,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-19T01:56:35Z",
+      "side": 1,
+      "message": "Same here, migrate CL specifics to new function.",
+      "range": {
+        "startLine": 9914,
+        "startChar": 25,
+        "endLine": 9914,
+        "endChar": 60
+      },
+      "revId": "0f4e1e3cafff32fcbeabad9a20eb0cf2157e4a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d8628d_c62ce3cd",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10290,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-19T01:56:35Z",
+      "side": 1,
+      "message": "I\u0027ll stop tagging everything and just provide the general feedback, we need to move as much as possible to CL specific functions, only intermingle where we need to.",
+      "range": {
+        "startLine": 10290,
+        "startChar": 0,
+        "endLine": 10290,
+        "endChar": 44
+      },
+      "revId": "0f4e1e3cafff32fcbeabad9a20eb0cf2157e4a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86c5e86_ae628bd4",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 11844,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2024-12-19T01:56:35Z",
+      "side": 1,
+      "message": "I can see this is the approach throughout the file, wrapping code with a context check, but it gets a little out of hand in this function.  It is already quite difficult to maintain.  We\u0027ll have to see how this looks if you split this into a CL specific function.  Even with some code duplication, it should make our lives simpler.",
+      "range": {
+        "startLine": 11844,
+        "startChar": 0,
+        "endLine": 11844,
+        "endChar": 24
+      },
+      "revId": "0f4e1e3cafff32fcbeabad9a20eb0cf2157e4a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
