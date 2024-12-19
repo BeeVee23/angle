@@ -543,6 +543,62 @@ class CleanUpThread : public Context
     std::condition_variable mWorkAvailableCondition;
     std::atomic<bool> mNeedCleanUp;
 };
+
+// Provides access to the PrimaryCommandBuffer while also locking the corresponding CommandPool
+class [[nodiscard]] ScopedPrimaryCommandBuffer final
+{
+  public:
+    ScopedPrimaryCommandBuffer() = default;
+    ScopedPrimaryCommandBuffer(VkDevice device,
+                               std::unique_lock<angle::SimpleMutex> &&poolLock,
+                               PrimaryCommandBuffer &&commandBuffer)
+        : mDevice(device), mPoolLock(std::move(poolLock)), mCommandBuffer(std::move(commandBuffer))
+    {
+        ASSERT(mDevice != VK_NULL_HANDLE);
+        ASSERT(mPoolLock.owns_lock());
+        ASSERT(mCommandBuffer.valid());
+    }
+    ScopedPrimaryCommandBuffer(ScopedPrimaryCommandBuffer &&other) { *this = std::move(other); }
+    ~ScopedPrimaryCommandBuffer()
+    {
+        if (mCommandBuffer.valid())
+        {
+            // Assert is to check that state is correct but not required for the destroy() call.
+            ASSERT(mPoolLock.owns_lock());
+            mCommandBuffer.destroy(mDevice);
+        }
+    }
+
+    ScopedPrimaryCommandBuffer &operator=(ScopedPrimaryCommandBuffer &&other)
+    {
+        ASSERT(mPoolLock.mutex() == nullptr);
+        ASSERT(!mCommandBuffer.valid());
+        mDevice        = other.mDevice;
+        mPoolLock      = std::move(other.mPoolLock);
+        mCommandBuffer = std::move(other.mCommandBuffer);
+        return *this;
+    }
+
+    PrimaryCommandBuffer &get()
+    {
+        ASSERT(mPoolLock.owns_lock());
+        ASSERT(mCommandBuffer.valid());
+        return mCommandBuffer;
+    }
+
+    DeviceScoped<PrimaryCommandBuffer> unlockAndRelease()
+    {
+        ASSERT(mCommandBuffer.valid() && mPoolLock.owns_lock() ||
+               !mCommandBuffer.valid() && mPoolLock.mutex() == nullptr);
+        mPoolLock = {};
+        return {mDevice, std::move(mCommandBuffer)};
+    }
+
+  private:
+    VkDevice mDevice = VK_NULL_HANDLE;
+    std::unique_lock<angle::SimpleMutex> mPoolLock;
+    PrimaryCommandBuffer mCommandBuffer;
+};
 }  // namespace vk
 
 }  // namespace rx
