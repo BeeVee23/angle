@@ -113,13 +113,50 @@ void CollectGarbage(std::vector<vk::GarbageObject> *garbageOut, ArgT object, Arg
 // Recursive function to process variable arguments for garbage destroy
 inline void DestroyGarbage(vk::Renderer *renderer) {}
 
+class [[nodiscard]] ScopedPrimaryCommandBuffer final
+{
+  public:
+    ScopedPrimaryCommandBuffer() = default;
+    ScopedPrimaryCommandBuffer(std::unique_lock<angle::SimpleMutex> &&lock,
+                               vk::PrimaryCommandBuffer &&commandBuffer)
+        : mLock(std::move(lock)), mCommandBuffer(std::move(commandBuffer))
+    {}
+
+    void destroy(VkDevice device)
+    {
+        if (mCommandBuffer.valid())
+        {
+            ASSERT(mLock.owns_lock());
+            mCommandBuffer.destroy(device);
+            mLock = {};
+        }
+    }
+
+    vk::PrimaryCommandBuffer &get()
+    {
+        ASSERT(mLock.owns_lock());
+        ASSERT(mCommandBuffer.valid());
+        return mCommandBuffer;
+    }
+
+    vk::PrimaryCommandBuffer &&unlockAndRelease()
+    {
+        mLock = {};
+        return std::move(mCommandBuffer);
+    }
+
+  private:
+    std::unique_lock<angle::SimpleMutex> mLock;
+    vk::PrimaryCommandBuffer mCommandBuffer;
+};
+
 class OneOffCommandPool : angle::NonCopyable
 {
   public:
     OneOffCommandPool();
     void init(vk::ProtectionType protectionType);
     angle::Result getCommandBuffer(vk::Context *context,
-                                   vk::PrimaryCommandBuffer *commandBufferOut);
+                                   vk::ScopedPrimaryCommandBuffer *commandBufferOut);
     void releaseCommandBuffer(const QueueSerial &submitQueueSerial,
                               vk::PrimaryCommandBuffer &&primary);
     void destroy(VkDevice device);
@@ -301,7 +338,7 @@ class Renderer : angle::NonCopyable
     // This command buffer should be submitted immediately via queueSubmitOneOff.
     angle::Result getCommandBufferOneOff(vk::Context *context,
                                          vk::ProtectionType protectionType,
-                                         vk::PrimaryCommandBuffer *commandBufferOut)
+                                         vk::ScopedPrimaryCommandBuffer *commandBufferOut)
     {
         return mOneOffCommandPoolMap[protectionType].getCommandBuffer(context, commandBufferOut);
     }
@@ -309,7 +346,7 @@ class Renderer : angle::NonCopyable
     // Fire off a single command buffer immediately with default priority.
     // Command buffer must be allocated with getCommandBufferOneOff and is reclaimed.
     angle::Result queueSubmitOneOff(vk::Context *context,
-                                    vk::PrimaryCommandBuffer &&primary,
+                                    vk::ScopedPrimaryCommandBuffer &&scopedCommandBuffer,
                                     vk::ProtectionType protectionType,
                                     egl::ContextPriority priority,
                                     VkSemaphore waitSemaphore,
