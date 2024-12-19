@@ -22,6 +22,30 @@
       },
       "revId": "5efc268232e5dfd8c65b5c67d982dbdae4e8dabe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f9be4f_8a0b4a0b",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7288,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-19T04:07:18Z",
+      "side": 0,
+      "message": "I didn\u0027t intend to make this change. I think this stems from cherry-picking off of our internal branch. Will change it back in the next patchset.",
+      "parentUuid": "d9ebf29f_7c5a421a",
+      "range": {
+        "startLine": 7288,
+        "startChar": 13,
+        "endLine": 7288,
+        "endChar": 36
+      },
+      "revId": "5efc268232e5dfd8c65b5c67d982dbdae4e8dabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
