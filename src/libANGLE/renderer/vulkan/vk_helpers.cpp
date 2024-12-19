@@ -5555,19 +5555,22 @@ angle::Result BufferHelper::initializeNonZeroMemory(Context *context,
         StagingBuffer stagingBuffer;
         ANGLE_TRY(stagingBuffer.init(context, size, StagingUsage::Both));
 
-        PrimaryCommandBuffer commandBuffer;
-        ANGLE_TRY(
-            renderer->getCommandBufferOneOff(context, ProtectionType::Unprotected, &commandBuffer));
-
         // Queue a DMA copy.
         VkBufferCopy copyRegion = {};
         copyRegion.srcOffset    = 0;
         copyRegion.dstOffset    = getOffset();
         copyRegion.size         = size;
 
-        commandBuffer.copyBuffer(stagingBuffer.getBuffer(), getBuffer(), 1, &copyRegion);
+        PrimaryCommandBuffer commandBuffer;
+        {
+            std::unique_lock<angle::SimpleMutex> oneOffPoolLock;
+            ANGLE_TRY(renderer->getCommandBufferOneOff(context, ProtectionType::Unprotected,
+                                                       &commandBuffer, &oneOffPoolLock));
 
-        ANGLE_VK_TRY(context, commandBuffer.end());
+            commandBuffer.copyBuffer(stagingBuffer.getBuffer(), getBuffer(), 1, &copyRegion);
+
+            ANGLE_VK_TRY(context, commandBuffer.end());
+        }
 
         QueueSerial queueSerial;
         ANGLE_TRY(renderer->queueSubmitOneOff(
@@ -6172,17 +6175,21 @@ angle::Result ImageHelper::copyToBufferOneOff(Context *context,
                                               VkBufferImageCopy copyRegion)
 {
     Renderer *renderer = context->getRenderer();
-    PrimaryCommandBuffer commandBuffer;
-    ANGLE_TRY(
-        renderer->getCommandBufferOneOff(context, ProtectionType::Unprotected, &commandBuffer));
 
+    PrimaryCommandBuffer commandBuffer;
     VkSemaphore acquireNextImageSemaphore;
-    barrierImpl(context, getAspectFlags(), ImageLayout::TransferDst,
-                renderer->getQueueFamilyIndex(), nullptr, &commandBuffer,
-                &acquireNextImageSemaphore);
-    commandBuffer.copyBufferToImage(stagingBuffer->getBuffer().getHandle(), getImage(),
-                                    getCurrentLayout(renderer), 1, &copyRegion);
-    ANGLE_VK_TRY(context, commandBuffer.end());
+    {
+        std::unique_lock<angle::SimpleMutex> oneOffPoolLock;
+        ANGLE_TRY(renderer->getCommandBufferOneOff(context, ProtectionType::Unprotected,
+                                                   &commandBuffer, &oneOffPoolLock));
+
+        barrierImpl(context, getAspectFlags(), ImageLayout::TransferDst,
+                    renderer->getQueueFamilyIndex(), nullptr, &commandBuffer,
+                    &acquireNextImageSemaphore);
+        commandBuffer.copyBufferToImage(stagingBuffer->getBuffer().getHandle(), getImage(),
+                                        getCurrentLayout(renderer), 1, &copyRegion);
+        ANGLE_VK_TRY(context, commandBuffer.end());
+    }
 
     QueueSerial submitQueueSerial;
     ANGLE_TRY(
@@ -6606,91 +6613,96 @@ angle::Result ImageHelper::initializeNonZeroMemory(Context *context,
     ASSERT(!mCurrentEvent.valid());
 
     PrimaryCommandBuffer commandBuffer;
-    auto protectionType = ConvertProtectionBoolToType(hasProtectedContent);
-    ANGLE_TRY(renderer->getCommandBufferOneOff(context, protectionType, &commandBuffer));
-
-    // Queue a DMA copy.
-    VkSemaphore acquireNextImageSemaphore;
-    barrierImpl(context, getAspectFlags(), ImageLayout::TransferDst, context->getDeviceQueueIndex(),
-                nullptr, &commandBuffer, &acquireNextImageSemaphore);
-    // SwapChain image should not come here
-    ASSERT(acquireNextImageSemaphore == VK_NULL_HANDLE);
-
     StagingBuffer stagingBuffer;
-
-    if (isCompressedFormat)
+    auto protectionType = ConvertProtectionBoolToType(hasProtectedContent);
     {
-        // If format is compressed, set its contents through buffer copies.
+        std::unique_lock<angle::SimpleMutex> oneOffPoolLock;
+        ANGLE_TRY(renderer->getCommandBufferOneOff(context, protectionType, &commandBuffer,
+                                                   &oneOffPoolLock));
 
-        // The staging buffer memory is non-zero-initialized in 'init'.
-        ANGLE_TRY(stagingBuffer.init(context, size, StagingUsage::Write));
+        // Queue a DMA copy.
+        VkSemaphore acquireNextImageSemaphore;
+        barrierImpl(context, getAspectFlags(), ImageLayout::TransferDst,
+                    context->getDeviceQueueIndex(), nullptr, &commandBuffer,
+                    &acquireNextImageSemaphore);
+        // SwapChain image should not come here
+        ASSERT(acquireNextImageSemaphore == VK_NULL_HANDLE);
 
-        for (LevelIndex level(0); level < LevelIndex(mLevelCount); ++level)
+        if (isCompressedFormat)
         {
-            VkBufferImageCopy copyRegion = {};
+            // If format is compressed, set its contents through buffer copies.
 
-            gl_vk::GetExtent(getLevelExtents(level), &copyRegion.imageExtent);
-            copyRegion.imageSubresource.aspectMask = getAspectFlags();
-            copyRegion.imageSubresource.layerCount = mLayerCount;
+            // The staging buffer memory is non-zero-initialized in 'init'.
+            ANGLE_TRY(stagingBuffer.init(context, size, StagingUsage::Write));
 
-            // If image has depth and stencil, copy to each individually per Vulkan spec.
-            bool hasBothDepthAndStencil = isCombinedDepthStencilFormat();
-            if (hasBothDepthAndStencil)
+            for (LevelIndex level(0); level < LevelIndex(mLevelCount); ++level)
             {
-                copyRegion.imageSubresource.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT;
-            }
+                VkBufferImageCopy copyRegion = {};
 
-            commandBuffer.copyBufferToImage(stagingBuffer.getBuffer().getHandle(), mImage,
-                                            VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copyRegion);
+                gl_vk::GetExtent(getLevelExtents(level), &copyRegion.imageExtent);
+                copyRegion.imageSubresource.aspectMask = getAspectFlags();
+                copyRegion.imageSubresource.layerCount = mLayerCount;
 
-            if (hasBothDepthAndStencil)
-            {
-                copyRegion.imageSubresource.aspectMask = VK_IMAGE_ASPECT_STENCIL_BIT;
+                // If image has depth and stencil, copy to each individually per Vulkan spec.
+                bool hasBothDepthAndStencil = isCombinedDepthStencilFormat();
+                if (hasBothDepthAndStencil)
+                {
+                    copyRegion.imageSubresource.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT;
+                }
 
                 commandBuffer.copyBufferToImage(stagingBuffer.getBuffer().getHandle(), mImage,
                                                 VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1,
                                                 &copyRegion);
+
+                if (hasBothDepthAndStencil)
+                {
+                    copyRegion.imageSubresource.aspectMask = VK_IMAGE_ASPECT_STENCIL_BIT;
+
+                    commandBuffer.copyBufferToImage(stagingBuffer.getBuffer().getHandle(), mImage,
+                                                    VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1,
+                                                    &copyRegion);
+                }
             }
-        }
-    }
-    else
-    {
-        // Otherwise issue clear commands.
-        VkImageSubresourceRange subresource = {};
-        subresource.aspectMask              = getAspectFlags();
-        subresource.baseMipLevel            = 0;
-        subresource.levelCount              = mLevelCount;
-        subresource.baseArrayLayer          = 0;
-        subresource.layerCount              = mLayerCount;
-
-        // Arbitrary value to initialize the memory with.  Note: the given uint value, reinterpreted
-        // as float is about 0.7.
-        constexpr uint32_t kInitValue   = 0x3F345678;
-        constexpr float kInitValueFloat = 0.12345f;
-
-        if ((subresource.aspectMask & VK_IMAGE_ASPECT_COLOR_BIT) != 0)
-        {
-            VkClearColorValue clearValue;
-            clearValue.uint32[0] = kInitValue;
-            clearValue.uint32[1] = kInitValue;
-            clearValue.uint32[2] = kInitValue;
-            clearValue.uint32[3] = kInitValue;
-
-            commandBuffer.clearColorImage(mImage, getCurrentLayout(renderer), clearValue, 1,
-                                          &subresource);
         }
         else
         {
-            VkClearDepthStencilValue clearValue;
-            clearValue.depth   = kInitValueFloat;
-            clearValue.stencil = kInitValue;
+            // Otherwise issue clear commands.
+            VkImageSubresourceRange subresource = {};
+            subresource.aspectMask              = getAspectFlags();
+            subresource.baseMipLevel            = 0;
+            subresource.levelCount              = mLevelCount;
+            subresource.baseArrayLayer          = 0;
+            subresource.layerCount              = mLayerCount;
 
-            commandBuffer.clearDepthStencilImage(mImage, getCurrentLayout(renderer), clearValue, 1,
-                                                 &subresource);
+            // Arbitrary value to initialize the memory with.  Note: the given uint value,
+            // reinterpreted as float is about 0.7.
+            constexpr uint32_t kInitValue   = 0x3F345678;
+            constexpr float kInitValueFloat = 0.12345f;
+
+            if ((subresource.aspectMask & VK_IMAGE_ASPECT_COLOR_BIT) != 0)
+            {
+                VkClearColorValue clearValue;
+                clearValue.uint32[0] = kInitValue;
+                clearValue.uint32[1] = kInitValue;
+                clearValue.uint32[2] = kInitValue;
+                clearValue.uint32[3] = kInitValue;
+
+                commandBuffer.clearColorImage(mImage, getCurrentLayout(renderer), clearValue, 1,
+                                              &subresource);
+            }
+            else
+            {
+                VkClearDepthStencilValue clearValue;
+                clearValue.depth   = kInitValueFloat;
+                clearValue.stencil = kInitValue;
+
+                commandBuffer.clearDepthStencilImage(mImage, getCurrentLayout(renderer), clearValue,
+                                                     1, &subresource);
+            }
         }
-    }
 
-    ANGLE_VK_TRY(context, commandBuffer.end());
+        ANGLE_VK_TRY(context, commandBuffer.end());
+    }
 
     QueueSerial queueSerial;
     ANGLE_TRY(renderer->queueSubmitOneOff(context, std::move(commandBuffer), protectionType,
@@ -10854,17 +10866,20 @@ angle::Result ImageHelper::copySurfaceImageToBuffer(DisplayVk *displayVk,
     mCurrentEvent.release(displayVk->getRenderer());
 
     PrimaryCommandBuffer primaryCommandBuffer;
-    ANGLE_TRY(renderer->getCommandBufferOneOff(displayVk, ProtectionType::Unprotected,
-                                               &primaryCommandBuffer));
-
     VkSemaphore acquireNextImageSemaphore;
-    barrierImpl(displayVk, getAspectFlags(), ImageLayout::TransferSrc,
-                displayVk->getDeviceQueueIndex(), nullptr, &primaryCommandBuffer,
-                &acquireNextImageSemaphore);
-    primaryCommandBuffer.copyImageToBuffer(mImage, getCurrentLayout(renderer),
-                                           bufferHelper->getBuffer().getHandle(), 1, &region);
+    {
+        std::unique_lock<angle::SimpleMutex> oneOffPoolLock;
+        ANGLE_TRY(renderer->getCommandBufferOneOff(displayVk, ProtectionType::Unprotected,
+                                                   &primaryCommandBuffer, &oneOffPoolLock));
 
-    ANGLE_VK_TRY(displayVk, primaryCommandBuffer.end());
+        barrierImpl(displayVk, getAspectFlags(), ImageLayout::TransferSrc,
+                    displayVk->getDeviceQueueIndex(), nullptr, &primaryCommandBuffer,
+                    &acquireNextImageSemaphore);
+        primaryCommandBuffer.copyImageToBuffer(mImage, getCurrentLayout(renderer),
+                                               bufferHelper->getBuffer().getHandle(), 1, &region);
+
+        ANGLE_VK_TRY(displayVk, primaryCommandBuffer.end());
+    }
 
     QueueSerial submitQueueSerial;
     ANGLE_TRY(renderer->queueSubmitOneOff(
@@ -10906,17 +10921,20 @@ angle::Result ImageHelper::copyBufferToSurfaceImage(DisplayVk *displayVk,
     mCurrentEvent.release(displayVk->getRenderer());
 
     PrimaryCommandBuffer commandBuffer;
-    ANGLE_TRY(
-        renderer->getCommandBufferOneOff(displayVk, ProtectionType::Unprotected, &commandBuffer));
-
     VkSemaphore acquireNextImageSemaphore;
-    barrierImpl(displayVk, getAspectFlags(), ImageLayout::TransferDst,
-                displayVk->getDeviceQueueIndex(), nullptr, &commandBuffer,
-                &acquireNextImageSemaphore);
-    commandBuffer.copyBufferToImage(bufferHelper->getBuffer().getHandle(), mImage,
-                                    getCurrentLayout(renderer), 1, &region);
+    {
+        std::unique_lock<angle::SimpleMutex> oneOffPoolLock;
+        ANGLE_TRY(renderer->getCommandBufferOneOff(displayVk, ProtectionType::Unprotected,
+                                                   &commandBuffer, &oneOffPoolLock));
 
-    ANGLE_VK_TRY(displayVk, commandBuffer.end());
+        barrierImpl(displayVk, getAspectFlags(), ImageLayout::TransferDst,
+                    displayVk->getDeviceQueueIndex(), nullptr, &commandBuffer,
+                    &acquireNextImageSemaphore);
+        commandBuffer.copyBufferToImage(bufferHelper->getBuffer().getHandle(), mImage,
+                                        getCurrentLayout(renderer), 1, &region);
+
+        ANGLE_VK_TRY(displayVk, commandBuffer.end());
+    }
 
     QueueSerial submitQueueSerial;
     ANGLE_TRY(renderer->queueSubmitOneOff(

@@ -1668,9 +1668,10 @@ void OneOffCommandPool::destroy(VkDevice device)
 }
 
 angle::Result OneOffCommandPool::getCommandBuffer(vk::Context *context,
-                                                  vk::PrimaryCommandBuffer *commandBufferOut)
+                                                  vk::PrimaryCommandBuffer *commandBufferOut,
+                                                  std::unique_lock<angle::SimpleMutex> *poolLockOut)
 {
-    std::unique_lock<angle::SimpleMutex> lock(mMutex);
+    *poolLockOut = std::unique_lock<angle::SimpleMutex>(mMutex);
 
     if (!mPendingCommands.empty() &&
         context->getRenderer()->hasResourceUseFinished(mPendingCommands.front().use))

@@ -118,8 +118,12 @@ class OneOffCommandPool : angle::NonCopyable
   public:
     OneOffCommandPool();
     void init(vk::ProtectionType protectionType);
+    // Use returned pool lock to protect commands recording into the command buffer which is also
+    // accesses the pool.  Important: unlock the lock prior to submitting the command buffer, to
+    // avoid dead-locking in |releaseCommandBuffer| (and also to reduce the locking scope).
     angle::Result getCommandBuffer(vk::Context *context,
-                                   vk::PrimaryCommandBuffer *commandBufferOut);
+                                   vk::PrimaryCommandBuffer *commandBufferOut,
+                                   std::unique_lock<angle::SimpleMutex> *poolLockOut);
     void releaseCommandBuffer(const QueueSerial &submitQueueSerial,
                               vk::PrimaryCommandBuffer &&primary);
     void destroy(VkDevice device);
@@ -298,9 +302,11 @@ class Renderer : angle::NonCopyable
     // This command buffer should be submitted immediately via queueSubmitOneOff.
     angle::Result getCommandBufferOneOff(vk::Context *context,
                                          vk::ProtectionType protectionType,
-                                         vk::PrimaryCommandBuffer *commandBufferOut)
+                                         vk::PrimaryCommandBuffer *commandBufferOut,
+                                         std::unique_lock<angle::SimpleMutex> *poolLockOut)
     {
-        return mOneOffCommandPoolMap[protectionType].getCommandBuffer(context, commandBufferOut);
+        return mOneOffCommandPoolMap[protectionType].getCommandBuffer(context, commandBufferOut,
+                                                                      poolLockOut);
     }
 
     // Fire off a single command buffer immediately with default priority.

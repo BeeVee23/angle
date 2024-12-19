@@ -2840,8 +2840,9 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::Context *context)
         rx::vk::Renderer *renderer = context->getRenderer();
         rx::vk::PrimaryCommandBuffer primaryCommandBuffer;
         auto protectionType = vk::ConvertProtectionBoolToType(mState.hasProtectedContent());
-        if (renderer->getCommandBufferOneOff(context, protectionType, &primaryCommandBuffer) ==
-            angle::Result::Continue)
+        std::unique_lock<angle::SimpleMutex> oneOffPoolLock;
+        if (renderer->getCommandBufferOneOff(context, protectionType, &primaryCommandBuffer,
+                                             &oneOffPoolLock) == angle::Result::Continue)
         {
             VkSemaphore semaphore;
             // Note return errors is early exit may leave new Image and Swapchain in unknown state.
@@ -2853,6 +2854,7 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::Context *context)
                 mDesiredSwapchainPresentMode = vk::PresentMode::FifoKHR;
                 return VK_ERROR_OUT_OF_DATE_KHR;
             }
+            oneOffPoolLock.unlock();  // Unlocking the lock BEFORE the submission.
             QueueSerial queueSerial;
             if (renderer->queueSubmitOneOff(context, std::move(primaryCommandBuffer),
                                             protectionType, egl::ContextPriority::Medium, semaphore,
