@@ -682,7 +682,9 @@ class FramebufferFetchES31 : public ANGLETest<>
     static constexpr GLuint kMaxColorBuffer = 4u;
     static constexpr GLuint kViewportWidth  = 16u;
     static constexpr GLuint kViewportHeight = 16u;
-
+    static constexpr GLenum kDSFormat[6]    = {GL_DEPTH_COMPONENT16, GL_DEPTH_COMPONENT24,
+                                               GL_DEPTH24_STENCIL8,  GL_DEPTH_COMPONENT32F,
+                                               GL_DEPTH32F_STENCIL8, GL_STENCIL_INDEX8};
     FramebufferFetchES31()
     {
         setWindowWidth(16);
@@ -1816,6 +1818,167 @@ class FramebufferFetchES31 : public ANGLETest<>
         EXPECT_PIXEL_COLOR_EQ(kViewportWidth / 2, kViewportHeight / 2, GLColor::yellow);
 
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    }
+
+    void FramebufferFetchDepthStencilDetachSeparately(GLenum dsFormat)
+    {
+        ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_ARM_shader_framebuffer_fetch_depth_stencil"));
+
+        const char kFS[] = R"(#version 310 es
+#extension GL_ARM_shader_framebuffer_fetch_depth_stencil : require
+
+layout(location=0) out highp vec4 color;
+
+highp float gl_LastFragDepthARM;
+highp int gl_LastFragStencilARM;
+
+void main()
+{
+    color = vec4(float(gl_LastFragStencilARM)/255.0, gl_LastFragDepthARM, 0, 1);
+})";
+
+        GLRenderbuffer color[4], depthStencil;
+        GLFramebuffer fbo;
+
+        statusReset();
+        // Create FBO with depth/stencil
+        CreateFboWithDepthStencilAndMRT(1, 1, 0, dsFormat, &fbo, color, &depthStencil);
+        ANGLE_GL_PROGRAM(program, essl31_shaders::vs::Passthrough(), kFS);
+        ASSERT_GL_NO_ERROR();
+
+        glEnable(GL_DEPTH_TEST);
+        glEnable(GL_STENCIL_TEST);
+        glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
+
+        glClearDepthf(0.8f);
+        glClearStencil(0x3C);
+        glClear(GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+        ASSERT_GL_NO_ERROR();
+
+        glUseProgram(program);
+        glStencilFunc(GL_LESS, 40, 0xFF);
+        drawQuad(program, essl31_shaders::PositionAttrib(), 0.4f);
+        EXPECT_PIXEL_RECT_EQ(0, 0, 1, 1, GLColor(60, 204, 0, 255));
+
+        // CASE 1: Detach stencil, depth is still attached
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER, 0);
+        EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+        ASSERT_GL_NO_ERROR();
+        glUseProgram(program);
+        glStencilFunc(GL_LESS, 30, 0xFF);
+        drawQuad(program, essl31_shaders::PositionAttrib(), 0.3f);
+        ASSERT_GL_NO_ERROR();
+        GLColor actual0;
+        glReadPixels(0, 0, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, &actual0.R);
+        EXPECT_EQ(178, actual0.G);
+
+        // CASE 2: Detach depth and attach old stencil
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, 0);
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
+                                  depthStencil);
+        EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+        ASSERT_GL_NO_ERROR();
+        glUseProgram(program);
+        glStencilFunc(GL_LESS, 20, 0xFF);
+        drawQuad(program, essl31_shaders::PositionAttrib(), 0.2f);
+        ASSERT_GL_NO_ERROR();
+        GLColor actual1;
+        glReadPixels(0, 0, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, &actual1.R);
+        EXPECT_EQ(40, actual1.R);
+
+        // CASE 3: Attach old depth
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER,
+                                  depthStencil);
+        glUseProgram(program);
+        glStencilFunc(GL_LESS, 10, 0xFF);
+        drawQuad(program, essl31_shaders::PositionAttrib(), 0.1f);
+        ASSERT_GL_NO_ERROR();
+        EXPECT_PIXEL_RECT_EQ(0, 0, 1, 1, GLColor(20, 166, 0, 255));
+    }
+
+    const char *GetFragShaderName(GLenum dsFormat)
+    {
+        static const char kFS1[] = R"(#version 310 es
+#extension GL_ARM_shader_framebuffer_fetch_depth_stencil : require
+
+highp float gl_LastFragDepthARM;
+highp int gl_LastFragStencilARM;
+
+layout(location=0) out highp vec4 fragColor0;
+layout(location=1) out highp vec4 fragColor1;
+layout(location=2) out highp vec4 fragColor2;
+layout(location=3) out highp vec4 fragColor3;
+
+void main()
+{
+    fragColor0 = fragColor1 = fragColor2 = fragColor3 = vec4(gl_LastFragDepthARM,
+    float(gl_LastFragStencilARM)/255.0, gl_FragCoord.z, 1.0);
+})";
+
+        static const char kFS2[] = R"(#version 310 es
+#extension GL_ARM_shader_framebuffer_fetch_depth_stencil : require
+
+highp float gl_LastFragDepthARM;
+
+layout(location=0) out highp vec4 fragColor0;
+layout(location=1) out highp vec4 fragColor1;
+layout(location=2) out highp vec4 fragColor2;
+layout(location=3) out highp vec4 fragColor3;
+
+void main()
+{
+    fragColor0 = fragColor1 = fragColor2 = fragColor3 = vec4(gl_LastFragDepthARM, 0.0,
+    gl_FragCoord.z, 1.0);
+})";
+
+        static const char kFS3[] = R"(#version 310 es
+#extension GL_ARM_shader_framebuffer_fetch_depth_stencil : require
+
+highp int gl_LastFragStencilARM;
+
+layout(location=0) out highp vec4 fragColor0;
+layout(location=1) out highp vec4 fragColor1;
+layout(location=2) out highp vec4 fragColor2;
+layout(location=3) out highp vec4 fragColor3;
+
+void main()
+{
+    fragColor0 = fragColor1 = fragColor2 = fragColor3 = vec4(0.0,
+    float(gl_LastFragStencilARM)/255.0, gl_FragCoord.z, 1.0);
+})";
+
+        bool depth   = FormatDepthBits(dsFormat) > 0;
+        bool stencil = FormatStencilBits(dsFormat) > 0;
+
+        if (depth && stencil)
+        {
+            return kFS1;
+        }
+        else if (depth)
+        {
+            return kFS2;
+        }
+        else
+        {
+            return kFS3;
+        }
+    }
+
+    void statusReset()
+    {
+        glDisable(GL_BLEND);
+        glDisable(GL_DEPTH_TEST);
+        glDisable(GL_STENCIL_TEST);
+        glDisable(GL_FETCH_PER_SAMPLE_ARM);
+
+        glBlendFunc(GL_ONE, GL_ZERO);
+        glDepthFunc(GL_LEQUAL);
+        glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+        glStencilFunc(GL_ALWAYS, 0, 0xFFFFu);
+
+        glClearDepthf(1.f);
+        glClearStencil(0);
+        glClearColor(0.f, 0.f, 0.f, 0.f);
     }
 
     void createFramebufferWithDepthStencil(GLRenderbuffer *color,
