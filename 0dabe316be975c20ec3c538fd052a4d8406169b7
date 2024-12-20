@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "553a7e28_cd6e361d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2024-12-20T18:57:31Z",
+      "side": 1,
+      "message": "This crashes on Win Intel and Linux NVIDIA:\nhttps://ci.chromium.org/ui/p/angle/builders/ci/win10-intel-uhd630-perf/4812/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/linux-nvidia-gtx1660-perf/4885/overview\n\nCould you please skip there?",
+      "revId": "0dabe316be975c20ec3c538fd052a4d8406169b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
