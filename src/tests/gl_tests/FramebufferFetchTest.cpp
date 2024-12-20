@@ -682,6 +682,9 @@ class FramebufferFetchES31 : public ANGLETest<>
     static constexpr GLuint kMaxColorBuffer = 4u;
     static constexpr GLuint kViewportWidth  = 16u;
     static constexpr GLuint kViewportHeight = 16u;
+    static constexpr GLenum kDSFormat[6]    = {GL_DEPTH_COMPONENT16, GL_DEPTH_COMPONENT24,
+                                               GL_DEPTH24_STENCIL8,  GL_DEPTH_COMPONENT32F,
+                                               GL_DEPTH32F_STENCIL8, GL_STENCIL_INDEX8};
 
     FramebufferFetchES31()
     {
