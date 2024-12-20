@@ -39,6 +39,30 @@
       },
       "revId": "094e834d4083aeb80b43b68c937ffa73e3cbb454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ac062b_9cdb2083",
+        "filename": "src/libANGLE/validationES2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-20T13:46:18Z",
+      "side": 1,
+      "message": "`1i` is a special case because it supports samplers https://crsrc.org/c/third_party/angle/src/libANGLE/validationES.cpp;drc\u003da7096322ab1e5c9e70ae7b773faed492ed8461cb;l\u003d2983\n\nBut this is consistent with the goal of this CL: instead of having a \"trampoline\" `caller -\u003e ValidateUniform1i -\u003e ValidateUniform1iv` we\u0027ll now have `caller -\u003e ValidateUniform1iv`",
+      "parentUuid": "1f99a82a_e8b18b6e",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "094e834d4083aeb80b43b68c937ffa73e3cbb454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
