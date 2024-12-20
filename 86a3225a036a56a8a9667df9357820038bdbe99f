@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "482f9b0b_db99e23f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-20T22:32:54Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86bbb588_ce0aff2a",
@@ -72,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44659392_2fcba59f",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-20T22:32:54Z",
+      "side": 1,
+      "message": "I think round down so we don\u0027t cut off any data, then adjust the argument to getMapReadPointer(). See GetSafeBufferMapOffset() [1] and the functions that follow it.\n\nWe probably also want a test for this (an unaligned offset into the ARRAY_ELEMENTS buffer)\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/wgpu/wgpu_helpers.cpp;drc\u003dc94c37c14b64a3e37b62bf02880eb1ba2eb6f15a;l\u003d34",
+      "range": {
+        "startLine": 418,
+        "startChar": 11,
+        "endLine": 418,
+        "endChar": 20
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd3128db_146ee8c8",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 4
@@ -88,6 +128,53 @@
         "startChar": 48,
         "endLine": 427,
         "endChar": 65
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04fb4689_b1f27fa0",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-20T22:32:54Z",
+      "side": 1,
+      "message": "(Looks like the Uint LineLoopTests are running, assuming they aren\u0027t skipped).",
+      "parentUuid": "fd3128db_146ee8c8",
+      "range": {
+        "startLine": 427,
+        "startChar": 48,
+        "endLine": 427,
+        "endChar": 65
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f942c145_11977109",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-20T22:32:54Z",
+      "side": 1,
+      "message": "What about these tests? (I added ES3_WEBGPU() though maybe that CL hasn\u0027t landed)",
+      "range": {
+        "startLine": 948,
+        "startChar": 4,
+        "endLine": 948,
+        "endChar": 32
       },
       "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
