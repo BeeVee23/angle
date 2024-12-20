@@ -1315,6 +1315,15 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
         }
     }
 
+    if (traceNameIs("monopoly_go"))
+    {
+        if (isIntelWinANGLE || isNVIDIALinuxANGLE)
+        {
+            skipTest(
+                "TODO: http://anglebug.com/385226328 Crashing on Windows/Intel and Linux/NVIDIA");
+        }
+    }
+
     if (traceNameIs("sakura_school_simulator"))
     {
         if (isIntelWin)
