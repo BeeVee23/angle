@@ -34,6 +34,24 @@
       "parentUuid": "553a7e28_cd6e361d",
       "revId": "0dabe316be975c20ec3c538fd052a4d8406169b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577724a7_a6613c13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2024-12-20T21:57:15Z",
+      "side": 1,
+      "message": "Bug filed: http://anglebug.com/385226328",
+      "parentUuid": "45bc3f49_7bf92361",
+      "revId": "0dabe316be975c20ec3c538fd052a4d8406169b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
