@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1267e9b_958cfb72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2024-12-20T14:02:43Z",
+      "side": 1,
+      "message": "Could this be an indication of a real issue?\n\nLooking at one of the crashes, there is a sequence of MapBufferRange, rebinds of GL_ARRAY_BUFFER, and then a glFlushMappedBufferRange before UpdateClientBufferData. Is that sequence of calls legit? If no, an issue with the tracer? If yes, does it repro locally on linux/nvidia and could be root caused?",
+      "revId": "f722e2fb61a6200387597587a9718d4922e71e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
