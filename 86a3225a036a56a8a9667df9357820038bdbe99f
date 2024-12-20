@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86bbb588_ce0aff2a",
+        "filename": "src/libANGLE/renderer/wgpu/BufferWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-20T01:27:46Z",
+      "side": 1,
+      "message": "Will users of this function expect their offset to be silently rounded? Do we want to maybe\n1. round down, just so we copy extra data if necessary\n2. call `stagingBuffer.getMapReadPointer(offset - roundedOffset)` for the `data` pointer below\n\nAlternatively if we don\u0027t want anyone to ever pass unaligned offsets to this function, should we ASSERT that? Presumably you found a case where this happened which is why you changed this, so maybe an ASSERT doesn\u0027t work here?",
+      "range": {
+        "startLine": 193,
+        "startChar": 27,
+        "endLine": 193,
+        "endChar": 38
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56755a3_bddf6d2f",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-20T01:27:46Z",
+      "side": 1,
+      "message": "Maybe add a comment that `setupLineLoopDraw()` handles syncing arrays in the line loop case, or maybe have `setupDraw()` handle the line loop case here in an `else if (mState.areClientArraysEnabled() \u0026\u0026 mode \u003d\u003d gl::PrimitiveMode::LineLoop)` case, and have `vertexOrIndexCount` be an outvariable you can pass to `drawIndexed()`, and that way you might be able to delete the `if (mode \u003d\u003d gl::PrimitiveMode::LineLoop)` clause from all the draw functions that correctly implement line loops.",
+      "range": {
+        "startLine": 1069,
+        "startChar": 70,
+        "endLine": 1069,
+        "endChar": 78
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd0303d_9249446f",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-20T01:27:46Z",
+      "side": 1,
+      "message": "I think this `indexCountOut` is still wrong in the case of restart values right?",
+      "range": {
+        "startLine": 365,
+        "startChar": 5,
+        "endLine": 365,
+        "endChar": 18
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd3128db_146ee8c8",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2024-12-20T01:27:46Z",
+      "side": 1,
+      "message": "I kind of thought this would require `BufferUsage::MapRead` in `GetDefaultWGPUBufferUsageForBinding()` (for `gl::BufferBinding::ElementArray`) but maybe I don\u0027t understand how the buffer\u0027s usage flags are getting set. Is there a test for this?",
+      "range": {
+        "startLine": 427,
+        "startChar": 48,
+        "endLine": 427,
+        "endChar": 65
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
