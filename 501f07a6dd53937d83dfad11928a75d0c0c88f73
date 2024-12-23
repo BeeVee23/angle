@@ -16,6 +16,24 @@
       "message": "unrelated change, can be reverted",
       "revId": "501f07a6dd53937d83dfad11928a75d0c0c88f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177d97c8_013089b1",
+        "filename": "src/libANGLE/renderer/vulkan/TransformFeedbackVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-23T19:26:39Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "bf6cab94_9f44a319",
+      "revId": "501f07a6dd53937d83dfad11928a75d0c0c88f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
