@@ -236,6 +236,30 @@
       "parentUuid": "6babbcf7_76629ffa",
       "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a195d1_432d8ab0",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-23T17:58:27Z",
+      "side": 1,
+      "message": "Thanks folks, understood now as well. Closing/+1",
+      "parentUuid": "19d9c006_d53ef635",
+      "range": {
+        "startLine": 377,
+        "startChar": 4,
+        "endLine": 377,
+        "endChar": 25
+      },
+      "revId": "30e22e4577b04a6c30c00d2c404e01fce32c4c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
