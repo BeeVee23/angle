@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c444807_d35db4be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3314858
+      },
+      "writtenOn": "2024-12-23T13:35:13Z",
+      "side": 1,
+      "message": "hi, @lehoangquyen@chromium.org. Maybe @geofflang@chromium.org is on vacation, is there anyone else who can help review this mr?",
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
