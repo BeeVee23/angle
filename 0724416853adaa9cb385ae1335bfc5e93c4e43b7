@@ -16,6 +16,685 @@
       "message": "hi, @lehoangquyen@chromium.org. Maybe @geofflang@chromium.org is on vacation, is there anyone else who can help review this mr?",
       "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f01384_f5bca1f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "Sorry for late review. Overall I think it looks OK. However, it\u0027s better we reduce the number of checks to minimize atomic exchange overhead. In normal scenario where there is no command buffer error, your current code would redundantly exchange the atomic value repeatedly.\n\nFor example, when an user calls glDrawArrays:\n- setupDraw()\n - setupDrawImpl()\n   - handleDirtyRenderPipeline()\n     - 1st `checkCommandBufferError()`\n   - handleDirtyActiveTextures()\n     - 2nd `checkCommandBufferError()`\n   ... there might be many more `checkCommandBufferError()` in between.\n   - setupDrawImpl() returns `checkCommandBufferError()` again\n- setupDraw() returns `checkCommandBufferError()` againx2.\n\nI think for now, only calling checkCommandBufferError() inside `setupDrawImpl`\u0027s return statement should be sufficient. You might also want to omit the check from other functions such as `pushDebugGroup`, `addEventMarker` etc. I think reporting the OOM error via draw calls should be OK.",
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dee0acb_5990eb98",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "We probably don\u0027t need to check the error here. Because this is initialization function. No command buffer has been committed yet.",
+      "range": {
+        "startLine": 250,
+        "startChar": 11,
+        "endLine": 250,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ad2acd_6540e036",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "nit: No need to check here. This function is actually triggered by every draw function. I think checking inside `setupDrawImpl` is enough. We want to miminize the number of checks because atomic operation is not free. If there is no command buffer error, the code flow would repeatedly exchange the atomic value in different places.",
+      "range": {
+        "startLine": 306,
+        "startChar": 11,
+        "endLine": 306,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3906103c_ebe74731",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "nit: no need to check here. We only need to check inside `setupDrawImpl` to reduce the redundant checks.",
+      "range": {
+        "startLine": 347,
+        "startChar": 11,
+        "endLine": 347,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7a39a0_1af6e6ae",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 377,
+        "startChar": 11,
+        "endLine": 377,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f8e171_836d29bd",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 453,
+        "startChar": 11,
+        "endLine": 453,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b177ee_6ab37872",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 468,
+        "startChar": 15,
+        "endLine": 468,
+        "endChar": 38
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071bfda8_8847259f",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 515,
+        "startChar": 11,
+        "endLine": 515,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65557835_98a0e41b",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 595,
+        "startChar": 15,
+        "endLine": 595,
+        "endChar": 38
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f6046e_f4f2053a",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 665,
+        "startChar": 15,
+        "endLine": 665,
+        "endChar": 38
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebee4cd9_c4621264",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 756,
+        "startChar": 11,
+        "endLine": 756,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ba0b10_595e0e09",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 773,
+        "startChar": 15,
+        "endLine": 773,
+        "endChar": 38
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c152f2a4_3e9773a6",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 867,
+        "startChar": 11,
+        "endLine": 867,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c1613dc_e00d35ad",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1388,
+        "startChar": 11,
+        "endLine": 1388,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2982af4_06790c0a",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2306,
+        "startChar": 11,
+        "endLine": 2306,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c04fb67_6b240f72",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2349,
+        "startChar": 15,
+        "endLine": 2349,
+        "endChar": 38
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a17712_ebe0dbb9",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2369,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2369,
+        "startChar": 11,
+        "endLine": 2369,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b37338_9d2edd9e",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2438,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2438,
+        "startChar": 11,
+        "endLine": 2438,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9038fb_3e4a7b7c",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2499,
+        "startChar": 15,
+        "endLine": 2499,
+        "endChar": 38
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a79a85_a4c47992",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2518,
+        "startChar": 11,
+        "endLine": 2518,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8496f432_fb41f304",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2735,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2735,
+        "startChar": 11,
+        "endLine": 2735,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09603cf9_402fa144",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2773,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2773,
+        "startChar": 11,
+        "endLine": 2773,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34390ac_a8c9f22c",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2787,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2787,
+        "startChar": 11,
+        "endLine": 2787,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90228f4d_c959ab9f",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2849,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2849,
+        "startChar": 11,
+        "endLine": 2849,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30b5fe5_0b59ab41",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2861,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2861,
+        "startChar": 15,
+        "endLine": 2861,
+        "endChar": 38
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c19100d_6c5abaef",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2897,
+        "startChar": 11,
+        "endLine": 2897,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eea8e53_c5cf735c",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2914,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2914,
+        "startChar": 11,
+        "endLine": 2914,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af711d1_448e3c2a",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2968,
+        "startChar": 11,
+        "endLine": 2968,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31fef85b_4ce30ba1",
+        "filename": "src/libANGLE/renderer/metal/mtl_command_buffer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-23T17:09:03Z",
+      "side": 1,
+      "message": "I think this should be `memory_order_acq_rel` because exchange is read-modify-write operation.",
+      "range": {
+        "startLine": 64,
+        "startChar": 63,
+        "endLine": 64,
+        "endChar": 83
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "921503c5_3b7df63f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/metal/mtl_command_buffer.h",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "        return mValue.exchange(MTLCommandBufferErrorNone, std::memory_order_acq_rel);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
