@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17090a4_2c8f0b40",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-23T23:49:33Z",
+      "side": 1,
+      "message": "This check might also need to be in the while loop (after the timestamp set) so that there callbacks are not missed.",
+      "revId": "11989e0eb6f918453083e306d35c0ecc7069ae4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
