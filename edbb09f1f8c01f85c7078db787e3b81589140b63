@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdac1601_21a1d852",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-23T23:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73fb37ef_6b41dde7",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "edbb09f1f8c01f85c7078db787e3b81589140b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19ae6701_98f0703a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-23T17:56:11Z",
       "side": 1,
       "message": "```suggestion\n    cl::MemoryPtr mPODUniformBuffer;\n```\n\nThat way, this CL resource will auto-call `release()` (and `delete` if count goes to zero) when this object gets destroyed.\n\nFYI - Here is the underlying details:\n```\nusing MemoryPtr       \u003d RefPointer\u003cMemory\u003e;\n...\n    ~RefPointer()\n    {\n        if (mCLObject !\u003d nullptr \u0026\u0026 mCLObject-\u003erelease())\n        {\n            delete mCLObject;\n        }\n    }\n```",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "edbb09f1f8c01f85c7078db787e3b81589140b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18f7596_b5b24262",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-23T23:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ae6701_98f0703a",
       "range": {
         "startLine": 172,
         "startChar": 4,
