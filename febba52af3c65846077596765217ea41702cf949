@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9d7e6f_402cc10d",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-24T18:27:26Z",
+      "side": 1,
+      "message": "If you could sneak a link fix in your next change, it would be nice:\n\n```suggestion\n        // http://anglebug.com/382006939\n        // If app calls:\n        //     glClear(GL_COLOR_BUFFER_BIT);\n        //     eglSwapBuffers();\n```",
+      "range": {
+        "startLine": 2224,
+        "startChar": 0,
+        "endLine": 2227,
+        "endChar": 28
+      },
+      "revId": "febba52af3c65846077596765217ea41702cf949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
