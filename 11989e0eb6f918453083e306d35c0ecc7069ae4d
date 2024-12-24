@@ -16,6 +16,24 @@
       "message": "This check might also need to be in the while loop (after the timestamp set) so that there callbacks are not missed.",
       "revId": "11989e0eb6f918453083e306d35c0ecc7069ae4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5a9c03_794f161c",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2024-12-24T19:21:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f17090a4_2c8f0b40",
+      "revId": "11989e0eb6f918453083e306d35c0ecc7069ae4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
