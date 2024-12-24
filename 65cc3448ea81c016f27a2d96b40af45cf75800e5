@@ -286,6 +286,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb1a2d2_c2a60e8d",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-24T01:03:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8a6c679_974aeea0",
+      "range": {
+        "startLine": 24,
+        "startChar": 33,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da33445a_6dd42448",

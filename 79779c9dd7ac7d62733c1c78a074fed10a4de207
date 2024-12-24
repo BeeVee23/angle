@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6022a1f_c264f271",
+        "filename": "src/tests/capture_tests/capture_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-24T01:03:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfd3a3db_3b21ca42",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 42
+      },
+      "revId": "79779c9dd7ac7d62733c1c78a074fed10a4de207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da807710_8454f331",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-19T01:56:35Z",
       "side": 1,
       "message": "We should try to tease this apart so the kernel source gets added to an inline string as opposed to pulled from binary data.  On the GL side, they show up in `\u003ctrace_name\u003e_shared.cpp`.  Unless they are compiled midstream, then they show in the files where they are consumed.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 64
+      },
+      "revId": "79779c9dd7ac7d62733c1c78a074fed10a4de207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b001690_f55d89e2",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-24T01:03:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da807710_8454f331",
       "range": {
         "startLine": 65,
         "startChar": 4,
