@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c60d9cd_c3c1d1d4",
+        "filename": "third_party/clspv/gn/llvm/sources/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-24T18:05:15Z",
+      "side": 1,
+      "message": "```suggestion\n    \"$clspv_gn_dir/llvm/tablegen:IntrinsicsX86\",\n    \"$clspv_gn_dir/llvm/tablegen:IntrinsicsAArch64\",\n```",
+      "revId": "ea3fd57a8250985ad2d01f620099d4cd5e329cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557092c2_6a4a4a4d",
+        "filename": "third_party/clspv/gn/llvm/sources/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-24T18:05:15Z",
+      "side": 1,
+      "message": "```suggestion\n    \":clspv_llvm_lib_targetparser\",\n    \":write_vcsrevision\",\n```",
+      "revId": "ea3fd57a8250985ad2d01f620099d4cd5e329cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38dfebd2_b6c5a9de",
+        "filename": "third_party/clspv/gn/llvm/sources/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-24T18:05:15Z",
+      "side": 1,
+      "message": "```suggestion\n    \":clspv_llvm_lib_transforms_utils\",\n    \"$clspv_gn_dir/llvm/tablegen:IntrinsicsAMDGPU\",\n```",
+      "revId": "ea3fd57a8250985ad2d01f620099d4cd5e329cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "592b0076_b0d2a62d",
+        "filename": "third_party/clspv/gn/llvm/sources/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-24T18:05:15Z",
+      "side": 1,
+      "message": "```suggestion\n    \":clspv_llvm_lib_transforms_utils\",\n    \"$clspv_gn_dir/llvm/tablegen:IntrinsicsAArch64\",\n    \"$clspv_gn_dir/llvm/tablegen:IntrinsicsAMDGPU\",\n    \"$clspv_gn_dir/llvm/tablegen:IntrinsicsWebAssembly\",\n```",
+      "revId": "ea3fd57a8250985ad2d01f620099d4cd5e329cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
