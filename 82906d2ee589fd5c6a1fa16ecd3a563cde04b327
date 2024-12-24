@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5e23cb_69d626cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-24T13:19:09Z",
+      "side": 1,
+      "message": "LGTM. btw you will need two reviewers\u0027 approvals for this CL to be landed.",
+      "revId": "82906d2ee589fd5c6a1fa16ecd3a563cde04b327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a23e34a_d1629a04",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 9
+      },
+      "lineNbr": 2512,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2024-12-24T13:19:09Z",
+      "side": 1,
+      "message": "Need to remove the check here as well. Since we already do so in `setupDrawImpl`. Sorry I missed this.",
+      "range": {
+        "startLine": 2512,
+        "startChar": 19,
+        "endLine": 2512,
+        "endChar": 42
+      },
+      "revId": "82906d2ee589fd5c6a1fa16ecd3a563cde04b327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
