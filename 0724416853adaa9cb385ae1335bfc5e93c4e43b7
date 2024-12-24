@@ -1233,6 +1233,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bcc62a9_e9fb0e0d",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 2914,
+      "author": {
+        "id": 3314858
+      },
+      "writtenOn": "2024-12-24T13:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eea8e53_c5cf735c",
+      "range": {
+        "startLine": 2914,
+        "startChar": 11,
+        "endLine": 2914,
+        "endChar": 34
+      },
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3af711d1_448e3c2a",
@@ -1317,6 +1341,30 @@
           ]
         }
       ],
+      "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df574224_451be5e5",
+        "filename": "src/libANGLE/renderer/metal/mtl_command_buffer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3314858
+      },
+      "writtenOn": "2024-12-24T13:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31fef85b_4ce30ba1",
+      "range": {
+        "startLine": 64,
+        "startChar": 63,
+        "endLine": 64,
+        "endChar": 83
+      },
       "revId": "0724416853adaa9cb385ae1335bfc5e93c4e43b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
