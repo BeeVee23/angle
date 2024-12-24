@@ -9,6 +9,8 @@
 //   Declares ANGLE-specific enums classes for EGLenums and functions operating
 //   on them.
 
+#undef Status
+#undef None
 #ifndef COMMON_PACKEDEGLENUMS_AUTOGEN_H_
 #define COMMON_PACKEDEGLENUMS_AUTOGEN_H_
 

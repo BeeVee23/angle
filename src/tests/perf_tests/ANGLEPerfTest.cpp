@@ -883,6 +883,15 @@ void ANGLERenderTest::SetUp()
 
     mOSWindow = OSWindow::New();
 
+    // Indicates CL and this setup is not necessary
+    if (mTestParams.isCL)
+    {
+        initializeBenchmark();
+        ANGLEPerfTest::SetUp();
+        initPerfCounters();
+        return;
+    }
+
     if (!mGLWindow)
     {
         skipTest("!mGLWindow");
@@ -1205,7 +1214,7 @@ void ANGLERenderTest::step()
     // Clear events that the application did not process from this frame
     Event event;
     bool closed = false;
-    while (popEvent(&event))
+    while (!mTestParams.isCL && popEvent(&event))
     {
         // If the application did not catch a close event, close now
         if (event.Type == Event::EVENT_CLOSED)
@@ -1231,10 +1240,13 @@ void ANGLERenderTest::step()
             updatePerfCounters();
             mGLWindow->swap();
         }
-        mOSWindow->messageLoop();
+        if (!mTestParams.isCL)
+        {
+            mOSWindow->messageLoop();
+        }
 
 #if defined(ANGLE_ENABLE_ASSERTS)
-        if (!gRetraceMode)
+        if (!gRetraceMode && !mTestParams.isCL)
         {
             EXPECT_EQ(static_cast<GLenum>(GL_NO_ERROR), glGetError());
         }
@@ -1316,7 +1328,7 @@ void ANGLERenderTest::startTest()
 void ANGLERenderTest::finishTest()
 {
     if (mTestParams.eglParameters.deviceType != EGL_PLATFORM_ANGLE_DEVICE_TYPE_NULL_ANGLE &&
-        !gNoFinish && !gRetraceMode)
+        !gNoFinish && !gRetraceMode && !mTestParams.isCL)
     {
         FinishAndCheckForContextLoss();
     }
