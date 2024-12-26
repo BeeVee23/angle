@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e79047_0f7c1d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185209
+      },
+      "writtenOn": "2024-12-26T17:02:17Z",
+      "side": 1,
+      "message": "This change is breaking the roll of Angle into Skia. See error here, https://logs.chromium.org/logs/skia/6e1b4ba58d32be11/+/steps/gn_gen/0/stdout",
+      "revId": "4abc704df420b7f3fb6dbe35c39c7f60cfdaac3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
