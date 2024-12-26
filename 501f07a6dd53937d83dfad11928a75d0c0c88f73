@@ -34,6 +34,24 @@
       "parentUuid": "6dbe6b0a_804c0845",
       "revId": "501f07a6dd53937d83dfad11928a75d0c0c88f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af53b877_01d86652",
+        "filename": "third_party/clspv/gn/llvm/sources/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 3191545
+      },
+      "writtenOn": "2024-12-26T06:04:40Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "6dbe6b0a_804c0845",
+      "revId": "501f07a6dd53937d83dfad11928a75d0c0c88f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
