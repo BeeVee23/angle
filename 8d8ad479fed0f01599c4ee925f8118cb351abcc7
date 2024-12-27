@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6384d9_3e45d669",
+        "filename": "src/libANGLE/CLContext.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T13:39:57Z",
+      "side": 1,
+      "message": "FWIW, in a follow up you might want to cache these `supports*` expressions so the validation doesn\u0027t reevaluate them over and over.",
+      "revId": "8d8ad479fed0f01599c4ee925f8118cb351abcc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21bece6_d2c4e70e",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3091,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T13:39:57Z",
+      "side": 1,
+      "message": "nit: we try to avoid contractions, they just make the code harder to read.\n\n```suggestion\n    const bool isImage2dFromBuffer \u003d\n```",
+      "revId": "8d8ad479fed0f01599c4ee925f8118cb351abcc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
