@@ -329,6 +329,7 @@
                 <enum name="EGL_VULKAN_DEVICE_EXTENSIONS_ANGLE"/>
                 <enum name="EGL_VULKAN_FEATURES_ANGLE"/>
                 <enum name="EGL_VULKAN_QUEUE_ANGLE"/>
+                <enum name="EGL_VULKAN_QUEUE_MUTEX_ANGLE"/>
                 <enum name="EGL_VULKAN_QUEUE_FAMILIY_INDEX_ANGLE"/>
                 <enum name="EGL_VULKAN_GET_INSTANCE_PROC_ADDR"/>
             </require>
@@ -642,6 +643,7 @@
         <enum value="0x34AD" name="EGL_VULKAN_DEVICE_EXTENSIONS_ANGLE"/>
         <enum value="0x34AE" name="EGL_VULKAN_FEATURES_ANGLE"/>
         <enum value="0x34AF" name="EGL_VULKAN_QUEUE_ANGLE"/>
+        <enum value="0x34F3" name="EGL_VULKAN_QUEUE_MUTEX_ANGLE"/>
     </enums>
     <enums namespace="EGL" start="0x34D0" end="0x34DF" vendor="ANGLE">
         <enum value="0x34D0" name="EGL_VULKAN_QUEUE_FAMILIY_INDEX_ANGLE"/>

@@ -18,6 +18,12 @@ declare_args() {
 
   # Enable Vulkan GPU trace event capability
   angle_enable_vulkan_gpu_trace_events = false
+
+  # To support sharing VkQueue with Chromium, make sure the mutex used to
+  # protect it is shareable; it will be std::mutex instead of
+  # angle::SimpleMutex. Chromium's DrDC would use the VkQueue simultaneously
+  # with ANGLE.
+  angle_use_shareable_vulkan_queue_mutex = build_with_chromium
 }
 
 declare_args() {
@@ -71,6 +77,9 @@ config("angle_vulkan_backend_config") {
   }
   if (angle_enable_vulkan_api_dump_layer) {
     defines += [ "ANGLE_ENABLE_VULKAN_API_DUMP_LAYER" ]
+  }
+  if (angle_use_shareable_vulkan_queue_mutex) {
+    defines += [ "ANGLE_USE_SHAREABLE_VULKAN_QUEUE_MUTEX=1" ]
   }
 
   defines += [ "ANGLE_ENABLE_VULKAN_SHARED_RING_BUFFER_CMD_ALLOC=" +

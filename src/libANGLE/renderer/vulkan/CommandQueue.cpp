@@ -601,7 +601,7 @@ CommandQueue::~CommandQueue() = default;
 
 void CommandQueue::destroy(Context *context)
 {
-    std::lock_guard<angle::SimpleMutex> queueSubmitLock(mQueueSubmitMutex);
+    std::lock_guard<QueueSubmitMutexType> queueSubmitLock(mQueueSubmitMutex);
     std::lock_guard<angle::SimpleMutex> cmdCompleteLock(mCmdCompleteMutex);
     std::lock_guard<angle::SimpleMutex> cmdReleaseLock(mCmdReleaseMutex);
 
@@ -624,7 +624,7 @@ angle::Result CommandQueue::init(Context *context,
                                  bool enableProtectedContent,
                                  uint32_t queueCount)
 {
-    std::lock_guard<angle::SimpleMutex> queueSubmitLock(mQueueSubmitMutex);
+    std::lock_guard<QueueSubmitMutexType> queueSubmitLock(mQueueSubmitMutex);
     std::lock_guard<angle::SimpleMutex> cmdCompleteLock(mCmdCompleteMutex);
     std::lock_guard<angle::SimpleMutex> cmdReleaseLock(mCmdReleaseMutex);
 
@@ -645,12 +645,21 @@ angle::Result CommandQueue::init(Context *context,
     return angle::Result::Continue;
 }
 
+std::mutex *CommandQueue::getShareableQueueMutex() const
+{
+#ifdef ANGLE_USE_SHAREABLE_VULKAN_QUEUE_MUTEX
+    return &mQueueSubmitMutex;
+#else
+    return nullptr;
+#endif
+}
+
 void CommandQueue::handleDeviceLost(Renderer *renderer)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::handleDeviceLost");
     VkDevice device = renderer->getDevice();
     // Hold all locks while clean up mInFlightCommands.
-    std::lock_guard<angle::SimpleMutex> queueSubmitLock(mQueueSubmitMutex);
+    std::lock_guard<QueueSubmitMutexType> queueSubmitLock(mQueueSubmitMutex);
     std::lock_guard<angle::SimpleMutex> cmdCompleteLock(mCmdCompleteMutex);
     std::lock_guard<angle::SimpleMutex> cmdReleaseLock(mCmdReleaseMutex);
 
@@ -745,7 +754,7 @@ angle::Result CommandQueue::waitIdle(Context *context, uint64_t timeout)
     // Fill the local variable with lock
     ResourceUse use;
     {
-        std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
+        std::lock_guard<QueueSubmitMutexType> lock(mQueueSubmitMutex);
         if (mInFlightCommands.empty())
         {
             return angle::Result::Continue;
@@ -831,7 +840,7 @@ angle::Result CommandQueue::submitCommands(Context *context,
                                            const QueueSerial &submitQueueSerial)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::submitCommands");
-    std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
+    std::lock_guard<QueueSubmitMutexType> lock(mQueueSubmitMutex);
     Renderer *renderer = context->getRenderer();
     VkDevice device    = renderer->getDevice();
 
@@ -897,7 +906,7 @@ angle::Result CommandQueue::queueSubmitOneOff(Context *context,
                                               VkPipelineStageFlags waitSemaphoreStageMask,
                                               const QueueSerial &submitQueueSerial)
 {
-    std::unique_lock<angle::SimpleMutex> lock(mQueueSubmitMutex);
+    std::unique_lock<QueueSubmitMutexType> lock(mQueueSubmitMutex);
     DeviceScoped<CommandBatch> scopedBatch(context->getDevice());
     CommandBatch &batch = scopedBatch.get();
     batch.setQueueSerial(submitQueueSerial);
@@ -1007,20 +1016,20 @@ angle::Result CommandQueue::queueSubmitLocked(Context *context,
 VkResult CommandQueue::queuePresent(egl::ContextPriority contextPriority,
                                     const VkPresentInfoKHR &presentInfo)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
+    std::lock_guard<QueueSubmitMutexType> lock(mQueueSubmitMutex);
     VkQueue queue = getQueue(contextPriority);
     return vkQueuePresentKHR(queue, &presentInfo);
 }
 
 const angle::VulkanPerfCounters CommandQueue::getPerfCounters() const
 {
-    std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
+    std::lock_guard<QueueSubmitMutexType> lock(mQueueSubmitMutex);
     return mPerfCounters;
 }
 
 void CommandQueue::resetPerFramePerfCounters()
 {
-    std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
+    std::lock_guard<QueueSubmitMutexType> lock(mQueueSubmitMutex);
     mPerfCounters.commandQueueSubmitCallsPerFrame = 0;
     mPerfCounters.vkQueueSubmitCallsPerFrame      = 0;
 }

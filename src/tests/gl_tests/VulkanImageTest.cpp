@@ -124,6 +124,16 @@ TEST_P(VulkanImageTest, DeviceVulkan)
     VkQueue queue = reinterpret_cast<VkQueue>(result);
     EXPECT_NE(queue, static_cast<VkQueue>(VK_NULL_HANDLE));
 
+    EXPECT_EGL_TRUE(eglQueryDeviceAttribEXT(device, EGL_VULKAN_QUEUE_MUTEX_ANGLE, &result));
+    std::mutex *queueMutex = reinterpret_cast<std::mutex *>(result);
+    if (queueMutex != nullptr)
+    {
+        // The queue mutex is nullptr on non-Chromium builds.  When it is not nullptr, verify it is
+        // a valid mutex by locking and unlocking it.
+        queueMutex->lock();
+        queueMutex->unlock();
+    }
+
     EXPECT_EGL_TRUE(eglQueryDeviceAttribEXT(device, EGL_VULKAN_QUEUE_FAMILIY_INDEX_ANGLE, &result));
 
     {

@@ -25,6 +25,12 @@ namespace rx
 {
 namespace vk
 {
+#ifdef ANGLE_USE_SHAREABLE_VULKAN_QUEUE_MUTEX
+using QueueSubmitMutexType = std::mutex;
+#else
+using QueueSubmitMutexType = angle::SimpleMutex;
+#endif
+
 class ExternalFence;
 using SharedExternalFence = std::shared_ptr<ExternalFence>;
 
@@ -303,6 +309,7 @@ class CommandQueue : angle::NonCopyable
     }
 
     VkQueue getQueue(egl::ContextPriority priority) const { return mQueueMap.getQueue(priority); }
+    std::mutex *getShareableQueueMutex() const;
 
     Serial getLastSubmittedSerial(SerialIndex index) const { return mLastSubmittedSerials[index]; }
 
@@ -456,7 +463,7 @@ class CommandQueue : angle::NonCopyable
     // Warning: Mutexes must be locked in the order as declared below.
     // Protect multi-thread access to mInFlightCommands.push/back and ensure ordering of submission.
     // Also protects mPerfCounters.
-    mutable angle::SimpleMutex mQueueSubmitMutex;
+    mutable QueueSubmitMutexType mQueueSubmitMutex;
     // Protect multi-thread access to mInFlightCommands.pop/front and
     // mFinishedCommandBatches.push/back.
     angle::SimpleMutex mCmdCompleteMutex;

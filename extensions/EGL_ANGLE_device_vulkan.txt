@@ -9,6 +9,7 @@ Name Strings
 Contributors
 
     Peng Huang  (penghuang 'at' google.com)
+    Shahbaz Youssefi  (syoussefi 'at' google.com)
 
 Contact
 
@@ -67,6 +68,7 @@ New Tokens
         EGL_VULKAN_DEVICE_EXTENSIONS_ANGLE   0x34AD
         EGL_VULKAN_FEATURES_ANGLE            0x34AE
         EGL_VULKAN_QUEUE_ANGLE               0x34AF
+        EGL_VULKAN_QUEUE_MUTEX_ANGLE         0x34F3
         EGL_VULKAN_QUEUE_FAMILIY_INDEX_ANGLE 0x34D0
         EGL_VULKAN_GET_INSTANCE_PROC_ADDR    0x34D1
 
@@ -142,6 +144,16 @@ Changes to section 3.2 (Devices)
     associated with a Vulkan device and <attribute> is EGL_VULKAN_QUEUE_ANGLE,
     EGL_BAD_ATTRIBUTE is returned, and <value> is left unchanged.
 
+    <attribute> may be EGL_VULKAN_QUEUE_MUTEX_ANGLE.
+    On success, EGL_TRUE is returned, and a pointer to a valid std::mutex used
+    to protect the VkQueue handle as queried by EGL_VULKAN_QUEUE_ANGLE is
+    returned in <value>. If the queue mutex is not shareable (due to ANGLE
+    build flags), nullptr may be returned in <value> and the Vulkan queue must
+    not be used at the same time as GL. If the EGL device is not currently
+    associated with a Vulkan device and <attribute> is
+    EGL_VULKAN_QUEUE_MUTEX_ANGLE, EGL_BAD_ATTRIBUTE is returned, and <value> is
+    left unchanged.
+
     <attribute> may be EGL_VULKAN_QUEUE_FAMILIY_INDEX_ANGLE.
     On success, EGL_TRUE is returned, and the Vulkan queue familiy index
     corresponding to the EGL device is returned in <value>. If the EGL device
@@ -164,3 +176,5 @@ Revision History
 
     Version 1, Oct 28, 2021 (Peng Huang)
         - Initial Draft
+    Version 2, Dec 27, 2024 (Shahbaz Youssefi)
+        - Add EGL_VULKAN_QUEUE_MUTEX_ANGLE

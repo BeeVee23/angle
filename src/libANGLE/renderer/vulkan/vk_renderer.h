@@ -294,6 +294,7 @@ class Renderer : angle::NonCopyable
     }
 
     VkQueue getQueue(egl::ContextPriority priority) { return mCommandQueue.getQueue(priority); }
+    std::mutex *getShareableQueueMutex() { return mCommandQueue.getShareableQueueMutex(); }
 
     // This command buffer should be submitted immediately via queueSubmitOneOff.
     angle::Result getCommandBufferOneOff(vk::Context *context,
