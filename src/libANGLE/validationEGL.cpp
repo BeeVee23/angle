@@ -7126,6 +7126,20 @@ bool ValidateQueryDmaBufModifiersEXT(ValidationContext const *val,
     return true;
 }
 
+bool ValidateLockVulkanQueueANGLE(const ValidationContext *val, const egl::Display *display)
+{
+    // To minimize the overhead of this entry point, only the display is validated.
+    ANGLE_VALIDATION_TRY(ValidateDisplay(val, display));
+    return true;
+}
+
+bool ValidateUnlockVulkanQueueANGLE(const ValidationContext *val, const egl::Display *display)
+{
+    // To minimize the overhead of this entry point, only the display is validated.
+    ANGLE_VALIDATION_TRY(ValidateDisplay(val, display));
+    return true;
+}
+
 bool ValidateAcquireExternalContextANGLE(const ValidationContext *val,
                                          const egl::Display *display,
                                          SurfaceID drawAndReadPacked)
