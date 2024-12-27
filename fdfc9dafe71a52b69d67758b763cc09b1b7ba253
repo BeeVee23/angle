@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff107f03_77a6163a",
+        "filename": "src/tests/gl_tests/GetImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T14:17:52Z",
+      "side": 1,
+      "message": "Based on the failure on desktop GPUs, the `glCompressedTexImage2D` call above has likely failed. Don\u0027t know why though, you do have the skip based on `GL_OES_compressed_ETC1_RGB8_texture` ...\n\n```suggestion\n    }\n    EXPECT_GL_NO_ERROR();\n```",
+      "revId": "fdfc9dafe71a52b69d67758b763cc09b1b7ba253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c27219_af2b1223",
+        "filename": "src/tests/gl_tests/GetImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T14:17:52Z",
+      "side": 1,
+      "message": "```suggestion\n    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kExtensionName));\n```",
+      "revId": "fdfc9dafe71a52b69d67758b763cc09b1b7ba253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af57126_d86a4084",
+        "filename": "src/tests/gl_tests/GetImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T14:17:52Z",
+      "side": 1,
+      "message": "```suggestion\n    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kExtensionName));\n```",
+      "revId": "fdfc9dafe71a52b69d67758b763cc09b1b7ba253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
