@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fdbdb2_b210b435",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T14:51:20Z",
+      "side": 1,
+      "message": "@cnorthrop@google.com Are there any concerns about not being able to build the capture/replay tool without enabling CL support in ANGLE?",
+      "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729beffd_fbc38fe3",
+        "filename": "src/common/PackedEnums.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T14:51:20Z",
+      "side": 1,
+      "message": "Could this be done in a file that\u0027s conditionally built with CL? Just to avoid affecting the non-CL builds (like with Chromium)",
+      "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4c1c01_260132c3",
+        "filename": "src/common/gen_packed_gl_enums.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T14:51:20Z",
+      "side": 1,
+      "message": "Shouldn\u0027t need these; the x11 headers are supposed to be contained to a few cpp files in a controlled way. What\u0027s changing that?",
+      "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be0ac37_602976a5",
+        "filename": "src/libANGLE/CLBitField.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T14:51:20Z",
+      "side": 1,
+      "message": "This function shouldn\u0027t be a member of `BitField`, `get()` is public, and `BF` is passed in directly anyway. Is this even used?\n\n```suggestion\n    std::ostream \u0026operator\u003c\u003c(std::ostream \u0026os, const BitField \u0026BF)\n```",
+      "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66bf4e04_60f531d0",
+        "filename": "src/libANGLE/capture/FrameCapture.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T14:51:20Z",
+      "side": 1,
+      "message": "Might be a good idea to split the non-shared members into a GL and CL struct to make it cleaner (instead of prefixing the members with `mCL`)",
+      "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
