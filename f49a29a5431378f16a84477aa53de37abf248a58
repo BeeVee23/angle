@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e509a3_680ac5f3",
+        "filename": "tools/ubsan/ignorelist.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-27T19:52:55Z",
+      "side": 1,
+      "message": "Is `fun` a special keyword?",
+      "revId": "f49a29a5431378f16a84477aa53de37abf248a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
