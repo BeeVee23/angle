@@ -70,6 +70,30 @@
       },
       "revId": "7f2147346753e65457b28af4d3d63d6af45e2785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe4bb1d_7674acf3",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T14:31:32Z",
+      "side": 1,
+      "message": "I suggest not constraining this to any vendor, unless something about AMD provides more guarantees in terms of precision or something?",
+      "parentUuid": "b38642a8_b393280a",
+      "range": {
+        "startLine": 292,
+        "startChar": 29,
+        "endLine": 292,
+        "endChar": 42
+      },
+      "revId": "7f2147346753e65457b28af4d3d63d6af45e2785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
