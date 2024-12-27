@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51a0d2c0_85496ae7",
+        "filename": "src/libANGLE/renderer/vulkan/CLContextVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T12:57:52Z",
+      "side": 1,
+      "message": "`mDescriptorSetMutex` would be better",
+      "parentUuid": "d2dca931_3268ed32",
+      "revId": "ce55753da1f7d7b8f9b479bc54437cf2e27e6a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "374ec806_5d5d38b4",
         "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
         "patchSetId": 1
