@@ -172,6 +172,7 @@ VulkanHelper::~VulkanHelper()
 
             mDevice        = VK_NULL_HANDLE;
             mGraphicsQueue = VK_NULL_HANDLE;
+            mGraphicsQueueMutex = nullptr;
         }
 
         if (mInstance != VK_NULL_HANDLE)
@@ -402,6 +403,10 @@ void VulkanHelper::initializeFromANGLE()
     EXPECT_EGL_TRUE(eglQueryDeviceAttribEXT(device, EGL_VULKAN_QUEUE_ANGLE, &result));
     mGraphicsQueue = reinterpret_cast<VkQueue>(result);
     EXPECT_NE(mGraphicsQueue, static_cast<VkQueue>(VK_NULL_HANDLE));
+
+    EXPECT_EGL_TRUE(eglQueryDeviceAttribEXT(device, EGL_VULKAN_QUEUE_MUTEX_ANGLE, &result));
+    mGraphicsQueueMutex = reinterpret_cast<std::mutex *>(result);
+    // The queue mutex may be nullptr on builds where it is not shareable.
 
     EXPECT_EGL_TRUE(eglQueryDeviceAttribEXT(device, EGL_VULKAN_QUEUE_FAMILIY_INDEX_ANGLE, &result));
     mGraphicsQueueFamilyIndex = static_cast<uint32_t>(result);
@@ -926,6 +931,7 @@ void VulkanHelper::releaseImageAndSignalSemaphore(VkImage image,
     };
     constexpr uint32_t submitCount = std::extent<decltype(submits)>();
 
+    std::unique_lock<std::mutex> queueLock = getGraphicsQueueLock();
     const VkFence fence = VK_NULL_HANDLE;
     result              = vkQueueSubmit(mGraphicsQueue, submitCount, submits, fence);
     ASSERT(result == VK_SUCCESS);
@@ -955,6 +961,7 @@ void VulkanHelper::signalSemaphore(VkSemaphore semaphore)
     };
     constexpr uint32_t submitCount = std::extent<decltype(submits)>();
 
+    std::unique_lock<std::mutex> queueLock = getGraphicsQueueLock();
     const VkFence fence = VK_NULL_HANDLE;
     result              = vkQueueSubmit(mGraphicsQueue, submitCount, submits, fence);
     ASSERT(result == VK_SUCCESS);
@@ -1021,6 +1028,7 @@ void VulkanHelper::waitSemaphoreAndAcquireImage(VkImage image,
     };
     constexpr uint32_t submitCount = std::extent<decltype(submits)>();
 
+    std::unique_lock<std::mutex> queueLock = getGraphicsQueueLock();
     const VkFence fence = VK_NULL_HANDLE;
     result              = vkQueueSubmit(mGraphicsQueue, submitCount, submits, fence);
     ASSERT(result == VK_SUCCESS);
@@ -1181,12 +1189,15 @@ void VulkanHelper::readPixels(VkImage srcImage,
     };
     constexpr uint32_t submitCount = std::extent<decltype(submits)>();
 
-    const VkFence fence = VK_NULL_HANDLE;
-    result              = vkQueueSubmit(mGraphicsQueue, submitCount, submits, fence);
-    ASSERT(result == VK_SUCCESS);
+    {
+        std::unique_lock<std::mutex> queueLock = getGraphicsQueueLock();
+        const VkFence fence                    = VK_NULL_HANDLE;
+        result = vkQueueSubmit(mGraphicsQueue, submitCount, submits, fence);
+        ASSERT(result == VK_SUCCESS);
 
-    result = vkQueueWaitIdle(mGraphicsQueue);
-    ASSERT(result == VK_SUCCESS);
+        result = vkQueueWaitIdle(mGraphicsQueue);
+        ASSERT(result == VK_SUCCESS);
+    }
 
     vkFreeCommandBuffers(mDevice, mCommandPool, commandBufferCount, commandBuffers);
 
@@ -1398,12 +1409,15 @@ void VulkanHelper::writePixels(VkImage dstImage,
     };
     constexpr uint32_t submitCount = std::extent<decltype(submits)>();
 
-    const VkFence fence = VK_NULL_HANDLE;
-    result              = vkQueueSubmit(mGraphicsQueue, submitCount, submits, fence);
-    ASSERT(result == VK_SUCCESS);
+    {
+        std::unique_lock<std::mutex> queueLock = getGraphicsQueueLock();
+        const VkFence fence                    = VK_NULL_HANDLE;
+        result = vkQueueSubmit(mGraphicsQueue, submitCount, submits, fence);
+        ASSERT(result == VK_SUCCESS);
 
-    result = vkQueueWaitIdle(mGraphicsQueue);
-    ASSERT(result == VK_SUCCESS);
+        result = vkQueueWaitIdle(mGraphicsQueue);
+        ASSERT(result == VK_SUCCESS);
+    }
 
     vkFreeCommandBuffers(mDevice, mCommandPool, commandBufferCount, commandBuffers);
     vkDestroyBuffer(mDevice, stagingBuffer, nullptr);

@@ -8,6 +8,8 @@
 #ifndef ANGLE_TESTS_TESTUTILS_VULKANHELPER_H_
 #define ANGLE_TESTS_TESTUTILS_VULKANHELPER_H_
 
+#include <mutex>
+
 #include "common/angleutils.h"
 #include "common/vulkan/vk_headers.h"
 #include "vulkan/vulkan_fuchsia_ext.h"
@@ -28,6 +30,14 @@ class VulkanHelper
     VkPhysicalDevice getPhysicalDevice() const { return mPhysicalDevice; }
     VkDevice getDevice() const { return mDevice; }
     VkQueue getGraphicsQueue() const { return mGraphicsQueue; }
+    std::unique_lock<std::mutex> getGraphicsQueueLock() const
+    {
+        if (mGraphicsQueueMutex == nullptr)
+        {
+            return std::unique_lock<std::mutex>();
+        }
+        return std::unique_lock<std::mutex>(*mGraphicsQueueMutex);
+    }
 
     VkResult createImage2D(VkFormat format,
                            VkImageCreateFlags createFlags,
@@ -141,6 +151,7 @@ class VulkanHelper
     VkPhysicalDevice mPhysicalDevice = VK_NULL_HANDLE;
     VkDevice mDevice                 = VK_NULL_HANDLE;
     VkQueue mGraphicsQueue           = VK_NULL_HANDLE;
+    std::mutex *mGraphicsQueueMutex  = nullptr;
     VkCommandPool mCommandPool       = VK_NULL_HANDLE;
 
     VkPhysicalDeviceMemoryProperties mMemoryProperties = {};
