@@ -16,6 +16,23 @@
       "message": "adding shabi since he added this test",
       "revId": "118ecf5ccaed3032ce028d867597b98924ac992e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f0e71c_677ade89",
+        "filename": "src/tests/egl_tests/EGLFeatureControlTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T15:05:07Z",
+      "side": 1,
+      "message": "May be simpler to find some other feature to disable, something a little less at-the-root-of-everything",
+      "revId": "118ecf5ccaed3032ce028d867597b98924ac992e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
