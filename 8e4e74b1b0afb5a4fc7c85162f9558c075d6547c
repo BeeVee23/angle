@@ -16,6 +16,74 @@
       "message": "Here are failed `BlockingOnSubmitCPUThrottling` tests if not use the `waitFenceUnlocked()`: https://chromium-review.googlesource.com/c/angle/angle/+/6098256/2..3?checksPatchset\u003d2\u0026tab\u003dchecks",
       "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22437b14_f4e873c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T13:36:01Z",
+      "side": 1,
+      "message": "👍 Not a fan of the non-locality of lock/unlock, but `waitFenceUnlocked` already exists they way it is.",
+      "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928fb7ec_c1041609",
+        "filename": "src/tests/egl_tests/EGLSyncTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T13:36:01Z",
+      "side": 1,
+      "message": "```suggestion\n    // `kInFlightCommandsLimit` should be less than the internal driver limit, otherwise test will\n```",
+      "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27beba1_ec960b8d",
+        "filename": "src/tests/egl_tests/EGLSyncTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T13:36:01Z",
+      "side": 1,
+      "message": "Typo?\n\n```suggestion\n    bool isSyncWaitThreadReady \u003d false;\n```",
+      "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad8fe5b_2d23f8e4",
+        "filename": "src/tests/egl_tests/EGLSyncTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-27T13:36:01Z",
+      "side": 1,
+      "message": "Heavy on CPU or GPU? If the latter, FYI we usually use a costly shader with fewer draws, see `kCostlyFS` in `TimerQueriesTest.cpp`. Either way works.",
+      "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
