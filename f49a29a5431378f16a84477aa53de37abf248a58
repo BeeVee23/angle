@@ -16,6 +16,24 @@
       "message": "Is `fun` a special keyword?",
       "revId": "f49a29a5431378f16a84477aa53de37abf248a58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b623cf6_93eb0199",
+        "filename": "tools/ubsan/ignorelist.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-28T03:10:50Z",
+      "side": 1,
+      "message": "I guess that means `function`. I copied this from an entry made in the chromium repo.",
+      "parentUuid": "a1e509a3_680ac5f3",
+      "revId": "f49a29a5431378f16a84477aa53de37abf248a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
