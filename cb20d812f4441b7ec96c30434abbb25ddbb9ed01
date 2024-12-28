@@ -16,6 +16,24 @@
       "message": "Classic bug here, `ASSERT(x)` is `#define`d to `((void)0)` in no-assert builds, i.e. `x` is not executed. So the `mPrintfBuffer-\u003erelease()` call is missing from no-assert builds.",
       "revId": "cb20d812f4441b7ec96c30434abbb25ddbb9ed01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d665033_8d821481",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-28T01:11:16Z",
+      "side": 1,
+      "message": "Argh...good catch. Updated.",
+      "parentUuid": "cee8151c_4348a854",
+      "revId": "cb20d812f4441b7ec96c30434abbb25ddbb9ed01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
