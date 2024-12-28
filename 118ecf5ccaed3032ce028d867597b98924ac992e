@@ -51,6 +51,24 @@
       "parentUuid": "a7f0e71c_677ade89",
       "revId": "118ecf5ccaed3032ce028d867597b98924ac992e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d48dd3_1e0c5ecd",
+        "filename": "src/tests/egl_tests/EGLFeatureControlTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-28T03:09:50Z",
+      "side": 1,
+      "message": "Actually never mind, every feature has some weirdness to it so the test can\u0027t really easily just assume x\u003d\u003ey, let\u0027s just go with your change.",
+      "parentUuid": "87c6bc50_9346e3cb",
+      "revId": "118ecf5ccaed3032ce028d867597b98924ac992e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
