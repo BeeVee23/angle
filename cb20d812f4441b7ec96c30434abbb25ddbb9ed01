@@ -34,6 +34,24 @@
       "parentUuid": "cee8151c_4348a854",
       "revId": "cb20d812f4441b7ec96c30434abbb25ddbb9ed01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de7f1c6_9d55013f",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-28T03:18:51Z",
+      "side": 1,
+      "message": "Uh... this was `ASSERT` before, now it\u0027s an `if`? If `release` is definitely expected to return `true`, you can still do `const bool wasLastUser \u003d mPrintBuffer-\u003erelease(); ASSERT(wasLastUser);` or something",
+      "parentUuid": "5d665033_8d821481",
+      "revId": "cb20d812f4441b7ec96c30434abbb25ddbb9ed01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
