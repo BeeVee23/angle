@@ -52,6 +52,24 @@
       "parentUuid": "5d665033_8d821481",
       "revId": "cb20d812f4441b7ec96c30434abbb25ddbb9ed01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae07987_786ae621",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2024-12-28T03:27:19Z",
+      "side": 1,
+      "message": "it should return true here -- like the suggestion -- will update.",
+      "parentUuid": "4de7f1c6_9d55013f",
+      "revId": "cb20d812f4441b7ec96c30434abbb25ddbb9ed01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
