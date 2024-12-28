@@ -34,6 +34,24 @@
       "parentUuid": "9f2def8b_7ffee9de",
       "revId": "632969b2e4417d74038a1c66fa559c3ca2d7cd99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54504897_786cb2c5",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2024-12-28T03:16:52Z",
+      "side": 1,
+      "message": "Yes, unfortunately some users still builds with C++17 (Android IIRC), so we force C++17 on some bots to avoid C++20 sneaking in",
+      "parentUuid": "9351a03d_1a2b6966",
+      "revId": "632969b2e4417d74038a1c66fa559c3ca2d7cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
