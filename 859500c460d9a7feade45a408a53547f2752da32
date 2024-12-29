@@ -22,6 +22,30 @@
       },
       "revId": "859500c460d9a7feade45a408a53547f2752da32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e96125_acca52ca",
+        "filename": "src/tests/gl_tests/VulkanUniformUpdatesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2024-12-29T13:53:19Z",
+      "side": 1,
+      "message": "for context, internal CI went -\n`fail almost every run -\u003e fail 1 in 5 -\u003e no failures`\nwith -\n`baseline -\u003e PS1 -\u003e PS2`",
+      "parentUuid": "46aec2b1_8c107043",
+      "range": {
+        "startLine": 609,
+        "startChar": 73,
+        "endLine": 609,
+        "endChar": 74
+      },
+      "revId": "859500c460d9a7feade45a408a53547f2752da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
