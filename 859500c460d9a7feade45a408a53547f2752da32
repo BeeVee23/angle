@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46aec2b1_8c107043",
+        "filename": "src/tests/gl_tests/VulkanUniformUpdatesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2024-12-29T12:35:09Z",
+      "side": 1,
+      "message": "i dont know what it is with this test but there was 1 run (out of many) where the color difference went \u003e 1. So reverted this back to 5 (why was this 5 to begin with?)\n\nany ideas as to why this particular test throws up such an issue?",
+      "range": {
+        "startLine": 609,
+        "startChar": 73,
+        "endLine": 609,
+        "endChar": 74
+      },
+      "revId": "859500c460d9a7feade45a408a53547f2752da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
