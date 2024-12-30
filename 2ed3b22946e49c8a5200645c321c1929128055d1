@@ -16,6 +16,24 @@
       "message": "How about we make this automatic? This function can return a new `PrimaryCommandBufferAccess` that bundles the CB and mutex together and locks the mutex already (so the CB is ready for recording). Then `Renderer::queueSubmitOneOff` would take `PrimaryCommandBufferAccess`, unlock the mutex automatically, and submit the CB.\n\nThen you could revert most of the scoping changes in this CL too.",
       "revId": "2ed3b22946e49c8a5200645c321c1929128055d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c0200b_1ac7febd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2024-12-30T19:19:15Z",
+      "side": 1,
+      "message": "+1 on this.",
+      "parentUuid": "f1eb1500_5a18e3c2",
+      "revId": "2ed3b22946e49c8a5200645c321c1929128055d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
