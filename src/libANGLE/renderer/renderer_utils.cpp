@@ -1397,7 +1397,10 @@ void ApplyFeatureOverrides(angle::FeatureSetBase *features,
                            const angle::FeatureOverrides &overrides)
 {
     features->overrideFeatures(overrides.enabled, true);
+    LogFeatureStatus(*features, overrides.enabled, true);
+
     features->overrideFeatures(overrides.disabled, false);
+    LogFeatureStatus(*features, overrides.disabled, false);
 
     // Override with environment as well.
     constexpr char kAngleFeatureOverridesEnabledEnvName[]  = "ANGLE_FEATURE_OVERRIDES_ENABLED";
