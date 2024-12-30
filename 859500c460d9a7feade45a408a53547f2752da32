@@ -111,6 +111,30 @@
       },
       "revId": "859500c460d9a7feade45a408a53547f2752da32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74441d81_fe817b08",
+        "filename": "src/tests/gl_tests/VulkanUniformUpdatesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2024-12-30T22:35:09Z",
+      "side": 1,
+      "message": "resolving this comment for now to let CQ go through",
+      "parentUuid": "d1ddc078_f591b4a0",
+      "range": {
+        "startLine": 609,
+        "startChar": 73,
+        "endLine": 609,
+        "endChar": 74
+      },
+      "revId": "859500c460d9a7feade45a408a53547f2752da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
