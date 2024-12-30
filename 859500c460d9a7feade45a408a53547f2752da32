@@ -46,6 +46,30 @@
       },
       "revId": "859500c460d9a7feade45a408a53547f2752da32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c847413_b9f30203",
+        "filename": "src/tests/gl_tests/VulkanUniformUpdatesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2024-12-30T22:25:19Z",
+      "side": 1,
+      "message": "Which platform does the test show flakiness? Does the internal CI run on a device that is not covered on ANGLE CI?",
+      "parentUuid": "84e96125_acca52ca",
+      "range": {
+        "startLine": 609,
+        "startChar": 73,
+        "endLine": 609,
+        "endChar": 74
+      },
+      "revId": "859500c460d9a7feade45a408a53547f2752da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
