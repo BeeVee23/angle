@@ -6437,6 +6437,12 @@ bool ValidateDupNativeFenceFDANDROID(const ValidationContext *val,
 
     ANGLE_VALIDATION_TRY(ValidateSync(val, display, sync));
 
+    if (display->getSync(sync)->getNativeFenceFD() == EGL_NO_NATIVE_FENCE_FD_ANDROID)
+    {
+        val->setError(EGL_BAD_PARAMETER, "Sync object cannot have no native fence FD.");
+        return false;
+    }
+
     return true;
 }
 
