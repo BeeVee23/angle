@@ -17,6 +17,7 @@
 namespace angle
 {
 
+// NOTE: this class is not thread-safe
 class MemoryBuffer final : NonCopyable
 {
   public:
@@ -28,6 +29,10 @@ class MemoryBuffer final : NonCopyable
 
     // On success, size will be equal to capacity.
     [[nodiscard]] bool resize(size_t size);
+    [[nodiscard]] bool invalidateAndReserve(size_t size);
+    [[nodiscard]] bool reserve(size_t size);
+    [[nodiscard]] bool append(const MemoryBuffer &other);
+    [[nodiscard]] bool appendRaw(const uint8_t *buffer, const size_t bufferSize);
     // Sets size bound by capacity.
     void setSize(size_t size)
     {
@@ -61,6 +66,8 @@ class MemoryBuffer final : NonCopyable
     void fill(uint8_t datum);
 
   private:
+    [[nodiscard]] bool resizeImpl(size_t newSize, bool copyOverPreviousData);
+
     size_t mSize     = 0;
     size_t mCapacity = 0;
     uint8_t *mData   = nullptr;
@@ -89,6 +96,8 @@ class ScratchBuffer final : NonCopyable
     void tick();
 
     void clear();
+
+    MemoryBuffer *getMemoryBuffer() { return &mScratchMemory; }
 
   private:
     bool getImpl(size_t requestedSize, MemoryBuffer **memoryBufferOut, Optional<uint8_t> initValue);

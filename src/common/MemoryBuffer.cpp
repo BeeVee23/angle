@@ -17,31 +17,24 @@ namespace angle
 // MemoryBuffer implementation.
 MemoryBuffer::~MemoryBuffer()
 {
-    clear();
+    if (mData)
+    {
+        free(mData);
+        mData = nullptr;
+    }
 }
 
-bool MemoryBuffer::resize(size_t size)
+bool MemoryBuffer::resizeImpl(size_t newSize, bool copyOverPreviousData)
 {
-    if (size == 0)
+    // If new size is within mCapacity, update mSize and return without reallocation
+    if (newSize <= mCapacity)
     {
-        if (mData)
-        {
-            free(mData);
-            mData     = nullptr;
-            mCapacity = 0;
-        }
-        mSize = 0;
+        mSize = newSize;
         return true;
     }
 
-    if (size == mCapacity)
-    {
-        mSize = size;
-        return true;
-    }
-
-    // Only reallocate if the size has changed.
-    uint8_t *newMemory = static_cast<uint8_t *>(malloc(sizeof(uint8_t) * size));
+    // New size exceeds mCapacity, need to reallocate
+    uint8_t *newMemory = static_cast<uint8_t *>(malloc(sizeof(uint8_t) * newSize));
     if (newMemory == nullptr)
     {
         return false;
@@ -49,14 +42,61 @@ bool MemoryBuffer::resize(size_t size)
 
     if (mData)
     {
-        // Copy the intersection of the old data and the new data
-        std::copy(mData, mData + std::min(mSize, size), newMemory);
+        if (copyOverPreviousData && mSize > 0)
+        {
+            // Copy the intersection of the old data and the new data
+            std::copy(mData, mData + mSize, newMemory);
+        }
         free(mData);
     }
 
     mData     = newMemory;
-    mCapacity = size;
-    mSize     = size;
+    mSize     = newSize;
+    mCapacity = newSize;
+
+    return true;
+}
+
+bool MemoryBuffer::resize(size_t size)
+{
+    return resizeImpl(size, true);
+}
+
+bool MemoryBuffer::invalidateAndReserve(size_t size)
+{
+    clear();
+    return reserve(size);
+}
+
+bool MemoryBuffer::reserve(size_t size)
+{
+    size_t originalSize = mSize;
+
+    if (!resizeImpl(size, true))
+    {
+        return false;
+    }
+
+    // Reserve affects mCapacity but shouldn't change mSize
+    mSize = originalSize;
+
+    return true;
+}
+
+bool MemoryBuffer::append(const MemoryBuffer &other)
+{
+    return appendRaw(other.mData, other.mSize);
+}
+
+bool MemoryBuffer::appendRaw(const uint8_t *buffer, const size_t bufferSize)
+{
+    if (!reserve(mSize + bufferSize))
+    {
+        return false;
+    }
+
+    std::memcpy(mData + mSize, buffer, bufferSize);
+    mSize += bufferSize;
 
     return true;
 }
