@@ -159,6 +159,30 @@
       },
       "revId": "859500c460d9a7feade45a408a53547f2752da32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c61ddb_cab5dc69",
+        "filename": "src/tests/gl_tests/VulkanUniformUpdatesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2024-12-31T02:24:53Z",
+      "side": 1,
+      "message": "\u003e I think the angle_white_box_tests is not ran on Android devices on ANGLE CI\n\nah, that explains things then. We just started running whitebox and unittests as part of internal CI on all of our platforms which is what exposed this flakiness. Thanks for looking into this but do you think it is worth having a bug that tracks enabling these on Android? it takes at most a few mins to run them on device\n\n\u003e I don\u0027t have an explanation on why the precision issue is more likely to happen on Android devices, comparing to on Linux, though\n\nno worries, thanks",
+      "parentUuid": "6e68ceae_5e0b7e1a",
+      "range": {
+        "startLine": 609,
+        "startChar": 73,
+        "endLine": 609,
+        "endChar": 74
+      },
+      "revId": "859500c460d9a7feade45a408a53547f2752da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
