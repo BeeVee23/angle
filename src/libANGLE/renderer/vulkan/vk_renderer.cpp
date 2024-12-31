@@ -1279,7 +1279,10 @@ size_t StorePipelineCacheVkChunks(vk::GlobalOps *globalOps,
         CacheDataHeader headerData = {};
         PackHeaderDataForPipelineCache(compressedDataCRC, static_cast<uint32_t>(cacheDataSize),
                                        chunkInfos.size(), chunkIndex, chunkInfo.crc, &headerData);
-        keyData.setSize(sizeof(CacheDataHeader) + chunkInfo.dataSize);
+        size_t newTotalSize = sizeof(CacheDataHeader) + chunkInfo.dataSize;
+        ASSERT(keyData.capacity() >= newTotalSize);
+        bool resizeResult = keyData.resize(newTotalSize);
+        ASSERT(resizeResult == true);
         memcpy(keyData.data(), &headerData, sizeof(CacheDataHeader));
         memcpy(keyData.data() + sizeof(CacheDataHeader), chunkInfo.data, chunkInfo.dataSize);
 

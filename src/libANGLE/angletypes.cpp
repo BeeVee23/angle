@@ -1061,8 +1061,8 @@ bool CompressBlob(const size_t cacheSize, const uint8_t *cacheData, MemoryBuffer
     uLong expectedCompressedSize = zlib_internal::GzipExpectedCompressedSize(uncompressedSize);
     uLong actualCompressedSize   = expectedCompressedSize;
 
-    // Allocate memory.
-    if (!compressedData->resize(expectedCompressedSize))
+    // Invalidate previous contents and reserve enough memory.
+    if (!compressedData->invalidateAndReserve(expectedCompressedSize))
     {
         ERR() << "Failed to allocate memory for compression";
         return false;
@@ -1079,7 +1079,8 @@ bool CompressBlob(const size_t cacheSize, const uint8_t *cacheData, MemoryBuffer
 
     // Trim to actual size.
     ASSERT(actualCompressedSize <= expectedCompressedSize);
-    compressedData->setSize(actualCompressedSize);
+    bool resizeResult = compressedData->resize(actualCompressedSize);
+    ASSERT(resizeResult == true);
 
     return true;
 }
@@ -1107,8 +1108,8 @@ bool DecompressBlob(const uint8_t *compressedData,
         return false;
     }
 
-    // Allocate enough memory.
-    if (!uncompressedData->resize(uncompressedSize))
+    // Invalidate previous contents and reserve enough memory.
+    if (!uncompressedData->invalidateAndReserve(uncompressedSize))
     {
         ERR() << "Failed to allocate memory for decompression";
         return false;
@@ -1125,8 +1126,9 @@ bool DecompressBlob(const uint8_t *compressedData,
     }
 
     // Trim to actual size.
-    ASSERT(destLen <= uncompressedSize);
-    uncompressedData->setSize(destLen);
+    ASSERT(destLen <= uncompressedData->capacity());
+    bool resizeResult = uncompressedData->resize(destLen);
+    ASSERT(resizeResult == true);
 
     return true;
 }
