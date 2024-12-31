@@ -241,6 +241,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29ec537f_9ef6a630",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2024-12-31T19:22:01Z",
+      "side": 1,
+      "message": "I did some experimenting with having this logic be in ```trace_fixture```. I found that unless I want to also edit the GL replay files (which I don\u0027t necessarily want to do), I won\u0027t be able to move this logic. This is because I define a new function ```SetupReplayCL```. If I want to use this function in ```trace_fixture```, I need to also have this function defined in the GL replay files. Using a compile time macro that is only defined in a CL replay doesn\u0027t work because ```trace_fixture.cpp``` doesn\u0027t have access to the macros defined in the replay files.\n\nA way around this is to change the look of replay files a bit to have ```SetupReplay()``` essentially act as (or directly call) ```SetupReplayCL()``` and move how I call ```InitReplay```. I will look into this more.",
+      "parentUuid": "55aa4bef_4b72941f",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
