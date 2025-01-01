@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "ab5dc762465c215d58c32a4e2193198452b3fa48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b91d062_e3c05e7f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-01T19:40:04Z",
+      "side": 1,
+      "message": "Please don\u0027t put vendor-specific logic here. Add two new ANGLE features for these instead, they can later be overriden if needed for example, and it\u0027s generally clearer/queryable why something is not enabled.",
+      "revId": "ab5dc762465c215d58c32a4e2193198452b3fa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46476f0b_9777c3f6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5344,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-01T19:40:04Z",
+      "side": 1,
+      "message": "This is kinda weird; retaining debug info should have nothing to do with vendors.\n\nI imagine you pay the cost in cache size for better in-the-field reports? Could this live downstream?",
+      "revId": "ab5dc762465c215d58c32a4e2193198452b3fa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148aa374_af3bc59d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-01T19:40:04Z",
+      "side": 1,
+      "message": "```suggestion\n    // This optimization is disabled for Samsung.\n```",
+      "revId": "ab5dc762465c215d58c32a4e2193198452b3fa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
