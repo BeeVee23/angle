@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1447a1a7_7a426076",
+        "filename": "src/common/PackedEnums.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-01T01:06:26Z",
+      "side": 1,
+      "message": "Resolved this by adding ```#if defined(ANGLE_ENABLE_CL)```",
+      "parentUuid": "729beffd_fbc38fe3",
+      "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe4c1c01_260132c3",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac21b659_ca2c5aa7",
+        "filename": "src/libANGLE/CLBitField.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-01T01:06:26Z",
+      "side": 1,
+      "message": "You\u0027re right. Removed it and added\n```\ntemplate \u003cParamType ParamT\u003e\nvoid WriteParamValueReplay(std::ostream \u0026os, const CallCapture \u0026call, cl::BitField value)\n{\n    os \u003c\u003c value.get();\n}\n```",
+      "parentUuid": "9be0ac37_602976a5",
+      "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66bf4e04_60f531d0",
@@ -82,6 +118,24 @@
       "writtenOn": "2024-12-27T14:51:20Z",
       "side": 1,
       "message": "Might be a good idea to split the non-shared members into a GL and CL struct to make it cleaner (instead of prefixing the members with `mCL`)",
+      "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ec1c25_05c2a552",
+        "filename": "src/libANGLE/capture/FrameCapture.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-01T01:06:26Z",
+      "side": 1,
+      "message": "Added ```ResourceTrackerCL``` which is similar to the GL specific ```ResourceTracker```.",
+      "parentUuid": "66bf4e04_60f531d0",
       "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
