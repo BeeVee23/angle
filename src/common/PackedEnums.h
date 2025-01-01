@@ -9,6 +9,10 @@
 #ifndef COMMON_PACKEDGLENUMS_H_
 #define COMMON_PACKEDGLENUMS_H_
 
+#if defined(ANGLE_ENABLE_CL)
+#    include "common/PackedCLEnums_autogen.h"
+#endif
+
 #include "common/PackedEGLEnums_autogen.h"
 #include "common/PackedGLEnums_autogen.h"
 
