@@ -207,6 +207,30 @@
       },
       "revId": "859500c460d9a7feade45a408a53547f2752da32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053b444b_6b3f55af",
+        "filename": "src/tests/gl_tests/VulkanUniformUpdatesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-01-02T18:53:37Z",
+      "side": 1,
+      "message": "\u003e do you think it is worth having a bug that tracks enabling these on Android?\n\nSure, I created a bug https://issuetracker.google.com/387312455.\n\n\u003e Maybe the reason for 5 is RGB565 backbuffer format?\n\nYes, that makes sense. I checked that the config picked for Android device in [FindEGLConfig](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/util/EGLWindow.cpp;l\u003d360;drc\u003db16d105fc63a7365d6809d5033cb1b2172d8d311) is indeed `redBits:5`, `greenBits:6`, `blueBits:5`.",
+      "parentUuid": "67014bc0_1bcb354d",
+      "range": {
+        "startLine": 609,
+        "startChar": 73,
+        "endLine": 609,
+        "endChar": 74
+      },
+      "revId": "859500c460d9a7feade45a408a53547f2752da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
