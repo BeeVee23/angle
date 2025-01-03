@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b355550a_b58ebf6f",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-03T20:18:41Z",
+      "side": 1,
+      "message": "Yes that makes more sense and I will change that in the next patchset. Truthfully I used ```LIBANGLE_CAPTURE_CL_AUTOGEN_H_``` because I wasn\u0027t sure if the X11 error was coming from this as well as other parts of the codebase. If it was, ```ANGLE_ENABLE_CL ``` wouldn\u0027t fix the issue. HOWEVER, now I know the error isn\u0027t coming from this, so I can use ```ANGLE_ENABLE_CL ```",
+      "parentUuid": "e0c6d094_0529f7bb",
+      "revId": "ea9e5937e4ad8b85fea5448f4b18a44791124c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "306d5d69_126632a4",
