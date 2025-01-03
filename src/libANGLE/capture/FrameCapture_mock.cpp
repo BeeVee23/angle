@@ -20,6 +20,8 @@ ParamBuffer::~ParamBuffer() {}
 ParamCapture::~ParamCapture() {}
 ResourceTracker::ResourceTracker() {}
 ResourceTracker::~ResourceTracker() {}
+ResourceTrackerCL::ResourceTrackerCL() {}
+ResourceTrackerCL::~ResourceTrackerCL() {}
 TrackedResource::TrackedResource() {}
 TrackedResource::~TrackedResource() {}
 StateResetHelper::StateResetHelper() {}

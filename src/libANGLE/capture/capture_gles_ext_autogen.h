@@ -13,6 +13,9 @@
 
 #include "common/PackedEnums.h"
 #include "libANGLE/capture/FrameCapture.h"
+#ifdef LIBANGLE_CAPTURE_CL_AUTOGEN_H_
+#    include "common/PackedCLEnums_autogen.h"
+#endif
 
 namespace gl
 {
