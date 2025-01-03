@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7e08a42_01b5915c",
+        "filename": "src/common/MemoryBuffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T19:49:24Z",
+      "side": 1,
+      "message": "This class is turning into `vector`. I feel like if we needed this functionality, we should have used `std::vector` or `angle::FastVector` or something instead.\n\nThe way the class originally was, it was providing a minimum-memory-used container for stuff (like cached blobs). I\u0027m honestly not sure if this changes that (because probably a new `MemoryBuffer` is used every time? It probably optimizes `ScratchBuffer`... which means `ScratchBuffer` was better off using vector instead of `MemoryBuffer`.\n\nSo I don\u0027t know what to think of this change, seems unnecessary?",
+      "revId": "be23a917915dbc1bf22184eca253b4e1ff08ba5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3542e3_d9aea4a5",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T19:49:24Z",
+      "side": 1,
+      "message": "Is this really necessary? Almost nothing is internally thread-safe (like, `vector`), it\u0027s implied IMO",
+      "revId": "be23a917915dbc1bf22184eca253b4e1ff08ba5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4adfe27b_f501f939",
         "filename": "src/common/MemoryBuffer.h",
         "patchSetId": 3
@@ -67,6 +101,57 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "0ec2e5a4_af3b6219",
+      "revId": "be23a917915dbc1bf22184eca253b4e1ff08ba5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b62514_f89950dc",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T19:49:24Z",
+      "side": 1,
+      "message": "\"Invalidate\" is not what\u0027s commonly used with these vector like objects, suggest `clearAnd...`",
+      "revId": "be23a917915dbc1bf22184eca253b4e1ff08ba5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11ddba6_53cc6a50",
+        "filename": "src/libANGLE/angletypes.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T19:49:24Z",
+      "side": 1,
+      "message": "This is not correct; it \"reserves\" memory sure, but `size()` is still 0. For all the caller knows, there is no usable memory after this call.\n\n`resize()` was the correct call.\n\n---\n\nIt\u0027s also unnecessary, the caller provides a fresh `MemoryBuffer`, so clearing it first doesn\u0027t do anything.",
+      "revId": "be23a917915dbc1bf22184eca253b4e1ff08ba5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9168c639_a99b38dd",
+        "filename": "src/libANGLE/angletypes.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T19:49:24Z",
+      "side": 1,
+      "message": "ditto",
       "revId": "be23a917915dbc1bf22184eca253b4e1ff08ba5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
