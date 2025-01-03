@@ -231,6 +231,30 @@
       },
       "revId": "859500c460d9a7feade45a408a53547f2752da32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b019a16_7052fb47",
+        "filename": "src/tests/gl_tests/VulkanUniformUpdatesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-03T14:01:01Z",
+      "side": 1,
+      "message": "\u003e I created a bug https://issuetracker.google.com/387312455\n👍\n\n\u003e the config picked for Android device in FindEGLConfig is indeed redBits:5, greenBits:6, blueBits:5\n\nsurprising, unless test explcitly asked for 565, the EGL config sort rules should have given us 8888 as the topmost config but i dont see this test asking for 565",
+      "parentUuid": "053b444b_6b3f55af",
+      "range": {
+        "startLine": 609,
+        "startChar": 73,
+        "endLine": 609,
+        "endChar": 74
+      },
+      "revId": "859500c460d9a7feade45a408a53547f2752da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
