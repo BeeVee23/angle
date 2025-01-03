@@ -359,6 +359,46 @@ void main()
     runSampleCoordinateTransformTest(kFS, true);
 }
 
+// Check if glclear will reture a framebuffer incomplete error when
+// attaching a CUBE_MAP texture with one face.
+TEST_P(CubeMapTextureTest, GlClearCheck)
+{
+    /* Test only supported for OpenGl ES 3.0 and higher version */
+    ANGLE_SKIP_TEST_IF(getClientMajorVersion() < 3);
+
+    int level;
+
+    /* Create 2x2 texture with 2 mip levels */
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_CUBE_MAP, texture);
+    glTexImage2D(GL_TEXTURE_CUBE_MAP_NEGATIVE_X, 0, GL_RGBA, 2, 2, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 NULL);
+    glTexImage2D(GL_TEXTURE_CUBE_MAP_NEGATIVE_X, 1, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 NULL);
+    EXPECT_GL_NO_ERROR();
+
+    for (level = 0; level < 2; ++level)
+    {
+        int size = 2 - level;
+        glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_BASE_LEVEL, level);
+
+        /* Create framebuffer and attach texture level/layer */
+        GLFramebuffer fbo;
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_CUBE_MAP_NEGATIVE_X,
+                               texture, level);
+        EXPECT_GL_NO_ERROR();
+
+        glViewport(0, 0, size, size);
+
+        /* Full clear (red) */
+        glClearColor(1.f, 0.f, 0.f, 1.f);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+        EXPECT_GL_NO_ERROR();
+    }
+    EXPECT_GL_NO_ERROR();
+}
+
 // Use this to select which configurations (e.g. which renderer, which GLES major version) these
 // tests should be run against.
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(CubeMapTextureTest);
