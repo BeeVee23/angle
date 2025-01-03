@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6ae464_f2aa7550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T18:55:44Z",
+      "side": 1,
+      "message": "The test crashes on Android FYI",
+      "revId": "851c5f4aa7cd9e9c846efb44a93629a8e5dbdb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87d3641_e38072b5",
+        "filename": "src/common/android_util.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T18:55:44Z",
+      "side": 1,
+      "message": "Please add a comment that these are copied from an Android file (I believe this one? https://android.googlesource.com/platform/frameworks/native/+/master/libs/nativebase/include/nativebase/nativebase.h)",
+      "revId": "851c5f4aa7cd9e9c846efb44a93629a8e5dbdb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b9d1dc_3fb18b88",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T18:55:44Z",
+      "side": 1,
+      "message": "```suggestion\n        return egl::EglBadParameter() \u003c\u003c \"The given buffer is not a valid native window buffer.\";\n```",
+      "revId": "851c5f4aa7cd9e9c846efb44a93629a8e5dbdb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
