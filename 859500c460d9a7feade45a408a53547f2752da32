@@ -255,6 +255,30 @@
       },
       "revId": "859500c460d9a7feade45a408a53547f2752da32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b0bb80_b69a40be",
+        "filename": "src/tests/gl_tests/VulkanUniformUpdatesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-01-03T19:29:28Z",
+      "side": 1,
+      "message": "The sort rule https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/Config.cpp;l\u003d188;drc\u003dfb555f5aa27adfb448c0b78d1d332bd9a36571d4 says: \" If the requested number of bits\nin attrib list for a particular color component is 0 or EGL_DONT_CARE, then\nthe number of bits for that component is not considered.\" My understanding is that since the test doesn\u0027t specify redBits, greenBits, and blueBits, the rgb bits are not taken into account for sorting, and other components determines that RGB565 is the first config in the sorted config list.",
+      "parentUuid": "8b019a16_7052fb47",
+      "range": {
+        "startLine": 609,
+        "startChar": 73,
+        "endLine": 609,
+        "endChar": 74
+      },
+      "revId": "859500c460d9a7feade45a408a53547f2752da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
