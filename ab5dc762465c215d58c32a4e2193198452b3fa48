@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c42484e_5570645f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5344,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T20:37:57Z",
+      "side": 1,
+      "message": "I guess it\u0027s not really your fault; we desperately need a \"here are ANGLE features to override in my platform\" feature in Android so you won\u0027t have to have to change the source code every time you want to experiment with something.",
+      "parentUuid": "1733b0cb_b5e49874",
+      "revId": "ab5dc762465c215d58c32a4e2193198452b3fa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "148aa374_af3bc59d",
