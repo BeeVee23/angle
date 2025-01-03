@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0c8411_c32a6c66",
+        "filename": "src/common/PackedEnums.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-03T18:32:03Z",
+      "side": 1,
+      "message": "Moved to a different file in patchset 6.",
+      "parentUuid": "1447a1a7_7a426076",
+      "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe4c1c01_260132c3",
@@ -66,6 +84,24 @@
       "writtenOn": "2024-12-27T14:51:20Z",
       "side": 1,
       "message": "Shouldn\u0027t need these; the x11 headers are supposed to be contained to a few cpp files in a controlled way. What\u0027s changing that?",
+      "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0def32d4_0ec88e00",
+        "filename": "src/common/gen_packed_gl_enums.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-03T18:32:03Z",
+      "side": 1,
+      "message": "Issue with including X11 for PackedCLEnums_autogen.h. Fixed in Patchset 6.",
+      "parentUuid": "fe4c1c01_260132c3",
       "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
