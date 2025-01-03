@@ -3424,11 +3424,15 @@ class ImageViewHelper final : angle::NonCopyable
     }
     const ImageView &getLinearCopyImageView() const
     {
-        return getValidReadViewImpl(mPerLevelRangeLinearCopyImageViews);
+        return getValidReadViewImpl(mPerLevelRangeLinearCopyImageViews).isSharedCopyView()
+                   ? getValidReadViewImpl(mPerLevelRangeLinearReadImageViews)
+                   : getValidReadViewImpl(mPerLevelRangeLinearCopyImageViews);
     }
     const ImageView &getSRGBCopyImageView() const
     {
-        return getValidReadViewImpl(mPerLevelRangeSRGBCopyImageViews);
+        return getValidReadViewImpl(mPerLevelRangeSRGBCopyImageViews).isSharedCopyView()
+                   ? getValidReadViewImpl(mPerLevelRangeSRGBReadImageViews)
+                   : getValidReadViewImpl(mPerLevelRangeSRGBCopyImageViews);
     }
     const ImageView &getStencilReadImageView() const
     {
@@ -3444,9 +3448,8 @@ class ImageViewHelper final : angle::NonCopyable
 
     const ImageView &getCopyImageView() const
     {
-        return mReadColorspace == ImageViewColorspace::Linear
-                   ? getReadViewImpl(mPerLevelRangeLinearCopyImageViews)
-                   : getReadViewImpl(mPerLevelRangeSRGBCopyImageViews);
+        return mReadColorspace == ImageViewColorspace::Linear ? getLinearCopyImageView()
+                                                              : getSRGBCopyImageView();
     }
 
     ImageView &getSamplerExternal2DY2YEXTImageView()
@@ -3649,6 +3652,19 @@ class ImageViewHelper final : angle::NonCopyable
                    : getReadViewImpl(mPerLevelRangeSRGBReadImageViews);
     }
     ImageView &getCopyImageView()
+    {
+        if (mReadColorspace == ImageViewColorspace::Linear)
+        {
+            return getReadViewImpl(mPerLevelRangeLinearCopyImageViews).isSharedCopyView()
+                       ? getReadViewImpl(mPerLevelRangeLinearReadImageViews)
+                       : getReadViewImpl(mPerLevelRangeLinearCopyImageViews);
+        }
+
+        return getReadViewImpl(mPerLevelRangeSRGBCopyImageViews).isSharedCopyView()
+                   ? getReadViewImpl(mPerLevelRangeSRGBReadImageViews)
+                   : getReadViewImpl(mPerLevelRangeSRGBCopyImageViews);
+    }
+    ImageView &getCopyImageViewWithoutShared()
     {
         return mReadColorspace == ImageViewColorspace::Linear
                    ? getReadViewImpl(mPerLevelRangeLinearCopyImageViews)

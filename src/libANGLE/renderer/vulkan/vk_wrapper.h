@@ -101,7 +101,7 @@ class WrappedObject : angle::NonCopyable
   public:
     HandleT getHandle() const { return mHandle; }
     void setHandle(HandleT handle) { mHandle = handle; }
-    bool valid() const { return (mHandle != VK_NULL_HANDLE); }
+    virtual bool valid() const { return (mHandle != VK_NULL_HANDLE); }
 
     const HandleT *ptr() const { return &mHandle; }
 
@@ -114,7 +114,7 @@ class WrappedObject : angle::NonCopyable
 
   protected:
     WrappedObject() : mHandle(VK_NULL_HANDLE) {}
-    ~WrappedObject() { ASSERT(!valid()); }
+    virtual ~WrappedObject() { ASSERT(!valid()); }
 
     WrappedObject(WrappedObject &&other) : mHandle(other.mHandle)
     {
@@ -465,7 +465,14 @@ class ImageView final : public WrappedObject<ImageView, VkImageView>
     ImageView() = default;
     void destroy(VkDevice device);
 
+    bool isSharedCopyView() const;
+    void setShared(bool value);
+    bool valid() const override;
     VkResult init(VkDevice device, const VkImageViewCreateInfo &createInfo);
+
+  private:
+    // If the copy ImageView is shared with read ImageView
+    bool shared = false;
 };
 
 class Semaphore final : public WrappedObject<Semaphore, VkSemaphore>
@@ -1541,11 +1548,27 @@ ANGLE_INLINE void Image::getSubresourceLayout(VkDevice device,
 // ImageView implementation.
 ANGLE_INLINE void ImageView::destroy(VkDevice device)
 {
+    shared = false;
     if (valid())
     {
         vkDestroyImageView(device, mHandle, nullptr);
         mHandle = VK_NULL_HANDLE;
     }
+}
+
+ANGLE_INLINE bool ImageView::isSharedCopyView() const
+{
+    return shared;
+}
+
+ANGLE_INLINE void ImageView::setShared(bool value)
+{
+    shared = value;
+}
+
+ANGLE_INLINE bool ImageView::valid() const
+{
+    return shared ? true : mHandle != VK_NULL_HANDLE;
 }
 
 ANGLE_INLINE VkResult ImageView::init(VkDevice device, const VkImageViewCreateInfo &createInfo)
