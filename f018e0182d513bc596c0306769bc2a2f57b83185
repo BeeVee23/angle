@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a3d9dfe_28e2577e",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T20:42:10Z",
+      "side": 1,
+      "message": "Looking at the call site, this is _only_ called with primitive restart. The name definitely looks out of context here, but it dealing with primitive restart is not an implementation detail; it\u0027s specifically called to deal with primitive restart.\n\nSomething like `StreamEmulatedLineLoopIndices` is probably the most accurate given the call context (and please move it next to `CopyLineLoopIndicesWithRestart`)",
+      "parentUuid": "b98a3d99_4de7d2ba",
+      "range": {
+        "startLine": 441,
+        "startChar": 5,
+        "endLine": 441,
+        "endChar": 27
+      },
+      "revId": "f018e0182d513bc596c0306769bc2a2f57b83185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d5c0cf3_9ad86dbd",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 3
