@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6abf6205_079ec8b4",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-03T19:19:02Z",
+      "side": 1,
+      "message": "Added thinking we only wanted to include ```PackedCLEnums_autogen.h``` in ```capture_cl_autogen.h```, rather than the other ```capture_\u003capi\u003e_autogen.h``` files. Removing the ```#ifdef``` still works assuming we are fine with making CL mandatory for the capture tool. I am next going to work on separating GL and CL specific capture functions/utilities into their own files, so maybe we don\u0027t need to make CL mandatory for capture.",
+      "parentUuid": "31242550_eea2d4a7",
+      "revId": "ea9e5937e4ad8b85fea5448f4b18a44791124c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "306d5d69_126632a4",
         "filename": "src/tests/perf_tests/ANGLEPerfTest.h",
         "patchSetId": 6
