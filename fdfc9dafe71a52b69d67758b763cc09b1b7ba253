@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b268743a_40306f81",
+        "filename": "src/tests/gl_tests/GetImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T19:58:28Z",
+      "side": 1,
+      "message": "Thanks for the fix. I took a look at the failure locally, and it\u0027s due to this bit unimplemented in ANGLE: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_helpers.cpp;l\u003d11044;drc\u003dc75bd915ec7d3f5e76bc2c5106aecf6e3bfb2c33\n\nCould you please add an entry in `angle_end2end_tests_expectations.txt`, tagged with bug 42264702 and suppress `GetImageTestRobust.UninitializedCompressed/*` for `NVIDIA VULKAN`? Then we can land it.",
+      "parentUuid": "6c9e0043_c6d0ceac",
+      "revId": "fdfc9dafe71a52b69d67758b763cc09b1b7ba253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60c27219_af2b1223",
         "filename": "src/tests/gl_tests/GetImageTest.cpp",
         "patchSetId": 3
