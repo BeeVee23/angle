@@ -52,6 +52,24 @@
       "parentUuid": "45bc3f49_7bf92361",
       "revId": "0dabe316be975c20ec3c538fd052a4d8406169b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a59a15e_a9bbfe66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-01-03T23:47:23Z",
+      "side": 1,
+      "message": "I created a change that skips the trace: https://chromium-review.googlesource.com/c/angle/angle/+/6143534.",
+      "parentUuid": "577724a7_a6613c13",
+      "revId": "0dabe316be975c20ec3c538fd052a4d8406169b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
