@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7768b32_e093ce54",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3626,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-03T19:28:24Z",
+      "side": 1,
+      "message": "This one _does_ have features; the list here is only for extensions that didn\u0027t have a feature. That said, I see a few were added without updating the list so:\n\n```suggestion\n// - VK_KHR_create_renderpass2\n// - VK_KHR_image_format_list\n// - VK_KHR_shader_float_controls\n// - VK_KHR_spirv_1_4\n// - VK_KHR_sampler_mirror_clamp_to_edge\n// - VK_KHR_depth_stencil_resolve\n```",
+      "range": {
+        "startLine": 3623,
+        "startChar": 0,
+        "endLine": 3626,
+        "endChar": 42
+      },
+      "revId": "22e3de3c48a272593987484dc12f857d20a78105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
