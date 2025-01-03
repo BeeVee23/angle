@@ -279,6 +279,30 @@
       },
       "revId": "859500c460d9a7feade45a408a53547f2752da32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a69688a_bb316d1f",
+        "filename": "src/tests/gl_tests/VulkanUniformUpdatesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-03T20:40:42Z",
+      "side": 1,
+      "message": "the man page https://registry.khronos.org/EGL/sdk/docs/man/html/eglChooseConfig.xhtml says -\n```\nEGL_RED_SIZE\nMust be followed by a nonnegative integer that indicates the desired size of the\nred component of the color buffer, in bits. If this value is zero, color buffers\nwith the smallest red component size are preferred. Otherwise, color buffers with\nthe largest red component of at least the specified size are preferred. The\ndefault value is zero.\n```\nthis led me to believe dont_care will end up returning \"color buffers with the\nlargest red component\" but upon checking the spec it looks like it doesn\u0027t -\n```\nThis rule places configs with deeper color buffers first in the list returned by\neglChooseConfig.... To avoid this rule altogether, specify 0 or EGL_DONT_CARE for\neach component size. In this case this rule will be ignored, and rule 4, which\nprefers configs with a smaller EGL_BUFFER_SIZE, will apply.\n```",
+      "parentUuid": "38b0bb80_b69a40be",
+      "range": {
+        "startLine": 609,
+        "startChar": 73,
+        "endLine": 609,
+        "endChar": 74
+      },
+      "revId": "859500c460d9a7feade45a408a53547f2752da32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
