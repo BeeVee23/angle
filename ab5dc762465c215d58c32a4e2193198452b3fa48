@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26cff6a7_d7d9832b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-03T18:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b91d062_e3c05e7f",
+      "revId": "ab5dc762465c215d58c32a4e2193198452b3fa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46476f0b_9777c3f6",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6806f7ac_7c74c271",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5344,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-03T18:09:23Z",
+      "side": 1,
+      "message": "intent was to minimize divergence, is there a way to not keep this downstream?",
+      "parentUuid": "46476f0b_9777c3f6",
+      "revId": "ab5dc762465c215d58c32a4e2193198452b3fa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "148aa374_af3bc59d",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 1
@@ -65,6 +101,24 @@
       "writtenOn": "2025-01-01T19:40:04Z",
       "side": 1,
       "message": "```suggestion\n    // This optimization is disabled for Samsung.\n```",
+      "revId": "ab5dc762465c215d58c32a4e2193198452b3fa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e97eb9_af29ca66",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-03T18:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "148aa374_af3bc59d",
       "revId": "ab5dc762465c215d58c32a4e2193198452b3fa48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
