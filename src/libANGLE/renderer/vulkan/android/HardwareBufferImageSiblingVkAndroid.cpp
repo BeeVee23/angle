@@ -158,6 +158,10 @@ egl::Error HardwareBufferImageSiblingVkAndroid::ValidateHardwareBuffer(
     struct ANativeWindowBuffer *windowBuffer =
         angle::android::ClientBufferToANativeWindowBuffer(buffer);
     struct AHardwareBuffer *hardwareBuffer = nullptr;
+    if (!angle::android::isValidNativeWindowBuffer(windowBuffer))
+    {
+        return egl::EglBadParameter() << "The given buffer is not a valid natvie window buffer.";
+    }
     if (windowBuffer != nullptr)
     {
         hardwareBuffer = angle::android::ANativeWindowBufferToAHardwareBuffer(windowBuffer);
