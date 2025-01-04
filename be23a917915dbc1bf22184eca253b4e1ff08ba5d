@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56659e25_b3c6c9d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-04T03:36:13Z",
+      "side": 1,
+      "message": "It sucks that we didn\u0027t have a unit test for this class, could I trouble you with the task of writing a basic unit test file for the class (especially the added functionality)?",
+      "revId": "be23a917915dbc1bf22184eca253b4e1ff08ba5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7e08a42_01b5915c",
         "filename": "src/common/MemoryBuffer.cpp",
         "patchSetId": 3
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "a general point about this change - this is more of a preparatory change for upcoming feature that i will be upstreaming (related to pipeline cache incremental mode). There we never use `std::vector`, we instead use `angle::MemoryBuffer` with these updated APIs\n\n\u003e This class is turning into vector\n\nkinda but with an important difference (see next response)\n\n\u003e I feel like if we needed this functionality, we should have used std::vector\n\nresizing vector is extremely expensive, at least at the scale of blob caches we are dealing with. i dont have the full list in handy but alloc\u0027ing 100MB worth of `std::vector` is 15x slower compared to a simple malloc in `angle::MemoryBuffer`",
       "parentUuid": "b7e08a42_01b5915c",
+      "revId": "be23a917915dbc1bf22184eca253b4e1ff08ba5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfbb41a_89dae44c",
+        "filename": "src/common/MemoryBuffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-04T03:36:13Z",
+      "side": 1,
+      "message": "`angle::FastVector` is probably not as expensive? But anyway, ok thanks for the context, it makes more sense now. Would be nice to hear @geofflang@chromium.org\u0027s thoughts though, in case he knows of a reason why MemoryBuffer should stay the way it was.",
+      "parentUuid": "3cbb1d28_bc9db249",
       "revId": "be23a917915dbc1bf22184eca253b4e1ff08ba5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +206,24 @@
       "side": 1,
       "message": "\u003e For all the caller knows, there is no usable memory after this call\n\nnack, the call to `setSize` in line 1082 will set the size to the right value. so the caller will see the right size\n\n\u003e It\u0027s also unnecessary, the caller provides a fresh MemoryBuffer\n\nin upcoming usecases this will not be the case, the same `MemoryBuffer` will be passed to this function. This function cannot make any assumptions about whether this is a \"fresh\" `MemoryBuffer` or not. The right this to do is to invalidate previous content and reserve the space it needs and \"trim\" it to final size when it is done",
       "parentUuid": "e11ddba6_53cc6a50",
+      "revId": "be23a917915dbc1bf22184eca253b4e1ff08ba5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "def5304f_9cf52f1c",
+        "filename": "src/libANGLE/angletypes.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-04T03:36:13Z",
+      "side": 1,
+      "message": "Acknowledged, makes more sense with the context",
+      "parentUuid": "3cd274cf_2af64775",
       "revId": "be23a917915dbc1bf22184eca253b4e1ff08ba5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
