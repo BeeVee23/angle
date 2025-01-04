@@ -16,7 +16,9 @@
 #include "common/utilities.h"
 #include "compiler/translator/ImmutableStringBuilder.h"
 #include "compiler/translator/IntermNode.h"
+#include "compiler/translator/OutputTree.h"
 #include "compiler/translator/StaticType.h"
+
 #include "compiler/translator/spirv/BuiltinsWorkaround.h"
 #include "compiler/translator/spirv/OutputSPIRV.h"
 #include "compiler/translator/tree_ops/DeclarePerVertexBlocks.h"
