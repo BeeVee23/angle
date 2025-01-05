@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f8cb66_bf30a04f",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7068,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-01-05T11:09:20Z",
+      "side": 1,
+      "message": "nit: Please align the comment with the code (or remove it) because:\n- the first three ops _require_ boolean scalars;\n- the next eight ops _reject_ booleans;\n- the final two ops _reject_ booleans and floats.",
+      "revId": "b9210382c5849af6019794cdbc8aa66ff300507f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
