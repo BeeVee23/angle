@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ee4905_340665e9",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 20541,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-01-05T11:15:53Z",
+      "side": 1,
+      "message": "This test shouldn\u0027t require ES 3.1.",
+      "revId": "1317649215ec7e1d957c3078d593cdf9b7307b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
