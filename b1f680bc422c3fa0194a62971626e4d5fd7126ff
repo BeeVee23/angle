@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15cbd07c_8a16cea6",
+        "filename": "src/tests/gl_tests/FramebufferFetchTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-01-06T02:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "944699e7_c7e1c81f",
+      "revId": "b1f680bc422c3fa0194a62971626e4d5fd7126ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecd7d370_564a5843",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "527b6878_62b960f0",
+        "filename": "src/tests/gl_tests/FramebufferFetchTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1843,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-01-06T02:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd7d370_564a5843",
+      "revId": "b1f680bc422c3fa0194a62971626e4d5fd7126ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f22ca47_d0382515",
@@ -82,6 +118,30 @@
       "writtenOn": "2025-01-03T20:25:20Z",
       "side": 1,
       "message": "super nit:\n\n```suggestion\n        if (FormatDepthBits(dsFormat) \u003d\u003d 0)\n        {\n            color.R \u003d 0;\n        }\n        if (FormatStencilBits(dsFormat) \u003d\u003d 0)\n```",
+      "range": {
+        "startLine": 2023,
+        "startChar": 0,
+        "endLine": 2027,
+        "endChar": 45
+      },
+      "revId": "b1f680bc422c3fa0194a62971626e4d5fd7126ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b258b7_decac040",
+        "filename": "src/tests/gl_tests/FramebufferFetchTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 2027,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-01-06T02:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f22ca47_d0382515",
       "range": {
         "startLine": 2023,
         "startChar": 0,
