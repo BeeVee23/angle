@@ -27,12 +27,17 @@ namespace rx
 class CLEventVk : public CLEventImpl, public vk::Resource
 {
   public:
-    CLEventVk(const cl::Event &event);
+    CLEventVk(const cl::Event &event, const cl::ExecutionStatus initialStatus);
+    CLEventVk(const cl::Event &event,
+              const cl::ExecutionStatus initialStatus,
+              const QueueSerial &eventSerial);
     ~CLEventVk() override;
 
     cl_int getCommandType() const { return mEvent.getCommandType(); }
     bool isUserEvent() const { return mEvent.isUserEvent(); }
     cl::Event &getFrontendObject() { return const_cast<cl::Event &>(mEvent); }
+
+    angle::Result onEventCreate() override;
 
     angle::Result getCommandExecutionStatus(cl_int &executionStatus) override;
 
