@@ -70,6 +70,30 @@
       },
       "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f50bf09_bb151550",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-06T17:00:31Z",
+      "side": 1,
+      "message": "Ah, right, I thought they were merged, then logged, but I don\u0027t see a merge.  So you could end up with lines in the log like so:\n```\nFeature: disableSeparateShaderObjects enabled\nFeature: supportsShaderFramebufferFetch disabled\nFeature: disableSeparateShaderObjects disabled\nFeature: supportsShaderFramebufferFetch enabled\n```\nActually, if this is a line per feature, it will be spammy.  Hasn\u0027t been a problem so far since this has been a debug print.  This will add 3+ lines to the log for some downstream partners, every time ANGLE starts up.  A single line with all enables and another with all disables would be ideal, similar to how we print out ANGLE vs. Native choices per app.  Would be a simple change to the helper.  You could even give it a preamble option with `\"EGL overrides\"` or `\"Environment overrides\"`.\n\nI know we have CI tests that are sensitive to logging, so this could get reverted if too much.",
+      "parentUuid": "6b1c501f_27813ff1",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1420,
+        "endChar": 56
+      },
+      "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
