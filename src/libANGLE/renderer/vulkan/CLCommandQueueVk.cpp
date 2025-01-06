@@ -1872,45 +1872,14 @@ angle::Result CLCommandQueueVk::createEvent(CLEventImpl::CreateFunc *createFunc,
 {
     if (createFunc != nullptr)
     {
-        *createFunc = [this, initialStatus](const cl::Event &event) {
-            auto eventVk = new (std::nothrow) CLEventVk(event);
+        *createFunc = [initialStatus](const cl::Event &event) {
+            auto eventVk = new (std::nothrow) CLEventVk(event, initialStatus);
             if (eventVk == nullptr)
             {
                 ERR() << "Failed to create event obj!";
                 ANGLE_CL_SET_ERROR(CL_OUT_OF_HOST_MEMORY);
                 return CLEventImpl::Ptr(nullptr);
             }
-
-            if (initialStatus == cl::ExecutionStatus::Complete)
-            {
-                // Submission finished at this point, just set event to complete
-                if (IsError(eventVk->setStatusAndExecuteCallback(cl::ToCLenum(initialStatus))))
-                {
-                    ANGLE_CL_SET_ERROR(CL_OUT_OF_RESOURCES);
-                }
-            }
-            else if (mCommandQueue.getProperties().intersects(CL_QUEUE_PROFILING_ENABLE))
-            {
-                // We also block for profiling so that we get timestamps per-command
-                if (IsError(mCommandQueue.getImpl<CLCommandQueueVk>().finish()))
-                {
-                    ANGLE_CL_SET_ERROR(CL_OUT_OF_RESOURCES);
-                }
-                // Submission finished at this point, just set event to complete
-                if (IsError(eventVk->setStatusAndExecuteCallback(CL_COMPLETE)))
-                {
-                    ANGLE_CL_SET_ERROR(CL_OUT_OF_RESOURCES);
-                }
-            }
-            else
-            {
-                QueueSerial currentQueueSerial = mComputePassCommands->getQueueSerial();
-                eventVk->setQueueSerial(currentQueueSerial);
-                // Save a reference to this event to set event transitions
-                mCommandsStateMap[currentQueueSerial].events.emplace_back(
-                    &eventVk->getFrontendObject());
-            }
-
             return CLEventImpl::Ptr(eventVk);
         };
     }
@@ -2115,6 +2084,15 @@ bool CLCommandQueueVk::hasUserEventDependency() const
 {
     return std::any_of(mExternalEvents.begin(), mExternalEvents.end(),
                        [](const cl::EventPtr event) { return event->isUserEvent(); });
+}
+
+void CLCommandQueueVk::addEventReference(CLEventVk &eventVk)
+{
+    std::scoped_lock<std::mutex> sl(mCommandQueueMutex);
+
+    QueueSerial currentQueueSerial = mComputePassCommands->getQueueSerial();
+    eventVk.setQueueSerial(currentQueueSerial);
+    mCommandsStateMap[currentQueueSerial].events.emplace_back(&eventVk.getFrontendObject());
 }
 
 }  // namespace rx

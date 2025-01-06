@@ -13,15 +13,38 @@
 namespace rx
 {
 
-CLEventVk::CLEventVk(const cl::Event &event)
+CLEventVk::CLEventVk(const cl::Event &event, const cl::ExecutionStatus initialStatus)
     : CLEventImpl(event),
       mStatus(isUserEvent() ? CL_SUBMITTED : CL_QUEUED),
-      mProfilingTimestamps(ProfilingTimestamps{})
+      mProfilingTimestamps(ProfilingTimestamps{}),
+      mInitialStatus(initialStatus)
 {
     ANGLE_CL_IMPL_TRY(setTimestamp(*mStatus));
 }
 
 CLEventVk::~CLEventVk() {}
+
+angle::Result CLEventVk::onEventCreate()
+{
+    ASSERT(getFrontendObject().getCommandType() != CL_COMMAND_USER);
+
+    if (mInitialStatus == cl::ExecutionStatus::Complete)
+    {
+        // Submission finished at this point, just set event to complete
+        ANGLE_TRY(setStatusAndExecuteCallback(CL_COMPLETE));
+    }
+    else
+    {
+        getFrontendObject().getCommandQueue()->getImpl<CLCommandQueueVk>().addEventReference(*this);
+        if (getFrontendObject().getCommandQueue()->getProperties().intersects(
+                CL_QUEUE_PROFILING_ENABLE))
+        {
+            // Block for profiling so that we get timestamps per-command
+            ANGLE_TRY(getFrontendObject().getCommandQueue()->getImpl<CLCommandQueueVk>().finish());
+        }
+    }
+    return angle::Result::Continue;
+}
 
 angle::Result CLEventVk::getCommandExecutionStatus(cl_int &executionStatus)
 {
