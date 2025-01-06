@@ -33,6 +33,24 @@
       "message": "Lots of other simple forwarding functions below, probably a good idea to move them to header anyway even if driver_overhead_2 doesn\u0027t extensively use them.",
       "revId": "195c3a2028946f325a1b92751b7b86f6f359b160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8e6aa8_855e6d72",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5257,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-06T15:53:27Z",
+      "side": 1,
+      "message": "https://crrev.com/c/6148833",
+      "parentUuid": "d8ea45bb_c6aa7aa6",
+      "revId": "195c3a2028946f325a1b92751b7b86f6f359b160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
