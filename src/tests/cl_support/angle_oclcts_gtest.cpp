@@ -260,18 +260,29 @@ void OpenCLTest::TestBody()
         return;
     }
 
-    size_t pos           = caseInfo.testName.find('.');
-    std::string testName = caseInfo.testName.substr(pos + 1);
+    int argc = 1;
+    std::vector<std::string> arguments;
+    arguments.push_back("executable");
 
-    // Invoke the CTS's main() with the test name
-    const int argc      = 2;
-    const char *argv[3] = {
-        "executable",
-        testName.c_str(),
-        nullptr,
-    };
+    // test name and options
+    size_t startPos = caseInfo.testName.find('.');
 
-    const int result = ANGLE_oclcts_main(argc, argv);
+    while (startPos != std::string::npos)
+    {
+        size_t endPos            = caseInfo.testName.find(' ', startPos + 1);
+        std::string searchString = caseInfo.testName.substr(startPos + 1, endPos - startPos - 1);
+        arguments.push_back(searchString);
+        argc++;
+        startPos = endPos;
+    }
+
+    std::vector<const char *> argv;
+    for (const auto &str : arguments)
+    {
+        argv.push_back(str.c_str());
+    }
+
+    const int result = ANGLE_oclcts_main(argc, argv.data());
 
     sTestSuiteData.countTestResult(result);
     if (caseInfo.expectation == angle::GPUTestExpectationsParser::kGpuTestPass ||
