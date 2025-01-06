@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde7b31f_df3e4422",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-06T22:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1db6cf4_87b9894c",
+      "revId": "2806d8fa3fb42e7dd8dad60db9f62b6faf44e628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b67ce912_532d4e90",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Yeah, something like \"VK_KHR_uniform_buffer_standard_layout is required otherwise you can\u0027t use CL\", like how we require Vulkan 1.1 for example.\n\nI\u0027m assuming VK_KHR_uniform_buffer_standard_layout is ubiquitous enough though, at least on newer hardware where ANGLE/CL may ever run",
       "parentUuid": "f75050c0_83f22be0",
+      "revId": "2806d8fa3fb42e7dd8dad60db9f62b6faf44e628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b958db_7c8bbca9",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-06T22:52:24Z",
+      "side": 1,
+      "message": "After internal discussion/testing what we\u0027re saying here is slightly inaccurate. We will add a failure in this change. Then in a following change, have a more kernel-specific warning where an issue may occur if the extension isn\u0027t enabled.",
+      "parentUuid": "bac7ff7a_4a5e886a",
       "revId": "2806d8fa3fb42e7dd8dad60db9f62b6faf44e628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
