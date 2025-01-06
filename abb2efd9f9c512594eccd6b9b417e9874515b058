@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7487486e_58c67622",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7105,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-01-06T23:51:36Z",
+      "side": 1,
+      "message": "Currently this line relies on the previous steps to excude opaque types, arrays, structs, etc. Changing it to `left-\u003egetBasicType() !\u003d EbtInt \u0026\u0026 left-\u003egetBasicType() !\u003d EbtUInt` would make the intention more clear and better aligned with the comment above.",
+      "revId": "abb2efd9f9c512594eccd6b9b417e9874515b058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
