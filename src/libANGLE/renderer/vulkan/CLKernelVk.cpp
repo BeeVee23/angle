@@ -92,6 +92,24 @@ angle::Result CLKernelVk::init()
                 {
                     continue;
                 }
+
+                for (auto &device : mKernel.getProgram().getContext().getDevices())
+                {
+                    if (!device->getImpl<CLDeviceVk>()
+                             .getRenderer()
+                             ->getFeatures()
+                             .supportsUniformBufferStandardLayout.enabled)
+                    {
+                        // TODO: VK_KHR_uniform_buffer_standard_layout is not a real requirement,
+                        // here uniform buffer is setup with the alignment similar to 430 layout,
+                        // and could be modified to support the other.
+                        // http://anglebug.com/389352240
+                        ERR() << "VK_KHR_uniform_buffer_standard_layout extension support is "
+                                 "needed for proper alignment of uniform buffers.";
+                        break;
+                    }
+                }
+
                 descType = arg.type == NonSemanticClspvReflectionArgumentPodUniform
                                ? VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER
                                : VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
