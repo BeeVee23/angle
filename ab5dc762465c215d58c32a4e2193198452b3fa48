@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "709d0b84_6e0bfb6a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5344,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-06T16:32:24Z",
+      "side": 1,
+      "message": "\u003e  \"here are ANGLE features to override in my platform\" feature\n\nThis is being worked on by the way.",
+      "parentUuid": "3c42484e_5570645f",
+      "revId": "ab5dc762465c215d58c32a4e2193198452b3fa48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "148aa374_af3bc59d",
