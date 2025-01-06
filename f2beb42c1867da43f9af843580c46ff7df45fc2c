@@ -22,6 +22,30 @@
       },
       "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1c501f_27813ff1",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-06T16:27:46Z",
+      "side": 1,
+      "message": "`overridesEnabled` comes from the envvar/property. The first overrides now being logged come from the EGL attributes. They are different sets of overrides",
+      "parentUuid": "fac2de2d_58989fb7",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1420,
+        "endChar": 56
+      },
+      "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
