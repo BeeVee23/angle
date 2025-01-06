@@ -16,6 +16,23 @@
       "message": "Is this still needed? Should we land it?",
       "revId": "ec8bd799e45f14d2bbbdfe083562c624033e630e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ab1de1_8218c80a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806730
+      },
+      "writtenOn": "2025-01-06T12:17:56Z",
+      "side": 1,
+      "message": "Yes, it is required for Google Cobalt app on Microsoft Xbox One/Series game consoles",
+      "revId": "ec8bd799e45f14d2bbbdfe083562c624033e630e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
