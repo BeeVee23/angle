@@ -16,6 +16,24 @@
       "message": "simply calling unmakecurrent shouldnt cause issues, esp during teardown. This is indicative of someother underlying issue. The weird part is that we see no such flakiness on our platform during CI and we run tons of these jobs evryday",
       "revId": "e535396304ca0dc5e605b92723df03cfc7d9b03e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893954a3_83aff8e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-06T17:04:47Z",
+      "side": 1,
+      "message": "Yeah I\u0027m not sure if this is really the culprit, but it landed around the same time flakiness happened (https://ci.chromium.org/ui/p/angle/builders/try/android-arm64-test?limit\u003d200) and the test that I often see crashes is in this suite. I\u0027m not really sure what\u0027s going on, so the revert is rather speculative",
+      "parentUuid": "6e5beeee_e83249a4",
+      "revId": "e535396304ca0dc5e605b92723df03cfc7d9b03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
