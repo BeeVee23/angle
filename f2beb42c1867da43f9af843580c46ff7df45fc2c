@@ -94,6 +94,30 @@
       },
       "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81a1ee4_cc20b73c",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-01-06T17:53:08Z",
+      "side": 1,
+      "message": "From what I can tell, this doesn\u0027t actually increase ANGLE\u0027s log output on real devices, since only log levels `WARN` and above are output to logcat. Meaning, no one will actually see these without a special build of ANGLE (or some other mechanism) to increase the verbosity.\n\nWhich leads to the next point...\n\nThere are several ways to set these feature override values:\n\n1. Built into ANGLE: Configured in `Renderer::initFeatures()`.\n1. Environment variable / Android system property: Configured here in `ApplyFeatureOverrides()`.\n2. EGL Attributes\n  a. `Global.Settings`: Configured by `getAngleEglFeatures()` in `GraphicsEnvironment.java`. Can only enable features.\n  b. Config file: Configured in `gpuservice` ([WIP](http://ag/31121159)). Can enable/disable features.\n  \nIt may be helpful to know what the \"final\" value of a feature is if a user hits a problem and/or performance regression on a particular device, and (to Cody\u0027s point) which path set it. As noted above, `logcat` doesn\u0027t work since these log messages aren\u0027t high enough priority.\n\nI\u0027m adding the ability to output the parsed config file contents to `gpuservice` as a new command (`cmd gpu featureConfigOverrides`), so we could add that output to BetterBug (or other tooling).\n\nDoes anyone know if all the `Global.Settings` and sytem properties are also collected there already, or should we add these somewhere? Unfortunately, we\u0027d still need to manually put it all together.",
+      "parentUuid": "4f50bf09_bb151550",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1420,
+        "endChar": 56
+      },
+      "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
