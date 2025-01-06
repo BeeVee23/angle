@@ -33,6 +33,24 @@
       "message": "This looks like a minimum requirement, why not `ERR()` / fail creation without the feature?",
       "revId": "2806d8fa3fb42e7dd8dad60db9f62b6faf44e628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75050c0_83f22be0",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-06T18:28:39Z",
+      "side": 1,
+      "message": "Just to clarify, are you saying that the CL implementation should be \"abandoned\" at runtime if it isn\u0027t supported?",
+      "parentUuid": "b67ce912_532d4e90",
+      "revId": "2806d8fa3fb42e7dd8dad60db9f62b6faf44e628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
