@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbb8ae67_9921be5b",
+        "filename": "src/tests/gl_tests/FramebufferFetchTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-06T04:03:12Z",
+      "side": 1,
+      "message": "Misunderstanding, this is what I meant:\n\n```suggestion\n    void framebufferFetchDepthStencilDetachSeparately(GLenum depthStencilFormat)\n```",
+      "parentUuid": "15cbd07c_8a16cea6",
+      "revId": "b1f680bc422c3fa0194a62971626e4d5fd7126ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecd7d370_564a5843",
         "filename": "src/tests/gl_tests/FramebufferFetchTest.cpp",
         "patchSetId": 9
