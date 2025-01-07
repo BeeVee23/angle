@@ -145,6 +145,7 @@ struct EventAndStage
     EventStage eventStage;
     VkPipelineStageFlags pipelineStageFlags;
     VkAccessFlags accessFlags;
+    bool setEventCalled;
 };
 
 // The VkCmdSetEvent is called after VkCmdEndRenderPass and all images that used at the given
@@ -277,6 +278,13 @@ class RefCountedEvent final
         commandBuffer->resetEvent(mHandle->get().event.getHandle(),
                                   mHandle->get().pipelineStageFlags);
     }
+
+    void onSetEventCall()
+    {
+        ASSERT(!mHandle->get().setEventCalled);
+        mHandle->get().setEventCalled = true;
+    }
+    bool isSetEventCall() const { return mHandle->get().setEventCalled; }
 
   private:
     // Release one reference count to the underline Event object and destroy or recycle the handle
