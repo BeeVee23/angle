@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaeca9af_3f395e3f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-07T14:11:37Z",
+      "side": 1,
+      "message": "I\u0027m afraid this is at the wrong level of abstraction! The wrapper classes are just wrappers without much of a logic. We should instead put this in the `ImageViewHelper` class, such that the class itself (which holds a number of views) knows which views are shared and which aren\u0027t.\n\nThe flag would be set when creating the views, and used to avoid destroying copied ones, with all the logic contained in `ImageViewHelper`",
+      "revId": "7ff66a53e4d9846780ad6f9aab629bbc6a00e5d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
