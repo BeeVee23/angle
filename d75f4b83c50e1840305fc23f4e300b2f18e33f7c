@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd18fdc0_7460d954",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-07T14:06:36Z",
+      "side": 1,
+      "message": "This link leads to the wrong failure which confused folks. I posted the right one in http://b/385244283#comment7",
+      "range": {
+        "startLine": 11,
+        "startChar": 53,
+        "endLine": 11,
+        "endChar": 105
+      },
+      "revId": "d75f4b83c50e1840305fc23f4e300b2f18e33f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
