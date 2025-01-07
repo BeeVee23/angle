@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfa1784_4fc01693",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-07T22:29:58Z",
+      "side": 1,
+      "message": "This buffer needs to be destroyed in the destructor - else context will remain (as it takes a refcount on the context).",
+      "revId": "dd20a89421dddeccf6e3b5504d2c4db0e9298aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
