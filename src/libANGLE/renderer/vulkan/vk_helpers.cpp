@@ -1214,7 +1214,7 @@ bool CanCopyWithTransferForCopyImage(Renderer *renderer,
                                dstImage->getActualFormatID(), dstTilingMode);
 }
 
-void ReleaseBufferListToRenderer(ErrorContext *context, BufferHelperQueue *buffers)
+void ReleaseBufferListToRenderer(Context *context, BufferHelperQueue *buffers)
 {
     for (std::unique_ptr<BufferHelper> &toFree : *buffers)
     {
@@ -2297,6 +2297,9 @@ void OutsideRenderPassCommandBufferHelper::retainImage(ImageHelper *image)
 void OutsideRenderPassCommandBufferHelper::trackImageWithEvent(Context *context, ImageHelper *image)
 {
     image->setCurrentRefCountedEvent(context, &mRefCountedEvents);
+    WARN()
+        << "OutsideRenderPassCommandBufferHelper::trackImageWithEvent calling flushSetEventsImpl: "
+        << this;
     flushSetEventsImpl(context, &mCommandBuffer);
 }
 
@@ -2319,6 +2322,7 @@ angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(Context *cont
     Renderer *renderer = context->getRenderer();
 
     // Commands that are added to primary before beginRenderPass command
+    WARN() << "OutsideRenderPassCommandBufferHelper calling executeBarriers";
     executeBarriers(renderer, commandsState);
 
     ANGLE_TRY(endCommandBuffer(context));
@@ -2326,6 +2330,8 @@ angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(Context *cont
     mCommandBuffer.executeCommands(&commandsState->primaryCommands);
 
     // Call VkCmdSetEvent to track the completion of this renderPass.
+    WARN() << "OutsideRenderPassCommandBufferHelper::flushToPrimary calling flushSetEventsImpl: "
+           << this;
     flushSetEventsImpl(context, &commandsState->primaryCommands);
 
     // Proactively reset all released events before ending command buffer.
@@ -3404,6 +3410,7 @@ angle::Result RenderPassCommandBufferHelper::flushToPrimary(Context *context,
     PrimaryCommandBuffer &primary = commandsState->primaryCommands;
 
     // Commands that are added to primary before beginRenderPass command
+    WARN() << "RenderPassCommandBufferHelper calling executeBarriers";
     executeBarriers(renderer, commandsState);
 
     constexpr VkSubpassContents kSubpassContents =
@@ -3912,7 +3919,7 @@ bool DynamicBuffer::allocateFromCurrentBuffer(size_t sizeInBytes, BufferHelper *
     return true;
 }
 
-angle::Result DynamicBuffer::allocate(ErrorContext *context,
+angle::Result DynamicBuffer::allocate(Context *context,
                                       size_t sizeInBytes,
                                       BufferHelper **bufferHelperOut,
                                       bool *newBufferAllocatedOut)
@@ -3982,7 +3989,7 @@ angle::Result DynamicBuffer::allocate(ErrorContext *context,
     return angle::Result::Continue;
 }
 
-void DynamicBuffer::release(ErrorContext *context)
+void DynamicBuffer::release(Context *context)
 {
     reset();
 
@@ -5735,7 +5742,7 @@ angle::Result BufferHelper::initExternal(ErrorContext *context,
     return angle::Result::Continue;
 }
 
-VkResult BufferHelper::initSuballocation(ErrorContext *context,
+VkResult BufferHelper::initSuballocation(Context *context,
                                          uint32_t memoryTypeIndex,
                                          size_t size,
                                          size_t alignment,
@@ -5768,8 +5775,8 @@ void BufferHelper::initializeBarrierTracker(ErrorContext *context)
     Renderer *renderer       = context->getRenderer();
     mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
     mIsReleasedToExternal    = false;
-    mCurrentWriteEvent.release(context);
-    mCurrentReadEvents.release(context);
+    mCurrentWriteEvent.release(context->getRenderer());
+    mCurrentReadEvents.release(context->getRenderer());
     mSerial                  = renderer->getResourceSerialFactory().generateBufferSerial();
     mCurrentWriteAccess      = 0;
     mCurrentReadAccess       = 0;
@@ -5916,7 +5923,7 @@ void BufferHelper::release(Renderer *renderer)
     releaseImpl(renderer);
 }
 
-void BufferHelper::release(ErrorContext *context)
+void BufferHelper::release(Context *context)
 {
     mCurrentWriteEvent.release(context);
     mCurrentReadEvents.release(context);
@@ -5950,7 +5957,7 @@ void BufferHelper::releaseImpl(Renderer *renderer)
     }
 }
 
-void BufferHelper::releaseBufferAndDescriptorSetCache(ErrorContext *context)
+void BufferHelper::releaseBufferAndDescriptorSetCache(Context *context)
 {
     Renderer *renderer = context->getRenderer();
     if (renderer->hasResourceUseFinished(getResourceUse()))
@@ -6063,6 +6070,8 @@ void BufferHelper::recordReadBarrier(Context *context,
     {
         if (mCurrentWriteEvent.valid())
         {
+            WARN() << "recordReadBarrier: bufferHelper:" << this << " readStage:0x" << std::hex
+                   << readStage << " readAccessType:0x" << readAccessType;
             eventBarriers->addEventMemoryBarrier(context->getRenderer(), mCurrentWriteEvent,
                                                  mCurrentWriteAccess, readStage, readAccessType);
         }
@@ -6114,6 +6123,8 @@ void BufferHelper::recordWriteBarrier(Context *context,
                                       RefCountedEventCollector *eventCollector)
 {
     Renderer *renderer = context->getRenderer();
+    WARN() << "recordWriteBarrier: bufferHelper:" << this << " writeStage:0x" << std::hex
+           << writeStage << " writeAccessType:0x" << writeAccessType;
 
     // We don't need to check mCurrentReadStages here since if it is not zero,
     // mCurrentReadAccess must not be zero as well. stage is finer grain than accessType.
