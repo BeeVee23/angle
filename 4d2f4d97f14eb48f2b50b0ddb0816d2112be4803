@@ -69,6 +69,54 @@
       },
       "revId": "4d2f4d97f14eb48f2b50b0ddb0816d2112be4803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66160851_bed9d189",
+        "filename": "src/tests/deqp_support/deqp_gles2_test_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-01-07T19:17:47Z",
+      "side": 1,
+      "message": "Please see https://crrev.com/c/6149875",
+      "parentUuid": "0185992a_37a33a0f",
+      "range": {
+        "startLine": 345,
+        "startChar": 82,
+        "endLine": 345,
+        "endChar": 86
+      },
+      "revId": "4d2f4d97f14eb48f2b50b0ddb0816d2112be4803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83092616_f9a56de7",
+        "filename": "src/tests/deqp_support/deqp_gles2_test_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-01-07T19:17:47Z",
+      "side": 1,
+      "message": "addressed in https://crrev.com/c/6149875",
+      "parentUuid": "0d9fd21a_fd6d8189",
+      "range": {
+        "startLine": 345,
+        "startChar": 10,
+        "endLine": 345,
+        "endChar": 16
+      },
+      "revId": "4d2f4d97f14eb48f2b50b0ddb0816d2112be4803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
