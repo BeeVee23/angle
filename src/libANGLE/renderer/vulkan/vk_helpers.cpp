@@ -2207,6 +2207,9 @@ void OutsideRenderPassCommandBufferHelper::retainImage(ImageHelper *image)
 void OutsideRenderPassCommandBufferHelper::trackImageWithEvent(Context *context, ImageHelper *image)
 {
     image->setCurrentRefCountedEvent(context, &mRefCountedEvents);
+    WARN()
+        << "OutsideRenderPassCommandBufferHelper::trackImageWithEvent calling flushSetEventsImpl: "
+        << this;
     flushSetEventsImpl(context, &mCommandBuffer);
 }
 
@@ -2229,6 +2232,7 @@ angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(Context *cont
     Renderer *renderer = context->getRenderer();
 
     // Commands that are added to primary before beginRenderPass command
+    WARN() << "OutsideRenderPassCommandBufferHelper calling executeBarriers";
     executeBarriers(renderer, commandsState);
 
     ANGLE_TRY(endCommandBuffer(context));
@@ -2236,6 +2240,8 @@ angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(Context *cont
     mCommandBuffer.executeCommands(&commandsState->primaryCommands);
 
     // Call VkCmdSetEvent to track the completion of this renderPass.
+    WARN() << "OutsideRenderPassCommandBufferHelper::flushToPrimary calling flushSetEventsImpl: "
+           << this;
     flushSetEventsImpl(context, &commandsState->primaryCommands);
 
     // Proactively reset all released events before ending command buffer.
@@ -3314,6 +3320,7 @@ angle::Result RenderPassCommandBufferHelper::flushToPrimary(Context *context,
     PrimaryCommandBuffer &primary = commandsState->primaryCommands;
 
     // Commands that are added to primary before beginRenderPass command
+    WARN() << "RenderPassCommandBufferHelper calling executeBarriers";
     executeBarriers(renderer, commandsState);
 
     constexpr VkSubpassContents kSubpassContents =
@@ -5972,6 +5979,8 @@ void BufferHelper::recordReadBarrier(Context *context,
         // First wait for write events if any
         if (mCurrentWriteEvent.valid())
         {
+            WARN() << "recordReadBarrier: bufferHelper:" << this << " readStage:0x" << std::hex
+                   << readStage << " readAccessType:0x" << readAccessType;
             const VkPipelineStageFlags srcStageFlags =
                 renderer->getPipelineStageMask(mCurrentWriteEvent.getEventStage());
             eventBarriers->addEventMemoryBarrier(renderer, mCurrentWriteEvent, mCurrentWriteAccess,
@@ -6029,6 +6038,8 @@ void BufferHelper::recordWriteBarrier(Context *context,
                                       RefCountedEventCollector *eventCollector)
 {
     Renderer *renderer = context->getRenderer();
+    WARN() << "recordWriteBarrier: bufferHelper:" << this << " writeStage:0x" << std::hex
+           << writeStage << " writeAccessType:0x" << writeAccessType;
 
     // We don't need to check mCurrentReadStages here since if it is not zero,
     // mCurrentReadAccess must not be zero as well. stage is finer grain than accessType.
