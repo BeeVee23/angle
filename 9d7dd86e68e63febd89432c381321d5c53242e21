@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "56d81787_2a216535",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1261265
+      },
+      "writtenOn": "2025-01-07T18:55:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f236b8b_a7832932",
+      "revId": "9d7dd86e68e63febd89432c381321d5c53242e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6fc9c501_4f63ebbc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-07T04:45:12Z",
       "side": 1,
       "message": "Does this apply to Intel regardless of driver? Or is there a difference between mesa and the proprietary driver?",
+      "revId": "9d7dd86e68e63febd89432c381321d5c53242e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa3179b1_6f9135bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1261265
+      },
+      "writtenOn": "2025-01-07T18:55:52Z",
+      "side": 1,
+      "message": "We exclusively use the Mesa driver and do not have any proprietary drivers. Regardless of whether the Intel hardware uses the Xe or i915 KMD driver, the behavior remains the same when PXP is enabled. Therefore, this applies to Intel GPUs across all drivers.",
+      "parentUuid": "017b13ca_cef1ac11",
       "revId": "9d7dd86e68e63febd89432c381321d5c53242e21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
