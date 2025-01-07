@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e526d213_74cebc56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-07T21:39:10Z",
+      "side": 1,
+      "message": "Just uploaded patchset 8 which lets you build the capture/replay tool without enabling CL support.",
+      "parentUuid": "16fdbdb2_b210b435",
+      "revId": "57dfd0c63e0ce1eafd2c78833aa24caaed492c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "729beffd_fbc38fe3",
         "filename": "src/common/PackedEnums.h",
         "patchSetId": 4
