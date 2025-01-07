@@ -1865,6 +1865,7 @@ void CommandBufferHelperCommon::bufferWrite(Context *context,
 
 void CommandBufferHelperCommon::executeBarriers(Renderer *renderer, CommandsState *commandsState)
 {
+    WARN() << " executeBarriers";
     // Add ANI semaphore to the command submission.
     if (mAcquireNextImageSemaphore.valid())
     {
@@ -1952,6 +1953,7 @@ void CommandBufferHelperCommon::flushSetEventsImpl(Context *context, CommandBuff
     {
         return;
     }
+    WARN() << "flushSetEventsImpl: " << this;
 
     Renderer *renderer = context->getRenderer();
     // Add VkCmdSetEvent here to track the completion of this renderPass.
@@ -1961,6 +1963,8 @@ void CommandBufferHelperCommon::flushSetEventsImpl(Context *context, CommandBuff
         ASSERT(refCountedEvent.valid());
         VkPipelineStageFlags stageMask = renderer->getPipelineStageMask(stage);
         commandBuffer->setEvent(refCountedEvent.getEvent().getHandle(), stageMask);
+        WARN() << "\t\tevent:0x" << std::hex << refCountedEvent.getEvent().getHandle()
+               << " stageMask:0x" << stageMask;
         // We no longer need event, so garbage collect it.
         mRefCountedEventCollector.emplace_back(std::move(refCountedEvent));
     }
@@ -5821,10 +5825,13 @@ void BufferHelper::recordReadBarrier(Context *context,
 {
     if (mCurrentEvent.valid())
     {
+        WARN() << "recordReadBarrier: bufferHelper:" << this << " readStage:0x" << std::hex
+               << readStage << " readAccessType:0x" << readAccessType;
         eventBarriers->addBufferMemoryEvent(context->getRenderer(), mCurrentEvent,
                                             mCurrentEventAcessFlags, readStage, readAccessType);
         // Garbage collect the event, which tracks GPU completion automatically.
         eventCollector->emplace_back(std::move(mCurrentEvent));
+        mCurrentEventAcessFlags = 0;
     }
 
     // If there was a prior write and we are making a read that is either a new access type or
@@ -5899,10 +5906,13 @@ void BufferHelper::recordWriteBarrier(Context *context,
 {
     if (mCurrentEvent.valid())
     {
+        WARN() << "recordWriteBarrier: bufferHelper:" << this << " writeStage:0x" << std::hex
+               << writeStage << " writeAccessType:0x" << writeAccessType;
         eventBarriers->addBufferMemoryEvent(context->getRenderer(), mCurrentEvent,
                                             mCurrentEventAcessFlags, writeStage, writeAccessType);
         // Garbage collect the event, which tracks GPU completion automatically.
         eventCollector->emplace_back(std::move(mCurrentEvent));
+        mCurrentEventAcessFlags = 0;
     }
 
     // We don't need to check mCurrentReadStages here since if it is not zero,
@@ -5953,6 +5963,7 @@ bool BufferHelper::setCurrentRefCountedEvent(Context *context,
 
     // If there is already an event, release it first.
     mCurrentEvent.release(context);
+    mCurrentEventAcessFlags = 0;
 
     // VkCmdSetEvent can remove the unnecessary GPU pipeline bubble that comes from false dependency
     // between fragment and vertex/transfer/compute stages. But it also comes with higher overhead.
@@ -5979,9 +5990,13 @@ bool BufferHelper::setCurrentRefCountedEvent(Context *context,
             return false;
         }
         eventMaps.mask.set(eventStage);
-        mCurrentEventAcessFlags = 0;
+        WARN() << "setCurrentRefCountedEvent: bufferHelper:" << this << std::hex
+               << " initEvent:" << eventMaps.map[eventStage].getEvent().getHandle();
     }
 
+    WARN() << "setCurrentRefCountedEvent: bufferHelper:" << this << " mCurrentEvent:0x" << std::hex
+           << eventMaps.map[eventStage].getEvent().getHandle() << " mCurrentEventAcessFlags:0x"
+           << mCurrentEventAcessFlags << " accessFlags:0x" << accessFlags;
     // Copy the event to mCurrentEvent so that we can wait for it in future. This will add extra
     // refcount to the underlying VkEvent.
     mCurrentEvent = eventMaps.map[eventStage];
