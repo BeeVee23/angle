@@ -2180,6 +2180,9 @@ void OutsideRenderPassCommandBufferHelper::retainImage(ImageHelper *image)
 void OutsideRenderPassCommandBufferHelper::trackImageWithEvent(Context *context, ImageHelper *image)
 {
     image->setCurrentRefCountedEvent(context, &mRefCountedEvents);
+    WARN()
+        << "OutsideRenderPassCommandBufferHelper::trackImageWithEvent calling flushSetEventsImpl: "
+        << this;
     flushSetEventsImpl(context, &mCommandBuffer);
 }
 
@@ -2202,6 +2205,7 @@ angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(Context *cont
     Renderer *renderer = context->getRenderer();
 
     // Commands that are added to primary before beginRenderPass command
+    WARN() << "OutsideRenderPassCommandBufferHelper calling executeBarriers";
     executeBarriers(renderer, commandsState);
 
     ANGLE_TRY(endCommandBuffer(context));
@@ -2209,6 +2213,8 @@ angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(Context *cont
     mCommandBuffer.executeCommands(&commandsState->primaryCommands);
 
     // Call VkCmdSetEvent to track the completion of this renderPass.
+    WARN() << "OutsideRenderPassCommandBufferHelper::flushToPrimary calling flushSetEventsImpl: "
+           << this;
     flushSetEventsImpl(context, &commandsState->primaryCommands);
 
     // Proactively reset all released events before ending command buffer.
@@ -3287,6 +3293,7 @@ angle::Result RenderPassCommandBufferHelper::flushToPrimary(Context *context,
     PrimaryCommandBuffer &primary = commandsState->primaryCommands;
 
     // Commands that are added to primary before beginRenderPass command
+    WARN() << "RenderPassCommandBufferHelper calling executeBarriers";
     executeBarriers(renderer, commandsState);
 
     constexpr VkSubpassContents kSubpassContents =
@@ -5934,6 +5941,9 @@ void BufferHelper::recordReadBarrier(Context *context,
                                      EventBarrierArray *eventBarriers,
                                      RefCountedEventCollector *eventCollector)
 {
+    WARN() << "recordReadBarrier: bufferHelper:" << this << std::hex << " readStage:0x"
+           << readPipelineStageFlags << " readAccessType:0x" << readAccessType << " stageIndex:0x"
+           << ToUnderlying(stageIndex);
     // If the type of read already tracked by mCurrentReadEvents, it means we must already inserted
     // the barrier when mCurrentReadEvents is set. No new barrier is needed.
     EventStage eventStage = kBufferMemoryBarrierData[stageIndex].eventStage;
@@ -6025,6 +6035,8 @@ void BufferHelper::recordWriteBarrier(Context *context,
                                       RefCountedEventCollector *eventCollector)
 {
     Renderer *renderer = context->getRenderer();
+    WARN() << "recordWriteBarrier: bufferHelper:" << this << " writeStage:0x" << std::hex
+           << writeStage << " writeAccessType:0x" << writeAccessType;
 
     // Barrier against prior read VkEvents.
     if (!mCurrentReadEvents.empty())
@@ -6046,6 +6058,9 @@ void BufferHelper::recordWriteBarrier(Context *context,
             {
                 const RefCountedEvent &waitEvent = mCurrentReadEvents.getEvent(eventStage);
                 const VkAccessFlags srcAccess    = mCurrentReadEvents.getAccessFlags(eventStage);
+                WARN() << "\t\t eventStage:" << ToUnderlying(eventStage)
+                       << " waitEvent:" << waitEvent.getEvent().getHandle() << std::hex
+                       << " srcAccess:0x" << srcAccess;
                 eventBarriers->addEventMemoryBarrier(renderer, waitEvent, srcAccess, writeStage,
                                                      writeAccessType);
             }
@@ -6073,6 +6088,9 @@ void BufferHelper::recordWriteBarrier(Context *context,
         }
         else
         {
+            WARN() << "\t\t eventStage:" << ToUnderlying(mCurrentWriteEvent.getEventStage())
+                   << " mCurrentWriteEvent:" << mCurrentWriteEvent.getEvent().getEvent().getHandle()
+                   << std::hex << " mCurrentWriteAccess:0x" << mCurrentWriteEvent.getAccessFlags();
             eventBarriers->addEventMemoryBarrier(
                 context->getRenderer(), mCurrentWriteEvent.getEvent(),
                 mCurrentWriteEvent.getAccessFlags(), writeStage, writeAccessType);
@@ -6093,6 +6111,10 @@ void BufferHelper::recordWriteBarrier(Context *context,
         VkPipelineStageFlags srcStageMask = mCurrentWriteStages | mCurrentReadStages;
         if (srcStageMask)
         {
+            WARN() << "\t\t mCurrentWriteStages | mCurrentReadStages has extra bits. Use "
+                      "pipelineBarrier:"
+                   << std::hex << " mCurrentWriteAccess:0x" << mCurrentWriteAccess
+                   << " srcStageMask:0x" << srcStageMask;
             pipelineBarriers->mergeMemoryBarrier(stageIndex, srcStageMask, writeStage,
                                                  mCurrentWriteAccess, writeAccessType);
         }
