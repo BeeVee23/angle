@@ -78,6 +78,8 @@ struct ParamCapture : angle::NonCopyable
     int dataNElements           = 0;
     int arrayClientPointerIndex = -1;
     size_t readBufferSizeBytes  = 0;
+    uint32_t uniqueID           = 0;
+    static uint32_t nextID;
 };
 
 using Captures = std::vector<ParamCapture>;
@@ -438,6 +440,16 @@ template <>
 void WriteParamValueReplay<ParamType::TGLSETBLOBPROCANGLE>(std::ostream &os,
                                                            const CallCapture &call,
                                                            GLSETBLOBPROCANGLE value);
+
+#ifdef ANGLE_ENABLE_CL
+
+template <ParamType ParamT>
+void WriteParamValueReplay(std::ostream &os, const CallCapture &call, cl::BitField value)
+{
+    os << value.get();
+}
+
+#endif
 
 // General fallback for any unspecific type.
 template <ParamType ParamT, typename T>

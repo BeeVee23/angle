@@ -105,8 +105,14 @@ template("angle_trace_libs") {
         "$_trace_dir/$_trace.angledata.gz",
       ]
 
+      deps = []
+
+      if (angle_enable_cl) {
+        deps += [ "$angle_root/src/libOpenCL:OpenCL_ANGLE" ]
+      }
+
       if (angle_enable_tracegz) {
-        deps = [ ":$_gen_tracegz_target" ]
+        deps += [ ":$_gen_tracegz_target" ]
         data += [ "$root_gen_dir/tracegz_$_trace.gz" ]
       }
 

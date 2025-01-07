@@ -66,6 +66,7 @@ struct TracePerfParams final : public RenderTestParams
         windowWidth  = traceInfo.drawSurfaceWidth;
         windowHeight = traceInfo.drawSurfaceHeight;
         colorSpace   = traceInfo.drawSurfaceColorSpace;
+        isCL         = traceInfo.isCL;
 
         // Display the frame after every drawBenchmark invocation
         iterationsPerStep = 1;
@@ -106,7 +107,23 @@ struct TracePerfParams final : public RenderTestParams
     TraceInfo traceInfo = {};
 };
 
-class TracePerfTest : public ANGLERenderTest
+class TracePerfTestCommon
+{
+  public:
+    TracePerfTestCommon(std::unique_ptr<const TracePerfParams> &params);
+
+  protected:
+    std::unique_ptr<const TracePerfParams> mParams;
+
+    uint32_t mStartFrame;
+    uint32_t mEndFrame;
+    uint32_t mCurrentFrame     = 0;
+    uint32_t mCurrentIteration = 0;
+    uint32_t mTotalFrameCount  = 0;
+    std::unique_ptr<TraceLibrary> mTraceReplay;
+};
+
+class TracePerfTest : public ANGLERenderTest, TracePerfTestCommon
 {
   public:
     TracePerfTest(std::unique_ptr<const TracePerfParams> params);
@@ -212,11 +229,6 @@ class TracePerfTest : public ANGLERenderTest
     void saveScreenshotIfEnabled(ScreenshotType screenshotType);
     void saveScreenshot(const std::string &screenshotName);
 
-    std::unique_ptr<const TracePerfParams> mParams;
-
-    uint32_t mStartFrame;
-    uint32_t mEndFrame;
-
     // For tracking RenderPass/FBO change timing.
     QueryInfo mCurrentQuery = {};
     std::vector<QueryInfo> mRunningQueries;
@@ -235,17 +247,44 @@ class TracePerfTest : public ANGLERenderTest
     GLuint mDrawFramebufferBinding                                      = 0;
     GLuint mReadFramebufferBinding                                      = 0;
     EGLContext mEglContext                                              = 0;
-    uint32_t mCurrentFrame                                              = 0;
-    uint32_t mCurrentIteration                                          = 0;
     uint32_t mCurrentOffscreenGridIteration                             = 0;
     uint32_t mOffscreenFrameCount                                       = 0;
-    uint32_t mTotalFrameCount                                           = 0;
     bool mScreenshotSaved                                               = false;
     int32_t mScreenshotFrame                                            = gScreenshotFrame;
-    std::unique_ptr<TraceLibrary> mTraceReplay;
 
     static constexpr int kFpsNumFrames               = 4;
     std::array<double, kFpsNumFrames> mFpsStartTimes = {0, 0, 0, 0};
+};
+
+class TracePerfTestCL : public ANGLEComputeTestCL, TracePerfTestCommon
+{
+  public:
+    TracePerfTestCL(std::unique_ptr<const TracePerfParams> params)
+        : ANGLEComputeTestCL("TracePerf", *params.get(), "ms"), TracePerfTestCommon(params)
+    {}
+
+    void initializeBenchmark() override;
+    void drawBenchmark() override;
+    void destroyBenchmark() override;
+
+    uint32_t frameCount() const
+    {
+        const TraceInfo &traceInfo = mParams->traceInfo;
+        return traceInfo.frameEnd - traceInfo.frameStart + 1;
+    }
+
+    int getStepAlignment() const override
+    {
+        // Align step counts to the number of frames in a trace.
+        return static_cast<int>(frameCount());
+    }
+
+    void TestBody() override { run(); }
+
+    bool traceNameIs(const char *name) const
+    {
+        return strncmp(name, mParams->traceInfo.name, kTraceInfoMaxNameLen) == 0;
+    }
 };
 
 TracePerfTest *gCurrentTracePerfTest = nullptr;
@@ -854,11 +893,12 @@ bool FindRootTraceTestDataPath(char *testDataDirOut, size_t maxDataDirLen)
     return angle::FindTestDataPath(kTraceTestFolder, testDataDirOut, maxDataDirLen);
 }
 
+TracePerfTestCommon::TracePerfTestCommon(std::unique_ptr<const TracePerfParams> &params)
+    : mParams(std::move(params)), mStartFrame(0), mEndFrame(0)
+{}
+
 TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
-    : ANGLERenderTest("TracePerf", *params.get(), "ms"),
-      mParams(std::move(params)),
-      mStartFrame(0),
-      mEndFrame(0)
+    : ANGLERenderTest("TracePerf", *params.get(), "ms"), TracePerfTestCommon(params)
 {
     bool isAMD            = IsAMD() && !mParams->isSwiftshader();
     bool isAMDLinux       = isAMD && IsLinux();
@@ -2125,6 +2165,68 @@ void TracePerfTest::initializeBenchmark()
     }
 }
 
+void TracePerfTestCL::initializeBenchmark()
+{
+    const TraceInfo &traceInfo = mParams->traceInfo;
+
+    char testDataDir[kMaxPath] = {};
+    if (!FindTraceTestDataPath(traceInfo.name, testDataDir, kMaxPath))
+    {
+        failTest("Could not find test data folder.");
+        return;
+    }
+
+    std::string baseDir = "";
+#if defined(ANGLE_TRACE_EXTERNAL_BINARIES)
+    baseDir += AndroidWindow::GetApplicationDirectory() + "/angle_traces/";
+#endif
+
+    if (gTraceInterpreter)
+    {
+        mTraceReplay.reset(new TraceLibrary("angle_trace_interpreter", traceInfo, baseDir));
+        if (strcmp(gTraceInterpreter, "gz") == 0)
+        {
+            std::string traceGzPath = FindTraceGzPath(traceInfo.name);
+            if (traceGzPath.empty())
+            {
+                failTest("Could not find trace gz.");
+                return;
+            }
+            mTraceReplay->setTraceGzPath(traceGzPath);
+        }
+    }
+    else
+    {
+        std::stringstream traceNameStr;
+        traceNameStr << "angle_restricted_traces_" << traceInfo.name;
+        std::string traceName = traceNameStr.str();
+        mTraceReplay.reset(new TraceLibrary(traceNameStr.str(), traceInfo, baseDir));
+    }
+
+    if (!mTraceReplay->valid())
+    {
+        failTest("Could not load trace.");
+        return;
+    }
+
+    mStartFrame = traceInfo.frameStart;
+    mEndFrame   = traceInfo.frameEnd;
+    mTraceReplay->setValidateSerializedStateCallback(ValidateSerializedState);
+    mTraceReplay->setBinaryDataDir(testDataDir);
+    mTraceReplay->setReplayResourceMode(gIncludeInactiveResources);
+    if (gScreenshotDir)
+    {
+        mTraceReplay->setDebugOutputDir(gScreenshotDir);
+    }
+
+    mCurrentFrame     = mStartFrame;
+    mCurrentIteration = mStartFrame;
+
+    // Potentially slow. Can load a lot of resources.
+    mTraceReplay->setupReplay();
+    ASSERT_GE(mEndFrame, mStartFrame);
+}
+
 #undef TRACE_TEST_CASE
 
 void TracePerfTest::destroyBenchmark()
@@ -2145,6 +2247,12 @@ void TracePerfTest::destroyBenchmark()
         mOffscreenFramebuffers.fill(0);
     }
 
+    mTraceReplay->finishReplay();
+    mTraceReplay.reset(nullptr);
+}
+
+void TracePerfTestCL::destroyBenchmark()
+{
     mTraceReplay->finishReplay();
     mTraceReplay.reset(nullptr);
 }
@@ -2408,6 +2516,37 @@ void TracePerfTest::drawBenchmark()
             queryIndex++;
         }
     }
+}
+
+void TracePerfTestCL::drawBenchmark()
+{
+    if (mCurrentFrame == mStartFrame && mStartFrame > 1)
+    {
+        mTraceReplay->resetReplayStart();
+    }
+
+    char frameName[32];
+    snprintf(frameName, sizeof(frameName), "Frame %u", mCurrentFrame);
+
+    atraceCounter("TraceFrameIndex", mCurrentFrame);
+    mTraceReplay->replayFrame(mCurrentFrame);
+
+    updatePerfCounters();
+
+    mTotalFrameCount++;
+
+    if (mCurrentFrame == mEndFrame)
+    {
+        mTraceReplay->resetReplay();
+        mCurrentFrame = mStartFrame;
+    }
+    else
+    {
+        mCurrentFrame++;
+    }
+
+    // Always iterated for saving screenshots after reset
+    mCurrentIteration++;
 }
 
 // Converts a GL timestamp into a host-side CPU time aligned with "GetHostTimeSeconds".
@@ -2984,10 +3123,21 @@ void RegisterTraceTests()
             continue;
         }
 
-        auto factory = [params]() {
-            return new TracePerfTest(std::make_unique<TracePerfParams>(params));
-        };
-        testing::RegisterTest("TraceTest", traceInfo.name, nullptr, nullptr, __FILE__, __LINE__,
-                              factory);
+        if (params.isCL)
+        {
+            auto factory = [params]() {
+                return new TracePerfTestCL(std::make_unique<TracePerfParams>(params));
+            };
+            testing::RegisterTest("TraceTest", traceInfo.name, nullptr, nullptr, __FILE__, __LINE__,
+                                  factory);
+        }
+        else
+        {
+            auto factory = [params]() {
+                return new TracePerfTest(std::make_unique<TracePerfParams>(params));
+            };
+            testing::RegisterTest("TraceTest", traceInfo.name, nullptr, nullptr, __FILE__, __LINE__,
+                                  factory);
+        }
     }
 }
