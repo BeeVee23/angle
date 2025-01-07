@@ -22,6 +22,29 @@
       },
       "revId": "4d2f4d97f14eb48f2b50b0ddb0816d2112be4803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fd42d8_454e5e07",
+        "filename": "src/tests/deqp_support/deqp_gles2_test_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-07T17:38:39Z",
+      "side": 1,
+      "message": "I guess this needs to be SKIP, like the one below.\nSince https://ci.chromium.org/ui/p/angle/builders/try/linux-asan-test/22131/overview still fails.",
+      "range": {
+        "startLine": 345,
+        "startChar": 82,
+        "endLine": 345,
+        "endChar": 86
+      },
+      "revId": "4d2f4d97f14eb48f2b50b0ddb0816d2112be4803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
