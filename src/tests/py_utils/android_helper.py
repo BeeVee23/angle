@@ -445,6 +445,21 @@ def _TempDeviceDir():
 
 
 @contextlib.contextmanager
+def _OptionalTempDeviceDir(create_temp=True):
+    path = None
+    try:
+        if create_temp:
+            path = posixpath.join(_Global.temp_dir, 'temp_dir-%s' % _RandomHex())
+            _AdbShell('mkdir -p ' + path)
+            yield path
+        else:
+            yield None
+    finally:
+        if path:
+            _AdbShell('rm -rf ' + path)
+
+
+@contextlib.contextmanager
 def _TempDeviceFile():
     path = posixpath.join(_Global.temp_dir, 'temp_file-%s' % _RandomHex())
     try:
