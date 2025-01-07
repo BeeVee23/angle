@@ -1974,6 +1974,8 @@ void CommandBufferHelperCommon::flushSetEventsImpl(Context *context, CommandBuff
         ASSERT(refCountedEvent.valid());
         VkPipelineStageFlags stageMask = renderer->getPipelineStageMask(stage);
         commandBuffer->setEvent(refCountedEvent.getEvent().getHandle(), stageMask);
+        WARN() << "\t\tevent:" << std::hex << refCountedEvent.getEvent().getHandle()
+               << " stageMask:0x" << stageMask;
         // We no longer need event, so garbage collect it.
         mRefCountedEventCollector.emplace_back(std::move(refCountedEvent));
     }
@@ -2093,6 +2095,9 @@ void OutsideRenderPassCommandBufferHelper::retainImage(ImageHelper *image)
 void OutsideRenderPassCommandBufferHelper::trackImageWithEvent(Context *context, ImageHelper *image)
 {
     image->setCurrentRefCountedEvent(context, mRefCountedEvents);
+    WARN()
+        << "OutsideRenderPassCommandBufferHelper::trackImageWithEvent calling flushSetEventsImpl: "
+        << this;
     flushSetEventsImpl(context, &mCommandBuffer);
 }
 
@@ -2115,6 +2120,7 @@ angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(Context *cont
     Renderer *renderer = context->getRenderer();
 
     // Commands that are added to primary before beginRenderPass command
+    WARN() << "OutsideRenderPassCommandBufferHelper calling executeBarriers";
     executeBarriers(renderer, commandsState);
 
     ANGLE_TRY(endCommandBuffer(context));
@@ -2122,6 +2128,8 @@ angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(Context *cont
     mCommandBuffer.executeCommands(&commandsState->primaryCommands);
 
     // Call VkCmdSetEvent to track the completion of this renderPass.
+    WARN() << "OutsideRenderPassCommandBufferHelper::flushToPrimary calling flushSetEventsImpl: "
+           << this;
     flushSetEventsImpl(context, &commandsState->primaryCommands);
 
     // Proactively reset all released events before ending command buffer.
@@ -3213,6 +3221,7 @@ angle::Result RenderPassCommandBufferHelper::flushToPrimary(Context *context,
     PrimaryCommandBuffer &primary = commandsState->primaryCommands;
 
     // Commands that are added to primary before beginRenderPass command
+    WARN() << "RenderPassCommandBufferHelper calling executeBarriers";
     executeBarriers(context->getRenderer(), commandsState);
 
     constexpr VkSubpassContents kSubpassContents =
@@ -5869,6 +5878,8 @@ void BufferHelper::recordReadBarrier(Context *context,
     {
         if (mCurrentWriteEvent.valid())
         {
+            WARN() << "recordReadBarrier: bufferHelper:" << this << " readStage:0x" << std::hex
+                   << readStage << " readAccessType:0x" << readAccessType;
             eventBarriers->addBufferWriteEvent(context->getRenderer(), mCurrentWriteEvent,
                                                readStage, readAccessType);
         }
@@ -5904,6 +5915,8 @@ void BufferHelper::recordWriteBarrier(Context *context,
             {
                 RefCountedEvent &readEvent = mCurrentReadEvents.map[stage];
                 ASSERT(readEvent.valid());
+                WARN() << "recordWriteBarrier: bufferHelper:" << this << " writeStage:0x"
+                       << std::hex << writeStage << " writeAccessType:0x" << writeAccessType;
                 eventBarriers->addBufferReadEvent(context->getRenderer(), readEvent, writeStage,
                                                   writeAccessType);
                 // Garbage collect the event, which tracks GPU completion automatically.
@@ -5917,6 +5930,8 @@ void BufferHelper::recordWriteBarrier(Context *context,
 
         if (mCurrentWriteEvent.valid())
         {
+            WARN() << "recordWriteBarrier: bufferHelper:" << this << " writeStage:0x" << std::hex
+                   << writeStage << " writeAccessType:0x" << writeAccessType;
             eventBarriers->addBufferWriteEvent(context->getRenderer(), mCurrentWriteEvent,
                                                writeStage, writeAccessType);
             // Garbage collect the event, which tracks GPU completion automatically.
@@ -6017,8 +6032,12 @@ void BufferHelper::setCurrentWriteRefCountedEvent(Context *context,
             return;
         }
         eventMaps.mask.set(eventStage);
+        WARN() << "setCurrentRefCountedEvent: bufferHelper:" << this << std::hex
+               << " initEvent:" << eventMaps.map[eventStage].getEvent().getHandle();
     }
 
+    WARN() << "setCurrentRefCountedEvent: bufferHelper:" << this << " mCurrentEvent:" << std::hex
+           << eventMaps.map[eventStage].getEvent().getHandle() << " accessFlags:0x" << accessFlags;
     // Copy the event to mCurrentEvent so that we can wait for it in future. This will add extra
     // refcount to the underlying VkEvent.
     mCurrentWriteEvent = eventMaps.map[eventStage];
