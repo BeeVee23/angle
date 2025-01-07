@@ -117,6 +117,30 @@
       },
       "revId": "4d2f4d97f14eb48f2b50b0ddb0816d2112be4803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4f094a_36cb8826",
+        "filename": "src/tests/deqp_support/deqp_gles2_test_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-01-07T19:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66160851_bed9d189",
+      "range": {
+        "startLine": 345,
+        "startChar": 82,
+        "endLine": 345,
+        "endChar": 86
+      },
+      "revId": "4d2f4d97f14eb48f2b50b0ddb0816d2112be4803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
