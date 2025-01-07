@@ -140,6 +140,24 @@
       "message": "thanks, landing this",
       "revId": "6bdc79e8d719c0c44559dc9b461097370e58bee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6c78b5_a1a7932c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-07T19:24:01Z",
+      "side": 1,
+      "message": "this is by no means sufficient data but i ran the end2end job 3 times on this change (most recent run here -\u003e https://ci.chromium.org/ui/p/angle/builders/try/android-arm64-test/24010/overview) and all have passed so far :fingers_crossed:",
+      "parentUuid": "4960db5d_415b4920",
+      "revId": "6bdc79e8d719c0c44559dc9b461097370e58bee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
