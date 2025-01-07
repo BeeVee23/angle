@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7a4d8b_3355b435",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-07T01:04:30Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org - i can remove these kludgy compile guards if you think having 2 additional `size_t` member vars all the time is not a big deal. We will get much cleaner looking code that way. WDYT?",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "96fbb5cd249fd72dcf78bfda5b4573661e017504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
