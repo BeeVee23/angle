@@ -1593,6 +1593,87 @@ TEST_P(ProgramPipelineXFBTest31, VaryingIOBlockSeparableProgramWithXFB)
     EXPECT_GL_NO_ERROR();
 }
 
+// Test that XFB GL_SEPARATE_ATTRIBS behaves correctly with PPO.
+TEST_P(ProgramPipelineXFBTest31, SeparableProgramWithXFBSeparateMode)
+{
+    // Only the Vulkan backend supports PPOs
+    ANGLE_SKIP_TEST_IF(!IsVulkan());
+
+    const GLchar *vertString = R"(#version 310 es
+precision highp float;
+in vec4 inputAttribute;
+uniform vec4 u_color;
+out vec4 texCoord;
+out vec4 unused1;
+void main()
+{
+    gl_Position = inputAttribute;
+    texCoord = u_color;
+})";
+
+    const GLchar *fragString = R"(#version 310 es
+precision highp float;
+in vec4 texCoord;
+in vec4 unused1;
+out vec4 my_FragColor;
+void main()
+{
+    my_FragColor = vec4(1.0, 0.0, 0.0, 1.0);
+})";
+
+    std::vector<std::string> tfVaryings;
+    tfVaryings.push_back("unused1");
+    tfVaryings.push_back("texCoord");
+    bindProgramPipelineWithXFBVaryings(vertString, fragString, tfVaryings, GL_SEPARATE_ATTRIBS);
+    ASSERT_GL_NO_ERROR();
+    GLint uniformLoc = glGetUniformLocation(mVertProg, "u_color");
+    ASSERT_NE(uniformLoc, -1);
+    glProgramUniform4f(mVertProg, uniformLoc, 1, 2, 3, 4);
+    ASSERT_GL_NO_ERROR();
+
+    GLuint transformFeedbackBuffer[2] = {0};
+    /* Allocate space for six vec4 */
+    static const size_t transformFeedbackBufferSize = 64;
+    glGenBuffers(2, &transformFeedbackBuffer[0]);
+    ASSERT_GL_NO_ERROR();
+
+    /* Bind buffers to the transform feedback binding points */
+    glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 0, transformFeedbackBuffer[0]);
+    glBufferData(GL_TRANSFORM_FEEDBACK_BUFFER, transformFeedbackBufferSize, NULL, GL_STATIC_DRAW);
+    ASSERT_GL_NO_ERROR();
+
+    glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 1, transformFeedbackBuffer[1]);
+    glBufferData(GL_TRANSFORM_FEEDBACK_BUFFER, transformFeedbackBufferSize, NULL, GL_STATIC_DRAW);
+    ASSERT_GL_NO_ERROR();
+
+    glBeginTransformFeedback(GL_TRIANGLES);
+    ASSERT_GL_NO_ERROR();
+    drawQuadWithPPO("inputAttribute", 0.5f, 1.0f);
+    ASSERT_GL_NO_ERROR();
+    glEndTransformFeedback();
+
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    /* Second XFB buffer */
+    glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 1, transformFeedbackBuffer[1]);
+    void *mappedBuffer = glMapBufferRange(GL_TRANSFORM_FEEDBACK_BUFFER, 0,
+                                          transformFeedbackBufferSize, GL_MAP_READ_BIT);
+    ASSERT_NE(nullptr, mappedBuffer);
+
+    float *mappedFloats = static_cast<float *>(mappedBuffer);
+    /* Expect vec4(1, 2, 3, 4) */
+    EXPECT_EQ(1, mappedFloats[0]);
+    EXPECT_EQ(2, mappedFloats[1]);
+    EXPECT_EQ(3, mappedFloats[2]);
+    EXPECT_EQ(4, mappedFloats[3]);
+
+    glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
+    glDeleteBuffers(2, transformFeedbackBuffer);
+
+    EXPECT_GL_NO_ERROR();
+}
+
 // Test modifying a shader and re-linking it updates the PPO too
 TEST_P(ProgramPipelineTest31, ModifyAndRelinkShader)
 {

@@ -1114,11 +1114,14 @@ void ANGLETestBase::drawQuadPPO(GLuint vertProgram,
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glVertexAttribPointer(positionLocation, 3, GL_FLOAT, GL_FALSE, 0, quadVertices.data());
     glEnableVertexAttribArray(positionLocation);
+    ASSERT_GL_NO_ERROR();
 
     glDrawArrays(GL_TRIANGLES, 0, 6);
+    ASSERT_GL_NO_ERROR();
 
     glDisableVertexAttribArray(positionLocation);
     glVertexAttribPointer(positionLocation, 4, GL_FLOAT, GL_FALSE, 0, nullptr);
+    ASSERT_GL_NO_ERROR();
 
     if (activeProgram)
     {
