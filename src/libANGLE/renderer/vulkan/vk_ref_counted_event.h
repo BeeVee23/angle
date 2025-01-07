@@ -149,6 +149,7 @@ struct EventAndStage
     bool valid() const { return event.valid(); }
     Event event;
     EventStage eventStage;
+    bool setEventCalled;
 };
 
 // The VkCmdSetEvent is called after VkCmdEndRenderPass and all images that used at the given
