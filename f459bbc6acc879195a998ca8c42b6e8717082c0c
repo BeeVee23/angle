@@ -16,6 +16,24 @@
       "message": "In the future, is it expected that there would be a fallback path here or some form of emulation? This is what I meant before, if this is never emulated, then ANGLE/CL is not conformant without VK_KHR_uniform_buffer_standard_layout. And if we cannot be conformant without VK_KHR_uniform_buffer_standard_layout, then we should just require VK_KHR_uniform_buffer_standard_layout and assume it\u0027s there.",
       "revId": "f459bbc6acc879195a998ca8c42b6e8717082c0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d840738_e2ce1650",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-07T22:24:27Z",
+      "side": 1,
+      "message": "I think `VK_KHR_uniform_buffer_standard_layout` is not a real requirement, here uniform buffer is setup with the alignment similar to 430 layout, and could be modified to support the other (not validated though at our side). May be we could add a todo entry here and throw error here (current implementation excepts this to be present).",
+      "parentUuid": "cb5cdc71_c4500ff0",
+      "revId": "f459bbc6acc879195a998ca8c42b6e8717082c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
