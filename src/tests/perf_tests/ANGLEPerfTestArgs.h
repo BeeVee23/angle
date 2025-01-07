@@ -21,6 +21,7 @@ extern int gMaxStepsPerformed;
 extern bool gEnableTrace;
 extern const char *gTraceFile;
 extern const char *gScreenshotDir;
+extern const char *gScreenshotName;
 extern bool gSaveScreenshots;
 extern int gScreenshotFrame;
 extern bool gRunToKeyFrame;

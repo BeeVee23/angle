@@ -2843,8 +2843,15 @@ void TracePerfTest::saveScreenshotIfEnabled(ScreenshotType screenshotType)
          mScreenshotFrame == kAllFrames))
     {
         std::stringstream screenshotNameStr;
-        screenshotNameStr << gScreenshotDir << GetPathSeparator() << "angle" << mBackend << "_"
-                          << mStory;
+        if (gScreenshotName != nullptr)
+        {
+            screenshotNameStr << gScreenshotDir << GetPathSeparator() << gScreenshotName;
+        }
+        else
+        {
+            screenshotNameStr << gScreenshotDir << GetPathSeparator() << "angle" << mBackend << "_"
+                              << mStory;
+        }
 
         // Add a marker to the name for any screenshot that isn't start frame
         if (mStartFrame != static_cast<uint32_t>(mScreenshotFrame))

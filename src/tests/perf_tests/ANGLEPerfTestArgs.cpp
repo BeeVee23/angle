@@ -26,6 +26,7 @@ int gMaxStepsPerformed             = kDefaultMaxStepsPerformed;
 bool gEnableTrace                  = false;
 const char *gTraceFile             = "ANGLETrace.json";
 const char *gScreenshotDir         = nullptr;
+const char *gScreenshotName        = nullptr;
 const char *gRenderTestOutputDir   = nullptr;
 bool gSaveScreenshots              = false;
 int gScreenshotFrame               = kDefaultScreenshotFrame;
@@ -88,6 +89,7 @@ bool TraceTestArg(int *argc, char **argv, int argIndex)
            ParseCStringArgWithHandling("--render-test-output-dir", argc, argv, argIndex,
                                        &gRenderTestOutputDir, ArgHandling::Preserve) ||
            ParseCStringArg("--screenshot-dir", argc, argv, argIndex, &gScreenshotDir) ||
+           ParseCStringArg("--screenshot-name", argc, argv, argIndex, &gScreenshotName) ||
            ParseCStringArg("--use-angle", argc, argv, argIndex, &gUseANGLE) ||
            ParseCStringArg("--use-gl", argc, argv, argIndex, &gUseGL) ||
            ParseCStringArg("--print-extensions-to-file", argc, argv, argIndex,

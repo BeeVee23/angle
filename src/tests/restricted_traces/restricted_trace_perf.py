@@ -202,7 +202,7 @@ def run_from_dir(dir):
         os.chdir(cwd)
 
 
-def run_trace(trace, args):
+def run_trace(trace, args, renderer):
     mode = get_mode(args)
 
     # Kick off a subprocess that collects peak gpu memory periodically
@@ -227,6 +227,11 @@ def run_trace(trace, args):
         flags += ['--fixed-test-time-with-warmup', args.fixedtime]
     if args.minimizegpuwork:
         flags.append('--minimize-gpu-work')
+    if args.screenshot_dir:
+        flags += ['--screenshot-dir', args.screenshot_dir]
+        flags += ['--screenshot-name', 'angle_' + renderer + '_' + trace]
+    if args.screenshot_frame:
+        flags += ['--screenshot-frame', args.screenshot_frame]
 
     # Build a command that can be run directly over ADB, for example:
     r'''
@@ -725,6 +730,21 @@ def main():
         'but you can point to any APK that contains ANGLE. Specify \'system\' to use libraries ' +
         'already on the device',
         default=DEFAULT_ANGLE_PACKAGE)
+    parser.add_argument(
+        '--build-dir',
+        help='Where to find the APK on the host, i.e. out/Android. If unset, it is assumed you ' +
+        'are running from the build dir already, or are using the wrapper script ' +
+        'out/<config>/restricted_trace_perf.',
+        default='')
+    parser.add_argument(
+        '--screenshot-dir',
+        help='Directory to store screenshot of keyframe, which is frame 1 unless the trace JSON ' +
+        'file contains \'KeyFrames\'.',
+        default='')
+    parser.add_argument(
+        '--screenshot-frame',
+        help='Specify a specific frame to screenshot. Note this option requires --screenshot-dir',
+        default='')
 
     group = parser.add_mutually_exclusive_group()
     group.add_argument(
@@ -737,14 +757,11 @@ def main():
         help='Whether to run the trace in offscreen mode',
         action='store_true',
         default=False)
-    parser.add_argument(
-        '--build-dir',
-        help='Where to find the APK on the host, i.e. out/Android. If unset, it is assumed you ' +
-        'are running from the build dir already, or are using the wrapper script ' +
-        'out/<config>/restricted_trace_perf.',
-        default='')
 
     args = parser.parse_args()
+
+    if args.screenshot_frame != '' and args.screenshot_dir == '':
+        parser.error("--screenshot-frame requires --screenshot-dir")
 
     angle_test_util.SetupLogging(args.log.upper())
 
@@ -1003,7 +1020,7 @@ def run_traces(args):
                     power_thread.start()
 
                 logging.debug('Running %s' % test)
-                test_time = run_trace(test, args)
+                test_time = run_trace(test, args, renderer)
 
                 gpu_power, cpu_power = 0, 0
                 if args.power:

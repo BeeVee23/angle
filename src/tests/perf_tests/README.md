@@ -110,6 +110,7 @@ Trace tests take command line arguments that pick the run configuration:
 * `--screenshot-dir dir`: Directory to store test screenshots. Implies `--save-screenshots`. On Android this directory is on device, not local (see also `--render-test-output-dir`). Only implemented in `TracePerfTest`.
 * `--save-screenshots`: Save screenshots. Only implemented in `TracePerfTest`.
 * `--screenshot-frame <frame>`: Which frame to capture a screenshot of. Defaults to first frame (1). Using `-1` will capture every frame rendered, including those after Reset for multiple loops. Only implemented in `TracePerfTest`.
+* `--screenshot-name <name>`: If set, use this as the base filename for the screenshot. If you specify a frame number, it will be appended. Only implemented in `TracePerfTest`.
 * `--include-inactive-resources` : Include all resources captured at trace-time during replay. Only resources which are active during trace execution are replayed by default.
 
 For example, for an endless run with no warmup on swiftshader, run:
