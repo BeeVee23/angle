@@ -33,6 +33,23 @@
       "message": "Want to note that anv only recently started advertising protectedMemory so disabling it in ANGLE won\u0027t be a regression.",
       "revId": "9d7dd86e68e63febd89432c381321d5c53242e21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017b13ca_cef1ac11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-07T04:45:12Z",
+      "side": 1,
+      "message": "Does this apply to Intel regardless of driver? Or is there a difference between mesa and the proprietary driver?",
+      "revId": "9d7dd86e68e63febd89432c381321d5c53242e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
