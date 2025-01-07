@@ -22,6 +22,30 @@
       },
       "revId": "96fbb5cd249fd72dcf78bfda5b4573661e017504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c6443d_2d6ed2c6",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-07T14:57:21Z",
+      "side": 1,
+      "message": "No, I\u0027m inclined to keep them. But I\u0027d turn the `get..Bytes` functions into `assert...Bytes`, which are internally no-op without `ANGLE_ENABLE_ASSERTS`. The unit test would then unconditionally call them without having to have `#if`s.",
+      "parentUuid": "4e7a4d8b_3355b435",
+      "range": {
+        "startLine": 90,
+        "startChar": 12,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "96fbb5cd249fd72dcf78bfda5b4573661e017504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
