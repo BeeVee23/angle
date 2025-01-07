@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7dd7c8_2742d58a",
+        "filename": "src/libANGLE/formatutils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-07T21:34:18Z",
+      "side": 1,
+      "message": "oops, there was an off by one here, fixed now",
+      "range": {
+        "startLine": 421,
+        "startChar": 49,
+        "endLine": 421,
+        "endChar": 63
+      },
+      "revId": "29c12ff7f692813e253663a55123c91a1ec1af21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
