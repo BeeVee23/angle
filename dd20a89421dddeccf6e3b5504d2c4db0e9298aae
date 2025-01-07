@@ -16,6 +16,24 @@
       "message": "This buffer needs to be destroyed in the destructor - else context will remain (as it takes a refcount on the context).",
       "revId": "dd20a89421dddeccf6e3b5504d2c4db0e9298aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7093ebac_5f009fa2",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-07T22:44:52Z",
+      "side": 1,
+      "message": "@g.tammana@samsung.com - Are you saying `mPODUniformBuffer` assignment will make newly created buffer return refcount of 2? If so, maybe then release here by 1 with a comment/note saying such ... CLKernelVk dtor should call `mPODUniformBuffer` dtor which will then be destroyed.",
+      "parentUuid": "7cfa1784_4fc01693",
+      "revId": "dd20a89421dddeccf6e3b5504d2c4db0e9298aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
