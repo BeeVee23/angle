@@ -207,6 +207,7 @@ bool RefCountedEvent::init(Context *context, EventStage eventStage)
 
     mHandle->addRef();
     mHandle->get().eventStage = eventStage;
+    mHandle->get().setEventCalled = false;
     return true;
 }
 
@@ -549,6 +550,7 @@ void EventBarrier::execute(PrimaryCommandBuffer *primary)
     memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
     memoryBarrier.srcAccessMask   = mMemoryBarrierSrcAccess;
     memoryBarrier.dstAccessMask   = mMemoryBarrierDstAccess;
+    WARN() << "\t\tevent:" << std::hex << mEvent << " mSrcStageMask:0x" << mSrcStageMask;
 
     primary->waitEvents(1, &mEvent, mSrcStageMask, mDstStageMask, 1, &memoryBarrier, 0, nullptr,
                         mImageMemoryBarrierCount,
