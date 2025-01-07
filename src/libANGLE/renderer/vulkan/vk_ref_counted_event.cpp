@@ -449,6 +449,7 @@ void EventBarrier::execute(PrimaryCommandBuffer *primary)
     memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
     memoryBarrier.srcAccessMask   = mMemoryBarrierSrcAccess;
     memoryBarrier.dstAccessMask   = mMemoryBarrierDstAccess;
+    WARN() << "\t\tevent:" << std::hex << mEvent << " mSrcStageMask:0x" << mSrcStageMask;
 
     primary->waitEvents(1, &mEvent, mSrcStageMask, mDstStageMask, 1, &memoryBarrier, 0, nullptr,
                         mImageMemoryBarrierCount,
@@ -493,6 +494,8 @@ void EventBarrierArray::addBufferReadEvent(Renderer *renderer,
     ASSERT(waitEvent.valid());
     VkPipelineStageFlags srcStageFlags = renderer->getEventPipelineStageMask(waitEvent);
     VkAccessFlags srcAccess = kEventStageAndReadAccessFlagsMap[waitEvent.getEventStage()];
+    WARN() << "addBufferReadEvent: waitEvent:" << std::hex << waitEvent.getEvent().getHandle()
+           << " srcStageFlags:0x" << srcStageFlags << " srcAccess:0x" << srcAccess;
     mBarriers.emplace_back(srcStageFlags, dstStageMask, srcAccess, dstAccess,
                            waitEvent.getEvent().getHandle());
 }
@@ -505,6 +508,8 @@ void EventBarrierArray::addBufferWriteEvent(Renderer *renderer,
     ASSERT(waitEvent.valid());
     VkPipelineStageFlags srcStageFlags = renderer->getEventPipelineStageMask(waitEvent);
     VkAccessFlags srcAccess = kEventStageAndWriteAccessFlagsMap[waitEvent.getEventStage()];
+    WARN() << "addBufferWriteEvent: waitEvent:" << std::hex << waitEvent.getEvent().getHandle()
+           << " srcStageFlags:0x" << srcStageFlags << " srcAccess:0x" << srcAccess;
     mBarriers.emplace_back(srcStageFlags, dstStageMask, srcAccess, dstAccess,
                            waitEvent.getEvent().getHandle());
 }
