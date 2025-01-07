@@ -34,6 +34,24 @@
       "parentUuid": "8e2c73d6_88daa4d7",
       "revId": "d73b625165d2e223f30eb893da14d6968b2e57f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d34992d_333c1d5f",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-07T01:18:09Z",
+      "side": 1,
+      "message": "Hello,\nThanks for uploading this CL.\n\nLooking at `Clear2DRGB8SnormCorner`, it seems that for SwS, the texture clear update ends up entering the wrong texture loading function (`LoadToNative\u003cbyte, 4\u003e`), as if it is reading from RGBA8 data (based on the output format), but the row pitch is based on RGB8 (input format).",
+      "parentUuid": "93a5dce6_7c820b68",
+      "revId": "d73b625165d2e223f30eb893da14d6968b2e57f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
