@@ -6797,6 +6797,7 @@ angle::Result ContextVk::dispatchCompute(const gl::Context *context,
 
     mOutsideRenderPassCommands->getCommandBuffer().dispatch(numGroupsX, numGroupsY, numGroupsZ);
     // Track completion of compute.
+    WARN() << "ContextVk::dispatchCompute calling flushSetEvents: " << this;
     mOutsideRenderPassCommands->flushSetEvents(this);
 
     return angle::Result::Continue;
@@ -6826,6 +6827,7 @@ angle::Result ContextVk::dispatchComputeIndirect(const gl::Context *context, GLi
                                                                     buffer.getOffset() + indirect);
 
     // Track completion of compute.
+    WARN() << "ContextVk::dispatchComputeIndirect calling flushSetEvents: " << this;
     mOutsideRenderPassCommands->flushSetEvents(this);
 
     return angle::Result::Continue;
@@ -8481,6 +8483,7 @@ angle::Result ContextVk::flushOutsideRenderPassCommands()
     flushDescriptorSetUpdates();
 
     // Track completion of this command buffer.
+    WARN() << "ContextVk::flushOutsideRenderPassCommands calling flushSetEvents: " << this;
     mOutsideRenderPassCommands->flushSetEvents(this);
     mOutsideRenderPassCommands->collectRefCountedEventsGarbage(
         mShareGroupVk->getRefCountedEventsGarbageRecycler());
