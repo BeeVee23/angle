@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "507276ce_f601c5a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-07T19:30:49Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "42945e99febca2937b2c35c47456cc8e2b1d988a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e6b19e_5cb14a7e",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-07T19:30:49Z",
+      "side": 1,
+      "message": "I think the size for the first `memcpy()` should still be `inputFormatInfo.pixelBytes`, since we are still reading from `data` from the API in the original format, which could have potentially allocated less than the output format size.",
+      "range": {
+        "startLine": 939,
+        "startChar": 44,
+        "endLine": 939,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "979a4d51_c47e5407",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+              "range": {
+                "startLine": 939,
+                "startChar": 0,
+                "endLine": 940,
+                "endChar": 0
+              },
+              "replacement": "            memcpy(pixelValue.data(), data, inputFormatInfo.pixelBytes);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "42945e99febca2937b2c35c47456cc8e2b1d988a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
