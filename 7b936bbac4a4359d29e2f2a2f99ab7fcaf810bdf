@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084ea061_41111c68",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3629,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-07T00:49:27Z",
+      "side": 1,
+      "message": "Again, `VK_KHR_uniform_buffer_standard_layout` _does_ have a feature; this list is only for extensions that are featureless.\n\n```suggestion\n// - VK_KHR_depth_stencil_resolve\n```",
+      "range": {
+        "startLine": 3628,
+        "startChar": 0,
+        "endLine": 3629,
+        "endChar": 42
+      },
+      "revId": "7b936bbac4a4359d29e2f2a2f99ab7fcaf810bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
