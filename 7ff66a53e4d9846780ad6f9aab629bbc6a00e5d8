@@ -34,6 +34,24 @@
       "parentUuid": "aaeca9af_3f395e3f",
       "revId": "7ff66a53e4d9846780ad6f9aab629bbc6a00e5d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a59361_3dfd128e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-07T16:35:56Z",
+      "side": 1,
+      "message": "Right, you wouldn\u0027t check for `valid()` on the copy views, because `ImageViewHelper` would just not look at the copy views at all.\n\n\u003e then ANGLE couldn\u0027t check if the copy image is valid or not. It have to check it by ImageViewHelper assosiated with Image\n\nThe `ImageViewHelper` is the one that hands out the copy view. If that class hands out the read view instead (based on the flag it keeps internally), nothing else in the codebase would have to know about whether the copy view is separate or shared. That is, functions like `getCopyImageView()` are the only ones that need to know about this flag, no?",
+      "parentUuid": "a5acd6fd_2837368f",
+      "revId": "7ff66a53e4d9846780ad6f9aab629bbc6a00e5d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
