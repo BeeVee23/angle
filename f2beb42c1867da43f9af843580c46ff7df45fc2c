@@ -118,6 +118,30 @@
       },
       "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28083d1b_3380619e",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-07T02:29:50Z",
+      "side": 1,
+      "message": "\u003e It may be helpful to know what the \"final\" value of a feature \n\nI\u0027d be okay just seeing the incoming values, and then the debug overrides, allowing one level of deduction.  Not opposed to merging though, I clearly thought they already were. :)\n\n\u003e logcat doesn\u0027t work since these log messages aren\u0027t high enough priority.\n\nWe may need to tease this apart somehow.  INFO is a [log level](https://source.android.com/docs/core/tests/debug/understanding-logging#log-level-guidelines) in Android, that\u0027s what we use to report ANGLE details from `GraphicsEnvironment.java` (in the platform).  We added a GN arg `angle_always_log_info` to get around this limitation when doing frame captures.  Maybe we need an `IMPORTANT_INFO` macro that isn\u0027t silenced by default?\n\n\u003e Does anyone know if all the Global.Settings and sytem properties are also collected there already, or should we add these somewhere?\n\nI don\u0027t see any logging via code inspection (looking at `getAngleEglFeatures` and `getPlatformDisplayAngle`).  You could potentially log it there instead and avoid the INFO limitations.\n\nOne interesting thing to think about at some point is how to get *all* the features into a bug report, like a feature fingerprint.",
+      "parentUuid": "c81a1ee4_cc20b73c",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1420,
+        "endChar": 56
+      },
+      "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
