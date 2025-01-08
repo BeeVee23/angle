@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44449ffe_a0bbc2a8",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 20585,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-01-08T12:07:46Z",
+      "side": 1,
+      "message": "Could you rewrite the test so thaqt it tests that the rendering works?",
+      "revId": "6f32ed6c656600c35c0babef17b3a968d3763b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
