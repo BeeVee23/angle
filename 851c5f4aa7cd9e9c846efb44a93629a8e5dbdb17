@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04dbf432_39854ee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-08T01:13:17Z",
+      "side": 1,
+      "message": "The tests all passed now.",
+      "parentUuid": "a14c3977_19641e2e",
+      "revId": "851c5f4aa7cd9e9c846efb44a93629a8e5dbdb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a87d3641_e38072b5",
