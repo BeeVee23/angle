@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092d2a30_b49df06e",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-08T17:02:48Z",
+      "side": 1,
+      "message": "This is passing a partially-constructed object which is risky. Could you pass just `renderer` instead?",
+      "range": {
+        "startLine": 20,
+        "startChar": 84,
+        "endLine": 20,
+        "endChar": 88
+      },
+      "revId": "2d2ae30e96b94308122deff6f341960b704b3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bafcd991_009cdf43",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-08T17:02:48Z",
+      "side": 1,
+      "message": "The noly usages of this member I see are to call `getSpirvVersion`. Could you replace this with `spv_target_env spirvVersion;` instead?\n\nUsing CLDeviceVk adds risks with multithreading or object lifetime that could be avoided.",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e6cdb3c4_2fcc6269",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "        spv_target_env spirvVersion \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d2ae30e96b94308122deff6f341960b704b3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
