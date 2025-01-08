@@ -2101,6 +2101,46 @@ TEST_P(Texture2DTest, ZeroSizedUploads)
     EXPECT_GL_NO_ERROR();
 }
 
+// Test copying RGB8 data into an RGB565 texture.
+TEST_P(Texture2DTestES3, TestRGB565)
+{
+    // Create a 4x4 texture.
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB565, 4, 4, 0, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+
+    const char *vertexShaderSource   = getVertexShaderSource();
+    const char *fragmentShaderSource = getFragmentShaderSource();
+    ANGLE_GL_PROGRAM(program, vertexShaderSource, fragmentShaderSource);
+
+    GLint uniformLoc = glGetUniformLocation(program, getTextureUniformName());
+    ASSERT_NE(-1, uniformLoc);
+
+    glUseProgram(program);
+
+    // Test with multiple input RGB values.
+    // TODO: Based on the normalized/quantized method on SwS.
+    constexpr GLColorRGB kTestInputRGBColors[] = {
+        GLColorRGB(0, 0, 0),       GLColorRGB(16, 16, 16),    GLColorRGB(24, 24, 24),
+        GLColorRGB(128, 128, 128), GLColorRGB(240, 240, 240), GLColorRGB(255, 255, 255)};
+    constexpr GLColor kTestOutputRGBAColors[] = {
+        GLColor(0, 0, 0, 255),       GLColor(8, 12, 8, 255),      GLColor(16, 20, 16, 255),
+        GLColor(123, 125, 123, 255), GLColor(239, 239, 239, 255), GLColor(255, 255, 255, 255)};
+    constexpr size_t kTestValueCount = sizeof(kTestInputRGBColors) / sizeof(GLColorRGB);
+    static_assert(kTestValueCount == sizeof(kTestOutputRGBAColors) / sizeof(GLColor));
+
+    for (size_t i = 0; i < kTestValueCount; i++)
+    {
+        std::vector<GLColorRGB> colorData(4 * 4, kTestInputRGBColors[i]);
+        glBindTexture(GL_TEXTURE_2D, tex);
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 4, 4, GL_RGB, GL_UNSIGNED_BYTE, colorData.data());
+        drawQuad(program, "position", 0.5f);
+        EXPECT_PIXEL_COLOR_NEAR(0, 0, kTestOutputRGBAColors[i], 1);
+    }
+}
+
 // Tests uploading a red texture and immediately reading from it.
 TEST_P(Texture2DTest, SimpleUpload)
 {
