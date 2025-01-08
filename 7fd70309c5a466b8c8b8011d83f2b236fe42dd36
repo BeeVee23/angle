@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18506397_8124e25f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1290487
+      },
+      "writtenOn": "2025-01-08T21:54:39Z",
+      "side": 1,
+      "message": "I remove my concerns after some private discussions.  I\u0027ll let Shabi do the +2.  Thanks!",
+      "revId": "7fd70309c5a466b8c8b8011d83f2b236fe42dd36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2e6b065_2b137d74",
