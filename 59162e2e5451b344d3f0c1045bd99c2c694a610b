@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a0dfc7_eb79da34",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-01-08T15:52:43Z",
+      "side": 1,
+      "message": "What\u0027s the reasoning behind this? This extension is basically a subset of `GL_EXT_clip_cull_distance`.",
+      "revId": "59162e2e5451b344d3f0c1045bd99c2c694a610b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
