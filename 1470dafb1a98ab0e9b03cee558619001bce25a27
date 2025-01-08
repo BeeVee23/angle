@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e0a99e4_8be66624",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-01-08T03:35:16Z",
+      "side": 1,
+      "message": "With glDrawElements, if there is no element buffer, indices points to the location of the index data (on host memory), in this case indices is a pointer, don\u0027t need check alignment.",
+      "parentUuid": "0f345cdd_c2f8793b",
+      "revId": "1470dafb1a98ab0e9b03cee558619001bce25a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a75d2a4_50f7d266",
         "filename": "src/libANGLE/validationES.h",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-07T14:35:20Z",
       "side": 1,
       "message": "This quote is from `glBufferData`, I\u0027m willing to believe the indices must be aligned, but the spec should have explicitly called this error case out! (Something to bring up with the GL workgroup if you can)",
+      "revId": "1470dafb1a98ab0e9b03cee558619001bce25a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a927338_99fb2fe4",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-01-08T03:35:16Z",
+      "side": 1,
+      "message": "If got a chnage I will, actually this will cause serious issue, GPU fault (device lost) on arm GPUs.",
+      "parentUuid": "8a75d2a4_50f7d266",
       "revId": "1470dafb1a98ab0e9b03cee558619001bce25a27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
