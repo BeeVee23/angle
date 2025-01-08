@@ -91,6 +91,30 @@
       ],
       "revId": "7fd70309c5a466b8c8b8011d83f2b236fe42dd36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139876e8_e7ee14e9",
+        "filename": "src/tests/egl_tests/EGLPreRotationTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-08T23:00:42Z",
+      "side": 1,
+      "message": "resolved with offline discussion",
+      "parentUuid": "d2e6b065_2b137d74",
+      "range": {
+        "startLine": 675,
+        "startChar": 15,
+        "endLine": 675,
+        "endChar": 29
+      },
+      "revId": "7fd70309c5a466b8c8b8011d83f2b236fe42dd36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
