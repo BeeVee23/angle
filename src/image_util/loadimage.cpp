@@ -474,10 +474,17 @@ void LoadRGB8ToBGR565(const ImageLoadContext &context,
                 uint8_t r8 = source[x * 3 + 0];
                 uint8_t g8 = source[x * 3 + 1];
                 uint8_t b8 = source[x * 3 + 2];
-                auto r5    = static_cast<uint16_t>(r8 >> 3);
-                auto g6    = static_cast<uint16_t>(g8 >> 2);
-                auto b5    = static_cast<uint16_t>(b8 >> 3);
-                dest[x]    = (r5 << 11) | (g6 << 5) | b5;
+
+                float eps   = 0.00005;
+                auto rFNorm = (static_cast<float>(r8) / 255.0 + eps) * 31.0;
+                auto gFNorm = (static_cast<float>(g8) / 255.0 + eps) * 63.0;
+                auto bFNorm = (static_cast<float>(b8) / 255.0 + eps) * 31.0;
+
+                auto rFNFloor = static_cast<uint16_t>(std::floor(rFNorm));
+                auto gFNFloor = static_cast<uint16_t>(std::floor(gFNorm));
+                auto bFNFloor = static_cast<uint16_t>(std::floor(bFNorm));
+
+                dest[x] = (rFNFloor << 11) | (gFNFloor << 5) | bFNFloor;
             }
         }
     }
