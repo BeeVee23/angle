@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0eb632fa_06fb0ee5",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-08T22:29:52Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "092d2a30_b49df06e",
+      "range": {
+        "startLine": 20,
+        "startChar": 84,
+        "endLine": 20,
+        "endChar": 88
+      },
+      "revId": "2d2ae30e96b94308122deff6f341960b704b3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bafcd991_009cdf43",
         "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
         "patchSetId": 8
@@ -61,6 +85,30 @@
           ]
         }
       ],
+      "revId": "2d2ae30e96b94308122deff6f341960b704b3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c279b7_45f0eb54",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-08T22:29:52Z",
+      "side": 1,
+      "message": "I had similar change initially, but then wanted to keep a reference to the CLDevickVk* here as DeviceProgramData is associated with DeviceVk as of now and its missing the reference.",
+      "parentUuid": "bafcd991_009cdf43",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 29
+      },
       "revId": "2d2ae30e96b94308122deff6f341960b704b3dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
