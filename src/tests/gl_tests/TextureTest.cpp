@@ -2112,6 +2112,48 @@ TEST_P(Texture2DTest, ZeroSizedUploads)
     EXPECT_GL_NO_ERROR();
 }
 
+// Test copying RGB8 data into an RGB565 texture.
+TEST_P(Texture2DTestES3, TestRGB565)
+{
+    // Create a 4x4 texture.
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB565, 4, 4, 0, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+
+    const char *vertexShaderSource   = getVertexShaderSource();
+    const char *fragmentShaderSource = getFragmentShaderSource();
+    ANGLE_GL_PROGRAM(program, vertexShaderSource, fragmentShaderSource);
+
+    GLint uniformLoc = glGetUniformLocation(program, getTextureUniformName());
+    ASSERT_NE(-1, uniformLoc);
+
+    glUseProgram(program);
+
+    // Test with all values between 0 and 255. Calculate expected output for each (i, i, i) input.
+    // TODO: Reduce the test size to a few random values?
+    for (size_t i = 0; i <= 255; i++)
+    {
+        constexpr float eps  = 0.00005;
+        GLColorRGB rgb8Input = GLColorRGB(i, i, i);
+
+        uint8_t expectedR = static_cast<uint8_t>(
+            std::round(std::round(((static_cast<float>(i) / 255.0) + eps) * 31.0) * 255.0 / 31.0));
+        uint8_t expectedG = static_cast<uint8_t>(
+            std::round(std::round(((static_cast<float>(i) / 255.0) + eps) * 63.0) * 255.0 / 63.0));
+        uint8_t expectedB = static_cast<uint8_t>(
+            std::round(std::round(((static_cast<float>(i) / 255.0) + eps) * 31.0) * 255.0 / 31.0));
+        GLColor expectedOutput = GLColor(expectedR, expectedG, expectedB, 255);
+
+        std::vector<GLColorRGB> colorData(4 * 4, rgb8Input);
+        glBindTexture(GL_TEXTURE_2D, tex);
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 4, 4, GL_RGB, GL_UNSIGNED_BYTE, colorData.data());
+        drawQuad(program, "position", 0.5f);
+        EXPECT_PIXEL_COLOR_EQ(0, 0, expectedOutput);
+    }
+}
+
 // Tests uploading a red texture and immediately reading from it.
 TEST_P(Texture2DTest, SimpleUpload)
 {
