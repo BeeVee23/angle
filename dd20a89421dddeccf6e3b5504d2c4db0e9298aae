@@ -34,6 +34,24 @@
       "parentUuid": "7cfa1784_4fc01693",
       "revId": "dd20a89421dddeccf6e3b5504d2c4db0e9298aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6711d4_0eeb0fd7",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-08T17:00:50Z",
+      "side": 1,
+      "message": "Yes, creation is an implicit refcount, and RefPtr creation takes another. RefPtr semantics - the way i read it is -- extends the lifetime of an existing pointer (externally owned). \n\nHere the way I see it that CLKernelVk class owns this pointer so to make that explicit as such.\n\n```\nCLMemoryPtr getPODBuffer();\nCLMemory* mPODBuffer;\n```",
+      "parentUuid": "7093ebac_5f009fa2",
+      "revId": "dd20a89421dddeccf6e3b5504d2c4db0e9298aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
