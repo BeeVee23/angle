@@ -43,7 +43,7 @@ vars = {
   'checkout_angle_mesa': False,
 
   # Version of Chromium our Chromium-based DEPS are mirrored from.
-  'chromium_revision': '281d0392ed2f47fc36607494e8845b269810392e',
+  'chromium_revision': '56bc3769f2c2d1dafcc512f6d00c804be46849dc',
   # We never want to checkout chromium,
   # but need a dummy DEPS entry for the autoroller
   'dummy_checkout_chromium': False,
@@ -510,12 +510,12 @@ deps = {
   },
 
   'testing': {
-    'url': '{chromium_git}/chromium/src/testing@d2a70ad29f2eb84d718a9adb79f70ff73fad3fa5',
+    'url': '{chromium_git}/chromium/src/testing@4341e4d7a272f95394094b48f1edf1ab7e33c61f',
     'condition': 'not build_with_chromium',
   },
 
   'third_party/abseil-cpp': {
-    'url': Var('chromium_git') + '/chromium/src/third_party/abseil-cpp@72093794ac42be8105817ae0b0569fb411a6ca9b',
+    'url': Var('chromium_git') + '/chromium/src/third_party/abseil-cpp@9c3ff1b50b6026281dcfd79df631bec370d89c78',
     'condition': 'not build_with_chromium',
   },
 
@@ -1092,7 +1092,7 @@ deps = {
   },
 
   'tools/clang': {
-    'url': Var('chromium_git') + '/chromium/src/tools/clang.git@bf9a3411372f2d5eed8b3d27ee8bd8cf6c17135f',
+    'url': Var('chromium_git') + '/chromium/src/tools/clang.git@6724fcc9015c92da113ef22dcae715859b1f1ddb',
     'condition': 'not build_with_chromium',
   },
 
@@ -1142,7 +1142,7 @@ deps = {
   },
 
   'tools/perf': {
-    'url': Var('chromium_git') + '/chromium/src/tools/perf@37d3b536aeb38577b41e8d9caaf44fcaf6d7eb5e',
+    'url': Var('chromium_git') + '/chromium/src/tools/perf@d580ea7522c07af3605ca2898a97a4a52a1747d8',
     'condition': 'not build_with_chromium',
   },
 
