@@ -12034,6 +12034,10 @@ ImageViewHelper::ImageViewHelper(ImageViewHelper &&other)
     std::swap(mPerLevelRangeSRGBReadImageViews, other.mPerLevelRangeSRGBReadImageViews);
     std::swap(mPerLevelRangeLinearCopyImageViews, other.mPerLevelRangeLinearCopyImageViews);
     std::swap(mPerLevelRangeSRGBCopyImageViews, other.mPerLevelRangeSRGBCopyImageViews);
+    std::swap(mPerLevelRangeLinearCopyImageViewsSharedFlags,
+              other.mPerLevelRangeLinearCopyImageViewsSharedFlags);
+    std::swap(mPerLevelRangeSRGBCopyImageViewsSharedFlags,
+              other.mPerLevelRangeSRGBCopyImageViewsSharedFlags);
     std::swap(mPerLevelRangeStencilReadImageViews, other.mPerLevelRangeStencilReadImageViews);
     std::swap(mPerLevelRangeSamplerExternal2DY2YEXTImageViews,
               other.mPerLevelRangeSamplerExternal2DY2YEXTImageViews);
@@ -12079,6 +12083,10 @@ void ImageViewHelper::release(Renderer *renderer, const ResourceUse &use)
     ReleaseImageViews(&mPerLevelRangeStencilReadImageViews, &garbage);
     ReleaseImageViews(&mPerLevelRangeSamplerExternal2DY2YEXTImageViews, &garbage);
 
+    // Release shared flags
+    mPerLevelRangeLinearCopyImageViewsSharedFlags.clear();
+    mPerLevelRangeSRGBCopyImageViewsSharedFlags.clear();
+
     // Release the draw views
     ReleaseLayerLevelImageViews(&mLayerLevelDrawImageViews, &garbage);
     ReleaseLayerLevelImageViews(&mLayerLevelDrawImageViewsLinear, &garbage);
@@ -12112,8 +12120,10 @@ void ImageViewHelper::release(Renderer *renderer, const ResourceUse &use)
 bool ImageViewHelper::isImageViewGarbageEmpty() const
 {
     return mPerLevelRangeLinearReadImageViews.empty() &&
-           mPerLevelRangeLinearCopyImageViews.empty() && mPerLevelRangeSRGBReadImageViews.empty() &&
-           mPerLevelRangeSRGBCopyImageViews.empty() &&
+           mPerLevelRangeLinearCopyImageViews.empty() &&
+           mPerLevelRangeLinearCopyImageViewsSharedFlags.empty() &&
+           mPerLevelRangeSRGBReadImageViews.empty() && mPerLevelRangeSRGBCopyImageViews.empty() &&
+           mPerLevelRangeSRGBCopyImageViewsSharedFlags.empty() &&
            mPerLevelRangeStencilReadImageViews.empty() &&
            mPerLevelRangeSamplerExternal2DY2YEXTImageViews.empty() &&
            mLayerLevelDrawImageViews.empty() && mLayerLevelDrawImageViewsLinear.empty() &&
@@ -12186,6 +12196,8 @@ angle::Result ImageViewHelper::initReadViews(ContextVk *contextVk,
         mPerLevelRangeSRGBReadImageViews.resize(maxViewCount);
         mPerLevelRangeLinearCopyImageViews.resize(maxViewCount);
         mPerLevelRangeSRGBCopyImageViews.resize(maxViewCount);
+        mPerLevelRangeLinearCopyImageViewsSharedFlags.resize((maxViewCount >> 6) + 1);
+        mPerLevelRangeSRGBCopyImageViewsSharedFlags.resize((maxViewCount >> 6) + 1);
         mPerLevelRangeStencilReadImageViews.resize(maxViewCount);
         mPerLevelRangeSamplerExternal2DY2YEXTImageViews.resize(maxViewCount);
     }
@@ -12264,9 +12276,17 @@ angle::Result ImageViewHelper::initReadViewsImpl(ContextVk *contextVk,
 
     if (!image.getActualFormat().isBlock)
     {
-        ANGLE_TRY(image.initLayerImageViewWithUsage(
-            contextVk, fetchType, aspectFlags, formatSwizzle, &getCopyImageView(), baseLevel,
-            levelCount, baseLayer, layerCount, imageUsageFlags));
+        if (fetchType != viewType || readSwizzle != formatSwizzle ||
+            HasBothDepthAndStencilAspects(aspectFlags))
+        {
+            ANGLE_TRY(image.initLayerImageViewWithUsage(
+                contextVk, fetchType, aspectFlags, formatSwizzle, &getCopyImageViewWithoutShared(),
+                baseLevel, levelCount, baseLayer, layerCount, imageUsageFlags));
+        }
+        else
+        {
+            updateCopyImageViewShared();
+        }
     }
     return angle::Result::Continue;
 }
@@ -12353,18 +12373,34 @@ angle::Result ImageViewHelper::initLinearAndSrgbReadViewsImpl(ContextVk *context
     {
         if (!mPerLevelRangeLinearCopyImageViews[mCurrentBaseMaxLevelHash].valid())
         {
-            ANGLE_TRY(image.initReinterpretedLayerImageView(
-                contextVk, fetchType, aspectFlags, formatSwizzle,
-                &mPerLevelRangeLinearCopyImageViews[mCurrentBaseMaxLevelHash], baseLevel,
-                levelCount, baseLayer, layerCount, imageUsageFlags, linearFormat));
+            if (fetchType != viewType || formatSwizzle != readSwizzle ||
+                HasBothDepthAndStencilAspects(aspectFlags))
+            {
+                ANGLE_TRY(image.initReinterpretedLayerImageView(
+                    contextVk, fetchType, aspectFlags, formatSwizzle,
+                    &mPerLevelRangeLinearCopyImageViews[mCurrentBaseMaxLevelHash], baseLevel,
+                    levelCount, baseLayer, layerCount, imageUsageFlags, linearFormat));
+            }
+            else
+            {
+                updateRangeLinearCopyImageViewShared();
+            }
         }
         if (srgbFormat != angle::FormatID::NONE &&
             !mPerLevelRangeSRGBCopyImageViews[mCurrentBaseMaxLevelHash].valid())
         {
-            ANGLE_TRY(image.initReinterpretedLayerImageView(
-                contextVk, fetchType, aspectFlags, formatSwizzle,
-                &mPerLevelRangeSRGBCopyImageViews[mCurrentBaseMaxLevelHash], baseLevel, levelCount,
-                baseLayer, layerCount, imageUsageFlags, srgbFormat));
+            if (fetchType != viewType || formatSwizzle != readSwizzle ||
+                HasBothDepthAndStencilAspects(aspectFlags))
+            {
+                ANGLE_TRY(image.initReinterpretedLayerImageView(
+                    contextVk, fetchType, aspectFlags, formatSwizzle,
+                    &mPerLevelRangeSRGBCopyImageViews[mCurrentBaseMaxLevelHash], baseLevel,
+                    levelCount, baseLayer, layerCount, imageUsageFlags, srgbFormat));
+            }
+            else
+            {
+                updateRangeSRGBCopyImageViewShared();
+            }
         }
     }
 
