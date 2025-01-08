@@ -57,6 +57,30 @@
       ],
       "revId": "42945e99febca2937b2c35c47456cc8e2b1d988a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7771d59c_ac86942d",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-01-08T04:52:12Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "70e6b19e_5cb14a7e",
+      "range": {
+        "startLine": 939,
+        "startChar": 44,
+        "endLine": 939,
+        "endChar": 53
+      },
+      "revId": "42945e99febca2937b2c35c47456cc8e2b1d988a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
