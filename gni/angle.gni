@@ -279,6 +279,7 @@ declare_args() {
 
   # Directory where to find wayland source files
   angle_wayland_dir = "$angle_root/third_party/wayland"
+  angle_wayland_protocols_dir = "$angle_root/third_party/wayland-protocols"
 
   angle_vulkan_headers_dir = "$angle_root/third_party/vulkan-headers/src"
   angle_vulkan_loader_dir = "$angle_root/third_party/vulkan-loader/src"

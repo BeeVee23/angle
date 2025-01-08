@@ -5,6 +5,9 @@
 import("//testing/test.gni")
 import("../../gni/angle.gni")
 import("angle_unittests.gni")
+if (angle_use_wayland) {
+  import("../../build_overrides/wayland.gni")
+}
 
 declare_args() {
   build_angle_gles1_conform_tests = checkout_angle_internal
@@ -280,6 +283,7 @@ if (is_win || is_linux || is_chromeos || is_android || is_fuchsia || is_apple) {
     }
     if (angle_use_wayland) {
       sources += [ "egl_tests/EGLWaylandTest.cpp" ]
+      public_deps += [ "$wayland_protocols_gn_dir:xdg_shell_protocol" ]
     }
 
     deps = [
@@ -505,6 +509,13 @@ if (is_win || is_linux || is_chromeos || is_android || is_fuchsia || is_apple) {
       ":angle_common_test_utils_static",
       "$angle_root:angle_static",
     ]
+    if (angle_use_wayland) {
+      deps += [
+        "$wayland_gn_dir:wayland_client",
+        "$wayland_gn_dir:wayland_egl",
+        "$wayland_protocols_gn_dir:xdg_shell_protocol",
+      ]
+    }
 
     deps += [ "${angle_root}:angle_gl_enum_utils" ]
 
@@ -587,6 +598,14 @@ if (is_win || is_linux || is_chromeos || is_android || is_apple) {
       "$angle_root:angle_static",
     ]
 
+    if (angle_use_wayland) {
+      deps += [
+        "$wayland_gn_dir:wayland_client",
+        "$wayland_gn_dir:wayland_egl",
+        "$wayland_protocols_gn_dir:xdg_shell_protocol",
+      ]
+    }
+
     data = [
       "$angle_root/scripts/process_angle_perf_results.py",
       "$angle_root/src/tests/py_utils/android_helper.py",
@@ -654,7 +673,7 @@ if (build_angle_perftests) {
     if (is_win && target_cpu != "arm64") {
       data_deps += [ "${angle_root}/third_party/glmark2:glmark2_wgl" ]
     }
-    if (is_linux || is_chromeos) {
+    if ((is_linux || is_chromeos) && angle_use_x11) {
       data_deps += [ "${angle_root}/third_party/glmark2:glmark2_glx" ]
     }
   }
@@ -1285,6 +1304,14 @@ if (build_angle_deqp_tests && !is_fuchsia) {
       "ANGLE_DEQP_DATA_DIR=\"gen/vk_gl_cts_data/data\"",
     ]
 
+    if (is_linux) {
+      if (angle_use_x11) {
+        defines += [ "DEQP_SUPPORT_X11=1" ]
+      } else if (angle_use_wayland) {
+        defines += [ "DEQP_SUPPORT_WAYLAND=1" ]
+      }
+    }
+
     if (is_android) {
       include_dirs += [ "$deqp_path/framework/platform/android" ]
 
@@ -1568,15 +1595,26 @@ if (build_angle_deqp_tests && !is_fuchsia) {
     }
     if (is_linux) {
       sources += [
-        "$deqp_path/framework/platform/lnx/X11/tcuLnxX11.cpp",
-        "$deqp_path/framework/platform/lnx/X11/tcuLnxX11.hpp",
-        "$deqp_path/framework/platform/lnx/X11/tcuLnxX11EglDisplayFactory.cpp",
-        "$deqp_path/framework/platform/lnx/X11/tcuLnxX11EglDisplayFactory.hpp",
         "$deqp_path/framework/platform/lnx/tcuLnx.cpp",
         "$deqp_path/framework/platform/lnx/tcuLnx.hpp",
         "$deqp_path/framework/platform/lnx/tcuLnxEglPlatform.cpp",
         "$deqp_path/framework/platform/lnx/tcuLnxEglPlatform.hpp",
       ]
+      if (angle_use_x11) {
+        sources += [
+          "$deqp_path/framework/platform/lnx/X11/tcuLnxX11.cpp",
+          "$deqp_path/framework/platform/lnx/X11/tcuLnxX11.hpp",
+          "$deqp_path/framework/platform/lnx/X11/tcuLnxX11EglDisplayFactory.cpp",
+          "$deqp_path/framework/platform/lnx/X11/tcuLnxX11EglDisplayFactory.hpp",
+        ]
+      } else if (angle_use_wayland) {
+        sources += [
+          "$deqp_path/framework/platform/lnx/wayland/tcuLnxWayland.cpp",
+          "$deqp_path/framework/platform/lnx/wayland/tcuLnxWayland.hpp",
+          "$deqp_path/framework/platform/lnx/wayland/tcuLnxWaylandEglDisplayFactory.cpp",
+          "$deqp_path/framework/platform/lnx/wayland/tcuLnxWaylandEglDisplayFactory.hpp",
+        ]
+      }
     }
     public_deps = [
       ":angle_deqp_framework_common",
