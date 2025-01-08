@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad831798_f129e6a6",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-08T05:16:02Z",
+      "side": 1,
+      "message": "Something doesn\u0027t make sense here; say the texture format is RGB8_SNORM, and it\u0027s emulated with RGBA8_SNORM. Inside `ImageHelper::stageSubresourceUpdateImpl`, the load function is taken:\n\n```\nLoadImageFunctionInfo loadFunctionInfo \u003d vkFormat.getTextureLoadFunction(access, type);\n```\n\nThat load function should be the one that converts from RGB to RGBA (please verify this). In that case, the load function expects the input data to be an array of RGB pixels, not RGBA.\n\nThe padding added here doesn\u0027t make sense to me. If the padding was actually used, it would have been incorrect anyway (it would have clobbered the alpha channel, which we meticulously keep cleared to 1).\n\n---\n\nCould you please go over what happens inside `ImageHelper::stageSubresourceUpdateImpl`, especially looking at what `loadFunctionInfo` is used in this swiftshader case?",
+      "range": {
+        "startLine": 934,
+        "startChar": 0,
+        "endLine": 940,
+        "endChar": 9
+      },
+      "revId": "3e1be74bee2898546709445f04a28eb2a3d08738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3bf4f3f_569e56ae",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-08T05:16:02Z",
+      "side": 1,
+      "message": "If I\u0027m not mistaken, the formatInfo parameter is derived from the `format, type` pair, i.e. it corresponds to the input format. For example, `ImageHelper::stageSubresourceUpdateImpl` checks if input format is stencil-only while the storage format is depth/stencil.\n\nCould you please add a test like that? That is, a depth/stencil image is cleared with this function, but only the stencil aspect.\n\n```suggestion\n                    gl::Offset(clearArea.x, clearArea.y, 0), inputFormatInfo, pixelUnpackState,\n```\n\n(same below)",
+      "revId": "3e1be74bee2898546709445f04a28eb2a3d08738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
