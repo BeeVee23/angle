@@ -4,8 +4,6 @@
 
 import("//gni/angle.gni")
 
-# Path to Wayland sources
-wayland_dir = angle_wayland_dir
-
-# ANGLE standalone has no Wayland GN
-wayland_gn_dir = ""
+# Path to Wayland sources.  Allow Chromium to override.
+wayland_gn_dir = angle_wayland_dir
+wayland_protocols_gn_dir = angle_wayland_protocols_dir
