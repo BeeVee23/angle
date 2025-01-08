@@ -321,9 +321,6 @@ declare_args() {
   # Disable performance counter output by default
   angle_enable_perf_counter_output = false
 
-  # Directory where to find wayland source files
-  angle_wayland_dir = "$angle_root/third_party/wayland"
-
   angle_vulkan_headers_dir = "$angle_root/third_party/vulkan-headers/src"
   angle_vulkan_loader_dir = "$angle_root/third_party/vulkan-loader/src"
   angle_vulkan_tools_dir = "$angle_root/third_party/vulkan-tools/src"
