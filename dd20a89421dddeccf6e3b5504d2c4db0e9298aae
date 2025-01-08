@@ -70,6 +70,24 @@
       "parentUuid": "8e6711d4_0eeb0fd7",
       "revId": "dd20a89421dddeccf6e3b5504d2c4db0e9298aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b8b4cd_ae2028a9",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-08T22:46:45Z",
+      "side": 1,
+      "message": "Added a release to decrement the refcount when lifetime is transferred.",
+      "parentUuid": "f007c087_ea9624f3",
+      "revId": "dd20a89421dddeccf6e3b5504d2c4db0e9298aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
