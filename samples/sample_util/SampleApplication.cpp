@@ -101,7 +101,7 @@ SampleApplication::SampleApplication(std::string name,
         mEntryPointsLib.reset(angle::OpenSharedLibrary("opengl32", angle::SearchType::SystemDir));
         mDriverType = angle::GLESDriverType::SystemWGL;
 #else
-        mGLWindow = EGLWindow::New(glMajorVersion, glMinorVersion);
+        mGLWindow = mEGLWindow = EGLWindow::New(glMajorVersion, glMinorVersion);
         mEntryPointsLib.reset(angle::OpenSharedLibraryWithExtension(
             angle::GetNativeEGLLibraryNameWithExtension(), angle::SearchType::SystemDir));
         mDriverType = angle::GLESDriverType::SystemEGL;
@@ -180,7 +180,11 @@ int SampleApplication::run()
     configParams.greenBits   = 8;
     configParams.blueBits    = 8;
     configParams.alphaBits   = 8;
+#if defined(ANGLE_USE_WAYLAND)
     configParams.depthBits   = 24;
+#else
+    configParams.depthBits = 32;
+#endif
     configParams.stencilBits = 8;
 
     if (!mGLWindow->initializeGL(mOSWindow, mEntryPointsLib.get(), mDriverType, mPlatformParams,
