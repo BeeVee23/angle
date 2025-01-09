@@ -106,7 +106,8 @@ static constexpr PipelineStageAccessHeuristic kPipelineStageAccessPreFragmentOnl
 // strict rules that waitEvent and setEvent must have matching VkPipelineStageFlags, it is desirable
 // to keep VkEvent per VkPipelineStageFlags combination. This enum table enumerates all possible
 // pipeline stage combinations that VkEvent used with. The enum maps to VkPipelineStageFlags via
-// Renderer::getPipelineStageMask call.
+// Renderer::getPipelineStageMask call. All stages are for images except TransformFeedbackWrite
+// which is for buffer.
 enum class EventStage : uint32_t
 {
     Transfer                                          = 0,
@@ -124,8 +125,11 @@ enum class EventStage : uint32_t
     AllFragmentTestAndFragmentShader                  = 12,
     AllFragmentTestAndAllShaders                      = 13,
     TransferAndComputeShader                          = 14,
-    InvalidEnum                                       = 15,
-    EnumCount                                         = InvalidEnum,
+    // For buffers only
+    VertexInput            = 15,
+    TransformFeedbackWrite = 16,
+    InvalidEnum            = 17,
+    EnumCount              = InvalidEnum,
 };
 using EventStageBitMask = typename angle::PackedEnumBitSet<EventStage, uint64_t>;
 
@@ -236,6 +240,9 @@ class RefCountedEvent final
 
     VkPipelineStageFlags getPipelineStageMask(Renderer *renderer) const;
 
+    VkAccessFlags getBufferReadAccessMask() const;
+    VkAccessFlags getBufferWriteAccessMask() const;
+
   private:
     // Release one reference count to the underline Event object and destroy or recycle the handle
     // to the provided recycler if this is the very last reference.
@@ -270,6 +277,7 @@ class RefCountedEventArray final
     const RefCountedEvent &getEvent(EventStage eventStage) const { return mEvents[eventStage]; }
 
     bool initEventAtStage(Context *context, EventStage eventStage);
+    void replaceEventAtStage(Context *context, EventStage eventStage, const RefCountedEvent &event);
 
     bool empty() const { return mBitMask.none(); }
     const EventStageBitMask getBitMask() const { return mBitMask; }
