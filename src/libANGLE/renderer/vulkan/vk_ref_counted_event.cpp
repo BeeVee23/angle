@@ -140,6 +140,22 @@ constexpr EventStageToBarrierDataMap kEventStageToBarrierDataMap = {
             VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_MEMORY_WRITE_BIT,
         },
     },
+    {
+        EventStage::VertexInput,
+        RefCountedEventBarrierData{
+            VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT | VK_PIPELINE_STAGE_VERTEX_INPUT_BIT,
+            VK_ACCESS_INDIRECT_COMMAND_READ_BIT | VK_ACCESS_VERTEX_ATTRIBUTE_READ_BIT | VK_ACCESS_INDEX_READ_BIT,
+            0,
+        },
+    },
+    {
+        EventStage::TransformFeedbackWrite,
+        RefCountedEventBarrierData{
+            VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT,
+            0,
+            VK_ACCESS_TRANSFORM_FEEDBACK_WRITE_BIT_EXT,
+        },
+    },
 };
 // clang-format on
 
@@ -260,6 +276,18 @@ VkPipelineStageFlags RefCountedEvent::getPipelineStageMask(Renderer *renderer) c
     return renderer->getPipelineStageMask(getEventStage());
 }
 
+VkAccessFlags RefCountedEvent::getBufferReadAccessMask() const
+{
+    ASSERT(kEventStageToBarrierDataMap[getEventStage()].bufferReadAccessMask != 0);
+    return kEventStageToBarrierDataMap[getEventStage()].bufferReadAccessMask;
+}
+
+VkAccessFlags RefCountedEvent::getBufferWriteAccessMask() const
+{
+    ASSERT(kEventStageToBarrierDataMap[getEventStage()].bufferWriteAccessMask != 0);
+    return kEventStageToBarrierDataMap[getEventStage()].bufferWriteAccessMask;
+}
+
 // RefCountedEventArray implementation.
 void RefCountedEventArray::release(Renderer *renderer)
 {
@@ -300,6 +328,18 @@ bool RefCountedEventArray::initEventAtStage(Context *context, EventStage eventSt
     }
     mBitMask.set(eventStage);
     return true;
+}
+
+void RefCountedEventArray::replaceEventAtStage(Context *context,
+                                               EventStage eventStage,
+                                               const RefCountedEvent &event)
+{
+    if (mBitMask[eventStage])
+    {
+        mEvents[eventStage].release(context);
+    }
+    mEvents[eventStage] = event;
+    mBitMask.set(eventStage);
 }
 
 template <typename CommandBufferT>
