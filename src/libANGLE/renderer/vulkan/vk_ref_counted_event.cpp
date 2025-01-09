@@ -303,12 +303,25 @@ bool RefCountedEventArray::initEventAtStage(Context *context, EventStage eventSt
     return true;
 }
 
+void RefCountedEventArray::replaceEventAtStage(Context *context,
+                                               EventStage eventStage,
+                                               const RefCountedEvent &event)
+{
+    if (mBitMask[eventStage])
+    {
+        mEvents[eventStage].release(context);
+    }
+    mEvents[eventStage] = event;
+    mBitMask.set(eventStage);
+}
+
 template <typename CommandBufferT>
 void RefCountedEventArray::flushSetEvents(Renderer *renderer, CommandBufferT *commandBuffer) const
 {
     for (EventStage eventStage : mBitMask)
     {
-        VkPipelineStageFlags pipelineStageFlags = renderer->getPipelineStageMask(eventStage);
+        VkPipelineStageFlags pipelineStageFlags =
+            mEvents[eventStage].getPipelineStageMask(renderer);
         commandBuffer->setEvent(mEvents[eventStage].getEvent().getHandle(), pipelineStageFlags);
     }
 }
@@ -331,7 +344,8 @@ void VkEventArray::init(Renderer *renderer, const RefCountedEventArray &refCount
     {
         ASSERT(refCountedEventArray.getEvent(eventStage).valid());
         mEvents[eventStage] = refCountedEventArray.getEvent(eventStage).getEvent().getHandle();
-        mPipelineStageFlags[eventStage] = renderer->getPipelineStageMask(eventStage);
+        mPipelineStageFlags[eventStage] =
+            refCountedEventArray.getEvent(eventStage).getPipelineStageMask(renderer);
     }
 }
 
@@ -582,9 +596,21 @@ void EventBarrierArray::addEventMemoryBarrier(Renderer *renderer,
                                               VkAccessFlags dstAccess)
 {
     ASSERT(waitEvent.valid());
-    VkPipelineStageFlags srcStageFlags = waitEvent.getPipelineStageMask(renderer);
-    mBarriers.emplace_back(srcStageFlags, dstStageMask, srcAccess, dstAccess,
+    VkPipelineStageFlags srcStageMask = waitEvent.getPipelineStageMask(renderer);
+    mBarriers.emplace_back(srcStageMask, dstStageMask, dstAccess, srcAccess,
                            waitEvent.getEvent().getHandle());
+}
+
+void EventBarrierArray::addMemoryReadEventArray(Context *context,
+                                                const RefCountedEventArray &readEventArray,
+                                                VkAccessFlags writeAccessType,
+                                                VkPipelineStageFlags writeStage)
+{
+    for (EventStage stage : readEventArray.getBitMask())
+    {
+        addEventMemoryBarrier(context->getRenderer(), readEventArray.getEvent(stage),
+                              /*srcAccess*/ 0, writeStage, writeAccessType);
+    }
 }
 
 void EventBarrierArray::addEventImageBarrier(Renderer *renderer,
@@ -593,8 +619,8 @@ void EventBarrierArray::addEventImageBarrier(Renderer *renderer,
                                              const VkImageMemoryBarrier &imageMemoryBarrier)
 {
     ASSERT(waitEvent.valid());
-    VkPipelineStageFlags srcStageFlags = waitEvent.getPipelineStageMask(renderer);
-    mBarriers.emplace_back(srcStageFlags, dstStageMask, waitEvent.getEvent().getHandle(),
+    VkPipelineStageFlags srcStageMask = waitEvent.getPipelineStageMask(renderer);
+    mBarriers.emplace_back(srcStageMask, dstStageMask, waitEvent.getEvent().getHandle(),
                            imageMemoryBarrier);
 }
 
