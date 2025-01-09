@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7baf447_0e07b6ae",
+        "filename": "src/common/MemoryBuffer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-09T16:51:47Z",
+      "side": 1,
+      "message": "this is technically correct since `this \u003d\u003d \u0026other` but reads weird, will update to `other.mData` just to quell ocd",
+      "revId": "05e8f5428b30e427496c947694095d360806997c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
