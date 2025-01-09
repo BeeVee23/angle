@@ -106,7 +106,8 @@ static constexpr PipelineStageAccessHeuristic kPipelineStageAccessPreFragmentOnl
 // strict rules that waitEvent and setEvent must have matching VkPipelineStageFlags, it is desirable
 // to keep VkEvent per VkPipelineStageFlags combination. This enum table enumerates all possible
 // pipeline stage combinations that VkEvent used with. The enum maps to VkPipelineStageFlags via
-// Renderer::getPipelineStageMask call.
+// Renderer::getPipelineStageMask call. All stages are for images except TransformFeedbackWrite
+// which is for buffer.
 enum class EventStage : uint32_t
 {
     Transfer                                          = 0,
@@ -124,9 +125,14 @@ enum class EventStage : uint32_t
     AllFragmentTestAndFragmentShader                  = 12,
     AllFragmentTestAndAllShaders                      = 13,
     TransferAndComputeShader                          = 14,
-    InvalidEnum                                       = 15,
-    EnumCount                                         = InvalidEnum,
+    // For buffers only
+    DrawIndirect           = 15,
+    VertexInput            = 16,
+    TransformFeedbackWrite = 17,
+    InvalidEnum            = 18,
+    EnumCount              = InvalidEnum,
 };
+using EventStageBitMask = typename angle::PackedEnumBitSet<EventStage, uint64_t>;
 
 // VkCmdWaitEvents requires srcStageMask must be the bitwise OR of the stageMask parameter used in
 // previous calls to vkCmdSetEvent (See VUID-vkCmdWaitEvents-srcStageMask-01158). This mean we must
@@ -306,6 +312,22 @@ class RefCountedEventArray final
 
     const RefCountedEvent &getEvent(EventStage eventStage) const { return mEvents[eventStage]; }
 
+    void releaseEventWithStage(Context *context, EventStage eventStage)
+    {
+        if (mBitMask[eventStage])
+        {
+            mEvents[eventStage].release(context);
+            mBitMask.reset(eventStage);
+        }
+    }
+
+    void copyEvent(EventStage eventStage, const RefCountedEvent &event)
+    {
+        ASSERT(!mEvents[eventStage].valid());
+        mEvents[eventStage] = event;
+        mBitMask.set(eventStage);
+    }
+
     bool initEvent(Context *context,
                    EventStage eventStage,
                    VkPipelineStageFlags pipelineStageFlags,
@@ -313,6 +335,7 @@ class RefCountedEventArray final
 
     operator bool() const { return mBitMask.any(); }
     bool empty() const { return mBitMask.none(); }
+    const EventStageBitMask getBitMask() const { return mBitMask; }
 
     template <typename CommandBufferT>
     void flushSetEvents(CommandBufferT *commandBuffer);
@@ -320,9 +343,8 @@ class RefCountedEventArray final
 
   private:
     angle::PackedEnumMap<EventStage, RefCountedEvent> mEvents;
-    friend class VkEventArray;
     // The mask is used to accelerate the loop of map
-    angle::PackedEnumBitSet<EventStage, uint64_t> mBitMask;
+    EventStageBitMask mBitMask;
 };
 
 // Only used by RenderPassCommandBufferHelper
@@ -597,6 +619,21 @@ class EventBarrierArray final
                         const RefCountedEvent &waitEvent,
                         VkPipelineStageFlags dstStageMask,
                         VkAccessFlags dstAccess);
+
+    void addBufferReadEvent(Renderer *renderer,
+                            const RefCountedEvent &readEvent,
+                            VkPipelineStageFlags dstStageMask,
+                            VkAccessFlags dstAccess);
+
+    void addBufferReadEvent(Context *context,
+                            const RefCountedEventArray &eventArray,
+                            VkAccessFlags writeAccessType,
+                            VkPipelineStageFlags writeStage);
+
+    void addBufferWriteEvent(Renderer *renderer,
+                             const RefCountedEvent &writeEvent,
+                             VkPipelineStageFlags dstStageMask,
+                             VkAccessFlags dstAccess);
 
     void addImageEvent(Renderer *renderer,
                        const RefCountedEvent &waitEvent,
