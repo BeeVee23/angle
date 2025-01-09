@@ -5,7 +5,6 @@
 //
 
 // SystemInfo_vulkan.cpp: Generic vulkan implementation of SystemInfo.h
-// TODO: Use VK_KHR_driver_properties. http://anglebug.com/42263671
 
 #include "gpu_info_util/SystemInfo_vulkan.h"
 
@@ -252,6 +251,11 @@ bool GetSystemInfoVulkanWithICD(SystemInfo *info, vk::ICD preferredICD)
         GPUDeviceInfo &gpu = info->gpus[i];
         gpu.vendorId       = properties.vendorID;
         gpu.deviceId       = properties.deviceID;
+
+        // If VK_KHR_driver_properties is not supported, |driverProperties| is not filled.  In that
+        // case, take a guess at the driver Id based on the vendor.
+        VkDriverId guessedDriverId = 0;
+
         // Need to parse/re-format properties.driverVersion.
         //
         // TODO(ianelliott): Determine the formatting used for each vendor
@@ -264,31 +268,39 @@ bool GetSystemInfoVulkanWithICD(SystemInfo *info, vk::ICD preferredICD)
                 gpu.driverVendor                = "Advanced Micro Devices, Inc";
                 gpu.driverVersion               = FormatString("0x%x", properties.driverVersion);
                 gpu.detailedDriverVersion.major = properties.driverVersion;
+                guessedDriverId =
+                    IsWindows() ? VK_DRIVER_ID_AMD_PROPRIETARY : VK_DRIVER_ID_AMD_OPEN_SOURCE;
                 break;
             case kVendorID_ARM:
                 gpu.driverVendor                = "Arm Holdings";
                 gpu.driverVersion               = FormatString("0x%x", properties.driverVersion);
                 gpu.detailedDriverVersion.major = properties.driverVersion;
+                guessedDriverId                 = VK_DRIVER_ID_ARM_PROPRIETARY;
                 break;
             case kVendorID_Broadcom:
                 gpu.driverVendor                = "Broadcom";
                 gpu.driverVersion               = FormatString("0x%x", properties.driverVersion);
                 gpu.detailedDriverVersion.major = properties.driverVersion;
+                guessedDriverId                 = VK_DRIVER_ID_BROADCOM_PROPRIETARY;
                 break;
             case kVendorID_GOOGLE:
                 gpu.driverVendor                = "Google";
                 gpu.driverVersion               = FormatString("0x%x", properties.driverVersion);
                 gpu.detailedDriverVersion.major = properties.driverVersion;
+                guessedDriverId                 = VK_DRIVER_ID_GOOGLE_SWIFTSHADER;
                 break;
             case kVendorID_ImgTec:
                 gpu.driverVendor                = "Imagination Technologies Limited";
                 gpu.driverVersion               = FormatString("0x%x", properties.driverVersion);
                 gpu.detailedDriverVersion.major = properties.driverVersion;
+                guessedDriverId                 = VK_DRIVER_ID_IMAGINATION_PROPRIETARY;
                 break;
             case kVendorID_Intel:
                 gpu.driverVendor                = "Intel Corporation";
                 gpu.driverVersion               = FormatString("0x%x", properties.driverVersion);
                 gpu.detailedDriverVersion.major = properties.driverVersion;
+                guessedDriverId = IsWindows() ? VK_DRIVER_ID_INTEL_PROPRIETARY_WINDOWS
+                                              : VK_DRIVER_ID_INTEL_OPEN_SOURCE_MESA;
                 break;
             case kVendorID_Kazan:
                 gpu.driverVendor                = "Kazan Software";
@@ -305,6 +317,7 @@ bool GetSystemInfoVulkanWithICD(SystemInfo *info, vk::ICD preferredICD)
                 gpu.detailedDriverVersion.minor    = (properties.driverVersion >> 14) & 0xFF;
                 gpu.detailedDriverVersion.subMinor = (properties.driverVersion >> 6) & 0xFF;
                 gpu.detailedDriverVersion.patch    = properties.driverVersion & 0x3F;
+                guessedDriverId                    = VK_DRIVER_ID_NVIDIA_PROPRIETARY;
                 break;
             case kVendorID_Qualcomm:
                 gpu.driverVendor = "Qualcomm Technologies, Inc";
@@ -322,26 +335,31 @@ bool GetSystemInfoVulkanWithICD(SystemInfo *info, vk::ICD preferredICD)
                     gpu.driverVersion = FormatString("0x%x", properties.driverVersion);
                     gpu.detailedDriverVersion.major = properties.driverVersion;
                 }
+                guessedDriverId = VK_DRIVER_ID_QUALCOMM_PROPRIETARY;
                 break;
             case kVendorID_Samsung:
                 gpu.driverVendor                = "Samsung";
                 gpu.driverVersion               = FormatString("0x%x", properties.driverVersion);
                 gpu.detailedDriverVersion.major = properties.driverVersion;
+                guessedDriverId                 = VK_DRIVER_ID_SAMSUNG_PROPRIETARY;
                 break;
             case kVendorID_VeriSilicon:
                 gpu.driverVendor                = "VeriSilicon";
                 gpu.driverVersion               = FormatString("0x%x", properties.driverVersion);
                 gpu.detailedDriverVersion.major = properties.driverVersion;
+                guessedDriverId                 = VK_DRIVER_ID_VERISILICON_PROPRIETARY;
                 break;
             case kVendorID_Vivante:
                 gpu.driverVendor                = "Vivante";
                 gpu.driverVersion               = FormatString("0x%x", properties.driverVersion);
                 gpu.detailedDriverVersion.major = properties.driverVersion;
+                guessedDriverId                 = VK_DRIVER_ID_VERISILICON_PROPRIETARY;
                 break;
             case kVendorID_Mesa:
                 gpu.driverVendor                = "Mesa";
                 gpu.driverVersion               = FormatString("0x%x", properties.driverVersion);
                 gpu.detailedDriverVersion.major = properties.driverVersion;
+                guessedDriverId                 = VK_DRIVER_ID_MESA_LLVMPIPE;
                 break;
             case kVendorID_Apple:
                 // Note: this is the version extraction for MoltenVK, which
@@ -354,10 +372,18 @@ bool GetSystemInfoVulkanWithICD(SystemInfo *info, vk::ICD preferredICD)
                 gpu.driverVersion =
                     FormatString("%d.%d.%d", gpu.detailedDriverVersion.major,
                                  gpu.detailedDriverVersion.minor, gpu.detailedDriverVersion.patch);
+                guessedDriverId = VK_DRIVER_ID_MOLTENVK;
                 break;
             default:
                 return false;
         }
+
+        VkDriverId driverId = driverProperties.driverId;
+        if (driverId == 0)
+        {
+            driverId = guessedDriverId;
+        }
+
         gpu.driverId         = static_cast<DriverID>(driverProperties.driverID);
         gpu.driverApiVersion = properties.apiVersion;
         gpu.driverDate       = "";
