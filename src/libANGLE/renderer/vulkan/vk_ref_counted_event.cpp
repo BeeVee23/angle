@@ -166,6 +166,18 @@ bool RefCountedEventArray::initEventAtStage(Context *context, EventStage eventSt
     return true;
 }
 
+void RefCountedEventArray::replaceEventAtStage(Context *context,
+                                               EventStage eventStage,
+                                               const RefCountedEvent &event)
+{
+    if (mBitMask[eventStage])
+    {
+        mEvents[eventStage].release(context);
+    }
+    mEvents[eventStage] = event;
+    mBitMask.set(eventStage);
+}
+
 template <typename CommandBufferT>
 void RefCountedEventArray::flushSetEvents(Renderer *renderer, CommandBufferT *commandBuffer) const
 {
