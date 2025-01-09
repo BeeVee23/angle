@@ -260,6 +260,16 @@ VkPipelineStageFlags RefCountedEvent::getPipelineStageMask(Renderer *renderer) c
     return renderer->getPipelineStageMask(getEventStage());
 }
 
+VkAccessFlags RefCountedEvent::getReadAccessMask() const
+{
+    return kEventStageToBarrierDataMap[getEventStage()].readAccessMask;
+}
+
+VkAccessFlags RefCountedEvent::getWriteAccessMask() const
+{
+    return kEventStageToBarrierDataMap[getEventStage()].writeAccessMask;
+}
+
 // RefCountedEventArray implementation.
 void RefCountedEventArray::release(Renderer *renderer)
 {
@@ -300,6 +310,18 @@ bool RefCountedEventArray::initEventAtStage(Context *context, EventStage eventSt
     }
     mBitMask.set(eventStage);
     return true;
+}
+
+void RefCountedEventArray::replaceEventAtStage(Context *context,
+                                               EventStage eventStage,
+                                               const RefCountedEvent &event)
+{
+    if (mBitMask[eventStage])
+    {
+        mEvents[eventStage].release(context);
+    }
+    mEvents[eventStage] = event;
+    mBitMask.set(eventStage);
 }
 
 template <typename CommandBufferT>
