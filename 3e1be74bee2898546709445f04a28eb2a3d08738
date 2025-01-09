@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acf2bc2a_52c719ed",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-09T19:41:16Z",
+      "side": 1,
+      "message": "After this change, RGB8_SNORM uses the loading function `LoadToNative3To4` on SwS. \n\n(Also, the loading function for float RGB9_E5 formats is `LoadRGB~FToRGB9E5`.)",
+      "parentUuid": "99020647_d2274351",
+      "range": {
+        "startLine": 934,
+        "startChar": 0,
+        "endLine": 940,
+        "endChar": 9
+      },
+      "revId": "3e1be74bee2898546709445f04a28eb2a3d08738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3bf4f3f_569e56ae",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 3
