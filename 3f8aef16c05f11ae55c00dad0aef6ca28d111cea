@@ -104,6 +104,47 @@
       "parentUuid": "d576fa57_1d4bcabe",
       "revId": "3f8aef16c05f11ae55c00dad0aef6ca28d111cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb6597e_ab87dc5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-09T19:30:20Z",
+      "side": 1,
+      "message": "Not sure. Maybe you need \"gclient sync\"?",
+      "parentUuid": "d576fa57_1d4bcabe",
+      "revId": "3f8aef16c05f11ae55c00dad0aef6ca28d111cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e33641f_c0213898",
+        "filename": "src/tests/egl_tests/EGLDisplaySelectionTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-09T19:30:20Z",
+      "side": 1,
+      "message": "So this will work for iOS, but not for the AOSP failures here https://android-review.googlesource.com/c/3442281.\nSolti, any idea what\u0027s wrong with them and how to get it to build there?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "3f8aef16c05f11ae55c00dad0aef6ca28d111cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
