@@ -211,6 +211,30 @@
       },
       "revId": "3f8aef16c05f11ae55c00dad0aef6ca28d111cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39272493_9ad8f3f3",
+        "filename": "src/tests/egl_tests/EGLDisplaySelectionTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-01-09T20:55:06Z",
+      "side": 1,
+      "message": "The AOSP build failures are similar.  They complain about `vulkan.h`.\n\n```\nIn file included from external/angle/src/tests/egl_tests/EGLDisplaySelectionTest.cpp:15:\nexternal/angle/src/common/vulkan/vk_headers.h:16:14: fatal error: \u0027vulkan/vulkan.h\u0027 file not found\n   16 | #    include \u003cvulkan/vulkan.h\u003e\n      |              ^~~~~~~~~~~~~~~~~\n1 error generated.\n```",
+      "parentUuid": "31088788_b2eea75f",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "3f8aef16c05f11ae55c00dad0aef6ca28d111cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
