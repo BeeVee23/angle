@@ -46,6 +46,30 @@
       },
       "revId": "9885058581204b004440ecdbf1c2bd209b6179ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b3b71c_1d0a4513",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2861,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-09T19:18:55Z",
+      "side": 1,
+      "message": "Actually, I have another suggestion. It can be confusing that `--screenshot-dir` is a device dir when the script is running on the host. How about we change the meaning of this flag to a host dir and pull and rename the screenshot after just after `run_trace`? This would avoid adding new flags to the harness.",
+      "parentUuid": "4e8baa0e_892dde86",
+      "range": {
+        "startLine": 2861,
+        "startChar": 15,
+        "endLine": 2861,
+        "endChar": 67
+      },
+      "revId": "9885058581204b004440ecdbf1c2bd209b6179ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
