@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "439571b4_204b70b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-01-09T20:04:29Z",
+      "side": 1,
+      "message": "Fixed it",
+      "parentUuid": "7bb6597e_ab87dc5a",
+      "revId": "3f8aef16c05f11ae55c00dad0aef6ca28d111cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e33641f_c0213898",
@@ -161,6 +179,30 @@
       "side": 1,
       "message": "The builds will get triggered when trying to roll into AOSP.  I don\u0027t know how to trigger that AOSP builds from here. 😞",
       "parentUuid": "3e33641f_c0213898",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "3f8aef16c05f11ae55c00dad0aef6ca28d111cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31088788_b2eea75f",
+        "filename": "src/tests/egl_tests/EGLDisplaySelectionTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-01-09T20:04:29Z",
+      "side": 1,
+      "message": "I can\u0027t seem to view the details of the AOSP failure (\"tests not found\")",
+      "parentUuid": "1f667851_f6f45d3e",
       "range": {
         "startLine": 15,
         "startChar": 0,
