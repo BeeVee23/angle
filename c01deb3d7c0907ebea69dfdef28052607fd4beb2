@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d11aa2f_de40bbf3",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-09T17:32:40Z",
+      "side": 1,
+      "message": "nit: This needs to be called anyway, so better do it in the destructor.",
+      "revId": "c01deb3d7c0907ebea69dfdef28052607fd4beb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
