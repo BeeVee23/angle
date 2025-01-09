@@ -39,6 +39,30 @@
       },
       "revId": "96abb2c3d9e296ae12e50e0026bf5d3a7b925e7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ff6565_965763e1",
+        "filename": "src/tests/egl_tests/EGLDisplaySelectionTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-01-09T16:59:31Z",
+      "side": 1,
+      "message": "sample failure: https://ci.chromium.org/ui/p/chromium/builders/try/ios-simulator/2194648/overview",
+      "parentUuid": "7aabadd3_25c1e06a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "96abb2c3d9e296ae12e50e0026bf5d3a7b925e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
