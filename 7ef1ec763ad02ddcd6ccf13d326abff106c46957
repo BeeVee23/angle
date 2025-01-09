@@ -34,6 +34,24 @@
       "parentUuid": "d10aa449_d48c6259",
       "revId": "7ef1ec763ad02ddcd6ccf13d326abff106c46957",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09461ba9_6e5ba713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-01-09T18:15:16Z",
+      "side": 1,
+      "message": "Perfect, thanks. I wonder why that compile failure wasn\u0027t caught by ANGLE\u0027s builders.",
+      "parentUuid": "56006c95_4f2dbc11",
+      "revId": "7ef1ec763ad02ddcd6ccf13d326abff106c46957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
