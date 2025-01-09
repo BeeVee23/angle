@@ -106,7 +106,8 @@ static constexpr PipelineStageAccessHeuristic kPipelineStageAccessPreFragmentOnl
 // strict rules that waitEvent and setEvent must have matching VkPipelineStageFlags, it is desirable
 // to keep VkEvent per VkPipelineStageFlags combination. This enum table enumerates all possible
 // pipeline stage combinations that VkEvent used with. The enum maps to VkPipelineStageFlags via
-// Renderer::getPipelineStageMask call.
+// Renderer::getPipelineStageMask call. All stages are for images except TransformFeedbackWrite
+// which is for buffer.
 enum class EventStage : uint32_t
 {
     Transfer                                          = 0,
@@ -124,15 +125,25 @@ enum class EventStage : uint32_t
     AllFragmentTestAndFragmentShader                  = 12,
     AllFragmentTestAndAllShaders                      = 13,
     TransferAndComputeShader                          = 14,
-    InvalidEnum                                       = 15,
-    EnumCount                                         = InvalidEnum,
+    // For buffers only
+    VertexInput            = 15,
+    TransformFeedbackWrite = 16,
+    InvalidEnum            = 17,
+    EnumCount              = InvalidEnum,
 };
 using EventStageBitMask = typename angle::PackedEnumBitSet<EventStage, uint64_t>;
 
+struct RefCountedEventBarrierData
+{
+    VkPipelineStageFlags pipelineStageMask;
+    VkAccessFlags readAccessMask;
+    VkAccessFlags writeAccessMask;
+};
+using EventStageToBarrierDataMap = angle::PackedEnumMap<EventStage, RefCountedEventBarrierData>;
+
 // Initialize EventStage to VkPipelineStageFlags mapping table.
-void InitializeEventAndPipelineStagesMap(
-    angle::PackedEnumMap<EventStage, VkPipelineStageFlags> *mapping,
-    VkPipelineStageFlags supportedVulkanPipelineStageMask);
+void InitializeEventStageToBarrierDataMap(EventStageToBarrierDataMap *map,
+                                          VkPipelineStageFlags supportedVulkanPipelineStageMask);
 
 // VkCmdWaitEvents requires srcStageMask must be the bitwise OR of the stageMask parameter used in
 // previous calls to vkCmdSetEvent (See VUID-vkCmdWaitEvents-srcStageMask-01158). This mean we must
@@ -227,6 +238,8 @@ class RefCountedEvent final
         return mHandle->get().eventStage;
     }
 
+    VkPipelineStageFlags getPipelineStageMask(Renderer *renderer) const;
+
   private:
     // Release one reference count to the underline Event object and destroy or recycle the handle
     // to the provided recycler if this is the very last reference.
@@ -261,6 +274,22 @@ class RefCountedEventArray final
     const RefCountedEvent &getEvent(EventStage eventStage) const { return mEvents[eventStage]; }
 
     bool initEventAtStage(Context *context, EventStage eventStage);
+
+    void releaseEventAtStage(Context *context, EventStage eventStage)
+    {
+        if (mBitMask[eventStage])
+        {
+            mEvents[eventStage].release(context);
+            mBitMask.reset(eventStage);
+        }
+    }
+
+    void copyEvent(EventStage eventStage, const RefCountedEvent &event)
+    {
+        ASSERT(!mEvents[eventStage].valid());
+        mEvents[eventStage] = event;
+        mBitMask.set(eventStage);
+    }
 
     bool empty() const { return mBitMask.none(); }
     const EventStageBitMask getBitMask() const { return mBitMask; }
@@ -545,8 +574,14 @@ class EventBarrierArray final
 
     void addMemoryEvent(Renderer *renderer,
                         const RefCountedEvent &waitEvent,
+                        VkAccessFlags srcAccess,
                         VkPipelineStageFlags dstStageMask,
                         VkAccessFlags dstAccess);
+
+    void addMemoryReadEventArray(Context *context,
+                                 const RefCountedEventArray &readEventArray,
+                                 VkPipelineStageFlags dstStageMask,
+                                 VkAccessFlags dstAccess);
 
     void addImageEvent(Renderer *renderer,
                        const RefCountedEvent &waitEvent,
