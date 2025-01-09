@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf339a6_7e9b1491",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-09T16:53:04Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem right to use Vulkan in end2end tests.\nProbably should be in whitebox tests and be built only if we\u0027re building Vulkan backend.\nAs it is, breaks rolling ANGLE into Chromium, so I\u0027ll revert, sorry.\nhttps://chromium-review.googlesource.com/c/chromium/src/+/6158098",
+      "revId": "96abb2c3d9e296ae12e50e0026bf5d3a7b925e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aabadd3_25c1e06a",
+        "filename": "src/tests/egl_tests/EGLDisplaySelectionTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-09T16:53:04Z",
+      "side": 1,
+      "message": "Breaks on iOS, as it doesn\u0027t have Vulkan.\nhttps://ci.chromium.org/ui/p/chromium/builders/try/ios-simulator/2194648/overview",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "96abb2c3d9e296ae12e50e0026bf5d3a7b925e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
