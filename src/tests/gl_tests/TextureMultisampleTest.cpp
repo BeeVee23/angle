@@ -521,6 +521,77 @@ TEST_P(TextureMultisampleTest, SimpleTexelFetch)
     }
 }
 
+// Test that sampler2DMS is defined as an array and passed into TexelFetch
+TEST_P(TextureMultisampleTest, Sampler2DMSIsArrayTexelFetch)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_ANGLE_texture_multisample"));
+    const char kFS[] = R"(#version 300 es
+#extension GL_ANGLE_texture_multisample : require
+precision highp float;
+precision highp int;
+
+uniform highp sampler2DMS tex[2];
+uniform int sampleNum;
+
+in vec4 v_position;
+out vec4 my_FragColor;
+
+void main() {
+    ivec2 texSize = textureSize(tex[0]);
+    ivec2 sampleCoords = ivec2((v_position.xy * 0.5 + 0.5) * vec2(texSize.xy - 1));
+    if(sampleCoords.x < texSize.x / 2)
+    {
+        my_FragColor = texelFetch(tex[0], sampleCoords, sampleNum);
+    }
+    else
+    {
+        my_FragColor = texelFetch(tex[1], sampleCoords, sampleNum);
+    }
+})";
+    ANGLE_GL_PROGRAM(texelFetchProgram, essl3_shaders::vs::Passthrough(), kFS);
+    GLint texLocation0 = glGetUniformLocation(texelFetchProgram, "tex[0]");
+    GLint texLocation1 = glGetUniformLocation(texelFetchProgram, "tex[1]");
+    ASSERT_GE(texLocation0, 0);
+    ASSERT_GE(texLocation1, 0);
+    GLint sampleNumLocation = glGetUniformLocation(texelFetchProgram, "sampleNum");
+    ASSERT_GE(sampleNumLocation, 0);
+
+    const GLsizei kWidth  = 4;
+    const GLsizei kHeight = 4;
+
+    std::vector<GLenum> testFormats = {GL_RGBA8};
+    GLint samplesToUse              = getSamplesToUse(GL_TEXTURE_2D_MULTISAMPLE_ANGLE, testFormats);
+
+    glBindTexture(GL_TEXTURE_2D_MULTISAMPLE_ANGLE, mTexture);
+    texStorageMultisample(GL_TEXTURE_2D_MULTISAMPLE_ANGLE, samplesToUse, GL_RGBA8, kWidth, kHeight,
+                          GL_TRUE);
+    ASSERT_GL_NO_ERROR();
+
+    glBindFramebuffer(GL_FRAMEBUFFER, mFramebuffer);
+    GLColor clearColor = GLColor::green;
+
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D_MULTISAMPLE_ANGLE,
+                           mTexture, 0);
+    GLenum status = glCheckFramebufferStatus(GL_FRAMEBUFFER);
+    ASSERT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, status);
+    glClearColor(clearColor.R / 255.0f, clearColor.G / 255.0f, clearColor.B / 255.0f,
+                 clearColor.A / 255.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glUseProgram(texelFetchProgram);
+    glViewport(0, 0, kWidth, kHeight);
+
+    for (GLint sampleNum = 0; sampleNum < samplesToUse; ++sampleNum)
+    {
+        glUniform1i(sampleNumLocation, sampleNum);
+        drawQuad(texelFetchProgram, essl3_shaders::PositionAttrib(), 0.5f, 1.0f, true);
+        ASSERT_GL_NO_ERROR();
+        EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, clearColor);
+    }
+}
+
 // Test toggling sample mask
 TEST_P(TextureMultisampleTest, SampleMaskToggling)
 {
