@@ -54,7 +54,6 @@ bool RefCountedEvent::init(Context *context,
         VkResult result  = mHandle->get().event.init(context->getDevice(), createInfo);
         if (result != VK_SUCCESS)
         {
-            WARN() << "event.init failed. Clean up garbage and retry again";
             // Proactively clean up garbage and retry
             context->getRefCountedEventsGarbageRecycler()->cleanup(context->getRenderer());
             result = mHandle->get().event.init(context->getDevice(), createInfo);
@@ -218,6 +217,25 @@ void EventMaps::collectRefCountedEventsGarbage(RefCountedEventCollector *eventCo
         mPipelineStageFlags[stage] = mEvents[stage].getPipelineStageFlags();
         eventCollector->emplace_back(std::move(mEvents[stage]));
     }
+}
+
+void EventMaps::addBufferReadEvent(Context *context,
+                                   VkAccessFlags writeAccessType,
+                                   VkPipelineStageFlags writeStage,
+                                   EventBarrierArray *eventBarriers,
+                                   RefCountedEventCollector *eventCollector)
+{
+    for (EventStage stage : mBitMask)
+    {
+        RefCountedEvent &readEvent = mEvents[stage];
+        ASSERT(readEvent.valid());
+        eventBarriers->addBufferReadEvent(context->getRenderer(), readEvent, writeStage,
+                                          writeAccessType);
+        // Garbage collect the event, which tracks GPU completion automatically.
+        eventCollector->emplace_back(std::move(readEvent));
+        ASSERT(!readEvent.valid());
+    }
+    mBitMask.reset();
 }
 
 // RefCountedEventsGarbage implementation.
@@ -458,6 +476,30 @@ void EventBarrierArray::addMemoryEvent(Renderer *renderer,
     ASSERT(waitEvent.getPipelineStageFlags() == dstStageMask);
     mBarriers.emplace_back(waitEvent.getPipelineStageFlags(), dstStageMask,
                            waitEvent.getAccessFlags(), dstAccess, waitEvent.getEvent().getHandle());
+}
+
+void EventBarrierArray::addBufferReadEvent(Renderer *renderer,
+                                           const RefCountedEvent &waitEvent,
+                                           VkPipelineStageFlags dstStageMask,
+                                           VkAccessFlags dstAccess)
+{
+    ASSERT(waitEvent.valid());
+    VkPipelineStageFlags srcStageFlags = waitEvent.getPipelineStageFlags();
+    VkAccessFlags srcAccess            = waitEvent.getAccessFlags();
+    mBarriers.emplace_back(srcStageFlags, dstStageMask, srcAccess, dstAccess,
+                           waitEvent.getEvent().getHandle());
+}
+
+void EventBarrierArray::addBufferWriteEvent(Renderer *renderer,
+                                            const RefCountedEvent &waitEvent,
+                                            VkPipelineStageFlags dstStageMask,
+                                            VkAccessFlags dstAccess)
+{
+    ASSERT(waitEvent.valid());
+    VkPipelineStageFlags srcStageFlags = waitEvent.getPipelineStageFlags();
+    VkAccessFlags srcAccess            = waitEvent.getAccessFlags();
+    mBarriers.emplace_back(srcStageFlags, dstStageMask, srcAccess, dstAccess,
+                           waitEvent.getEvent().getHandle());
 }
 
 void EventBarrierArray::addImageEvent(Renderer *renderer,
