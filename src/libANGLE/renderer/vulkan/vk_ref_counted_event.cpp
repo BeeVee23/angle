@@ -17,34 +17,6 @@ namespace vk
 {
 namespace
 {
-// Predefined VkPipelineStageFlags for RefCountedEvent
-constexpr EventStageToBarrierDataMap kEventStageToBarrierDataMap = {
-    {EventStage::Transfer, {VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0}},
-    {EventStage::VertexShader, {VK_PIPELINE_STAGE_VERTEX_SHADER_BIT, 0, 0}},
-    {EventStage::FragmentShader, {VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0}},
-    {EventStage::ComputeShader, {VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 0}},
-    {EventStage::AllShaders, {kAllShadersPipelineStageFlags, 0, 0}},
-    {EventStage::PreFragmentShaders, {kPreFragmentStageFlags, 0, 0}},
-    {EventStage::FragmentShadingRate,
-     {VK_PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR, 0, 0}},
-    {EventStage::ColorAttachmentOutput, {VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, 0, 0}},
-    {EventStage::ColorAttachmentOutputAndFragmentShader,
-     {VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0}},
-    {EventStage::ColorAttachmentOutputAndFragmentShaderAndTransfer,
-     {VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT |
-          VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
-      0, 0}},
-    {EventStage::ColorAttachmentOutputAndAllShaders,
-     {VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | kAllShadersPipelineStageFlags, 0, 0}},
-    {EventStage::AllFragmentTest, {kAllDepthStencilPipelineStageFlags, 0, 0}},
-    {EventStage::AllFragmentTestAndFragmentShader,
-     {VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | kAllDepthStencilPipelineStageFlags, 0, 0}},
-    {EventStage::AllFragmentTestAndAllShaders,
-     {kAllShadersPipelineStageFlags | kAllDepthStencilPipelineStageFlags, 0, 0}},
-    {EventStage::TransferAndComputeShader,
-     {VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0}},
-};
-
 void DestroyRefCountedEvents(VkDevice device, RefCountedEventCollector &events)
 {
     while (!events.empty())
@@ -54,16 +26,6 @@ void DestroyRefCountedEvents(VkDevice device, RefCountedEventCollector &events)
     }
 }
 }  // namespace
-
-void InitializeEventStageToBarrierDataMap(EventStageToBarrierDataMap *map,
-                                          VkPipelineStageFlags supportedVulkanPipelineStageMask)
-{
-    *map = kEventStageToBarrierDataMap;
-    for (RefCountedEventBarrierData &barrierData : *map)
-    {
-        barrierData.pipelineStageMask &= supportedVulkanPipelineStageMask;
-    }
-}
 
 bool RefCountedEvent::init(Context *context, EventStage eventStage)
 {
@@ -202,6 +164,18 @@ bool RefCountedEventArray::initEventAtStage(Context *context, EventStage eventSt
     }
     mBitMask.set(eventStage);
     return true;
+}
+
+void RefCountedEventArray::replaceEventAtStage(Context *context,
+                                               EventStage eventStage,
+                                               const RefCountedEvent &event)
+{
+    if (mBitMask[eventStage])
+    {
+        mEvents[eventStage].release(context);
+    }
+    mEvents[eventStage] = event;
+    mBitMask.set(eventStage);
 }
 
 template <typename CommandBufferT>
