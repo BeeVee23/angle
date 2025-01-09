@@ -54,7 +54,6 @@ bool RefCountedEvent::init(Context *context,
         VkResult result  = mHandle->get().event.init(context->getDevice(), createInfo);
         if (result != VK_SUCCESS)
         {
-            WARN() << "event.init failed. Clean up garbage and retry again";
             // Proactively clean up garbage and retry
             context->getRefCountedEventsGarbageRecycler()->cleanup(context->getRenderer());
             result = mHandle->get().event.init(context->getDevice(), createInfo);
@@ -455,6 +454,43 @@ void EventBarrierArray::addMemoryEvent(Renderer *renderer,
     ASSERT(waitEvent.getPipelineStageFlags() == dstStageMask);
     mBarriers.emplace_back(waitEvent.getPipelineStageFlags(), dstStageMask,
                            waitEvent.getAccessFlags(), dstAccess, waitEvent.getEvent().getHandle());
+}
+
+void EventBarrierArray::addBufferReadEvent(Renderer *renderer,
+                                           const RefCountedEvent &waitEvent,
+                                           VkPipelineStageFlags dstStageMask,
+                                           VkAccessFlags dstAccess)
+{
+    ASSERT(waitEvent.valid());
+    VkPipelineStageFlags srcStageFlags = waitEvent.getPipelineStageFlags();
+    VkAccessFlags srcAccess            = waitEvent.getAccessFlags();
+    mBarriers.emplace_back(srcStageFlags, dstStageMask, srcAccess, dstAccess,
+                           waitEvent.getEvent().getHandle());
+}
+
+void EventBarrierArray::addBufferReadEvent(Context *context,
+                                           const RefCountedEventArray &eventArray,
+                                           VkAccessFlags writeAccessType,
+                                           VkPipelineStageFlags writeStage)
+{
+    for (EventStage stage : eventArray.getBitMask())
+    {
+        const RefCountedEvent &readEvent = eventArray.getEvent(stage);
+        ASSERT(readEvent.valid());
+        addBufferReadEvent(context->getRenderer(), readEvent, writeStage, writeAccessType);
+    }
+}
+
+void EventBarrierArray::addBufferWriteEvent(Renderer *renderer,
+                                            const RefCountedEvent &waitEvent,
+                                            VkPipelineStageFlags dstStageMask,
+                                            VkAccessFlags dstAccess)
+{
+    ASSERT(waitEvent.valid());
+    VkPipelineStageFlags srcStageFlags = waitEvent.getPipelineStageFlags();
+    VkAccessFlags srcAccess            = waitEvent.getAccessFlags();
+    mBarriers.emplace_back(srcStageFlags, dstStageMask, srcAccess, dstAccess,
+                           waitEvent.getEvent().getHandle());
 }
 
 void EventBarrierArray::addImageEvent(Renderer *renderer,
