@@ -17,33 +17,6 @@ namespace vk
 {
 namespace
 {
-// Predefined VkPipelineStageFlags for RefCountedEvent
-constexpr angle::PackedEnumMap<EventStage, VkPipelineStageFlags>
-    kEventStageAndPipelineStageFlagsMap = {
-        {EventStage::Transfer, VK_PIPELINE_STAGE_TRANSFER_BIT},
-        {EventStage::VertexShader, VK_PIPELINE_STAGE_VERTEX_SHADER_BIT},
-        {EventStage::FragmentShader, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT},
-        {EventStage::ComputeShader, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT},
-        {EventStage::AllShaders, kAllShadersPipelineStageFlags},
-        {EventStage::PreFragmentShaders, kPreFragmentStageFlags},
-        {EventStage::FragmentShadingRate,
-         VK_PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR},
-        {EventStage::ColorAttachmentOutput, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT},
-        {EventStage::ColorAttachmentOutputAndFragmentShader,
-         VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT},
-        {EventStage::ColorAttachmentOutputAndFragmentShaderAndTransfer,
-         VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT |
-             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT},
-        {EventStage::ColorAttachmentOutputAndAllShaders,
-         VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | kAllShadersPipelineStageFlags},
-        {EventStage::AllFragmentTest, kAllDepthStencilPipelineStageFlags},
-        {EventStage::AllFragmentTestAndFragmentShader,
-         VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | kAllDepthStencilPipelineStageFlags},
-        {EventStage::AllFragmentTestAndAllShaders,
-         kAllShadersPipelineStageFlags | kAllDepthStencilPipelineStageFlags},
-        {EventStage::TransferAndComputeShader,
-         VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT}};
-
 void DestroyRefCountedEvents(VkDevice device, RefCountedEventCollector &events)
 {
     while (!events.empty())
@@ -54,18 +27,10 @@ void DestroyRefCountedEvents(VkDevice device, RefCountedEventCollector &events)
 }
 }  // namespace
 
-void InitializeEventAndPipelineStagesMap(
-    angle::PackedEnumMap<EventStage, VkPipelineStageFlags> *map,
-    VkPipelineStageFlags supportedVulkanPipelineStageMask)
-{
-    *map = kEventStageAndPipelineStageFlagsMap;
-    for (VkPipelineStageFlags &flag : *map)
-    {
-        flag &= supportedVulkanPipelineStageMask;
-    }
-}
-
-bool RefCountedEvent::init(Context *context, EventStage eventStage)
+bool RefCountedEvent::init(Context *context,
+                           EventStage eventStage,
+                           VkPipelineStageFlags pipelineStageFlags,
+                           VkAccessFlags accessFlags)
 {
     ASSERT(mHandle == nullptr);
     ASSERT(eventStage != EventStage::InvalidEnum);
@@ -109,6 +74,8 @@ bool RefCountedEvent::init(Context *context, EventStage eventStage)
 
     mHandle->addRef();
     mHandle->get().eventStage = eventStage;
+    mHandle->get().pipelineStageFlags = pipelineStageFlags;
+    mHandle->get().accessFlags        = accessFlags;
     return true;
 }
 
@@ -230,15 +197,13 @@ void RefCountedEventRecycler::resetEvents(Context *context,
         return;
     }
 
-    Renderer *renderer = context->getRenderer();
     while (!mEventsToReset.empty())
     {
         RefCountedEventCollector &events = mEventsToReset.back();
         ASSERT(!events.empty());
-        for (const RefCountedEvent &refCountedEvent : events)
+        for (RefCountedEvent &refCountedEvent : events)
         {
-            VkPipelineStageFlags stageMask = renderer->getEventPipelineStageMask(refCountedEvent);
-            commandbuffer->resetEvent(refCountedEvent.getEvent().getHandle(), stageMask);
+            refCountedEvent.resetEvent(commandbuffer);
         }
         mResettingQueue.emplace(queueSerial, std::move(events));
         mEventsToReset.pop_back();
@@ -392,12 +357,11 @@ void EventBarrierArray::addMemoryEvent(Renderer *renderer,
                                        VkAccessFlags dstAccess)
 {
     ASSERT(waitEvent.valid());
-    VkPipelineStageFlags stageFlags = renderer->getEventPipelineStageMask(waitEvent);
     // This should come down as WAW without layout change, dstStageMask should be the same as
     // event's stageMask. Otherwise you should get into addImageEvent.
-    ASSERT(stageFlags == dstStageMask);
-    mBarriers.emplace_back(stageFlags, dstStageMask, dstAccess, dstAccess,
-                           waitEvent.getEvent().getHandle());
+    ASSERT(waitEvent.getPipelineStageFlags() == dstStageMask);
+    mBarriers.emplace_back(waitEvent.getPipelineStageFlags(), dstStageMask,
+                           waitEvent.getAccessFlags(), dstAccess, waitEvent.getEvent().getHandle());
 }
 
 void EventBarrierArray::addImageEvent(Renderer *renderer,
@@ -406,9 +370,8 @@ void EventBarrierArray::addImageEvent(Renderer *renderer,
                                       const VkImageMemoryBarrier &imageMemoryBarrier)
 {
     ASSERT(waitEvent.valid());
-    VkPipelineStageFlags srcStageFlags = renderer->getEventPipelineStageMask(waitEvent);
-    mBarriers.emplace_back(srcStageFlags, dstStageMask, waitEvent.getEvent().getHandle(),
-                           imageMemoryBarrier);
+    mBarriers.emplace_back(waitEvent.getPipelineStageFlags(), dstStageMask,
+                           waitEvent.getEvent().getHandle(), imageMemoryBarrier);
 }
 
 void EventBarrierArray::execute(Renderer *renderer, PrimaryCommandBuffer *primary)

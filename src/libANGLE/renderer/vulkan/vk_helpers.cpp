@@ -1934,16 +1934,12 @@ void CommandBufferHelperCommon::flushSetEventsImpl(Context *context, CommandBuff
         return;
     }
 
-    Renderer *renderer = context->getRenderer();
     // Add VkCmdSetEvent here to track the completion of this renderPass.
     for (EventStage stage : mRefCountedEvents.mask)
     {
-        RefCountedEvent &refCountedEvent = mRefCountedEvents.map[stage];
-        ASSERT(refCountedEvent.valid());
-        VkPipelineStageFlags stageMask = renderer->getPipelineStageMask(stage);
-        commandBuffer->setEvent(refCountedEvent.getEvent().getHandle(), stageMask);
+        mRefCountedEvents.map[stage].setEvent(commandBuffer);
         // We no longer need event, so garbage collect it.
-        mRefCountedEventCollector.emplace_back(std::move(refCountedEvent));
+        mRefCountedEventCollector.emplace_back(std::move(mRefCountedEvents.map[stage]));
     }
     mRefCountedEvents.mask.reset();
 }
@@ -2927,7 +2923,6 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayoutAndLoadStore(
 void RenderPassCommandBufferHelper::executeSetEvents(Context *context,
                                                      PrimaryCommandBuffer *primary)
 {
-    Renderer *renderer = context->getRenderer();
     // Add VkCmdSetEvent here to track the completion of this renderPass.
     for (EventStage stage : mRefCountedEvents.mask)
     {
@@ -2935,7 +2930,8 @@ void RenderPassCommandBufferHelper::executeSetEvents(Context *context,
         // VkEvents.
         ASSERT(!mRefCountedEvents.map[stage].valid());
         ASSERT(mRefCountedEvents.vkEvents[stage] != VK_NULL_HANDLE);
-        primary->setEvent(mRefCountedEvents.vkEvents[stage], renderer->getPipelineStageMask(stage));
+        primary->setEvent(mRefCountedEvents.vkEvents[stage],
+                          mRefCountedEvents.pipelineStageFlags[stage]);
         mRefCountedEvents.vkEvents[stage] = VK_NULL_HANDLE;
     }
     mRefCountedEvents.mask.reset();
@@ -2954,6 +2950,8 @@ void RenderPassCommandBufferHelper::collectRefCountedEventsGarbage(
     {
         ASSERT(mRefCountedEvents.map[stage].valid());
         mRefCountedEvents.vkEvents[stage] = mRefCountedEvents.map[stage].getEvent().getHandle();
+        mRefCountedEvents.pipelineStageFlags[stage] =
+            mRefCountedEvents.map[stage].getPipelineStageFlags();
         mRefCountedEventCollector.emplace_back(std::move(mRefCountedEvents.map[stage]));
     }
 
@@ -7574,10 +7572,7 @@ void ImageHelper::barrierImpl(Context *context,
         // event gets garbage collected (which is GPU completion tracked) to avoid waited again in
         // future. We always use DstStageMask since that is what setEvent used and
         // VUID-vkCmdWaitEvents-srcStageMask-01158 requires they must match.
-        VkPipelineStageFlags srcStageMask =
-            context->getRenderer()->getEventPipelineStageMask(mCurrentEvent);
-        commandBuffer->imageWaitEvent(mCurrentEvent.getEvent().getHandle(), srcStageMask,
-                                      dstStageMask, imageMemoryBarrier);
+        mCurrentEvent.imageWaitEvent(commandBuffer, dstStageMask, imageMemoryBarrier);
         eventCollector->emplace_back(std::move(mCurrentEvent));
     }
     else
@@ -7975,7 +7970,10 @@ void ImageHelper::setCurrentRefCountedEvent(Context *context, EventMaps &eventMa
     EventStage stage = GetImageLayoutEventStage(mCurrentLayout);
     if (!eventMaps.map[stage].valid())
     {
-        if (!eventMaps.map[stage].init(context, stage))
+        const ImageMemoryBarrierData &layoutData =
+            context->getRenderer()->getImageMemoryBarrierData(mCurrentLayout);
+        if (!eventMaps.map[stage].init(context, stage, layoutData.dstStageMask,
+                                       layoutData.dstAccessMask))
         {
             // If VkEvent creation fail, we fallback to pipelineBarrier
             return;

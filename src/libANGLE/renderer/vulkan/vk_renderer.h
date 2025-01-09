@@ -497,14 +497,6 @@ class Renderer : angle::NonCopyable
         return mSupportedBufferWritePipelineStageMask;
     }
 
-    VkPipelineStageFlags getPipelineStageMask(EventStage eventStage) const
-    {
-        return mEventStageAndPipelineStageFlagsMap[eventStage];
-    }
-    VkPipelineStageFlags getEventPipelineStageMask(const RefCountedEvent &refCountedEvent) const
-    {
-        return mEventStageAndPipelineStageFlagsMap[refCountedEvent.getEventStage()];
-    }
     const ImageMemoryBarrierData &getImageMemoryBarrierData(ImageLayout layout) const
     {
         return mImageLayoutAndMemoryBarrierDataMap[layout];
@@ -1028,8 +1020,6 @@ class Renderer : angle::NonCopyable
     // stages.
     VkPipelineStageFlags mSupportedBufferWritePipelineStageMask;
     VkShaderStageFlags mSupportedVulkanShaderStageMask;
-    // The 1:1 mapping between EventStage and VkPipelineStageFlags
-    angle::PackedEnumMap<EventStage, VkPipelineStageFlags> mEventStageAndPipelineStageFlagsMap;
     angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> mImageLayoutAndMemoryBarrierDataMap;
 
     // Use thread pool to compress cache data.

@@ -128,11 +128,6 @@ enum class EventStage : uint32_t
     EnumCount                                         = InvalidEnum,
 };
 
-// Initialize EventStage to VkPipelineStageFlags mapping table.
-void InitializeEventAndPipelineStagesMap(
-    angle::PackedEnumMap<EventStage, VkPipelineStageFlags> *mapping,
-    VkPipelineStageFlags supportedVulkanPipelineStageMask);
-
 // VkCmdWaitEvents requires srcStageMask must be the bitwise OR of the stageMask parameter used in
 // previous calls to vkCmdSetEvent (See VUID-vkCmdWaitEvents-srcStageMask-01158). This mean we must
 // keep the record of what stageMask each event has been used in VkCmdSetEvent call so that we can
@@ -143,6 +138,8 @@ struct EventAndStage
     bool valid() const { return event.valid(); }
     Event event;
     EventStage eventStage;
+    VkPipelineStageFlags pipelineStageFlags;
+    VkAccessFlags accessFlags;
 };
 
 // The VkCmdSetEvent is called after VkCmdEndRenderPass and all images that used at the given
@@ -194,7 +191,10 @@ class RefCountedEvent final
 
     // Create VkEvent and associated it with given layout. Returns true if success and false if
     // failed.
-    bool init(Context *context, EventStage eventStage);
+    bool init(Context *context,
+              EventStage eventStage,
+              VkPipelineStageFlags pipelineStageFlags,
+              VkAccessFlags accessFlags);
 
     // Release one reference count to the underline Event object and destroy or recycle the handle
     // to renderer's recycler if this is the very last reference.
@@ -226,6 +226,45 @@ class RefCountedEvent final
         return mHandle->get().eventStage;
     }
 
+    VkPipelineStageFlags getPipelineStageFlags() const
+    {
+        ASSERT(mHandle != nullptr);
+        return mHandle->get().pipelineStageFlags;
+    }
+
+    VkAccessFlags getAccessFlags() const
+    {
+        ASSERT(mHandle != nullptr);
+        return mHandle->get().accessFlags;
+    }
+
+    template <typename CommandBufferT>
+    void setEvent(CommandBufferT *commandBuffer)
+    {
+        ASSERT(valid());
+        commandBuffer->setEvent(mHandle->get().event.getHandle(),
+                                mHandle->get().pipelineStageFlags);
+    }
+
+    template <typename CommandBufferT>
+    void imageWaitEvent(CommandBufferT *commandBuffer,
+                        VkPipelineStageFlags dstStageFlags,
+                        const VkImageMemoryBarrier &imageMemoryBarrier)
+    {
+        ASSERT(valid());
+        commandBuffer->imageWaitEvent(mHandle->get().event.getHandle(),
+                                      mHandle->get().pipelineStageFlags, dstStageFlags,
+                                      imageMemoryBarrier);
+    }
+
+    template <typename CommandBufferT>
+    void resetEvent(CommandBufferT *commandBuffer)
+    {
+        ASSERT(valid());
+        commandBuffer->resetEvent(mHandle->get().event.getHandle(),
+                                  mHandle->get().pipelineStageFlags);
+    }
+
   private:
     // Release one reference count to the underline Event object and destroy or recycle the handle
     // to the provided recycler if this is the very last reference.
@@ -245,6 +284,7 @@ struct EventMaps
     angle::PackedEnumBitSet<EventStage, uint64_t> mask;
     // Only used by RenderPassCommandBufferHelper
     angle::PackedEnumMap<EventStage, VkEvent> vkEvents;
+    angle::PackedEnumMap<EventStage, VkPipelineStageFlags> pipelineStageFlags;
 };
 
 // This class tracks a vector of RefcountedEvent garbage. For performance reason, instead of
