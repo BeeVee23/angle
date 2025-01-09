@@ -17,132 +17,6 @@ namespace vk
 {
 namespace
 {
-// Predefined VkPipelineStageFlags for RefCountedEvent
-// clang-format off
-constexpr EventStageToBarrierDataMap kEventStageToBarrierDataMap = {
-    {
-        EventStage::Transfer,
-        RefCountedEventBarrierData{
-            VK_PIPELINE_STAGE_TRANSFER_BIT,
-            VK_ACCESS_MEMORY_READ_BIT,
-            VK_ACCESS_MEMORY_WRITE_BIT,
-        },
-    },
-    {
-        EventStage::VertexShader,
-        RefCountedEventBarrierData{
-            VK_PIPELINE_STAGE_VERTEX_SHADER_BIT,
-            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
-            VK_ACCESS_SHADER_WRITE_BIT,
-        },
-    },
-    {
-        EventStage::FragmentShader,
-        RefCountedEventBarrierData{
-            VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
-            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
-            VK_ACCESS_SHADER_WRITE_BIT,
-        },
-    },
-    {
-        EventStage::ComputeShader,
-        RefCountedEventBarrierData{
-            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
-            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
-            VK_ACCESS_SHADER_WRITE_BIT,
-        },
-    },
-    {
-        EventStage::AllShaders,
-        RefCountedEventBarrierData{
-            kAllShadersPipelineStageFlags,
-            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
-            VK_ACCESS_SHADER_WRITE_BIT,
-        },
-    },
-    {
-        EventStage::PreFragmentShaders,
-        RefCountedEventBarrierData{
-            kPreFragmentStageFlags,
-            0,
-            0,
-        },
-    },
-    {
-        EventStage::FragmentShadingRate,
-        RefCountedEventBarrierData{
-            VK_PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR,
-            0,
-            0,
-        },
-    },
-    {
-        EventStage::ColorAttachmentOutput,
-        RefCountedEventBarrierData{
-            VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
-            0,
-            0,
-        },
-    },
-    {
-        EventStage::ColorAttachmentOutputAndFragmentShader,
-        RefCountedEventBarrierData{
-            VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
-            0,
-            0,
-        },
-    },
-    {
-        EventStage::ColorAttachmentOutputAndFragmentShaderAndTransfer,
-        RefCountedEventBarrierData{
-            VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
-            0,
-            0,
-        },
-    },
-    {
-        EventStage::ColorAttachmentOutputAndAllShaders,
-        RefCountedEventBarrierData{
-            VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | kAllShadersPipelineStageFlags,
-            0,
-            0,
-        },
-    },
-    {
-        EventStage::AllFragmentTest,
-        RefCountedEventBarrierData{
-            kAllDepthStencilPipelineStageFlags,
-            0,
-            0,
-        },
-    },
-    {
-        EventStage::AllFragmentTestAndFragmentShader,
-        RefCountedEventBarrierData{
-            VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | kAllDepthStencilPipelineStageFlags,
-            0,
-            0,
-        },
-    },
-    {
-        EventStage::AllFragmentTestAndAllShaders,
-        RefCountedEventBarrierData{
-            kAllShadersPipelineStageFlags | kAllDepthStencilPipelineStageFlags,
-            0,
-            0,
-        },
-    },
-    {
-        EventStage::TransferAndComputeShader,
-        RefCountedEventBarrierData{
-            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT,
-            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT | VK_ACCESS_MEMORY_READ_BIT,
-            VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_MEMORY_WRITE_BIT,
-        },
-    },
-};
-// clang-format on
-
 void DestroyRefCountedEvents(VkDevice device, RefCountedEventCollector &events)
 {
     while (!events.empty())
@@ -152,16 +26,6 @@ void DestroyRefCountedEvents(VkDevice device, RefCountedEventCollector &events)
     }
 }
 }  // namespace
-
-void InitializeEventStageToBarrierDataMap(EventStageToBarrierDataMap *map,
-                                          VkPipelineStageFlags supportedVulkanPipelineStageMask)
-{
-    *map = kEventStageToBarrierDataMap;
-    for (RefCountedEventBarrierData &barrierData : *map)
-    {
-        barrierData.pipelineStageMask &= supportedVulkanPipelineStageMask;
-    }
-}
 
 bool RefCountedEvent::init(Context *context, EventStage eventStage)
 {
@@ -300,6 +164,18 @@ bool RefCountedEventArray::initEventAtStage(Context *context, EventStage eventSt
     }
     mBitMask.set(eventStage);
     return true;
+}
+
+void RefCountedEventArray::replaceEventAtStage(Context *context,
+                                               EventStage eventStage,
+                                               const RefCountedEvent &event)
+{
+    if (mBitMask[eventStage])
+    {
+        mEvents[eventStage].release(context);
+    }
+    mEvents[eventStage] = event;
+    mBitMask.set(eventStage);
 }
 
 template <typename CommandBufferT>
