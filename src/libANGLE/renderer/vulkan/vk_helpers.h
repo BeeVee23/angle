@@ -1085,13 +1085,17 @@ class BufferHelper : public ReadWriteResource
                            VkAccessFlags readAccessType,
                            VkPipelineStageFlags readStage,
                            PipelineStage stageIndex,
-                           PipelineBarrierArray *barriers);
+                           PipelineBarrierArray *pipelineBarriers,
+                           EventBarrierArray *eventBarriers,
+                           RefCountedEventCollector *eventCollector);
 
     void recordWriteBarrier(Context *context,
                             VkAccessFlags writeAccessType,
                             VkPipelineStageFlags writeStage,
                             PipelineStage stageIndex,
-                            PipelineBarrierArray *barriers);
+                            PipelineBarrierArray *pipelineBarriers,
+                            EventBarrierArray *eventBarriers,
+                            RefCountedEventCollector *eventCollector);
 
     void fillWithColor(const angle::Color<uint8_t> &color,
                        const gl::InternalFormat &internalFormat);
@@ -1126,6 +1130,27 @@ class BufferHelper : public ReadWriteResource
     // Returns the current VkAccessFlags bits
     VkAccessFlags getCurrentWriteAccess() const { return mCurrentWriteAccess; }
 
+    void setCurrentWriteRefCountedEvent(Context *context,
+                                        VkAccessFlags readAccessType,
+                                        VkPipelineStageFlags readStage,
+                                        EventStage eventStage,
+                                        EventMaps &eventMaps);
+
+    void setCurrentReadRefCountedEvent(Context *context,
+                                       VkAccessFlags readAccessType,
+                                       VkPipelineStageFlags readStage,
+                                       EventStage eventStage,
+                                       EventMaps &eventMaps);
+
+    void updatePipelineStageWriteHistory(PipelineStage writeStage)
+    {
+        mTransformFeedbackWriteHeuristicBits <<= 1;
+        if (writeStage == PipelineStage::TransformFeedback)
+        {
+            mTransformFeedbackWriteHeuristicBits |= 1;
+        }
+    }
+
   private:
     // Only called by DynamicBuffer.
     friend class DynamicBuffer;
@@ -1150,6 +1175,14 @@ class BufferHelper : public ReadWriteResource
     VkFlags mCurrentReadAccess;
     VkPipelineStageFlags mCurrentWriteStages;
     VkPipelineStageFlags mCurrentReadStages;
+
+    // The current refCounted event. When barrier is needed, we should wait for this event.
+    RefCountedEvent mCurrentWriteEvent;
+    EventMaps mCurrentReadEvents;
+
+    // Track history of pipeline stages being used. This information provides
+    // heuristic for making decisions if a VkEvent should be used to track the operation.
+    angle::BitSet16<16> mTransformFeedbackWriteHeuristicBits;
 
     BufferSerial mSerial;
     // Manages the descriptorSet cache that created with this BufferHelper object.
@@ -1469,7 +1502,7 @@ class CommandBufferHelperCommon : angle::NonCopyable
     bool hasSetEventPendingFlush(const RefCountedEvent &event) const
     {
         ASSERT(event.valid());
-        return mRefCountedEvents.map[event.getEventStage()] == event;
+        return mRefCountedEvents.getEvent(event.getEventStage()) == event;
     }
 
     // Issue VkCmdSetEvent call for events in this command buffer.
@@ -1512,6 +1545,7 @@ class CommandBufferHelperCommon : angle::NonCopyable
                         VkAccessFlags readAccessType,
                         PipelineStage readStage,
                         BufferHelper *buffer);
+
     void bufferReadImpl(Context *context,
                         VkAccessFlags readAccessType,
                         const gl::ShaderBitSet &readShaderStages,
@@ -1523,6 +1557,7 @@ class CommandBufferHelperCommon : angle::NonCopyable
             bufferReadImpl(context, readAccessType, readStage, buffer);
         }
     }
+
     void imageReadImpl(Context *context,
                        VkImageAspectFlags aspectFlags,
                        ImageLayout imageLayout,
@@ -2059,7 +2094,10 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     void finalizeDepthStencilImageLayoutAndLoadStore(Context *context);
     void finalizeFragmentShadingRateImageLayout(Context *context);
 
-    void executeSetEvents(Context *context, PrimaryCommandBuffer *primary);
+    void executeSetEvents(Context *context, PrimaryCommandBuffer *primary)
+    {
+        mRefCountedEvents.executeSetEvents(primary);
+    }
 
     // When using Vulkan secondary command buffers, each subpass must be recorded in a separate
     // command buffer.  Currently ANGLE produces render passes with at most 2 subpasses.

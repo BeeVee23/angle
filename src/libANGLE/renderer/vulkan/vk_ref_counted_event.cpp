@@ -54,7 +54,6 @@ bool RefCountedEvent::init(Context *context,
         VkResult result  = mHandle->get().event.init(context->getDevice(), createInfo);
         if (result != VK_SUCCESS)
         {
-            WARN() << "event.init failed. Clean up garbage and retry again";
             // Proactively clean up garbage and retry
             context->getRefCountedEventsGarbageRecycler()->cleanup(context->getRenderer());
             result = mHandle->get().event.init(context->getDevice(), createInfo);
@@ -122,6 +121,112 @@ void RefCountedEvent::destroy(VkDevice device)
     ASSERT(!mHandle->isReferenced());
     mHandle->get().event.destroy(device);
     SafeDelete(mHandle);
+}
+
+// EventMaps implementation.
+void EventMaps::release(Renderer *renderer)
+{
+    for (EventStage stage : mBitMask)
+    {
+        RefCountedEvent &refCountedEvent = mEvents[stage];
+        ASSERT(refCountedEvent.valid());
+        refCountedEvent.release(renderer);
+    }
+    mBitMask.reset();
+}
+
+void EventMaps::release(Context *context)
+{
+    for (EventStage stage : mBitMask)
+    {
+        RefCountedEvent &refCountedEvent = mEvents[stage];
+        ASSERT(refCountedEvent.valid());
+        refCountedEvent.release(context);
+    }
+    mBitMask.reset();
+}
+
+bool EventMaps::initEvent(Context *context,
+                          EventStage eventStage,
+                          VkPipelineStageFlags pipelineStageFlags,
+                          VkAccessFlags accessFlags)
+{
+    // Create the event if we have not yet so. Otherwise just use the already created event.
+    if (!mBitMask[eventStage])
+    {
+        if (!mEvents[eventStage].init(context, eventStage, pipelineStageFlags, accessFlags))
+        {
+            return false;
+        }
+        mBitMask.set(eventStage);
+    }
+    else
+    {
+        mEvents[eventStage].addPipelineStageFlags(pipelineStageFlags, accessFlags);
+    }
+    return true;
+}
+
+template <typename CommandBufferT>
+void EventMaps::setEvent(CommandBufferT *commandBuffer, RefCountedEventCollector *eventCollector)
+{
+    for (EventStage eventStage : mBitMask)
+    {
+        mEvents[eventStage].setEvent(commandBuffer);
+        // We no longer need event, so garbage collect it.
+        eventCollector->emplace_back(std::move(mEvents[eventStage]));
+    }
+    mBitMask.reset();
+}
+
+void EventMaps::executeSetEvents(PrimaryCommandBuffer *primary)
+{
+    for (EventStage eventStage : mBitMask)
+    {
+        // This must have been garbage collected. The VkEvent handle should have been copied to
+        // VkEvents.
+        ASSERT(!mEvents[eventStage].valid());
+        ASSERT(mVkEvents[eventStage] != VK_NULL_HANDLE);
+        primary->setEvent(mVkEvents[eventStage], mPipelineStageFlags[eventStage]);
+        mVkEvents[eventStage] = VK_NULL_HANDLE;
+    }
+    mBitMask.reset();
+}
+
+void EventMaps::collectRefCountedEventsGarbage(RefCountedEventCollector *eventCollector)
+{
+    // For render pass the VkCmdSetEvent works differently from OutsideRenderPassCommands.
+    // VkCmdEndRenderPass are called in the primary command buffer, and VkCmdSetEvents has to be
+    // issued after VkCmdEndRenderPass. This means VkCmdSetEvent has to be delayed. Because of this,
+    // here we simply make a local copy of the VkEvent and then add the RefCountedEvent to the
+    // garbage collector. No VkCmdSetEvent call is issued here (they will be issued at
+    // flushToPrimary time).
+    for (EventStage stage : mBitMask)
+    {
+        ASSERT(mEvents[stage].valid());
+        mVkEvents[stage]           = mEvents[stage].getEvent().getHandle();
+        mPipelineStageFlags[stage] = mEvents[stage].getPipelineStageFlags();
+        eventCollector->emplace_back(std::move(mEvents[stage]));
+    }
+}
+
+void EventMaps::addBufferReadEvent(Context *context,
+                                   VkAccessFlags writeAccessType,
+                                   VkPipelineStageFlags writeStage,
+                                   EventBarrierArray *eventBarriers,
+                                   RefCountedEventCollector *eventCollector)
+{
+    for (EventStage stage : mBitMask)
+    {
+        RefCountedEvent &readEvent = mEvents[stage];
+        ASSERT(readEvent.valid());
+        eventBarriers->addBufferReadEvent(context->getRenderer(), readEvent, writeStage,
+                                          writeAccessType);
+        // Garbage collect the event, which tracks GPU completion automatically.
+        eventCollector->emplace_back(std::move(readEvent));
+        ASSERT(!readEvent.valid());
+    }
+    mBitMask.reset();
 }
 
 // RefCountedEventsGarbage implementation.
@@ -362,6 +467,30 @@ void EventBarrierArray::addMemoryEvent(Renderer *renderer,
     ASSERT(waitEvent.getPipelineStageFlags() == dstStageMask);
     mBarriers.emplace_back(waitEvent.getPipelineStageFlags(), dstStageMask,
                            waitEvent.getAccessFlags(), dstAccess, waitEvent.getEvent().getHandle());
+}
+
+void EventBarrierArray::addBufferReadEvent(Renderer *renderer,
+                                           const RefCountedEvent &waitEvent,
+                                           VkPipelineStageFlags dstStageMask,
+                                           VkAccessFlags dstAccess)
+{
+    ASSERT(waitEvent.valid());
+    VkPipelineStageFlags srcStageFlags = waitEvent.getPipelineStageFlags();
+    VkAccessFlags srcAccess            = waitEvent.getAccessFlags();
+    mBarriers.emplace_back(srcStageFlags, dstStageMask, srcAccess, dstAccess,
+                           waitEvent.getEvent().getHandle());
+}
+
+void EventBarrierArray::addBufferWriteEvent(Renderer *renderer,
+                                            const RefCountedEvent &waitEvent,
+                                            VkPipelineStageFlags dstStageMask,
+                                            VkAccessFlags dstAccess)
+{
+    ASSERT(waitEvent.valid());
+    VkPipelineStageFlags srcStageFlags = waitEvent.getPipelineStageFlags();
+    VkAccessFlags srcAccess            = waitEvent.getAccessFlags();
+    mBarriers.emplace_back(srcStageFlags, dstStageMask, srcAccess, dstAccess,
+                           waitEvent.getEvent().getHandle());
 }
 
 void EventBarrierArray::addImageEvent(Renderer *renderer,
