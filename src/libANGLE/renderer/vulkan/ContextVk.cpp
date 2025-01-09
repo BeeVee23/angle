@@ -839,6 +839,13 @@ void GenerateTextureUnitSamplerIndexMap(
 }
 }  // anonymous namespace
 
+bool IsDriverUniformWithinPushConstantLimits(const bool emulateXfb,
+                                             const uint32_t maxPushConstantsSize)
+{
+    return emulateXfb ? sizeof(GraphicsDriverUniformsExtended) <= maxPushConstantsSize
+                      : sizeof(GraphicsDriverUniforms) <= maxPushConstantsSize;
+}
+
 void ContextVk::flushDescriptorSetUpdates()
 {
     mPerfCounters.writeDescriptorSets +=

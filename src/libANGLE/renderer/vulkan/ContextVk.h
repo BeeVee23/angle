@@ -76,6 +76,9 @@ static constexpr GLbitfield kImageMemoryBarrierBits =
     GL_TEXTURE_FETCH_BARRIER_BIT | GL_SHADER_IMAGE_ACCESS_BARRIER_BIT |
     GL_TEXTURE_UPDATE_BARRIER_BIT | GL_FRAMEBUFFER_BARRIER_BIT;
 
+bool IsDriverUniformWithinPushConstantLimits(const bool emulateXfb,
+                                             const uint32_t maxPushConstantsSize);
+
 class ContextVk : public ContextImpl, public vk::Context, public MultisampleTextureInitializer
 {
   public:

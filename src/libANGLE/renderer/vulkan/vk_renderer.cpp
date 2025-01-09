@@ -5041,16 +5041,21 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // Prefer driver uniforms over specialization constants in the following:
     //
+    // - driver uniform sizes are within push constant limits
+    // AND any one of the following conditions is true -
     // - Older Qualcomm drivers where specialization constants severely degrade the performance of
     //   pipeline creation.  http://issuetracker.google.com/173636783
     // - ARM hardware
     // - Imagination hardware
     // - SwiftShader
     //
-    ANGLE_FEATURE_CONDITION(
-        &mFeatures, preferDriverUniformOverSpecConst,
-        (isQualcommProprietary && qualcommDriverVersion < QualcommDriverVersion(512, 513, 0)) ||
-            isARM || isPowerVR || isSwiftShader);
+    ANGLE_FEATURE_CONDITION(&mFeatures, preferDriverUniformOverSpecConst,
+                            rx::IsDriverUniformWithinPushConstantLimits(
+                                mFeatures.emulateTransformFeedback.enabled,
+                                mPhysicalDeviceProperties.limits.maxPushConstantsSize) &&
+                                ((isQualcommProprietary &&
+                                  qualcommDriverVersion < QualcommDriverVersion(512, 513, 0)) ||
+                                 isARM || isPowerVR || isSwiftShader));
 
     ANGLE_FEATURE_CONDITION(&mFeatures, preferCachedNoncoherentForDynamicStreamBufferUsage,
                             IsMeteorLake(mPhysicalDeviceProperties.deviceID));
