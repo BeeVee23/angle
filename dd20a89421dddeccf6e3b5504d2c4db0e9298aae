@@ -88,6 +88,24 @@
       "parentUuid": "f007c087_ea9624f3",
       "revId": "dd20a89421dddeccf6e3b5504d2c4db0e9298aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26b1a63_a7fe3812",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-09T17:29:15Z",
+      "side": 1,
+      "message": "\u003e yeah would be nice to have another version of createBuffer that returns a CLMemoryPtr.\n\nI think here we dont really need a CLBuffer per se, a BufferHelper would have been sufficient as that\u0027s all we need.",
+      "parentUuid": "96b8b4cd_ae2028a9",
+      "revId": "dd20a89421dddeccf6e3b5504d2c4db0e9298aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
