@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58128d66_cfe3d34e",
+        "filename": "src/libANGLE/formatutils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-10T12:27:20Z",
+      "side": 1,
+      "message": "Chromium is unhappy about these:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/6164739\nhttps://ci.chromium.org/ui/p/chromium/builders/try/android-binary-size/2144351/overview\nhttps://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket/8726192225599642849/+/u/Trybot_Results/Mutable_Constants_Diff\n\nPTAL https://chromium.googlesource.com/chromium/src/+/main/docs/speed/binary_size/android_binary_size_trybot.md#Mutable-Constants on how to resolve.",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 0
+      },
+      "revId": "31ccf78b673d66455ad309da3266dd0244e85f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
