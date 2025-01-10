@@ -22,6 +22,30 @@
       },
       "revId": "31ccf78b673d66455ad309da3266dd0244e85f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73800f1_9d36b0d9",
+        "filename": "src/libANGLE/formatutils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-10T13:45:48Z",
+      "side": 1,
+      "message": "Oops, I of course meant these to be const. Weird how this isn\u0027t a clang error but some other tooling error.",
+      "parentUuid": "58128d66_cfe3d34e",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 0
+      },
+      "revId": "31ccf78b673d66455ad309da3266dd0244e85f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
