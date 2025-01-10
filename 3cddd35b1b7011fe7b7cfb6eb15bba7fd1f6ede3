@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61e45c7b_9468a8e7",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-10T13:09:31Z",
+      "side": 1,
+      "message": "\u003e ANGLE silently falls back to something\n\nwell, the point is to not enable `preferDriverUniformOverSpecConst` in such a case but yes, it will be silent\n\n\u003e static_assert\n\nyeah, i can do this. Trying to confirm min size 128 guarantee in vulkan 1.1 spec but https://registry.khronos.org/vulkan/specs/1.1/ is empty",
+      "parentUuid": "88f03471_730d17b4",
+      "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ba23c3e_e925e390",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "writtenOn": "2025-01-10T04:18:32Z",
       "side": 1,
       "message": "This workaround is about specialization constants, it has nothing to do with push constants!",
+      "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b33bc4_b82b2374",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5052,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-10T13:09:31Z",
+      "side": 1,
+      "message": "angle updates driver uniforms via push constants",
+      "parentUuid": "7ba23c3e_e925e390",
       "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
