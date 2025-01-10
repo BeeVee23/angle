@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12281f9b_685e5570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-10T19:21:04Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "1cbac88ef6e782ba0ab0a1ecaf813c81acec8473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49dea2d_18b5f7b9",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6191,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-10T19:21:04Z",
+      "side": 1,
+      "message": "nit: //",
+      "range": {
+        "startLine": 6191,
+        "startChar": 4,
+        "endLine": 6191,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a7286a98_702b4237",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/TextureTest.cpp",
+              "range": {
+                "startLine": 6191,
+                "startChar": 0,
+                "endLine": 6192,
+                "endChar": 0
+              },
+              "replacement": "    // Draw red into the source texture\n"
+            },
+            {
+              "path": "src/tests/gl_tests/TextureTest.cpp",
+              "range": {
+                "startLine": 6200,
+                "startChar": 0,
+                "endLine": 6201,
+                "endChar": 0
+              },
+              "replacement": "    // Copy\n"
+            },
+            {
+              "path": "src/tests/gl_tests/TextureTest.cpp",
+              "range": {
+                "startLine": 6213,
+                "startChar": 0,
+                "endLine": 6214,
+                "endChar": 0
+              },
+              "replacement": "    // Resolve the target texture\n"
+            },
+            {
+              "path": "src/tests/gl_tests/TextureTest.cpp",
+              "range": {
+                "startLine": 6270,
+                "startChar": 0,
+                "endLine": 6271,
+                "endChar": 0
+              },
+              "replacement": "    // Draw red into the source texture layer 1\n"
+            },
+            {
+              "path": "src/tests/gl_tests/TextureTest.cpp",
+              "range": {
+                "startLine": 6279,
+                "startChar": 0,
+                "endLine": 6280,
+                "endChar": 0
+              },
+              "replacement": "    // Copy\n"
+            },
+            {
+              "path": "src/tests/gl_tests/TextureTest.cpp",
+              "range": {
+                "startLine": 6294,
+                "startChar": 0,
+                "endLine": 6295,
+                "endChar": 0
+              },
+              "replacement": "    // Resolve the target texture\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1cbac88ef6e782ba0ab0a1ecaf813c81acec8473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e640c60_87aaca63",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6733,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-10T19:21:04Z",
+      "side": 1,
+      "message": "Suggestion: Also with the OES version?",
+      "range": {
+        "startLine": 6733,
+        "startChar": 0,
+        "endLine": 6733,
+        "endChar": 61
+      },
+      "revId": "1cbac88ef6e782ba0ab0a1ecaf813c81acec8473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
