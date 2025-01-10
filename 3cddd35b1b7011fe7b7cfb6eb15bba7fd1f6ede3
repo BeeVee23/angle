@@ -51,6 +51,41 @@
       "parentUuid": "69f48e4f_aaa81f9c",
       "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f03471_730d17b4",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-10T04:18:32Z",
+      "side": 1,
+      "message": "If that\u0027s your goal, then I suggest merely turning this into a `static_assert(sizeof(GraphicsDriverUniformsExtended) \u003c\u003d 128, \"Only 128 bytes are required for push constants\");`\n\nThe harm in this change is that _if_ the size of the struct actually grows that much, ANGLE silently falls back to something we don\u0027t want it to fall back to.\n\n---\n\nOh, and look at the other comment!",
+      "parentUuid": "7236939f_5f975104",
+      "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba23c3e_e925e390",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5052,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-10T04:18:32Z",
+      "side": 1,
+      "message": "This workaround is about specialization constants, it has nothing to do with push constants!",
+      "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
