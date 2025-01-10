@@ -1,0 +1,183 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b8e98d_5646958c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-10T19:28:52Z",
+      "side": 1,
+      "message": "Add ASSERT(mRefCountedEvents.empty());",
+      "range": {
+        "startLine": 3224,
+        "startChar": 0,
+        "endLine": 3224,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "609e2cae_5ae551b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+              "range": {
+                "startLine": 3224,
+                "startChar": 0,
+                "endLine": 3224,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT(mRefCountedEvents.empty());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f905f083b47d9e45a7e6ce93c643485d5c06c1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be51f903_0291f9e9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7918,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-10T19:28:52Z",
+      "side": 1,
+      "message": "refCountedEventArray",
+      "range": {
+        "startLine": 7918,
+        "startChar": 84,
+        "endLine": 7918,
+        "endChar": 93
+      },
+      "revId": "f905f083b47d9e45a7e6ce93c643485d5c06c1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72b04b9_00977139",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-10T19:28:52Z",
+      "side": 1,
+      "message": "mVkEventArray",
+      "range": {
+        "startLine": 2115,
+        "startChar": 17,
+        "endLine": 2115,
+        "endChar": 26
+      },
+      "revId": "f905f083b47d9e45a7e6ce93c643485d5c06c1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1c7ebd_ed47c39a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-10T19:28:52Z",
+      "side": 1,
+      "message": "refCountedEventArray",
+      "range": {
+        "startLine": 2931,
+        "startChar": 75,
+        "endLine": 2931,
+        "endChar": 84
+      },
+      "revId": "f905f083b47d9e45a7e6ce93c643485d5c06c1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dffb59d8_e0737f92",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-10T19:28:52Z",
+      "side": 1,
+      "message": "moveToEventCollector",
+      "range": {
+        "startLine": 306,
+        "startChar": 9,
+        "endLine": 306,
+        "endChar": 23
+      },
+      "revId": "f905f083b47d9e45a7e6ce93c643485d5c06c1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da64d88_7b6b25fb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-10T19:28:52Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 320,
+        "startChar": 9,
+        "endLine": 320,
+        "endChar": 25
+      },
+      "revId": "f905f083b47d9e45a7e6ce93c643485d5c06c1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7104f8be_1a3595fc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-10T19:28:52Z",
+      "side": 1,
+      "message": "flushSetEvents",
+      "range": {
+        "startLine": 334,
+        "startChar": 9,
+        "endLine": 334,
+        "endChar": 22
+      },
+      "revId": "f905f083b47d9e45a7e6ce93c643485d5c06c1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
