@@ -681,6 +681,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63a0dd7_db4038dc",
+        "filename": "third_party/wayland-protocols/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T22:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73abab7b_c9cdb240",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ad6e1a2_072998fc",
