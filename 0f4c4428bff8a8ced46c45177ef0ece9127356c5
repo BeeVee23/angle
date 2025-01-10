@@ -33,6 +33,24 @@
       "message": "lgtm, thanks.\n\nOnce concern is exposing std::mutex because c++ doesn\u0027t have stable ABI, but I guess as long as chrome and angle is built against the same version and we never transfer ownership (i.e chrome only locks/unlocks it) it should be fine.",
       "revId": "0f4c4428bff8a8ced46c45177ef0ece9127356c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e9dcdc_cc355881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-10T03:33:23Z",
+      "side": 1,
+      "message": "Thanks for the review, I just talked with Geoff, and going to rework this a little bit. In particular, two EGL calls to lock/unlock the mutex is going to be a better design (and avoids the ABI issue too)",
+      "parentUuid": "9a79df39_c97e99c0",
+      "revId": "0f4c4428bff8a8ced46c45177ef0ece9127356c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
