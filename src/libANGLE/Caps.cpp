@@ -787,7 +787,7 @@ static bool DetermineFloatBlendSupport(const TextureCapsMap &textureCaps)
 }
 
 // Check for GL_EXT_texture_norm16 support
-static bool DetermineTextureNorm16Support(const TextureCapsMap &textureCaps)
+bool DetermineTextureNorm16Support(const TextureCapsMap &textureCaps)
 {
     constexpr GLenum requiredFilterFormats[] = {
         GL_R16_EXT,       GL_RG16_EXT,       GL_RGB16_EXT,       GL_RGBA16_EXT,
@@ -880,7 +880,8 @@ static bool DetermineRenderSharedExponentSupport(const TextureCapsMap &textureCa
     return GetFormatSupport(textureCaps, requiredFormats, false, false, true, true, true);
 }
 
-static bool DetermineRenderSnormSupport(const TextureCapsMap &textureCaps, bool textureNorm16EXT)
+// Check for GL_EXT_render_snorm support
+bool DetermineRenderSnormSupport(const TextureCapsMap &textureCaps, bool textureNorm16EXT)
 {
     constexpr GLenum requiredSnorm8Formats[] = {
         GL_R8_SNORM,
