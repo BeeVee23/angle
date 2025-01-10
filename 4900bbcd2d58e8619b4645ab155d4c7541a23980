@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b68d9b9_c06e68c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:12:06Z",
+      "side": 1,
+      "message": "I can look into trimming down the wayland-protocols folder.  In theory we only need one protocol file for standlone building; some are outdated.  I thought it would be best to track what Chromium is currently using.\n\nI have submodules set for:\n```\ngclient-condition \u003d not build_with_chromium and host_os \u003d\u003d \"linux\"\n```\nSo these will not always get fetched.",
+      "revId": "4900bbcd2d58e8619b4645ab155d4c7541a23980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
