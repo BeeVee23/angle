@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08447ce9_233f6d53",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-10T21:12:51Z",
+      "side": 1,
+      "message": "Got it, thanks Roman!",
+      "parentUuid": "87a56597_a8fd0953",
+      "range": {
+        "startLine": 448,
+        "startChar": 4,
+        "endLine": 448,
+        "endChar": 26
+      },
+      "revId": "0cbc9a0a802b030b1fc295ea2eee8c83455defb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b7a0741_07fc328e",
         "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-10T20:30:40Z",
       "side": 1,
       "message": "This looks weird given there is no such arg in the parser. Suggest this instead:\n\n```\nrun_trace(test, args, screenshot_device_dir)\n\nif screenshot_device_dir:\n  pull_screenshot(screenshot_device_dir, renderer)\n```\n\n(or `pull_screenshot` call could be moved inside run_trace together with the temp dir setup around `run_adb_shell_command`)",
+      "range": {
+        "startLine": 1052,
+        "startChar": 20,
+        "endLine": 1052,
+        "endChar": 46
+      },
+      "revId": "0cbc9a0a802b030b1fc295ea2eee8c83455defb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb408b54_727d2968",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-10T21:12:51Z",
+      "side": 1,
+      "message": "Alright, we\u0027ll keep args as just script arguments.",
+      "parentUuid": "4b7a0741_07fc328e",
       "range": {
         "startLine": 1052,
         "startChar": 20,
