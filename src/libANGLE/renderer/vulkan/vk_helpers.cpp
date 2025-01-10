@@ -1725,7 +1725,7 @@ void CommandBufferHelperCommon::resetImpl(Context *context)
     mCommandAllocator.resetAllocator();
     ASSERT(!mIsAnyHostVisibleBufferWritten);
 
-    ASSERT(mRefCountedEvents.mask.none());
+    ASSERT(mRefCountedEvents.empty());
     ASSERT(mRefCountedEventCollector.empty());
 }
 
@@ -1929,19 +1929,13 @@ void CommandBufferHelperCommon::retainImageWithEvent(Context *context, ImageHelp
 template <typename CommandBufferT>
 void CommandBufferHelperCommon::flushSetEventsImpl(Context *context, CommandBufferT *commandBuffer)
 {
-    if (mRefCountedEvents.mask.none())
+    if (mRefCountedEvents)
     {
-        return;
-    }
-
-    // Add VkCmdSetEvent here to track the completion of this renderPass.
-    for (EventStage stage : mRefCountedEvents.mask)
-    {
-        mRefCountedEvents.map[stage].setEvent(commandBuffer);
+        // Add VkCmdSetEvent here to track the completion of this renderPass.
+        mRefCountedEvents.flushSetEvents(commandBuffer);
         // We no longer need event, so garbage collect it.
-        mRefCountedEventCollector.emplace_back(std::move(mRefCountedEvents.map[stage]));
+        mRefCountedEvents.collectGarbage(&mRefCountedEventCollector);
     }
-    mRefCountedEvents.mask.reset();
 }
 
 template void CommandBufferHelperCommon::flushSetEventsImpl<priv::SecondaryCommandBuffer>(
@@ -2920,40 +2914,17 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayoutAndLoadStore(
     mDepthAttachment.getImage()->resetRenderPassUsageFlags();
 }
 
-void RenderPassCommandBufferHelper::executeSetEvents(Context *context,
-                                                     PrimaryCommandBuffer *primary)
-{
-    // Add VkCmdSetEvent here to track the completion of this renderPass.
-    for (EventStage stage : mRefCountedEvents.mask)
-    {
-        // This must have been garbage collected. The VkEvent handle should have been copied to
-        // VkEvents.
-        ASSERT(!mRefCountedEvents.map[stage].valid());
-        ASSERT(mRefCountedEvents.vkEvents[stage] != VK_NULL_HANDLE);
-        primary->setEvent(mRefCountedEvents.vkEvents[stage],
-                          mRefCountedEvents.pipelineStageFlags[stage]);
-        mRefCountedEvents.vkEvents[stage] = VK_NULL_HANDLE;
-    }
-    mRefCountedEvents.mask.reset();
-}
-
 void RenderPassCommandBufferHelper::collectRefCountedEventsGarbage(
     RefCountedEventsGarbageRecycler *garbageRecycler)
 {
     // For render pass the VkCmdSetEvent works differently from OutsideRenderPassCommands.
     // VkCmdEndRenderPass are called in the primary command buffer, and VkCmdSetEvents has to be
     // issued after VkCmdEndRenderPass. This means VkCmdSetEvent has to be delayed. Because of this,
-    // here we simply make a local copy of the VkEvent and then add the RefCountedEvent to the
-    // garbage collector. No VkCmdSetEvent call is issued here (they will be issued at
-    // flushToPrimary time).
-    for (EventStage stage : mRefCountedEvents.mask)
-    {
-        ASSERT(mRefCountedEvents.map[stage].valid());
-        mRefCountedEvents.vkEvents[stage] = mRefCountedEvents.map[stage].getEvent().getHandle();
-        mRefCountedEvents.pipelineStageFlags[stage] =
-            mRefCountedEvents.map[stage].getPipelineStageFlags();
-        mRefCountedEventCollector.emplace_back(std::move(mRefCountedEvents.map[stage]));
-    }
+    // here we simply make a copy of the VkEvent from RefCountedEvent and then add the
+    // RefCountedEvent to the garbage collector. No VkCmdSetEvent call is issued here (they will be
+    // issued at flushToPrimary time).
+    mVkEvents.init(mRefCountedEvents);
+    mRefCountedEvents.collectGarbage(&mRefCountedEventCollector);
 
     if (!mRefCountedEventCollector.empty())
     {
@@ -3250,7 +3221,7 @@ angle::Result RenderPassCommandBufferHelper::flushToPrimary(Context *context,
     }
 
     // Now issue VkCmdSetEvents to primary command buffer
-    executeSetEvents(context, &primary);
+    mVkEvents.flushSetEvent(&primary);
 
     // Restart the command buffer.
     return reset(context, &commandsState->secondaryCommands);
@@ -7944,7 +7915,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
     ASSERT(!mCurrentEvent.valid());
 }
 
-void ImageHelper::setCurrentRefCountedEvent(Context *context, EventMaps &eventMaps)
+void ImageHelper::setCurrentRefCountedEvent(Context *context, RefCountedEventArray &eventMaps)
 {
     ASSERT(context->getFeatures().useVkEventForImageBarrier.enabled);
 
@@ -7967,23 +7938,19 @@ void ImageHelper::setCurrentRefCountedEvent(Context *context, EventMaps &eventMa
     // Create the event if we have not yet so. Otherwise just use the already created event. This
     // means all images used in the same render pass that has the same layout will be tracked by the
     // same event.
-    EventStage stage = GetImageLayoutEventStage(mCurrentLayout);
-    if (!eventMaps.map[stage].valid())
+    EventStage eventStage = GetImageLayoutEventStage(mCurrentLayout);
+    const ImageMemoryBarrierData &layoutData =
+        context->getRenderer()->getImageMemoryBarrierData(mCurrentLayout);
+    if (!eventMaps.initEvent(context, eventStage, layoutData.dstStageMask,
+                             layoutData.dstAccessMask))
     {
-        const ImageMemoryBarrierData &layoutData =
-            context->getRenderer()->getImageMemoryBarrierData(mCurrentLayout);
-        if (!eventMaps.map[stage].init(context, stage, layoutData.dstStageMask,
-                                       layoutData.dstAccessMask))
-        {
-            // If VkEvent creation fail, we fallback to pipelineBarrier
-            return;
-        }
-        eventMaps.mask.set(stage);
+        // If VkEvent creation fail, we fallback to pipelineBarrier
+        return;
     }
 
     // Copy the event to mCurrentEvent so that we can wait for it in future. This will add extra
     // refcount to the underlying VkEvent.
-    mCurrentEvent = eventMaps.map[stage];
+    mCurrentEvent = eventMaps.getEvent(eventStage);
 }
 
 void ImageHelper::updatePipelineStageAccessHistory()
