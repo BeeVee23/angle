@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5696713_704992bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-10T00:39:29Z",
+      "side": 1,
+      "message": "Thanks for the fix, please add a basic regression test in `ReadPixelsTest.cpp`.",
+      "revId": "59f0ea6e47d688ea86aa11413bba97027c78e134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
