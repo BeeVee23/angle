@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2acb5a06_6c948154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-10T03:30:20Z",
+      "side": 1,
+      "message": "Looks like the non-wayland build is broken.\n\n@ynovikov@chromium.org could you please take a look at the deps-related changes?",
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
