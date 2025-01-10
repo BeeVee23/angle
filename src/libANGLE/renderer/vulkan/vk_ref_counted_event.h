@@ -127,6 +127,7 @@ enum class EventStage : uint32_t
     InvalidEnum                                       = 15,
     EnumCount                                         = InvalidEnum,
 };
+using EventStageBitMask = typename angle::PackedEnumBitSet<EventStage, uint64_t>;
 
 // VkCmdWaitEvents requires srcStageMask must be the bitwise OR of the stageMask parameter used in
 // previous calls to vkCmdSetEvent (See VUID-vkCmdWaitEvents-srcStageMask-01158). This mean we must
@@ -209,6 +210,7 @@ class RefCountedEvent final
     void destroy(VkDevice device);
 
     bool valid() const { return mHandle != nullptr; }
+    operator bool() const { return valid(); }
 
     // Only intended for assertion in recycler
     bool validAndNoReference() const { return mHandle != nullptr && !mHandle->isReferenced(); }
@@ -236,6 +238,13 @@ class RefCountedEvent final
     {
         ASSERT(mHandle != nullptr);
         return mHandle->get().accessFlags;
+    }
+
+    void addPipelineStageFlags(VkPipelineStageFlags pipelineStageFlags, VkAccessFlags accessFlags)
+    {
+        ASSERT(mHandle != nullptr);
+        mHandle->get().pipelineStageFlags |= pipelineStageFlags;
+        mHandle->get().accessFlags |= accessFlags;
     }
 
     template <typename CommandBufferT>
@@ -277,14 +286,58 @@ class RefCountedEvent final
 using RefCountedEventCollector = std::deque<RefCountedEvent>;
 
 // Tracks a list of RefCountedEvents per EventStage.
-struct EventMaps
+class RefCountedEventArray final
 {
-    angle::PackedEnumMap<EventStage, RefCountedEvent> map;
+  public:
+    RefCountedEventArray &operator=(RefCountedEventArray &&other)
+    {
+        for (EventStage stage : other.mBitMask)
+        {
+            mEvents[stage] = std::move(other.mEvents[stage]);
+        }
+        mBitMask = std::move(other.mBitMask);
+        other.mBitMask.reset();
+        return *this;
+    }
+
+    void release(Renderer *renderer);
+    void release(Context *context);
+
+    void collectGarbage(RefCountedEventCollector *eventCollector);
+
+    const RefCountedEvent &getEvent(EventStage eventStage) const { return mEvents[eventStage]; }
+
+    bool initEvent(Context *context,
+                   EventStage eventStage,
+                   VkPipelineStageFlags pipelineStageFlags,
+                   VkAccessFlags accessFlags);
+
+    bool empty() const { return mBitMask.none(); }
+    const EventStageBitMask getBitMask() const { return mBitMask; }
+
+    template <typename CommandBufferT>
+    void flushSetEvents(CommandBufferT *commandBuffer);
+    void executeSetEvents(PrimaryCommandBuffer *primary);
+
+  private:
+    angle::PackedEnumMap<EventStage, RefCountedEvent> mEvents;
     // The mask is used to accelerate the loop of map
-    angle::PackedEnumBitSet<EventStage, uint64_t> mask;
-    // Only used by RenderPassCommandBufferHelper
-    angle::PackedEnumMap<EventStage, VkEvent> vkEvents;
-    angle::PackedEnumMap<EventStage, VkPipelineStageFlags> pipelineStageFlags;
+    EventStageBitMask mBitMask;
+};
+
+// Only used by RenderPassCommandBufferHelper
+class VkEventArray final
+{
+  public:
+    bool empty() const { return mBitMask.none(); }
+    void init(const RefCountedEventArray &refCountedEventArray);
+    void flushSetEvent(PrimaryCommandBuffer *primary);
+
+  private:
+    // The mask is used to accelerate the loop of map
+    EventStageBitMask mBitMask;
+    angle::PackedEnumMap<EventStage, VkEvent> mEvents;
+    angle::PackedEnumMap<EventStage, VkPipelineStageFlags> mPipelineStageFlags;
 };
 
 // This class tracks a vector of RefcountedEvent garbage. For performance reason, instead of
