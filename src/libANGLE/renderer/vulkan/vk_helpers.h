@@ -3424,11 +3424,13 @@ class ImageViewHelper final : angle::NonCopyable
     }
     const ImageView &getLinearCopyImageView() const
     {
-        return getValidReadViewImpl(mPerLevelRangeLinearCopyImageViews);
+        return getCopyImageViewShared() ? getValidReadViewImpl(mPerLevelRangeLinearReadImageViews)
+                                        : getValidReadViewImpl(mPerLevelRangeLinearCopyImageViews);
     }
     const ImageView &getSRGBCopyImageView() const
     {
-        return getValidReadViewImpl(mPerLevelRangeSRGBCopyImageViews);
+        return getCopyImageViewShared() ? getValidReadViewImpl(mPerLevelRangeSRGBReadImageViews)
+                                        : getValidReadViewImpl(mPerLevelRangeSRGBCopyImageViews);
     }
     const ImageView &getStencilReadImageView() const
     {
@@ -3444,9 +3446,8 @@ class ImageViewHelper final : angle::NonCopyable
 
     const ImageView &getCopyImageView() const
     {
-        return mReadColorspace == ImageViewColorspace::Linear
-                   ? getReadViewImpl(mPerLevelRangeLinearCopyImageViews)
-                   : getReadViewImpl(mPerLevelRangeSRGBCopyImageViews);
+        return mReadColorspace == ImageViewColorspace::Linear ? getLinearCopyImageView()
+                                                              : getSRGBCopyImageView();
     }
 
     ImageView &getSamplerExternal2DY2YEXTImageView()
@@ -3650,10 +3651,23 @@ class ImageViewHelper final : angle::NonCopyable
     }
     ImageView &getCopyImageView()
     {
+        if (mReadColorspace == ImageViewColorspace::Linear)
+        {
+            return getCopyImageViewShared() ? getReadViewImpl(mPerLevelRangeLinearReadImageViews)
+                                            : getReadViewImpl(mPerLevelRangeLinearCopyImageViews);
+        }
+
+        return getCopyImageViewShared() ? getReadViewImpl(mPerLevelRangeSRGBReadImageViews)
+                                        : getReadViewImpl(mPerLevelRangeSRGBCopyImageViews);
+    }
+    ImageView &getCopyImageViewWithoutShared()
+    {
         return mReadColorspace == ImageViewColorspace::Linear
                    ? getReadViewImpl(mPerLevelRangeLinearCopyImageViews)
                    : getReadViewImpl(mPerLevelRangeSRGBCopyImageViews);
     }
+
+    inline bool getCopyImageViewShared() const { return mCopyImageViewShared; }
 
     // Used by public get*ImageView() methods to do proper assert based on vector size and validity
     inline const ImageView &getValidReadViewImpl(const ImageViewVector &imageViewVector) const
@@ -3717,6 +3731,8 @@ class ImageViewHelper final : angle::NonCopyable
 
     void updateColorspace(const ImageHelper &image) const;
 
+    inline void setCopyImageViewShared(bool value) { mCopyImageViewShared = value; }
+
     // For applications that frequently switch a texture's base/max level, and make no other changes
     // to the texture, keep track of the currently-used base and max levels, and keep one "read
     // view" per each combination.  The value stored here is base<<4|max, used to look up the view
@@ -3724,6 +3740,10 @@ class ImageViewHelper final : angle::NonCopyable
     static_assert(gl::IMPLEMENTATION_MAX_TEXTURE_LEVELS <= 16,
                   "Not enough bits in mCurrentBaseMaxLevelHash");
     uint8_t mCurrentBaseMaxLevelHash;
+
+    // This flag is set when copy views are identical to read views, and we share the views instead
+    // of creating new ones.
+    bool mCopyImageViewShared;
 
     mutable ImageViewColorspace mReadColorspace;
     mutable ImageViewColorspace mWriteColorspace;
