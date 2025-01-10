@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69f48e4f_aaa81f9c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-10T00:31:37Z",
+      "side": 1,
+      "message": "`maxPushConstantsSize` is required to be at least 128 bytes. `GraphicsDriverUniforms` is 32 bytes, and `GraphicsDriverUniformsExtended` adds another 32 bytes to that.\n\nIf the test in this change fails, the Vulkan driver is not conformant.",
+      "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
