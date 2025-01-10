@@ -1074,6 +1074,9 @@ b/330697097 PIXEL6 VULKAN : FramebufferTest_ES31.MultisampleResolveBothAttachmen
 
 42266092 WIN SWIFTSHADER : VulkanPerformanceCounterTest.EndXfbAfterRenderPassClosed/* = SKIP
 
+// Norm16 values do not have the uniform texel buffer bit required for texture buffers.
+381313704 SWIFTSHADER : TextureBufferTestES31.*Norm16*/* = SKIP
+
 // Flat shading bug with lighting
 42264726 VULKAN : LightsTest.FlatLitMesh/* = SKIP
 
