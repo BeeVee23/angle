@@ -34,6 +34,24 @@
       "parentUuid": "cb5cdc71_c4500ff0",
       "revId": "f459bbc6acc879195a998ca8c42b6e8717082c0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096cca5c_aa453bf8",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-10T00:37:53Z",
+      "side": 1,
+      "message": "Yeah that\u0027s better IMO; unless there\u0027s a fallback, it\u0027s better to explicitly just fail and require a more recent driver. If anyone ever wants to support an older driver with ANGLE/CL (unlikely), then someone has to deal with it.",
+      "parentUuid": "6d840738_e2ce1650",
+      "revId": "f459bbc6acc879195a998ca8c42b6e8717082c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
