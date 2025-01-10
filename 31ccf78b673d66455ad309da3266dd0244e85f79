@@ -46,6 +46,30 @@
       },
       "revId": "31ccf78b673d66455ad309da3266dd0244e85f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1636e0ed_c7a86e00",
+        "filename": "src/libANGLE/formatutils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-10T15:05:12Z",
+      "side": 1,
+      "message": "https://crrev.com/c/6166761",
+      "parentUuid": "f73800f1_9d36b0d9",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 0
+      },
+      "revId": "31ccf78b673d66455ad309da3266dd0244e85f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
