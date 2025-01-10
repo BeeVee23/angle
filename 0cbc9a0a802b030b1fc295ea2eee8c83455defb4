@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a56597_a8fd0953",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-10T20:30:40Z",
+      "side": 1,
+      "message": "There is a pattern specifically to avoid this kind of helpers:\n```\nwith contextlib.ExitStack() as stack:\n  if \u003ccondition\u003e:\n    temp_dir \u003d stack.enter_context(_TempDeviceDir())\n    use(temp_dir)\n```\nIt\u0027s slightly convoluted but it\u0027s basically pushing destructors to the stack (there is also a way to push bare functions which can be handy at times). Then ExitStack handles exceptions etc and calls them in the reverse order like stacked contexts would.\n\nAn example where I used this: https://crsrc.org/c/third_party/angle/src/tests/py_utils/android_helper.py;drc\u003df3404c4d241a45fe124a380429f00fefe543e90e;l\u003d574",
+      "range": {
+        "startLine": 448,
+        "startChar": 4,
+        "endLine": 448,
+        "endChar": 26
+      },
+      "revId": "0cbc9a0a802b030b1fc295ea2eee8c83455defb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7a0741_07fc328e",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-10T20:30:40Z",
+      "side": 1,
+      "message": "This looks weird given there is no such arg in the parser. Suggest this instead:\n\n```\nrun_trace(test, args, screenshot_device_dir)\n\nif screenshot_device_dir:\n  pull_screenshot(screenshot_device_dir, renderer)\n```\n\n(or `pull_screenshot` call could be moved inside run_trace together with the temp dir setup around `run_adb_shell_command`)",
+      "range": {
+        "startLine": 1052,
+        "startChar": 20,
+        "endLine": 1052,
+        "endChar": 46
+      },
+      "revId": "0cbc9a0a802b030b1fc295ea2eee8c83455defb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
