@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8143cd_408ecda2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-10T19:10:21Z",
+      "side": 1,
+      "message": "Looking much better now, wouldn\u0027t you agree? 😊\n\nI have just a few clean up nits to simplify it a bit more.",
+      "revId": "73ae529cd1b6292c495b1be512c539a524e41ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecdcd6d_880baf74",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3663,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-10T19:10:21Z",
+      "side": 1,
+      "message": "nit: Given where this is used, I\u0027d call it:\n\n```suggestion\n    ImageView \u0026getCopyImageViewStorage()\n```",
+      "revId": "73ae529cd1b6292c495b1be512c539a524e41ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73dffe68_fec65a6a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3746,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-10T19:10:21Z",
+      "side": 1,
+      "message": "nit: with a slightly better name, you can get rid of `setCopyImageViewShared()` and `getCopyImageViewShared()` and directly access the variable; it seems simple enough that access going through getter/setter seems unnecessary.\n\n```suggestion\n    bool mIsCopyImageViewShared;\n```",
+      "revId": "73ae529cd1b6292c495b1be512c539a524e41ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
