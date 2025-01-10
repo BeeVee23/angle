@@ -1469,7 +1469,7 @@ class CommandBufferHelperCommon : angle::NonCopyable
     bool hasSetEventPendingFlush(const RefCountedEvent &event) const
     {
         ASSERT(event.valid());
-        return mRefCountedEvents.map[event.getEventStage()] == event;
+        return mRefCountedEvents.getEvent(event.getEventStage()) == event;
     }
 
     // Issue VkCmdSetEvent call for events in this command buffer.
@@ -2059,7 +2059,10 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     void finalizeDepthStencilImageLayoutAndLoadStore(Context *context);
     void finalizeFragmentShadingRateImageLayout(Context *context);
 
-    void executeSetEvents(Context *context, PrimaryCommandBuffer *primary);
+    void executeSetEvents(Context *context, PrimaryCommandBuffer *primary)
+    {
+        mRefCountedEvents.executeSetEvents(primary);
+    }
 
     // When using Vulkan secondary command buffers, each subpass must be recorded in a separate
     // command buffer.  Currently ANGLE produces render passes with at most 2 subpasses.
