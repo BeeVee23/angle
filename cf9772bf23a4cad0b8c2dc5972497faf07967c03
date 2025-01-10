@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e1bafd_4843e4d2",
+        "filename": "src/libANGLE/capture/FrameCaptureCommon.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-10T14:22:27Z",
+      "side": 1,
+      "message": "I\u0027d generally avoid \"common\" as it\u0027s not clear to what entities that is referring to. For stuff like this I think we typically use \"helpers\", unless there is a better name.",
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729bbefc_efdcf93f",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-10T14:22:27Z",
+      "side": 1,
+      "message": "Also suggest splitting to `*CL.h` / `*CL.cpp` where possible",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 24
+      },
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaee412c_aad890b2",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-10T14:22:27Z",
+      "side": 1,
+      "message": "The benefit of this inheritance seems to small, I suggest dropping this intermediate class and embrace the tiny bit of duplication.\n\nWith that, would it be possible to move almost everything to its own `TracePerfTestCL.cpp` file?",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 25
+      },
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597ad656_01236bdd",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-10T14:22:27Z",
+      "side": 1,
+      "message": "Can\u0027t this check be inside the factory, to reduce duplication?",
+      "range": {
+        "startLine": 3126,
+        "startChar": 8,
+        "endLine": 3126,
+        "endChar": 24
+      },
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507d5966_45b90f01",
+        "filename": "src/tests/test_utils/ANGLETest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-10T14:22:27Z",
+      "side": 1,
+      "message": "Changes to this class seem to be removing most of its functionality. How much duplication would it be for CL to have its own base class instead?",
+      "range": {
+        "startLine": 715,
+        "startChar": 3,
+        "endLine": 715,
+        "endChar": 14
+      },
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
