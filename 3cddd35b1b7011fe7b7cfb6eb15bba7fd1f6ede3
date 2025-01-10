@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cfc4b5b_eb26cdca",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-10T19:43:12Z",
+      "side": 1,
+      "message": "yes, i see this -\n```\nmaxPushConstantsSize - 128\n                       256 (Vulkan 1.4)\n```\ndoes this mean all Vulkan implementations \u003c 1.4 must guarantee 128? including say Vulkan 1.0?",
+      "parentUuid": "3593f971_99e1cb18",
+      "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ba23c3e_e925e390",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 1
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "Yes, but this is not what the feature is about. ANGLE uses push constants for driver uniforms, there is no fallback.\n\nANGLE _also_ uses some **specialization** constants to create a different pipeline for some settings where using a uniform is too much of a performance hit. The feature here lets ANGLE use driver uniforms for those settings only. If the feature is enabled, ANGLE still uses push constants to provide these driver uniforms.",
       "parentUuid": "d0b33bc4_b82b2374",
+      "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f5724fd_ac361c56",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5052,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-10T19:43:12Z",
+      "side": 1,
+      "message": "just for my own understanding - say ANGLE driver uniforms set \u003d `{a, b}`\n\nwhat i understand from your statement is that ANGLE always uses push constants to update a subset of the driver uniforms, say `{a}` and the feature `preferDriverUniformOverSpecConst` controls whether `{b}` is -\n- updated using push constants\nOR\n- additional pipelines are generated using spec consts (thus obviates the need to update using push constants)\n\nright?",
+      "parentUuid": "60b51bd5_38328d8b",
       "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
