@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa6ac69f_358e73e8",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-01-10T02:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf2bc2a_52c719ed",
+      "range": {
+        "startLine": 934,
+        "startChar": 0,
+        "endLine": 940,
+        "endChar": 9
+      },
+      "revId": "3e1be74bee2898546709445f04a28eb2a3d08738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3bf4f3f_569e56ae",
@@ -145,6 +169,24 @@
       "side": 1,
       "message": "Change the output to the input.",
       "parentUuid": "ce517d8e_f9bd1d66",
+      "revId": "3e1be74bee2898546709445f04a28eb2a3d08738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443297a2_1094a516",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-01-10T02:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f3492db_9bfbca59",
       "revId": "3e1be74bee2898546709445f04a28eb2a3d08738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
