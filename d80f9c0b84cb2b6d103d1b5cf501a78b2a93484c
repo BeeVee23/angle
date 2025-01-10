@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cee253c_f86af195",
+        "filename": "build_overrides/wayland.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Please check my latest patch.  I\u0027m not clear which variables chromium build uses.  Thanks!",
+      "parentUuid": "d6992a2d_d7babf12",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c64cd1c_442936b4",
         "filename": "samples/sample_util/SampleApplication.cpp",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2025-01-10T18:10:11Z",
       "side": 1,
       "message": "Shouldn\u0027t this be the other way around?",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8883968b_29512b90",
+        "filename": "samples/sample_util/SampleApplication.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "This variance is a dependency in Mesa, based on the platform type.  Calling eglChooseConfig with platform as Wayland the max depth available is 24, using x11 32 is available.  Using 32 for Wayland a config will fail to be found.",
+      "parentUuid": "1c64cd1c_442936b4",
       "range": {
         "startLine": 183,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78be1833_2dd555c7",
+        "filename": "src/tests/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "985db617_245bc5f0",
+      "range": {
+        "startLine": 283,
+        "startChar": 24,
+        "endLine": 283,
+        "endChar": 55
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcd03ff0_d332e994",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-01-10T18:10:11Z",
       "side": 1,
       "message": "wayland_gn_dir",
+      "range": {
+        "startLine": 511,
+        "startChar": 11,
+        "endLine": 511,
+        "endChar": 30
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f58899d_71535699",
+        "filename": "src/tests/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd03ff0_d332e994",
       "range": {
         "startLine": 511,
         "startChar": 11,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45a159c_23d2a218",
+        "filename": "third_party/expat/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fdd6580_6e55a83f",
+      "range": {
+        "startLine": 4,
+        "startChar": 9,
+        "endLine": 4,
+        "endChar": 28
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8994ac8b_01950b46",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d558136_776f8e54",
+        "filename": "third_party/expat/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8994ac8b_01950b46",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df4d7888_0d4b808c",
@@ -186,6 +330,30 @@
       "writtenOn": "2025-01-10T18:10:11Z",
       "side": 1,
       "message": "no?\nThe version in Chromium should be shipped, not this one.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ed8715_370e1949",
+        "filename": "third_party/expat/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df4d7888_0d4b808c",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -221,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da2460d5_d5aaa2fe",
+        "filename": "third_party/expat/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "What do I need to do for this?  I agree it should roll automatically from Chromium.  I see two use cases:\n* standalone repo dev\n* part of chromium repo dev",
+      "parentUuid": "74954580_7029b608",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2d8fe04_35e0be81",
         "filename": "third_party/expat/roll-expat.sh",
         "patchSetId": 1
@@ -232,6 +424,24 @@
       "writtenOn": "2025-01-10T18:10:11Z",
       "side": 1,
       "message": "We shouldn\u0027t be using this file, but rather relying on syncing with Chromium\u0027s version.",
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "222a743d_a9ffbf03",
+        "filename": "third_party/expat/roll-expat.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Should I remove this?  It seems it would be useful in standalone use case.",
+      "parentUuid": "d2d8fe04_35e0be81",
       "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -259,6 +469,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2d7bf4_eb26c463",
+        "filename": "third_party/glmark2/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8cc575b_e06bdc34",
+      "range": {
+        "startLine": 399,
+        "startChar": 9,
+        "endLine": 399,
+        "endChar": 28
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bd9e5de_77ab7b8e",
@@ -272,6 +506,30 @@
       "writtenOn": "2025-01-10T18:10:11Z",
       "side": 1,
       "message": "N/A\nRevision: DEPS",
+      "range": {
+        "startLine": 3,
+        "startChar": 9,
+        "endLine": 3,
+        "endChar": 13
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738abe23_18456530",
+        "filename": "third_party/wayland-protocols/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bd9e5de_77ab7b8e",
       "range": {
         "startLine": 3,
         "startChar": 9,
@@ -307,6 +565,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9557dcb0_e96cdcaf",
+        "filename": "third_party/wayland-protocols/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "The files used in this repo are only XML.  The transformed output (*.c/*.h) are linked to Angle artifacts.  The files are not directly shipped.  Setting both to no.",
+      "parentUuid": "32fe26d5_a29c2b27",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52d27819_c27ce031",
         "filename": "third_party/wayland-protocols/README.chromium",
         "patchSetId": 1
@@ -318,6 +600,30 @@
       "writtenOn": "2025-01-10T18:10:11Z",
       "side": 1,
       "message": "N/A\nRevision: DEPS",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0916efe2_55d23b04",
+        "filename": "third_party/wayland-protocols/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52d27819_c27ce031",
       "range": {
         "startLine": 39,
         "startChar": 9,
@@ -353,6 +659,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73abab7b_c9cdb240",
+        "filename": "third_party/wayland-protocols/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "a15e94d2_ad6dc645",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ad6e1a2_072998fc",
         "filename": "third_party/wayland-protocols/README.chromium",
         "patchSetId": 1
@@ -364,6 +694,30 @@
       "writtenOn": "2025-01-10T18:10:11Z",
       "side": 1,
       "message": "N/A\nRevision: DEPS",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98bae943_85370fa7",
+        "filename": "third_party/wayland-protocols/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ad6e1a2_072998fc",
       "range": {
         "startLine": 59,
         "startChar": 9,
@@ -397,6 +751,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a91622_db9386ca",
+        "filename": "third_party/wayland-protocols/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c09f4645_aa0ff52f",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e59fd1a_d4cd688d",
@@ -410,6 +788,30 @@
       "writtenOn": "2025-01-10T18:10:11Z",
       "side": 1,
       "message": "wayland_gn_dir?",
+      "range": {
+        "startLine": 351,
+        "startChar": 9,
+        "endLine": 351,
+        "endChar": 30
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a3e7c3_c16ab238",
+        "filename": "util/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1179008
+      },
+      "writtenOn": "2025-01-10T19:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e59fd1a_d4cd688d",
       "range": {
         "startLine": 351,
         "startChar": 9,
