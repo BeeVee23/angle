@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d09ea5c_0c35c00f",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-10T19:53:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7ba2420e_83aa9ded",
+      "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ba23c3e_e925e390",
@@ -228,6 +246,24 @@
       "side": 1,
       "message": "Double yeap\n\nAnd FYI, `b` is a few bits packed between the bits of `a`, so this feature does not affect the size of driver uniforms.",
       "parentUuid": "2f5724fd_ac361c56",
+      "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e111ab29_f78029e8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5052,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-10T19:53:26Z",
+      "side": 1,
+      "message": "ack, will upload new patch with static assert where the struct is defined, thanks",
+      "parentUuid": "70df6621_05a2ebb9",
       "revId": "3cddd35b1b7011fe7b7cfb6eb15bba7fd1f6ede3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
