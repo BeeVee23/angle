@@ -189,6 +189,24 @@
       "parentUuid": "2f3492db_9bfbca59",
       "revId": "3e1be74bee2898546709445f04a28eb2a3d08738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159fcd15_fc883aab",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-10T04:24:54Z",
+      "side": 1,
+      "message": "\u003e Do you mean generating a GL_DEPTH24_STENCIL8 texture while clearing it with format GL_STENCIL_INDEX? Such case cannot pass the validation ValidES3FormatCombination\n\nAck!\n\n\u003e By the way, I found that TextureVk::setImage uses gl::GetInternalFormatInfo(internalFormat, type) to get formatInfo, and TextureVk::setSubImage uses gl::GetInternalFormatInfo(format, type). Can I understand that setImage calls ImageHelper::stageSubresourceUpdateImpl with output format and setSubImage calls with input format? From the view of API glTexImage2D and glTexSubImage2D, there should not have difference.\n\nIt\u0027s a little confusing, I agree. Boggles my mind too every other year that I have to look at it, lol. The reason for the difference is that `setImage` is a result of something like `glTexImage`; that _changes_ the format of the texture level to the input format, so output and input formats are really the same.",
+      "parentUuid": "443297a2_1094a516",
+      "revId": "3e1be74bee2898546709445f04a28eb2a3d08738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
