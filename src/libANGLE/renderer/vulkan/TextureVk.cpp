@@ -354,6 +354,11 @@ const vk::Format *AdjustViewFormatForSampler(vk::Renderer *renderer,
                 case angle::FormatID::R32G32B32A32_SINT:
                 case angle::FormatID::R32G32B32A32_UINT:
                     return &renderer->getFormat(angle::FormatID::R32G32B32A32_FLOAT);
+                // Norm16 values
+                case angle::FormatID::R16_UNORM:
+                case angle::FormatID::R16G16_UNORM:
+                case angle::FormatID::R16G16B16A16_UNORM:
+                    return intended;
                 default:
                     UNREACHABLE();
                     return intended;
