@@ -22,6 +22,30 @@
       },
       "revId": "bd45d41a5acb698fdaab1a5cc6e11831f053e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb12c0b_c39c51c5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-11T05:44:36Z",
+      "side": 1,
+      "message": "In the original check for `renderSnormEXT` in `setTextureExtensionSupport()`, it skips checking the 16-bit formats if `textureNorm16EXT` is disabled. So it could still be enabled if the remaining 8-bit formats are supported. Is this correct?",
+      "parentUuid": "5b30ef41_d155139f",
+      "range": {
+        "startLine": 1108,
+        "startChar": 0,
+        "endLine": 1112,
+        "endChar": 92
+      },
+      "revId": "bd45d41a5acb698fdaab1a5cc6e11831f053e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
