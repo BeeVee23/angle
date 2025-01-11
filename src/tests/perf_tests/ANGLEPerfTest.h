@@ -182,6 +182,7 @@ struct RenderTestParams : public angle::PlatformParameters
     EGLenum colorSpace             = EGL_COLORSPACE_LINEAR;
     bool multisample               = false;
     EGLint samples                 = -1;
+    bool isCL                      = false;
 };
 
 class ANGLERenderTest : public ANGLEPerfTest
@@ -278,6 +279,36 @@ class ANGLERenderTest : public ANGLEPerfTest
     std::unique_ptr<angle::Library> mEntryPointsLib;
 
     std::vector<uint64_t> mThreadIDs;
+    std::mutex mTraceEventMutex;
+};
+
+class ANGLEComputeTestCL : public ANGLEPerfTest
+{
+  public:
+    ANGLEComputeTestCL(const std::string &name,
+                       const RenderTestParams &testParams,
+                       const char *units = "ns");
+    ~ANGLEComputeTestCL() override;
+
+    virtual void initializeBenchmark() {}
+    virtual void destroyBenchmark() {}
+
+    virtual void drawBenchmark() = 0;
+
+    std::mutex &getTraceEventMutex() { return mTraceEventMutex; }
+    bool isRenderTest() const override { return true; }
+
+  protected:
+    const RenderTestParams &mTestParams;
+
+    void updatePerfCounters();
+
+  private:
+    void SetUp() override;
+    void TearDown() override;
+
+    void step() override;
+
     std::mutex mTraceEventMutex;
 };
 

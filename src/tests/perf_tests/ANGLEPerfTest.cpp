@@ -1411,6 +1411,74 @@ uint32_t ANGLERenderTest::getCurrentThreadSerial()
     return static_cast<uint32_t>(mThreadIDs.size());
 }
 
+ANGLEComputeTestCL::ANGLEComputeTestCL(const std::string &name,
+                                       const RenderTestParams &testParams,
+                                       const char *units)
+    : ANGLEPerfTest(name,
+                    testParams.backend(),
+                    testParams.story(),
+                    OneFrame() ? 1 : testParams.iterationsPerStep,
+                    units),
+      mTestParams(testParams)
+{
+    // Force fast tests to make sure our slowest bots don't time out.
+    if (OneFrame())
+    {
+        const_cast<RenderTestParams &>(testParams).iterationsPerStep = 1;
+    }
+}
+
+ANGLEComputeTestCL::~ANGLEComputeTestCL() {}
+
+void ANGLEComputeTestCL::step()
+{
+    drawBenchmark();
+
+    // Sample system memory
+    uint64_t processMemoryUsageKB = GetProcessMemoryUsageKB();
+    if (processMemoryUsageKB)
+    {
+        mProcessMemoryUsageKBSamples.push_back(processMemoryUsageKB);
+    }
+}
+
+void ANGLEComputeTestCL::SetUp()
+{
+    if (mSkipTest)
+    {
+        return;
+    }
+
+    // Set a consistent CPU core affinity and high priority.
+    StabilizeCPUForBenchmarking();
+
+    initializeBenchmark();
+    ANGLEPerfTest::SetUp();
+}
+
+void ANGLEComputeTestCL::TearDown()
+{
+    ANGLEPerfTest::TearDown();
+}
+
+void ANGLEComputeTestCL::updatePerfCounters()
+{
+    if (mPerfCounterInfo.empty())
+    {
+        return;
+    }
+
+    std::vector<PerfMonitorTriplet> perfData = GetPerfMonitorTriplets();
+    ASSERT(!perfData.empty());
+
+    for (auto &iter : mPerfCounterInfo)
+    {
+        uint32_t counter               = iter.first;
+        std::vector<GLuint64> &samples = iter.second.samples;
+        samples.push_back(perfData[counter].value);
+    }
+}
+
 namespace angle
 {
 double GetHostTimeSeconds()

@@ -10,6 +10,7 @@
 #ifndef ANGLE_TRACE_FIXTURE_H_
 #define ANGLE_TRACE_FIXTURE_H_
 
+#include <CL/cl.h>
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 #include <math.h>
@@ -99,6 +100,32 @@ extern GLuint *gShaderProgramMap;
 extern GLuint *gTextureMap;
 extern GLuint *gTransformFeedbackMap;
 extern GLuint *gVertexArrayMap;
+
+extern cl_platform_id *clPlatformsMap;
+extern cl_device_id *clDevicesMap;
+extern cl_context *clContextsMap;
+extern cl_command_queue *clCommandQueuesMap;
+extern cl_mem *clMemMap;
+extern cl_event *clEventsMap;
+extern cl_program *clProgramsMap;
+extern cl_kernel *clKernelsMap;
+extern cl_sampler *clSamplerMap;
+extern void **clVoidMap;
+
+extern std::vector<cl_platform_id> temporaryPlatformsList;
+extern std::vector<cl_device_id> temporaryDevicesList;
+extern std::vector<cl_kernel> temporaryKernelsList;
+extern std::vector<cl_mem> temporaryBuffersList;
+extern std::vector<cl_program> temporaryProgramsList;
+extern std::vector<cl_event> temporaryEventsList;
+extern cl_image_desc temporaryImageDesc;
+extern std::vector<cl_context_properties> temporaryContextProps;
+extern std::vector<const char *> temporaryCharPointerList;
+extern std::vector<const void *> temporaryVoidPtrList;
+extern std::vector<const unsigned char *> temporaryUnsignedCharPointerList;
+extern void *temporaryVoidPtr;
+
+extern bool startReplay;
 
 // TODO(jmadill): Consolidate. http://anglebug.com/42266223
 extern GLeglImageOES *gEGLImageMap2;
@@ -194,6 +221,20 @@ void InitializeReplay(const char *binaryDataFileName,
                       uint32_t maxTransformFeedback,
                       uint32_t maxVertexArray);
 
+void InitializeReplayCL(const char *binaryDataFileName,
+                        size_t maxClientArraySize,
+                        size_t readBufferSize,
+                        uint32_t maxCLPlatform,
+                        uint32_t maxCLDevices,
+                        uint32_t maxCLContexts,
+                        uint32_t maxCLCommandQueues,
+                        uint32_t maxCLMem,
+                        uint32_t maxCLEvents,
+                        uint32_t maxCLPrograms,
+                        uint32_t maxCLKernels,
+                        uint32_t maxCLSamplers,
+                        uint32_t maxCLVoidPointer);
+
 void UpdateClientArrayPointer(int arrayIndex, const void *data, uint64_t size);
 void UpdateClientBufferData(GLuint bufferID, const void *source, GLsizei size);
 void UpdateClientBufferDataWithOffset(GLuint bufferID,
@@ -217,6 +258,11 @@ void UpdateTransformFeedbackID(GLuint id, GLsizei readBufferOffset);
 void UpdateVertexArrayID(GLuint id, GLsizei readBufferOffset);
 
 void SetCurrentContextID(GLuint id);
+void UpdateCLContextPropertiesNoPlatform(size_t propSize, const cl_context_properties *propData);
+void UpdateCLContextPropertiesWithPlatform(size_t propSize,
+                                           const cl_context_properties *propData,
+                                           size_t platformIdxInProps,
+                                           size_t platformIdxInMap);
 
 void SetFramebufferID(GLuint id);
 void SetFramebufferID2(GLuint contextID, GLuint id);
