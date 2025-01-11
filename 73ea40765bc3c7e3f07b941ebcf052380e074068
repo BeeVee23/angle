@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a838b8_324c69b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-11T01:30:14Z",
+      "side": 1,
+      "message": "Sounds like `EXT_texture_norm16` shouldn\u0027t be advertised then; the change is missing a check for these formats in the condition to expose this extension (in `vk_caps_utils.cpp`).",
+      "revId": "73ea40765bc3c7e3f07b941ebcf052380e074068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d957ca7a_409f0853",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-11T01:30:14Z",
+      "side": 1,
+      "message": "nit: might as well move up to the first block, all returning `intended`",
+      "revId": "73ea40765bc3c7e3f07b941ebcf052380e074068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
