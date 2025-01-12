@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1d7b92c_d9eaadde",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3663,
+      "author": {
+        "id": 3816638
+      },
+      "writtenOn": "2025-01-12T07:28:45Z",
+      "side": 1,
+      "message": "Thanks for advice, code has been modified.",
+      "parentUuid": "7ecdcd6d_880baf74",
+      "revId": "73ae529cd1b6292c495b1be512c539a524e41ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73dffe68_fec65a6a",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-10T19:10:21Z",
       "side": 1,
       "message": "nit: with a slightly better name, you can get rid of `setCopyImageViewShared()` and `getCopyImageViewShared()` and directly access the variable; it seems simple enough that access going through getter/setter seems unnecessary.\n\n```suggestion\n    bool mIsCopyImageViewShared;\n```",
+      "revId": "73ae529cd1b6292c495b1be512c539a524e41ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27558bf9_f4ee91b3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3746,
+      "author": {
+        "id": 3816638
+      },
+      "writtenOn": "2025-01-12T07:28:45Z",
+      "side": 1,
+      "message": "Thanks for advice, code has been modified.",
+      "parentUuid": "73dffe68_fec65a6a",
       "revId": "73ae529cd1b6292c495b1be512c539a524e41ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
