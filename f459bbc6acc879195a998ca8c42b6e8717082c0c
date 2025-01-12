@@ -70,6 +70,24 @@
       "parentUuid": "096cca5c_aa453bf8",
       "revId": "f459bbc6acc879195a998ca8c42b6e8717082c0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d8bb65_9b1185de",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-12T23:15:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a849e13d_4735ba61",
+      "revId": "f459bbc6acc879195a998ca8c42b6e8717082c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
