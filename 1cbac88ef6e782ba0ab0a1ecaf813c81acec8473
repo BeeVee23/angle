@@ -109,6 +109,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dee69b5_d7a7af44",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6191,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-01-13T08:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b49dea2d_18b5f7b9",
+      "range": {
+        "startLine": 6191,
+        "startChar": 4,
+        "endLine": 6191,
+        "endChar": 42
+      },
+      "revId": "1cbac88ef6e782ba0ab0a1ecaf813c81acec8473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e640c60_87aaca63",
@@ -122,6 +146,30 @@
       "writtenOn": "2025-01-10T19:21:04Z",
       "side": 1,
       "message": "Suggestion: Also with the OES version?",
+      "range": {
+        "startLine": 6733,
+        "startChar": 0,
+        "endLine": 6733,
+        "endChar": 61
+      },
+      "revId": "1cbac88ef6e782ba0ab0a1ecaf813c81acec8473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f679e0_b9d0d7a1",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6733,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-01-13T08:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e640c60_87aaca63",
       "range": {
         "startLine": 6733,
         "startChar": 0,
