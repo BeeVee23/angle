@@ -393,7 +393,7 @@ struct TestPlatformContext final : private angle::NonCopyable
 class ANGLETestBase
 {
   protected:
-    ANGLETestBase(const angle::PlatformParameters &params);
+    ANGLETestBase(const angle::PlatformParameters &params, bool isCL = false);
     virtual ~ANGLETestBase();
 
   public:
@@ -417,8 +417,10 @@ class ANGLETestBase
 
   protected:
     void ANGLETestSetUp();
+    void ANGLETestSetUpCL();
     void ANGLETestPreTearDown();
     void ANGLETestTearDown();
+    void ANGLETestTearDownCL();
 
     virtual void swapBuffers();
 
@@ -580,6 +582,8 @@ class ANGLETestBase
 
     bool mIsSetUp = false;
 
+    bool mIsCL = false;
+
   private:
     void checkD3D11SDKLayersMessages();
 
@@ -652,7 +656,7 @@ template <typename Params = angle::PlatformParameters>
 class ANGLETest : public ANGLETestBase, public ::testing::TestWithParam<Params>
 {
   protected:
-    ANGLETest();
+    ANGLETest(bool _isCL = false);
 
     virtual void testSetUp() {}
     virtual void testTearDown() {}
@@ -666,7 +670,15 @@ class ANGLETest : public ANGLETestBase, public ::testing::TestWithParam<Params>
   private:
     void SetUp() final
     {
-        ANGLETestBase::ANGLETestSetUp();
+        if (!mIsCL)
+        {
+            ANGLETestBase::ANGLETestSetUp();
+        }
+        else
+        {
+            ANGLETestBase::ANGLETestSetUpCL();
+        }
+
         if (mIsSetUp)
         {
             testSetUp();
@@ -675,12 +687,22 @@ class ANGLETest : public ANGLETestBase, public ::testing::TestWithParam<Params>
 
     void TearDown() final
     {
-        ANGLETestBase::ANGLETestPreTearDown();
+        if (!mIsCL)
+        {
+            ANGLETestBase::ANGLETestPreTearDown();
+        }
         if (mIsSetUp)
         {
             testTearDown();
         }
-        ANGLETestBase::ANGLETestTearDown();
+        if (!mIsCL)
+        {
+            ANGLETestBase::ANGLETestTearDown();
+        }
+        else
+        {
+            ANGLETestBase::ANGLETestTearDownCL();
+        }
     }
 };
 
@@ -693,12 +715,13 @@ enum class APIExtensionVersion
 };
 
 template <typename Params>
-ANGLETest<Params>::ANGLETest()
-    : ANGLETestBase(std::get<angle::PlatformParameters>(this->GetParam()))
+ANGLETest<Params>::ANGLETest(bool _isCL)
+    : ANGLETestBase(std::get<angle::PlatformParameters>(this->GetParam()), _isCL)
 {}
 
 template <>
-inline ANGLETest<angle::PlatformParameters>::ANGLETest() : ANGLETestBase(this->GetParam())
+inline ANGLETest<angle::PlatformParameters>::ANGLETest(bool _isCL)
+    : ANGLETestBase(this->GetParam(), _isCL)
 {}
 
 class ANGLETestEnvironment : public testing::Environment

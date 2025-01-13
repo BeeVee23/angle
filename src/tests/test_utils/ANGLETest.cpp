@@ -486,7 +486,7 @@ void ANGLETestBase::operator delete(void *ptr)
     free(ptr);
 }
 
-ANGLETestBase::ANGLETestBase(const PlatformParameters &params)
+ANGLETestBase::ANGLETestBase(const PlatformParameters &params, bool isCL)
     : mWidth(16),
       mHeight(16),
       mIgnoreD3D11SDKLayersWarnings(false),
@@ -538,10 +538,15 @@ ANGLETestBase::ANGLETestBase(const PlatformParameters &params)
     auto insertIter = gFixtures.emplace(withMethods, platform);
     mCurrentParams  = &insertIter.first->first;
 
+    mIsCL = isCL;
+
     if (!params.noFixture)
     {
         mFixture = &insertIter.first->second;
-        initOSWindow();
+        if (!mIsCL)
+        {
+            initOSWindow();
+        }
     }
 }
 
@@ -814,6 +819,69 @@ void ANGLETestBase::ANGLETestSetUp()
     mRenderDoc.startFrame();
 }
 
+void ANGLETestBase::ANGLETestSetUpCL()
+{
+    mSetUpCalled = true;
+
+    // Delay test startup to allow a debugger to attach.
+    if (GetTestStartDelaySeconds())
+    {
+        angle::Sleep(GetTestStartDelaySeconds() * 1000);
+    }
+
+    gDefaultPlatformMethods.logError   = TestPlatform_logError;
+    gDefaultPlatformMethods.logWarning = TestPlatform_logWarning;
+    gDefaultPlatformMethods.logInfo    = TestPlatform_logInfo;
+    gDefaultPlatformMethods.context    = &gPlatformContext;
+
+    gPlatformContext.ignoreMessages   = false;
+    gPlatformContext.warningsAsErrors = false;
+    gPlatformContext.currentTest      = this;
+
+    const testing::TestInfo *testInfo = testing::UnitTest::GetInstance()->current_test_info();
+
+    // Check the skip list.
+
+    angle::GPUTestConfig::API api = GetTestConfigAPIFromRenderer(
+        mCurrentParams->driver, mCurrentParams->getRenderer(), mCurrentParams->getDeviceType());
+    GPUTestConfig testConfig = GPUTestConfig(api, 0);
+
+    std::stringstream fullTestNameStr;
+    fullTestNameStr << testInfo->test_suite_name() << "." << testInfo->name();
+    std::string fullTestName = fullTestNameStr.str();
+
+    // TODO(b/279980674): TestSuite depends on rapidjson which we don't have in aosp builds,
+    // for now disable both TestSuite and expectations.
+#if defined(ANGLE_HAS_RAPIDJSON)
+    TestSuite *testSuite = TestSuite::GetInstance();
+    int32_t testExpectation =
+        testSuite->getTestExpectationWithConfigAndUpdateTimeout(testConfig, fullTestName);
+
+    if (testExpectation == GPUTestExpectationsParser::kGpuTestSkip)
+    {
+        GTEST_SKIP() << "Test skipped on this config";
+    }
+#endif
+
+    if (IsWindows())
+    {
+        WriteDebugMessage("Entering %s\n", fullTestName.c_str());
+    }
+
+    if (!mLastLoadedDriver.valid() || mCurrentParams->driver != mLastLoadedDriver.value())
+    {
+        LoadEntryPointsWithUtilLoader(mCurrentParams->driver);
+        mLastLoadedDriver = mCurrentParams->driver;
+    }
+
+    if (gEnableANGLEPerTestCaptureLabel)
+    {
+        SetupEnvironmentVarsForCaptureReplay();
+    }
+
+    mIsSetUp = true;
+}
+
 void ANGLETestBase::ANGLETestPreTearDown()
 {
     // We swap an extra time before we call "tearDown" to capture resources before they're freed.
@@ -873,6 +941,18 @@ void ANGLETestBase::ANGLETestTearDown()
         {
             exit(0);
         }
+    }
+}
+
+void ANGLETestBase::ANGLETestTearDownCL()
+{
+    mTearDownCalled              = true;
+    gPlatformContext.currentTest = nullptr;
+
+    if (IsWindows())
+    {
+        const testing::TestInfo *info = testing::UnitTest::GetInstance()->current_test_info();
+        WriteDebugMessage("Exiting %s.%s\n", info->test_suite_name(), info->name());
     }
 }
 
