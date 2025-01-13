@@ -84,6 +84,24 @@
       "message": "Heavy on CPU or GPU? If the latter, FYI we usually use a costly shader with fewer draws, see `kCostlyFS` in `TimerQueriesTest.cpp`. Either way works.",
       "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b074c8c0_0f1b870b",
+        "filename": "src/tests/egl_tests/EGLSyncTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-13T13:49:49Z",
+      "side": 1,
+      "message": "Heavy on GPU.\n\nI tried `kCostlyFS` from the above `EGLSyncTest.GlobalFenceSync`. It did not work. Do not remember the details, maybe because I did not change the Surface resolution. So I switched to instanced draws. Then increased the resolution and keep the instanced draw but with less instances. After that, I guess I did not tried the `kCostlyFS` again. Decided to keep the instanced draw with the simple shader.\n\nI may try to use `kCostlyFS` again.",
+      "parentUuid": "bad8fe5b_2d23f8e4",
+      "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
