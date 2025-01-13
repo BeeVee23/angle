@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f53cb04_9f528f82",
+        "filename": "src/libANGLE/capture/FrameCaptureCommon.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-13T21:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e1bafd_4843e4d2",
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "729bbefc_efdcf93f",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-10T14:22:27Z",
       "side": 1,
       "message": "Also suggest splitting to `*CL.h` / `*CL.cpp` where possible",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 24
+      },
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86fc9064_cf418a30",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-13T21:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "729bbefc_efdcf93f",
       "range": {
         "startLine": 285,
         "startChar": 6,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1119d58_4f6287c7",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-13T21:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaee412c_aad890b2",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 25
+      },
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "597ad656_01236bdd",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6135b57_ef19987d",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-13T21:41:11Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "597ad656_01236bdd",
+      "range": {
+        "startLine": 3126,
+        "startChar": 8,
+        "endLine": 3126,
+        "endChar": 24
+      },
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "507d5966_45b90f01",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-01-10T14:22:27Z",
       "side": 1,
       "message": "Changes to this class seem to be removing most of its functionality. How much duplication would it be for CL to have its own base class instead?",
+      "range": {
+        "startLine": 715,
+        "startChar": 3,
+        "endLine": 715,
+        "endChar": 14
+      },
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b6dea3_efac4e25",
+        "filename": "src/tests/test_utils/ANGLETest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-13T21:41:11Z",
+      "side": 1,
+      "message": "I believe the functions that are called are from ANGLETest:\n```\ntemplate \u003ctypename Params \u003d angle::PlatformParameters\u003e\nclass ANGLETest : public ANGLETestBase, public ::testing::TestWithParam\u003cParams\u003e\n{\n  protected:\n    ANGLETest(bool _isCL \u003d false);\n\n    virtual void testSetUp() {}\n    virtual void testTearDown() {}\n\n    void recreateTestFixture()\n    {\n        TearDown();\n        SetUp();\n    }\n\n  private:\n    void SetUp() final\n    {\n        ANGLETestBase::ANGLETestSetUp();\n        if (mIsSetUp)\n        {\n            testSetUp();\n        }\n    }\n\n    void TearDown() final\n    {\n        ANGLETestBase::ANGLETestPreTearDown();\n        if (mIsSetUp)\n        {\n            testTearDown();\n        }\n        ANGLETestBase::ANGLETestTearDown();\n    }\n};\n```\nBecause these are the \"important\" functions for ANGLETestBase, what I can do in here is instead check if the test is CL or not. If it is CL I can call new functions like ```ANGLETestBase::ANGLETestSetUpCL()```.\n\nSo instead of dealing with duplicating code and having a whole new class for CL stuff, we can still have this ```ANGLETestBase``` class, just more CL specific functions will be added/used.",
+      "parentUuid": "507d5966_45b90f01",
       "range": {
         "startLine": 715,
         "startChar": 3,
