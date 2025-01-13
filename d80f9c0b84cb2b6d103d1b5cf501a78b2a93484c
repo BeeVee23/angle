@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f537c928_56c8dc66",
+        "filename": "build_overrides/wayland.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-13T14:46:50Z",
+      "side": 1,
+      "message": "I\u0027ve meant about BUILD.gn files, not the variables.\nYour CL misses https://source.chromium.org/chromium/chromium/src/+/main:third_party/wayland/BUILD.gn, I\u0027ve mentioned it in another comment.\n\nFor the variables I\u0027d like to have something similar to Chromium:\nwayland_gn_dir \u003d \"//third_party/wayland\"\nwayland_dir \u003d \"$wayland_gn_dir/src\"\n\nI don\u0027t think angle_wayland_dir variable is needed it all, better to delete it.",
+      "parentUuid": "3cee253c_f86af195",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c64cd1c_442936b4",
         "filename": "samples/sample_util/SampleApplication.cpp",
         "patchSetId": 1
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "This variance is a dependency in Mesa, based on the platform type.  Calling eglChooseConfig with platform as Wayland the max depth available is 24, using x11 32 is available.  Using 32 for Wayland a config will fail to be found.",
       "parentUuid": "1c64cd1c_442936b4",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbdb02ca_cd1bf700",
+        "filename": "samples/sample_util/SampleApplication.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-13T14:46:50Z",
+      "side": 1,
+      "message": "It looks like changing it for X11 from 24 to 32 is unrelated to this CL.",
+      "parentUuid": "8883968b_29512b90",
       "range": {
         "startLine": 183,
         "startChar": 0,
@@ -413,6 +461,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6eac9eb_267894a3",
+        "filename": "third_party/expat/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-13T14:46:50Z",
+      "side": 1,
+      "message": "Like I wrote in the previous CL, add the dependencies in https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/scripts/roll_chromium_deps.py;l\u003d32;drc\u003d59a518412ab3bb44964fc6538ecf17fa4f7ec2e0",
+      "parentUuid": "da2460d5_d5aaa2fe",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2d8fe04_35e0be81",
         "filename": "third_party/expat/roll-expat.sh",
         "patchSetId": 1
@@ -442,6 +514,24 @@
       "side": 1,
       "message": "Should I remove this?  It seems it would be useful in standalone use case.",
       "parentUuid": "d2d8fe04_35e0be81",
+      "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e467e23_ab35e19d",
+        "filename": "third_party/expat/roll-expat.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-13T14:46:50Z",
+      "side": 1,
+      "message": "I think this should be removed.\nThis script is used to create a CL that updates expat version, but I don\u0027t think ANGLE\u0027s version should diverge from Chromium\u0027s.\nSo the update process of expat in ANGLE would be:\n1. Update expat in Chromium\n2. Roll Chromium into ANGLE",
+      "parentUuid": "222a743d_a9ffbf03",
       "revId": "d80f9c0b84cb2b6d103d1b5cf501a78b2a93484c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -16,6 +16,75 @@
       "message": "alsaire711",
       "revId": "b7b583d004493812db0416c2bfe8d6d3ffd0ec67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5df1bc_94412688",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-13T14:46:50Z",
+      "side": 1,
+      "message": "I prefer $wayland_dir",
+      "range": {
+        "startLine": 1210,
+        "startChar": 7,
+        "endLine": 1210,
+        "endChar": 26
+      },
+      "revId": "b7b583d004493812db0416c2bfe8d6d3ffd0ec67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d0c6c0_8363d9cc",
+        "filename": "src/common/vulkan/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-13T14:46:50Z",
+      "side": 1,
+      "message": "$wayland_dir was correct here, I think.",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 39
+      },
+      "revId": "b7b583d004493812db0416c2bfe8d6d3ffd0ec67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4385d42_d458cbd2",
+        "filename": "src/third_party/volk/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-13T14:46:50Z",
+      "side": 1,
+      "message": "$wayland_dir here as well",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 37
+      },
+      "revId": "b7b583d004493812db0416c2bfe8d6d3ffd0ec67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
