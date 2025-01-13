@@ -45,6 +45,8 @@ class RenderbufferState final : angle::NonCopyable
     MultisamplingMode getMultisamplingMode() const;
     InitState getInitState() const;
     void setProtectedContent(bool hasProtectedContent);
+    void setBoundToEGLImage(const bool isBound);
+    bool hasBeenBoundToEGLImage() const;
 
   private:
     friend class Renderbuffer;
@@ -62,6 +64,7 @@ class RenderbufferState final : angle::NonCopyable
     GLsizei mSamples;
     MultisamplingMode mMultisamplingMode;
     bool mHasProtectedContent;
+    bool mHasBeenBoundToEGLImage;
 
     // For robust resource init.
     InitState mInitState;
@@ -91,6 +94,7 @@ class Renderbuffer final : public RefCountObject<RenderbufferID>,
                                         GLsizei height,
                                         MultisamplingMode mode);
     angle::Result setStorageEGLImageTarget(const Context *context, egl::Image *imageTarget);
+    void bindToEGLImage(const ImageIndex index, const bool isBound) override;
 
     angle::Result copyRenderbufferSubData(Context *context,
                                           const gl::Renderbuffer *srcBuffer,
