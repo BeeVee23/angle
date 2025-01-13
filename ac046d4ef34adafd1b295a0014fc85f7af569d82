@@ -33,6 +33,24 @@
       "message": "@geofflang@chromium.org - your +2 was voided with the updated patchset, could you re +2?",
       "revId": "ac046d4ef34adafd1b295a0014fc85f7af569d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615f8fe2_cfa81793",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-13T15:55:29Z",
+      "side": 1,
+      "message": "@geofflang@chromium.org - apologies but can i get a +2 again?",
+      "parentUuid": "dd6ea504_60fad879",
+      "revId": "ac046d4ef34adafd1b295a0014fc85f7af569d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
