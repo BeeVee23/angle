@@ -16,6 +16,930 @@
       "message": "+ amirali to reviewer. We can hold on to the test until fix is landed.",
       "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82969d2e_bd34cf27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e84f820_9af127e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "Thanks! This CL has now landed: https://chromium-review.googlesource.com/c/angle/angle/+/6134267",
+      "parentUuid": "4526bfea_99479515",
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9c5346_448b65f9",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "nit: `mWidth` (same format for the rest)",
+      "range": {
+        "startLine": 237,
+        "startChar": 8,
+        "endLine": 237,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8e73491e_6c6b9d94",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 232,
+                "endChar": 0
+              },
+              "replacement": "        mWidth  \u003d rng.randomIntBetween(1, 32);\n        mHeight \u003d rng.randomIntBetween(1, 32);\n        mDepth  \u003d rng.randomIntBetween(1, 4);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "        mLevels \u003d std::log2(std::max(mWidth, mHeight)) + 1;\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "    int mWidth;\n    int mHeight;\n    int mDepth;\n    int mLevels;\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 749,
+                "startChar": 0,
+                "endLine": 750,
+                "endChar": 0
+              },
+              "replacement": "    std::vector\u003cuint8_t\u003e init_color(mWidth * mHeight * mDepth * 4 * sizeof(fmt.type), 0x33);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 766,
+                "startChar": 0,
+                "endLine": 769,
+                "endChar": 0
+              },
+              "replacement": "        int w \u003d std::max(mWidth \u003e\u003e level, 1);\n        int h \u003d std::max(mHeight \u003e\u003e level, 1);\n        int d \u003d (mTarget \u003d\u003d GL_TEXTURE_3D ? std::max(mDepth \u003e\u003e level, 1) : mDepth);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1026,
+                "startChar": 0,
+                "endLine": 1027,
+                "endChar": 0
+              },
+              "replacement": "                mLevels \u003d std::max(mLevels, (int)(std::log2(mDepth)) + 1);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1029,
+                "startChar": 0,
+                "endLine": 1030,
+                "endChar": 0
+              },
+              "replacement": "            initTexture(mLevels, fmt, tex);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1040,
+                "startChar": 0,
+                "endLine": 1041,
+                "endChar": 0
+              },
+              "replacement": "            for (int level \u003d 0; level \u003c mLevels; ++level)\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1042,
+                "startChar": 0,
+                "endLine": 1045,
+                "endChar": 0
+              },
+              "replacement": "                int width  \u003d std::max(mWidth \u003e\u003e level, 1);\n                int height \u003d std::max(mHeight \u003e\u003e level, 1);\n                int depth  \u003d mIsArray ? mDepth : std::max(mDepth \u003e\u003e level, 1);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1075,
+                "startChar": 0,
+                "endLine": 1077,
+                "endChar": 0
+              },
+              "replacement": "                glTexStorage3DMultisampleOES(mTarget, sampleNum, fmt.internalformat, mWidth,\n                                             mHeight, mDepth, GL_TRUE);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1078,
+                "startChar": 0,
+                "endLine": 1079,
+                "endChar": 0
+              },
+              "replacement": "                glTexStorage2DMultisample(mTarget, sampleNum, fmt.internalformat, mWidth, mHeight,\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1102,
+                "startChar": 0,
+                "endLine": 1103,
+                "endChar": 0
+              },
+              "replacement": "            glUniform2f(uniformLocs[2], (float)mWidth, (float)mHeight);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1109,
+                "startChar": 0,
+                "endLine": 1110,
+                "endChar": 0
+              },
+              "replacement": "            clearCheckUnrenderable(0, mWidth, mHeight, mDepth, tex, fmt, program, uniformLocs,\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1163,
+                "startChar": 0,
+                "endLine": 1164,
+                "endChar": 0
+              },
+              "replacement": "                mLevels \u003d std::max(mLevels, (int)(std::log2(mDepth)) + 1);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1166,
+                "startChar": 0,
+                "endLine": 1167,
+                "endChar": 0
+              },
+              "replacement": "            initTexture(mLevels, fmt, tex);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1197,
+                "startChar": 0,
+                "endLine": 1198,
+                "endChar": 0
+              },
+              "replacement": "            for (int level \u003d 0; level \u003c mLevels; ++level)\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1199,
+                "startChar": 0,
+                "endLine": 1202,
+                "endChar": 0
+              },
+              "replacement": "                int width  \u003d std::max(mWidth \u003e\u003e level, 1);\n                int height \u003d std::max(mHeight \u003e\u003e level, 1);\n                int depth  \u003d mIsArray ? mDepth : std::max(mDepth \u003e\u003e level, 1);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ff42b6_3ab56f66",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "Suggestion: {}",
+      "range": {
+        "startLine": 309,
+        "startChar": 12,
+        "endLine": 309,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "206f189b_1945bff8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 309,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "        {\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 310,
+                "endChar": 0
+              },
+              "replacement": "        }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b705ba63_f90547de",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "Suggestion: {}",
+      "range": {
+        "startLine": 418,
+        "startChar": 12,
+        "endLine": 418,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5d12dcbb_b419ebaf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 418,
+                "startChar": 0,
+                "endLine": 419,
+                "endChar": 0
+              },
+              "replacement": "            {\n                return color;\n            }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da99e55_6d256afa",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 426,
+        "startChar": 18,
+        "endLine": 426,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3106cf55_ad2d13f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 426,
+                "startChar": 0,
+                "endLine": 427,
+                "endChar": 0
+              },
+              "replacement": "    // LUMINANCE, LUMINANCE_ALPHA and ALPHA are special.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901f3c28_2f866d7b",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "nit: `default: { UNREACHABLE(); }`",
+      "range": {
+        "startLine": 445,
+        "startChar": 8,
+        "endLine": 445,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1ebe8a03_7f05c5bc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 446,
+                "startChar": 0,
+                "endLine": 446,
+                "endChar": 0
+              },
+              "replacement": "        default:\n            UNREACHABLE();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a89d336_405d9660",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "nit: `default` (`{ UNREACHABLE(); }`)",
+      "range": {
+        "startLine": 568,
+        "startChar": 12,
+        "endLine": 568,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4851abb1_4264bc77",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 569,
+                "startChar": 0,
+                "endLine": 569,
+                "endChar": 0
+              },
+              "replacement": "            default:\n            {\n                UNREACHABLE();\n            }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa55230_cca2396d",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "This could be an if-statement.",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f932d0c_5e9c9923",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 615,
+                "startChar": 0,
+                "endLine": 616,
+                "endChar": 0
+              },
+              "replacement": "    if (target \u003d\u003d GL_TEXTURE_2D_MULTISAMPLE || target \u003d\u003d GL_TEXTURE_2D_MULTISAMPLE_ARRAY)\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 617,
+                "startChar": 0,
+                "endLine": 627,
+                "endChar": 0
+              },
+              "replacement": "        uniform \u003d \"uniform vec2 texsize;\\n\";\n        texcoord \u003d\n            \"    texcoord \u003d (a_position.xy * 0.5) + 0.5;\\n\"\n            \"    texcoord.x \u003d texcoord.x * texsize.x;\\n\"\n            \"    texcoord.y \u003d texcoord.y * texsize.y;\\n\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5db2a14_a0bce51e",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "nit: {}",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 652,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2ed72691_12ad0949",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 649,
+                "startChar": 0,
+                "endLine": 650,
+                "endChar": 0
+              },
+              "replacement": "        if (isUInteger) {\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 651,
+                "startChar": 0,
+                "endLine": 652,
+                "endChar": 0
+              },
+              "replacement": "        } else {\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 653,
+                "startChar": 0,
+                "endLine": 653,
+                "endChar": 0
+              },
+              "replacement": "        }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4e89dd_9971a5d9",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "nit: `default: { UNREACHABLE(); }`",
+      "range": {
+        "startLine": 735,
+        "startChar": 8,
+        "endLine": 735,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8b940081_9be7f0ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 736,
+                "startChar": 0,
+                "endLine": 736,
+                "endChar": 0
+              },
+              "replacement": "        default:\n        {\n            UNREACHABLE();\n        }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57667373_44e928a9",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "nit: Camel case",
+      "range": {
+        "startLine": 749,
+        "startChar": 25,
+        "endLine": 749,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "90eb4a40_781838e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 749,
+                "startChar": 0,
+                "endLine": 750,
+                "endChar": 0
+              },
+              "replacement": "    std::vector\u003cuint8_t\u003e initColor(mWIDTH * mHEIGHT * mDEPTH * 4 * sizeof(fmt.type), 0x33);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 773,
+                "startChar": 0,
+                "endLine": 774,
+                "endChar": 0
+              },
+              "replacement": "                         initColor.data());\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 780,
+                "startChar": 0,
+                "endLine": 781,
+                "endChar": 0
+              },
+              "replacement": "                             fmt.format, fmt.type, initColor.data());\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 786,
+                "startChar": 0,
+                "endLine": 787,
+                "endChar": 0
+              },
+              "replacement": "                         initColor.data());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add78ffe_a4296691",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "nit: Space",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 896,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0050426d_4ad39c1b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 896,
+                "startChar": 0,
+                "endLine": 896,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a92a9a_2d7ac50d",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "`static_cast\u003cint\u003e` and `static_cast\u003cfloat\u003e`?",
+      "fixSuggestions": [
+        {
+          "fixId": "a40d3ed3_e9ad2e73",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 914,
+                "startChar": 0,
+                "endLine": 916,
+                "endChar": 0
+              },
+              "replacement": "    int pixelXOffset \u003d static_cast\u003cint\u003e(clearXOffset * getWindowWidth() / static_cast\u003cfloat\u003e(width) + 0.5);\n    int pixelYOffset \u003d static_cast\u003cint\u003e(clearYOffset * getWindowHeight() / static_cast\u003cfloat\u003e(height) + 0.5);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 917,
+                "startChar": 0,
+                "endLine": 918,
+                "endChar": 0
+              },
+              "replacement": "        static_cast\u003cint\u003e((clearXOffset + clearWidth) * getWindowWidth() / static_cast\u003cfloat\u003e(width) + 0.5) -\n        pixelXOffset;\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 919,
+                "startChar": 0,
+                "endLine": 920,
+                "endChar": 0
+              },
+              "replacement": "        static_cast\u003cint\u003e((clearYOffset + clearHeight) * getWindowHeight() / static_cast\u003cfloat\u003e(height) +\n                         0.5) -\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936ae322_5fe9f34d",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 1025,
+        "startChar": 0,
+        "endLine": 1026,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79aa3d53_231db8c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1025,
+                "startChar": 0,
+                "endLine": 1026,
+                "endChar": 0
+              },
+              "replacement": "            if (mTarget \u003d\u003d GL_TEXTURE_3D) {\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1027,
+                "startChar": 0,
+                "endLine": 1027,
+                "endChar": 0
+              },
+              "replacement": "            }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b37aec_a405cb73",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "nit: {}",
+      "range": {
+        "startLine": 1074,
+        "startChar": 0,
+        "endLine": 1079,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "64516c64_6506d6f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1074,
+                "startChar": 0,
+                "endLine": 1075,
+                "endChar": 0
+              },
+              "replacement": "            if (mIsArray) {\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1077,
+                "startChar": 0,
+                "endLine": 1078,
+                "endChar": 0
+              },
+              "replacement": "            } else {\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 1080,
+                "startChar": 0,
+                "endLine": 1080,
+                "endChar": 0
+              },
+              "replacement": "            }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f0f9fd_2b21569c",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6191,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T19:03:48Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 6191,
+        "startChar": 30,
+        "endLine": 6191,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8ab930e3_e00b7fce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ClearTest.cpp",
+              "range": {
+                "startLine": 6191,
+                "startChar": 0,
+                "endLine": 6192,
+                "endChar": 0
+              },
+              "replacement": "    if (IsGLExtensionEnabled(\"GL_EXT_texture_buffer\"))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff21ef4e8555096543083944ed62fb44c738c955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
