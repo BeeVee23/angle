@@ -46,6 +46,30 @@
       },
       "revId": "bd45d41a5acb698fdaab1a5cc6e11831f053e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3cb11f1_689de73c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-13T16:08:23Z",
+      "side": 1,
+      "message": "Looks like it yes, so looks like `norm16FormatsSupported` is already calculated in `mNativeExtensions.textureNorm16EXT`, you can avoid exposing `DetermineTextureNorm16Support`. Fine with `DetermineRenderSnormSupport` being here then.\n\n(FWIW, probably the proper thing to do would have been to add another flag in `TextureCaps` about texture-buffer-ability, initialize it in the backend, and have the front-end check for that flag too)",
+      "parentUuid": "5bb12c0b_c39c51c5",
+      "range": {
+        "startLine": 1108,
+        "startChar": 0,
+        "endLine": 1112,
+        "endChar": 92
+      },
+      "revId": "bd45d41a5acb698fdaab1a5cc6e11831f053e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
