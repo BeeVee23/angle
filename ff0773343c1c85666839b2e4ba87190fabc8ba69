@@ -22,6 +22,30 @@
       },
       "revId": "ff0773343c1c85666839b2e4ba87190fabc8ba69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "022afcff_ff92fea6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-13T19:47:15Z",
+      "side": 1,
+      "message": "The function that was inlined by heuristics and is no longer inlined is `mHashedResources.find()`. There are multiple places in this file where it is used. I\u0027ll go ahead with this this CL and look at what happens if this stuff is moved to non-inlined functions separately.\n\nNote that `find()` has an inline definition but is not force-inlined. It just happened to be inlined by compiler heuristics before this CL and hints avoided that. Given what you said about it being rarely hit altogether, we should probably move those parts to .cpp so that it becomes a full blown function call in the rare cases when it is needed. I think it\u0027s likely that `find()` will get inlined in those respective functions so it will be a single function call in the end.",
+      "parentUuid": "43a79fa6_2a24673c",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "ff0773343c1c85666839b2e4ba87190fabc8ba69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
