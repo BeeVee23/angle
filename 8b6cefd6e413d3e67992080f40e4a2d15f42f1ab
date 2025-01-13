@@ -22,6 +22,30 @@
       },
       "revId": "8b6cefd6e413d3e67992080f40e4a2d15f42f1ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8497231b_ce7a636e",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-13T20:01:31Z",
+      "side": 1,
+      "message": "No, this is an indication that the image is not previously resolved above. If it is, the render pass cannot be open. (so it\u0027s asserting that the `if` (that the RP is open) cannot be true if the image is resolved).",
+      "parentUuid": "58b46200_059de1ce",
+      "range": {
+        "startLine": 2289,
+        "startChar": 8,
+        "endLine": 2289,
+        "endChar": 31
+      },
+      "revId": "8b6cefd6e413d3e67992080f40e4a2d15f42f1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
