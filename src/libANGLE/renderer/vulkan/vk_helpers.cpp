@@ -77,7 +77,7 @@ constexpr gl::ShaderMap<PipelineStage> kPipelineStageShaderMap = {
 };
 
 // clang-format off
-constexpr angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> kImageMemoryBarrierData = {
+constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
     {
         ImageLayout::Undefined,
         ImageMemoryBarrierData{
@@ -1390,7 +1390,7 @@ PipelineStageGroup GetPipelineStageGroupFromStageFlags(VkPipelineStageFlags dstS
 }
 
 void InitializeImageLayoutAndMemoryBarrierDataMap(
-    angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> *map,
+    ImageLayoutToMemoryBarrierDataMap *map,
     VkPipelineStageFlags supportedVulkanPipelineStageMask)
 {
     *map = kImageMemoryBarrierData;
@@ -1404,15 +1404,16 @@ void InitializeImageLayoutAndMemoryBarrierDataMap(
 }
 
 bool EventAndPipelineBarrierHaveMatchingStageFlags(
-    const angle::PackedEnumMap<EventStage, VkPipelineStageFlags> &eventStageMap,
-    const angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> &barrierDataMap)
+    const EventStageToBarrierDataMap &eventBarrierDataMap,
+    const ImageLayoutToMemoryBarrierDataMap &imageBarrierDataMap)
 {
     // mImageLayoutAndMemoryBarrierData's dstStageMask should match EventStage's
-    // kEventStageAndPipelineStageFlagsMap
-    for (const ImageMemoryBarrierData &barrierData : barrierDataMap)
+    // kEventStageToBarrierDataMap
+    for (const ImageMemoryBarrierData &imageBarrierData : imageBarrierDataMap)
     {
-        if (barrierData.eventStage != EventStage::InvalidEnum &&
-            eventStageMap[barrierData.eventStage] != barrierData.dstStageMask)
+        if (imageBarrierData.eventStage != EventStage::InvalidEnum &&
+            eventBarrierDataMap[imageBarrierData.eventStage].pipelineStageMask !=
+                imageBarrierData.dstStageMask)
         {
             return false;
         }
@@ -7605,7 +7606,7 @@ void ImageHelper::barrierImpl(Context *context,
         // future. We always use DstStageMask since that is what setEvent used and
         // VUID-vkCmdWaitEvents-srcStageMask-01158 requires they must match.
         VkPipelineStageFlags srcStageMask =
-            context->getRenderer()->getEventPipelineStageMask(mCurrentEvent);
+            context->getRenderer()->getPipelineStageMask(mCurrentEvent.getEventStage());
         commandBuffer->imageWaitEvent(mCurrentEvent.getEvent().getHandle(), srcStageMask,
                                       dstStageMask, imageMemoryBarrier);
         eventCollector->emplace_back(std::move(mCurrentEvent));
@@ -7809,8 +7810,11 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
         // No layout change, only memory barrier is required
         if (barrierType == BarrierType::Event)
         {
-            eventBarriers->addMemoryEvent(renderer, mCurrentEvent, layoutData.dstStageMask,
-                                          layoutData.dstAccessMask);
+            // This should come down as WAW without layout change, dstStageMask should be the same
+            // as event's stageMask. Otherwise you should get into addEventImageBarrier.
+            ASSERT(mCurrentEvent.getPipelineStageMask(renderer) == layoutData.dstStageMask);
+            eventBarriers->addEventMemoryBarrier(renderer, mCurrentEvent, layoutData.dstAccessMask,
+                                                 layoutData.dstStageMask, layoutData.dstAccessMask);
             // Garbage collect the event, which tracks GPU completion automatically.
             eventCollector->emplace_back(std::move(mCurrentEvent));
         }
@@ -7951,8 +7955,8 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
 
             if (barrierType == BarrierType::Event)
             {
-                eventBarriers->addImageEvent(renderer, mCurrentEvent, dstStageMask,
-                                             imageMemoryBarrier);
+                eventBarriers->addEventImageBarrier(renderer, mCurrentEvent, dstStageMask,
+                                                    imageMemoryBarrier);
                 if (isShaderReadOnly)
                 {
                     mLastNonShaderReadOnlyEvent = mCurrentEvent;
