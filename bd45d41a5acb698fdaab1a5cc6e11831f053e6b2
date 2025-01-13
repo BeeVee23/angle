@@ -70,6 +70,30 @@
       },
       "revId": "bd45d41a5acb698fdaab1a5cc6e11831f053e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed7f4a6_d754af02",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-13T22:25:31Z",
+      "side": 1,
+      "message": "Thanks! Updated.\n\nI also filed a bug regarding the new flag in `TextureCaps`: http://anglebug.com/389752565",
+      "parentUuid": "c3cb11f1_689de73c",
+      "range": {
+        "startLine": 1108,
+        "startChar": 0,
+        "endLine": 1112,
+        "endChar": 92
+      },
+      "revId": "bd45d41a5acb698fdaab1a5cc6e11831f053e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
