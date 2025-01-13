@@ -47,25 +47,168 @@ constexpr VkClearDepthStencilValue kRobustInitDepthStencilValue = {1.0f, 0};
 constexpr VkImageAspectFlags kDepthStencilAspects =
     VK_IMAGE_ASPECT_STENCIL_BIT | VK_IMAGE_ASPECT_DEPTH_BIT;
 
-constexpr angle::PackedEnumMap<PipelineStage, VkPipelineStageFlagBits> kPipelineStageFlagBitMap = {
-    {PipelineStage::TopOfPipe, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT},
-    {PipelineStage::DrawIndirect, VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT},
-    {PipelineStage::VertexInput, VK_PIPELINE_STAGE_VERTEX_INPUT_BIT},
-    {PipelineStage::VertexShader, VK_PIPELINE_STAGE_VERTEX_SHADER_BIT},
-    {PipelineStage::TessellationControl, VK_PIPELINE_STAGE_TESSELLATION_CONTROL_SHADER_BIT},
-    {PipelineStage::TessellationEvaluation, VK_PIPELINE_STAGE_TESSELLATION_EVALUATION_SHADER_BIT},
-    {PipelineStage::GeometryShader, VK_PIPELINE_STAGE_GEOMETRY_SHADER_BIT},
-    {PipelineStage::TransformFeedback, VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT},
-    {PipelineStage::FragmentShadingRate,
-     VK_PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR},
-    {PipelineStage::EarlyFragmentTest, VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT},
-    {PipelineStage::FragmentShader, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT},
-    {PipelineStage::LateFragmentTest, VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT},
-    {PipelineStage::ColorAttachmentOutput, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT},
-    {PipelineStage::ComputeShader, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT},
-    {PipelineStage::Transfer, VK_PIPELINE_STAGE_TRANSFER_BIT},
-    {PipelineStage::BottomOfPipe, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT},
-    {PipelineStage::Host, VK_PIPELINE_STAGE_HOST_BIT}};
+// Information useful for buffer related barriers
+struct BufferMemoryBarrierData
+{
+    VkPipelineStageFlagBits pipelineStageFlagBit;
+    VkAccessFlags readAccessMask;
+    VkAccessFlags writeAccessMask;
+    // EventStage::InvalidEnum indicates don't use VkEvent for barrier(i.e., use pipelineBarrier
+    // instead)
+    EventStage eventStage;
+};
+// clang-format off
+constexpr angle::PackedEnumMap<PipelineStage, BufferMemoryBarrierData> kBufferMemoryBarrierData = {
+    {
+        PipelineStage::TopOfPipe,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+            0,
+            0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::DrawIndirect,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT,
+            VK_ACCESS_INDIRECT_COMMAND_READ_BIT,
+            0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::VertexInput,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_VERTEX_INPUT_BIT,
+            VK_ACCESS_VERTEX_ATTRIBUTE_READ_BIT | VK_ACCESS_INDEX_READ_BIT,
+            0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::VertexShader,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_VERTEX_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::VertexShader,
+        },
+    },
+    {
+        PipelineStage::TessellationControl,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_TESSELLATION_CONTROL_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::TessellationEvaluation,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_TESSELLATION_EVALUATION_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::GeometryShader,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_GEOMETRY_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::TransformFeedback,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT,
+            VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT,
+            VK_ACCESS_TRANSFORM_FEEDBACK_WRITE_BIT_EXT | VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT |
+                                         VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::FragmentShadingRate,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::EarlyFragmentTest,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::FragmentShader,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::FragmentShader,
+        },
+    },
+    {
+        PipelineStage::LateFragmentTest,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::ColorAttachmentOutput,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::ComputeShader,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::ComputeShader,
+        },
+    },
+    {
+        PipelineStage::Transfer,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_TRANSFER_BIT,
+            VK_ACCESS_TRANSFER_READ_BIT,
+            VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::BottomOfPipe,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::Host,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_HOST_BIT,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+};
+// clang-format on
 
 constexpr gl::ShaderMap<PipelineStage> kPipelineStageShaderMap = {
     {gl::ShaderType::Vertex, PipelineStage::VertexShader},
@@ -77,7 +220,7 @@ constexpr gl::ShaderMap<PipelineStage> kPipelineStageShaderMap = {
 };
 
 // clang-format off
-constexpr angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> kImageMemoryBarrierData = {
+constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
     {
         ImageLayout::Undefined,
         ImageMemoryBarrierData{
@@ -1071,7 +1214,7 @@ bool CanCopyWithTransferForCopyImage(Renderer *renderer,
                                dstImage->getActualFormatID(), dstTilingMode);
 }
 
-void ReleaseBufferListToRenderer(ErrorContext *context, BufferHelperQueue *buffers)
+void ReleaseBufferListToRenderer(Context *context, BufferHelperQueue *buffers)
 {
     for (std::unique_ptr<BufferHelper> &toFree : *buffers)
     {
@@ -1268,8 +1411,8 @@ VkPipelineStageFlags ConvertShaderBitSetToVkPipelineStageFlags(
     VkPipelineStageFlags pipelineStageFlags = 0;
     for (gl::ShaderType shaderType : writeShaderStages)
     {
-        const PipelineStage writeStage = GetPipelineStage(shaderType);
-        pipelineStageFlags |= kPipelineStageFlagBitMap[writeStage];
+        const PipelineStage stage = GetPipelineStage(shaderType);
+        pipelineStageFlags |= kBufferMemoryBarrierData[stage].pipelineStageFlagBit;
     }
     return pipelineStageFlags;
 }
@@ -1390,7 +1533,7 @@ PipelineStageGroup GetPipelineStageGroupFromStageFlags(VkPipelineStageFlags dstS
 }
 
 void InitializeImageLayoutAndMemoryBarrierDataMap(
-    angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> *map,
+    ImageLayoutToMemoryBarrierDataMap *map,
     VkPipelineStageFlags supportedVulkanPipelineStageMask)
 {
     *map = kImageMemoryBarrierData;
@@ -1404,15 +1547,16 @@ void InitializeImageLayoutAndMemoryBarrierDataMap(
 }
 
 bool EventAndPipelineBarrierHaveMatchingStageFlags(
-    const angle::PackedEnumMap<EventStage, VkPipelineStageFlags> &eventStageMap,
-    const angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> &barrierDataMap)
+    const EventStageToBarrierDataMap &eventBarrierDataMap,
+    const ImageLayoutToMemoryBarrierDataMap &imageBarrierDataMap)
 {
     // mImageLayoutAndMemoryBarrierData's dstStageMask should match EventStage's
-    // kEventStageAndPipelineStageFlagsMap
-    for (const ImageMemoryBarrierData &barrierData : barrierDataMap)
+    // kEventStageToBarrierDataMap
+    for (const ImageMemoryBarrierData &imageBarrierData : imageBarrierDataMap)
     {
-        if (barrierData.eventStage != EventStage::InvalidEnum &&
-            eventStageMap[barrierData.eventStage] != barrierData.dstStageMask)
+        if (imageBarrierData.eventStage != EventStage::InvalidEnum &&
+            eventBarrierDataMap[imageBarrierData.eventStage].pipelineStageMask !=
+                imageBarrierData.dstStageMask)
         {
             return false;
         }
@@ -1444,6 +1588,37 @@ bool CanCopyWithTransfer(Renderer *renderer,
         renderer, dstFormatID, dstTilingMode, VK_FORMAT_FEATURE_TRANSFER_DST_BIT);
 
     return isTilingCompatible && srcFormatHasNecessaryFeature && dstFormatHasNecessaryFeature;
+}
+
+void InitializeEventStageToBarrierDataMap(EventStageToBarrierDataMap *map,
+                                          VkPipelineStageFlags supportedVulkanPipelineStageMask)
+{
+    map->fill({0, 0, 0});
+
+    for (const BufferMemoryBarrierData &bufferBarrierData : kBufferMemoryBarrierData)
+    {
+        const EventStage eventStage = bufferBarrierData.eventStage;
+        if (eventStage != EventStage::InvalidEnum)
+        {
+            (*map)[eventStage].pipelineStageMask |=
+                bufferBarrierData.pipelineStageFlagBit & supportedVulkanPipelineStageMask;
+            (*map)[eventStage].bufferReadAccessMask |= bufferBarrierData.readAccessMask;
+            (*map)[eventStage].bufferWriteAccessMask |= bufferBarrierData.writeAccessMask;
+        }
+    }
+
+    for (const ImageMemoryBarrierData &imageBarrierData : kImageMemoryBarrierData)
+    {
+        const EventStage eventStage = imageBarrierData.eventStage;
+        if (eventStage != EventStage::InvalidEnum)
+        {
+            ASSERT((*map)[eventStage].pipelineStageMask == 0 ||
+                   (*map)[eventStage].pipelineStageMask ==
+                       (imageBarrierData.dstStageMask & supportedVulkanPipelineStageMask));
+            (*map)[eventStage].pipelineStageMask =
+                imageBarrierData.dstStageMask & supportedVulkanPipelineStageMask;
+        }
+    }
 }
 
 // PackedClearValuesArray implementation
@@ -1843,7 +2018,8 @@ void CommandBufferHelperCommon::bufferWrite(Context *context,
                                             PipelineStage writeStage,
                                             BufferHelper *buffer)
 {
-    VkPipelineStageFlagBits writePipelineStageFlags = kPipelineStageFlagBitMap[writeStage];
+    VkPipelineStageFlagBits writePipelineStageFlags =
+        kBufferMemoryBarrierData[writeStage].pipelineStageFlagBit;
     bufferWriteImpl(context, writeAccessType, writePipelineStageFlags, writeStage, buffer);
 }
 
@@ -1863,7 +2039,8 @@ void CommandBufferHelperCommon::bufferRead(Context *context,
                                            PipelineStage readStage,
                                            BufferHelper *buffer)
 {
-    VkPipelineStageFlags readPipelineStageFlags = kPipelineStageFlagBitMap[readStage];
+    VkPipelineStageFlags readPipelineStageFlags =
+        kBufferMemoryBarrierData[readStage].pipelineStageFlagBit;
     bufferReadImpl(context, readAccessType, readPipelineStageFlags, readStage, buffer);
 }
 
@@ -3719,7 +3896,7 @@ bool DynamicBuffer::allocateFromCurrentBuffer(size_t sizeInBytes, BufferHelper *
     return true;
 }
 
-angle::Result DynamicBuffer::allocate(ErrorContext *context,
+angle::Result DynamicBuffer::allocate(Context *context,
                                       size_t sizeInBytes,
                                       BufferHelper **bufferHelperOut,
                                       bool *newBufferAllocatedOut)
@@ -3789,7 +3966,7 @@ angle::Result DynamicBuffer::allocate(ErrorContext *context,
     return angle::Result::Continue;
 }
 
-void DynamicBuffer::release(ErrorContext *context)
+void DynamicBuffer::release(Context *context)
 {
     reset();
 
@@ -5533,7 +5710,7 @@ angle::Result BufferHelper::initExternal(ErrorContext *context,
     return angle::Result::Continue;
 }
 
-VkResult BufferHelper::initSuballocation(ErrorContext *context,
+VkResult BufferHelper::initSuballocation(Context *context,
                                          uint32_t memoryTypeIndex,
                                          size_t size,
                                          size_t alignment,
@@ -5708,7 +5885,7 @@ void BufferHelper::release(Renderer *renderer)
     releaseImpl(renderer);
 }
 
-void BufferHelper::release(ErrorContext *context)
+void BufferHelper::release(Context *context)
 {
     releaseImpl(context->getRenderer());
 }
@@ -5740,7 +5917,7 @@ void BufferHelper::releaseImpl(Renderer *renderer)
     }
 }
 
-void BufferHelper::releaseBufferAndDescriptorSetCache(ErrorContext *context)
+void BufferHelper::releaseBufferAndDescriptorSetCache(Context *context)
 {
     Renderer *renderer = context->getRenderer();
     if (renderer->hasResourceUseFinished(getResourceUse()))
@@ -7608,7 +7785,8 @@ void ImageHelper::barrierImpl(Renderer *renderer,
         // event gets garbage collected (which is GPU completion tracked) to avoid waited again in
         // future. We always use DstStageMask since that is what setEvent used and
         // VUID-vkCmdWaitEvents-srcStageMask-01158 requires they must match.
-        VkPipelineStageFlags srcStageMask = renderer->getEventPipelineStageMask(mCurrentEvent);
+        VkPipelineStageFlags srcStageMask =
+            renderer->getPipelineStageMask(mCurrentEvent.getEventStage());
         commandBuffer->imageWaitEvent(mCurrentEvent.getEvent().getHandle(), srcStageMask,
                                       dstStageMask, imageMemoryBarrier);
         eventCollector->emplace_back(std::move(mCurrentEvent));
@@ -7839,8 +8017,11 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
         // No layout change, only memory barrier is required
         if (barrierType == BarrierType::Event)
         {
-            eventBarriers->addMemoryEvent(renderer, mCurrentEvent, layoutData.dstStageMask,
-                                          layoutData.dstAccessMask);
+            // This should come down as WAW without layout change, dstStageMask should be the same
+            // as event's stageMask. Otherwise you should get into addEventImageBarrier.
+            ASSERT(mCurrentEvent.getPipelineStageMask(renderer) == layoutData.dstStageMask);
+            eventBarriers->addEventMemoryBarrier(renderer, mCurrentEvent, layoutData.dstAccessMask,
+                                                 layoutData.dstStageMask, layoutData.dstAccessMask);
             // Garbage collect the event, which tracks GPU completion automatically.
             eventCollector->emplace_back(std::move(mCurrentEvent));
         }
@@ -7981,8 +8162,8 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
 
             if (barrierType == BarrierType::Event)
             {
-                eventBarriers->addImageEvent(renderer, mCurrentEvent, dstStageMask,
-                                             imageMemoryBarrier);
+                eventBarriers->addEventImageBarrier(renderer, mCurrentEvent, dstStageMask,
+                                                    imageMemoryBarrier);
                 if (isShaderReadOnly)
                 {
                     mLastNonShaderReadOnlyEvent = mCurrentEvent;
