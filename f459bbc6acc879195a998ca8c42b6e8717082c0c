@@ -88,6 +88,24 @@
       "parentUuid": "a849e13d_4735ba61",
       "revId": "f459bbc6acc879195a998ca8c42b6e8717082c0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac5a76c_42abc74e",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-13T16:39:11Z",
+      "side": 1,
+      "message": "Ok so what\u0027s the conclusion here? Shouldn\u0027t we abandon this change? Without the ext, ANGLE/CL fails to load right now, which is fine, no need to wait until the extension is really needed to complain about it.",
+      "parentUuid": "87d8bb65_9b1185de",
+      "revId": "f459bbc6acc879195a998ca8c42b6e8717082c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
