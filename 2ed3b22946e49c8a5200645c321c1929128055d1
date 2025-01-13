@@ -34,6 +34,24 @@
       "parentUuid": "f1eb1500_5a18e3c2",
       "revId": "2ed3b22946e49c8a5200645c321c1929128055d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f1548f_16ec92ba",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-13T13:49:44Z",
+      "side": 1,
+      "message": "\u003e How about we make this automatic?\n\nI was thinking about this, but deiced to go with simple to implement solution (and more versatile) since I did not have much time until my vacation. Agree, that it is less robust than the automatic solution.\n\n\u003e This function can return a new PrimaryCommandBufferAccess that bundles the CB and mutex together and locks the mutex already (so the CB is ready for recording). Then Renderer::queueSubmitOneOff would take PrimaryCommandBufferAccess, unlock the mutex automatically, and submit the CB.\n\nThis will be different from `PipelineCacheAccess` behavior (it locks for each call) and may be confusing.\n\nAlso it is not clear how to access the `vk::PrimaryCommandBuffer` inside the wrapper. I can add `get()` method or wrap. Because command buffer is passed to other functions, I think it is simpler to use single `get()` method.\n\nConsidering the above, the better class name would be `ScopedPrimaryCommandBuffer` or something `Scoped*`.\n\nI will use `ScopedPrimaryCommandBuffer` name for now.",
+      "parentUuid": "66c0200b_1ac7febd",
+      "revId": "2ed3b22946e49c8a5200645c321c1929128055d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
