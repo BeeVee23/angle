@@ -852,13 +852,15 @@ struct ImageMemoryBarrierData
     // The pipeline stage flags group that used for heuristic.
     PipelineStageGroup pipelineStageGroup;
 };
+using ImageLayoutToMemoryBarrierDataMap = angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData>;
+
 // Initialize ImageLayout to ImageMemoryBarrierData mapping table.
 void InitializeImageLayoutAndMemoryBarrierDataMap(
-    angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> *mapping,
+    ImageLayoutToMemoryBarrierDataMap *mapping,
     VkPipelineStageFlags supportedVulkanPipelineStageMask);
 bool EventAndPipelineBarrierHaveMatchingStageFlags(
-    const angle::PackedEnumMap<EventStage, VkPipelineStageFlags> &eventStageMap,
-    const angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> &barrierDataMap);
+    const EventStageToBarrierDataMap &eventStageMap,
+    const ImageLayoutToMemoryBarrierDataMap &barrierDataMap);
 
 // This wraps data and API for vkCmdPipelineBarrier call
 class PipelineBarrier : angle::NonCopyable
@@ -1512,6 +1514,7 @@ class CommandBufferHelperCommon : angle::NonCopyable
                         VkAccessFlags readAccessType,
                         PipelineStage readStage,
                         BufferHelper *buffer);
+
     void bufferReadImpl(Context *context,
                         VkAccessFlags readAccessType,
                         const gl::ShaderBitSet &readShaderStages,
@@ -1523,6 +1526,7 @@ class CommandBufferHelperCommon : angle::NonCopyable
             bufferReadImpl(context, readAccessType, readStage, buffer);
         }
     }
+
     void imageReadImpl(Context *context,
                        VkImageAspectFlags aspectFlags,
                        ImageLayout imageLayout,
