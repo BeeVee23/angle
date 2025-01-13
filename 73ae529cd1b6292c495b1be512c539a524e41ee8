@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "812a9bc7_bac2615d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3663,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-13T16:35:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e1d7b92c_d9eaadde",
+      "revId": "73ae529cd1b6292c495b1be512c539a524e41ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73dffe68_fec65a6a",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Thanks for advice, code has been modified.",
       "parentUuid": "73dffe68_fec65a6a",
+      "revId": "73ae529cd1b6292c495b1be512c539a524e41ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d823e6f6_d0048892",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3746,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-13T16:35:01Z",
+      "side": 1,
+      "message": "👍 (for future reference, please check \"Resolved\" on the comment to indicate that you don\u0027t intend to do more work on it; otherwise it looks like the work is still in progress)",
+      "parentUuid": "27558bf9_f4ee91b3",
       "revId": "73ae529cd1b6292c495b1be512c539a524e41ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
