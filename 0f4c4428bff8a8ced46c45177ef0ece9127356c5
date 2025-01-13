@@ -69,6 +69,24 @@
       "parentUuid": "20e9dcdc_cc355881",
       "revId": "0f4c4428bff8a8ced46c45177ef0ece9127356c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "385dedc2_84968750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357502
+      },
+      "writtenOn": "2025-01-13T19:06:59Z",
+      "side": 1,
+      "message": "Yeah, this looks cleaner a bit and doesn\u0027t make chromium use std::mutex (it\u0027s normally banned, but in this case we could still use it as interop with 3rd party library).",
+      "parentUuid": "94b231d2_f78c4026",
+      "revId": "0f4c4428bff8a8ced46c45177ef0ece9127356c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
