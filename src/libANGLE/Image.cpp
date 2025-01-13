@@ -38,6 +38,10 @@ gl::ImageIndex GetImageIndex(EGLenum eglTarget, const egl::AttributeMap &attribs
     {
         return gl::ImageIndex::Make3D(mip, layer);
     }
+    else if (gl::IsCubeMapFaceTarget(target))
+    {
+        return gl::ImageIndex::MakeCubeMapFace(target, mip);
+    }
     else
     {
         ASSERT(layer == 0);
@@ -133,6 +137,8 @@ bool ImageSibling::isRenderable(const gl::Context *context,
     return mTargetOf->isRenderable(context);
 }
 
+void ImageSibling::bindToEGLImage(const gl::ImageIndex index, const bool isBound) {}
+
 bool ImageSibling::isYUV() const
 {
     return mTargetOf.get() && mTargetOf->isYUV();
@@ -208,6 +214,8 @@ GLuint ExternalImageSibling::getLevelCount() const
 {
     return static_cast<GLuint>(mImplementation->getLevelCount());
 }
+
+void ExternalImageSibling::bindToEGLImage(const gl::ImageIndex index, const bool isBound) {}
 
 bool ExternalImageSibling::isRenderable(const gl::Context *context,
                                         GLenum binding,
@@ -348,6 +356,7 @@ void Image::onDestroy(const Display *display)
     // Tell the source that it is no longer used by this image
     if (mState.source != nullptr)
     {
+        mState.source->bindToEGLImage(mState.imageIndex, false);
         mState.source->removeImageSource(this);
 
         // If the source is an external object, delete it
@@ -578,6 +587,7 @@ Error Image::initialize(const Display *display, const gl::Context *context)
     {
         UNREACHABLE();
     }
+    mState.source->bindToEGLImage(mState.imageIndex, true);
 
     return NoError();
 }
