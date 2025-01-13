@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a79fa6_2a24673c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-13T18:33:46Z",
+      "side": 1,
+      "message": "Next, can we try actually doing this (moving the hash table look up to a different function that is not force-inlined)?\n\nIt\u0027s `ResourceMap::query`, right? It\u0027ll also help with other resources that are looked up. FYI, the `mFlatResourcesSize` is tuned for each resource such that the fallback is very rarely used. I did that with this data (https://docs.google.com/spreadsheets/d/1hr8e0c57AXpjaOt21oTnV2zRQFu4u7-Sa2ymF6_42nA) for a change that was trying to make the mutex unnecessary.",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "ff0773343c1c85666839b2e4ba87190fabc8ba69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
