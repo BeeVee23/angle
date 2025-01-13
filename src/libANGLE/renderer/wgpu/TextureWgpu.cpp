@@ -662,7 +662,7 @@ angle::Result TextureWgpu::initSingleLayerRenderTargets(
     for (uint32_t layerIndex = 0; layerIndex < layerCount; ++layerIndex)
     {
         wgpu::TextureView textureView;
-        ANGLE_TRY(mImage->createTextureView(levelIndex, layerIndex, textureView));
+        ANGLE_TRY(mImage->createTextureViewSingleLevel(levelIndex, layerIndex, textureView));
 
         renderTargets[layerIndex].set(mImage, textureView, mImage->toWgpuLevel(levelIndex),
                                       layerIndex, mImage->toWgpuTextureFormat());
