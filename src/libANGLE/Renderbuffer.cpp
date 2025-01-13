@@ -40,6 +40,7 @@ RenderbufferState::RenderbufferState()
       mSamples(0),
       mMultisamplingMode(MultisamplingMode::Regular),
       mHasProtectedContent(false),
+      mHasBeenBoundToEGLImage(false),
       mInitState(InitState::Initialized)
 {}
 
@@ -94,6 +95,16 @@ void RenderbufferState::update(GLsizei width,
 void RenderbufferState::setProtectedContent(bool hasProtectedContent)
 {
     mHasProtectedContent = hasProtectedContent;
+}
+
+void RenderbufferState::setBoundToEGLImage(const bool isBound)
+{
+    mHasBeenBoundToEGLImage = isBound;
+}
+
+bool RenderbufferState::hasBeenBoundToEGLImage() const
+{
+    return mHasBeenBoundToEGLImage;
 }
 
 // Renderbuffer implementation.
@@ -195,6 +206,11 @@ angle::Result Renderbuffer::setStorageEGLImageTarget(const Context *context, egl
     onStateChange(angle::SubjectMessage::SubjectChanged);
 
     return angle::Result::Continue;
+}
+
+void Renderbuffer::bindToEGLImage(const ImageIndex index, const bool isBound)
+{
+    mState.setBoundToEGLImage(isBound);
 }
 
 angle::Result Renderbuffer::copyRenderbufferSubData(Context *context,
