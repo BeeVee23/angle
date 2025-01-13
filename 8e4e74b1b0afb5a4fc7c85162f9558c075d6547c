@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1788651f_b3b84be0",
+        "filename": "src/tests/egl_tests/EGLSyncTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-13T18:58:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "928fb7ec_c1041609",
+      "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e27beba1_ec960b8d",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-12-27T13:36:01Z",
       "side": 1,
       "message": "Typo?\n\n```suggestion\n    bool isSyncWaitThreadReady \u003d false;\n```",
+      "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f840d84_9b782dc4",
+        "filename": "src/tests/egl_tests/EGLSyncTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-13T18:58:55Z",
+      "side": 1,
+      "message": "Yes. Thanks.\n\nDone",
+      "parentUuid": "e27beba1_ec960b8d",
       "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +136,24 @@
       "side": 1,
       "message": "Heavy on GPU.\n\nI tried `kCostlyFS` from the above `EGLSyncTest.GlobalFenceSync`. It did not work. Do not remember the details, maybe because I did not change the Surface resolution. So I switched to instanced draws. Then increased the resolution and keep the instanced draw but with less instances. After that, I guess I did not tried the `kCostlyFS` again. Decided to keep the instanced draw with the simple shader.\n\nI may try to use `kCostlyFS` again.",
       "parentUuid": "bad8fe5b_2d23f8e4",
+      "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e534b5_39eed7cd",
+        "filename": "src/tests/egl_tests/EGLSyncTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-13T18:58:55Z",
+      "side": 1,
+      "message": "Updated test to use `kConstlyFS`.\n\nTest still fails if not use the unlocked wait: https://chromium-review.googlesource.com/c/angle/angle/+/6098256/4..5?checksPatchset\u003d4\u0026tab\u003dchecks",
+      "parentUuid": "b074c8c0_0f1b870b",
       "revId": "8e4e74b1b0afb5a4fc7c85162f9558c075d6547c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
