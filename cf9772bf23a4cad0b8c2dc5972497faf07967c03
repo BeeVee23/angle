@@ -246,6 +246,30 @@
       },
       "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09166295_815fc111",
+        "filename": "src/tests/test_utils/ANGLETest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-14T16:08:57Z",
+      "side": 1,
+      "message": "It is still not clear to me what you\u0027re gaining by changing ANGLETestBase instead of creating a separate class (e.g. ANGLETestBaseCL - but then you probably don\u0027t even need to split into Base+Test class and could just have a single class for CL). Let\u0027s try to achieve the following:\n* Base classes should not have `if (isCL)` kind of branching - that defeats the purpose of having generic base classes. Please duplicate classes for CL where you cannot avoid having these conditions.\n* CL classes should be in their own files (if many files, maybe own directory?) where possible.\n\nI understand that it _seems_ easier to add a few if\u0027s here and there, but that creates a long-term maintainance burden because now changes to the classes need to take into account all the possible branches in all the classes involved in the chain. A clean GL/CL separation as early as possible in the class structure, despite some (hopefully small) code duplication will minimize this burden and confusion.\n\nIf it feels like this leads to too much code duplication, here are some things to try:\n* move repeated code out of classes to free-function helpers with a specific purpose and use them in multiple places. This is usually my preferred solution.\n* when the above leads to a mess such as passing too many objects around, new generic concepts can be introduced and added to the class hiearchy. I would use this as a last resort though as it often results in more complexity compared to free functions.",
+      "parentUuid": "cdf9ac9f_3e3180e8",
+      "range": {
+        "startLine": 715,
+        "startChar": 3,
+        "endLine": 715,
+        "endChar": 14
+      },
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
