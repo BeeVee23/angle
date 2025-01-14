@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad9c0d4_7478b6b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-14T14:22:24Z",
+      "side": 1,
+      "message": "For posterity: the windows bot keeps flaking on a d3d test (unrelated to this change): anglebug.com/389733590. After four flakes, I manually submited the patch.",
+      "revId": "f72428bb293836766e5a7f47f825c8ed9e7779ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
