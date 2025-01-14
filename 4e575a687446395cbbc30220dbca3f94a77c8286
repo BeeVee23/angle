@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "697cf90d_40a4dc91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-14T14:23:54Z",
+      "side": 1,
+      "message": "Needs https://swiftshader-review.googlesource.com/c/SwiftShader/+/74708 to land and https://github.com/KhronosGroup/Vulkan-Loader/issues/1633 to be fixed before running tests. Confirmed by ARM to be working.",
+      "revId": "4e575a687446395cbbc30220dbca3f94a77c8286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
