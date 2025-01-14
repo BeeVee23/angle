@@ -270,6 +270,30 @@
       },
       "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b7c0de_af474e46",
+        "filename": "src/tests/test_utils/ANGLETest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-14T22:09:19Z",
+      "side": 1,
+      "message": "The new patchset 12 implements ANGLETestCL (in ANGLETestCL.h and ANGLETestCL.cpp). Now there is no ```if (isCL)```, and it looks much cleaner 😊",
+      "parentUuid": "09166295_815fc111",
+      "range": {
+        "startLine": 715,
+        "startChar": 3,
+        "endLine": 715,
+        "endChar": 14
+      },
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
