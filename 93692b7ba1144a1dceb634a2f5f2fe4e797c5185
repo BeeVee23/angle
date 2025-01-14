@@ -16,6 +16,24 @@
       "message": "Thanks for reviewing. Many tests fail on win-test ES3_1_OpenGL, including this CL, FramebufferTest_ES31.ClearTextureEXT2DMS, and many others. Would you please help to check whether this is a platform-related issue?",
       "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250b635e_a3f84db2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-14T19:33:46Z",
+      "side": 1,
+      "message": "Your test didn\u0027t touch ClipCullDistanceTest, this sounds like windows intel vulkan driver bug, that your test some how corrupted intel vulkan driver internal state. My suggestion is run these tests on ARM devices with memory corruption detection tool (like valgrind) to ensure that your test code does not have any memory corruption. Once you confirmed your testing code is saine,then you can skip these tests on win + INTEL + OpenGLES.",
+      "parentUuid": "7d1504ec_0a44f454",
+      "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
