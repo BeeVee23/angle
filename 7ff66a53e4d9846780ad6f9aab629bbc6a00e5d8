@@ -88,6 +88,24 @@
       "parentUuid": "85f943c6_a0829027",
       "revId": "7ff66a53e4d9846780ad6f9aab629bbc6a00e5d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c287f2a_0d145925",
+        "filename": "src/libANGLE/renderer/vulkan/vk_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 3816638
+      },
+      "writtenOn": "2025-01-14T01:57:20Z",
+      "side": 1,
+      "message": "All works have been done and I will close this comment.",
+      "parentUuid": "5a49d59b_e008f556",
+      "revId": "7ff66a53e4d9846780ad6f9aab629bbc6a00e5d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
