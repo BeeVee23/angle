@@ -33,6 +33,29 @@
       "message": "lgtm, thanks.",
       "revId": "d7d734ee2fd227505f54a57be2d4ecaa79cbb5aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3c26a8_c42f758a",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7133,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-14T16:24:28Z",
+      "side": 1,
+      "message": "I\u0027d check that the extension is present. Chrome skips EGL valdiation in release builds anyways.",
+      "range": {
+        "startLine": 7133,
+        "startChar": 0,
+        "endLine": 7133,
+        "endChar": 16
+      },
+      "revId": "d7d734ee2fd227505f54a57be2d4ecaa79cbb5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
