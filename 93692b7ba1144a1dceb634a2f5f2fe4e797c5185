@@ -52,6 +52,24 @@
       "parentUuid": "7d1504ec_0a44f454",
       "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a14d62_de7d023f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-14T21:31:27Z",
+      "side": 1,
+      "message": "Regarding the `Unrenderable` tests: The main issue seems to be with the `GL_RGB9_E5` formats:\n```\n        {GL_RGB9_E5, GL_RGB, GL_UNSIGNED_INT_5_9_9_9_REV},\n        {GL_RGB9_E5, GL_RGB, GL_HALF_FLOAT},\n        {GL_RGB9_E5, GL_RGB, GL_FLOAT},\n```\nIf they are skipped, the unrenderable tests other than `ClearCubeMapArray` pass with `/*OpenGL`.",
+      "parentUuid": "c5def200_1f87460f",
+      "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
