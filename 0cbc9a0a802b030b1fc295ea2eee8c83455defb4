@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "411525fc_8d095a4b",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-14T04:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08447ce9_233f6d53",
+      "range": {
+        "startLine": 448,
+        "startChar": 4,
+        "endLine": 448,
+        "endChar": 26
+      },
+      "revId": "0cbc9a0a802b030b1fc295ea2eee8c83455defb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b7a0741_07fc328e",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Alright, we\u0027ll keep args as just script arguments.",
       "parentUuid": "4b7a0741_07fc328e",
+      "range": {
+        "startLine": 1052,
+        "startChar": 20,
+        "endLine": 1052,
+        "endChar": 46
+      },
+      "revId": "0cbc9a0a802b030b1fc295ea2eee8c83455defb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b632d040_088199d0",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-14T04:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb408b54_727d2968",
       "range": {
         "startLine": 1052,
         "startChar": 20,
