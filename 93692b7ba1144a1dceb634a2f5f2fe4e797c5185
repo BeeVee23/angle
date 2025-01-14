@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d1504ec_0a44f454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-01-14T09:33:29Z",
+      "side": 1,
+      "message": "Thanks for reviewing. Many tests fail on win-test ES3_1_OpenGL, including this CL, FramebufferTest_ES31.ClearTextureEXT2DMS, and many others. Would you please help to check whether this is a platform-related issue?",
+      "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
