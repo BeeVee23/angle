@@ -32,7 +32,7 @@ constexpr EventStageToBarrierDataMap kEventStageToBarrierDataMap = {
         EventStage::VertexShader,
         RefCountedEventBarrierData{
             VK_PIPELINE_STAGE_VERTEX_SHADER_BIT,
-            VK_ACCESS_SHADER_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
             VK_ACCESS_SHADER_WRITE_BIT,
         },
     },
@@ -40,7 +40,7 @@ constexpr EventStageToBarrierDataMap kEventStageToBarrierDataMap = {
         EventStage::FragmentShader,
         RefCountedEventBarrierData{
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
-            VK_ACCESS_SHADER_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
             VK_ACCESS_SHADER_WRITE_BIT,
         },
     },
@@ -48,7 +48,7 @@ constexpr EventStageToBarrierDataMap kEventStageToBarrierDataMap = {
         EventStage::ComputeShader,
         RefCountedEventBarrierData{
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
-            VK_ACCESS_SHADER_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
             VK_ACCESS_SHADER_WRITE_BIT,
         },
     },
@@ -56,7 +56,7 @@ constexpr EventStageToBarrierDataMap kEventStageToBarrierDataMap = {
         EventStage::AllShaders,
         RefCountedEventBarrierData{
             kAllShadersPipelineStageFlags,
-            VK_ACCESS_SHADER_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
             VK_ACCESS_SHADER_WRITE_BIT,
         },
     },
@@ -136,7 +136,7 @@ constexpr EventStageToBarrierDataMap kEventStageToBarrierDataMap = {
         EventStage::TransferAndComputeShader,
         RefCountedEventBarrierData{
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT,
-            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_MEMORY_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
             VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_MEMORY_WRITE_BIT,
         },
     },
