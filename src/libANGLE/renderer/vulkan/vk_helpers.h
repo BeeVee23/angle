@@ -1437,7 +1437,10 @@ class CommandBufferHelperCommon : angle::NonCopyable
     void bufferWrite(Context *context,
                      VkAccessFlags writeAccessType,
                      PipelineStage writeStage,
-                     BufferHelper *buffer);
+                     BufferHelper *buffer)
+    {
+        bufferWriteImpl(context, writeAccessType, writeStage, buffer);
+    }
 
     void bufferRead(Context *context,
                     VkAccessFlags readAccessType,
@@ -1446,6 +1449,15 @@ class CommandBufferHelperCommon : angle::NonCopyable
     {
         bufferReadImpl(context, readAccessType, readStage, buffer);
         setBufferReadQueueSerial(buffer);
+    }
+
+    void bufferWrite(Context *context,
+                     VkAccessFlags writeAccessType,
+                     const gl::ShaderBitSet &writeShaderStages,
+                     BufferHelper *buffer)
+    {
+        bufferWriteImpl(context, writeAccessType, writeShaderStages, buffer);
+        buffer->setWriteQueueSerial(mQueueSerial);
     }
 
     void bufferRead(Context *context,
@@ -1542,6 +1554,16 @@ class CommandBufferHelperCommon : angle::NonCopyable
 
     template <class DerivedT>
     void assertCanBeRecycledImpl();
+
+    void bufferWriteImpl(Context *context,
+                         VkAccessFlags writeAccessType,
+                         PipelineStage writeStage,
+                         BufferHelper *buffer);
+
+    void bufferWriteImpl(Context *context,
+                         VkAccessFlags writeAccessType,
+                         const gl::ShaderBitSet &writeShaderStages,
+                         BufferHelper *buffer);
 
     void bufferReadImpl(Context *context,
                         VkAccessFlags readAccessType,
