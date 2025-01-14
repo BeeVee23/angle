@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abcb480_6e1ecad5",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4658,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-14T00:02:59Z",
+      "side": 1,
+      "message": "I agree, I had the same feeling. Renamed it to `fullExtent` to be clearer.",
+      "parentUuid": "df897697_a5b5480f",
+      "revId": "8b6cefd6e413d3e67992080f40e4a2d15f42f1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58b46200_059de1ce",
