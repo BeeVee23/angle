@@ -276,14 +276,16 @@ VkPipelineStageFlags RefCountedEvent::getPipelineStageMask(Renderer *renderer) c
     return renderer->getPipelineStageMask(getEventStage());
 }
 
-VkAccessFlags RefCountedEvent::getReadAccessMask() const
+VkAccessFlags RefCountedEvent::getBufferReadAccessMask() const
 {
-    return kEventStageToBarrierDataMap[getEventStage()].readAccessMask;
+    ASSERT(kEventStageToBarrierDataMap[getEventStage()].bufferReadAccessMask != 0);
+    return kEventStageToBarrierDataMap[getEventStage()].bufferReadAccessMask;
 }
 
-VkAccessFlags RefCountedEvent::getWriteAccessMask() const
+VkAccessFlags RefCountedEvent::getBufferWriteAccessMask() const
 {
-    return kEventStageToBarrierDataMap[getEventStage()].writeAccessMask;
+    ASSERT(kEventStageToBarrierDataMap[getEventStage()].bufferWriteAccessMask != 0);
+    return kEventStageToBarrierDataMap[getEventStage()].bufferWriteAccessMask;
 }
 
 // RefCountedEventArray implementation.
