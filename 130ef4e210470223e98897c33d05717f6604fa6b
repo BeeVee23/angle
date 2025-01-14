@@ -22,6 +22,30 @@
       },
       "revId": "130ef4e210470223e98897c33d05717f6604fa6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848d5138_5fdd84aa",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-14T19:12:05Z",
+      "side": 1,
+      "message": "`textureNorm16EXT` is initially set in `setTextureExtensionSupport()` (in `Caps.cpp`) based on renderability and filterability of the 16-bit normalized formats.",
+      "parentUuid": "301b81c2_6fb0dee5",
+      "range": {
+        "startLine": 1108,
+        "startChar": 4,
+        "endLine": 1117,
+        "endChar": 0
+      },
+      "revId": "130ef4e210470223e98897c33d05717f6604fa6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
