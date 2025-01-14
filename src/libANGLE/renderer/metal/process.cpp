@@ -37,6 +37,7 @@ namespace
 typedef pid_t ProcessId;
 constexpr ProcessId kNullProcessId = 0;
 
+#if !defined(ANGLE_PLATFORM_APPLETV)
 // DPSXCHECK is a Debug Posix Spawn Check macro. The posix_spawn* family of
 // functions return an errno value, as opposed to setting errno directly. This
 // macro emulates a DPCHECK().
@@ -48,13 +49,24 @@ constexpr ProcessId kNullProcessId = 0;
     } while (0)
 
 //         DCHECK(rv == 0) << #expr << ": -" << rv << " " << strerror(rv);
+#endif
 
 class PosixSpawnAttr
 {
   public:
-    PosixSpawnAttr() { DPSXCHECK(posix_spawnattr_init(&attr_)); }
+    PosixSpawnAttr()
+    {
+#if !defined(ANGLE_PLATFORM_APPLETV)
+        DPSXCHECK(posix_spawnattr_init(&attr_));
+#endif
+    }
 
-    ~PosixSpawnAttr() { DPSXCHECK(posix_spawnattr_destroy(&attr_)); }
+    ~PosixSpawnAttr()
+    {
+#if !defined(ANGLE_PLATFORM_APPLETV)
+        DPSXCHECK(posix_spawnattr_destroy(&attr_));
+#endif
+    }
 
     posix_spawnattr_t *get() { return &attr_; }
 
@@ -65,32 +77,50 @@ class PosixSpawnAttr
 class PosixSpawnFileActions
 {
   public:
-    PosixSpawnFileActions() { DPSXCHECK(posix_spawn_file_actions_init(&file_actions_)); }
+    PosixSpawnFileActions()
+    {
+#if !defined(ANGLE_PLATFORM_APPLETV)
+        DPSXCHECK(posix_spawn_file_actions_init(&file_actions_));
+#endif
+    }
 
     PosixSpawnFileActions(const PosixSpawnFileActions &)            = delete;
     PosixSpawnFileActions &operator=(const PosixSpawnFileActions &) = delete;
 
-    ~PosixSpawnFileActions() { DPSXCHECK(posix_spawn_file_actions_destroy(&file_actions_)); }
+    ~PosixSpawnFileActions()
+    {
+#if !defined(ANGLE_PLATFORM_APPLETV)
+        DPSXCHECK(posix_spawn_file_actions_destroy(&file_actions_));
+#endif
+    }
 
     void Open(int filedes, const char *path, int mode)
     {
+#if !defined(ANGLE_PLATFORM_APPLETV)
         DPSXCHECK(posix_spawn_file_actions_addopen(&file_actions_, filedes, path, mode, 0));
+#endif
     }
 
     void Dup2(int filedes, int newfiledes)
     {
+#if !defined(ANGLE_PLATFORM_APPLETV)
         DPSXCHECK(posix_spawn_file_actions_adddup2(&file_actions_, filedes, newfiledes));
+#endif
     }
 
     void Inherit(int filedes)
     {
+#if !defined(ANGLE_PLATFORM_APPLETV)
         DPSXCHECK(posix_spawn_file_actions_addinherit_np(&file_actions_, filedes));
+#endif
     }
 
 #if TARGET_OS_OSX
     void Chdir(const char *path) API_AVAILABLE(macos(10.15))
     {
+#    if !defined(ANGLE_PLATFORM_APPLETV)
         DPSXCHECK(posix_spawn_file_actions_addchdir_np(&file_actions_, path));
+#    endif
     }
 #endif
 
@@ -105,7 +135,9 @@ ProcessId LaunchProcess(const std::vector<std::string> &argv)
 {
     PosixSpawnAttr attr;
 
+#if !defined(ANGLE_PLATFORM_APPLETV)
     DPSXCHECK(posix_spawnattr_setflags(attr.get(), POSIX_SPAWN_CLOEXEC_DEFAULT));
+#endif
 
     PosixSpawnFileActions file_actions;
 
