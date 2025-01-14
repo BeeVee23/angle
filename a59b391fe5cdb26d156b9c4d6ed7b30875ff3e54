@@ -51,6 +51,24 @@
       "parentUuid": "2b5518a0_301c13ed",
       "revId": "a59b391fe5cdb26d156b9c4d6ed7b30875ff3e54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6c18ec_e5907792",
+        "filename": "src/common/android_util.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-14T14:44:57Z",
+      "side": 1,
+      "message": "Acknowledged (please mark comments as Resolved, to indicate the work is done)",
+      "parentUuid": "beec3840_dc130bed",
+      "revId": "a59b391fe5cdb26d156b9c4d6ed7b30875ff3e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
