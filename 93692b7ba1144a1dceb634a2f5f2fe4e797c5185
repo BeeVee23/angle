@@ -34,6 +34,24 @@
       "parentUuid": "7d1504ec_0a44f454",
       "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5def200_1f87460f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-14T20:11:10Z",
+      "side": 1,
+      "message": "It seems that some of the new tests fail on Intel using the OpenGL backend (but they pass on Vulkan). I was able to reproduce the failure on Windows, but I also saw some tests flake on the Linux bot (e.g., in Patch Set 2). In addition, the failures cause the later tests in the batch to fail as well, even though they may pass on their own.\n\nSome tests are already skipped for `ClearTextureEXT` using OpenGL (http://anglebug.com/361623543). In this CL, the following tests seem to fail with OpenGL even if run in isolation:\n* `*Renderable.ClearCubeMapArray*`\n  * (`ClearTextureEXTTest.ClearCubeMapArray` is already skipped on Win/Intel/OpenGL.)\n* The new `*Unrenderable*` tests\n\nIf the tests above are skipped on Intel, the rest of the tests should pass with `/*OpenGL`.",
+      "parentUuid": "7d1504ec_0a44f454",
+      "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
