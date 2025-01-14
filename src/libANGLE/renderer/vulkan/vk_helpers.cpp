@@ -1844,10 +1844,23 @@ void CommandBufferHelperCommon::assertCanBeRecycledImpl()
     ASSERT(!DerivedT::ExecutesInline() || derived->getCommandBuffer().empty());
 }
 
-void CommandBufferHelperCommon::bufferWrite(Context *context,
-                                            VkAccessFlags writeAccessType,
-                                            PipelineStage writeStage,
-                                            BufferHelper *buffer)
+void CommandBufferHelperCommon::executeBarriers(Renderer *renderer, CommandsState *commandsState)
+{
+    // Add ANI semaphore to the command submission.
+    if (mAcquireNextImageSemaphore.valid())
+    {
+        commandsState->waitSemaphores.emplace_back(mAcquireNextImageSemaphore.release());
+        commandsState->waitSemaphoreStageMasks.emplace_back(kSwapchainAcquireImageWaitStageFlags);
+    }
+
+    mPipelineBarriers.execute(renderer, &commandsState->primaryCommands);
+    mEventBarriers.execute(renderer, &commandsState->primaryCommands);
+}
+
+void CommandBufferHelperCommon::bufferWriteImpl(Context *context,
+                                                VkAccessFlags writeAccessType,
+                                                PipelineStage writeStage,
+                                                BufferHelper *buffer)
 {
     buffer->setWriteQueueSerial(mQueueSerial);
 
@@ -1872,17 +1885,37 @@ void CommandBufferHelperCommon::bufferWrite(Context *context,
     }
 }
 
-void CommandBufferHelperCommon::executeBarriers(Renderer *renderer, CommandsState *commandsState)
+void CommandBufferHelperCommon::bufferWriteImpl(Context *context,
+                                                VkAccessFlags writeAccessType,
+                                                const gl::ShaderBitSet &writeShaderStages,
+                                                BufferHelper *buffer)
 {
-    // Add ANI semaphore to the command submission.
-    if (mAcquireNextImageSemaphore.valid())
+    buffer->setWriteQueueSerial(mQueueSerial);
+
+    vk::PipelineStage firstWriteStage = vk::GetPipelineStage(writeShaderStages.first());
+    VkPipelineStageFlags stageBits    = 0;
+    for (gl::ShaderType shaderType : writeShaderStages)
     {
-        commandsState->waitSemaphores.emplace_back(mAcquireNextImageSemaphore.release());
-        commandsState->waitSemaphoreStageMasks.emplace_back(kSwapchainAcquireImageWaitStageFlags);
+        const vk::PipelineStage writeStage = vk::GetPipelineStage(shaderType);
+        stageBits |= kBufferMemoryBarrierData[writeStage].pipelineStageFlagBit;
+    }
+    buffer->recordWriteBarrier(context, writeAccessType, stageBits, firstWriteStage,
+                               &mPipelineBarriers, &mEventBarriers, &mRefCountedEventCollector);
+
+    // Make sure host-visible buffer writes result in a barrier inserted at the end of the frame to
+    // make the results visible to the host.  The buffer may be mapped by the application in the
+    // future.
+    if (buffer->isHostVisible())
+    {
+        mIsAnyHostVisibleBufferWritten = true;
     }
 
-    mPipelineBarriers.execute(renderer, &commandsState->primaryCommands);
-    mEventBarriers.execute(renderer, &commandsState->primaryCommands);
+    if (context->getFeatures().useVkEventForImageBarrier.enabled)
+    {
+        buffer->setCurrentWriteRefCountedEvent(context, writeAccessType, stageBits,
+                                               EventStage::AllShaders, &mRefCountedEvents);
+        buffer->updatePipelineStageWriteHistory(firstWriteStage);
+    }
 }
 
 void CommandBufferHelperCommon::bufferReadImpl(Context *context,
