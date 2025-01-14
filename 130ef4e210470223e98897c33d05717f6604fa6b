@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301b81c2_6fb0dee5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-14T18:12:42Z",
+      "side": 1,
+      "message": "If `norm16FormatsSupportedForBufferTexture` is true, where do we set `mNativeExtensions.textureNorm16EXT` to true?",
+      "range": {
+        "startLine": 1108,
+        "startChar": 4,
+        "endLine": 1117,
+        "endChar": 0
+      },
+      "revId": "130ef4e210470223e98897c33d05717f6604fa6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
