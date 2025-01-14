@@ -445,6 +445,12 @@ void CopyLineLoopIndicesWithRestart(GLsizei indexCount, const uint8_t *srcPtr, u
     }
 }
 
+void HandlePrimitiveRestart(gl::DrawElementsType glIndexType,
+                            GLsizei indexCount,
+                            const uint8_t *srcPtr,
+                            uint8_t *outPtr,
+                            bool shouldConvertUint8);
+
 void GetSamplePosition(GLsizei sampleCount, size_t index, GLfloat *xy);
 
 angle::Result MultiDrawArraysGeneral(ContextImpl *contextImpl,
