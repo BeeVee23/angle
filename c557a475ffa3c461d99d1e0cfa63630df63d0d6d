@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66717ea6_a0f47bbb",
+        "filename": "doc/ContributingCode.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-14T17:55:49Z",
+      "side": 1,
+      "message": "Either create an entry in the list below, or use () instead of [].",
+      "range": {
+        "startLine": 250,
+        "startChar": 72,
+        "endLine": 250,
+        "endChar": 94
+      },
+      "revId": "c557a475ffa3c461d99d1e0cfa63630df63d0d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
