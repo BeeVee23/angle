@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ea70f7_c455e920",
+        "filename": "src/libANGLE/renderer/wgpu/BufferWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-15T15:03:57Z",
+      "side": 1,
+      "message": "I did find a case of where this happened, but in my infinite wisdom of not taking notes on this before going OOO for the holidays I don\u0027t remember what it was. Rerunning the tests without this I don\u0027t see any failures so I think I\u0027ll add an ASSERT here for now so that when I eventually find the case where this happens again it\u0027ll be easy to debug and I can think more carefully about what to do with the offset.",
+      "parentUuid": "86bbb588_ce0aff2a",
+      "range": {
+        "startLine": 193,
+        "startChar": 27,
+        "endLine": 193,
+        "endChar": 38
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e56755a3_bddf6d2f",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-20T01:27:46Z",
       "side": 1,
       "message": "Maybe add a comment that `setupLineLoopDraw()` handles syncing arrays in the line loop case, or maybe have `setupDraw()` handle the line loop case here in an `else if (mState.areClientArraysEnabled() \u0026\u0026 mode \u003d\u003d gl::PrimitiveMode::LineLoop)` case, and have `vertexOrIndexCount` be an outvariable you can pass to `drawIndexed()`, and that way you might be able to delete the `if (mode \u003d\u003d gl::PrimitiveMode::LineLoop)` clause from all the draw functions that correctly implement line loops.",
+      "range": {
+        "startLine": 1069,
+        "startChar": 70,
+        "endLine": 1069,
+        "endChar": 78
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a368a1_ff798f69",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-15T15:03:57Z",
+      "side": 1,
+      "message": "Hmm, I think for now I\u0027ll add the comment. `drawArrays` is going to have to make an indexed draw call for the emulation anyways, so it\u0027ll need to keep the `if (mode \u003d\u003d gl::PrimitiveMode::LineLoop)` in its methods, and I\u0027d rather keep it consistent with each draw call.",
+      "parentUuid": "e56755a3_bddf6d2f",
       "range": {
         "startLine": 1069,
         "startChar": 70,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f034d11_3050eceb",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-15T15:03:57Z",
+      "side": 1,
+      "message": "🤦‍♀️ yes it needs to go after the primitive restart conditional.",
+      "parentUuid": "5dd0303d_9249446f",
+      "range": {
+        "startLine": 365,
+        "startChar": 5,
+        "endLine": 365,
+        "endChar": 18
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44659392_2fcba59f",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-12-20T22:32:54Z",
       "side": 1,
       "message": "I think round down so we don\u0027t cut off any data, then adjust the argument to getMapReadPointer(). See GetSafeBufferMapOffset() [1] and the functions that follow it.\n\nWe probably also want a test for this (an unaligned offset into the ARRAY_ELEMENTS buffer)\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/wgpu/wgpu_helpers.cpp;drc\u003dc94c37c14b64a3e37b62bf02880eb1ba2eb6f15a;l\u003d34",
+      "range": {
+        "startLine": 418,
+        "startChar": 11,
+        "endLine": 418,
+        "endChar": 20
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c23aa9e_7d3daf8b",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-15T15:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44659392_2fcba59f",
       "range": {
         "startLine": 418,
         "startChar": 11,
@@ -157,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb259487_15b3c9d8",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-15T15:03:57Z",
+      "side": 1,
+      "message": "So initially mapImmediate was getting called and it would set the `BufferUsage::MapRead` flag, but that was still incorrect as the existing buffer may already have had that flag set at initialization. The correct solution will be to check if the buffer is mapped for reads, and if it\u0027s not then map it before getting the pointer.",
+      "parentUuid": "04fb4689_b1f27fa0",
+      "range": {
+        "startLine": 427,
+        "startChar": 48,
+        "endLine": 427,
+        "endChar": 65
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f942c145_11977109",
@@ -170,6 +290,30 @@
       "writtenOn": "2024-12-20T22:32:54Z",
       "side": 1,
       "message": "What about these tests? (I added ES3_WEBGPU() though maybe that CL hasn\u0027t landed)",
+      "range": {
+        "startLine": 948,
+        "startChar": 4,
+        "endLine": 948,
+        "endChar": 32
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ebfa42_6fc062d2",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-15T15:03:57Z",
+      "side": 1,
+      "message": "Ah didn\u0027t realize that was added. I did enable this test and I\u0027m still getting a failure, though it looks like the indices are being calculated correctly. I _think_ there might be a deeper bug so I\u0027m going to rip out the primitive restart stuff from this CL and work on it in a follow up CL.",
+      "parentUuid": "f942c145_11977109",
       "range": {
         "startLine": 948,
         "startChar": 4,

@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f435285d_b685c8f2",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-15T15:03:57Z",
+      "side": 1,
+      "message": "I\u0027m going to pull the primitive restart stuff into a follow up CL so will close this as resolved for now, but in that CL will rename this to `StreamEmulatedLineLoopIndices` and move it next to `CopyLineLoopIndicesWithRestart`",
+      "parentUuid": "0a3d9dfe_28e2577e",
+      "range": {
+        "startLine": 441,
+        "startChar": 5,
+        "endLine": 441,
+        "endChar": 27
+      },
+      "revId": "f018e0182d513bc596c0306769bc2a2f57b83185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d5c0cf3_9ad86dbd",
