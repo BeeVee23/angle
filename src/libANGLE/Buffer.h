@@ -144,10 +144,7 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
     void onDataChanged();
 
     angle::Result getIndexRange(const gl::Context *context,
-                                DrawElementsType type,
-                                size_t offset,
-                                size_t count,
-                                bool primitiveRestartEnabled,
+                                IndexRangeKey key,
                                 IndexRange *outRange) const;
     const BufferState &getState() const { return mState; }
     BufferUsage getUsage() const { return mState.mUsage; }

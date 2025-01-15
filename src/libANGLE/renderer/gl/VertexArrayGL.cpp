@@ -291,9 +291,11 @@ angle::Result VertexArrayGL::syncIndexData(const gl::Context *context,
         // Only compute the index range if the attributes also need to be streamed
         if (attributesNeedStreaming)
         {
-            ptrdiff_t elementArrayBufferOffset = reinterpret_cast<ptrdiff_t>(indices);
+            size_t elementArrayBufferOffset = reinterpret_cast<size_t>(indices);
             ANGLE_TRY(mState.getElementArrayBuffer()->getIndexRange(
-                context, type, elementArrayBufferOffset, count, primitiveRestartEnabled,
+                context,
+                {type, elementArrayBufferOffset, static_cast<size_t>(count),
+                 primitiveRestartEnabled},
                 outIndexRange));
         }
 

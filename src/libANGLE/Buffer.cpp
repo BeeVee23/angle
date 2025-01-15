@@ -364,21 +364,18 @@ void Buffer::onDataChanged()
 }
 
 angle::Result Buffer::getIndexRange(const gl::Context *context,
-                                    DrawElementsType type,
-                                    size_t offset,
-                                    size_t count,
-                                    bool primitiveRestartEnabled,
+                                    IndexRangeKey key,
                                     IndexRange *outRange) const
 {
-    if (mIndexRangeCache.findRange(type, offset, count, primitiveRestartEnabled, outRange))
+    if (mIndexRangeCache.findRange(key, outRange))
     {
         return angle::Result::Continue;
     }
 
-    ANGLE_TRY(
-        mImpl->getIndexRange(context, type, offset, count, primitiveRestartEnabled, outRange));
+    ANGLE_TRY(mImpl->getIndexRange(context, key.type, key.offset, key.count,
+                                   key.primitiveRestartEnabled, outRange));
 
-    mIndexRangeCache.addRange(type, offset, count, primitiveRestartEnabled, *outRange);
+    mIndexRangeCache.addRange(std::move(key), *outRange);
 
     return angle::Result::Continue;
 }

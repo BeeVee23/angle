@@ -19,22 +19,14 @@ IndexRangeCache::IndexRangeCache() {}
 
 IndexRangeCache::~IndexRangeCache() {}
 
-void IndexRangeCache::addRange(DrawElementsType type,
-                               size_t offset,
-                               size_t count,
-                               bool primitiveRestartEnabled,
-                               const IndexRange &range)
+void IndexRangeCache::addRange(IndexRangeKey key, const IndexRange &range)
 {
-    mIndexRangeCache[IndexRangeKey(type, offset, count, primitiveRestartEnabled)] = range;
+    mIndexRangeCache[key] = range;
 }
 
-bool IndexRangeCache::findRange(DrawElementsType type,
-                                size_t offset,
-                                size_t count,
-                                bool primitiveRestartEnabled,
-                                IndexRange *outRange) const
+bool IndexRangeCache::findRange(IndexRangeKey key, IndexRange *outRange) const
 {
-    auto i = mIndexRangeCache.find(IndexRangeKey(type, offset, count, primitiveRestartEnabled));
+    auto i = mIndexRangeCache.find(key);
     if (i != mIndexRangeCache.end())
     {
         if (outRange)
@@ -81,18 +73,7 @@ void IndexRangeCache::clear()
     mIndexRangeCache.clear();
 }
 
-IndexRangeCache::IndexRangeKey::IndexRangeKey()
-    : IndexRangeCache::IndexRangeKey(DrawElementsType::InvalidEnum, 0, 0, false)
-{}
-
-IndexRangeCache::IndexRangeKey::IndexRangeKey(DrawElementsType type_,
-                                              size_t offset_,
-                                              size_t count_,
-                                              bool primitiveRestartEnabled_)
-    : type(type_), offset(offset_), count(count_), primitiveRestartEnabled(primitiveRestartEnabled_)
-{}
-
-bool IndexRangeCache::IndexRangeKey::operator<(const IndexRangeKey &rhs) const
+bool IndexRangeKey::operator<(const IndexRangeKey &rhs) const
 {
     if (type != rhs.type)
     {
@@ -106,11 +87,7 @@ bool IndexRangeCache::IndexRangeKey::operator<(const IndexRangeKey &rhs) const
     {
         return count < rhs.count;
     }
-    if (primitiveRestartEnabled != rhs.primitiveRestartEnabled)
-    {
-        return primitiveRestartEnabled;
-    }
-    return false;
+    return primitiveRestartEnabled < rhs.primitiveRestartEnabled;
 }
 
 }  // namespace gl

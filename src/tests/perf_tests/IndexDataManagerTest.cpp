@@ -184,8 +184,10 @@ void IndexDataManagerPerfTest::step()
     gl::IndexRange indexRange;
     for (unsigned int iteration = 0; iteration < kIterationsPerStep; ++iteration)
     {
-        (void)mIndexBuffer.getIndexRange(nullptr, gl::DrawElementsType::UnsignedShort, 0,
-                                         mIndexCount, false, &indexRange);
+        (void)mIndexBuffer.getIndexRange(
+            nullptr,
+            {gl::DrawElementsType::UnsignedShort, 0, static_cast<size_t>(mIndexCount), false},
+            &indexRange);
         (void)mIndexDataManager.prepareIndexData(nullptr, gl::DrawElementsType::UnsignedShort,
                                                  gl::DrawElementsType::UnsignedShort, mIndexCount,
                                                  &mIndexBuffer, nullptr, &translatedIndexData);

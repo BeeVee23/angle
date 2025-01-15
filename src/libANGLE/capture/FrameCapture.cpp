@@ -6735,8 +6735,8 @@ void FrameCaptureShared::maybeCaptureDrawElementsClientData(const gl::Context *c
     if (elementArrayBuffer)
     {
         size_t offset = reinterpret_cast<size_t>(indices);
-        (void)elementArrayBuffer->getIndexRange(context, drawElementsType, offset, count, restart,
-                                                &indexRange);
+        (void)elementArrayBuffer->getIndexRange(
+            context, {drawElementsType, offset, static_cast<size_t>(count), restart}, &indexRange);
     }
     else
     {
