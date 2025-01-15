@@ -188,6 +188,12 @@ class TextureState final : private angle::NonCopyable
 
     const std::string &getLabel() const { return mLabel; }
 
+    void initializeBoundToEGLImageState();
+
+    bool hasBeenBoundToEGLImage(const ImageIndex index) const;
+
+    void setBoundToEGLImage(const ImageIndex index, const bool isBound);
+
     gl::TilingMode getTilingMode() const { return mTilingMode; }
 
     bool isInternalIncompleteTexture() const { return mIsInternalIncompleteTexture; }
@@ -226,6 +232,8 @@ class TextureState final : private angle::NonCopyable
     void clearImageDesc(TextureTarget target, size_t level);
     void clearImageDescs();
 
+    GLuint getStateIndex(const ImageIndex index) const;
+
     const TextureType mType;
 
     SwizzleState mSwizzleState;
@@ -259,6 +267,7 @@ class TextureState final : private angle::NonCopyable
 
     bool mRenderabilityValidation;
 
+    std::vector<bool> mHasBeenBoundToEGLImage;
     // GL_EXT_memory_object
     gl::TilingMode mTilingMode;
 
@@ -385,6 +394,7 @@ class Texture final : public RefCountObject<TextureID>,
     void setUsage(const Context *context, GLenum usage);
     GLenum getUsage() const;
 
+    void bindToEGLImage(const ImageIndex index, const bool isBound) override;
     void setProtectedContent(Context *context, bool hasProtectedContent);
     bool hasProtectedContent() const override;
     bool hasFoveatedRendering() const override { return isFoveationEnabled(); }
