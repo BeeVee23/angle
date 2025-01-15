@@ -15,6 +15,7 @@
 #include <string.h>
 #include <algorithm>
 #include <limits>
+#include <ostream>
 
 #include <anglebase/numerics/safe_math.h>
 
@@ -882,6 +883,13 @@ struct IndexRange
     // Number of non-primitive restart indices
     size_t vertexIndexCount;
 };
+
+inline bool operator==(const IndexRange &a, const IndexRange &b)
+{
+    return a.start == b.start && a.end == b.end && a.vertexIndexCount == b.vertexIndexCount;
+}
+
+std::ostream &operator<<(std::ostream &s, const IndexRange &a);
 
 // Combine a floating-point value representing a mantissa (x) and an integer exponent (exp) into a
 // floating-point value. As in GLSL ldexp() built-in.

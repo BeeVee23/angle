@@ -80,4 +80,10 @@ void convert999E5toRGBFloats(unsigned int input, float *red, float *green, float
     *blue  = inputData->B * pow2_exp;
 }
 
+std::ostream &operator<<(std::ostream &s, const IndexRange &a)
+{
+    s << "[" << a.start << ", " << a.end << "] count:" << a.vertexIndexCount;
+    return s;
+}
+
 }  // namespace gl
