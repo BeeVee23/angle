@@ -205,4 +205,33 @@ TEST(Utilities, ConstStrLen)
     EXPECT_EQ(3u, n2);
 }
 
+// Tests gl::ComputeIndexRange().
+TEST(Utilities, IndexRanges)
+{
+    uint8_t vertices1[] = {1, 2, 3, 4, 0xff, 6, 5, 7, 10, 0xff, 0xff, 0xff, 9, 8, 0xff};
+    constexpr auto b    = gl::DrawElementsType::UnsignedByte;
+    EXPECT_EQ(ComputeIndexRange(b, vertices1, 1, true), gl::IndexRange(1, 1, 1));
+    EXPECT_EQ(ComputeIndexRange(b, vertices1, 1, false), gl::IndexRange(1, 1, 1));
+    EXPECT_EQ(ComputeIndexRange(b, vertices1, 2, true), gl::IndexRange(1, 2, 2));
+    EXPECT_EQ(ComputeIndexRange(b, vertices1, 2, false), gl::IndexRange(1, 2, 2));
+    EXPECT_EQ(ComputeIndexRange(b, vertices1, 4, true), gl::IndexRange(1, 4, 4));
+    EXPECT_EQ(ComputeIndexRange(b, vertices1, 4, false), gl::IndexRange(1, 4, 4));
+    EXPECT_EQ(ComputeIndexRange(b, vertices1, 5, true), gl::IndexRange(1, 4, 4));
+    EXPECT_EQ(ComputeIndexRange(b, vertices1, 5, false), gl::IndexRange(1, 255, 5));
+    EXPECT_EQ(ComputeIndexRange(b, vertices1, 15, true), gl::IndexRange(1, 10, 10));
+    EXPECT_EQ(ComputeIndexRange(b, vertices1, 15, false), gl::IndexRange(1, 255, 15));
+
+    uint8_t vertices2[] = {
+        0xff,
+        0xff,
+        2,
+    };
+    EXPECT_EQ(ComputeIndexRange(b, vertices2, 1, true), gl::IndexRange(0, 0, 0));
+    EXPECT_EQ(ComputeIndexRange(b, vertices2, 1, false), gl::IndexRange(255, 255, 1));
+    EXPECT_EQ(ComputeIndexRange(b, vertices2, 2, true), gl::IndexRange(0, 0, 0));
+    EXPECT_EQ(ComputeIndexRange(b, vertices2, 2, false), gl::IndexRange(255, 255, 2));
+    EXPECT_EQ(ComputeIndexRange(b, vertices2, 3, true), gl::IndexRange(2, 2, 1));
+    EXPECT_EQ(ComputeIndexRange(b, vertices2, 3, false), gl::IndexRange(2, 255, 3));
+}
+
 }  // anonymous namespace
