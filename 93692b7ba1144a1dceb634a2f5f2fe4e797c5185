@@ -70,6 +70,24 @@
       "parentUuid": "c5def200_1f87460f",
       "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f2b744_20a1d1dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-01-15T08:31:41Z",
+      "side": 1,
+      "message": "Hi Amirali,\nDo you suggest skipping the `ClearCubeMapArray` on Win/Intel/OpenGL, as well as `GL_RGB9_E5`?\n\n\u003e I also saw some tests flake on the Linux bot (e.g., in Patch Set 2).\n\nCould you please provide more details? Like, what kind of flake on the Linux.",
+      "parentUuid": "67a14d62_de7d023f",
+      "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
