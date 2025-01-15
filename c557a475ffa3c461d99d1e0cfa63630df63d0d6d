@@ -39,6 +39,30 @@
       },
       "revId": "c557a475ffa3c461d99d1e0cfa63630df63d0d6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340bc2ca_0026d6ab",
+        "filename": "doc/ContributingCode.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-15T04:02:59Z",
+      "side": 1,
+      "message": "Oops, done. Also fixed a typo in the new file\u0027s name",
+      "parentUuid": "66717ea6_a0f47bbb",
+      "range": {
+        "startLine": 250,
+        "startChar": 72,
+        "endLine": 250,
+        "endChar": 94
+      },
+      "revId": "c557a475ffa3c461d99d1e0cfa63630df63d0d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
