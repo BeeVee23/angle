@@ -16,6 +16,24 @@
       "message": "i cant land this for some reason (maybe missing a +1)?",
       "revId": "abf643fd59e999c30aadb2fe871432fcf6259680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f54106_eea621ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-15T03:55:46Z",
+      "side": 1,
+      "message": "Sorry please bear with us, we\u0027re working on restoring non-Googler behavior to what was there before. Right now, it expects two Googlers to approve this, which is lol.\n\nSoon!",
+      "parentUuid": "5a1eaaf2_1586a81e",
+      "revId": "abf643fd59e999c30aadb2fe871432fcf6259680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
