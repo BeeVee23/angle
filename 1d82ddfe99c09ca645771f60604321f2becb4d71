@@ -312,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "417fb4b8_43b4d86d",
+        "filename": "src/tests/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-15T01:40:28Z",
+      "side": 1,
+      "message": "We looked into this and recommendations are to keep the activities in separate files.",
+      "parentUuid": "bbc6307f_2d9c06ec",
+      "range": {
+        "startLine": 60,
+        "startChar": 78,
+        "endLine": 60,
+        "endChar": 99
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86715142_955f224f",
@@ -396,6 +420,30 @@
       "side": 1,
       "message": "`FindTestDataPath` is used to find the path of a file already present. This part of code creates the file. I can have this file created in java code inside `AndroidWindow::GetApplicationDirectory() + \"/chromium_tests_root\"` and then use `FindTestDataPath` to open this file and add information. Will that work?",
       "parentUuid": "c5d05a2d_163f7c59",
+      "range": {
+        "startLine": 398,
+        "startChar": 22,
+        "endLine": 398,
+        "endChar": 56
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929e9a0e_2d736321",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-15T01:40:28Z",
+      "side": 1,
+      "message": "Can you use `GetApplicationDirectory`here?  That should return `/data/data/com.android.angle.test` on Android and you can append `/files/`.  Then this becomes a cross platform helper.",
+      "parentUuid": "125a24ab_045a101f",
       "range": {
         "startLine": 398,
         "startChar": 22,
@@ -667,6 +715,30 @@
       "side": 1,
       "message": "From what I have read till now (https://developer.android.com/ndk/reference/group/asset).\nI might need to pass AssetManager to the native code and then use `AAssetManager_openDir` to get `AAssetDir`. This dir needs to be added to `searchPaths[]` in `FindTestDataPath()`. This seemed like a better way to do it. Let me know if I should try the `AAssetManager` way.",
       "parentUuid": "7e2d2dad_57ca4ade",
+      "range": {
+        "startLine": 130,
+        "startChar": 28,
+        "endLine": 130,
+        "endChar": 46
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84b6e76_108b22d1",
+        "filename": "src/tests/test_utils/runner/android/java/src/com/android/angle/test/BenchmarkAngleUnitTestActivity.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-15T01:40:28Z",
+      "side": 1,
+      "message": "Sounds good to me, can be done as a follow up.",
+      "parentUuid": "3860f0bf_b43be077",
       "range": {
         "startLine": 130,
         "startChar": 28,

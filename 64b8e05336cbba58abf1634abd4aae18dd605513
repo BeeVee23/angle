@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d3cfe2_84156806",
+        "filename": "doc/StandaloneBenchmark.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-15T01:40:28Z",
+      "side": 1,
+      "message": "To reduce maintenance, rather than repeat this from restricted_traces/README.md, can you link directly to it and say \"Follow the \u0027Accessing the traces\u0027 section and then return to this document\"?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "64b8e05336cbba58abf1634abd4aae18dd605513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e543b4_9ce94526",
+        "filename": "doc/StandaloneBenchmark.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-15T01:40:28Z",
+      "side": 1,
+      "message": "There shouldn\u0027t be any need for root.  If you do need root, let\u0027s fix that.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "64b8e05336cbba58abf1634abd4aae18dd605513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a085d5_ce018633",
+        "filename": "doc/StandaloneBenchmark.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-15T01:40:28Z",
+      "side": 1,
+      "message": "Doesn\u0027t have to be in this CL, but we should figure out how to give it a better name and icon.",
+      "range": {
+        "startLine": 92,
+        "startChar": 46,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "64b8e05336cbba58abf1634abd4aae18dd605513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bde4b52_9ec4ac0b",
+        "filename": "doc/StandaloneBenchmark.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-15T01:40:28Z",
+      "side": 1,
+      "message": "Can you reword this for clarity?  IIUC:\n\n```\nOnce all the traces listed in `angle_standalone_benchmark_traces` are finished, the app will generate `traces_fps.txt`.\n\nIf you specified `angle_standalone_benchmark_goldens_dir` in your GN args, it will also generate `traces_img_comp.txt`.\n\nOutput will be placed on the device in \"/data/data/com.android.angle.test/files/\"\n```\nFeel free to tweak or reword.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 273
+      },
+      "revId": "64b8e05336cbba58abf1634abd4aae18dd605513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3057fa6_9031a833",
+        "filename": "src/tests/perf_tests/ANGLEPerfTestArgs.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-15T01:40:28Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 187,
+        "startChar": 28,
+        "endLine": 187,
+        "endChar": 62
+      },
+      "revId": "64b8e05336cbba58abf1634abd4aae18dd605513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a1fded_47918fa1",
+        "filename": "src/tests/test_utils/runner/android/java/StandaloneBenchmarkAndroidManifest.xml.jinja2",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-15T01:40:28Z",
+      "side": 1,
+      "message": "It looks like this is the only difference between the manifest files.  Ideally we could change this using a variable instead, similar to `native_library_name` below.\n```\nandroid:name\u003d\"{{ activity_name }}\"\n```\nBut, since this is consumed by a template we don\u0027t control (link below), we\u0027re kind of stuck with the variables it uses.  The best solution would be to create new template just for this use model, but that\u0027s probably too much work right now.  Might make sense for a later step when you want a custom APK per trace.\n\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:build/config/android/rules.gni;l\u003d3882?q\u003dnative_library_name\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 61
+      },
+      "revId": "64b8e05336cbba58abf1634abd4aae18dd605513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
