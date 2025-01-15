@@ -16,7 +16,7 @@
       },
       "applicabilityExpressionResult": {},
       "submittabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"((uploaderin:cria/project-angle-committers AND label:Code-Review=MAX,user=non_uploader) OR (label:Code-Review=1,count>=1 AND label:Code-Review=2,count>=1) OR (label:Code-Review=2,count>=2)) AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":["uploaderin:cria/project-angle-committers"],"failingAtoms":["label:Code-Review=MIN","label:Code-Review=MAX,user=non_uploader","label:Code-Review=1,count>=1","label:Code-Review=2,count>=1","label:Code-Review=2,count>=2"]}
+        "value": {"expression":{"expressionString":"((uploaderin:cria/project-angle-committers AND label:Code-Review=MAX,user=non_uploader) OR (label:Code-Review=1,count>=1 AND label:Code-Review=2,count>=1) OR (label:Code-Review=2,count>=2)) AND -label:Code-Review=MIN"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["label:Code-Review=MAX,user=non_uploader","uploaderin:cria/project-angle-committers","label:Code-Review=2,count>=1"],"failingAtoms":["label:Code-Review=MIN","label:Code-Review=1,count>=1","label:Code-Review=2,count>=2"]}
       },
       "overrideExpressionResult": {},
       "patchSetCommitId": "54b579742cd9dd0da47a35876b6fb4ef2988b6d8",
