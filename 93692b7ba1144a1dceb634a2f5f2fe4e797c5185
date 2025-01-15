@@ -88,6 +88,24 @@
       "parentUuid": "67a14d62_de7d023f",
       "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9608570a_b59f020d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-15T20:58:14Z",
+      "side": 1,
+      "message": "Hello,\nI believe we can skip `ClearCubeMapArray` for Win/Intel/OpenGL. Regarding the unrenderable tests, they fail on Intel due to the the `GL_RGB9_E5` formats, but should otherwise pass. We could either:\n* skip the unrenderable tests completely on Win/Intel/OpenGL; or\n* separate `GL_RGB9_E5` from the rest of the formats and test them separately, and then skip the `GL_RGB9_E5` tests for Win/Intel/OpenGL.\n\n\u003e Could you please provide more details? Like, what kind of flake on the Linux.\n\nIn patch set 2, I saw the Linux bot fail the following test once on Intel due to pixel mismatch: `ClearTextureEXTTestES31Unrenderable.Clear3D/ES3_1_OpenGL` (attempt 2)\n* http://ci.chromium.org/b/8725832128648646017\n\nHowever, it passed after retry, and it seems to be passing in the current patch set.",
+      "parentUuid": "20f2b744_20a1d1dc",
+      "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
