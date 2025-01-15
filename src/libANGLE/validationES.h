@@ -16,6 +16,7 @@
 #include "libANGLE/ErrorStrings.h"
 #include "libANGLE/Framebuffer.h"
 #include "libANGLE/VertexArray.h"
+#include "libANGLE/VertexArray.inl.h"
 
 #include <GLES2/gl2.h>
 #include <GLES3/gl3.h>
