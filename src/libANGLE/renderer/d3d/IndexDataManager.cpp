@@ -302,7 +302,7 @@ angle::Result GetIndexTranslationDestType(const gl::Context *context,
         gl::IndexRange indexRange;
         ANGLE_TRY(context->getState().getVertexArray()->getIndexRange(
             context, indexType, indexCount, indices, &indexRange));
-        if (indexRange.end == gl::GetPrimitiveRestartIndex(indexType))
+        if (indexRange.end() == gl::GetPrimitiveRestartIndex(indexType))
         {
             *destTypeOut = gl::DrawElementsType::UnsignedInt;
             return angle::Result::Continue;
