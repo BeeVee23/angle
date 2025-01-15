@@ -57,6 +57,8 @@ constexpr angle::PackedEnumMap<webgpu::RenderPassClosureReason, const char *>
          "Render pass closed due to index buffer read back for streamed client data"},
         {webgpu::RenderPassClosureReason::VertexArrayStreaming,
          "Render pass closed for uploading streamed client data"},
+        {webgpu::RenderPassClosureReason::VertexArrayLineLoop,
+         "Render pass closed for line loop emulation"},
     }};
 
 }  // namespace
@@ -272,9 +274,13 @@ angle::Result ContextWgpu::drawElements(const gl::Context *context,
                                         gl::DrawElementsType type,
                                         const void *indices)
 {
+    uint32_t firstVertex = 0;
+    uint32_t indexCount  = 0;
     if (mode == gl::PrimitiveMode::LineLoop)
     {
-        UNIMPLEMENTED();
+        ANGLE_TRY(setupLineLoopDraw(context, mode, 0, count, 1, type, indices, 0, &indexCount,
+                                    &firstVertex));
+        mCommandBuffer.drawIndexed(indexCount, 1, firstVertex, 0, 0);
         return angle::Result::Continue;
     }
     else if (mode == gl::PrimitiveMode::TriangleFan)
@@ -283,7 +289,6 @@ angle::Result ContextWgpu::drawElements(const gl::Context *context,
         return angle::Result::Continue;
     }
 
-    uint32_t firstVertex = 0;
     ANGLE_TRY(setupDraw(context, mode, 0, count, 1, type, indices, 0, &firstVertex));
     mCommandBuffer.drawIndexed(static_cast<uint32_t>(count), 1, firstVertex, 0, 0);
     return angle::Result::Continue;
@@ -296,9 +301,14 @@ angle::Result ContextWgpu::drawElementsBaseVertex(const gl::Context *context,
                                                   const void *indices,
                                                   GLint baseVertex)
 {
+    uint32_t firstVertex = 0;
+    uint32_t indexCount  = 0;
     if (mode == gl::PrimitiveMode::LineLoop)
     {
-        UNIMPLEMENTED();
+        ANGLE_TRY(setupLineLoopDraw(context, mode, 0, count, 1, type, indices, baseVertex,
+                                    &indexCount, &firstVertex));
+        mCommandBuffer.drawIndexed(indexCount, 1, firstVertex, static_cast<uint32_t>(baseVertex),
+                                   0);
         return angle::Result::Continue;
     }
     else if (mode == gl::PrimitiveMode::TriangleFan)
@@ -307,7 +317,6 @@ angle::Result ContextWgpu::drawElementsBaseVertex(const gl::Context *context,
         return angle::Result::Continue;
     }
 
-    uint32_t firstVertex = 0;
     ANGLE_TRY(setupDraw(context, mode, 0, count, 1, type, indices, baseVertex, &firstVertex));
     mCommandBuffer.drawIndexed(static_cast<uint32_t>(count), 1, firstVertex,
                                static_cast<uint32_t>(baseVertex), 0);
@@ -321,9 +330,13 @@ angle::Result ContextWgpu::drawElementsInstanced(const gl::Context *context,
                                                  const void *indices,
                                                  GLsizei instances)
 {
+    uint32_t firstVertex = 0;
+    uint32_t indexCount  = 0;
     if (mode == gl::PrimitiveMode::LineLoop)
     {
-        UNIMPLEMENTED();
+        ANGLE_TRY(setupLineLoopDraw(context, mode, 0, count, instances, type, indices, 0,
+                                    &indexCount, &firstVertex));
+        mCommandBuffer.drawIndexed(indexCount, static_cast<uint32_t>(instances), firstVertex, 0, 0);
         return angle::Result::Continue;
     }
     else if (mode == gl::PrimitiveMode::TriangleFan)
@@ -332,7 +345,6 @@ angle::Result ContextWgpu::drawElementsInstanced(const gl::Context *context,
         return angle::Result::Continue;
     }
 
-    uint32_t firstVertex = 0;
     ANGLE_TRY(setupDraw(context, mode, 0, count, instances, type, indices, 0, &firstVertex));
     mCommandBuffer.drawIndexed(static_cast<uint32_t>(count), static_cast<uint32_t>(instances),
                                firstVertex, 0, 0);
@@ -347,9 +359,14 @@ angle::Result ContextWgpu::drawElementsInstancedBaseVertex(const gl::Context *co
                                                            GLsizei instances,
                                                            GLint baseVertex)
 {
+    uint32_t firstVertex = 0;
+    uint32_t indexCount  = 0;
     if (mode == gl::PrimitiveMode::LineLoop)
     {
-        UNIMPLEMENTED();
+        ANGLE_TRY(setupLineLoopDraw(context, mode, 0, count, instances, type, indices, baseVertex,
+                                    &indexCount, &firstVertex));
+        mCommandBuffer.drawIndexed(indexCount, static_cast<uint32_t>(instances), firstVertex,
+                                   static_cast<uint32_t>(baseVertex), 0);
         return angle::Result::Continue;
     }
     else if (mode == gl::PrimitiveMode::TriangleFan)
@@ -358,7 +375,6 @@ angle::Result ContextWgpu::drawElementsInstancedBaseVertex(const gl::Context *co
         return angle::Result::Continue;
     }
 
-    uint32_t firstVertex = 0;
     ANGLE_TRY(
         setupDraw(context, mode, 0, count, instances, type, indices, baseVertex, &firstVertex));
     mCommandBuffer.drawIndexed(static_cast<uint32_t>(count), static_cast<uint32_t>(instances),
@@ -375,9 +391,15 @@ angle::Result ContextWgpu::drawElementsInstancedBaseVertexBaseInstance(const gl:
                                                                        GLint baseVertex,
                                                                        GLuint baseInstance)
 {
+    uint32_t firstVertex = 0;
+    uint32_t indexCount  = 0;
     if (mode == gl::PrimitiveMode::LineLoop)
     {
-        UNIMPLEMENTED();
+        ANGLE_TRY(setupLineLoopDraw(context, mode, 0, count, instances, type, indices, baseVertex,
+                                    &indexCount, &firstVertex));
+        mCommandBuffer.drawIndexed(indexCount, static_cast<uint32_t>(instances), firstVertex,
+                                   static_cast<uint32_t>(baseVertex),
+                                   static_cast<uint32_t>(baseInstance));
         return angle::Result::Continue;
     }
     else if (mode == gl::PrimitiveMode::TriangleFan)
@@ -386,7 +408,6 @@ angle::Result ContextWgpu::drawElementsInstancedBaseVertexBaseInstance(const gl:
         return angle::Result::Continue;
     }
 
-    uint32_t firstVertex = 0;
     ANGLE_TRY(
         setupDraw(context, mode, 0, count, instances, type, indices, baseVertex, &firstVertex));
     mCommandBuffer.drawIndexed(static_cast<uint32_t>(count), static_cast<uint32_t>(instances),
@@ -1040,7 +1061,9 @@ angle::Result ContextWgpu::setupDraw(const gl::Context *context,
     }
 
     const void *adjustedIndicesPtr = indices;
-    if (mState.areClientArraysEnabled())
+    // `setupLineLoopDraw` syncs client arrays separately for line loops, it is not necessary to
+    // duplicate it here.
+    if (mState.areClientArraysEnabled() && mode != gl::PrimitiveMode::LineLoop)
     {
         VertexArrayWgpu *vertexArrayWgpu = GetImplAs<VertexArrayWgpu>(mState.getVertexArray());
         ANGLE_TRY(vertexArrayWgpu->syncClientArrays(
@@ -1127,6 +1150,29 @@ angle::Result ContextWgpu::setupDraw(const gl::Context *context,
     }
 
     return angle::Result::Continue;
+}
+
+angle::Result ContextWgpu::setupLineLoopDraw(const gl::Context *context,
+                                             gl::PrimitiveMode mode,
+                                             GLint firstVertexOrInvalid,
+                                             GLsizei vertexOrIndexCount,
+                                             GLsizei instanceCount,
+                                             gl::DrawElementsType indexTypeOrInvalid,
+                                             const void *indices,
+                                             GLint baseVertex,
+                                             uint32_t *indexCountOut,
+                                             uint32_t *outFirstIndex)
+{
+    VertexArrayWgpu *vertexArrayWgpu = GetImplAs<VertexArrayWgpu>(mState.getVertexArray());
+
+    ANGLE_TRY(vertexArrayWgpu->handleLineLoop(context, firstVertexOrInvalid, vertexOrIndexCount,
+                                              indexTypeOrInvalid, indices, indexCountOut));
+    mCurrentIndexBufferType = indexTypeOrInvalid != gl::DrawElementsType::InvalidEnum
+                                  ? indexTypeOrInvalid
+                                  : gl::DrawElementsType::UnsignedInt;
+
+    return setupDraw(context, mode, firstVertexOrInvalid, vertexOrIndexCount, instanceCount,
+                     indexTypeOrInvalid, indices, baseVertex, outFirstIndex);
 }
 
 angle::Result ContextWgpu::handleDirtyRenderPipelineDesc(DirtyBits::Iterator *dirtyBitsIterator)
