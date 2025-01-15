@@ -633,6 +633,48 @@ GLuint TextureState::getEnabledLevelCount() const
     return levelCount;
 }
 
+void TextureState::initializeBoundToEGLImageState()
+{
+    GLuint levels, stateSize;
+    const gl::ImageDesc *firstLevelDesc = &getBaseLevelDesc();
+
+    levels = getMipmapMaxLevel() - getEffectiveBaseLevel() + 1;
+    if (mType == TextureType::CubeMap)
+    {
+        stateSize = levels * 6;
+    }
+    else
+    {
+        stateSize = levels * firstLevelDesc->size.depth;
+    }
+
+    if (stateSize != mHasBeenBoundToEGLImage.size())
+    {
+        mHasBeenBoundToEGLImage.resize(stateSize, false);
+    }
+    else
+    {
+        mHasBeenBoundToEGLImage.assign(mHasBeenBoundToEGLImage.size(), false);
+    }
+}
+
+bool TextureState::hasBeenBoundToEGLImage(const ImageIndex index) const
+{
+    if (mHasBeenBoundToEGLImage.empty())
+    {
+        return true;
+    }
+    else
+    {
+        return mHasBeenBoundToEGLImage[getStateIndex(index)];
+    }
+}
+
+void TextureState::setBoundToEGLImage(const ImageIndex index, const bool isBound)
+{
+    mHasBeenBoundToEGLImage[getStateIndex(index)] = isBound;
+}
+
 ImageDesc::ImageDesc()
     : ImageDesc(Extents(0, 0, 0), Format::Invalid(), 0, GL_TRUE, InitState::Initialized)
 {}
@@ -771,6 +813,30 @@ void TextureState::clearImageDescs()
     {
         mImageDescs[descIndex] = ImageDesc();
     }
+}
+
+GLuint TextureState::getStateIndex(const ImageIndex index) const
+{
+    GLint stateIndex = 0;
+    GLint level      = index.getLevelIndex();
+    GLint layer      = index.getLayerIndex();
+    switch (mType)
+    {
+        case TextureType::_2D:
+            stateIndex = level;
+            break;
+        case TextureType::_3D:
+            ASSERT(!mImageDescs.empty());
+            stateIndex = level * mImageDescs[0].size.depth + layer;
+            break;
+        case TextureType::CubeMap:
+            stateIndex = level * 6 + layer;
+            break;
+        default:
+            break;
+    }
+
+    return stateIndex;
 }
 
 TextureBufferContentsObservers::TextureBufferContentsObservers(Texture *texture) : mTexture(texture)
@@ -1133,6 +1199,11 @@ GLenum Texture::getUsage() const
     return mState.mUsage;
 }
 
+void Texture::bindToEGLImage(const ImageIndex index, const bool isBound)
+{
+    mState.setBoundToEGLImage(index, isBound);
+}
+
 void Texture::setProtectedContent(Context *context, bool hasProtectedContent)
 {
     mState.mHasProtectedContent = hasProtectedContent;
@@ -1363,6 +1434,12 @@ angle::Result Texture::setImage(Context *context,
 
     signalDirtyStorage(initState);
 
+    if (level == 0 && ((mState.mType == TextureType::_2D || mState.mType == TextureType::_3D) ||
+                       (mState.mType == TextureType::CubeMap && mState.isCubeComplete())))
+    {
+        mState.initializeBoundToEGLImageState();
+    }
+
     return angle::Result::Continue;
 }
 
@@ -1418,6 +1495,12 @@ angle::Result Texture::setCompressedImage(Context *context,
     InitState initState = DetermineInitState(context, unpackBuffer, pixels);
     mState.setImageDesc(target, level, ImageDesc(size, Format(internalFormat), initState));
     signalDirtyStorage(initState);
+
+    if (level == 0 && ((mState.mType == TextureType::_2D || mState.mType == TextureType::_3D) ||
+                       (mState.mType == TextureType::CubeMap && mState.isCubeComplete())))
+    {
+        mState.initializeBoundToEGLImageState();
+    }
 
     return angle::Result::Continue;
 }
@@ -1518,6 +1601,11 @@ angle::Result Texture::copyImage(Context *context,
 
     // Because this could affect the texture storage we might need to init other layers/levels.
     signalDirtyStorage(initState);
+    if (level == 0 && ((mState.mType == TextureType::_2D || mState.mType == TextureType::_3D) ||
+                       (mState.mType == TextureType::CubeMap && mState.isCubeComplete())))
+    {
+        mState.initializeBoundToEGLImageState();
+    }
 
     return angle::Result::Continue;
 }
@@ -1580,6 +1668,11 @@ angle::Result Texture::copyRenderbufferSubData(Context *context,
                                                 srcDepth));
 
     signalDirtyStorage(InitState::Initialized);
+    if (dstLevel == 0 && ((mState.mType == TextureType::_2D || mState.mType == TextureType::_3D) ||
+                          (mState.mType == TextureType::CubeMap && mState.isCubeComplete())))
+    {
+        mState.initializeBoundToEGLImageState();
+    }
 
     return angle::Result::Continue;
 }
@@ -1603,6 +1696,11 @@ angle::Result Texture::copyTextureSubData(Context *context,
                                            srcDepth));
 
     signalDirtyStorage(InitState::Initialized);
+    if (dstLevel == 0 && ((mState.mType == TextureType::_2D || mState.mType == TextureType::_3D) ||
+                          (mState.mType == TextureType::CubeMap && mState.isCubeComplete())))
+    {
+        mState.initializeBoundToEGLImageState();
+    }
 
     return angle::Result::Continue;
 }
