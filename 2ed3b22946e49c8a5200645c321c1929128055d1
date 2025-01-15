@@ -70,6 +70,24 @@
       "parentUuid": "72f1548f_16ec92ba",
       "revId": "2ed3b22946e49c8a5200645c321c1929128055d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f00a328_bbf24f5b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-15T14:59:36Z",
+      "side": 1,
+      "message": "Looks much better 😊",
+      "parentUuid": "59cefcd0_e2b525bf",
+      "revId": "2ed3b22946e49c8a5200645c321c1929128055d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
