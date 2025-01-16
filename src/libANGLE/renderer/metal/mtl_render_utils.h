@@ -764,6 +764,12 @@ uint32_t GenerateLineStripIndicesFromLineLoopIndicies(const T *indices,
                                                       bool primitiveRestartEnabled,
                                                       uint32_t *dstIndices);
 
+template <typename T>
+uint32_t GenerateTriangleIndicesFromFanIndices(const T *indices,
+                                               uint32_t count,
+                                               bool primitiveRestartEnabled,
+                                               uint32_t *dstIndices);
+
 }  // namespace mtl
 }  // namespace rx
 
