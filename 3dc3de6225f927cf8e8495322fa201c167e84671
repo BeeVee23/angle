@@ -159,6 +159,30 @@
       },
       "revId": "3dc3de6225f927cf8e8495322fa201c167e84671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9256f0c0_7f14be0c",
+        "filename": "gni/angle.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2025-01-16T19:00:33Z",
+      "side": 1,
+      "message": "I\u0027ve pushed https://crrev.com/c/6180597 but if you prefer could also revert this and resubmit it with the fix as a clean patch?",
+      "parentUuid": "5c5ba316_6df8c615",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 25
+      },
+      "revId": "3dc3de6225f927cf8e8495322fa201c167e84671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
