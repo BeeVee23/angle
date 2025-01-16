@@ -460,6 +460,7 @@ class WindowSurfaceVk : public SurfaceVk
     angle::FormatID getActualFormatID(vk::Renderer *renderer);
 
     void setDesiredSwapchainPresentMode(vk::PresentMode presentMode);
+    void setDesiredSwapchainPresentMode(EGLint swapInterval);
     vk::PresentMode getDesiredSwapchainPresentMode() const;
 
     std::vector<vk::PresentMode> mPresentModes;

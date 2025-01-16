@@ -1341,7 +1341,7 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
 
     // Select appropriate present mode based on vsync parameter. Default to 1 (FIFO), though it
     // will get clamped to the min/max values specified at display creation time.
-    setSwapInterval(displayVk, mState.getPreferredSwapInterval());
+    setSwapInterval(displayVk, mState.swapInterval);
 
     if (!updateColorSpace(displayVk))
     {
@@ -2885,7 +2885,7 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::Context *context)
             ASSERT(semaphore == acquireImageSemaphore);
             if (primaryCommandBuffer.end() != VK_SUCCESS)
             {
-                setDesiredSwapchainPresentMode(vk::PresentMode::FifoKHR);
+                setDesiredSwapchainPresentMode(mState.swapInterval);
                 return VK_ERROR_OUT_OF_DATE_KHR;
             }
             QueueSerial queueSerial;
@@ -2894,7 +2894,7 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::Context *context)
                                             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
                                             &queueSerial) != angle::Result::Continue)
             {
-                setDesiredSwapchainPresentMode(vk::PresentMode::FifoKHR);
+                setDesiredSwapchainPresentMode(mState.swapInterval);
                 return VK_ERROR_OUT_OF_DATE_KHR;
             }
             mUse.setQueueSerial(queueSerial);
@@ -2972,6 +2972,11 @@ void WindowSurfaceVk::setDesiredSwapchainPresentMode(vk::PresentMode presentMode
     mDesiredSwapchainPresentMode.store(presentMode, std::memory_order_relaxed);
 }
 
+void WindowSurfaceVk::setDesiredSwapchainPresentMode(EGLint swapInterval)
+{
+    setDesiredSwapchainPresentMode(GetDesiredPresentMode(mPresentModes, swapInterval));
+}
+
 vk::PresentMode WindowSurfaceVk::getDesiredSwapchainPresentMode() const
 {
     return mDesiredSwapchainPresentMode.load(std::memory_order_relaxed);
@@ -2980,7 +2985,7 @@ vk::PresentMode WindowSurfaceVk::getDesiredSwapchainPresentMode() const
 void WindowSurfaceVk::setSwapInterval(DisplayVk *displayVk, EGLint interval)
 {
     // Don't let setSwapInterval change presentation mode if using SHARED present.
-    if (isSharedPresentMode())
+    if (isSharedPresentModeDesired())
     {
         return;
     }
@@ -2992,7 +2997,7 @@ void WindowSurfaceVk::setSwapInterval(DisplayVk *displayVk, EGLint interval)
 
     interval = gl::clamp(interval, minSwapInterval, maxSwapInterval);
 
-    setDesiredSwapchainPresentMode(GetDesiredPresentMode(mPresentModes, interval));
+    setDesiredSwapchainPresentMode(interval);
 
     // On the next swap, if the desired present mode is different from the current one, the
     // swapchain will be recreated.
@@ -3344,7 +3349,7 @@ egl::Error WindowSurfaceVk::setRenderBuffer(EGLint renderBuffer)
     }
     else  // EGL_BACK_BUFFER
     {
-        setDesiredSwapchainPresentMode(vk::PresentMode::FifoKHR);
+        setDesiredSwapchainPresentMode(mState.swapInterval);
     }
     return egl::NoError();
 }
