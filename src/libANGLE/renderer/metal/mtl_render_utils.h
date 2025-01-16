@@ -769,6 +769,17 @@ extern template uint32_t GenerateLineStripIndicesFromLineLoopIndicies<uint8_t>(c
                                                                                bool,
                                                                                uint32_t *);
 
+template <typename T>
+uint32_t GenerateTriangleIndicesFromFanIndices(const T *indices,
+                                               uint32_t count,
+                                               bool primitiveRestartEnabled,
+                                               uint32_t *dstIndices);
+
+// Declare an instantiation explicitly for testing.
+extern template uint32_t GenerateTriangleIndicesFromFanIndices<uint8_t>(const uint8_t *,
+                                                                        uint32_t,
+                                                                        bool,
+                                                                        uint32_t *);
 }  // namespace mtl
 }  // namespace rx
 
