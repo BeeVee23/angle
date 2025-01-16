@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5660a680_7e2372c5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-16T09:26:42Z",
+      "side": 1,
+      "message": "For now only moved the `ScopedPrimaryCommandBuffer` class.",
+      "parentUuid": "eb25877f_c8bbc699",
+      "revId": "ca47f0401c7a352be992bfc58b2f594b539e8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d17031db_f7cae980",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
         "patchSetId": 2
@@ -97,6 +115,30 @@
       "side": 1,
       "message": "`vk::DeviceScoped` is only used in `ContextVk` methods, howver `ANGLE_TRY` or erly return is present in all cases. I was thinking to add `vk::DeviceScoped` into all other cases, but decided to keep as is, and maye made a separate change.\n\nBut now I think that it is better to do as Cahrlie suggested - put device inside `ScopedPrimaryCommandBuffer` and do destruction in the destructor. This is to avoid using `vk::DeviceScoped\u003cvk::ScopedPrimaryCommandBuffer\u003e` in all cases and to prevent future errors.",
       "parentUuid": "08cd58b7_faa6e046",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "ca47f0401c7a352be992bfc58b2f594b539e8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c1236a_97d294cb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-16T09:26:42Z",
+      "side": 1,
+      "message": "Combined `DeviceScoped` and `ScopedPrimaryCommandBuffer`.\n\nAlso removed `unlockAndRelease()` method. This is becuase `Renderer::queueSubmitOneOff()` has `ANGLE_TRY` before the `OneOffCommandPool::releaseCommandBuffer()`.",
+      "parentUuid": "c3530ea9_46ab05f3",
       "range": {
         "startLine": 125,
         "startChar": 9,
