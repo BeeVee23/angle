@@ -34,6 +34,24 @@
       "parentUuid": "22f84b3b_2d4f2866",
       "revId": "5cf1400134f9cece1b35ecb2b29672b6b7591181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02cba81e_f140d98d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109505
+      },
+      "writtenOn": "2025-01-16T21:05:18Z",
+      "side": 1,
+      "message": "This is a CIPD package so the version in DEPS is just a CIPD hash and does not identify where the data actually comes from, so doesn\u0027t seem appropriate; this also isn\u0027t mentioned as an option in https://source.chromium.org/chromium/chromium/src/+/main:third_party/README.chromium.template that I was looking at from the bug.\n\nThe Version specified here is the build identifier from Android CI, which is where the files are retrieved from to create the CIPD package (since the system SDK is not included in the normal public distribution of the SDK that Android release).\n\nHappy to change this to something else if it\u0027s more appropriate, though; I\u0027m not that familiar with the requirements here.",
+      "parentUuid": "04c71d86_6f4ffb23",
+      "revId": "5cf1400134f9cece1b35ecb2b29672b6b7591181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
