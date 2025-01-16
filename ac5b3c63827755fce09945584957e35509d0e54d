@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917e13d0_eda5b05c",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3248,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-16T19:32:34Z",
+      "side": 1,
+      "message": "Could you please add an ASSERT about the two modes being compatible (if the extension is exposed) somewhere else? Like right after querying the compatible modes. Then you can reference that ASSERT too in this comment.",
+      "revId": "ac5b3c63827755fce09945584957e35509d0e54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
