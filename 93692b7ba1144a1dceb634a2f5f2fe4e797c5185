@@ -106,6 +106,24 @@
       "parentUuid": "20f2b744_20a1d1dc",
       "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d349e9f_7dbf1163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-01-16T09:27:13Z",
+      "side": 1,
+      "message": "Patchset 6 has following changes:\n- Separate `GL_RGB9_E5`.\n- Skip the `GL_RGB9_E5` and `ClearCubeMapArray` tests.",
+      "parentUuid": "9608570a_b59f020d",
+      "revId": "93692b7ba1144a1dceb634a2f5f2fe4e797c5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
