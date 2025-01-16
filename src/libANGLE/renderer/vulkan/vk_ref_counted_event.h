@@ -240,9 +240,6 @@ class RefCountedEvent final
 
     VkPipelineStageFlags getPipelineStageMask(Renderer *renderer) const;
 
-    VkAccessFlags getBufferReadAccessMask() const;
-    VkAccessFlags getBufferWriteAccessMask() const;
-
   private:
     // Release one reference count to the underline Event object and destroy or recycle the handle
     // to the provided recycler if this is the very last reference.

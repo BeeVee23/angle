@@ -508,6 +508,16 @@ class Renderer : angle::NonCopyable
         return mEventStageAndBarrierDataMap[eventStage].pipelineStageMask;
     }
 
+    VkAccessFlags getBufferReadAccessMask(EventStage eventStage) const
+    {
+        return mEventStageAndBarrierDataMap[eventStage].bufferReadAccessMask;
+    }
+
+    VkAccessFlags getBufferWriteAccessMask(EventStage eventStage) const
+    {
+        return mEventStageAndBarrierDataMap[eventStage].bufferWriteAccessMask;
+    }
+
     const ImageMemoryBarrierData &getImageMemoryBarrierData(ImageLayout layout) const
     {
         return mImageLayoutAndMemoryBarrierDataMap[layout];

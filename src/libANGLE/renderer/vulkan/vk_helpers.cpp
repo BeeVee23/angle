@@ -51,38 +51,164 @@ constexpr VkImageAspectFlags kDepthStencilAspects =
 struct BufferMemoryBarrierData
 {
     VkPipelineStageFlagBits pipelineStageFlagBit;
+    VkAccessFlags readAccessMask;
+    VkAccessFlags writeAccessMask;
     // EventStage::InvalidEnum indicates don't use VkEvent for barrier(i.e., use pipelineBarrier
     // instead)
     EventStage eventStage;
 };
+// clang-format off
 constexpr angle::PackedEnumMap<PipelineStage, BufferMemoryBarrierData> kBufferMemoryBarrierData = {
-    {PipelineStage::TopOfPipe, {VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, EventStage::InvalidEnum}},
-    {PipelineStage::DrawIndirect, {VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT, EventStage::VertexInput}},
-    {PipelineStage::VertexInput, {VK_PIPELINE_STAGE_VERTEX_INPUT_BIT, EventStage::VertexInput}},
-    {PipelineStage::VertexShader, {VK_PIPELINE_STAGE_VERTEX_SHADER_BIT, EventStage::VertexShader}},
-    {PipelineStage::TessellationControl,
-     {VK_PIPELINE_STAGE_TESSELLATION_CONTROL_SHADER_BIT, EventStage::InvalidEnum}},
-    {PipelineStage::TessellationEvaluation,
-     {VK_PIPELINE_STAGE_TESSELLATION_EVALUATION_SHADER_BIT, EventStage::InvalidEnum}},
-    {PipelineStage::GeometryShader,
-     {VK_PIPELINE_STAGE_GEOMETRY_SHADER_BIT, EventStage::InvalidEnum}},
-    {PipelineStage::TransformFeedback,
-     {VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT, EventStage::TransformFeedbackWrite}},
-    {PipelineStage::FragmentShadingRate,
-     {VK_PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR, EventStage::InvalidEnum}},
-    {PipelineStage::EarlyFragmentTest,
-     {VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT, EventStage::InvalidEnum}},
-    {PipelineStage::FragmentShader,
-     {VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, EventStage::FragmentShader}},
-    {PipelineStage::LateFragmentTest,
-     {VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT, EventStage::InvalidEnum}},
-    {PipelineStage::ColorAttachmentOutput,
-     {VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, EventStage::InvalidEnum}},
-    {PipelineStage::ComputeShader,
-     {VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, EventStage::ComputeShader}},
-    {PipelineStage::Transfer, {VK_PIPELINE_STAGE_TRANSFER_BIT, EventStage::InvalidEnum}},
-    {PipelineStage::BottomOfPipe, {VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, EventStage::InvalidEnum}},
-    {PipelineStage::Host, {VK_PIPELINE_STAGE_HOST_BIT, EventStage::InvalidEnum}}};
+    {
+        PipelineStage::TopOfPipe,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+            0,
+            0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::DrawIndirect,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT,
+            VK_ACCESS_INDIRECT_COMMAND_READ_BIT,
+            0,
+            EventStage::VertexInput,
+        },
+    },
+    {
+        PipelineStage::VertexInput,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_VERTEX_INPUT_BIT,
+            VK_ACCESS_VERTEX_ATTRIBUTE_READ_BIT | VK_ACCESS_INDEX_READ_BIT,
+            0,
+            EventStage::VertexInput,
+        },
+    },
+    {
+        PipelineStage::VertexShader,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_VERTEX_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::VertexShader,
+        },
+    },
+    {
+        PipelineStage::TessellationControl,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_TESSELLATION_CONTROL_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::TessellationEvaluation,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_TESSELLATION_EVALUATION_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::GeometryShader,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_GEOMETRY_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::TransformFeedback,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT,
+            VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT,
+            VK_ACCESS_TRANSFORM_FEEDBACK_WRITE_BIT_EXT | VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT |
+                                         VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT,
+            EventStage::TransformFeedbackWrite,
+        },
+    },
+    {
+        PipelineStage::FragmentShadingRate,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::EarlyFragmentTest,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::FragmentShader,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::FragmentShader,
+        },
+    },
+    {
+        PipelineStage::LateFragmentTest,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::ColorAttachmentOutput,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::ComputeShader,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_UNIFORM_READ_BIT,
+            VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
+            EventStage::ComputeShader,
+        },
+    },
+    {
+        PipelineStage::Transfer,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_TRANSFER_BIT,
+            VK_ACCESS_TRANSFER_READ_BIT,
+            VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::BottomOfPipe,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+    {
+        PipelineStage::Host,
+        BufferMemoryBarrierData{
+            VK_PIPELINE_STAGE_HOST_BIT,
+            0, 0,
+            EventStage::InvalidEnum,
+        },
+    },
+};
+// clang-format on
 
 constexpr gl::ShaderMap<PipelineStage> kPipelineStageShaderMap = {
     {gl::ShaderType::Vertex, PipelineStage::VertexShader},
@@ -1462,6 +1588,37 @@ bool CanCopyWithTransfer(Renderer *renderer,
         renderer, dstFormatID, dstTilingMode, VK_FORMAT_FEATURE_TRANSFER_DST_BIT);
 
     return isTilingCompatible && srcFormatHasNecessaryFeature && dstFormatHasNecessaryFeature;
+}
+
+void InitializeEventStageToBarrierDataMap(EventStageToBarrierDataMap *map,
+                                          VkPipelineStageFlags supportedVulkanPipelineStageMask)
+{
+    map->fill({0, 0, 0});
+
+    for (const BufferMemoryBarrierData &bufferBarrierData : kBufferMemoryBarrierData)
+    {
+        const EventStage eventStage = bufferBarrierData.eventStage;
+        if (eventStage != EventStage::InvalidEnum)
+        {
+            (*map)[eventStage].pipelineStageMask |=
+                bufferBarrierData.pipelineStageFlagBit & supportedVulkanPipelineStageMask;
+            (*map)[eventStage].bufferReadAccessMask |= bufferBarrierData.readAccessMask;
+            (*map)[eventStage].bufferWriteAccessMask |= bufferBarrierData.writeAccessMask;
+        }
+    }
+
+    for (const ImageMemoryBarrierData &imageBarrierData : kImageMemoryBarrierData)
+    {
+        const EventStage eventStage = imageBarrierData.eventStage;
+        if (eventStage != EventStage::InvalidEnum)
+        {
+            ASSERT((*map)[eventStage].pipelineStageMask == 0 ||
+                   (*map)[eventStage].pipelineStageMask ==
+                       (imageBarrierData.dstStageMask & supportedVulkanPipelineStageMask));
+            (*map)[eventStage].pipelineStageMask =
+                imageBarrierData.dstStageMask & supportedVulkanPipelineStageMask;
+        }
+    }
 }
 
 // PackedClearValuesArray implementation
@@ -5991,11 +6148,13 @@ void BufferHelper::recordWriteBarrier(Context *context,
             for (EventStage eventStage : mCurrentReadEvents.getBitMask())
             {
                 const RefCountedEvent &waitEvent = mCurrentReadEvents.getEvent(eventStage);
-                eventBarriers->addEventMemoryBarrier(renderer, waitEvent,
-                                                     waitEvent.getBufferReadAccessMask(),
-                                                     writeStage, writeAccessType);
-                mCurrentReadAccess &= ~waitEvent.getBufferReadAccessMask();
-                mCurrentReadStages &= ~waitEvent.getPipelineStageMask(renderer);
+                const VkAccessFlags srcAccess    = renderer->getBufferReadAccessMask(eventStage);
+                const VkPipelineStageFlags srcStageFlags =
+                    renderer->getPipelineStageMask(eventStage);
+                eventBarriers->addEventMemoryBarrier(renderer, waitEvent, srcAccess, writeStage,
+                                                     writeAccessType);
+                mCurrentReadAccess &= ~srcAccess;
+                mCurrentReadStages &= ~srcStageFlags;
             }
             // Garbage collect the event, which tracks GPU completion automatically.
             mCurrentReadEvents.releaseToEventCollector(eventCollector);
