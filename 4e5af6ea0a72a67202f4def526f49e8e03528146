@@ -51,6 +51,24 @@
       "parentUuid": "09fffb67_0184ea20",
       "revId": "4e5af6ea0a72a67202f4def526f49e8e03528146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca2a324_45995cb3",
+        "filename": "src/compiler/translator/Common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-16T16:01:26Z",
+      "side": 1,
+      "message": "Ack, just needs rename like `kIsPoolAllocated` or something to match ANGLE\u0027s style; no big deal",
+      "parentUuid": "f50ccf24_d34f1790",
+      "revId": "4e5af6ea0a72a67202f4def526f49e8e03528146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
