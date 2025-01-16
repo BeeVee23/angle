@@ -183,6 +183,30 @@
       },
       "revId": "3dc3de6225f927cf8e8495322fa201c167e84671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c5fed0_16eb5e28",
+        "filename": "gni/angle.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1185209
+      },
+      "writtenOn": "2025-01-16T19:01:51Z",
+      "side": 1,
+      "message": "From the Skia POV just fixing this forward with that CL is fine for us.",
+      "parentUuid": "9256f0c0_7f14be0c",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 25
+      },
+      "revId": "3dc3de6225f927cf8e8495322fa201c167e84671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
