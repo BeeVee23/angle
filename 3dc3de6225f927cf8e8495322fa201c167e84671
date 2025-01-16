@@ -87,6 +87,30 @@
       },
       "revId": "3dc3de6225f927cf8e8495322fa201c167e84671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa854ce_3a96419d",
+        "filename": "gni/angle.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2025-01-16T18:13:03Z",
+      "side": 1,
+      "message": "Ah my bad, didn\u0027t realize its built in skia as well. I was really only looking at the Chrome bundled ANGLE case.\n\nThanks Cody, yes that\u0027s wwere its set and then we enable it for desktop chrome builds in gn args: https://source.chromium.org/chromium/chromium/src/+/main:infra/config/generated/builders/try/android-desktop-x64-compile-rel/gn-args.json;l\u003d9?q\u003dis_desktop_android\u0026start\u003d201",
+      "parentUuid": "b97bbe5e_5bca6fa2",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 25
+      },
+      "revId": "3dc3de6225f927cf8e8495322fa201c167e84671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
