@@ -173,8 +173,9 @@ angle_unittests_hlsl_sources = [
 angle_unittests_gl_sources =
     [ "../libANGLE/renderer/gl/DisplayGL_unittest.cpp" ]
 
-angle_unittests_msl_sources = [
+angle_unittests_metal_sources = [
   "../common/apple/ObjCPtr_test.mm",
+  "../libANGLE/renderer/metal/mtl_render_utils_unittest.mm",
   "../tests/compiler_tests/MSLOutput_test.cpp",
 ]
 
