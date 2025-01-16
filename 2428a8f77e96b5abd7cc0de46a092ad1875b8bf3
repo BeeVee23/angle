@@ -16,6 +16,24 @@
       "message": "Is this the VVL bug that was fixed and merged into chromium? https://github.com/KhronosGroup/Vulkan-ValidationLayers/issues/7897",
       "revId": "2428a8f77e96b5abd7cc0de46a092ad1875b8bf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7eaa06_5f9c4e8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-16T20:15:20Z",
+      "side": 1,
+      "message": "No, this was just a VU that was renamed. I had to keep both the old and new names suppressed while ANGLE had new vulkan-deps and chromium had old vulkan-deps. Roll of vulkan-deps to Chromium was blocked for a while because of Dawn needed some suppressions.\n\nThe VU above this (`VUID-vkCmdDraw-None-09600`) is the new name.",
+      "parentUuid": "cb4d95b7_2ecc1a5e",
+      "revId": "2428a8f77e96b5abd7cc0de46a092ad1875b8bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
