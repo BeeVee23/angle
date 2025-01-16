@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cec0fa1_be10ce49",
+        "filename": "src/tests/perf_tests/TracePerfTest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-16T16:01:27Z",
+      "side": 1,
+      "message": "We only need this for registering tests, right?\nIf so, could you move this to .cpp and expose a single factory method that creates this class during registration?",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "bcd67a4587844d5fdfb4d4d931f1ae22e6fc5638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -294,6 +294,30 @@
       },
       "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd451ff_ed3e9935",
+        "filename": "src/tests/test_utils/ANGLETest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-16T16:01:27Z",
+      "side": 1,
+      "message": "Yeah this looks much better, thanks! Some duplication in there we could avoid with helpers but it might be simpler to keep the duplication for now. Just one more thing I noticed, in another comment.",
+      "parentUuid": "66b7c0de_af474e46",
+      "range": {
+        "startLine": 715,
+        "startChar": 3,
+        "endLine": 715,
+        "endChar": 14
+      },
+      "revId": "cf9772bf23a4cad0b8c2dc5972497faf07967c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
