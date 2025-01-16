@@ -169,16 +169,6 @@ void DestroyRefCountedEvents(VkDevice device, RefCountedEventCollector &events)
 }
 }  // namespace
 
-void InitializeEventStageToBarrierDataMap(EventStageToBarrierDataMap *map,
-                                          VkPipelineStageFlags supportedVulkanPipelineStageMask)
-{
-    *map = kEventStageToBarrierDataMap;
-    for (RefCountedEventBarrierData &barrierData : *map)
-    {
-        barrierData.pipelineStageMask &= supportedVulkanPipelineStageMask;
-    }
-}
-
 bool RefCountedEvent::init(Context *context, EventStage eventStage)
 {
     ASSERT(mHandle == nullptr);
