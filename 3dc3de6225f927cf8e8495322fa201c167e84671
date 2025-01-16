@@ -111,6 +111,30 @@
       },
       "revId": "3dc3de6225f927cf8e8495322fa201c167e84671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a7502b_fce9681c",
+        "filename": "gni/angle.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1185209
+      },
+      "writtenOn": "2025-01-16T18:13:52Z",
+      "side": 1,
+      "message": "Hmmm I\u0027m not sure why is_castos doesn\u0027t fail. The only place it shows up in the Skia repro is here, https://source.chromium.org/chromium/chromium/src/+/main:third_party/skia/build_overrides/partition_alloc.gni?q\u003dpartition_alloc.gni%20\u0026ss\u003dchromium%2Fchromium%2Fsrc:third_party%2Fskia%2F. But I don\u0027t think that gni file is included in standalone builds of skia.",
+      "parentUuid": "b97bbe5e_5bca6fa2",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 25
+      },
+      "revId": "3dc3de6225f927cf8e8495322fa201c167e84671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
