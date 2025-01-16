@@ -385,6 +385,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f37d53b2_c503d5a2",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-16T19:45:04Z",
+      "side": 1,
+      "message": "Right I brought that up earlier in the conversation, which I am able to do if you are fine that the GL replay files would also be changed. This is because I would need to edit ```trace_fixture.cpp```, creating a function that calls ```::SetupFirstFrame()```. If ```SetupFirstFrame``` doesn\u0027t exist in the replay files, it results in a compilation error.",
+      "parentUuid": "fadc773c_704c0e21",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
