@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d3c868b_07a9bece",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-16T03:38:35Z",
+      "side": 1,
+      "message": "nit: Probably better placed in `CommandQueue.h`",
+      "revId": "ca47f0401c7a352be992bfc58b2f594b539e8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d17031db_f7cae980",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
         "patchSetId": 2
@@ -14,6 +31,30 @@
       "writtenOn": "2025-01-15T22:36:43Z",
       "side": 1,
       "message": "I am not seeing it get called? Are we relying on unlockAndRelease to release the lock and command buffer? If yes there are places that we may end up early return from ANGLE_TRY before unlockAndRelease, which means we need to trigger detroy somehow. Maybe instead of destroy just use destructor and store device in the object.",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "ca47f0401c7a352be992bfc58b2f594b539e8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cd58b7_faa6e046",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-16T03:38:35Z",
+      "side": 1,
+      "message": "This is coming from `vk::DeviceScoped`, so it only gets called if an `ANGLE_TRY` does an early out. It has to be in `destroy` for that.",
+      "parentUuid": "d17031db_f7cae980",
       "range": {
         "startLine": 125,
         "startChar": 9,
