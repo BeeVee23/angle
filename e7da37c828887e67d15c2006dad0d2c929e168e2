@@ -20,6 +20,93 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "658f5a0d_99bb8a99",
+        "filename": "src/libANGLE/Image.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-16T19:39:16Z",
+      "side": 1,
+      "message": "This member already stores the set of EGL images that this sibling is a source of so you don\u0027t need to track that information in Texture and Renderbuffer or have the `bindToEGLImage` method. I suggest making a protected getter for this.",
+      "range": {
+        "startLine": 83,
+        "startChar": 56,
+        "endLine": 83,
+        "endChar": 66
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767debb9_faa71d62",
+        "filename": "src/libANGLE/Renderbuffer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-16T19:39:16Z",
+      "side": 1,
+      "message": "Can be rewritten as `getSiblingSourcesOf().empty()`",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 34
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b4e684_74f1888e",
+        "filename": "src/libANGLE/Renderbuffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-16T19:39:16Z",
+      "side": 1,
+      "message": "I\u0027d rename this as `isEGLImageSource`",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c5c48e6_6b1801a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/Renderbuffer.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "    bool isEGLImageSource() const;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e369e90c_d5560f30",
         "filename": "src/libANGLE/Texture.cpp",
         "patchSetId": 6
@@ -43,6 +130,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69c40c1e_ecdfed82",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-16T19:39:16Z",
+      "side": 1,
+      "message": "nit: const ref",
+      "range": {
+        "startLine": 661,
+        "startChar": 42,
+        "endLine": 661,
+        "endChar": 64
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e5f20dd_f5d9ba0b",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-16T19:39:16Z",
+      "side": 1,
+      "message": "This can then be re-written as:\n\n```\nfor (const Image* sourceImage : getSiblingSourcesOf()) // Using new getter in ImageSibling\n{\n    if (image-\u003egetSourceImageIndex() \u003d\u003d index) // Need to add getSourceImageIndex getter to the Image class\n    {\n        return true;\n    }\n}\nreturn false;\n```",
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c0bf726_f157cdfa",
         "filename": "src/libANGLE/Texture.cpp",
         "patchSetId": 6
@@ -54,6 +181,29 @@
       "writtenOn": "2025-01-16T17:00:05Z",
       "side": 1,
       "message": "If `mHasBeenBoundToEGLImage` is empty, shouldn\u0027t `hasBeenBoundToEGLImage` return false?",
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e90f2e_0b2bfe34",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-16T19:39:16Z",
+      "side": 1,
+      "message": "Same reccomendation: `isEGLImageSource`",
+      "range": {
+        "startLine": 193,
+        "startChar": 9,
+        "endLine": 193,
+        "endChar": 31
+      },
       "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
