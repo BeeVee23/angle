@@ -313,97 +313,6 @@ angle::Result GenTriFanFromClientElements(ContextMtl *contextMtl,
 }
 
 template <typename T>
-angle::Result GenLineLoopFromClientElements(ContextMtl *contextMtl,
-                                            GLsizei count,
-                                            bool primitiveRestartEnabled,
-                                            const T *indices,
-                                            const BufferRef &dstBuffer,
-                                            uint32_t dstOffset,
-                                            uint32_t *indicesGenerated)
-{
-    ASSERT(count >= 2);
-    constexpr T kSrcPrimitiveRestartIndex    = std::numeric_limits<T>::max();
-    const uint32_t kDstPrimitiveRestartIndex = std::numeric_limits<uint32_t>::max();
-
-    uint32_t *dstPtr = reinterpret_cast<uint32_t *>(dstBuffer->map(contextMtl) + dstOffset);
-    // lineLoopFirstIdx: value of of current line loop's first vertex index. Can change when
-    // encounter a primitive restart index.
-    T lineLoopFirstIdx;
-    memcpy(&lineLoopFirstIdx, indices, sizeof(lineLoopFirstIdx));
-
-    if (primitiveRestartEnabled)
-    {
-        // lineLoopFirstIdxLoc: location of current line loop's first vertex in the source buffer.
-        GLsizei lineLoopFirstIdxLoc = 0;
-        while (lineLoopFirstIdx == kSrcPrimitiveRestartIndex)
-        {
-            memcpy(&dstPtr[lineLoopFirstIdxLoc++], &kDstPrimitiveRestartIndex,
-                   sizeof(kDstPrimitiveRestartIndex));
-            memcpy(&lineLoopFirstIdx, indices + lineLoopFirstIdxLoc, sizeof(lineLoopFirstIdx));
-        }
-
-        // dstIdx : value of index to be written to dest buffer
-        uint32_t dstIdx = lineLoopFirstIdx;
-        memcpy(&dstPtr[lineLoopFirstIdxLoc], &dstIdx, sizeof(dstIdx));
-        // dstWritten: number of indices written to dest buffer
-        uint32_t dstWritten = lineLoopFirstIdxLoc + 1;
-
-        for (GLsizei i = lineLoopFirstIdxLoc + 1; i < count; ++i)
-        {
-            // srcIdx : value of index from source buffer
-            T srcIdx;
-            memcpy(&srcIdx, indices + i, sizeof(srcIdx));
-            if (srcIdx == kSrcPrimitiveRestartIndex)
-            {
-                // breaking line strip
-                dstIdx = lineLoopFirstIdx;
-                memcpy(&dstPtr[dstWritten++], &dstIdx, sizeof(dstIdx));
-                memcpy(&dstPtr[dstWritten++], &kDstPrimitiveRestartIndex,
-                       sizeof(kDstPrimitiveRestartIndex));
-                lineLoopFirstIdxLoc = i + 1;
-            }
-            else
-            {
-                dstIdx = srcIdx;
-                memcpy(&dstPtr[dstWritten++], &dstIdx, sizeof(dstIdx));
-                if (lineLoopFirstIdxLoc == i)
-                {
-                    lineLoopFirstIdx = srcIdx;
-                }
-            }
-        }
-
-        if (lineLoopFirstIdxLoc < count)
-        {
-            // last segment
-            dstIdx = lineLoopFirstIdx;
-            memcpy(&dstPtr[dstWritten++], &dstIdx, sizeof(dstIdx));
-        }
-
-        *indicesGenerated = dstWritten;
-    }
-    else
-    {
-        uint32_t dstIdx = lineLoopFirstIdx;
-        memcpy(dstPtr, &dstIdx, sizeof(dstIdx));
-        memcpy(dstPtr + count, &dstIdx, sizeof(dstIdx));
-        for (GLsizei i = 1; i < count; ++i)
-        {
-            T srcIdx;
-            memcpy(&srcIdx, indices + i, sizeof(srcIdx));
-
-            dstIdx = srcIdx;
-            memcpy(dstPtr + i, &dstIdx, sizeof(dstIdx));
-        }
-
-        *indicesGenerated = count + 1;
-    }
-    dstBuffer->unmapAndFlushSubset(contextMtl, dstOffset, (*indicesGenerated) * sizeof(uint32_t));
-
-    return angle::Result::Continue;
-}
-
-template <typename T>
 void GetFirstLastIndicesFromClientElements(GLsizei count,
                                            const T *indices,
                                            uint32_t *firstOut,
@@ -694,6 +603,75 @@ ANGLE_INLINE void SetPipelineState(ComputeCommandEncoder *encoder,
 }
 
 }  // namespace
+
+template <typename T>
+uint32_t GenerateLineStripIndicesFromLineLoopIndicies(const T *indices,
+                                                      uint32_t count,
+                                                      bool primitiveRestartEnabled,
+                                                      uint32_t *dstIndices)
+{
+    if (!primitiveRestartEnabled)
+    {
+        if (count < 2)
+        {
+            return 0;
+        }
+        uint32_t firstIndex = indices[0];
+        std::copy(indices, indices + count, dstIndices);
+        dstIndices[count] = firstIndex;
+        return count + 1;
+    }
+    constexpr T restartIndex           = std::numeric_limits<T>::max();
+    constexpr uint32_t dstRestartIndex = std::numeric_limits<uint32_t>::max();
+
+    uint32_t d = 0;
+    // States: no line, pending line, ongoing line. A line is pending or ongoing when firstIndex is
+    // a valid index.
+    T firstIndex     = restartIndex;
+    bool ongoingLine = false;
+    for (uint32_t i = 0; i < count; ++i)
+    {
+        T index = indices[i];
+        if (index == restartIndex)
+        {
+            if (ongoingLine)
+            {
+                dstIndices[d++] = firstIndex;
+                ongoingLine     = false;
+            }
+            firstIndex = restartIndex;
+        }
+        else if (firstIndex == restartIndex)
+        {
+            firstIndex = index;
+        }
+        else if (ongoingLine)
+        {
+            dstIndices[d++] = index;
+        }
+        else
+        {
+            if (d > 0)
+            {
+                dstIndices[d++] = dstRestartIndex;
+            }
+            dstIndices[d++] = firstIndex;
+            dstIndices[d++] = index;
+            ongoingLine     = true;
+        }
+    }
+    if (ongoingLine)
+    {
+        dstIndices[d++] = firstIndex;
+    }
+    return d;
+}
+
+// Instantiate explicitly for testing.
+template uint32_t GenerateLineStripIndicesFromLineLoopIndicies<uint8_t>(const uint8_t *,
+                                                                        uint32_t,
+                                                                        bool,
+                                                                        uint32_t *);
 
 NormalizedCoords::NormalizedCoords() : v{0.0f, 0.0f, 1.0f, 1.0f} {}
 
@@ -2018,28 +1996,37 @@ angle::Result IndexGeneratorUtils::generateLineLoopBufferFromElementsArrayCPU(
     const IndexGenerationParams &params,
     uint32_t *indicesGenerated)
 {
+    uint32_t *dstIndices =
+        reinterpret_cast<uint32_t *>(params.dstBuffer->map(contextMtl), params.dstOffset);
+    if (dstIndices == nullptr)
+    {
+        return angle::Result::Stop;
+    }
+    const uint32_t count = static_cast<uint32_t>(params.indexCount);
     switch (params.srcType)
     {
         case gl::DrawElementsType::UnsignedByte:
-            return GenLineLoopFromClientElements(
-                contextMtl, params.indexCount, params.primitiveRestartEnabled,
-                static_cast<const uint8_t *>(params.indices), params.dstBuffer, params.dstOffset,
-                indicesGenerated);
+            *indicesGenerated = GenerateLineStripIndicesFromLineLoopIndicies(
+                static_cast<const uint8_t *>(params.indices), count, params.primitiveRestartEnabled,
+                dstIndices);
+            break;
         case gl::DrawElementsType::UnsignedShort:
-            return GenLineLoopFromClientElements(
-                contextMtl, params.indexCount, params.primitiveRestartEnabled,
-                static_cast<const uint16_t *>(params.indices), params.dstBuffer, params.dstOffset,
-                indicesGenerated);
+            *indicesGenerated = GenerateLineStripIndicesFromLineLoopIndicies(
+                static_cast<const uint16_t *>(params.indices), count,
+                params.primitiveRestartEnabled, dstIndices);
+            break;
         case gl::DrawElementsType::UnsignedInt:
-            return GenLineLoopFromClientElements(
-                contextMtl, params.indexCount, params.primitiveRestartEnabled,
-                static_cast<const uint32_t *>(params.indices), params.dstBuffer, params.dstOffset,
-                indicesGenerated);
+            *indicesGenerated = GenerateLineStripIndicesFromLineLoopIndicies(
+                static_cast<const uint32_t *>(params.indices), count,
+                params.primitiveRestartEnabled, dstIndices);
+            break;
         default:
+            *indicesGenerated = 0;
             UNREACHABLE();
     }
-
-    return angle::Result::Stop;
+    params.dstBuffer->unmapAndFlushSubset(contextMtl, params.dstOffset,
+                                          (*indicesGenerated) * sizeof(uint32_t));
+    return angle::Result::Continue;
 }
 
 angle::Result IndexGeneratorUtils::generateLineLoopLastSegment(ContextMtl *contextMtl,

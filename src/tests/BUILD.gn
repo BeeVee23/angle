@@ -202,7 +202,7 @@ angle_test("angle_unittests") {
     }
   }
   if (angle_enable_metal) {
-    sources += angle_unittests_msl_sources
+    sources += angle_unittests_metal_sources
   }
 
   defines = []
