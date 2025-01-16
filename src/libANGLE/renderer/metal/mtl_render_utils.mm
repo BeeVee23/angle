@@ -223,96 +223,6 @@ void GetBlitTexCoords(const NormalizedCoords &normalizedCoords,
 }
 
 template <typename T>
-angle::Result GenTriFanFromClientElements(ContextMtl *contextMtl,
-                                          GLsizei count,
-                                          bool primitiveRestartEnabled,
-                                          const T *indices,
-                                          const BufferRef &dstBuffer,
-                                          uint32_t dstOffset,
-                                          uint32_t *indicesGenerated)
-{
-    ASSERT(count > 2);
-    ASSERT(indicesGenerated != nullptr);
-    constexpr T kSrcPrimitiveRestartIndex = std::numeric_limits<T>::max();
-    GLsizei dstTriangle                   = 0;
-    uint32_t *dstPtr = reinterpret_cast<uint32_t *>(dstBuffer->map(contextMtl) + dstOffset);
-    T triFirstIdx;
-    memcpy(&triFirstIdx, indices, sizeof(triFirstIdx));
-
-    if (primitiveRestartEnabled)
-    {
-        GLsizei triFirstIdxLoc = 0;
-        while (triFirstIdx == kSrcPrimitiveRestartIndex && triFirstIdxLoc + 2 < count)
-        {
-            ++triFirstIdxLoc;
-            memcpy(&triFirstIdx, indices + triFirstIdxLoc, sizeof(triFirstIdx));
-        }
-
-        T srcPrevIdx = 0;
-        if (triFirstIdxLoc + 1 < count)
-        {
-            memcpy(&srcPrevIdx, indices + triFirstIdxLoc + 1, sizeof(srcPrevIdx));
-        }
-
-        for (GLsizei i = triFirstIdxLoc + 2; i < count; ++i)
-        {
-            uint32_t triIndices[3];
-            T srcIdx;
-            memcpy(&srcIdx, indices + i, sizeof(srcIdx));
-            bool completeTriangle = true;
-            if (srcPrevIdx == kSrcPrimitiveRestartIndex || srcIdx == kSrcPrimitiveRestartIndex)
-            {
-                // Incomplete triangle. Move to next triangle and set triFirstIndex
-                triFirstIdx      = srcIdx;
-                triFirstIdxLoc   = i;
-                completeTriangle = false;
-            }
-            else if (i < triFirstIdxLoc + 2)
-            {
-                // Incomplete triangle, move to next triangle
-                completeTriangle = false;
-            }
-            else
-            {
-                triIndices[0] = triFirstIdx;
-                triIndices[1] = srcPrevIdx;
-                triIndices[2] = srcIdx;
-            }
-            if (completeTriangle)
-            {
-                memcpy(dstPtr + 3 * dstTriangle, triIndices, sizeof(triIndices));
-                ++dstTriangle;
-            }
-            srcPrevIdx = srcIdx;
-        }
-    }
-    else
-    {
-        T srcPrevIdx;
-        memcpy(&srcPrevIdx, indices + 1, sizeof(srcPrevIdx));
-
-        for (GLsizei i = 2; i < count; ++i)
-        {
-            T srcIdx;
-            memcpy(&srcIdx, indices + i, sizeof(srcIdx));
-
-            uint32_t triIndices[3];
-            triIndices[0] = triFirstIdx;
-            triIndices[1] = srcPrevIdx;
-            triIndices[2] = srcIdx;
-            srcPrevIdx    = srcIdx;
-
-            memcpy(dstPtr + 3 * dstTriangle, triIndices, sizeof(triIndices));
-            ++dstTriangle;
-        }
-    }
-    *indicesGenerated = dstTriangle * 3;
-    dstBuffer->unmapAndFlushSubset(contextMtl, dstOffset, *(indicesGenerated) * sizeof(uint32_t));
-
-    return angle::Result::Continue;
-}
-
-template <typename T>
 void GetFirstLastIndicesFromClientElements(GLsizei count,
                                            const T *indices,
                                            uint32_t *firstOut,
@@ -605,10 +515,73 @@ ANGLE_INLINE void SetPipelineState(ComputeCommandEncoder *encoder,
 }  // namespace
 
 template <typename T>
+uint32_t GenerateTriangleIndicesFromFanIndices(const T *indices,
+                                               uint32_t count,
+                                               bool primitiveRestartEnabled,
+                                               uint32_t *dstIndices)
+{
+    if (!primitiveRestartEnabled)
+    {
+        if (count < 3)
+        {
+            return 0;
+        }
+        uint32_t d    = 0;
+        T firstIndex  = indices[0];
+        T secondIndex = indices[1];
+        for (uint32_t i = 2; i < count; ++i)
+        {
+            T index           = indices[i];
+            dstIndices[d]     = firstIndex;
+            dstIndices[d + 1] = secondIndex;
+            dstIndices[d + 2] = index;
+            secondIndex       = index;
+            d += 3;
+        }
+        return d;
+    }
+
+    constexpr T restartIndex = std::numeric_limits<T>::max();
+    uint32_t d               = 0;
+    T firstIndex             = restartIndex;
+    T secondIndex            = restartIndex;
+    for (uint32_t i = 0; i < count; ++i)
+    {
+        T index = indices[i];
+        if (index == restartIndex)
+        {
+            firstIndex  = restartIndex;
+            secondIndex = restartIndex;
+        }
+        else
+        {
+            if (firstIndex == restartIndex)
+            {
+                firstIndex = index;
+            }
+            else if (secondIndex == restartIndex)
+            {
+                secondIndex = index;
+            }
+            else
+            {
+                dstIndices[d]     = firstIndex;
+                dstIndices[d + 1] = secondIndex;
+                dstIndices[d + 2] = index;
+                secondIndex       = index;
+                d += 3;
+            }
+        }
+    }
+    return d;
+}
+
+template <typename T>
 uint32_t GenerateLineStripIndicesFromLineLoopIndicies(const T *indices,
                                                       uint32_t count,
                                                       bool primitiveRestartEnabled,
                                                       uint32_t *dstIndices)
+
 {
     if (!primitiveRestartEnabled)
     {
@@ -1862,28 +1835,37 @@ angle::Result IndexGeneratorUtils::generateTriFanBufferFromElementsArrayCPU(
     const IndexGenerationParams &params,
     uint32_t *genIndices)
 {
+    uint32_t *dstIndices =
+        reinterpret_cast<uint32_t *>(params.dstBuffer->map(contextMtl, params.dstOffset));
+    if (dstIndices == nullptr)
+    {
+        return angle::Result::Stop;
+    }
+    const uint32_t count = static_cast<uint32_t>(params.indexCount);
     switch (params.srcType)
     {
         case gl::DrawElementsType::UnsignedByte:
-            return GenTriFanFromClientElements(contextMtl, params.indexCount,
-                                               params.primitiveRestartEnabled,
-                                               static_cast<const uint8_t *>(params.indices),
-                                               params.dstBuffer, params.dstOffset, genIndices);
+            *genIndices = GenerateTriangleIndicesFromFanIndices(
+                static_cast<const uint8_t *>(params.indices), count, params.primitiveRestartEnabled,
+                dstIndices);
+            break;
         case gl::DrawElementsType::UnsignedShort:
-            return GenTriFanFromClientElements(contextMtl, params.indexCount,
-                                               params.primitiveRestartEnabled,
-                                               static_cast<const uint16_t *>(params.indices),
-                                               params.dstBuffer, params.dstOffset, genIndices);
+            *genIndices = GenerateTriangleIndicesFromFanIndices(
+                static_cast<const uint16_t *>(params.indices), count,
+                params.primitiveRestartEnabled, dstIndices);
+            break;
         case gl::DrawElementsType::UnsignedInt:
-            return GenTriFanFromClientElements(contextMtl, params.indexCount,
-                                               params.primitiveRestartEnabled,
-                                               static_cast<const uint32_t *>(params.indices),
-                                               params.dstBuffer, params.dstOffset, genIndices);
+            *genIndices = GenerateTriangleIndicesFromFanIndices(
+                static_cast<const uint32_t *>(params.indices), count,
+                params.primitiveRestartEnabled, dstIndices);
+            break;
         default:
+            *genIndices = 0;
             UNREACHABLE();
     }
-
-    return angle::Result::Stop;
+    params.dstBuffer->unmapAndFlushSubset(contextMtl, params.dstOffset,
+                                          *(genIndices) * sizeof(uint32_t));
+    return angle::Result::Continue;
 }
 
 angle::Result IndexGeneratorUtils::generateLineLoopBufferFromArrays(
@@ -1991,7 +1973,7 @@ angle::Result IndexGeneratorUtils::generateLineLoopBufferFromElementsArrayCPU(
     uint32_t *indicesGenerated)
 {
     uint32_t *dstIndices =
-        reinterpret_cast<uint32_t *>(params.dstBuffer->map(contextMtl), params.dstOffset);
+        reinterpret_cast<uint32_t *>(params.dstBuffer->map(contextMtl, params.dstOffset));
     if (dstIndices == nullptr)
     {
         return angle::Result::Stop;
