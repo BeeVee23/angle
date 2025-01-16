@@ -101,4 +101,45 @@ TEST(MtlRendererUtils, GenerateLineStripIndicesFromLineLoopIndiciesNoPrimitiveRe
     }
 }
 
+TEST(MtlRendererUtils, GenerateTriangleIndicesFromFanIndicesPrimitiveRestart)
+{
+    uint8_t indices[16] = {0xff, 0xff, 0xff, 1, 2, 3, 4, 0xff, 5, 6, 7, 8, 9, 0xff, 0xff};
+    // clang-format off
+    struct {
+        uint32_t start;
+        uint32_t count;
+        uint32_t expectedOutputIndexCount;
+        uint32_t expectedOutputIndices[48];
+    } cases[] {
+        // Consistency: no entires produces no entires.
+        { 0, 0, 0, { 0, } },
+        { 0, 1, 0, { 0, } },
+        { 0, 2, 0, { 0, } },
+        // Normal logic: n entries produces n+1 entries, loops to first.
+        { 0, 3, 0, { 0 } },
+        { 0, 4, 0, { 0 } },
+        { 0, 5, 0, { 0 } },
+        { 0, 6, 3, { 1, 2, 3 } },
+        { 0, 7, 6, { 1, 2, 3, 1, 3, 4 } },
+        { 0, 8, 6, { 1, 2, 3, 1, 3, 4 } },
+        { 0, 9, 6, { 1, 2, 3, 1, 3, 4 } },
+        { 0, 10, 6, { 1, 2, 3, 1, 3, 4 } },
+        { 0, 11, 9, { 1, 2, 3, 1, 3, 4, 5, 6, 7} },
+        { 0, 12, 12, { 1, 2, 3, 1, 3, 4, 5, 6, 7, 5, 7, 8} },
+        { 0, 13, 15, { 1, 2, 3, 1, 3, 4, 5, 6, 7, 5, 7, 8, 5, 8, 9 }},
+        { 0, 14, 15, { 1, 2, 3, 1, 3, 4, 5, 6, 7, 5, 7, 8, 5, 8, 9 }},
+        { 0, 15, 15, { 1, 2, 3, 1, 3, 4, 5, 6, 7, 5, 7, 8, 5, 8, 9 }},
+    };
+    // clang-format on
+    for (auto &tc : cases)
+    {
+        SCOPED_TRACE((std::stringstream() << "start:" << tc.start << " count:" << tc.count).str());
+        uint32_t outputIndices[48]{};
+        uint32_t outputIndexCount = GenerateTriangleIndicesFromFanIndices(
+            indices + tc.start, tc.count, true, outputIndices);
+        EXPECT_EQ(tc.expectedOutputIndexCount, outputIndexCount);
+        EXPECT_THAT(outputIndices, testing::ElementsAreArray(tc.expectedOutputIndices));
+    }
+}
+
 }  // namespace
