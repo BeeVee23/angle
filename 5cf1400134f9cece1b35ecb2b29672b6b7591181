@@ -16,6 +16,24 @@
       "message": "Hi Geoff, I got a bug about the metadata here being invalid since I am one of the owners of the original Chromium copy of this; I verified that the version in ANGLE\u0027s deps matches Chromium\u0027s and just copied it over to fix it.\n\n(but in future when ANGLE rolls the DEPS entry for this the README.chromium should also get updated with the correct version info)",
       "revId": "5cf1400134f9cece1b35ecb2b29672b6b7591181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c71d86_6f4ffb23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-16T21:01:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the file use `Revision: DEPS` instead of `Version:` then?",
+      "parentUuid": "22f84b3b_2d4f2866",
+      "revId": "5cf1400134f9cece1b35ecb2b29672b6b7591181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
