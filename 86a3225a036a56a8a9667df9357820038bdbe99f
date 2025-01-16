@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1bf79cc_a934a0a9",
+        "filename": "src/libANGLE/renderer/wgpu/BufferWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-01-16T01:16:06Z",
+      "side": 1,
+      "message": "SGTM!",
+      "parentUuid": "a5ea70f7_c455e920",
+      "range": {
+        "startLine": 193,
+        "startChar": 27,
+        "endLine": 193,
+        "endChar": 38
+      },
+      "revId": "86a3225a036a56a8a9667df9357820038bdbe99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e56755a3_bddf6d2f",
