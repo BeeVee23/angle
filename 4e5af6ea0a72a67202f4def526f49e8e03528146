@@ -33,6 +33,24 @@
       "message": "This looks unused and unrelated",
       "revId": "4e5af6ea0a72a67202f4def526f49e8e03528146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50ccf24_d34f1790",
+        "filename": "src/compiler/translator/Common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-01-16T08:25:28Z",
+      "side": 1,
+      "message": "It\u0027s used there in the Span.\nBefore there was a special case for TVector\nNow, there\u0027s a speciial caes for pool allocated.\nThis is a workaround for lack of proper range constructors in Span.\nIt can be removed in a separate commit when it\u0027s ok to construct Spans with dangling ptrs.",
+      "parentUuid": "09fffb67_0184ea20",
+      "revId": "4e5af6ea0a72a67202f4def526f49e8e03528146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
