@@ -63,6 +63,30 @@
       },
       "revId": "3dc3de6225f927cf8e8495322fa201c167e84671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97bbe5e_5bca6fa2",
+        "filename": "gni/angle.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-16T18:09:04Z",
+      "side": 1,
+      "message": "Looks like it comes from chrome build files:\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/angle/build/config/chrome_build.gni;l\u003d29?q\u003dis_desktop_android\n\nBut - why didn\u0027t this blow up our CI?\n\nAnd why doesn\u0027t `is_castos` blow up the Skia build?  It isn\u0027t set anywhere in our files either.",
+      "parentUuid": "94cc73c5_3aba4861",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 25
+      },
+      "revId": "3dc3de6225f927cf8e8495322fa201c167e84671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
