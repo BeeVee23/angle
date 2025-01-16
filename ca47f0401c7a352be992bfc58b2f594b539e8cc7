@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8280b031_a3964bdd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-16T20:01:38Z",
+      "side": 1,
+      "message": "Moving that also makes sense, unrelated to this change nevertheless",
+      "parentUuid": "5660a680_7e2372c5",
+      "revId": "ca47f0401c7a352be992bfc58b2f594b539e8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d17031db_f7cae980",
@@ -139,6 +157,30 @@
       "side": 1,
       "message": "Combined `DeviceScoped` and `ScopedPrimaryCommandBuffer`.\n\nAlso removed `unlockAndRelease()` method. This is becuase `Renderer::queueSubmitOneOff()` has `ANGLE_TRY` before the `OneOffCommandPool::releaseCommandBuffer()`.",
       "parentUuid": "c3530ea9_46ab05f3",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "ca47f0401c7a352be992bfc58b2f594b539e8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db0f17b9_8e963344",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-16T20:01:38Z",
+      "side": 1,
+      "message": "Merging them looks good!\n\nI didn\u0027t understand the point about `ANGLE_TRY` before `releaseCommandBuffer` though; the code unlocks the mutex, so what\u0027s the problem with releasing it?",
+      "parentUuid": "10c1236a_97d294cb",
       "range": {
         "startLine": 125,
         "startChar": 9,
