@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c765af_dd3a38f1",
+        "filename": "gni/angle.gni",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1185209
+      },
+      "writtenOn": "2025-01-16T17:42:55Z",
+      "side": 1,
+      "message": "How are you expecting this gn arg to be set? This is breaking when building angle inside Skia because it\u0027s not define and Skia has no concept of destop android or not. See failure here, https://ci.chromium.org/raw/build/logs.chromium.org/skia/6e871112dd6ee011/+/annotations",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 25
+      },
+      "revId": "3dc3de6225f927cf8e8495322fa201c167e84671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
