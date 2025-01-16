@@ -346,8 +346,9 @@ class WindowSurfaceVk : public SurfaceVk
 
     bool isSharedPresentModeDesired() const
     {
-        return (mDesiredSwapchainPresentMode == vk::PresentMode::SharedDemandRefreshKHR ||
-                mDesiredSwapchainPresentMode == vk::PresentMode::SharedContinuousRefreshKHR);
+        vk::PresentMode desiredSwapchainPresentMode = getDesiredSwapchainPresentMode();
+        return (desiredSwapchainPresentMode == vk::PresentMode::SharedDemandRefreshKHR ||
+                desiredSwapchainPresentMode == vk::PresentMode::SharedContinuousRefreshKHR);
     }
 
     egl::Error lockSurface(const egl::Display *display,
@@ -458,13 +459,22 @@ class WindowSurfaceVk : public SurfaceVk
     angle::FormatID getIntendedFormatID(vk::Renderer *renderer);
     angle::FormatID getActualFormatID(vk::Renderer *renderer);
 
+    void setDesiredSwapchainPresentMode(vk::PresentMode presentMode)
+    {
+        mDesiredSwapchainPresentMode.store(presentMode, std::memory_order_relaxed);
+    }
+    vk::PresentMode getDesiredSwapchainPresentMode() const
+    {
+        return mDesiredSwapchainPresentMode.load(std::memory_order_relaxed);
+    }
+
     std::vector<vk::PresentMode> mPresentModes;
 
     VkSwapchainKHR mSwapchain;      // Current swapchain (same as last created or NULL)
     VkSwapchainKHR mLastSwapchain;  // Last created non retired swapchain (or NULL if retired)
     // Cached information used to recreate swapchains.
-    vk::PresentMode mSwapchainPresentMode;         // Current swapchain mode
-    vk::PresentMode mDesiredSwapchainPresentMode;  // Desired mode set through setSwapInterval()
+    vk::PresentMode mSwapchainPresentMode;                      // Current swapchain mode
+    std::atomic<vk::PresentMode> mDesiredSwapchainPresentMode;  // Desired swapchain mode
     uint32_t mMinImageCount;
     VkSurfaceTransformFlagBitsKHR mPreTransform;
     VkSurfaceTransformFlagBitsKHR mEmulatedPreTransform;
