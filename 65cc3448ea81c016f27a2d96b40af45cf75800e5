@@ -409,6 +409,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c271f540_dc86a453",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-16T20:54:42Z",
+      "side": 1,
+      "message": "yeah right.. I wonder if we could get around this by adding a cpp with an empty implementation here when `!isOpenCL`: https://crsrc.org/c/third_party/angle/src/tests/angle_traces.gni;drc\u003d54e8e665f109e12e3bcfcd09f3db4fc97efae4de;l\u003d101\n\nbut maybe Cody has a better suggestion here",
+      "parentUuid": "f37d53b2_c503d5a2",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
