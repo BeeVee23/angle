@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57b03e72_77bc1624",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-01-16T19:14:46Z",
+      "side": 1,
+      "message": "I got curious why this seemed to work, and it\u0027s because the tests are just being skipped. `IsGLExtensionEnabled(\"GL_OES_element_index_uint\")` is false. You need\n```\n    glExtensions-\u003eelementIndexUintOES \u003d true;\n```\n\nin GenerateCaps() in wgpu_utils.cpp. See vk: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_caps_utils.cpp;drc\u003d3b5e9130048e66ce39338d34f99751d0a2346e9c;l\u003d514",
+      "parentUuid": "56b359f1_6dc1a160",
+      "range": {
+        "startLine": 376,
+        "startChar": 56,
+        "endLine": 376,
+        "endChar": 73
+      },
+      "revId": "14cd14a5efe8ab94471ab6697466f3845330e97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08c20891_e9d296ac",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 6
