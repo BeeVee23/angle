@@ -16,6 +16,46 @@
       "message": "could you please help review? thank you",
       "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e369e90c_d5560f30",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-16T17:00:05Z",
+      "side": 1,
+      "message": "The two paths don\u0027t do the same thing; if `mHasBeenBoundToEGLImage` say has a size of 3 and `stateSize` is 4, the `true` path only sets the 4th element to false. If `mHasBeenBoundToEGLImage` had a size of 4 instead, the `else` path would set _all_ elements to false.\n\nThat\u0027s not intended, is it?",
+      "range": {
+        "startLine": 650,
+        "startChar": 0,
+        "endLine": 658,
+        "endChar": 5
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0bf726_f157cdfa",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-16T17:00:05Z",
+      "side": 1,
+      "message": "If `mHasBeenBoundToEGLImage` is empty, shouldn\u0027t `hasBeenBoundToEGLImage` return false?",
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
