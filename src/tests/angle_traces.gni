@@ -100,13 +100,24 @@ template("angle_trace_libs") {
     angle_trace(_target) {
       sources = rebase_path(_trace_data.TraceFiles, ".", _trace_dir)
 
+      parsed_json = _trace_data.TraceMetadata
+      if (!parsed_json.IsOpenCL) {
+        sources += [ "$angle_root/util/capture/trace_functions_mock.cpp" ]
+      }
+
       data = [
         "$_trace_dir/$_trace.json",
         "$_trace_dir/$_trace.angledata.gz",
       ]
 
+      deps = []
+
+      if (angle_enable_cl) {
+        deps += [ "$angle_root/src/libOpenCL:OpenCL_ANGLE" ]
+      }
+
       if (angle_enable_tracegz) {
-        deps = [ ":$_gen_tracegz_target" ]
+        deps += [ ":$_gen_tracegz_target" ]
         data += [ "$root_gen_dir/tracegz_$_trace.gz" ]
       }
 
