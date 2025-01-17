@@ -87,6 +87,30 @@
       },
       "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68044958_bfa52712",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-17T22:35:02Z",
+      "side": 1,
+      "message": "what i mean is -- that association is present as long as its used in that scope, and is lost when passed around as in e.g.\n\n```\nstripReflection(const DeviceProgramData *programData)\n```\n\nin here it is assumed that `DeviceProgramData` is self-sufficient, that is once constructed, no longer needs access to CLDeviceVK. I am hearing that\u0027s a valid assumption to begin with here - is it?",
+      "parentUuid": "2a378075_93f24176",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 35
+      },
+      "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
