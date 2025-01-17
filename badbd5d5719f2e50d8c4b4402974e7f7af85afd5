@@ -16,6 +16,29 @@
       "message": "@syoussefi@chromium.org @geofflang@chromium.org - I had to rebase this to fix merge conflicts and lost the votes -- could you revote again.",
       "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e7af0a_8874c45b",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-17T18:11:01Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we make this `cl::DevicePtr`? Seems dangerous to leave it as weak ptr..?\n\nAlso, why bind spv version string to CLDeviceVk at all? Cant we just call clspv-helper whenever we need it (not sure we need to cache value is my view here).\nWould remove this coupling to CL device and make things simpler.",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 35
+      },
+      "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
