@@ -313,6 +313,7 @@ class RefCountedEventArrayWithAccessFlags : public RefCountedEventArray
         }
         mBitMask.reset();
     }
+    bool hasEvent(EventStage eventStage) const { return mBitMask.test(eventStage); }
 
   private:
     angle::PackedEnumMap<EventStage, VkAccessFlags> mAccessFlags;

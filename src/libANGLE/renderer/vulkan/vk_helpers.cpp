@@ -1983,15 +1983,9 @@ void CommandBufferHelperCommon::bufferWriteImpl(Context *context,
         mIsAnyHostVisibleBufferWritten = true;
     }
 
-    if (context->getFeatures().useVkEventForBufferBarrier.enabled)
-    {
-        buffer->setCurrentWriteRefCountedEvent(context, writeAccessType, writePipelineStageFlags,
-                                               kBufferMemoryBarrierData[writeStage].eventStage,
-                                               &mRefCountedEvents);
-        buffer->updatePipelineStageWriteHistory(writeStage);
-    }
-
-    buffer->setWriteQueueSerial(mQueueSerial);
+    buffer->recordWriteEvent(context, writeAccessType, writePipelineStageFlags, mQueueSerial,
+                             writeStage, kBufferMemoryBarrierData[writeStage].eventStage,
+                             &mRefCountedEvents);
 }
 
 void CommandBufferHelperCommon::bufferReadImpl(Context *context,
@@ -2004,26 +1998,9 @@ void CommandBufferHelperCommon::bufferReadImpl(Context *context,
                               &mPipelineBarriers, &mEventBarriers, &mRefCountedEventCollector);
     ASSERT(!usesBufferForWrite(*buffer));
 
-    if (context->getFeatures().useVkEventForBufferBarrier.enabled)
-    {
-        buffer->setCurrentReadRefCountedEvent(context, readAccessType, readPipelineStageFlags,
-                                              kBufferMemoryBarrierData[readStage].eventStage,
-                                              &mRefCountedEvents);
-    }
-
-    if (buffer->getResourceUse() >= mQueueSerial)
-    {
-        // We should not run into situation that RP is writing to it while we are reading it here
-        ASSERT(!(buffer->getWriteResourceUse() >= mQueueSerial));
-        // A buffer could have read accessed by both renderPassCommands and
-        // outsideRenderPassCommands and there is no need to endRP or flush. In this case, the
-        // renderPassCommands' read will override the outsideRenderPassCommands' read, since its
-        // queueSerial must be greater than outsideRP.
-    }
-    else
-    {
-        buffer->setQueueSerial(mQueueSerial);
-    }
+    buffer->recordReadEvent(context, readAccessType, readPipelineStageFlags, readStage,
+                            mQueueSerial, kBufferMemoryBarrierData[readStage].eventStage,
+                            &mRefCountedEvents);
 }
 
 void CommandBufferHelperCommon::imageReadImpl(Context *context,
@@ -5488,6 +5465,7 @@ BufferHelper::BufferHelper()
       mCurrentReadAccess(0),
       mCurrentWriteStages(0),
       mCurrentReadStages(0),
+      mCurrentWriteEventAccessFlags(0),
       mSerial(),
       mClientBuffer(nullptr),
       mIsReleasedToExternal(false)
@@ -5526,6 +5504,7 @@ BufferHelper &BufferHelper::operator=(BufferHelper &&other)
         mCurrentReadEvents = std::move(other.mCurrentReadEvents);
     }
     mTransformFeedbackWriteHeuristicBits = std::move(other.mTransformFeedbackWriteHeuristicBits);
+    mCurrentWriteEventAccessFlags        = other.mCurrentWriteEventAccessFlags;
     mSerial                  = other.mSerial;
     mClientBuffer            = std::move(other.mClientBuffer);
 
@@ -5955,44 +5934,79 @@ void BufferHelper::releaseToExternal(DeviceQueueIndex externalQueueIndex,
 
 void BufferHelper::recordReadBarrier(Context *context,
                                      VkAccessFlags readAccessType,
-                                     VkPipelineStageFlags readStage,
+                                     VkPipelineStageFlags readPipelineStageFlags,
                                      PipelineStage stageIndex,
                                      PipelineBarrierArray *pipelineBarriers,
                                      EventBarrierArray *eventBarriers,
                                      RefCountedEventCollector *eventCollector)
 {
-    Renderer *renderer = context->getRenderer();
-
-    // If there was a prior write and we are making a read that is either a new access type or
-    // from a new stage, we need a barrier
-    if (mCurrentWriteAccess != 0 && (((mCurrentReadAccess & readAccessType) != readAccessType) ||
-                                     ((mCurrentReadStages & readStage) != readStage)))
+    // If the type of read already tracked by mCurrentReadEvents, it means we must already inserted
+    // the barrier when mCurrentReadEvents is set. No new barrier is needed.
+    EventStage eventStage = kBufferMemoryBarrierData[stageIndex].eventStage;
+    if (mCurrentReadEvents.hasEvent(eventStage))
     {
-        VkPipelineStageFlags writeStages = mCurrentWriteStages;
-        // First wait for write events if any
-        if (mCurrentWriteEvent.valid())
-        {
-            const VkPipelineStageFlags srcStageFlags =
-                renderer->getPipelineStageMask(mCurrentWriteEvent.getEventStage());
-            eventBarriers->addEventMemoryBarrier(renderer, mCurrentWriteEvent, mCurrentWriteAccess,
-                                                 readStage, readAccessType);
-            writeStages &= ~srcStageFlags;
-        }
-
-        // Now wait for extra write that aren't captured by mCurrentWriteEvent
-        if (writeStages != 0)
-        {
-            pipelineBarriers->mergeMemoryBarrier(stageIndex, writeStages, readStage,
-                                                 mCurrentWriteAccess, readAccessType);
-        }
+        return;
     }
 
-    // Accumulate new read usage.
-    mCurrentReadAccess |= readAccessType;
-    mCurrentReadStages |= readStage;
+    // If the type of read already tracked by mCurrentReadAccess, it means we must already inserted
+    // the barrier when mCurrentReadAccess is set. No new barrier is needed.
+    if ((mCurrentReadAccess & readAccessType) == readAccessType &&
+        (mCurrentReadStages & readPipelineStageFlags) == readPipelineStageFlags)
+    {
+        return;
+    }
+
+    // First wait for write events if any
+    if (mCurrentWriteEvent.valid())
+    {
+        eventBarriers->addEventMemoryBarrier(context->getRenderer(), mCurrentWriteEvent,
+                                             mCurrentWriteEventAccessFlags, readPipelineStageFlags,
+                                             readAccessType);
+    }
+
+    // Now wait for extra write that aren't captured by mCurrentWriteEvent
+    if (mCurrentWriteAccess != 0)
+    {
+        pipelineBarriers->mergeMemoryBarrier(stageIndex, mCurrentWriteStages,
+                                             readPipelineStageFlags, mCurrentWriteAccess,
+                                             readAccessType);
+    }
 }
 
-void BufferHelper::setCurrentReadRefCountedEvent(Context *context,
+void BufferHelper::recordReadEvent(Context *context,
+                                   VkAccessFlags readAccessType,
+                                   VkPipelineStageFlags readPipelineStageFlags,
+                                   PipelineStage readStage,
+                                   const QueueSerial &queueSerial,
+                                   EventStage eventStage,
+                                   RefCountedEventArray *refCountedEventArray)
+{
+    if (!context->getFeatures().useVkEventForBufferBarrier.enabled ||
+        !setCurrentReadRefCountedEvent(context, readAccessType, readPipelineStageFlags,
+                                       kBufferMemoryBarrierData[readStage].eventStage,
+                                       refCountedEventArray))
+    {
+        // Accumulate new read usage.
+        mCurrentReadAccess |= readAccessType;
+        mCurrentReadStages |= readPipelineStageFlags;
+    }
+
+    if (getResourceUse() >= queueSerial)
+    {
+        // We should not run into situation that RP is writing to it while we are reading it here
+        ASSERT(!(getWriteResourceUse() >= queueSerial));
+        // A buffer could have read accessed by both renderPassCommands and
+        // outsideRenderPassCommands and there is no need to endRP or flush. In this case, the
+        // renderPassCommands' read will override the outsideRenderPassCommands' read, since its
+        // queueSerial must be greater than outsideRP.
+    }
+    else
+    {
+        setQueueSerial(queueSerial);
+    }
+}
+
+bool BufferHelper::setCurrentReadRefCountedEvent(Context *context,
                                                  VkAccessFlags readAccessType,
                                                  VkPipelineStageFlags readPipelineStageFlags,
                                                  EventStage eventStage,
@@ -6000,31 +6014,23 @@ void BufferHelper::setCurrentReadRefCountedEvent(Context *context,
 {
     ASSERT(context->getFeatures().useVkEventForBufferBarrier.enabled);
 
-    // VkCmdSetEvent can remove the unnecessary GPU pipeline bubble that comes from false dependency
-    // between fragment and vertex/transfer/compute stages. But it also comes with higher overhead.
-    // In order to strike the balance, right now we only track it with VkEvent if it ever written by
-    // transform feedback.
-    if (mTransformFeedbackWriteHeuristicBits.none())
-    {
-        return;
-    }
-
     // Limit to pipeline stages that transform feedback buffer likely will be used.
     if (eventStage == EventStage::InvalidEnum)
     {
-        return;
+        return false;
     }
 
     if (!refCountedEventArray->getEvent(eventStage).valid() &&
         !refCountedEventArray->initEventAtStage(context, eventStage))
     {
         // If VkEvent creation fail, we fallback to pipelineBarrier
-        return;
+        return false;
     }
 
     // Replace the mCurrentReadEvents so that it tracks the current read.
     mCurrentReadEvents.replaceEventAtStage(
         context, eventStage, refCountedEventArray->getEvent(eventStage), readAccessType);
+    return true;
 }
 
 void BufferHelper::recordWriteBarrier(Context *context,
@@ -6038,32 +6044,24 @@ void BufferHelper::recordWriteBarrier(Context *context,
 {
     Renderer *renderer = context->getRenderer();
 
-    // We don't need to check mCurrentReadStages here since if it is not zero,
-    // mCurrentReadAccess must not be zero as well. stage is finer grain than accessType.
-    ASSERT((!mCurrentReadStages && !mCurrentReadAccess) ||
-           (mCurrentReadStages && mCurrentReadAccess));
-
-    if (mCurrentReadAccess != 0 || mCurrentWriteAccess != 0)
+    // First process event waits.
+    if (!mCurrentReadEvents.empty())
     {
-        // First process event waits.
-        if (!mCurrentReadEvents.empty())
+        for (EventStage eventStage : mCurrentReadEvents.getBitMask())
         {
-            for (EventStage eventStage : mCurrentReadEvents.getBitMask())
-            {
-                const RefCountedEvent &waitEvent = mCurrentReadEvents.getEvent(eventStage);
-                const VkAccessFlags srcAccess    = mCurrentReadEvents.getAccessFlags(eventStage);
-                const VkPipelineStageFlags srcStageFlags =
-                    renderer->getPipelineStageMask(eventStage);
-                eventBarriers->addEventMemoryBarrier(renderer, waitEvent, srcAccess, writeStage,
-                                                     writeAccessType);
-                // Note that VkPipelineStageFlags are finer grain than VkAccessFlags. Dont remove
-                // mCurrentReadAccess bits here in case we still need it for pipelineBarriers for
-                // some other stages.
-                mCurrentReadStages &= ~srcStageFlags;
-            }
-            // Garbage collect the event, which tracks GPU completion automatically.
-            mCurrentReadEvents.releaseToEventCollector(eventCollector);
+            const RefCountedEvent &waitEvent = mCurrentReadEvents.getEvent(eventStage);
+            const VkAccessFlags srcAccess    = mCurrentReadEvents.getAccessFlags(eventStage);
+            eventBarriers->addEventMemoryBarrier(renderer, waitEvent, srcAccess, writeStage,
+                                                 writeAccessType);
         }
+        // Garbage collect the event, which tracks GPU completion automatically.
+        mCurrentReadEvents.releaseToEventCollector(eventCollector);
+    }
+
+    if (mCurrentWriteEvent.valid())
+    {
+        const VkPipelineStageFlags srcStageFlags =
+            renderer->getPipelineStageMask(mCurrentWriteEvent.getEventStage());
 
         // If we already have a write event in the same command buffer, fall back to pipeline
         // barrier. Using VkEvent to track multiple writes either requires tracking multiple write
@@ -6071,23 +6069,28 @@ void BufferHelper::recordWriteBarrier(Context *context,
         // stage bits. Both are a bit complex. Without evidence showing we are hitting performance
         // issue in real world situation, this will just use pipeline barriers to track extra stages
         // that not captured by mCurrentWriteEvent.
-        if (mCurrentWriteEvent.valid() && writtenByCommandBuffer(queueSerial))
+        if (!writtenByCommandBuffer(queueSerial))
         {
-            eventCollector->emplace_back(std::move(mCurrentWriteEvent));
-        }
-
-        if (mCurrentWriteEvent.valid())
-        {
-            const VkPipelineStageFlags srcStageFlags =
-                renderer->getPipelineStageMask(mCurrentWriteEvent.getEventStage());
             eventBarriers->addEventMemoryBarrier(context->getRenderer(), mCurrentWriteEvent,
                                                  mCurrentWriteAccess, writeStage, writeAccessType);
-            // Garbage collect the event, which tracks GPU completion automatically.
-            eventCollector->emplace_back(std::move(mCurrentWriteEvent));
-            mCurrentWriteStages &= ~srcStageFlags;
-            mCurrentWriteAccess = 0;
         }
+        else
+        {
+            mCurrentWriteStages |= srcStageFlags;
+            mCurrentWriteAccess |= mCurrentWriteEventAccessFlags;
+        }
+        // Garbage collect the event, which tracks GPU completion automatically.
+        eventCollector->emplace_back(std::move(mCurrentWriteEvent));
+        mCurrentWriteEventAccessFlags = 0;
+    }
 
+    // We don't need to check mCurrentReadStages here since if it is not zero,
+    // mCurrentReadAccess must not be zero as well. stage is finer grain than accessType.
+    ASSERT((!mCurrentReadStages && !mCurrentReadAccess) ||
+           (mCurrentReadStages && mCurrentReadAccess));
+
+    if (mCurrentReadAccess != 0 || mCurrentWriteAccess != 0)
+    {
         // If there are more pipeline stage bits not captured by eventBarrier, use pipelineBarrier.
         VkPipelineStageFlags srcStageMask = mCurrentWriteStages | mCurrentReadStages;
         if (srcStageMask)
@@ -6095,37 +6098,50 @@ void BufferHelper::recordWriteBarrier(Context *context,
             pipelineBarriers->mergeMemoryBarrier(stageIndex, srcStageMask, writeStage,
                                                  mCurrentWriteAccess, writeAccessType);
         }
-        mCurrentReadStages = 0;
-        mCurrentReadAccess = 0;
+        mCurrentReadStages  = 0;
+        mCurrentReadAccess  = 0;
+        mCurrentWriteStages = 0;
+        mCurrentWriteAccess = 0;
     }
-
-    // Reset usages on the new write.
-    mCurrentWriteAccess = writeAccessType;
-    mCurrentWriteStages = writeStage;
 }
 
-void BufferHelper::setCurrentWriteRefCountedEvent(Context *context,
+void BufferHelper::recordWriteEvent(Context *context,
+                                    VkAccessFlags writeAccessType,
+                                    VkPipelineStageFlags writePipelineStageFlags,
+                                    const QueueSerial &writeQueueSerial,
+                                    PipelineStage writeStage,
+                                    EventStage eventStage,
+                                    RefCountedEventArray *refCountedEventArray)
+{
+    if (!context->getFeatures().useVkEventForBufferBarrier.enabled ||
+        !setCurrentWriteRefCountedEvent(context, writeAccessType, writePipelineStageFlags,
+                                        writeStage, kBufferMemoryBarrierData[writeStage].eventStage,
+                                        refCountedEventArray))
+    {
+        // Reset usages on the new write.
+        mCurrentWriteAccess = writeAccessType;
+        mCurrentWriteStages = writePipelineStageFlags;
+    }
+
+    setWriteQueueSerial(writeQueueSerial);
+}
+
+bool BufferHelper::setCurrentWriteRefCountedEvent(Context *context,
                                                   VkAccessFlags writeAccessType,
                                                   VkPipelineStageFlags writePipelineStageFlags,
+                                                  PipelineStage writeStage,
                                                   EventStage eventStage,
                                                   RefCountedEventArray *refCountedEventArray)
 {
     ASSERT(context->getFeatures().useVkEventForBufferBarrier.enabled);
     ASSERT(mCurrentReadEvents.empty());
 
-    // VkCmdSetEvent can remove the unnecessary GPU pipeline bubble that comes from false dependency
-    // between fragment and vertex/transfer/compute stages. But it also comes with higher overhead.
-    // In order to strike the balance, right now we only track it with VkEvent if it ever written by
-    // transform feedback.
-    if (mTransformFeedbackWriteHeuristicBits.none())
-    {
-        return;
-    }
+    updatePipelineStageWriteHistory(writeStage);
 
     // Limit to pipeline stages that transform feedback buffer likely will be used.
     if (eventStage == EventStage::InvalidEnum)
     {
-        return;
+        return false;
     }
 
     // We only track one write event. In case of multiple writes like write from different shader
@@ -6133,19 +6149,21 @@ void BufferHelper::setCurrentWriteRefCountedEvent(Context *context,
     // will still be tracked by pipelineBarriers.
     if (mCurrentWriteEvent.valid())
     {
-        return;
+        return false;
     }
 
     if (!refCountedEventArray->getEvent(eventStage).valid() &&
         !refCountedEventArray->initEventAtStage(context, eventStage))
     {
         // If VkEvent creation fail, we fallback to pipelineBarrier
-        return;
+        return false;
     }
 
     // Copy the event to mCurrentEvent so that we can wait for it in future. This will add extra
     // refcount to the underlying VkEvent.
-    mCurrentWriteEvent = refCountedEventArray->getEvent(eventStage);
+    mCurrentWriteEvent            = refCountedEventArray->getEvent(eventStage);
+    mCurrentWriteEventAccessFlags = writeAccessType;
+    return true;
 }
 
 void BufferHelper::fillWithColor(const angle::Color<uint8_t> &color,
