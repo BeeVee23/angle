@@ -505,6 +505,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8a85b5d_c357bf22",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-17T13:57:21Z",
+      "side": 1,
+      "message": "gn already parses those json files to obtain the list of sources:\n\nhttps://crsrc.org/c/third_party/angle/src/tests/angle_traces.gni;drc\u003d54e8e665f109e12e3bcfcd09f3db4fc97efae4de;l\u003d79\n\nhttps://crsrc.org/c/third_party/angle/src/tests/angle_traces.gni;drc\u003d54e8e665f109e12e3bcfcd09f3db4fc97efae4de;l\u003d101\n\nYou could add a check `_trace_data.isOpenCL` and pass around the variable where needed.\n\nSimilarly, you can change defines for `trace_fixture.cpp` here:\nhttps://crsrc.org/c/third_party/angle/util/BUILD.gn;drc\u003d879598f3966e4d9b1a7815f9ec955afedeae1b02;l\u003d217\n\nThis is commonly done by passing values via `invoker.{arg}`. Example:\nhttps://crsrc.org/c/third_party/angle/src/tests/angle_traces.gni;drc\u003d54e8e665f109e12e3bcfcd09f3db4fc97efae4de;l\u003d27\n\nhttps://crsrc.org/c/third_party/angle/src/tests/angle_traces.gni;drc\u003d54e8e665f109e12e3bcfcd09f3db4fc97efae4de;l\u003d109\n\nLMK if you run into issues, gn can be weird for sure, I don\u0027t understand it very well but I have some experience.",
+      "parentUuid": "ca949ecf_296e6575",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
