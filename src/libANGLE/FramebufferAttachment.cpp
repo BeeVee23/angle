@@ -129,6 +129,7 @@ void FramebufferAttachment::attach(const Context *context,
     mNumViews               = numViews;
     mBaseViewIndex          = baseViewIndex;
     mIsMultiview            = isMultiview;
+    mMixedMSRTTAllowed      = context->getExtensions().multisampledRenderToTextureMixedANGLE;
     mRenderToTextureSamples = type == GL_RENDERBUFFER ? kDefaultRenderToTextureSamples : samples;
     resource->onAttach(context, framebufferSerial);
 
@@ -236,7 +237,7 @@ bool FramebufferAttachment::isRenderToTexture() const
 
 GLsizei FramebufferAttachment::getRenderToTextureSamples() const
 {
-    if (!isRenderToTexture())
+    if (!mMixedMSRTTAllowed && !isRenderToTexture())
     {
         return 0;
     }

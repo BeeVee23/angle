@@ -268,6 +268,8 @@ ANGLE_EXPORT void GL_APIENTRY GL_MultiDrawElementsInstancedANGLE(GLenum mode,
                                                                  const GLsizei *instanceCounts,
                                                                  GLsizei drawcount);
 
+// GL_ANGLE_multisampled_render_to_texture_mixed
+
 // GL_ANGLE_pack_reverse_row_order
 
 // GL_ANGLE_polygon_mode

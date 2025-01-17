@@ -242,6 +242,7 @@ using data from registry_xml.py and gl.xml.
 | [GL_ANGLE_memory_object_fuchsia](https://chromium.googlesource.com/angle/angle/+/refs/heads/main/extensions/ANGLE_memory_object_fuchsia.txt) |  |  |  |  |  |  |  |
 | [GL_ANGLE_memory_size](https://chromium.googlesource.com/angle/angle/+/refs/heads/main/extensions/ANGLE_memory_size.txt) | &#x2714; | &#x2714; | &#x2714; | &#x2714; | &#x2714; | &#x2714; | &#x2714; |
 | [GL_ANGLE_multi_draw](https://chromium.googlesource.com/angle/angle/+/refs/heads/main/extensions/ANGLE_multi_draw.txt) | &#x2714; | &#x2714; | &#x2714; | &#x2714; | &#x2714; | &#x2714; | &#x2714; |
+| [GL_ANGLE_multisampled_render_to_texture_mixed](https://chromium.googlesource.com/angle/angle/+/refs/heads/main/extensions/ANGLE_multisampled_render_to_texture_mixed.txt) |  |  |  |  |  |  |  |
 | [GL_ANGLE_multiview_multisample](https://chromium.googlesource.com/angle/angle/+/refs/heads/main/extensions/ANGLE_multiview_multisample.txt) |  |  |  |  |  |  |  |
 | [GL_ANGLE_polygon_mode](https://chromium.googlesource.com/angle/angle/+/refs/heads/main/extensions/ANGLE_polygon_mode.txt) |  |  |  |  |  |  |  |
 | [GL_ANGLE_program_binary](https://chromium.googlesource.com/angle/angle/+/refs/heads/main/extensions/ANGLE_program_binary.txt) |  |  |  |  |  |  |  |
@@ -359,7 +360,7 @@ auth-login` and `./tools/luci-go/swarming login`. Then run the script and
 re-run [code generation][CodeGen].
 
 The GLES 1 data is currently manually updated. Find the relevant
-file from the task output (see above) and overwrite the correspoding file.
+file from the task output (see above) and overwrite the corresponding file.
 Re-run [code generation][CodeGen] and create a CL as per our normal process.
 
 To add a new configuration, first retrieve the JSON data, modify

@@ -255,7 +255,7 @@ auth-login` and `./tools/luci-go/swarming login`. Then run the script and
 re-run [code generation][CodeGen].
 
 The GLES 1 data is currently manually updated. Find the relevant
-file from the task output (see above) and overwrite the correspoding file.
+file from the task output (see above) and overwrite the corresponding file.
 Re-run [code generation][CodeGen] and create a CL as per our normal process.
 
 To add a new configuration, first retrieve the JSON data, modify

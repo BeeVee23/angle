@@ -347,6 +347,8 @@ angle::CallCapture CaptureMultiDrawElementsInstancedANGLE(const State &glState,
                                                           const GLsizei *instanceCounts,
                                                           GLsizei drawcount);
 
+// GL_ANGLE_multisampled_render_to_texture_mixed
+
 // GL_ANGLE_pack_reverse_row_order
 
 // GL_ANGLE_polygon_mode

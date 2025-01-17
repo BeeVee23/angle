@@ -1,0 +1,144 @@
+Name
+
+    ANGLE_multisampled_render_to_texture_mixed
+
+Name Strings
+
+    GL_ANGLE_multisampled_render_to_texture_mixed
+
+Contributors
+
+    Steven Noonan
+
+Contacts
+
+    Steven Noonan <steven@uplinklabs.net>
+
+Status
+
+    Draft
+
+Version
+
+    Version 1, 2025-01-17
+
+Dependencies
+
+    Requires EXT_multisampled_render_to_texture.
+    Optionally interacts with EXT_multisampled_render_to_texture2.
+
+Overview
+
+    This extension builds on EXT_multisampled_render_to_texture and
+    EXT_multisampled_render_to_texture2 by relaxing the restriction
+    that prevents mixing attachments created with traditional
+    multisample mechanisms and multisampled render-to-texture
+    mechanisms in a single framebuffer object (FBO).
+
+    When this extension is present, framebuffer completeness checks
+    validate the sample count based on the configuration of the
+    attachments at the time they are attached to the framebuffer,
+    rather than on the inherent properties of the underlying objects.
+
+    Attachments configured with the same number of samples may
+    interoperate, regardless of whether they are renderbuffers or
+    textures.
+
+    This extension introduces no new functions or enums. Framebuffer
+    completeness rules are modified to allow the combination of these
+    attachments, provided the sample count matches across all
+    attachments.
+
+IP Status
+
+    No known IP claims.
+
+Framebuffer Completeness Rules Update
+
+    Replace the following rule from EXT_multisampled_render_to_texture
+    in section 4.4.5 (Framebuffer Completeness):
+
+        "The value of RENDERBUFFER_SAMPLES_EXT is the same for all
+         attached renderbuffers; the value of TEXTURE_SAMPLES_EXT is
+         the same for all texture attachments; and, if the attached
+         images are a mix of renderbuffers and textures, the value of
+         RENDERBUFFER_SAMPLES_EXT matches the value of
+         TEXTURE_SAMPLES_EXT."
+
+    With:
+
+        "All framebuffer attachments must have the same number of
+         samples at the time they are attached to the framebuffer.
+         Attachments may include textures or renderbuffers created
+         with any mechanism, provided their sample counts at the time
+         of attachment are identical. For example, a single-sampled
+         texture attached using EXT_multisampled_render_to_texture
+         with a sample count of 4 is considered a 4-sample attachment
+         and is compatible with a 4-sample depth renderbuffer or
+         texture."
+
+Errors
+
+    No new errors are introduced. Framebuffer completeness is
+    determined by the modified rules above.
+
+Issues
+
+    1. What happens if sample counts mismatch between attachments?
+
+        The framebuffer will still be incomplete per the existing
+        rules in EXT_multisampled_render_to_texture.
+
+    2. What happens if a traditional multisampled attachment is used
+       with a single-sampled texture?
+
+        This extension does not modify rules for sample count
+        mismatches. Framebuffer completeness will fail in this case.
+
+    3. Does this extension change resolve behavior for multisampled
+       render-to-texture attachments?
+
+        No. Resolve behavior remains the same as defined by
+        EXT_multisampled_render_to_texture—it is implicit for
+        multisampled render-to-texture attachments and must be handled
+        explicitly for traditional multisampled attachments.
+
+Revision History
+
+    Version 1, 2025-01-17 (Steven Noonan)
+      - Initial draft
+
+Sample Code
+
+    GLsizei width = ...;
+    GLsizei height = ...;
+    GLint samples = 4;
+
+    // Create single-sampled color texture
+    GLuint colorTexture;
+    glGenTextures(1, &colorTexture);
+    glBindTexture(GL_TEXTURE_2D, colorTexture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+    glBindTexture(GL_TEXTURE_2D, 0);
+
+    // Create traditional multisampled depth renderbuffer
+    GLuint depthBuffer;
+    glGenRenderbuffers(1, &depthBuffer);
+    glBindRenderbuffer(GL_RENDERBUFFER, depthBuffer);
+    glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_DEPTH_COMPONENT24, width, height);
+    glBindRenderbuffer(GL_RENDERBUFFER, 0);
+
+    // Attach to framebuffer
+    GLuint framebuffer;
+    glGenFramebuffers(1, &framebuffer);
+    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+    glFramebufferTexture2DMultisampleEXT(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTexture, 0, samples);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depthBuffer);
+
+    // Validate framebuffer
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+        // Handle incomplete framebuffer
+    }
+
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
