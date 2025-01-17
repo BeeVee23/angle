@@ -111,6 +111,30 @@
       },
       "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49223ef8_bd115abb",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-17T22:56:09Z",
+      "side": 1,
+      "message": "\u003e in here it is assumed that DeviceProgramData is self-sufficient, that is once constructed, no longer needs access to CLDeviceVKI am hearing that\u0027s a valid assumption to begin with here - is it?\n\nAs it stands today, yes that is correct. Anything that uses `DeviceProgramData` does readonly access to its POD members. Bringing in `CLDeviceVk*` inside of it would only be for the purpose to access SPIR-V version, which we are arguing might be better to just directly store/cache in `DeviceProgramData`. Would no longer need CLDeviceVk getter for that anymore.",
+      "parentUuid": "68044958_bfa52712",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 35
+      },
+      "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
