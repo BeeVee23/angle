@@ -5488,6 +5488,7 @@ BufferHelper::BufferHelper()
       mCurrentReadAccess(0),
       mCurrentWriteStages(0),
       mCurrentReadStages(0),
+      mCurrentWriteEventAccessFlags(0),
       mSerial(),
       mClientBuffer(nullptr),
       mIsReleasedToExternal(false)
@@ -5527,6 +5528,7 @@ BufferHelper &BufferHelper::operator=(BufferHelper &&other)
     }
     mTransformFeedbackWriteHeuristicBits = std::move(other.mTransformFeedbackWriteHeuristicBits);
     mSerial                  = other.mSerial;
+    mCurrentWriteEventAccessFlags        = other.mCurrentWriteEventAccessFlags;
     mClientBuffer            = std::move(other.mClientBuffer);
 
     return *this;
@@ -5972,6 +5974,7 @@ void BufferHelper::recordReadBarrier(Context *context,
         // First wait for write events if any
         if (mCurrentWriteEvent.valid())
         {
+            ASSERT(mCurrentWriteEventAccessFlags == mCurrentWriteAccess);
             const VkPipelineStageFlags srcStageFlags =
                 renderer->getPipelineStageMask(mCurrentWriteEvent.getEventStage());
             eventBarriers->addEventMemoryBarrier(renderer, mCurrentWriteEvent, mCurrentWriteAccess,
@@ -5999,15 +6002,6 @@ void BufferHelper::setCurrentReadRefCountedEvent(Context *context,
                                                  RefCountedEventArray *refCountedEventArray)
 {
     ASSERT(context->getFeatures().useVkEventForBufferBarrier.enabled);
-
-    // VkCmdSetEvent can remove the unnecessary GPU pipeline bubble that comes from false dependency
-    // between fragment and vertex/transfer/compute stages. But it also comes with higher overhead.
-    // In order to strike the balance, right now we only track it with VkEvent if it ever written by
-    // transform feedback.
-    if (mTransformFeedbackWriteHeuristicBits.none())
-    {
-        return;
-    }
 
     // Limit to pipeline stages that transform feedback buffer likely will be used.
     if (eventStage == EventStage::InvalidEnum)
@@ -6078,6 +6072,7 @@ void BufferHelper::recordWriteBarrier(Context *context,
 
         if (mCurrentWriteEvent.valid())
         {
+            ASSERT(mCurrentWriteEventAccessFlags == mCurrentWriteAccess);
             const VkPipelineStageFlags srcStageFlags =
                 renderer->getPipelineStageMask(mCurrentWriteEvent.getEventStage());
             eventBarriers->addEventMemoryBarrier(context->getRenderer(), mCurrentWriteEvent,
@@ -6085,7 +6080,8 @@ void BufferHelper::recordWriteBarrier(Context *context,
             // Garbage collect the event, which tracks GPU completion automatically.
             eventCollector->emplace_back(std::move(mCurrentWriteEvent));
             mCurrentWriteStages &= ~srcStageFlags;
-            mCurrentWriteAccess = 0;
+            mCurrentWriteAccess           = 0;
+            mCurrentWriteEventAccessFlags = 0;
         }
 
         // If there are more pipeline stage bits not captured by eventBarrier, use pipelineBarrier.
@@ -6113,15 +6109,6 @@ void BufferHelper::setCurrentWriteRefCountedEvent(Context *context,
     ASSERT(context->getFeatures().useVkEventForBufferBarrier.enabled);
     ASSERT(mCurrentReadEvents.empty());
 
-    // VkCmdSetEvent can remove the unnecessary GPU pipeline bubble that comes from false dependency
-    // between fragment and vertex/transfer/compute stages. But it also comes with higher overhead.
-    // In order to strike the balance, right now we only track it with VkEvent if it ever written by
-    // transform feedback.
-    if (mTransformFeedbackWriteHeuristicBits.none())
-    {
-        return;
-    }
-
     // Limit to pipeline stages that transform feedback buffer likely will be used.
     if (eventStage == EventStage::InvalidEnum)
     {
@@ -6145,7 +6132,8 @@ void BufferHelper::setCurrentWriteRefCountedEvent(Context *context,
 
     // Copy the event to mCurrentEvent so that we can wait for it in future. This will add extra
     // refcount to the underlying VkEvent.
-    mCurrentWriteEvent = refCountedEventArray->getEvent(eventStage);
+    mCurrentWriteEvent            = refCountedEventArray->getEvent(eventStage);
+    mCurrentWriteEventAccessFlags = writeAccessType;
 }
 
 void BufferHelper::fillWithColor(const angle::Color<uint8_t> &color,
