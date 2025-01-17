@@ -5940,15 +5940,6 @@ void BufferHelper::setCurrentReadRefCountedEvent(Context *context,
 {
     ASSERT(context->getFeatures().useVkEventForBufferBarrier.enabled);
 
-    // VkCmdSetEvent can remove the unnecessary GPU pipeline bubble that comes from false dependency
-    // between fragment and vertex/transfer/compute stages. But it also comes with higher overhead.
-    // In order to strike the balance, right now we only trak it with VkEvent if it ever written by
-    // transform feedback.
-    if (mTransformFeedbackWriteHeuristicBits.none())
-    {
-        return;
-    }
-
     // Limit to pipeline stages that transform feedback buffer likely will be used.
     if (eventStage == EventStage::InvalidEnum)
     {
@@ -6065,15 +6056,6 @@ void BufferHelper::setCurrentWriteRefCountedEvent(Context *context,
 {
     ASSERT(context->getFeatures().useVkEventForBufferBarrier.enabled);
     ASSERT(mCurrentReadEvents.empty());
-
-    // VkCmdSetEvent can remove the unnecessary GPU pipeline bubble that comes from false dependency
-    // between fragment and vertex/transfer/compute stages. But it also comes with higher overhead.
-    // In order to strike the balance, right now we only trak it with VkEvent if it ever written by
-    // transform feedback.
-    if (mTransformFeedbackWriteHeuristicBits.none())
-    {
-        return;
-    }
 
     // Limit to pipeline stages that transform feedback buffer likely will be used.
     if (eventStage == EventStage::InvalidEnum)
