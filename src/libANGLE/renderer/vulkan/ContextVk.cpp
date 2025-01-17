@@ -1266,6 +1266,9 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
 #undef ANGLE_ADD_PERF_MONITOR_COUNTER_GROUP
 
     mPerfMonitorCounters.push_back(vulkanGroup);
+
+    mCommandsPendingSubmissionCount        = 0;
+    mCommandsPendingSubmissionCountHistory = 0;
 }
 
 ContextVk::~ContextVk() {}
@@ -7860,7 +7863,19 @@ angle::Result ContextVk::flushAndSubmitCommands(const vk::Semaphore *signalSemap
     ASSERT(mWaitSemaphores.empty());
     ASSERT(mWaitSemaphoreStageMasks.empty());
 
+    WARN() << "Submitting with " << mCommandsPendingSubmissionCount
+           << " commands | History: " << mCommandsPendingSubmissionCountHistory;
     ANGLE_TRY(submitCommands(signalSemaphore, externalFence, Submit::AllCommands));
+
+    // The pending command count history should be updated.
+    constexpr uint32_t kCommandCountCoeff = 25;
+    static_assert(kCommandCountCoeff >= 0 && kCommandCountCoeff <= 100);
+    mCommandsPendingSubmissionCountHistory =
+        (mCommandsPendingSubmissionCountHistory * kCommandCountCoeff +
+         mCommandsPendingSubmissionCount * (100 - kCommandCountCoeff) + 50) /
+        100;
+    WARN() << "New history: " << mCommandsPendingSubmissionCountHistory;
+    mCommandsPendingSubmissionCount = 0;
 
     ASSERT(mOutsideRenderPassCommands->getQueueSerial() > mLastSubmittedQueueSerial);
 
@@ -8158,6 +8173,9 @@ uint32_t ContextVk::getCurrentViewCount() const
 angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassClosureReason reason)
 {
     // Ensure we flush the RenderPass *after* the prior commands.
+    // TODO: Move inside flushOutsideRenderPassCommands()?
+    mCommandsPendingSubmissionCount +=
+        mOutsideRenderPassCommands->getCommandBuffer().getRenderPassWriteCommandCount();
     ANGLE_TRY(flushOutsideRenderPassCommands());
     ASSERT(mOutsideRenderPassCommands->empty());
 
@@ -8228,6 +8246,9 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
     {
         mIsAnyHostVisibleBufferWritten = true;
     }
+
+    mCommandsPendingSubmissionCount +=
+        mRenderPassCommands->getCommandBuffer().getRenderPassWriteCommandCount();
     ANGLE_TRY(mRenderer->flushRenderPassCommands(this, getProtectionType(), mContextPriority,
                                                  *renderPass, framebufferOverride,
                                                  &mRenderPassCommands));
@@ -8257,11 +8278,14 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
     // The main reason we have mHasDeferredFlush is not to break render pass just because we want
     // to issue a flush. So there must be a started RP if it is true. Otherwise we should just
     // issue a flushAndSubmitCommands immediately instead of set mHasDeferredFlush to true.
-    ASSERT(!mHasDeferredFlush || mRenderPassCommands->started());
+    //    ASSERT(!mHasDeferredFlush || mRenderPassCommands->started());
+    // TODO: No longer needed?
 
     ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(reason));
 
-    if (mHasDeferredFlush || hasExcessPendingGarbage())
+    if ((mHasDeferredFlush &&
+         mCommandsPendingSubmissionCount >= mCommandsPendingSubmissionCountHistory) ||
+        hasExcessPendingGarbage())
     {
         // If we have deferred glFlush call in the middle of render pass, or if there is too much
         // pending garbage, perform a flush now.
