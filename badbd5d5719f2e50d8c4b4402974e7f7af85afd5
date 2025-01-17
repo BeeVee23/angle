@@ -63,6 +63,30 @@
       },
       "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a378075_93f24176",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-17T20:23:24Z",
+      "side": 1,
+      "message": "\u003e but once we got a handle to DeviceProgramData that association is lost. Wanted to keep that association in tact.\n\nIn order to get the `DeviceProgramData` from the map, you **need** a CLDevice object as a key. I am arguing here that association is not lost. Also, there currently is no function/method in ANGLE-CL that takes a `DeviceProgramData` and also requires its reference to the CLDevice that it belongs to (as `DeviceProgramData` is really just a const POD struct that we retrieve from the map).\n\nSomething like this, would be less change in the code as well:\n```\n // Build for each associated device\n    for (size_t i \u003d 0; i \u003c devices.size(); ++i)\n    {\n        const cl::RefPointer\u003ccl::Device\u003e \u0026device \u003d devices.at(i);\n        DeviceProgramData \u0026deviceProgramData     \u003d mAssociatedDevicePrograms[device-\u003egetNative()];\n        deviceProgramData.spirvVersion           \u003d ClspvGetSpirvVersion(device-\u003egetImpl\u003cCLDeviceVk\u003e.getRenderer());\n```",
+      "parentUuid": "c6066250_c810b289",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 35
+      },
+      "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
