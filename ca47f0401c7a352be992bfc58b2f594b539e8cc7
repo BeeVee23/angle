@@ -189,6 +189,30 @@
       },
       "revId": "ca47f0401c7a352be992bfc58b2f594b539e8cc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb858195_8cdbab14",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-17T08:40:42Z",
+      "side": 1,
+      "message": "There is no problem in `releaseCommandBuffer()`. Problem is in `ANGLE_TRY()` returning and ASSERT in the `PrimaryCommandBuffer` destructor.\n\n`unlockAndRelease()` will return `PrimaryCommandBuffer` to the stack of `queueSubmitOneOff()` method, therefore `ScopedPrimaryCommandBuffer` is no longer controlling the automatic destruction of the command buffer.\n\nTo avoid this problem I decided to remove `unlockAndRelease()` and keep the command buffer inside the `ScopedPrimaryCommandBuffer`. But there is a trade of - possibility to use command buffer without a lock, while inside the `ScopedPrimaryCommandBuffer`. On the other hand, this may be positive - allowing unlocking the `ScopedPrimaryCommandBuffer` pool temporarily to perform some long action not related to command buffer recording.\n\nAlternative to the above, is to move `PrimaryCommandBuffer` to the `DeviceScoped\u003c\u003e`.",
+      "parentUuid": "db0f17b9_8e963344",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 16
+      },
+      "revId": "ca47f0401c7a352be992bfc58b2f594b539e8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

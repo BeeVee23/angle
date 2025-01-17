@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32cf1d52_beff3942",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-17T08:40:42Z",
+      "side": 1,
+      "message": "Your suggestion was in my original design (not pushed), however it has one problem: after calling `releaseCommandBuffer()` (previously `unlockAndRelease()`) we now only have bare command buffer inside the `queueSubmitOneOff()`, so there will be `ASSERT()` in case of `ANGLE_TRY()` returning. To avoid this, need to move the `PrimaryCommandBuffer` from `ScopedPrimaryCommandBuffer` to the `DeviceScoped\u003c\u003e`. To avoid this I decided to allow unlocking the pool.\n\nI was 50/50 on what route to choose. I will do as you suggest.\n\nI think we need to allow move for the `DeviceScoped\u003c\u003e` class and return it from `releaseCommandBuffer()` to keep the auto-destruction part and only perform the mutex unlocking.\n\nRegarding the `releaseCommandBuffer()` name. I like `unlockAndRelease()` better, since class is already has `CommandBuffer` in the name. This will aslo avoid having same name as `OneOffCommandPool::releaseCommandBuffer()`.",
+      "parentUuid": "46f08afa_50f56d59",
+      "range": {
+        "startLine": 560,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 5
+      },
+      "revId": "f86ac3c056b5c1b40627a6dbc557fd8e4dd4fda7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91f47512_11445740",
         "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
         "patchSetId": 3
