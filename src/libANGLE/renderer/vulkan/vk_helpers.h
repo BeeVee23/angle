@@ -1214,6 +1214,7 @@ class BufferHelper : public ReadWriteResource
     // The current refCounted event. When barrier is needed, we should wait for this event.
     RefCountedEvent mCurrentWriteEvent;
     RefCountedEventArrayWithAccessFlags mCurrentReadEvents;
+    VkAccessFlags mCurrentWriteEventAccessFlags;
 
     // Track history of pipeline stages being used. This information provides
     // heuristic for making decisions if a VkEvent should be used to track the operation.
