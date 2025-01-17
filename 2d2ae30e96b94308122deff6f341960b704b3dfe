@@ -111,6 +111,30 @@
       },
       "revId": "2d2ae30e96b94308122deff6f341960b704b3dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02926585_c1daccdb",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-17T20:01:43Z",
+      "side": 1,
+      "message": "I would prefer this as well (agree with the above reasons).\nBut I guess this can be revisited later.",
+      "parentUuid": "f1c279b7_45f0eb54",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 29
+      },
+      "revId": "2d2ae30e96b94308122deff6f341960b704b3dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
