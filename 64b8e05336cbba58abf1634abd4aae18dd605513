@@ -281,6 +281,30 @@
       },
       "revId": "64b8e05336cbba58abf1634abd4aae18dd605513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b688d0_ab5f8b03",
+        "filename": "src/tests/test_utils/runner/android/java/StandaloneBenchmarkAndroidManifest.xml.jinja2",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-17T14:06:18Z",
+      "side": 1,
+      "message": "Keeping a separate manifest SGTM. IIRC there was also a plan to have multiple package ids? Divergence like that would be easier to maintain in a separate file.",
+      "parentUuid": "77ab11f9_2e256642",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 61
+      },
+      "revId": "64b8e05336cbba58abf1634abd4aae18dd605513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
