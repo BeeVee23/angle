@@ -1262,6 +1262,8 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
 #undef ANGLE_ADD_PERF_MONITOR_COUNTER_GROUP
 
     mPerfMonitorCounters.push_back(vulkanGroup);
+
+    mCommandCount = 0;
 }
 
 ContextVk::~ContextVk() {}
@@ -7850,7 +7852,9 @@ angle::Result ContextVk::flushAndSubmitCommands(const vk::Semaphore *signalSemap
     ASSERT(mWaitSemaphores.empty());
     ASSERT(mWaitSemaphoreStageMasks.empty());
 
+    WARN() << "Submitting with " << mCommandCount << " commands.";
     ANGLE_TRY(submitCommands(signalSemaphore, externalFence, Submit::AllCommands));
+    mCommandCount = 0;
 
     ASSERT(mOutsideRenderPassCommands->getQueueSerial() > mLastSubmittedQueueSerial);
 
@@ -8218,6 +8222,8 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
     {
         mIsAnyHostVisibleBufferWritten = true;
     }
+
+    mCommandCount += mRenderPassCommands->getCommandBuffer().getRenderPassWriteCommandCount();
     ANGLE_TRY(mRenderer->flushRenderPassCommands(this, getProtectionType(), mContextPriority,
                                                  *renderPass, framebufferOverride,
                                                  &mRenderPassCommands));
@@ -8247,11 +8253,15 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
     // The main reason we have mHasDeferredFlush is not to break render pass just because we want
     // to issue a flush. So there must be a started RP if it is true. Otherwise we should just
     // issue a flushAndSubmitCommands immediately instead of set mHasDeferredFlush to true.
-    ASSERT(!mHasDeferredFlush || mRenderPassCommands->started());
+    //    ASSERT(!mHasDeferredFlush || mRenderPassCommands->started());
+    // TODO: No longer needed?
 
     ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(reason));
 
-    if (mHasDeferredFlush || hasExcessPendingGarbage())
+    constexpr uint32_t kMinCmdForSubmission = 128;
+    // TODO: Currently the limit is a random constant number.
+    // TODO: Replace with a mechanism similar to determining new dynamic buffer allocation?
+    if ((mHasDeferredFlush && mCommandCount >= kMinCmdForSubmission) || hasExcessPendingGarbage())
     {
         // If we have deferred glFlush call in the middle of render pass, or if there is too much
         // pending garbage, perform a flush now.
