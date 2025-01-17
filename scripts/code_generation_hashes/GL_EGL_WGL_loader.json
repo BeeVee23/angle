@@ -4,9 +4,9 @@
   "scripts/generate_loader.py":
     "93c78a8d11323fa311fed5118fbcf083",
   "scripts/gl_angle_ext.xml":
-    "ef111314bcf6e8c9cdc1a391080f1d80",
+    "b0febd6a4f76c4161aefbe9d4ec00a2e",
   "scripts/registry_xml.py":
-    "b4b40cf6f60ec0b2e8ef27dae59cfd91",
+    "a91df8bf67223cc324957a6fea13af1c",
   "src/libEGL/egl_loader_autogen.cpp":
     "ab0ad32d623096b4a166c7bf5bf2561c",
   "src/libEGL/egl_loader_autogen.h":

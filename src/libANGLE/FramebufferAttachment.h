@@ -203,6 +203,7 @@ class FramebufferAttachment final
     FramebufferAttachmentObject *mResource;
     GLsizei mNumViews;
     bool mIsMultiview;
+    bool mMixedMSRTTAllowed;
     GLint mBaseViewIndex;
     // A single-sampled texture can be attached to a framebuffer either as single-sampled or as
     // multisampled-render-to-texture.  In the latter case, |mRenderToTextureSamples| will contain

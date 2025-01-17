@@ -722,6 +722,9 @@ struct Extensions
     // GL_ANGLE_multi_draw
     bool multiDrawANGLE = false;
 
+    // GL_ANGLE_multisampled_render_to_texture_mixed
+    bool multisampledRenderToTextureMixedANGLE = false;
+
     // GL_ANGLE_multiview_multisample
     bool multiviewMultisampleANGLE = false;
 

@@ -60,6 +60,7 @@ angle_requestable_extensions = [
     "GL_ANGLE_memory_object_fuchsia",
     "GL_ANGLE_memory_size",
     "GL_ANGLE_multi_draw",
+    "GL_ANGLE_multisampled_render_to_texture_mixed",
     "GL_ANGLE_multiview_multisample",
     "GL_ANGLE_polygon_mode",
     "GL_ANGLE_provoking_vertex",
