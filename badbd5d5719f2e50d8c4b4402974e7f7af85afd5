@@ -39,6 +39,30 @@
       },
       "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6066250_c810b289",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-17T18:37:26Z",
+      "side": 1,
+      "message": "on caching -- post the device init this is a constant -- so might as well cache it.\n\non binding to CLDeviceVk -- Geoff had a similar comment, the intent was that `DeviceProgramData` is associated with `CLDeviceVk` object, but once we got a handle to `DeviceProgramData` that association is lost. Wanted to keep that association in tact.\n\nOn the pointer, `DeviceProgramData` lifetime is same as `CLProgramVk` and CLProgramVk always extends the lifetime of the CLDeviceVk, and intent here was that DeviceProgramData doesn\u0027t extend the lifetime of the CLDeviceVk (but instead should be bound to it).",
+      "parentUuid": "a2e7af0a_8874c45b",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 35
+      },
+      "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
