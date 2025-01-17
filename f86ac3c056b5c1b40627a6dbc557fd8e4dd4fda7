@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "633bf710_961d42c5",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-17T10:44:10Z",
+      "side": 1,
+      "message": "There is one very important thing, that I forgot when I  was writing the above (but did not when making the patch set 3).\n\nIt may be not safe to call `CommandBuffer::destroy()` without a mutex lock. That is why I have `ensurePoolLocked()` (or had ASSERT) before calling `mCommandBuffer.destroy(mDevice);`.\n\nCurrently, `CommandBuffer::destroy()` only releases handle, so does not require a lock, but what if implementation changes some day? Should we support that?\n\nFor example, `CommandPoolAccess::destroyPrimaryCommandBuffer()` does take the `mCmdPoolMutex` just to call `CommandBuffer::destroy()`.\n\nIMO we need to use or not use the pool mutex in all cases. And if we decide not to use pool mutex for `destroy()` then need to add comment inside `destroy()` to not access the pool in the future updates, otherwise need to take the lock.\n\nI decided to remove the pool lock and add comments.",
+      "parentUuid": "32cf1d52_beff3942",
+      "range": {
+        "startLine": 560,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 5
+      },
+      "revId": "f86ac3c056b5c1b40627a6dbc557fd8e4dd4fda7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91f47512_11445740",
         "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
         "patchSetId": 3
@@ -61,6 +85,24 @@
       "writtenOn": "2025-01-16T20:01:38Z",
       "side": 1,
       "message": "With the above:\n\n```suggestion\n    vk::PrimaryCommandBuffer \u0026get()\n    {\n        // TODO: ASSERT that lock is held\n        // TODO: ASSERT that command buffer is valid\n        return mCommandBuffer;\n    }\n```",
+      "revId": "f86ac3c056b5c1b40627a6dbc557fd8e4dd4fda7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2fc244_dffd8ce1",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-17T10:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91f47512_11445740",
       "revId": "f86ac3c056b5c1b40627a6dbc557fd8e4dd4fda7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -78,6 +120,24 @@
       "writtenOn": "2025-01-16T20:01:38Z",
       "side": 1,
       "message": "A bit of clarification on what `reset()` refers to.\n\n```suggestion\n        // No need to explicitly call reset() on |commandBufferOut|, since the begin()\n        // call below will do it implicitly.\n```",
+      "revId": "f86ac3c056b5c1b40627a6dbc557fd8e4dd4fda7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d16b84f_28c638a4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-17T10:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c3d134b_0c96c1a1",
       "revId": "f86ac3c056b5c1b40627a6dbc557fd8e4dd4fda7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
