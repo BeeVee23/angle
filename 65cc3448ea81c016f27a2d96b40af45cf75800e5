@@ -457,6 +457,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d95e9b65_f85b06ef",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-17T00:11:27Z",
+      "side": 1,
+      "message": "\u003e This is because I would need to edit trace_fixture.cpp, creating a function that calls ::SetupFirstFrame(). If SetupFirstFrame doesn\u0027t exist in the replay files, it results in a compilation error.\n\nCan we add `SetupFirstFrame`, but #ifdef it only for CL, avoiding the need for it in GL?",
+      "parentUuid": "f37d53b2_c503d5a2",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
