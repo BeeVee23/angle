@@ -23,7 +23,7 @@ namespace
 constexpr bool kOutputVmaStatsString = false;
 // When suballocation garbages is more than this, we may wait for GPU to finish and free up some
 // memory for allocation.
-constexpr VkDeviceSize kMaxBufferSuballocationGarbageSize = 64 * 1024 * 1024;
+constexpr VkDeviceSize kMaxBufferSuballocationGarbageSize = 0;
 
 void InitializeSubmitInfo(VkSubmitInfo *submitInfo,
                           const PrimaryCommandBuffer &commandBuffer,
@@ -698,7 +698,7 @@ angle::Result CommandQueue::postSubmitCheck(ErrorContext *context)
         // destroyed. This is important to keep peak memory usage at check when game launched and a
         // lot of staging buffers used for textures upload and then gets released. But if there is
         // only one command buffer in flight, we do not wait here to ensure we keep GPU busy.
-        constexpr size_t kMinInFlightBatchesToKeep = 1;
+        constexpr size_t kMinInFlightBatchesToKeep = 0;
         bool anyGarbageCleaned                     = false;
         ANGLE_TRY(cleanupSomeGarbage(context, kMinInFlightBatchesToKeep, &anyGarbageCleaned));
         if (!anyGarbageCleaned)
