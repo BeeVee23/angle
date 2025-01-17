@@ -543,6 +543,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2447c064_9b9881ff",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2025-01-17T19:41:18Z",
+      "side": 1,
+      "message": "Resolving this comment as `dumpFpsValues` is converted to a free function in the anonymous namespace instead.",
+      "parentUuid": "6f2953fd_7f41c106",
+      "range": {
+        "startLine": 106,
+        "startChar": 9,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3db24532_e8a7b58d",
@@ -763,6 +787,30 @@
       "side": 1,
       "message": "Sounds good to me, can be done as a follow up.",
       "parentUuid": "3860f0bf_b43be077",
+      "range": {
+        "startLine": 130,
+        "startChar": 28,
+        "endLine": 130,
+        "endChar": 46
+      },
+      "revId": "1d82ddfe99c09ca645771f60604321f2becb4d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f702758_496c75d0",
+        "filename": "src/tests/test_utils/runner/android/java/src/com/android/angle/test/BenchmarkAngleUnitTestActivity.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2025-01-17T19:41:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e84b6e76_108b22d1",
       "range": {
         "startLine": 130,
         "startChar": 28,
