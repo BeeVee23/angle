@@ -13,6 +13,7 @@
 #ifndef LIBANGLE_RENDERER_RENDER_TARGET_CACHE_H_
 #define LIBANGLE_RENDERER_RENDER_TARGET_CACHE_H_
 
+#include "libANGLE/Context.h"
 #include "libANGLE/Framebuffer.h"
 #include "libANGLE/FramebufferAttachment.h"
 
@@ -169,8 +170,9 @@ angle::Result RenderTargetCache<RenderTargetT>::updateCachedRenderTarget(
     if (attachment)
     {
         ASSERT(attachment->isAttached());
-        ANGLE_TRY(attachment->getRenderTarget(context, attachment->getRenderToTextureSamples(),
-                                              &newRenderTarget));
+        ANGLE_TRY(attachment->getRenderTarget(
+            context, attachment->getRenderToTextureSamples(context->getExtensions()),
+            &newRenderTarget));
     }
     *cachedRenderTarget = newRenderTarget;
     return angle::Result::Continue;

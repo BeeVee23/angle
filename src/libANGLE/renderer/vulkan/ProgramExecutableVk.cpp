@@ -1469,7 +1469,8 @@ ProgramTransformOptions ProgramExecutableVk::getTransformOptions(
         mExecutable->usesDepthFramebufferFetch() || mExecutable->usesStencilFramebufferFetch();
     const bool hasFramebufferFetch =
         mExecutable->usesColorFramebufferFetch() || hasDepthStencilFramebufferFetch;
-    const bool isMultisampled                    = drawFrameBuffer->getSamples() > 1;
+    const bool isMultisampled =
+        drawFrameBuffer->getSamples(contextVk->getState().getExtensions()) > 1;
     transformOptions.multiSampleFramebufferFetch = hasFramebufferFetch && isMultisampled;
     transformOptions.enableSampleShading =
         contextVk->getState().isSampleShadingEnabled() && isMultisampled;

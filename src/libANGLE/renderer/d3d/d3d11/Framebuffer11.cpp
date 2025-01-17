@@ -328,7 +328,8 @@ angle::Result Framebuffer11::blitImpl(const gl::Context *context,
             {
                 RenderTargetD3D *drawRenderTarget = nullptr;
                 ANGLE_TRY(drawBuffer.getRenderTarget(
-                    context, drawBuffer.getRenderToTextureSamples(), &drawRenderTarget));
+                    context, drawBuffer.getRenderToTextureSamples(context->getExtensions()),
+                    &drawRenderTarget));
                 ASSERT(drawRenderTarget);
 
                 const bool invertColorSource   = UsePresentPathFast(mRenderer, readBuffer);
@@ -384,8 +385,9 @@ angle::Result Framebuffer11::blitImpl(const gl::Context *context,
         const gl::FramebufferAttachment *drawBuffer = mState.getDepthOrStencilAttachment();
         ASSERT(drawBuffer);
         RenderTargetD3D *drawRenderTarget = nullptr;
-        ANGLE_TRY(drawBuffer->getRenderTarget(context, drawBuffer->getRenderToTextureSamples(),
-                                              &drawRenderTarget));
+        ANGLE_TRY(drawBuffer->getRenderTarget(
+            context, drawBuffer->getRenderToTextureSamples(context->getExtensions()),
+            &drawRenderTarget));
         ASSERT(drawRenderTarget);
 
         bool invertDest              = UsePresentPathFast(mRenderer, drawBuffer);
@@ -442,7 +444,7 @@ angle::Result Framebuffer11::getSamplePosition(const gl::Context *context,
 {
     const gl::FramebufferAttachment *attachment = mState.getFirstNonNullAttachment();
     ASSERT(attachment);
-    GLsizei sampleCount = attachment->getSamples();
+    GLsizei sampleCount = attachment->getSamples(context->getExtensions());
 
     rx::GetSamplePosition(sampleCount, index, xy);
     return angle::Result::Continue;

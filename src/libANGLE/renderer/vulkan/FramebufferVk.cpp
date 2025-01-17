@@ -2584,13 +2584,13 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
     releaseCurrentFramebuffer(contextVk);
 
     // Notify the ContextVk to update the pipeline desc.
-    return contextVk->onFramebufferChange(this, command);
+    return contextVk->onFramebufferChange(this, context, command);
 }
 
 void FramebufferVk::updateRenderPassDesc(ContextVk *contextVk)
 {
     mRenderPassDesc = {};
-    mRenderPassDesc.setSamples(getSamples());
+    mRenderPassDesc.setSamples(getSamples(contextVk->getState().getExtensions()));
     mRenderPassDesc.setViewCount(
         mState.isMultiview() && mState.getNumViews() > 1 ? mState.getNumViews() : 0);
 
@@ -3385,7 +3385,7 @@ angle::Result FramebufferVk::getSamplePosition(const gl::Context *context,
                                                size_t index,
                                                GLfloat *xy) const
 {
-    int sampleCount = getSamples();
+    int sampleCount = getSamples(context->getExtensions());
     rx::GetSamplePosition(sampleCount, index, xy);
     return angle::Result::Continue;
 }
@@ -3762,7 +3762,7 @@ gl::Rectangle FramebufferVk::getRotatedScissoredRenderArea(ContextVk *contextVk)
     return rotatedScissoredArea;
 }
 
-GLint FramebufferVk::getSamples() const
+GLint FramebufferVk::getSamples(const gl::Extensions &extensions) const
 {
     const gl::FramebufferAttachment *lastAttachment = nullptr;
 
@@ -3773,7 +3773,7 @@ GLint FramebufferVk::getSamples() const
 
         if (color->isRenderToTexture())
         {
-            return color->getSamples();
+            return color->getSamples(extensions);
         }
 
         lastAttachment = color;
@@ -3783,14 +3783,14 @@ GLint FramebufferVk::getSamples() const
     {
         if (depthStencil->isRenderToTexture())
         {
-            return depthStencil->getSamples();
+            return depthStencil->getSamples(extensions);
         }
         lastAttachment = depthStencil;
     }
 
     // If none of the attachments are multisampled-render-to-texture, take the sample count from the
     // last attachment (any would have worked, as they would all have the same sample count).
-    return std::max(lastAttachment ? lastAttachment->getSamples() : 1, 1);
+    return std::max(lastAttachment ? lastAttachment->getSamples(extensions) : 1, 1);
 }
 
 angle::Result FramebufferVk::flushDepthStencilDeferredClear(ContextVk *contextVk,

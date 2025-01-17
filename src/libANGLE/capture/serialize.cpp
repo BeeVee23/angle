@@ -289,7 +289,8 @@ Result SerializeFramebufferAttachment(const gl::Context *context,
     json->addScalar("NumViews", framebufferAttachment.getNumViews());
     json->addScalar("Multiview", framebufferAttachment.isMultiview());
     json->addScalar("ViewIndex", framebufferAttachment.getBaseViewIndex());
-    json->addScalar("Samples", framebufferAttachment.getRenderToTextureSamples());
+    json->addScalar("Samples",
+                    framebufferAttachment.getRenderToTextureSamples(context->getExtensions()));
 
     {
         GroupScope extentsGroup(json, "Extents");

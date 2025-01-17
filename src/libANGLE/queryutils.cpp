@@ -1322,7 +1322,7 @@ void QueryFramebufferAttachmentParameteriv(const Context *context,
         case GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_SAMPLES_EXT:
             if (attachmentObject->type() == GL_TEXTURE)
             {
-                *params = attachmentObject->getSamples();
+                *params = attachmentObject->getSamples(context->getExtensions());
             }
             else
             {

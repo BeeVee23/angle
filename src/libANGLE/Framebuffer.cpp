@@ -218,7 +218,8 @@ FramebufferStatus CheckAttachmentSampleCompleteness(const Context *context,
         ASSERT(texture);
         GLenum sizedInternalFormat    = attachment.getFormat().info->sizedInternalFormat;
         const TextureCaps &formatCaps = context->getTextureCaps().get(sizedInternalFormat);
-        if (static_cast<GLuint>(attachment.getSamples()) > formatCaps.getMaxSamples())
+        if (static_cast<GLuint>(attachment.getSamples(context->getExtensions())) >
+            formatCaps.getMaxSamples())
         {
             return FramebufferStatus::Incomplete(
                 GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE,
@@ -245,9 +246,9 @@ FramebufferStatus CheckAttachmentSampleCompleteness(const Context *context,
         if (renderToTextureSamples->value() !=
             FramebufferAttachment::kDefaultRenderToTextureSamples)
         {
-            FramebufferStatus sampleCountStatus =
-                CheckAttachmentSampleCounts(context, attachment.getRenderToTextureSamples(),
-                                            renderToTextureSamples->value(), colorAttachment);
+            FramebufferStatus sampleCountStatus = CheckAttachmentSampleCounts(
+                context, attachment.getRenderToTextureSamples(context->getExtensions()),
+                renderToTextureSamples->value(), colorAttachment);
             if (!sampleCountStatus.isComplete())
             {
                 return sampleCountStatus;
@@ -256,7 +257,7 @@ FramebufferStatus CheckAttachmentSampleCompleteness(const Context *context,
     }
     else
     {
-        *renderToTextureSamples = attachment.getRenderToTextureSamples();
+        *renderToTextureSamples = attachment.getRenderToTextureSamples(context->getExtensions());
     }
 
     if (samples->valid())
@@ -267,7 +268,8 @@ FramebufferStatus CheckAttachmentSampleCompleteness(const Context *context,
         {
 
             FramebufferStatus sampleCountStatus = CheckAttachmentSampleCounts(
-                context, attachment.getSamples(), samples->value(), colorAttachment);
+                context, attachment.getSamples(context->getExtensions()), samples->value(),
+                colorAttachment);
             if (!sampleCountStatus.isComplete())
             {
                 return sampleCountStatus;
@@ -276,7 +278,7 @@ FramebufferStatus CheckAttachmentSampleCompleteness(const Context *context,
     }
     else
     {
-        *samples = attachment.getSamples();
+        *samples = attachment.getSamples(context->getExtensions());
     }
 
     return FramebufferStatus::Complete();
@@ -1852,7 +1854,8 @@ int Framebuffer::getSamples(const Context *context) const
     const FramebufferAttachment *firstNonNullAttachment = mState.getFirstNonNullAttachment();
     ASSERT(firstNonNullAttachment == nullptr || firstNonNullAttachment->isAttached());
 
-    return firstNonNullAttachment ? firstNonNullAttachment->getSamples() : 0;
+    return firstNonNullAttachment ? firstNonNullAttachment->getSamples(context->getExtensions())
+                                  : 0;
 }
 
 int Framebuffer::getReadBufferResourceSamples(const Context *context) const

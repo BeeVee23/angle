@@ -118,14 +118,14 @@ class FramebufferAttachment final
     GLint getBaseViewIndex() const;
 
     bool isRenderToTexture() const;
-    GLsizei getRenderToTextureSamples() const;
+    GLsizei getRenderToTextureSamples(const Extensions &extensions) const;
 
     // The size of the underlying resource the attachment points to. The 'depth' value will
     // correspond to a 3D texture depth or the layer count of a 2D array texture. For Surfaces and
     // Renderbuffers, it will always be 1.
     Extents getSize() const;
     Format getFormat() const;
-    GLsizei getSamples() const;
+    GLsizei getSamples(const Extensions &extensions) const;
     // This will always return the actual sample count of the attachment even if
     // render_to_texture extension is active on this FBattachment object.
     GLsizei getResourceSamples() const;
@@ -277,9 +277,9 @@ inline Format FramebufferAttachment::getFormat() const
     return mResource->getAttachmentFormat(mTarget.binding(), mTarget.textureIndex());
 }
 
-inline GLsizei FramebufferAttachment::getSamples() const
+inline GLsizei FramebufferAttachment::getSamples(const Extensions &extensions) const
 {
-    return isRenderToTexture() ? getRenderToTextureSamples() : getResourceSamples();
+    return isRenderToTexture() ? getRenderToTextureSamples(extensions) : getResourceSamples();
 }
 
 inline GLsizei FramebufferAttachment::getResourceSamples() const

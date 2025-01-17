@@ -1473,6 +1473,8 @@
                 <command name="glGetPointervANGLE"/>
             </require>
         </extension>
+        <!-- Note, this extension has no new enums or commands, but should be declared so generated GL loaders know to check for it. -->
+        <extension name="GL_ANGLE_multisampled_render_to_texture_mixed" supported="gles2" />
     </extensions>
 
     <!-- SECTION: GL enumerant (token) definitions. -->

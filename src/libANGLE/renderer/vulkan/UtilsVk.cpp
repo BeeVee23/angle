@@ -2644,7 +2644,8 @@ angle::Result UtilsVk::clearFramebuffer(ContextVk *contextVk,
                               contextVk->pipelineProtectedAccess());
     pipelineDesc.setColorWriteMasks(0, gl::DrawBufferMask(), gl::DrawBufferMask());
     pipelineDesc.setSingleColorWriteMask(params.colorAttachmentIndexGL, params.colorMaskFlags);
-    pipelineDesc.setRasterizationSamples(framebuffer->getSamples());
+    pipelineDesc.setRasterizationSamples(
+        framebuffer->getSamples(contextVk->getState().getExtensions()));
     pipelineDesc.setRenderPassDesc(framebuffer->getRenderPassDesc());
     // Clears can be done on a currently open render pass, so make sure the correct subpass index is
     // used.
@@ -4489,7 +4490,8 @@ angle::Result UtilsVk::unresolve(ContextVk *contextVk,
     pipelineDesc.initDefaults(contextVk, vk::GraphicsPipelineSubset::Complete,
                               contextVk->pipelineRobustness(),
                               contextVk->pipelineProtectedAccess());
-    pipelineDesc.setRasterizationSamples(framebuffer->getSamples());
+    pipelineDesc.setRasterizationSamples(
+        framebuffer->getSamples(contextVk->getState().getExtensions()));
     pipelineDesc.setRenderPassDesc(framebuffer->getRenderPassDesc());
 
     vk::RenderPassCommandBuffer *commandBuffer =

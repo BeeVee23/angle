@@ -442,8 +442,9 @@ angle::Result Clear11::clearFramebuffer(const gl::Context *context,
         }
 
         RenderTarget11 *renderTarget = nullptr;
-        ANGLE_TRY(attachment.getRenderTarget(context, attachment.getRenderToTextureSamples(),
-                                             &renderTarget));
+        ANGLE_TRY(attachment.getRenderTarget(
+            context, attachment.getRenderToTextureSamples(context->getExtensions()),
+            &renderTarget));
 
         const gl::InternalFormat &formatInfo = *attachment.getFormat().info;
 
@@ -539,7 +540,7 @@ angle::Result Clear11::clearFramebuffer(const gl::Context *context,
 
         ASSERT(depthStencilAttachment != nullptr);
         ANGLE_TRY(depthStencilAttachment->getRenderTarget(
-            context, depthStencilAttachment->getRenderToTextureSamples(),
+            context, depthStencilAttachment->getRenderToTextureSamples(context->getExtensions()),
             &depthStencilRenderTarget));
 
         dsv = depthStencilRenderTarget->getDepthStencilView().get();

@@ -1569,6 +1569,8 @@ void GL_APIENTRY GL_MultiDrawElementsInstancedANGLE(GLenum mode,
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
+// GL_ANGLE_multisampled_render_to_texture_mixed
+
 // GL_ANGLE_pack_reverse_row_order
 
 // GL_ANGLE_polygon_mode

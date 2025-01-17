@@ -5628,7 +5628,8 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 updateColorMasks();
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_ALPHA_TO_COVERAGE_ENABLED:
-                updateAlphaToCoverageWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateAlphaToCoverageWithRasterizationSamples(
+                    drawFramebufferVk->getSamples(context->getExtensions()));
                 updateStencilWriteWorkaround();
 
                 static_assert(gl::state::DIRTY_BIT_PROGRAM_EXECUTABLE >
@@ -5637,16 +5638,20 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 iter.setLaterBit(gl::state::DIRTY_BIT_PROGRAM_EXECUTABLE);
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_COVERAGE_ENABLED:
-                updateSampleMaskWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateSampleMaskWithRasterizationSamples(
+                    drawFramebufferVk->getSamples(context->getExtensions()));
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_COVERAGE:
-                updateSampleMaskWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateSampleMaskWithRasterizationSamples(
+                    drawFramebufferVk->getSamples(context->getExtensions()));
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_MASK_ENABLED:
-                updateSampleMaskWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateSampleMaskWithRasterizationSamples(
+                    drawFramebufferVk->getSamples(context->getExtensions()));
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_MASK:
-                updateSampleMaskWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateSampleMaskWithRasterizationSamples(
+                    drawFramebufferVk->getSamples(context->getExtensions()));
                 break;
             case gl::state::DIRTY_BIT_DEPTH_TEST_ENABLED:
                 updateDepthTestEnabled(glState);
@@ -5848,7 +5853,7 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                                glState.getFarPlane());
                 updateColorMasks();
                 updateMissingAttachments();
-                updateRasterizationSamples(drawFramebufferVk->getSamples());
+                updateRasterizationSamples(drawFramebufferVk->getSamples(context->getExtensions()));
                 updateRasterizerDiscardEnabled(
                     mState.isQueryActive(gl::QueryType::PrimitivesGenerated));
 
@@ -5974,7 +5979,8 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                     glState.isMultisamplingEnabled() && glState.isSampleAlphaToOneEnabled());
                 break;
             case gl::state::DIRTY_BIT_SAMPLE_SHADING:
-                updateSampleShadingWithRasterizationSamples(drawFramebufferVk->getSamples());
+                updateSampleShadingWithRasterizationSamples(
+                    drawFramebufferVk->getSamples(context->getExtensions()));
                 break;
             case gl::state::DIRTY_BIT_COVERAGE_MODULATION:
                 break;
@@ -6563,7 +6569,9 @@ void ContextVk::invalidateDriverUniforms()
     mComputeDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
 }
 
-angle::Result ContextVk::onFramebufferChange(FramebufferVk *framebufferVk, gl::Command command)
+angle::Result ContextVk::onFramebufferChange(FramebufferVk *framebufferVk,
+                                             const gl::Context *context,
+                                             gl::Command command)
 {
     // This is called from FramebufferVk::syncState.  Skip these updates if the framebuffer being
     // synced is the read framebuffer (which is not equal the draw framebuffer).
@@ -6579,9 +6587,9 @@ angle::Result ContextVk::onFramebufferChange(FramebufferVk *framebufferVk, gl::C
 
     // Ensure that the pipeline description is updated.
     if (mGraphicsPipelineDesc->getRasterizationSamples() !=
-        static_cast<uint32_t>(framebufferVk->getSamples()))
+        static_cast<uint32_t>(framebufferVk->getSamples(context->getExtensions())))
     {
-        updateRasterizationSamples(framebufferVk->getSamples());
+        updateRasterizationSamples(framebufferVk->getSamples(context->getExtensions()));
     }
 
     // Update scissor.
@@ -7156,7 +7164,7 @@ angle::Result ContextVk::handleDirtyGraphicsDriverUniforms(DirtyBits::Iterator *
 
     const float depthRangeNear = mState.getNearPlane();
     const float depthRangeFar  = mState.getFarPlane();
-    const uint32_t numSamples  = drawFramebufferVk->getSamples();
+    const uint32_t numSamples  = drawFramebufferVk->getSamples(mState.getExtensions());
     const uint32_t isLayered   = drawFramebufferVk->getLayerCount() > 1;
 
     uint32_t advancedBlendEquation = 0;

@@ -74,11 +74,13 @@ static BlitFramebufferBounds GetBlitFramebufferBounds(const gl::Context *context
     return bounds;
 }
 
-void BindFramebufferAttachment(const FunctionsGL *functions,
+void BindFramebufferAttachment(const gl::Context *context,
+                               const FunctionsGL *functions,
                                GLenum attachmentPoint,
-                               const FramebufferAttachment *attachment,
-                               const angle::FeaturesGL &features)
+                               const FramebufferAttachment *attachment)
 {
+    const angle::FeaturesGL &features = GetFeaturesGL(context);
+
     if (attachment)
     {
         if (attachment->type() == GL_TEXTURE)
@@ -98,7 +100,7 @@ void BindFramebufferAttachment(const FunctionsGL *functions,
                         functions->framebufferTexture2DMultisampleEXT(
                             GL_FRAMEBUFFER, attachmentPoint, ToGLenum(texture->getType()),
                             textureGL->getTextureID(), attachment->mipLevel(),
-                            attachment->getSamples());
+                            attachment->getSamples(context->getExtensions()));
                     }
                     else
                     {
@@ -106,7 +108,7 @@ void BindFramebufferAttachment(const FunctionsGL *functions,
                         functions->framebufferTexture2DMultisampleIMG(
                             GL_FRAMEBUFFER, attachmentPoint, ToGLenum(texture->getType()),
                             textureGL->getTextureID(), attachment->mipLevel(),
-                            attachment->getSamples());
+                            attachment->getSamples(context->getExtensions()));
                     }
                 }
                 else
@@ -1347,8 +1349,7 @@ angle::Result FramebufferGL::syncState(const gl::Context *context,
             case Framebuffer::DIRTY_BIT_DEPTH_ATTACHMENT:
             {
                 const FramebufferAttachment *newAttachment = mState.getDepthAttachment();
-                BindFramebufferAttachment(functions, GL_DEPTH_ATTACHMENT, newAttachment,
-                                          GetFeaturesGL(context));
+                BindFramebufferAttachment(context, functions, GL_DEPTH_ATTACHMENT, newAttachment);
                 if (newAttachment)
                 {
                     attachment = newAttachment;
@@ -1358,8 +1359,7 @@ angle::Result FramebufferGL::syncState(const gl::Context *context,
             case Framebuffer::DIRTY_BIT_STENCIL_ATTACHMENT:
             {
                 const FramebufferAttachment *newAttachment = mState.getStencilAttachment();
-                BindFramebufferAttachment(functions, GL_STENCIL_ATTACHMENT, newAttachment,
-                                          GetFeaturesGL(context));
+                BindFramebufferAttachment(context, functions, GL_STENCIL_ATTACHMENT, newAttachment);
                 if (newAttachment)
                 {
                     attachment = newAttachment;
@@ -1419,9 +1419,9 @@ angle::Result FramebufferGL::syncState(const gl::Context *context,
                     size_t index =
                         static_cast<size_t>(dirtyBit - Framebuffer::DIRTY_BIT_COLOR_ATTACHMENT_0);
                     const FramebufferAttachment *newAttachment = mState.getColorAttachment(index);
-                    BindFramebufferAttachment(functions,
+                    BindFramebufferAttachment(context, functions,
                                               static_cast<GLenum>(GL_COLOR_ATTACHMENT0 + index),
-                                              newAttachment, GetFeaturesGL(context));
+                                              newAttachment);
                     if (newAttachment)
                     {
                         attachment = newAttachment;

@@ -125,7 +125,7 @@ class FramebufferVk : public FramebufferImpl
                                      vk::RenderPassCommandBuffer **commandBufferOut,
                                      bool *renderPassDescChangedOut);
 
-    GLint getSamples() const;
+    GLint getSamples(const gl::Extensions &extensions) const;
 
     const vk::RenderPassDesc &getRenderPassDesc() const { return mRenderPassDesc; }
 

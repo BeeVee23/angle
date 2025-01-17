@@ -234,9 +234,9 @@ bool FramebufferAttachment::isRenderToTexture() const
     return mRenderToTextureSamples != kDefaultRenderToTextureSamples;
 }
 
-GLsizei FramebufferAttachment::getRenderToTextureSamples() const
+GLsizei FramebufferAttachment::getRenderToTextureSamples(const Extensions &extensions) const
 {
-    if (!isRenderToTexture())
+    if (!extensions.multisampledRenderToTextureMixedANGLE && !isRenderToTexture())
     {
         return 0;
     }

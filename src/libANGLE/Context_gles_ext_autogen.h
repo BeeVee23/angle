@@ -459,6 +459,7 @@
     void multiDrawElementsInstanced(PrimitiveMode modePacked, const GLsizei *counts,               \
                                     DrawElementsType typePacked, const void *const *indices,       \
                                     const GLsizei *instanceCounts, GLsizei drawcount);             \
+    /* GL_ANGLE_multisampled_render_to_texture_mixed */                                            \
     /* GL_ANGLE_multiview_multisample */                                                           \
     /* GL_ANGLE_polygon_mode */                                                                    \
     /* GL_ANGLE_program_binary */                                                                  \
