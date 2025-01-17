@@ -553,6 +553,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5036cd2a_fb6510e3",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-17T22:04:55Z",
+      "side": 1,
+      "message": "Just uploaded patchset 14 which uses a mock file to implement SetupFirstFrame for replay files that don\u0027t have it defined in them.\nThanks for the help on this. Didn\u0027t realize you could access JSON info until the above comment. Made it all much simpler.",
+      "parentUuid": "69c8df29_c329d0d2",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
