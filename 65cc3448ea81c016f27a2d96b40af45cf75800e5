@@ -481,6 +481,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca949ecf_296e6575",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-17T00:20:35Z",
+      "side": 1,
+      "message": "Currently trying that right now (and tried before earlier in the conversation). Difficult problem because ```trace_fixture.cpp``` won\u0027t have access to the macro that\u0027s defined in the replay files to say whether or not it\u0027s CL. Will continue to try working on it.",
+      "parentUuid": "d95e9b65_f85b06ef",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
