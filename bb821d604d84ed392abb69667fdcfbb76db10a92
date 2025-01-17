@@ -56,6 +56,24 @@
       "message": "Was this supposed to be caught be a compiler error?",
       "revId": "bb821d604d84ed392abb69667fdcfbb76db10a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3b5164_d7fdadfa",
+        "filename": "src/tests/gl_tests/FramebufferFetchTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2888,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-17T17:40:13Z",
+      "side": 1,
+      "message": "it failed on our CI by failing to compile the shader as soon as we disabled coherent fbf feature (noncoherent fbf was still enabled). I guess there google bots do not test for this usecase?",
+      "parentUuid": "4af73863_bece3378",
+      "revId": "bb821d604d84ed392abb69667fdcfbb76db10a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
