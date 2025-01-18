@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125a0a7b_7fa2b49c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8226,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-18T02:59:23Z",
+      "side": 1,
+      "message": "Should we also accumulate non-render pass commands?",
+      "revId": "16368ade8aca91b4b1da63de4a5affacec62214c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b5b0dd6_9c057b5b",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-18T02:59:23Z",
+      "side": 1,
+      "message": "`mCommandsPendingSubmissionCount` would work",
+      "revId": "16368ade8aca91b4b1da63de4a5affacec62214c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
