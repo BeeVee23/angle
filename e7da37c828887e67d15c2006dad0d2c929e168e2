@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aca48e0e_634309a5",
+        "filename": "src/libANGLE/Image.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-20T14:40:14Z",
+      "side": 1,
+      "message": "thanks for your kindly review, the patch has been changed to that based on this variable",
+      "parentUuid": "658f5a0d_99bb8a99",
+      "range": {
+        "startLine": 83,
+        "startChar": 56,
+        "endLine": 83,
+        "endChar": 66
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "767debb9_faa71d62",
         "filename": "src/libANGLE/Renderbuffer.cpp",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-16T19:39:16Z",
       "side": 1,
       "message": "Can be rewritten as `getSiblingSourcesOf().empty()`",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 34
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05130daa_d6e56e12",
+        "filename": "src/libANGLE/Renderbuffer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-20T14:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "767debb9_faa71d62",
       "range": {
         "startLine": 107,
         "startChar": 11,
@@ -105,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ca7dab_952829d0",
+        "filename": "src/libANGLE/Renderbuffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-20T14:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1b4e684_74f1888e",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e369e90c_d5560f30",
@@ -118,6 +190,30 @@
       "writtenOn": "2025-01-16T17:00:05Z",
       "side": 1,
       "message": "The two paths don\u0027t do the same thing; if `mHasBeenBoundToEGLImage` say has a size of 3 and `stateSize` is 4, the `true` path only sets the 4th element to false. If `mHasBeenBoundToEGLImage` had a size of 4 instead, the `else` path would set _all_ elements to false.\n\nThat\u0027s not intended, is it?",
+      "range": {
+        "startLine": 650,
+        "startChar": 0,
+        "endLine": 658,
+        "endChar": 5
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b943b87_0cc3494b",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-20T14:40:14Z",
+      "side": 1,
+      "message": "thanks for your review. It was intended, every time we ophan the egl siblings, the state should be reset, I wanted to do that so.\nNow the patch has been changed to based on mSourcesOf that @geofflang@chromium.org suggestted, so I deleted these unrelated changes.",
+      "parentUuid": "e369e90c_d5560f30",
       "range": {
         "startLine": 650,
         "startChar": 0,
@@ -151,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09cda668_48a0fe02",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-20T14:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69c40c1e_ecdfed82",
+      "range": {
+        "startLine": 661,
+        "startChar": 42,
+        "endLine": 661,
+        "endChar": 64
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e5f20dd_f5d9ba0b",
@@ -164,6 +284,24 @@
       "writtenOn": "2025-01-16T19:39:16Z",
       "side": 1,
       "message": "This can then be re-written as:\n\n```\nfor (const Image* sourceImage : getSiblingSourcesOf()) // Using new getter in ImageSibling\n{\n    if (image-\u003egetSourceImageIndex() \u003d\u003d index) // Need to add getSourceImageIndex getter to the Image class\n    {\n        return true;\n    }\n}\nreturn false;\n```",
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf98f319_569a3f20",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-20T14:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e5f20dd_f5d9ba0b",
       "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -187,6 +325,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9be3ba6e_84b05785",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-20T14:40:14Z",
+      "side": 1,
+      "message": "thanks for your review, the answer should be yes, but the logic has been changed now, so these code should be deleted.",
+      "parentUuid": "5c0bf726_f157cdfa",
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13e90f2e_0b2bfe34",
         "filename": "src/libANGLE/Texture.h",
         "patchSetId": 6
@@ -198,6 +354,30 @@
       "writtenOn": "2025-01-16T19:39:16Z",
       "side": 1,
       "message": "Same reccomendation: `isEGLImageSource`",
+      "range": {
+        "startLine": 193,
+        "startChar": 9,
+        "endLine": 193,
+        "endChar": 31
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe74864_4f642712",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-20T14:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13e90f2e_0b2bfe34",
       "range": {
         "startLine": 193,
         "startChar": 9,
