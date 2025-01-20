@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "984d0cd0_fefef757",
+        "filename": "src/libANGLE/Image.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-20T14:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aca48e0e_634309a5",
+      "range": {
+        "startLine": 83,
+        "startChar": 56,
+        "endLine": 83,
+        "endChar": 66
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "767debb9_faa71d62",
@@ -224,6 +248,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fdf312d_a2757d9c",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-20T14:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b943b87_0cc3494b",
+      "range": {
+        "startLine": 650,
+        "startChar": 0,
+        "endLine": 658,
+        "endChar": 5
+      },
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69c40c1e_ecdfed82",
@@ -337,6 +385,24 @@
       "side": 1,
       "message": "thanks for your review, the answer should be yes, but the logic has been changed now, so these code should be deleted.",
       "parentUuid": "5c0bf726_f157cdfa",
+      "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5750a91d_cfa2bdaa",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-01-20T14:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9be3ba6e_84b05785",
       "revId": "e7da37c828887e67d15c2006dad0d2c929e168e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
