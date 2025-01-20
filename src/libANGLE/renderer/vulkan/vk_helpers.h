@@ -129,7 +129,7 @@ enum class ImageLayout
     DepthReadStencilReadFragmentShaderRead,
     DepthReadStencilReadAllShadersRead,
 
-    // The GENERAL layout is used when there's a feedback loop.  For depth/stencil it does't matter
+    // The GENERAL layout is used when there's a feedback loop.  For depth/stencil it doesn't matter
     // which aspect is participating in feedback and whether the other aspect is read-only.
     ColorWriteFragmentShaderFeedback,
     ColorWriteAllShadersFeedback,
@@ -146,6 +146,7 @@ enum class ImageLayout
     ExternalPreInitialized,
     ExternalShadersReadOnly,
     ExternalShadersWrite,
+    ForeignAccess,
     TransferSrc,
     TransferDst,
     TransferSrcDst,
@@ -1356,7 +1357,7 @@ struct CommandsState
 // How the ImageHelper object is being used by the renderpass
 enum class RenderPassUsage
 {
-    // Attached to the render taget of the current renderpass commands. It could be read/write or
+    // Attached to the render target of the current renderpass commands. It could be read/write or
     // read only access.
     RenderTargetAttachment,
     // This is special case of RenderTargetAttachment where the render target access is read only.
@@ -1875,7 +1876,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     bool started() const { return mRenderPassStarted; }
 
     // Finalize the layout if image has any deferred layout transition.
-    void finalizeImageLayout(Context *context,
+    void finalizeImageLayout(ContextVk *contextVk,
                              const ImageHelper *image,
                              UniqueSerial imageSiblingSerial);
 
@@ -1919,7 +1920,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     const gl::Rectangle &getRenderArea() const { return mRenderArea; }
 
     // If render pass is started with a small render area due to a small scissor, and if a new
-    // larger scissor is specified, grow the render area to accomodate it.
+    // larger scissor is specified, grow the render area to accommodate it.
     void growRenderArea(ContextVk *contextVk, const gl::Rectangle &newRenderArea);
 
     void resumeTransformFeedback();
@@ -2746,6 +2747,12 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Returns true if the image is owned by an external API or instance.
     bool isReleasedToExternal() const;
+    // Returns true if the image was sourced from the FOREIGN queue.
+    bool isForeign() const { return mIsForeign; }
+
+    // Marks the image as having been used by the FOREIGN queue.  On the next barrier, it is
+    // acquired from the FOREIGN queue again.
+    void acquireFromForeign();
 
     gl::LevelIndex getFirstAllocatedLevel() const
     {
@@ -3317,6 +3324,8 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Whether ANGLE currently has ownership of this resource or it's released to external.
     bool mIsReleasedToExternal;
+    // Whether this image came from a foreign source.
+    bool mIsForeign;
 
     // For imported images
     YcbcrConversionDesc mYcbcrConversionDesc;

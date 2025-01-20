@@ -91,7 +91,7 @@ constexpr angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> kImageMemory
             0,
             ResourceAccess::ReadOnly,
             PipelineStage::InvalidEnum,
-            // We do not directly using this layout in SetEvent. We transit to other layout before using
+            // We do not directly use this layout in SetEvent. We transit to other layout before using
             EventStage::InvalidEnum,
             PipelineStageGroup::Other,
         },
@@ -464,7 +464,7 @@ constexpr angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> kImageMemory
             0,
             ResourceAccess::ReadOnly,
             PipelineStage::BottomOfPipe,
-            // We do not directly using this layout in SetEvent.
+            // We do not directly use this layout in SetEvent.
             EventStage::InvalidEnum,
             PipelineStageGroup::Other,
         },
@@ -509,7 +509,7 @@ constexpr angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> kImageMemory
             VK_ACCESS_MEMORY_WRITE_BIT,
             ResourceAccess::ReadOnly,
             PipelineStage::InvalidEnum,
-            // We do not directly using this layout in SetEvent. We transit to internal layout before using
+            // We do not directly use this layout in SetEvent. We transit to internal layout before using
             EventStage::InvalidEnum,
             PipelineStageGroup::Other,
         },
@@ -528,7 +528,7 @@ constexpr angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> kImageMemory
             ResourceAccess::ReadOnly,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::TopOfPipe,
-            // We do not directly using this layout in SetEvent. We transit to internal layout before using
+            // We do not directly use this layout in SetEvent. We transit to internal layout before using
             EventStage::InvalidEnum,
             PipelineStageGroup::Other,
         },
@@ -547,7 +547,29 @@ constexpr angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> kImageMemory
             ResourceAccess::ReadWrite,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::TopOfPipe,
-            // We do not directly using this layout in SetEvent. We transit to internal layout before using
+            // We do not directly use this layout in SetEvent. We transit to internal layout before using
+            EventStage::InvalidEnum,
+            PipelineStageGroup::Other,
+        },
+    },
+    {
+        ImageLayout::ForeignAccess,
+        ImageMemoryBarrierData{
+            "ForeignAccess",
+            VK_IMAGE_LAYOUT_GENERAL,
+            // Transition to: we don't expect to transition into ForeignAccess, that's done at
+            // submission time by the CommandQueue; the following value doesn't matter.
+            VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
+            VK_PIPELINE_STAGE_HOST_BIT | VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
+            // Transition to: see dstStageMask
+            0,
+            // Transition from: all writes must finish before barrier; it is unknown how the foreign
+            // entity has access the memory.
+            VK_ACCESS_MEMORY_WRITE_BIT,
+            ResourceAccess::ReadWrite,
+            // In case of multiple destination stages, We barrier the earliest stage
+            PipelineStage::TopOfPipe,
+            // We do not directly use this layout in SetEvent. We transit to internal layout before using
             EventStage::InvalidEnum,
             PipelineStageGroup::Other,
         },
@@ -618,7 +640,7 @@ constexpr angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData> kImageMemory
             0,
             ResourceAccess::ReadOnly,
             PipelineStage::InvalidEnum,
-            // We do not directly using this layout in SetEvent.
+            // We do not directly use this layout in SetEvent.
             EventStage::InvalidEnum,
             PipelineStageGroup::Other,
         },
@@ -2764,7 +2786,7 @@ void RenderPassCommandBufferHelper::finalizeFragmentShadingRateImageLayout(Conte
     image->resetRenderPassUsageFlags();
 }
 
-void RenderPassCommandBufferHelper::finalizeImageLayout(Context *context,
+void RenderPassCommandBufferHelper::finalizeImageLayout(ContextVk *contextVk,
                                                         const ImageHelper *image,
                                                         UniqueSerial imageSiblingSerial)
 {
@@ -2775,13 +2797,13 @@ void RenderPassCommandBufferHelper::finalizeImageLayout(Context *context,
         {
             if (mColorAttachments[index].hasImage(image, imageSiblingSerial))
             {
-                finalizeColorImageLayoutAndLoadStore(context, index);
+                finalizeColorImageLayoutAndLoadStore(contextVk, index);
                 mColorAttachments[index].reset();
             }
             else if (mColorResolveAttachments[index].hasImage(image, imageSiblingSerial))
             {
-                finalizeColorImageLayout(context, mColorResolveAttachments[index].getImage(), index,
-                                         true);
+                finalizeColorImageLayout(contextVk, mColorResolveAttachments[index].getImage(),
+                                         index, true);
                 mColorResolveAttachments[index].reset();
             }
         }
@@ -2789,23 +2811,25 @@ void RenderPassCommandBufferHelper::finalizeImageLayout(Context *context,
 
     if (mDepthAttachment.hasImage(image, imageSiblingSerial))
     {
-        finalizeDepthStencilImageLayoutAndLoadStore(context);
+        finalizeDepthStencilImageLayoutAndLoadStore(contextVk);
         mDepthAttachment.reset();
         mStencilAttachment.reset();
     }
 
     if (mDepthResolveAttachment.hasImage(image, imageSiblingSerial))
     {
-        finalizeDepthStencilResolveImageLayout(context);
+        finalizeDepthStencilResolveImageLayout(contextVk);
         mDepthResolveAttachment.reset();
         mStencilResolveAttachment.reset();
     }
 
     if (mFragmentShadingRateAtachment.hasImage(image, imageSiblingSerial))
     {
-        finalizeFragmentShadingRateImageLayout(context);
+        finalizeFragmentShadingRateImageLayout(contextVk);
         mFragmentShadingRateAtachment.reset();
     }
+
+    contextVk->trackForeignImageUse(image);
 }
 
 void RenderPassCommandBufferHelper::finalizeDepthStencilLoadStore(Context *context)
@@ -3023,11 +3047,13 @@ angle::Result RenderPassCommandBufferHelper::endRenderPass(ContextVk *contextVk)
         if (mColorAttachments[index].getImage() != nullptr)
         {
             finalizeColorImageLayoutAndLoadStore(contextVk, index);
+            contextVk->trackForeignImageUse(mColorAttachments[index].getImage());
         }
         if (mColorResolveAttachments[index].getImage() != nullptr)
         {
             finalizeColorImageLayout(contextVk, mColorResolveAttachments[index].getImage(), index,
                                      true);
+            contextVk->trackForeignImageUse(mColorResolveAttachments[index].getImage());
         }
     }
 
@@ -3044,10 +3070,12 @@ angle::Result RenderPassCommandBufferHelper::endRenderPass(ContextVk *contextVk)
         if (mDepthAttachment.getImage() != nullptr)
         {
             finalizeDepthStencilImageLayoutAndLoadStore(contextVk);
+            contextVk->trackForeignImageUse(mDepthAttachment.getImage());
         }
         if (mDepthResolveAttachment.getImage() != nullptr)
         {
             finalizeDepthStencilResolveImageLayout(contextVk);
+            contextVk->trackForeignImageUse(mDepthResolveAttachment.getImage());
         }
     }
 
@@ -4604,7 +4632,7 @@ angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
         return angle::Result::Continue;
     }
 
-    // Try to allocate from the existing pool (or recycle from grabage list)
+    // Try to allocate from the existing pool (or recycle from garbage list)
     success = allocateFromExistingPool(context, descriptorSetLayout, descriptorSetOut);
 
     // Try to recycle from the garbage list.
@@ -5958,6 +5986,7 @@ void ImageHelper::resetCachedProperties()
     mCurrentLayout               = ImageLayout::Undefined;
     mCurrentDeviceQueueIndex     = kInvalidDeviceQueueIndex;
     mIsReleasedToExternal        = false;
+    mIsForeign                   = false;
     mLastNonShaderReadOnlyLayout = ImageLayout::Undefined;
     mCurrentShaderReadStageMask  = 0;
     mFirstAllocatedLevel         = gl::LevelIndex(0);
@@ -6336,6 +6365,7 @@ angle::Result ImageHelper::initExternal(Context *context,
     mCurrentLayout               = initialLayout;
     mCurrentDeviceQueueIndex     = kInvalidDeviceQueueIndex;
     mIsReleasedToExternal        = false;
+    mIsForeign                   = false;
     mLastNonShaderReadOnlyLayout = ImageLayout::Undefined;
     mCurrentShaderReadStageMask  = 0;
 
@@ -6741,6 +6771,7 @@ VkResult ImageHelper::initMemory(Context *context,
 
     mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
     mIsReleasedToExternal    = false;
+    mIsForeign               = false;
     *sizeOut                 = mAllocationSize;
 
     return VK_SUCCESS;
@@ -6817,6 +6848,7 @@ angle::Result ImageHelper::initExternalMemory(Context *context,
     }
     mCurrentDeviceQueueIndex = currentDeviceQueueIndex;
     mIsReleasedToExternal    = false;
+    mIsForeign               = currentDeviceQueueIndex == kForeignDeviceQueueIndex;
 
     return angle::Result::Continue;
 }
@@ -7026,6 +7058,7 @@ void ImageHelper::init2DWeakReference(Context *context,
     mImageSerial             = renderer->getResourceSerialFactory().generateImageSerial();
     mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
     mIsReleasedToExternal    = false;
+    mIsForeign               = false;
     mCurrentLayout           = ImageLayout::Undefined;
     mLayerCount              = 1;
     mLevelCount              = 1;
@@ -7193,7 +7226,7 @@ angle::Result ImageHelper::initImplicitMultisampledRenderToTexture(
 
     // If this ever fails, it can be retried without the LAZILY_ALLOCATED flag (which will probably
     // still fail), but ideally that means GL_EXT_multisampled_render_to_texture should not be
-    // advertized on this platform in the first place.
+    // advertised on this platform in the first place.
     ANGLE_TRY(initMemoryAndNonZeroFillIfNeeded(
         context, hasProtectedContent, memoryProperties, kMultisampledMemoryFlags,
         vk::MemoryAllocationType::ImplicitMultisampledRenderToTextureImage));
@@ -7387,6 +7420,8 @@ void ImageHelper::changeLayoutAndQueue(Context *context,
                                        DeviceQueueIndex newDeviceQueueIndex,
                                        OutsideRenderPassCommandBuffer *commandBuffer)
 {
+    ASSERT(!mIsForeign);
+
     ASSERT(isQueueFamilyChangeNeccesary(newDeviceQueueIndex));
     VkSemaphore acquireNextImageSemaphore;
     // barrierImpl should detect there is queue switch and fall back to pipelineBarrier properly.
@@ -7454,6 +7489,18 @@ void ImageHelper::releaseToExternal(Context *context,
 bool ImageHelper::isReleasedToExternal() const
 {
     return mIsReleasedToExternal;
+}
+
+void ImageHelper::acquireFromForeign()
+{
+    ASSERT(mIsForeign);
+
+    mCurrentLayout               = ImageLayout::ForeignAccess;
+    mCurrentDeviceQueueIndex     = kForeignDeviceQueueIndex;
+    mLastNonShaderReadOnlyLayout = ImageLayout::Undefined;
+    mCurrentShaderReadStageMask  = 0;
+
+    // TODO: release events? Or is that automatic?
 }
 
 LevelIndex ImageHelper::toVkLevel(gl::LevelIndex levelIndexGL) const
@@ -7731,11 +7778,11 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
     // mCurrentEvent must be invalid if useVkEventForImageBarrieris disabled.
     ASSERT(renderer->getFeatures().useVkEventForImageBarrier.enabled || !mCurrentEvent.valid());
 
-    if (mCurrentDeviceQueueIndex != context->getDeviceQueueIndex())
+    const bool hasQueueChange = mCurrentDeviceQueueIndex != context->getDeviceQueueIndex();
+    if (hasQueueChange)
     {
         // Fallback to pipelineBarrier if the VkQueue has changed.
         barrierType              = BarrierType::Pipeline;
-        mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
     }
     else if (!mCurrentEvent.valid())
     {
@@ -7749,7 +7796,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
         newLayout = ImageLayout::SharedPresent;
     }
 
-    if (newLayout == mCurrentLayout)
+    if (newLayout == mCurrentLayout && !hasQueueChange)
     {
         if (mBarrierQueueSerial == queueSerial)
         {
@@ -7795,7 +7842,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
         VkPipelineStageFlags dstStageMask          = transitionTo.dstStageMask;
 
         if (transitionFrom.layout == transitionTo.layout && IsShaderReadOnlyLayout(transitionTo) &&
-            mBarrierQueueSerial == queueSerial)
+            mBarrierQueueSerial == queueSerial && !hasQueueChange)
         {
             // If we are switching between different shader stage reads of the same render pass,
             // then there is no actual layout change or access type change. We only need a barrier
@@ -7930,6 +7977,8 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
         }
         mCurrentLayout = newLayout;
     }
+
+    mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
 
     *semaphoreOut = mAcquireNextImageSemaphore.release();
     // We must release the event so that new event will be created and added. If we did not add new
@@ -9826,6 +9875,7 @@ void ImageHelper::stageSelfAsSubresourceUpdates(
     mCurrentLayout               = ImageLayout::Undefined;
     mCurrentDeviceQueueIndex     = kInvalidDeviceQueueIndex;
     mIsReleasedToExternal        = false;
+    mIsForeign                   = false;
     mLastNonShaderReadOnlyLayout = ImageLayout::Undefined;
     mCurrentShaderReadStageMask  = 0;
     mImageSerial                 = kInvalidImageSerial;
