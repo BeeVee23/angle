@@ -52,6 +52,7 @@ class Format;
 static constexpr size_t kMaxExtensionNames = 400;
 using ExtensionNameList                    = angle::FixedVector<const char *, kMaxExtensionNames>;
 
+static constexpr size_t kMaxSyncValExtraProperties = 5;
 // Information used to accurately skip known synchronization issues in ANGLE.
 struct SkippedSyncvalMessage
 {
@@ -59,6 +60,10 @@ struct SkippedSyncvalMessage
     const char *messageContents1;
     const char *messageContents2                           = "";
     bool isDueToNonConformantCoherentColorFramebufferFetch = false;
+
+    // NEW!!
+    // Remove the above fields except messageId when finish transition to filtering based on syncval extra properties
+    const char* extraProperties[kMaxSyncValExtraProperties] = {};
 };
 
 class ImageMemorySuballocator : angle::NonCopyable
