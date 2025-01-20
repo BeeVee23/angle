@@ -577,6 +577,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06bcee7e_ab33730a",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-20T14:23:32Z",
+      "side": 1,
+      "message": "Nice! I actually like Cody\u0027s suggestion to move this to a ifdef in `trace_fixture.cpp`. WDYT? This way we don\u0027t need a new file and don\u0027t need to think about its name :) (\"mock\" doesn\u0027t seem right). We would need to parametrize this via `invoker.{arg}` as I mentioned above:\nhttps://crsrc.org/c/third_party/angle/util/BUILD.gn;drc\u003d879598f3966e4d9b1a7815f9ec955afedeae1b02;l\u003d217\n\nAlso we should be able to encapsulate this in `angle_trace` or `angle_trace_fixture` so that instantiations don\u0027t need to know this kind of implementation details, right? Might need some refactoring to move `_trace_data` reading to one of those templates (which I think would make sense?). I can look into / land that beforehand if that helps.",
+      "parentUuid": "5036cd2a_fb6510e3",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
