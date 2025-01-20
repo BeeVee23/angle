@@ -97,7 +97,7 @@ class ResourceUse final
         return false;
     }
 
-    // Returns true if it contains a serial that is greater than
+    // Compare the recorded serial with the parameter
     bool operator>(const QueueSerial &queuSerial) const
     {
         return mSerials.size() > queuSerial.getIndex() &&
@@ -107,6 +107,11 @@ class ResourceUse final
     {
         return mSerials.size() > queueSerial.getIndex() &&
                mSerials[queueSerial.getIndex()] >= queueSerial.getSerial();
+    }
+    bool operator<=(const QueueSerial &queueSerial) const
+    {
+        return mSerials.size() <= queueSerial.getIndex() ||
+               mSerials[queueSerial.getIndex()] <= queueSerial.getSerial();
     }
 
     // Returns true if all serials are less than or equal
