@@ -87,6 +87,24 @@
       "message": "Can I run this test locally? Also please help try this patch which minize code change for the fix:https://chromium-review.googlesource.com/c/angle/angle/+/6185178, see if can pass perf test.",
       "revId": "0501d32f7adeee718e5578c77526995c2e6553ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbbcaa4_80d667b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-20T14:38:23Z",
+      "side": 1,
+      "message": "Yes, you can run locally `vpython3 ..\\..\\src\\tests\\run_perf_tests.py -f\u003dIndexConversionPerfTest.Run/d3d11_null_index_range` from your outdir.\nStill fails with https://chromium-review.googlesource.com/c/angle/angle/+/6185178 for me.\nPasses with this CL reverted.",
+      "parentUuid": "15a85cbb_2dc92e3f",
+      "revId": "0501d32f7adeee718e5578c77526995c2e6553ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
