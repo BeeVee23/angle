@@ -146,6 +146,7 @@ enum class ImageLayout
     ExternalPreInitialized,
     ExternalShadersReadOnly,
     ExternalShadersWrite,
+    ForeignAccess,
     TransferSrc,
     TransferDst,
     TransferSrcDst,
@@ -1875,7 +1876,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     bool started() const { return mRenderPassStarted; }
 
     // Finalize the layout if image has any deferred layout transition.
-    void finalizeImageLayout(Context *context,
+    void finalizeImageLayout(ContextVk *contextVk,
                              const ImageHelper *image,
                              UniqueSerial imageSiblingSerial);
 
@@ -2746,6 +2747,12 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Returns true if the image is owned by an external API or instance.
     bool isReleasedToExternal() const;
+    // Returns true if the image was sourced from the FOREIGN queue.
+    bool isForeign() const { return mIsForeign; }
+
+    // Marks the image as having been used by the FOREIGN queue.  On the next barrier, it is
+    // acquired from the FOREIGN queue again.
+    void acquireFromForeign();
 
     gl::LevelIndex getFirstAllocatedLevel() const
     {
@@ -3317,6 +3324,8 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Whether ANGLE currently has ownership of this resource or it's released to external.
     bool mIsReleasedToExternal;
+    // Whether this image came from a foreign source.
+    bool mIsForeign;
 
     // For imported images
     YcbcrConversionDesc mYcbcrConversionDesc;

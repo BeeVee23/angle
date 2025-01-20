@@ -2636,6 +2636,7 @@ ANGLE_INLINE angle::Result ContextVk::handleDirtyTexturesImpl(
             GetImageReadLayout(textureVk, *executable, textureUnit, pipelineType);
 
         // Ensure the image is in the desired layout
+        ScopedForeignImageUse foreignUse(this, &image);
         commandBufferHelper->imageRead(this, image.getAspectFlags(), imageLayout, &image);
     }
 
@@ -3756,8 +3757,9 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     ASSERT(QueueSerialsHaveDifferentIndexOrSmaller(mLastSubmittedQueueSerial,
                                                    mLastFlushedQueueSerial));
 
-    ANGLE_TRY(mRenderer->submitCommands(this, getProtectionType(), mContextPriority,
-                                        signalSemaphore, externalFence, mLastFlushedQueueSerial));
+    ANGLE_TRY(mRenderer->submitCommands(
+        this, getProtectionType(), mContextPriority, signalSemaphore, externalFence,
+        std::move(mImagesToTransitionToForeign), mLastFlushedQueueSerial));
 
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
     mSubmittedResourceUse.setQueueSerial(mLastSubmittedQueueSerial);
@@ -7741,6 +7743,7 @@ angle::Result ContextVk::updateActiveImages(CommandBufferHelperT *commandBufferH
         const vk::ImageLayout imageLayout = GetImageWriteLayoutAndSubresource(
             imageUnit, *image, shaderStages, &level, &layerStart, &layerCount);
 
+        ScopedForeignImageUse foreignUse(this, image);
         if (imageLayout == image->getCurrentImageLayout() && !memoryBarrierRequired)
         {
             // GL spec does not require implementation to do WAW barriers for shader image access.
@@ -8825,6 +8828,7 @@ angle::Result ContextVk::onResourceAccess(const vk::CommandBufferAccess &access)
         vk::ImageHelper *image = imageAccess.image;
         ASSERT(!isRenderPassStartedAndUsesImage(*image));
 
+        ScopedForeignImageUse foreignUse(this, image);
         imageAccess.image->recordReadBarrier(this, imageAccess.aspectFlags, imageAccess.imageLayout,
                                              mOutsideRenderPassCommands);
         mOutsideRenderPassCommands->retainImage(image);
@@ -8836,6 +8840,7 @@ angle::Result ContextVk::onResourceAccess(const vk::CommandBufferAccess &access)
         vk::ImageHelper *image = imageReadAccess.access.image;
         ASSERT(!isRenderPassStartedAndUsesImage(*image));
 
+        ScopedForeignImageUse foreignUse(this, image);
         image->recordReadSubresourceBarrier(
             this, imageReadAccess.access.aspectFlags, imageReadAccess.access.imageLayout,
             imageReadAccess.levelStart, imageReadAccess.levelCount, imageReadAccess.layerStart,
@@ -8848,6 +8853,7 @@ angle::Result ContextVk::onResourceAccess(const vk::CommandBufferAccess &access)
         vk::ImageHelper *image = imageWrite.access.image;
         ASSERT(!isRenderPassStartedAndUsesImage(*image));
 
+        ScopedForeignImageUse foreignUse(this, image);
         image->recordWriteBarrier(this, imageWrite.access.aspectFlags,
                                   imageWrite.access.imageLayout, imageWrite.levelStart,
                                   imageWrite.levelCount, imageWrite.layerStart,
@@ -9248,5 +9254,65 @@ angle::Result ContextVk::ensureInterfacePipelineCache()
     }
 
     return angle::Result::Continue;
+}
+
+void ContextVk::acquireForeignImage(vk::ImageHelper *image)
+{
+    ASSERT(image->isForeign());
+
+    // Check the last use of this image, if the last usage has already been submitted, this is a new
+    // usage of the image in a new submission; in that case the image should be transitioned out of
+    // the FOREIGN queue again.
+    if (image->getResourceUse() <= mLastSubmittedQueueSerial)
+    {
+        image->acquireFromForeign();
+    }
+}
+
+void ContextVk::onForeignImageUse(const vk::ImageHelper *image)
+{
+    ASSERT(image->isForeign());
+
+    const vk::ImageMemoryBarrierData barrierData =
+        mRenderer->getImageMemoryBarrierData(image->getCurrentImageLayout());
+
+    // If the image is already marked for transition out of foreign, update its barrier info with
+    // the new information.  For example, if the image was previously used as color attachment, the
+    // existing barrier info for the submit-time QFOT will transition the image out of the
+    // COLOR_ATTACHMENT_OPTIMAL layout.  However, if the image is later used as a sampler before the
+    // QFOT happens, then QFOT should transition the image out of the SHADER_READ_ONLY layout.
+    for (VkImageMemoryBarrier &barrier : mImagesToTransitionToForeign)
+    {
+        if (barrier.image == image->getImage().getHandle())
+        {
+            // The transition should always use the whole image.
+            ASSERT(barrier.subresourceRange.aspectMask == image->getAspectFlags());
+            ASSERT(barrier.subresourceRange.levelCount == image->getLevelCount());
+            ASSERT(barrier.subresourceRange.layerCount == image->getLayerCount());
+
+            barrier.srcAccessMask |= barrierData.srcAccessMask;
+            barrier.oldLayout = barrierData.layout;
+            return;
+        }
+    }
+
+    // Note: Once VK_KHR_synchronization2 is used, the stage can also be kept in
+    // |mImagesToTransitionToForeign|.  With the current code, that information can be separately
+    // tracked if evidence shows that there is a benefit.  For now, the srcStage is not taken into
+    // account and the queue-family ownership transfer (QFOT) uses all stages.
+    VkImageMemoryBarrier barrier        = {};
+    barrier.sType                       = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
+    barrier.srcAccessMask               = barrierData.srcAccessMask;
+    barrier.dstAccessMask               = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT;
+    barrier.oldLayout                   = barrierData.layout;
+    barrier.newLayout                   = VK_IMAGE_LAYOUT_GENERAL;
+    barrier.srcQueueFamilyIndex         = mRenderer->getQueueFamilyIndex();
+    barrier.dstQueueFamilyIndex         = VK_QUEUE_FAMILY_FOREIGN_EXT;
+    barrier.image                       = image->getImage().getHandle();
+    barrier.subresourceRange.aspectMask = image->getAspectFlags();
+    barrier.subresourceRange.levelCount = image->getLevelCount();
+    barrier.subresourceRange.layerCount = image->getLayerCount();
+
+    mImagesToTransitionToForeign.push_back(barrier);
 }
 }  // namespace rx
