@@ -527,6 +527,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                                vk::ImageLayout imageLayout,
                                vk::ImageHelper *image)
     {
+        ScopedForeignImageUse foreignUse(this, image);
         ASSERT(mRenderPassCommands->started());
         mRenderPassCommands->imageRead(this, aspectFlags, imageLayout, image);
     }
@@ -538,6 +539,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                                 vk::ImageLayout imageLayout,
                                 vk::ImageHelper *image)
     {
+        ScopedForeignImageUse foreignUse(this, image);
         ASSERT(mRenderPassCommands->started());
         mRenderPassCommands->imageWrite(this, level, layerStart, layerCount, aspectFlags,
                                         imageLayout, image);
@@ -551,6 +553,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                      UniqueSerial imageSiblingSerial,
                      vk::PackedAttachmentIndex packedAttachmentIndex)
     {
+        ScopedForeignImageUse foreignUse(this, image);
         ASSERT(mRenderPassCommands->started());
         mRenderPassCommands->colorImagesDraw(level, layerStart, layerCount, image, resolveImage,
                                              imageSiblingSerial, packedAttachmentIndex);
@@ -563,6 +566,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                         UniqueSerial imageSiblingSerial,
                         size_t colorIndexGL)
     {
+        ScopedForeignImageUse foreignUse(this, image);
         ASSERT(mRenderPassCommands->started());
         mRenderPassCommands->addColorResolveAttachment(colorIndexGL, image, view, level, layerStart,
                                                        layerCount, imageSiblingSerial);
@@ -574,6 +578,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                             vk::ImageHelper *resolveImage,
                             UniqueSerial imageSiblingSerial)
     {
+        ScopedForeignImageUse foreignUse(this, image);
         ASSERT(mRenderPassCommands->started());
         mRenderPassCommands->depthStencilImagesDraw(level, layerStart, layerCount, image,
                                                     resolveImage, imageSiblingSerial);
@@ -586,6 +591,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                                VkImageView view,
                                UniqueSerial imageSiblingSerial)
     {
+        ScopedForeignImageUse foreignUse(this, image);
         ASSERT(mRenderPassCommands->started());
         mRenderPassCommands->addDepthStencilResolveAttachment(
             image, view, aspects, level, layerStart, layerCount, imageSiblingSerial);
@@ -593,6 +599,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     void onFragmentShadingRateRead(vk::ImageHelper *image)
     {
+        ASSERT(!image->isForeign());
         ASSERT(mRenderPassCommands->started());
         mRenderPassCommands->fragmentShadingRateImageRead(image);
     }
@@ -1463,6 +1470,13 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     angle::Result ensureInterfacePipelineCache();
 
+    // Called before a foreign image is used; it updates the image metadata to indicate that the
+    // image should be transitioned out of the FOREIGN queue if necessary.
+    void acquireForeignImage(vk::ImageHelper *image);
+    // Called after a foreign image is used; it marks the image to be transitioned back to the
+    // FOREIGN queue at submit time.
+    void onForeignImageUse(const vk::ImageHelper *image);
+
     angle::ImageLoadContext mImageLoadContext;
 
     std::array<GraphicsDirtyBitHandler, DIRTY_BIT_MAX> mGraphicsDirtyBitHandlers;
@@ -1618,6 +1632,36 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // submission queueSerial. Note: Resource based shared object should always be added to
     // renderer's mSharedGarbageList.
     vk::GarbageObjects mCurrentGarbage;
+
+    // List of images that need to be transitioned to the FOREIGN queue on submission.  If the image
+    // is later used in this context with a queue serial that is larger than the last submitted
+    // serial (for this context's index), it can safely assume that the previous submission has put
+    // it back in the FOREIGN queue, so it has to transition out of FOREIGN first.
+    std::vector<VkImageMemoryBarrier> mImagesToTransitionToForeign;
+    class [[nodiscard]] ScopedForeignImageUse
+    {
+      public:
+        ScopedForeignImageUse(ContextVk *context, vk::ImageHelper *image)
+            : mContext(context), mImage(image)
+        {
+            if (image->isForeign())
+            {
+                context->acquireForeignImage(image);
+            }
+        }
+        ~ScopedForeignImageUse()
+        {
+            if (mImage->isForeign())
+            {
+                mContext->onForeignImageUse(mImage);
+            }
+        }
+
+      private:
+        ContextVk *mContext;
+        vk::ImageHelper *mImage;
+    };
+    friend class ScopedForeignImageUse;
 
     RenderPassCache mRenderPassCache;
     // Used with dynamic rendering as it doesn't use render passes.
