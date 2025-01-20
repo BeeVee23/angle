@@ -346,237 +346,237 @@ constexpr const char *kSkippedMessagesWithDynamicRendering[] = {
 // those, ANGLE makes no further attempt to resolve them and expects vendor support for the
 // extensions instead.  The list of skipped messages is split based on this support.
 constexpr vk::SkippedSyncvalMessage kSkippedSyncvalMessages[] = {
-    // http://anglebug.com/42264929
-    // http://anglebug.com/42264934
-    {
-        "SYNC-HAZARD-WRITE-AFTER-WRITE",
-        "Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
-        "SYNC_IMAGE_LAYOUT_TRANSITION, "
-        "write_barriers: 0",
-    },
-    // These errors are caused by a feedback loop tests that don't produce correct Vulkan to begin
-    // with.
-    // http://anglebug.com/42264930
-    // http://anglebug.com/42265542
-    //
-    // Occassionally, this is due to VVL's lack of support for some extensions.  For example,
-    // syncval doesn't properly account for VK_EXT_fragment_shader_interlock, which gives
-    // synchronization guarantees without the need for an image barrier.
-    // https://github.com/KhronosGroup/Vulkan-ValidationLayers/issues/4387
-    {
-        "SYNC-HAZARD-READ-AFTER-WRITE",
-        "imageLayout: VK_IMAGE_LAYOUT_GENERAL",
-        "usage: SYNC_FRAGMENT_SHADER_SHADER_",
-    },
-    // http://anglebug.com/42265049
-    {
-        "SYNC-HAZARD-WRITE-AFTER-WRITE",
-        "Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
-        "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_WRITE, write_barriers: "
-        "SYNC_EARLY_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_READ|SYNC_EARLY_FRAGMENT_TESTS_DEPTH_"
-        "STENCIL_ATTACHMENT_WRITE|SYNC_LATE_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_READ|SYNC_LATE_"
-        "FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE|SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_"
-        "ATTACHMENT_"
-        "READ|SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_WRITE",
-    },
-    {
-        "SYNC-HAZARD-WRITE-AFTER-WRITE",
-        "Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
-        "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_WRITE, write_barriers: "
-        "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_READ|SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_"
-        "ATTACHMENT_WRITE",
-    },
-    // From: TraceTest.manhattan_31 with SwiftShader and
-    // VulkanPerformanceCounterTest.NewTextureDoesNotBreakRenderPass for both depth and stencil
-    // aspect. http://anglebug.com/42265196.
-    // Additionally hit in the asphalt_9 trace
-    // https://issuetracker.google.com/316337308
-    {
-        "SYNC-HAZARD-WRITE-AFTER-WRITE",
-        "with loadOp VK_ATTACHMENT_LOAD_OP_DONT_CARE. Access info (usage: "
-        "SYNC_EARLY_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE, prior_usage: "
-        "SYNC_IMAGE_LAYOUT_TRANSITION",
-    },
-    // From various tests. The validation layer does not calculate the exact vertexCounts that's
-    // being accessed. http://anglebug.com/42265220
-    {
-        "SYNC-HAZARD-READ-AFTER-WRITE",
-        "Hazard READ_AFTER_WRITE for vertex",
-        "usage: SYNC_VERTEX_ATTRIBUTE_INPUT_VERTEX_ATTRIBUTE_READ",
-    },
-    {
-        "SYNC-HAZARD-READ-AFTER-WRITE",
-        "Hazard READ_AFTER_WRITE for index",
-        "usage: SYNC_INDEX_INPUT_INDEX_READ",
-    },
-    {
-        "SYNC-HAZARD-WRITE-AFTER-READ",
-        "Hazard WRITE_AFTER_READ for",
-        "Access info (usage: SYNC_VERTEX_SHADER_SHADER_STORAGE_WRITE, prior_usage: "
-        "SYNC_VERTEX_ATTRIBUTE_INPUT_VERTEX_ATTRIBUTE_READ",
-    },
-    {
-        "SYNC-HAZARD-WRITE-AFTER-READ",
-        "Hazard WRITE_AFTER_READ for dstBuffer VkBuffer",
-        "Access info (usage: SYNC_COPY_TRANSFER_WRITE, prior_usage: "
-        "SYNC_VERTEX_ATTRIBUTE_INPUT_VERTEX_ATTRIBUTE_READ",
-    },
-    {
-        "SYNC-HAZARD-WRITE-AFTER-READ",
-        "Hazard WRITE_AFTER_READ for VkBuffer",
-        "Access info (usage: SYNC_COMPUTE_SHADER_SHADER_STORAGE_WRITE, prior_usage: "
-        "SYNC_VERTEX_ATTRIBUTE_INPUT_VERTEX_ATTRIBUTE_READ",
-    },
-    // http://anglebug.com/42266506 (VkNonDispatchableHandle on x86 bots)
-    {
-        "SYNC-HAZARD-READ-AFTER-WRITE",
-        "Hazard READ_AFTER_WRITE for VkBuffer",
-        "usage: SYNC_VERTEX_SHADER_SHADER_STORAGE_READ",
-    },
-    {
-        "SYNC-HAZARD-READ-AFTER-WRITE",
-        "Hazard READ_AFTER_WRITE for VkNonDispatchableHandle",
-        "usage: SYNC_VERTEX_SHADER_SHADER_STORAGE_READ",
-    },
-    // Coherent framebuffer fetch is enabled on some platforms that are known a priori to have the
-    // needed behavior, even though this is not specified in the Vulkan spec.  These generate
-    // syncval errors that are benign on those platforms.
-    // http://anglebug.com/42265363
-    // From: TraceTest.dead_by_daylight
-    // From: TraceTest.genshin_impact
-    {"SYNC-HAZARD-READ-AFTER-WRITE",
-     "with loadOp VK_ATTACHMENT_LOAD_OP_LOAD. Access info (usage: "
-     "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_READ, prior_usage: "
-     "SYNC_IMAGE_LAYOUT_TRANSITION, write_barriers: 0",
-     "", true},
-    {"SYNC-HAZARD-WRITE-AFTER-WRITE",
-     "image layout transition (old_layout: VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, new_layout: "
-     "VK_IMAGE_LAYOUT_GENERAL). Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
-     "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_WRITE, write_barriers:",
-     "", true},
-    // From: TraceTest.special_forces_group_2 http://anglebug.com/42264123
-    {
-        "SYNC-HAZARD-WRITE-AFTER-READ",
-        "Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
-        "SYNC_FRAGMENT_SHADER_SHADER_",
-    },
-    // http://anglebug.com/42265504
-    {"SYNC-HAZARD-READ-AFTER-WRITE",
-     "type: VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, imageLayout: "
-     "VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, binding #0, index 0. Access info (usage: "
-     "SYNC_COMPUTE_SHADER_SHADER_",
-     "", false},
-    // http://anglebug.com/42265925
-    {
-        "SYNC-HAZARD-READ-AFTER-WRITE",
-        "type: VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, "
-        "imageLayout: VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL",
-        "Access info (usage: SYNC_FRAGMENT_SHADER_SHADER_",
-    },
-    // From: TraceTest.life_is_strange http://anglebug.com/42266180
-    {"SYNC-HAZARD-WRITE-AFTER-READ",
-     "with storeOp VK_ATTACHMENT_STORE_OP_DONT_CARE. "
-     "Access info (usage: SYNC_LATE_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE, "
-     "prior_usage: SYNC_FRAGMENT_SHADER_SHADER_"},
-    // From: TraceTest.life_is_strange http://anglebug.com/42266180
-    {"SYNC-HAZARD-READ-AFTER-WRITE",
-     "type: VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, "
-     "imageLayout: VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL",
-     "usage: SYNC_FRAGMENT_SHADER_SHADER_"},
-    // From: TraceTest.diablo_immortal http://anglebug.com/42266309
-    {"SYNC-HAZARD-WRITE-AFTER-WRITE",
-     "Access info (usage: "
-     "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_WRITE, prior_usage: "
-     "SYNC_IMAGE_LAYOUT_TRANSITION, write_barriers: 0"},
-    // From: TraceTest.diablo_immortal http://anglebug.com/42266309
-    {"SYNC-HAZARD-WRITE-AFTER-READ",
-     "with loadOp VK_ATTACHMENT_LOAD_OP_DONT_CARE. Access info (usage: "
-     "SYNC_EARLY_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE, prior_usage: "
-     "SYNC_FRAGMENT_SHADER_SHADER_"},
-    // From: TraceTest.catalyst_black http://anglebug.com/42266390
-    {"SYNC-HAZARD-WRITE-AFTER-READ",
-     "with storeOp VK_ATTACHMENT_STORE_OP_STORE. Access info (usage: "
-     "SYNC_LATE_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE, prior_usage: "
-     "SYNC_FRAGMENT_SHADER_SHADER_"},
-    // http://anglebug.com/352094384
-    {
-        "SYNC-HAZARD-WRITE-AFTER-WRITE",
-        "Hazard WRITE_AFTER_WRITE for VkImageView",
-        "Access info (usage: SYNC_ACCESS_INDEX_NONE, prior_usage: SYNC_IMAGE_LAYOUT_TRANSITION, ",
-    },
+    // // http://anglebug.com/42264929
+    // // http://anglebug.com/42264934
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-WRITE",
+    //     "Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
+    //     "SYNC_IMAGE_LAYOUT_TRANSITION, "
+    //     "write_barriers: 0",
+    // },
+    // // These errors are caused by a feedback loop tests that don't produce correct Vulkan to begin
+    // // with.
+    // // http://anglebug.com/42264930
+    // // http://anglebug.com/42265542
+    // //
+    // // Occassionally, this is due to VVL's lack of support for some extensions.  For example,
+    // // syncval doesn't properly account for VK_EXT_fragment_shader_interlock, which gives
+    // // synchronization guarantees without the need for an image barrier.
+    // // https://github.com/KhronosGroup/Vulkan-ValidationLayers/issues/4387
+    // {
+    //     "SYNC-HAZARD-READ-AFTER-WRITE",
+    //     "imageLayout: VK_IMAGE_LAYOUT_GENERAL",
+    //     "usage: SYNC_FRAGMENT_SHADER_SHADER_",
+    // },
+    // // http://anglebug.com/42265049
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-WRITE",
+    //     "Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
+    //     "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_WRITE, write_barriers: "
+    //     "SYNC_EARLY_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_READ|SYNC_EARLY_FRAGMENT_TESTS_DEPTH_"
+    //     "STENCIL_ATTACHMENT_WRITE|SYNC_LATE_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_READ|SYNC_LATE_"
+    //     "FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE|SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_"
+    //     "ATTACHMENT_"
+    //     "READ|SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_WRITE",
+    // },
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-WRITE",
+    //     "Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
+    //     "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_WRITE, write_barriers: "
+    //     "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_READ|SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_"
+    //     "ATTACHMENT_WRITE",
+    // },
+    // // From: TraceTest.manhattan_31 with SwiftShader and
+    // // VulkanPerformanceCounterTest.NewTextureDoesNotBreakRenderPass for both depth and stencil
+    // // aspect. http://anglebug.com/42265196.
+    // // Additionally hit in the asphalt_9 trace
+    // // https://issuetracker.google.com/316337308
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-WRITE",
+    //     "with loadOp VK_ATTACHMENT_LOAD_OP_DONT_CARE. Access info (usage: "
+    //     "SYNC_EARLY_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE, prior_usage: "
+    //     "SYNC_IMAGE_LAYOUT_TRANSITION",
+    // },
+    // // From various tests. The validation layer does not calculate the exact vertexCounts that's
+    // // being accessed. http://anglebug.com/42265220
+    // {
+    //     "SYNC-HAZARD-READ-AFTER-WRITE",
+    //     "Hazard READ_AFTER_WRITE for vertex",
+    //     "usage: SYNC_VERTEX_ATTRIBUTE_INPUT_VERTEX_ATTRIBUTE_READ",
+    // },
+    // {
+    //     "SYNC-HAZARD-READ-AFTER-WRITE",
+    //     "Hazard READ_AFTER_WRITE for index",
+    //     "usage: SYNC_INDEX_INPUT_INDEX_READ",
+    // },
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-READ",
+    //     "Hazard WRITE_AFTER_READ for",
+    //     "Access info (usage: SYNC_VERTEX_SHADER_SHADER_STORAGE_WRITE, prior_usage: "
+    //     "SYNC_VERTEX_ATTRIBUTE_INPUT_VERTEX_ATTRIBUTE_READ",
+    // },
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-READ",
+    //     "Hazard WRITE_AFTER_READ for dstBuffer VkBuffer",
+    //     "Access info (usage: SYNC_COPY_TRANSFER_WRITE, prior_usage: "
+    //     "SYNC_VERTEX_ATTRIBUTE_INPUT_VERTEX_ATTRIBUTE_READ",
+    // },
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-READ",
+    //     "Hazard WRITE_AFTER_READ for VkBuffer",
+    //     "Access info (usage: SYNC_COMPUTE_SHADER_SHADER_STORAGE_WRITE, prior_usage: "
+    //     "SYNC_VERTEX_ATTRIBUTE_INPUT_VERTEX_ATTRIBUTE_READ",
+    // },
+    // // http://anglebug.com/42266506 (VkNonDispatchableHandle on x86 bots)
+    // {
+    //     "SYNC-HAZARD-READ-AFTER-WRITE",
+    //     "Hazard READ_AFTER_WRITE for VkBuffer",
+    //     "usage: SYNC_VERTEX_SHADER_SHADER_STORAGE_READ",
+    // },
+    // {
+    //     "SYNC-HAZARD-READ-AFTER-WRITE",
+    //     "Hazard READ_AFTER_WRITE for VkNonDispatchableHandle",
+    //     "usage: SYNC_VERTEX_SHADER_SHADER_STORAGE_READ",
+    // },
+    // // Coherent framebuffer fetch is enabled on some platforms that are known a priori to have the
+    // // needed behavior, even though this is not specified in the Vulkan spec.  These generate
+    // // syncval errors that are benign on those platforms.
+    // // http://anglebug.com/42265363
+    // // From: TraceTest.dead_by_daylight
+    // // From: TraceTest.genshin_impact
+    // {"SYNC-HAZARD-READ-AFTER-WRITE",
+    //  "with loadOp VK_ATTACHMENT_LOAD_OP_LOAD. Access info (usage: "
+    //  "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_READ, prior_usage: "
+    //  "SYNC_IMAGE_LAYOUT_TRANSITION, write_barriers: 0",
+    //  "", true},
+    // {"SYNC-HAZARD-WRITE-AFTER-WRITE",
+    //  "image layout transition (old_layout: VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, new_layout: "
+    //  "VK_IMAGE_LAYOUT_GENERAL). Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
+    //  "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_WRITE, write_barriers:",
+    //  "", true},
+    // // From: TraceTest.special_forces_group_2 http://anglebug.com/42264123
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-READ",
+    //     "Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
+    //     "SYNC_FRAGMENT_SHADER_SHADER_",
+    // },
+    // // http://anglebug.com/42265504
+    // {"SYNC-HAZARD-READ-AFTER-WRITE",
+    //  "type: VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, imageLayout: "
+    //  "VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, binding #0, index 0. Access info (usage: "
+    //  "SYNC_COMPUTE_SHADER_SHADER_",
+    //  "", false},
+    // // http://anglebug.com/42265925
+    // {
+    //     "SYNC-HAZARD-READ-AFTER-WRITE",
+    //     "type: VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, "
+    //     "imageLayout: VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL",
+    //     "Access info (usage: SYNC_FRAGMENT_SHADER_SHADER_",
+    // },
+    // // From: TraceTest.life_is_strange http://anglebug.com/42266180
+    // {"SYNC-HAZARD-WRITE-AFTER-READ",
+    //  "with storeOp VK_ATTACHMENT_STORE_OP_DONT_CARE. "
+    //  "Access info (usage: SYNC_LATE_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE, "
+    //  "prior_usage: SYNC_FRAGMENT_SHADER_SHADER_"},
+    // // From: TraceTest.life_is_strange http://anglebug.com/42266180
+    // {"SYNC-HAZARD-READ-AFTER-WRITE",
+    //  "type: VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, "
+    //  "imageLayout: VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL",
+    //  "usage: SYNC_FRAGMENT_SHADER_SHADER_"},
+    // // From: TraceTest.diablo_immortal http://anglebug.com/42266309
+    // {"SYNC-HAZARD-WRITE-AFTER-WRITE",
+    //  "Access info (usage: "
+    //  "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_WRITE, prior_usage: "
+    //  "SYNC_IMAGE_LAYOUT_TRANSITION, write_barriers: 0"},
+    // // From: TraceTest.diablo_immortal http://anglebug.com/42266309
+    // {"SYNC-HAZARD-WRITE-AFTER-READ",
+    //  "with loadOp VK_ATTACHMENT_LOAD_OP_DONT_CARE. Access info (usage: "
+    //  "SYNC_EARLY_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE, prior_usage: "
+    //  "SYNC_FRAGMENT_SHADER_SHADER_"},
+    // // From: TraceTest.catalyst_black http://anglebug.com/42266390
+    // {"SYNC-HAZARD-WRITE-AFTER-READ",
+    //  "with storeOp VK_ATTACHMENT_STORE_OP_STORE. Access info (usage: "
+    //  "SYNC_LATE_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE, prior_usage: "
+    //  "SYNC_FRAGMENT_SHADER_SHADER_"},
+    // // http://anglebug.com/352094384
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-WRITE",
+    //     "Hazard WRITE_AFTER_WRITE for VkImageView",
+    //     "Access info (usage: SYNC_ACCESS_INDEX_NONE, prior_usage: SYNC_IMAGE_LAYOUT_TRANSITION, ",
+    // },
 };
 
 // Messages that shouldn't be generated if storeOp=NONE is supported, otherwise they are expected.
 constexpr vk::SkippedSyncvalMessage kSkippedSyncvalMessagesWithoutStoreOpNone[] = {
-    // These errors are generated when simultaneously using a read-only depth/stencil attachment as
-    // sampler.  This is valid Vulkan.
-    //
-    // When storeOp=NONE is not present, ANGLE uses storeOp=STORE, but considers the image read-only
-    // and produces a hazard.  ANGLE relies on storeOp=NONE and so this is not expected to be worked
-    // around.
-    //
-    // With storeOp=NONE, there is another bug where a depth/stencil attachment may use storeOp=NONE
-    // for depth while storeOp=DONT_CARE for stencil, and the latter causes a synchronization error
-    // (similarly to the previous case as DONT_CARE is also a write operation).
-    // http://anglebug.com/42264496
-    {
-        "SYNC-HAZARD-WRITE-AFTER-READ",
-        "VK_ATTACHMENT_STORE_OP_STORE. Access info (usage: "
-        "SYNC_LATE_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE",
-        "usage: SYNC_FRAGMENT_SHADER_SHADER_",
-    },
-    {
-        "SYNC-HAZARD-READ-AFTER-WRITE",
-        "imageLayout: VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL",
-        "usage: SYNC_FRAGMENT_SHADER_SHADER_",
-    },
-    // From: TraceTest.antutu_refinery http://anglebug.com/42265159
-    {
-        "SYNC-HAZARD-READ-AFTER-WRITE",
-        "imageLayout: VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL",
-        "usage: SYNC_COMPUTE_SHADER_SHADER_SAMPLED_READ",
-    },
+    // // These errors are generated when simultaneously using a read-only depth/stencil attachment as
+    // // sampler.  This is valid Vulkan.
+    // //
+    // // When storeOp=NONE is not present, ANGLE uses storeOp=STORE, but considers the image read-only
+    // // and produces a hazard.  ANGLE relies on storeOp=NONE and so this is not expected to be worked
+    // // around.
+    // //
+    // // With storeOp=NONE, there is another bug where a depth/stencil attachment may use storeOp=NONE
+    // // for depth while storeOp=DONT_CARE for stencil, and the latter causes a synchronization error
+    // // (similarly to the previous case as DONT_CARE is also a write operation).
+    // // http://anglebug.com/42264496
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-READ",
+    //     "VK_ATTACHMENT_STORE_OP_STORE. Access info (usage: "
+    //     "SYNC_LATE_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE",
+    //     "usage: SYNC_FRAGMENT_SHADER_SHADER_",
+    // },
+    // {
+    //     "SYNC-HAZARD-READ-AFTER-WRITE",
+    //     "imageLayout: VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL",
+    //     "usage: SYNC_FRAGMENT_SHADER_SHADER_",
+    // },
+    // // From: TraceTest.antutu_refinery http://anglebug.com/42265159
+    // {
+    //     "SYNC-HAZARD-READ-AFTER-WRITE",
+    //     "imageLayout: VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL",
+    //     "usage: SYNC_COMPUTE_SHADER_SHADER_SAMPLED_READ",
+    // },
 };
 
 // Messages that shouldn't be generated if both loadOp=NONE and storeOp=NONE are supported,
 // otherwise they are expected.
 constexpr vk::SkippedSyncvalMessage kSkippedSyncvalMessagesWithoutLoadStoreOpNone[] = {
-    // This error is generated for multiple reasons:
-    //
-    // - http://anglebug.com/42264926
-    // - http://anglebug.com/42263911: This is resolved with storeOp=NONE
-    {
-        "SYNC-HAZARD-WRITE-AFTER-WRITE",
-        "Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
-        "SYNC_LATE_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE, write_barriers: 0",
-    },
-    // http://anglebug.com/42264926
-    // http://anglebug.com/42265079
-    // http://anglebug.com/42264496
-    {
-        "SYNC-HAZARD-WRITE-AFTER-WRITE",
-        "with loadOp VK_ATTACHMENT_LOAD_OP_DONT_CARE. Access info "
-        "(usage: "
-        "SYNC_EARLY_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE",
-    },
+    // // This error is generated for multiple reasons:
+    // //
+    // // - http://anglebug.com/42264926
+    // // - http://anglebug.com/42263911: This is resolved with storeOp=NONE
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-WRITE",
+    //     "Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
+    //     "SYNC_LATE_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE, write_barriers: 0",
+    // },
+    // // http://anglebug.com/42264926
+    // // http://anglebug.com/42265079
+    // // http://anglebug.com/42264496
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-WRITE",
+    //     "with loadOp VK_ATTACHMENT_LOAD_OP_DONT_CARE. Access info "
+    //     "(usage: "
+    //     "SYNC_EARLY_FRAGMENT_TESTS_DEPTH_STENCIL_ATTACHMENT_WRITE",
+    // },
 };
 
 // Messages that are only generated with MSRTT emulation.  Some of these are syncval bugs (discussed
 // in https://gitlab.khronos.org/vulkan/vulkan/-/issues/3840)
 constexpr vk::SkippedSyncvalMessage kSkippedSyncvalMessagesWithMSRTTEmulation[] = {
-    // False positive: https://gitlab.khronos.org/vulkan/vulkan/-/issues/3840
-    {
-        "SYNC-HAZARD-READ-AFTER-WRITE",
-        "during depth/stencil resolve read",
-        "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_READ",
-    },
-    // Unknown whether ANGLE or syncval bug.
-    {
-        "SYNC-HAZARD-WRITE-AFTER-WRITE",
-        "image layout transition (old_layout: VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, "
-        "new_layout: VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL). Access info (usage: "
-        "SYNC_IMAGE_LAYOUT_TRANSITION",
-    },
+    // // False positive: https://gitlab.khronos.org/vulkan/vulkan/-/issues/3840
+    // {
+    //     "SYNC-HAZARD-READ-AFTER-WRITE",
+    //     "during depth/stencil resolve read",
+    //     "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_READ",
+    // },
+    // // Unknown whether ANGLE or syncval bug.
+    // {
+    //     "SYNC-HAZARD-WRITE-AFTER-WRITE",
+    //     "image layout transition (old_layout: VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, "
+    //     "new_layout: VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL). Access info (usage: "
+    //     "SYNC_IMAGE_LAYOUT_TRANSITION",
+    // },
 };
 
 enum class DebugMessageReport
