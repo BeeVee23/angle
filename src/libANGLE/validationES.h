@@ -1215,13 +1215,10 @@ ANGLE_INLINE bool ValidateDrawElementsCommon(const Context *context,
 
     ASSERT(isPow2(GetDrawElementsTypeSize(type)) && GetDrawElementsTypeSize(type) > 0);
 
-    const State &state         = context->getState();
-    const VertexArray *vao     = state.getVertexArray();
-    Buffer *elementArrayBuffer = vao->getElementArrayBuffer();
-    GLuint typeBytes           = GetDrawElementsTypeSize(type);
-
-    if (elementArrayBuffer != nullptr)
+    if (context->isWebGL())
     {
+        GLuint typeBytes = GetDrawElementsTypeSize(type);
+
         if ((reinterpret_cast<uintptr_t>(indices) & static_cast<uintptr_t>(typeBytes - 1)) != 0)
         {
             // [WebGL 1.0] Section 6.4 Buffer Offset and Stride Requirements:
@@ -1261,6 +1258,10 @@ ANGLE_INLINE bool ValidateDrawElementsCommon(const Context *context,
     {
         return false;
     }
+
+    const State &state         = context->getState();
+    const VertexArray *vao     = state.getVertexArray();
+    Buffer *elementArrayBuffer = vao->getElementArrayBuffer();
 
     if (!elementArrayBuffer)
     {
@@ -1302,6 +1303,13 @@ ANGLE_INLINE bool ValidateDrawElementsCommon(const Context *context,
             (primcount > 0))
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, err::kInsufficientBufferSize);
+            return false;
+        }
+
+        GLuint typeBytes = GetDrawElementsTypeSize(type);
+        if ((reinterpret_cast<uintptr_t>(indices) & static_cast<uintptr_t>(typeBytes - 1)) != 0)
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, err::kOffsetMustBeMultipleOfType);
             return false;
         }
     }
