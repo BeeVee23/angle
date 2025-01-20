@@ -552,8 +552,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                      vk::PackedAttachmentIndex packedAttachmentIndex)
     {
         ASSERT(mRenderPassCommands->started());
-        mRenderPassCommands->colorImagesDraw(level, layerStart, layerCount, image, resolveImage,
-                                             imageSiblingSerial, packedAttachmentIndex);
+        mRenderPassCommands->colorImagesDraw(this, level, layerStart, layerCount, image,
+                                             resolveImage, imageSiblingSerial,
+                                             packedAttachmentIndex);
     }
     void onColorResolve(gl::LevelIndex level,
                         uint32_t layerStart,
@@ -564,8 +565,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                         size_t colorIndexGL)
     {
         ASSERT(mRenderPassCommands->started());
-        mRenderPassCommands->addColorResolveAttachment(colorIndexGL, image, view, level, layerStart,
-                                                       layerCount, imageSiblingSerial);
+        mRenderPassCommands->addColorResolveAttachment(this, colorIndexGL, image, view, level,
+                                                       layerStart, layerCount, imageSiblingSerial);
     }
     void onDepthStencilDraw(gl::LevelIndex level,
                             uint32_t layerStart,
@@ -575,7 +576,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                             UniqueSerial imageSiblingSerial)
     {
         ASSERT(mRenderPassCommands->started());
-        mRenderPassCommands->depthStencilImagesDraw(level, layerStart, layerCount, image,
+        mRenderPassCommands->depthStencilImagesDraw(this, level, layerStart, layerCount, image,
                                                     resolveImage, imageSiblingSerial);
     }
     void onDepthStencilResolve(gl::LevelIndex level,
@@ -588,22 +589,16 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     {
         ASSERT(mRenderPassCommands->started());
         mRenderPassCommands->addDepthStencilResolveAttachment(
-            image, view, aspects, level, layerStart, layerCount, imageSiblingSerial);
+            this, image, view, aspects, level, layerStart, layerCount, imageSiblingSerial);
     }
 
     void onFragmentShadingRateRead(vk::ImageHelper *image)
     {
         ASSERT(mRenderPassCommands->started());
-        mRenderPassCommands->fragmentShadingRateImageRead(image);
+        mRenderPassCommands->fragmentShadingRateImageRead(this, image);
     }
 
-    void finalizeImageLayout(const vk::ImageHelper *image, UniqueSerial imageSiblingSerial)
-    {
-        if (mRenderPassCommands->started())
-        {
-            mRenderPassCommands->finalizeImageLayout(this, image, imageSiblingSerial);
-        }
-    }
+    void finalizeImageLayout(vk::ImageHelper *image, UniqueSerial imageSiblingSerial);
 
     angle::Result getOutsideRenderPassCommandBuffer(
         const vk::CommandBufferAccess &access,
@@ -633,13 +628,6 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     angle::Result submitStagedTextureUpdates()
     {
         // Staged updates are recorded in outside RP command buffer, submit them.
-        return flushOutsideRenderPassCommands();
-    }
-
-    angle::Result onEGLImageQueueChange()
-    {
-        // Flush the barrier inserted to change the queue and layout of an EGL image.  Another
-        // thread may start using this image without issuing a sync object.
         return flushOutsideRenderPassCommands();
     }
 
