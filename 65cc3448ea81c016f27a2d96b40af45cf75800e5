@@ -625,6 +625,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "925e533c_37308486",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-21T19:12:28Z",
+      "side": 1,
+      "message": "Yeah templates are meant to be parametrized via this invoker stuff I think, otherwise they are more generic than instantiations. You could pass _trace_data to the template the same way without refactoring things but then there would probably be odd-looking duplication.",
+      "parentUuid": "85780de5_34c9e65d",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
