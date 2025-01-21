@@ -601,6 +601,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85780de5_34c9e65d",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-21T19:07:57Z",
+      "side": 1,
+      "message": "Ok that makes sense I can try that right now. Issue I\u0027m facing is that it seems like you can only do ```invoker.{arg}``` stuff in templates, so I\u0027m trying to find a way around that for the location in the link you sent. Refactoring and moving ```_trace_data``` may fix that.",
+      "parentUuid": "06bcee7e_ab33730a",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
