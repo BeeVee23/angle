@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44be9608_32b29c72",
+        "filename": "src/common/apple_platform_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3314858
+      },
+      "writtenOn": "2025-01-21T14:15:38Z",
+      "side": 1,
+      "message": "On Intel Macs with macOS 15.0, everything is ok.",
+      "parentUuid": "06014435_edbdbe93",
+      "revId": "2ed58b9862b686566235befb05d7a813a1c9115c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb4d18cd_4a8bfac6",
@@ -112,6 +130,24 @@
       "writtenOn": "2025-01-21T13:51:26Z",
       "side": 1,
       "message": "`systemVersion.minorVersion \u003e\u003d 0 \u0026\u0026 systemVersion.minorVersion \u003c 1` is exactly the same as `systemVersion.minorVersion \u003d\u003d 0`.",
+      "revId": "2ed58b9862b686566235befb05d7a813a1c9115c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bce7d5_3f913506",
+        "filename": "src/common/apple_platform_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3314858
+      },
+      "writtenOn": "2025-01-21T14:15:38Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "f8059579_43bc5bfb",
       "revId": "2ed58b9862b686566235befb05d7a813a1c9115c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
