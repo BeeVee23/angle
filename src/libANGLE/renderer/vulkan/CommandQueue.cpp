@@ -782,6 +782,8 @@ angle::Result CommandQueue::waitForResourceUseToFinishWithUserTimeout(ErrorConte
                                                                       uint64_t timeout,
                                                                       VkResult *result)
 {
+    ANGLE_TRACE_EVENT0("gpu.angle",
+                       "Renderer::waitForResourceUseToFinishWithUserTimeout checkpoint 1");
     // Serial is not yet submitted. This is undefined behaviour, so we can do anything.
     if (!hasResourceUseSubmitted(use))
     {
@@ -793,7 +795,11 @@ angle::Result CommandQueue::waitForResourceUseToFinishWithUserTimeout(ErrorConte
     VkDevice device      = context->getDevice();
     size_t finishedCount = 0;
     {
+        ANGLE_TRACE_EVENT0("gpu.angle",
+                           "Renderer::waitForResourceUseToFinishWithUserTimeout checkpoint 2");
         std::unique_lock<angle::SimpleMutex> lock(mCmdCompleteMutex);
+        ANGLE_TRACE_EVENT0("gpu.angle",
+                           "Renderer::waitForResourceUseToFinishWithUserTimeout checkpoint 3");
         *result = hasResourceUseFinished(use) ? VK_SUCCESS : VK_NOT_READY;
         while (!mInFlightCommands.empty() && !hasResourceUseFinished(use))
         {

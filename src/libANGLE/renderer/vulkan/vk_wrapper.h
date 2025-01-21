@@ -113,7 +113,7 @@ class WrappedObject : angle::NonCopyable
     }
 
   protected:
-    WrappedObject() : mHandle(VK_NULL_HANDLE) {}
+    WrappedObject() : mHandle(VK_NULL_HANDLE), mCounter(0) {}
     ~WrappedObject() { ASSERT(!valid()); }
 
     WrappedObject(WrappedObject &&other) : mHandle(other.mHandle)
@@ -130,6 +130,7 @@ class WrappedObject : angle::NonCopyable
     }
 
     HandleT mHandle;
+    mutable std::atomic<int> mCounter;
 };
 
 class CommandPool final : public WrappedObject<CommandPool, VkCommandPool>
@@ -2059,11 +2060,13 @@ ANGLE_INLINE void Fence::destroy(VkDevice device)
 ANGLE_INLINE VkResult Fence::init(VkDevice device, const VkFenceCreateInfo &createInfo)
 {
     ASSERT(!valid());
-    return vkCreateFence(device, &createInfo, nullptr, &mHandle);
+    auto res = vkCreateFence(device, &createInfo, nullptr, &mHandle);
+    return res;
 }
 
 ANGLE_INLINE VkResult Fence::reset(VkDevice device)
 {
+    ASSERT(mCounter.load() == 0);
     ASSERT(valid());
     return vkResetFences(device, 1, &mHandle);
 }
@@ -2077,7 +2080,10 @@ ANGLE_INLINE VkResult Fence::getStatus(VkDevice device) const
 ANGLE_INLINE VkResult Fence::wait(VkDevice device, uint64_t timeout) const
 {
     ASSERT(valid());
-    return vkWaitForFences(device, 1, &mHandle, true, timeout);
+    ++mCounter;
+    auto res = vkWaitForFences(device, 1, &mHandle, true, timeout);
+    --mCounter;
+    return res;
 }
 
 ANGLE_INLINE VkResult Fence::importFd(VkDevice device,
