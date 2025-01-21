@@ -17,6 +17,21 @@
 namespace rx
 {
 
+enum class BufferType
+{
+    IndexBuffer,
+    ArrayBuffer,
+};
+
+enum class IndexedDrawCallType
+{
+    NoIndexBuffer,
+    LineLoopNoIndexBuffer,
+    LineLoopElementArrayBuffer,
+    LineLoopDrawArrays,
+    None,
+};
+
 class VertexArrayWgpu : public VertexArrayImpl
 {
   public:
@@ -32,6 +47,7 @@ class VertexArrayWgpu : public VertexArrayImpl
 
     angle::Result syncClientArrays(const gl::Context *context,
                                    const gl::AttributesMask &activeAttributesMask,
+                                   gl::PrimitiveMode mode,
                                    GLint first,
                                    GLsizei count,
                                    GLsizei instanceCount,
@@ -39,7 +55,8 @@ class VertexArrayWgpu : public VertexArrayImpl
                                    const void *indices,
                                    GLint baseVertex,
                                    bool primitiveRestartEnabled,
-                                   const void **adjustedIndicesPtr);
+                                   const void **adjustedIndicesPtr,
+                                   uint32_t *indexCountOut);
 
   private:
     angle::Result syncDirtyAttrib(ContextWgpu *contextWgpu,
@@ -48,12 +65,55 @@ class VertexArrayWgpu : public VertexArrayImpl
                                   size_t attribIndex);
     angle::Result syncDirtyElementArrayBuffer(ContextWgpu *contextWgpu);
 
+    angle::Result indexedDrawCallOrLineLoop(const gl::Context *context,
+                                            gl::DrawElementsType glIndexType,
+                                            gl::PrimitiveMode mode,
+                                            GLsizei indexCount,
+                                            size_t indexDataSize,
+                                            size_t currentStagingDataPosition,
+                                            size_t &copySize,
+                                            const void *indices,
+                                            uint8_t *stagingData);
+
+    angle::Result handleLineLoop(const gl::Context *context,
+                                 gl::DrawElementsType indexTypeOrInvalid,
+                                 GLsizei indexCount,
+                                 size_t indexDataSize,
+                                 size_t currentStagingDataPosition,
+                                 size_t &copySize,
+                                 const void *indices,
+                                 uint8_t *stagingData);
+
+    angle::Result streamIndices(const gl::Context *context,
+                                GLsizei indexCount,
+                                gl::DrawElementsType glIndexType,
+                                size_t indexDataSize,
+                                size_t currentStagingDataPosition,
+                                size_t &copySize,
+                                const uint8_t *indices,
+                                uint8_t *stagingData);
+
+    angle::Result getIndexBufferForElementArrayBuffer(const gl::Context *context,
+                                                      BufferWgpu *elementArrayBufferWgpu,
+                                                      gl::DrawElementsType glIndexType,
+                                                      int indexCount,
+                                                      intptr_t elementArrayOffset);
+
+    angle::Result ensureBufferCreated(const gl::Context *context,
+                                      webgpu::BufferHelper &buffer,
+                                      size_t size,
+                                      size_t attribIndex,
+                                      wgpu::BufferUsage usage,
+                                      BufferType bufferType);
+
     gl::AttribArray<webgpu::PackedVertexAttribute> mCurrentAttribs;
     gl::AttribArray<webgpu::BufferHelper> mStreamingArrayBuffers;
     gl::AttribArray<webgpu::BufferHelper *> mCurrentArrayBuffers;
+    bool mDirtyLineLoopTranslation = true;
 
     webgpu::BufferHelper mStreamingIndexBuffer;
     webgpu::BufferHelper *mCurrentIndexBuffer = nullptr;
+    webgpu::BufferHelper mLineLoopIndexBuffer;
 };
 
 }  // namespace rx

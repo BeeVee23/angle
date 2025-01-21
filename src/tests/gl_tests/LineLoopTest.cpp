@@ -114,7 +114,7 @@ void main()
 
         static const GLfloat stripPositions[] = {-0.5f, -0.5f, -0.5f, 0.5f,
                                                  0.5f,  0.5f,  0.5f,  -0.5f};
-        static const GLubyte stripIndices[]   = {1, 0, 3, 2, 1};
+        static const GLushort stripIndices[]  = {1, 0, 3, 2, 1};
 
         glEnable(GL_BLEND);
 
@@ -128,7 +128,7 @@ void main()
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
         glVertexAttribPointer(mPositionLocation, 2, GL_FLOAT, GL_FALSE, 0, stripPositions);
         glUniform4f(mColorLocation, 0, 1, 0, 1);
-        glDrawElements(GL_LINE_STRIP, 5, GL_UNSIGNED_BYTE, stripIndices);
+        glDrawElements(GL_LINE_STRIP, 5, GL_UNSIGNED_SHORT, stripIndices);
 
         checkPixels();
     }
@@ -1129,7 +1129,7 @@ TEST_P(LineLoopIndirectTest, IndirectAndElementDrawsShareIndexBuffer)
     }
 }
 
-ANGLE_INSTANTIATE_TEST_ES2(LineLoopTest);
+ANGLE_INSTANTIATE_TEST_ES2_AND(LineLoopTest, ES2_WEBGPU());
 ANGLE_INSTANTIATE_TEST_ES3(LineLoopTestES3);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(LineLoopPrimitiveRestartTest);
