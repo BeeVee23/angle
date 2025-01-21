@@ -2097,7 +2097,8 @@ angle::Result Renderer::initialize(vk::Context *context,
 
     bool loadLayers = (useDebugLayers != UseDebugLayers::No) || enableApiDumpLayer;
     angle::vk::ScopedVkLoaderEnvironment scopedEnvironment(loadLayers, desiredICD);
-    bool debugLayersLoaded  = scopedEnvironment.canEnableDebugLayers();
+    // bool debugLayersLoaded  = scopedEnvironment.canEnableDebugLayers();
+    bool debugLayersLoaded  = false;
     mEnableValidationLayers = debugLayersLoaded;
     enableApiDumpLayer      = enableApiDumpLayer && debugLayersLoaded;
     mEnabledICD             = scopedEnvironment.getEnabledICD();
