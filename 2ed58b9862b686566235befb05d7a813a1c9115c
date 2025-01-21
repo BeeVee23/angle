@@ -33,6 +33,29 @@
       "message": "Hi friends, this CL is ready for review.  @geofflang@chromium.org @lehoangquyen@chromium.org",
       "revId": "2ed58b9862b686566235befb05d7a813a1c9115c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb4d18cd_4a8bfac6",
+        "filename": "src/common/apple_platform_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-01-21T08:07:14Z",
+      "side": 1,
+      "message": "nit: you can use `rx::GetMacOSVersion` from driver_utils.h",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 97
+      },
+      "revId": "2ed58b9862b686566235befb05d7a813a1c9115c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
