@@ -122,6 +122,24 @@
       "message": "Thanks, I can run locally, can you try this patch? https://chromium-review.googlesource.com/c/angle/angle/+/6185099",
       "revId": "0501d32f7adeee718e5578c77526995c2e6553ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0544ecfe_426a0c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-21T11:35:42Z",
+      "side": 1,
+      "message": "Still fails for me. My environment is:\n```\nGL_RENDERER: ANGLE (NULL,  (0x00000000) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.22621.4541)\nGL_VERSION: OpenGL ES 2.0.0 (ANGLE 2.1.24700 git hash: 32b17adb5313)\n```\nThe error I\u0027m getting is kOffsetMustBeMultipleOfType from https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/validationES.h;l\u003d1234;drc\u003df45b9951708f2588ee2edc239b878167c30cc5ca.",
+      "parentUuid": "4937c8ed_535ec8ae",
+      "revId": "0501d32f7adeee718e5578c77526995c2e6553ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
