@@ -2312,7 +2312,8 @@ angle::Result Renderer::initialize(vk::ErrorContext *context,
 
     bool loadLayers = (useDebugLayers != UseDebugLayers::No) || enableApiDumpLayer;
     angle::vk::ScopedVkLoaderEnvironment scopedEnvironment(loadLayers, desiredICD);
-    bool debugLayersLoaded  = scopedEnvironment.canEnableDebugLayers();
+    // bool debugLayersLoaded  = scopedEnvironment.canEnableDebugLayers();
+    bool debugLayersLoaded  = false;
     mEnableValidationLayers = debugLayersLoaded;
     enableApiDumpLayer      = enableApiDumpLayer && debugLayersLoaded;
     mEnabledICD             = scopedEnvironment.getEnabledICD();
@@ -6631,7 +6632,7 @@ std::string Renderer::getAndClearLastValidationMessage(uint32_t *countSinceLastC
 
 uint64_t Renderer::getMaxFenceWaitTimeNs() const
 {
-    constexpr uint64_t kMaxFenceWaitTimeNs = std::numeric_limits<uint64_t>::max();
+    constexpr uint64_t kMaxFenceWaitTimeNs = 100000000000;  // std::numeric_limits<uint64_t>::max();
 
     return kMaxFenceWaitTimeNs;
 }
