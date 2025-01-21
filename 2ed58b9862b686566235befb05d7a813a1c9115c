@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06014435_edbdbe93",
+        "filename": "src/common/apple_platform_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-01-21T13:51:26Z",
+      "side": 1,
+      "message": "Have you checked that the issue does not happen on Intel Macs with macOS 15.0?",
+      "revId": "2ed58b9862b686566235befb05d7a813a1c9115c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb4d18cd_4a8bfac6",
         "filename": "src/common/apple_platform_utils.mm",
         "patchSetId": 1
@@ -78,6 +95,23 @@
         "endLine": 80,
         "endChar": 97
       },
+      "revId": "2ed58b9862b686566235befb05d7a813a1c9115c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8059579_43bc5bfb",
+        "filename": "src/common/apple_platform_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-01-21T13:51:26Z",
+      "side": 1,
+      "message": "`systemVersion.minorVersion \u003e\u003d 0 \u0026\u0026 systemVersion.minorVersion \u003c 1` is exactly the same as `systemVersion.minorVersion \u003d\u003d 0`.",
       "revId": "2ed58b9862b686566235befb05d7a813a1c9115c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
