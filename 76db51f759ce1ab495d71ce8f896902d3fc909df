@@ -46,6 +46,30 @@
       },
       "revId": "76db51f759ce1ab495d71ce8f896902d3fc909df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ec4447_a380418c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-21T23:12:36Z",
+      "side": 1,
+      "message": "IIUC, we would use an inline function like `Renderer::getMaxAllocationSize()` and move the comparison here to `FindAndAllocateCompatibleMemory()` and `allocateAndBindMemory()`?",
+      "parentUuid": "8f84346f_ab8ab2c8",
+      "range": {
+        "startLine": 6766,
+        "startChar": 48,
+        "endLine": 6766,
+        "endChar": 82
+      },
+      "revId": "76db51f759ce1ab495d71ce8f896902d3fc909df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
