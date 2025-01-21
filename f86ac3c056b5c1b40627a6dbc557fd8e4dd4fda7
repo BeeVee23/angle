@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b810349d_ff4ff057",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-21T17:06:28Z",
+      "side": 1,
+      "message": "👍 Looks much better IMO",
+      "parentUuid": "633bf710_961d42c5",
+      "range": {
+        "startLine": 560,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 5
+      },
+      "revId": "f86ac3c056b5c1b40627a6dbc557fd8e4dd4fda7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91f47512_11445740",
