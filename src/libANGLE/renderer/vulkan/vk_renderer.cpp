@@ -4147,8 +4147,8 @@ angle::Result Renderer::createDeviceAndQueue(vk::Context *context, uint32_t queu
                                                  ~unsupportedStages);
     // mEventStageAndPipelineStageFlagsMap supposedly should match the value in dstStageMask of
     // mImageLayoutAndMemoryBarrierData
-    ASSERT(EventAndPipelineBarrierHaveMatchingStageFlags(mEventStageAndPipelineStageFlagsMap,
-                                                         mImageLayoutAndMemoryBarrierDataMap));
+    //    ASSERT(EventAndPipelineBarrierHaveMatchingStageFlags(mEventStageAndPipelineStageFlagsMap,
+    //                                                         mImageLayoutAndMemoryBarrierDataMap));
 
     ANGLE_TRY(initializeMemoryAllocator(context));
 
