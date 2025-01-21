@@ -1218,10 +1218,10 @@ ANGLE_INLINE bool ValidateDrawElementsCommon(const Context *context,
     const State &state         = context->getState();
     const VertexArray *vao     = state.getVertexArray();
     Buffer *elementArrayBuffer = vao->getElementArrayBuffer();
-    GLuint typeBytes           = GetDrawElementsTypeSize(type);
 
-    if (elementArrayBuffer != nullptr)
+    if (indices != nullptr && elementArrayBuffer != nullptr)
     {
+        GLuint typeBytes = GetDrawElementsTypeSize(type);
         if ((reinterpret_cast<uintptr_t>(indices) & static_cast<uintptr_t>(typeBytes - 1)) != 0)
         {
             // [WebGL 1.0] Section 6.4 Buffer Offset and Stride Requirements:
