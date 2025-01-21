@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "633e2255_6314287d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-21T19:10:04Z",
+      "side": 1,
+      "message": "Shabi already made this bug, should we merge into one? https://anglebug.com/388055617",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "db73e11e84a4b63ef9152eada90727d681187620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f90f779_7ff0489d",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
