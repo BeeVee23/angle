@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c186bfe3_55494c97",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-21T23:01:50Z",
+      "side": 1,
+      "message": "Could we export this variable as an inline helper of the class and move this check next to the caller so it gets inlined? (anonymous helper in the same file will still get inlined, but not this implementation in a separate .cpp file)",
+      "range": {
+        "startLine": 6766,
+        "startChar": 48,
+        "endLine": 6766,
+        "endChar": 82
+      },
+      "revId": "76db51f759ce1ab495d71ce8f896902d3fc909df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
