@@ -16,6 +16,23 @@
       "message": "Hi friends, this CL is ready for review.",
       "revId": "2ed58b9862b686566235befb05d7a813a1c9115c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e50556_cb945304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3314858
+      },
+      "writtenOn": "2025-01-21T03:08:59Z",
+      "side": 1,
+      "message": "Hi friends, this CL is ready for review.  @geofflang@chromium.org @lehoangquyen@chromium.org",
+      "revId": "2ed58b9862b686566235befb05d7a813a1c9115c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
