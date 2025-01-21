@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0671cade_2287fb50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-21T03:46:46Z",
+      "side": 1,
+      "message": "nit: the `Vulkan: ` prefix\n\n```suggestion\nVulkan: Resume render pass queries when render pass reactivates\n```",
+      "revId": "dfb638114098df169cd9a51311af580102082f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4be034b_a8dc3bb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-21T03:46:46Z",
+      "side": 1,
+      "message": "Thanks for catching this!",
+      "revId": "dfb638114098df169cd9a51311af580102082f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
