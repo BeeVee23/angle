@@ -736,8 +736,13 @@ angle::Result CommandQueue::finishResourceUse(ErrorContext *context,
             ANGLE_TRY(checkOneCommandBatchLocked(context, &finished));
             if (!finished)
             {
-                ANGLE_VK_TRY(context,
-                             mInFlightCommands.front().waitFenceUnlocked(device, timeout, &lock));
+                if (mInFlightCommands.front().waitFenceUnlocked(device, timeout, &lock) !=
+                    VK_SUCCESS)
+                {
+                    printf("[%d] qwe fence timed out unexpectedly timeout=%zu (ns)\n",
+                           (int)pthread_self(), timeout);
+                    __builtin_trap();
+                }
             }
         }
         // Check the rest of the commands in case they are also finished.
