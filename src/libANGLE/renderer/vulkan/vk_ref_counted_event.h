@@ -120,11 +120,11 @@ enum class EventStage : uint32_t
     ColorAttachmentOutputAndFragmentShader            = 8,
     ColorAttachmentOutputAndFragmentShaderAndTransfer = 9,
     ColorAttachmentOutputAndAllShaders                = 10,
-    AllFragmentTest                                   = 11,
-    AllFragmentTestAndFragmentShader                  = 12,
-    AllFragmentTestAndAllShaders                      = 13,
-    TransferAndComputeShader                          = 14,
-    InvalidEnum                                       = 15,
+    AllFragmentTest                                   = ColorAttachmentOutput,
+    AllFragmentTestAndFragmentShader                  = ColorAttachmentOutputAndFragmentShader,
+    AllFragmentTestAndAllShaders                      = ColorAttachmentOutputAndAllShaders,
+    TransferAndComputeShader                          = 11,
+    InvalidEnum                                       = 12,
     EnumCount                                         = InvalidEnum,
 };
 
