@@ -424,6 +424,9 @@ VkResult MemoryProperties::findCompatibleMemoryIndex(
 {
     ASSERT(mMemoryProperties.memoryTypeCount > 0 && mMemoryProperties.memoryTypeCount <= 32);
 
+    // The required size must not be greater than the maximum allocation size allowed by the driver.
+    VK_RESULT_TRY(context->getRenderer()->checkMemoryAllocationSizeLimit(memoryRequirements.size));
+
     // Find a compatible memory pool index. If the index doesn't change, we could cache it.
     // Not finding a valid memory pool means an out-of-spec driver, or internal error.
     // TODO(jmadill): Determine if it is possible to cache indexes.
