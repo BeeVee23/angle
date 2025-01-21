@@ -2052,6 +2052,7 @@ ANGLE_INLINE void Fence::destroy(VkDevice device)
     if (valid())
     {
         vkDestroyFence(device, mHandle, nullptr);
+        printf("qwe destroy fence %p %p\n", &mHandle, (void *)mHandle);
         mHandle = VK_NULL_HANDLE;
     }
 }
@@ -2059,12 +2060,15 @@ ANGLE_INLINE void Fence::destroy(VkDevice device)
 ANGLE_INLINE VkResult Fence::init(VkDevice device, const VkFenceCreateInfo &createInfo)
 {
     ASSERT(!valid());
-    return vkCreateFence(device, &createInfo, nullptr, &mHandle);
+    auto res = vkCreateFence(device, &createInfo, nullptr, &mHandle);
+    printf("[%d] qwe init fence %p %p\n", (int)pthread_self(), &mHandle, (void *)mHandle);
+    return res;
 }
 
 ANGLE_INLINE VkResult Fence::reset(VkDevice device)
 {
     ASSERT(valid());
+    printf("[%d] qwe reset fence %p %p\n", (int)pthread_self(), &mHandle, (void *)mHandle);
     return vkResetFences(device, 1, &mHandle);
 }
 
@@ -2077,7 +2081,14 @@ ANGLE_INLINE VkResult Fence::getStatus(VkDevice device) const
 ANGLE_INLINE VkResult Fence::wait(VkDevice device, uint64_t timeout) const
 {
     ASSERT(valid());
-    return vkWaitForFences(device, 1, &mHandle, true, timeout);
+    static std::atomic<int> n = 0;
+    int nc                    = n++;
+    printf("[%d] qwe vkWaitForFences %zu %d handle %p val %p\n", (int)pthread_self(), timeout, nc,
+           &mHandle, (void *)mHandle);
+    auto res = vkWaitForFences(device, 1, &mHandle, true, timeout);
+    printf("[%d] qwe vkWaitForFences done %d handle %p %d\n", (int)pthread_self(), nc, &mHandle,
+           (int)res);
+    return res;
 }
 
 ANGLE_INLINE VkResult Fence::importFd(VkDevice device,
