@@ -4213,6 +4213,114 @@ void main()
 
     ASSERT_NE(currentStep, Step::Abort);
 }
+
+// Test that command flush and submit won't cause any deadlocks
+// https://chromium-review.googlesource.com/c/angle/angle/+/6078263/comment/05e26952_a785ec86/
+TEST_P(MultithreadingTestES3, CmdFlushAndSubmitNotDeadlocked)
+{
+    // Thread 1: Loop 10 times, issue 1000 single-pixel draw calls in each, then insert
+    // eglCreateSync -> lot of time is spent in command flush Thread 2: Until thread 1 finishes,
+    // loop. Issue a single-pixel draw call and read back -> lots of time spent in vkQueueSubmit
+    // Thread 3: Loop, get sync query (latest sync created by thread 1) with EGL_SYNC_STATUS_KHR,
+    // and then call eglClientWaitSync with a very tiny timeout (just to avoid busy loop). Problem
+    // 1:
+    // - Thread 1: performs long command flush -> `mCmdPoolMutex` locked.
+    // - Thread 2: performs submit commands -> `mMutex` locked
+    // while blocking on `mCmdPoolMutex`.
+    // - Thread 3: checks for completed commands -> blocks on `mMutex`,
+    // essentially waiting for the command flush from "Thread 1".
+
+    // ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+
+    angle::SimpleMutex syncObjectsMutex;
+    std::vector<EGLSyncKHR> syncObjects;
+    std::atomic_int syncObjectCount = 0;
+    const int TOTAL_FRAME_COUNT     = 10;
+
+    EGLWindow *window = getEGLWindow();
+    EGLDisplay dpy    = window->getDisplay();
+    EGLConfig config  = window->getConfig();
+
+    std::atomic<bool> thread1Finished = false;
+
+    std::thread thread1 = std::thread([&]() {
+        EGLint pbufferAttributes[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
+        EGLSurface thread1Surface  = eglCreatePbufferSurface(dpy, config, pbufferAttributes);
+        EXPECT_EGL_SUCCESS();
+        EGLContext thread1Ctx1 = window->createContext(EGL_NO_CONTEXT, nullptr);
+        EXPECT_EGL_SUCCESS();
+        EGLContext thread1Ctx2 = window->createContext(EGL_NO_CONTEXT, nullptr);
+        EXPECT_EGL_SUCCESS();
+
+        for (int frameCount = 0; frameCount < TOTAL_FRAME_COUNT; ++frameCount)
+        {
+            eglMakeCurrent(dpy, thread1Surface, thread1Surface, thread1Ctx1);
+            EXPECT_EGL_SUCCESS();
+            ANGLE_GL_PROGRAM(ctx1Program, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+            // Issue a large number of commands so command flush will hold locks for some time
+            for (int drawCount = 0; drawCount < 1000; ++drawCount)
+            {
+                drawQuad(ctx1Program.get(), "a_position", 0.0f);
+            }
+            ctx1Program.reset();
+            // flush commands, which holds the lock
+            eglMakeCurrent(dpy, thread1Surface, thread1Surface, thread1Ctx2);
+            EXPECT_EGL_SUCCESS();
+
+            // issue command and flush with eglCreateSync
+            ANGLE_GL_PROGRAM(ctx2Program, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+            drawQuad(ctx2Program.get(), "a_position", 0.0f);
+            ctx2Program.reset();
+            EGLSyncKHR sync = eglCreateSyncKHR(dpy, EGL_SYNC_FENCE_KHR, nullptr);
+            EXPECT_NE(sync, EGL_NO_SYNC_KHR);
+            {
+                std::lock_guard<angle::SimpleMutex> lock(syncObjectsMutex);
+                syncObjects.push_back(sync);
+            }
+            ++syncObjectCount;
+        }
+        thread1Finished = true;
+    });
+
+    std::thread thread2 = std::thread([&]() {
+        EGLint pbufferAttributes[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
+        EGLSurface thread2Surface  = eglCreatePbufferSurface(dpy, config, pbufferAttributes);
+        EXPECT_EGL_SUCCESS();
+        EGLContext thread2Ctx = window->createContext(EGL_NO_CONTEXT, nullptr);
+        while (!thread1Finished)
+        {
+            eglMakeCurrent(dpy, thread2Surface, thread2Surface, thread2Ctx);
+            EXPECT_EGL_SUCCESS();
+            ANGLE_GL_PROGRAM(ctxProgram, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+            drawQuad(ctxProgram.get(), "a_position", 0.0f);
+            uint32_t pixels;
+            glReadPixels(0, 0, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, &pixels);
+        }
+    });
+
+    std::thread thread3 = std::thread([&]() {
+        eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+        EXPECT_EGL_SUCCESS();
+        while (syncObjectCount < TOTAL_FRAME_COUNT)
+        {
+            if (syncObjectCount == 0)
+            {
+                continue;
+            }
+            EGLSyncKHR syncToCheck;
+            {
+                std::lock_guard<angle::SimpleMutex> lock(syncObjectsMutex);
+                syncToCheck = syncObjects.back();
+            }
+            eglClientWaitSyncKHR(dpy, syncToCheck, 0, 1);
+        }
+    });
+
+    thread1.join();
+    thread2.join();
+    thread3.join();
+}
+
 ANGLE_INSTANTIATE_TEST(
     MultithreadingTest,
     ES2_METAL(),
@@ -4263,6 +4371,7 @@ ANGLE_INSTANTIATE_TEST(
         .enable(Feature::PermanentlySwitchToFramebufferFetchMode)
         .enable(Feature::PreferMonolithicPipelinesOverLibraries)
         .enable(Feature::SlowDownMonolithicPipelineCreationForTesting),
-    ES3_D3D11());
+    ES3_D3D11(),
+    ES3_EGL());
 
 }  // namespace angle

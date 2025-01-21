@@ -2077,7 +2077,13 @@ ANGLE_INLINE VkResult Fence::getStatus(VkDevice device) const
 ANGLE_INLINE VkResult Fence::wait(VkDevice device, uint64_t timeout) const
 {
     ASSERT(valid());
-    return vkWaitForFences(device, 1, &mHandle, true, timeout);
+    static int n = 0;
+    n++;
+    printf("qwe vkWaitForFences %zu %d handle %p val %zu\n", timeout, n, &mHandle,
+           (uint64_t)mHandle);
+    auto res = vkWaitForFences(device, 1, &mHandle, true, timeout);
+    printf("qwe vkWaitForFences done %d handle %p %d\n", n, &mHandle, (int)res);
+    return res;
 }
 
 ANGLE_INLINE VkResult Fence::importFd(VkDevice device,
