@@ -117,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebf7ffd_fb2d3abb",
+        "filename": "src/common/apple_platform_utils.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3314858
+      },
+      "writtenOn": "2025-01-21T14:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ffb8b4_14e05494",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 97
+      },
+      "revId": "2ed58b9862b686566235befb05d7a813a1c9115c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8059579_43bc5bfb",
