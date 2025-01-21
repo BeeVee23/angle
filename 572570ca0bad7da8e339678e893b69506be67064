@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9291d2b8_c44fc422",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-21T19:55:59Z",
+      "side": 1,
+      "message": "```suggestion\nbool ValidCapUncommon(const PrivateState \u0026state, ErrorSet *errors, GLenum cap, bool queryOnly)\n```\n\n😊",
+      "range": {
+        "startLine": 617,
+        "startChar": 5,
+        "endLine": 617,
+        "endChar": 23
+      },
+      "revId": "572570ca0bad7da8e339678e893b69506be67064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8716c59a_c4852286",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-21T19:55:59Z",
+      "side": 1,
+      "message": "Maybe just put this at the end of the `||` list above? Or if that hurts because this is infrequent enough, put it in `ValidCapUncommon`? It\u0027s weird all alone here",
+      "revId": "572570ca0bad7da8e339678e893b69506be67064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
