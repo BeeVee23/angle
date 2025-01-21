@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0e8a35_9d185baf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-21T22:29:51Z",
+      "side": 1,
+      "message": "Skipped due to observed flakiness on the Linux bot: http://ci.chromium.org/b/8725097047202886305",
+      "revId": "d097c56887e3b5727ad5788b6951cf373a9f6cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
