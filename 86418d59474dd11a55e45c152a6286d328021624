@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87527901_3091b35a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 7606,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-22T07:35:35Z",
+      "side": 1,
+      "message": "nit: `renderer`",
+      "range": {
+        "startLine": 7606,
+        "startChar": 12,
+        "endLine": 7606,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "eefa47ca_4f02a4dd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+              "range": {
+                "startLine": 7605,
+                "startChar": 0,
+                "endLine": 7607,
+                "endChar": 0
+              },
+              "replacement": "        VkPipelineStageFlags srcStageMask \u003d renderer-\u003egetPipelineStageMask(mCurrentEvent.getEventStage());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86418d59474dd11a55e45c152a6286d328021624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
