@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d3ec1d8_01f59980",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8827,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-22T17:28:08Z",
+      "side": 1,
+      "message": "#REF_ContextVk.cpp_line_8827\n\nRight, the crux is your bullet point #1 here, which I think you can avoid it with:\n\n\u003e I also considered putting what the constructor does in ImageHelper::barrierImpl and family (where layouts are applied), which turned into an even bigger mess of piping ContextVk to the innards of Vulkan helpers.\n\nMaybe instead of put the list into ContextVk, store it in CommandBufferHelper object? That should solve the bigger mess problem of piping ContextVk to helpers. I think what I was ensvisioning is similar to what you described here.",
+      "parentUuid": "7c97a9c1_f7c56e71",
+      "range": {
+        "startLine": 8827,
+        "startChar": 0,
+        "endLine": 8827,
+        "endChar": 54
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4174cb0_094b7c96",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
         "patchSetId": 5
@@ -208,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "120d03fe_2d065242",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-22T17:28:08Z",
+      "side": 1,
+      "message": "My question is that instead of update image\u0027s layout before it is used, why not update image\u0027s layout at the moment when it transit into foreign queue? i.e. at the ContextVk::submitCommands() time, if you have kept ImageHelper object in the list, all you need to do is walk the ImageHelper list and transit them to foreign queue and updare image\u0027s layout to ForeignAccess right there. Then you don\u0027t need to do anything here. This also ties to the other comment #REF_ContextVk.cpp_line_8827, that once you get rid of the need to do anything at the begining of image being used, then the bullet point #1 in that comment is no longer valid, you can actually insert the onForeignImageUse right at the setQueueSerial time. The whole reason here is that the incision is much smaller with this approach (which means more reliable). And if you keep this image list in ContextVk,it is also thread safe.",
+      "parentUuid": "8182992c_f7b657b9",
+      "range": {
+        "startLine": 1653,
+        "startChar": 0,
+        "endLine": 1657,
+        "endChar": 0
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e00718dd_60b60be9",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 5
@@ -243,6 +291,30 @@
       "side": 1,
       "message": "Ok, maybe I can call it `mIsForeignImage`? FWIW, \"is currengly in foreign queue\" would have been `mIsReleasedToForeign`, analogous to `mIsReleasedToExternal` just above it.",
       "parentUuid": "e00718dd_60b60be9",
+      "range": {
+        "startLine": 3328,
+        "startChar": 9,
+        "endLine": 3328,
+        "endChar": 19
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a71e558_4c24d12c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3328,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-22T17:28:08Z",
+      "side": 1,
+      "message": "mIsForeignImage sounds good to me too",
+      "parentUuid": "a4d58b7b_7117365b",
       "range": {
         "startLine": 3328,
         "startChar": 9,
