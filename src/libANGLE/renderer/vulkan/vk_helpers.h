@@ -1510,12 +1510,12 @@ class CommandBufferHelperCommon : angle::NonCopyable
             bufferReadImpl(readAccessType, readStage, buffer);
         }
     }
-    void imageReadImpl(ErrorContext *context,
+    void imageReadImpl(Context *context,
                        VkImageAspectFlags aspectFlags,
                        ImageLayout imageLayout,
                        BarrierType barrierType,
                        ImageHelper *image);
-    void imageWriteImpl(ErrorContext *context,
+    void imageWriteImpl(Context *context,
                         gl::LevelIndex level,
                         uint32_t layerStart,
                         uint32_t layerCount,
@@ -1524,7 +1524,7 @@ class CommandBufferHelperCommon : angle::NonCopyable
                         BarrierType barrierType,
                         ImageHelper *image);
 
-    void updateImageLayoutAndBarrier(ErrorContext *context,
+    void updateImageLayoutAndBarrier(Context *context,
                                      ImageHelper *image,
                                      VkImageAspectFlags aspectFlags,
                                      ImageLayout imageLayout,
@@ -1605,11 +1605,11 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
     void markClosed() { mCommandBuffer.close(); }
 #endif
 
-    void imageRead(ErrorContext *context,
+    void imageRead(Context *context,
                    VkImageAspectFlags aspectFlags,
                    ImageLayout imageLayout,
                    ImageHelper *image);
-    void imageWrite(ErrorContext *context,
+    void imageWrite(Context *context,
                     gl::LevelIndex level,
                     uint32_t layerStart,
                     uint32_t layerCount,
@@ -1631,7 +1631,7 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
 
     RefCountedEventCollector *getRefCountedEventCollector() { return &mRefCountedEventCollector; }
 
-    angle::Result flushToPrimary(ErrorContext *context, CommandsState *commandsState);
+    angle::Result flushToPrimary(Context *context, CommandsState *commandsState);
 
     void setGLMemoryBarrierIssued()
     {
@@ -1870,7 +1870,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     bool usesImage(const ImageHelper &image) const;
     bool startedAndUsesImageWithBarrier(const ImageHelper &image) const;
 
-    angle::Result flushToPrimary(ErrorContext *context,
+    angle::Result flushToPrimary(Context *context,
                                  CommandsState *commandsState,
                                  const RenderPass &renderPass,
                                  VkFramebuffer framebufferOverride);
@@ -1878,7 +1878,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     bool started() const { return mRenderPassStarted; }
 
     // Finalize the layout if image has any deferred layout transition.
-    void finalizeImageLayout(ErrorContext *context,
+    void finalizeImageLayout(Context *context,
                              const ImageHelper *image,
                              UniqueSerial imageSiblingSerial);
 
@@ -2034,20 +2034,20 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     // We can't determine the image layout at the renderpass start time since their full usage
     // aren't known until later time. We finalize the layout when either ImageHelper object is
     // released or when renderpass ends.
-    void finalizeColorImageLayout(ErrorContext *context,
+    void finalizeColorImageLayout(Context *context,
                                   ImageHelper *image,
                                   PackedAttachmentIndex packedAttachmentIndex,
                                   bool isResolveImage);
     void finalizeColorImageLoadStore(ErrorContext *context,
                                      PackedAttachmentIndex packedAttachmentIndex);
-    void finalizeDepthStencilImageLayout(ErrorContext *context);
-    void finalizeDepthStencilResolveImageLayout(ErrorContext *context);
+    void finalizeDepthStencilImageLayout(Context *context);
+    void finalizeDepthStencilResolveImageLayout(Context *context);
     void finalizeDepthStencilLoadStore(ErrorContext *context);
 
-    void finalizeColorImageLayoutAndLoadStore(ErrorContext *context,
+    void finalizeColorImageLayoutAndLoadStore(Context *context,
                                               PackedAttachmentIndex packedAttachmentIndex);
-    void finalizeDepthStencilImageLayoutAndLoadStore(ErrorContext *context);
-    void finalizeFragmentShadingRateImageLayout(ErrorContext *context);
+    void finalizeDepthStencilImageLayoutAndLoadStore(Context *context);
+    void finalizeFragmentShadingRateImageLayout(Context *context);
 
     void executeSetEvents(ErrorContext *context, PrimaryCommandBuffer *primary);
 
@@ -2191,7 +2191,7 @@ class ImageHelper final : public Resource, public angle::Subject
     angle::Result initFromCreateInfo(ErrorContext *context,
                                      const VkImageCreateInfo &requestedCreateInfo,
                                      VkMemoryPropertyFlags memoryPropertyFlags);
-    angle::Result copyToBufferOneOff(ErrorContext *context,
+    angle::Result copyToBufferOneOff(Context *context,
                                      BufferHelper *stagingBuffer,
                                      VkBufferImageCopy copyRegion);
     angle::Result initMSAASwapchain(ErrorContext *context,
@@ -2663,7 +2663,7 @@ class ImageHelper final : public Resource, public angle::Subject
     bool removeStagedClearUpdatesAndReturnColor(gl::LevelIndex levelGL,
                                                 const VkClearColorValue **color);
 
-    void recordWriteBarrier(ErrorContext *context,
+    void recordWriteBarrier(Context *context,
                             VkImageAspectFlags aspectMask,
                             ImageLayout newLayout,
                             gl::LevelIndex levelStart,
@@ -2681,7 +2681,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                       uint32_t layerCount,
                                       OutsideRenderPassCommandBufferHelper *commands);
 
-    void recordWriteBarrierOneOff(ErrorContext *context,
+    void recordWriteBarrierOneOff(Context *context,
                                   ImageLayout newLayout,
                                   PrimaryCommandBuffer *commandBuffer,
                                   VkSemaphore *acquireNextImageSemaphoreOut)
@@ -2725,7 +2725,7 @@ class ImageHelper final : public Resource, public angle::Subject
                               OutsideRenderPassCommandBuffer *commandBuffer);
 
     // Returns true if barrier has been generated
-    void updateLayoutAndBarrier(ErrorContext *context,
+    void updateLayoutAndBarrier(Context *context,
                                 VkImageAspectFlags aspectMask,
                                 ImageLayout newLayout,
                                 BarrierType barrierType,
@@ -2906,7 +2906,7 @@ class ImageHelper final : public Resource, public angle::Subject
         return mMemoryAllocationType == MemoryAllocationType::ImageExternal;
     }
 
-    angle::Result initializeNonZeroMemory(ErrorContext *context,
+    angle::Result initializeNonZeroMemory(Context *context,
                                           bool hasProtectedContent,
                                           VkMemoryPropertyFlags flags,
                                           VkDeviceSize size);
@@ -2915,7 +2915,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Create event if needed and record the event in ImageHelper::mCurrentEvent.
     void setCurrentRefCountedEvent(ErrorContext *context, EventMaps &eventMaps);
-    void releaseCurrentRefCountedEvent(ErrorContext *context)
+    void releaseCurrentRefCountedEvent(Context *context)
     {
         // This will also force next barrier use pipelineBarrier
         mCurrentEvent.release(context);
@@ -3063,7 +3063,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Generalized to accept both "primary" and "secondary" command buffers.
     template <typename CommandBufferT>
-    void barrierImpl(ErrorContext *context,
+    void barrierImpl(Context *context,
                      VkImageAspectFlags aspectMask,
                      ImageLayout newLayout,
                      DeviceQueueIndex newDeviceQueueIndex,

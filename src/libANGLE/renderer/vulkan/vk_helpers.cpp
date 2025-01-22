@@ -1866,7 +1866,7 @@ void CommandBufferHelperCommon::bufferReadImpl(VkAccessFlags readAccessType,
     ASSERT(!usesBufferForWrite(*buffer));
 }
 
-void CommandBufferHelperCommon::imageReadImpl(ErrorContext *context,
+void CommandBufferHelperCommon::imageReadImpl(Context *context,
                                               VkImageAspectFlags aspectFlags,
                                               ImageLayout imageLayout,
                                               BarrierType barrierType,
@@ -1878,7 +1878,7 @@ void CommandBufferHelperCommon::imageReadImpl(ErrorContext *context,
     }
 }
 
-void CommandBufferHelperCommon::imageWriteImpl(ErrorContext *context,
+void CommandBufferHelperCommon::imageWriteImpl(Context *context,
                                                gl::LevelIndex level,
                                                uint32_t layerStart,
                                                uint32_t layerCount,
@@ -1894,7 +1894,7 @@ void CommandBufferHelperCommon::imageWriteImpl(ErrorContext *context,
     }
 }
 
-void CommandBufferHelperCommon::updateImageLayoutAndBarrier(ErrorContext *context,
+void CommandBufferHelperCommon::updateImageLayoutAndBarrier(Context *context,
                                                             ImageHelper *image,
                                                             VkImageAspectFlags aspectFlags,
                                                             ImageLayout imageLayout,
@@ -2014,7 +2014,7 @@ angle::Result OutsideRenderPassCommandBufferHelper::reset(
     return initializeCommandBuffer(context);
 }
 
-void OutsideRenderPassCommandBufferHelper::imageRead(ErrorContext *context,
+void OutsideRenderPassCommandBufferHelper::imageRead(Context *context,
                                                      VkImageAspectFlags aspectFlags,
                                                      ImageLayout imageLayout,
                                                      ImageHelper *image)
@@ -2036,7 +2036,7 @@ void OutsideRenderPassCommandBufferHelper::imageRead(ErrorContext *context,
     }
 }
 
-void OutsideRenderPassCommandBufferHelper::imageWrite(ErrorContext *context,
+void OutsideRenderPassCommandBufferHelper::imageWrite(Context *context,
                                                       gl::LevelIndex level,
                                                       uint32_t layerStart,
                                                       uint32_t layerCount,
@@ -2074,7 +2074,7 @@ void OutsideRenderPassCommandBufferHelper::collectRefCountedEventsGarbage(
     }
 }
 
-angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(ErrorContext *context,
+angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(Context *context,
                                                                    CommandsState *commandsState)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "OutsideRenderPassCommandBufferHelper::flushToPrimary");
@@ -2508,7 +2508,7 @@ void RenderPassCommandBufferHelper::updateStartedRenderPassWithDepthStencilMode(
 }
 
 void RenderPassCommandBufferHelper::finalizeColorImageLayout(
-    ErrorContext *context,
+    Context *context,
     ImageHelper *image,
     PackedAttachmentIndex packedAttachmentIndex,
     bool isResolveImage)
@@ -2633,7 +2633,7 @@ void RenderPassCommandBufferHelper::finalizeColorImageLoadStore(
     SetBitField(ops.storeOp, storeOp);
 }
 
-void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayout(ErrorContext *context)
+void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayout(Context *context)
 {
     ASSERT(mDepthAttachment.getImage() != nullptr);
     ASSERT(mDepthAttachment.getImage() == mStencilAttachment.getImage());
@@ -2714,7 +2714,7 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayout(ErrorContext
     }
 }
 
-void RenderPassCommandBufferHelper::finalizeDepthStencilResolveImageLayout(ErrorContext *context)
+void RenderPassCommandBufferHelper::finalizeDepthStencilResolveImageLayout(Context *context)
 {
     ASSERT(mDepthResolveAttachment.getImage() != nullptr);
     ASSERT(mDepthResolveAttachment.getImage() == mStencilResolveAttachment.getImage());
@@ -2753,7 +2753,7 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilResolveImageLayout(Error
     depthStencilResolveImage->resetRenderPassUsageFlags();
 }
 
-void RenderPassCommandBufferHelper::finalizeFragmentShadingRateImageLayout(ErrorContext *context)
+void RenderPassCommandBufferHelper::finalizeFragmentShadingRateImageLayout(Context *context)
 {
     ImageHelper *image      = mFragmentShadingRateAtachment.getImage();
     ImageLayout imageLayout = ImageLayout::FragmentShadingRateAttachmentReadOnly;
@@ -2766,7 +2766,7 @@ void RenderPassCommandBufferHelper::finalizeFragmentShadingRateImageLayout(Error
     image->resetRenderPassUsageFlags();
 }
 
-void RenderPassCommandBufferHelper::finalizeImageLayout(ErrorContext *context,
+void RenderPassCommandBufferHelper::finalizeImageLayout(Context *context,
                                                         const ImageHelper *image,
                                                         UniqueSerial imageSiblingSerial)
 {
@@ -2905,7 +2905,7 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilLoadStore(ErrorContext *
 }
 
 void RenderPassCommandBufferHelper::finalizeColorImageLayoutAndLoadStore(
-    ErrorContext *context,
+    Context *context,
     PackedAttachmentIndex packedAttachmentIndex)
 {
     finalizeColorImageLayout(context, mColorAttachments[packedAttachmentIndex].getImage(),
@@ -2915,8 +2915,7 @@ void RenderPassCommandBufferHelper::finalizeColorImageLayoutAndLoadStore(
     mColorAttachments[packedAttachmentIndex].getImage()->resetRenderPassUsageFlags();
 }
 
-void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayoutAndLoadStore(
-    ErrorContext *context)
+void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayoutAndLoadStore(Context *context)
 {
     finalizeDepthStencilImageLayout(context);
     finalizeDepthStencilLoadStore(context);
@@ -3164,7 +3163,7 @@ void RenderPassCommandBufferHelper::invalidateRenderPassStencilAttachment(
                                   getRenderPassWriteCommandCount());
 }
 
-angle::Result RenderPassCommandBufferHelper::flushToPrimary(ErrorContext *context,
+angle::Result RenderPassCommandBufferHelper::flushToPrimary(Context *context,
                                                             CommandsState *commandsState,
                                                             const RenderPass &renderPass,
                                                             VkFramebuffer framebufferOverride)
@@ -6172,7 +6171,7 @@ angle::Result ImageHelper::initFromCreateInfo(ErrorContext *context,
     return angle::Result::Continue;
 }
 
-angle::Result ImageHelper::copyToBufferOneOff(ErrorContext *context,
+angle::Result ImageHelper::copyToBufferOneOff(Context *context,
                                               BufferHelper *stagingBuffer,
                                               VkBufferImageCopy copyRegion)
 {
@@ -6567,7 +6566,7 @@ void ImageHelper::resetImageWeakReference()
     ASSERT(!mAcquireNextImageSemaphore.valid());
 }
 
-angle::Result ImageHelper::initializeNonZeroMemory(ErrorContext *context,
+angle::Result ImageHelper::initializeNonZeroMemory(Context *context,
                                                    bool hasProtectedContent,
                                                    VkMemoryPropertyFlags flags,
                                                    VkDeviceSize size)
@@ -7506,7 +7505,7 @@ ANGLE_INLINE void ImageHelper::initImageMemoryBarrierStruct(
 
 // Generalized to accept both "primary" and "secondary" command buffers.
 template <typename CommandBufferT>
-void ImageHelper::barrierImpl(ErrorContext *context,
+void ImageHelper::barrierImpl(Context *context,
                               VkImageAspectFlags aspectMask,
                               ImageLayout newLayout,
                               DeviceQueueIndex newDeviceQueueIndex,
@@ -7604,7 +7603,7 @@ void ImageHelper::barrierImpl(ErrorContext *context,
 }
 
 template void ImageHelper::barrierImpl<priv::CommandBuffer>(
-    ErrorContext *context,
+    Context *context,
     VkImageAspectFlags aspectMask,
     ImageLayout newLayout,
     DeviceQueueIndex newDeviceQueueIndex,
@@ -7640,7 +7639,7 @@ void ImageHelper::resetSubresourcesWrittenSinceBarrier()
     }
 }
 
-void ImageHelper::recordWriteBarrier(ErrorContext *context,
+void ImageHelper::recordWriteBarrier(Context *context,
                                      VkImageAspectFlags aspectMask,
                                      ImageLayout newLayout,
                                      gl::LevelIndex levelStart,
@@ -7718,7 +7717,7 @@ void ImageHelper::recordReadBarrier(ErrorContext *context,
     }
 }
 
-void ImageHelper::updateLayoutAndBarrier(ErrorContext *context,
+void ImageHelper::updateLayoutAndBarrier(Context *context,
                                          VkImageAspectFlags aspectMask,
                                          ImageLayout newLayout,
                                          BarrierType barrierType,
