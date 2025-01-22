@@ -51,6 +51,24 @@
       "parentUuid": "fe0897cd_cd49cb9a",
       "revId": "56e5e6728863dd580180c78d5bef6d715e33c385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ecc66d_e76a96b6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-22T20:08:35Z",
+      "side": 1,
+      "message": "Oh yeah that\u0027s a Mock ICD bug, I notified LunarG on Chat, but they were not enthusiastic about fixing it. I had to add this because of it:\n\n```\nconstexpr const char *kSkippedMessagesWithMockICD[] \u003d {\n    \"UNASSIGNED-vkAllocateMemory-maxMemoryAllocationSize\",\n};\n```\n\nIf you\u0027re willing, you could just fix it in Mock ICD (should be inside the Vulkan-Tools repo) yourself and we can remove the hacks.",
+      "parentUuid": "3cd61072_f51b0d6a",
+      "revId": "56e5e6728863dd580180c78d5bef6d715e33c385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
