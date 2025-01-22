@@ -6637,6 +6637,14 @@ void main()
         getEGLWindow()->isFeatureEnabled(Feature::EmulatedPrerotation270);
 
     auto resizeWindow = [this, isSwappedDimensions](GLuint width, GLuint height) {
+        EGLint sfcWidth    = 0;
+        EGLint sfcHeight   = 0;
+        EGLDisplay display = getEGLWindow()->getDisplay();
+        EGLSurface surface = getEGLWindow()->getSurface();
+        eglQuerySurface(display, surface, EGL_WIDTH, &sfcWidth);
+        eglQuerySurface(display, surface, EGL_HEIGHT, &sfcHeight);
+        WARN() << "== EGL_WIDTH: " << sfcWidth << "; EGL_HEIGHT: " << sfcHeight
+               << " (before resize)";
         if (isSwappedDimensions)
         {
             getOSWindow()->resize(height, width);
@@ -6645,24 +6653,37 @@ void main()
         {
             getOSWindow()->resize(width, height);
         }
+        eglQuerySurface(display, surface, EGL_WIDTH, &sfcWidth);
+        eglQuerySurface(display, surface, EGL_HEIGHT, &sfcHeight);
+        WARN() << "== EGL_WIDTH: " << sfcWidth << "; EGL_HEIGHT: " << sfcHeight
+               << " (after resize)";
         swapBuffers();
+        eglQuerySurface(display, surface, EGL_WIDTH, &sfcWidth);
+        eglQuerySurface(display, surface, EGL_HEIGHT, &sfcHeight);
+        WARN() << "== EGL_WIDTH: " << sfcWidth << "; EGL_HEIGHT: " << sfcHeight << " (after swap)";
     };
 
+    WARN() << "============ resizeWindow(" << kWidth1 << ", " << kHeight1 << ")";
     resizeWindow(kWidth1, kHeight1);
     glUseProgram(program);
+    WARN() << "============ glDrawArrays()";
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 
     // Verify results
+    WARN() << "============ Verify results";
     EXPECT_PIXEL_RECT_EQ(0, 0, kRenderSplitX, kRenderSplitY, GLColor::yellow);
     EXPECT_PIXEL_RECT_EQ(0, kRenderSplitY, kRenderSplitX, kHeight1 - kRenderSplitY, GLColor::red);
     EXPECT_PIXEL_RECT_EQ(kRenderSplitX, 0, kWidth1 - kRenderSplitX, kRenderSplitY, GLColor::green);
     EXPECT_PIXEL_RECT_EQ(kRenderSplitX, kRenderSplitY, kWidth1 - kRenderSplitX,
                          kHeight1 - kRenderSplitY, GLColor::black);
 
+    WARN() << "============ resizeWindow(" << kWidth2 << ", " << kHeight2 << ")";
     resizeWindow(kWidth2, kHeight2);
+    WARN() << "============ glDrawArrays()";
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 
     // Verify results
+    WARN() << "============ Verify results";
     EXPECT_PIXEL_RECT_EQ(0, 0, kRenderSplitX, kRenderSplitY, GLColor::yellow);
     EXPECT_PIXEL_RECT_EQ(0, kRenderSplitY, kRenderSplitX, kHeight2 - kRenderSplitY, GLColor::red);
     EXPECT_PIXEL_RECT_EQ(kRenderSplitX, 0, kWidth2 - kRenderSplitX, kRenderSplitY, GLColor::green);
@@ -6670,6 +6691,7 @@ void main()
                          kHeight2 - kRenderSplitY, GLColor::black);
 
     // Reset window to original dimensions
+    WARN() << "============ resizeWindow(" << kWidth << ", " << kHeight << ")";
     resizeWindow(kWidth, kHeight);
 
     ASSERT_GL_NO_ERROR();
