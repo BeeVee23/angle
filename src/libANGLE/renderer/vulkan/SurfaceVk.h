@@ -419,9 +419,9 @@ class WindowSurfaceVk : public SurfaceVk
     // This method calls vkAcquireNextImageKHR() to acquire the next swapchain image.  It is called
     // when the swapchain is initially created and when present() finds the swapchain out of date.
     // Otherwise, it is scheduled to be called later by deferAcquireNextImage().
-    VkResult acquireNextSwapchainImage(vk::ErrorContext *context);
+    VkResult acquireNextSwapchainImage(ContextVk *contextVk);
     // Process the result of vkAcquireNextImageKHR.
-    VkResult postProcessUnlockedAcquire(vk::ErrorContext *context);
+    VkResult postProcessUnlockedAcquire(ContextVk *contextVk);
     // This method is called when a swapchain image is presented.  It schedules
     // acquireNextSwapchainImage() to be called later.
     void deferAcquireNextImage();
