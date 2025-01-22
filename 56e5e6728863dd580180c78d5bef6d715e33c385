@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081c1ee1_b21338e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-22T03:45:15Z",
+      "side": 1,
+      "message": "Thanks for jumping on this Amirali!",
+      "revId": "56e5e6728863dd580180c78d5bef6d715e33c385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe0897cd_cd49cb9a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-22T03:45:15Z",
+      "side": 1,
+      "message": "I see there are 0-checks for this value, that shouldn\u0027t happen. Maintenance3 is part of Vulkan 1.1 (ANGLE\u0027s minimum requirement), so please remove the `maxMemoryAllocationSize \u003e 0` checks.\n\nIf a driver reports this as 0, it\u0027s a driver bug, which is easy to work around; just after the query of the properties, check if this value is 0 and if it is set it to the minimum value required by Vulkan (1GB IIRC). Then the rest of the code can always assume this value is meaningful.",
+      "revId": "56e5e6728863dd580180c78d5bef6d715e33c385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
