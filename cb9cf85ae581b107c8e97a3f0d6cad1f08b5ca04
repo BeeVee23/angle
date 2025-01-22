@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6740c59b_59fcf31d",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1576727
+      },
+      "writtenOn": "2025-01-22T20:21:24Z",
+      "side": 1,
+      "message": "Adding some context/history so that we are aligned.\n\nVulkan driver stack underneath us reports UINT_MAX, because based on our follow up earlier, its more like, VK spec does not require that many sampled image to be support per say, even if we gracefully handle failure if we report such huge number its fine, is the argument we had. Note: you will see this number on VK caps viewer on multiple AMD cards.\n\nAnd, CL tests ( test_allocations image_read IIRC) chokes ( how it chokes i forget) with that number. \n\nAnd, OpenCL spec is unlike VK spec in my view in these caps and so there exists min/max.",
+      "parentUuid": "9aa26fcf_219664f8",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "cb9cf85ae581b107c8e97a3f0d6cad1f08b5ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b894874d_9c32406a",
         "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
         "patchSetId": 2
