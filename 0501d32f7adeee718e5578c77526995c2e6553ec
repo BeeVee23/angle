@@ -140,6 +140,23 @@
       "parentUuid": "4937c8ed_535ec8ae",
       "revId": "0501d32f7adeee718e5578c77526995c2e6553ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd363e5c_d263098a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-01-22T06:19:07Z",
+      "side": 1,
+      "message": "So it\u0027s the test problem, and been fixed by https://chromium-review.googlesource.com/c/angle/angle/+/6187621, right?",
+      "revId": "0501d32f7adeee718e5578c77526995c2e6553ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
