@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ff1ca2_f62d0598",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-22T01:52:12Z",
+      "side": 1,
+      "message": "Suggest doing transition only on API triggered flush, like flushAndSubmitCommands. There is no need to do this transition if the submitCommand is triggered by internal flush (more deferal means potentially less transtions).",
+      "range": {
+        "startLine": 3760,
+        "startChar": 8,
+        "endLine": 3760,
+        "endChar": 46
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda3055e_f900fa7f",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-22T01:52:12Z",
+      "side": 1,
+      "message": "Also wondering why not just store ImageHelper* in mImagesToTransitionToForeign instead of entire barrier struct. That way we can use higher level ImageHelper API to transit to foreigh queue here. The only trick is you also have to deal with the layout transit from ImageHelper::destroy/release. But if that is just one helper function, should be easy to add. I think code is easier to understand if we are handling at ImageHelper level instead of VkImageBarrierData.",
+      "range": {
+        "startLine": 3760,
+        "startChar": 18,
+        "endLine": 3760,
+        "endChar": 46
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2d5c6d_468cbb20",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8827,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-22T01:52:12Z",
+      "side": 1,
+      "message": "Suggest to tie this to image-\u003esetQueueSerial(mQueueSerial); If image is used in command buffer, it must end up calling setQueueSerial. This means you should only need to call onForeignImageUse in three places:\n\nOutsideRenderPassCommandBufferHelper::retainImage\nCommandBufferHelperCommon::retainImageWithEvent\nImageHelper::onRenderPassAttach",
+      "range": {
+        "startLine": 8827,
+        "startChar": 0,
+        "endLine": 8827,
+        "endChar": 54
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4174cb0_094b7c96",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-22T01:52:12Z",
+      "side": 1,
+      "message": "Do you need this? Isn\u0027t that transit from ForeignAccess to whatever layout we need will occur automatically, since you always transit image to ForeignAccess at end of submission? When image is used it will detect image was in wrong layout, thus go through the transition out of ForeignAccess?",
+      "range": {
+        "startLine": 1653,
+        "startChar": 0,
+        "endLine": 1657,
+        "endChar": 0
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00718dd_60b60be9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3328,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-22T01:52:12Z",
+      "side": 1,
+      "message": "This appears to track if this image was imporated from foreign queue instead of currently is on foreign queue. WasImportedFromForegn would be a better name.",
+      "range": {
+        "startLine": 3328,
+        "startChar": 9,
+        "endLine": 3328,
+        "endChar": 19
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
