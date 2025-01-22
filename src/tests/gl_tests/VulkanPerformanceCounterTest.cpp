@@ -7382,6 +7382,9 @@ TEST_P(VulkanPerformanceCounterTest_SingleBuffer, SwapBuffersAfterFlushIgnored)
 
     // Swap buffers so mode switch takes effect.
     swapBuffers();
+
+    // Next swap will submit layout change to shared present.
+    swapBuffers();
     uint64_t expectedCommandQueueSubmitCalls = getPerfCounters().commandQueueSubmitCallsTotal;
 
     // Further swap buffers should be ineffective.
