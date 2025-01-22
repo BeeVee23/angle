@@ -40,6 +40,29 @@
       ],
       "revId": "86418d59474dd11a55e45c152a6286d328021624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c4f2de_6d65e43c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-22T18:14:35Z",
+      "side": 1,
+      "message": "What makes me a bit uneasy is that these are tied to the pipeline stage (unlike with images). When doing the `vk::ImageLayout` thing long ago, I fell into the same pitfall at first, to derive the access masks from the stage masks. The problem is that while pipelines and stages usually map one-to-one, it\u0027s not always the case.\n\nSo images have this enum that encapsulates the layout, stage and access, why not have something like that for buffers too? That is, instead of tracking by the pipeline stage (`EventStage`) alone, you\u0027d track by a combination of stage and access, like, call it `vk::BufferUsage`. It would be close to `EventStage`, but with more entries (like VertexShaderUniform, VertexShaderStorage, etc).\n\nThis is the sort of thing I\u0027m talking about: https://chromium-review.googlesource.com/c/angle/angle/+/6085490/39/src/libANGLE/renderer/vulkan/vk_helpers.cpp#94, it pessimizes the access mask because pipeline stage doesn\u0027t carry enough information.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 40
+      },
+      "revId": "86418d59474dd11a55e45c152a6286d328021624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
