@@ -171,7 +171,7 @@ enum class ImageLayout
 
 VkImageCreateFlags GetImageCreateFlags(gl::TextureType textureType);
 
-ImageLayout GetImageLayoutFromGLImageLayout(Context *context, GLenum layout);
+ImageLayout GetImageLayoutFromGLImageLayout(ErrorContext *context, GLenum layout);
 
 GLenum ConvertImageLayoutToGLImageLayout(ImageLayout imageLayout);
 
@@ -250,7 +250,7 @@ class DynamicBuffer : angle::NonCopyable
 
   private:
     void reset();
-    angle::Result allocateNewBuffer(Context *context);
+    angle::Result allocateNewBuffer(ErrorContext *context);
 
     VkBufferUsageFlags mUsage;
     bool mHostVisible;
@@ -338,12 +338,12 @@ class DescriptorPoolHelper final : angle::NonCopyable
 
     bool valid() { return mDescriptorPool.valid(); }
 
-    angle::Result init(Context *context,
+    angle::Result init(ErrorContext *context,
                        const std::vector<VkDescriptorPoolSize> &poolSizesIn,
                        uint32_t maxSets);
     void destroy(VkDevice device);
 
-    bool allocateDescriptorSet(Context *context,
+    bool allocateDescriptorSet(ErrorContext *context,
                                const DescriptorSetLayout &descriptorSetLayout,
                                const DescriptorPoolPointer &pool,
                                DescriptorSetPointer *descriptorSetOut);
@@ -368,7 +368,7 @@ class DescriptorPoolHelper final : angle::NonCopyable
     bool canDestroy() const { return mValidDescriptorSets == 0 && mPendingGarbageList.empty(); }
 
   private:
-    bool allocateVkDescriptorSet(Context *context,
+    bool allocateVkDescriptorSet(ErrorContext *context,
                                  const DescriptorSetLayout &descriptorSetLayout,
                                  VkDescriptorSet *descriptorSetOut);
 
@@ -405,7 +405,7 @@ class DynamicDescriptorPool final : angle::NonCopyable
     // The DynamicDescriptorPool only handles one pool size at this time.
     // Note that setSizes[i].descriptorCount is expected to be the number of descriptors in
     // an individual set.  The pool size will be calculated accordingly.
-    angle::Result init(Context *context,
+    angle::Result init(ErrorContext *context,
                        const VkDescriptorPoolSize *setSizes,
                        size_t setSizeCount,
                        const DescriptorSetLayout &descriptorSetLayout);
@@ -416,11 +416,11 @@ class DynamicDescriptorPool final : angle::NonCopyable
 
     // We use the descriptor type to help count the number of free sets.
     // By convention, sets are indexed according to the constants in vk_cache_utils.h.
-    angle::Result allocateDescriptorSet(Context *context,
+    angle::Result allocateDescriptorSet(ErrorContext *context,
                                         const DescriptorSetLayout &descriptorSetLayout,
                                         DescriptorSetPointer *descriptorSetOut);
 
-    angle::Result getOrAllocateDescriptorSet(Context *context,
+    angle::Result getOrAllocateDescriptorSet(ErrorContext *context,
                                              uint32_t currentFrame,
                                              const DescriptorSetDesc &desc,
                                              const DescriptorSetLayout &descriptorSetLayout,
@@ -452,8 +452,8 @@ class DynamicDescriptorPool final : angle::NonCopyable
     static void SetMaxSetsPerPoolMultiplierForTesting(uint32_t maxSetsPerPool);
 
   private:
-    angle::Result allocateNewPool(Context *context);
-    bool allocateFromExistingPool(Context *context,
+    angle::Result allocateNewPool(ErrorContext *context);
+    bool allocateFromExistingPool(ErrorContext *context,
                                   const DescriptorSetLayout &descriptorSetLayout,
                                   DescriptorSetPointer *descriptorSetOut);
     bool recycleFromGarbage(Renderer *renderer, DescriptorSetPointer *descriptorSetOut);
@@ -499,7 +499,7 @@ class MetaDescriptorPool final : angle::NonCopyable
 
     void destroy(Renderer *renderer);
 
-    angle::Result bindCachedDescriptorPool(Context *context,
+    angle::Result bindCachedDescriptorPool(ErrorContext *context,
                                            const DescriptorSetLayoutDesc &descriptorSetLayoutDesc,
                                            uint32_t descriptorCountMultiplier,
                                            DescriptorSetLayoutCache *descriptorSetLayoutCache,
@@ -551,7 +551,7 @@ class DynamicallyGrowingPool : angle::NonCopyable
     bool isValid() { return mPoolSize > 0; }
 
   protected:
-    angle::Result initEntryPool(Context *contextVk, uint32_t poolSize);
+    angle::Result initEntryPool(ErrorContext *contextVk, uint32_t poolSize);
 
     virtual void destroyPoolImpl(VkDevice device, Pool &poolToDestroy) = 0;
     void destroyEntryPool(VkDevice device);
@@ -1008,14 +1008,14 @@ class BufferHelper : public ReadWriteResource
     BufferHelper(BufferHelper &&other);
     BufferHelper &operator=(BufferHelper &&other);
 
-    angle::Result init(Context *context,
+    angle::Result init(ErrorContext *context,
                        const VkBufferCreateInfo &createInfo,
                        VkMemoryPropertyFlags memoryPropertyFlags);
-    angle::Result initExternal(Context *context,
+    angle::Result initExternal(ErrorContext *context,
                                VkMemoryPropertyFlags memoryProperties,
                                const VkBufferCreateInfo &requestedCreateInfo,
                                GLeglClientBufferEXT clientBuffer);
-    VkResult initSuballocation(Context *context,
+    VkResult initSuballocation(ErrorContext *context,
                                uint32_t memoryTypeIndex,
                                size_t size,
                                size_t alignment,
@@ -1055,8 +1055,8 @@ class BufferHelper : public ReadWriteResource
     bool isCached() const { return mSuballocation.isCached(); }
     bool isMapped() const { return mSuballocation.isMapped(); }
 
-    angle::Result map(Context *context, uint8_t **ptrOut);
-    angle::Result mapWithOffset(Context *context, uint8_t **ptrOut, size_t offset);
+    angle::Result map(ErrorContext *context, uint8_t **ptrOut);
+    angle::Result mapWithOffset(ErrorContext *context, uint8_t **ptrOut, size_t offset);
     void unmap(Renderer *renderer) {}
     // After a sequence of writes, call flush to ensure the data is visible to the device.
     angle::Result flush(Renderer *renderer);
@@ -1110,7 +1110,7 @@ class BufferHelper : public ReadWriteResource
         mDescriptorSetCacheManager.addKey(sharedCacheKey);
     }
 
-    angle::Result initializeNonZeroMemory(Context *context,
+    angle::Result initializeNonZeroMemory(ErrorContext *context,
                                           VkBufferUsageFlags usage,
                                           VkDeviceSize size);
 
@@ -1121,7 +1121,7 @@ class BufferHelper : public ReadWriteResource
     // Returns true if mBufferWithUserSize is released.
     bool onBufferUserSizeChange(Renderer *renderer);
 
-    void initializeBarrierTracker(Context *context);
+    void initializeBarrierTracker(ErrorContext *context);
 
     // Returns the current VkAccessFlags bits
     VkAccessFlags getCurrentWriteAccess() const { return mCurrentWriteAccess; }
@@ -1176,7 +1176,7 @@ class BufferPool : angle::NonCopyable
                        uint32_t memoryTypeIndex,
                        VkMemoryPropertyFlags memoryProperty);
 
-    VkResult allocateBuffer(Context *context,
+    VkResult allocateBuffer(ErrorContext *context,
                             VkDeviceSize sizeInBytes,
                             VkDeviceSize alignment,
                             BufferSuballocation *suballocation);
@@ -1194,7 +1194,7 @@ class BufferPool : angle::NonCopyable
     VkDeviceSize getMemorySize() const { return mTotalMemorySize; }
 
   private:
-    VkResult allocateNewBuffer(Context *context, VkDeviceSize sizeInBytes);
+    VkResult allocateNewBuffer(ErrorContext *context, VkDeviceSize sizeInBytes);
     VkDeviceSize getTotalEmptyMemorySize() const;
 
     vma::VirtualBlockCreateFlags mVirtualBlockCreateFlags;
@@ -1262,7 +1262,7 @@ class RenderPassAttachment final
                     bool isAttachmentEnabled,
                     uint32_t currentCmdCount);
     void onRenderAreaGrowth(ContextVk *contextVk, const gl::Rectangle &newRenderArea);
-    void finalizeLoadStore(Context *context,
+    void finalizeLoadStore(ErrorContext *context,
                            uint32_t currentCmdCount,
                            bool hasUnresolveAttachment,
                            bool hasResolveAttachment,
@@ -1463,7 +1463,7 @@ class CommandBufferHelperCommon : angle::NonCopyable
 
     // Update image with this command buffer's queueSerial. If VkEvent is enabled, image's current
     // event is also updated with this command's event.
-    void retainImageWithEvent(Context *context, ImageHelper *image);
+    void retainImageWithEvent(ErrorContext *context, ImageHelper *image);
 
     // Returns true if event already existed in this command buffer.
     bool hasSetEventPendingFlush(const RefCountedEvent &event) const
@@ -1474,7 +1474,7 @@ class CommandBufferHelperCommon : angle::NonCopyable
 
     // Issue VkCmdSetEvent call for events in this command buffer.
     template <typename CommandBufferT>
-    void flushSetEventsImpl(Context *context, CommandBufferT *commandBuffer);
+    void flushSetEventsImpl(ErrorContext *context, CommandBufferT *commandBuffer);
 
     const QueueSerial &getQueueSerial() const { return mQueueSerial; }
 
@@ -1491,12 +1491,13 @@ class CommandBufferHelperCommon : angle::NonCopyable
 
     void initializeImpl();
 
-    void resetImpl(Context *context);
+    void resetImpl(ErrorContext *context);
 
     template <class DerivedT>
-    angle::Result attachCommandPoolImpl(Context *context, SecondaryCommandPool *commandPool);
+    angle::Result attachCommandPoolImpl(ErrorContext *context, SecondaryCommandPool *commandPool);
     template <class DerivedT, bool kIsRenderPassBuffer>
-    angle::Result detachCommandPoolImpl(Context *context, SecondaryCommandPool **commandPoolOut);
+    angle::Result detachCommandPoolImpl(ErrorContext *context,
+                                        SecondaryCommandPool **commandPoolOut);
     template <class DerivedT>
     void releaseCommandPoolImpl();
 
@@ -1590,9 +1591,10 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
     OutsideRenderPassCommandBufferHelper();
     ~OutsideRenderPassCommandBufferHelper();
 
-    angle::Result initialize(Context *context);
+    angle::Result initialize(ErrorContext *context);
 
-    angle::Result reset(Context *context, SecondaryCommandBufferCollector *commandBufferCollector);
+    angle::Result reset(ErrorContext *context,
+                        SecondaryCommandBufferCollector *commandBufferCollector);
 
     static constexpr bool ExecutesInline()
     {
@@ -1603,8 +1605,8 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
 
     bool empty() const { return mCommandBuffer.empty(); }
 
-    angle::Result attachCommandPool(Context *context, SecondaryCommandPool *commandPool);
-    angle::Result detachCommandPool(Context *context, SecondaryCommandPool **commandPoolOut);
+    angle::Result attachCommandPool(ErrorContext *context, SecondaryCommandPool *commandPool);
+    angle::Result detachCommandPool(ErrorContext *context, SecondaryCommandPool **commandPoolOut);
     void releaseCommandPool();
 
     void attachAllocator(SecondaryCommandMemoryAllocator *allocator);
@@ -1633,10 +1635,10 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
     void retainImage(ImageHelper *image);
 
     // Call SetEvent and have image's current event pointing to it.
-    void trackImageWithEvent(Context *context, ImageHelper *image);
+    void trackImageWithEvent(ErrorContext *context, ImageHelper *image);
 
     // Issues SetEvent calls to the command buffer.
-    void flushSetEvents(Context *context) { flushSetEventsImpl(context, &mCommandBuffer); }
+    void flushSetEvents(ErrorContext *context) { flushSetEventsImpl(context, &mCommandBuffer); }
     // Clean up event garbage. Note that ImageHelper object may still holding reference count to it,
     // so the event itself will not gets destroyed until the last refCount goes away.
     void collectRefCountedEventsGarbage(RefCountedEventsGarbageRecycler *garbageRecycler);
@@ -1661,8 +1663,8 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
     }
 
   private:
-    angle::Result initializeCommandBuffer(Context *context);
-    angle::Result endCommandBuffer(Context *context);
+    angle::Result initializeCommandBuffer(ErrorContext *context);
+    angle::Result endCommandBuffer(ErrorContext *context);
 
     OutsideRenderPassCommandBuffer mCommandBuffer;
     bool mIsCommandBufferEnded = false;
@@ -1709,7 +1711,7 @@ class RenderPassFramebuffer : angle::NonCopyable
 
     void reset();
 
-    void setFramebuffer(Context *context,
+    void setFramebuffer(ErrorContext *context,
                         Framebuffer &&initialFramebuffer,
                         FramebufferAttachmentsVector<VkImageView> &&imageViews,
                         uint32_t width,
@@ -1760,7 +1762,7 @@ class RenderPassFramebuffer : angle::NonCopyable
 
     // Prepare for rendering by creating a new framebuffer because the initial framebuffer is not
     // valid (due to added resolve attachments).  This is called when the render pass is finalized.
-    angle::Result packResolveViewsAndCreateFramebuffer(Context *context,
+    angle::Result packResolveViewsAndCreateFramebuffer(ErrorContext *context,
                                                        const RenderPass &renderPass,
                                                        Framebuffer *framebufferOut);
 
@@ -1824,9 +1826,10 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     RenderPassCommandBufferHelper();
     ~RenderPassCommandBufferHelper();
 
-    angle::Result initialize(Context *context);
+    angle::Result initialize(ErrorContext *context);
 
-    angle::Result reset(Context *context, SecondaryCommandBufferCollector *commandBufferCollector);
+    angle::Result reset(ErrorContext *context,
+                        SecondaryCommandBufferCollector *commandBufferCollector);
 
     static constexpr bool ExecutesInline() { return RenderPassCommandBuffer::ExecutesInline(); }
 
@@ -1837,7 +1840,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
 
     bool empty() const { return mCommandBuffers[0].empty(); }
 
-    angle::Result attachCommandPool(Context *context, SecondaryCommandPool *commandPool);
+    angle::Result attachCommandPool(ErrorContext *context, SecondaryCommandPool *commandPool);
     void detachCommandPool(SecondaryCommandPool **commandPoolOut);
     void releaseCommandPool();
 
@@ -2018,7 +2021,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
 
     void collectRefCountedEventsGarbage(RefCountedEventsGarbageRecycler *garbageRecycler);
 
-    void updatePerfCountersForDynamicRenderingInstance(Context *context,
+    void updatePerfCountersForDynamicRenderingInstance(ErrorContext *context,
                                                        angle::VulkanPerfCounters *countersOut);
 
     bool isDefault() const { return mFramebuffer.isDefault(); }
@@ -2026,7 +2029,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
   private:
     uint32_t getSubpassCommandBufferCount() const { return mCurrentSubpassCommandBufferIndex + 1; }
 
-    angle::Result initializeCommandBuffer(Context *context);
+    angle::Result initializeCommandBuffer(ErrorContext *context);
     angle::Result beginRenderPassCommandBuffer(ContextVk *contextVk);
     angle::Result endRenderPassCommandBuffer(ContextVk *contextVk);
 
@@ -2049,17 +2052,18 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
                                   ImageHelper *image,
                                   PackedAttachmentIndex packedAttachmentIndex,
                                   bool isResolveImage);
-    void finalizeColorImageLoadStore(Context *context, PackedAttachmentIndex packedAttachmentIndex);
+    void finalizeColorImageLoadStore(ErrorContext *context,
+                                     PackedAttachmentIndex packedAttachmentIndex);
     void finalizeDepthStencilImageLayout(Context *context);
     void finalizeDepthStencilResolveImageLayout(Context *context);
-    void finalizeDepthStencilLoadStore(Context *context);
+    void finalizeDepthStencilLoadStore(ErrorContext *context);
 
     void finalizeColorImageLayoutAndLoadStore(Context *context,
                                               PackedAttachmentIndex packedAttachmentIndex);
     void finalizeDepthStencilImageLayoutAndLoadStore(Context *context);
     void finalizeFragmentShadingRateImageLayout(Context *context);
 
-    void executeSetEvents(Context *context, PrimaryCommandBuffer *primary);
+    void executeSetEvents(ErrorContext *context, PrimaryCommandBuffer *primary);
 
     // When using Vulkan secondary command buffers, each subpass must be recorded in a separate
     // command buffer.  Currently ANGLE produces render passes with at most 2 subpasses.
@@ -2124,7 +2128,7 @@ class CommandBufferRecycler
 
     void onDestroy();
 
-    angle::Result getCommandBufferHelper(Context *context,
+    angle::Result getCommandBufferHelper(ErrorContext *context,
                                          SecondaryCommandPool *commandPool,
                                          SecondaryCommandMemoryAllocator *commandsAllocator,
                                          CommandBufferHelperT **commandBufferHelperOut);
@@ -2187,7 +2191,7 @@ class ImageHelper final : public Resource, public angle::Subject
     ImageHelper();
     ~ImageHelper() override;
 
-    angle::Result init(Context *context,
+    angle::Result init(ErrorContext *context,
                        gl::TextureType textureType,
                        const VkExtent3D &extents,
                        const Format &format,
@@ -2198,13 +2202,13 @@ class ImageHelper final : public Resource, public angle::Subject
                        uint32_t layerCount,
                        bool isRobustResourceInitEnabled,
                        bool hasProtectedContent);
-    angle::Result initFromCreateInfo(Context *context,
+    angle::Result initFromCreateInfo(ErrorContext *context,
                                      const VkImageCreateInfo &requestedCreateInfo,
                                      VkMemoryPropertyFlags memoryPropertyFlags);
     angle::Result copyToBufferOneOff(Context *context,
                                      BufferHelper *stagingBuffer,
                                      VkBufferImageCopy copyRegion);
-    angle::Result initMSAASwapchain(Context *context,
+    angle::Result initMSAASwapchain(ErrorContext *context,
                                     gl::TextureType textureType,
                                     const VkExtent3D &extents,
                                     bool rotatedAspectRatio,
@@ -2216,7 +2220,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                     uint32_t layerCount,
                                     bool isRobustResourceInitEnabled,
                                     bool hasProtectedContent);
-    angle::Result initExternal(Context *context,
+    angle::Result initExternal(ErrorContext *context,
                                gl::TextureType textureType,
                                const VkExtent3D &extents,
                                angle::FormatID intendedFormatID,
@@ -2233,7 +2237,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                bool hasProtectedContent,
                                YcbcrConversionDesc conversionDesc,
                                const void *compressionControl);
-    VkResult initMemory(Context *context,
+    VkResult initMemory(ErrorContext *context,
                         const MemoryProperties &memoryProperties,
                         VkMemoryPropertyFlags flags,
                         VkMemoryPropertyFlags excludedFlags,
@@ -2242,12 +2246,12 @@ class ImageHelper final : public Resource, public angle::Subject
                         MemoryAllocationType allocationType,
                         VkMemoryPropertyFlags *flagsOut,
                         VkDeviceSize *sizeOut);
-    angle::Result initMemoryAndNonZeroFillIfNeeded(Context *context,
+    angle::Result initMemoryAndNonZeroFillIfNeeded(ErrorContext *context,
                                                    bool hasProtectedContent,
                                                    const MemoryProperties &memoryProperties,
                                                    VkMemoryPropertyFlags flags,
                                                    MemoryAllocationType allocationType);
-    angle::Result initExternalMemory(Context *context,
+    angle::Result initExternalMemory(ErrorContext *context,
                                      const MemoryProperties &memoryProperties,
                                      const VkMemoryRequirements &memoryRequirements,
                                      uint32_t extraAllocationInfoCount,
@@ -2256,7 +2260,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                      VkMemoryPropertyFlags flags);
 
     static constexpr VkImageUsageFlags kDefaultImageViewUsageFlags = 0;
-    angle::Result initLayerImageView(Context *context,
+    angle::Result initLayerImageView(ErrorContext *context,
                                      gl::TextureType textureType,
                                      VkImageAspectFlags aspectMask,
                                      const gl::SwizzleState &swizzleMap,
@@ -2265,7 +2269,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                      uint32_t levelCount,
                                      uint32_t baseArrayLayer,
                                      uint32_t layerCount) const;
-    angle::Result initLayerImageViewWithUsage(Context *context,
+    angle::Result initLayerImageViewWithUsage(ErrorContext *context,
                                               gl::TextureType textureType,
                                               VkImageAspectFlags aspectMask,
                                               const gl::SwizzleState &swizzleMap,
@@ -2275,7 +2279,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                               uint32_t baseArrayLayer,
                                               uint32_t layerCount,
                                               VkImageUsageFlags imageUsageFlags) const;
-    angle::Result initLayerImageViewWithYuvModeOverride(Context *context,
+    angle::Result initLayerImageViewWithYuvModeOverride(ErrorContext *context,
                                                         gl::TextureType textureType,
                                                         VkImageAspectFlags aspectMask,
                                                         const gl::SwizzleState &swizzleMap,
@@ -2286,7 +2290,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                                         uint32_t layerCount,
                                                         gl::YuvSamplingMode yuvSamplingMode,
                                                         VkImageUsageFlags imageUsageFlags) const;
-    angle::Result initReinterpretedLayerImageView(Context *context,
+    angle::Result initReinterpretedLayerImageView(ErrorContext *context,
                                                   gl::TextureType textureType,
                                                   VkImageAspectFlags aspectMask,
                                                   const gl::SwizzleState &swizzleMap,
@@ -2302,7 +2306,7 @@ class ImageHelper final : public Resource, public angle::Subject
     // - TextureVk::copySubImageImplWithDraw
     // - FramebufferVk::readPixelsImpl
     //
-    angle::Result init2DStaging(Context *context,
+    angle::Result init2DStaging(ErrorContext *context,
                                 bool hasProtectedContent,
                                 const MemoryProperties &memoryProperties,
                                 const gl::Extents &glExtents,
@@ -2314,7 +2318,7 @@ class ImageHelper final : public Resource, public angle::Subject
     //
     // - TextureVk::copyAndStageImageData
     //
-    angle::Result initStaging(Context *context,
+    angle::Result initStaging(ErrorContext *context,
                               bool hasProtectedContent,
                               const MemoryProperties &memoryProperties,
                               VkImageType imageType,
@@ -2327,7 +2331,7 @@ class ImageHelper final : public Resource, public angle::Subject
                               uint32_t layerCount);
     // Create a multisampled image for use as the implicit image in multisampled render to texture
     // rendering.  If LAZILY_ALLOCATED memory is available, it will prefer that.
-    angle::Result initImplicitMultisampledRenderToTexture(Context *context,
+    angle::Result initImplicitMultisampledRenderToTexture(ErrorContext *context,
                                                           bool hasProtectedContent,
                                                           const MemoryProperties &memoryProperties,
                                                           gl::TextureType textureType,
@@ -2343,7 +2347,7 @@ class ImageHelper final : public Resource, public angle::Subject
     static constexpr uint32_t kImageListFormatCount = 2;
     using ImageListFormats                          = std::array<VkFormat, kImageListFormatCount>;
     static const void *DeriveCreateInfoPNext(
-        Context *context,
+        ErrorContext *context,
         angle::FormatID actualFormatID,
         const void *pNext,
         VkImageFormatListCreateInfoKHR *imageFormatListInfoStorage,
@@ -2397,7 +2401,7 @@ class ImageHelper final : public Resource, public angle::Subject
     void destroy(Renderer *renderer);
     void release(Renderer *renderer) { releaseImage(renderer); }
 
-    void init2DWeakReference(Context *context,
+    void init2DWeakReference(ErrorContext *context,
                              VkImage handle,
                              const gl::Extents &glExtents,
                              bool rotatedAspectRatio,
@@ -2535,7 +2539,7 @@ class ImageHelper final : public Resource, public angle::Subject
     void removeSingleStagedClearAfterInvalidate(gl::LevelIndex levelIndexGL,
                                                 uint32_t layerIndex,
                                                 uint32_t layerCount);
-    void removeStagedUpdates(Context *context,
+    void removeStagedUpdates(ErrorContext *context,
                              gl::LevelIndex levelGLStart,
                              gl::LevelIndex levelGLEnd);
 
@@ -2682,7 +2686,7 @@ class ImageHelper final : public Resource, public angle::Subject
                             uint32_t layerCount,
                             OutsideRenderPassCommandBufferHelper *commands);
 
-    void recordReadSubresourceBarrier(Context *context,
+    void recordReadSubresourceBarrier(ErrorContext *context,
                                       VkImageAspectFlags aspectMask,
                                       ImageLayout newLayout,
                                       gl::LevelIndex levelStart,
@@ -2718,7 +2722,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                  uint32_t layerStart,
                                  uint32_t layerCount) const;
 
-    void recordReadBarrier(Context *context,
+    void recordReadBarrier(ErrorContext *context,
                            VkImageAspectFlags aspectMask,
                            ImageLayout newLayout,
                            OutsideRenderPassCommandBufferHelper *commands);
@@ -2728,7 +2732,7 @@ class ImageHelper final : public Resource, public angle::Subject
         return mCurrentDeviceQueueIndex.familyIndex() != newDeviceQueueIndex.familyIndex();
     }
 
-    void changeLayoutAndQueue(Context *context,
+    void changeLayoutAndQueue(ErrorContext *context,
                               VkImageAspectFlags aspectMask,
                               ImageLayout newLayout,
                               DeviceQueueIndex newDeviceQueueIndex,
@@ -2746,14 +2750,14 @@ class ImageHelper final : public Resource, public angle::Subject
                                 VkSemaphore *semaphoreOut);
 
     // Performs an ownership transfer from an external instance or API.
-    void acquireFromExternal(Context *context,
+    void acquireFromExternal(ErrorContext *context,
                              DeviceQueueIndex externalQueueIndex,
                              DeviceQueueIndex newDeviceQueueIndex,
                              ImageLayout currentLayout,
                              OutsideRenderPassCommandBuffer *commandBuffer);
 
     // Performs an ownership transfer to an external instance or API.
-    void releaseToExternal(Context *context,
+    void releaseToExternal(ErrorContext *context,
                            DeviceQueueIndex externalQueueIndex,
                            ImageLayout desiredLayout,
                            OutsideRenderPassCommandBuffer *commandBuffer);
@@ -2870,7 +2874,7 @@ class ImageHelper final : public Resource, public angle::Subject
         return y2yDesc;
     }
 
-    static YcbcrConversionDesc deriveConversionDesc(Context *context,
+    static YcbcrConversionDesc deriveConversionDesc(ErrorContext *context,
                                                     angle::FormatID actualFormatID,
                                                     angle::FormatID intendedFormatID);
 
@@ -2924,7 +2928,7 @@ class ImageHelper final : public Resource, public angle::Subject
     size_t getLevelUpdateCount(gl::LevelIndex level) const;
 
     // Create event if needed and record the event in ImageHelper::mCurrentEvent.
-    void setCurrentRefCountedEvent(Context *context, EventMaps &eventMaps);
+    void setCurrentRefCountedEvent(ErrorContext *context, EventMaps &eventMaps);
     void releaseCurrentRefCountedEvent(Context *context)
     {
         // This will also force next barrier use pipelineBarrier
@@ -3132,7 +3136,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                         uint32_t baseArrayLayer,
                                         uint32_t layerCount);
 
-    angle::Result updateSubresourceOnHost(Context *context,
+    angle::Result updateSubresourceOnHost(ErrorContext *context,
                                           ApplyImageUpdate applyUpdate,
                                           const gl::ImageIndex &index,
                                           const gl::Extents &glExtents,
@@ -3215,7 +3219,7 @@ class ImageHelper final : public Resource, public angle::Subject
     const LevelContentDefinedMask &getLevelContentDefined(LevelIndex level) const;
     const LevelContentDefinedMask &getLevelStencilContentDefined(LevelIndex level) const;
 
-    angle::Result initLayerImageViewImpl(Context *context,
+    angle::Result initLayerImageViewImpl(ErrorContext *context,
                                          gl::TextureType textureType,
                                          VkImageAspectFlags aspectMask,
                                          const gl::SwizzleState &swizzleMap,
@@ -3520,7 +3524,7 @@ class ImageViewHelper final : angle::NonCopyable
                                 VkImageUsageFlags imageUsageFlags);
 
     // Creates a storage view with all layers of the level.
-    angle::Result getLevelStorageImageView(Context *context,
+    angle::Result getLevelStorageImageView(ErrorContext *context,
                                            gl::TextureType viewType,
                                            const ImageHelper &image,
                                            LevelIndex levelVk,
@@ -3530,7 +3534,7 @@ class ImageViewHelper final : angle::NonCopyable
                                            const ImageView **imageViewOut);
 
     // Creates a storage view with a single layer of the level.
-    angle::Result getLevelLayerStorageImageView(Context *context,
+    angle::Result getLevelLayerStorageImageView(ErrorContext *context,
                                                 const ImageHelper &image,
                                                 LevelIndex levelVk,
                                                 uint32_t layer,
@@ -3539,7 +3543,7 @@ class ImageViewHelper final : angle::NonCopyable
                                                 const ImageView **imageViewOut);
 
     // Creates a draw view with a range of layers of the level.
-    angle::Result getLevelDrawImageView(Context *context,
+    angle::Result getLevelDrawImageView(ErrorContext *context,
                                         const ImageHelper &image,
                                         LevelIndex levelVk,
                                         uint32_t layer,
@@ -3547,14 +3551,14 @@ class ImageViewHelper final : angle::NonCopyable
                                         const ImageView **imageViewOut);
 
     // Creates a draw view with a single layer of the level.
-    angle::Result getLevelLayerDrawImageView(Context *context,
+    angle::Result getLevelLayerDrawImageView(ErrorContext *context,
                                              const ImageHelper &image,
                                              LevelIndex levelVk,
                                              uint32_t layer,
                                              const ImageView **imageViewOut);
 
     // Creates a depth-xor-stencil view with a range of layers of the level.
-    angle::Result getLevelDepthOrStencilImageView(Context *context,
+    angle::Result getLevelDepthOrStencilImageView(ErrorContext *context,
                                                   const ImageHelper &image,
                                                   LevelIndex levelVk,
                                                   uint32_t layer,
@@ -3563,7 +3567,7 @@ class ImageViewHelper final : angle::NonCopyable
                                                   const ImageView **imageViewOut);
 
     // Creates a  depth-xor-stencil view with a single layer of the level.
-    angle::Result getLevelLayerDepthOrStencilImageView(Context *context,
+    angle::Result getLevelLayerDepthOrStencilImageView(ErrorContext *context,
                                                        const ImageHelper &image,
                                                        LevelIndex levelVk,
                                                        uint32_t layer,
@@ -3705,13 +3709,13 @@ class ImageViewHelper final : angle::NonCopyable
         return imageViewVector[mCurrentBaseMaxLevelHash];
     }
 
-    angle::Result getLevelLayerDrawImageViewImpl(Context *context,
+    angle::Result getLevelLayerDrawImageViewImpl(ErrorContext *context,
                                                  const ImageHelper &image,
                                                  LevelIndex levelVk,
                                                  uint32_t layer,
                                                  uint32_t layerCount,
                                                  ImageView *imageViewOut);
-    angle::Result getLevelLayerDepthOrStencilImageViewImpl(Context *context,
+    angle::Result getLevelLayerDepthOrStencilImageViewImpl(ErrorContext *context,
                                                            const ImageHelper &image,
                                                            LevelIndex levelVk,
                                                            uint32_t layer,
@@ -3804,7 +3808,7 @@ class BufferViewHelper final : public Resource
     void release(Renderer *renderer);
     void destroy(VkDevice device);
 
-    angle::Result getView(Context *context,
+    angle::Result getView(ErrorContext *context,
                           const BufferHelper &buffer,
                           VkDeviceSize bufferOffset,
                           const Format &format,
@@ -3871,7 +3875,7 @@ class ShaderProgramHelper : angle::NonCopyable
     // exists in cache.
     template <typename PipelineHash>
     ANGLE_INLINE angle::Result createGraphicsPipeline(
-        vk::Context *context,
+        vk::ErrorContext *context,
         GraphicsPipelineCache<PipelineHash> *graphicsPipelines,
         PipelineCacheAccess *pipelineCache,
         const RenderPass &compatibleRenderPass,
@@ -3887,14 +3891,14 @@ class ShaderProgramHelper : angle::NonCopyable
                                                  pipelineDesc, descPtrOut, pipelineOut);
     }
 
-    void createMonolithicPipelineCreationTask(vk::Context *context,
+    void createMonolithicPipelineCreationTask(vk::ErrorContext *context,
                                               PipelineCacheAccess *pipelineCache,
                                               const GraphicsPipelineDesc &desc,
                                               const PipelineLayout &pipelineLayout,
                                               const SpecializationConstants &specConsts,
                                               PipelineHelper *pipeline) const;
 
-    angle::Result getOrCreateComputePipeline(vk::Context *context,
+    angle::Result getOrCreateComputePipeline(vk::ErrorContext *context,
                                              ComputePipelineCache *computePipelines,
                                              PipelineCacheAccess *pipelineCache,
                                              const PipelineLayout &pipelineLayout,
