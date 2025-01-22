@@ -771,6 +771,8 @@ angle::Result ProgramExecutableVk::initializePipelineCache(vk::Context *context,
 
 angle::Result ProgramExecutableVk::ensurePipelineCacheInitialized(vk::Context *context)
 {
+    ASSERT(!context->getFeatures().preferGlobalCacheForPipelineLibraries.enabled);
+
     if (!mPipelineCache.valid())
     {
         VkPipelineCacheCreateInfo pipelineCacheCreateInfo = {};
@@ -968,7 +970,10 @@ angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
     ASSERT(renderPassOut);
     ASSERT(context->getFeatures().warmUpPipelineCacheAtLink.enabled);
 
-    ANGLE_TRY(ensurePipelineCacheInitialized(context));
+    if (!context->getFeatures().preferGlobalCacheForPipelineLibraries.enabled)
+    {
+        ANGLE_TRY(ensurePipelineCacheInitialized(context));
+    }
 
     *isComputeOut        = false;
     const bool isCompute = mExecutable->hasLinkedShaderStage(gl::ShaderType::Compute);
@@ -1616,7 +1621,9 @@ angle::Result ProgramExecutableVk::createGraphicsPipeline(
     // When creating monolithic pipelines, the renderer's pipeline cache is used as passed in.
     // When creating the shaders subset of pipelines, the program's own pipeline cache is used.
     vk::PipelineCacheAccess perProgramPipelineCache;
-    const bool useProgramPipelineCache = pipelineSubset == vk::GraphicsPipelineSubset::Shaders;
+    const bool useProgramPipelineCache =
+        pipelineSubset == vk::GraphicsPipelineSubset::Shaders &&
+        !contextVk->getFeatures().preferGlobalCacheForPipelineLibraries.enabled;
     if (useProgramPipelineCache)
     {
         ANGLE_TRY(ensurePipelineCacheInitialized(contextVk));

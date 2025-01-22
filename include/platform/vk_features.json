@@ -1241,6 +1241,16 @@
             "issue": "https://anglebug.com/42265839"
         },
         {
+            "name": "prefer_global_cache_for_pipeline_libraries",
+            "category": "Workarounds",
+            "description": [
+                "Whether it's beneficial to directly create pipelines against the global pipeline ",
+                "cache for the shaders subset of the pipeline, instead of using a program-private ",
+                "pipeline cache"
+            ],
+            "issue": "https://anglebug.com/42265839"
+        },
+        {
             "name": "has_effective_pipeline_cache_serialization",
             "category": "Features",
             "description": [

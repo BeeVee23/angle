@@ -956,6 +956,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo preferGlobalCacheForPipelineLibraries = {
+        "preferGlobalCacheForPipelineLibraries",
+        FeatureCategory::VulkanWorkarounds,
+        &members,
+    };
+
     FeatureInfo hasEffectivePipelineCacheSerialization = {
         "hasEffectivePipelineCacheSerialization",
         FeatureCategory::VulkanFeatures,

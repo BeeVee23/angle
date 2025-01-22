@@ -250,6 +250,7 @@ constexpr PackedEnumMap<Feature, const char *> kFeatureNames = {{
     {Feature::PreferDrawClearOverVkCmdClearAttachments, "preferDrawClearOverVkCmdClearAttachments"},
     {Feature::PreferDriverUniformOverSpecConst, "preferDriverUniformOverSpecConst"},
     {Feature::PreferDynamicRendering, "preferDynamicRendering"},
+    {Feature::PreferGlobalCacheForPipelineLibraries, "preferGlobalCacheForPipelineLibraries"},
     {Feature::PreferHostCachedForNonStaticBufferUsage, "preferHostCachedForNonStaticBufferUsage"},
     {Feature::PreferLinearFilterForYUV, "preferLinearFilterForYUV"},
     {Feature::PreferMonolithicPipelinesOverLibraries, "preferMonolithicPipelinesOverLibraries"},
