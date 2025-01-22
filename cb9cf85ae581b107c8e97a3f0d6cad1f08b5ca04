@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c65ab4_8f0888ec",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-22T03:35:14Z",
+      "side": 1,
+      "message": "Typo?\n\n```suggestion\n    // Implementation maximums, real maximums are defined by hardware\n```",
+      "revId": "cb9cf85ae581b107c8e97a3f0d6cad1f08b5ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c84164_44c30a9e",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-22T03:35:14Z",
+      "side": 1,
+      "message": "This is a weird logic, if device supports 1 billion images, ANGLE exposes 1 billion images. But if it supports 4 billion images, ANGLE exposes only 128?\n\nI think something like `rx::LimitToInt` would be more appropriate if you just want to avoid too large values.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "cb9cf85ae581b107c8e97a3f0d6cad1f08b5ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b894874d_9c32406a",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-22T03:35:14Z",
+      "side": 1,
+      "message": "... and then you can remove these warnings, because the limit exposed by ANGLE is ridiculously large either way",
+      "revId": "cb9cf85ae581b107c8e97a3f0d6cad1f08b5ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
