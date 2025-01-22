@@ -219,7 +219,7 @@ void RefCountedEventRecycler::destroy(VkDevice device)
     }
 }
 
-void RefCountedEventRecycler::resetEvents(Context *context,
+void RefCountedEventRecycler::resetEvents(ErrorContext *context,
                                           const QueueSerial queueSerial,
                                           PrimaryCommandBuffer *commandbuffer)
 {

@@ -340,7 +340,7 @@ class RefCountedEventRecycler final
     }
 
     // Reset all events in the toReset list and move them to the toReuse list
-    void resetEvents(Context *context,
+    void resetEvents(ErrorContext *context,
                      const QueueSerial queueSerial,
                      PrimaryCommandBuffer *commandbuffer);
 
