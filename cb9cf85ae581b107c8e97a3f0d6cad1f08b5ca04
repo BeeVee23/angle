@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9aa26fcf_219664f8",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-22T20:17:34Z",
+      "side": 1,
+      "message": "Probably little confusion on the interpretation of the `UINT_MAX` here. Does it really mean it can support that many images -- here its interpreted as the actual limit is unknown and Vulkan doesn\u0027t really care.\n\nIf it means the device can support that many, makes sense on not doing this.",
+      "parentUuid": "93c84164_44c30a9e",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "cb9cf85ae581b107c8e97a3f0d6cad1f08b5ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b894874d_9c32406a",
         "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
         "patchSetId": 2
