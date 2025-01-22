@@ -255,7 +255,7 @@ void TransformFeedbackVk::onSubjectStateChange(angle::SubjectIndex index,
 }
 
 void TransformFeedbackVk::updateTransformFeedbackDescriptorDesc(
-    const vk::Context *context,
+    const vk::ErrorContext *context,
     const gl::ProgramExecutable &executable,
     const ShaderInterfaceVariableInfoMap &variableInfoMap,
     const vk::WriteDescriptorDescs &writeDescriptorDescs,

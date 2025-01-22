@@ -392,7 +392,7 @@ angle::Result GetPresentModes(DisplayVk *displayVk,
     return angle::Result::Continue;
 }
 
-angle::Result NewSemaphore(vk::Context *context,
+angle::Result NewSemaphore(vk::ErrorContext *context,
                            vk::Recycler<vk::Semaphore> *semaphoreRecycler,
                            vk::Semaphore *semaphoreOut)
 {
@@ -603,9 +603,9 @@ angle::Result OffscreenSurfaceVk::AttachmentImage::initialize(DisplayVk *display
     {
         flags |= VK_MEMORY_PROPERTY_PROTECTED_BIT;
     }
-    ANGLE_TRY(image.initMemoryAndNonZeroFillIfNeeded(
-        displayVk, hasProtectedContent, renderer->getMemoryProperties(), flags,
-        vk::MemoryAllocationType::OffscreenSurfaceAttachmentImage));
+    // ANGLE_TRY(image.initMemoryAndNonZeroFillIfNeeded(
+    //     renderer, hasProtectedContent, renderer->getMemoryProperties(), flags,
+    //     vk::MemoryAllocationType::OffscreenSurfaceAttachmentImage));
 
     imageViews.init(renderer);
 
@@ -1395,7 +1395,7 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
         }
     }
 
-    ANGLE_TRY(createSwapChain(displayVk, extents));
+    // ANGLE_TRY(createSwapChain(displayVk, extents));
 
     // Create the semaphores that will be used for vkAcquireNextImageKHR.
     for (vk::Semaphore &semaphore : mAcquireOperation.unlockedAcquireData.acquireImageSemaphores)
@@ -1554,7 +1554,7 @@ angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl:
     return result;
 }
 
-angle::Result WindowSurfaceVk::resizeSwapchainImages(vk::Context *context, uint32_t imageCount)
+angle::Result WindowSurfaceVk::resizeSwapchainImages(vk::ErrorContext *context, uint32_t imageCount)
 {
     if (static_cast<size_t>(imageCount) != mSwapchainImages.size())
     {
@@ -2044,7 +2044,7 @@ void WindowSurfaceVk::releaseSwapchainImages(ContextVk *contextVk)
     mSwapchainImages.clear();
 }
 
-angle::Result WindowSurfaceVk::finish(vk::Context *context)
+angle::Result WindowSurfaceVk::finish(vk::ErrorContext *context)
 {
     vk::Renderer *renderer = context->getRenderer();
 
@@ -2183,7 +2183,7 @@ egl::Error WindowSurfaceVk::swap(const gl::Context *context)
     return angle::ToEGL(result, EGL_BAD_SURFACE);
 }
 
-angle::Result WindowSurfaceVk::computePresentOutOfDate(vk::Context *context,
+angle::Result WindowSurfaceVk::computePresentOutOfDate(vk::ErrorContext *context,
                                                        VkResult result,
                                                        bool *presentOutOfDate)
 {
@@ -2517,7 +2517,7 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
     return angle::Result::Continue;
 }
 
-angle::Result WindowSurfaceVk::throttleCPU(vk::Context *context,
+angle::Result WindowSurfaceVk::throttleCPU(vk::ErrorContext *context,
                                            const QueueSerial &currentSubmitSerial)
 {
     // Wait on the oldest serial and replace it with the newest as the circular buffer moves
@@ -2533,7 +2533,7 @@ angle::Result WindowSurfaceVk::throttleCPU(vk::Context *context,
         // necessarily hold the EGL lock.
         //
         // As this is an unlocked tail call, it must not access anything else in Renderer.  The
-        // display passed to |finishQueueSerial| is a |vk::Context|, and the only possible
+        // display passed to |finishQueueSerial| is a |vk::ErrorContext|, and the only possible
         // modification to it is through |handleError()|.
         egl::Display::GetCurrentThreadUnlockedTailCall()->add(
             [context, swapSerial](void *resultOut) {
@@ -2546,7 +2546,7 @@ angle::Result WindowSurfaceVk::throttleCPU(vk::Context *context,
     return angle::Result::Continue;
 }
 
-angle::Result WindowSurfaceVk::cleanUpPresentHistory(vk::Context *context)
+angle::Result WindowSurfaceVk::cleanUpPresentHistory(vk::ErrorContext *context)
 {
     const VkDevice device = context->getDevice();
 
@@ -2613,7 +2613,7 @@ angle::Result WindowSurfaceVk::cleanUpPresentHistory(vk::Context *context)
     return angle::Result::Continue;
 }
 
-angle::Result WindowSurfaceVk::cleanUpOldSwapchains(vk::Context *context)
+angle::Result WindowSurfaceVk::cleanUpOldSwapchains(vk::ErrorContext *context)
 {
     const VkDevice device = context->getDevice();
 
@@ -2809,7 +2809,7 @@ bool WindowSurfaceVk::skipAcquireNextSwapchainImageForSharedPresentMode() const
 
 // This method will either return VK_SUCCESS or VK_ERROR_*.  Thus, it is appropriate to ASSERT that
 // the return value won't be VK_SUBOPTIMAL_KHR.
-VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::Context *context)
+VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
 {
     ASSERT(mAcquireOperation.state != impl::ImageAcquireState::Ready);
 
@@ -2838,8 +2838,10 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::Context *context)
     }
 
     // After the above call result is always ready for processing.
-    return postProcessUnlockedAcquire(context);
+    return postProcessUnlockedAcquire(context->getRenderer());
 }
+
+VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::Renderer *renderer) {}
 
 VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::Context *context)
 {
