@@ -1,0 +1,154 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b8227c8_906dcf06",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-22T07:35:49Z",
+      "side": 1,
+      "message": "nit: Break into three lines?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 91
+      },
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276f8c35_65160c3e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-22T07:35:49Z",
+      "side": 1,
+      "message": "Suggestion: `static_assert` for `kBufferMemoryBarrierData`?",
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f0fc7e_45f10838",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 5582,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-22T07:35:49Z",
+      "side": 1,
+      "message": "Question: Why not move the other events to this object at all times?",
+      "range": {
+        "startLine": 5575,
+        "startChar": 0,
+        "endLine": 5582,
+        "endChar": 5
+      },
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5816685f_6f932a8e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 6055,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-22T07:35:49Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 6055,
+        "startChar": 57,
+        "endLine": 6055,
+        "endChar": 62
+      },
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3db40a9_0aa52b84",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 6175,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-22T07:35:49Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 6175,
+        "startChar": 57,
+        "endLine": 6175,
+        "endChar": 61
+      },
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fdb8eec_dcf94c25",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-22T07:35:49Z",
+      "side": 1,
+      "message": "Replace with constant?",
+      "range": {
+        "startLine": 1188,
+        "startChar": 20,
+        "endLine": 1188,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "42819624_e41aa7c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+              "range": {
+                "startLine": 1188,
+                "startChar": 0,
+                "endLine": 1189,
+                "endChar": 0
+              },
+              "replacement": "    static constexpr uint32_t kTransformFeedbackWriteHeuristicBitsSize \u003d 16;\n    angle::BitSet16\u003ckTransformFeedbackWriteHeuristicBitsSize\u003e mTransformFeedbackWriteHeuristicBits;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
