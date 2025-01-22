@@ -135,6 +135,30 @@
       },
       "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52ae765_2507a91e",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-22T20:19:25Z",
+      "side": 1,
+      "message": "\u003e As it stands today, yes that is correct.\n\nI think it makes sense then. I will rename this `DeviceProgramData` to say `ClspvProgramData` to avoid confusion.",
+      "parentUuid": "49223ef8_bd115abb",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 35
+      },
+      "revId": "badbd5d5719f2e50d8c4b4402974e7f7af85afd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
