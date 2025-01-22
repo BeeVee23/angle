@@ -1398,6 +1398,6 @@ bool BufferVk::shouldRedefineStorage(vk::Renderer *renderer,
         }
     }
 
-    return false;
+    return true;
 }
 }  // namespace rx
