@@ -5571,6 +5571,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
             !(IsWindows() && isIntel && intelDriverVersion < IntelDriverVersion(101, 5379)) &&
             !isSamsung);
 
+    ANGLE_FEATURE_CONDITION(&mFeatures, preferGlobalCacheForPipelineLibraries, false);
+
     // Whether the pipeline caches should merge into the global pipeline cache.  This should only be
     // enabled on platforms if:
     //

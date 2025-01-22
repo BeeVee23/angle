@@ -250,6 +250,7 @@ enum class Feature
     PreferDrawClearOverVkCmdClearAttachments,
     PreferDriverUniformOverSpecConst,
     PreferDynamicRendering,
+    PreferGlobalCacheForPipelineLibraries,
     PreferHostCachedForNonStaticBufferUsage,
     PreferLinearFilterForYUV,
     PreferMonolithicPipelinesOverLibraries,

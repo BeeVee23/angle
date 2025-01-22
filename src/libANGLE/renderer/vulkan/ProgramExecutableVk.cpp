@@ -1616,7 +1616,9 @@ angle::Result ProgramExecutableVk::createGraphicsPipeline(
     // When creating monolithic pipelines, the renderer's pipeline cache is used as passed in.
     // When creating the shaders subset of pipelines, the program's own pipeline cache is used.
     vk::PipelineCacheAccess perProgramPipelineCache;
-    const bool useProgramPipelineCache = pipelineSubset == vk::GraphicsPipelineSubset::Shaders;
+    const bool useProgramPipelineCache =
+        pipelineSubset == vk::GraphicsPipelineSubset::Shaders &&
+        !contextVk->getFeatures().preferGlobalCacheForPipelineLibraries.enabled;
     if (useProgramPipelineCache)
     {
         ANGLE_TRY(ensurePipelineCacheInitialized(contextVk));
