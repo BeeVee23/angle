@@ -69,6 +69,24 @@
       "message": "LGTM, I\u0027m guessing this dep doesnt change much so we won\u0027t have to update it unless we get nags",
       "revId": "5cf1400134f9cece1b35ecb2b29672b6b7591181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7c2b0a_ca5987f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109505
+      },
+      "writtenOn": "2025-01-22T19:47:33Z",
+      "side": 1,
+      "message": "The version DEPSed into the main Chromium repo generally only changes once per year when we upstream support for the new SDK, shortly after the SDK is publicly released.",
+      "parentUuid": "970ca115_4c2ee886",
+      "revId": "5cf1400134f9cece1b35ecb2b29672b6b7591181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
