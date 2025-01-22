@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbce7098_12bfa9d6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-22T07:35:27Z",
+      "side": 1,
+      "message": "Suggestion: Still return if empty?",
+      "range": {
+        "startLine": 1987,
+        "startChar": 4,
+        "endLine": 1987,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "940ebf59_dcb6c369",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+              "range": {
+                "startLine": 1987,
+                "startChar": 0,
+                "endLine": 1988,
+                "endChar": 0
+              },
+              "replacement": "    if (mRefCountedEvents.empty())\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+              "range": {
+                "startLine": 1989,
+                "startChar": 0,
+                "endLine": 1993,
+                "endChar": 0
+              },
+              "replacement": "        return;\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+              "range": {
+                "startLine": 1994,
+                "startChar": 0,
+                "endLine": 1994,
+                "endChar": 0
+              },
+              "replacement": "\n    // Add VkCmdSetEvent here to track the completion of this renderPass.\n    mRefCountedEvents.flushSetEvents(context-\u003egetRenderer(), commandBuffer);\n    // We no longer need event, so garbage collect it.\n    mRefCountedEvents.releaseToEventCollector(\u0026mRefCountedEventCollector);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a462ba9a549e154e089f3bc762f94dbcb5f849cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
