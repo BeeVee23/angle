@@ -649,6 +649,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d8874fa_7477ffd8",
+        "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-22T19:12:39Z",
+      "side": 1,
+      "message": "Having some trouble with this because of the capture_tests (generating my own replay files works/builds). From my understanding, template defintions in GN run before where the template is \"called\"/\"used\". In what we\u0027re trying to do, we want ```_trace_data``` to be defined before the template definition of ```angle_trace``` runs and we want ```_trace_data``` to be in the scope from where the ```angle_trace``` template definition runs.\n\nLooking at the capture_tests (```src/tests/capture_tests/BUILD.gn```):\n```\nangle_trace(\"angle_capture_tests_multi_frame_trace\") {\n  _trace \u003d \"CapturedTest_MultiFrame_ES3_Vulkan\"\n\n  _trace_data \u003d []\n  _trace_data \u003d\n      read_file(\"expected/CapturedTest_MultiFrame_ES3_Vulkan.json\", \"json\")\n\n  sources \u003d rebase_path(_trace_data.TraceFiles, \".\", \"expected/\")\n  sources +\u003d [ \"$angle_root/util/capture/trace_functions_mock.cpp\" ]\n\n  data \u003d [\n    \"$_trace.json\",\n    \"$_trace.angledata\",\n  ]\n\n  deps \u003d [ \"$angle_root/util:angle_trace_fixture\" ]\n}\n```\n\nThe trace data variables are created in where the ```angle_trace``` is used, NOT prior. So we can\u0027t use ```invoker``` to get ```_trace_data``` within the ```angle_trace``` template definition. I tried creating a sort of wrapper around this stuff so they can be declared before the ```angle_trace``` template definition, but I\u0027ve been fairly unsuccessful. Any other suggestions?",
+      "parentUuid": "925e533c_37308486",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "65cc3448ea81c016f27a2d96b40af45cf75800e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0799485_5e1b02d7",
         "filename": "src/tests/capture_tests/expected/CapturedTestCL_MultiFrameCL_ES3_Vulkan.h",
         "patchSetId": 1
