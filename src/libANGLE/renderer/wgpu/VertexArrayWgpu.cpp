@@ -173,6 +173,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
     {
         uint64_t sourceOffset;
         webgpu::BufferHelper *dest;
+        uint64_t destOffset;
         uint64_t size;
     };
     std::vector<BufferCopy> stagingUploads;
@@ -211,7 +212,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
             contextWgpu->invalidateIndexBuffer();
         }
 
-        stagingUploads.push_back({currentStagingDataPosition, &mStreamingIndexBuffer, copySize});
+        stagingUploads.push_back({currentStagingDataPosition, &mStreamingIndexBuffer, 0, copySize});
 
         currentStagingDataPosition += copySize;
 
@@ -259,18 +260,21 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
 
         size_t copySize =
             rx::roundUpPow2(streamedVertexCount * typeSize, webgpu::kBufferCopyToBufferAlignment);
+        // Pad the streaming buffer with empty data at the beginning to put the vertex data at the
+        // same index location. The stride is tightly packed.
+        size_t destCopyOffset = firstIndex * typeSize;
 
         bool newBuffer = false;
         ANGLE_TRY(ensureStreamingBufferCreated(
-            mStreamingArrayBuffers[attribIndex], copySize,
+            mStreamingArrayBuffers[attribIndex], destCopyOffset + copySize,
             wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Vertex, &newBuffer));
         if (newBuffer)
         {
             contextWgpu->invalidateVertexBuffer(attribIndex);
         }
 
-        stagingUploads.push_back(
-            {currentStagingDataPosition, &mStreamingArrayBuffers[attribIndex], copySize});
+        stagingUploads.push_back({currentStagingDataPosition, &mStreamingArrayBuffers[attribIndex],
+                                  destCopyOffset, copySize});
 
         currentStagingDataPosition += copySize;
     }
@@ -284,7 +288,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
     for (const BufferCopy &copy : stagingUploads)
     {
         commandEncoder.CopyBufferToBuffer(stagingBuffer.getBuffer(), copy.sourceOffset,
-                                          copy.dest->getBuffer(), 0, copy.size);
+                                          copy.dest->getBuffer(), copy.destOffset, copy.size);
     }
 
     return angle::Result::Continue;
