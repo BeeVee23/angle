@@ -52,6 +52,23 @@
       "parentUuid": "04c71d86_6f4ffb23",
       "revId": "5cf1400134f9cece1b35ecb2b29672b6b7591181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970ca115_4c2ee886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-22T19:46:24Z",
+      "side": 1,
+      "message": "LGTM, I\u0027m guessing this dep doesnt change much so we won\u0027t have to update it unless we get nags",
+      "revId": "5cf1400134f9cece1b35ecb2b29672b6b7591181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
