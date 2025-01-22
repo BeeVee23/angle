@@ -60,6 +60,63 @@
       ],
       "revId": "a462ba9a549e154e089f3bc762f94dbcb5f849cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faebd86a_abc9c4d2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-22T17:15:56Z",
+      "side": 1,
+      "message": "```suggestion\n    release(context-\u003egetRenderer());\n```",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 21
+      },
+      "revId": "a462ba9a549e154e089f3bc762f94dbcb5f849cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00077f63_c3a18630",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-22T17:15:56Z",
+      "side": 1,
+      "message": "Please derive from `angle::NonCopyable`",
+      "revId": "a462ba9a549e154e089f3bc762f94dbcb5f849cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2574f8_771e9ce5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-22T17:15:56Z",
+      "side": 1,
+      "message": "nit: Better avoid the `Vk` prefix, it makes it look like a Vulkan object. `EventVkArray` or just `EventArray` works (I prefer the latter, the former looks too much like TextureVk, BufferVk etc, which are GL objects).\n\n---\n\nAlso, if this is not expected to be copied, please derive from `angle::NonCopyable`",
+      "revId": "a462ba9a549e154e089f3bc762f94dbcb5f849cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
