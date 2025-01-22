@@ -1409,9 +1409,9 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
         ANGLE_VK_TRY(displayVk, semaphore.init(displayVk->getDevice()));
     }
 
-    VkResult vkResult = acquireNextSwapchainImage(displayVk);
-    ASSERT(vkResult != VK_SUBOPTIMAL_KHR);
-    ANGLE_VK_TRY(displayVk, vkResult);
+    // Keep the image acquire deferred.  |mColorRenderTarget| will not be accessed until update in
+    // the |postProcessUnlockedAcquire| call.
+    ASSERT(mAcquireOperation.state == impl::ImageAcquireState::NeedToAcquire);
 
     *anyMatchesOut = true;
     return angle::Result::Continue;
@@ -2678,11 +2678,13 @@ angle::Result WindowSurfaceVk::swapImpl(const gl::Context *context,
 
     if (presentOutOfDate)
     {
-        // Immediately try to acquire the next image, which will recognize the out-of-date
-        // swapchain (potentially because of a rotation change), and recreate it.
+        // Immediately recreate out of date swapchain, while keeping image acquire deferred.
         ANGLE_VK_TRACE_EVENT_AND_MARKER(contextVk, "Out-of-Date Swapbuffer");
-        ANGLE_TRY(doDeferredAcquireNextImage(context, presentOutOfDate));
+        ANGLE_TRY(checkForOutOfDateSwapchain(contextVk, true));
     }
+
+    // |mColorRenderTarget| may be invalid at this point (in case of swapchain recreate above),
+    // however it will not be accessed until update in the |postProcessUnlockedAcquire| call.
 
     return angle::Result::Continue;
 }
@@ -2822,11 +2824,11 @@ bool WindowSurfaceVk::skipAcquireNextSwapchainImageForSharedPresentMode() const
 
 // This method will either return VK_SUCCESS or VK_ERROR_*.  Thus, it is appropriate to ASSERT that
 // the return value won't be VK_SUBOPTIMAL_KHR.
-VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
+VkResult WindowSurfaceVk::acquireNextSwapchainImage(ContextVk *contextVk)
 {
     ASSERT(mAcquireOperation.state != impl::ImageAcquireState::Ready);
 
-    VkDevice device = context->getDevice();
+    VkDevice device = contextVk->getDevice();
 
     if (skipAcquireNextSwapchainImageForSharedPresentMode())
     {
@@ -2847,14 +2849,14 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
     // If calling vkAcquireNextImageKHR is necessary, do so first.
     if (mAcquireOperation.state == impl::ImageAcquireState::NeedToAcquire)
     {
-        AcquireNextImageUnlocked(context->getDevice(), mSwapchain, &mAcquireOperation);
+        AcquireNextImageUnlocked(device, mSwapchain, &mAcquireOperation);
     }
 
     // After the above call result is always ready for processing.
-    return postProcessUnlockedAcquire(context);
+    return postProcessUnlockedAcquire(contextVk);
 }
 
-VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::ErrorContext *context)
+VkResult WindowSurfaceVk::postProcessUnlockedAcquire(ContextVk *contextVk)
 {
     ASSERT(mAcquireOperation.state == impl::ImageAcquireState::NeedToProcessResult);
 
@@ -2894,34 +2896,14 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::ErrorContext *context)
     {
         ASSERT(image.image->valid() &&
                image.image->getCurrentImageLayout() != vk::ImageLayout::SharedPresent);
-        vk::Renderer *renderer = context->getRenderer();
-        vk::ScopedPrimaryCommandBuffer scopedCommandBuffer(renderer->getDevice());
-        auto protectionType = vk::ConvertProtectionBoolToType(mState.hasProtectedContent());
-        if (renderer->getCommandBufferOneOff(context, protectionType, &scopedCommandBuffer) ==
-            angle::Result::Continue)
-        {
-            vk::PrimaryCommandBuffer &primaryCommandBuffer = scopedCommandBuffer.get();
-            VkSemaphore semaphore;
-            // Note return errors is early exit may leave new Image and Swapchain in unknown state.
-            image.image->recordWriteBarrierOneOff(renderer, vk::ImageLayout::SharedPresent,
-                                                  &primaryCommandBuffer, &semaphore);
-            ASSERT(semaphore == acquireImageSemaphore);
-            if (primaryCommandBuffer.end() != VK_SUCCESS)
-            {
-                setDesiredSwapInterval(mState.swapInterval);
-                return VK_ERROR_OUT_OF_DATE_KHR;
-            }
-            QueueSerial queueSerial;
-            if (renderer->queueSubmitOneOff(context, std::move(scopedCommandBuffer), protectionType,
-                                            egl::ContextPriority::Medium, semaphore,
-                                            VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
-                                            &queueSerial) != angle::Result::Continue)
-            {
-                setDesiredSwapInterval(mState.swapInterval);
-                return VK_ERROR_OUT_OF_DATE_KHR;
-            }
-            mUse.setQueueSerial(queueSerial);
-        }
+        // Getting command buffer with empty CommandBufferAccess must not fail.
+        vk::OutsideRenderPassCommandBufferHelper *commandBufferHelper;
+        angle::Result angleResult =
+            contextVk->getOutsideRenderPassCommandBufferHelper({}, &commandBufferHelper);
+        ASSERT(angleResult == angle::Result::Continue);
+        image.image->recordReadBarrier(contextVk, VK_IMAGE_ASPECT_COLOR_BIT,
+                                       vk::ImageLayout::SharedPresent, commandBufferHelper);
+        commandBufferHelper->retainImage(image.image.get());
     }
 
     // The semaphore will be waited on in the next flush.
