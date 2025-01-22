@@ -16,12 +16,18 @@ template("angle_trace") {
 
     data = invoker.data
     defines = [ "ANGLE_REPLAY_IMPLEMENTATION" ]
+    _trace_data = invoker._trace_data
+    parsed_json = _trace_data.TraceMetadata
+    IsOpenCL = parsed_json.IsOpenCL
     suppressed_configs += [ "$angle_root:constructor_and_destructor_warnings" ]
 
-    deps = [
-      "$angle_root/util:angle_trace_fixture",
-      "$angle_root/util:angle_trace_loader",
-    ]
+    if (IsOpenCL) {
+      deps = [ "$angle_root/util:angle_trace_fixture_cl" ]
+    } else {
+      deps = [ "$angle_root/util:angle_trace_fixture" ]
+    }
+
+    deps += [ "$angle_root/util:angle_trace_loader" ]
 
     if (defined(invoker.deps)) {
       deps += invoker.deps
@@ -105,8 +111,14 @@ template("angle_trace_libs") {
         "$_trace_dir/$_trace.angledata.gz",
       ]
 
+      deps = []
+
+      if (angle_enable_cl) {
+        deps += [ "$angle_root/src/libOpenCL:OpenCL_ANGLE" ]
+      }
+
       if (angle_enable_tracegz) {
-        deps = [ ":$_gen_tracegz_target" ]
+        deps += [ ":$_gen_tracegz_target" ]
         data += [ "$root_gen_dir/tracegz_$_trace.gz" ]
       }
 
