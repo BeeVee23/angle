@@ -142,6 +142,30 @@
       },
       "revId": "76db51f759ce1ab495d71ce8f896902d3fc909df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b844bb45_eca72f59",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-23T19:14:34Z",
+      "side": 1,
+      "message": "I see. Makes sense. Thanks for the analysis Roman :)",
+      "parentUuid": "369bb867_0838a702",
+      "range": {
+        "startLine": 6766,
+        "startChar": 48,
+        "endLine": 6766,
+        "endChar": 82
+      },
+      "revId": "76db51f759ce1ab495d71ce8f896902d3fc909df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

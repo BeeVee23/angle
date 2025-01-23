@@ -69,6 +69,24 @@
       "parentUuid": "3cd61072_f51b0d6a",
       "revId": "56e5e6728863dd580180c78d5bef6d715e33c385",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef50efc_8a4f9795",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-23T19:14:34Z",
+      "side": 1,
+      "message": "Thanks! The [LunarG fix](https://github.com/KhronosGroup/Vulkan-Tools/pull/1073) has now landed. We should be able to remove this when the latest `Vulkan-Tools` rolls into ANGLE.",
+      "parentUuid": "f2ecc66d_e76a96b6",
+      "revId": "56e5e6728863dd580180c78d5bef6d715e33c385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
