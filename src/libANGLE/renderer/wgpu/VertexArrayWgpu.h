@@ -52,6 +52,9 @@ class VertexArrayWgpu : public VertexArrayImpl
     gl::AttribArray<webgpu::BufferHelper> mStreamingArrayBuffers;
     gl::AttribArray<webgpu::BufferHelper *> mCurrentArrayBuffers;
 
+    // Attributes that need to be streamed due to incompatibilities
+    gl::AttributesMask mForcedStreamingAttributes;
+
     webgpu::BufferHelper mStreamingIndexBuffer;
     webgpu::BufferHelper *mCurrentIndexBuffer = nullptr;
 };
