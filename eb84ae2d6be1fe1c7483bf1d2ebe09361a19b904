@@ -34,6 +34,24 @@
       "parentUuid": "e2dabd59_e2d3f7fc",
       "revId": "eb84ae2d6be1fe1c7483bf1d2ebe09361a19b904",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e85fb3e_19f32298",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-23T21:02:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e6c7afb5_b28c8e35",
+      "revId": "eb84ae2d6be1fe1c7483bf1d2ebe09361a19b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
