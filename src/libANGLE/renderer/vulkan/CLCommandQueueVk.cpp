@@ -1331,17 +1331,20 @@ angle::Result CLCommandQueueVk::enqueueBarrier()
 
 angle::Result CLCommandQueueVk::flush()
 {
+    std::unique_lock<std::mutex> ul(mCommandQueueMutex);
+
     ANGLE_TRACE_EVENT0("gpu.angle", "CLCommandQueueVk::flush");
 
-    std::scoped_lock<std::mutex> sl(mCommandQueueMutex);
+    QueueSerial lastSubmittedQueueSerial;
     ANGLE_TRY(flushInternal());
+    lastSubmittedQueueSerial = mLastSubmittedQueueSerial;
+    ul.unlock();
 
-    return mFinishHandler.notify(mLastSubmittedQueueSerial);
+    return mFinishHandler.notify(lastSubmittedQueueSerial);
 }
 
 angle::Result CLCommandQueueVk::finish()
 {
-
     std::scoped_lock<std::mutex> sl(mCommandQueueMutex);
 
     ANGLE_TRACE_EVENT0("gpu.angle", "CLCommandQueueVk::finish");
