@@ -119,6 +119,15 @@
       },
     },
 
+    'angle_cl_thread_dimensions_gtests': {
+      'angle_oclcts_thread_dimensions': {
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'use_isolated_scripts_api': True,
+      },
+    },
+
     'angle_deqp_egl_d3d11_gtests': {
       'angle_deqp_egl_d3d11_tests': {
         'args': [
@@ -1631,6 +1640,7 @@
       'angle_cl_multiples_gtests',
       'angle_cl_non_uniform_work_group_gtests',
       'angle_cl_profiling_gtests',
+      'angle_cl_thread_dimensions_gtests',
     ],
 
     'mac_amd_and_intel_gtests': [
