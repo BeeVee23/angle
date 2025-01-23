@@ -75,6 +75,10 @@
     "label": "//src/tests:angle_oclcts_non_uniform_work_group",
     "type": "windowed_test_launcher",
   },
+  "angle_oclcts_thread_dimensions": {
+    "label": "//src/tests:angle_oclcts_thread_dimensions",
+    "type": "windowed_test_launcher",
+  },
   "angle_deqp_egl_tests": {
     "label": "//src/tests:angle_deqp_egl_tests",
     "type": "windowed_test_launcher",
