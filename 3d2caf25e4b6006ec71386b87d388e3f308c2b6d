@@ -34,6 +34,24 @@
       "parentUuid": "4b7b99ea_5ee60343",
       "revId": "3d2caf25e4b6006ec71386b87d388e3f308c2b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1984cf22_5e7fb35f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7689,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-23T22:59:11Z",
+      "side": 1,
+      "message": "👍 let\u0027s land this then",
+      "parentUuid": "16f750eb_c47850ee",
+      "revId": "3d2caf25e4b6006ec71386b87d388e3f308c2b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
