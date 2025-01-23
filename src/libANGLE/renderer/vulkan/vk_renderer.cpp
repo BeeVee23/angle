@@ -342,11 +342,6 @@ constexpr const char *kSkippedMessagesWithDynamicRendering[] = {
     "VUID-vkCmdDrawIndexed-multisampledRenderToSingleSampled-07287",
 };
 
-// Mock ICD limitations
-constexpr const char *kSkippedMessagesWithMockICD[] = {
-    "UNASSIGNED-vkAllocateMemory-maxMemoryAllocationSize",
-};
-
 // Some syncval errors are resolved in the presence of the NONE load or store render pass ops.  For
 // those, ANGLE makes no further attempt to resolve them and expects vendor support for the
 // extensions instead.  The list of skipped messages is split based on this support.
@@ -3176,10 +3171,6 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
     // Maximum memory allocation size must not be zero. According to the Vulkan spec, the value of
     // maxMemoryAllocationSize should be at least 1 GB.
     constexpr VkDeviceSize kMinimumMaxMemoryAllocationSize = 1 * 1024 * 1024 * 1024;
-    if (mMaintenance3Properties.maxMemoryAllocationSize == 0)
-    {
-        mMaintenance3Properties.maxMemoryAllocationSize = kMinimumMaxMemoryAllocationSize;
-    }
     ASSERT(mMaintenance3Properties.maxMemoryAllocationSize >= kMinimumMaxMemoryAllocationSize);
 
     // Clean up pNext chains
@@ -4247,13 +4238,6 @@ void Renderer::initializeValidationMessageSuppressions()
         mSkippedValidationMessages.insert(
             mSkippedValidationMessages.end(), kSkippedMessagesWithDynamicRendering,
             kSkippedMessagesWithDynamicRendering + ArraySize(kSkippedMessagesWithDynamicRendering));
-    }
-
-    if (isMockICDEnabled())
-    {
-        mSkippedValidationMessages.insert(
-            mSkippedValidationMessages.end(), kSkippedMessagesWithMockICD,
-            kSkippedMessagesWithMockICD + ArraySize(kSkippedMessagesWithMockICD));
     }
 
     // Build the list of syncval errors that are currently expected and should be skipped.
