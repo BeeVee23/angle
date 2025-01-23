@@ -13033,7 +13033,7 @@ void ShaderProgramHelper::createMonolithicPipelineCreationTask(
 
 angle::Result ShaderProgramHelper::getOrCreateComputePipeline(
     vk::ErrorContext *context,
-    ComputePipelineCache *computePipelines,
+    ComputePipelineArrayCache *computePipelines,
     PipelineCacheAccess *pipelineCache,
     const PipelineLayout &pipelineLayout,
     ComputePipelineOptions pipelineOptions,
@@ -13130,6 +13130,22 @@ angle::Result ShaderProgramHelper::getOrCreateComputePipeline(
 
     *pipelineOut = computePipeline;
     return angle::Result::Continue;
+}
+
+angle::Result ShaderProgramHelper::getOrCreateComputePipeline(
+    vk::ErrorContext *context,
+    ComputePipelineCache *computePipelines,
+    PipelineCacheAccess *pipelineCache,
+    const PipelineLayout &pipelineLayout,
+    PipelineSource source,
+    PipelineHelper **pipelineOut,
+    const char *shaderName,
+    VkSpecializationInfo *specializationInfo) const
+{
+    vk::ComputePipelineFlags computePipelineFlags{};
+    return computePipelines->getOrCreatePipeline(context, pipelineCache, pipelineLayout,
+                                                 computePipelineFlags, source, pipelineOut,
+                                                 shaderName, specializationInfo, mShaders);
 }
 
 // ActiveHandleCounter implementation.
