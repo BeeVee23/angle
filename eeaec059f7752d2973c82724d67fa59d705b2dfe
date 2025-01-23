@@ -16,6 +16,24 @@
       "message": "This... uh... implies that your Vulkan driver is detecting the engine name, and exposing different limits to ANGLE/CL vs everything else?\n\nCould you please explain what the real problem here is that needs solving? There\u0027s got to be a better solution.",
       "revId": "eeaec059f7752d2973c82724d67fa59d705b2dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab5a773_632a4fda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-23T00:04:30Z",
+      "side": 1,
+      "message": "Relating to the other change in the relation chain, the Vulkan driver stack underneath us reports UINT_MAX, because according to the Vulkan spec, it does not require that many sampled image to be support per say. Essentially, gracefully handle failure if we report such huge number. This doesn\u0027t line up with the OpenCL spec, where there exists a true max value.\n\nSo, by giving this a different backend engine name, we are able to tell the Vulkan driver that this is OpenCL, so it should provide the true OpenCL limits.",
+      "parentUuid": "5ba36d0c_16a44832",
+      "revId": "eeaec059f7752d2973c82724d67fa59d705b2dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
