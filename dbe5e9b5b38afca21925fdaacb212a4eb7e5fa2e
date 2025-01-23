@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35d79b2b_3358a8b8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2548,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-23T12:29:00Z",
+      "side": 1,
+      "message": "This is supposed to happen inside `updateImageLayoutAndBarrier` below. That function calls `ImageHelper::updateLayoutAndBarrier`, which in turn has this:\n\n```\n    // Once you transition to ImageLayout::SharedPresent, you never transition out of it.\n    if (mCurrentLayout \u003d\u003d ImageLayout::SharedPresent)\n    {\n        newLayout \u003d ImageLayout::SharedPresent;\n    }\n```\n\nHow come that didn\u0027t work?",
+      "revId": "dbe5e9b5b38afca21925fdaacb212a4eb7e5fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
