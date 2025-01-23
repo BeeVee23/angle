@@ -16,6 +16,24 @@
       "message": "This is supposed to happen inside `updateImageLayoutAndBarrier` below. That function calls `ImageHelper::updateLayoutAndBarrier`, which in turn has this:\n\n```\n    // Once you transition to ImageLayout::SharedPresent, you never transition out of it.\n    if (mCurrentLayout \u003d\u003d ImageLayout::SharedPresent)\n    {\n        newLayout \u003d ImageLayout::SharedPresent;\n    }\n```\n\nHow come that didn\u0027t work?",
       "revId": "dbe5e9b5b38afca21925fdaacb212a4eb7e5fa2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ceaf98_0f161a37",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2548,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-23T15:53:37Z",
+      "side": 1,
+      "message": "This works, but only for the internals of the `updateImageLayoutAndBarrier()` function.\n\nThe `imageLayout` argument is not **in-out**, so `imageLayout` local variable is still `ImageLayout::ColorWrite` after the `updateImageLayoutAndBarrier()` call.\n\nThen `imageLayout` local variable is used in\n```\n    if (!isResolveImage)\n    {\n        mAttachmentOps.setLayouts(packedAttachmentIndex, imageLayout, imageLayout);\n    }\n```\nso `ImageLayout::ColorWrite` is used as actual initial layout for the shared present image.\n\nAlternative fix is to make `imageLayout` an **in-out** parameter. Maybe this way it will be more clear and be less error prone in the future. What do you think?",
+      "parentUuid": "35d79b2b_3358a8b8",
+      "revId": "dbe5e9b5b38afca21925fdaacb212a4eb7e5fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
