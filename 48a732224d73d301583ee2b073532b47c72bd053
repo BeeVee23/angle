@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981471b5_f9b1d8be",
+        "filename": "src/tests/angle_traces.gni",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-23T16:16:04Z",
+      "side": 1,
+      "message": "nit: `is_open_cl`",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 12
+      },
+      "revId": "48a732224d73d301583ee2b073532b47c72bd053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9b4bd4_dce39cdc",
+        "filename": "util/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-23T16:16:04Z",
+      "side": 1,
+      "message": "There should be a way to avoid this duplication (wrap in a template?), but if you\u0027re tired of gn feel free to leave it like this and I\u0027ll fix in a followup.",
+      "range": {
+        "startLine": 235,
+        "startChar": 18,
+        "endLine": 235,
+        "endChar": 40
+      },
+      "revId": "48a732224d73d301583ee2b073532b47c72bd053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
