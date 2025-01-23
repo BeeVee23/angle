@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9625dab_6d9b5561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109505
+      },
+      "writtenOn": "2025-01-23T17:21:54Z",
+      "side": 1,
+      "message": "I can\u0027t CQ+2 this, can one of you do it?",
+      "revId": "ea22398073da803a80c4324158c07af08339ec91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
