@@ -118,6 +118,30 @@
       },
       "revId": "76db51f759ce1ab495d71ce8f896902d3fc909df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369bb867_0838a702",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-23T16:31:08Z",
+      "side": 1,
+      "message": "Great! FWIW the size of that function is 0xb8 \u003d 184 bytes\n```\n% nm -S out/AndroidPerformance/lib.unstripped/libGLESv2_angle.so | grep onExceedingMaxMemoryAllocationSize\n00000000001fb444 00000000000000b8 t _ZN2rx23MemoryAllocationTracker34onExceedingMaxMemoryAllocationSizeEm\n```\n140 or so bytes without the function call fluff: `ostream` stuff and some checks https://paste.googleplex.com/4540935824998400\n\nSo not like this on its own would make any noticeable difference on performance but it still is a good thing it\u0027s a separate function call, not everything inlined.",
+      "parentUuid": "f0b1cc06_9c2c649b",
+      "range": {
+        "startLine": 6766,
+        "startChar": 48,
+        "endLine": 6766,
+        "endChar": 82
+      },
+      "revId": "76db51f759ce1ab495d71ce8f896902d3fc909df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
