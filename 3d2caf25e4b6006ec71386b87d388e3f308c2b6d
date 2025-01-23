@@ -16,6 +16,24 @@
       "message": "The context is used in only a few places in `barrierImpl`, how about a helper that takes the renderer, does all the common stuff, and then `barrierImpl` would do the context/event-y things before/after the helper? We can avoid most of the code duplication here.",
       "revId": "3d2caf25e4b6006ec71386b87d388e3f308c2b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f750eb_c47850ee",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7689,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-23T21:44:23Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/6195570",
+      "parentUuid": "4b7b99ea_5ee60343",
+      "revId": "3d2caf25e4b6006ec71386b87d388e3f308c2b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
