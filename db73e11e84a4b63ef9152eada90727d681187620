@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "114f9e12_4f089db5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-23T15:58:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "463e79bb_0de9ebdf",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "db73e11e84a4b63ef9152eada90727d681187620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f90f779_7ff0489d",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Few minutes...",
       "parentUuid": "7f90f779_7ff0489d",
+      "range": {
+        "startLine": 696,
+        "startChar": 12,
+        "endLine": 696,
+        "endChar": 34
+      },
+      "revId": "db73e11e84a4b63ef9152eada90727d681187620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72b4773_c8522263",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-23T15:58:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f17b1703_c37b9c24",
       "range": {
         "startLine": 696,
         "startChar": 12,
