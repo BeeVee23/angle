@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8565c3c7_dc069ba3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3174,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-23T19:58:17Z",
+      "side": 1,
+      "message": "Should we keep this assert, or remove it? (in case a driver was not following this)",
+      "range": {
+        "startLine": 3173,
+        "startChar": 0,
+        "endLine": 3174,
+        "endChar": 95
+      },
+      "revId": "95113b53a609f88b187ffa4869bd657620a20abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
