@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b049810_8317c4c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-23T23:51:58Z",
+      "side": 1,
+      "message": "Updates:\n* Added skips due to failure on bot.\n```\nAttempted allocation size (2147485696) is greater than the maximum allocation size allowed (2147483648).\n```\n* Combined with the change removing the VVL suppression.",
+      "revId": "3183dbc1d6b8a136a68624f956c437664ac7c05a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
