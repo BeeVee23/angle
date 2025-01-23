@@ -62,6 +62,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9b9f37_a16e7b30",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-23T18:19:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbce7098_12bfa9d6",
+      "range": {
+        "startLine": 1987,
+        "startChar": 4,
+        "endLine": 1987,
+        "endChar": 35
+      },
+      "revId": "a462ba9a549e154e089f3bc762f94dbcb5f849cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faebd86a_abc9c4d2",
@@ -75,6 +99,30 @@
       "writtenOn": "2025-01-22T17:15:56Z",
       "side": 1,
       "message": "```suggestion\n    release(context-\u003egetRenderer());\n```",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 21
+      },
+      "revId": "a462ba9a549e154e089f3bc762f94dbcb5f849cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2d88a8_ad2640ac",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-23T18:19:54Z",
+      "side": 1,
+      "message": "The difference here is that mEvents[eventStage].release(context) will release it into context, which is lockless compared to release(renderer)",
+      "parentUuid": "faebd86a_abc9c4d2",
       "range": {
         "startLine": 173,
         "startChar": 0,
@@ -102,6 +150,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a28a00_0340c7ea",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-23T18:19:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00077f63_c3a18630",
+      "revId": "a462ba9a549e154e089f3bc762f94dbcb5f849cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff2574f8_771e9ce5",
@@ -115,6 +181,24 @@
       "writtenOn": "2025-01-22T17:15:56Z",
       "side": 1,
       "message": "nit: Better avoid the `Vk` prefix, it makes it look like a Vulkan object. `EventVkArray` or just `EventArray` works (I prefer the latter, the former looks too much like TextureVk, BufferVk etc, which are GL objects).\n\n---\n\nAlso, if this is not expected to be copied, please derive from `angle::NonCopyable`",
+      "revId": "a462ba9a549e154e089f3bc762f94dbcb5f849cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9f2d3a_e3d3089d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-23T18:19:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2574f8_771e9ce5",
       "revId": "a462ba9a549e154e089f3bc762f94dbcb5f849cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
