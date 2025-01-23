@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a02201a_b325ee34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-23T22:40:40Z",
+      "side": 1,
+      "message": "it would be good to add the test that detected this to the must pass list.",
+      "revId": "b770e0066ac069d664553d6baf598e3796998e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8f04e8_c987b8b0",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-23T22:40:40Z",
+      "side": 1,
+      "message": "This looks good, now the dispatch handler is completely independent from the CLCommandQueueVk lock.",
+      "revId": "b770e0066ac069d664553d6baf598e3796998e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
