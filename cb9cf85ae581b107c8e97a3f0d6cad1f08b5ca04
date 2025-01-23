@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad797f3a_15c3daab",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-23T01:43:37Z",
+      "side": 1,
+      "message": "Understood. It\u0027s completely acceptable to bring these limits down to something sensible, but the logic should be more like `clamp` than this. Like how we do it in the GL front-end with `ANGLE_LIMIT_CAP`.\n\nThe CL tests might be choking on signed integers (where this limit looks like -1) or they might choke because they actually try to make these many images. Either way, clamp fixes it even if the driver reports UINT_MAX-1. This doesn\u0027t.",
+      "parentUuid": "6740c59b_59fcf31d",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "cb9cf85ae581b107c8e97a3f0d6cad1f08b5ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b894874d_9c32406a",
         "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
         "patchSetId": 2
