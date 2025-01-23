@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2dabd59_e2d3f7fc",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-23T12:35:37Z",
+      "side": 1,
+      "message": "Trying to understand this, is ANGLE now claiming that `size_t` is 32 bits on the _device_ even though it\u0027s a 64-bit system?\n\nI\u0027m not objecting to the logic of the change, even UINT32_MAX for global work size is too high, but doesn\u0027t OpenCL have an actual limit for that? Like Vulkan has `maxComputeWorkGroupCount`",
+      "revId": "eb84ae2d6be1fe1c7483bf1d2ebe09361a19b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
