@@ -3864,7 +3864,8 @@ union ComputePipelineOptions final
 static_assert(sizeof(ComputePipelineOptions) == 1, "Size check failed");
 ComputePipelineOptions GetComputePipelineOptions(vk::PipelineRobustness robustness,
                                                  vk::PipelineProtectedAccess protectedAccess);
-using ComputePipelineCache = std::array<PipelineHelper, ComputePipelineOptions::kPermutationCount>;
+using ComputePipelineArrayCache =
+    std::array<PipelineHelper, ComputePipelineOptions::kPermutationCount>;
 
 class ShaderProgramHelper : angle::NonCopyable
 {
@@ -3906,10 +3907,19 @@ class ShaderProgramHelper : angle::NonCopyable
                                               PipelineHelper *pipeline) const;
 
     angle::Result getOrCreateComputePipeline(vk::ErrorContext *context,
-                                             ComputePipelineCache *computePipelines,
+                                             ComputePipelineArrayCache *computePipelines,
                                              PipelineCacheAccess *pipelineCache,
                                              const PipelineLayout &pipelineLayout,
                                              ComputePipelineOptions pipelineOptions,
+                                             PipelineSource source,
+                                             PipelineHelper **pipelineOut,
+                                             const char *shaderName,
+                                             VkSpecializationInfo *specializationInfo) const;
+
+    angle::Result getOrCreateComputePipeline(vk::ErrorContext *context,
+                                             ComputePipelineCache *computePipelines,
+                                             PipelineCacheAccess *pipelineCache,
+                                             const PipelineLayout &pipelineLayout,
                                              PipelineSource source,
                                              PipelineHelper **pipelineOut,
                                              const char *shaderName,
