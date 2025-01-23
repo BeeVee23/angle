@@ -574,5 +574,41 @@ uint64_t BufferHelper::actualSize() const
     return mBuffer ? mBuffer.GetSize() : 0;
 }
 
+angle::Result BufferHelper::readDataImmediate(ContextWgpu *context,
+                                              size_t offset,
+                                              size_t size,
+                                              webgpu::RenderPassClosureReason reason,
+                                              BufferReadback *result)
+{
+    ASSERT(result);
+
+    if (getMappedState())
+    {
+        ANGLE_TRY(unmap());
+    }
+
+    // Create a staging buffer just big enough for this copy
+    const size_t stagingBufferSize = roundUpPow2(size, webgpu::kBufferCopyToBufferAlignment);
+
+    ANGLE_TRY(result->buffer.initBuffer(context->getDisplay()->getDevice(), stagingBufferSize,
+                                        wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::MapRead,
+                                        webgpu::MapAtCreation::No));
+
+    // Copy the source buffer to staging and flush the commands
+    context->ensureCommandEncoderCreated();
+    wgpu::CommandEncoder &commandEncoder = context->getCurrentCommandEncoder();
+    ASSERT(offset == rx::roundDownPow2(offset, webgpu::kBufferCopyToBufferAlignment));
+    commandEncoder.CopyBufferToBuffer(getBuffer(), offset, result->buffer.getBuffer(), 0,
+                                      stagingBufferSize);
+
+    ANGLE_TRY(context->flush(reason));
+
+    // Read back from the staging buffer and compute the index range
+    ANGLE_TRY(result->buffer.mapImmediate(context, wgpu::MapMode::Read, 0, stagingBufferSize));
+    result->data = result->buffer.getMapReadPointer(0, stagingBufferSize);
+
+    return angle::Result::Continue;
+}
+
 }  // namespace webgpu
 }  // namespace rx
