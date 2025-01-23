@@ -34,6 +34,24 @@
       "parentUuid": "5ba36d0c_16a44832",
       "revId": "eeaec059f7752d2973c82724d67fa59d705b2dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65a5c20_3b1d803f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-23T01:54:24Z",
+      "side": 1,
+      "message": "Sorry this still makes no sense to me whatsoever. The limit is there to advertise the hardware\u0027s limitation (if any). If the driver reports 4B as the maximum descriptors in a set, it\u0027s because it _does_ in fact not care how many descriptors are in the set. If it doesn\u0027t support 4B descriptors, then that\u0027s a driver bug to report 4B.\n\nIf it does (and I suspect it does) support 4B descriptors in a set, then there\u0027s no \"true OpenCL limit\", because there\u0027s no such thing as OpenCL as far as the hardware is concerned. It\u0027s just some user-space code (OpenCL, Vulkan, OpenGL, D3D, etc) that\u0027s producing something to run on the GPU, and that something is all that matters. The limit is for that something.\n\nWhat I\u0027m trying to say is that customizing the Vulkan driver so it reports a specific set of numbers for ANGLE is not right. If ANGLE wants a specific limit, it should set it itself; afterall, _ANGLE_ is OpenCL, not the Vulkan driver.",
+      "parentUuid": "bab5a773_632a4fda",
+      "revId": "eeaec059f7752d2973c82724d67fa59d705b2dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
