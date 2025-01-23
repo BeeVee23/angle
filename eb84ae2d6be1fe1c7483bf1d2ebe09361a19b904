@@ -16,6 +16,24 @@
       "message": "Trying to understand this, is ANGLE now claiming that `size_t` is 32 bits on the _device_ even though it\u0027s a 64-bit system?\n\nI\u0027m not objecting to the logic of the change, even UINT32_MAX for global work size is too high, but doesn\u0027t OpenCL have an actual limit for that? Like Vulkan has `maxComputeWorkGroupCount`",
       "revId": "eb84ae2d6be1fe1c7483bf1d2ebe09361a19b904",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c7afb5_b28c8e35",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-23T16:30:39Z",
+      "side": 1,
+      "message": "Yeah was talking with Pavan on this. There unfortunantly is no query-able spec limit for max workitems used for an enqueueNDRangeKernel. The only limit (from spec) is this comment from the `CL_INVALID_GLOBAL_WORK_SIZE` error case (max value of size_t that\u0027s on the *device*, rather than the host).\n\nSome implementations base the limit off of CL_DEVICE_ADDRESS_BITS (32 or 64), some set limit to 32-bit, some lower. `test_thread_dimensions` is the CTS test that stresses this, and it only goes up to **2^24** workitems (GWS) for conformancy.\nhttps://github.com/KhronosGroup/OpenCL-CTS/blob/main/test_conformance/thread_dimensions/test_thread_dimensions.cpp#L32\n\n2^32 is suitable for CL/VK (clspv treats GWS as 4 byte push constant), and passthrough should also be fine (if too large, it will just return error from native).\n\nIts more like ANGLE is ignoring device capability and setting reasonable limit up-front when it comes to GWS.",
+      "parentUuid": "e2dabd59_e2d3f7fc",
+      "revId": "eb84ae2d6be1fe1c7483bf1d2ebe09361a19b904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
