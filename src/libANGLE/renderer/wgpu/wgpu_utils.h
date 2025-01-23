@@ -274,6 +274,9 @@ wgpu::FrontFace GetFrontFace(GLenum frontFace);
 wgpu::CullMode GetCullMode(gl::CullFaceMode mode, bool cullFaceEnabled);
 wgpu::ColorWriteMask GetColorWriteMask(bool r, bool g, bool b, bool a);
 
+wgpu::BlendFactor GetBlendFactor(gl::BlendFactorType blendFactor);
+wgpu::BlendOperation GetBlendEquation(gl::BlendEquationType blendEquation);
+
 wgpu::CompareFunction getCompareFunc(const GLenum glCompareFunc);
 wgpu::StencilOperation getStencilOp(const GLenum glStencilOp);
 
