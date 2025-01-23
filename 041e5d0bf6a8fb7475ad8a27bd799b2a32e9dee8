@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cfc3dd7_6240427c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-23T21:10:34Z",
+      "side": 1,
+      "message": "Patch set 17 resolved merge conflict so should be ready to get in.",
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
