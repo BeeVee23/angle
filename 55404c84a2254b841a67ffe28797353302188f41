@@ -314,6 +314,24 @@
       "parentUuid": "3e3c9e8a_64efd2cc",
       "revId": "55404c84a2254b841a67ffe28797353302188f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f205d951_e42b84ba",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3856,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T21:43:01Z",
+      "side": 1,
+      "message": "Yeah, everything we have is already in CI",
+      "parentUuid": "96093412_8d708a5f",
+      "revId": "55404c84a2254b841a67ffe28797353302188f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
