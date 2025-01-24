@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44435026_2e3dbe3a",
+        "filename": "src/libANGLE/renderer/driver_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T20:11:57Z",
+      "side": 1,
+      "message": "There\u0027s a typo here. The workarounds applied in vk_renderer.cpp see the driver major version divided by 16, so fixed drivers aren\u0027t detected correctly.\n\n```suggestion\n    return IntelDriverVersion(driverVersion \u003e\u003e 14, driverVersion \u0026 kMinorVersionMask);\n```",
+      "revId": "c71de8688c5d0b769901fdfc23617cfd2b519d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
