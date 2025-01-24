@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e872a0c7_4fdc6b9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T17:57:18Z",
+      "side": 1,
+      "message": "Sorry for the review delay. Could this change make `WindowSurfaceVk::mDesiredSwapchainPresentMode` obsolete? If the front-end can tell the backend directly on swap that the interval has changed, then the backend shouldn\u0027t need to track that.",
+      "revId": "97448e6dc9cfa33864a880887a2cf994e9bee4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be6cf11_254b1f9e",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T17:57:18Z",
+      "side": 1,
+      "message": "nit: we don\u0027t normally overload functions, makes search harder. You can call this `setDesiredSwapInterval`",
+      "revId": "97448e6dc9cfa33864a880887a2cf994e9bee4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
