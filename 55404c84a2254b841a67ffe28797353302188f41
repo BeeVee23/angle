@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a008d893_c33bea83",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8041,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T17:48:19Z",
+      "side": 1,
+      "message": "Or rather not release at all, just let it live in the cache. If you need cache trimming, that\u0027s a whole other story.",
+      "parentUuid": "3d5fec78_066315de",
+      "range": {
+        "startLine": 8033,
+        "startChar": 0,
+        "endLine": 8041,
+        "endChar": 9
+      },
+      "revId": "55404c84a2254b841a67ffe28797353302188f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e3c9e8a_64efd2cc",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 5
