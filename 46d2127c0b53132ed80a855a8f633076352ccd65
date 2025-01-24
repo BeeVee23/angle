@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f20e27f_4acc883a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-24T23:01:52Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "46d2127c0b53132ed80a855a8f633076352ccd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b6d844_ced466e3",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/renderer11_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2536,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-24T23:01:52Z",
+      "side": 1,
+      "message": "It seems that `driverVersionValid` is redundant in the feature here (also `isNvidia` as it is already in the if-statement). Could it be simplified to simply checking the driver version?",
+      "range": {
+        "startLine": 2521,
+        "startChar": 0,
+        "endLine": 2536,
+        "endChar": 9
+      },
+      "revId": "46d2127c0b53132ed80a855a8f633076352ccd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
