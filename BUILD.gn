@@ -305,6 +305,10 @@ config("internal_config") {
   if (angle_enable_cl) {
     defines += [ "ANGLE_ENABLE_CL" ]
   }
+
+  if (angle_enable_gl) {
+    defines += [ "ANGLE_ENABLE_GL" ]
+  }
 }
 
 config("constructor_and_destructor_warnings") {

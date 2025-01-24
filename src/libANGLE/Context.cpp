@@ -862,8 +862,10 @@ egl::Error Context::onDestroy(const egl::Display *display)
     // that still have it current.
     ASSERT(mIsDestroyed == true && mRefCount == 0);
 
+#ifdef ANGLE_ENABLE_GL
     // Dump frame capture if enabled.
     getShareGroup()->getFrameCaptureShared()->onDestroyContext(this);
+#endif  // ANGLE_ENABLE_GL
 
     // Remove context from the capture share group
     getShareGroup()->removeSharedContext(this);
@@ -1000,7 +1002,9 @@ egl::Error Context::makeCurrent(egl::Display *display,
 
     ANGLE_TRY(unsetDefaultFramebuffer());
 
+#ifdef ANGLE_ENABLE_GL
     getShareGroup()->getFrameCaptureShared()->onMakeCurrent(this, drawSurface);
+#endif  // ANGLE_ENABLE_GL
 
     // TODO(jmadill): Rework this when we support ContextImpl
     mState.setAllDirtyBits();
@@ -4382,8 +4386,10 @@ void Context::initCaps()
         INFO() << "Limiting GL_MAX_VERTEX_UNIFORM_VECTORS to " << maxVertexUniformVectors;
         ANGLE_LIMIT_CAP(caps->maxVertexUniformVectors, maxVertexUniformVectors);
 
+#ifdef ANGLE_ENABLE_GL
         // Test if we require shadow memory for coherent buffer tracking
         getShareGroup()->getFrameCaptureShared()->determineMemoryProtectionSupport(this);
+#endif  // ANGLE_ENABLE_GL
     }
 
     // Disable support for OES_get_program_binary
@@ -5916,16 +5922,16 @@ void *Context::mapBufferRange(BufferBinding target,
         return nullptr;
     }
 
+#ifdef ANGLE_ENABLE_GL
     // TODO: (anglebug.com/42266294): Modify return value in entry point layer
     angle::FrameCaptureShared *frameCaptureShared = getShareGroup()->getFrameCaptureShared();
     if (frameCaptureShared->enabled())
     {
         return frameCaptureShared->maybeGetShadowMemoryPointer(buffer, length, access);
     }
-    else
-    {
-        return buffer->getMapPointer();
-    }
+#endif  // ANGLE_ENABLE_GL
+
+    return buffer->getMapPointer();
 }
 
 void Context::flushMappedBufferRange(BufferBinding /*target*/,
@@ -9664,8 +9670,10 @@ egl::Error Context::unsetDefaultFramebuffer()
 
 void Context::onPreSwap()
 {
+#ifdef ANGLE_ENABLE_GL
     // Dump frame capture if enabled.
     getShareGroup()->getFrameCaptureShared()->onEndFrame(this);
+#endif  // ANGLE_ENABLE_GL
 }
 
 void Context::getTexImage(TextureTarget target,

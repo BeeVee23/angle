@@ -2206,6 +2206,7 @@ angle::Result Program::serialize(const Context *context)
             }
             else
             {
+#ifdef ANGLE_ENABLE_GL
                 // If we don't have an attached shader, which would occur if this program was
                 // created via glProgramBinary, pull from our cached copy
                 const angle::ProgramSources &cachedLinkedSources =
@@ -2213,6 +2214,7 @@ angle::Result Program::serialize(const Context *context)
                 const std::string &cachedSourceString = cachedLinkedSources[shaderType];
                 ASSERT(!cachedSourceString.empty());
                 stream.writeString(cachedSourceString.c_str());
+#endif  // ANGLE_ENABLE_GL
             }
         }
     }
@@ -2316,10 +2318,11 @@ bool Program::deserialize(const Context *context, BinaryInputStream &stream)
             ASSERT(shaderSource.length() > 0);
             sources[shaderType] = std::move(shaderSource);
         }
-
+#ifdef ANGLE_ENABLE_GL
         // Store it for use during mid-execution capture
         context->getShareGroup()->getFrameCaptureShared()->setProgramSources(id(),
                                                                              std::move(sources));
+#endif  // ANGLE_ENABLE_GL
     }
 
     return true;

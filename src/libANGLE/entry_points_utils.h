@@ -90,7 +90,7 @@ constexpr ANGLE_INLINE ReturnType GetDefaultReturnValue()
     return DefaultReturnValue<EP, ReturnType>::kValue;
 }
 
-#if ANGLE_CAPTURE_ENABLED
+#if ANGLE_CAPTURE_ENABLED and defined(ANGLE_ENABLE_GL)
 #    define ANGLE_CAPTURE_GL(Func, ...) CaptureGLCallToFrameCapture(Capture##Func, __VA_ARGS__)
 #else
 #    define ANGLE_CAPTURE_GL(...)
@@ -133,11 +133,21 @@ inline int CID(EGLDisplay display, EGLContext context)
     return contextID.value;
 }
 
-#if ANGLE_CAPTURE_ENABLED
+#if ANGLE_CAPTURE_ENABLED and defined(ANGLE_ENABLE_GL)
 #    define ANGLE_CAPTURE_EGL(Func, ...) CaptureEGLCallToFrameCapture(Capture##Func, __VA_ARGS__)
 #else
 #    define ANGLE_CAPTURE_EGL(...)
 #endif  // ANGLE_CAPTURE_ENABLED
 }  // namespace egl
+
+namespace cl
+{
+#if ANGLE_CAPTURE_ENABLED and defined(ANGLE_ENABLE_CL)
+#    define ANGLE_CAPTURE_CL(Func, ...) \
+        angle::CaptureCLCallToFrameCapture(Capture##Func, __VA_ARGS__)
+#else
+#    define ANGLE_CAPTURE_CL(...)
+#endif  // ANGLE_CAPTURE_ENABLED
+}  // namespace cl
 
 #endif  // LIBANGLE_ENTRY_POINT_UTILS_H_
