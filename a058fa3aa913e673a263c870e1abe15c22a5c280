@@ -209,6 +209,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2dab911_2d56c164",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T20:35:57Z",
+      "side": 1,
+      "message": "We could add the appropriate ASSERT here (in case something slips by validation)?",
+      "parentUuid": "2f799f1d_26226959",
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05c57109_90afdbf8",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
         "patchSetId": 8
