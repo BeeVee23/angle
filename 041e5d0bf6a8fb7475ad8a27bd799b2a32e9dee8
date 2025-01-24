@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d3248ad9_6a7ac4d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-24T20:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de873b55_c28a5bca",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2cfc3dd7_6240427c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 17
@@ -71,6 +95,30 @@
       "writtenOn": "2025-01-24T17:11:38Z",
       "side": 1,
       "message": "Hrrrm, we need to find a better solution for this.  We\u0027re trying to avoid \"early out if CL\" patterns.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 6
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ac264a_3ce7713a",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-24T20:47:48Z",
+      "side": 1,
+      "message": "Yup I missed this. Done.",
+      "parentUuid": "07444d64_6af67a9d",
       "range": {
         "startLine": 286,
         "startChar": 0,
@@ -130,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ba3ba75_08513f1a",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 8617,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-24T20:47:48Z",
+      "side": 1,
+      "message": "\u003e  ensure the GL only code is not included in the CL build\n\nNot really sure what you mean by this, but I went through the functions in ```FrameCapture.cpp``` and made it so CL doesn\u0027t use anything from that file.\n\nI also changed ```FrameCaptureHelpers.cpp``` to ```FrameCaptureCommon.cpp```.\n\nIs having one main header file for this stuff not correct (```FrameCapture.h```)? That\u0027s how things are done in other parts of the codebase I believe, and it\u0027s not like I can really split up the class definitions of ```FrameCaptureShared``` and ```ReplayWriter``` into different header files.",
+      "parentUuid": "1074bd76_862cd6e1",
+      "range": {
+        "startLine": 8617,
+        "startChar": 0,
+        "endLine": 8617,
+        "endChar": 77
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d41ae1da_b11888e6",
         "filename": "src/libANGLE/capture/FrameCaptureCL.cpp",
         "patchSetId": 17
@@ -169,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4d14d5_57edd42e",
+        "filename": "src/libANGLE/capture/FrameCaptureCL.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-24T20:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41ae1da_b11888e6",
+      "range": {
+        "startLine": 518,
+        "startChar": 5,
+        "endLine": 518,
+        "endChar": 26
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70b371e5_acd7117d",
@@ -194,6 +290,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f6918b8_82bf37d6",
+        "filename": "src/tests/angle_traces.gni",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-24T20:47:48Z",
+      "side": 1,
+      "message": "I tried changing it to:\n```\nparsed_json \u003d _trace_data.TraceMetadata\n...\nif (defined(parsed_json.IsOpenCL) \u0026\u0026 parsed_json.IsOpenCL) {\n...\n```\nHowever, I\u0027m running into a really annoying error that I can\u0027t get around:\n```\nangle_traces.gni:19:19: Assignment had no effect.\n    parsed_json \u003d _trace_data.TraceMetadata\n                  ^------------------------\n```\nIf I add an arbitrary print statement that uses ```parsed_json``` then it builds as expected, but I don\u0027t want to have to use a random print statement. Do you know a way around this? Not sure why ```if (defined(parsed_json.IsOpenCL)``` doesn\u0027t count as an effect of assigning ```parsed_json```... at the moment I added a print statement so it builds as expected. Will change once we figure out a solution.",
+      "parentUuid": "70b371e5_acd7117d",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bb821af_c51d4562",
         "filename": "src/tests/perf_tests/ANGLEComputeTestCL.h",
         "patchSetId": 17
@@ -205,6 +325,30 @@
       "writtenOn": "2025-01-24T17:11:38Z",
       "side": 1,
       "message": "Can you use 2025 in all the new files?",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8bf2993_a0ed1d34",
+        "filename": "src/tests/perf_tests/ANGLEComputeTestCL.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-24T20:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb821af_c51d4562",
       "range": {
         "startLine": 2,
         "startChar": 13,
@@ -252,6 +396,30 @@
           ]
         }
       ],
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed29d7e_84e4a70c",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-24T20:47:48Z",
+      "side": 1,
+      "message": "Changed it to what you mentioend, but now the class definition of ```TracePerfTestCL``` is in ```TracePerfTest.h```. I wanted to keep all the CL stuff specifically in TracePerfTestCL.cpp, which is why I had ```CreateTracePerfTestCL```. If this new change is fine, we can leave it, otherwise I can change it back to how it was with ```CreateTracePerfTestCL```.",
+      "parentUuid": "2fcc14a6_84eae74f",
+      "range": {
+        "startLine": 2942,
+        "startChar": 16,
+        "endLine": 2942,
+        "endChar": 42
+      },
       "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
