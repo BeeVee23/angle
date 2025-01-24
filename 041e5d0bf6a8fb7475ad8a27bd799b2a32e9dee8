@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "de873b55_c28a5bca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-24T17:11:38Z",
+      "side": 1,
+      "message": "Can we drop the runtime mention and call it something like:\n```\nCL: OpenCL support for ANGLE Capture/Replay\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2cfc3dd7_6240427c",
@@ -14,6 +37,197 @@
       "writtenOn": "2025-01-23T21:10:34Z",
       "side": 1,
       "message": "Patch set 17 resolved merge conflict so should be ready to get in.",
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b232d3_938b8e52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-24T17:11:38Z",
+      "side": 1,
+      "message": "Alex, looking good.  A few nits, and a few organizational requests, hopefully nothing major.",
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07444d64_6af67a9d",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-24T17:11:38Z",
+      "side": 1,
+      "message": "Hrrrm, we need to find a better solution for this.  We\u0027re trying to avoid \"early out if CL\" patterns.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 6
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0633e5b_da5e3f49",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 8617,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-24T17:11:38Z",
+      "side": 1,
+      "message": "Its hard for me to reason through how you divided the files up.  Like if I\u0027m doing future work, where does it go?  I think it would help if common code remained in `FrameCapture.cpp` and you moved GL specific code to `FrameCaptureGL.cpp`.  Then it should be intuitive where code should live.\n\nAlternatively, we could rename `FrameCaptureHelpers.cpp` to `FrameCaptureCommon.cpp` or `FrameCaptureShared.cpp`.\n\nAdditionally, we should ensure the GL only code is not included in the CL build, then it becomes really clear that \"Oh, CL is using this too, in needs to be in the common file\".  Right now I think CL is using all three files.",
+      "range": {
+        "startLine": 8617,
+        "startChar": 0,
+        "endLine": 8617,
+        "endChar": 77
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41ae1da_b11888e6",
+        "filename": "src/libANGLE/capture/FrameCaptureCL.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-24T17:11:38Z",
+      "side": 1,
+      "message": "Can we stick with the pattern of puttig CL on to the end of functions so they are easier to find?",
+      "range": {
+        "startLine": 518,
+        "startChar": 5,
+        "endLine": 518,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12651af4_916924a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/capture/FrameCaptureCL.cpp",
+              "range": {
+                "startLine": 518,
+                "startChar": 0,
+                "endLine": 524,
+                "endChar": 0
+              },
+              "replacement": "void WriteInitReplayCallCL(bool compression,\n                          std::ostream \u0026out,\n                          const std::string \u0026captureLabel,\n                          size_t maxClientArraySize,\n                          size_t readBufferSize,\n                          const std::map\u003cParamType, uint32_t\u003e \u0026maxCLParamsSize)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70b371e5_acd7117d",
+        "filename": "src/tests/angle_traces.gni",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-24T17:11:38Z",
+      "side": 1,
+      "message": "Is there a way to make this simply check if the field exists?  Similar to how you\u0027ve used `(meta.HasMember(\"ContextClientMajorVersion\")`.  Then `IsOpenCL` only needs to live in CL traces.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb821af_c51d4562",
+        "filename": "src/tests/perf_tests/ANGLEComputeTestCL.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-24T17:11:38Z",
+      "side": 1,
+      "message": "Can you use 2025 in all the new files?",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fcc14a6_84eae74f",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-24T17:11:38Z",
+      "side": 1,
+      "message": "can this just be:\n```\nreturn new TracePerfTestCL(std::make_unique\u003cTracePerfParams\u003e(params));\n```",
+      "range": {
+        "startLine": 2942,
+        "startChar": 16,
+        "endLine": 2942,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c1592e4_e4eac7c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/perf_tests/TracePerfTest.cpp",
+              "range": {
+                "startLine": 2942,
+                "startChar": 0,
+                "endLine": 2943,
+                "endChar": 0
+              },
+              "replacement": "                return new TracePerfTestCL(std::make_unique\u003cTracePerfParams\u003e(params));\n"
+            }
+          ]
+        }
+      ],
       "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
