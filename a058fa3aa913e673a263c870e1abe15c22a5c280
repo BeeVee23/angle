@@ -227,6 +227,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f0e5063_24300b45",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T21:40:47Z",
+      "side": 1,
+      "message": "Up to you. ASSERT + comment makes it more obvious!",
+      "parentUuid": "a2dab911_2d56c164",
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05c57109_90afdbf8",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
         "patchSetId": 8
