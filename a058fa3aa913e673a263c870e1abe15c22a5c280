@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f7c17f_ecf8c18c",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T19:35:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b4151d7_f25d2514",
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfc81e31_a0a5c4e6",
@@ -120,6 +138,30 @@
       "side": 1,
       "message": "Yeah, so you\u0027re asking if we want to change/invert the condition with the mult version?\nIf so, I think that\u0027s fine (although we *should* have uniform regions by this point, so I dont think we would have round-down symptoms here)?\n\nAgreed, will use latter (and save on an extra ASSERT) 😁",
       "parentUuid": "391bdec4_99ab2fc6",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 54
+      },
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c7e4a2_edab7e4e",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T19:35:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0709a867_cd8d90e2",
       "range": {
         "startLine": 280,
         "startChar": 0,
