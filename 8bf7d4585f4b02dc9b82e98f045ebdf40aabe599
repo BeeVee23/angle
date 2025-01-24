@@ -22,6 +22,30 @@
       },
       "revId": "8bf7d4585f4b02dc9b82e98f045ebdf40aabe599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e74950b_f43dd5b6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-24T18:15:05Z",
+      "side": 1,
+      "message": "Alternatively, we can just skip *.core.texture_buffer.texture_buffer_max_size on S22",
+      "parentUuid": "f8a09d9b_b9e20395",
+      "range": {
+        "startLine": 347,
+        "startChar": 5,
+        "endLine": 347,
+        "endChar": 56
+      },
+      "revId": "8bf7d4585f4b02dc9b82e98f045ebdf40aabe599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
