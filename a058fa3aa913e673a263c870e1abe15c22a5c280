@@ -243,6 +243,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faec13db_e91ec9b3",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T23:12:47Z",
+      "side": 1,
+      "message": "Yup, agreed there.\n\nUpdated/Done.",
+      "parentUuid": "9f0e5063_24300b45",
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05c57109_90afdbf8",
