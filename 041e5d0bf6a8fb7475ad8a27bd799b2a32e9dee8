@@ -362,6 +362,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "772c60e4_94fa2c40",
+        "filename": "src/tests/angle_traces.gni",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-24T22:23:55Z",
+      "side": 1,
+      "message": "Unfortunately can\u0027t do that either. For some reason I need to assign something to ```_trace_data.TraceMetadata``` before I look at IsOpenCL:\n```\nERROR at //src/tests/angle_traces.gni:28:28: Expected identifier for right-hand-side of \".\"\n    if (defined(_trace_data.TraceMetadata.IsOpenCL) \u0026\u0026 _trace_data.TraceMetadata.IsOpenCL) {\n                           ^\n```",
+      "parentUuid": "1d2d7576_2bcb36da",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bb821af_c51d4562",
         "filename": "src/tests/perf_tests/ANGLEComputeTestCL.h",
         "patchSetId": 17
