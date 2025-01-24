@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b4151d7_f25d2514",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T19:35:14Z",
+      "side": 1,
+      "message": "Ah ... this is currently only used on uniform regions during clEnqueueNDrangeKernel (thus why no issue so far). Yes, would be a rounding bug when called from non-uniform region.\n\nGood catch, fixed.",
+      "parentUuid": "24ccdcab_c5732d8e",
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfc81e31_a0a5c4e6",
         "filename": "src/libANGLE/cl_types.h",
         "patchSetId": 8
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-24T16:19:55Z",
       "side": 1,
       "message": "Took me a bit to notice this trick! A comment above with an example would be great to explain the code, like\n\n```\n// Split the range along this dimension.  The original range\u0027s global work size (e.g. 19) is\n// clipped to a multiple of the local work size (e.g. 8).  A new range is added for the\n// remainder (in this example 3) where the global and local work sizes are identical to the\n// remainder (i.e. it\u0027s also a uniform range).\n```",
+      "range": {
+        "startLine": 261,
+        "startChar": 52,
+        "endLine": 261,
+        "endChar": 80
+      },
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdea60e6_23549aa5",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T19:35:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bfc81e31_a0a5c4e6",
       "range": {
         "startLine": 261,
         "startChar": 52,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0709a867_cd8d90e2",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T19:35:14Z",
+      "side": 1,
+      "message": "Yeah, so you\u0027re asking if we want to change/invert the condition with the mult version?\nIf so, I think that\u0027s fine (although we *should* have uniform regions by this point, so I dont think we would have round-down symptoms here)?\n\nAgreed, will use latter (and save on an extra ASSERT) 😁",
+      "parentUuid": "391bdec4_99ab2fc6",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 54
+      },
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9d561ee_1c1f3208",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
         "patchSetId": 8
@@ -83,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f799f1d_26226959",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T19:35:14Z",
+      "side": 1,
+      "message": "Else case would mean valid LWS. NULL LWS is also valid handling, means driver chooses.\nFor the case you mentioned of LWS: {0,0,0}, this would not be valid, and we also perform validation check for this here:\nhttps://github.com/google/angle/blob/main/src/libANGLE/validationCL.cpp#L2270",
+      "parentUuid": "a9d561ee_1c1f3208",
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05c57109_90afdbf8",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
         "patchSetId": 8
@@ -94,6 +178,24 @@
       "writtenOn": "2025-01-24T16:19:55Z",
       "side": 1,
       "message": "nit: An `ASSERT` that `enqueueNDRange.localWorkSize[i]` divides `uniformRegion.globalWorkOffset[i]` would be nice",
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f831408c_8d221296",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T19:35:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "05c57109_90afdbf8",
       "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
