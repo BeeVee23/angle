@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ff7bd6_b749fe13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3191545
+      },
+      "writtenOn": "2025-01-24T06:37:53Z",
+      "side": 1,
+      "message": "Fixed build failures in win environments. (added \"ntdll.lib\" in win build)\n\n```\nlld-link: error: undefined symbol: __declspec(dllimport) RtlGetLastNtStatus```",
+      "revId": "8e847f7a50f4609dca729ffb8819780d87f75fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
