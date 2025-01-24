@@ -187,6 +187,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2eeafd6f_613aa4b4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8041,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-24T20:37:03Z",
+      "side": 1,
+      "message": "Curious, is there a way to check on the current cache size here.",
+      "parentUuid": "4d746bbd_5fb5900a",
+      "range": {
+        "startLine": 8033,
+        "startChar": 0,
+        "endLine": 8041,
+        "endChar": 9
+      },
+      "revId": "55404c84a2254b841a67ffe28797353302188f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e3c9e8a_64efd2cc",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 5
