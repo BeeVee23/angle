@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c2ba3d7_1882100d",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 8617,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-24T23:49:43Z",
+      "side": 1,
+      "message": "In the most recent patchset, I implemented this utilizing ```angle_enable_gl```. If ```angle_enable_gl \u003d false```, then ```FrameCapture.cpp``` and other files aren\u0027t included, and CL capture builds. Let me know what you think.",
+      "parentUuid": "4de3d477_bb0e5838",
+      "range": {
+        "startLine": 8617,
+        "startChar": 0,
+        "endLine": 8617,
+        "endChar": 77
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d41ae1da_b11888e6",
         "filename": "src/libANGLE/capture/FrameCaptureCL.cpp",
         "patchSetId": 17
@@ -510,6 +534,30 @@
       "side": 1,
       "message": "You can change that back, it just looked odd compared to the GL line below.",
       "parentUuid": "fed29d7e_84e4a70c",
+      "range": {
+        "startLine": 2942,
+        "startChar": 16,
+        "endLine": 2942,
+        "endChar": 42
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c708cf_39e488ea",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-24T23:49:43Z",
+      "side": 1,
+      "message": "Ok marking this as done then. Changed back in most recent patchset.",
+      "parentUuid": "8ec9218e_75427479",
       "range": {
         "startLine": 2942,
         "startChar": 16,
