@@ -202,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4de3d477_bb0e5838",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 8617,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-24T21:31:12Z",
+      "side": 1,
+      "message": "\u003e Not really sure what you mean by this\n\nWhen building for CL, we should try not including `FrameCapture.cpp`, that will forcibly prevent CL dependent code from landing there, an indicator it should be in Common.  So in GN, selectively include the source file, see if anything blows up.  In a future world where we want to build for CL and GL capture at the same time we can try a different approach.",
+      "parentUuid": "7ba3ba75_08513f1a",
+      "range": {
+        "startLine": 8617,
+        "startChar": 0,
+        "endLine": 8617,
+        "endChar": 77
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d41ae1da_b11888e6",
         "filename": "src/libANGLE/capture/FrameCaptureCL.cpp",
         "patchSetId": 17
@@ -438,6 +462,30 @@
       "side": 1,
       "message": "Changed it to what you mentioend, but now the class definition of ```TracePerfTestCL``` is in ```TracePerfTest.h```. I wanted to keep all the CL stuff specifically in TracePerfTestCL.cpp, which is why I had ```CreateTracePerfTestCL```. If this new change is fine, we can leave it, otherwise I can change it back to how it was with ```CreateTracePerfTestCL```.",
       "parentUuid": "2fcc14a6_84eae74f",
+      "range": {
+        "startLine": 2942,
+        "startChar": 16,
+        "endLine": 2942,
+        "endChar": 42
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ec9218e_75427479",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-24T21:31:12Z",
+      "side": 1,
+      "message": "You can change that back, it just looked odd compared to the GL line below.",
+      "parentUuid": "fed29d7e_84e4a70c",
       "range": {
         "startLine": 2942,
         "startChar": 16,
