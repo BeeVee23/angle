@@ -211,6 +211,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f339ac03_a4ee53a1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8041,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T20:44:52Z",
+      "side": 1,
+      "message": "@g.tammana@samsung.com - Yeah, `mPayload \u003d\u003d std::unordered_map`.\n\nI think the work is more on logic for eviction going past some size-heuristic (probs LRU as Shahbaz mentioned).",
+      "parentUuid": "2eeafd6f_613aa4b4",
+      "range": {
+        "startLine": 8033,
+        "startChar": 0,
+        "endLine": 8041,
+        "endChar": 9
+      },
+      "revId": "55404c84a2254b841a67ffe28797353302188f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e3c9e8a_64efd2cc",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 5
