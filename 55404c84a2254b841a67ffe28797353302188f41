@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d746bbd_5fb5900a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8041,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T20:34:14Z",
+      "side": 1,
+      "message": "Agreed with release removal. Same shader module (w/ spec constants), pipeline object, etc.\n\n\u003e since the spec constants are coming through work items\n\nI think (from our args passed to clspv), this is mainly limited to LWS. I have not seen (across apps) other usages for spec constants, these other items are usually mapped to push constants.\n\nI see similar TODO for graphics version for eviction/trimming:\n```\n// TODO(jmadill): Add cache trimming/eviction.\ntemplate \u003ctypename Hash\u003e\nclass GraphicsPipelineCache final : public HasCacheStats\u003cVulkanCacheType::GraphicsPipeline\u003e\n```\nMaybe we just leave a TODO for a later time?",
+      "parentUuid": "a008d893_c33bea83",
+      "range": {
+        "startLine": 8033,
+        "startChar": 0,
+        "endLine": 8041,
+        "endChar": 9
+      },
+      "revId": "55404c84a2254b841a67ffe28797353302188f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e3c9e8a_64efd2cc",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 5
@@ -174,6 +198,24 @@
       "writtenOn": "2025-01-24T15:41:44Z",
       "side": 1,
       "message": "I kinda think it\u0027ll be fine if the GL side also uses the slightly more elaborate cache that\u0027s added in this change, even if the spec constants part is always an empty array.\n\nThe change is adding some duplication of pipeline creation that\u0027s not great. Do you think you can delete this and make the rest of ANGLE use the new cache?",
+      "revId": "55404c84a2254b841a67ffe28797353302188f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96093412_8d708a5f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3856,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-24T20:34:14Z",
+      "side": 1,
+      "message": "Yeah, I can take a look at it and see. Any GLES tests for compute shaders to try? Maybe already part of CI?",
+      "parentUuid": "3e3c9e8a_64efd2cc",
       "revId": "55404c84a2254b841a67ffe28797353302188f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
