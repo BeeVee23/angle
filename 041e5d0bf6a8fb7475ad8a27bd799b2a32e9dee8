@@ -106,6 +106,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1074bd76_862cd6e1",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 8617,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-24T17:22:25Z",
+      "side": 1,
+      "message": "heh, I suggested the opposite earlier https://chromium-review.googlesource.com/c/angle/angle/+/6102105/comment/60e1bafd_4843e4d2/\nBefore that we had `FrameCaptureCommon.cpp` which I thought was ambiguous.. Don\u0027t mind me, please follow Cody\u0027s preferences!\n\nBy the way, there should be a header file matching this file where the corresponding functions are declared, looks like the header wasn\u0027t split accordingly but it should be.",
+      "parentUuid": "a0633e5b_da5e3f49",
+      "range": {
+        "startLine": 8617,
+        "startChar": 0,
+        "endLine": 8617,
+        "endChar": 77
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d41ae1da_b11888e6",
         "filename": "src/libANGLE/capture/FrameCaptureCL.cpp",
         "patchSetId": 17
