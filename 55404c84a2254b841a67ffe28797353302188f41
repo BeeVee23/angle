@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eeb5fcd9_48ef5112",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8041,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T18:27:06Z",
+      "side": 1,
+      "message": "Well release at call site will lead to _lots_ of pipeline creations, so I highly doubt that would work well.\n\nMy suggestion is to, let the cache grow, check what happens in real apps, and maybe this is a non-problem. If cache eviction proves to be necessary, then you can think about some form of LRU or something, definitely shouldn\u0027t release and recreate pipelines over and over.",
+      "parentUuid": "62dfa64a_44bcf3d7",
+      "range": {
+        "startLine": 8033,
+        "startChar": 0,
+        "endLine": 8041,
+        "endChar": 9
+      },
+      "revId": "55404c84a2254b841a67ffe28797353302188f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e3c9e8a_64efd2cc",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 5
