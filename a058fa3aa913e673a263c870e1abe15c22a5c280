@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ccdcab_c5732d8e",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T16:19:55Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `ceil`? If global size is 7 and local size is 2, it needs 4 work groups not 3. FYI we have `UnsignedCeilDivide` for this.",
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc81e31_a0a5c4e6",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T16:19:55Z",
+      "side": 1,
+      "message": "Took me a bit to notice this trick! A comment above with an example would be great to explain the code, like\n\n```\n// Split the range along this dimension.  The original range\u0027s global work size (e.g. 19) is\n// clipped to a multiple of the local work size (e.g. 8).  A new range is added for the\n// remainder (in this example 3) where the global and local work sizes are identical to the\n// remainder (i.e. it\u0027s also a uniform range).\n```",
+      "range": {
+        "startLine": 261,
+        "startChar": 52,
+        "endLine": 261,
+        "endChar": 80
+      },
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391bdec4_99ab2fc6",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T16:19:55Z",
+      "side": 1,
+      "message": "Should this be `a / b \u003e c` or `a \u003e b * c`? The former rounds `a / b` down, so it doesn\u0027t evaluate to the same thing. If `a / b \u003e c` is false, it doesn\u0027t mean that you can get `a` work done by doing `b` `c` times, makes sense? 😄",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 54
+      },
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d561ee_1c1f3208",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T16:19:55Z",
+      "side": 1,
+      "message": "What happens in the else case of this? `localWorkSize` will be 0?",
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c57109_90afdbf8",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T16:19:55Z",
+      "side": 1,
+      "message": "nit: An `ASSERT` that `enqueueNDRange.localWorkSize[i]` divides `uniformRegion.globalWorkOffset[i]` would be nice",
+      "revId": "a058fa3aa913e673a263c870e1abe15c22a5c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
