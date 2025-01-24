@@ -314,6 +314,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d2d7576_2bcb36da",
+        "filename": "src/tests/angle_traces.gni",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-24T21:16:07Z",
+      "side": 1,
+      "message": "Eww! I suppose when it isn\u0027t defined everything is ignored and it becomes an unused var. Would this work: `defined(_trace_data.TraceMetadata.IsOpenCL)` ?",
+      "parentUuid": "8f6918b8_82bf37d6",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bb821af_c51d4562",
         "filename": "src/tests/perf_tests/ANGLEComputeTestCL.h",
         "patchSetId": 17
