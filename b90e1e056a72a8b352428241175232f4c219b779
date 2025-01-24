@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e934e087_05c85932",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/renderer11_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2537,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T21:51:12Z",
+      "side": 1,
+      "message": "`GetIntelDriverVersion` can be generalized to cover both intel and nvidia (it\u0027s the same code!), and then this becomes something like this, covering both the if and else:\n\n```\nANGLE_FEATURE_CONDITION(features, depthStencilBlitExtraCopy,\n                                  isNvidia \u0026\u0026 driverVersion \u003c angle::VersionTriple(13, 6882, 0));\n```\n\nI\u0027d rather someone else follow up though if they care, I can\u0027t test this.",
+      "range": {
+        "startLine": 2518,
+        "startChar": 0,
+        "endLine": 2537,
+        "endChar": 5
+      },
+      "revId": "b90e1e056a72a8b352428241175232f4c219b779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

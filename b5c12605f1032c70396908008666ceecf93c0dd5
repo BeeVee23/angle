@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a2bd5c_46cdbdbd",
+        "filename": "src/libANGLE/renderer/driver_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T21:51:12Z",
+      "side": 0,
+      "message": "Note: this change fixes a bug with parsing the version here, this should have been `\u003e\u003e 14`",
+      "revId": "b5c12605f1032c70396908008666ceecf93c0dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
