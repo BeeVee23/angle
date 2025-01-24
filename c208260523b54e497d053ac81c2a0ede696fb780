@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5ea0b9_c28292ea",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-24T16:22:54Z",
+      "side": 1,
+      "message": "nit: we usually use a scope instead, to make it obvious the region the mutex impacts.\n\nAlso, putting `ANGLE_TRACE_EVENT0` before the mutex lock makes sure the time spent waiting on the mutex is also included in the cost of this function; otherwise you\u0027ll see unexplained gaps in the trace.\n\n```suggestion\n    ANGLE_TRACE_EVENT0(\"gpu.angle\", \"CLCommandQueueVk::flush\");\n\n    QueueSerial lastSubmittedQueueSerial;\n    {\n        std::unique_lock\u003cstd::mutex\u003e ul(mCommandQueueMutex);\n\n        ANGLE_TRY(flushInternal());\n        lastSubmittedQueueSerial \u003d mLastSubmittedQueueSerial;\n    }\n```",
+      "range": {
+        "startLine": 1397,
+        "startChar": 0,
+        "endLine": 1404,
+        "endChar": 16
+      },
+      "revId": "c208260523b54e497d053ac81c2a0ede696fb780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
