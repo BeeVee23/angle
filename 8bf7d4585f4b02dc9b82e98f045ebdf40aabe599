@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a09d9b_b9e20395",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-24T18:14:21Z",
+      "side": 1,
+      "message": "This also appeared on S22 after this rolled:\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-s22-test/1984/overview\nhttps://chromium-swarm.appspot.com/task?id\u003d6e9de98e5b89a210\n```\nI 19:08:25.455  114.637s _RunTestsOnDevice(RFCT80DAE0P)  [ RUN      ] KHR-GLES32.core.texture_buffer.texture_buffer_max_size\nI 19:08:25.455  114.637s _RunTestsOnDevice(RFCT80DAE0P)  ../../src/tests/deqp_support/angle_deqp_gtest.cpp:53: Failure\nI 19:08:25.455  114.637s _RunTestsOnDevice(RFCT80DAE0P)  Failed\nI 19:08:25.456  114.637s _RunTestsOnDevice(RFCT80DAE0P)  vk_renderer.cpp:826 (DebugUtilsMessenger): [ UNASSIGNED-vkAllocateMemory-maxMemoryAllocationSize ] Validation Error: [ UNASSIGNED-vkAllocateMemory-maxMemoryAllocationSize ] | MessageID \u003d 0x9db21593 | vkAllocateMemory(): pAllocateInfo-\u003eallocationSize (2147485696) is larger than maxMemoryAllocationSize (2147483648). While this might work locally on your machine, there are many external factors each platform has that is used to determine this limit. You should receive VK_ERROR_OUT_OF_DEVICE_MEMORY from this call, but even if you do not, it is highly advised from all hardware vendors to not ignore this limit.\n```\n\nShould we promote it from MockICD to general skip?",
+      "range": {
+        "startLine": 347,
+        "startChar": 5,
+        "endLine": 347,
+        "endChar": 56
+      },
+      "revId": "8bf7d4585f4b02dc9b82e98f045ebdf40aabe599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
