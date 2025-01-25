@@ -40,6 +40,30 @@
       ],
       "revId": "99696e023698c9fcb0502ebb97bb574aa2cc01be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd96bb37_f826202a",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1524137
+      },
+      "writtenOn": "2025-01-25T01:45:56Z",
+      "side": 1,
+      "message": "Fix applied. Yeah, this is the fallback path that shouldn\u0027t be needed on any test bots, but definitely a good catch.",
+      "parentUuid": "4179aa45_5f348be1",
+      "range": {
+        "startLine": 721,
+        "startChar": 50,
+        "endLine": 721,
+        "endChar": 58
+      },
+      "revId": "99696e023698c9fcb0502ebb97bb574aa2cc01be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
