@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f4b54e_7fd8d3b4",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T02:59:38Z",
+      "side": 1,
+      "message": "I\u0027m not really sure if that matters, or why we even have a `subMinor`; I imagined if the version is `major.minor.subMinor.patch`, then what this class calls `subMinor` is really what we usually call `patch`, and what this class calls `patch` simply doesn\u0027t exist in most drivers.\n\nI\u0027d rather not break any assumptions outside ANGLE on this (like in Chromium) in this already tricky change.",
+      "parentUuid": "9aed19a9_cd75c6ae",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "46d2127c0b53132ed80a855a8f633076352ccd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4b6d844_ced466e3",
