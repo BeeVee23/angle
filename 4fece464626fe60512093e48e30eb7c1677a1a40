@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5883f492_dee5c10c",
+        "filename": "src/libGLESv2.gni",
+        "patchSetId": 20
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-25T00:25:39Z",
+      "side": 1,
+      "message": "Does it work using the existing variable?\n```\nif (angle_enable_cl) {\n  ...\n} else {\n  ...\n}\n```",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 1
+      },
+      "revId": "4fece464626fe60512093e48e30eb7c1677a1a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
