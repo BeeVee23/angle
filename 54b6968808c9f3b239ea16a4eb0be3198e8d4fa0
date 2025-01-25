@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8311fbe_cfc617cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3854903
+      },
+      "writtenOn": "2025-01-25T18:41:29Z",
+      "side": 1,
+      "message": "6187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max 6187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/61879816187981: Vulkan: Add max memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/6187981memory allocation size limit check | https://chromium-review.googlesource.com/c/angle/angle/+/6187981",
+      "revId": "54b6968808c9f3b239ea16a4eb0be3198e8d4fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
