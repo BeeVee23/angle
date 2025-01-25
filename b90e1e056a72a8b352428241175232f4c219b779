@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "944644f2_6d3e1aa0",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/renderer11_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2537,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T02:29:20Z",
+      "side": 1,
+      "message": "Ref",
+      "parentUuid": "e934e087_05c85932",
+      "range": {
+        "startLine": 2518,
+        "startChar": 0,
+        "endLine": 2537,
+        "endChar": 5
+      },
+      "revId": "b90e1e056a72a8b352428241175232f4c219b779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cc1968a_5c0616c3",
@@ -65,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18bf0590_b880bca1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4688,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T02:29:20Z",
+      "side": 1,
+      "message": "It\u0027s not unreachable, just that we don\u0027t look at the driver version for these other vendors. If we ever need it, we\u0027d need to add more cases here.",
+      "parentUuid": "4cc1968a_5c0616c3",
+      "range": {
+        "startLine": 4688,
+        "startChar": 4,
+        "endLine": 4688,
+        "endChar": 5
+      },
+      "revId": "b90e1e056a72a8b352428241175232f4c219b779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d9b5587_9ea7d019",
@@ -78,6 +126,30 @@
       "writtenOn": "2025-01-24T23:01:52Z",
       "side": 1,
       "message": "Question: For cases like Win/Intel, where there are only two fields, should there be a macro (\u003d 0 or NULL) used to show that the last field is not used for this driver? (Or a constructor that only uses two fields?)",
+      "range": {
+        "startLine": 5396,
+        "startChar": 82,
+        "endLine": 5396,
+        "endChar": 83
+      },
+      "revId": "b90e1e056a72a8b352428241175232f4c219b779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40d77c8_6e658177",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5396,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T02:29:20Z",
+      "side": 1,
+      "message": "I had a similar thought initially, but ultimately given the name is Version _Triple_, it made more sense to keep these as triplets.",
+      "parentUuid": "8d9b5587_9ea7d019",
       "range": {
         "startLine": 5396,
         "startChar": 82,

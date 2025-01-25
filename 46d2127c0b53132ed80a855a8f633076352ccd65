@@ -39,6 +39,30 @@
       },
       "revId": "46d2127c0b53132ed80a855a8f633076352ccd65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef72f8ac_fcb299ac",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/renderer11_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2536,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T02:29:20Z",
+      "side": 1,
+      "message": "Yes, this can be simplified (see Ref), but as I have no testing capability here I\u0027d rather someone else changes this in a follow up (again, see Ref).",
+      "parentUuid": "e4b6d844_ced466e3",
+      "range": {
+        "startLine": 2521,
+        "startChar": 0,
+        "endLine": 2536,
+        "endChar": 9
+      },
+      "revId": "46d2127c0b53132ed80a855a8f633076352ccd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
