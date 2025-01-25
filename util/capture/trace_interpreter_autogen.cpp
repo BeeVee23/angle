@@ -6374,6 +6374,11 @@ CallCapture ParseCallCapture(const Token &nameToken,
         ParamBuffer params = ParseParameters<decltype(InitializeReplay4)>(paramTokens, strings);
         return CallCapture("InitializeReplay4", std::move(params));
     }
+    if (strcmp(nameToken, "InitializeReplayCL") == 0)
+    {
+        ParamBuffer params = ParseParameters<decltype(InitializeReplayCL)>(paramTokens, strings);
+        return CallCapture("InitializeReplayCL", std::move(params));
+    }
     if (strcmp(nameToken, "MapBufferOES") == 0)
     {
         ParamBuffer params = ParseParameters<decltype(MapBufferOES)>(paramTokens, strings);
@@ -6428,6 +6433,18 @@ CallCapture ParseCallCapture(const Token &nameToken,
     {
         ParamBuffer params = ParseParameters<decltype(UpdateBufferID)>(paramTokens, strings);
         return CallCapture("UpdateBufferID", std::move(params));
+    }
+    if (strcmp(nameToken, "UpdateCLContextPropertiesNoPlatform") == 0)
+    {
+        ParamBuffer params =
+            ParseParameters<decltype(UpdateCLContextPropertiesNoPlatform)>(paramTokens, strings);
+        return CallCapture("UpdateCLContextPropertiesNoPlatform", std::move(params));
+    }
+    if (strcmp(nameToken, "UpdateCLContextPropertiesWithPlatform") == 0)
+    {
+        ParamBuffer params =
+            ParseParameters<decltype(UpdateCLContextPropertiesWithPlatform)>(paramTokens, strings);
+        return CallCapture("UpdateCLContextPropertiesWithPlatform", std::move(params));
     }
     if (strcmp(nameToken, "UpdateClientArrayPointer") == 0)
     {
@@ -6588,6 +6605,14 @@ void DispatchCallCapture(Fn *fn, const Captures &cap)
           Arg<Fn, 5>(cap), Arg<Fn, 6>(cap), Arg<Fn, 7>(cap));
 }
 
+template <typename Fn, EnableIfNArgs<Fn, 13> = 0>
+void DispatchCallCapture(Fn *fn, const Captures &cap)
+{
+    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap), Arg<Fn, 4>(cap),
+          Arg<Fn, 5>(cap), Arg<Fn, 6>(cap), Arg<Fn, 7>(cap), Arg<Fn, 8>(cap), Arg<Fn, 9>(cap),
+          Arg<Fn, 10>(cap), Arg<Fn, 11>(cap), Arg<Fn, 12>(cap));
+}
+
 template <typename Fn, EnableIfNArgs<Fn, 16> = 0>
 void DispatchCallCapture(Fn *fn, const Captures &cap)
 {
@@ -6726,6 +6751,11 @@ void ReplayCustomFunctionCall(const CallCapture &call, const TraceFunctionMap &c
         DispatchCallCapture(InitializeReplay4, captures);
         return;
     }
+    if (call.customFunctionName == "InitializeReplayCL")
+    {
+        DispatchCallCapture(InitializeReplayCL, captures);
+        return;
+    }
     if (call.customFunctionName == "MapBufferOES")
     {
         DispatchCallCapture(MapBufferOES, captures);
@@ -6779,6 +6809,16 @@ void ReplayCustomFunctionCall(const CallCapture &call, const TraceFunctionMap &c
     if (call.customFunctionName == "UpdateBufferID")
     {
         DispatchCallCapture(UpdateBufferID, captures);
+        return;
+    }
+    if (call.customFunctionName == "UpdateCLContextPropertiesNoPlatform")
+    {
+        DispatchCallCapture(UpdateCLContextPropertiesNoPlatform, captures);
+        return;
+    }
+    if (call.customFunctionName == "UpdateCLContextPropertiesWithPlatform")
+    {
+        DispatchCallCapture(UpdateCLContextPropertiesWithPlatform, captures);
         return;
     }
     if (call.customFunctionName == "UpdateClientArrayPointer")
