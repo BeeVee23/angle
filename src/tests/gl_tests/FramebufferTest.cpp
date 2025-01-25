@@ -4471,6 +4471,121 @@ void main()
     ASSERT_GL_NO_ERROR();
 }
 
+// Test that using depth test on framebuffer without attachments works.
+TEST_P(FramebufferTest_ES31, FBODepthTestWithNoAttachment)
+{
+    constexpr GLint kWidth  = 16;
+    constexpr GLint kHeight = 16;
+    constexpr float kData[] = {
+        1.0f, 1.0f, 1.0f, -1.0f, -1.0f, 1.0f, -1.0f, 1.0f, 1.0f, -1.0f, -1.0f, -1.0f,
+    };
+
+    GLFramebuffer fbo;
+    GLVertexArray vertexArray;
+    GLBuffer vertexBuffer;
+    GLQuery query;
+
+    // Initialize FBO with no attachments.
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fbo);
+    glFramebufferParameteri(GL_DRAW_FRAMEBUFFER, GL_FRAMEBUFFER_DEFAULT_WIDTH, kWidth);
+    glFramebufferParameteri(GL_DRAW_FRAMEBUFFER, GL_FRAMEBUFFER_DEFAULT_HEIGHT, kHeight);
+    glFramebufferParameteri(GL_DRAW_FRAMEBUFFER, GL_FRAMEBUFFER_DEFAULT_SAMPLES, 0);
+    EXPECT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER));
+
+    constexpr char kVS1[] =
+        "#version 310 es\n"
+        "in layout(location = 0) highp vec2 a_position;\n\n"
+        "void main()\n"
+        "{\n"
+        "    gl_Position = vec4(a_position, 0.0, 1.0);\n"
+        "}\n";
+    constexpr char kFS1[] =
+        "#version 310 es\n"
+        "out layout(location = 0) mediump vec4 f_color;\n\n"
+        "void main()\n"
+        "{\n"
+        "    f_color = vec4(1.0, 0.5, 0.25, 1.0);\n"
+        "}\n";
+
+    ANGLE_GL_PROGRAM(program1, kVS1, kFS1);
+    glUseProgram(program1);
+
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_ALWAYS);
+    glViewport(0, 0, kWidth, kHeight);
+
+    // The depth test should pass.
+    glBindVertexArray(vertexArray);
+    glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(kData), kData, GL_STATIC_DRAW);
+
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 2, GL_FLOAT, false, 0, nullptr);
+
+    glBeginQuery(GL_ANY_SAMPLES_PASSED, query);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    glEndQuery(GL_ANY_SAMPLES_PASSED);
+
+    // The depth test should pass.
+    GLuint passed = 0;
+    glGetQueryObjectuiv(query, GL_QUERY_RESULT, &passed);
+    EXPECT_EQ(static_cast<GLint>(passed), 1);
+
+    // Checking with discard
+    constexpr char kVS2[] =
+        "#version 310 es\n"
+        "in layout(location = 0) highp vec2 a_position;\n\n"
+        "void main()\n"
+        "{\n"
+        "    gl_Position = vec4(a_position, 0.0, 1.0);\n"
+        "}\n";
+    constexpr char kFS2[] =
+        "#version 310 es\n"
+        "uniform layout(location = 0) highp ivec2 u_expectedSize;\n"
+        "out layout(location = 0) mediump vec4 f_color;\n\n"
+        "void main()\n"
+        "{\n"
+        "    if (ivec2(gl_FragCoord.xy) != u_expectedSize) discard;\n"
+        "    f_color = vec4(1.0, 0.5, 0.25, 1.0);\n"
+        "}\n";
+
+    ANGLE_GL_PROGRAM(program2, kVS2, kFS2);
+    glUseProgram(program2);
+
+    // Oversized viewport so that it will not accidentally limit us to the correct size.
+    glViewport(0, 0, kWidth * 2, kHeight * 2);
+
+    // Inside should pass the depth test
+    glUniform2i(0, kWidth - 1, kHeight - 1);
+    glBeginQuery(GL_ANY_SAMPLES_PASSED, query);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    glEndQuery(GL_ANY_SAMPLES_PASSED);
+
+    GLuint insidePassed = 0;
+    glGetQueryObjectuiv(query, GL_QUERY_RESULT, &insidePassed);
+    EXPECT_EQ(static_cast<GLint>(insidePassed), 1);
+
+    // Outside X should fail the depth test
+    glUniform2i(0, kWidth, kHeight - 1);
+    glBeginQuery(GL_ANY_SAMPLES_PASSED, query);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    glEndQuery(GL_ANY_SAMPLES_PASSED);
+
+    GLuint outsideXPassed = 0;
+    glGetQueryObjectuiv(query, GL_QUERY_RESULT, &outsideXPassed);
+    EXPECT_EQ(static_cast<GLint>(outsideXPassed), 0);
+
+    // Outside Y should fail the depth test
+    glUniform2i(0, kWidth - 1, kHeight);
+    glBeginQuery(GL_ANY_SAMPLES_PASSED, query);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    glEndQuery(GL_ANY_SAMPLES_PASSED);
+
+    GLuint outsideYPassed = 0;
+    glGetQueryObjectuiv(query, GL_QUERY_RESULT, &outsideYPassed);
+    EXPECT_EQ(static_cast<GLint>(outsideYPassed), 0);
+}
+
 // Test that changing framebuffer attachment count and its' default width and height work properly
 TEST_P(FramebufferTest_ES31, ChangeFBOSizeAndAttachmentsCount)
 {
