@@ -112,6 +112,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d704848a_8a8125c5",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T03:14:37Z",
+      "side": 1,
+      "message": "(reworked)",
+      "parentUuid": "3332ab60_0c732b1a",
+      "range": {
+        "startLine": 3760,
+        "startChar": 8,
+        "endLine": 3760,
+        "endChar": 46
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de757455_dddc2861",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T03:14:37Z",
+      "side": 1,
+      "message": "(reworked)",
+      "parentUuid": "f7bfcdce_f09f4987",
+      "range": {
+        "startLine": 3760,
+        "startChar": 18,
+        "endLine": 3760,
+        "endChar": 46
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b2d5c6d_468cbb20",
@@ -173,6 +221,30 @@
       "side": 1,
       "message": "#REF_ContextVk.cpp_line_8827\n\nRight, the crux is your bullet point #1 here, which I think you can avoid it with:\n\n\u003e I also considered putting what the constructor does in ImageHelper::barrierImpl and family (where layouts are applied), which turned into an even bigger mess of piping ContextVk to the innards of Vulkan helpers.\n\nMaybe instead of put the list into ContextVk, store it in CommandBufferHelper object? That should solve the bigger mess problem of piping ContextVk to helpers. I think what I was ensvisioning is similar to what you described here.",
       "parentUuid": "7c97a9c1_f7c56e71",
+      "range": {
+        "startLine": 8827,
+        "startChar": 0,
+        "endLine": 8827,
+        "endChar": 54
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56850f07_c34944b9",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8827,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T03:14:37Z",
+      "side": 1,
+      "message": "(reworked)",
+      "parentUuid": "9d3ec1d8_01f59980",
       "range": {
         "startLine": 8827,
         "startChar": 0,
@@ -254,6 +326,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfae27d_72d39c57",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T03:14:37Z",
+      "side": 1,
+      "message": "Reworked the change",
+      "parentUuid": "120d03fe_2d065242",
+      "range": {
+        "startLine": 1653,
+        "startChar": 0,
+        "endLine": 1657,
+        "endChar": 0
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e00718dd_60b60be9",
@@ -315,6 +411,30 @@
       "side": 1,
       "message": "mIsForeignImage sounds good to me too",
       "parentUuid": "a4d58b7b_7117365b",
+      "range": {
+        "startLine": 3328,
+        "startChar": 9,
+        "endLine": 3328,
+        "endChar": 19
+      },
+      "revId": "04a12d8f45ec12edcec4e9b59f5e2c777caadeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ebfb7e_a21ee3a2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3328,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T03:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a71e558_4c24d12c",
       "range": {
         "startLine": 3328,
         "startChar": 9,
