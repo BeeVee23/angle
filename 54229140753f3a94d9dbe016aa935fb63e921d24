@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89640df7_1234dbfd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T03:13:00Z",
+      "side": 1,
+      "message": "I don\u0027t see this constructor implemented, I was looking for it to mention somewhere the padding better be init to 0.",
+      "revId": "54229140753f3a94d9dbe016aa935fb63e921d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d785184c_4c641a58",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T03:13:00Z",
+      "side": 1,
+      "message": "```suggestion\n    char mPadding[7];\n```",
+      "revId": "54229140753f3a94d9dbe016aa935fb63e921d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
