@@ -334,6 +334,11 @@ QualcommDriverVersion ParseQualcommVulkanDriverVersion(uint32_t driverVersion)
     return ParseGenericVulkanDriverVersion(driverVersion);
 }
 
+SamsungDriverVersion ParseSamsungVulkanDriverVersion(uint32_t driverVersion)
+{
+    return ParseGenericVulkanDriverVersion(driverVersion);
+}
+
 int GetAndroidSDKVersion()
 {
     std::string androidSdkLevel;

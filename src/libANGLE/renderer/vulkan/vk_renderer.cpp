@@ -4765,6 +4765,10 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     const IntelDriverVersion intelDriverVersion =
         ParseIntelWindowsDriverVersion(mPhysicalDeviceProperties.driverVersion);
 
+    // Parse the Samsung driver version.
+    const SamsungDriverVersion samsungDriverVersion =
+        ParseSamsungVulkanDriverVersion(mPhysicalDeviceProperties.driverVersion);
+
     // Distinguish between the mesa and proprietary drivers
     const bool isRADV = IsRADV(mPhysicalDeviceProperties.vendorID, mDriverProperties.driverID,
                                mPhysicalDeviceProperties.deviceName);
@@ -5556,10 +5560,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
             mExtendedDynamicState2Features.extendedDynamicState2LogicOp == VK_TRUE &&
             !(IsLinux() && isIntel && isMesaLessThan22_2) && !(IsAndroid() && isGalaxyS23));
 
-    // Samsung Vulkan driver with API level < 1.3.244 has a bug in imageless framebuffer support.
-    // http://issuetracker.google.com/42266906
+    // Older Samsung drivers with version < 24.0.0 have a bug in imageless framebuffer support.
     const bool isSamsungDriverWithImagelessFramebufferBug =
-        isSamsung && mPhysicalDeviceProperties.apiVersion < VK_MAKE_VERSION(1, 3, 244);
+        isSamsung && samsungDriverVersion < SamsungDriverVersion(24, 0, 0);
     // Qualcomm with imageless framebuffers, vkCreateFramebuffer loops forever.
     // http://issuetracker.google.com/369693310
     const bool isQualcommWithImagelessFramebufferBug =

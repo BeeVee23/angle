@@ -206,6 +206,9 @@ ARMDriverVersion ParseARMVulkanDriverVersion(uint32_t driverVersion);
 using QualcommDriverVersion = angle::VersionTriple;
 QualcommDriverVersion ParseQualcommVulkanDriverVersion(uint32_t driverVersion);
 
+using SamsungDriverVersion = angle::VersionTriple;
+SamsungDriverVersion ParseSamsungVulkanDriverVersion(uint32_t driverVersion);
+
 // Platform helpers
 using angle::IsAndroid;
 using angle::IsApple;
