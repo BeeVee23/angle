@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d77bc2_e8918655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T02:48:04Z",
+      "side": 1,
+      "message": "I\u0027m reworking this stuff here: https://chromium-review.googlesource.com/c/angle/angle/+/6199184\n\nLet\u0027s follow up after that lands. In the meantime, feel free to take a look at that change, see if you spot any mistakes 😊",
+      "revId": "430f8abe2f371973d325cc232a1cf2fea30b9cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
