@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea49a68c_64144298",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-01-25T04:47:38Z",
+      "side": 1,
+      "message": "\u003e why we even have a subMinor\n\nonly nvidia uses this?\n\nsematically speaking, in the comparison operator overrides you will then be comparing `subMinor` and `patch`?\n\nhow will this handle cases where a bug has been fixed between 2 drivers that differ only in their patch versions?",
+      "parentUuid": "65f4b54e_7fd8d3b4",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "46d2127c0b53132ed80a855a8f633076352ccd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4b6d844_ced466e3",
