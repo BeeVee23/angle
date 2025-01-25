@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3936193f_36c8eacb",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-25T19:46:00Z",
+      "side": 1,
+      "message": "\u003e how will this handle cases where a bug has been fixed between 2 drivers that differ only in their patch versions?\n\nThat would be a question for when that happens 😊 So far, our driver version checks are so coarse, the patch doesn\u0027t even come into the equation! But anyway, for all intents and purposes, this is the `patch` version for most drivers except nvidia right? Not too worried about that (they get updates, unlike Android 😐)",
+      "parentUuid": "ea49a68c_64144298",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "46d2127c0b53132ed80a855a8f633076352ccd65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4b6d844_ced466e3",
