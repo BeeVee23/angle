@@ -67,6 +67,7 @@
 #        include <dxgi.h>
 #        include <dxgi1_2.h>
 #        include <dxgi1_4.h>
+#        include <dxgi1_6.h>
 #    endif
 
 #    if defined(ANGLE_ENABLE_D3D9) || defined(ANGLE_ENABLE_D3D11)

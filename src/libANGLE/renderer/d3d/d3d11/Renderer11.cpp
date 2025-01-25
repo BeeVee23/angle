@@ -707,12 +707,23 @@ egl::Error Renderer11::initializeDXGIAdapter()
     }
     else
     {
+        bool useFactory6 = true;
+        angle::ComPtr<IDXGIFactory6> factory6;
         angle::ComPtr<IDXGIFactory1> factory;
-        HRESULT hr = CreateDXGIFactory1(IID_PPV_ARGS(&factory));
+        HRESULT hr = CreateDXGIFactory1(IID_PPV_ARGS(&factory6));
         if (FAILED(hr))
         {
-            return egl::EglNotInitialized(D3D11_INIT_OTHER_ERROR)
-                   << "Could not create DXGI factory";
+            useFactory6 = false;
+        }
+
+        if (!useFactory6)
+        {
+            hr = CreateDXGIFactory1(IID_PPV_ARGS(&factory6));
+            if (FAILED(hr))
+            {
+                return egl::EglNotInitialized(D3D11_INIT_OTHER_ERROR)
+                       << "Could not create DXGI factory";
+            }
         }
 
         // If the developer requests a specific adapter, honor their request regardless of the value
@@ -732,7 +743,8 @@ egl::Error Renderer11::initializeDXGIAdapter()
         if (high != 0 || low != 0)
         {
             angle::ComPtr<IDXGIAdapter> temp;
-            for (UINT i = 0; SUCCEEDED(factory->EnumAdapters(i, &temp)); i++)
+            for (UINT i = 0; SUCCEEDED((useFactory6 ? factory6 : factory)->EnumAdapters(i, &temp));
+                 i++)
             {
                 DXGI_ADAPTER_DESC desc;
                 if (SUCCEEDED(temp->GetDesc(&desc)))
@@ -762,7 +774,15 @@ egl::Error Renderer11::initializeDXGIAdapter()
         // allow D3D11CreateDevice to pick the adapter by passing it the driver type.
         if (!mDxgiAdapter && mRequestedDriverType == D3D_DRIVER_TYPE_HARDWARE)
         {
-            hr = factory->EnumAdapters(0, &mDxgiAdapter);
+            if (useFactory6)
+            {
+                hr = factory6->EnumAdapterByGpuPreference(0, DXGI_GPU_PREFERENCE_MINIMUM_POWER,
+                                                          IID_IDXGIAdapter, &mDxgiAdapter);
+            }
+            else
+            {
+                hr = factory->EnumAdapters(0, &mDxgiAdapter);
+            }
             if (FAILED(hr))
             {
                 return egl::EglNotInitialized(D3D11_INIT_OTHER_ERROR)
