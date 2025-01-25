@@ -22,6 +22,30 @@
       },
       "revId": "4fece464626fe60512093e48e30eb7c1677a1a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a27ebc_ff73f579",
+        "filename": "src/libGLESv2.gni",
+        "patchSetId": 20
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-25T00:37:40Z",
+      "side": 1,
+      "message": "Why are we trying to separate it in this way? I understand that right now we want separation between GL and CL, but I feel like explicitly separating like how you\u0027re saying will become annoying when CL will be enabled \"by default\" in the future. (Maybe not actually by default, but it will be normal to have CL enabled). You\u0027ll have to turn off CL to be able to use GL capture?",
+      "parentUuid": "5883f492_dee5c10c",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 1
+      },
+      "revId": "4fece464626fe60512093e48e30eb7c1677a1a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
