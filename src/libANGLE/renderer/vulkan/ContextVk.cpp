@@ -3309,9 +3309,11 @@ angle::Result ContextVk::handleDirtyGraphicsDynamicDepthTestEnable(
     const gl::DepthStencilState depthStencilState = mState.getDepthStencilState();
     gl::Framebuffer *drawFramebuffer              = mState.getDrawFramebuffer();
 
-    // Only enable the depth test if the draw framebuffer has a depth buffer.
+    // Only enable the depth test if the draw framebuffer has a depth buffer, or when the depth
+    // function is always.
+    bool isAlways = depthStencilState.depthFunc == GL_ALWAYS;
     mRenderPassCommandBuffer->setDepthTestEnable(depthStencilState.depthTest &&
-                                                 drawFramebuffer->hasDepth());
+                                                 (drawFramebuffer->hasDepth() || isAlways));
     return angle::Result::Continue;
 }
 
