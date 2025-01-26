@@ -1125,7 +1125,8 @@ angle::Result TextureMtl::createViewFromBaseToMaxLevel()
 {
     ASSERT(mNativeTextureStorage);
     uint32_t maxLevel =
-        std::min(mNativeTextureStorage->getMaxSupportedGLLevel(), mState.getEffectiveMaxLevel());
+        std::min(mNativeTextureStorage->getMaxSupportedGLLevel(),
+                 std::max(mState.getEffectiveMaxLevel(), mState.getEffectiveBaseLevel()));
 
     mtl::TextureRef nativeViewFromBaseToMaxLevelRef;
     if (maxLevel == mNativeTextureStorage->getMaxSupportedGLLevel() &&
