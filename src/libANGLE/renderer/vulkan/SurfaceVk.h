@@ -469,7 +469,6 @@ class WindowSurfaceVk : public SurfaceVk
     // Cached information used to recreate swapchains.
     vk::PresentMode mSwapchainPresentMode;                      // Current swapchain mode
     std::atomic<vk::PresentMode> mDesiredSwapchainPresentMode;  // Desired swapchain mode
-    uint32_t mMinImageCount;
     VkSurfaceTransformFlagBitsKHR mPreTransform;
     VkSurfaceTransformFlagBitsKHR mEmulatedPreTransform;
     VkCompositeAlphaFlagBitsKHR mCompositeAlpha;
