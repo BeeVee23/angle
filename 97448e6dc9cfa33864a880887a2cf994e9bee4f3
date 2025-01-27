@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "105a17d2_c714a3bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-27T14:42:23Z",
+      "side": 1,
+      "message": "We also have `setAutoRefreshEnabled()` that updates the `mDesiredSwapchainPresentMode` which is then checked in `present()`.\n\nIf ignore the above, I still do not know how to make it obsolete. We can\u0027t recreate the swapchain at the time the front-end detects a change on swap, because we need to present the image first.\n\nEven if there is a possibility to remove `mDesiredSwapchainPresentMode` member, IMO it should be done in a separate CL.",
+      "parentUuid": "e872a0c7_4fdc6b9d",
+      "revId": "97448e6dc9cfa33864a880887a2cf994e9bee4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2be6cf11_254b1f9e",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.h",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-24T17:57:18Z",
       "side": 1,
       "message": "nit: we don\u0027t normally overload functions, makes search harder. You can call this `setDesiredSwapInterval`",
+      "revId": "97448e6dc9cfa33864a880887a2cf994e9bee4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebce9a40_187104bd",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-01-27T14:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2be6cf11_254b1f9e",
       "revId": "97448e6dc9cfa33864a880887a2cf994e9bee4f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
