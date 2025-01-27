@@ -70,6 +70,24 @@
       "parentUuid": "08a5db54_a89dba12",
       "revId": "2a781c17750a19b8772f8c7c8190d916d199fa0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2120171_99550c3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-27T18:05:58Z",
+      "side": 1,
+      "message": "\u003e No, cache change absolutely impacts functionality. Incorrect reuse of compute pipeline objects \n\nUnderstood, so we didnt bypass the caching here yet.",
+      "parentUuid": "28e2ea57_d6a5a585",
+      "revId": "2a781c17750a19b8772f8c7c8190d916d199fa0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
