@@ -46,6 +46,30 @@
       },
       "revId": "4fece464626fe60512093e48e30eb7c1677a1a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861df82e_ed73d089",
+        "filename": "src/libGLESv2.gni",
+        "patchSetId": 20
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-27T16:15:38Z",
+      "side": 1,
+      "message": "That\u0027s fair, we don\u0027t want to prevent using both at the same time, even though I don\u0027t think that\u0027s on the near horizon.  Let\u0027s not introduce a GL flag though, we can go back to what you had in Patchset 17 (although I like that it forced you to move more things to FrameCaptureCommon):\n```\nif (angle_enable_cl) {\n  libangle_capture_sources +\u003d [\n    \"src/libANGLE/capture/FrameCaptureCL.cpp\",\n    \"src/libANGLE/capture/capture_cl_autogen.cpp\",\n    \"src/libANGLE/capture/capture_cl_params.cpp\",\n  ]\n}\n```",
+      "parentUuid": "c9a27ebc_ff73f579",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 1
+      },
+      "revId": "4fece464626fe60512093e48e30eb7c1677a1a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
