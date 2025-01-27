@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6838a05_9fab97ef",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-27T16:22:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "89640df7_1234dbfd",
+      "revId": "54229140753f3a94d9dbe016aa935fb63e921d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d785184c_4c641a58",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-25T03:13:00Z",
       "side": 1,
       "message": "```suggestion\n    char mPadding[7];\n```",
+      "revId": "54229140753f3a94d9dbe016aa935fb63e921d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "618a5d90_365fa44b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-27T16:22:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d785184c_4c641a58",
       "revId": "54229140753f3a94d9dbe016aa935fb63e921d24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -281,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6cb9a58_b4a2a1e8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8041,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-27T16:22:29Z",
+      "side": 1,
+      "message": "\u003e Sorry I meant, does it get reported as part of some overall stats/counters.\n\nNo, I would need to update the `ANGLE_VK_PERF_COUNTERS_X` in `angleutils.h` to include this field.\nSince this can also be applied to gfx pipe cache as well, I\u0027m thinking this should be a separate task to implement and hook up (if we want to).\nUpdated the original code this thread was referring to, done/closing.",
+      "parentUuid": "ee68e866_e6abd775",
+      "range": {
+        "startLine": 8033,
+        "startChar": 0,
+        "endLine": 8041,
+        "endChar": 9
+      },
+      "revId": "55404c84a2254b841a67ffe28797353302188f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e3c9e8a_64efd2cc",
