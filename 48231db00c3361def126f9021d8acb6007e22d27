@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b908e49_788a70e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-27T19:10:24Z",
+      "side": 1,
+      "message": "Nice work!",
+      "revId": "48231db00c3361def126f9021d8acb6007e22d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7131e6f6_2ab2202b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-27T19:10:24Z",
+      "side": 1,
+      "message": "Suggest to add asssertion that mForeignImagesInUse is empty.",
+      "range": {
+        "startLine": 1476,
+        "startChar": 0,
+        "endLine": 1476,
+        "endChar": 30
+      },
+      "revId": "48231db00c3361def126f9021d8acb6007e22d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c91535fc_01d92f40",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-27T19:10:24Z",
+      "side": 1,
+      "message": "Nit: suggest to add mImagesToTransitionToForeign.reserve(mForeignImagesInUse.size() + mImagesToTransitionToForeign.size()) to avoid storage resize introduced data copy.",
+      "range": {
+        "startLine": 1505,
+        "startChar": 8,
+        "endLine": 1505,
+        "endChar": 28
+      },
+      "revId": "48231db00c3361def126f9021d8acb6007e22d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04957ef9_03af9464",
+        "filename": "src/libANGLE/renderer/vulkan/vk_resource.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-27T19:10:24Z",
+      "side": 1,
+      "message": "This no longer needed right?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "revId": "48231db00c3361def126f9021d8acb6007e22d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
