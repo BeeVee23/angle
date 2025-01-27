@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa76837e_30870b35",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 7608,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-27T16:59:38Z",
+      "side": 1,
+      "message": "I think it actually doesn\u0027t matter. If you did not call mCurrentEvent.release(), what happens is that next time when you use this image, it will release it since we always force to pipelineBarrier when there is queue switch. But for simplicity it is better just call release here.",
+      "range": {
+        "startLine": 7608,
+        "startChar": 0,
+        "endLine": 7608,
+        "endChar": 50
+      },
+      "revId": "be0f8e1cc91751e53f732a7ded6dbd1d58a9ff37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
