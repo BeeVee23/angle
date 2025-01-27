@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6467ad4_5b9be959",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 7584,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-27T18:16:43Z",
+      "side": 1,
+      "message": "There probably isn an easier way to hook up this: The image *must* always go through layout change at first use (because we always transit into foreign at end of submisison), right? Then you could simply call context-\u003eonForeignImageUse(this) from ImageHelper::updateLayoutAndBarrier() and ImageHelper::ImageHelper::barrierImpl() where we do the queue transition. Those two functions already taking Context argument and already checking queue change.",
+      "range": {
+        "startLine": 7584,
+        "startChar": 0,
+        "endLine": 7584,
+        "endChar": 41
+      },
+      "revId": "00d90250a0dfaa63cf3831e3c6e23afad157323b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
