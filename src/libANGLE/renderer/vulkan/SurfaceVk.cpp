@@ -120,6 +120,13 @@ uint32_t GetMinImageCount(vk::Renderer *renderer,
     // - On fifo, we use at least three images.  Triple-buffering allows us to present an image,
     //   have one in the queue, and record in another.  Note: on certain configurations (windows +
     //   nvidia + windowed mode), we could get away with a smaller number.
+    // - On shared, we always use single image.
+
+    if (presentMode == vk::PresentMode::SharedDemandRefreshKHR ||
+        presentMode == vk::PresentMode::SharedContinuousRefreshKHR)
+    {
+        return 1;
+    }
 
     // For simplicity, we always allocate at least three images, unless double buffer FIFO is
     // specifically preferred.
@@ -967,7 +974,6 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
       mLastSwapchain(VK_NULL_HANDLE),
       mSwapchainPresentMode(vk::PresentMode::FifoKHR),
       mDesiredSwapchainPresentMode(vk::PresentMode::FifoKHR),
-      mMinImageCount(0),
       mPreTransform(VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR),
       mEmulatedPreTransform(VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR),
       mCompositeAlpha(VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR),
@@ -1674,16 +1680,17 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
         swapchainInfo.flags |= VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_EXT;
     }
 
+    VkPhysicalDeviceSurfaceInfo2KHR surfaceInfo2 = {};
+    VkSurfacePresentModeEXT surfacePresentMode   = {};
+
     // Get the list of compatible present modes to avoid unnecessary swapchain recreation.
     if (renderer->getFeatures().supportsSurfaceMaintenance1.enabled)
     {
-        VkPhysicalDeviceSurfaceInfo2KHR surfaceInfo2 = {};
         surfaceInfo2.sType   = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SURFACE_INFO_2_KHR;
         surfaceInfo2.surface = mSurface;
 
-        VkSurfacePresentModeEXT surfacePresentMode = {};
-        surfacePresentMode.sType                   = VK_STRUCTURE_TYPE_SURFACE_PRESENT_MODE_EXT;
-        surfacePresentMode.presentMode             = swapchainInfo.presentMode;
+        surfacePresentMode.sType       = VK_STRUCTURE_TYPE_SURFACE_PRESENT_MODE_EXT;
+        surfacePresentMode.presentMode = swapchainInfo.presentMode;
         vk::AddToPNextChain(&surfaceInfo2, &surfacePresentMode);
 
         VkSurfaceCapabilities2KHR surfaceCaps2 = {};
@@ -1731,8 +1738,8 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
         mSurfaceCaps   = surfaceCaps2.surfaceCapabilities;
     }
 
-    mMinImageCount              = GetMinImageCount(renderer, mSurfaceCaps, mSwapchainPresentMode);
-    swapchainInfo.minImageCount = mMinImageCount;
+    uint32_t minImageCount      = GetMinImageCount(renderer, mSurfaceCaps, mSwapchainPresentMode);
+    swapchainInfo.minImageCount = minImageCount;
 
     VkSwapchainPresentModesCreateInfoEXT compatibleModesInfo = {};
     if (renderer->getFeatures().supportsSwapchainMaintenance1.enabled &&
@@ -1753,16 +1760,12 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
         mCompatiblePresentModes[0] = swapchainInfo.presentMode;
     }
 
-    if (isSharedPresentMode())
+    // This feature is by default disabled, and only affects Android platform wsi behavior
+    // transparent to angle internal tracking for shared present.
+    if (renderer->getFeatures().forceContinuousRefreshOnSharedPresent.enabled &&
+        isSharedPresentMode())
     {
-        swapchainInfo.minImageCount = 1;
-
-        // This feature is by default disabled, and only affects Android platform wsi behavior
-        // transparent to angle internal tracking for shared present.
-        if (renderer->getFeatures().forceContinuousRefreshOnSharedPresent.enabled)
-        {
-            swapchainInfo.presentMode = VK_PRESENT_MODE_SHARED_CONTINUOUS_REFRESH_KHR;
-        }
+        swapchainInfo.presentMode = VK_PRESENT_MODE_SHARED_CONTINUOUS_REFRESH_KHR;
     }
 
     // Old swapchain is retired regardless if the below call fails or not.
@@ -1773,6 +1776,39 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
     VkSwapchainKHR newSwapChain = VK_NULL_HANDLE;
     ANGLE_VK_TRY(context, vkCreateSwapchainKHR(device, &swapchainInfo, nullptr, &newSwapChain));
     mLastSwapchain        = newSwapChain;
+
+    // It is observed on Android, that |minImageCount| may be changed after swapchain create.
+    // Query surface capabilities again to check if it is the case.
+    if (renderer->getFeatures().supportsSwapchainMaintenance1.enabled)
+    {
+        VkSurfaceCapabilities2KHR surfaceCaps2 = {};
+        surfaceCaps2.sType                     = VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_2_KHR;
+        ANGLE_VK_TRY(context, vkGetPhysicalDeviceSurfaceCapabilities2KHR(
+                                  renderer->getPhysicalDevice(), &surfaceInfo2, &surfaceCaps2));
+        mSurfaceCaps = surfaceCaps2.surfaceCapabilities;
+    }
+    else
+    {
+        ANGLE_VK_TRY(context, vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
+                                  renderer->getPhysicalDevice(), mSurface, &mSurfaceCaps));
+    }
+
+    // Recreate the swapchain immediately if |minImageCount| has indeed changed.
+    minImageCount = GetMinImageCount(renderer, mSurfaceCaps, mSwapchainPresentMode);
+    if (minImageCount != swapchainInfo.minImageCount)
+    {
+        // Update |minImageCount| and use |mLastSwapchain| as an old swapchain.
+        swapchainInfo.minImageCount = minImageCount;
+        swapchainInfo.oldSwapchain  = mLastSwapchain;
+        // Create new swapchain.
+        VkResult result = vkCreateSwapchainKHR(device, &swapchainInfo, nullptr, &newSwapChain);
+        // Immediately destroy |mLastSwapchain| (now old).
+        vkDestroySwapchainKHR(device, mLastSwapchain, nullptr);
+        mLastSwapchain = VK_NULL_HANDLE;
+        // Update |mLastSwapchain| if recreate is successful.
+        ANGLE_VK_TRY(context, result);
+        mLastSwapchain = newSwapChain;
+    }
 
     // If frame timestamp was enabled for the surface, [re]enable it when [re]creating the swapchain
     if (renderer->getFeatures().supportsTimestampSurfaceAttribute.enabled &&
@@ -1897,30 +1933,9 @@ angle::Result WindowSurfaceVk::queryAndAdjustSurfaceCaps(ContextVk *contextVk,
     vk::Renderer *renderer                 = contextVk->getRenderer();
     const VkPhysicalDevice &physicalDevice = renderer->getPhysicalDevice();
 
-    if (renderer->getFeatures().supportsSwapchainMaintenance1.enabled)
-    {
-        VkPhysicalDeviceSurfaceInfo2KHR surfaceInfo2 = {};
-        surfaceInfo2.sType   = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SURFACE_INFO_2_KHR;
-        surfaceInfo2.surface = mSurface;
-
-        VkSurfacePresentModeEXT surfacePresentMode = {};
-        surfacePresentMode.sType                   = VK_STRUCTURE_TYPE_SURFACE_PRESENT_MODE_EXT;
-        surfacePresentMode.presentMode =
-            vk::ConvertPresentModeToVkPresentMode(getDesiredSwapchainPresentMode());
-        vk::AddToPNextChain(&surfaceInfo2, &surfacePresentMode);
-
-        VkSurfaceCapabilities2KHR surfaceCaps2 = {};
-        surfaceCaps2.sType                     = VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_2_KHR;
-
-        ANGLE_VK_TRY(contextVk, vkGetPhysicalDeviceSurfaceCapabilities2KHR(
-                                    renderer->getPhysicalDevice(), &surfaceInfo2, &surfaceCaps2));
-        *surfaceCaps = surfaceCaps2.surfaceCapabilities;
-    }
-    else
-    {
-        ANGLE_VK_TRY(contextVk, vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, mSurface,
-                                                                          surfaceCaps));
-    }
+    // Using generic version, since |checkForOutOfDateSwapchain| does not use |minImageCount|.
+    ANGLE_VK_TRY(contextVk,
+                 vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, mSurface, surfaceCaps));
 
     if (surfaceCaps->currentExtent.width == kSurfaceSizedBySwapchain)
     {
@@ -1943,10 +1958,8 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, 
 {
     ASSERT(mAcquireOperation.state != impl::ImageAcquireState::Ready);
 
-    vk::PresentMode desiredSwapchainPresentMode = getDesiredSwapchainPresentMode();
-
     bool presentModeIncompatible =
-        !IsCompatiblePresentMode(desiredSwapchainPresentMode, mCompatiblePresentModes.data(),
+        !IsCompatiblePresentMode(getDesiredSwapchainPresentMode(), mCompatiblePresentModes.data(),
                                  mCompatiblePresentModes.size());
     bool swapchainMissing = (mSwapchain == VK_NULL_HANDLE);
     bool needRecreate     = forceRecreate || presentModeIncompatible || swapchainMissing;
@@ -1959,6 +1972,8 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, 
 
     // Get the latest surface capabilities.
     ANGLE_TRY(queryAndAdjustSurfaceCaps(contextVk, &mSurfaceCaps));
+
+    const bool preRotateSurfacesEnabled = contextVk->getFeatures().enablePreRotateSurfaces.enabled;
 
     if (contextVk->getFeatures().perFrameWindowSizeQuery.enabled && !needRecreate)
     {
@@ -1976,12 +1991,9 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, 
             std::swap(swapchainWidth, swapchainHeight);
         }
 
-        // On Android, rotation can cause the minImageCount to change
-        needRecreate = mSurfaceCaps.currentTransform != mPreTransform ||
+        needRecreate = preRotateSurfacesEnabled && mSurfaceCaps.currentTransform != mPreTransform ||
                        mSurfaceCaps.currentExtent.width != swapchainWidth ||
-                       mSurfaceCaps.currentExtent.height != swapchainHeight ||
-                       GetMinImageCount(contextVk->getRenderer(), mSurfaceCaps,
-                                        desiredSwapchainPresentMode) != mMinImageCount;
+                       mSurfaceCaps.currentExtent.height != swapchainHeight;
     }
 
     // If anything has changed, recreate the swapchain.
@@ -1993,7 +2005,7 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, 
     gl::Extents newSwapchainExtents(mSurfaceCaps.currentExtent.width,
                                     mSurfaceCaps.currentExtent.height, 1);
 
-    if (contextVk->getFeatures().enablePreRotateSurfaces.enabled)
+    if (preRotateSurfacesEnabled)
     {
         // Update the surface's transform, which can change even if the window size does not.
         mPreTransform = mSurfaceCaps.currentTransform;
