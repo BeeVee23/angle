@@ -46,6 +46,30 @@
       },
       "revId": "00d90250a0dfaa63cf3831e3c6e23afad157323b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aeeed44_1dc2c72e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 7584,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-27T18:55:48Z",
+      "side": 1,
+      "message": "Oh yeah, much better 👍",
+      "parentUuid": "1190aeaa_418a109a",
+      "range": {
+        "startLine": 7584,
+        "startChar": 0,
+        "endLine": 7584,
+        "endChar": 41
+      },
+      "revId": "00d90250a0dfaa63cf3831e3c6e23afad157323b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
