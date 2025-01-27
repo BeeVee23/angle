@@ -94,6 +94,30 @@
       },
       "revId": "7f2147346753e65457b28af4d3d63d6af45e2785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "027e9502_48f11493",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-27T20:42:04Z",
+      "side": 1,
+      "message": "(resolved offline, the precision differences between vendors require this to be per vendor)",
+      "parentUuid": "6fe4bb1d_7674acf3",
+      "range": {
+        "startLine": 292,
+        "startChar": 29,
+        "endLine": 292,
+        "endChar": 42
+      },
+      "revId": "7f2147346753e65457b28af4d3d63d6af45e2785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
