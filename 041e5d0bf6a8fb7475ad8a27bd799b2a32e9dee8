@@ -248,6 +248,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14accbb_373adb34",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 8617,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-27T17:43:26Z",
+      "side": 1,
+      "message": "Marking this comment chain as resolved because another set of resolved comments was based on this chain.",
+      "parentUuid": "8c2ba3d7_1882100d",
+      "range": {
+        "startLine": 8617,
+        "startChar": 0,
+        "endLine": 8617,
+        "endChar": 77
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d41ae1da_b11888e6",

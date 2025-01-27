@@ -70,6 +70,30 @@
       },
       "revId": "4fece464626fe60512093e48e30eb7c1677a1a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b90e7e5_ea92e066",
+        "filename": "src/libGLESv2.gni",
+        "patchSetId": 20
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-27T17:43:26Z",
+      "side": 1,
+      "message": "Patchset 21 brings it back to what I had in patchset 17 but keeps the things I changed in FrameCaptureCommon. Marking this as resolved.",
+      "parentUuid": "861df82e_ed73d089",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 1
+      },
+      "revId": "4fece464626fe60512093e48e30eb7c1677a1a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
