@@ -402,20 +402,11 @@ class WindowSurfaceVk : public SurfaceVk
     angle::Result resizeSwapchainImages(vk::ErrorContext *context, uint32_t imageCount);
     void releaseSwapchainImages(ContextVk *contextVk);
     void destroySwapChainImages(DisplayVk *displayVk);
-    angle::Result prepareForAcquireNextSwapchainImage(const gl::Context *context,
-                                                      bool forceSwapchainRecreate);
-    // Called when a swapchain image whose acquisition was deferred must be acquired.  This method
-    // will recreate the swapchain (if needed due to present returning OUT_OF_DATE, swap interval
-    // changing, surface size changing etc, by calling prepareForAcquireNextSwapchainImage()) and
-    // call the doDeferredAcquireNextImageWithUsableSwapchain() method.
-    angle::Result doDeferredAcquireNextImage(const gl::Context *context,
-                                             bool forceSwapchainRecreate);
-    // Calls acquireNextSwapchainImage() and sets up the acquired image.  On some platforms,
-    // vkAcquireNextImageKHR returns OUT_OF_DATE instead of present, so this function may still
-    // recreate the swapchain.  The main difference with doDeferredAcquireNextImage is that it does
-    // not check for surface property changes for the purposes of swapchain recreation (because
-    // that's already done by prepareForAcquireNextSwapchainImage.
-    angle::Result doDeferredAcquireNextImageWithUsableSwapchain(const gl::Context *context);
+    // Called when a swapchain image whose acquisition was deferred must be acquired or unlocked
+    // ANI result processed.  Calls acquireNextSwapchainImage() and sets up the acquired image.
+    // On some platforms, vkAcquireNextImageKHR returns OUT_OF_DATE instead of present, so this
+    // function may still recreate the swapchain.
+    angle::Result doDeferredAcquireNextImage(ContextVk *contextVk);
     // This method calls vkAcquireNextImageKHR() to acquire the next swapchain image or to process
     // unlocked ANI result.  It is scheduled to be called later by deferAcquireNextImage().
     VkResult acquireNextSwapchainImage(ContextVk *contextVk);
