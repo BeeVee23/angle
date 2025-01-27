@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0483d49_989e1670",
+        "filename": "src/tests/cl_support/angle_oclcts_gtest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-27T20:48:42Z",
+      "side": 1,
+      "message": "Suggest adding a vector of args to `CaseInfo`, and split the string on load (like with `angle::SplitStringAlongWhitespace`). It\u0027s odd that \"test name\" includes the args, and you can avoid the tricky processing too.",
+      "revId": "34133f945031d0bbf60f3bf6d650c03e4ab06fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
