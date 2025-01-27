@@ -1428,13 +1428,14 @@ angle::Result WindowSurfaceVk::getAttachmentRenderTarget(const gl::Context *cont
         // Acquire the next image (previously deferred) before it is drawn to or read from.
         ContextVk *contextVk = vk::GetImpl(context);
         ANGLE_VK_TRACE_EVENT_AND_MARKER(contextVk, "First Swap Image Use");
-        ANGLE_TRY(doDeferredAcquireNextImage(context, false));
+        ANGLE_TRY(doDeferredAcquireNextImage(contextVk));
     }
     return SurfaceVk::getAttachmentRenderTarget(context, binding, imageIndex, samples, rtOut);
 }
 
 angle::Result WindowSurfaceVk::collectOldSwapchain(ContextVk *contextVk, VkSwapchainKHR swapchain)
 {
+    ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::collectOldSwapchain");
     ASSERT(swapchain != VK_NULL_HANDLE);
     ASSERT(swapchain != mLastSwapchain);
 
@@ -1516,7 +1517,8 @@ angle::Result WindowSurfaceVk::collectOldSwapchain(ContextVk *contextVk, VkSwapc
 
 angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl::Extents &extents)
 {
-    ASSERT(mAcquireOperation.state != impl::ImageAcquireState::Ready);
+    ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::recreateSwapchain");
+    ASSERT(mAcquireOperation.state == impl::ImageAcquireState::NeedToAcquire);
 
     // Invalidate the current swapchain while keep the last handle to create the new swapchain.
     // mSwapchain may be already NULL if this is a repeated call (after a previous failure).
@@ -1591,7 +1593,7 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::createSwapchain");
 
-    ASSERT(mAcquireOperation.state != impl::ImageAcquireState::Ready);
+    ASSERT(mAcquireOperation.state == impl::ImageAcquireState::NeedToAcquire);
     ASSERT(mSwapchain == VK_NULL_HANDLE);
 
     vk::Renderer *renderer = context->getRenderer();
@@ -1914,8 +1916,6 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
 
     // Assign swapchain after all initialization is finished.
     mSwapchain = newSwapChain;
-    // Need to acquire a new image before the swapchain can be used.
-    mAcquireOperation.state = impl::ImageAcquireState::NeedToAcquire;
 
     context->getPerfCounters().swapchainCreate++;
 
@@ -1956,13 +1956,14 @@ angle::Result WindowSurfaceVk::queryAndAdjustSurfaceCaps(ContextVk *contextVk,
 
 angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, bool forceRecreate)
 {
-    ASSERT(mAcquireOperation.state != impl::ImageAcquireState::Ready);
+    ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::checkForOutOfDateSwapchain");
+    ASSERT(mAcquireOperation.state == impl::ImageAcquireState::NeedToAcquire);
+    ASSERT(mSwapchain != VK_NULL_HANDLE || forceRecreate);
 
     bool presentModeIncompatible =
         !IsCompatiblePresentMode(getDesiredSwapchainPresentMode(), mCompatiblePresentModes.data(),
                                  mCompatiblePresentModes.size());
-    bool swapchainMissing = (mSwapchain == VK_NULL_HANDLE);
-    bool needRecreate     = forceRecreate || presentModeIncompatible || swapchainMissing;
+    bool needRecreate = forceRecreate || presentModeIncompatible;
 
     // If there's no change, early out.
     if (!contextVk->getFeatures().perFrameWindowSizeQuery.enabled && !needRecreate)
@@ -2111,24 +2112,17 @@ egl::Error WindowSurfaceVk::prepareSwap(const gl::Context *context)
         return egl::NoError();
     }
 
-    vk::Renderer *renderer = vk::GetImpl(context)->getRenderer();
+    ContextVk *contextVk   = vk::GetImpl(context);
+    vk::Renderer *renderer = contextVk->getRenderer();
 
-    angle::Result result = prepareForAcquireNextSwapchainImage(context, false);
-    if (result != angle::Result::Continue)
-    {
-        return angle::ToEGL(result, EGL_BAD_SURFACE);
-    }
-
-    // |mColorRenderTarget| may be invalid at this point (in case of swapchain recreate above),
-    // however it will not be accessed until update in the |postProcessUnlockedAcquire| call.
-
-    // Must check present mode after the above prepare (in case of swapchain recreate).
-    if (isSharedPresentMode())
+    if (isSharedPresentMode() || mSwapchain == VK_NULL_HANDLE)
     {
         // Shared present mode requires special handling, because it requires use of
-        // |skipAcquireNextSwapchainImageForSharedPresentMode| method.
+        // |skipAcquireNextSwapchainImageForSharedPresentMode| method.  |mSwapchain| may be invalid
+        // in case if previous recreate attempt failed, calling below method will attempt to
+        // recreate the swapchain again.
         // Below call is not going to block.
-        result = doDeferredAcquireNextImageWithUsableSwapchain(context);
+        angle::Result result = doDeferredAcquireNextImage(contextVk);
         return angle::ToEGL(result, EGL_BAD_SURFACE);
     }
 
@@ -2659,16 +2653,12 @@ angle::Result WindowSurfaceVk::swapImpl(const gl::Context *context,
     ContextVk *contextVk = vk::GetImpl(context);
 
     // prepareSwap() has already called vkAcquireNextImageKHR if necessary, but its results need to
-    // be processed now if not already.  doDeferredAcquireNextImage() will
-    // automatically skip the prepareForAcquireNextSwapchainImage() and vkAcquireNextImageKHR calls
-    // in that case.  The swapchain recreation path in
-    // doDeferredAcquireNextImageWithUsableSwapchain() is acceptable because it only happens if
-    // previous vkAcquireNextImageKHR failed.
+    // be processed now if not already.
     // Note: this method may be called from |onSharedPresentContextFlush|, therefore can't assume
     // that image is always acquired at this point.
     if (mAcquireOperation.state != impl::ImageAcquireState::Ready)
     {
-        ANGLE_TRY(doDeferredAcquireNextImage(context, false));
+        ANGLE_TRY(doDeferredAcquireNextImage(contextVk));
     }
 
     bool presentOutOfDate = false;
@@ -2677,12 +2667,8 @@ angle::Result WindowSurfaceVk::swapImpl(const gl::Context *context,
     // Defer acquiring the next swapchain image regardless if the swapchain is out-of-date or not.
     deferAcquireNextImage();
 
-    if (presentOutOfDate)
-    {
-        // Immediately recreate out of date swapchain, while keeping image acquire deferred.
-        ANGLE_VK_TRACE_EVENT_AND_MARKER(contextVk, "Out-of-Date Swapbuffer");
-        ANGLE_TRY(checkForOutOfDateSwapchain(contextVk, true));
-    }
+    // Check for out of date swapchain, while keeping image acquire deferred.
+    ANGLE_TRY(checkForOutOfDateSwapchain(contextVk, presentOutOfDate));
 
     // |mColorRenderTarget| may be invalid at this point (in case of swapchain recreate above),
     // however it will not be accessed until update in the |postProcessUnlockedAcquire| call.
@@ -2723,41 +2709,14 @@ void WindowSurfaceVk::deferAcquireNextImage()
     onStateChange(angle::SubjectMessage::SwapchainImageChanged);
 }
 
-angle::Result WindowSurfaceVk::prepareForAcquireNextSwapchainImage(const gl::Context *context,
-                                                                   bool forceSwapchainRecreate)
-{
-    ASSERT(mAcquireOperation.state == impl::ImageAcquireState::NeedToAcquire);
-
-    ContextVk *contextVk   = vk::GetImpl(context);
-    return checkForOutOfDateSwapchain(contextVk, forceSwapchainRecreate);
-}
-
-angle::Result WindowSurfaceVk::doDeferredAcquireNextImage(const gl::Context *context,
-                                                          bool forceSwapchainRecreate)
-{
-    ASSERT(mAcquireOperation.state == impl::ImageAcquireState::NeedToAcquire ||
-           (mAcquireOperation.state == impl::ImageAcquireState::NeedToProcessResult &&
-            !forceSwapchainRecreate));
-    // prepareForAcquireNextSwapchainImage() may recreate Swapchain even if there is an image
-    // acquired. Avoid this, by skipping the prepare call.
-    if (mAcquireOperation.state == impl::ImageAcquireState::NeedToAcquire)
-    {
-        ANGLE_TRY(prepareForAcquireNextSwapchainImage(context, forceSwapchainRecreate));
-    }
-    return doDeferredAcquireNextImageWithUsableSwapchain(context);
-}
-
-angle::Result WindowSurfaceVk::doDeferredAcquireNextImageWithUsableSwapchain(
-    const gl::Context *context)
+angle::Result WindowSurfaceVk::doDeferredAcquireNextImage(ContextVk *contextVk)
 {
     ASSERT(mAcquireOperation.state != impl::ImageAcquireState::Ready);
-
-    ContextVk *contextVk = vk::GetImpl(context);
 
     {
         // Note: TRACE_EVENT0 is put here instead of inside the function to workaround this issue:
         // http://anglebug.com/42261625
-        ANGLE_TRACE_EVENT0("gpu.angle", "acquireNextSwapchainImage");
+        ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::acquireNextSwapchainImage");
 
         // Get the next available swapchain image.
         VkResult result = acquireNextSwapchainImage(contextVk);
@@ -2767,6 +2726,8 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImageWithUsableSwapchain(
         // continuing.
         if (ANGLE_UNLIKELY(result == VK_ERROR_OUT_OF_DATE_KHR))
         {
+            // Re-defer the acquire to simplify rest of the logic.
+            mAcquireOperation.state = impl::ImageAcquireState::NeedToAcquire;
             ANGLE_TRY(checkForOutOfDateSwapchain(contextVk, true));
             // Try one more time and bail if we fail
             result = acquireNextSwapchainImage(contextVk);
@@ -2850,6 +2811,11 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(ContextVk *contextVk)
     // If calling vkAcquireNextImageKHR is necessary, do so first.
     if (mAcquireOperation.state == impl::ImageAcquireState::NeedToAcquire)
     {
+        // |mSwapchain| may be invalid in case if previous recreate attempt failed.
+        if (mSwapchain == VK_NULL_HANDLE)
+        {
+            return VK_ERROR_OUT_OF_DATE_KHR;
+        }
         AcquireNextImageUnlocked(device, mSwapchain, &mAcquireOperation);
     }
 
@@ -2860,6 +2826,7 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(ContextVk *contextVk)
 VkResult WindowSurfaceVk::postProcessUnlockedAcquire(ContextVk *contextVk)
 {
     ASSERT(mAcquireOperation.state == impl::ImageAcquireState::NeedToProcessResult);
+    ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     const VkResult result = mAcquireOperation.unlockedAcquireResult.result;
 
@@ -2872,9 +2839,6 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(ContextVk *contextVk)
         // possible next EGL/GLES call (where swapchain will be recreated).
         return result;
     }
-
-    // Swapchain must be valid if acquire result is success (but may be NULL if error).
-    ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     mCurrentSwapchainImageIndex = mAcquireOperation.unlockedAcquireResult.imageIndex;
     ASSERT(!isSharedPresentMode() || mCurrentSwapchainImageIndex == 0);
@@ -3154,7 +3118,7 @@ angle::Result WindowSurfaceVk::initializeContents(const gl::Context *context,
         // GenerateMipmapWithRedefineBenchmark.Run/vulkan_webgl) cause this path to be taken,
         // because of dirty-object processing.
         ANGLE_VK_TRACE_EVENT_AND_MARKER(contextVk, "Initialize Swap Image");
-        ANGLE_TRY(doDeferredAcquireNextImage(context, false));
+        ANGLE_TRY(doDeferredAcquireNextImage(contextVk));
     }
 
     ASSERT(mSwapchainImages.size() > 0);
@@ -3262,7 +3226,7 @@ egl::Error WindowSurfaceVk::getBufferAge(const gl::Context *context, EGLint *age
 {
     ContextVk *contextVk = vk::GetImpl(context);
 
-    ANGLE_TRACE_EVENT0("gpu.angle", "getBufferAge");
+    ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::getBufferAge");
 
     // ANI may be skipped in case of multi sampled surface.
     if (isMultiSampled())
@@ -3277,13 +3241,12 @@ egl::Error WindowSurfaceVk::getBufferAge(const gl::Context *context, EGLint *age
     // If the result of vkAcquireNextImageKHR is not yet processed, do so now.
     if (mAcquireOperation.state == impl::ImageAcquireState::NeedToProcessResult)
     {
-        // In case of shared present mode |doDeferredAcquireNextImageWithUsableSwapchain| must be
-        // already called in the |prepareSwap| call.
+        // In case of shared present mode |doDeferredAcquireNextImage| must be already called in the
+        // |prepareSwap| call.
         ASSERT(!isSharedPresentMode());
         // Using this method and not |postProcessUnlockedAcquire|, in order to handle possible
         // VK_ERROR_OUT_OF_DATE_KHR error and recreate the swapchain, instead of failing.
-        egl::Error result =
-            angle::ToEGL(doDeferredAcquireNextImageWithUsableSwapchain(context), EGL_BAD_SURFACE);
+        egl::Error result = angle::ToEGL(doDeferredAcquireNextImage(contextVk), EGL_BAD_SURFACE);
         if (result.isError())
         {
             return result;
