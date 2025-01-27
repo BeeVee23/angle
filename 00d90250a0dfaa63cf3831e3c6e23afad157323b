@@ -22,6 +22,30 @@
       },
       "revId": "00d90250a0dfaa63cf3831e3c6e23afad157323b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1190aeaa_418a109a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 7584,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-27T18:21:18Z",
+      "side": 1,
+      "message": "And it logically makes more sense as well: every time you transit out of foreign queue, remember it, so that you can transit it back to foreign queue at end of submission.",
+      "parentUuid": "c6467ad4_5b9be959",
+      "range": {
+        "startLine": 7584,
+        "startChar": 0,
+        "endLine": 7584,
+        "endChar": 41
+      },
+      "revId": "00d90250a0dfaa63cf3831e3c6e23afad157323b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
