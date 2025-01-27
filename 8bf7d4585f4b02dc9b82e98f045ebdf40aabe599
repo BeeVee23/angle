@@ -70,6 +70,30 @@
       },
       "revId": "8bf7d4585f4b02dc9b82e98f045ebdf40aabe599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3fe7b5_f186eae7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-27T15:42:01Z",
+      "side": 1,
+      "message": "That CL adds skips to expectations",
+      "parentUuid": "3aaf1cf6_957d6a16",
+      "range": {
+        "startLine": 347,
+        "startChar": 5,
+        "endLine": 347,
+        "endChar": 56
+      },
+      "revId": "8bf7d4585f4b02dc9b82e98f045ebdf40aabe599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
