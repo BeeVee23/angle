@@ -46,6 +46,30 @@
       },
       "revId": "8bf7d4585f4b02dc9b82e98f045ebdf40aabe599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aaf1cf6_957d6a16",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-27T15:40:34Z",
+      "side": 1,
+      "message": "Doesn\u0027t fail since https://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-s22-test/2028/overview.\nThere is some history lost due to devices being offline.\nPresumably fixed by https://chromium-review.googlesource.com/c/angle/angle/+/6187981?",
+      "parentUuid": "2e74950b_f43dd5b6",
+      "range": {
+        "startLine": 347,
+        "startChar": 5,
+        "endLine": 347,
+        "endChar": 56
+      },
+      "revId": "8bf7d4585f4b02dc9b82e98f045ebdf40aabe599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
