@@ -1881,6 +1881,15 @@
             "description": [
                 "VkDevice supports the VK_KHR_uniform_buffer_standard_layout and has UniformBufferStandardLayout feature"
             ]
+        },
+        {
+            "name": "supports_swapchain_mutable_format",
+            "category": "Features",
+            "description": [
+                "Enable VK_SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR by default for ICDs",
+                "that support VK_KHR_swapchain_mutable_format"
+            ],
+            "issue": "http://anglebug.com/386688871"
         }
     ]
 }
