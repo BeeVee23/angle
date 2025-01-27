@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613be203_410ab886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-01-27T13:30:33Z",
+      "side": 1,
+      "message": "Given that backends generally assume that the max level is not less than the base level, I think this issue should be handled entirely in the frontend, specifically in `getEffectiveMaxLevel`.\n\nIt\u0027s very important to check texture state updates to ensure that backend state sync works correctly.\n\nTest 1:\n- Setup a two level texture with the base level set to 1, the max level set to 0, and the minification mode set to nearest.\n- Fill the level 0 with red and level 1 with green.\n- Sample the texture expecting green.\n- Set the minification mode to nearest-mipmap-nearest.\n- Sample the texture expecting black.\n- Set the minification mode back to nearest.\n- Sample the texture expecting green.\n\nTest 2:\n- Setup a three level texture, set the minification mode to nearest-mipmap-nearest.\n- Fill the level 0 with red, level 1 with green, and level 2 with blue. \n- Try all nine combinations of base and max levels being one of [0, 1, 2] grouped by the base level and assert the sampled value for each case.\n- Repeat the previous step but group the state updates by the max level.\n- Switch the minification mode to nearest and repeat the two previous steps.",
+      "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
