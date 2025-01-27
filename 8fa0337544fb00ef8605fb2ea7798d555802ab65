@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d9a9232_cecfec13",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-27T16:25:40Z",
+      "side": 1,
+      "message": "Sorry I\u0027m not trying to nit you to death, lol, but:\n\n```suggestion\n    static constexpr uint32_t kPaddingSize \u003d 7;\n```\n\nFWIW, I don\u0027t think you really need a constant name for this, especially not a `public` constant.",
+      "revId": "8fa0337544fb00ef8605fb2ea7798d555802ab65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
