@@ -4732,6 +4732,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     const bool isPowerVR  = IsPowerVR(mPhysicalDeviceProperties.vendorID);
     const bool isQualcomm = IsQualcomm(mPhysicalDeviceProperties.vendorID);
     const bool isBroadcom = IsBroadcom(mPhysicalDeviceProperties.vendorID);
+    const bool isMesa     = IsMesa(mPhysicalDeviceProperties.vendorID);
     const bool isSamsung  = IsSamsung(mPhysicalDeviceProperties.vendorID);
     const bool isSwiftShader =
         IsSwiftshader(mPhysicalDeviceProperties.vendorID, mPhysicalDeviceProperties.deviceID);
@@ -5089,6 +5090,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, perFrameWindowSizeQuery,
                             IsAndroid() || isIntel || (IsWindows() && (isAMD || isNvidia)) ||
                                 IsFuchsia() || isSamsung ||
+                                (IsLinux() && (isNvidia || isMesa) && !isSwiftShader) ||
                                 nativeWindowSystem == angle::NativeWindowSystem::Wayland);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, padBuffersToMaxVertexAttribStride, isAMD || isSamsung);

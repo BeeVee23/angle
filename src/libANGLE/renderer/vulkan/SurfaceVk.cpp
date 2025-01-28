@@ -1182,6 +1182,8 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
 
     const VkPhysicalDevice &physicalDevice = renderer->getPhysicalDevice();
 
+    VkSurfaceCapabilitiesKHR surfaceCaps;
+
     if (renderer->getFeatures().supportsSurfaceCapabilities2Extension.enabled)
     {
         VkPhysicalDeviceSurfaceInfo2KHR surfaceInfo2 = {};
@@ -1213,13 +1215,13 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
         ANGLE_VK_TRY(displayVk, vkGetPhysicalDeviceSurfaceCapabilities2KHR(
                                     physicalDevice, &surfaceInfo2, &surfaceCaps2));
 
-        mSurfaceCaps                = surfaceCaps2.surfaceCapabilities;
+        surfaceCaps                 = surfaceCaps2.surfaceCapabilities;
         mSupportsProtectedSwapchain = surfaceProtectedCaps.supportsProtected;
     }
     else
     {
         ANGLE_VK_TRY(displayVk, vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, mSurface,
-                                                                          &mSurfaceCaps));
+                                                                          &surfaceCaps));
     }
 
     if (IsAndroid())
@@ -1231,20 +1233,20 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
                    VK_ERROR_FEATURE_NOT_PRESENT);
 
     // Adjust width and height to the swapchain if necessary.
-    uint32_t width  = mSurfaceCaps.currentExtent.width;
-    uint32_t height = mSurfaceCaps.currentExtent.height;
+    uint32_t width  = surfaceCaps.currentExtent.width;
+    uint32_t height = surfaceCaps.currentExtent.height;
 
     ANGLE_VK_CHECK(displayVk,
-                   (mSurfaceCaps.supportedUsageFlags & kSurfaceVkColorImageUsageFlags) ==
+                   (surfaceCaps.supportedUsageFlags & kSurfaceVkColorImageUsageFlags) ==
                        kSurfaceVkColorImageUsageFlags,
                    VK_ERROR_INITIALIZATION_FAILED);
 
     EGLAttrib attribWidth  = mState.attributes.get(EGL_WIDTH, 0);
     EGLAttrib attribHeight = mState.attributes.get(EGL_HEIGHT, 0);
 
-    if (mSurfaceCaps.currentExtent.width == kSurfaceSizedBySwapchain)
+    if (surfaceCaps.currentExtent.width == kSurfaceSizedBySwapchain)
     {
-        ASSERT(mSurfaceCaps.currentExtent.height == kSurfaceSizedBySwapchain);
+        ASSERT(surfaceCaps.currentExtent.height == kSurfaceSizedBySwapchain);
 
         width  = (attribWidth != 0) ? static_cast<uint32_t>(attribWidth) : windowSize.width;
         height = (attribHeight != 0) ? static_cast<uint32_t>(attribHeight) : windowSize.height;
@@ -1281,10 +1283,10 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
     // and scissor calculations are done with non-rotated values; and then the final values are
     // rotated.
     //
-    // ANGLE learns about the window's rotation from mSurfaceCaps.currentTransform.  If
+    // ANGLE learns about the window's rotation from surfaceCaps.currentTransform.  If
     // currentTransform is non-IDENTITY, ANGLE must "pre-rotate" various aspects of its work
     // (e.g. rotate vertices in the vertex shaders, change scissor, viewport, and render-pass
-    // renderArea).  The swapchain's transform is given the value of mSurfaceCaps.currentTransform.
+    // renderArea).  The swapchain's transform is given the value of surfaceCaps.currentTransform.
     // That prevents SurfaceFlinger from doing a rotation blit for every frame (which is costly in
     // terms of performance and power).
     //
@@ -1294,22 +1296,22 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
     if (renderer->getFeatures().enablePreRotateSurfaces.enabled)
     {
         // Use the surface's transform.  For many platforms, this will always be identity (ANGLE
-        // does not need to do any pre-rotation).  However, when mSurfaceCaps.currentTransform is
+        // does not need to do any pre-rotation).  However, when surfaceCaps.currentTransform is
         // not identity, the device has been rotated away from its natural orientation.  In such a
         // case, ANGLE must rotate all rendering in order to avoid the compositor
         // (e.g. SurfaceFlinger on Android) performing an additional rotation blit.  In addition,
         // ANGLE must create the swapchain with VkSwapchainCreateInfoKHR::preTransform set to the
-        // value of mSurfaceCaps.currentTransform.
-        mPreTransform = mSurfaceCaps.currentTransform;
+        // value of surfaceCaps.currentTransform.
+        mPreTransform = surfaceCaps.currentTransform;
     }
     else
     {
         // Default to identity transform.
         mPreTransform = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR;
 
-        if ((mSurfaceCaps.supportedTransforms & mPreTransform) == 0)
+        if ((surfaceCaps.supportedTransforms & mPreTransform) == 0)
         {
-            mPreTransform = mSurfaceCaps.currentTransform;
+            mPreTransform = surfaceCaps.currentTransform;
         }
     }
 
@@ -1357,11 +1359,11 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
         mCompositeAlpha = VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR;
     }
 
-    if ((mSurfaceCaps.supportedCompositeAlpha & mCompositeAlpha) == 0)
+    if ((surfaceCaps.supportedCompositeAlpha & mCompositeAlpha) == 0)
     {
         mCompositeAlpha = VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR;
     }
-    ANGLE_VK_CHECK(displayVk, (mSurfaceCaps.supportedCompositeAlpha & mCompositeAlpha) != 0,
+    ANGLE_VK_CHECK(displayVk, (surfaceCaps.supportedCompositeAlpha & mCompositeAlpha) != 0,
                    VK_ERROR_INITIALIZATION_FAILED);
 
     // Single buffer, if supported
@@ -1395,7 +1397,10 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
         }
     }
 
-    ANGLE_TRY(createSwapChain(displayVk, extents));
+    mWidth  = extents.width;
+    mHeight = extents.height;
+
+    ANGLE_TRY(createSwapChain(displayVk));
 
     // Create the semaphores that will be used for vkAcquireNextImageKHR.
     for (vk::Semaphore &semaphore : mAcquireOperation.unlockedAcquireData.acquireImageSemaphores)
@@ -1509,7 +1514,7 @@ angle::Result WindowSurfaceVk::collectOldSwapchain(ContextVk *contextVk, VkSwapc
     return angle::Result::Continue;
 }
 
-angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl::Extents &extents)
+angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::recreateSwapchain");
     ASSERT(mAcquireOperation.state == impl::ImageAcquireState::NeedToAcquire);
@@ -1520,15 +1525,6 @@ angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl:
     mSwapchain = VK_NULL_HANDLE;
 
     releaseSwapchainImages(contextVk);
-
-    // If prerotation is emulated, adjust the window extents to match what real prerotation would
-    // have reported.
-    gl::Extents swapchainExtents = extents;
-    if (Is90DegreeRotation(mEmulatedPreTransform))
-    {
-        ASSERT(mPreTransform == VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR);
-        std::swap(swapchainExtents.width, swapchainExtents.height);
-    }
 
     // On Android, vkCreateSwapchainKHR destroys mLastSwapchain, which is incorrect.  Wait idle in
     // that case as a workaround.
@@ -1542,7 +1538,7 @@ angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl:
     // Save the handle since it is going to be updated in the createSwapChain call below.
     VkSwapchainKHR oldSwapchain = mLastSwapchain;
 
-    angle::Result result = createSwapChain(contextVk, swapchainExtents);
+    angle::Result result = createSwapChain(contextVk);
 
     // Notify the parent classes of the surface's new state.
     onStateChange(angle::SubjectMessage::SurfaceChanged);
@@ -1582,8 +1578,7 @@ angle::Result WindowSurfaceVk::resizeSwapchainImages(vk::ErrorContext *context, 
     return angle::Result::Continue;
 }
 
-angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
-                                               const gl::Extents &extents)
+angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::createSwapchain");
 
@@ -1595,7 +1590,8 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
 
     const vk::Format &format = renderer->getFormat(mState.config->renderTargetFormat);
 
-    gl::Extents rotatedExtents = extents;
+    gl::Extents surfaceExtents(mWidth, mHeight, 1);
+    gl::Extents desiredSwapchainExtents = surfaceExtents;
     if (Is90DegreeRotation(getPreTransform()))
     {
         // The Surface is oriented such that its aspect ratio no longer matches that of the
@@ -1605,7 +1601,7 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
         // scissor, and render-pass render area must also be swapped.  Then, when ANGLE rotates
         // gl_Position in the vertex shader, the rendering will look the same as if no
         // pre-rotation had been done.
-        std::swap(rotatedExtents.width, rotatedExtents.height);
+        std::swap(desiredSwapchainExtents.width, desiredSwapchainExtents.height);
     }
 
     // We need transfer src for reading back from the backbuffer.
@@ -1618,18 +1614,13 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
     }
 
     mSwapchainPresentMode = getDesiredSwapchainPresentMode();
-    mWidth                = extents.width;
-    mHeight               = extents.height;
 
     VkSwapchainCreateInfoKHR swapchainInfo = {};
     swapchainInfo.sType                    = VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR;
     swapchainInfo.flags = mState.hasProtectedContent() ? VK_SWAPCHAIN_CREATE_PROTECTED_BIT_KHR : 0;
     swapchainInfo.surface     = mSurface;
     swapchainInfo.imageFormat = vk::GetVkFormatFromFormatID(renderer, getActualFormatID(renderer));
-    swapchainInfo.imageColorSpace = mSurfaceColorSpace;
-    // Note: Vulkan doesn't allow 0-width/height swapchains.
-    swapchainInfo.imageExtent.width     = std::max(rotatedExtents.width, 1);
-    swapchainInfo.imageExtent.height    = std::max(rotatedExtents.height, 1);
+    swapchainInfo.imageColorSpace       = mSurfaceColorSpace;
     swapchainInfo.imageArrayLayers      = 1;
     swapchainInfo.imageUsage            = imageUsageFlags;
     swapchainInfo.imageSharingMode      = VK_SHARING_MODE_EXCLUSIVE;
@@ -1675,6 +1666,8 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
     {
         swapchainInfo.flags |= VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_EXT;
     }
+
+    VkSurfaceCapabilitiesKHR surfaceCaps;
 
     // Get the list of compatible present modes to avoid unnecessary swapchain recreation.
     if (renderer->getFeatures().supportsSurfaceMaintenance1.enabled)
@@ -1730,11 +1723,45 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
         // image counts returned when VkSurfacePresentModeEXT is not provided.". Use the per present
         // mode imageCount here. Otherwise we may get into
         // VUID-VkSwapchainCreateInfoKHR-presentMode-02839.
-        mSurfaceCaps   = surfaceCaps2.surfaceCapabilities;
+        surfaceCaps = surfaceCaps2.surfaceCapabilities;
+    }
+    else
+    {
+        ANGLE_VK_TRY(context, vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
+                                  renderer->getPhysicalDevice(), mSurface, &surfaceCaps));
     }
 
-    mMinImageCount              = GetMinImageCount(renderer, mSurfaceCaps, mSwapchainPresentMode);
+    mMinImageCount              = GetMinImageCount(renderer, surfaceCaps, mSwapchainPresentMode);
     swapchainInfo.minImageCount = mMinImageCount;
+
+    // On some platforms, |maxImageExtent| may be equal to (0, 0).  In this case, it is NOT possible
+    // to create a swapchain without violating the Vulkan specification (0-width/height swapchains
+    // are not allowed and we can't exceed the |maxImageExtent|).  Technically, we should fail the
+    // EGL/GLES API in such cases or revert to using temporary buffer with (1, 1) size just to allow
+    // executing the command.  The current implementation for simplicity chooses to violate the
+    // specification by creating (1, 1) swapchain.
+    const gl::Extents swapchainExtents(
+        std::max(std::clamp<int>(desiredSwapchainExtents.width, surfaceCaps.minImageExtent.width,
+                                 surfaceCaps.maxImageExtent.width),
+                 1),
+        std::max(std::clamp<int>(desiredSwapchainExtents.height, surfaceCaps.minImageExtent.height,
+                                 surfaceCaps.maxImageExtent.height),
+                 1),
+        1);
+    swapchainInfo.imageExtent.width  = swapchainExtents.width;
+    swapchainInfo.imageExtent.height = swapchainExtents.height;
+
+    // Adjust the surface extents if the swapchain extents was clamped above.
+    if (swapchainExtents != desiredSwapchainExtents)
+    {
+        surfaceExtents = swapchainExtents;
+        if (Is90DegreeRotation(getPreTransform()))
+        {
+            std::swap(surfaceExtents.width, surfaceExtents.height);
+        }
+        mWidth  = surfaceExtents.width;
+        mHeight = surfaceExtents.height;
+    }
 
     VkSwapchainPresentModesCreateInfoEXT compatibleModesInfo = {};
     if (renderer->getFeatures().supportsSwapchainMaintenance1.enabled &&
@@ -1801,7 +1828,7 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
     ANGLE_VK_CHECK(context, samples > 0, VK_ERROR_INITIALIZATION_FAILED);
 
     VkExtent3D vkExtents;
-    gl_vk::GetExtent(rotatedExtents, &vkExtents);
+    gl_vk::GetExtent(swapchainExtents, &vkExtents);
 
     bool robustInit = mState.isRobustResourceInitEnabled();
 
@@ -1845,9 +1872,9 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
 
         ASSERT(member.image);
         member.image->init2DWeakReference(
-            context, swapchainImages[imageIndex], extents, Is90DegreeRotation(getPreTransform()),
-            getIntendedFormatID(renderer), getActualFormatID(renderer), createFlags,
-            imageUsageFlags, 1, robustInit);
+            context, swapchainImages[imageIndex], surfaceExtents,
+            Is90DegreeRotation(getPreTransform()), getIntendedFormatID(renderer),
+            getActualFormatID(renderer), createFlags, imageUsageFlags, 1, robustInit);
         member.imageViews.init(renderer);
         member.frameNumber = 0;
     }
@@ -1936,6 +1963,14 @@ angle::Result WindowSurfaceVk::queryAndAdjustSurfaceCaps(ContextVk *contextVk,
         surfaceCaps->currentExtent.height = currentExtents.height;
     }
 
+    // If prerotation is emulated, adjust the window extents to match what real prerotation would
+    // have reported.
+    if (Is90DegreeRotation(mEmulatedPreTransform))
+    {
+        ASSERT(mPreTransform == VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR);
+        std::swap(surfaceCaps->currentExtent.width, surfaceCaps->currentExtent.height);
+    }
+
     return angle::Result::Continue;
 }
 
@@ -1959,30 +1994,25 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, 
     }
 
     // Get the latest surface capabilities.
-    ANGLE_TRY(queryAndAdjustSurfaceCaps(contextVk, &mSurfaceCaps));
+    VkSurfaceCapabilitiesKHR surfaceCaps;
+    ANGLE_TRY(queryAndAdjustSurfaceCaps(contextVk, &surfaceCaps));
+
+    const bool preRotateSurfacesEnabled = contextVk->getFeatures().enablePreRotateSurfaces.enabled;
 
     if (contextVk->getFeatures().perFrameWindowSizeQuery.enabled && !needRecreate)
     {
         // This device generates neither VK_ERROR_OUT_OF_DATE_KHR nor VK_SUBOPTIMAL_KHR.  Check for
         // whether the size and/or rotation have changed since the swapchain was created.
-        uint32_t swapchainWidth  = getWidth();
-        uint32_t swapchainHeight = getHeight();
-
-        // getWidth() and getHeight() are swapped for 90 degree and 270 degree emulated
-        // preTransform, we should swap them back before comparing with surface properties to avoid
-        // a size mismatch and unnecessary swapchain recreation
-
-        if (Is90DegreeRotation(mEmulatedPreTransform))
-        {
-            std::swap(swapchainWidth, swapchainHeight);
-        }
+        uint32_t curSurfaceWidth  = getWidth();
+        uint32_t curSurfaceHeight = getHeight();
 
         // On Android, rotation can cause the minImageCount to change
-        needRecreate = mSurfaceCaps.currentTransform != mPreTransform ||
-                       mSurfaceCaps.currentExtent.width != swapchainWidth ||
-                       mSurfaceCaps.currentExtent.height != swapchainHeight ||
-                       GetMinImageCount(contextVk->getRenderer(), mSurfaceCaps,
-                                        desiredSwapchainPresentMode) != mMinImageCount;
+        needRecreate =
+            (preRotateSurfacesEnabled && surfaceCaps.currentTransform != mPreTransform) ||
+            surfaceCaps.currentExtent.width != curSurfaceWidth ||
+            surfaceCaps.currentExtent.height != curSurfaceHeight ||
+            GetMinImageCount(contextVk->getRenderer(), surfaceCaps, desiredSwapchainPresentMode) !=
+                mMinImageCount;
     }
 
     // If anything has changed, recreate the swapchain.
@@ -1991,16 +2021,17 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, 
         return angle::Result::Continue;
     }
 
-    gl::Extents newSwapchainExtents(mSurfaceCaps.currentExtent.width,
-                                    mSurfaceCaps.currentExtent.height, 1);
+    // Update surface's extents.
+    mWidth  = surfaceCaps.currentExtent.width;
+    mHeight = surfaceCaps.currentExtent.height;
 
-    if (contextVk->getFeatures().enablePreRotateSurfaces.enabled)
+    if (preRotateSurfacesEnabled)
     {
         // Update the surface's transform, which can change even if the window size does not.
-        mPreTransform = mSurfaceCaps.currentTransform;
+        mPreTransform = surfaceCaps.currentTransform;
     }
 
-    return recreateSwapchain(contextVk, newSwapchainExtents);
+    return recreateSwapchain(contextVk);
 }
 
 void WindowSurfaceVk::releaseSwapchainImages(ContextVk *contextVk)
@@ -2469,9 +2500,6 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
     VkResult presentResult =
         renderer->queuePresent(contextVk, contextVk->getPriority(), presentInfo);
 
-    // Update cached surface capabilities.
-    ANGLE_VK_TRY(contextVk, vkGetPhysicalDeviceSurfaceCapabilitiesKHR(renderer->getPhysicalDevice(),
-                                                                      mSurface, &mSurfaceCaps));
     // EGL_EXT_buffer_age
     // 4) What is the buffer age of a single buffered surface?
     //     RESOLVED: 0.  This falls out implicitly from the buffer age
@@ -2716,7 +2744,7 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImage(ContextVk *contextVk)
         {
             // Re-defer the acquire to simplify rest of the logic.
             mAcquireOperation.state = impl::ImageAcquireState::NeedToAcquire;
-            ANGLE_TRY(checkForOutOfDateSwapchain(contextVk, true));
+            ANGLE_TRY(recreateSwapchain(contextVk));
             // Try one more time and bail if we fail
             result = acquireNextSwapchainImage(contextVk);
         }
@@ -2977,65 +3005,6 @@ void WindowSurfaceVk::setSwapInterval(const egl::Display *display, EGLint interv
     {
         setDesiredSwapInterval(interval);
     }
-}
-
-egl::Error WindowSurfaceVk::getUserWidth(const egl::Display *display, EGLint *value) const
-{
-    DisplayVk *displayVk = vk::GetImpl(display);
-
-    if (mSurfaceCaps.currentExtent.width == kSurfaceSizedBySwapchain)
-    {
-        // Surface has no intrinsic size; use current size.
-        *value = getWidth();
-        return egl::NoError();
-    }
-
-    VkSurfaceCapabilitiesKHR surfaceCaps;
-    angle::Result result = getUserExtentsImpl(displayVk, &surfaceCaps);
-    if (result == angle::Result::Continue)
-    {
-        // The EGL spec states that value is not written if there is an error
-        ASSERT(surfaceCaps.currentExtent.width != kSurfaceSizedBySwapchain);
-        *value = static_cast<EGLint>(surfaceCaps.currentExtent.width);
-    }
-    return angle::ToEGL(result, EGL_BAD_SURFACE);
-}
-
-egl::Error WindowSurfaceVk::getUserHeight(const egl::Display *display, EGLint *value) const
-{
-    DisplayVk *displayVk = vk::GetImpl(display);
-
-    if (mSurfaceCaps.currentExtent.height == kSurfaceSizedBySwapchain)
-    {
-        // Surface has no intrinsic size; use current size.
-        *value = getHeight();
-        return egl::NoError();
-    }
-
-    VkSurfaceCapabilitiesKHR surfaceCaps;
-    angle::Result result = getUserExtentsImpl(displayVk, &surfaceCaps);
-    if (result == angle::Result::Continue)
-    {
-        // The EGL spec states that value is not written if there is an error
-        ASSERT(surfaceCaps.currentExtent.height != kSurfaceSizedBySwapchain);
-        *value = static_cast<EGLint>(surfaceCaps.currentExtent.height);
-    }
-    return angle::ToEGL(result, EGL_BAD_SURFACE);
-}
-
-angle::Result WindowSurfaceVk::getUserExtentsImpl(DisplayVk *displayVk,
-                                                  VkSurfaceCapabilitiesKHR *surfaceCaps) const
-{
-    *surfaceCaps = mSurfaceCaps;
-
-    // With real prerotation, the surface reports the rotated sizes.  With emulated prerotation,
-    // adjust the window extents to match what real pre-rotation would have reported.
-    if (Is90DegreeRotation(mEmulatedPreTransform))
-    {
-        std::swap(surfaceCaps->currentExtent.width, surfaceCaps->currentExtent.height);
-    }
-
-    return angle::Result::Continue;
 }
 
 EGLint WindowSurfaceVk::isPostSubBufferSupported() const
