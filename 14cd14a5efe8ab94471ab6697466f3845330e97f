@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c1d872_cec23d5a",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-28T21:04:52Z",
+      "side": 1,
+      "message": "I\u0027m not using WriteBuffer anymore for streaming the indices, just using memcpy and a staging buffer, but the offset is calculated in bytes now.",
+      "parentUuid": "57b03e72_77bc1624",
+      "range": {
+        "startLine": 376,
+        "startChar": 56,
+        "endLine": 376,
+        "endChar": 73
+      },
+      "revId": "14cd14a5efe8ab94471ab6697466f3845330e97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08c20891_e9d296ac",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac3adb9_48406f12",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-28T21:04:52Z",
+      "side": 1,
+      "message": "Ah yeah this was a mistake, didn\u0027t need to be * 2.",
+      "parentUuid": "08c20891_e9d296ac",
+      "range": {
+        "startLine": 399,
+        "startChar": 80,
+        "endLine": 399,
+        "endChar": 84
+      },
+      "revId": "14cd14a5efe8ab94471ab6697466f3845330e97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3ed18cd_cdf2c3fe",
@@ -84,6 +132,30 @@
       "writtenOn": "2025-01-16T01:16:06Z",
       "side": 1,
       "message": "I think this has the same issue where we might miss some indices if we are rounding up. It\u0027s a little complicated because then we might be copying extra useless indices into the resulting `mIndexBuffer`. We have the same problem at the end if we have to round the `indexBufferSize`. I think we need to track the actual usable offset and size in the destination buffer and make use of them when finally setting the index buffer in the command encoder (https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/wgpu/ContextWgpu.cpp;drc\u003d4a835cf26648ab73c1599888d46220d7561699eb;l\u003d1270).\n\nAnd do we actually want `dstOffset`? Or should we just put the data at the beginning of our new `mLineLoopIndexBuffer`?\n\nAnyways this is fine to do in a followup CL since we are skipping the UByte and UShort tests for now. Maybe just some ASSERTS that things are already rounded.",
+      "range": {
+        "startLine": 405,
+        "startChar": 12,
+        "endLine": 405,
+        "endChar": 23
+      },
+      "revId": "14cd14a5efe8ab94471ab6697466f3845330e97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bb4ecd_c661afba",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-28T21:04:52Z",
+      "side": 1,
+      "message": "Yeah this should be rounding down you\u0027re right, also changed to checking if there is a mapped state at all as there were some errors there, this should just round down the elementArrayOffset if the buffer isn\u0027t mapped.",
+      "parentUuid": "c3ed18cd_cdf2c3fe",
       "range": {
         "startLine": 405,
         "startChar": 12,
