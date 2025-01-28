@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "639c684c_2428ca4f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-28T19:17:37Z",
+      "side": 1,
+      "message": "`PipelineStage::EnumCount`",
+      "parentUuid": "39ac7d73_d943554c",
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8f0fc7e_45f10838",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 39
