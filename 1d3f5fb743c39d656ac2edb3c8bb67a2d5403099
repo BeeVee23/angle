@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b663fa8e_57838a1f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T00:36:42Z",
+      "side": 1,
+      "message": "No longer relevant in latest patch.",
+      "parentUuid": "4b8227c8_906dcf06",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 91
+      },
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "276f8c35_65160c3e",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39ac7d73_d943554c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T00:36:42Z",
+      "side": 1,
+      "message": "WHat we assert for? The code has change quite a bit since thius comment though.",
+      "parentUuid": "276f8c35_65160c3e",
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8f0fc7e_45f10838",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 39
@@ -54,6 +96,30 @@
       "writtenOn": "2025-01-22T07:35:49Z",
       "side": 1,
       "message": "Question: Why not move the other events to this object at all times?",
+      "range": {
+        "startLine": 5575,
+        "startChar": 0,
+        "endLine": 5582,
+        "endChar": 5
+      },
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e2204e_e002e6eb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 5582,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T00:36:42Z",
+      "side": 1,
+      "message": "Because RefCountedEvent operator \u003d requires \"other\" event being valid. Otherwise you will hit assertion.",
+      "parentUuid": "c8f0fc7e_45f10838",
       "range": {
         "startLine": 5575,
         "startChar": 0,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32ca67a_6180d464",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 6055,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T00:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5816685f_6f932a8e",
+      "range": {
+        "startLine": 6055,
+        "startChar": 57,
+        "endLine": 6055,
+        "endChar": 62
+      },
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3db40a9_0aa52b84",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-01-22T07:35:49Z",
       "side": 1,
       "message": "nit",
+      "range": {
+        "startLine": 6175,
+        "startChar": 57,
+        "endLine": 6175,
+        "endChar": 61
+      },
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ff02c0_a587c618",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 6175,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T00:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3db40a9_0aa52b84",
       "range": {
         "startLine": 6175,
         "startChar": 57,
@@ -147,6 +261,30 @@
           ]
         }
       ],
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96aa16a_3796a629",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T00:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fdb8eec_dcf94c25",
+      "range": {
+        "startLine": 1188,
+        "startChar": 20,
+        "endLine": 1188,
+        "endChar": 22
+      },
       "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
