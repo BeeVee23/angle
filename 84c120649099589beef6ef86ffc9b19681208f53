@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd47b0f_898b24ba",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-28T15:26:07Z",
+      "side": 1,
+      "message": "This looks confusing to me.\nI would prefer duplication of expectations with GALAXYA23 and GALAXYS23 tags and get rid of GALAXYQUALCOMM/GALAXY23QUALCOMM completely.\n\nCan we have underscores in names?\nI think GALAXY_A23 and GALAXY_S23 would be even more readable.",
+      "range": {
+        "startLine": 1271,
+        "startChar": 9,
+        "endLine": 1271,
+        "endChar": 25
+      },
+      "revId": "84c120649099589beef6ef86ffc9b19681208f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
