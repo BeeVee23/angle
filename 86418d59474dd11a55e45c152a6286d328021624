@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb50916_da9b96c4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 7606,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T00:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87527901_3091b35a",
+      "range": {
+        "startLine": 7606,
+        "startChar": 12,
+        "endLine": 7606,
+        "endChar": 34
+      },
+      "revId": "86418d59474dd11a55e45c152a6286d328021624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4c4f2de_6d65e43c",
@@ -79,6 +103,30 @@
       "side": 1,
       "message": "Agreed. I need to update the CL.",
       "parentUuid": "c4c4f2de_6d65e43c",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 40
+      },
+      "revId": "86418d59474dd11a55e45c152a6286d328021624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50ad897_e6ebb63e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T00:36:51Z",
+      "side": 1,
+      "message": "This is now removed in latest patch.",
+      "parentUuid": "75861aad_f12eac62",
       "range": {
         "startLine": 135,
         "startChar": 0,
