@@ -118,6 +118,30 @@
       },
       "revId": "7f2147346753e65457b28af4d3d63d6af45e2785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5e34a9_c35d011c",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-28T22:30:21Z",
+      "side": 1,
+      "message": "Updated the patch to use a feature condition to pick the appropriate kernels. For now a single feature condition is setup.",
+      "parentUuid": "027e9502_48f11493",
+      "range": {
+        "startLine": 292,
+        "startChar": 29,
+        "endLine": 292,
+        "endChar": 42
+      },
+      "revId": "7f2147346753e65457b28af4d3d63d6af45e2785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
