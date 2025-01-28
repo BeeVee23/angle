@@ -85,6 +85,11 @@ inline bool IsGoogle(uint32_t vendorId)
     return vendorId == VENDOR_ID_GOOGLE;
 }
 
+inline bool IsMesa(uint32_t vendorId)
+{
+    return vendorId == VENDOR_ID_MESA;
+}
+
 inline bool IsMicrosoft(uint32_t vendorId)
 {
     return vendorId == VENDOR_ID_MICROSOFT;
