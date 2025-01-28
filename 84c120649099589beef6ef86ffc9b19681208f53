@@ -46,6 +46,30 @@
       },
       "revId": "84c120649099589beef6ef86ffc9b19681208f53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81bcb2b7_d5b603db",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-28T15:40:08Z",
+      "side": 1,
+      "message": "No, there is no `OR` for tags.\nI think double the lines is better than both `GALAXYA23` and `GALAXY23QUALCOMM` applying to same device.\nI also find `GALAXY23QUALCOMM` concept confusing, since they have different GPUs.\n`GALAXYQUALCOMM` at least made some sense, if these expectations applied to all Galaxy Qualcomm GPUs.\nIf they don\u0027t apply to S24 Qualcomm, there is no point in keeping them.",
+      "parentUuid": "b6b7ccfc_96f62d4b",
+      "range": {
+        "startLine": 1271,
+        "startChar": 9,
+        "endLine": 1271,
+        "endChar": 25
+      },
+      "revId": "84c120649099589beef6ef86ffc9b19681208f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
