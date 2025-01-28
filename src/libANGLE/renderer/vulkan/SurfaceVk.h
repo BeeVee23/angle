@@ -297,18 +297,6 @@ class WindowSurfaceVk : public SurfaceVk
     egl::Error getMscRate(EGLint *numerator, EGLint *denominator) override;
     void setSwapInterval(const egl::Display *display, EGLint interval) override;
 
-    // Note: windows cannot be resized on Android.  The approach requires
-    // calling vkGetPhysicalDeviceSurfaceCapabilitiesKHR.  However, that is
-    // expensive; and there are troublesome timing issues for other parts of
-    // ANGLE (which cause test failures and crashes).  Therefore, a
-    // special-Android-only path is created just for the querying of EGL_WIDTH
-    // and EGL_HEIGHT.
-    // https://issuetracker.google.com/issues/153329980
-    egl::Error getUserWidth(const egl::Display *display, EGLint *value) const override;
-    egl::Error getUserHeight(const egl::Display *display, EGLint *value) const override;
-    angle::Result getUserExtentsImpl(DisplayVk *displayVk,
-                                     VkSurfaceCapabilitiesKHR *surfaceCaps) const;
-
     EGLint isPostSubBufferSupported() const override;
     EGLint getSwapBehavior() const override;
 
@@ -380,7 +368,6 @@ class WindowSurfaceVk : public SurfaceVk
 
     EGLNativeWindowType mNativeWindowType;
     VkSurfaceKHR mSurface;
-    VkSurfaceCapabilitiesKHR mSurfaceCaps;
     VkBool32 mSupportsProtectedSwapchain;
 
   private:
@@ -393,12 +380,14 @@ class WindowSurfaceVk : public SurfaceVk
     void setDesiredSwapInterval(EGLint interval);
 
     angle::Result initializeImpl(DisplayVk *displayVk, bool *anyMatchesOut);
-    angle::Result recreateSwapchain(ContextVk *contextVk, const gl::Extents &extents);
-    angle::Result createSwapChain(vk::ErrorContext *context, const gl::Extents &extents);
+    angle::Result recreateSwapchain(ContextVk *contextVk, const gl::Extents &windowExtents);
+    angle::Result createSwapChain(vk::ErrorContext *context, const gl::Extents &windowExtents);
     angle::Result collectOldSwapchain(ContextVk *contextVk, VkSwapchainKHR swapchain);
     angle::Result queryAndAdjustSurfaceCaps(ContextVk *contextVk,
                                             VkSurfaceCapabilitiesKHR *surfaceCaps);
-    angle::Result checkForOutOfDateSwapchain(ContextVk *contextVk, bool forceRecreate);
+    angle::Result checkForOutOfDateSwapchain(ContextVk *contextVk,
+                                             bool forceRecreate,
+                                             bool preserveExtents);
     angle::Result resizeSwapchainImages(vk::ErrorContext *context, uint32_t imageCount);
     void releaseSwapchainImages(ContextVk *contextVk);
     void destroySwapChainImages(DisplayVk *displayVk);

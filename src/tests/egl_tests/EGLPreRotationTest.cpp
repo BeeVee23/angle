@@ -627,13 +627,10 @@ TEST_P(EGLPreRotationSurfaceTest, ChangeRotationWithDraw)
     }
 }
 
-// Android-specific test that changes a window's rotation and size. This is to check the actual size
-// and the surface capabilities returned by vkGetPhysicalDeviceSurfaceCapabilitiesKHR.
+// Test that changes a window's rotation and size. This is to check the actual size and the surface
+// capabilities returned by vkGetPhysicalDeviceSurfaceCapabilitiesKHR.
 TEST_P(EGLPreRotationSurfaceTest, CheckSurfaceCapabilities)
 {
-    // This test is confined to Android.
-    ANGLE_SKIP_TEST_IF(isVulkanRenderer() && !IsAndroid() && IsLinux() && isSwiftshader());
-
     initializeDisplay();
     initializeSurfaceWithRGBA8888Config();
 
