@@ -103,6 +103,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5683b883_fa6e85cd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 39
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T20:04:32Z",
+      "side": 1,
+      "message": "kBufferMemoryBarrierData\u0027s size will also equal to PipelineStage::EnumCount since that is how angle::PackedEnumMap defined. Underline it is std::array.",
+      "parentUuid": "639c684c_2428ca4f",
+      "revId": "1d3f5fb743c39d656ac2edb3c8bb67a2d5403099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8f0fc7e_45f10838",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 39
