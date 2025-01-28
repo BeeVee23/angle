@@ -39,8 +39,10 @@ angle::Result WindowSurfaceVkHeadless::getCurrentWindowSize(vk::ErrorContext *co
                                                             gl::Extents *extentsOut)
 {
     const VkPhysicalDevice &physicalDevice = context->getRenderer()->getPhysicalDevice();
-    ANGLE_VK_TRY(context, vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, mSurface,
-                                                                    &mSurfaceCaps));
+
+    VkSurfaceCapabilitiesKHR surfaceCaps;
+    ANGLE_VK_TRY(context,
+                 vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, mSurface, &surfaceCaps));
 
     // Spec: "For headless surfaces, currentExtent is the reserved value (0xFFFFFFFF, 0xFFFFFFFF).
     // Whatever the application sets a swapchain's imageExtent to will be the size of the surface,
@@ -51,11 +53,10 @@ angle::Result WindowSurfaceVkHeadless::getCurrentWindowSize(vk::ErrorContext *co
         reinterpret_cast<angle::vk::SimpleDisplayWindow *>(mNativeWindowType);
 
     // Update surface extent before output the new extent.
-    mSurfaceCaps.currentExtent.width  = simpleWindow->width;
-    mSurfaceCaps.currentExtent.height = simpleWindow->height;
+    surfaceCaps.currentExtent.width  = simpleWindow->width;
+    surfaceCaps.currentExtent.height = simpleWindow->height;
 
-    *extentsOut =
-        gl::Extents(mSurfaceCaps.currentExtent.width, mSurfaceCaps.currentExtent.height, 1);
+    *extentsOut = gl::Extents(surfaceCaps.currentExtent.width, surfaceCaps.currentExtent.height, 1);
 
     return angle::Result::Continue;
 }
