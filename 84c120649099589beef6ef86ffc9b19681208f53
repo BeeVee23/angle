@@ -22,6 +22,30 @@
       },
       "revId": "84c120649099589beef6ef86ffc9b19681208f53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b7ccfc_96f62d4b",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-01-28T15:32:24Z",
+      "side": 1,
+      "message": "It was probably to avoid duplication? We can\u0027t put `GALAXYA23 GALAXYS23` on the same line and expect it to be an OR, can we?\n\nGood point about underscores but we don\u0027t have underscores in other places and I don\u0027t feel like renaming everything :) I can add underscores just to these and keep the other ones inconsistent if that\u0027s what you like.",
+      "parentUuid": "7cd47b0f_898b24ba",
+      "range": {
+        "startLine": 1271,
+        "startChar": 9,
+        "endLine": 1271,
+        "endChar": 25
+      },
+      "revId": "84c120649099589beef6ef86ffc9b19681208f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
