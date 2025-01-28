@@ -2035,6 +2035,17 @@ angle::Result CLCommandQueueVk::resetCommandBufferWithError(cl_int errorCode)
     mCommandsStateMap.erase(currentSerial);
     mExternalEvents.clear();
 
+    // Command buffer has been reset and as such the associated queue serial will not get signaled
+    // leading to causality issues. So submit a dummy command to keep the queue serials timelines
+    // intact.
+    constexpr uint32_t dummyPattern = 0x12E5E7;  // RESETCMD
+    mComputePassCommands->getCommandBuffer().fillBuffer(
+        getOrCreatePrintfBuffer()->getImpl<CLBufferVk>().getBuffer().getBuffer(),
+        kPrintfBufferSize - sizeof(dummyPattern), sizeof(dummyPattern), dummyPattern);
+    ANGLE_TRY(flushComputePassCommands());
+    ANGLE_TRY(submitCommands());
+    ANGLE_TRY(mContext->getRenderer()->finishQueueSerial(mContext, mLastSubmittedQueueSerial));
+
     ANGLE_CL_RETURN_ERROR(errorCode);
 }
 
