@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f9da650_6fe71a2b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 51
+      },
+      "lineNbr": 6021,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T23:22:04Z",
+      "side": 1,
+      "message": "RefCountedEvent::init will produce such error. See https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_ref_counted_event.cpp;l\u003d92\n\nAnd the expectation is that we will never get here and even if we do, we should still functional.",
+      "parentUuid": "2247663c_0ea98080",
+      "revId": "579738ecf1817ca47c7d9413607d41796048bdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "287c0973_728cbaac",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 51
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-28T21:22:14Z",
       "side": 1,
       "message": "ditto. Actually most of this function is a duplicate of `setCurrentReadRefCountedEvent`, you can use a helper and pass `mCurrentWriteEvent`/`mCurrentReadEvent` for almost everything except the last line",
+      "revId": "579738ecf1817ca47c7d9413607d41796048bdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f33d04_d8392a8c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 51
+      },
+      "lineNbr": 6142,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T23:22:04Z",
+      "side": 1,
+      "message": "Now that updatePipelineStageWriteHistory has moved to setCurrentWriteRefCountedEvent, so there are a bit difference between two functions. And line 6134 is also different. Lets keep them separate for now.",
+      "parentUuid": "287c0973_728cbaac",
       "revId": "579738ecf1817ca47c7d9413607d41796048bdf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1c078e_9c27d701",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f838ff7e_f5583e87",
+      "revId": "579738ecf1817ca47c7d9413607d41796048bdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b21f5949_8ce94f74",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-28T21:22:14Z",
       "side": 1,
       "message": "This is only called together with `setCurrentWriteRefCountedEvent`, can we fold it in there / make `private` and call it automatically?",
+      "revId": "579738ecf1817ca47c7d9413607d41796048bdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323ef4f1_13ddb91c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b21f5949_8ce94f74",
       "revId": "579738ecf1817ca47c7d9413607d41796048bdf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1fb3a6_aaea41e5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94f37f60_d27bc334",
+      "range": {
+        "startLine": 110,
+        "startChar": 40,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "579738ecf1817ca47c7d9413607d41796048bdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1f88178_8bf17053",
@@ -105,6 +201,24 @@
       "writtenOn": "2025-01-28T21:22:14Z",
       "side": 1,
       "message": "```suggestion\nclass RefCountedEventArrayWithAccessFlags final : public RefCountedEventArray\n```",
+      "revId": "579738ecf1817ca47c7d9413607d41796048bdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19626080_a52e9a5c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-28T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f88178_8bf17053",
       "revId": "579738ecf1817ca47c7d9413607d41796048bdf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
