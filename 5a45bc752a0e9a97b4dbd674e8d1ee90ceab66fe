@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "5a45bc752a0e9a97b4dbd674e8d1ee90ceab66fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "721f2399_2f45f9f1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5820,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-28T18:04:40Z",
+      "side": 1,
+      "message": "So... power consumption is reduced because of GPU bubbles? Or an app is querying status in a busy loop? Hard to imagine this being good in general.",
+      "revId": "5a45bc752a0e9a97b4dbd674e8d1ee90ceab66fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
