@@ -134,17 +134,6 @@ egl::Error SurfaceImpl::getFrameTimestamps(EGLuint64KHR frameId,
     UNREACHABLE();
     return egl::EglBadDisplay();
 }
-egl::Error SurfaceImpl::getUserWidth(const egl::Display *display, EGLint *value) const
-{
-    *value = getWidth();
-    return egl::NoError();
-}
-
-egl::Error SurfaceImpl::getUserHeight(const egl::Display *display, EGLint *value) const
-{
-    *value = getHeight();
-    return egl::NoError();
-}
 
 EGLint SurfaceImpl::isPostSubBufferSupported() const
 {
