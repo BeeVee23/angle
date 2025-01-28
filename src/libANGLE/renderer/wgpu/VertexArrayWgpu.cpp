@@ -45,11 +45,9 @@ angle::Result VertexArrayWgpu::syncState(const gl::Context *context,
                 break;
 
             case gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER:
+            case gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA:
                 ANGLE_TRY(syncDirtyElementArrayBuffer(contextWgpu));
                 contextWgpu->invalidateIndexBuffer();
-                break;
-
-            case gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA:
                 break;
 
 #define ANGLE_VERTEX_DIRTY_ATTRIB_FUNC(INDEX)                                     \
@@ -95,6 +93,7 @@ angle::Result VertexArrayWgpu::syncState(const gl::Context *context,
 
 angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
                                                 const gl::AttributesMask &activeAttributesMask,
+                                                gl::PrimitiveMode mode,
                                                 GLint first,
                                                 GLsizei count,
                                                 GLsizei instanceCount,
@@ -102,7 +101,8 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
                                                 const void *indices,
                                                 GLint baseVertex,
                                                 bool primitiveRestartEnabled,
-                                                const void **adjustedIndicesPtr)
+                                                const void **adjustedIndicesPtr,
+                                                uint32_t *indexCountOut)
 {
     *adjustedIndicesPtr = indices;
 
@@ -112,6 +112,30 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
     bool indexedDrawCallWithNoIndexBuffer =
         drawElementsTypeOrInvalid != gl::DrawElementsType::InvalidEnum &&
         !mState.getElementArrayBuffer();
+
+    IndexedDrawCallType indexedDrawCallType = IndexedDrawCallType::None;
+    if (mode == gl::PrimitiveMode::LineLoop)
+    {
+        *indexCountOut = count + 1;
+        if (indexedDrawCallWithNoIndexBuffer)
+        {
+            indexedDrawCallType = IndexedDrawCallType::LineLoopNoIndexBuffer;
+        }
+        else if (drawElementsTypeOrInvalid != gl::DrawElementsType::InvalidEnum &&
+                 mState.getElementArrayBuffer())
+        {
+            indexedDrawCallType = IndexedDrawCallType::LineLoopElementArrayBuffer;
+        }
+        else
+        {
+            indexedDrawCallType = IndexedDrawCallType::LineLoopDrawArrays;
+        }
+    }
+    else if (indexedDrawCallWithNoIndexBuffer)
+    {
+        *indexCountOut      = count;
+        indexedDrawCallType = IndexedDrawCallType::NoIndexBuffer;
+    }
 
     if (!clientAttributesToSync.any() && !indexedDrawCallWithNoIndexBuffer)
     {
@@ -137,9 +161,10 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
     size_t stagingBufferSize = 0;
 
     std::optional<size_t> indexDataSize;
-    if (indexedDrawCallWithNoIndexBuffer)
+    if (indexedDrawCallType == IndexedDrawCallType::NoIndexBuffer ||
+        indexedDrawCallType == IndexedDrawCallType::LineLoopNoIndexBuffer)
     {
-        indexDataSize = gl::GetDrawElementsTypeSize(drawElementsTypeOrInvalid) * count;
+        indexDataSize = gl::GetDrawElementsTypeSize(drawElementsTypeOrInvalid) * (*indexCountOut);
         stagingBufferSize +=
             rx::roundUpPow2(indexDataSize.value(), webgpu::kBufferCopyToBufferAlignment);
     }
@@ -173,6 +198,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
     {
         uint64_t sourceOffset;
         webgpu::BufferHelper *dest;
+        uint64_t destOffset;
         uint64_t size;
     };
     std::vector<BufferCopy> stagingUploads;
@@ -180,44 +206,34 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
     uint8_t *stagingData              = stagingBuffer.getMapWritePointer(0, stagingBufferSize);
     size_t currentStagingDataPosition = 0;
 
-    auto ensureStreamingBufferCreated = [device](webgpu::BufferHelper &buffer, size_t size,
-                                                 wgpu::BufferUsage usage, bool *outNewBuffer) {
-        if (buffer.valid() && buffer.requestedSize() >= size)
-        {
-            ASSERT(buffer.getBuffer().GetUsage() == usage);
-            *outNewBuffer = false;
-            return angle::Result::Continue;
-        }
-
-        ANGLE_TRY(buffer.initBuffer(device, size, usage, webgpu::MapAtCreation::No));
-        *outNewBuffer = true;
-        return angle::Result::Continue;
-    };
-
-    if (indexedDrawCallWithNoIndexBuffer)
+    if (indexedDrawCallType != IndexedDrawCallType::None)
     {
-        ASSERT(indexDataSize.has_value());
-        memcpy(stagingData + currentStagingDataPosition, indices, indexDataSize.value());
-
-        size_t copySize =
-            rx::roundUpPow2(indexDataSize.value(), webgpu::kBufferCopyToBufferAlignment);
-
-        bool newBuffer = false;
-        ANGLE_TRY(ensureStreamingBufferCreated(
-            mStreamingIndexBuffer, copySize, wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Index,
-            &newBuffer));
-        if (newBuffer)
-        {
-            contextWgpu->invalidateIndexBuffer();
-        }
-
-        stagingUploads.push_back({currentStagingDataPosition, &mStreamingIndexBuffer, copySize});
-
-        currentStagingDataPosition += copySize;
-
         // Indices are streamed to the start of the buffer. Tell the draw call command to use 0 for
         // firstIndex.
         *adjustedIndicesPtr = 0;
+
+        size_t copySize = 0;
+        if (indexDataSize.has_value())
+        {
+            ANGLE_TRY(indexedDrawCallOrLineLoop(context, drawElementsTypeOrInvalid, mode, count,
+                                                indexDataSize.value(), currentStagingDataPosition,
+                                                copySize, indices, stagingData));
+        }
+        else
+        {
+            ANGLE_TRY(indexedDrawCallOrLineLoop(context, drawElementsTypeOrInvalid, mode, count, 0,
+                                                currentStagingDataPosition, copySize, indices,
+                                                stagingData));
+        }
+        // Only indexed draw calls without an existing index buffer use the staging buffer to copy
+        // data.
+        if (indexedDrawCallType == IndexedDrawCallType::NoIndexBuffer ||
+            indexedDrawCallType == IndexedDrawCallType::LineLoopNoIndexBuffer)
+        {
+            stagingUploads.push_back(
+                {currentStagingDataPosition, &mStreamingIndexBuffer, 0, copySize});
+            currentStagingDataPosition += copySize;
+        }
     }
 
     for (size_t attribIndex : clientAttributesToSync)
@@ -260,17 +276,16 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
         size_t copySize =
             rx::roundUpPow2(streamedVertexCount * typeSize, webgpu::kBufferCopyToBufferAlignment);
 
-        bool newBuffer = false;
-        ANGLE_TRY(ensureStreamingBufferCreated(
-            mStreamingArrayBuffers[attribIndex], copySize,
-            wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Vertex, &newBuffer));
-        if (newBuffer)
-        {
-            contextWgpu->invalidateVertexBuffer(attribIndex);
-        }
+        // Pad the streaming buffer with empty data at the beginning to put the vertex data at the
+        // same index location. The stride is tightly packed.
+        size_t destCopyOffset = firstIndex * typeSize;
 
-        stagingUploads.push_back(
-            {currentStagingDataPosition, &mStreamingArrayBuffers[attribIndex], copySize});
+        ANGLE_TRY(ensureBufferCreated(
+            context, mStreamingArrayBuffers[attribIndex], destCopyOffset + copySize, attribIndex,
+            wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Vertex, BufferType::ArrayBuffer));
+
+        stagingUploads.push_back({currentStagingDataPosition, &mStreamingArrayBuffers[attribIndex],
+                                  destCopyOffset, copySize});
 
         currentStagingDataPosition += copySize;
     }
@@ -284,7 +299,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
     for (const BufferCopy &copy : stagingUploads)
     {
         commandEncoder.CopyBufferToBuffer(stagingBuffer.getBuffer(), copy.sourceOffset,
-                                          copy.dest->getBuffer(), 0, copy.size);
+                                          copy.dest->getBuffer(), copy.destOffset, copy.size);
     }
 
     return angle::Result::Continue;
@@ -340,6 +355,112 @@ angle::Result VertexArrayWgpu::syncDirtyElementArrayBuffer(ContextWgpu *contextW
         mCurrentIndexBuffer = &mStreamingIndexBuffer;
     }
 
+    return angle::Result::Continue;
+}
+
+angle::Result VertexArrayWgpu::indexedDrawCallOrLineLoop(const gl::Context *context,
+                                                         gl::DrawElementsType glIndexType,
+                                                         gl::PrimitiveMode mode,
+                                                         GLsizei indexCount,
+                                                         size_t indexDataSize,
+                                                         size_t currentStagingDataPosition,
+                                                         size_t &copySize,
+                                                         const void *indices,
+                                                         uint8_t *stagingData)
+{
+    gl::Buffer *elementArrayBuffer = mState.getElementArrayBuffer();
+    if (mode != gl::PrimitiveMode::LineLoop || !elementArrayBuffer)
+    {
+        ASSERT(!mState.getElementArrayBuffer());
+        ASSERT(glIndexType != gl::DrawElementsType::InvalidEnum);
+        copySize = rx::roundUpPow2(indexDataSize, webgpu::kBufferCopyToBufferAlignment);
+        ANGLE_TRY(ensureBufferCreated(context, mStreamingIndexBuffer, copySize, 0,
+                                      wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Index,
+                                      BufferType::IndexBuffer));
+        memcpy(stagingData + currentStagingDataPosition, indices, indexDataSize);
+        // Make sure to add the first index to the end of the buffer if we're emulating a line loop.
+        if (mode == gl::PrimitiveMode::LineLoop)
+        {
+            size_t unitSize     = static_cast<size_t>(gl::GetDrawElementsTypeSize(glIndexType));
+            size_t lastPosition = unitSize * indexCount;
+            memcpy(stagingData + currentStagingDataPosition + lastPosition, indices, unitSize);
+        }
+    }
+    // TODO(anglebug.com/383356846): add line loop emulation for drawArrays.
+    else
+    {
+        // When using an element array buffer, 'indices' is an offset to the first element.
+        intptr_t offset                    = reinterpret_cast<intptr_t>(indices);
+        BufferWgpu *elementArrayBufferWgpu = GetImplAs<BufferWgpu>(elementArrayBuffer);
+        ANGLE_TRY(getIndexBufferForElementArrayBuffer(context, elementArrayBufferWgpu, glIndexType,
+                                                      indexCount, offset));
+    }
+    return angle::Result::Continue;
+}
+
+angle::Result VertexArrayWgpu::getIndexBufferForElementArrayBuffer(
+    const gl::Context *context,
+    BufferWgpu *elementArrayBufferWgpu,
+    gl::DrawElementsType glIndexType,
+    int indexCount,
+    intptr_t elementArrayOffset)
+{
+    // TODO(anglebug.com/383356846): add support for primitive restarts.
+    ContextWgpu *contextWgpu = webgpu::GetImpl(context);
+    size_t unitSize = rx::roundUpPow2(static_cast<size_t>(gl::GetDrawElementsTypeSize(glIndexType)),
+                                      webgpu::kBufferCopyToBufferAlignment);
+    size_t indexDataSize = unitSize * indexCount;
+    size_t indexBufferSize =
+        rx::roundUpPow2(indexDataSize + 1, webgpu::kBufferCopyToBufferAlignment);
+
+    ANGLE_TRY(ensureBufferCreated(context, mStreamingIndexBuffer, indexBufferSize, 0,
+                                  wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Index,
+                                  BufferType::IndexBuffer));
+
+    webgpu::BufferHelper *sourceBuffer = &elementArrayBufferWgpu->getBuffer();
+    size_t sourceOffset =
+        rx::roundDownPow2(elementArrayOffset + sourceBuffer->getMappedState()->offset,
+                          webgpu::kBufferCopyToBufferAlignment);
+    size_t lastOffset = rx::roundDownPow2(indexDataSize, webgpu::kBufferCopyToBufferAlignment);
+
+    ANGLE_TRY(contextWgpu->flush(webgpu::RenderPassClosureReason::VertexArrayLineLoop));
+    contextWgpu->ensureCommandEncoderCreated();
+    wgpu::CommandEncoder &commandEncoder = contextWgpu->getCurrentCommandEncoder();
+    commandEncoder.CopyBufferToBuffer(sourceBuffer->getBuffer(), sourceOffset,
+                                      mCurrentIndexBuffer->getBuffer(), 0, indexDataSize);
+    commandEncoder.CopyBufferToBuffer(sourceBuffer->getBuffer(), sourceOffset,
+                                      mCurrentIndexBuffer->getBuffer(), lastOffset, unitSize);
+
+    return angle::Result::Continue;
+}
+
+angle::Result VertexArrayWgpu::ensureBufferCreated(const gl::Context *context,
+                                                   webgpu::BufferHelper &buffer,
+                                                   size_t size,
+                                                   size_t attribIndex,
+                                                   wgpu::BufferUsage usage,
+                                                   BufferType bufferType)
+{
+    ContextWgpu *contextWgpu = webgpu::GetImpl(context);
+    if (!buffer.valid() || buffer.requestedSize() < size || buffer.getBuffer().GetUsage() != usage)
+    {
+        wgpu::Device device = webgpu::GetDevice(context);
+        ANGLE_TRY(buffer.initBuffer(device, size, usage, webgpu::MapAtCreation::No));
+
+        if (bufferType == BufferType::IndexBuffer)
+        {
+            contextWgpu->invalidateIndexBuffer();
+        }
+        else
+        {
+            contextWgpu->invalidateVertexBuffer(attribIndex);
+        }
+    }
+
+    if (bufferType == BufferType::IndexBuffer)
+    {
+        mCurrentIndexBuffer = &buffer;
+    }
     return angle::Result::Continue;
 }
 
