@@ -33,6 +33,29 @@
       "message": "Thanks",
       "revId": "9dfaaf0b09a078692f555ce5ac9bb7d2224f8828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "622fad3f_9bada5b0",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-29T23:22:02Z",
+      "side": 1,
+      "message": "Do you know if we ever hit this with app traces? Maybe a quick debug CL to make it crash nd see if any bots showing app trace failures.",
+      "range": {
+        "startLine": 2224,
+        "startChar": 20,
+        "endLine": 2224,
+        "endChar": 35
+      },
+      "revId": "9dfaaf0b09a078692f555ce5ac9bb7d2224f8828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
