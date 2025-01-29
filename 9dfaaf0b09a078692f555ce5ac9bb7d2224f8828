@@ -56,6 +56,30 @@
       },
       "revId": "9dfaaf0b09a078692f555ce5ac9bb7d2224f8828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77256b8_c5be49a1",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-29T23:25:29Z",
+      "side": 1,
+      "message": "I guess shouldn\u0027t hit. Otherwise golden image probbaly will be wrong since we have a bug prior to this.",
+      "parentUuid": "622fad3f_9bada5b0",
+      "range": {
+        "startLine": 2224,
+        "startChar": 20,
+        "endLine": 2224,
+        "endChar": 35
+      },
+      "revId": "9dfaaf0b09a078692f555ce5ac9bb7d2224f8828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
