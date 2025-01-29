@@ -89,6 +89,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2162a0b6_687797c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-29T18:23:33Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/ui/p/chromium/builders/try/linux_chromium_asan_rel_ng/2226141/overview passed, so this should unblock ANGLE-\u003eChromium roll.\nCould someone +2?",
+      "revId": "a949cae22103813f38ed0ca4315bf9d99d397bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46b5d626_05342c41",
@@ -126,6 +143,30 @@
       "side": 1,
       "message": "Should be OK. I also see that `GraphicsPipelineCache` does the same:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_cache_utils.h;l\u003d2699",
       "parentUuid": "46b5d626_05342c41",
+      "range": {
+        "startLine": 2738,
+        "startChar": 23,
+        "endLine": 2738,
+        "endChar": 41
+      },
+      "revId": "a949cae22103813f38ed0ca4315bf9d99d397bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad8a4cb_cbd87f91",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-29T18:23:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a9217a71_8691d9fa",
       "range": {
         "startLine": 2738,
         "startChar": 23,
