@@ -16,6 +16,24 @@
       "message": "@ynovikov@chromium.org - Nice catch (but how did this not get flagged in CQ)?\n\nI found the dangling `new`, looks like there was a forgotten `std::move` on that to bring it to the unordered_map.\n```\ndiff --git a/src/libANGLE/renderer/vulkan/vk_cache_utils.cpp b/src/libANGLE/renderer/vulkan/vk_cache_utils.cpp\nindex fd44cfa8a4..73b46f6932 100644\n--- a/src/libANGLE/renderer/vulkan/vk_cache_utils.cpp\n+++ b/src/libANGLE/renderer/vulkan/vk_cache_utils.cpp\n@@ -8142,7 +8142,7 @@ angle::Result ComputePipelineCache::createPipeline(vk::ErrorContext *context,\n     computePipeline-\u003esetComputePipeline(std::move(pipeline), lookUpFeedback);\n \n     mCacheStats.missAndIncrementSize();\n-    mPayload[desc] \u003d computePipeline;\n+    mPayload[desc] \u003d std::move(computePipeline);\n     *pipelineOut   \u003d computePipeline;\n \n     return angle::Result::Continue;\n```\nCan we try with this patchset instead of full revert? Issue is now CL smoke breaks with this revert.",
       "revId": "1cce4d7241e031d946aa4bc1a528130c3456b3b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07bbd5ae_3a0eb9c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-01-29T16:40:21Z",
+      "side": 1,
+      "message": "OK, please upload a fix ASAP (otherwise I\u0027ll need to revert the whole CL chain).\nIf you can add an end2end test that would fail on linux-asan-test, it would be nice.\nANGLE CQ has a bit less coverage than Chromium CQ.",
+      "parentUuid": "a8cfc4cb_39c76ec8",
+      "revId": "1cce4d7241e031d946aa4bc1a528130c3456b3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
