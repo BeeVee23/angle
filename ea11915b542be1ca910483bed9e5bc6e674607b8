@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f731c8_2198f99b",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-29T19:25:36Z",
+      "side": 1,
+      "message": "May need to wrap this is `#ifdef ANGLE_REPLAY_OPENCL` otherwise get tons of these warnings when compiling a trace:\n```\nIn file included from ../../util/capture/angle_trace_gl.h:14:\nIn file included from ../../util/capture/trace_fixture.h:13:\nIn file included from ../../include/CL/cl.h:20:\n../../include/CL/cl_version.h:22:9: warning: cl_version.h: CL_TARGET_OPENCL_VERSION is not defined. Defaulting to 300 (OpenCL 3.0) [-W#pragma-messages]\n   22 | #pragma message(\"cl_version.h: CL_TARGET_OPENCL_VERSION is not defined. Defaulting to 300 (OpenCL 3.0)\")\n      |         ^\n1 warning generated.\n\n```\nI know that may turn into ifdefing lots of stuff in the file, open to other ideas.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
