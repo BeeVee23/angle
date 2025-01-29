@@ -34,6 +34,24 @@
       "parentUuid": "a8cfc4cb_39c76ec8",
       "revId": "1cce4d7241e031d946aa4bc1a528130c3456b3b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7537d9_cd0b9b44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-29T16:41:47Z",
+      "side": 1,
+      "message": "Understood - I have fix ready (removes the new completely). Pushing now.",
+      "parentUuid": "07bbd5ae_3a0eb9c4",
+      "revId": "1cce4d7241e031d946aa4bc1a528130c3456b3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
