@@ -272,6 +272,11 @@ class RefCountedEventArray : angle::NonCopyable
     template <typename CommandBufferT>
     void flushSetEvents(Renderer *renderer, CommandBufferT *commandBuffer) const;
 
+    bool hasEvent(const RefCountedEvent &event) const
+    {
+        return mEvents[event.getEventStage()] == event;
+    }
+
   protected:
     angle::PackedEnumMap<EventStage, RefCountedEvent> mEvents;
     // The mask is used to accelerate the loop of map
@@ -309,7 +314,10 @@ class RefCountedEventArrayWithAccessFlags final : public RefCountedEventArray
         }
         mBitMask.reset();
     }
-    bool hasEvent(EventStage eventStage) const { return mBitMask.test(eventStage); }
+    bool hasEventAndAccess(EventStage eventStage, VkAccessFlags accessType) const
+    {
+        return mBitMask.test(eventStage) && (mAccessFlags[eventStage] & accessType) == accessType;
+    }
 
   private:
     angle::PackedEnumMap<EventStage, VkAccessFlags> mAccessFlags;

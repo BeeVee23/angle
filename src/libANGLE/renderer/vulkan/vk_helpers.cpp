@@ -1956,10 +1956,13 @@ void CommandBufferHelperCommon::bufferRead(Context *context,
                                            const gl::ShaderBitSet &readShaderStages,
                                            BufferHelper *buffer)
 {
-    VkPipelineStageFlags readPipelineStageFlags =
-        ConvertShaderBitSetToVkPipelineStageFlags(readShaderStages);
-    PipelineStage firstReadStage = GetPipelineStage(readShaderStages.first());
-    bufferReadImpl(context, readAccessType, readPipelineStageFlags, firstReadStage, buffer);
+    for (const gl::ShaderType shaderType : readShaderStages)
+    {
+        PipelineStage readStage = GetPipelineStage(shaderType);
+        VkPipelineStageFlags readPipelineStageFlags =
+            kBufferMemoryBarrierData[readStage].pipelineStageFlags;
+        bufferReadImpl(context, readAccessType, readPipelineStageFlags, readStage, buffer);
+    }
 }
 
 void CommandBufferHelperCommon::bufferWriteImpl(Context *context,
@@ -1970,7 +1973,7 @@ void CommandBufferHelperCommon::bufferWriteImpl(Context *context,
 {
     buffer->recordWriteBarrier(context, writeAccessType, writePipelineStageFlags, writeStage,
                                mQueueSerial, &mPipelineBarriers, &mEventBarriers,
-                               &mRefCountedEventCollector);
+                               &mRefCountedEventCollector, mRefCountedEvents);
 
     // Make sure host-visible buffer writes result in a barrier inserted at the end of the frame to
     // make the results visible to the host.  The buffer may be mapped by the application in the
@@ -1991,7 +1994,8 @@ void CommandBufferHelperCommon::bufferReadImpl(Context *context,
                                                BufferHelper *buffer)
 {
     buffer->recordReadBarrier(context, readAccessType, readPipelineStageFlags, readStage,
-                              &mPipelineBarriers, &mEventBarriers, &mRefCountedEventCollector);
+                              &mPipelineBarriers, &mEventBarriers, &mRefCountedEventCollector,
+                              mRefCountedEvents);
     ASSERT(!usesBufferForWrite(*buffer));
 
     buffer->recordReadEvent(context, readAccessType, readPipelineStageFlags, readStage,
@@ -5932,13 +5936,17 @@ void BufferHelper::recordReadBarrier(Context *context,
                                      PipelineStage stageIndex,
                                      PipelineBarrierArray *pipelineBarriers,
                                      EventBarrierArray *eventBarriers,
-                                     RefCountedEventCollector *eventCollector)
+                                     RefCountedEventCollector *eventCollector,
+                                     const RefCountedEventArray &eventsPendingFlush)
 {
     // If the type of read already tracked by mCurrentReadEvents, it means we must already inserted
     // the barrier when mCurrentReadEvents is set. No new barrier is needed.
     EventStage eventStage = kBufferMemoryBarrierData[stageIndex].eventStage;
-    if (mCurrentReadEvents.hasEvent(eventStage))
+    if (mCurrentReadEvents.hasEventAndAccess(eventStage, readAccessType))
     {
+        ASSERT((context->getRenderer()->getPipelineStageMask(eventStage) &
+                readPipelineStageFlags) == readPipelineStageFlags);
+        ASSERT((mCurrentReadEvents.getAccessFlags(eventStage) & readAccessType) == readAccessType);
         return;
     }
 
@@ -5953,6 +5961,7 @@ void BufferHelper::recordReadBarrier(Context *context,
     // Barrier against prior write VkEvent.
     if (mCurrentWriteEvent.valid())
     {
+        ASSERT(!eventsPendingFlush.hasEvent(mCurrentWriteEvent.getEvent()));
         eventBarriers->addEventMemoryBarrier(context->getRenderer(), mCurrentWriteEvent.getEvent(),
                                              mCurrentWriteEvent.getAccessFlags(),
                                              readPipelineStageFlags, readAccessType);
@@ -5983,7 +5992,7 @@ void BufferHelper::recordReadEvent(Context *context,
         // dependency between fragment and vertex/transfer/compute stages. But it also comes with
         // higher overhead. In order to strike the balance, right now we only track it with VkEvent
         // if it ever written by transform feedback.
-        useVkEvent = mTransformFeedbackWriteHeuristicBits.any();
+        useVkEvent = true;  // mTransformFeedbackWriteHeuristicBits.any();
     }
 
     if (useVkEvent && refCountedEventArray->initEventAtStage(context, eventStage))
@@ -6022,7 +6031,8 @@ void BufferHelper::recordWriteBarrier(Context *context,
                                       const QueueSerial &queueSerial,
                                       PipelineBarrierArray *pipelineBarriers,
                                       EventBarrierArray *eventBarriers,
-                                      RefCountedEventCollector *eventCollector)
+                                      RefCountedEventCollector *eventCollector,
+                                      const RefCountedEventArray &eventsPendingFlush)
 {
     Renderer *renderer = context->getRenderer();
 
@@ -6045,7 +6055,8 @@ void BufferHelper::recordWriteBarrier(Context *context,
             for (EventStage eventStage : mCurrentReadEvents.getBitMask())
             {
                 const RefCountedEvent &waitEvent = mCurrentReadEvents.getEvent(eventStage);
-                const VkAccessFlags srcAccess    = mCurrentReadEvents.getAccessFlags(eventStage);
+                ASSERT(!eventsPendingFlush.hasEvent(waitEvent));
+                const VkAccessFlags srcAccess = mCurrentReadEvents.getAccessFlags(eventStage);
                 eventBarriers->addEventMemoryBarrier(renderer, waitEvent, srcAccess, writeStage,
                                                      writeAccessType);
             }
@@ -6073,6 +6084,7 @@ void BufferHelper::recordWriteBarrier(Context *context,
         }
         else
         {
+            ASSERT(!eventsPendingFlush.hasEvent(mCurrentWriteEvent.getEvent()));
             eventBarriers->addEventMemoryBarrier(
                 context->getRenderer(), mCurrentWriteEvent.getEvent(),
                 mCurrentWriteEvent.getAccessFlags(), writeStage, writeAccessType);
@@ -6124,7 +6136,7 @@ void BufferHelper::recordWriteEvent(Context *context,
         // dependency between fragment and vertex/transfer/compute stages. But it also comes with
         // higher overhead. In order to strike the balance, right now we only track it with VkEvent
         // if it ever written by transform feedback.
-        useVkEvent = mTransformFeedbackWriteHeuristicBits.any();
+        useVkEvent = true;  // mTransformFeedbackWriteHeuristicBits.any();
 
         // We only track one write event. In case of multiple writes like write from different
         // shader stages in the same render pass, only the first write is tracked by event,
