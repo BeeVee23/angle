@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cea97c8_4bfc7bcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-29T16:52:24Z",
+      "side": 1,
+      "message": "Couple of fixes to apply, found when compiling for Android without `angle_enable_cl`.  I\u0027m still triaging the GL failure.",
+      "revId": "017380b1e0dcd504dafefa9fb52e6a9fa45b9bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b9b204_553cf6e8",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-29T16:52:24Z",
+      "side": 1,
+      "message": "This needs to move to the header now in support of `struct stat` in FrameCaptureCommon.cpp.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "017380b1e0dcd504dafefa9fb52e6a9fa45b9bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e082ae_6c69963a",
+        "filename": "src/libANGLE/capture/FrameCapture.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-29T16:52:24Z",
+      "side": 1,
+      "message": "This isn\u0027t working on Android and always returns immediately.  Was this required or is it an optimization?",
+      "range": {
+        "startLine": 1048,
+        "startChar": 0,
+        "endLine": 1048,
+        "endChar": 48
+      },
+      "revId": "017380b1e0dcd504dafefa9fb52e6a9fa45b9bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5996967c_43890786",
+        "filename": "src/tests/capture_tests/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-01-29T16:52:24Z",
+      "side": 1,
+      "message": "This is causing the GN to fail with:\n```\n$ gn args out/AndroidDebugWithCapture\nWaiting for editor on \"\u003csnip\u003e/angle/out/AndroidDebugWithCapture/args.gn\"...\nGenerating files...\nERROR at //src/libOpenCL/BUILD.gn:9:1: Assertion failed.\nassert(angle_enable_cl)\n^-----\nSee //src/tests/capture_tests/BUILD.gn:47:12: which caused the file to be included.\n  deps \u003d [ \"$angle_root/src/libOpenCL:OpenCL_ANGLE\" ]\n           ^---------------------------------------\n\n```\nThis `angle_trace` needs to also be wrapped in `if (angle_enable_cl)`",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "017380b1e0dcd504dafefa9fb52e6a9fa45b9bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
