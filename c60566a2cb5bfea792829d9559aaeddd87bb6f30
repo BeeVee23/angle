@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52188ecf_e21f08ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-29T20:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b182d49_22739558",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "c60566a2cb5bfea792829d9559aaeddd87bb6f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5bbdd3b_669ed28d",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "On the renderer side, dont see any issues. In here though, the update of the queue seriasl - flushed, submitted, and increment for the next -- all are done in the sequence of flush and compute and didn\u0027t want to duplicate them. Let me check if I can add a function `submitEmptyCommands()` here to do all that.",
       "parentUuid": "32c21952_9ea3b009",
+      "range": {
+        "startLine": 2041,
+        "startChar": 0,
+        "endLine": 2045,
+        "endChar": 42
+      },
+      "revId": "c60566a2cb5bfea792829d9559aaeddd87bb6f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba4bbdd_6cba89ad",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-29T20:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba9e253b_6787d55b",
       "range": {
         "startLine": 2041,
         "startChar": 0,
