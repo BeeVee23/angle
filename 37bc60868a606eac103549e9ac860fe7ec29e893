@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c6c438_a1099df2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-29T22:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c621fa0_2ac53633",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "37bc60868a606eac103549e9ac860fe7ec29e893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8b14f04_4806e5be",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-29T22:36:11Z",
       "side": 1,
       "message": "Suggestion: `useVkEvent` could be set if `mCurrentWriteEvent` is not valid.",
+      "range": {
+        "startLine": 6130,
+        "startChar": 0,
+        "endLine": 6138,
+        "endChar": 9
+      },
+      "revId": "37bc60868a606eac103549e9ac860fe7ec29e893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d65c456c_030edc19",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6138,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-29T22:58:12Z",
+      "side": 1,
+      "message": "Right, that is intended: if mCurrentWriteEvent is invalid, we want to keep useVkEvent as is based on heuristic.",
+      "parentUuid": "e8b14f04_4806e5be",
       "range": {
         "startLine": 6130,
         "startChar": 0,
