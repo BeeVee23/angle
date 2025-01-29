@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad79c51_b68b681b",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-29T04:55:47Z",
+      "side": 1,
+      "message": "`std::vector` would be more efficient? (One day we\u0027ll get `std::span` and you can return a span into a fixed static array, but not today)\n\nAlso, FYI this should work too:\n\n```suggestion\n    return {};\n```",
+      "revId": "dca7c32b3c737ed8348857287c2c01595b847b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
