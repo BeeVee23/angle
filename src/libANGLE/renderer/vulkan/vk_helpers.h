@@ -1121,7 +1121,8 @@ class BufferHelper : public ReadWriteResource
                            PipelineStage stageIndex,
                            PipelineBarrierArray *pipelineBarriers,
                            EventBarrierArray *eventBarriers,
-                           RefCountedEventCollector *eventCollector);
+                           RefCountedEventCollector *eventCollector,
+                           const RefCountedEventArray &eventsPendingFlush);
 
     void recordWriteBarrier(Context *context,
                             VkAccessFlags writeAccessType,
@@ -1130,7 +1131,8 @@ class BufferHelper : public ReadWriteResource
                             const QueueSerial &queueSerial,
                             PipelineBarrierArray *pipelineBarriers,
                             EventBarrierArray *eventBarriers,
-                            RefCountedEventCollector *eventCollector);
+                            RefCountedEventCollector *eventCollector,
+                            const RefCountedEventArray &eventsPendingFlush);
 
     void recordReadEvent(Context *context,
                          VkAccessFlags readAccessType,
