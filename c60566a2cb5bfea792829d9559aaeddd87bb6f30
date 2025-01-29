@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af7a3f74_78380719",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-29T04:52:45Z",
+      "side": 1,
+      "message": "Inclusive language note: please use a different expression, \"Make an empty submission ...\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "c60566a2cb5bfea792829d9559aaeddd87bb6f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c21952_9ea3b009",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-29T04:52:45Z",
+      "side": 1,
+      "message": "If you don\u0027t do this and just call `submitCommands`, does that not work?",
+      "range": {
+        "startLine": 2041,
+        "startChar": 0,
+        "endLine": 2045,
+        "endChar": 42
+      },
+      "revId": "c60566a2cb5bfea792829d9559aaeddd87bb6f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
