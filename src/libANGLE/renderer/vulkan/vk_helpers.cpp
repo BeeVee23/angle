@@ -6015,10 +6015,10 @@ bool BufferHelper::setCurrentReadEvent(Context *context,
     // between fragment and vertex/transfer/compute stages. But it also comes with higher overhead.
     // In order to strike the balance, right now we only track it with VkEvent if it ever written by
     // transform feedback.
-    if (mTransformFeedbackWriteHeuristicBits.none())
-    {
-        return false;
-    }
+    // if (mTransformFeedbackWriteHeuristicBits.none())
+    //{
+    //    return false;
+    //}
 
     // Limit to pipeline stages that transform feedback buffer likely will be used.
     if (eventStage == EventStage::InvalidEnum)
@@ -6161,10 +6161,10 @@ bool BufferHelper::setCurrentWriteEvent(Context *context,
     // between fragment and vertex/transfer/compute stages. But it also comes with higher overhead.
     // In order to strike the balance, right now we only track it with VkEvent if it ever written by
     // transform feedback.
-    if (mTransformFeedbackWriteHeuristicBits.none())
-    {
-        return false;
-    }
+    // if (mTransformFeedbackWriteHeuristicBits.none())
+    //{
+    //    return false;
+    //}
 
     // Limit to pipeline stages that transform feedback buffer likely will be used.
     if (eventStage == EventStage::InvalidEnum)
