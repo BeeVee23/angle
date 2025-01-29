@@ -1343,22 +1343,34 @@ void UtilsVk::destroy(ContextVk *contextVk)
     for (ComputeShaderProgramAndPipelines &programAndPipelines : mConvertIndex)
     {
         programAndPipelines.program.destroy(renderer);
-        programAndPipelines.pipelines.destroy(contextVk);
+        for (vk::PipelineHelper &pipeline : programAndPipelines.pipelines)
+        {
+            pipeline.destroy(device);
+        }
     }
     for (ComputeShaderProgramAndPipelines &programAndPipelines : mConvertIndirectLineLoop)
     {
         programAndPipelines.program.destroy(renderer);
-        programAndPipelines.pipelines.destroy(contextVk);
+        for (vk::PipelineHelper &pipeline : programAndPipelines.pipelines)
+        {
+            pipeline.destroy(device);
+        }
     }
     for (ComputeShaderProgramAndPipelines &programAndPipelines : mConvertIndexIndirectLineLoop)
     {
         programAndPipelines.program.destroy(renderer);
-        programAndPipelines.pipelines.destroy(contextVk);
+        for (vk::PipelineHelper &pipeline : programAndPipelines.pipelines)
+        {
+            pipeline.destroy(device);
+        }
     }
     for (ComputeShaderProgramAndPipelines &programAndPipelines : mConvertVertex)
     {
         programAndPipelines.program.destroy(renderer);
-        programAndPipelines.pipelines.destroy(contextVk);
+        for (vk::PipelineHelper &pipeline : programAndPipelines.pipelines)
+        {
+            pipeline.destroy(device);
+        }
     }
     mImageClearVSOnly.program.destroy(renderer);
     mImageClearVSOnly.pipelines.destroy(contextVk);
@@ -1383,7 +1395,10 @@ void UtilsVk::destroy(ContextVk *contextVk)
     for (ComputeShaderProgramAndPipelines &programAndPipelines : mCopyImageToBuffer)
     {
         programAndPipelines.program.destroy(renderer);
-        programAndPipelines.pipelines.destroy(contextVk);
+        for (vk::PipelineHelper &pipeline : programAndPipelines.pipelines)
+        {
+            pipeline.destroy(device);
+        }
     }
     for (GraphicsShaderProgramAndPipelines &programAndPipelines : mBlitResolve)
     {
@@ -1398,7 +1413,10 @@ void UtilsVk::destroy(ContextVk *contextVk)
     for (ComputeShaderProgramAndPipelines &programAndPipelines : mBlitResolveStencilNoExport)
     {
         programAndPipelines.program.destroy(renderer);
-        programAndPipelines.pipelines.destroy(contextVk);
+        for (vk::PipelineHelper &pipeline : programAndPipelines.pipelines)
+        {
+            pipeline.destroy(device);
+        }
     }
     mExportStencil.program.destroy(renderer);
     mExportStencil.pipelines.destroy(contextVk);
@@ -1407,12 +1425,18 @@ void UtilsVk::destroy(ContextVk *contextVk)
     for (ComputeShaderProgramAndPipelines &programAndPipelines : mGenerateMipmap)
     {
         programAndPipelines.program.destroy(renderer);
-        programAndPipelines.pipelines.destroy(contextVk);
+        for (vk::PipelineHelper &pipeline : programAndPipelines.pipelines)
+        {
+            pipeline.destroy(device);
+        }
     }
     for (ComputeShaderProgramAndPipelines &programAndPipelines : mEtcToBc)
     {
         programAndPipelines.program.destroy(renderer);
-        programAndPipelines.pipelines.destroy(contextVk);
+        for (vk::PipelineHelper &pipeline : programAndPipelines.pipelines)
+        {
+            pipeline.destroy(device);
+        }
     }
     for (auto &programIter : mUnresolve)
     {
@@ -1428,7 +1452,10 @@ void UtilsVk::destroy(ContextVk *contextVk)
     mLinearSampler.destroy(device);
 
     mGenerateFragmentShadingRateAttachment.program.destroy(renderer);
-    mGenerateFragmentShadingRateAttachment.pipelines.destroy(contextVk);
+    for (vk::PipelineHelper &pipeline : mGenerateFragmentShadingRateAttachment.pipelines)
+    {
+        pipeline.destroy(device);
+    }
 }
 
 angle::Result UtilsVk::ensureResourcesInitialized(ContextVk *contextVk,

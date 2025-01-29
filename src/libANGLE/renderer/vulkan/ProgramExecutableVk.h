@@ -558,7 +558,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
         mCompleteGraphicsPipelines[ProgramTransformOptions::kPermutationCount];
     ShadersGraphicsPipelineCache
         mShadersGraphicsPipelines[ProgramTransformOptions::kPermutationCount];
-    ComputePipelineCache mComputePipelines;
+    vk::ComputePipelineCache mComputePipelines;
 
     DefaultUniformBlockMap mDefaultUniformBlocks;
     gl::ShaderBitSet mDefaultUniformBlocksDirty;

@@ -710,7 +710,10 @@ void ProgramExecutableVk::resetLayout(ContextVk *contextVk)
     }
     mValidGraphicsPermutations.reset();
 
-    mComputePipelines.release(contextVk);
+    for (size_t index : mValidComputePermutations)
+    {
+        mComputePipelines[index].release(contextVk);
+    }
     mComputeProgramInfo.release(contextVk);
     mValidComputePermutations.reset();
 
