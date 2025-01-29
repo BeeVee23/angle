@@ -5986,7 +5986,7 @@ void BufferHelper::recordReadEvent(Context *context,
         // dependency between fragment and vertex/transfer/compute stages. But it also comes with
         // higher overhead. In order to strike the balance, right now we only track it with VkEvent
         // if it ever written by transform feedback.
-        useVkEvent = mTransformFeedbackWriteHeuristicBits.any();
+        useVkEvent = true;  // mTransformFeedbackWriteHeuristicBits.any();
     }
 
     if (useVkEvent && refCountedEventArray->initEventAtStage(context, eventStage))
@@ -6127,7 +6127,7 @@ void BufferHelper::recordWriteEvent(Context *context,
         // dependency between fragment and vertex/transfer/compute stages. But it also comes with
         // higher overhead. In order to strike the balance, right now we only track it with VkEvent
         // if it ever written by transform feedback.
-        useVkEvent = mTransformFeedbackWriteHeuristicBits.any();
+        useVkEvent = true;  // mTransformFeedbackWriteHeuristicBits.any();
 
         // We only track one write event. In case of multiple writes like write from different
         // shader stages in the same render pass, only the first write is tracked by event,
