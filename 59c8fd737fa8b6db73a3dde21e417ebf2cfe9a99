@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9039ad_791c339f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-29T17:36:04Z",
+      "side": 1,
+      "message": "Yep, should be added to list. Also needs a rebase at this point.",
+      "parentUuid": "dece4362_dbdd9819",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 50
+      },
+      "revId": "59c8fd737fa8b6db73a3dde21e417ebf2cfe9a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "097036fb_c057fcff",
