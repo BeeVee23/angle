@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "872eb56c_af69e21d",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-29T17:43:18Z",
+      "side": 1,
+      "message": "Renamed this and currently just have it as basically a boolean enum, but I think I\u0027ll want to add a third state for draw arrays line loop emulation, I\u0027ll save that for that CL though.",
+      "parentUuid": "8c0dc941_37eb9dfd",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 74
+      },
+      "revId": "69f9ad5f373cd901b6d770c59772dd4f2efce338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3da09cb_0326c634",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 11
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-28T21:45:47Z",
       "side": 1,
       "message": "I\u0027m kinda leaning towards inling these functions here. The copySize, stagingData and special condition about updating stagingUploads only sometimes makes it difficult to follow.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 9
+      },
+      "revId": "69f9ad5f373cd901b6d770c59772dd4f2efce338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5b3273_c7d2fdf6",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-29T17:43:18Z",
+      "side": 1,
+      "message": "Oh yeah good point, I initially had these helpers before realizing that there\u0027s more code reuse and kinda confusing logic so I inlined all the functions. Let me know if this is still difficult to follow.",
+      "parentUuid": "c3da09cb_0326c634",
       "range": {
         "startLine": 216,
         "startChar": 0,
@@ -112,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "537e7299_578ada7c",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-29T17:43:18Z",
+      "side": 1,
+      "message": "I inlined all the logic and _think_ that the branches make a bit more sense now, let me know if they need more clarifying comments.",
+      "parentUuid": "aab5c103_3691823a",
+      "range": {
+        "startLine": 372,
+        "startChar": 4,
+        "endLine": 372,
+        "endChar": 67
+      },
+      "revId": "69f9ad5f373cd901b6d770c59772dd4f2efce338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8966f1e3_11ee6e3f",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 11
@@ -123,6 +195,30 @@
       "writtenOn": "2025-01-28T21:45:47Z",
       "side": 1,
       "message": "What about adding a source buffer to `BufferCopy` and then adding these copies to `stagingUploads`? We\u0027d only end the renderpass once in that case.",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 94
+      },
+      "revId": "69f9ad5f373cd901b6d770c59772dd4f2efce338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6f13e9_a13ff087",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-29T17:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8966f1e3_11ee6e3f",
       "range": {
         "startLine": 438,
         "startChar": 0,
@@ -146,6 +242,24 @@
       "writtenOn": "2025-01-28T21:45:47Z",
       "side": 1,
       "message": "nit: `ASSERT(bufferType \u003d\u003d BufferType::ArrayBuffer)`",
+      "revId": "69f9ad5f373cd901b6d770c59772dd4f2efce338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a6b6dc2_d555c7f0",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-01-29T17:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ad6e7f_938bdf53",
       "revId": "69f9ad5f373cd901b6d770c59772dd4f2efce338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
