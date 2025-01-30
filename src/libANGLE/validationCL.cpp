@@ -845,7 +845,7 @@ cl_int ValidateGetCommandQueueInfo(cl_command_queue command_queue,
     }
     const CommandQueue &queue = command_queue->cast<CommandQueue>();
     // or if command_queue is not a valid command-queue for param_name.
-    if (param_name == CommandQueueInfo::Size && queue.isOnDevice() &&
+    if (param_name == CommandQueueInfo::Size && !queue.isOnDevice() &&
         !queue.getDevice().hasDeviceEnqueueCaps())
     {
         return CL_INVALID_COMMAND_QUEUE;
