@@ -43,7 +43,7 @@ angle::Result WindowSurfaceVkSimple::createSurfaceVk(vk::ErrorContext *context,
                  vkGetDisplayModePropertiesKHR(physicalDevice, prop.display, &count, nullptr));
 
     ASSERT(count != 0);
-    std::vector<VkDisplayModePropertiesKHR> modeProperties(count);
+    angle::CVector<VkDisplayModePropertiesKHR> modeProperties(count);
     ANGLE_VK_TRY(context, vkGetDisplayModePropertiesKHR(physicalDevice, prop.display, &count,
                                                         modeProperties.data()));
 

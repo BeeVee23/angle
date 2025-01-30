@@ -62,7 +62,7 @@ struct CLKernelArgument
         uint32_t pointerUniformSize;
     };
 };
-using CLKernelArguments = std::vector<CLKernelArgument>;
+using CLKernelArguments = angle::CVector<CLKernelArgument>;
 using CLKernelArgsMap   = angle::HashMap<std::string, CLKernelArguments>;
 
 class CLKernelVk : public CLKernelImpl
@@ -133,7 +133,7 @@ class CLKernelVk : public CLKernelImpl
         return mDescriptorSets[index]->getDescriptorSet();
     }
 
-    std::vector<uint8_t> &getPodArgumentsData() { return mPodArgumentsData; }
+    angle::CVector<uint8_t> &getPodArgumentsData() { return mPodArgumentsData; }
 
     cl::MemoryPtr getPodBuffer() { return mPODUniformBuffer; }
 
@@ -157,7 +157,7 @@ class CLKernelVk : public CLKernelImpl
     CLKernelArguments mArgs;
 
     // Copy of the pod data
-    std::vector<uint8_t> mPodArgumentsData;
+    angle::CVector<uint8_t> mPodArgumentsData;
     size_t mPodBufferSize;
 
     vk::ShaderProgramHelper mShaderProgramHelper;

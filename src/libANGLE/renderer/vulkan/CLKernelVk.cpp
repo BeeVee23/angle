@@ -277,8 +277,8 @@ angle::Result CLKernelVk::getOrCreateComputePipeline(vk::PipelineCacheAccess *pi
 
     // Populate program specialization constants (if any)
     uint32_t constantDataOffset = 0;
-    std::vector<uint32_t> specConstantData;
-    std::vector<VkSpecializationMapEntry> mapEntries;
+    angle::CVector<uint32_t> specConstantData;
+    angle::CVector<VkSpecializationMapEntry> mapEntries;
     for (const auto specConstantUsed : devProgramData->reflectionData.specConstantsUsed)
     {
         switch (specConstantUsed)
