@@ -10,6 +10,7 @@
 #include "libANGLE/renderer/wgpu/VertexArrayWgpu.h"
 
 #include "common/debug.h"
+#include "libANGLE/Error.h"
 #include "libANGLE/renderer/wgpu/ContextWgpu.h"
 
 namespace rx
@@ -111,22 +112,31 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
                                                 activeAttributesMask;
     bool indexedDrawCallWithNoIndexBuffer =
         drawElementsTypeOrInvalid != gl::DrawElementsType::InvalidEnum &&
-        !mState.getElementArrayBuffer();
+        !mState.getElementArrayBuffer() && indices;
 
     IndexDataNeedsStreaming indexDataNeedsStreaming = IndexDataNeedsStreaming::No;
     // Index data will always need streaming for line loop mode regardless of what type of draw call
     // it is.
-    if (indexedDrawCallWithNoIndexBuffer || mode == gl::PrimitiveMode::LineLoop)
-    {
-        indexDataNeedsStreaming = IndexDataNeedsStreaming::Yes;
-    }
     if (mode == gl::PrimitiveMode::LineLoop)
     {
         count          = count + 1;
         *indexCountOut = count;
+        if (indices)
+        {
+            indexDataNeedsStreaming = IndexDataNeedsStreaming::DrawElements;
+        }
+        else
+        {
+            indexDataNeedsStreaming = IndexDataNeedsStreaming::DrawArrays;
+        }
+    }
+    else if (indexedDrawCallWithNoIndexBuffer)
+    {
+        indexDataNeedsStreaming = IndexDataNeedsStreaming::DrawElements;
     }
 
-    if (!clientAttributesToSync.any() && !indexedDrawCallWithNoIndexBuffer)
+    if (!clientAttributesToSync.any() && !indexedDrawCallWithNoIndexBuffer &&
+        indexDataNeedsStreaming == IndexDataNeedsStreaming::No)
     {
         return angle::Result::Continue;
     }
@@ -134,14 +144,19 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
     ContextWgpu *contextWgpu = webgpu::GetImpl(context);
     wgpu::Device device      = webgpu::GetDevice(context);
 
-    // If any attributes need to be streamed, we need to know the index range.
+    // If any attributes need to be streamed, we need to know the index range. We also need to know
+    // the index range if there is a draw arrays call and we have to stream the index data for it.
     std::optional<gl::IndexRange> indexRange;
-    if (clientAttributesToSync.any())
+    if (clientAttributesToSync.any() ||
+        indexDataNeedsStreaming == IndexDataNeedsStreaming::DrawArrays)
     {
-        GLint startVertex  = 0;
-        size_t vertexCount = 0;
-        ANGLE_TRY(GetVertexRangeInfo(context, first, count, drawElementsTypeOrInvalid, indices,
-                                     baseVertex, &startVertex, &vertexCount));
+        GLint startVertex  = first;
+        size_t vertexCount = count;
+        if (indexDataNeedsStreaming != IndexDataNeedsStreaming::DrawArrays)
+        {
+            ANGLE_TRY(GetVertexRangeInfo(context, first, count, drawElementsTypeOrInvalid, indices,
+                                         baseVertex, &startVertex, &vertexCount));
+        }
         indexRange = gl::IndexRange(startVertex, startVertex + vertexCount - 1, 0);
     }
 
@@ -152,7 +167,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
     std::optional<size_t> indexDataSize;
     std::optional<size_t> unitSize;
     gl::Buffer *elementArrayBuffer = mState.getElementArrayBuffer();
-    if (indexDataNeedsStreaming == IndexDataNeedsStreaming::Yes)
+    if (indexDataNeedsStreaming != IndexDataNeedsStreaming::No)
     {
         unitSize      = static_cast<size_t>(gl::GetDrawElementsTypeSize(drawElementsTypeOrInvalid));
         indexDataSize = unitSize.value() * count;
@@ -203,7 +218,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
     size_t currentStagingDataPosition = 0;
 
     std::optional<webgpu::BufferHelper *> sourceBuffer;
-    if (indexDataNeedsStreaming == IndexDataNeedsStreaming::Yes)
+    if (indexDataNeedsStreaming != IndexDataNeedsStreaming::No)
     {
         // Indices are streamed to the start of the buffer. Tell the draw call command to use 0 for
         // firstIndex.
@@ -216,7 +231,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
         ANGLE_TRY(ensureBufferCreated(context, mStreamingIndexBuffer, copySize, 0,
                                       wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Index,
                                       BufferType::IndexBuffer));
-        if (drawElementsTypeOrInvalid != gl::DrawElementsType::InvalidEnum && !elementArrayBuffer)
+        if (indexDataNeedsStreaming == IndexDataNeedsStreaming::DrawElements && !elementArrayBuffer)
         {
             // Make sure to add the first index to the end of the buffer if we're emulating a line
             // loop.
@@ -239,7 +254,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
         // Use the element array buffer as the source for the new streaming index buffer. This
         // condition is only hit when an indexed draw call has an element array buffer and is trying
         // to draw line loops.
-        else if (drawElementsTypeOrInvalid != gl::DrawElementsType::InvalidEnum &&
+        else if (indexDataNeedsStreaming == IndexDataNeedsStreaming::DrawElements &&
                  elementArrayBuffer)
         {
             // When using an element array buffer, 'indices' is an offset to the first element.
@@ -266,6 +281,32 @@ angle::Result VertexArrayWgpu::syncClientArrays(const gl::Context *context,
             stagingUploads.push_back(
                 {sourceOffset, sourceBuffer.value(), &mStreamingIndexBuffer, lastOffset,
                  rx::roundUpPow2(unitSize.value(), webgpu::kBufferCopyToBufferAlignment)});
+        }
+        else
+        {
+            ASSERT(indexDataNeedsStreaming == IndexDataNeedsStreaming::DrawArrays);
+            uint32_t clampedVertexCount = gl::clampCast<uint32_t>(indexRange->vertexCount());
+            size_t startVertex          = static_cast<size_t>(indexRange->start);
+            size_t endVertex            = static_cast<size_t>(startVertex + clampedVertexCount);
+
+            if (!mLineLoopBufferFirstIndex.valid() || !mLineLoopBufferLastIndex.valid() ||
+                mLineLoopBufferFirstIndex != startVertex || mLineLoopBufferLastIndex != endVertex)
+            {
+                uint32_t unsignedFirstVertex = static_cast<uint32_t>(startVertex);
+                size_t index                 = currentStagingDataPosition;
+                for (uint32_t i = 0; i < clampedVertexCount; i++)
+                {
+                    stagingData[index] = unsignedFirstVertex + i;
+                    index += unitSize.value();
+                }
+                stagingData[index] = unsignedFirstVertex;
+                stagingUploads.push_back({currentStagingDataPosition, &stagingBuffer,
+                                          &mStreamingIndexBuffer, 0, copySize});
+                currentStagingDataPosition += copySize;
+                mLineLoopBufferFirstIndex = startVertex;
+                mLineLoopBufferLastIndex  = endVertex;
+                currentStagingDataPosition += copySize;
+            }
         }
         // TODO(anglebug.com/383356846): add support for primitive restarts and line loop draw
         // arrays.
