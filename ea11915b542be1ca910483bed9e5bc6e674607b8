@@ -22,6 +22,30 @@
       },
       "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a191cacd_37b32da9",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-30T17:34:50Z",
+      "side": 1,
+      "message": "Can\u0027t really do this because of how ```trace_fixture.h``` is used/included. It\u0027s values/variables/functions that are declared are only \"created\"/declared once because it\u0027s a header file. Doing ```#ifdef ANGLE_REPLAY_OPENCL``` doesn\u0027t work because if the first thing that accesses ```trace_fixture.h``` is NOT a CL replay, then the CL replays get messed up. I get build errors in replay files like:\n```\nerror: use of undeclared identifier \u0027clMemMap\u0027\n```\nbecause I needed to wrap ```clMemMap``` in an ifdef in ```trace_fixture.h``` like this:\n```\n#ifdef ANGLE_REPLAY_OPENCL\nextern cl_mem *clMemMap;\n#endif\n```\nLet me know if you have a different opinion on this.",
+      "parentUuid": "c8f731c8_2198f99b",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
