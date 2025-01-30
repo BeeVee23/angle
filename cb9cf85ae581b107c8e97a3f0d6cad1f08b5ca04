@@ -133,6 +133,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb83c983_363d14d5",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-30T21:09:06Z",
+      "side": 1,
+      "message": "Based on the conversation had today 1/30. Changed to cl::IMPLEMENATION_MAX_READ_IMAGES for time being and there will be no \"engine\" detection stuff.",
+      "parentUuid": "ad797f3a_15c3daab",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "cb9cf85ae581b107c8e97a3f0d6cad1f08b5ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b894874d_9c32406a",
         "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
         "patchSetId": 2
@@ -144,6 +168,24 @@
       "writtenOn": "2025-01-22T03:35:14Z",
       "side": 1,
       "message": "... and then you can remove these warnings, because the limit exposed by ANGLE is ridiculously large either way",
+      "revId": "cb9cf85ae581b107c8e97a3f0d6cad1f08b5ca04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a5f18d_b726262b",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-30T21:09:06Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "b894874d_9c32406a",
       "revId": "cb9cf85ae581b107c8e97a3f0d6cad1f08b5ca04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
