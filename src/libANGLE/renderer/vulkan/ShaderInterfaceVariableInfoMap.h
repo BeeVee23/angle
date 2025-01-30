@@ -32,8 +32,8 @@ class ShaderInterfaceVariableInfoMap final : angle::NonCopyable
   public:
     // For each interface variable, a ShaderInterfaceVariableInfo is created.  These are stored in a
     // flat array.
-    using VariableInfoArray    = std::vector<ShaderInterfaceVariableInfo>;
-    using XFBVariableInfoArray = std::vector<XFBVariableInfoPtr>;
+    using VariableInfoArray    = angle::CVector<ShaderInterfaceVariableInfo>;
+    using XFBVariableInfoArray = angle::CVector<XFBVariableInfoPtr>;
 
     // Each interface variable has an associted SPIR-V id (which is different per shader type).
     // The following map is from a SPIR-V id to its associated info in VariableInfoArray.

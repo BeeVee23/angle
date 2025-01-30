@@ -94,6 +94,13 @@ BacktraceInfo getBacktraceInfo()
 }
 
 // The following function has been defined in each platform separately.
-// - void printBacktraceInfo(BacktraceInfo backtraceInfo);
-
+void printBacktraceInfo(const BacktraceInfo &backtraceInfo)
+{
+    std::ostringstream out;
+    for (size_t i = 0; i < backtraceInfo.getSize(); i++)
+    {
+        out << backtraceInfo.getStackAddress(i) << " : " << backtraceInfo.getStackSymbol(i) << "\n";
+    }
+    ALOG("%s", out.str().c_str());
+}
 }  // namespace angle
