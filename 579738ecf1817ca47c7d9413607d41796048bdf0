@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54856036_feaecab1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 51
+      },
+      "lineNbr": 6142,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-01-30T00:29:32Z",
+      "side": 1,
+      "message": "Next CL removed setCurrentReadRefCountedEvent/setCurrentWriteRefCountedEvent all together.",
+      "parentUuid": "40f33d04_d8392a8c",
+      "revId": "579738ecf1817ca47c7d9413607d41796048bdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f838ff7e_f5583e87",
