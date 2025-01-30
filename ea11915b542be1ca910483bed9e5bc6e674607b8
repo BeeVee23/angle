@@ -46,6 +46,30 @@
       },
       "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59bbe335_0ce6286a",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-01-30T18:50:00Z",
+      "side": 1,
+      "message": "I believe I found a solution. Will update soon.",
+      "parentUuid": "a191cacd_37b32da9",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
