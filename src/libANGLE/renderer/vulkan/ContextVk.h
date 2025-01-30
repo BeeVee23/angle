@@ -893,6 +893,12 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     uint32_t getCurrentFrameCount() const { return mShareGroupVk->getCurrentFrameCount(); }
 
+    const vk::GraphicsPipelineDesc *getGraphicsPipelineDesc()
+    {
+        ASSERT(mGraphicsPipelineDesc.get() != nullptr);
+        return mGraphicsPipelineDesc.get();
+    }
+
   private:
     // Dirty bits.
     enum DirtyBitType : size_t

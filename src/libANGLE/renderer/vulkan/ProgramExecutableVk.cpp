@@ -878,21 +878,40 @@ angle::Result ProgramExecutableVk::getPipelineCacheWarmUpTasks(
     vk::Renderer *renderer,
     vk::PipelineRobustness pipelineRobustness,
     vk::PipelineProtectedAccess pipelineProtectedAccess,
+    const vk::GraphicsPipelineDesc &contextVkGraphicsPipelineDesc,
     std::vector<std::shared_ptr<LinkSubTask>> *postLinkSubTasksOut)
 {
     ASSERT(!postLinkSubTasksOut || postLinkSubTasksOut->empty());
 
-    const vk::GraphicsPipelineSubset subset = GetWarmUpSubset(renderer->getFeatures());
+    const angle::FeaturesVk &features       = renderer->getFeatures();
+    const vk::GraphicsPipelineSubset subset = GetWarmUpSubset(features);
 
     bool isCompute                                        = false;
     angle::FixedVector<bool, 2> surfaceRotationVariations = {false};
-    vk::GraphicsPipelineDesc *graphicsPipelineDesc        = nullptr;
     vk::RenderPass compatibleRenderPass;
 
     WarmUpTaskCommon prepForWarmUpContext(renderer);
-    ANGLE_TRY(prepareForWarmUpPipelineCache(
-        &prepForWarmUpContext, pipelineRobustness, pipelineProtectedAccess, subset, &isCompute,
-        &surfaceRotationVariations, &graphicsPipelineDesc, &compatibleRenderPass));
+    // If GPL and dynamic rendering is supported reuse ContextVk's GraphicsPipelineDesc
+    // when creating the warm up pipelines.
+    if (features.supportsGraphicsPipelineLibrary.enabled && features.preferDynamicRendering.enabled)
+    {
+        mWarmUpGraphicsPipelineDesc = contextVkGraphicsPipelineDesc;
+    }
+    else
+    {
+        // It is only at drawcall time that we will have complete information required to build the
+        // graphics pipeline descriptor. Use the most "commonly seen" state values and create the
+        // pipeline.
+        gl::PrimitiveMode mode = (mExecutable->hasLinkedShaderStage(gl::ShaderType::TessControl) ||
+                                  mExecutable->hasLinkedShaderStage(gl::ShaderType::TessEvaluation))
+                                     ? gl::PrimitiveMode::Patches
+                                     : gl::PrimitiveMode::TriangleStrip;
+        SetupDefaultPipelineState(&prepForWarmUpContext, *mExecutable, mode, pipelineRobustness,
+                                  pipelineProtectedAccess, subset, &mWarmUpGraphicsPipelineDesc);
+    }
+    ANGLE_TRY(prepareForWarmUpPipelineCache(&prepForWarmUpContext, pipelineRobustness,
+                                            pipelineProtectedAccess, subset, &isCompute,
+                                            &surfaceRotationVariations, &compatibleRenderPass));
 
     std::vector<std::shared_ptr<rx::LinkSubTask>> warmUpSubTasks;
     if (isCompute)
@@ -926,7 +945,7 @@ angle::Result ProgramExecutableVk::getPipelineCacheWarmUpTasks(
 
             warmUpSubTasks.push_back(std::make_shared<WarmUpGraphicsTask>(
                 renderer, this, pipelineRobustness, pipelineProtectedAccess, subset,
-                surfaceRotation, *graphicsPipelineDesc, sharedRenderPass, pipelineHelper));
+                surfaceRotation, mWarmUpGraphicsPipelineDesc, sharedRenderPass, pipelineHelper));
         }
     }
 
@@ -956,12 +975,10 @@ angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
     vk::GraphicsPipelineSubset subset,
     bool *isComputeOut,
     angle::FixedVector<bool, 2> *surfaceRotationVariationsOut,
-    vk::GraphicsPipelineDesc **graphicsPipelineDescOut,
     vk::RenderPass *renderPassOut)
 {
     ASSERT(isComputeOut);
     ASSERT(surfaceRotationVariationsOut);
-    ASSERT(graphicsPipelineDescOut);
     ASSERT(renderPassOut);
     ASSERT(context->getFeatures().warmUpPipelineCacheAtLink.enabled);
 
@@ -981,16 +998,6 @@ angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
         return angle::Result::Continue;
     }
 
-    // It is only at drawcall time that we will have complete information required to build the
-    // graphics pipeline descriptor. Use the most "commonly seen" state values and create the
-    // pipeline.
-    gl::PrimitiveMode mode = (mExecutable->hasLinkedShaderStage(gl::ShaderType::TessControl) ||
-                              mExecutable->hasLinkedShaderStage(gl::ShaderType::TessEvaluation))
-                                 ? gl::PrimitiveMode::Patches
-                                 : gl::PrimitiveMode::TriangleStrip;
-    SetupDefaultPipelineState(context, *mExecutable, mode, pipelineRobustness,
-                              pipelineProtectedAccess, subset, &mWarmUpGraphicsPipelineDesc);
-
     // Create a temporary compatible RenderPass.  The render pass cache in ContextVk cannot be used
     // because this function may be called from a worker thread.
     vk::AttachmentOpsArray ops;
@@ -1001,8 +1008,6 @@ angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
         ANGLE_TRY(RenderPassCache::MakeRenderPass(
             context, mWarmUpGraphicsPipelineDesc.getRenderPassDesc(), ops, renderPassOut, nullptr));
     }
-
-    *graphicsPipelineDescOut = &mWarmUpGraphicsPipelineDesc;
 
     // Variations that definitely matter:
     //
