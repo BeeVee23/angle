@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9378c35e_b7e09790",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 51
+      },
+      "lineNbr": 6021,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-30T19:02:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6f9da650_6fe71a2b",
+      "revId": "579738ecf1817ca47c7d9413607d41796048bdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "287c0973_728cbaac",
