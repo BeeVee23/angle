@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6b26bd_d176575e",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-30T19:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe3b0fe_5df3c023",
+      "revId": "45e6e8fa758e407cf687f354d0af8bfec258ae42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b1ed8d8_021fba1e",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3c9980_13e3a7da",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-30T19:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b1ed8d8_021fba1e",
+      "revId": "45e6e8fa758e407cf687f354d0af8bfec258ae42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0863c8f_cd314b36",
@@ -65,6 +101,30 @@
       "writtenOn": "2025-01-30T03:52:56Z",
       "side": 1,
       "message": "nit: More like:\n\n```suggestion\n    // Don\u0027t add the format list if the storage bit is enabled for the image; framebuffer\n    // compression is already disabled in that case, and GL allows many formats to alias\n    // the original format for storage images (more than ANGLE provides in the format list).\n```",
+      "range": {
+        "startLine": 6461,
+        "startChar": 0,
+        "endLine": 6462,
+        "endChar": 87
+      },
+      "revId": "45e6e8fa758e407cf687f354d0af8bfec258ae42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd629762_9134e373",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6462,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-01-30T19:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0863c8f_cd314b36",
       "range": {
         "startLine": 6461,
         "startChar": 0,
