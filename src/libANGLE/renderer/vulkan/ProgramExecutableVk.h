@@ -317,15 +317,17 @@ class ProgramExecutableVk : public ProgramExecutableImpl
 
     angle::Result warmUpPipelineCache(vk::Renderer *renderer,
                                       vk::PipelineRobustness pipelineRobustness,
-                                      vk::PipelineProtectedAccess pipelineProtectedAccess)
+                                      vk::PipelineProtectedAccess pipelineProtectedAccess,
+                                      const vk::GraphicsPipelineDesc &contextVkGraphicsPipelineDesc)
     {
         return getPipelineCacheWarmUpTasks(renderer, pipelineRobustness, pipelineProtectedAccess,
-                                           nullptr);
+                                           contextVkGraphicsPipelineDesc, nullptr);
     }
     angle::Result getPipelineCacheWarmUpTasks(
         vk::Renderer *renderer,
         vk::PipelineRobustness pipelineRobustness,
         vk::PipelineProtectedAccess pipelineProtectedAccess,
+        const vk::GraphicsPipelineDesc &contextVkGraphicsPipelineDesc,
         std::vector<std::shared_ptr<LinkSubTask>> *postLinkSubTasksOut);
 
     void waitForPostLinkTasks(const gl::Context *context) override
@@ -485,7 +487,6 @@ class ProgramExecutableVk : public ProgramExecutableImpl
         vk::GraphicsPipelineSubset subset,
         bool *isComputeOut,
         angle::FixedVector<bool, 2> *surfaceRotationVariationsOut,
-        vk::GraphicsPipelineDesc **graphicsPipelineDescOut,
         vk::RenderPass *renderPassOut);
     angle::Result warmUpComputePipelineCache(vk::ErrorContext *context,
                                              vk::PipelineRobustness pipelineRobustness,
