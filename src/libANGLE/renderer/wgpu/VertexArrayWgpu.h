@@ -25,7 +25,8 @@ enum class BufferType
 
 enum class IndexDataNeedsStreaming
 {
-    Yes,
+    DrawElements,
+    DrawArrays,
     No,
 };
 
@@ -72,6 +73,8 @@ class VertexArrayWgpu : public VertexArrayImpl
     gl::AttribArray<webgpu::PackedVertexAttribute> mCurrentAttribs;
     gl::AttribArray<webgpu::BufferHelper> mStreamingArrayBuffers;
     gl::AttribArray<webgpu::BufferHelper *> mCurrentArrayBuffers;
+    Optional<size_t> mLineLoopBufferFirstIndex;
+    Optional<size_t> mLineLoopBufferLastIndex;
 
     webgpu::BufferHelper mStreamingIndexBuffer;
     webgpu::BufferHelper *mCurrentIndexBuffer = nullptr;
