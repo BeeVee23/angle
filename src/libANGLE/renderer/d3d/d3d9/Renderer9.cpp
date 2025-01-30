@@ -1556,7 +1556,7 @@ angle::Result Renderer9::drawLineLoop(const gl::Context *context,
                     static_cast<unsigned int>(count) + 1 <=
                         (std::numeric_limits<unsigned int>::max() / sizeof(unsigned int)),
                     "Failed to create a 32-bit looping index buffer for "
-                    "GL_LINE_LOOP, too many indices required.",
+                    "GL_LINE_LOOP, too many indices required",
                     GL_OUT_OF_MEMORY);
 
         const unsigned int spaceNeeded =
@@ -1623,7 +1623,7 @@ angle::Result Renderer9::drawLineLoop(const gl::Context *context,
                     static_cast<unsigned int>(count) + 1 <=
                         (std::numeric_limits<unsigned short>::max() / sizeof(unsigned short)),
                     "Failed to create a 16-bit looping index buffer for "
-                    "GL_LINE_LOOP, too many indices required.",
+                    "GL_LINE_LOOP, too many indices required",
                     GL_OUT_OF_MEMORY);
 
         const unsigned int spaceNeeded =
@@ -3085,7 +3085,7 @@ angle::Result Renderer9::getVertexSpaceRequired(const gl::Context *context,
     bool check = (d3d9VertexInfo.outputElementSize >
                   std::numeric_limits<unsigned int>::max() / elementCount);
     ANGLE_CHECK(GetImplAs<Context9>(context), !check,
-                "New vertex buffer size would result in an overflow.", GL_OUT_OF_MEMORY);
+                "New vertex buffer size would result in an overflow", GL_OUT_OF_MEMORY);
 
     *bytesRequiredOut = static_cast<unsigned int>(d3d9VertexInfo.outputElementSize) * elementCount;
     return angle::Result::Continue;

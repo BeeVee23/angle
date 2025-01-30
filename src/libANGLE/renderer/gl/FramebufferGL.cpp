@@ -742,7 +742,7 @@ angle::Result FramebufferGL::readPixels(const gl::Context *context,
     {
         ANGLE_CHECK(contextGL, IsValidUnsignedShortReadPixelsFormat(readFormat, context),
                     "glReadPixels: GL_IMPLEMENTATION_COLOR_READ_FORMAT advertised by the driver is "
-                    "not handled by RGBA16 readPixels workaround.",
+                    "not handled by RGBA16 readPixels workaround",
                     GL_INVALID_OPERATION);
     }
 

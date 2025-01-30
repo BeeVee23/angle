@@ -1633,7 +1633,7 @@ angle::Result TriangleFanBoundCheck(ContextMtl *context, size_t numTris)
         (numTris > std::numeric_limits<unsigned int>::max() / (sizeof(unsigned int) * 3));
     ANGLE_CHECK(context, !indexCheck,
                 "Failed to create a scratch index buffer for GL_TRIANGLE_FAN, "
-                "too many indices required.",
+                "too many indices required",
                 GL_OUT_OF_MEMORY);
     return angle::Result::Continue;
 }

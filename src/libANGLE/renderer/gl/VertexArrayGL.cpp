@@ -515,7 +515,7 @@ angle::Result VertexArrayGL::streamAttributes(
                     ANGLE_CHECK(GetImplAs<ContextGL>(context),
                                 inputRequiredSize.IsValid() && inputRequiredSize.ValueOrDie() <=
                                                                    bindingBufferPointer->getSize(),
-                                "Failed to map buffer range of the attribute buffer.",
+                                "Failed to map buffer range of the attribute buffer",
                                 GL_OUT_OF_MEMORY);
                     uint8_t *inputBufferPointer = MapBufferRangeWithFallback(
                         functions, GL_ARRAY_BUFFER, binding.getOffset(), copySize, GL_MAP_READ_BIT);
@@ -580,7 +580,7 @@ angle::Result VertexArrayGL::streamAttributes(
     }
 
     ANGLE_CHECK(GetImplAs<ContextGL>(context), unmapResult == GL_TRUE,
-                "Failed to unmap the client data streaming buffer.", GL_OUT_OF_MEMORY);
+                "Failed to unmap the client data streaming buffer", GL_OUT_OF_MEMORY);
     return angle::Result::Continue;
 }
 

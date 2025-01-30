@@ -173,7 +173,8 @@ void Debug::insertMessage(GLenum source,
         {
             messageStream << GetEntryPointName(entryPoint) << ": ";
         }
-        messageStream << "GL " << messageTypeString << ": " << severityString << ": " << message;
+        messageStream << "GL " << messageTypeString << ": " << severityString << ": " << message
+                      << '.';
         switch (logSeverity)
         {
             case gl::LOG_FATAL:

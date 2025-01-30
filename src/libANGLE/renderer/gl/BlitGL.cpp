@@ -44,7 +44,7 @@ angle::Result CheckCompileStatus(const gl::Context *context,
 
     ASSERT(compileStatus == GL_TRUE);
     ANGLE_CHECK(GetImplAs<ContextGL>(context), compileStatus == GL_TRUE,
-                "Failed to compile internal blit shader.", GL_OUT_OF_MEMORY);
+                "Failed to compile internal blit shader", GL_OUT_OF_MEMORY);
 
     return angle::Result::Continue;
 }
@@ -57,7 +57,7 @@ angle::Result CheckLinkStatus(const gl::Context *context,
     ANGLE_GL_TRY(context, functions->getProgramiv(program, GL_LINK_STATUS, &linkStatus));
     ASSERT(linkStatus == GL_TRUE);
     ANGLE_CHECK(GetImplAs<ContextGL>(context), linkStatus == GL_TRUE,
-                "Failed to link internal blit program.", GL_OUT_OF_MEMORY);
+                "Failed to link internal blit program", GL_OUT_OF_MEMORY);
 
     return angle::Result::Continue;
 }

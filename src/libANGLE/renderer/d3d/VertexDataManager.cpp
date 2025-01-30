@@ -520,7 +520,7 @@ angle::Result VertexDataManager::reserveSpaceForAttrib(const gl::Context *contex
         ASSERT(bufferD3D->getSize() <= static_cast<size_t>(std::numeric_limits<int64_t>::max()));
         ANGLE_CHECK(GetImplAs<ContextD3D>(context),
                     maxByte <= static_cast<int64_t>(bufferD3D->getSize()),
-                    "Vertex buffer is not big enough for the draw call.", GL_INVALID_OPERATION);
+                    "Vertex buffer is not big enough for the draw call", GL_INVALID_OPERATION);
     }
     return mStreamingBuffer.reserveVertexSpace(context, attrib, binding, totalCount, instances,
                                                baseInstance);

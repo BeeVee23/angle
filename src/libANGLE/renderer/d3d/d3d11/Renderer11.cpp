@@ -1462,7 +1462,7 @@ angle::Result Renderer11::finish(Context11 *context11)
         if (checkDeviceLost && testDeviceLost())
         {
             mDisplay->notifyDeviceLost();
-            ANGLE_CHECK(context11, false, "Device was lost while waiting for sync.",
+            ANGLE_CHECK(context11, false, "Device was lost while waiting for sync",
                         GL_OUT_OF_MEMORY);
         }
     } while (result == S_FALSE);
@@ -2027,7 +2027,7 @@ angle::Result Renderer11::drawLineLoop(const gl::Context *context,
                       (std::numeric_limits<unsigned int>::max() / sizeof(unsigned int));
     ANGLE_CHECK(GetImplAs<Context11>(context), !indexCheck,
                 "Failed to create a 32-bit looping index buffer for "
-                "GL_LINE_LOOP, too many indices required.",
+                "GL_LINE_LOOP, too many indices required",
                 GL_OUT_OF_MEMORY);
 
     GetLineLoopIndices(indices, type, static_cast<GLuint>(count),
@@ -2109,7 +2109,7 @@ angle::Result Renderer11::drawTriangleFan(const gl::Context *context,
         (numTris > std::numeric_limits<unsigned int>::max() / (sizeof(unsigned int) * 3));
     ANGLE_CHECK(GetImplAs<Context11>(context), !indexCheck,
                 "Failed to create a scratch index buffer for GL_TRIANGLE_FAN, "
-                "too many indices required.",
+                "too many indices required",
                 GL_OUT_OF_MEMORY);
 
     GetTriFanIndices(indexPointer, type, count, glState.isPrimitiveRestartEnabled(),
@@ -4088,7 +4088,7 @@ angle::Result Renderer11::getVertexSpaceRequired(const gl::Context *context,
     unsigned int elementSize = dxgiFormatInfo.pixelBytes;
     bool check = (elementSize > std::numeric_limits<unsigned int>::max() / elementCount);
     ANGLE_CHECK(GetImplAs<Context11>(context), !check,
-                "New vertex buffer size would result in an overflow.", GL_OUT_OF_MEMORY);
+                "New vertex buffer size would result in an overflow", GL_OUT_OF_MEMORY);
 
     *bytesRequiredOut = elementSize * elementCount;
     return angle::Result::Continue;

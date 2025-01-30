@@ -666,7 +666,7 @@ angle::Result GLES1Renderer::compileShader(Context *context,
 
         ERR() << "Internal GLES 1 shader compile failed. Info log: " << infoLog.data();
         ERR() << "Shader source:" << src;
-        ANGLE_CHECK(context, false, "GLES1Renderer shader compile failed.", GL_INVALID_OPERATION);
+        ANGLE_CHECK(context, false, "GLES1Renderer shader compile failed", GL_INVALID_OPERATION);
         return angle::Result::Stop;
     }
 
@@ -709,7 +709,7 @@ angle::Result GLES1Renderer::linkProgram(Context *context,
         programObject->getInfoLog(infoLogLength - 1, nullptr, infoLog.data());
 
         ERR() << "Internal GLES 1 shader link failed. Info log: " << infoLog.data();
-        ANGLE_CHECK(context, false, "GLES1Renderer program link failed.", GL_INVALID_OPERATION);
+        ANGLE_CHECK(context, false, "GLES1Renderer program link failed", GL_INVALID_OPERATION);
         return angle::Result::Stop;
     }
 

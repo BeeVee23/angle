@@ -96,7 +96,7 @@ angle::Result StreamInIndexBuffer(const gl::Context *context,
 
     bool check = (count > (std::numeric_limits<unsigned int>::max() >> dstTypeBytesShift));
     ANGLE_CHECK(GetImplAs<ContextD3D>(context), !check,
-                "Reserving indices exceeds the maximum buffer size.", GL_OUT_OF_MEMORY);
+                "Reserving indices exceeds the maximum buffer size", GL_OUT_OF_MEMORY);
 
     unsigned int bufferSizeRequired = count << dstTypeBytesShift;
     ANGLE_TRY(buffer->reserveBufferSpace(context, bufferSizeRequired, dstType));

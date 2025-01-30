@@ -73,7 +73,7 @@ angle::Result FenceNVSyncGL::set(const gl::Context *context, GLenum condition)
     ASSERT(condition == GL_ALL_COMPLETED_NV);
     ContextGL *contextGL = GetImplAs<ContextGL>(context);
     mSyncObject          = mFunctions->fenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
-    ANGLE_CHECK(contextGL, mSyncObject != 0, "glFenceSync failed to create a GLsync object.",
+    ANGLE_CHECK(contextGL, mSyncObject != 0, "glFenceSync failed to create a GLsync object",
                 GL_OUT_OF_MEMORY);
     contextGL->markWorkSubmitted();
     return angle::Result::Continue;
@@ -95,7 +95,7 @@ angle::Result FenceNVSyncGL::finish(const gl::Context *context)
         mFunctions->clientWaitSync(mSyncObject, GL_SYNC_FLUSH_COMMANDS_BIT, GL_TIMEOUT_IGNORED);
     ANGLE_CHECK(GetImplAs<ContextGL>(context),
                 result == GL_ALREADY_SIGNALED || result == GL_CONDITION_SATISFIED,
-                "glClientWaitSync did not return GL_ALREADY_SIGNALED or GL_CONDITION_SATISFIED.",
+                "glClientWaitSync did not return GL_ALREADY_SIGNALED or GL_CONDITION_SATISFIED",
                 GL_OUT_OF_MEMORY);
     return angle::Result::Continue;
 }

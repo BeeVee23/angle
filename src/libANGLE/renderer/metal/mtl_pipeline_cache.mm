@@ -9,6 +9,7 @@
 
 #include "libANGLE/renderer/metal/mtl_pipeline_cache.h"
 
+#include "libANGLE/ErrorStrings.h"
 #include "libANGLE/renderer/metal/ContextMtl.h"
 
 namespace rx
@@ -67,7 +68,7 @@ angle::Result ValidateRenderPipelineState(ContextMtl *context,
         !HasValidRenderTarget(device, descriptor))
     {
         ANGLE_CHECK(context, false,
-                    "Render pipeline requires at least one render target for this device.",
+                    "Render pipeline requires at least one render target for this device",
                     GL_INVALID_OPERATION);
     }
 
@@ -81,7 +82,7 @@ angle::Result ValidateRenderPipelineState(ContextMtl *context,
         {
             std::stringstream errorStream;
             errorStream << "This set of render targets requires " << renderTargetSize
-                        << " bytes of pixel storage. This device supports " << maxSize << " bytes.";
+                        << " bytes of pixel storage. This device supports " << maxSize << " bytes";
             ANGLE_CHECK(context, false, errorStream.str().c_str(), GL_INVALID_OPERATION);
         }
     }
@@ -93,7 +94,7 @@ angle::Result CreateRenderPipelineState(ContextMtl *context,
                                         AutoObjCPtr<id<MTLRenderPipelineState>> *outRenderPipeline)
 {
     ASSERT(key.isRenderPipeline());
-    ANGLE_CHECK(context, key.vertexShader, "Internal error.", GL_INVALID_OPERATION);
+    ANGLE_CHECK(context, key.vertexShader, gl::err::kInternalError, GL_INVALID_OPERATION);
     ANGLE_MTL_OBJC_SCOPE
     {
         const mtl::ContextDevice &metalDevice = context->getMetalDevice();
@@ -129,7 +130,7 @@ angle::Result CreateComputePipelineState(
     AutoObjCPtr<id<MTLComputePipelineState>> *outComputePipeline)
 {
     ASSERT(!key.isRenderPipeline());
-    ANGLE_CHECK(context, key.computeShader, "Internal error.", GL_INVALID_OPERATION);
+    ANGLE_CHECK(context, key.computeShader, gl::err::kInternalError, GL_INVALID_OPERATION);
     ANGLE_MTL_OBJC_SCOPE
     {
         const mtl::ContextDevice &metalDevice = context->getMetalDevice();
