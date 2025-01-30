@@ -671,4 +671,5 @@ void main()
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31(ShaderBinaryTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(ShaderBinaryTestES31);
-ANGLE_INSTANTIATE_TEST_ES31(ShaderBinaryTestES31);
+ANGLE_INSTANTIATE_TEST_ES31_AND(ShaderBinaryTestES31,
+                                ES31_VULKAN().disable(Feature::SupportsGraphicsPipelineLibrary));
