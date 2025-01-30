@@ -136,6 +136,33 @@ GLuint *gTextureMap;
 GLuint *gTransformFeedbackMap;
 GLuint *gVertexArrayMap;
 
+#ifdef ANGLE_REPLAY_OPENCL
+cl_platform_id *clPlatformsMap;
+cl_device_id *clDevicesMap;
+cl_context *clContextsMap;
+cl_command_queue *clCommandQueuesMap;
+cl_mem *clMemMap;
+cl_event *clEventsMap;
+cl_program *clProgramsMap;
+cl_kernel *clKernelsMap;
+cl_sampler *clSamplerMap;
+void **clVoidMap;
+
+std::vector<cl_platform_id> temporaryPlatformsList;
+std::vector<cl_device_id> temporaryDevicesList;
+std::vector<cl_kernel> temporaryKernelsList;
+std::vector<cl_mem> temporaryBuffersList;
+std::vector<cl_program> temporaryProgramsList;
+std::vector<cl_event> temporaryEventsList;
+cl_image_desc temporaryImageDesc;
+std::vector<cl_context_properties> temporaryContextProps;
+#endif  // ANGLE_REPLAY_OPENCL
+
+std::vector<const char *> temporaryCharPointerList;
+std::vector<const void *> temporaryVoidPtrList;
+std::vector<const unsigned char *> temporaryUnsignedCharPointerList;
+void *temporaryVoidPtr;
+
 // TODO(jmadill): Consolidate. http://anglebug.com/42266223
 ClientBufferMap gClientBufferMap;
 EGLImageMap gEGLImageMap;
@@ -322,13 +349,45 @@ void InitializeReplay(const char *binaryDataFileName,
     gContextMap[0] = EGL_NO_CONTEXT;
 }
 
+void InitializeReplayCL(const char *binaryDataFileName,
+                        size_t maxClientArraySize,
+                        size_t readBufferSize,
+                        uint32_t maxCLPlatform,
+                        uint32_t maxCLDevices,
+                        uint32_t maxCLContexts,
+                        uint32_t maxCLCommandQueues,
+                        uint32_t maxCLMem,
+                        uint32_t maxCLEvents,
+                        uint32_t maxCLPrograms,
+                        uint32_t maxCLKernels,
+                        uint32_t maxCLSamplers,
+                        uint32_t maxCLVoidPointer)
+{
+    gBinaryData = gTraceCallbacks->LoadBinaryData(binaryDataFileName);
+    gReadBuffer = new uint8_t[readBufferSize];
+
+#ifdef ANGLE_REPLAY_OPENCL
+    clPlatformsMap     = AllocateZeroedValues<cl_platform_id>(maxCLPlatform);
+    clDevicesMap       = AllocateZeroedValues<cl_device_id>(maxCLDevices);
+    clContextsMap      = AllocateZeroedValues<cl_context>(maxCLContexts);
+    clCommandQueuesMap = AllocateZeroedValues<cl_command_queue>(maxCLCommandQueues);
+    clMemMap           = AllocateZeroedValues<cl_mem>(maxCLMem);
+    clEventsMap        = AllocateZeroedValues<cl_event>(maxCLEvents);
+    clProgramsMap      = AllocateZeroedValues<cl_program>(maxCLPrograms);
+    clKernelsMap       = AllocateZeroedValues<cl_kernel>(maxCLKernels);
+    clSamplerMap       = AllocateZeroedValues<cl_sampler>(maxCLSamplers);
+    clVoidMap          = AllocateZeroedValues<void *>(maxCLVoidPointer);
+#endif  // ANGLE_REPLAY_OPENCL
+}
+
 void FinishReplay()
 {
+    delete[] gReadBuffer;
+#ifndef ANGLE_REPLAY_OPENCL
     for (uint8_t *&clientArray : gClientArrays)
     {
         delete[] clientArray;
     }
-    delete[] gReadBuffer;
     delete[] gResourceIDBuffer;
     delete[] gBufferMap;
     delete[] gContextMap2;
@@ -354,6 +413,18 @@ void FinishReplay()
         delete[] gFramebufferMapPerContext[i];
     }
     delete[] gFramebufferMapPerContext;
+#else
+    delete[] clPlatformsMap;
+    delete[] clDevicesMap;
+    delete[] clContextsMap;
+    delete[] clCommandQueuesMap;
+    delete[] clMemMap;
+    delete[] clEventsMap;
+    delete[] clProgramsMap;
+    delete[] clKernelsMap;
+    delete[] clSamplerMap;
+    delete[] clVoidMap;
+#endif  // ANGLE_REPLAY_OPENCL
 }
 
 void SetValidateSerializedStateCallback(ValidateSerializedStateCallback callback)
@@ -371,6 +442,13 @@ struct TraceFunctionsImpl : angle::TraceFunctions
     void ReplayFrame(uint32_t frameIndex) override { ::ReplayFrame(frameIndex); }
 
     void ResetReplay() override { ::ResetReplay(); }
+
+    void SetupFirstFrame() override
+    {
+#ifdef ANGLE_REPLAY_OPENCL
+        ::SetupFirstFrame();
+#endif
+    }
 
     void FinishReplay() override { ::FinishReplay(); }
 
@@ -707,6 +785,29 @@ void SetCurrentContextID(GLuint id)
 {
     gContextMap2[id] = eglGetCurrentContext();
 }
+
+#ifdef ANGLE_REPLAY_OPENCL
+void UpdateCLContextPropertiesNoPlatform(size_t propSize, const cl_context_properties *propData)
+{
+    temporaryContextProps.resize(propSize);
+    std::memcpy(temporaryContextProps.data(), propData, propSize);
+}
+
+void UpdateCLContextPropertiesWithPlatform(size_t propSize,
+                                           const cl_context_properties *propData,
+                                           size_t platformIdxInProps,
+                                           size_t platformIdxInMap)
+{
+    UpdateCLContextPropertiesNoPlatform(propSize, propData);
+    std::memcpy(&temporaryContextProps.data()[platformIdxInProps],
+                &clPlatformsMap[platformIdxInMap], sizeof(cl_platform_id));
+}
+#else
+// Dummy functions. UpdateCLContextPropertiesNoPlatform and UpdateCLContextPropertiesWithPlatform
+// need to be defined for trace_interpreter_autogen.cpp
+void UpdateCLContextPropertiesNoPlatform(size_t dummyVar) {}
+void UpdateCLContextPropertiesWithPlatform(size_t dummyVar) {}
+#endif  // ANGLE_REPLAY_OPENCL
 
 ANGLE_REPLAY_EXPORT PFNEGLCREATEIMAGEPROC r_eglCreateImage;
 ANGLE_REPLAY_EXPORT PFNEGLCREATEIMAGEKHRPROC r_eglCreateImageKHR;

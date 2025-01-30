@@ -10,6 +10,10 @@
 #ifndef ANGLE_TRACE_FIXTURE_H_
 #define ANGLE_TRACE_FIXTURE_H_
 
+#ifdef ANGLE_REPLAY_OPENCL
+#    include <CL/cl.h>
+#endif  // ANGLE_REPLAY_OPENCL
+
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 #include <math.h>
@@ -57,6 +61,7 @@ extern "C" {
 /* not exported */ void ReplayFrame(uint32_t frameIndex);
 /* not exported */ void ResetReplay();
 /* not exported */ void FinishReplay();
+/* not exported */ void SetupFirstFrame();
 
 ANGLE_REPLAY_EXPORT void SetValidateSerializedStateCallback(
     ValidateSerializedStateCallback callback);
@@ -99,6 +104,33 @@ extern GLuint *gShaderProgramMap;
 extern GLuint *gTextureMap;
 extern GLuint *gTransformFeedbackMap;
 extern GLuint *gVertexArrayMap;
+
+#ifdef ANGLE_REPLAY_OPENCL
+extern cl_platform_id *clPlatformsMap;
+extern cl_device_id *clDevicesMap;
+extern cl_context *clContextsMap;
+extern cl_command_queue *clCommandQueuesMap;
+extern cl_mem *clMemMap;
+extern cl_event *clEventsMap;
+extern cl_program *clProgramsMap;
+extern cl_kernel *clKernelsMap;
+extern cl_sampler *clSamplerMap;
+extern void **clVoidMap;
+
+extern std::vector<cl_platform_id> temporaryPlatformsList;
+extern std::vector<cl_device_id> temporaryDevicesList;
+extern std::vector<cl_kernel> temporaryKernelsList;
+extern std::vector<cl_mem> temporaryBuffersList;
+extern std::vector<cl_program> temporaryProgramsList;
+extern std::vector<cl_event> temporaryEventsList;
+extern cl_image_desc temporaryImageDesc;
+extern std::vector<cl_context_properties> temporaryContextProps;
+#endif  // ANGLE_REPLAY_OPENCL
+
+extern std::vector<const char *> temporaryCharPointerList;
+extern std::vector<const void *> temporaryVoidPtrList;
+extern std::vector<const unsigned char *> temporaryUnsignedCharPointerList;
+extern void *temporaryVoidPtr;
 
 // TODO(jmadill): Consolidate. http://anglebug.com/42266223
 extern GLeglImageOES *gEGLImageMap2;
@@ -194,6 +226,20 @@ void InitializeReplay(const char *binaryDataFileName,
                       uint32_t maxTransformFeedback,
                       uint32_t maxVertexArray);
 
+void InitializeReplayCL(const char *binaryDataFileName,
+                        size_t maxClientArraySize,
+                        size_t readBufferSize,
+                        uint32_t maxCLPlatform,
+                        uint32_t maxCLDevices,
+                        uint32_t maxCLContexts,
+                        uint32_t maxCLCommandQueues,
+                        uint32_t maxCLMem,
+                        uint32_t maxCLEvents,
+                        uint32_t maxCLPrograms,
+                        uint32_t maxCLKernels,
+                        uint32_t maxCLSamplers,
+                        uint32_t maxCLVoidPointer);
+
 void UpdateClientArrayPointer(int arrayIndex, const void *data, uint64_t size);
 void UpdateClientBufferData(GLuint bufferID, const void *source, GLsizei size);
 void UpdateClientBufferDataWithOffset(GLuint bufferID,
@@ -273,6 +319,22 @@ void CreateNativeClientBufferANDROID(const EGLint *attrib_list, uintptr_t client
 void CreateContext(GLuint contextID);
 
 void ValidateSerializedState(const char *serializedState, const char *fileName, uint32_t line);
+
+#ifdef ANGLE_REPLAY_OPENCL
+// Use semicolon to to separate functions for autogen according to gen_interpreter_utils.py;
+void UpdateCLContextPropertiesNoPlatform(size_t propSize, const cl_context_properties *propData);
+void UpdateCLContextPropertiesWithPlatform(size_t propSize,
+                                           const cl_context_properties *propData,
+                                           size_t platformIdxInProps,
+                                           size_t platformIdxInMap);
+#else
+// Dummy functions. UpdateCLContextPropertiesNoPlatform and UpdateCLContextPropertiesWithPlatform
+// need to be declared for trace_interpreter_autogen.cpp
+// Use semicolon to to separate functions for autogen according to gen_interpreter_utils.py;
+void UpdateCLContextPropertiesNoPlatform(size_t dummyVar);
+void UpdateCLContextPropertiesWithPlatform(size_t dummyVar);
+#endif  // ANGLE_REPLAY_OPENCL
+
 #define VALIDATE_CHECKPOINT(STATE) ValidateSerializedState(STATE, __FILE__, __LINE__)
 
 #if defined(__cplusplus)

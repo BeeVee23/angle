@@ -1,0 +1,25 @@
+{
+    "clGetProgramBuildInfo": {
+        "CL_PROGRAM_BUILD_STATUS": 0,
+        "device": "0x55a467730900",
+        "program": "0x55a467a3b2b0"
+    }
+},
+{
+    "clGetMemObjectInfo": {
+        "CL_MEM_SIZE": 512,
+        "memObj": "0x55a467a1d4f0"
+    }
+},
+{
+    "clGetMemObjectInfo": {
+        "CL_MEM_SIZE": 512,
+        "memObj": "0x55a467a1d4f0"
+    }
+},
+{
+    "clGetMemObjectInfo": {
+        "CL_MEM_SIZE": 512,
+        "memObj": "0x55a467a1d4f0"
+    }
+},
