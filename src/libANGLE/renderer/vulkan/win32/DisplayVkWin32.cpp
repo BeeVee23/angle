@@ -138,7 +138,7 @@ egl::ConfigSet DisplayVkWin32::generateConfigs()
     const std::array<GLenum, 5> kColorFormats = {GL_RGB565, GL_BGRA8_EXT, GL_BGRX8_ANGLEX,
                                                  GL_RGB10_A2_EXT, GL_RGBA16F_EXT};
 
-    std::vector<GLenum> depthStencilFormats(
+    angle::CVector<GLenum> depthStencilFormats(
         egl_vk::kConfigDepthStencilFormats,
         egl_vk::kConfigDepthStencilFormats + ArraySize(egl_vk::kConfigDepthStencilFormats));
 
