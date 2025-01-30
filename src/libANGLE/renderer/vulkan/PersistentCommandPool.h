@@ -40,7 +40,7 @@ class PersistentCommandPool final
   private:
     angle::Result allocateCommandBuffer(ErrorContext *context);
 
-    std::vector<PrimaryCommandBuffer> mFreeBuffers;
+    angle::CVector<PrimaryCommandBuffer> mFreeBuffers;
 
     CommandPool mCommandPool;
 

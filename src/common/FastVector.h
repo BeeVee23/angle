@@ -19,9 +19,114 @@
 #include <cstring>
 #include <initializer_list>
 #include <iterator>
+#include <vector>
 
 namespace angle
 {
+template <class T, class Storage = std::vector<T>>
+class CVector final
+{
+  public:
+    typedef typename std::vector<T>::iterator iterator;
+    typedef typename std::vector<T>::const_iterator const_iterator;
+    typedef typename std::vector<T>::reverse_iterator reverse_iterator;
+    typedef typename std::vector<T>::const_reverse_iterator const_reverse_iterator;
+    typedef typename std::vector<T>::reference reference;
+    typedef typename std::vector<T>::const_reference const_reference;
+    typedef typename std::vector<T>::size_type size_type;
+    typedef typename std::vector<T>::value_type value_type;
+
+    CVector() = default;
+    explicit CVector(size_type count) : mStorage(count) {}
+    CVector(size_type count, const T &value) : mStorage(count, value) {}
+    CVector(std::initializer_list<T> init) : mStorage(init) {}
+    CVector(const CVector &other) : mStorage(other.mStorage) {}
+    CVector(CVector &&other) : mStorage(std::move(other.mStorage)) {}
+
+    ~CVector() = default;
+
+    CVector &operator=(const CVector &other)
+    {
+        mStorage = other.mStorage;
+        return *this;
+    }
+    CVector &operator=(CVector &&other)
+    {
+        mStorage = std::move(other.mStorage);
+        return *this;
+    }
+
+    Storage &storage() { return mStorage; }
+    const Storage &storage() const { return mStorage; }
+
+    bool empty() const { return mStorage.empty(); }
+    size_type size() const { return mStorage.size(); }
+    size_type max_size() const { return mStorage.max_size(); }
+    void reserve(size_t new_cap) { mStorage.reserve(new_cap); }
+    size_type capacity() const { return mStorage.capacity(); }
+
+    void assign(size_type count, const T &value) { mStorage.assign(count, value); }
+    template <class InputIt>
+    void assign(InputIt first, InputIt last)
+    {
+        mStorage.assign(first, last);
+    }
+
+    reference at(size_type pos) { return mStorage.at(pos); }
+    const_reference at(size_type pos) const { return mStorage.at(pos); }
+    reference operator[](size_type pos) { return mStorage[pos]; }
+    const_reference operator[](size_type pos) const { return mStorage[pos]; }
+    reference front() { return mStorage.front(); }
+    const_reference front() const { return mStorage.front(); }
+    reference back() { return mStorage.back(); }
+    const_reference back() const { return mStorage.back(); }
+    T *data() { return mStorage.data(); }
+    const T *data() const { return mStorage.data(); }
+
+    iterator begin() { return mStorage.begin(); }
+    const_iterator begin() const { return mStorage.begin(); }
+    iterator end() { return mStorage.end(); }
+    const_iterator end() const { return mStorage.end(); }
+    reverse_iterator rbegin() { return mStorage.rbegin(); }
+    const_reverse_iterator rbegin() const { return mStorage.rbegin(); }
+    const_reverse_iterator crbegin() const noexcept { return mStorage.crbegin(); }
+    reverse_iterator rend() { return mStorage.rend(); }
+    const_reverse_iterator rend() const { return mStorage.rend(); }
+    const_reverse_iterator crend() const noexcept { return mStorage.crend(); }
+
+    void clear() { mStorage.clear(); }
+    template <class... Args>
+    iterator emplace(const_iterator pos, Args &&...args)
+    {
+        mStorage.emplace(pos, args...);
+    }
+    iterator erase(iterator pos) { return mStorage.erase(pos); }
+    iterator erase(iterator first, iterator last) { return mStorage.erase(first, last); }
+    void push_back(const T &value) { mStorage.push_back(value); }
+    void push_back(T &&value) { mStorage.push_back(std::move(value)); }
+    template <class... Args>
+    reference emplace_back(Args &&...args)
+    {
+        return mStorage.emplace_back(std::forward<Args>(args)...);
+    }
+    template <class InputIt>
+    iterator insert(const_iterator pos, InputIt first, InputIt last)
+    {
+        return mStorage.insert(pos, first, last);
+    }
+    iterator insert(const_iterator pos, T &&value)
+    {
+        return mStorage.insert(pos, std::move(value));
+    }
+
+    void resize(size_type count) { return mStorage.resize(count); }
+    void resize(size_type count, const value_type &value) { return mStorage.resize(count, value); }
+    void pop_back() { mStorage.pop_back(); }
+    void swap(CVector &other) { mStorage.swap(other.mStorage); }
+
+  private:
+    Storage mStorage;
+};
 
 template <class Iter>
 class WrapIter

@@ -14,6 +14,7 @@
 #include <string>
 #include <vector>
 
+#include "common/FastVector.h"
 #include "common/PackedEnums.h"
 #include "common/angleutils.h"
 #include "common/mathutil.h"
@@ -56,6 +57,12 @@ class BinaryInputStream : angle::NonCopyable
     void readInt(IntT *outValue)
     {
         *outValue = readInt<IntT>();
+    }
+
+    template <class T>
+    void readVector(angle::CVector<T> *param)
+    {
+        readVector<T>(&param->storage());
     }
 
     template <class T>
@@ -249,6 +256,12 @@ class BinaryOutputStream : angle::NonCopyable
         {
             writeInt(param);
         }
+    }
+
+    template <class T>
+    void writeVector(const angle::CVector<T> &param)
+    {
+        writeVector(param.storage());
     }
 
     template <class T>
