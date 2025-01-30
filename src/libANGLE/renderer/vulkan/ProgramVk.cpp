@@ -57,13 +57,15 @@ class LinkTaskVk final : public vk::ErrorContext, public LinkTask
                const gl::ProgramState &state,
                bool isGLES1,
                vk::PipelineRobustness pipelineRobustness,
-               vk::PipelineProtectedAccess pipelineProtectedAccess)
+               vk::PipelineProtectedAccess pipelineProtectedAccess,
+               const vk::GraphicsPipelineDesc &contextVkGraphicsPipelineDesc)
         : vk::ErrorContext(renderer),
           mState(state),
           mExecutable(&mState.getExecutable()),
           mIsGLES1(isGLES1),
           mPipelineRobustness(pipelineRobustness),
           mPipelineProtectedAccess(pipelineProtectedAccess),
+          mContextVkGraphicsPipelineDesc(contextVkGraphicsPipelineDesc),
           mPipelineLayoutCache(pipelineLayoutCache),
           mDescriptorSetLayoutCache(descriptorSetLayoutCache)
     {}
@@ -160,6 +162,7 @@ class LinkTaskVk final : public vk::ErrorContext, public LinkTask
     const bool mIsGLES1;
     const vk::PipelineRobustness mPipelineRobustness;
     const vk::PipelineProtectedAccess mPipelineProtectedAccess;
+    const vk::GraphicsPipelineDesc mContextVkGraphicsPipelineDesc;
 
     // Helpers that are interally thread-safe
     PipelineLayoutCache &mPipelineLayoutCache;
@@ -219,7 +222,8 @@ angle::Result LinkTaskVk::linkImpl(const gl::ProgramLinkedResources &resources,
     if (!mState.isSeparable() && !mIsGLES1 && getFeatures().warmUpPipelineCacheAtLink.enabled)
     {
         ANGLE_TRY(executableVk->getPipelineCacheWarmUpTasks(
-            mRenderer, mPipelineRobustness, mPipelineProtectedAccess, postLinkSubTasksOut));
+            mRenderer, mPipelineRobustness, mPipelineProtectedAccess,
+            mContextVkGraphicsPipelineDesc, postLinkSubTasksOut));
     }
 
     return angle::Result::Continue;
@@ -379,7 +383,8 @@ angle::Result ProgramVk::link(const gl::Context *context, std::shared_ptr<LinkTa
     *linkTaskOut = std::shared_ptr<LinkTask>(new LinkTaskVk(
         contextVk->getRenderer(), contextVk->getPipelineLayoutCache(),
         contextVk->getDescriptorSetLayoutCache(), mState, context->getState().isGLES1(),
-        contextVk->pipelineRobustness(), contextVk->pipelineProtectedAccess()));
+        contextVk->pipelineRobustness(), contextVk->pipelineProtectedAccess(),
+        *contextVk->getGraphicsPipelineDesc()));
 
     return angle::Result::Continue;
 }

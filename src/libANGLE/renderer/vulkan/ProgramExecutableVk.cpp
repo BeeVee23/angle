@@ -86,95 +86,6 @@ uint32_t GetInterfaceBlockArraySize(const std::vector<gl::InterfaceBlock> &block
     return arraySize;
 }
 
-void SetupDefaultPipelineState(const vk::ErrorContext *context,
-                               const gl::ProgramExecutable &glExecutable,
-                               gl::PrimitiveMode mode,
-                               vk::PipelineRobustness pipelineRobustness,
-                               vk::PipelineProtectedAccess pipelineProtectedAccess,
-                               vk::GraphicsPipelineSubset subset,
-                               vk::GraphicsPipelineDesc *graphicsPipelineDescOut)
-{
-    graphicsPipelineDescOut->initDefaults(context, vk::GraphicsPipelineSubset::Complete,
-                                          pipelineRobustness, pipelineProtectedAccess);
-
-    // Set render pass state, affecting both complete and shaders-only pipelines.
-    graphicsPipelineDescOut->setTopology(mode);
-    graphicsPipelineDescOut->setRenderPassSampleCount(1);
-    graphicsPipelineDescOut->setRenderPassFramebufferFetchMode(
-        vk::GetProgramFramebufferFetchMode(&glExecutable));
-
-    const std::vector<gl::ProgramOutput> &outputVariables    = glExecutable.getOutputVariables();
-    const std::vector<gl::VariableLocation> &outputLocations = glExecutable.getOutputLocations();
-
-    gl::DrawBufferMask drawBuffers;
-
-    for (const gl::VariableLocation &outputLocation : outputLocations)
-    {
-        if (outputLocation.arrayIndex == 0 && outputLocation.used() && !outputLocation.ignored)
-        {
-            const gl::ProgramOutput &outputVar = outputVariables[outputLocation.index];
-
-            if (angle::BeginsWith(outputVar.name, "gl_") && outputVar.name != "gl_FragColor")
-            {
-                continue;
-            }
-
-            uint32_t location = 0;
-            if (outputVar.pod.location != -1)
-            {
-                location = outputVar.pod.location;
-            }
-
-            GLenum type            = gl::VariableComponentType(outputVar.pod.type);
-            angle::FormatID format = angle::FormatID::R8G8B8A8_UNORM;
-            if (type == GL_INT)
-            {
-                format = angle::FormatID::R8G8B8A8_SINT;
-            }
-            else if (type == GL_UNSIGNED_INT)
-            {
-                format = angle::FormatID::R8G8B8A8_UINT;
-            }
-
-            const size_t arraySize = outputVar.isArray() ? outputVar.getOutermostArraySize() : 1;
-            for (size_t arrayIndex = 0; arrayIndex < arraySize; ++arrayIndex)
-            {
-                graphicsPipelineDescOut->setRenderPassColorAttachmentFormat(location + arrayIndex,
-                                                                            format);
-                drawBuffers.set(location + arrayIndex);
-            }
-        }
-    }
-
-    for (const gl::ProgramOutput &outputVar : outputVariables)
-    {
-        if (outputVar.name == "gl_FragColor" || outputVar.name == "gl_FragData")
-        {
-            const size_t arraySize = outputVar.isArray() ? outputVar.getOutermostArraySize() : 1;
-            for (size_t arrayIndex = 0; arrayIndex < arraySize; ++arrayIndex)
-            {
-                graphicsPipelineDescOut->setRenderPassColorAttachmentFormat(
-                    arrayIndex, angle::FormatID::R8G8B8A8_UNORM);
-                drawBuffers.set(arrayIndex);
-            }
-        }
-    }
-
-    if (subset == vk::GraphicsPipelineSubset::Complete)
-    {
-        // Include vertex input state
-        graphicsPipelineDescOut->setVertexShaderComponentTypes(
-            glExecutable.getNonBuiltinAttribLocationsMask(), glExecutable.getAttributesTypeMask());
-
-        // Include fragment output state
-        gl::BlendStateExt::ColorMaskStorage::Type colorMask =
-            gl::BlendStateExt::ColorMaskStorage::GetReplicatedValue(
-                gl::BlendStateExt::PackColorMask(true, true, true, true),
-                gl::BlendStateExt::ColorMaskStorage::GetMask(gl::IMPLEMENTATION_MAX_DRAW_BUFFERS));
-        graphicsPipelineDescOut->setColorWriteMasks(colorMask, {}, drawBuffers);
-    }
-}
-
 void GetPipelineCacheData(ContextVk *contextVk,
                           const vk::PipelineCache &pipelineCache,
                           angle::MemoryBuffer *cacheDataOut)
@@ -878,21 +789,36 @@ angle::Result ProgramExecutableVk::getPipelineCacheWarmUpTasks(
     vk::Renderer *renderer,
     vk::PipelineRobustness pipelineRobustness,
     vk::PipelineProtectedAccess pipelineProtectedAccess,
+    const vk::GraphicsPipelineDesc &contextVkGraphicsPipelineDesc,
     std::vector<std::shared_ptr<LinkSubTask>> *postLinkSubTasksOut)
 {
     ASSERT(!postLinkSubTasksOut || postLinkSubTasksOut->empty());
 
-    const vk::GraphicsPipelineSubset subset = GetWarmUpSubset(renderer->getFeatures());
+    const angle::FeaturesVk &features       = renderer->getFeatures();
+    const vk::GraphicsPipelineSubset subset = GetWarmUpSubset(features);
 
     bool isCompute                                        = false;
     angle::FixedVector<bool, 2> surfaceRotationVariations = {false};
-    vk::GraphicsPipelineDesc *graphicsPipelineDesc        = nullptr;
     vk::RenderPass compatibleRenderPass;
 
+    // Cache ContextVk's GraphicsPipelineDesc
+    mWarmUpGraphicsPipelineDesc = contextVkGraphicsPipelineDesc;
+
+    // If GPL is not supported make sure that primitive topology is PrimitiveMode::Patches
+    // if either TCS or TES shaders are part of the executable.
+    if (!features.supportsGraphicsPipelineLibrary.enabled)
+    {
+        gl::PrimitiveMode mode = (mExecutable->hasLinkedShaderStage(gl::ShaderType::TessControl) ||
+                                  mExecutable->hasLinkedShaderStage(gl::ShaderType::TessEvaluation))
+                                     ? gl::PrimitiveMode::Patches
+                                     : gl::PrimitiveMode::TriangleStrip;
+        mWarmUpGraphicsPipelineDesc.setTopology(mode);
+    }
+
     WarmUpTaskCommon prepForWarmUpContext(renderer);
-    ANGLE_TRY(prepareForWarmUpPipelineCache(
-        &prepForWarmUpContext, pipelineRobustness, pipelineProtectedAccess, subset, &isCompute,
-        &surfaceRotationVariations, &graphicsPipelineDesc, &compatibleRenderPass));
+    ANGLE_TRY(prepareForWarmUpPipelineCache(&prepForWarmUpContext, pipelineRobustness,
+                                            pipelineProtectedAccess, subset, &isCompute,
+                                            &surfaceRotationVariations, &compatibleRenderPass));
 
     std::vector<std::shared_ptr<rx::LinkSubTask>> warmUpSubTasks;
     if (isCompute)
@@ -926,7 +852,7 @@ angle::Result ProgramExecutableVk::getPipelineCacheWarmUpTasks(
 
             warmUpSubTasks.push_back(std::make_shared<WarmUpGraphicsTask>(
                 renderer, this, pipelineRobustness, pipelineProtectedAccess, subset,
-                surfaceRotation, *graphicsPipelineDesc, sharedRenderPass, pipelineHelper));
+                surfaceRotation, mWarmUpGraphicsPipelineDesc, sharedRenderPass, pipelineHelper));
         }
     }
 
@@ -956,12 +882,10 @@ angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
     vk::GraphicsPipelineSubset subset,
     bool *isComputeOut,
     angle::FixedVector<bool, 2> *surfaceRotationVariationsOut,
-    vk::GraphicsPipelineDesc **graphicsPipelineDescOut,
     vk::RenderPass *renderPassOut)
 {
     ASSERT(isComputeOut);
     ASSERT(surfaceRotationVariationsOut);
-    ASSERT(graphicsPipelineDescOut);
     ASSERT(renderPassOut);
     ASSERT(context->getFeatures().warmUpPipelineCacheAtLink.enabled);
 
@@ -981,16 +905,6 @@ angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
         return angle::Result::Continue;
     }
 
-    // It is only at drawcall time that we will have complete information required to build the
-    // graphics pipeline descriptor. Use the most "commonly seen" state values and create the
-    // pipeline.
-    gl::PrimitiveMode mode = (mExecutable->hasLinkedShaderStage(gl::ShaderType::TessControl) ||
-                              mExecutable->hasLinkedShaderStage(gl::ShaderType::TessEvaluation))
-                                 ? gl::PrimitiveMode::Patches
-                                 : gl::PrimitiveMode::TriangleStrip;
-    SetupDefaultPipelineState(context, *mExecutable, mode, pipelineRobustness,
-                              pipelineProtectedAccess, subset, &mWarmUpGraphicsPipelineDesc);
-
     // Create a temporary compatible RenderPass.  The render pass cache in ContextVk cannot be used
     // because this function may be called from a worker thread.
     vk::AttachmentOpsArray ops;
@@ -1001,8 +915,6 @@ angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
         ANGLE_TRY(RenderPassCache::MakeRenderPass(
             context, mWarmUpGraphicsPipelineDesc.getRenderPassDesc(), ops, renderPassOut, nullptr));
     }
-
-    *graphicsPipelineDescOut = &mWarmUpGraphicsPipelineDesc;
 
     // Variations that definitely matter:
     //

@@ -108,7 +108,8 @@ angle::Result ProgramPipelineVk::link(const gl::Context *glContext,
     if (contextVk->getFeatures().warmUpPipelineCacheAtLink.enabled)
     {
         ANGLE_TRY(executableVk->warmUpPipelineCache(renderer, contextVk->pipelineRobustness(),
-                                                    contextVk->pipelineProtectedAccess()));
+                                                    contextVk->pipelineProtectedAccess(),
+                                                    *contextVk->getGraphicsPipelineDesc()));
     }
 
     return result;
