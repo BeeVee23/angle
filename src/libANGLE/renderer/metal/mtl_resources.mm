@@ -454,11 +454,7 @@ Texture::Texture(ContextMtl *context,
 
         if (!renderTargetOnly || needMultisampleColorFormatShaderReadWorkaround(context, desc))
         {
-            desc.usage = desc.usage | MTLTextureUsageShaderRead;
-            if (context->getNativeFormatCaps(desc.pixelFormat).writable)
-            {
-                desc.usage = desc.usage | MTLTextureUsageShaderWrite;
-            }
+            desc.usage |= MTLTextureUsageShaderRead;
         }
         if (desc.pixelFormat == MTLPixelFormatDepth32Float_Stencil8)
         {
@@ -473,7 +469,7 @@ Texture::Texture(ContextMtl *context,
 
         if (allowFormatView)
         {
-            desc.usage = desc.usage | MTLTextureUsagePixelFormatView;
+            desc.usage |= (MTLTextureUsagePixelFormatView | MTLTextureUsageShaderWrite);
         }
 
         set(metalDevice.newTextureWithDescriptor(desc));
@@ -510,10 +506,6 @@ Texture::Texture(ContextMtl *context,
         if (!renderTargetOnly)
         {
             desc.usage = desc.usage | MTLTextureUsageShaderRead;
-            if (context->getNativeFormatCaps(desc.pixelFormat).writable)
-            {
-                desc.usage = desc.usage | MTLTextureUsageShaderWrite;
-            }
         }
         set(metalDevice.newTextureWithDescriptor(desc, iosurface, plane));
     }
