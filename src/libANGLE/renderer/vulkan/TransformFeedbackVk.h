@@ -128,7 +128,7 @@ class TransformFeedbackVk : public TransformFeedbackImpl, public angle::Observer
     gl::TransformFeedbackBuffersArray<VkDeviceSize> mCounterBufferOffsets;
 
     // Buffer binding points
-    std::vector<angle::ObserverBinding> mBufferObserverBindings;
+    angle::CVector<angle::ObserverBinding> mBufferObserverBindings;
 };
 
 }  // namespace rx

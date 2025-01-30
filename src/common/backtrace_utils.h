@@ -47,13 +47,13 @@ class BacktraceInfo
 
     bool operator<(const BacktraceInfo &rhs) const { return mStackAddresses < rhs.mStackAddresses; }
 
-    void *getStackAddress(size_t index) const
+    const void *getStackAddress(size_t index) const
     {
         ASSERT(index < mStackAddresses.size());
         return mStackAddresses[index];
     }
 
-    std::string getStackSymbol(size_t index) const
+    const std::string &getStackSymbol(size_t index) const
     {
         ASSERT(index < mStackSymbols.size());
         return mStackSymbols[index];
@@ -76,7 +76,7 @@ class BacktraceInfo
 BacktraceInfo getBacktraceInfo();
 
 // Used to print the stack addresses and symbols embedded in the BacktraceInfo object.
-void printBacktraceInfo(BacktraceInfo backtraceInfo);
+void printBacktraceInfo(const BacktraceInfo &backtraceInfo);
 
 }  // namespace angle
 

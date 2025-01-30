@@ -103,9 +103,9 @@ class ImageMemorySuballocator : angle::NonCopyable
 using SignalSemaphoreVector = angle::FixedVector<VkSemaphore, 2>;
 
 // Recursive function to process variable arguments for garbage collection
-inline void CollectGarbage(std::vector<vk::GarbageObject> *garbageOut) {}
+inline void CollectGarbage(angle::CVector<vk::GarbageObject> *garbageOut) {}
 template <typename ArgT, typename... ArgsT>
-void CollectGarbage(std::vector<vk::GarbageObject> *garbageOut, ArgT object, ArgsT... objectsIn)
+void CollectGarbage(angle::CVector<vk::GarbageObject> *garbageOut, ArgT object, ArgsT... objectsIn)
 {
     if (object->valid())
     {
@@ -260,7 +260,7 @@ class Renderer : angle::NonCopyable
     angle::Result getLockedPipelineCacheDataIfNew(vk::ErrorContext *context,
                                                   size_t *pipelineCacheSizeOut,
                                                   size_t lastSyncSize,
-                                                  std::vector<uint8_t> *pipelineCacheDataOut);
+                                                  angle::CVector<uint8_t> *pipelineCacheDataOut);
     angle::Result syncPipelineCacheVk(vk::ErrorContext *context,
                                       vk::GlobalOps *globalOps,
                                       const gl::Context *contextGL);
@@ -341,7 +341,7 @@ class Renderer : angle::NonCopyable
         }
         else
         {
-            std::vector<vk::GarbageObject> sharedGarbage;
+            angle::CVector<vk::GarbageObject> sharedGarbage;
             CollectGarbage(&sharedGarbage, garbageIn...);
             if (!sharedGarbage.empty())
             {
@@ -375,11 +375,11 @@ class Renderer : angle::NonCopyable
     void onNewValidationMessage(const std::string &message);
     std::string getAndClearLastValidationMessage(uint32_t *countSinceLastClear);
 
-    const std::vector<const char *> &getSkippedValidationMessages() const
+    const angle::CVector<const char *> &getSkippedValidationMessages() const
     {
         return mSkippedValidationMessages;
     }
-    const std::vector<vk::SkippedSyncvalMessage> &getSkippedSyncvalMessages() const
+    const angle::CVector<vk::SkippedSyncvalMessage> &getSkippedSyncvalMessages() const
     {
         return mSkippedSyncvalMessages;
     }
@@ -432,7 +432,7 @@ class Renderer : angle::NonCopyable
                                  egl::ContextPriority contextPriority,
                                  const vk::Semaphore *signalSemaphore,
                                  const vk::SharedExternalFence *externalFence,
-                                 std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+                                 angle::CVector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
                                  const QueueSerial &submitQueueSerial);
 
     angle::Result submitPriorityDependency(vk::ErrorContext *context,
@@ -453,10 +453,11 @@ class Renderer : angle::NonCopyable
     angle::Result checkCompletedCommandsAndCleanup(vk::ErrorContext *context);
     angle::Result releaseFinishedCommands(vk::ErrorContext *context);
 
-    angle::Result flushWaitSemaphores(vk::ProtectionType protectionType,
-                                      egl::ContextPriority priority,
-                                      std::vector<VkSemaphore> &&waitSemaphores,
-                                      std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks);
+    angle::Result flushWaitSemaphores(
+        vk::ProtectionType protectionType,
+        egl::ContextPriority priority,
+        angle::CVector<VkSemaphore> &&waitSemaphores,
+        angle::CVector<VkPipelineStageFlags> &&waitSemaphoreStageMasks);
     angle::Result flushRenderPassCommands(vk::Context *context,
                                           vk::ProtectionType protectionType,
                                           egl::ContextPriority priority,
@@ -878,8 +879,8 @@ class Renderer : angle::NonCopyable
     VkPhysicalDeviceHostImageCopyFeaturesEXT mHostImageCopyFeatures;
     VkPhysicalDeviceHostImageCopyPropertiesEXT mHostImageCopyProperties;
     VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT mTextureCompressionASTCHDRFeatures;
-    std::vector<VkImageLayout> mHostImageCopySrcLayoutsStorage;
-    std::vector<VkImageLayout> mHostImageCopyDstLayoutsStorage;
+    angle::CVector<VkImageLayout> mHostImageCopySrcLayoutsStorage;
+    angle::CVector<VkImageLayout> mHostImageCopyDstLayoutsStorage;
     VkPhysicalDeviceImageCompressionControlFeaturesEXT mImageCompressionControlFeatures;
     VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT
         mImageCompressionControlSwapchainFeatures;
@@ -900,7 +901,7 @@ class Renderer : angle::NonCopyable
     angle::PackedEnumBitSet<gl::ShadingRate, uint8_t> mSupportedFragmentShadingRates;
     angle::PackedEnumMap<gl::ShadingRate, VkSampleCountFlags>
         mSupportedFragmentShadingRateSampleCounts;
-    std::vector<VkQueueFamilyProperties> mQueueFamilyProperties;
+    angle::CVector<VkQueueFamilyProperties> mQueueFamilyProperties;
     uint32_t mCurrentQueueFamilyIndex;
     uint32_t mMaxVertexAttribDivisor;
     VkDeviceSize mMaxVertexAttribStride;
@@ -964,10 +965,10 @@ class Renderer : angle::NonCopyable
 
     // Skipped validation messages.  The exact contents of the list depends on the availability
     // of certain extensions.
-    std::vector<const char *> mSkippedValidationMessages;
+    angle::CVector<const char *> mSkippedValidationMessages;
     // Syncval skipped messages.  The exact contents of the list depends on the availability of
     // certain extensions.
-    std::vector<vk::SkippedSyncvalMessage> mSkippedSyncvalMessages;
+    angle::CVector<vk::SkippedSyncvalMessage> mSkippedSyncvalMessages;
 
     // Whether framebuffer fetch is internally coherent.  If framebuffer fetch is not coherent,
     // technically ANGLE could simply not expose EXT_shader_framebuffer_fetch and instead only

@@ -81,7 +81,7 @@ class UtilsVk : angle::NonCopyable
         uint32_t dstOffset;
         uint32_t vertexCount;
     };
-    using OffsetAndVertexCounts = std::vector<OffsetAndVertexCount>;
+    using OffsetAndVertexCounts = angle::CVector<OffsetAndVertexCount>;
 
     struct ConvertVertexParameters
     {
