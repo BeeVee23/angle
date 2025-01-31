@@ -16,6 +16,29 @@
       "message": "Migrated from:\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6089949",
       "revId": "b5f9a3daf54a38b9d49a65e29169d2e435e60e9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1581b7_6248c4cd",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-31T17:25:51Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing it but I don\u0027t see any usage of this method.",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 93
+      },
+      "revId": "b5f9a3daf54a38b9d49a65e29169d2e435e60e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
