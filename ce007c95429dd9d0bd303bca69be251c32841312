@@ -22,6 +22,108 @@
       },
       "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab4adfc_2b2d1164",
+        "filename": "src/libANGLE/CLEvent.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T17:45:15Z",
+      "side": 1,
+      "message": "would suggest using a single `initBackend()` method -- given that the frontend is constructed at this point and it has all the required state.",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f2f042_87c8cdcd",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2192,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T17:45:15Z",
+      "side": 1,
+      "message": "```suggestion\n    ASSERT(eventVk.getResourceUse().valid());\n    ASSERT(eventVk.getQueueSerial().getSerialIndex() \u003d\u003d mQueueSerialIndex);\n```",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ace1d4b_08cabac8",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T17:45:15Z",
+      "side": 1,
+      "message": "add a `getQueueSerial` to the `CLEventVk` -- that would probably be cleaner.",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf12025_c0e2bcdc",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T17:45:15Z",
+      "side": 1,
+      "message": "assert got lost -- you might want to keep it -- frontend ensures that -- if for some reason it is true -- its bug here and you might want to scream it out.",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89cb852a_55916367",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T17:45:15Z",
+      "side": 1,
+      "message": "```suggestion\n              const QueueSerial eventSerial);\n```\nAlso its better to make the `QueueSerial` as CLEventVk state. For all command queue related events, there will be an associated event serial. So its set as part of CLEventVk constructor and immutable post that.\n\nFor user events it would be `kInvalidQueueSerial`.",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dcbb83d_974fa5f3",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T17:45:15Z",
+      "side": 1,
+      "message": "QueueSerial mAssociatedQueueSerial;",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
