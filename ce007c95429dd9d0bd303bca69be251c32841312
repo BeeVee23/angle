@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68cd22d_988ea374",
+        "filename": "src/libANGLE/CLCommandQueue.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42bc54d8_bf1b524d",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 79
+      },
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bab4adfc_2b2d1164",
@@ -83,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb860fee_7c3c911a",
+        "filename": "src/libANGLE/CLEvent.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb71805c_eacc9a99",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43f2f042_87c8cdcd",
@@ -96,6 +138,24 @@
       "writtenOn": "2025-01-31T17:45:15Z",
       "side": 1,
       "message": "```suggestion\n    ASSERT(eventVk.getResourceUse().valid());\n    ASSERT(eventVk.getQueueSerial().getSerialIndex() \u003d\u003d mQueueSerialIndex);\n```",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92808d00_840139ad",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2192,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:53:33Z",
+      "side": 1,
+      "message": "I see where you are going here, but this ASSERT ends up being/looking odd (see my next patchset). I think the first assert is OK.\n\nBecause we already gave it the `mQueueSerialIndex` for `getQueueSerial` getter.\nSo ASSERT ends up looking like this:\n```\nASSERT(eventVk.getQueueSerial(mQueueSerialIndex).getIndex() \u003d\u003d mQueueSerialIndex);\n```",
+      "parentUuid": "43f2f042_87c8cdcd",
       "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6323a20_847d854d",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:53:33Z",
+      "side": 1,
+      "message": "FYI: We need to give it a valid index for the getter:\n```\ngetQueueSerial(mQueueSerialIndex)\n```",
+      "parentUuid": "0994a2b6_c78e5017",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cf12025_c0e2bcdc",
         "filename": "src/libANGLE/renderer/vulkan/CLEventVk.cpp",
         "patchSetId": 5
@@ -166,6 +244,24 @@
       "side": 1,
       "message": "ASSERT got lost on purpose. Assert falsely triggers on cases where event is already finished/CL_COMPLETE. Fair though, we can update it to this:\n```\n`ASSERT(*statusHandle \u003e\u003d status);`\n```",
       "parentUuid": "6cf12025_c0e2bcdc",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d025a3_eb29468d",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc51532_b55eefcb",
       "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -201,6 +297,24 @@
       "side": 1,
       "message": "Good point(s), probably just one ctor then with `kInvalidQueueSerial` passed for create user event case. Will update.",
       "parentUuid": "89cb852a_55916367",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f0d1c8_8e7c29a4",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:53:33Z",
+      "side": 1,
+      "message": "@g.tammana@samsung.com - Actually, there is no `kInvalidQueueSerial`, just the `kInvalidQueueSerialIndex`.\n\nAnd for user-event case, we would barf on this invalid index becuase we neither have a valid index nor queue serial to create from it for the user event case:\n```\n    void setSerial(SerialIndex index, Serial serial)\n    {\n        ASSERT(index !\u003d kInvalidQueueSerialIndex);\n        if (ANGLE_UNLIKELY(mSerials.size() \u003c\u003d index))\n        {\n            mSerials.resize(index + 1, kZeroSerial);\n        }\n        ASSERT(mSerials[index] \u003c\u003d serial);\n        mSerials[index] \u003d serial;\n    }\n```",
+      "parentUuid": "6d2212b1_6dd61a31",
       "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
