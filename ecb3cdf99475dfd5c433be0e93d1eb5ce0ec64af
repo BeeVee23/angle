@@ -22,6 +22,30 @@
       },
       "revId": "ecb3cdf99475dfd5c433be0e93d1eb5ce0ec64af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd49768e_a6ff1d7b",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T20:05:33Z",
+      "side": 1,
+      "message": "Agreed - looks a bit nasty.\n\nDone.",
+      "parentUuid": "2e896d36_cecbbf17",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 95
+      },
+      "revId": "ecb3cdf99475dfd5c433be0e93d1eb5ce0ec64af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
