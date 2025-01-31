@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b307c9_1d610082",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-31T21:37:53Z",
+      "side": 1,
+      "message": "Interesting, if we have a test that does this:\n\n- Draw to default framebuffer\n- Call OSWindow::resize\n- Draw more to default framebuffer\n- Swap\n\nWould it show the problem you\u0027re solving? (EGL_WIDTH/HEIGHT being wrong, or something else)",
+      "revId": "f65d16b3fd050b2b52582b1fc3b54e7812f38a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656fc8b0_430c151c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-31T21:37:53Z",
+      "side": 1,
+      "message": "There\u0027s one wrinkle we should pay attention to. I talked about calling ANI right after swap a while ago with the Android graphics folks, if you recall, and the conclusion was that it\u0027s not the right thing to do (I know that\u0027s not what you\u0027re doing here, please bear with me).\n\nThe particular problem with doing ANI after swap was that there are scenarios where the app doesn\u0027t continuously acquire and present. Say the app does this:\n\n- App renders and presents one frame\n- Android decides the app doesn\u0027t need to re-render for 5 minutes (like, there\u0027s nothing to refresh)\n- The window size changes, Android now decides the app should redraw\n- App renders and presents another frame\n\nIn the second frame (the last step above), the app should know that the window size has changed. The problem with ANI-after-swap was exactly that the second frame would render into an outdated swapchain without knowing it (image is already acquired), remember?\n\nIf I\u0027m not mistaken, we have a similar problem in this change. This change removes the size query before ANI, and as the description says, ANI doesn\u0027t fail on Android (confirmed by the fact that we have the `perFrameWindowSizeQuery` feature in the first place). So what\u0027s making the app react to the window size change in the second frame in the example above?",
+      "revId": "f65d16b3fd050b2b52582b1fc3b54e7812f38a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960bdcac_d59a8728",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-31T21:37:53Z",
+      "side": 1,
+      "message": "nit: This is starting to become misleading. How about we rename `NeedToAcquire` to `Unacquired`? Then it\u0027s more obviously correct here (and elsewhere below); \"we recreate the swapchain while no image is acquired\", instead of \"we need to acquire, but instead we\u0027re recreating the swapchain\" \u003d\u003e confusion",
+      "range": {
+        "startLine": 1515,
+        "startChar": 63,
+        "endLine": 1515,
+        "endChar": 76
+      },
+      "revId": "f65d16b3fd050b2b52582b1fc3b54e7812f38a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd5dee5_066833a7",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-31T21:37:53Z",
+      "side": 1,
+      "message": "nit: I almost thought we\u0027re not acquiring in this case, hopefully this makes it a bit clearer\n\n```suggestion\n            // Mark the acquire as deferred to simplify rest of the logic.  The\n            // acquire still happens before returning.\n```",
+      "revId": "f65d16b3fd050b2b52582b1fc3b54e7812f38a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
