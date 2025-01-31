@@ -215,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03c1d7a5_5667e26e",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T19:04:57Z",
+      "side": 1,
+      "message": "No what i mean is add `mAssociatedQueueSerial` attribute to `CLEventVk` -- and then add a getter \n\n```\nconst QueueSerial\u0026 CLEventVk::getQueueSerial() { return mAssociatedQueueSerial; }\n```",
+      "parentUuid": "e6323a20_847d854d",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cf12025_c0e2bcdc",
         "filename": "src/libANGLE/renderer/vulkan/CLEventVk.cpp",
         "patchSetId": 5
@@ -262,6 +280,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "0fc51532_b55eefcb",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7041b1ca_dbdffe6e",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T19:04:57Z",
+      "side": 1,
+      "message": "yeah reasoning is that the status\u0027s are always updated in the order `QUEUED -\u003e COMPLETE` anything else you scream out.",
+      "parentUuid": "b4d025a3_eb29468d",
       "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -321,6 +357,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2d8375a_e73d3649",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T19:04:57Z",
+      "side": 1,
+      "message": "may be add one \n\n```\nconstexpr QueueSerial kInvalidQueueSerial{}; \n```\n\nhaving invalid index is sufficient enough, the Serial would get set to 0.",
+      "parentUuid": "24f0d1c8_8e7c29a4",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dcbb83d_974fa5f3",
         "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
         "patchSetId": 5
@@ -350,6 +404,24 @@
       "side": 1,
       "message": "@g.tammana@samsung.com Can you explain this one a bit more?",
       "parentUuid": "8dcbb83d_974fa5f3",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649954ae_a4f1a33b",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T19:04:57Z",
+      "side": 1,
+      "message": "Reasoning is that a `CLEventVk` is associated with a single enqueue command, and in our case its status is tracked by a queueSerial -- so have that explicitly set it up as state.",
+      "parentUuid": "deaeb1b9_387e750d",
       "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
