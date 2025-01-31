@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678efccb_60df6551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-31T22:01:33Z",
+      "side": 1,
+      "message": "(still reviewing, early comments)",
+      "revId": "ea78d0df4e4580371ee601ca81c7b5a7278d4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eda97f0_31acc6bf",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5941,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-31T22:01:33Z",
+      "side": 1,
+      "message": "I didn\u0027t quite understand this. IIRC, multiple `readPipelineStageFlags` values can map to the same `stageIndex`, right? That\u0027s the case with images at least that I remember. But there\u0027s also `readAccessType` here, there could be different read accesses in the same stage.\n\nSo shouldn\u0027t `readPipelineStageFlags` and `readAccessType` have a say in whether we can early out? What if a previous barrier has put something in `mCurrentReadEvents` but with a different set of access masks?",
+      "revId": "ea78d0df4e4580371ee601ca81c7b5a7278d4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b32ff4_2e82ac0b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5951,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-31T22:01:33Z",
+      "side": 1,
+      "message": "Combined with the comment above, shouldn\u0027t the `if`s be merged and `\u0026\u0026`ed?",
+      "revId": "ea78d0df4e4580371ee601ca81c7b5a7278d4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
