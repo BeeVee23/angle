@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fec55999_046c8a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-31T21:39:09Z",
+      "side": 1,
+      "message": "Just saw the next CL, it also says that \"swapchain recreation is done on swap\". That confirms that the scenario above is not going to work correctly.",
+      "parentUuid": "656fc8b0_430c151c",
+      "revId": "f65d16b3fd050b2b52582b1fc3b54e7812f38a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "960bdcac_d59a8728",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 8
