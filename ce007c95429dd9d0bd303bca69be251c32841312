@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c3251d_f74d0ebc",
+        "filename": "src/libANGLE/CLCommandQueue.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-31T17:33:13Z",
+      "side": 1,
+      "message": "Would this potentially leak? Should we destroy and null `event` if this fails?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 79
+      },
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
