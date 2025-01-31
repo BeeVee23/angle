@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923a013c_b4a06144",
+        "filename": "src/libANGLE/renderer/metal/mtl_resources.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-01-31T17:40:41Z",
+      "side": 1,
+      "message": "Feels like we should overload `-\u003e` for `AutoObjCPtr`.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 59
+      },
+      "revId": "e1b591ee1b32acb800523a86d7620915e3abd9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
