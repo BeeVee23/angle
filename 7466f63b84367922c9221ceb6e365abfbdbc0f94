@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccbd814_14e7a36c",
+        "filename": "src/tests/cl_support/angle_oclcts_gtest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-31T21:47:06Z",
+      "side": 1,
+      "message": "Note: C requires that:\n\n\u003e The value of argc shall be nonnegative. argv[argc] shall be a null pointer.\n\n```suggestion\n    int argc \u003d argv.size();\n    argv.push_back(nullptr);\n```",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 27
+      },
+      "revId": "7466f63b84367922c9221ceb6e365abfbdbc0f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
