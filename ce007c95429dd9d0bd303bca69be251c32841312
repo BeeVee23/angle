@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42bc54d8_bf1b524d",
+        "filename": "src/libANGLE/CLCommandQueue.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:29:06Z",
+      "side": 1,
+      "message": "Yeah good catch! Yeah if enqueue cmd fails, no valid event returned. Will update.",
+      "parentUuid": "c5c3251d_f74d0ebc",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 79
+      },
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab4adfc_2b2d1164",
         "filename": "src/libANGLE/CLEvent.cpp",
         "patchSetId": 5
@@ -37,6 +61,24 @@
       "writtenOn": "2025-01-31T17:45:15Z",
       "side": 1,
       "message": "would suggest using a single `initBackend()` method -- given that the frontend is constructed at this point and it has all the required state.",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb71805c_eacc9a99",
+        "filename": "src/libANGLE/CLEvent.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:29:06Z",
+      "side": 1,
+      "message": "Good point - looking at it again, I can rework it to do just that. Will update.",
+      "parentUuid": "bab4adfc_2b2d1164",
       "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0994a2b6_c78e5017",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:29:06Z",
+      "side": 1,
+      "message": "Sure sure, will update.",
+      "parentUuid": "3ace1d4b_08cabac8",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cf12025_c0e2bcdc",
         "filename": "src/libANGLE/renderer/vulkan/CLEventVk.cpp",
         "patchSetId": 5
@@ -88,6 +148,24 @@
       "writtenOn": "2025-01-31T17:45:15Z",
       "side": 1,
       "message": "assert got lost -- you might want to keep it -- frontend ensures that -- if for some reason it is true -- its bug here and you might want to scream it out.",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc51532_b55eefcb",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:29:06Z",
+      "side": 1,
+      "message": "ASSERT got lost on purpose. Assert falsely triggers on cases where event is already finished/CL_COMPLETE. Fair though, we can update it to this:\n```\n`ASSERT(*statusHandle \u003e\u003d status);`\n```",
+      "parentUuid": "6cf12025_c0e2bcdc",
       "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d2212b1_6dd61a31",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:29:06Z",
+      "side": 1,
+      "message": "Good point(s), probably just one ctor then with `kInvalidQueueSerial` passed for create user event case. Will update.",
+      "parentUuid": "89cb852a_55916367",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dcbb83d_974fa5f3",
         "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
         "patchSetId": 5
@@ -122,6 +218,24 @@
       "writtenOn": "2025-01-31T17:45:15Z",
       "side": 1,
       "message": "QueueSerial mAssociatedQueueSerial;",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deaeb1b9_387e750d",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T18:29:06Z",
+      "side": 1,
+      "message": "@g.tammana@samsung.com Can you explain this one a bit more?",
+      "parentUuid": "8dcbb83d_974fa5f3",
       "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
