@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5a34b2_7abe9044",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T23:16:44Z",
+      "side": 1,
+      "message": "At this point -- both the frontend and backend\u0027s are constructed -- would it better to call the `onEventCreate()` here -- that way `initBackend()` is all we need.\n\n\n```suggestion\n            }\n            eventVk-\u003eonEventCreate();\n```",
+      "revId": "7cb0d4682568d84071415ba0bd9beb5d5abe25eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1fe2d20_3d03064b",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T23:16:44Z",
+      "side": 1,
+      "message": "QueueSerial has `\u003d\u003d` operator defined. \n```suggestion\n        return mQueueSerial \u003d\u003d commandBufferQueueSerial;\n```",
+      "revId": "7cb0d4682568d84071415ba0bd9beb5d5abe25eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
