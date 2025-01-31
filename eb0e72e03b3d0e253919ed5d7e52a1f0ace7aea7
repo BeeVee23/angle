@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497f4ccf_5cfe2564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-31T23:19:23Z",
+      "side": 1,
+      "message": "This change adds 44KB to ANGLE\u0027s build on Linux. I guess the opposite problem as WebKit is happening for us. I see only 150B increase on an Android build though. I won\u0027t revert the change, but if you can make sure this uses the best choice for all platforms, it would be best.\n\n(you mentioned _some_ webkit builds see duplicate strings, may be worth checking that the _other_ webkit builds aren\u0027t seeing an increase in binary size after this change)",
+      "revId": "eb0e72e03b3d0e253919ed5d7e52a1f0ace7aea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
