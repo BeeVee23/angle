@@ -251,6 +251,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b87173e0_d296e97c",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T19:35:09Z",
+      "side": 1,
+      "message": "Yes, `vk::Resource` can be removed here.",
+      "parentUuid": "756925da_06e5680a",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cf12025_c0e2bcdc",
         "filename": "src/libANGLE/renderer/vulkan/CLEventVk.cpp",
         "patchSetId": 5
@@ -405,6 +423,24 @@
       "side": 1,
       "message": "Got it - again, above `vk::Resource` and `ResourceUse` that we used for CLEventVk in past/staging was throwing wrench in this.\n\nWill try with new approach.",
       "parentUuid": "a2d8375a_e73d3649",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0802297_7ae269d9",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-01-31T19:35:09Z",
+      "side": 1,
+      "message": "that\u0027s fair -- you could remove the `vk::Resource` from the inheritance list -- as it\u0027s not a re-usable resource. Probably have to define the functions `usedByCommandBuffer` if they are needed that is.",
+      "parentUuid": "3f06e21d_250b48e4",
       "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
