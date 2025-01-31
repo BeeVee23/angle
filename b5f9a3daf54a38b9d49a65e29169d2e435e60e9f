@@ -39,6 +39,30 @@
       },
       "revId": "b5f9a3daf54a38b9d49a65e29169d2e435e60e9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c1caec_fb0e514c",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T17:41:33Z",
+      "side": 1,
+      "message": "Oh, yes its used in clspv_utils:\n```\nif (device-\u003egetFrontendObject().getInfo().imageSupport)\n```\n\nAlso, this change is now a duplicate:\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6089949\n\nAbandoning.",
+      "parentUuid": "5a1581b7_6248c4cd",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 93
+      },
+      "revId": "b5f9a3daf54a38b9d49a65e29169d2e435e60e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
