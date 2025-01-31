@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a567b54_d2d2c46c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 5090,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-01-31T20:45:13Z",
+      "side": 1,
+      "message": "Please add a version check for this (using `driverVersion`), to only apply to 531\u003cversion\u003c566.",
+      "revId": "d13869d86cbac06404592eaa83bc5125a07597c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
