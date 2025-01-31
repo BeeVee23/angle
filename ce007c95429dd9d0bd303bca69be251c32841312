@@ -233,6 +233,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "756925da_06e5680a",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T19:31:10Z",
+      "side": 1,
+      "message": "Im confused, CLEventVk class derives from `vk::Resource`, which (in of itself) also contains a queue serial. I feel like we waste bytes by having another queue serial in CLeventVk class.\n\nMaybe we just remove this inheritance? Off the top of my head, I think we used that in staging branch for un-association logic. Maybe since your new change this is no longer needed? Thoughts?\n\nI\u0027ll try that and see.",
+      "parentUuid": "03c1d7a5_5667e26e",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cf12025_c0e2bcdc",
         "filename": "src/libANGLE/renderer/vulkan/CLEventVk.cpp",
         "patchSetId": 5
@@ -369,6 +387,24 @@
       "side": 1,
       "message": "may be add one \n\n```\nconstexpr QueueSerial kInvalidQueueSerial{}; \n```\n\nhaving invalid index is sufficient enough, the Serial would get set to 0.",
       "parentUuid": "24f0d1c8_8e7c29a4",
+      "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f06e21d_250b48e4",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-01-31T19:31:10Z",
+      "side": 1,
+      "message": "Got it - again, above `vk::Resource` and `ResourceUse` that we used for CLEventVk in past/staging was throwing wrench in this.\n\nWill try with new approach.",
+      "parentUuid": "a2d8375a_e73d3649",
       "revId": "ce007c95429dd9d0bd303bca69be251c32841312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
