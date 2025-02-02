@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88c18963_6b198745",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-02T05:04:04Z",
+      "side": 1,
+      "message": "Actually I have no further comments. As a general note, I think the fact that some accesses are tracked by events and some by pipelines at the same time is, while I understand necessary, going to be tricky to maintain. I don\u0027t know what scenarios you\u0027ve actually encountered in tests, but it\u0027d be good to have a set of dedicated tests that exercise those paths, like where an event only satisfies parts of a barrier and a pipeline barrier needs to satisfy the rest.",
+      "parentUuid": "678efccb_60df6551",
+      "revId": "ea78d0df4e4580371ee601ca81c7b5a7278d4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eda97f0_31acc6bf",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 4
