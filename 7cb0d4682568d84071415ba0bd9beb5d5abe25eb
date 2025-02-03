@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7c75872_9db29ce3",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-03T21:58:33Z",
+      "side": 1,
+      "message": "No, subtle issue here, until we return from create-lambda, CLEvent\u0027s `mImpl` is nullptr.\n\nKeep in mind:\n```\nvoid CLCommandQueueVk::addEventReference(CLEventVk \u0026eventVk)\n{\n    ASSERT(eventVk.getQueueSerial().valid());\n    ASSERT(eventVk.getQueueSerial().getIndex() \u003d\u003d mQueueSerialIndex);\n\n    std::scoped_lock\u003cstd::mutex\u003e sl(mCommandQueueMutex);\n\n    mCommandsStateMap[eventVk.getQueueSerial()].events.emplace_back(\u0026eventVk.getFrontendObject());\n}\n```\n`This routine\u0027s emplace-back stores CLEvent object (not the Vk one)`\n\nThen, when we call `clFinish` via: `create-lamda -\u003e onEventCreate -\u003e finish`\n\nWe end up here:\n```\nangle::Result SetEventsWithQueueSerialToState(const cl::EventPtrs \u0026eventList,\n                                              const QueueSerial \u0026queueSerial,\n                                              cl::ExecutionStatus state)\n{\n    ASSERT(state \u003c cl::ExecutionStatus::EnumCount);\n\n    for (cl::EventPtr event : eventList)\n    {\n        CLEventVk *eventVk \u003d \u0026event-\u003egetImpl\u003cCLEventVk\u003e();\n```\n`eventVk is nullptr here since create-lambda did not finish return`\n\nThis still segfaults at `0x0` as a consequence of that, so that is a no-go.",
+      "parentUuid": "9c5a34b2_7abe9044",
+      "revId": "7cb0d4682568d84071415ba0bd9beb5d5abe25eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1fe2d20_3d03064b",
         "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
         "patchSetId": 12
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-31T23:16:44Z",
       "side": 1,
       "message": "QueueSerial has `\u003d\u003d` operator defined. \n```suggestion\n        return mQueueSerial \u003d\u003d commandBufferQueueSerial;\n```",
+      "revId": "7cb0d4682568d84071415ba0bd9beb5d5abe25eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da826b8b_5ee12b0c",
+        "filename": "src/libANGLE/renderer/vulkan/CLEventVk.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-03T21:58:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f1fe2d20_3d03064b",
       "revId": "7cb0d4682568d84071415ba0bd9beb5d5abe25eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
