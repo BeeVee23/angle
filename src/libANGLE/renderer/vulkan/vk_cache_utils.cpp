@@ -7245,8 +7245,8 @@ void PipelineCacheAccess::merge(Renderer *renderer, const vk::PipelineCache &pip
 UpdateDescriptorSetsBuilder::UpdateDescriptorSetsBuilder()
 {
     // Reserve reasonable amount of spaces so that for majority of apps we don't need to grow at all
-    constexpr size_t kDescriptorBufferInfosInitialSize = 8;
-    constexpr size_t kDescriptorImageInfosInitialSize  = 4;
+    constexpr size_t kDescriptorBufferInfosInitialSize = 128;
+    constexpr size_t kDescriptorImageInfosInitialSize  = 256;
     constexpr size_t kDescriptorWriteInfosInitialSize =
         kDescriptorBufferInfosInitialSize + kDescriptorImageInfosInitialSize;
     constexpr size_t kDescriptorBufferViewsInitialSize = 0;

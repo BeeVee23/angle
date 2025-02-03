@@ -530,6 +530,7 @@ void StagingBuffer::release(ContextVk *contextVk)
 void StagingBuffer::collectGarbage(Renderer *renderer, const QueueSerial &queueSerial)
 {
     GarbageObjects garbageObjects;
+    garbageObjects.reserve(2);
     garbageObjects.emplace_back(GetGarbage(&mBuffer));
     garbageObjects.emplace_back(GetGarbage(&mAllocation));
 
@@ -1845,6 +1846,8 @@ GLint ConvertCompressionFlagsToGLFixedRates(
     VkImageCompressionFixedRateFlagsEXT tmpFlags = imageCompressionFixedRateFlags;
     uint8_t bitCount                             = 0;
     angle::CVector<GLint> GLRates;
+    // Reserve enough storage based on trace data
+    GLRates.reserve(5);
 
     while (tmpFlags > 0)
     {

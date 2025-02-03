@@ -904,7 +904,9 @@ class PipelineBarrier : angle::NonCopyable
           mMemoryBarrierSrcAccess(0),
           mMemoryBarrierDstAccess(0),
           mImageMemoryBarriers()
-    {}
+    {
+        mImageMemoryBarriers.reserve(64);
+    }
     ~PipelineBarrier() { ASSERT(mImageMemoryBarriers.empty()); }
 
     bool isEmpty() const { return mImageMemoryBarriers.empty() && mMemoryBarrierDstAccess == 0; }

@@ -1167,9 +1167,11 @@ angle::Result InitDynamicDescriptorPool(ErrorContext *context,
                                         uint32_t descriptorCountMultiplier,
                                         DynamicDescriptorPool *poolToInit)
 {
-    angle::CVector<VkDescriptorPoolSize> descriptorPoolSizes;
     DescriptorSetLayoutBindingVector bindingVector;
     descriptorSetLayoutDesc.unpackBindings(&bindingVector);
+
+    angle::CVector<VkDescriptorPoolSize> descriptorPoolSizes;
+    descriptorPoolSizes.reserve(bindingVector.size());
 
     for (const VkDescriptorSetLayoutBinding &binding : bindingVector)
     {
@@ -4045,6 +4047,9 @@ void BufferPool::initWithFlags(Renderer *renderer,
         mSize = renderer->getPreferedBufferBlockSize(memoryTypeIndex);
     }
     mHostVisible = ((memoryPropertyFlags & VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) != 0);
+
+    mBufferBlocks.reserve(32);
+    mEmptyBufferBlocks.reserve(8);
 }
 
 BufferPool::~BufferPool()
@@ -4084,6 +4089,7 @@ void BufferPool::pruneEmptyBuffers(Renderer *renderer)
     if (needsCompact)
     {
         BufferBlockPointerVector compactedBlocks;
+        compactedBlocks.reserve(mBufferBlocks.size());
         for (std::unique_ptr<BufferBlock> &block : mBufferBlocks)
         {
             if (block)
@@ -4941,6 +4947,7 @@ angle::Result DynamicallyGrowingPool<Pool>::initEntryPool(ErrorContext *contextV
     ASSERT(mPools.empty());
     mPoolSize         = poolSize;
     mCurrentFreeEntry = poolSize;
+    mPools.reserve(32);
     return angle::Result::Continue;
 }
 
@@ -12256,6 +12263,7 @@ void ImageHelper::appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdat
 {
     if (mSubresourceUpdates.size() <= static_cast<size_t>(level.get()))
     {
+        mSubresourceUpdates.reserve(mLevelCount);
         mSubresourceUpdates.resize(level.get() + 1);
     }
     // Update total staging buffer size
@@ -12270,6 +12278,7 @@ void ImageHelper::prependSubresourceUpdate(gl::LevelIndex level, SubresourceUpda
 {
     if (mSubresourceUpdates.size() <= static_cast<size_t>(level.get()))
     {
+        mSubresourceUpdates.reserve(mLevelCount);
         mSubresourceUpdates.resize(level.get() + 1);
     }
 
@@ -12471,7 +12480,9 @@ void ImageViewHelper::release(Renderer *renderer, const ResourceUse &use)
     mIsCopyImageViewShared = false;
     mColorspaceState.reset();
 
-    angle::CVector<vk::GarbageObject> garbage;
+    GarbageObjects garbage;
+    garbage.reserve(4);
+
     // Release the read views
     ReleaseImageViews(&mPerLevelRangeLinearReadImageViews, &garbage);
     ReleaseImageViews(&mPerLevelRangeSRGBReadImageViews, &garbage);

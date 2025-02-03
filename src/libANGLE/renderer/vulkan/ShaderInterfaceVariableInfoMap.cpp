@@ -43,7 +43,10 @@ void SaveShaderInterfaceVariableXfbInfo(const ShaderInterfaceVariableXfbInfo &xf
 }  // anonymous namespace
 
 // ShaderInterfaceVariableInfoMap implementation.
-ShaderInterfaceVariableInfoMap::ShaderInterfaceVariableInfoMap() = default;
+ShaderInterfaceVariableInfoMap::ShaderInterfaceVariableInfoMap()
+{
+    mData.reserve(64);
+}
 
 ShaderInterfaceVariableInfoMap::~ShaderInterfaceVariableInfoMap() = default;
 
