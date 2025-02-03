@@ -166,6 +166,30 @@
       },
       "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a712590b_0a25c172",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-03T19:32:09Z",
+      "side": 1,
+      "message": "I didn\u0027t look very closely but here\u0027s how I imagine it:\n\n`trace_fixture_common.cpp` if necessary, maybe there is a way to avoid it by small inlines or duplication.\n\n`TraceFunctionsImpl` should be split into `TraceFunctionsImplCL` and `TraceFunctionsImplGL`, each in the respective cpp file.\n\n`SetupEntryPoints` _declaration_ would go into `trace_fixture_common.h` and would have two definitions, one in `_gl.cpp` and another in `_cl.cpp` returning the instance of the corresponding `Impl` class. So attempting to link both of these would fail, only one of those cpp files should be added to sources via gn logic.",
+      "parentUuid": "8ce3bc93_dbee8b66",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
