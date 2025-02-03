@@ -3060,6 +3060,262 @@ TEST_P(EGLSurfaceTest, DISABLED_RandomClearTearing)
     mOSWindow->resize(kInitialSize, kInitialSize);
 }
 
+// Test to check surface resize and EGL_WIDTH/EGL_HEIGHT attributes behaviour on different
+// platforms.  Note: test is expected to fail, goal of the test is to check where and why.
+TEST_P(EGLSurfaceTest, TempWindowResizeTest)
+{
+    // Skip Mac because it incorrectly responds to window resize requests (surface may have
+    // completely different sizes compared old and new window sizes).
+    ANGLE_SKIP_TEST_IF(!IsMac());
+
+    // Necessary for a window resizing test if there is no per-frame window size query
+    setWindowVisible(mOSWindow, true);
+
+    initializeDisplay();
+
+    constexpr int kInitialSize   = 64;
+    constexpr int kWindowWidth1  = 499;
+    constexpr int kWindowHeight1 = 999;
+    constexpr int kWindowWidth2  = 1000;
+    constexpr int kWindowHeight2 = 500;
+    constexpr int kWindowWidth3  = 695;
+    constexpr int kWindowHeight3 = 795;
+
+    EGLint height = 0;
+    EGLint width  = 0;
+
+    mOSWindow->resize(kInitialSize, kInitialSize);
+
+    initializeSurfaceWithDefaultConfig(true);
+    initializeMainContext();
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    // Initial size must match the initial window size (surface may not be current).
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    EXPECT_EQ(width, kInitialSize);
+    EXPECT_EQ(height, kInitialSize);
+
+    eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext);
+    ASSERT_EGL_SUCCESS();
+
+    // Swap few times so the platform really allocate all the buffers.
+    for (int i = 0; i < 10; ++i)
+    {
+        eglSwapBuffers(mDisplay, mWindowSurface);
+        ASSERT_EGL_SUCCESS();
+    }
+
+    constexpr int kReferencePixelCount = 8;
+
+    // Draws red rectangle with 1px padding on the blue background and returns matched pixels.
+    auto drawAndCheckRect = [](GLsizei width, GLsizei height) {
+        glDisable(GL_SCISSOR_TEST);
+        glClearColor(0.0f, 0.0f, 1.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+        glEnable(GL_SCISSOR_TEST);
+        glScissor(1, 1, width - 2, height - 2);
+        glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+        EXPECT_GL_NO_ERROR();
+
+        int numEqual = 0;
+        numEqual += (angle::ReadColor(0, 0) == GLColor::blue);
+        numEqual += (angle::ReadColor(0, height - 1) == GLColor::blue);
+        numEqual += (angle::ReadColor(width - 1, 1) == GLColor::blue);
+        numEqual += (angle::ReadColor(width - 1, height - 1) == GLColor::blue);
+        numEqual += (angle::ReadColor(1, 1) == GLColor::red);
+        numEqual += (angle::ReadColor(1, height - 2) == GLColor::red);
+        numEqual += (angle::ReadColor(width - 2, 1) == GLColor::red);
+        numEqual += (angle::ReadColor(width - 2, height - 2) == GLColor::red);
+        return numEqual;
+    };
+
+    // Use expected sizes.
+    EXPECT_EQ(drawAndCheckRect(kInitialSize, kInitialSize), kReferencePixelCount);
+    // Use reported surface sizes.
+    EXPECT_EQ(drawAndCheckRect(width, height), kReferencePixelCount);
+
+    // RESIZE before frame 1
+    mOSWindow->resize(kWindowWidth1, kWindowHeight1);
+
+    // Start FRAME 1
+    eglSwapBuffers(mDisplay, mWindowSurface);
+    ASSERT_EGL_SUCCESS();
+
+    // Surface is expected to be resized since swap was after resize.
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+
+    // Use expected sizes.
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth1, kWindowHeight1), kReferencePixelCount);
+    // Use reported surface sizes.
+    EXPECT_EQ(drawAndCheckRect(width, height), kReferencePixelCount);
+
+    // ANI - Acquire Next Swapchain Image (usually happens at first access to the color buffer).
+    //
+    // Surface resize types (note: there may be draw after each ANI):
+    //   before ANI: <swap>, <win_resize>,                      {surface_resize}, <ANI>, <swap>
+    //   at ANI:     <swap>, <win_resize>,                      {ANI + surface_resize}, <swap>
+    //   after swap: <swap>, <win_resize>, <ANI>, <swap>,       {surface_resize}
+    //   after ANI:  <swap>,               <ANI>, <win_resize>, {ANI + surface_resize}, <swap>
+    //
+    // - Both "before ANI" and "after swap" are valid behaviors according to the EGL specification.
+    // - Android have the "after swap" behaviour when window is resized in a normal way (screen
+    //   rotation, or directly resized by the user), but have the "before ANI" behaviour when window
+    //   resize is emulated with |ANativeWindow_setBuffersGeometry| function. Because of this,
+    //   currently ANGLE can't automatically test real-world window resize behaviour.
+    // - "at ANI" behavior is non transparent and therefore considered buggy.
+    // - "after ANI" behavior is valid but requires swapchain recreation mid-frame which is not
+    //   implemented by Android native GLES drivers and not required by the specification. This is
+    //   supplementary behaviour end expected to be supported along with the "before ANI" behaviour.
+
+    // Start FRAME 2
+    eglSwapBuffers(mDisplay, mWindowSurface);
+    ASSERT_EGL_SUCCESS();
+
+    // Sleep some time before resizing.
+    std::this_thread::sleep_for(std::chrono::seconds(10));
+    // RESIZE inside frame 2 BEFORE any drawing (ANI).
+    mOSWindow->resize(kWindowWidth2, kWindowHeight2);
+    // Sleep a little after resizing.
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+
+    // Check surface sizes
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    // Expected to fail on platforms with "before ANI" behavior.
+    // Fails on:
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "Intel GPU on Windows: OpenGL"
+    //   "Android device Pixel 4: OpenGLES"
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+    // Expected to fail on platforms with "after swap" behavior.
+    // Fails on:
+    //   "Intel GPU on Linux: OpenGL"
+    //   "Intel GPU on Linux: Vulkan"
+    //   "NVIDIA GPU on Linux: OpenGL"
+    //   "NVIDIA GPU on Linux: Vulkan"
+    //   "SwiftShader GPU on Linux and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9, Vulkan"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: Vulkan"
+    //   "Android device Pixel 4: Vulkan"
+    //   "Android device Pixel 6: Vulkan"
+    EXPECT_EQ(width, kWindowWidth2);
+    EXPECT_EQ(height, kWindowHeight2);
+
+    // Check if actual surface sizes match old window sizes.
+    // Expected to fail only if above kWindowWidth1 / kWindowHeight1 size check also fails.
+    // Fails on:
+    //   "Intel GPU on Linux: Vulkan" - UNEXPECTED
+    //   "NVIDIA GPU on Linux: OpenGL" - UNEXPECTED
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "Intel GPU on Windows: Vulkan" - UNEXPECTED
+    //   "Intel GPU on Windows: OpenGL"
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device Pixel 4: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 6: Vulkan" - UNEXPECTED
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth1, kWindowHeight1), kReferencePixelCount);
+
+    // Check if actual surface sizes match new window sizes.
+    // Expected to fail only if above kWindowWidth2 / kWindowHeight2 size check also fails.
+    // Fails on:
+    //   "Intel GPU on Linux: OpenGL"
+    //   "NVIDIA GPU on Linux: OpenGL"
+    //   "NVIDIA GPU on Linux: Vulkan"
+    //   "SwiftShader GPU on Linux and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9, Vulkan"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth2, kWindowHeight2), kReferencePixelCount);
+
+    // Check if actual surface sizes match reported surface sizes.  Not expected to fail
+    // Fails on:
+    //   "Intel GPU on Linux: Vulkan" - UNEXPECTED
+    //   "NVIDIA GPU on Linux: OpenGL" - UNEXPECTED
+    //   "Intel GPU on Windows: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 4: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 6: Vulkan" - UNEXPECTED
+    EXPECT_EQ(drawAndCheckRect(width, height), kReferencePixelCount);
+
+    // Check surface sizes AGAIN (after the above draw - ANI).
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    // Expected to fail only if first kWindowWidth1 / kWindowHeight1 size check also fails.
+    // Surface resize after draw (ANI) is unexpected if there was no other window resize.
+    // Fails on:
+    //   "Intel GPU on Linux: Vulkan" - UNEXPECTED
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "Intel GPU on Windows: Vulkan" - UNEXPECTED
+    //   "Intel GPU on Windows: OpenGL"
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device Pixel 4: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 6: Vulkan" - UNEXPECTED
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+    // Expected to fail only if first kWindowWidth2 / kWindowHeight2 size check also fails.
+    // Surface resize after draw (ANI) is unexpected if there was no other window resize.
+    // Fails on:
+    //   "Intel GPU on Linux: OpenGL"
+    //   "NVIDIA GPU on Linux: OpenGL"
+    //   "NVIDIA GPU on Linux: Vulkan"
+    //   "SwiftShader GPU on Linux and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9, Vulkan"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    EXPECT_EQ(width, kWindowWidth2);
+    EXPECT_EQ(height, kWindowHeight2);
+
+    // Check if actual surface sizes match reported surface sizes.  Not expected to fail
+    // Fails on:
+    //   "NVIDIA GPU on Linux: OpenGL"
+    EXPECT_EQ(drawAndCheckRect(width, height), kReferencePixelCount);
+
+    // Sleep some time before resizing.
+    std::this_thread::sleep_for(std::chrono::seconds(10));
+    // RESIZE inside frame 2 AFTER drawing (ANI).
+    mOSWindow->resize(kWindowWidth3, kWindowHeight3);
+    // Sleep a little after resizing.
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+
+    // Check surface sizes LAST time.
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    // Expected to fail on platforms with "before ANI" or "after ANI" behaviors.
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+    // Expected to fail on platforms with "after swap" or "after ANI" behaviors.
+    EXPECT_EQ(width, kWindowWidth2);
+    EXPECT_EQ(height, kWindowHeight2);
+    // Expected to fail on platforms without "after ANI" behavior.
+    EXPECT_EQ(width, kWindowWidth3);
+    EXPECT_EQ(height, kWindowHeight3);
+
+    // Check if actual surface sizes match frame-1 window sizes.
+    // Expected to fail only if above kWindowWidth1 / kWindowHeight1 size check also fails.
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth1, kWindowHeight1), kReferencePixelCount);
+
+    // Check if actual surface sizes match frame-2 old window sizes.
+    // Expected to fail only if above kWindowWidth2 / kWindowHeight2 size check also fails.
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth2, kWindowHeight2), kReferencePixelCount);
+
+    // Check if actual surface sizes match frame-2 new window sizes.
+    // Expected to fail only if above kWindowWidth3 / kWindowHeight3 size check also fails.
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth3, kWindowHeight3), kReferencePixelCount);
+
+    // Check if actual surface sizes match reported surface sizes.  Not expected to fail
+    EXPECT_EQ(drawAndCheckRect(width, height), kReferencePixelCount);
+
+    mOSWindow->resize(kInitialSize, kInitialSize);
+}
+
 // Make sure a surface (from the same window) can be recreated after being destroyed, even if it's
 // still current.
 // This is to recreate the app behavior in https://issuetracker.google.com/292285899, which is
