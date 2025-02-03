@@ -87,7 +87,8 @@ void FeatureSetBase::overrideFeatures(const std::vector<std::string> &featureNam
     for (const std::string &name : featureNames)
     {
         const bool hasWildcard = name.back() == '*';
-        for (auto iter : members)
+        bool foundMatch        = false;
+        for (const auto &iter : members)
         {
             const std::string &featureName = iter.first;
             FeatureInfo *feature           = iter.second;
@@ -98,6 +99,7 @@ void FeatureSetBase::overrideFeatures(const std::vector<std::string> &featureNam
             }
 
             feature->applyOverride(enabled);
+            foundMatch = true;
 
             // If name has a wildcard, try to match it with all features.  Otherwise, bail on first
             // match, as names are unique.
@@ -105,6 +107,11 @@ void FeatureSetBase::overrideFeatures(const std::vector<std::string> &featureNam
             {
                 break;
             }
+        }
+
+        if (!foundMatch)
+        {
+            WARN() << "Invalid feature name '" << name << "'";
         }
     }
 }
