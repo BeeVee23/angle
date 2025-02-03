@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77132b17_95cef58e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-03T19:51:48Z",
+      "side": 1,
+      "message": "There are existing tests covering almost all of the usage cases actually dEQP test are very thorugh here that looping through all usages). Example test failures for the comment you made bellow: https://ci.chromium.org/ui/p/angle/builders/try/linux-test/25525/overview.\n\nBefore this CL, you are correct. It is a bit tricky to maintain since VkEVent also update mCurrentReadStages/mCurrentReadAccess. This CL is intended to make it easier to maintain, by completely separate out VkEven and PipelineBarriers - they no longer share any tracking variables. Every time you insert a barrier, you have to wait for both event and pipelineBarrier (if it has any bits).",
+      "parentUuid": "88c18963_6b198745",
+      "revId": "ea78d0df4e4580371ee601ca81c7b5a7278d4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eda97f0_31acc6bf",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 4
@@ -55,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d863571_da6a481c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5941,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-03T19:51:48Z",
+      "side": 1,
+      "message": "Good catch! This was in mind and then slipped away. It is now fixed. Basically we need to not just check has event but also accessType. And the multiple shader stages read is now calling this function for each shaderType.\n\nWe do have test covering these, the problem is that some barrier wont necessary fail test. I have added two ASSERT in the latest patch to ensure that when we do early return, event actually covers both pipelineStages and AccessFlags, which catches a few test failures.",
+      "parentUuid": "0eda97f0_31acc6bf",
+      "revId": "ea78d0df4e4580371ee601ca81c7b5a7278d4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02b32ff4_2e82ac0b",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 4
@@ -66,6 +102,24 @@
       "writtenOn": "2025-01-31T22:01:33Z",
       "side": 1,
       "message": "Combined with the comment above, shouldn\u0027t the `if`s be merged and `\u0026\u0026`ed?",
+      "revId": "ea78d0df4e4580371ee601ca81c7b5a7278d4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a74b83c_b2194411",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5951,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-03T19:51:48Z",
+      "side": 1,
+      "message": "See the above comment.",
+      "parentUuid": "02b32ff4_2e82ac0b",
       "revId": "ea78d0df4e4580371ee601ca81c7b5a7278d4ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
