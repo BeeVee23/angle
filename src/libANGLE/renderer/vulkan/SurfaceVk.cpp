@@ -1559,6 +1559,7 @@ angle::Result WindowSurfaceVk::resizeSwapchainImages(vk::ErrorContext *context, 
     if (static_cast<size_t>(imageCount) != mSwapchainImages.size())
     {
         mSwapchainImageBindings.clear();
+        mSwapchainImageBindings.reserve(imageCount);
         mSwapchainImages.resize(imageCount);
 
         // Update the image bindings. Because the observer binding class uses raw pointers we

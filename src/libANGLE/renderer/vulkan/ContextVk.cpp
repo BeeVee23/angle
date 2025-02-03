@@ -1504,6 +1504,8 @@ angle::Result ContextVk::initialize(const angle::ImageLoadContext &imageLoadCont
         }
     }
 
+    mCurrentGarbage.reserve(128);
+
     return angle::Result::Continue;
 }
 

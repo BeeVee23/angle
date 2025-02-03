@@ -1124,6 +1124,7 @@ class SecondaryCommandBuffer final : angle::NonCopyable
                              bool isRenderPassCommandBuffer,
                              SecondaryCommandMemoryAllocator *allocator)
     {
+        mCommands.reserve(128);
         return mCommandAllocator.initialize(allocator);
     }
 
