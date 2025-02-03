@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7adcb1fd_7d9c16aa",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-03T12:10:10Z",
+      "side": 1,
+      "message": "Should this line and all similar cases below be changed to `funcConstants.get()` like on L1064? If not, why is the L1064 change needed?",
+      "revId": "0795474f353838504a74e9884bb99549fc89ec6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
