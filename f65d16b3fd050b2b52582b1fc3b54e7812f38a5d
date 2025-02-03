@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8030c2a0_7f32e13a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-03T16:41:52Z",
+      "side": 1,
+      "message": "\u003e Would it show the problem you\u0027re solving? (EGL_WIDTH/HEIGHT being wrong, or something else)\n\nWhat is wrong `EGL_WIDTH/HEIGHT`?\nIf they do not mach the window size after the resize?\nOr if they do not match the actual render buffer size?\n\nIn case of the NVIDIA bug described in the commit message, `EGL_WIDTH/HEIGHT` were returning \"correct\" sizes according to the test - returns new window sizes. However, actual render buffer had old sizes (lack of expected OUT_OF_DATE). So in some sense, `EGL_WIDTH/HEIGHT` values was correct, but the actual render buffer size was incorrect.\n\nSo in the test we always need to check both - reported `EGL_WIDTH/HEIGHT` and actual render buffer sizes (like in the \"FramebufferTest_ES3.SurfaceDimensionsChangeAndFragCoord\" test).\n\nMy changes are not expected to affect the Android platform in any way.\n\nI solve multiple problems:\n1. I want to made result of `EGL_WIDTH/HEIGHT` ALWAYS return values that will actually match the render buffer. See the NVIDIA \"bug\". It does not return OUT_OF_DATE (but is it should?). Why assume that? What if there some timing issue? Say we cached surface-caps after present (recent changes by Mohan Maiya) and it has new window size, but since present is executed *before* the query it will not return OUT_OF_DATE. As result, we will report new sizes in the query, while continue to use old swapchain.\n2. Make the behavior of surface resize the same on all platforms - same as native GLES drivers on Android, where surface size is fixed after swap. In other words - no back buffer resizing.\n3. Simplify the implementation before adding new changes.\n4. Avoid situations where `EGL_WIDTH/HEIGHT` return old sized on the second frame 5 minutes after resize, but then after `glClear()` suddenly updated to the new size. IMO, `EGL_WIDTH/HEIGHT` should also return new sizes after resize before the clear. But for this to work, we should not cache `mSurfaceCaps` in present.\n\nBut the real question is: why add support of back buffer resize post swap before ANI to some platforms, when other platforms do not have such support?\n\nAlso, we can\u0027t reliably implement `EGL_WIDTH/HEIGHT` and actual render buffer consistency without enabling `perFrameWindowSizeQuery` for all platforms.",
+      "parentUuid": "06b307c9_1d610082",
+      "revId": "f65d16b3fd050b2b52582b1fc3b54e7812f38a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "656fc8b0_430c151c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -55,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f11a9ec_1468cc2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-03T16:41:52Z",
+      "side": 1,
+      "message": "\u003e In the second frame (the last step above), the app should know that the window size has changed. The problem with ANI-after-swap was exactly that the second frame would render into an outdated swapchain without knowing it (image is already acquired), remember?\n\nI remember.\n\nAnd I also made a test and shared it with you, that reproduces the scenario you wrote above.\n\nOn Android, the result of `queryAndAdjustSurfaceCaps()` will be the **same** after 5 minutes as it was right after present.\n\nOn platforms without `perFrameWindowSizeQuery` - we only check present out of date, so will have old sizes in the ANI after 5 minutes. I checked on Windows and there is no out-of-date error in the ANI.\n\n\u003e If I\u0027m not mistaken, we have a similar problem in this change.\n\nSorry I did not understand this.\n\n\u003e This change removes the size query before ANI, and as the description says, ANI doesn\u0027t fail on Android (confirmed by the fact that we have the perFrameWindowSizeQuery feature in the first place)\n\nNot only Android does not return out-of-date from ANI - but also Windows (NVIDIA, Intel). I want to check more platforms.\n\n\u003e So what\u0027s making the app react to the window size change in the second frame in the example above?\n\nNothing.\n\nOn Android even with `perFrameWindowSizeQuery` enabled - size will not change, since `queryAndAdjustSurfaceCaps()` will return cached values (update in present and create swapchain).\n\nThere will be no resize even on the native GLES drivers (Arm, QC).\n\nOn Windows (with disabled `perFrameWindowSizeQuery`) - ANI will return SUCCESS (NVIDIA) or SUBOPTIMAL (Intel). Need to check AMD. But since already 2/3 vendors do not return OUT_OF_DATE , it does not matter if AMD will return it or not.\n\nOnly if enable `perFrameWindowSizeQuery` on Windows we will get resize, since `queryAndAdjustSurfaceCaps()` return updated values asynchronously (unlike Android).\n\nIn other words, current behavior is already mostly as what is enforced by this CL. And I do not see a reason, why ANGLE should work differently on different platforms.\n\nI will add test to the DRAFT CL on ToT that will reproduce the scenario you described in your first comment. This test will fail on most of the platforms, because surface will have old sizes in the second frame. I think few seconds is enough time to wait in the test (instead of 5 minutes).\n\n\u003e Just saw the next CL, it also says that \"swapchain recreation is done on swap\". That confirms that the scenario above is not going to work correctly.\n\nWhat is correctly?\n\nAccording to EGL spec, `EGL_WIDTH/HEIGHT` must return sizes of the surface - not the window sizes.\n\nOn the other hand, surface should update it\u0027s size eventually in response to the window resize. From what I understand, surface may even resize surface before any swap (by cropping/padding the pixels). Also from what I understand, surface must resize in the next swap.\n\nSo as long as the surface has window sizes after swap - it does not violate the specification.\n\nResizing on ANI is almost like resizing in the middle o f the frame.\nLet\u0027s consider scenario:\n- we have (500, 500) window and surface.\n- we draw a frame.\n- we swap and query the buffer age\n- we query surface size - still (500, 500).\n- resize window (1000, 1000)\n- then we start draw - surface resized to (1000, 1000)\n- from the spec - we need to add black pixels for the new buffer, but we will throw away old contents - spec violation.\n- also sudden surface resize like that is unexpected (not transparent for the app).\n\nTherefore, it is a lot easier to make implementation, where back buffer can\u0027t be resized after swap (like native GLES on Android does).",
+      "parentUuid": "fec55999_046c8a25",
+      "revId": "f65d16b3fd050b2b52582b1fc3b54e7812f38a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "960bdcac_d59a8728",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 8
@@ -78,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff2fe76e_b9707044",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-03T16:41:52Z",
+      "side": 1,
+      "message": "\u003e nit: This is starting to become misleading. How about we rename NeedToAcquire to Unacquired?\n\nThanks, I was 50/50 on this. Was thinking to replace with `NotAcquired`.\n\nI gess I will use `NotAcquired`, because in the future change we are planning similar division for swapchain creation where we will have `NotCreated` (instead of `Uncreated`).\n\n\u003e Then it\u0027s more obviously correct here (and elsewhere below); \"we recreate the swapchain while no image is acquired\", instead of \"we need to acquire, but instead we\u0027re recreating the swapchain\" \u003d\u003e confusion\n\nI\u0027m reading \"we need to acquire, but for that we need to create the swapchain first\". So in my head the main operation is still ANI. Swapchain creation is a requirement for that.\n\nSo the main point of the assert - we only need to recreate when need to acquire. In other words, we can\u0027t recreate just to recreate - when the image is already acquired.",
+      "parentUuid": "960bdcac_d59a8728",
+      "range": {
+        "startLine": 1515,
+        "startChar": 63,
+        "endLine": 1515,
+        "endChar": 76
+      },
+      "revId": "f65d16b3fd050b2b52582b1fc3b54e7812f38a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebd5dee5_066833a7",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 8
@@ -89,6 +149,24 @@
       "writtenOn": "2025-01-31T21:37:53Z",
       "side": 1,
       "message": "nit: I almost thought we\u0027re not acquiring in this case, hopefully this makes it a bit clearer\n\n```suggestion\n            // Mark the acquire as deferred to simplify rest of the logic.  The\n            // acquire still happens before returning.\n```",
+      "revId": "f65d16b3fd050b2b52582b1fc3b54e7812f38a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88f533d_8d85859e",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-03T16:41:52Z",
+      "side": 1,
+      "message": "\u003e I almost thought we\u0027re not acquiring in this case,\n\nWhat this does is possibly changes `NeedToProcessResult` to `NeedToAcquire`.\nThere is still ANI call with the comment just below.\n\nI guess I need to write\n```\nReset possible |NeedToProcessResult| state back to |NeedToAcquire| to simplify rest of the logic.\n```\n\n\u003e The acquire still happens before returning.\nNot necessarily. In cease of a failure there will be no acquire.\n\nAlso in our future changes where we can\u0027t call `vkCreateSwapcahinKHR()` under the mutex lock - we will skip swapchain recreation and will use temp render buffer instead of ANI (so the ANI will still be deffered).\nMay I skip this part of the coment?",
+      "parentUuid": "ebd5dee5_066833a7",
       "revId": "f65d16b3fd050b2b52582b1fc3b54e7812f38a5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
