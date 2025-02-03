@@ -91,6 +91,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f74ad37a_a7ae8377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-03T21:00:29Z",
+      "side": 1,
+      "message": "If window sizes are updates using `ANativeWindow_setBuffersGeometry()` then `queryAndAdjustSurfaceCaps()` will return the updated sizes immediately. Native GLES drivers also return new sizes in `EGL_WIDTH/EGL_HEIGHT` attributes when using this function.\n\nThis is in contrast when window is resized by the user (screen rotation or resize of floating window), where surface caps values are fixed and only updated after present of swapchain create.\n\nConsidering the above, this CL can\u0027t be merged without affecting this scenario (window size update using `ANativeWindow_setBuffersGeometry()`). I will mark this CL as WIP with possible abandon afterwards.",
+      "revId": "f65d16b3fd050b2b52582b1fc3b54e7812f38a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "960bdcac_d59a8728",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 8
