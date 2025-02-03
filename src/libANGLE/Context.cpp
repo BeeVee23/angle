@@ -3899,7 +3899,7 @@ Extensions Context::generateSupportedExtensions() const
     supportedExtensions.multiDrawANGLE                   = true;
     supportedExtensions.programBinaryReadinessQueryANGLE = true;
 
-    const Limitations &limitations                  = getLimitations();
+    const Limitations &limitations                  = mImplementation->getNativeLimitations();
     const angle::FrontendFeatures &frontendFeatures = mDisplay->getFrontendFeatures();
 
     if (limitations.multidrawEmulated &&
