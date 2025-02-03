@@ -16,6 +16,24 @@
       "message": "Please add a version check for this (using `driverVersion`), to only apply to 531\u003cversion\u003c566.",
       "revId": "d13869d86cbac06404592eaa83bc5125a07597c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30021db4_0c74be59",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 5090,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-03T16:47:09Z",
+      "side": 1,
+      "message": "What if \"bug\" returns in the version after 566?\n\nIMO, the current logic itself is flawed. It relies on the OUT_OF_DATE result for recreate, but independently returns cached `mSurfaceCaps` as `EGL_WIDTH/EGL_HEIGH`.\n\nI try to fix this in the future CLs, where result of `EGL_WIDTH/EGL_HEIGH` will always match actual surface sizes. So in case if there is no `OUT_OF_DATE` after window resize for some time, we will continue to use and report old window sizes.",
+      "parentUuid": "9a567b54_d2d2c46c",
+      "revId": "d13869d86cbac06404592eaa83bc5125a07597c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
