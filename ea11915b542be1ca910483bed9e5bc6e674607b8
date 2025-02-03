@@ -142,6 +142,30 @@
       },
       "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce3bc93_dbee8b66",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-03T18:35:28Z",
+      "side": 1,
+      "message": "Since we\u0027re trying to get rid of the CL warnings in a GL replay build, let\u0027s try the split approach, including the header:\n`trace_fixture_cl.h` with `trace_fixture_cl.cpp`\n`trace_fixture_gl.h` with `trace_fixture_gl.cpp`\n`trace_fixture_common.h` with `trace_fixture_common.cpp`\n\n@romanl@google.com Let me know if I got that wrong.",
+      "parentUuid": "bfd2e1b8_73ab6b5c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
