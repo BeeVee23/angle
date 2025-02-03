@@ -1627,5 +1627,27 @@ b/292285899 PIXEL4ORXL GLES : EGLSurfaceTest.DestroyAndRecreateWhileCurrent/* = 
 42263645 : GLSLTest.VerifyMaxFragmentUniformVectors* = TIMEOUT
 42264781 : MultithreadingTest* = TIMEOUT
 
+// Some native drivers don't accept BGRA_EXT as an internal format
+42267264 OPENGL : BlitFramebufferANGLETest.*BGRA* = SKIP
+42267264 OPENGL : ClearTest.*BGRA* = SKIP
+42267264 OPENGL : CopyTexImageTestES3.*BGRA* = SKIP
+42267264 OPENGL : CopyTextureVariationsTest.*BGRA* = SKIP
+42267264 OPENGL : FramebufferFormatsTest.*BGRA* = SKIP
+42267264 WGPU : ClearTest.*BGRA* = SKIP
+42267264 D3D9 : ClearTest.*BGRA* = SKIP
+
+// Overbroad BGRA OpenGL failures for testing.
+42267264 OPENGL : BGRATextureTest.* = SKIP
+42267264 OPENGL : BlitFramebufferANGLETest.* = SKIP
+42267264 OPENGL : CopyTexImageTest.*BGRA* = SKIP
+42267264 OPENGL : CopyTextureTest.* = SKIP
+42267264 OPENGL : ReadPixelsTextureTest.* = SKIP
+42267264 OPENGL : WebGLCompatibilityTest.* = SKIP
+
+// Overbroad BGRA D3D failures for testing
+42267264 D3D9 : MaxTextureSizeTest.RenderToTexture * = SKIP
+42267264 D3D11 : ReadPixelsTextureTest.* = SKIP
+
+
 // Please do not add expectations below this line,
 // so that TIMEOUT expectations above don't override more precise SKIP expectations

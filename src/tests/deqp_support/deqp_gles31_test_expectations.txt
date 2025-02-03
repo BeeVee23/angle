@@ -133,6 +133,9 @@ b/266710445 WIN OPENGL NVIDIA : dEQP-GLES31.functional.image_load_store.buffer.a
 42260436 OPENGL : dEQP-GLES31.functional.state_query.program_pipeline.* = SKIP
 42260436 D3D11 : dEQP-GLES31.functional.state_query.program_pipeline.* = SKIP
 
+// BGRA Failures
+42267264 OPENGL : dEQP-GLES31.functional.texture.border_clamp.formats.bgra.* = FAIL
+
 // These tests are failing because of compile errors with SSBOs in compute shaders.
 
 42260436 D3D11 : dEQP-GLES31.functional.stencil_texturing.* = SKIP
