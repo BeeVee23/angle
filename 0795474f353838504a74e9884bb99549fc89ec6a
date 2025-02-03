@@ -16,6 +16,24 @@
       "message": "Should this line and all similar cases below be changed to `funcConstants.get()` like on L1064? If not, why is the L1064 change needed?",
       "revId": "0795474f353838504a74e9884bb99549fc89ec6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12602daa_d291eb95",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-02-03T12:18:53Z",
+      "side": 1,
+      "message": "Thanks. .get() should not be needed anymore in there.",
+      "parentUuid": "7adcb1fd_7d9c16aa",
+      "revId": "0795474f353838504a74e9884bb99549fc89ec6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
