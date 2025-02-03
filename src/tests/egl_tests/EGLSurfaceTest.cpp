@@ -3060,6 +3060,263 @@ TEST_P(EGLSurfaceTest, DISABLED_RandomClearTearing)
     mOSWindow->resize(kInitialSize, kInitialSize);
 }
 
+// Test to check surface resize and EGL_WIDTH/EGL_HEIGHT attributes behaviour on different
+// platforms.  Note: test is expected to fail, goal of the test is to check where and why.
+TEST_P(EGLSurfaceTest, TempWindowResizeTest)
+{
+    // Skip Mac because it incorrectly responds to window resize requests (surface may have
+    // completely different sizes compared old and new window sizes).
+    ANGLE_SKIP_TEST_IF(!IsMac());
+
+    // Necessary for a window resizing test if there is no per-frame window size query
+    setWindowVisible(mOSWindow, true);
+
+    initializeDisplay();
+
+    constexpr int kInitialSize   = 64;
+    constexpr int kWindowWidth1  = 499;
+    constexpr int kWindowHeight1 = 999;
+    constexpr int kWindowWidth2  = 1000;
+    constexpr int kWindowHeight2 = 500;
+
+    EGLint height = 0;
+    EGLint width  = 0;
+
+    mOSWindow->resize(kInitialSize, kInitialSize);
+
+    initializeSurfaceWithDefaultConfig(true);
+    initializeMainContext();
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    // Initial size must match the initial window size (surface may not be current).
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    EXPECT_EQ(width, kInitialSize);
+    EXPECT_EQ(height, kInitialSize);
+
+    eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext);
+    ASSERT_EGL_SUCCESS();
+
+    // Swap few times so the platform really allocate all the buffers.
+    for (int i = 0; i < 10; ++i)
+    {
+        eglSwapBuffers(mDisplay, mWindowSurface);
+        ASSERT_EGL_SUCCESS();
+    }
+
+    // Draws red rectangle with 1px padding on the blue background
+    auto drawRectangle = [](GLsizei width, GLsizei height) {
+        glDisable(GL_SCISSOR_TEST);
+        glClearColor(0.0f, 0.0f, 1.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+        glEnable(GL_SCISSOR_TEST);
+        glScissor(1, 1, width - 2, height - 2);
+        glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+        ASSERT_GL_NO_ERROR();
+    };
+
+    // Use expected sizes.
+    drawRectangle(kInitialSize, kInitialSize);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, kInitialSize - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kInitialSize - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kInitialSize - 2, kInitialSize - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, kInitialSize - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kInitialSize - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kInitialSize - 1, kInitialSize - 1, GLColor::blue);
+
+    // Use reported surface sizes.
+    drawRectangle(width, height);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, height - 1, GLColor::blue);
+
+    // RESIZE before frame 1
+    mOSWindow->resize(kWindowWidth1, kWindowHeight1);
+
+    // Start FRAME 1
+    eglSwapBuffers(mDisplay, mWindowSurface);
+    ASSERT_EGL_SUCCESS();
+
+    // Surface is expected to be resized since swap was after resize.
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+
+    // Use expected sizes.
+    drawRectangle(kWindowWidth1, kWindowHeight1);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, kWindowHeight1 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 2, kWindowHeight1 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, kWindowHeight1 - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 1, kWindowHeight1 - 1, GLColor::blue);
+
+    // Use reported surface sizes.
+    drawRectangle(width, height);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, height - 1, GLColor::blue);
+
+    // Start FRAME 2
+    eglSwapBuffers(mDisplay, mWindowSurface);
+    ASSERT_EGL_SUCCESS();
+
+    // Sleep some time before resizing.
+    std::this_thread::sleep_for(std::chrono::seconds(5));
+
+    // RESIZE inside frame 2
+    mOSWindow->resize(kWindowWidth2, kWindowHeight2);
+
+    // Sleep more after resizing.
+    std::this_thread::sleep_for(std::chrono::seconds(10));
+
+    // Check surface sizes
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    // Check for platforms that ignore window resize until draw (and possibly swap).
+    // Fails on:
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "Intel GPU on Windows: OpenGL"
+    //   "Android device Pixel 4: OpenGLES"
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+    // Check for platforms that update surface size before draw and swap on window resize.
+    // Fails on:
+    //   "Intel GPU on Linux: OpenGL"
+    //   "Intel GPU on Linux: Vulkan"
+    //   "NVIDIA GPU on Linux: OpenGL"
+    //   "NVIDIA GPU on Linux: Vulkan"
+    //   "SwiftShader GPU on Linux and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9, Vulkan"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: Vulkan"
+    //   "Android device Pixel 4: Vulkan"
+    //   "Android device Pixel 6: Vulkan"
+    EXPECT_EQ(width, kWindowWidth2);
+    EXPECT_EQ(height, kWindowHeight2);
+
+    // Check if actual surface sizes match old window sizes.
+    // Expected to fail only if kWindowWidth1 / kWindowHeight1 size check fails.
+    // Fails on:
+    //   "Intel GPU on Linux: Vulkan" - UNEXPECTED
+    //   "NVIDIA GPU on Linux: OpenGL" - UNEXPECTED
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "Intel GPU on Windows: Vulkan" - UNEXPECTED
+    //   "Intel GPU on Windows: OpenGL"
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device Pixel 4: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 6: Vulkan" - UNEXPECTED
+    drawRectangle(kWindowWidth1, kWindowHeight1);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, kWindowHeight1 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 2, kWindowHeight1 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, kWindowHeight1 - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 1, kWindowHeight1 - 1, GLColor::blue);
+
+    // Check if actual surface sizes match new window sizes.
+    // Expected to fail only if kWindowWidth2 / kWindowHeight2 size check fails.
+    // Fails on:
+    //   "Intel GPU on Linux: OpenGL"
+    //   "NVIDIA GPU on Linux: OpenGL"
+    //   "NVIDIA GPU on Linux: Vulkan"
+    //   "SwiftShader GPU on Linux and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9, Vulkan"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    drawRectangle(kWindowWidth2, kWindowHeight2);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, kWindowHeight2 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth2 - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth2 - 2, kWindowHeight2 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, kWindowHeight2 - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth2 - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth2 - 1, kWindowHeight2 - 1, GLColor::blue);
+
+    // Check if actual surface sizes match reported surface sizes.  Not expected to fail
+    // Fails on:
+    //   "Intel GPU on Linux: Vulkan" - UNEXPECTED
+    //   "NVIDIA GPU on Linux: OpenGL" - UNEXPECTED
+    //   "Intel GPU on Windows: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 4: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 6: Vulkan" - UNEXPECTED
+    drawRectangle(width, height);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, height - 1, GLColor::blue);
+
+    // Check surface sizes AGAIN (after the above draw).
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    // Check for platforms that ignore window resize until swap (even after draw).
+    // Expected to fail only if first kWindowWidth1 / kWindowHeight1 size check also fails.
+    // In other words, surface resize after draw is unexpected.
+    // Fails on:
+    //   "Intel GPU on Linux: Vulkan" - UNEXPECTED
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "Intel GPU on Windows: Vulkan" - UNEXPECTED
+    //   "Intel GPU on Windows: OpenGL"
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device Pixel 4: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 6: Vulkan" - UNEXPECTED
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+    // Check for platforms that update surface size after draw (before swap) on window resize.
+    // Expected to fail only if first kWindowWidth2 / kWindowHeight2 size check also fails.
+    // In other words, surface resize after draw is unexpected.
+    // Fails on:
+    //   "Intel GPU on Linux: OpenGL"
+    //   "NVIDIA GPU on Linux: OpenGL"
+    //   "NVIDIA GPU on Linux: Vulkan"
+    //   "SwiftShader GPU on Linux and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9, Vulkan"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    EXPECT_EQ(width, kWindowWidth2);
+    EXPECT_EQ(height, kWindowHeight2);
+
+    // Check if actual surface sizes match reported surface sizes.  Not expected to fail
+    // Fails on:
+    //   "NVIDIA GPU on Linux: OpenGL"
+    drawRectangle(width, height);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, height - 1, GLColor::blue);
+
+    mOSWindow->resize(kInitialSize, kInitialSize);
+}
+
 // Make sure a surface (from the same window) can be recreated after being destroyed, even if it's
 // still current.
 // This is to recreate the app behavior in https://issuetracker.google.com/292285899, which is
