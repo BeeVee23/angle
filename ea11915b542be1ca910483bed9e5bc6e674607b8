@@ -118,6 +118,30 @@
       },
       "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd2e1b8_73ab6b5c",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-03T17:24:18Z",
+      "side": 1,
+      "message": "There\u0027s some stuff I won\u0027t be able to split, like the ```TraceFunctionsImpl``` struct, which makes things weirder because then I need to have one of:\n- ```trace_fixture_common.cpp```\n- a duplicate implementation of ```TraceFunctionsImpl``` in ```trace_fixture_cl.cpp```\n- or include ```trace_fixture_gl.cpp``` for a CL replay\n\nOpinions?",
+      "parentUuid": "393593f9_1bb4912c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
