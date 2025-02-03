@@ -94,6 +94,30 @@
       },
       "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393593f9_1bb4912c",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-03T16:00:16Z",
+      "side": 1,
+      "message": "Alex, can we try splitting the file to `trace_fixture_gl.cpp` and `trace_fixture_cl.cpp`?",
+      "parentUuid": "71d3b55d_977ea3b8",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
