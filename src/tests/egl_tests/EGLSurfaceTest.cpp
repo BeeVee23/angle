@@ -3060,6 +3060,199 @@ TEST_P(EGLSurfaceTest, DISABLED_RandomClearTearing)
     mOSWindow->resize(kInitialSize, kInitialSize);
 }
 
+// Test to check surface resize and EGL_WIDTH/EGL_HEIGHT attributes behaviour on different
+// platforms.  Note: test is expected to fail, goal of the test is to check where and why.
+TEST_P(EGLSurfaceTest, TempWindowResizeTest)
+{
+    // Necessary for a window resizing test if there is no per-frame window size query
+    setWindowVisible(mOSWindow, true);
+
+    initializeDisplay();
+
+    constexpr int kInitialSize   = 64;
+    constexpr int kWindowWidth1  = 499;
+    constexpr int kWindowHeight1 = 999;
+    constexpr int kWindowWidth2  = 1000;
+    constexpr int kWindowHeight2 = 500;
+
+    EGLint height = 0;
+    EGLint width  = 0;
+
+    mOSWindow->resize(kInitialSize, kInitialSize);
+
+    initializeSurfaceWithDefaultConfig(true);
+    initializeMainContext();
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    // Initial size must match the initial window size (surface may not be current).
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    EXPECT_EQ(width, kInitialSize);
+    EXPECT_EQ(height, kInitialSize);
+
+    eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext);
+    ASSERT_EGL_SUCCESS();
+
+    // Swap few times so the platform really allocate all the buffers.
+    for (int i = 0; i < 10; ++i)
+    {
+        eglSwapBuffers(mDisplay, mWindowSurface);
+        ASSERT_EGL_SUCCESS();
+    }
+
+    // Draws red rectangle with 1px padding on the blue background
+    auto drawRectangle = [](GLsizei width, GLsizei height) {
+        glDisable(GL_SCISSOR_TEST);
+        glClearColor(0.0f, 0.0f, 1.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+        glEnable(GL_SCISSOR_TEST);
+        glScissor(1, 1, width - 2, height - 2);
+        glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+        ASSERT_GL_NO_ERROR();
+    };
+
+    // Use expected sizes.
+    drawRectangle(kInitialSize, kInitialSize);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, kInitialSize - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kInitialSize - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kInitialSize - 2, kInitialSize - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, kInitialSize - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kInitialSize - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kInitialSize - 1, kInitialSize - 1, GLColor::blue);
+
+    // Use reported surface sizes.
+    drawRectangle(width, height);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, height - 1, GLColor::blue);
+
+    // RESIZE before frame 1
+    mOSWindow->resize(kWindowWidth1, kWindowHeight1);
+
+    // Start FRAME 1
+    eglSwapBuffers(mDisplay, mWindowSurface);
+    ASSERT_EGL_SUCCESS();
+
+    // Surface is expected to be resized since swap was after resize.
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+
+    // Use expected sizes.
+    drawRectangle(kWindowWidth1, kWindowHeight1);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, kWindowHeight1 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 2, kWindowHeight1 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, kWindowHeight1 - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 1, kWindowHeight1 - 1, GLColor::blue);
+
+    // Use reported surface sizes.
+    drawRectangle(width, height);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, height - 1, GLColor::blue);
+
+    // Start FRAME 2
+    eglSwapBuffers(mDisplay, mWindowSurface);
+    ASSERT_EGL_SUCCESS();
+
+    // Sleep some time before resizing.
+    std::this_thread::sleep_for(std::chrono::seconds(5));
+
+    // RESIZE inside frame 2
+    mOSWindow->resize(kWindowWidth2, kWindowHeight2);
+
+    // Sleep more after resizing.
+    std::this_thread::sleep_for(std::chrono::seconds(10));
+
+    // Check surface sizes
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    // Android returns old sizes until the next swap.
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+    // Check alternative, in case if other platform updates the size (expected to fail).
+    EXPECT_EQ(width, kWindowWidth2);
+    EXPECT_EQ(height, kWindowHeight2);
+
+    // Use old sizes.
+    drawRectangle(kWindowWidth1, kWindowHeight1);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, kWindowHeight1 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 2, kWindowHeight1 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, kWindowHeight1 - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth1 - 1, kWindowHeight1 - 1, GLColor::blue);
+
+    // Use new sizes.
+    drawRectangle(kWindowWidth2, kWindowHeight2);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, kWindowHeight2 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth2 - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth2 - 2, kWindowHeight2 - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, kWindowHeight2 - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth2 - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(kWindowWidth2 - 1, kWindowHeight2 - 1, GLColor::blue);
+
+    // Use reported surface sizes.
+    drawRectangle(width, height);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, height - 1, GLColor::blue);
+
+    // Check surface sizes AGAIN (after the above draw).
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    // Android returns old sizes until the next swap.
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+    // Check alternative, in case if surface was recreated in the ANI.
+    EXPECT_EQ(width, kWindowWidth2);
+    EXPECT_EQ(height, kWindowHeight2);
+
+    // Use reported surface sizes AGAIN (probably updated).
+    drawRectangle(width, height);
+    EXPECT_PIXEL_COLOR_EQ(1, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(1, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, 1, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(width - 2, height - 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, height - 1, GLColor::blue);
+
+    mOSWindow->resize(kInitialSize, kInitialSize);
+}
+
 // Make sure a surface (from the same window) can be recreated after being destroyed, even if it's
 // still current.
 // This is to recreate the app behavior in https://issuetracker.google.com/292285899, which is
