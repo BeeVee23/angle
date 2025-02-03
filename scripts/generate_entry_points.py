@@ -3743,7 +3743,7 @@ def main():
     write_context_api_decls(glesdecls, "gles")
 
     # Entry point enum
-    unsorted_enums = clxml.GetEnums() + eglxml.GetEnums() + xml.GetEnums()
+    unsorted_enums = eglxml.GetEnums() + xml.GetEnums()
     all_enums = [('Invalid', 'Invalid')] + sorted(list(set(unsorted_enums)))
 
     entry_points_enum_header = TEMPLATE_ENTRY_POINTS_ENUM_HEADER.format(

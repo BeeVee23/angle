@@ -6,15 +6,15 @@
   "scripts/entry_point_packed_gl_enums.json":
     "57a3a729fd25032bc336f4b6a55bc238",
   "scripts/generate_entry_points.py":
-    "78c0d685e647dad67bfde3c7d49ade81",
+    "9d6745f668ecf16d558c70500fec0d0b",
   "scripts/gl_angle_ext.xml":
     "ef111314bcf6e8c9cdc1a391080f1d80",
   "scripts/registry_xml.py":
     "b4b40cf6f60ec0b2e8ef27dae59cfd91",
   "src/common/entry_points_enum_autogen.cpp":
-    "755a7ec4d1ca69a84bf1695836fcd686",
+    "9f599cac1c2c83409a92bb56e3c5824b",
   "src/common/entry_points_enum_autogen.h":
-    "fbd372da9149983b866410f42f6bcd52",
+    "d6f72139623158b65c21e3923ea5cc24",
   "src/common/frame_capture_utils_autogen.cpp":
     "f5dc057d49cdbbfd875fda6bb726161c",
   "src/common/frame_capture_utils_autogen.h":
