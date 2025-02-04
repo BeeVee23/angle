@@ -47,6 +47,9 @@ ShaderInterfaceVariableInfoMap::ShaderInterfaceVariableInfoMap()
 {
     // Reserve storage for most common use case
     mData.reserve(64);
+
+    mData.setSourceLocationName("ShaderInterfaceVariableInfoMap::mData");
+    mXFBData.setSourceLocationName("ShaderInterfaceVariableInfoMap::mXFBData");
 }
 
 ShaderInterfaceVariableInfoMap::~ShaderInterfaceVariableInfoMap() = default;

@@ -1266,7 +1266,7 @@ class SecondaryCommandBuffer final : angle::NonCopyable
     // Flag to indicate that commandBuffer is open for new commands. Initially open.
     bool mIsOpen;
 
-    std::vector<CommandHeader *> mCommands;
+    angle::CVector<CommandHeader *> mCommands;
 
     // Allocator used by this class. If non-null then the class is valid.
     SecondaryCommandBlockPool mCommandAllocator;

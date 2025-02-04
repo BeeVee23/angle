@@ -163,8 +163,8 @@ angle::Result CLContextVk::getSupportedImageFormats(cl::MemFlags flags,
                                                     cl_uint *numImageFormats)
 {
     VkPhysicalDevice physicalDevice = getPlatform()->getRenderer()->getPhysicalDevice();
-    std::vector<cl_image_format> supportedFormats;
-    std::vector<cl_image_format> minSupportedFormats;
+    angle::CVector<cl_image_format> supportedFormats;
+    angle::CVector<cl_image_format> minSupportedFormats;
     if (flags.intersects((CL_MEM_READ_ONLY | CL_MEM_WRITE_ONLY)))
     {
         minSupportedFormats.insert(minSupportedFormats.end(),
