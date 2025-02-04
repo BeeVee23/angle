@@ -35,7 +35,7 @@ namespace
 void GetSupportedFormatColorspaces(VkPhysicalDevice physicalDevice,
                                    const angle::FeaturesVk &featuresVk,
                                    VkSurfaceKHR surface,
-                                   std::vector<VkSurfaceFormat2KHR> *surfaceFormatsOut)
+                                   angle::CVector<VkSurfaceFormat2KHR> *surfaceFormatsOut)
 {
     ASSERT(surfaceFormatsOut);
     surfaceFormatsOut->clear();
@@ -59,8 +59,8 @@ void GetSupportedFormatColorspaces(VkPhysicalDevice physicalDevice,
         ASSERT(surfaceFormatCount > 0);
 
         // Query the VkSurfaceFormat2KHR list
-        std::vector<VkSurfaceFormat2KHR> surfaceFormats2(surfaceFormatCount,
-                                                         kSurfaceFormat2Initializer);
+        angle::CVector<VkSurfaceFormat2KHR> surfaceFormats2(surfaceFormatCount,
+                                                            kSurfaceFormat2Initializer);
         result = vkGetPhysicalDeviceSurfaceFormats2KHR(physicalDevice, &surfaceInfo2,
                                                        &surfaceFormatCount, surfaceFormats2.data());
         ASSERT(result == VK_SUCCESS);
@@ -76,14 +76,15 @@ void GetSupportedFormatColorspaces(VkPhysicalDevice physicalDevice,
         ASSERT(result == VK_SUCCESS);
 
         // Query the VkSurfaceFormatKHR list
-        std::vector<VkSurfaceFormatKHR> surfaceFormats(surfaceFormatCount);
+        angle::CVector<VkSurfaceFormatKHR> surfaceFormats(surfaceFormatCount);
         result = vkGetPhysicalDeviceSurfaceFormatsKHR(physicalDevice, surface, &surfaceFormatCount,
                                                       surfaceFormats.data());
         ASSERT(result == VK_SUCCESS);
 
-        // Copy over data from std::vector<VkSurfaceFormatKHR> to std::vector<VkSurfaceFormat2KHR>
-        std::vector<VkSurfaceFormat2KHR> surfaceFormats2(surfaceFormatCount,
-                                                         kSurfaceFormat2Initializer);
+        // Copy over data from angle::CVector<VkSurfaceFormatKHR> to
+        // angle::CVector<VkSurfaceFormat2KHR>
+        angle::CVector<VkSurfaceFormat2KHR> surfaceFormats2(surfaceFormatCount,
+                                                            kSurfaceFormat2Initializer);
         for (size_t index = 0; index < surfaceFormatCount; index++)
         {
             surfaceFormats2[index].surfaceFormat.format = surfaceFormats[index].format;
@@ -351,7 +352,7 @@ bool DisplayVk::isSurfaceFormatColorspacePairSupported(VkSurfaceKHR surface,
     else
     {
         const angle::FeaturesVk &featuresVk = mRenderer->getFeatures();
-        std::vector<VkSurfaceFormat2KHR> surfaceFormats;
+        angle::CVector<VkSurfaceFormat2KHR> surfaceFormats;
         GetSupportedFormatColorspaces(mRenderer->getPhysicalDevice(), featuresVk, surface,
                                       &surfaceFormats);
 
@@ -390,7 +391,7 @@ void DisplayVk::initSupportedSurfaceFormatColorspaces()
     {
         // Use the VK_GOOGLE_surfaceless_query extension to query supported surface formats and
         // colorspaces by using a VK_NULL_HANDLE for the VkSurfaceKHR handle.
-        std::vector<VkSurfaceFormat2KHR> surfaceFormats;
+        angle::CVector<VkSurfaceFormat2KHR> surfaceFormats;
         GetSupportedFormatColorspaces(mRenderer->getPhysicalDevice(), featuresVk, VK_NULL_HANDLE,
                                       &surfaceFormats);
         for (const VkSurfaceFormat2KHR &surfaceFormat : surfaceFormats)
@@ -755,7 +756,7 @@ egl::Error DisplayVk::querySupportedCompressionRates(const egl::Config *configur
         return egl::EglBadAccess();
     }
 
-    std::vector<EGLint> eglFixedRates = vk_gl::ConvertCompressionFlagsToEGLFixedRate(
+    angle::CVector<EGLint> eglFixedRates = vk_gl::ConvertCompressionFlagsToEGLFixedRate(
         compressionProperties.imageCompressionFixedRateFlags, static_cast<size_t>(rate_size));
     std::copy(eglFixedRates.begin(), eglFixedRates.end(), rates);
     *num_rates = static_cast<EGLint>(eglFixedRates.size());
