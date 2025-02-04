@@ -129,7 +129,7 @@ class QueueFamily final : angle::NonCopyable
   public:
     static const uint32_t kInvalidIndex = std::numeric_limits<uint32_t>::max();
 
-    static uint32_t FindIndex(const std::vector<VkQueueFamilyProperties> &queueFamilyProperties,
+    static uint32_t FindIndex(const angle::CVector<VkQueueFamilyProperties> &queueFamilyProperties,
                               VkQueueFlags includeFlags,
                               VkQueueFlags optionalFlags,
                               VkQueueFlags excludeFlags,
@@ -230,17 +230,17 @@ class CommandPoolAccess : angle::NonCopyable
 
     void flushWaitSemaphores(ProtectionType protectionType,
                              egl::ContextPriority priority,
-                             std::vector<VkSemaphore> &&waitSemaphores,
-                             std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks);
+                             angle::CVector<VkSemaphore> &&waitSemaphores,
+                             angle::CVector<VkPipelineStageFlags> &&waitSemaphoreStageMasks);
 
     angle::Result getCommandsAndWaitSemaphores(
         ErrorContext *context,
         ProtectionType protectionType,
         egl::ContextPriority priority,
         CommandBatch *batchOut,
-        std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
-        std::vector<VkSemaphore> *waitSemaphoresOut,
-        std::vector<VkPipelineStageFlags> *waitSemaphoreStageMasksOut);
+        angle::CVector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+        angle::CVector<VkSemaphore> *waitSemaphoresOut,
+        angle::CVector<VkPipelineStageFlags> *waitSemaphoreStageMasksOut);
 
   private:
     angle::Result ensurePrimaryCommandBufferValidLocked(ErrorContext *context,
@@ -355,7 +355,7 @@ class CommandQueue : angle::NonCopyable
                                  egl::ContextPriority priority,
                                  VkSemaphore signalSemaphore,
                                  SharedExternalFence &&externalFence,
-                                 std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+                                 angle::CVector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
                                  const QueueSerial &submitQueueSerial);
 
     angle::Result queueSubmitOneOff(ErrorContext *context,
@@ -393,8 +393,8 @@ class CommandQueue : angle::NonCopyable
     ANGLE_INLINE void flushWaitSemaphores(
         ProtectionType protectionType,
         egl::ContextPriority priority,
-        std::vector<VkSemaphore> &&waitSemaphores,
-        std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
+        angle::CVector<VkSemaphore> &&waitSemaphores,
+        angle::CVector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
     {
         return mCommandPoolAccess.flushWaitSemaphores(protectionType, priority,
                                                       std::move(waitSemaphores),

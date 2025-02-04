@@ -49,7 +49,7 @@ angle::Result CLContextCL::getDevices(cl::DevicePtrs *devicePtrsOut) const
                                                          &valueSize));
     if ((valueSize % sizeof(cl_device_id)) == 0u)
     {
-        std::vector<cl_device_id> nativeDevices(valueSize / sizeof(cl_device_id), nullptr);
+        angle::CVector<cl_device_id> nativeDevices(valueSize / sizeof(cl_device_id), nullptr);
         ANGLE_CL_TRY(mNative->getDispatch().clGetContextInfo(mNative, CL_CONTEXT_DEVICES, valueSize,
                                                              nativeDevices.data(), nullptr));
         const cl::DevicePtrs &platformDevices = mContext.getPlatform().getDevices();
@@ -199,13 +199,13 @@ angle::Result CLContextCL::getSupportedImageFormats(cl::MemFlags flags,
     cl_uint numFormats = 0u;
     ANGLE_CL_TRY(mNative->getDispatch().clGetSupportedImageFormats(
         mNative, flags.get(), cl::ToCLenum(imageType), 0u, nullptr, &numFormats));
-    std::vector<cl_image_format> formats(numFormats);
+    angle::CVector<cl_image_format> formats(numFormats);
     ANGLE_CL_TRY(mNative->getDispatch().clGetSupportedImageFormats(
         mNative, flags.get(), cl::ToCLenum(imageType), numFormats, formats.data(), nullptr));
 
     // Filter out formats which are not supported by front end.
     const CLPlatformImpl::Info &info = mContext.getPlatform().getInfo();
-    std::vector<cl_image_format> supportedFormats;
+    angle::CVector<cl_image_format> supportedFormats;
     supportedFormats.reserve(formats.size());
     std::copy_if(
         formats.cbegin(), formats.cend(), std::back_inserter(supportedFormats),
@@ -301,7 +301,7 @@ angle::Result CLContextCL::createProgramWithBinary(const cl::Program &program,
                                                    CLProgramImpl::Ptr *programOut)
 {
     cl_int errorCode = CL_SUCCESS;
-    std::vector<cl_device_id> nativeDevices;
+    angle::CVector<cl_device_id> nativeDevices;
     for (const cl::DevicePtr &device : program.getDevices())
     {
         nativeDevices.emplace_back(device->getImpl<CLDeviceCL>().getNative());
@@ -322,7 +322,7 @@ angle::Result CLContextCL::createProgramWithBuiltInKernels(const cl::Program &pr
                                                            CLProgramImpl::Ptr *programOut)
 {
     cl_int errorCode = CL_SUCCESS;
-    std::vector<cl_device_id> nativeDevices;
+    angle::CVector<cl_device_id> nativeDevices;
     for (const cl::DevicePtr &device : program.getDevices())
     {
         nativeDevices.emplace_back(device->getImpl<CLDeviceCL>().getNative());
@@ -346,7 +346,7 @@ angle::Result CLContextCL::linkProgram(const cl::Program &program,
                                        CLProgramImpl::Ptr *programOut)
 {
     cl_int errorCode = CL_SUCCESS;
-    std::vector<cl_device_id> nativeDevices;
+    angle::CVector<cl_device_id> nativeDevices;
     for (const cl::DevicePtr &device : devices)
     {
         nativeDevices.emplace_back(device->getImpl<CLDeviceCL>().getNative());
@@ -355,7 +355,7 @@ angle::Result CLContextCL::linkProgram(const cl::Program &program,
     const cl_device_id *const nativeDevicesPtr =
         !nativeDevices.empty() ? nativeDevices.data() : nullptr;
 
-    std::vector<cl_program> nativePrograms;
+    angle::CVector<cl_program> nativePrograms;
     for (const cl::ProgramPtr &inputProgram : inputPrograms)
     {
         nativePrograms.emplace_back(inputProgram->getImpl<CLProgramCL>().getNative());
@@ -387,7 +387,7 @@ angle::Result CLContextCL::createUserEvent(const cl::Event &event, CLEventImpl::
 
 angle::Result CLContextCL::waitForEvents(const cl::EventPtrs &events)
 {
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(events);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(events);
     ANGLE_CL_TRY(mNative->getDispatch().clWaitForEvents(static_cast<cl_uint>(nativeEvents.size()),
                                                         nativeEvents.data()));
     return angle::Result::Continue;

@@ -123,7 +123,7 @@ bool GetFormatModifierProperties(DisplayVk *displayVk,
     vkGetPhysicalDeviceFormatProperties2(renderer->getPhysicalDevice(), vkFormat,
                                          &formatProperties);
 
-    std::vector<VkDrmFormatModifierPropertiesEXT> formatModifierProperties(
+    angle::CVector<VkDrmFormatModifierPropertiesEXT> formatModifierProperties(
         formatModifierPropertiesList.drmFormatModifierCount);
     formatModifierPropertiesList.pDrmFormatModifierProperties = formatModifierProperties.data();
 
@@ -452,7 +452,7 @@ angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
     imageFormatProperties.sType                    = VK_STRUCTURE_TYPE_IMAGE_FORMAT_PROPERTIES_2;
     imageFormatProperties.pNext                    = &externalFormatProperties;
 
-    std::vector<VkSubresourceLayout> planes(planeCount, VkSubresourceLayout{});
+    angle::CVector<VkSubresourceLayout> planes(planeCount, VkSubresourceLayout{});
     for (uint32_t plane = 0; plane < planeCount; ++plane)
     {
         planes[plane].offset   = mAttribs.getAsInt(kOffsets[plane]);

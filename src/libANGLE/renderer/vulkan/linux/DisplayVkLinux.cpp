@@ -45,7 +45,7 @@ ExternalImageSiblingImpl *DisplayVkLinux::createExternalImageSibling(
 }
 
 // Returns the list of DRM modifiers that a VkFormat supports
-std::vector<VkDrmFormatModifierPropertiesEXT> DisplayVkLinux::GetDrmModifiers(
+angle::CVector<VkDrmFormatModifierPropertiesEXT> DisplayVkLinux::GetDrmModifiers(
     const DisplayVk *displayVk,
     VkFormat vkFormat)
 {
@@ -63,7 +63,7 @@ std::vector<VkDrmFormatModifierPropertiesEXT> DisplayVkLinux::GetDrmModifiers(
     vkGetPhysicalDeviceFormatProperties2(renderer->getPhysicalDevice(), vkFormat,
                                          &formatProperties);
 
-    std::vector<VkDrmFormatModifierPropertiesEXT> formatModifierProperties(
+    angle::CVector<VkDrmFormatModifierPropertiesEXT> formatModifierProperties(
         formatModifierPropertiesList.drmFormatModifierCount);
     formatModifierPropertiesList.pDrmFormatModifierProperties = formatModifierProperties.data();
 
@@ -92,9 +92,9 @@ bool DisplayVkLinux::SupportsDrmModifiers(VkPhysicalDevice device, VkFormat vkFo
 }
 
 // Returns a list of VkFormats supporting at least one DRM format modifier
-std::vector<VkFormat> DisplayVkLinux::GetVkFormatsWithDrmModifiers(const vk::Renderer *renderer)
+angle::CVector<VkFormat> DisplayVkLinux::GetVkFormatsWithDrmModifiers(const vk::Renderer *renderer)
 {
-    std::vector<VkFormat> vkFormats;
+    angle::CVector<VkFormat> vkFormats;
     for (size_t formatIndex = 1; formatIndex < angle::kNumANGLEFormats; ++formatIndex)
     {
         const vk::Format &format = renderer->getFormat(angle::FormatID(formatIndex));
@@ -112,7 +112,7 @@ std::vector<VkFormat> DisplayVkLinux::GetVkFormatsWithDrmModifiers(const vk::Ren
 }
 
 // Returns a list of supported DRM formats
-std::vector<EGLint> DisplayVkLinux::GetDrmFormats(const vk::Renderer *renderer)
+angle::CVector<EGLint> DisplayVkLinux::GetDrmFormats(const vk::Renderer *renderer)
 {
     std::unordered_set<EGLint> drmFormatsSet;
     for (VkFormat vkFormat : GetVkFormatsWithDrmModifiers(renderer))
@@ -124,7 +124,7 @@ std::vector<EGLint> DisplayVkLinux::GetDrmFormats(const vk::Renderer *renderer)
         }
     }
 
-    std::vector<EGLint> drmFormats;
+    angle::CVector<EGLint> drmFormats;
     std::copy(std::begin(drmFormatsSet), std::end(drmFormatsSet), std::back_inserter(drmFormats));
 
     return drmFormats;
@@ -171,15 +171,15 @@ egl::Error DisplayVkLinux::queryDmaBufModifiers(EGLint drmFormat,
     // A DRM format may correspond to multiple Vulkan formats
     std::vector<VkFormat> vkFormats = angle::DrmFourCCFormatToVkFormats(drmFormat);
 
-    std::vector<EGLuint64KHR> drmModifiers;
+    angle::CVector<EGLuint64KHR> drmModifiers;
     // Collect DRM format modifiers common to all those Vulkan formats
     for (size_t i = 0; i < vkFormats.size(); ++i)
     {
         VkFormat vkFmt = vkFormats[i];
 
-        std::vector<VkDrmFormatModifierPropertiesEXT> vkDrmMods = GetDrmModifiers(this, vkFmt);
+        angle::CVector<VkDrmFormatModifierPropertiesEXT> vkDrmMods = GetDrmModifiers(this, vkFmt);
 
-        std::vector<EGLuint64KHR> drmMods(vkDrmMods.size());
+        angle::CVector<EGLuint64KHR> drmMods(vkDrmMods.size());
         std::transform(std::begin(vkDrmMods), std::end(vkDrmMods), std::begin(drmMods),
                        [](VkDrmFormatModifierPropertiesEXT props) {
                            return static_cast<EGLuint64KHR>(props.drmFormatModifier);
@@ -194,7 +194,7 @@ egl::Error DisplayVkLinux::queryDmaBufModifiers(EGLint drmFormat,
         else
         {
             // Intersect the modifiers of all the other associated Vulkan formats
-            std::vector<EGLuint64KHR> prevMods = drmModifiers;
+            angle::CVector<EGLuint64KHR> prevMods = drmModifiers;
             drmModifiers.clear();
             std::set_intersection(std::begin(drmMods), std::end(drmMods), std::begin(prevMods),
                                   std::end(prevMods), std::back_inserter(drmModifiers));

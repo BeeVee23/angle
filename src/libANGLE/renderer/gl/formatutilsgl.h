@@ -41,11 +41,11 @@ struct SupportRequirement
     gl::Version version;
 
     // Extensions that are required if the minimum version is not met
-    std::vector<std::string> versionExtensions;
+    angle::CVector<std::string> versionExtensions;
 
     // Sets of extensions that are required to support this format
     // All the extensions in one of the sets have to be available for a format to be supported
-    std::vector<std::vector<std::string>> requiredExtensions;
+    angle::CVector<angle::CVector<std::string>> requiredExtensions;
 };
 
 struct InternalFormat

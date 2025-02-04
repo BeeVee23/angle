@@ -108,7 +108,7 @@ class TextureStorage9_2D : public TextureStorage9
 
   private:
     IDirect3DTexture9 *mTexture;
-    std::vector<RenderTarget9 *> mRenderTargets;
+    angle::CVector<RenderTarget9 *> mRenderTargets;
 };
 
 class TextureStorage9_EGLImage final : public TextureStorage9

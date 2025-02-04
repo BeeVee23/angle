@@ -60,7 +60,7 @@ using ShaderData        = WrappedArray<uint8_t>;
     OP(NAME, DepthStencilView, ID3D11DepthStencilView, D3D11_DEPTH_STENCIL_VIEW_DESC,          \
        ID3D11Resource)                                                                         \
     OP(NAME, GeometryShader, ID3D11GeometryShader, ShaderData,                                 \
-       const std::vector<D3D11_SO_DECLARATION_ENTRY>)                                          \
+       const angle::CVector<D3D11_SO_DECLARATION_ENTRY>)                                       \
     OP(NAME, InputLayout, ID3D11InputLayout, InputElementArray, const ShaderData)              \
     OP(NAME, PixelShader, ID3D11PixelShader, ShaderData, void)                                 \
     OP(NAME, Query, ID3D11Query, D3D11_QUERY_DESC, void)                                       \
@@ -376,7 +376,7 @@ class ResourceManager11 final : angle::NonCopyable
     std::array<std::atomic_uint64_t, NumResourceTypes> mAllocatedResourceDeviceMemory;
     angle::MemoryBuffer mZeroMemory;
 
-    std::vector<D3D11_SUBRESOURCE_DATA> mShadowInitData;
+    angle::CVector<D3D11_SUBRESOURCE_DATA> mShadowInitData;
 };
 
 template <typename ResourceT>

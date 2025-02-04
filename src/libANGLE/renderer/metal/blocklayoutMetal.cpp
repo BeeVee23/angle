@@ -251,7 +251,7 @@ void MetalAlignmentVisitor::visitVariable(const sh::ShaderVariable &variable, bo
 BlockLayoutEncoderMTL::BlockLayoutEncoderMTL() : BlockLayoutEncoder() {}
 
 void BlockLayoutEncoderMTL::getBlockLayoutInfo(GLenum type,
-                                               const std::vector<unsigned int> &arraySizes,
+                                               const angle::CVector<unsigned int> &arraySizes,
                                                bool isRowMajorMatrix,
                                                int *arrayStrideOut,
                                                int *matrixStrideOut)
@@ -282,9 +282,10 @@ void BlockLayoutEncoderMTL::getBlockLayoutInfo(GLenum type,
     *matrixStrideOut = matrixStride;
     *arrayStrideOut  = arrayStride;
 }
-sh::BlockMemberInfo BlockLayoutEncoderMTL::encodeType(GLenum type,
-                                                      const std::vector<unsigned int> &arraySizes,
-                                                      bool isRowMajorMatrix)
+sh::BlockMemberInfo BlockLayoutEncoderMTL::encodeType(
+    GLenum type,
+    const angle::CVector<unsigned int> &arraySizes,
+    bool isRowMajorMatrix)
 {
     int arrayStride;
     int matrixStride;
@@ -302,7 +303,7 @@ sh::BlockMemberInfo BlockLayoutEncoderMTL::encodeType(GLenum type,
 
 sh::BlockMemberInfo BlockLayoutEncoderMTL::encodeArrayOfPreEncodedStructs(
     size_t size,
-    const std::vector<unsigned int> &arraySizes)
+    const angle::CVector<unsigned int> &arraySizes)
 {
     const unsigned int innerArraySizeProduct = gl::InnerArraySizeProduct(arraySizes);
     const unsigned int outermostArraySize    = gl::OutermostArraySize(arraySizes);
@@ -353,7 +354,7 @@ size_t BlockLayoutEncoderMTL::getShaderVariableSize(const sh::ShaderVariable &st
 }
 
 void BlockLayoutEncoderMTL::advanceOffset(GLenum type,
-                                          const std::vector<unsigned int> &arraySizes,
+                                          const angle::CVector<unsigned int> &arraySizes,
                                           bool isRowMajorMatrix,
                                           int arrayStride,
                                           int matrixStride)

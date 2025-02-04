@@ -22,7 +22,7 @@ namespace gl
 class FramebufferAttachment;
 struct PixelPackState;
 
-typedef std::vector<const FramebufferAttachment *> AttachmentList;
+typedef angle::CVector<const FramebufferAttachment *> AttachmentList;
 }  // namespace gl
 
 namespace rx

@@ -9,6 +9,7 @@
 #ifndef LIBANGLE_RENDERER_GL_FUNCTIONSGL_H_
 #define LIBANGLE_RENDERER_GL_FUNCTIONSGL_H_
 
+#include "common/FastVector.h"
 #include "common/debug.h"
 #include "libANGLE/Version.h"
 #include "libANGLE/renderer/gl/DispatchTableGL_autogen.h"
@@ -47,7 +48,7 @@ class FunctionsGL : public DispatchTableGL
     bool isAtMostGLES(const gl::Version &glesVersion) const;
 
     // Extensions
-    std::vector<std::string> extensions;
+    angle::CVector<std::string> extensions;
     bool hasExtension(const std::string &ext) const;
     bool hasGLExtension(const std::string &ext) const;
     bool hasGLESExtension(const std::string &ext) const;

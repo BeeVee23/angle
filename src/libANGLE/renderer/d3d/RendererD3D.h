@@ -287,14 +287,14 @@ class RendererD3D : public BufferFactoryD3D
                                          const uint8_t *function,
                                          size_t length,
                                          gl::ShaderType type,
-                                         const std::vector<D3DVarying> &streamOutVaryings,
+                                         const angle::CVector<D3DVarying> &streamOutVaryings,
                                          bool separatedOutputBuffers,
                                          ShaderExecutableD3D **outExecutable)      = 0;
     virtual angle::Result compileToExecutable(d3d::Context *context,
                                               gl::InfoLog &infoLog,
                                               const std::string &shaderHLSL,
                                               gl::ShaderType type,
-                                              const std::vector<D3DVarying> &streamOutVaryings,
+                                              const angle::CVector<D3DVarying> &streamOutVaryings,
                                               bool separatedOutputBuffers,
                                               const CompilerWorkaroundsD3D &workarounds,
                                               ShaderExecutableD3D **outExectuable) = 0;
