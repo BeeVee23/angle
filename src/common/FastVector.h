@@ -19,9 +19,248 @@
 #include <cstring>
 #include <initializer_list>
 #include <iterator>
+#include <source_location>
+#include <vector>
 
 namespace angle
 {
+template <typename T>
+class MyAllocator
+{
+  public:
+    using value_type = T;
+
+    MyAllocator()
+    {
+        alloc_count   = 0;
+        dealloc_count = 0;
+    }
+
+    template <typename U>
+    MyAllocator(const MyAllocator<U> &other) noexcept
+    {
+        alloc_count   = other.alloc_count;
+        dealloc_count = other.dealloc_count;
+    }
+
+    T *allocate(std::size_t n)
+    {
+        if (n > std::numeric_limits<std::size_t>::max() / sizeof(T))
+        {
+            ERR() << " bad_alloc";
+        }
+        void *ptr = std::malloc(n * sizeof(T));
+        if (!ptr)
+        {
+            ERR() << " bad_alloc";
+        }
+        alloc_count++;
+        return static_cast<T *>(ptr);
+    }
+
+    void deallocate(T *ptr, std::size_t n) noexcept
+    {
+        std::free(ptr);
+        dealloc_count++;
+    }
+
+    template <typename U, typename... Args>
+    void construct(U *ptr, Args &&...args)
+    {
+        ::new (static_cast<void *>(ptr)) U(std::forward<Args>(args)...);
+    }
+
+    void destroy(T *ptr) { ptr->~T(); }
+
+    size_t alloc_count;
+    size_t dealloc_count;
+};
+
+template <typename T, typename U>
+bool operator==(const MyAllocator<T> &, const MyAllocator<U> &)
+{
+    return true;
+}
+
+template <typename T, typename U>
+bool operator!=(const MyAllocator<T> &, const MyAllocator<U> &)
+{
+    return false;
+}
+
+template <class T, class Storage = std::vector<T, MyAllocator<T>>>
+class CVector final
+{
+  public:
+    typedef typename std::vector<T, MyAllocator<T>>::iterator iterator;
+    typedef typename std::vector<T, MyAllocator<T>>::const_iterator const_iterator;
+    typedef typename std::vector<T, MyAllocator<T>>::reverse_iterator reverse_iterator;
+    typedef typename std::vector<T, MyAllocator<T>>::const_reverse_iterator const_reverse_iterator;
+    typedef typename std::vector<T, MyAllocator<T>>::reference reference;
+    typedef typename std::vector<T, MyAllocator<T>>::const_reference const_reference;
+    typedef typename std::vector<T, MyAllocator<T>>::size_type size_type;
+    typedef typename std::vector<T, MyAllocator<T>>::value_type value_type;
+
+    CVector(const std::source_location location = std::source_location::current())
+        : mSourceLocation(location)
+    {
+        mMaxSize = 0;
+    }
+    explicit CVector(size_type count,
+                     const std::source_location location = std::source_location::current())
+        : mStorage(count), mSourceLocation(location)
+    {
+        mMaxSize = mStorage.size();
+    }
+    CVector(size_type count,
+            const T &value,
+            const std::source_location location = std::source_location::current())
+        : mStorage(count, value), mSourceLocation(location)
+    {
+        mMaxSize = mStorage.size();
+    }
+    CVector(std::initializer_list<T> init,
+            const std::source_location location = std::source_location::current())
+        : mStorage(init), mSourceLocation(location)
+    {
+        mMaxSize = mStorage.size();
+    }
+    CVector(const CVector &other) : mStorage(other.mStorage), mSourceLocation(other.mSourceLocation)
+    {
+        mMaxSize = mStorage.size();
+    }
+    CVector(CVector &&other)
+        : mStorage(std::move(other.mStorage)), mSourceLocation(other.mSourceLocation)
+    {
+        mMaxSize = mStorage.size();
+    }
+
+    ~CVector()
+    {
+        if (mStorage.get_allocator().alloc_count > 1)
+        {
+            ALOG("\nvector size:%zu  mMaxSize:%zu alloc_count:%zu From:%s:%d", mStorage.size(),
+                 mMaxSize, mStorage.get_allocator().alloc_count, mSourceLocation.file_name(),
+                 mSourceLocation.line());
+        }
+    }
+
+    CVector &operator=(const CVector &other)
+    {
+        mStorage = other.mStorage;
+        mMaxSize = mStorage.size();
+        return *this;
+    }
+    CVector &operator=(CVector &&other)
+    {
+        mStorage = std::move(other.mStorage);
+        mMaxSize = mStorage.size();
+        return *this;
+    }
+
+    Storage &storage() { return mStorage; }
+    const Storage &storage() const { return mStorage; }
+
+    bool empty() const { return mStorage.empty(); }
+    size_type size() const { return mStorage.size(); }
+    size_type max_size() const { return mStorage.max_size(); }
+    void reserve(size_t new_cap) { mStorage.reserve(new_cap); }
+    size_type capacity() const { return mStorage.capacity(); }
+
+    void assign(size_type count, const T &value) { mStorage.assign(count, value); }
+    template <class InputIt>
+    void assign(InputIt first, InputIt last)
+    {
+        mStorage.assign(first, last);
+    }
+
+    reference at(size_type pos) { return mStorage.at(pos); }
+    const_reference at(size_type pos) const { return mStorage.at(pos); }
+    reference operator[](size_type pos) { return mStorage[pos]; }
+    const_reference operator[](size_type pos) const { return mStorage[pos]; }
+    reference front() { return mStorage.front(); }
+    const_reference front() const { return mStorage.front(); }
+    reference back() { return mStorage.back(); }
+    const_reference back() const { return mStorage.back(); }
+    T *data() { return mStorage.data(); }
+    const T *data() const { return mStorage.data(); }
+
+    iterator begin() { return mStorage.begin(); }
+    const_iterator begin() const { return mStorage.begin(); }
+    iterator end() { return mStorage.end(); }
+    const_iterator end() const { return mStorage.end(); }
+    reverse_iterator rbegin() { return mStorage.rbegin(); }
+    const_reverse_iterator rbegin() const { return mStorage.rbegin(); }
+    const_reverse_iterator crbegin() const noexcept { return mStorage.crbegin(); }
+    reverse_iterator rend() { return mStorage.rend(); }
+    const_reverse_iterator rend() const { return mStorage.rend(); }
+    const_reverse_iterator crend() const noexcept { return mStorage.crend(); }
+
+    void clear() { mStorage.clear(); }
+    template <class... Args>
+    iterator emplace(const_iterator pos, Args &&...args)
+    {
+        iterator iter = mStorage.emplace(pos, args...);
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return iter;
+    }
+    iterator erase(iterator pos) { return mStorage.erase(pos); }
+    iterator erase(iterator first, iterator last) { return mStorage.erase(first, last); }
+    void push_back(const T &value)
+    {
+        mStorage.push_back(value);
+        mMaxSize = std::max(mMaxSize, mStorage.size());
+    }
+    void push_back(T &&value)
+    {
+        mStorage.push_back(std::move(value));
+        mMaxSize = std::max(mMaxSize, mStorage.size());
+    }
+    template <class... Args>
+    reference emplace_back(Args &&...args)
+    {
+        reference ref = mStorage.emplace_back(std::forward<Args>(args)...);
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return ref;
+    }
+    template <class InputIt>
+    iterator insert(const_iterator pos, InputIt first, InputIt last)
+    {
+        iterator iter = mStorage.insert(pos, first, last);
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return iter;
+    }
+    iterator insert(const_iterator pos, T &&value)
+    {
+        iterator iter = mStorage.insert(pos, std::move(value));
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return iter;
+    }
+
+    void resize(size_type count)
+    {
+        mMaxSize = std::max(mMaxSize, count);
+        return mStorage.resize(count);
+    }
+    void resize(size_type count, const value_type &value)
+    {
+        mMaxSize = std::max(mMaxSize, count);
+        return mStorage.resize(count, value);
+    }
+    void pop_back() { mStorage.pop_back(); }
+    void swap(CVector &other)
+    {
+        size_type t    = mMaxSize;
+        mMaxSize       = other.mMaxSize;
+        other.mMaxSize = t;
+        mStorage.swap(other.mStorage);
+    }
+
+  private:
+    Storage mStorage;
+    size_type mMaxSize;
+    const std::source_location mSourceLocation;
+};
 
 template <class Iter>
 class WrapIter

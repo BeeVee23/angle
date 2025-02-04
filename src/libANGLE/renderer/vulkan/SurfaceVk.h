@@ -152,8 +152,8 @@ struct SwapchainCleanupData : angle::NonCopyable
     // Any present fences/semaphores that were pending recycle at the time the swapchain was
     // recreated will be scheduled for recycling at the same time as the swapchain's destruction.
     // fences must be in the present operation order.
-    std::vector<vk::Fence> fences;
-    std::vector<vk::Semaphore> semaphores;
+    angle::CVector<vk::Fence> fences;
+    angle::CVector<vk::Semaphore> semaphores;
 };
 
 // Each present operation is associated with a wait semaphore.  To know when that semaphore can be
@@ -462,7 +462,7 @@ class WindowSurfaceVk : public SurfaceVk
     angle::FormatID getIntendedFormatID(vk::Renderer *renderer);
     angle::FormatID getActualFormatID(vk::Renderer *renderer);
 
-    std::vector<vk::PresentMode> mPresentModes;
+    angle::CVector<vk::PresentMode> mPresentModes;
 
     VkSwapchainKHR mSwapchain;      // Current swapchain (same as last created or NULL)
     VkSwapchainKHR mLastSwapchain;  // Last created non retired swapchain (or NULL if retired)
@@ -500,8 +500,8 @@ class WindowSurfaceVk : public SurfaceVk
     // this array can go grow indefinitely.
     std::deque<impl::SwapchainCleanupData> mOldSwapchains;
 
-    std::vector<impl::SwapchainImage> mSwapchainImages;
-    std::vector<angle::ObserverBinding> mSwapchainImageBindings;
+    angle::CVector<impl::SwapchainImage> mSwapchainImages;
+    angle::CVector<angle::ObserverBinding> mSwapchainImageBindings;
     uint32_t mCurrentSwapchainImageIndex;
 
     // There is no direct signal from Vulkan regarding when a Present semaphore can be be reused.

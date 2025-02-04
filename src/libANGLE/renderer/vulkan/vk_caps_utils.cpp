@@ -37,7 +37,7 @@ namespace
 // Checks to see if each format can be reinterpreted to an equivalent format in a different
 // colorspace. If all supported formats can be reinterpreted, it returns true. Formats which are not
 // supported at all are ignored and not counted as failures.
-bool FormatReinterpretationSupported(const std::vector<GLenum> &optionalSizedFormats,
+bool FormatReinterpretationSupported(const angle::CVector<GLenum> &optionalSizedFormats,
                                      const Renderer *renderer,
                                      bool checkLinearColorspace)
 {
@@ -79,7 +79,7 @@ bool GetTextureSRGBDecodeSupport(const Renderer *renderer)
     // GL_SRGB and GL_SRGB_ALPHA unsized formats are also required by the spec, but the only valid
     // type for them is GL_UNSIGNED_BYTE, so they are fully included in the sized formats listed
     // here
-    std::vector<GLenum> optionalSizedSRGBFormats = {
+    angle::CVector<GLenum> optionalSizedSRGBFormats = {
         GL_SRGB8,
         GL_SRGB8_ALPHA8_EXT,
         GL_COMPRESSED_SRGB_S3TC_DXT1_EXT,
@@ -104,31 +104,31 @@ bool GetTextureSRGBOverrideSupport(const Renderer *renderer,
     // If the given linear format is supported, we also need to support its corresponding nonlinear
     // format. If the given linear format is NOT supported, we don't care about its corresponding
     // nonlinear format.
-    std::vector<GLenum> optionalLinearFormats     = {GL_RGB8,
-                                                     GL_RGBA8,
-                                                     GL_COMPRESSED_RGB8_ETC2,
-                                                     GL_COMPRESSED_RGBA8_ETC2_EAC,
-                                                     GL_COMPRESSED_RGB8_PUNCHTHROUGH_ALPHA1_ETC2,
-                                                     GL_COMPRESSED_RGBA_ASTC_4x4,
-                                                     GL_COMPRESSED_RGBA_ASTC_5x4,
-                                                     GL_COMPRESSED_RGBA_ASTC_5x5,
-                                                     GL_COMPRESSED_RGBA_ASTC_6x5,
-                                                     GL_COMPRESSED_RGBA_ASTC_6x6,
-                                                     GL_COMPRESSED_RGBA_ASTC_8x5,
-                                                     GL_COMPRESSED_RGBA_ASTC_8x6,
-                                                     GL_COMPRESSED_RGBA_ASTC_8x8,
-                                                     GL_COMPRESSED_RGBA_ASTC_10x5,
-                                                     GL_COMPRESSED_RGBA_ASTC_10x6,
-                                                     GL_COMPRESSED_RGBA_ASTC_10x8,
-                                                     GL_COMPRESSED_RGBA_ASTC_10x10,
-                                                     GL_COMPRESSED_RGBA_ASTC_12x10,
-                                                     GL_COMPRESSED_RGBA_ASTC_12x12};
-    std::vector<GLenum> optionalS3TCLinearFormats = {
+    angle::CVector<GLenum> optionalLinearFormats     = {GL_RGB8,
+                                                        GL_RGBA8,
+                                                        GL_COMPRESSED_RGB8_ETC2,
+                                                        GL_COMPRESSED_RGBA8_ETC2_EAC,
+                                                        GL_COMPRESSED_RGB8_PUNCHTHROUGH_ALPHA1_ETC2,
+                                                        GL_COMPRESSED_RGBA_ASTC_4x4,
+                                                        GL_COMPRESSED_RGBA_ASTC_5x4,
+                                                        GL_COMPRESSED_RGBA_ASTC_5x5,
+                                                        GL_COMPRESSED_RGBA_ASTC_6x5,
+                                                        GL_COMPRESSED_RGBA_ASTC_6x6,
+                                                        GL_COMPRESSED_RGBA_ASTC_8x5,
+                                                        GL_COMPRESSED_RGBA_ASTC_8x6,
+                                                        GL_COMPRESSED_RGBA_ASTC_8x8,
+                                                        GL_COMPRESSED_RGBA_ASTC_10x5,
+                                                        GL_COMPRESSED_RGBA_ASTC_10x6,
+                                                        GL_COMPRESSED_RGBA_ASTC_10x8,
+                                                        GL_COMPRESSED_RGBA_ASTC_10x10,
+                                                        GL_COMPRESSED_RGBA_ASTC_12x10,
+                                                        GL_COMPRESSED_RGBA_ASTC_12x12};
+    angle::CVector<GLenum> optionalS3TCLinearFormats = {
         GL_COMPRESSED_RGB_S3TC_DXT1_EXT, GL_COMPRESSED_RGBA_S3TC_DXT1_EXT,
         GL_COMPRESSED_RGBA_S3TC_DXT3_EXT, GL_COMPRESSED_RGBA_S3TC_DXT5_EXT};
-    std::vector<GLenum> optionalR8LinearFormats   = {GL_R8};
-    std::vector<GLenum> optionalRG8LinearFormats  = {GL_RG8};
-    std::vector<GLenum> optionalBPTCLinearFormats = {GL_COMPRESSED_RGBA_BPTC_UNORM_EXT};
+    angle::CVector<GLenum> optionalR8LinearFormats   = {GL_R8};
+    angle::CVector<GLenum> optionalRG8LinearFormats  = {GL_RG8};
+    angle::CVector<GLenum> optionalBPTCLinearFormats = {GL_COMPRESSED_RGBA_BPTC_UNORM_EXT};
 
     if (!FormatReinterpretationSupported(optionalLinearFormats, renderer, kNonLinearColorspace))
     {
@@ -197,7 +197,7 @@ bool CanSupportYuvInternalFormat(const Renderer *renderer)
     return twoPlane8bitYuvFormatSupported && threePlane8bitYuvFormatSupported;
 }
 
-uint32_t GetTimestampValidBits(const std::vector<VkQueueFamilyProperties> &queueFamilyProperties,
+uint32_t GetTimestampValidBits(const angle::CVector<VkQueueFamilyProperties> &queueFamilyProperties,
                                uint32_t queueFamilyIndex)
 {
     ASSERT(!queueFamilyProperties.empty());
@@ -231,7 +231,7 @@ bool CanSupportGPUShader5(const VkPhysicalDeviceFeatures &features)
            features.shaderUniformBufferArrayDynamicIndexing;
 }
 
-ANGLE_INLINE std::vector<bool> GetRequiredGLES32ExtensionList(
+ANGLE_INLINE angle::CVector<bool> GetRequiredGLES32ExtensionList(
     const gl::Extensions &nativeExtensions)
 {
     // From the GLES 3.2 spec: Almost all features of [ANDROID_extension_pack_es31a], incorporating
@@ -275,7 +275,7 @@ void LogMissingExtensionsForGLES32(const gl::Extensions &nativeExtensions)
     {
         return;
     }
-    std::vector<bool> requiredExtensions = GetRequiredGLES32ExtensionList(nativeExtensions);
+    angle::CVector<bool> requiredExtensions = GetRequiredGLES32ExtensionList(nativeExtensions);
 
     constexpr const char *kRequiredExtensionNames[] = {
         // From ANDROID_extension_pack_es31a
@@ -1419,7 +1419,7 @@ void Renderer::ensureCapsInitialized() const
 
 bool CanSupportGLES32(const gl::Extensions &nativeExtensions)
 {
-    std::vector<bool> requiredExtensions = GetRequiredGLES32ExtensionList(nativeExtensions);
+    angle::CVector<bool> requiredExtensions = GetRequiredGLES32ExtensionList(nativeExtensions);
     for (uint32_t index = 0; index < requiredExtensions.size(); index++)
     {
         if (!requiredExtensions[index])
