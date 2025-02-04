@@ -1262,6 +1262,8 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
 #undef ANGLE_ADD_PERF_MONITOR_COUNTER_GROUP
 
     mPerfMonitorCounters.push_back(vulkanGroup);
+
+    mCommandsPendingSubmissionCount = 0;
 }
 
 ContextVk::~ContextVk() {}
@@ -1544,6 +1546,7 @@ angle::Result ContextVk::flushImpl(const gl::Context *context)
 
     if (hasActiveRenderPass() && !frontBufferRenderingEnabled)
     {
+        //        WARN() << "Deferred flush (from flushImpl)";
         mHasDeferredFlush = true;
         return angle::Result::Continue;
     }
@@ -2438,6 +2441,7 @@ angle::Result ContextVk::handleDirtyAnySamplePassedQueryEnd(DirtyBits::Iterator 
 
         // Don't let next render pass end up reactivate and reuse the current render pass, which
         // defeats the purpose of it.
+        //        WARN() << "Deferred flush (dirty query)";
         mAllowRenderPassToReactivate = false;
         mHasDeferredFlush            = true;
     }
@@ -5840,10 +5844,38 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 // If we are switching from user FBO to system frame buffer, we always submit work
                 // first so that these FBO rendering will not have to wait for ANI semaphore (which
                 // draw to system frame buffer must wait for).
-                if ((getFeatures().preferSubmitAtFBOBoundary.enabled ||
-                     mState.getDrawFramebuffer()->isDefault()) &&
+                // TODO: preferSubmitAtFBOBoundary is disabled on desktop by default.
+                constexpr uint32_t kMinCommandCountToSubmit = 32;
+
+                // TODO: For performance reasons, make an exception for the clear cases for now
+                /// (e.g., glClearBufferfv()).
+                // TODO: For performance reasons, make an exception for the invalidate cases for now
+                /// (e.g., glInvalidateFramebuffer()).
+                // TODO: Allow exception for large render areas?
+                bool allowExceptionForSubmitAtBoundary =
+                    command == gl::Command::Clear || command == gl::Command::Invalidate;
+                bool shouldSubmitAtFBOBoundary =
+                    getFeatures().preferSubmitAtFBOBoundary.enabled &&
+                    (mCommandsPendingSubmissionCount >= kMinCommandCountToSubmit ||
+                     allowExceptionForSubmitAtBoundary);
+
+                // WARN() << "RPCB size: " <<
+                // mRenderPassCommands->getCommandBuffer().getRenderPassWriteCommandCount()
+                //        << " | Accumulated command count: " <<
+                //        mCommandsPendingSubmissionCount
+                //        << " | ORP size: " <<
+                //        mOutsideRenderPassCommands->getCommandBuffer().getRenderPassWriteCommandCount()
+                //        << " | RenderArea: " <<
+                //        drawFramebufferVk->getRenderArea(this).width
+                //        << "x" <<
+                //        drawFramebufferVk->getRenderArea(this).height
+                //        << " | isDefaultFBO: " <<
+                //        mState.getDrawFramebuffer()->isDefault();
+                if ((shouldSubmitAtFBOBoundary || mState.getDrawFramebuffer()->isDefault()) &&
                     mRenderPassCommands->started())
                 {
+
+                    // WARN() << "Deferred flush (syncState)";
                     // This will behave as if user called glFlush, but the actual flush will be
                     // triggered at endRenderPass time.
                     mHasDeferredFlush = true;
@@ -7857,8 +7889,10 @@ angle::Result ContextVk::flushAndSubmitCommands(const vk::Semaphore *signalSemap
 
     ASSERT(mWaitSemaphores.empty());
     ASSERT(mWaitSemaphoreStageMasks.empty());
+    //        WARN() << "flushAndSubmitCommands";
 
     ANGLE_TRY(submitCommands(signalSemaphore, externalFence, Submit::AllCommands));
+    mCommandsPendingSubmissionCount = 0;
 
     ASSERT(mOutsideRenderPassCommands->getQueueSerial() > mLastSubmittedQueueSerial);
 
@@ -8239,6 +8273,9 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
     {
         mIsAnyHostVisibleBufferWritten = true;
     }
+    //        WARN() << "flushCommandsAndEndRenderPassWithoutSubmit";
+    mCommandsPendingSubmissionCount +=
+        mRenderPassCommands->getCommandBuffer().getRenderPassWriteCommandCount();
     ANGLE_TRY(mRenderer->flushRenderPassCommands(this, getProtectionType(), mContextPriority,
                                                  *renderPass, framebufferOverride,
                                                  &mRenderPassCommands));
@@ -8269,6 +8306,7 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
     // to issue a flush. So there must be a started RP if it is true. Otherwise we should just
     // issue a flushAndSubmitCommands immediately instead of set mHasDeferredFlush to true.
     ASSERT(!mHasDeferredFlush || mRenderPassCommands->started());
+    //        WARN() << "flushCommandsAndEndRenderPass";
 
     ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(reason));
 
@@ -8371,6 +8409,7 @@ angle::Result ContextVk::onSyncObjectInit(vk::SyncHelper *syncHelper, SyncFenceS
     // original context never issued a submission naturally.  Note that this also takes care of
     // contexts that think they issued a submission (through glFlush) but that the submission got
     // deferred.
+    //    WARN() << "Deferred flush (from sync obj init)";
     mHasDeferredFlush = true;
 
     return angle::Result::Continue;
