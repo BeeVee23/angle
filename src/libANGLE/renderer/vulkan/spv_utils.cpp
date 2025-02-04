@@ -737,7 +737,6 @@ void AssignInputAttachmentBindings(const SpvSourceOptions &options,
 void AssignInterfaceBlockBindings(const SpvSourceOptions &options,
                                   const gl::ProgramExecutable &programExecutable,
                                   const std::vector<gl::InterfaceBlock> &blocks,
-
                                   SpvProgramInterfaceInfo *programInterfaceInfo,
                                   ShaderInterfaceVariableInfoMap *variableInfoMapOut)
 {
@@ -910,7 +909,7 @@ class SpirvTransformerBase : angle::NonCopyable
         mBuiltinVariableInfo.activeStages = allStages;
     }
 
-    std::vector<const ShaderInterfaceVariableInfo *> &getVariableInfoByIdMap()
+    angle::CVector<const ShaderInterfaceVariableInfo *> &getVariableInfoByIdMap()
     {
         return mVariableInfoById;
     }
@@ -947,7 +946,7 @@ class SpirvTransformerBase : angle::NonCopyable
     spv::StorageClass mStorageBufferStorageClass = spv::StorageClassUniform;
 
     // Shader variable info per id, if id is a shader variable.
-    std::vector<const ShaderInterfaceVariableInfo *> mVariableInfoById;
+    angle::CVector<const ShaderInterfaceVariableInfo *> mVariableInfoById;
     ShaderInterfaceVariableInfo mBuiltinVariableInfo;
 };
 
@@ -1327,7 +1326,7 @@ class SpirvInactiveVaryingRemover final : angle::NonCopyable
                                           spirv::Blob *blobOut);
 
     void modifyEntryPointInterfaceList(
-        const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+        const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
         gl::ShaderType shaderType,
         EntryPointList entryPointList,
         spirv::IdRefList *interfaceList);
@@ -1345,10 +1344,10 @@ class SpirvInactiveVaryingRemover final : angle::NonCopyable
     // duplicated with a similar instruction but which defines a type with the Private storage
     // class.  If inactive varyings are encountered, its type is changed to the Private one.  The
     // following vector maps the Output type id to the corresponding Private one.
-    std::vector<spirv::IdRef> mTypePointerTransformedId;
+    angle::CVector<spirv::IdRef> mTypePointerTransformedId;
 
     // Whether a variable has been marked inactive.
-    std::vector<bool> mIsInactiveById;
+    angle::CVector<bool> mIsInactiveById;
 };
 
 void SpirvInactiveVaryingRemover::init(size_t indexBound)
@@ -1389,7 +1388,7 @@ TransformationState SpirvInactiveVaryingRemover::transformDecorate(
 }
 
 void SpirvInactiveVaryingRemover::modifyEntryPointInterfaceList(
-    const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+    const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
     gl::ShaderType shaderType,
     EntryPointList entryPointList,
     spirv::IdRefList *interfaceList)
@@ -1509,11 +1508,11 @@ class SpirvVaryingPrecisionFixer final : angle::NonCopyable
                                        spirv::IdRefList *interfaceList);
     void addDecorate(spirv::IdRef replacedId, spirv::Blob *blobOut);
     void writeInputPreamble(
-        const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+        const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
         gl::ShaderType shaderType,
         spirv::Blob *blobOut);
     void writeOutputPrologue(
-        const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+        const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
         gl::ShaderType shaderType,
         spirv::Blob *blobOut);
 
@@ -1524,9 +1523,9 @@ class SpirvVaryingPrecisionFixer final : angle::NonCopyable
     }
 
   private:
-    std::vector<spirv::IdRef> mTypePointerTypeId;
-    std::vector<spirv::IdRef> mFixedVaryingId;
-    std::vector<spirv::IdRef> mFixedVaryingTypeId;
+    angle::CVector<spirv::IdRef> mTypePointerTypeId;
+    angle::CVector<spirv::IdRef> mFixedVaryingId;
+    angle::CVector<spirv::IdRef> mFixedVaryingTypeId;
 };
 
 void SpirvVaryingPrecisionFixer::init(size_t indexBound)
@@ -1578,7 +1577,7 @@ TransformationState SpirvVaryingPrecisionFixer::transformVariable(
 }
 
 void SpirvVaryingPrecisionFixer::writeInputPreamble(
-    const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+    const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
     gl::ShaderType shaderType,
     spirv::Blob *blobOut)
 {
@@ -1646,7 +1645,7 @@ void SpirvVaryingPrecisionFixer::addDecorate(spirv::IdRef replacedId, spirv::Blo
 }
 
 void SpirvVaryingPrecisionFixer::writeOutputPrologue(
-    const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+    const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
     gl::ShaderType shaderType,
     spirv::Blob *blobOut)
 {
@@ -1732,13 +1731,13 @@ class SpirvTransformFeedbackCodeGenerator final : angle::NonCopyable
                                           spv::StorageClass storageClass);
 
     void modifyEntryPointInterfaceList(
-        const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+        const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
         gl::ShaderType shaderType,
         EntryPointList entryPointList,
         spirv::IdRefList *interfaceList);
 
     void writePendingDeclarations(
-        const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+        const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
         spv::StorageClass storageBufferStorageClass,
         spirv::Blob *blobOut);
     void writeTransformFeedbackExtensionOutput(spirv::IdRef positionId, spirv::Blob *blobOut);
@@ -1828,7 +1827,7 @@ class SpirvTransformFeedbackCodeGenerator final : angle::NonCopyable
         // The field index, if a member of an I/O blocks
         uint32_t fieldIndex;
     };
-    gl::TransformFeedbackBuffersArray<std::vector<XfbVarying>> mXfbVaryings;
+    gl::TransformFeedbackBuffersArray<angle::CVector<XfbVarying>> mXfbVaryings;
 };
 
 constexpr size_t SpirvTransformFeedbackCodeGenerator::kXfbDecorationCount;
@@ -2076,7 +2075,7 @@ void SpirvTransformFeedbackCodeGenerator::writeIntConstant(uint32_t value,
 }
 
 void SpirvTransformFeedbackCodeGenerator::modifyEntryPointInterfaceList(
-    const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+    const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
     gl::ShaderType shaderType,
     EntryPointList entryPointList,
     spirv::IdRefList *interfaceList)
@@ -2109,7 +2108,7 @@ void SpirvTransformFeedbackCodeGenerator::modifyEntryPointInterfaceList(
 }
 
 void SpirvTransformFeedbackCodeGenerator::writePendingDeclarations(
-    const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+    const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
     spv::StorageClass storageBufferStorageClass,
     spirv::Blob *blobOut)
 {
@@ -2146,7 +2145,7 @@ void SpirvTransformFeedbackCodeGenerator::writePendingDeclarations(
     mIntNIds[3] = ID::IntThree;
 
     spirv::IdRefList compositeIds;
-    for (const std::vector<XfbVarying> &varyings : mXfbVaryings)
+    for (const angle::CVector<XfbVarying> &varyings : mXfbVaryings)
     {
         if (varyings.empty())
         {
@@ -2247,7 +2246,7 @@ void SpirvTransformFeedbackCodeGenerator::writeTransformFeedbackEmulationOutput(
     }
 
     // First, sort the varyings by offset, to simplify calculation of the output offset.
-    for (std::vector<XfbVarying> &varyings : mXfbVaryings)
+    for (angle::CVector<XfbVarying> &varyings : mXfbVaryings)
     {
         std::sort(varyings.begin(), varyings.end(),
                   [](const XfbVarying &first, const XfbVarying &second) {
@@ -2322,7 +2321,7 @@ void SpirvTransformFeedbackCodeGenerator::writeTransformFeedbackEmulationOutput(
         uint32_t offsetForVerification = 0;
 
         // Go over the varyings of this buffer in order.
-        const std::vector<XfbVarying> &varyings = mXfbVaryings[bufferIndex];
+        const angle::CVector<XfbVarying> &varyings = mXfbVaryings[bufferIndex];
         for (size_t varyingIndex = 0; varyingIndex < varyings.size(); ++varyingIndex)
         {
             const XfbVarying &varying                  = varyings[varyingIndex];
@@ -2696,7 +2695,7 @@ class SpirvMultisampleTransformer final : angle::NonCopyable
 
     void writePendingDeclarations(
         const SpirvNonSemanticInstructions &nonSemantic,
-        const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+        const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
         spirv::Blob *blobOut);
 
     TransformationState transformDecorate(const SpirvNonSemanticInstructions &nonSemantic,
@@ -2723,9 +2722,9 @@ class SpirvMultisampleTransformer final : angle::NonCopyable
         bool isVarying = false;
         // Whether any variable or its members are already sample-, centroid- or flat-qualified.
         bool skipSampleDecoration = false;
-        std::vector<bool> skipMemberSampleDecoration;
+        angle::CVector<bool> skipMemberSampleDecoration;
     };
-    std::vector<VaryingInfo> mVaryingInfoById;
+    angle::CVector<VaryingInfo> mVaryingInfoById;
 };
 
 void SpirvMultisampleTransformer::init(size_t indexBound)
@@ -2773,7 +2772,7 @@ TransformationState SpirvMultisampleTransformer::transformImageRead(const uint32
 
 void SpirvMultisampleTransformer::writePendingDeclarations(
     const SpirvNonSemanticInstructions &nonSemantic,
-    const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+    const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
     spirv::Blob *blobOut)
 {
     // Add following declarations if they are not available yet
@@ -3100,13 +3099,13 @@ class SpirvSecondaryOutputTransformer final : angle::NonCopyable
                                           spirv::Blob *blobOut);
 
     void modifyEntryPointInterfaceList(
-        const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+        const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
         EntryPointList entryPointList,
         spirv::IdRefList *interfaceList,
         spirv::Blob *blobOut);
 
     void writeOutputPrologue(
-        const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+        const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
         spirv::Blob *blobOut);
 
     static_assert(gl::IMPLEMENTATION_MAX_DUAL_SOURCE_DRAW_BUFFERS == 1,
@@ -3117,7 +3116,7 @@ class SpirvSecondaryOutputTransformer final : angle::NonCopyable
 
     // This list is filled during visitTypePointer and visitTypeArray steps,
     // to resolve the element type ID of the original output array variable.
-    std::vector<spirv::IdRef> mTypeCache;
+    angle::CVector<spirv::IdRef> mTypeCache;
     spirv::IdRef mElementTypeId;
     spirv::IdRef mArrayVariableId;
     spirv::IdRef mReplacementVariableId;
@@ -3140,7 +3139,7 @@ void SpirvSecondaryOutputTransformer::visitTypePointer(spirv::IdResult id, spirv
 }
 
 void SpirvSecondaryOutputTransformer::modifyEntryPointInterfaceList(
-    const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+    const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
     EntryPointList entryPointList,
     spirv::IdRefList *interfaceList,
     spirv::Blob *blobOut)
@@ -3256,7 +3255,7 @@ TransformationState SpirvSecondaryOutputTransformer::transformVariable(
 }
 
 void SpirvSecondaryOutputTransformer::writeOutputPrologue(
-    const std::vector<const ShaderInterfaceVariableInfo *> &variableInfoById,
+    const angle::CVector<const ShaderInterfaceVariableInfo *> &variableInfoById,
     spirv::Blob *blobOut)
 {
     if (mArrayVariableId.valid())
@@ -3310,7 +3309,7 @@ class SpirvDepthStencilInputRemover final : angle::NonCopyable
     spirv::IdRef mVec4ZeroId;
     spirv::IdRef mIVec4ZeroId;
 
-    std::vector<spirv::IdRef> mImageReadParamIdsToRemove;
+    angle::CVector<spirv::IdRef> mImageReadParamIdsToRemove;
 };
 
 TransformationState SpirvDepthStencilInputRemover::transformName(spirv::IdRef id,
@@ -4486,7 +4485,7 @@ struct AliasingAttributeMap
     spirv::IdRef attribute;
 
     // SPIR-V ids of aliasing attributes.
-    std::vector<spirv::IdRef> aliasingAttributes;
+    angle::CVector<spirv::IdRef> aliasingAttributes;
 };
 
 void ValidateShaderInterfaceVariableIsAttribute(const ShaderInterfaceVariableInfo *info)
@@ -4515,7 +4514,7 @@ class SpirvVertexAttributeAliasingTransformer final : public SpirvTransformerBas
     SpirvVertexAttributeAliasingTransformer(
         const spirv::Blob &spirvBlobIn,
         const ShaderInterfaceVariableInfoMap &variableInfoMap,
-        std::vector<const ShaderInterfaceVariableInfo *> &&variableInfoById,
+        angle::CVector<const ShaderInterfaceVariableInfo *> &&variableInfoById,
         spirv::Blob *spirvBlobOut)
         : SpirvTransformerBase(spirvBlobIn, variableInfoMap, spirvBlobOut),
           mNonSemanticInstructions(true)
@@ -4563,7 +4562,7 @@ class SpirvVertexAttributeAliasingTransformer final : public SpirvTransformerBas
 
     // For each id, this map indicates whether it refers to an aliasing attribute that needs to be
     // removed.
-    std::vector<bool> mIsAliasingAttributeById;
+    angle::CVector<bool> mIsAliasingAttributeById;
 
     // Matrix attributes are split into vectors, each occupying one location.  The SPIR-V
     // declaration would need to change from:
@@ -4586,7 +4585,7 @@ class SpirvVertexAttributeAliasingTransformer final : public SpirvTransformerBas
     // For each id %matrix (which corresponds to a matrix attribute), this map contains %vec0.  The
     // ids of the split vectors are consecutive, so %veci == %vec0 + i.  %veciType is taken from
     // mInputTypePointers.
-    std::vector<spirv::IdRef> mExpandedMatrixFirstVectorIdById;
+    angle::CVector<spirv::IdRef> mExpandedMatrixFirstVectorIdById;
 
     // Id of attribute types; float and veci.
     spirv::IdRef floatType(uint32_t componentCount)

@@ -52,7 +52,7 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
     RenderTargetVk();
     ~RenderTargetVk() override;
 
-    // Used in std::vector initialization.
+    // Used in angle::CVector initialization.
     RenderTargetVk(RenderTargetVk &&other);
 
     void init(vk::ImageHelper *image,
@@ -300,7 +300,7 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
 };
 
 // A vector of rendertargets
-using RenderTargetVector = std::vector<RenderTargetVk>;
+using RenderTargetVector = angle::CVector<RenderTargetVk>;
 }  // namespace rx
 
 #endif  // LIBANGLE_RENDERER_VULKAN_RENDERTARGETVK_H_
