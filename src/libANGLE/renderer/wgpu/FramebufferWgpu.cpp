@@ -43,8 +43,8 @@ bool CompareColorRenderPassAttachments(const wgpu::RenderPassColorAttachment &at
 }
 
 bool CompareColorRenderPassAttachmentVectors(
-    const std::vector<wgpu::RenderPassColorAttachment> &attachments1,
-    const std::vector<wgpu::RenderPassColorAttachment> &attachments2)
+    const angle::CVector<wgpu::RenderPassColorAttachment> &attachments1,
+    const angle::CVector<wgpu::RenderPassColorAttachment> &attachments2)
 {
     if (attachments1.size() != attachments2.size())
     {
@@ -123,7 +123,7 @@ angle::Result FramebufferWgpu::clear(const gl::Context *context, GLbitfield mask
     clearValue.g = colorClearValue.green;
     clearValue.b = colorClearValue.blue;
     clearValue.a = colorClearValue.alpha;
-    std::vector<wgpu::RenderPassColorAttachment> colorAttachments;
+    angle::CVector<wgpu::RenderPassColorAttachment> colorAttachments;
     wgpu::RenderPassDepthStencilAttachment depthStencilAttachment;
     float depthValue      = 1;
     uint32_t stencilValue = 0;
@@ -433,7 +433,7 @@ RenderTargetWgpu *FramebufferWgpu::getReadPixelsRenderTarget() const
 }
 
 void FramebufferWgpu::addNewColorAttachments(
-    std::vector<wgpu::RenderPassColorAttachment> newColorAttachments)
+    angle::CVector<wgpu::RenderPassColorAttachment> newColorAttachments)
 {
     mNewColorAttachments.insert(mCurrentColorAttachments.end(), newColorAttachments.begin(),
                                 newColorAttachments.end());
@@ -612,7 +612,7 @@ angle::Result FramebufferWgpu::startNewRenderPass(ContextWgpu *contextWgpu)
 void FramebufferWgpu::setUpForRenderPass(
     ContextWgpu *contextWgpu,
     bool depthOrStencil,
-    std::vector<wgpu::RenderPassColorAttachment> colorAttachments,
+    angle::CVector<wgpu::RenderPassColorAttachment> colorAttachments,
     wgpu::RenderPassDepthStencilAttachment depthStencilAttachment)
 {
     if (depthOrStencil)

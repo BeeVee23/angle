@@ -98,7 +98,7 @@ class VertexDataManager : angle::NonCopyable
     angle::Result prepareVertexData(const gl::Context *context,
                                     GLint start,
                                     GLsizei count,
-                                    std::vector<TranslatedAttribute> *translatedAttribs,
+                                    angle::CVector<TranslatedAttribute> *translatedAttribs,
                                     GLsizei instances);
 
     static void StoreDirectAttrib(const gl::Context *context, TranslatedAttribute *directAttrib);
@@ -107,7 +107,7 @@ class VertexDataManager : angle::NonCopyable
                                            TranslatedAttribute *translated);
 
     angle::Result storeDynamicAttribs(const gl::Context *context,
-                                      std::vector<TranslatedAttribute> *translatedAttribs,
+                                      angle::CVector<TranslatedAttribute> *translatedAttribs,
                                       const gl::AttributesMask &dynamicAttribsMask,
                                       GLint start,
                                       size_t count,
@@ -116,7 +116,7 @@ class VertexDataManager : angle::NonCopyable
 
     // Promote static usage of dynamic buffers.
     static void PromoteDynamicAttribs(const gl::Context *context,
-                                      const std::vector<TranslatedAttribute> &translatedAttribs,
+                                      const angle::CVector<TranslatedAttribute> &translatedAttribs,
                                       const gl::AttributesMask &dynamicAttribsMask,
                                       size_t count);
 
@@ -154,7 +154,7 @@ class VertexDataManager : angle::NonCopyable
     BufferFactoryD3D *const mFactory;
 
     StreamingVertexBufferInterface mStreamingBuffer;
-    std::vector<CurrentValueState> mCurrentValueCache;
+    angle::CVector<CurrentValueState> mCurrentValueCache;
     gl::AttributesMask mDynamicAttribsMaskCache;
 };
 

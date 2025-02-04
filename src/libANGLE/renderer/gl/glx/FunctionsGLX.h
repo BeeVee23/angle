@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 
+#include "common/FastVector.h"
 #include "libANGLE/renderer/gl/glx/platform_glx.h"
 
 namespace rx
@@ -101,7 +102,7 @@ class FunctionsGLX
     int mXScreen;
 
     GLXFunctionTable *mFnPtrs;
-    std::vector<std::string> mExtensions;
+    angle::CVector<std::string> mExtensions;
 };
 
 }  // namespace rx

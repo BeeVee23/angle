@@ -203,14 +203,14 @@ class Renderer11 : public RendererD3D
                                  const uint8_t *function,
                                  size_t length,
                                  gl::ShaderType type,
-                                 const std::vector<D3DVarying> &streamOutVaryings,
+                                 const angle::CVector<D3DVarying> &streamOutVaryings,
                                  bool separatedOutputBuffers,
                                  ShaderExecutableD3D **outExecutable) override;
     angle::Result compileToExecutable(d3d::Context *context,
                                       gl::InfoLog &infoLog,
                                       const std::string &shaderHLSL,
                                       gl::ShaderType type,
-                                      const std::vector<D3DVarying> &streamOutVaryings,
+                                      const angle::CVector<D3DVarying> &streamOutVaryings,
                                       bool separatedOutputBuffers,
                                       const CompilerWorkaroundsD3D &workarounds,
                                       ShaderExecutableD3D **outExectuable) override;
@@ -574,7 +574,7 @@ class Renderer11 : public RendererD3D
     HMODULE mD3d11Module;
     HMODULE mD3d12Module;
     HMODULE mDCompModule;
-    std::vector<D3D_FEATURE_LEVEL> mAvailableFeatureLevels;
+    angle::CVector<D3D_FEATURE_LEVEL> mAvailableFeatureLevels;
     D3D_DRIVER_TYPE mRequestedDriverType;
     bool mCreateDebugDevice;
     bool mCreatedWithDeviceEXT;
@@ -621,7 +621,7 @@ class Renderer11 : public RendererD3D
     angle::ComPtr<IDXGIFactory> mDxgiFactory;
     angle::ComPtr<ID3D11Debug> mDebug;
 
-    std::vector<GLuint> mScratchIndexDataBuffer;
+    angle::CVector<GLuint> mScratchIndexDataBuffer;
 
     angle::ScratchBuffer mScratchMemoryBuffer;
 

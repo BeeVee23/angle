@@ -65,11 +65,11 @@ template <typename T>
 class [[nodiscard]] ScopedAutoClearVector
 {
   public:
-    ScopedAutoClearVector(std::vector<T> *array) : mArray(*array) {}
+    ScopedAutoClearVector(angle::CVector<T> *array) : mArray(*array) {}
     ~ScopedAutoClearVector() { mArray.clear(); }
 
   private:
-    std::vector<T> &mArray;
+    angle::CVector<T> &mArray;
 };
 
 inline void memcpy_guarded(void *dst, const void *src, const void *maxSrcPtr, size_t size)
@@ -150,8 +150,8 @@ angle::Result ConvertUniformBufferData(ContextMtl *contextMtl,
     ANGLE_TRY(dynamicBuffer->allocate(contextMtl, bytesToAllocate, &dst, bufferOut, bufferOffsetOut,
                                       nullptr));
 
-    const std::vector<sh::BlockMemberInfo> &stdConversions = blockConversionInfo.stdInfo();
-    const std::vector<sh::BlockMemberInfo> &mtlConversions = blockConversionInfo.metalInfo();
+    const angle::CVector<sh::BlockMemberInfo> &stdConversions = blockConversionInfo.stdInfo();
+    const angle::CVector<sh::BlockMemberInfo> &mtlConversions = blockConversionInfo.metalInfo();
     for (size_t i = 0; i < numBlocksToCopy; ++i)
     {
         auto stdIterator = stdConversions.begin();
@@ -475,7 +475,7 @@ angle::Result ProgramExecutableMtl::loadInterfaceBlockInfo(gl::BinaryInputStream
         // Read the name of the conversion
         std::string blockName = stream->readString();
         // Read the number of entries in the conversion
-        std::vector<sh::BlockMemberInfo> stdInfo, metalInfo;
+        angle::CVector<sh::BlockMemberInfo> stdInfo, metalInfo;
         stream->readVector(&stdInfo);
         stream->readVector(&metalInfo);
         size_t stdSize   = stream->readInt<size_t>();
@@ -710,7 +710,7 @@ angle::Result ProgramExecutableMtl::initDefaultUniformBlocks(
         const gl::SharedCompiledShaderState &shader = shaders[shaderType];
         if (shader)
         {
-            const std::vector<sh::Uniform> &uniforms = shader->uniforms;
+            const angle::CVector<sh::Uniform> &uniforms = shader->uniforms;
             InitDefaultUniformBlock(uniforms, &layoutMap[shaderType],
                                     &requiredBufferSize[shaderType]);
             // Set up block conversion buffer
@@ -789,7 +789,7 @@ angle::Result ProgramExecutableMtl::resizeDefaultUniformBlocksMemory(
 void ProgramExecutableMtl::initUniformBlocksRemapper(const gl::SharedCompiledShaderState &shader)
 {
     std::unordered_map<std::string, UBOConversionInfo> conversionMap;
-    const std::vector<sh::InterfaceBlock> ibs = shader->uniformBlocks;
+    const angle::CVector<sh::InterfaceBlock> ibs = shader->uniformBlocks;
     for (size_t i = 0; i < ibs.size(); ++i)
     {
 
@@ -823,7 +823,7 @@ void ProgramExecutableMtl::initUniformBlocksRemapper(const gl::SharedCompiledSha
             auto stdIterator = stdMapOut.begin();
             auto mtlIterator = blockLayoutMapOut.begin();
 
-            std::vector<sh::BlockMemberInfo> stdConversions, mtlConversions;
+            angle::CVector<sh::BlockMemberInfo> stdConversions, mtlConversions;
             while (stdIterator != stdMapOut.end())
             {
                 stdConversions.push_back(stdIterator->second);
@@ -1500,10 +1500,11 @@ void ProgramExecutableMtl::setUniformImpl(GLint location,
                                           const T *v,
                                           GLenum entryPointType)
 {
-    const std::vector<gl::VariableLocation> &uniformLocations = mExecutable->getUniformLocations();
+    const angle::CVector<gl::VariableLocation> &uniformLocations =
+        mExecutable->getUniformLocations();
     const gl::VariableLocation &locationInfo                  = uniformLocations[location];
 
-    const std::vector<gl::LinkedUniform> &linkedUniforms = mExecutable->getUniforms();
+    const angle::CVector<gl::LinkedUniform> &linkedUniforms = mExecutable->getUniforms();
     const gl::LinkedUniform &linkedUniform               = linkedUniforms[locationInfo.index];
 
     if (linkedUniform.isSampler())

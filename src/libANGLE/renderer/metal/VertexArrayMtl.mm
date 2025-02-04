@@ -740,16 +740,17 @@ angle::Result VertexArrayMtl::getIndexBuffer(const gl::Context *context,
     return angle::Result::Continue;
 }
 
-std::vector<DrawCommandRange> VertexArrayMtl::getDrawIndices(const gl::Context *glContext,
-                                                             gl::DrawElementsType originalIndexType,
-                                                             gl::DrawElementsType indexType,
-                                                             gl::PrimitiveMode primitiveMode,
-                                                             mtl::BufferRef clientBuffer,
-                                                             uint32_t indexCount,
-                                                             size_t offset)
+angle::CVector<DrawCommandRange> VertexArrayMtl::getDrawIndices(
+    const gl::Context *glContext,
+    gl::DrawElementsType originalIndexType,
+    gl::DrawElementsType indexType,
+    gl::PrimitiveMode primitiveMode,
+    mtl::BufferRef clientBuffer,
+    uint32_t indexCount,
+    size_t offset)
 {
     ContextMtl *contextMtl = mtl::GetImpl(glContext);
-    std::vector<DrawCommandRange> drawCommands;
+    angle::CVector<DrawCommandRange> drawCommands;
     // The indexed draw needs to be split to separate draw commands in case primitive restart is
     // enabled and the drawn primitive supports primitive restart. Otherwise the whole indexed draw
     // can be sent as one draw command.
@@ -761,8 +762,8 @@ std::vector<DrawCommandRange> VertexArrayMtl::getDrawIndices(const gl::Context *
         drawCommands.push_back({indexCount, offset});
         return drawCommands;
     }
-    const std::vector<IndexRange> *restartIndices;
-    std::vector<IndexRange> clientIndexRange;
+    const angle::CVector<IndexRange> *restartIndices;
+    angle::CVector<IndexRange> clientIndexRange;
     const gl::Buffer *glElementArrayBuffer = getState().getElementArrayBuffer();
     if (glElementArrayBuffer)
     {

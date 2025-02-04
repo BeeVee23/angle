@@ -287,7 +287,7 @@ class TextureGL : public TextureImpl
     const LevelInfoGL &getLevelInfo(gl::TextureTarget target, size_t level) const;
     const LevelInfoGL &getBaseLevelInfo() const;
 
-    std::vector<LevelInfoGL> mLevelInfo;
+    angle::CVector<LevelInfoGL> mLevelInfo;
     gl::Texture::DirtyBits mLocalDirtyBits;
 
     // All dirty bits ever sychronized by this texture OR'd together. Used to know what state needs

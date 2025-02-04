@@ -60,9 +60,9 @@ angle::Result CLEventCL::getProfilingInfo(cl::ProfilingInfo name,
     return angle::Result::Continue;
 }
 
-std::vector<cl_event> CLEventCL::Cast(const cl::EventPtrs &events)
+angle::CVector<cl_event> CLEventCL::Cast(const cl::EventPtrs &events)
 {
-    std::vector<cl_event> nativeEvents;
+    angle::CVector<cl_event> nativeEvents;
     nativeEvents.reserve(events.size());
     for (const cl::EventPtr &event : events)
     {

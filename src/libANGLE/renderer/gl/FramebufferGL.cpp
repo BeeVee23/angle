@@ -474,7 +474,7 @@ angle::Result FramebufferGL::invalidate(const gl::Context *context,
 {
     const GLenum *finalAttachmentsPtr = attachments;
 
-    std::vector<GLenum> modifiedAttachments;
+    angle::CVector<GLenum> modifiedAttachments;
     if (modifyInvalidateAttachmentsForEmulatedDefaultFBO(count, attachments, &modifiedAttachments))
     {
         finalAttachmentsPtr = modifiedAttachments.data();
@@ -508,7 +508,7 @@ angle::Result FramebufferGL::invalidateSub(const gl::Context *context,
 
     const GLenum *finalAttachmentsPtr = attachments;
 
-    std::vector<GLenum> modifiedAttachments;
+    angle::CVector<GLenum> modifiedAttachments;
     if (modifyInvalidateAttachmentsForEmulatedDefaultFBO(count, attachments, &modifiedAttachments))
     {
         finalAttachmentsPtr = modifiedAttachments.data();
@@ -1541,7 +1541,7 @@ void FramebufferGL::syncClearBufferState(const gl::Context *context,
 bool FramebufferGL::modifyInvalidateAttachmentsForEmulatedDefaultFBO(
     size_t count,
     const GLenum *attachments,
-    std::vector<GLenum> *modifiedAttachments) const
+    angle::CVector<GLenum> *modifiedAttachments) const
 {
     bool needsModification = isDefault() && mFramebufferID != 0;
     if (!needsModification)
