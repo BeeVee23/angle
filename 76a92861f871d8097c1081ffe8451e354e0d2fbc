@@ -39,6 +39,30 @@
       },
       "revId": "76a92861f871d8097c1081ffe8451e354e0d2fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a42b6e_c7abded3",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3902,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-04T16:00:21Z",
+      "side": 1,
+      "message": "it doesn\u0027t work otherwise, i still see these extensions disabled on our CI with just your change",
+      "parentUuid": "50017f17_557ea6d8",
+      "range": {
+        "startLine": 3902,
+        "startChar": 54,
+        "endLine": 3902,
+        "endChar": 94
+      },
+      "revId": "76a92861f871d8097c1081ffe8451e354e0d2fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
