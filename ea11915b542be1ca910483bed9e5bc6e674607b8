@@ -262,6 +262,30 @@
       },
       "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0c5b2c_d2d61144",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-04T23:46:00Z",
+      "side": 1,
+      "message": "Neat!",
+      "parentUuid": "8ca4a71d_2966a023",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
