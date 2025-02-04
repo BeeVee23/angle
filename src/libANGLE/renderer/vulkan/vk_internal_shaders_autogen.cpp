@@ -393,7 +393,7 @@ angle::Result GetShader(ErrorContext *context,
 
     uLong uncompressedSize = zlib_internal::GetGzipUncompressedSize(compressedShaderCode.code,
                                                                     compressedShaderCode.size);
-    std::vector<uint32_t> shaderCode((uncompressedSize + 3) / 4, 0);
+    angle::CVector<uint32_t> shaderCode((uncompressedSize + 3) / 4, 0);
 
     // Note: we assume a little-endian environment throughout ANGLE.
     int zResult = zlib_internal::GzipUncompressHelper(

@@ -33,7 +33,7 @@ angle::Result CLProgramCL::build(const cl::DevicePtrs &devices,
                                  const char *options,
                                  cl::Program *notify)
 {
-    std::vector<cl_device_id> nativeDevices;
+    angle::CVector<cl_device_id> nativeDevices;
     for (const cl::DevicePtr &device : devices)
     {
         nativeDevices.emplace_back(device->getImpl<CLDeviceCL>().getNative());
@@ -53,7 +53,7 @@ angle::Result CLProgramCL::compile(const cl::DevicePtrs &devices,
                                    const char **headerIncludeNames,
                                    cl::Program *notify)
 {
-    std::vector<cl_device_id> nativeDevices;
+    angle::CVector<cl_device_id> nativeDevices;
     for (const cl::DevicePtr &device : devices)
     {
         nativeDevices.emplace_back(device->getImpl<CLDeviceCL>().getNative());
@@ -62,7 +62,7 @@ angle::Result CLProgramCL::compile(const cl::DevicePtrs &devices,
     const cl_device_id *const nativeDevicesPtr =
         !nativeDevices.empty() ? nativeDevices.data() : nullptr;
 
-    std::vector<cl_program> nativePrograms;
+    angle::CVector<cl_program> nativePrograms;
     for (const cl::ProgramPtr &program : inputHeaders)
     {
         nativePrograms.emplace_back(program->getImpl<CLProgramCL>().getNative());
@@ -124,7 +124,7 @@ angle::Result CLProgramCL::createKernels(cl_uint numKernels,
             mNative->getDispatch().clCreateKernelsInProgram(mNative, 0u, nullptr, numKernelsRet));
     }
 
-    std::vector<cl_kernel> nativeKernels(numKernels, nullptr);
+    angle::CVector<cl_kernel> nativeKernels(numKernels, nullptr);
     ANGLE_CL_TRY(mNative->getDispatch().clCreateKernelsInProgram(
         mNative, numKernels, nativeKernels.data(), numKernelsRet));
     for (cl_kernel nativeKernel : nativeKernels)

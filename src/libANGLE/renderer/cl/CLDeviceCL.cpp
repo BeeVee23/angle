@@ -23,7 +23,7 @@ namespace
 // call to the same function, but without requesting the data itself. This function provides the
 // functionality to request and validate the size and the data.
 template <typename T>
-bool GetDeviceInfo(cl_device_id device, cl::DeviceInfo name, std::vector<T> &vector)
+bool GetDeviceInfo(cl_device_id device, cl::DeviceInfo name, angle::CVector<T> &vector)
 {
     size_t size = 0u;
     if (device->getDispatch().clGetDeviceInfo(device, cl::ToCLenum(name), 0u, nullptr, &size) ==
@@ -67,7 +67,7 @@ CLDeviceCL::~CLDeviceCL()
 CLDeviceImpl::Info CLDeviceCL::createInfo(cl::DeviceType type) const
 {
     Info info(type);
-    std::vector<char> valString;
+    angle::CVector<char> valString;
 
     if (!GetDeviceInfo(mNative, cl::DeviceInfo::MaxWorkItemSizes, info.maxWorkItemSizes))
     {
@@ -222,7 +222,7 @@ angle::Result CLDeviceCL::createSubDevices(const cl_device_partition_property *p
         return angle::Result::Continue;
     }
 
-    std::vector<cl_device_id> nativeSubDevices(numDevices, nullptr);
+    angle::CVector<cl_device_id> nativeSubDevices(numDevices, nullptr);
     ANGLE_CL_TRY(mNative->getDispatch().clCreateSubDevices(mNative, properties, numDevices,
                                                            nativeSubDevices.data(), nullptr));
 

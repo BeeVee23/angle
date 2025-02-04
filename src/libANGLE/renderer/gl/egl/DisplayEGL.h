@@ -143,7 +143,7 @@ class DisplayEGL : public DisplayGL
     egl::Error findConfig(egl::Display *display,
                           bool forMockPbuffer,
                           EGLConfig *outConfig,
-                          std::vector<EGLint> *outConfigAttribs);
+                          angle::CVector<EGLint> *outConfigAttribs);
 
     std::shared_ptr<RendererEGL> mRenderer;
     std::map<EGLAttrib, std::weak_ptr<RendererEGL>> mVirtualizationGroups;
@@ -151,7 +151,7 @@ class DisplayEGL : public DisplayGL
     FunctionsEGLDL *mEGL = nullptr;
     EGLConfig mConfig    = EGL_NO_CONFIG_KHR;
     egl::AttributeMap mDisplayAttributes;
-    std::vector<EGLint> mConfigAttribList;
+    angle::CVector<EGLint> mConfigAttribList;
 
     struct CurrentNativeContext
     {
@@ -178,7 +178,7 @@ class DisplayEGL : public DisplayGL
     // Supported DRM formats
     bool mSupportsDmaBufImportModifiers = false;
     bool mNoOpDmaBufImportModifiers     = false;
-    std::vector<EGLint> mDrmFormats;
+    angle::CVector<EGLint> mDrmFormats;
     bool mDrmFormatsInitialized = false;
 };
 
