@@ -618,7 +618,7 @@ angle::Result VertexArrayVk::convertVertexBufferGPU(ContextVk *contextVk,
         // dispatch calls as well as avoid redundant conversion in the overlapped area.
         conversion->consolidateDirtyRanges();
 
-        const std::vector<RangeDeviceSize> &dirtyRanges = conversion->getDirtyBufferRanges();
+        const angle::CVector<RangeDeviceSize> &dirtyRanges = conversion->getDirtyBufferRanges();
         additionalOffsetVertexCounts.reserve(dirtyRanges.size());
 
         for (const RangeDeviceSize &dirtyRange : dirtyRanges)
@@ -691,7 +691,7 @@ angle::Result VertexArrayVk::convertVertexBufferCPU(ContextVk *contextVk,
         // conversion in the overlapped area.
         conversion->consolidateDirtyRanges();
 
-        const std::vector<RangeDeviceSize> &dirtyRanges = conversion->getDirtyBufferRanges();
+        const angle::CVector<RangeDeviceSize> &dirtyRanges = conversion->getDirtyBufferRanges();
         for (const RangeDeviceSize &dirtyRange : dirtyRanges)
         {
             if (dirtyRange.empty())
