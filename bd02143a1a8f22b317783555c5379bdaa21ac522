@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9057403e_926f17c4",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-04T23:42:13Z",
+      "side": 1,
+      "message": "Dawn has a `\u0026\u0026 defined(__builtin_assume)` in the condition, should there be some sort of \"feature check\" to for this maybe?",
+      "revId": "bd02143a1a8f22b317783555c5379bdaa21ac522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
