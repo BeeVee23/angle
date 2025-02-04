@@ -214,6 +214,30 @@
       },
       "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41338c46_7be62111",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-04T17:38:01Z",
+      "side": 1,
+      "message": "We\u0027re not trying to make trace interpreter work for CL though, right? Can\u0027t we make this script parse `trace_fixture_common.h` and `trace_fixture_gl.h` instead of `trace_fixture.h`? https://crsrc.org/c/third_party/angle/scripts/gen_interpreter_utils.py;drc\u003d2c582dcb7be9504ad5d29019746b59ce7efb9c5a;l\u003d109\n\nGiven `UpdateCLContextPropertiesNoPlatform` would be in `trace_fixture_cl.h` which this won\u0027t be parsing, would there still be a problem?",
+      "parentUuid": "73ce21c0_e8fb3669",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
