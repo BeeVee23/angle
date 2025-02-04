@@ -54,7 +54,7 @@ void GetDefaultInputLayoutFromShader(const gl::SharedCompiledShaderState &vertex
     }
 }
 
-size_t GetMaxOutputIndex(const std::vector<PixelShaderOutputVariable> &shaderOutputVars,
+size_t GetMaxOutputIndex(const angle::CVector<PixelShaderOutputVariable> &shaderOutputVars,
                          size_t location)
 {
     size_t maxIndex = 0;
@@ -69,8 +69,8 @@ size_t GetMaxOutputIndex(const std::vector<PixelShaderOutputVariable> &shaderOut
 }
 
 void GetDefaultOutputLayoutFromShader(
-    const std::vector<PixelShaderOutputVariable> &shaderOutputVars,
-    std::vector<GLenum> *outputLayoutOut)
+    const angle::CVector<PixelShaderOutputVariable> &shaderOutputVars,
+    angle::CVector<GLenum> *outputLayoutOut)
 {
     outputLayoutOut->clear();
 
@@ -83,8 +83,9 @@ void GetDefaultOutputLayoutFromShader(
     }
 }
 
-void GetDefaultImage2DBindLayoutFromShader(const std::vector<sh::ShaderVariable> &image2DUniforms,
-                                           gl::ImageUnitTextureTypeMap *image2DBindLayout)
+void GetDefaultImage2DBindLayoutFromShader(
+    const angle::CVector<sh::ShaderVariable> &image2DUniforms,
+    gl::ImageUnitTextureTypeMap *image2DBindLayout)
 {
     image2DBindLayout->clear();
 
@@ -154,7 +155,7 @@ class UniformEncodingVisitorD3D : public sh::BlockEncoderVisitor
     void visitNamedOpaqueObject(const sh::ShaderVariable &sampler,
                                 const std::string &name,
                                 const std::string &mappedName,
-                                const std::vector<unsigned int> &arraySizes) override
+                                const angle::CVector<unsigned int> &arraySizes) override
     {
         auto uniformMapEntry = mUniformMapOut->find(name);
         if (uniformMapEntry == mUniformMapOut->end())
@@ -204,7 +205,7 @@ class UniformEncodingVisitorD3D : public sh::BlockEncoderVisitor
 D3DUniform::D3DUniform(GLenum type,
                        HLSLRegisterType reg,
                        const std::string &nameIn,
-                       const std::vector<unsigned int> &arraySizesIn,
+                       const angle::CVector<unsigned int> &arraySizesIn,
                        bool defaultBlock)
     : typeInfo(gl::GetUniformTypeInfo(type)),
       name(nameIn),
@@ -382,7 +383,7 @@ bool D3DVertexExecutable::matchesSignature(const Signature &signature) const
     return true;
 }
 
-D3DPixelExecutable::D3DPixelExecutable(const std::vector<GLenum> &outputSignature,
+D3DPixelExecutable::D3DPixelExecutable(const angle::CVector<GLenum> &outputSignature,
                                        const gl::ImageUnitTextureTypeMap &image2DSignature,
                                        ShaderExecutableD3D *shaderExecutable)
     : mOutputSignature(outputSignature),
@@ -623,9 +624,9 @@ bool ProgramExecutableD3D::load(const gl::Context *context,
     for (size_t uniformIndex = 0; uniformIndex < uniformCount; uniformIndex++)
     {
         const gl::LinkedUniform &linkedUniform = linkedUniforms[uniformIndex];
-        // Could D3DUniform just change to use unsigned int instead of std::vector for arraySizes?
-        // Frontend always flatten the array to at most 1D array.
-        std::vector<unsigned int> arraySizes;
+        // Could D3DUniform just change to use unsigned int instead of angle::CVector for
+        // arraySizes? Frontend always flatten the array to at most 1D array.
+        angle::CVector<unsigned int> arraySizes;
         if (linkedUniform.isArray())
         {
             arraySizes.push_back(linkedUniform.getBasicTypeElementCount());
@@ -759,7 +760,7 @@ angle::Result ProgramExecutableD3D::loadBinaryShaderExecutables(d3d::Context *co
     for (size_t pixelShaderIndex = 0; pixelShaderIndex < pixelShaderCount; pixelShaderIndex++)
     {
         size_t outputCount = stream->readInt<size_t>();
-        std::vector<GLenum> outputs(outputCount);
+        angle::CVector<GLenum> outputs(outputCount);
         for (size_t outputIndex = 0; outputIndex < outputCount; outputIndex++)
         {
             stream->readInt(&outputs[outputIndex]);
@@ -843,7 +844,7 @@ angle::Result ProgramExecutableD3D::loadBinaryShaderExecutables(d3d::Context *co
 
         ShaderExecutableD3D *computeExecutable = nullptr;
         ANGLE_TRY(renderer->loadExecutable(contextD3D, computeShaderFunction, computeShaderSize,
-                                           gl::ShaderType::Compute, std::vector<D3DVarying>(),
+                                           gl::ShaderType::Compute, angle::CVector<D3DVarying>(),
                                            false, &computeExecutable));
 
         if (!computeExecutable)
@@ -1006,7 +1007,7 @@ void ProgramExecutableD3D::save(const gl::Context *context,
     stream->writeBool(mUsesPointSize);
     stream->writeBool(mUsesFlatInterpolation);
 
-    const std::vector<PixelShaderOutputVariable> &pixelShaderKey = mPixelShaderKey;
+    const angle::CVector<PixelShaderOutputVariable> &pixelShaderKey = mPixelShaderKey;
     stream->writeInt(pixelShaderKey.size());
     for (size_t pixelShaderKeyIndex = 0; pixelShaderKeyIndex < pixelShaderKey.size();
          pixelShaderKeyIndex++)
@@ -1048,7 +1049,7 @@ void ProgramExecutableD3D::save(const gl::Context *context,
     {
         D3DPixelExecutable *pixelExecutable = mPixelExecutables[pixelExecutableIndex].get();
 
-        const std::vector<GLenum> &outputs = pixelExecutable->outputSignature();
+        const angle::CVector<GLenum> &outputs = pixelExecutable->outputSignature();
         stream->writeInt(outputs.size());
         for (size_t outputIndex = 0; outputIndex < outputs.size(); outputIndex++)
         {
@@ -1174,13 +1175,13 @@ unsigned int ProgramExecutableD3D::getShaderStorageBufferRegisterIndex(
     return mD3DShaderStorageBlocks[blockIndex].mShaderRegisterIndexes[shaderType];
 }
 
-const std::vector<D3DUBOCache> &ProgramExecutableD3D::getShaderUniformBufferCache(
+const angle::CVector<D3DUBOCache> &ProgramExecutableD3D::getShaderUniformBufferCache(
     gl::ShaderType shaderType) const
 {
     return mShaderUBOCaches[shaderType];
 }
 
-const std::vector<D3DUBOCacheUseSB> &ProgramExecutableD3D::getShaderUniformBufferCacheUseSB(
+const angle::CVector<D3DUBOCacheUseSB> &ProgramExecutableD3D::getShaderUniformBufferCacheUseSB(
     gl::ShaderType shaderType) const
 {
     return mShaderUBOCachesUseSB[shaderType];
@@ -1253,7 +1254,7 @@ void ProgramExecutableD3D::updateSamplerMapping()
 
             unsigned int firstIndex = d3dUniform->mShaderRegisterIndexes[shaderType];
 
-            std::vector<D3DSampler> &samplers = mShaderSamplers[shaderType];
+            angle::CVector<D3DSampler> &samplers = mShaderSamplers[shaderType];
             for (int i = 0; i < count; i++)
             {
                 unsigned int samplerIndex = firstIndex + i;
@@ -1518,7 +1519,7 @@ angle::Result ProgramExecutableD3D::getComputeExecutableForImage2DBindLayout(
     gl::InfoLog *currentInfoLog = infoLog ? infoLog : &tempInfoLog;
 
     ANGLE_TRY(renderer->compileToExecutable(context, *currentInfoLog, finalComputeHLSL,
-                                            gl::ShaderType::Compute, std::vector<D3DVarying>(),
+                                            gl::ShaderType::Compute, angle::CVector<D3DVarying>(),
                                             false, CompilerWorkaroundsD3D(), &computeExecutable));
 
     if (computeExecutable)
@@ -2111,7 +2112,7 @@ void ProgramExecutableD3D::assignSamplerRegisters(
     // If the uniform is an array of arrays, then we have separate entries for each inner array in
     // mD3DUniforms. However, the sampler register info is stored in the shader only for the
     // outermost array.
-    std::vector<unsigned int> subscripts;
+    angle::CVector<unsigned int> subscripts;
     const std::string baseName  = gl::ParseResourceName(d3dUniform->name, &subscripts);
     unsigned int registerOffset = mExecutable->getUniforms()[uniformIndex].pod.parentArrayIndex *
                                   d3dUniform->getArraySizeProduct();
@@ -2145,7 +2146,7 @@ void ProgramExecutableD3D::assignSamplerRegisters(
 void ProgramExecutableD3D::AssignSamplers(unsigned int startSamplerIndex,
                                           const gl::UniformTypeInfo &typeInfo,
                                           unsigned int samplerCount,
-                                          std::vector<D3DSampler> &outSamplers,
+                                          angle::CVector<D3DSampler> &outSamplers,
                                           gl::RangeUI *outUsedRange)
 {
     unsigned int samplerIndex = startSamplerIndex;
@@ -2210,7 +2211,7 @@ void ProgramExecutableD3D::assignImageRegisters(size_t uniformIndex)
     // If the uniform is an array of arrays, then we have separate entries for each inner array in
     // mD3DUniforms. However, the image register info is stored in the shader only for the
     // outermost array.
-    std::vector<unsigned int> subscripts;
+    angle::CVector<unsigned int> subscripts;
     const std::string baseName  = gl::ParseResourceName(d3dUniform->name, &subscripts);
     unsigned int registerOffset = mExecutable->getUniforms()[uniformIndex].pod.parentArrayIndex *
                                   d3dUniform->getArraySizeProduct();
@@ -2254,7 +2255,7 @@ void ProgramExecutableD3D::assignImageRegisters(size_t uniformIndex)
 void ProgramExecutableD3D::AssignImages(unsigned int startImageIndex,
                                         int startLogicalImageUnit,
                                         unsigned int imageCount,
-                                        std::vector<D3DImage> &outImages,
+                                        angle::CVector<D3DImage> &outImages,
                                         gl::RangeUI *outUsedRange)
 {
     unsigned int imageIndex = startImageIndex;
@@ -2304,7 +2305,7 @@ void ProgramExecutableD3D::assignImage2DRegisters(gl::ShaderType shaderType,
 void ProgramExecutableD3D::gatherTransformFeedbackVaryings(
     RendererD3D *renderer,
     const gl::VaryingPacking &varyingPacking,
-    const std::vector<std::string> &tfVaryingNames,
+    const angle::CVector<std::string> &tfVaryingNames,
     const BuiltinInfo &builtins)
 {
     const std::string &varyingSemantic =

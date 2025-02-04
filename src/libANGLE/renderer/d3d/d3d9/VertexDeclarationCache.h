@@ -28,7 +28,7 @@ class VertexDeclarationCache
 
     angle::Result applyDeclaration(const gl::Context *context,
                                    IDirect3DDevice9 *device,
-                                   const std::vector<TranslatedAttribute> &attributes,
+                                   const angle::CVector<TranslatedAttribute> &attributes,
                                    gl::ProgramExecutable *executable,
                                    GLint start,
                                    GLsizei instances,

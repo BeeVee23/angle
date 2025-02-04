@@ -1101,7 +1101,7 @@ angle::Result Renderer9::setTexture(const gl::Context *context,
     IDirect3DBaseTexture9 *d3dTexture = nullptr;
     bool forceSetTexture              = false;
 
-    std::vector<uintptr_t> &appliedTextures =
+    angle::CVector<uintptr_t> &appliedTextures =
         (type == gl::ShaderType::Fragment) ? mCurPixelTextures : mCurVertexTextures;
 
     if (texture)
@@ -2686,7 +2686,7 @@ angle::Result Renderer9::loadExecutable(d3d::Context *context,
                                         const uint8_t *function,
                                         size_t length,
                                         gl::ShaderType type,
-                                        const std::vector<D3DVarying> &streamOutVaryings,
+                                        const angle::CVector<D3DVarying> &streamOutVaryings,
                                         bool separatedOutputBuffers,
                                         ShaderExecutableD3D **outExecutable)
 {
@@ -2720,7 +2720,7 @@ angle::Result Renderer9::compileToExecutable(d3d::Context *context,
                                              gl::InfoLog &infoLog,
                                              const std::string &shaderHLSL,
                                              gl::ShaderType type,
-                                             const std::vector<D3DVarying> &streamOutVaryings,
+                                             const angle::CVector<D3DVarying> &streamOutVaryings,
                                              bool separatedOutputBuffers,
                                              const CompilerWorkaroundsD3D &workarounds,
                                              ShaderExecutableD3D **outExectuable)
@@ -2770,7 +2770,7 @@ angle::Result Renderer9::compileToExecutable(d3d::Context *context,
     // Sometimes D3DCompile will fail with the default compilation flags for complicated shaders
     // when it would otherwise pass with alternative options. Try the default flags first and if
     // compilation fails, try some alternatives.
-    std::vector<CompileConfig> configs;
+    angle::CVector<CompileConfig> configs;
     configs.push_back(CompileConfig(flags, "default"));
     configs.push_back(CompileConfig(flags | D3DCOMPILE_AVOID_FLOW_CONTROL, "avoid flow control"));
     configs.push_back(CompileConfig(flags | D3DCOMPILE_PREFER_FLOW_CONTROL, "prefer flow control"));

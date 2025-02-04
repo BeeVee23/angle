@@ -346,7 +346,7 @@ angle::Result VertexArray11::updateDynamicAttribs(const gl::Context *context,
     return angle::Result::Continue;
 }
 
-const std::vector<TranslatedAttribute> &VertexArray11::getTranslatedAttribs() const
+const angle::CVector<TranslatedAttribute> &VertexArray11::getTranslatedAttribs() const
 {
     return mTranslatedAttribs;
 }

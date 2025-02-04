@@ -15,6 +15,7 @@
 #include <string>
 #include <vector>
 
+#include "common/FastVector.h"
 #include "libANGLE/Error.h"
 
 namespace rx
@@ -133,14 +134,14 @@ class FunctionsEGL
     bool queryExtensions();
 
     // Helper method to query egl for devices.
-    std::vector<EGLDeviceEXT> queryDevices(int *major, int *minor);
+    angle::CVector<EGLDeviceEXT> queryDevices(int *major, int *minor);
 
     // Fallback mechanism for creating a display from a native device object.
     EGLDisplay getNativeDisplay(int *major, int *minor);
 
 #if defined(ANGLE_HAS_LIBDRM)
     // Helper method to select preferred EGL device from queried devices.
-    EGLDeviceEXT getPreferredEGLDevice(const std::vector<EGLDeviceEXT> &devices);
+    EGLDeviceEXT getPreferredEGLDevice(const angle::CVector<EGLDeviceEXT> &devices);
 
     // Helper method to get preferred display.
     EGLDisplay getPreferredDisplay(int *major, int *minor);
@@ -149,7 +150,7 @@ class FunctionsEGL
     struct EGLDispatchTable;
     EGLDispatchTable *mFnPtrs;
     EGLDisplay mEGLDisplay;
-    std::vector<std::string> mExtensions;
+    angle::CVector<std::string> mExtensions;
 };
 }  // namespace rx
 
