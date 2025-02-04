@@ -18,10 +18,324 @@
 #include <array>
 #include <cstring>
 #include <initializer_list>
+#include <iostream>
 #include <iterator>
+#include <source_location>
+#include <string>
+#include <unordered_map>
+#include <vector>
 
 namespace angle
 {
+class VectorUsageStatisticData final
+{
+  public:
+    VectorUsageStatisticData() = default;
+    ~VectorUsageStatisticData() { ASSERT(mPayload.empty()); }
+
+    void log()
+    {
+        std::ostringstream out;
+        out << "File:Line {{maxSize, allocCount}...}" << std::endl;
+        for (auto &item : mPayload)
+        {
+            out << item.first;
+            item.second.log(out);
+            out << "\n";
+        }
+        ALOG("%s\n", out.str().c_str());
+        mPayload.clear();
+    }
+
+    void add(const std::source_location &location, size_t maxSize, size_t allocCount)
+    {
+        std::ostringstream out;
+        out << location.file_name() << ":" << location.line();
+        mPayload[out.str()].add(maxSize, allocCount);
+    }
+
+  private:
+    class UsageDataArray final
+    {
+      public:
+        UsageDataArray()  = default;
+        ~UsageDataArray() = default;
+
+        void add(size_t maxSize, size_t allocCount)
+        {
+            for (UsageData &data : mUsageData)
+            {
+                if (data.mMaxVectorSize == maxSize && data.mTotalAllocCount == allocCount)
+                {
+                    data.mRepeat++;
+                    return;
+                }
+            }
+            mUsageData.emplace_back(maxSize, allocCount, 1);
+        }
+
+        void log(std::ostringstream &out) const
+        {
+            out << "{";
+            for (const UsageData &data : mUsageData)
+            {
+                out << "{" << data.mMaxVectorSize << ", " << data.mTotalAllocCount << " }x"
+                    << data.mRepeat << ", ";
+            }
+            out << "}";
+        }
+
+      private:
+        struct UsageData
+        {
+            size_t mMaxVectorSize;
+            size_t mTotalAllocCount;
+            size_t mRepeat;
+        };
+        std::vector<UsageData> mUsageData;
+    };
+
+    std::unordered_map<std::string, UsageDataArray> mPayload;
+};
+
+extern angle::VectorUsageStatisticData *gVectorUsageStatisticData;
+
+template <class T, class Storage = std::vector<T>>
+class CVectorCapacityChangeDetector final
+{
+  public:
+    CVectorCapacityChangeDetector(Storage *storage, size_t *allocCount)
+        : mStorage(storage), mAllocCount(allocCount)
+    {
+        mCapacityBefore = mStorage->capacity();
+    }
+    ~CVectorCapacityChangeDetector()
+    {
+        if (mCapacityBefore != mStorage->capacity())
+        {
+            (*mAllocCount)++;
+        }
+    }
+
+  private:
+    Storage *mStorage;
+    size_t *mAllocCount;
+    size_t mCapacityBefore;
+};
+
+template <class T, class Storage = std::vector<T>>
+class CVector final
+{
+  public:
+    typedef typename std::vector<T>::iterator iterator;
+    typedef typename std::vector<T>::const_iterator const_iterator;
+    typedef typename std::vector<T>::reverse_iterator reverse_iterator;
+    typedef typename std::vector<T>::const_reverse_iterator const_reverse_iterator;
+    typedef typename std::vector<T>::reference reference;
+    typedef typename std::vector<T>::const_reference const_reference;
+    typedef typename std::vector<T>::size_type size_type;
+    typedef typename std::vector<T>::value_type value_type;
+
+    CVector(const std::source_location location = std::source_location::current())
+        : mSourceLocation(location)
+    {
+        mMaxSize    = 0;
+        mAllocCount = 0;
+    }
+    explicit CVector(size_type count,
+                     const std::source_location location = std::source_location::current())
+        : mStorage(count), mSourceLocation(location)
+    {
+        mMaxSize    = mStorage.size();
+        mAllocCount = 1;
+    }
+    CVector(size_type count,
+            const T &value,
+            const std::source_location location = std::source_location::current())
+        : mStorage(count, value), mSourceLocation(location)
+    {
+        mMaxSize    = mStorage.size();
+        mAllocCount = 1;
+    }
+    CVector(std::initializer_list<T> init,
+            const std::source_location location = std::source_location::current())
+        : mStorage(init), mSourceLocation(location)
+    {
+        mMaxSize    = mStorage.size();
+        mAllocCount = 1;
+    }
+    CVector(const CVector &other) : mStorage(other.mStorage), mSourceLocation(other.mSourceLocation)
+    {
+        mMaxSize    = mStorage.size();
+        mAllocCount = 1;
+    }
+    CVector(CVector &&other)
+        : mStorage(std::move(other.mStorage)), mSourceLocation(other.mSourceLocation)
+    {
+        mMaxSize    = mStorage.size();
+        mAllocCount = 1;
+    }
+
+    ~CVector()
+    {
+        if (mAllocCount > 1)
+        {
+            if (gVectorUsageStatisticData != nullptr)
+            {
+                gVectorUsageStatisticData->add(mSourceLocation, mMaxSize, mAllocCount);
+            }
+        }
+    }
+
+    CVector &operator=(const CVector &other)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        mStorage = other.mStorage;
+        mMaxSize = std::max(mMaxSize, mStorage.size());
+        return *this;
+    }
+    CVector &operator=(CVector &&other)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        mStorage = std::move(other.mStorage);
+        mMaxSize = std::max(mMaxSize, mStorage.size());
+        return *this;
+    }
+
+    Storage &storage() { return mStorage; }
+    const Storage &storage() const { return mStorage; }
+
+    bool empty() const { return mStorage.empty(); }
+    size_type size() const { return mStorage.size(); }
+    size_type max_size() const { return mStorage.max_size(); }
+    void reserve(size_t new_cap)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        mStorage.reserve(new_cap);
+    }
+    size_type capacity() const { return mStorage.capacity(); }
+
+    void assign(size_type count, const T &value)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        mStorage.assign(count, value);
+    }
+    template <class InputIt>
+    void assign(InputIt first, InputIt last)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        mStorage.assign(first, last);
+    }
+
+    reference at(size_type pos) { return mStorage.at(pos); }
+    const_reference at(size_type pos) const { return mStorage.at(pos); }
+    reference operator[](size_type pos) { return mStorage[pos]; }
+    const_reference operator[](size_type pos) const { return mStorage[pos]; }
+    reference front() { return mStorage.front(); }
+    const_reference front() const { return mStorage.front(); }
+    reference back() { return mStorage.back(); }
+    const_reference back() const { return mStorage.back(); }
+    T *data() { return mStorage.data(); }
+    const T *data() const { return mStorage.data(); }
+
+    iterator begin() { return mStorage.begin(); }
+    const_iterator begin() const { return mStorage.begin(); }
+    iterator end() { return mStorage.end(); }
+    const_iterator end() const { return mStorage.end(); }
+    reverse_iterator rbegin() { return mStorage.rbegin(); }
+    const_reverse_iterator rbegin() const { return mStorage.rbegin(); }
+    const_reverse_iterator crbegin() const noexcept { return mStorage.crbegin(); }
+    reverse_iterator rend() { return mStorage.rend(); }
+    const_reverse_iterator rend() const { return mStorage.rend(); }
+    const_reverse_iterator crend() const noexcept { return mStorage.crend(); }
+
+    void clear() { mStorage.clear(); }
+    template <class... Args>
+    iterator emplace(const_iterator pos, Args &&...args)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        iterator iter = mStorage.emplace(pos, args...);
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return iter;
+    }
+    iterator erase(iterator pos)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        return mStorage.erase(pos);
+    }
+    iterator erase(iterator first, iterator last)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        iterator it = mStorage.erase(first, last);
+        return it;
+    }
+    void push_back(const T &value)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        mStorage.push_back(value);
+        mMaxSize = std::max(mMaxSize, mStorage.size());
+    }
+    void push_back(T &&value)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        mStorage.push_back(std::move(value));
+        mMaxSize = std::max(mMaxSize, mStorage.size());
+    }
+    template <class... Args>
+    reference emplace_back(Args &&...args)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        reference ref = mStorage.emplace_back(std::forward<Args>(args)...);
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return ref;
+    }
+    template <class InputIt>
+    iterator insert(const_iterator pos, InputIt first, InputIt last)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        iterator iter = mStorage.insert(pos, first, last);
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return iter;
+    }
+    iterator insert(const_iterator pos, T &&value)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        iterator iter = mStorage.insert(pos, std::move(value));
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return iter;
+    }
+
+    void resize(size_type count)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        mMaxSize = std::max(mMaxSize, count);
+        mStorage.resize(count);
+    }
+    void resize(size_type count, const value_type &value)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        mMaxSize = std::max(mMaxSize, count);
+        mStorage.resize(count, value);
+    }
+    void pop_back()
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        mStorage.pop_back();
+    }
+    void swap(CVector &other)
+    {
+        CVectorCapacityChangeDetector<T> detector(&mStorage, &mAllocCount);
+        size_type t    = mMaxSize;
+        mMaxSize       = other.mMaxSize;
+        other.mMaxSize = t;
+    }
+
+  private:
+    Storage mStorage;
+    size_type mMaxSize;
+    size_t mAllocCount;
+    const std::source_location mSourceLocation;
+};
 
 template <class Iter>
 class WrapIter
