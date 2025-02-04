@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b17b1ec_81e61ff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T20:26:55Z",
+      "side": 1,
+      "message": "LGTM. I didn\u0027t realize the PLS tests were checking exact error strings, they should check only the enums IMO.",
+      "revId": "4363608801a978a3e7501ec9e78eae4140bf4005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
