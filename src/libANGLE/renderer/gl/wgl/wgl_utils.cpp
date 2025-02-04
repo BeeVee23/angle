@@ -33,9 +33,9 @@ PIXELFORMATDESCRIPTOR GetDefaultPixelFormatDescriptor()
     return pixelFormatDescriptor;
 }
 
-std::vector<int> GetDefaultPixelFormatAttributes(bool preservedSwap)
+angle::CVector<int> GetDefaultPixelFormatAttributes(bool preservedSwap)
 {
-    std::vector<int> attribs;
+    angle::CVector<int> attribs;
     attribs.push_back(WGL_DRAW_TO_WINDOW_ARB);
     attribs.push_back(TRUE);
 

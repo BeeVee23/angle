@@ -110,7 +110,7 @@ class FramebufferGL : public FramebufferImpl
     bool modifyInvalidateAttachmentsForEmulatedDefaultFBO(
         size_t count,
         const GLenum *attachments,
-        std::vector<GLenum> *modifiedAttachments) const;
+        angle::CVector<GLenum> *modifiedAttachments) const;
 
     angle::Result readPixelsRowByRow(const gl::Context *context,
                                      const gl::Rectangle &area,

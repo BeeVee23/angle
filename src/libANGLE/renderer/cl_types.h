@@ -25,7 +25,7 @@ class CLSamplerImpl;
 
 struct CLExtensions;
 
-using NameVersionVector = std::vector<cl_name_version>;
+using NameVersionVector = angle::CVector<cl_name_version>;
 
 }  // namespace rx
 

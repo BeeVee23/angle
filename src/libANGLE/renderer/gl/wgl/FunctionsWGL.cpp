@@ -38,7 +38,7 @@ static void GetWGLProcAddress(HMODULE glModule,
 template <typename T>
 static void GetWGLExtensionProcAddress(HMODULE glModule,
                                        PFNWGLGETPROCADDRESSPROC getProcAddressWGL,
-                                       const std::vector<std::string> &extensions,
+                                       const angle::CVector<std::string> &extensions,
                                        const std::string &extensionName,
                                        const std::string &procName,
                                        T *outProcAddress)

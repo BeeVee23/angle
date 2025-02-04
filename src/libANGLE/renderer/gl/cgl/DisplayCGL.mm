@@ -178,7 +178,7 @@ egl::Error DisplayCGL::initialize(egl::Display *display)
 
     {
         // TODO(cwallez) investigate which pixel format we want
-        std::vector<CGLPixelFormatAttribute> attribs;
+        angle::CVector<CGLPixelFormatAttribute> attribs;
         attribs.push_back(kCGLPFAOpenGLProfile);
         attribs.push_back(static_cast<CGLPixelFormatAttribute>(kCGLOGLPVersion_3_2_Core));
         attribs.push_back(kCGLPFAAllowOfflineRenderers);
