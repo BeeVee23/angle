@@ -33,6 +33,24 @@
       "message": "@a.dean1@samsung.com - Does this change impact your capture replay PR?\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6102105\n\nSeems C/R uses `angle::GetEntryPointName(entryPoint)` - example:\n```\nconst char *CallCapture::name() const\n{\n    if (customFunctionName.empty())\n    {\n        ASSERT(entryPoint !\u003d EntryPoint::Invalid);\n        return angle::GetEntryPointName(entryPoint);\n    }\n    else\n    {\n        return customFunctionName.c_str();\n    }\n}\n```",
       "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525db744_23faac06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-04T17:08:52Z",
+      "side": 1,
+      "message": "Yes this heavily impacts my capture/replay tool. Please do not upload this.",
+      "parentUuid": "2f5b681c_b19ba64d",
+      "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
