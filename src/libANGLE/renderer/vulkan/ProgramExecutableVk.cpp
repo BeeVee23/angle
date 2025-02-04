@@ -199,7 +199,7 @@ void GetPipelineCacheData(ContextVk *contextVk,
 
     if (contextVk->getFeatures().enablePipelineCacheDataCompression.enabled)
     {
-        std::vector<uint8_t> pipelineCacheData(pipelineCacheSize);
+        angle::CVector<uint8_t> pipelineCacheData(pipelineCacheSize);
         result = pipelineCache.getCacheData(contextVk->getDevice(), &pipelineCacheSize,
                                             pipelineCacheData.data());
         if (result != VK_SUCCESS && result != VK_INCOMPLETE)
@@ -729,9 +729,10 @@ void ProgramExecutableVk::reset(ContextVk *contextVk)
     }
 }
 
-angle::Result ProgramExecutableVk::initializePipelineCache(vk::ErrorContext *context,
-                                                           bool compressed,
-                                                           const std::vector<uint8_t> &pipelineData)
+angle::Result ProgramExecutableVk::initializePipelineCache(
+    vk::ErrorContext *context,
+    bool compressed,
+    const angle::CVector<uint8_t> &pipelineData)
 {
     ASSERT(!mPipelineCache.valid());
 
@@ -802,7 +803,7 @@ angle::Result ProgramExecutableVk::load(ContextVk *contextVk,
         size_t compressedPipelineDataSize = 0;
         stream->readInt<size_t>(&compressedPipelineDataSize);
 
-        std::vector<uint8_t> compressedPipelineData(compressedPipelineDataSize);
+        angle::CVector<uint8_t> compressedPipelineData(compressedPipelineDataSize);
         if (compressedPipelineDataSize > 0)
         {
             bool compressedData = false;
