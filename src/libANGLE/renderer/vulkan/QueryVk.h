@@ -71,7 +71,7 @@ class QueryVk : public QueryImpl
     vk::Shared<vk::QueryHelper> mQueryHelper;
     // Used for queries that may end up with multiple outstanding query helper objects as they end
     // and begin again with render passes.
-    std::vector<vk::Shared<vk::QueryHelper>> mStashedQueryHelpers;
+    angle::CVector<vk::Shared<vk::QueryHelper>> mStashedQueryHelpers;
     // An additional query used for TimeElapsed (begin), as it is implemented using Timestamp.
     vk::QueryHelper mQueryHelperTimeElapsedBegin;
     // Used with TransformFeedbackPrimitivesWritten when transform feedback is emulated.

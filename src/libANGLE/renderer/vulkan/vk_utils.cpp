@@ -299,7 +299,7 @@ const char *VulkanResultString(VkResult result)
     }
 }
 
-bool GetAvailableValidationLayers(const std::vector<VkLayerProperties> &layerProps,
+bool GetAvailableValidationLayers(const angle::CVector<VkLayerProperties> &layerProps,
                                   bool mustHaveLayers,
                                   VulkanLayerVector *enabledLayerNames)
 {
@@ -1902,11 +1902,11 @@ EGLenum ConvertVkFixedRateToEGLFixedRate(
     }
 }
 
-std::vector<EGLint> ConvertCompressionFlagsToEGLFixedRate(
+angle::CVector<EGLint> ConvertCompressionFlagsToEGLFixedRate(
     VkImageCompressionFixedRateFlagsEXT imageCompressionFixedRateFlags,
     size_t rateSize)
 {
-    std::vector<EGLint> EGLRates;
+    angle::CVector<EGLint> EGLRates;
 
     for (size_t bit : angle::BitSet<32>(imageCompressionFixedRateFlags))
     {

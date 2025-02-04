@@ -983,10 +983,11 @@ constexpr size_t kSubpassFastVectorSize = 2;
 template <typename T>
 using SubpassVector = angle::FastVector<T, kSubpassFastVectorSize>;
 
-void InitializeUnresolveSubpassDependencies(const SubpassVector<VkSubpassDescription2> &subpassDesc,
-                                            bool unresolveColor,
-                                            bool unresolveDepthStencil,
-                                            std::vector<VkSubpassDependency2> *subpassDependencies)
+void InitializeUnresolveSubpassDependencies(
+    const SubpassVector<VkSubpassDescription2> &subpassDesc,
+    bool unresolveColor,
+    bool unresolveDepthStencil,
+    angle::CVector<VkSubpassDependency2> *subpassDependencies)
 {
     ASSERT(subpassDesc.size() >= 2);
     ASSERT(unresolveColor || unresolveDepthStencil);
@@ -1122,7 +1123,7 @@ void InitializeDefaultSubpassSelfDependencies(
     ErrorContext *context,
     const RenderPassDesc &desc,
     uint32_t subpassIndex,
-    std::vector<VkSubpassDependency2> *subpassDependencies)
+    angle::CVector<VkSubpassDependency2> *subpassDependencies)
 {
     Renderer *renderer = context->getRenderer();
     const bool hasRasterizationOrderAttachmentAccess =
@@ -1356,7 +1357,7 @@ angle::Result CreateRenderPass1(ErrorContext *context,
     }
 
     // Convert subpass dependencies to VkSubpassDependency.
-    std::vector<VkSubpassDependency> subpassDependencies(createInfo.dependencyCount);
+    angle::CVector<VkSubpassDependency> subpassDependencies(createInfo.dependencyCount);
     for (uint32_t index = 0; index < createInfo.dependencyCount; ++index)
     {
         ToSubpassDependency1(createInfo.pDependencies[index], &subpassDependencies[index]);
@@ -1922,7 +1923,7 @@ using PipelineStateBitSet   = angle::BitSetArray<angle::EnumSize<PipelineState>(
 }
 
 [[maybe_unused]] PipelineStateBitSet GetCommonPipelineState(
-    const std::vector<UnpackedPipelineState> &pipelines)
+    const angle::CVector<UnpackedPipelineState> &pipelines)
 {
     PipelineStateBitSet commonState;
     commonState.set();
@@ -2575,7 +2576,7 @@ void DumpPipelineCacheGraph(
     uint32_t descId      = 0;
 
     // Unpack pipeline states
-    std::vector<UnpackedPipelineState> pipelines(cache.size());
+    angle::CVector<UnpackedPipelineState> pipelines(cache.size());
     for (const auto &descAndPipeline : cache)
     {
         UnpackPipelineState(descAndPipeline.first, kSubset, &pipelines[descId++]);
@@ -2669,7 +2670,7 @@ void DumpPipelineCacheGraph(
     {
         const GraphicsPipelineDesc &desc     = descAndPipeline.first;
         const PipelineHelper &pipelineHelper = descAndPipeline.second;
-        const std::vector<GraphicsPipelineTransition> &transitions =
+        const angle::CVector<GraphicsPipelineTransition> &transitions =
             pipelineHelper.getTransitions();
 
         for (const GraphicsPipelineTransition &transition : transitions)
@@ -3280,7 +3281,8 @@ size_t ComputePipelineDesc::hash() const
 bool ComputePipelineDesc::keyEqual(const ComputePipelineDesc &other) const
 {
     return mPipelineOptions.permutationIndex == other.getPipelineOptions().permutationIndex &&
-           mConstantIds == other.getConstantIds() && mConstants == other.getConstants();
+           mConstantIds.storage() == other.getConstantIds().storage() &&
+           mConstants.storage() == other.getConstants().storage();
 }
 
 // GraphicsPipelineDesc implementation.
@@ -7086,9 +7088,10 @@ void SharedCacheKeyManager<SharedCacheKeyT>::addKey(const SharedCacheKeyT &key)
     ASSERT(mSharedCacheKeys.size() == mEmptySlotBits.size() * kSlotBitCount);
     if (!mEmptySlotBits.empty())
     {
-        // On first insertion, let std::vector allocate a single entry for minimal memory overhead,
-        // since this is the most common usage case. If that exceeds, reserve a larger chunk to
-        // avoid storage reallocation for efficiency (enough storage enough for 512 cache entries).
+        // On first insertion, let angle::CVector allocate a single entry for minimal memory
+        // overhead, since this is the most common usage case. If that exceeds, reserve a larger
+        // chunk to avoid storage reallocation for efficiency (enough storage enough for 512 cache
+        // entries).
         mEmptySlotBits.reserve(8);
     }
     mEmptySlotBits.emplace_back(0xFFFFFFFE);
@@ -7274,6 +7277,7 @@ T *UpdateDescriptorSetsBuilder::DescriptorInfoAllocator<T>::allocate(uint32_t co
         // If we have reached capacity, grow the storage
         mVectorCapacity = std::max(count, mVectorCapacity);
         mDescriptorInfos.emplace_back();
+        mDescriptorInfos.back().setSourceLocationName("DescriptorInfoAllocator::mDescriptorInfos");
         mDescriptorInfos.back().reserve(mVectorCapacity);
         mCurrentVector = mDescriptorInfos.end() - 1;
     }
@@ -7288,11 +7292,12 @@ T *UpdateDescriptorSetsBuilder::DescriptorInfoAllocator<T>::allocate(uint32_t co
 uint32_t UpdateDescriptorSetsBuilder::WriteDescriptorSetAllocator::updateDescriptorSetsAndClear(
     VkDevice device)
 {
-    std::deque<std::vector<VkWriteDescriptorSet>>::iterator end = mCurrentVector + 1;
-    for (std::deque<std::vector<VkWriteDescriptorSet>>::iterator iter = mDescriptorInfos.begin();
+    uint32_t totalSize                                             = 0;
+    std::deque<angle::CVector<VkWriteDescriptorSet>>::iterator end = mCurrentVector + 1;
+    for (std::deque<angle::CVector<VkWriteDescriptorSet>>::iterator iter = mDescriptorInfos.begin();
          iter != end; ++iter)
     {
-        std::vector<VkWriteDescriptorSet> &vector = *iter;
+        angle::CVector<VkWriteDescriptorSet> &vector = *iter;
         if (!vector.empty())
         {
             vkUpdateDescriptorSets(device, static_cast<uint32_t>(vector.size()), vector.data(), 0,
@@ -7907,7 +7912,7 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
         vk::AddToPNextChain(&subpassDesc.back(), &fragmentShadingRateAttachmentInfo);
     }
 
-    std::vector<VkSubpassDependency2> subpassDependencies;
+    angle::CVector<VkSubpassDependency2> subpassDependencies;
     if (hasUnresolveAttachments)
     {
         vk::InitializeUnresolveSubpassDependencies(
