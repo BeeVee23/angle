@@ -77,7 +77,7 @@ static inline SupportRequirement VersionOnly(GLuint major, GLuint minor)
 }
 
 // supported = any one of sets in exts
-static inline SupportRequirement ExtsOnly(const std::vector<std::string> &exts)
+static inline SupportRequirement ExtsOnly(const angle::CVector<std::string> &exts)
 {
     SupportRequirement requirement;
     requirement.version.major = 0;
@@ -93,13 +93,13 @@ static inline SupportRequirement ExtsOnly(const std::vector<std::string> &exts)
 // supported = ext
 static inline SupportRequirement ExtsOnly(const std::string &ext)
 {
-    return ExtsOnly(std::vector<std::string>({ext}));
+    return ExtsOnly(angle::CVector<std::string>({ext}));
 }
 
 // supported = ext1 || ext2
 static inline SupportRequirement ExtsOnly(const std::string &ext1, const std::string &ext2)
 {
-    return ExtsOnly(std::vector<std::string>({ext1, ext2}));
+    return ExtsOnly(angle::CVector<std::string>({ext1, ext2}));
 }
 
 // supported = true

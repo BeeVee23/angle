@@ -346,7 +346,7 @@ static bool MeetsRequirements(const FunctionsGL *functions,
                               const nativegl::SupportRequirement &requirements)
 {
     bool hasRequiredExtensions = false;
-    for (const std::vector<std::string> &exts : requirements.requiredExtensions)
+    for (const angle::CVector<std::string> &exts : requirements.requiredExtensions)
     {
         bool hasAllExtensionsInSet = true;
         for (const std::string &extension : exts)
@@ -585,7 +585,7 @@ static gl::TextureCaps GenerateTextureFormatCaps(const FunctionsGL *functions,
 
         if (numSamples > 0)
         {
-            std::vector<GLint> samples(numSamples);
+            angle::CVector<GLint> samples(numSamples);
             functions->getInternalformativ(GL_RENDERBUFFER, queryInternalFormat, GL_SAMPLES,
                                            static_cast<GLsizei>(samples.size()), &samples[0]);
 
@@ -3178,13 +3178,14 @@ angle::Result ShouldApplyLastRowPaddingWorkaround(ContextGL *contextGL,
     return angle::Result::Continue;
 }
 
-std::vector<ContextCreationTry> GenerateContextCreationToTry(EGLint requestedType, bool isMesaGLX)
+angle::CVector<ContextCreationTry> GenerateContextCreationToTry(EGLint requestedType,
+                                                                bool isMesaGLX)
 {
     using Type                         = ContextCreationTry::Type;
     constexpr EGLint kPlatformOpenGL   = EGL_PLATFORM_ANGLE_TYPE_OPENGL_ANGLE;
     constexpr EGLint kPlatformOpenGLES = EGL_PLATFORM_ANGLE_TYPE_OPENGLES_ANGLE;
 
-    std::vector<ContextCreationTry> contextsToTry;
+    angle::CVector<ContextCreationTry> contextsToTry;
 
     if (requestedType == EGL_PLATFORM_ANGLE_TYPE_DEFAULT_ANGLE || requestedType == kPlatformOpenGL)
     {

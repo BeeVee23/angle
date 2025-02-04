@@ -64,7 +64,7 @@ class BufferNULL : public BufferImpl
     const uint8_t *getDataPtr() const;
 
   private:
-    std::vector<uint8_t> mData;
+    angle::CVector<uint8_t> mData;
 
     AllocationTrackerNULL *mAllocationTracker;
 };
