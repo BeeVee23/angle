@@ -857,12 +857,12 @@ class ComputePipelineDesc final
         return reinterpret_cast<const T *>(this);
     }
 
-    std::vector<uint32_t> getConstantIds() const { return mConstantIds; }
-    std::vector<uint32_t> getConstants() const { return mConstants; }
+    angle::CVector<uint32_t> getConstantIds() const { return mConstantIds; }
+    angle::CVector<uint32_t> getConstants() const { return mConstants; }
     ComputePipelineOptions getPipelineOptions() const { return mPipelineOptions; }
 
   private:
-    std::vector<uint32_t> mConstantIds, mConstants;
+    angle::CVector<uint32_t> mConstantIds, mConstants;
     ComputePipelineOptions mPipelineOptions = {};
     char mPadding[7]                        = {};
 };
@@ -1611,7 +1611,7 @@ class PipelineHelper final : public Resource
                        const GraphicsPipelineDesc *desc,
                        PipelineHelper *pipeline);
 
-    const std::vector<GraphicsPipelineTransition> getTransitions() const { return mTransitions; }
+    const angle::CVector<GraphicsPipelineTransition> getTransitions() const { return mTransitions; }
 
     void setComputePipeline(Pipeline &&pipeline, CacheLookUpFeedback feedback)
     {
@@ -1635,7 +1635,7 @@ class PipelineHelper final : public Resource
   private:
     void reset();
 
-    std::vector<GraphicsPipelineTransition> mTransitions;
+    angle::CVector<GraphicsPipelineTransition> mTransitions;
     Pipeline mPipeline;
     CacheLookUpFeedback mCacheLookUpFeedback           = CacheLookUpFeedback::None;
     CacheLookUpFeedback mMonolithicCacheLookUpFeedback = CacheLookUpFeedback::None;
@@ -2291,7 +2291,7 @@ class SharedCacheKeyManager
     static constexpr size_t kInvalidSlot  = -1;
     static constexpr size_t kSlotBitCount = 64;
     using SlotBitMask                     = angle::BitSet64<kSlotBitCount>;
-    std::vector<SlotBitMask> mEmptySlotBits;
+    angle::CVector<SlotBitMask> mEmptySlotBits;
 };
 
 using FramebufferCacheManager   = SharedCacheKeyManager<SharedFramebufferCacheKey>;
@@ -2996,14 +2996,14 @@ class UpdateDescriptorSetsBuilder final : angle::NonCopyable
 
   private:
     template <typename T, const T *VkWriteDescriptorSet::*pInfo>
-    T *allocDescriptorInfos(std::vector<T> *descriptorVector, size_t count);
+    T *allocDescriptorInfos(angle::CVector<T> *descriptorVector, size_t count);
     template <typename T, const T *VkWriteDescriptorSet::*pInfo>
-    void growDescriptorCapacity(std::vector<T> *descriptorVector, size_t newSize);
+    void growDescriptorCapacity(angle::CVector<T> *descriptorVector, size_t newSize);
 
-    std::vector<VkDescriptorBufferInfo> mDescriptorBufferInfos;
-    std::vector<VkDescriptorImageInfo> mDescriptorImageInfos;
-    std::vector<VkWriteDescriptorSet> mWriteDescriptorSets;
-    std::vector<VkBufferView> mBufferViews;
+    angle::CVector<VkDescriptorBufferInfo> mDescriptorBufferInfos;
+    angle::CVector<VkDescriptorImageInfo> mDescriptorImageInfos;
+    angle::CVector<VkWriteDescriptorSet> mWriteDescriptorSets;
+    angle::CVector<VkBufferView> mBufferViews;
 };
 
 }  // namespace rx
