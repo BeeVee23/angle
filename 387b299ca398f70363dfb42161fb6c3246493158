@@ -3,6 +3,167 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67506057_7c7464ae",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T20:59:03Z",
+      "side": 1,
+      "message": "Should this be in an else block?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 57
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407689f4_17e10833",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T20:59:03Z",
+      "side": 1,
+      "message": "Same for this, two setupDraw calls looks wrong too.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 68
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40563b4_ddb9199b",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T20:59:03Z",
+      "side": 1,
+      "message": "The index type will need to be based on the `vertexOrIndexCount`. Over 16-bit max will require unsigned int indices.",
+      "range": {
+        "startLine": 1053,
+        "startChar": 0,
+        "endLine": 1053,
+        "endChar": 65
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81211bf_6018f87a",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T20:59:03Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to check for null indices. It\u0027s expected to just crash if the user does a draw call with no buffer and an invalid pointer.\n\nIf you\u0027re using it as a proxy for DrawArrays vs DrawElements, `drawElementsTypeOrInvalid` should be able to differentiate everything. `gl::DrawElementsType::InvalidEnum` means it\u0027s a DrawArrays call.",
+      "range": {
+        "startLine": 115,
+        "startChar": 39,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512412b3_ee8c6ffb",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T20:59:03Z",
+      "side": 1,
+      "message": "Same for this check",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 19
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1877995_130b0de4",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T20:59:03Z",
+      "side": 1,
+      "message": "I think these changes can be skipped, `GetVertexRangeInfo` checks the draw elements type and does this logic.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 9
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d614d84d_5d14b78f",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T20:59:03Z",
+      "side": 1,
+      "message": "These caching variables need to be reset in all other code paths that write to `mStreamingIndexBuffer`, if there is another draw that is not a drawArrays with line loop then the data in the buffer may be overwritten but these caching variables will still be set.\n\nMight not be worth doing the tracking at all right now.",
+      "range": {
+        "startLine": 292,
+        "startChar": 12,
+        "endLine": 293,
+        "endChar": 98
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "008d7f13_1e331163",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 7
@@ -99,6 +260,29 @@
           ]
         }
       ],
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d0cabd_5b9ffc4a",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T20:59:03Z",
+      "side": 1,
+      "message": "nit: can be removed.",
+      "range": {
+        "startLine": 311,
+        "startChar": 76,
+        "endLine": 312,
+        "endChar": 18
+      },
       "revId": "387b299ca398f70363dfb42161fb6c3246493158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
