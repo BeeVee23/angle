@@ -63,6 +63,64 @@
       },
       "revId": "76a92861f871d8097c1081ffe8451e354e0d2fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb3cb855_2ce1de64",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3902,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T16:34:03Z",
+      "side": 1,
+      "message": "Looks like things were being initialized out of order. Can you move the code I referenced instead?",
+      "parentUuid": "d9a42b6e_c7abded3",
+      "range": {
+        "startLine": 3902,
+        "startChar": 54,
+        "endLine": 3902,
+        "endChar": 94
+      },
+      "revId": "76a92861f871d8097c1081ffe8451e354e0d2fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af213e54_1621b242",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4015,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T16:34:03Z",
+      "side": 1,
+      "message": "ref",
+      "revId": "76a92861f871d8097c1081ffe8451e354e0d2fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9181d26b_c0f12e33",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4056,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-04T16:34:03Z",
+      "side": 1,
+      "message": "Could you move this to `ref`.",
+      "revId": "76a92861f871d8097c1081ffe8451e354e0d2fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
