@@ -584,7 +584,7 @@ angle::Result CLProgramVk::getInfo(cl::ProgramInfo name,
     size_t copySize            = 0u;
     unsigned char **outputBins = reinterpret_cast<unsigned char **>(value);
     std::string kernelNamesList;
-    std::vector<size_t> vBinarySizes;
+    angle::CVector<size_t> vBinarySizes;
 
     switch (name)
     {
@@ -887,8 +887,8 @@ bool CLProgramVk::buildInternal(const cl::DevicePtrs &devices,
                 case BuildType::LINK:
                 {
                     ScopedClspvContext clspvCtx;
-                    std::vector<size_t> vSizes;
-                    std::vector<const char *> vBins;
+                    angle::CVector<size_t> vSizes;
+                    angle::CVector<const char *> vBins;
                     const LinkPrograms &linkPrograms = LinkProgramsList.at(i);
                     for (const CLProgramVk::DeviceProgramData *linkProgramData : linkPrograms)
                     {
