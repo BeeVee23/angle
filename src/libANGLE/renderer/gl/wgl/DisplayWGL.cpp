@@ -258,7 +258,7 @@ egl::Error DisplayWGL::initializeImpl(egl::Display *display)
 
     if (mFunctionsWGL->choosePixelFormatARB)
     {
-        std::vector<int> attribs = wgl::GetDefaultPixelFormatAttributes(false);
+        angle::CVector<int> attribs = wgl::GetDefaultPixelFormatAttributes(false);
 
         UINT matchingFormats = 0;
         mFunctionsWGL->choosePixelFormatARB(mDeviceContext, &attribs[0], nullptr, 1u, &mPixelFormat,
@@ -833,7 +833,7 @@ HGLRC DisplayWGL::initializeContextAttribs(const egl::AttributeMap &eglAttribute
 
 HGLRC DisplayWGL::createContextAttribs(const gl::Version &version, int profileMask) const
 {
-    std::vector<int> attribs;
+    angle::CVector<int> attribs;
 
     if (mHasWGLCreateContextRobustness)
     {

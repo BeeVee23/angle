@@ -18,10 +18,353 @@
 #include <array>
 #include <cstring>
 #include <initializer_list>
+#include <iostream>
 #include <iterator>
+#include <source_location>
+#include <string>
+#include <unordered_map>
+#include <vector>
 
 namespace angle
 {
+class VectorUsageStatisticData final
+{
+  public:
+    VectorUsageStatisticData() = default;
+    ~VectorUsageStatisticData() { ASSERT(mPayload.empty()); }
+
+    void log()
+    {
+        ALOG("File:Line {{maxSize, allocCount} x repeatCount ... }\n");
+        for (auto &item : mPayload)
+        {
+            std::ostringstream out;
+            out << item.first;
+            item.second.log(out);
+            ALOG("%s\n", out.str().c_str());
+        }
+        mPayload.clear();
+    }
+
+    void add(const std::string &location, size_t maxSize, size_t allocCount)
+    {
+        mPayload[location].add(maxSize, allocCount);
+    }
+
+  private:
+    class UsageDataArray final
+    {
+      public:
+        UsageDataArray()  = default;
+        ~UsageDataArray() = default;
+
+        void add(size_t maxSize, size_t allocCount)
+        {
+            for (UsageData &data : mUsageData)
+            {
+                if (data.mMaxVectorSize == maxSize && data.mTotalAllocCount == allocCount)
+                {
+                    data.mRepeat++;
+                    return;
+                }
+            }
+            mUsageData.emplace_back(maxSize, allocCount, 1);
+        }
+
+        void log(std::ostringstream &out) const
+        {
+            out << "{";
+            for (const UsageData &data : mUsageData)
+            {
+                out << "{" << data.mMaxVectorSize << ", " << data.mTotalAllocCount << " }x"
+                    << data.mRepeat << ", ";
+            }
+            out << "}";
+        }
+
+      private:
+        struct UsageData
+        {
+            size_t mMaxVectorSize;
+            size_t mTotalAllocCount;
+            size_t mRepeat;
+        };
+        std::vector<UsageData> mUsageData;
+    };
+
+    std::unordered_map<std::string, UsageDataArray> mPayload;
+};
+
+extern angle::VectorUsageStatisticData *gVectorUsageStatisticData;
+
+template <class T, class Storage = std::vector<T>>
+class CVector final
+{
+    class CVectorCapacityChangeDetector final
+    {
+      public:
+        CVectorCapacityChangeDetector(CVector<T, Storage> *vector) : pCVector(vector)
+        {
+            mCapacityBefore = pCVector->capacity();
+        }
+        ~CVectorCapacityChangeDetector()
+        {
+            if (mCapacityBefore != pCVector->capacity() && !pCVector->empty())
+            {
+                pCVector->mAllocCount++;
+            }
+        }
+
+      private:
+        CVector<T, Storage> *pCVector;
+        size_t mCapacityBefore;
+    };
+
+  public:
+    typedef typename std::vector<T>::iterator iterator;
+    typedef typename std::vector<T>::const_iterator const_iterator;
+    typedef typename std::vector<T>::reverse_iterator reverse_iterator;
+    typedef typename std::vector<T>::const_reverse_iterator const_reverse_iterator;
+    typedef typename std::vector<T>::reference reference;
+    typedef typename std::vector<T>::const_reference const_reference;
+    typedef typename std::vector<T>::size_type size_type;
+    typedef typename std::vector<T>::value_type value_type;
+
+    CVector(const std::source_location location = std::source_location::current())
+    {
+        mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
+        mMaxSize        = 0;
+        mAllocCount     = 0;
+    }
+    explicit CVector(size_type count,
+                     const std::source_location location = std::source_location::current())
+        : mStorage(count)
+    {
+        mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
+        mMaxSize        = mStorage.size();
+        mAllocCount     = 1;
+    }
+    CVector(size_type count,
+            const T &value,
+            const std::source_location location = std::source_location::current())
+        : mStorage(count, value)
+    {
+        mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
+        mMaxSize        = mStorage.size();
+        mAllocCount     = 1;
+    }
+    template <class InputIt>
+    CVector(InputIt first,
+            InputIt last,
+            const std::source_location location = std::source_location::current())
+        : mStorage(first, last)
+    {
+        mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
+        mMaxSize        = mStorage.size();
+        mAllocCount     = 1;
+    }
+
+    CVector(std::initializer_list<T> init,
+            const std::source_location location = std::source_location::current())
+        : mStorage(init)
+    {
+        mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
+        mMaxSize        = mStorage.size();
+        mAllocCount     = 1;
+    }
+    CVector(const CVector &other) : mStorage(other.mStorage), mSourceLocation(other.mSourceLocation)
+    {
+        mMaxSize    = mStorage.size();
+        mAllocCount = 1;
+    }
+    CVector(CVector &&other)
+        : mStorage(std::move(other.mStorage)), mSourceLocation(other.mSourceLocation)
+    {
+        mMaxSize    = mStorage.size();
+        mAllocCount = 1;
+        other.registerAllocCount();
+    }
+
+    ~CVector() { registerAllocCount(); }
+
+    CVector &operator=(const CVector &other)
+    {
+        registerAllocCount();
+        mStorage    = other.mStorage;
+        mMaxSize    = std::max(mMaxSize, mStorage.size());
+        mAllocCount = 1;
+        return *this;
+    }
+    CVector &operator=(CVector &&other)
+    {
+        registerAllocCount();
+        other.registerAllocCount();
+        mStorage    = std::move(other.mStorage);
+        mMaxSize    = std::max(mMaxSize, mStorage.size());
+        mAllocCount = 1;
+        return *this;
+    }
+
+    Storage &storage() { return mStorage; }
+    const Storage &storage() const { return mStorage; }
+    void setSourceLocationName(const std::string &locationName) { mSourceLocation = locationName; }
+
+    bool empty() const { return mStorage.empty(); }
+    size_type size() const { return mStorage.size(); }
+    size_type max_size() const { return mStorage.max_size(); }
+    void reserve(size_t new_cap)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        mStorage.reserve(new_cap);
+    }
+    size_type capacity() const { return mStorage.capacity(); }
+
+    void assign(size_type count, const T &value)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        mStorage.assign(count, value);
+    }
+    template <class InputIt>
+    void assign(InputIt first, InputIt last)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        mStorage.assign(first, last);
+    }
+
+    reference at(size_type pos) { return mStorage.at(pos); }
+    const_reference at(size_type pos) const { return mStorage.at(pos); }
+    reference operator[](size_type pos) { return mStorage[pos]; }
+    const_reference operator[](size_type pos) const { return mStorage[pos]; }
+    reference front() { return mStorage.front(); }
+    const_reference front() const { return mStorage.front(); }
+    reference back() { return mStorage.back(); }
+    const_reference back() const { return mStorage.back(); }
+    T *data() { return mStorage.data(); }
+    const T *data() const { return mStorage.data(); }
+
+    iterator begin() { return mStorage.begin(); }
+    const_iterator begin() const { return mStorage.begin(); }
+    const_iterator cbegin() const { return mStorage.cbegin(); }
+    iterator end() { return mStorage.end(); }
+    const_iterator end() const { return mStorage.end(); }
+    const_iterator cend() const { return mStorage.cend(); }
+    reverse_iterator rbegin() { return mStorage.rbegin(); }
+    const_reverse_iterator rbegin() const { return mStorage.rbegin(); }
+    const_reverse_iterator crbegin() const noexcept { return mStorage.crbegin(); }
+    reverse_iterator rend() { return mStorage.rend(); }
+    const_reverse_iterator rend() const { return mStorage.rend(); }
+    const_reverse_iterator crend() const noexcept { return mStorage.crend(); }
+
+    void clear() { mStorage.clear(); }
+    template <class... Args>
+    iterator emplace(const_iterator pos, Args &&...args)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        iterator iter = mStorage.emplace(pos, args...);
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return iter;
+    }
+    iterator erase(iterator pos)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        return mStorage.erase(pos);
+    }
+    iterator erase(const_iterator pos)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        return mStorage.erase(pos);
+    }
+    iterator erase(iterator first, iterator last)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        iterator it = mStorage.erase(first, last);
+        return it;
+    }
+    void push_back(const T &value)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        mStorage.push_back(value);
+        mMaxSize = std::max(mMaxSize, mStorage.size());
+    }
+    void push_back(T &&value)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        mStorage.push_back(std::move(value));
+        mMaxSize = std::max(mMaxSize, mStorage.size());
+    }
+    template <class... Args>
+    reference emplace_back(Args &&...args)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        reference ref = mStorage.emplace_back(std::forward<Args>(args)...);
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return ref;
+    }
+    template <class InputIt>
+    iterator insert(const_iterator pos, InputIt first, InputIt last)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        iterator iter = mStorage.insert(pos, first, last);
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return iter;
+    }
+    iterator insert(const_iterator pos, T &&value)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        iterator iter = mStorage.insert(pos, std::move(value));
+        mMaxSize      = std::max(mMaxSize, mStorage.size());
+        return iter;
+    }
+
+    void resize(size_type count)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        mMaxSize = std::max(mMaxSize, count);
+        mStorage.resize(count);
+    }
+    void resize(size_type count, const value_type &value)
+    {
+        CVectorCapacityChangeDetector detector(this);
+        mMaxSize = std::max(mMaxSize, count);
+        mStorage.resize(count, value);
+    }
+    void pop_back()
+    {
+        CVectorCapacityChangeDetector detector(this);
+        mStorage.pop_back();
+    }
+    void swap(CVector &other)
+    {
+        mStorage.swap(other.mStorage);
+
+        size_type t    = mMaxSize;
+        mMaxSize       = other.mMaxSize;
+        other.mMaxSize = t;
+
+        t                 = mAllocCount;
+        mAllocCount       = other.mAllocCount;
+        other.mAllocCount = t;
+    }
+
+    void registerAllocCount()
+    {
+        if (mAllocCount > 1)
+        {
+            if (gVectorUsageStatisticData != nullptr)
+            {
+                gVectorUsageStatisticData->add(mSourceLocation, mMaxSize, mAllocCount);
+            }
+        }
+        mMaxSize    = 0;
+        mAllocCount = 0;
+    }
+
+  private:
+    Storage mStorage;
+    size_type mMaxSize;
+    size_t mAllocCount;
+    std::string mSourceLocation;
+};
 
 template <class Iter>
 class WrapIter
@@ -100,16 +443,24 @@ class FastVector final
     // This class does not call destructors when resizing down (for performance reasons).
     static_assert(std::is_trivially_destructible_v<value_type>);
 
-    FastVector();
-    FastVector(size_type count, const value_type &value);
-    FastVector(size_type count);
+    FastVector(const std::source_location location = std::source_location::current());
+    FastVector(size_type count,
+               const value_type &value,
+               const std::source_location location = std::source_location::current());
+    FastVector(size_type count,
+               const std::source_location location = std::source_location::current());
 
-    FastVector(const FastVector<T, N, Storage> &other);
-    FastVector(FastVector<T, N, Storage> &&other);
-    FastVector(std::initializer_list<value_type> init);
+    FastVector(const FastVector<T, N, Storage> &other,
+               const std::source_location location = std::source_location::current());
+    FastVector(FastVector<T, N, Storage> &&other,
+               const std::source_location location = std::source_location::current());
+    FastVector(std::initializer_list<value_type> init,
+               const std::source_location location = std::source_location::current());
 
     template <class InputIt, std::enable_if_t<!std::is_integral<InputIt>::value, bool> = true>
-    FastVector(InputIt first, InputIt last);
+    FastVector(InputIt first,
+               InputIt last,
+               const std::source_location location = std::source_location::current());
 
     FastVector<T, N, Storage> &operator=(const FastVector<T, N, Storage> &other);
     FastVector<T, N, Storage> &operator=(FastVector<T, N, Storage> &&other);
@@ -179,10 +530,27 @@ class FastVector final
     bool uses_fixed_storage() const;
     void resize_impl(size_type count);
 
+    void registerAllocCount()
+    {
+        if (mAllocCount > 1)
+        {
+            if (gVectorUsageStatisticData != nullptr)
+            {
+                gVectorUsageStatisticData->add(mSourceLocation, mMaxSize, mAllocCount);
+            }
+        }
+        mMaxSize    = 0;
+        mAllocCount = 0;
+    }
+
     Storage mFixedStorage;
     pointer mData           = mFixedStorage.data();
     size_type mSize         = 0;
     size_type mReservedSize = N;
+
+    size_type mMaxSize;
+    size_t mAllocCount;
+    std::string mSourceLocation;
 };
 
 template <class T, size_t N, class StorageN, size_t M, class StorageM>
@@ -204,49 +572,77 @@ ANGLE_INLINE bool FastVector<T, N, Storage>::uses_fixed_storage() const
 }
 
 template <class T, size_t N, class Storage>
-FastVector<T, N, Storage>::FastVector()
-{}
+FastVector<T, N, Storage>::FastVector(const std::source_location location)
+    : mMaxSize(0), mAllocCount(0)
+{
+    mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
+}
 
 template <class T, size_t N, class Storage>
-FastVector<T, N, Storage>::FastVector(size_type count, const value_type &value)
+FastVector<T, N, Storage>::FastVector(size_type count,
+                                      const value_type &value,
+                                      const std::source_location location)
+    : mMaxSize(0), mAllocCount(0)
 {
     ensure_capacity(count);
     mSize = count;
     std::fill(begin(), end(), value);
+    mMaxSize        = std::max(mMaxSize, mSize);
+    mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
 }
 
 template <class T, size_t N, class Storage>
-FastVector<T, N, Storage>::FastVector(size_type count)
+FastVector<T, N, Storage>::FastVector(size_type count, const std::source_location location)
+    : mMaxSize(0), mAllocCount(0)
 {
     ensure_capacity(count);
     mSize = count;
+    mMaxSize        = std::max(mMaxSize, mSize);
+    mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
 }
 
 template <class T, size_t N, class Storage>
-FastVector<T, N, Storage>::FastVector(const FastVector<T, N, Storage> &other)
-    : FastVector(other.begin(), other.end())
-{}
+FastVector<T, N, Storage>::FastVector(const FastVector<T, N, Storage> &other,
+                                      const std::source_location location)
+    : FastVector(other.begin(), other.end(), location)
+{
+    mMaxSize        = std::max(mMaxSize, mSize);
+    mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
+}
 
 template <class T, size_t N, class Storage>
-FastVector<T, N, Storage>::FastVector(FastVector<T, N, Storage> &&other) : FastVector()
+FastVector<T, N, Storage>::FastVector(FastVector<T, N, Storage> &&other,
+                                      const std::source_location location)
+    : FastVector(location)
 {
     swap(other);
+    mMaxSize        = std::max(mMaxSize, mSize);
+    mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
 }
 
 template <class T, size_t N, class Storage>
-FastVector<T, N, Storage>::FastVector(std::initializer_list<value_type> init)
+FastVector<T, N, Storage>::FastVector(std::initializer_list<value_type> init,
+                                      const std::source_location location)
+    : mMaxSize(0), mAllocCount(0)
 {
     assign_from_initializer_list(init);
+    mMaxSize        = std::max(mMaxSize, mSize);
+    mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
 }
 
 template <class T, size_t N, class Storage>
 template <class InputIt, std::enable_if_t<!std::is_integral<InputIt>::value, bool>>
-FastVector<T, N, Storage>::FastVector(InputIt first, InputIt last)
+FastVector<T, N, Storage>::FastVector(InputIt first,
+                                      InputIt last,
+                                      const std::source_location location)
+    : mMaxSize(0), mAllocCount(0)
 {
     size_t newSize = last - first;
     ensure_capacity(newSize);
     mSize = newSize;
     std::copy(first, last, begin());
+    mMaxSize        = std::max(mMaxSize, mSize);
+    mSourceLocation = std::string(location.file_name()) + ":" + std::to_string(location.line());
 }
 
 template <class T, size_t N, class Storage>
@@ -256,6 +652,7 @@ FastVector<T, N, Storage> &FastVector<T, N, Storage>::operator=(
     ensure_capacity(other.mSize);
     mSize = other.mSize;
     std::copy(other.begin(), other.end(), begin());
+    mMaxSize = std::max(mMaxSize, mSize);
     return *this;
 }
 
@@ -263,6 +660,7 @@ template <class T, size_t N, class Storage>
 FastVector<T, N, Storage> &FastVector<T, N, Storage>::operator=(FastVector<T, N, Storage> &&other)
 {
     swap(other);
+    mMaxSize = std::max(mMaxSize, mSize);
     return *this;
 }
 
@@ -271,6 +669,7 @@ FastVector<T, N, Storage> &FastVector<T, N, Storage>::operator=(
     std::initializer_list<value_type> init)
 {
     assign_from_initializer_list(init);
+    mMaxSize = std::max(mMaxSize, mSize);
     return *this;
 }
 
@@ -282,6 +681,7 @@ FastVector<T, N, Storage>::~FastVector()
     {
         delete[] mData;
     }
+    registerAllocCount();
 }
 
 template <class T, size_t N, class Storage>
@@ -378,6 +778,7 @@ ANGLE_INLINE void FastVector<T, N, Storage>::push_back(const value_type &value)
     if (mSize == mReservedSize)
         ensure_capacity(mSize + 1);
     mData[mSize++] = value;
+    mMaxSize       = std::max(mMaxSize, mSize);
 }
 
 template <class T, size_t N, class Storage>
@@ -393,6 +794,7 @@ ANGLE_INLINE void FastVector<T, N, Storage>::emplace_back(Args &&...args)
     if (mSize == mReservedSize)
         ensure_capacity(mSize + 1);
     mData[mSize++] = std::move(T(std::forward<Args>(args)...));
+    mMaxSize       = std::max(mMaxSize, mSize);
 }
 
 template <class T, size_t N, class Storage>
@@ -450,6 +852,9 @@ void FastVector<T, N, Storage>::swap(FastVector<T, N, Storage> &other)
 
     if (uses_fixed_storage() || other.uses_fixed_storage())
         std::swap(mFixedStorage, other.mFixedStorage);
+
+    std::swap(mMaxSize, other.mMaxSize);
+    std::swap(mAllocCount, other.mAllocCount);
 }
 
 template <class T, size_t N, class Storage>
@@ -490,6 +895,7 @@ ANGLE_INLINE void FastVector<T, N, Storage>::resize_down(size_type count)
                   "Please use regular resize(count) method.");
     ASSERT(count <= mSize);
     mSize = count;
+    mMaxSize = std::max(mMaxSize, mSize);
 }
 
 template <class T, size_t N, class Storage>
@@ -500,6 +906,7 @@ void FastVector<T, N, Storage>::resize_impl(size_type count)
         ensure_capacity(count);
     }
     mSize = count;
+    mMaxSize = std::max(mMaxSize, mSize);
 }
 
 template <class T, size_t N, class Storage>
@@ -511,6 +918,7 @@ void FastVector<T, N, Storage>::resize(size_type count, const value_type &value)
         std::fill(mData + mSize, mData + count, value);
     }
     mSize = count;
+    mMaxSize = std::max(mMaxSize, mSize);
 }
 
 template <class T, size_t N, class Storage>
@@ -529,6 +937,7 @@ void FastVector<T, N, Storage>::assign_from_initializer_list(std::initializer_li
     {
         mData[index++] = value;
     }
+    mMaxSize = std::max(mMaxSize, mSize);
 }
 
 template <class T, size_t N, class Storage>
@@ -581,6 +990,7 @@ ANGLE_NOINLINE void FastVector<T, N, Storage>::increase_capacity(size_t capacity
     if (mSize > 0)
     {
         std::move(begin(), end(), newData);
+        mAllocCount++;
     }
 
     if (!uses_fixed_storage())

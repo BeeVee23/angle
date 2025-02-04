@@ -38,7 +38,7 @@ class CLDeviceImpl : angle::NonCopyable
 
         // In the order as they appear in the OpenCL specification V3.0.7, table 5
         cl::DeviceType type;
-        std::vector<size_t> maxWorkItemSizes;
+        angle::CVector<size_t> maxWorkItemSizes;
         cl_ulong maxMemAllocSize = 0u;
         cl_bool imageSupport     = CL_FALSE;
         std::string IL_Version;
@@ -59,8 +59,8 @@ class CLDeviceImpl : angle::NonCopyable
         NameVersionVector builtInKernelsWithVersion;
         NameVersionVector OpenCL_C_AllVersions;
         NameVersionVector OpenCL_C_Features;
-        std::vector<cl_device_partition_property> partitionProperties;
-        std::vector<cl_device_partition_property> partitionType;
+        angle::CVector<cl_device_partition_property> partitionProperties;
+        angle::CVector<cl_device_partition_property> partitionType;
     };
 
     CLDeviceImpl(const cl::Device &device);

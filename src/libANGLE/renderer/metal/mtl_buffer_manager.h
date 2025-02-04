@@ -85,7 +85,7 @@ class BufferManager
     void incrementNumCommandBufferCommits();
 
   private:
-    typedef std::vector<mtl::BufferRef> BufferList;
+    typedef angle::CVector<mtl::BufferRef> BufferList;
     typedef std::multimap<size_t, mtl::BufferRef> BufferMap;
     enum class GCReason
     {

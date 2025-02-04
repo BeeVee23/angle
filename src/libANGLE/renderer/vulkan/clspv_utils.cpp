@@ -72,7 +72,7 @@ std::string PrintFormattedString(const std::string &formatString,
     ASSERT(std::count(formatString.begin(), formatString.end(), '%') == 1);
 
     size_t outSize = 1024;
-    std::vector<char> out(outSize);
+    angle::CVector<char> out(outSize);
     out[0] = '\0';
 
     char conversion = std::tolower(getPrintfConversionSpecifier(formatString));
@@ -308,11 +308,11 @@ std::string GetSpvVersionAsClspvString(spv_target_env spvVersion)
     }
 }
 
-std::vector<std::string> GetNativeBuiltins(const vk::Renderer *renderer)
+angle::CVector<std::string> GetNativeBuiltins(const vk::Renderer *renderer)
 {
     if (renderer->getFeatures().usesNativeBuiltinClKernel.enabled)
     {
-        return std::vector<std::string>({"fma", "half_exp2", "exp2"});
+        return angle::CVector<std::string>({"fma", "half_exp2", "exp2"});
     }
 
     return {};
@@ -408,7 +408,7 @@ std::string ClspvGetCompilerOptions(const CLDeviceVk *device)
     ASSERT(device && device->getRenderer());
     const vk::Renderer *rendererVk = device->getRenderer();
     std::string options{""};
-    std::vector<std::string> featureMacros;
+    angle::CVector<std::string> featureMacros;
 
     cl_uint addressBits;
     if (IsError(device->getInfoUInt(cl::DeviceInfo::AddressBits, &addressBits)))
@@ -499,7 +499,7 @@ std::string ClspvGetCompilerOptions(const CLDeviceVk *device)
         nativeBuiltins += builtin + ",";
     }
     options += " --use-native-builtins=" + nativeBuiltins;
-    std::vector<std::string> rteModes;
+    angle::CVector<std::string> rteModes;
     if (rendererVk->getFeatures().supportsRoundingModeRteFp32.enabled)
     {
         rteModes.push_back("32");
