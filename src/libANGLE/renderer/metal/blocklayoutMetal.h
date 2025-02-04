@@ -48,14 +48,14 @@ class BlockLayoutEncoderMTL : public sh::BlockLayoutEncoder
     ~BlockLayoutEncoderMTL() override {}
 
     sh::BlockMemberInfo encodeType(GLenum type,
-                                   const std::vector<unsigned int> &arraySizes,
+                                   const angle::CVector<unsigned int> &arraySizes,
                                    bool isRowMajorMatrix) override;
     // Advance the offset based on struct size and array dimensions.  Size can be calculated with
     // getShaderVariableSize() or equivalent.  |enterAggregateType|/|exitAggregateType| is necessary
     // around this call.
     sh::BlockMemberInfo encodeArrayOfPreEncodedStructs(
         size_t size,
-        const std::vector<unsigned int> &arraySizes) override;
+        const angle::CVector<unsigned int> &arraySizes) override;
 
     size_t getCurrentOffset() const override;
     size_t getShaderVariableSize(const sh::ShaderVariable &structVar, bool isRowMajor) override;
@@ -66,7 +66,7 @@ class BlockLayoutEncoderMTL : public sh::BlockLayoutEncoder
 
   private:
     void getBlockLayoutInfo(GLenum type,
-                            const std::vector<unsigned int> &arraySizes,
+                            const angle::CVector<unsigned int> &arraySizes,
                             bool isRowMajorMatrix,
                             int *arrayStrideOut,
                             int *matrixStrideOut) override;

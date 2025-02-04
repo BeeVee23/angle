@@ -76,7 +76,7 @@ class BufferD3D : public BufferImpl
     unsigned int mSerial;
     static unsigned int mNextSerial;
 
-    std::vector<std::unique_ptr<StaticVertexBufferInterface>> mStaticVertexBuffers;
+    angle::CVector<std::unique_ptr<StaticVertexBufferInterface>> mStaticVertexBuffers;
     StaticIndexBufferInterface *mStaticIndexBuffer;
     unsigned int mStaticBufferCacheTotalSize;
     unsigned int mStaticVertexBufferOutOfDate;

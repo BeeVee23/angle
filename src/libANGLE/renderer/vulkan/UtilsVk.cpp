@@ -1460,7 +1460,7 @@ angle::Result UtilsVk::ensureResourcesInitialized(ContextVk *contextVk,
 
     vk::DescriptorSetLayoutBindingVector bindingVector;
     descriptorSetDesc.unpackBindings(&bindingVector);
-    std::vector<VkDescriptorPoolSize> descriptorPoolSizes;
+    angle::CVector<VkDescriptorPoolSize> descriptorPoolSizes;
 
     for (const VkDescriptorSetLayoutBinding &binding : bindingVector)
     {
