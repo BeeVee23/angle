@@ -968,7 +968,7 @@ void DestroySubresourceImageViews(SubresourceImageViewMap *imageViews, VkDevice 
 ImageView *GetLevelImageView(ImageViewVector *imageViews, LevelIndex levelVk, uint32_t levelCount)
 {
     // Lazily allocate the storage for image views. We allocate the full level count because we
-    // don't want to trigger any std::vector reallocations. Reallocations could invalidate our
+    // don't want to trigger any angle::CVector reallocations. Reallocations could invalidate our
     // view pointers.
     if (imageViews->empty())
     {
@@ -986,7 +986,7 @@ ImageView *GetLevelLayerImageView(LayerLevelImageViewVector *imageViews,
                                   uint32_t layerCount)
 {
     // Lazily allocate the storage for image views. We allocate the full layer count because we
-    // don't want to trigger any std::vector reallocations. Reallocations could invalidate our
+    // don't want to trigger any angle::CVector reallocations. Reallocations could invalidate our
     // view pointers.
     if (imageViews->empty())
     {
@@ -1165,7 +1165,7 @@ angle::Result InitDynamicDescriptorPool(ErrorContext *context,
                                         uint32_t descriptorCountMultiplier,
                                         DynamicDescriptorPool *poolToInit)
 {
-    std::vector<VkDescriptorPoolSize> descriptorPoolSizes;
+    angle::CVector<VkDescriptorPoolSize> descriptorPoolSizes;
     DescriptorSetLayoutBindingVector bindingVector;
     descriptorSetLayoutDesc.unpackBindings(&bindingVector);
     descriptorPoolSizes.reserve(bindingVector.size());
@@ -3987,7 +3987,9 @@ BufferPool::BufferPool()
       mMemoryTypeIndex(0),
       mTotalMemorySize(0),
       mNumberOfNewBuffersNeededSinceLastPrune(0)
-{}
+{
+    mBufferBlocks.setSourceLocationName("BufferPool::mBufferBlocks");
+}
 
 BufferPool::BufferPool(BufferPool &&other)
     : mVirtualBlockCreateFlags(other.mVirtualBlockCreateFlags),
@@ -4354,7 +4356,7 @@ DescriptorPoolHelper::~DescriptorPoolHelper()
 }
 
 angle::Result DescriptorPoolHelper::init(ErrorContext *context,
-                                         const std::vector<VkDescriptorPoolSize> &poolSizesIn,
+                                         const angle::CVector<VkDescriptorPoolSize> &poolSizesIn,
                                          uint32_t maxSets)
 {
     Renderer *renderer = context->getRenderer();
@@ -4368,7 +4370,7 @@ angle::Result DescriptorPoolHelper::init(ErrorContext *context,
     }
 
     // Make a copy of the pool sizes, so we can grow them to satisfy the specified maxSets.
-    std::vector<VkDescriptorPoolSize> poolSizes = poolSizesIn;
+    angle::CVector<VkDescriptorPoolSize> poolSizes = poolSizesIn;
 
     for (VkDescriptorPoolSize &poolSize : poolSizes)
     {
@@ -6260,6 +6262,7 @@ angle::Result InitMappableDeviceMemory(ErrorContext *context,
 // ImageHelper implementation.
 ImageHelper::ImageHelper()
 {
+    mSubresourceUpdates.setSourceLocationName("ImageHelper::mSubresourceUpdates");
     resetCachedProperties();
     // Reserve reasonable amount of space to avoid storage reallocation.
     mSubresourceUpdates.reserve(12);
@@ -9709,7 +9712,7 @@ angle::Result ImageHelper::stagePartialClear(ContextVk *contextVk,
 
     // The appropriate loading function is used to take the original value as a single pixel and
     // convert it into the format actually used for this image.
-    std::vector<uint8_t> actualData(actualPixelSize, 0);
+    angle::CVector<uint8_t> actualData(actualPixelSize, 0);
     LoadImageFunctionInfo loadFunctionInfo = vkFormat.getTextureLoadFunction(access, type);
 
     bool stencilOnly = formatInfo.sizedInternalFormat == GL_STENCIL_INDEX8;
@@ -10814,7 +10817,6 @@ bool ImageHelper::hasStagedUpdatesForSubresource(gl::LevelIndex levelGL,
                                                  uint32_t layerCount) const
 {
     // Check to see if any updates are staged for the given level and layer
-
     const SubresourceUpdates *levelUpdates = getLevelUpdates(levelGL);
     if (levelUpdates == nullptr || levelUpdates->empty())
     {

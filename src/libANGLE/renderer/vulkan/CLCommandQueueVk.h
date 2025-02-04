@@ -84,7 +84,7 @@ struct HostTransferEntry
     HostTransferConfig transferConfig;
     cl::MemoryPtr transferBufferHandle;
 };
-using HostTransferEntries = std::vector<HostTransferEntry>;
+using HostTransferEntries = angle::CVector<HostTransferEntry>;
 
 // DispatchWorkThread setups a background thread to wait on the work submitted to Vulkan renderer.
 class DispatchWorkThread

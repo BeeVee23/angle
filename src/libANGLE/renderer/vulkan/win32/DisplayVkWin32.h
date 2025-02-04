@@ -36,7 +36,7 @@ class DisplayVkWin32 : public DisplayVk
   private:
     ATOM mWindowClass;
     HWND mMockWindow;
-    std::vector<VkSurfaceFormatKHR> mSurfaceFormats;
+    angle::CVector<VkSurfaceFormatKHR> mSurfaceFormats;
 };
 
 }  // namespace rx
