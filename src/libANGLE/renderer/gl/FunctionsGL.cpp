@@ -41,10 +41,10 @@ static void GetGLVersion(PFNGLGETSTRINGPROC getStringFunction,
     }
 }
 
-static std::vector<std::string> GetIndexedExtensions(PFNGLGETINTEGERVPROC getIntegerFunction,
-                                                     PFNGLGETSTRINGIPROC getStringIFunction)
+static angle::CVector<std::string> GetIndexedExtensions(PFNGLGETINTEGERVPROC getIntegerFunction,
+                                                        PFNGLGETSTRINGIPROC getStringIFunction)
 {
-    std::vector<std::string> result;
+    angle::CVector<std::string> result;
 
     GLint numExtensions;
     getIntegerFunction(GL_NUM_EXTENSIONS, &numExtensions);

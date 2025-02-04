@@ -32,7 +32,7 @@ class DisplayVkNull : public DisplayVk
     void checkConfigSupport(egl::Config *config) override;
 
   private:
-    std::vector<VkSurfaceFormatKHR> mSurfaceFormats;
+    angle::CVector<VkSurfaceFormatKHR> mSurfaceFormats;
 };
 
 }  // namespace rx

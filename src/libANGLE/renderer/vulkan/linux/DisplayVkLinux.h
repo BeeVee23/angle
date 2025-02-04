@@ -27,11 +27,11 @@ class DisplayVkLinux : public DisplayVk
                                                          EGLenum target,
                                                          EGLClientBuffer buffer,
                                                          const egl::AttributeMap &attribs) override;
-    std::vector<VkDrmFormatModifierPropertiesEXT> GetDrmModifiers(const DisplayVk *displayVk,
-                                                                  VkFormat vkFormat);
+    angle::CVector<VkDrmFormatModifierPropertiesEXT> GetDrmModifiers(const DisplayVk *displayVk,
+                                                                     VkFormat vkFormat);
     bool SupportsDrmModifiers(VkPhysicalDevice device, VkFormat vkFormat);
-    std::vector<VkFormat> GetVkFormatsWithDrmModifiers(const vk::Renderer *renderer);
-    std::vector<EGLint> GetDrmFormats(const vk::Renderer *renderer);
+    angle::CVector<VkFormat> GetVkFormatsWithDrmModifiers(const vk::Renderer *renderer);
+    angle::CVector<EGLint> GetDrmFormats(const vk::Renderer *renderer);
     bool supportsDmaBufFormat(EGLint format) const override;
     egl::Error queryDmaBufFormats(EGLint maxFormats, EGLint *formats, EGLint *numFormats) override;
     egl::Error queryDmaBufModifiers(EGLint format,
@@ -42,7 +42,7 @@ class DisplayVkLinux : public DisplayVk
 
   private:
     // Supported DRM formats
-    std::vector<EGLint> mDrmFormats;
+    angle::CVector<EGLint> mDrmFormats;
 
     bool mDrmFormatsInitialized;
 };

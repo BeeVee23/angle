@@ -170,11 +170,11 @@ class ShaderConstants11 : angle::NonCopyable
     Compute mCompute;
     gl::ShaderBitSet mShaderConstantsDirty;
 
-    gl::ShaderMap<std::vector<SamplerMetadata>> mShaderSamplerMetadata;
+    gl::ShaderMap<angle::CVector<SamplerMetadata>> mShaderSamplerMetadata;
     gl::ShaderMap<int> mNumActiveShaderSamplers;
-    gl::ShaderMap<std::vector<ImageMetadata>> mShaderReadonlyImageMetadata;
+    gl::ShaderMap<angle::CVector<ImageMetadata>> mShaderReadonlyImageMetadata;
     gl::ShaderMap<int> mNumActiveShaderReadonlyImages;
-    gl::ShaderMap<std::vector<ImageMetadata>> mShaderImageMetadata;
+    gl::ShaderMap<angle::CVector<ImageMetadata>> mShaderImageMetadata;
     gl::ShaderMap<int> mNumActiveShaderImages;
 };
 
@@ -315,7 +315,7 @@ class StateManager11 final : angle::NonCopyable
     struct UAVList
     {
         UAVList(size_t size) : data(size) {}
-        std::vector<ID3D11UnorderedAccessView *> data;
+        angle::CVector<ID3D11UnorderedAccessView *> data;
         int highestUsed = -1;
     };
 
@@ -396,7 +396,7 @@ class StateManager11 final : angle::NonCopyable
 
     angle::Result syncCurrentValueAttribs(
         const gl::Context *context,
-        const std::vector<gl::VertexAttribCurrentValueData> &currentValues);
+        const angle::CVector<gl::VertexAttribCurrentValueData> &currentValues);
 
     angle::Result generateSwizzle(const gl::Context *context, gl::Texture *texture);
     angle::Result generateSwizzlesForShader(const gl::Context *context, gl::ShaderType type);
@@ -578,7 +578,7 @@ class StateManager11 final : angle::NonCopyable
         void update(size_t resourceIndex, ViewType *view);
 
       private:
-        std::vector<ViewRecord<DescType>> mCurrentViews;
+        angle::CVector<ViewRecord<DescType>> mCurrentViews;
         size_t mHighestUsedView;
     };
 
@@ -594,12 +594,12 @@ class StateManager11 final : angle::NonCopyable
     SRVCache *getSRVCache(gl::ShaderType shaderType);
 
     // A block of NULL pointers, cached so we don't re-allocate every draw call
-    std::vector<ID3D11ShaderResourceView *> mNullSRVs;
-    std::vector<ID3D11UnorderedAccessView *> mNullUAVs;
+    angle::CVector<ID3D11ShaderResourceView *> mNullSRVs;
+    angle::CVector<ID3D11UnorderedAccessView *> mNullUAVs;
 
     // Current translations of "Current-Value" data - owned by Context, not VertexArray.
     gl::AttributesMask mDirtyCurrentValueAttribs;
-    std::vector<TranslatedAttribute> mCurrentValueAttribs;
+    angle::CVector<TranslatedAttribute> mCurrentValueAttribs;
 
     // Current applied input layout.
     ResourceSerial mCurrentInputLayout;
@@ -620,8 +620,8 @@ class StateManager11 final : angle::NonCopyable
     gl::ShaderMap<ResourceSerial> mAppliedShaders;
 
     // Currently applied sampler states
-    gl::ShaderMap<std::vector<bool>> mForceSetShaderSamplerStates;
-    gl::ShaderMap<std::vector<gl::SamplerState>> mCurShaderSamplerStates;
+    gl::ShaderMap<angle::CVector<bool>> mForceSetShaderSamplerStates;
+    gl::ShaderMap<angle::CVector<gl::SamplerState>> mCurShaderSamplerStates;
 
     // Special dirty bit for swizzles. Since they use internal shaders, must be done in a pre-pass.
     bool mDirtySwizzles;
@@ -636,7 +636,7 @@ class StateManager11 final : angle::NonCopyable
     VertexDataManager mVertexDataManager;
     IndexDataManager mIndexDataManager;
     InputLayoutCache mInputLayoutCache;
-    std::vector<const TranslatedAttribute *> mCurrentAttributes;
+    angle::CVector<const TranslatedAttribute *> mCurrentAttributes;
     Optional<GLint> mLastFirstVertex;
 
     bool mIsMultiviewEnabled;

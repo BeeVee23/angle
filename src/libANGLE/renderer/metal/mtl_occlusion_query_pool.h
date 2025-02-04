@@ -56,7 +56,7 @@ class OcclusionQueryPool
     BufferRef mRenderPassResultsPool;
 
     // List of allocated queries per render pass
-    std::vector<QueryMtl *> mAllocatedQueries;
+    angle::CVector<QueryMtl *> mAllocatedQueries;
 
     bool mResetFirstQuery = false;
     bool mUsed            = false;

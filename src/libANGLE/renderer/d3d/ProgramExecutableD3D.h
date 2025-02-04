@@ -42,7 +42,7 @@ struct D3DUniform : private angle::NonCopyable
     D3DUniform(GLenum type,
                HLSLRegisterType reg,
                const std::string &nameIn,
-               const std::vector<unsigned int> &arraySizesIn,
+               const angle::CVector<unsigned int> &arraySizesIn,
                bool defaultBlock);
     ~D3DUniform();
 
@@ -59,7 +59,7 @@ struct D3DUniform : private angle::NonCopyable
     // Duplicated from the GL layer
     const gl::UniformTypeInfo &typeInfo;
     std::string name;  // Names of arrays don't include [0], unlike at the GL layer.
-    std::vector<unsigned int> arraySizes;
+    angle::CVector<unsigned int> arraySizes;
 
     // Pointer to a system copies of the data. Separate pointers for each uniform storage type.
     gl::ShaderMap<uint8_t *> mShaderData;
@@ -75,7 +75,7 @@ struct D3DUniform : private angle::NonCopyable
     unsigned int registerElement;
 
     // Special buffer for sampler values.
-    std::vector<GLint> mSamplerData;
+    angle::CVector<GLint> mSamplerData;
 };
 
 struct D3DInterfaceBlock
@@ -149,7 +149,7 @@ class D3DVertexExecutable
         SIGNED_INT,
     };
 
-    typedef std::vector<HLSLAttribType> Signature;
+    typedef angle::CVector<HLSLAttribType> Signature;
 
     D3DVertexExecutable(const gl::InputLayout &inputLayout,
                         const Signature &signature,
@@ -176,25 +176,25 @@ class D3DVertexExecutable
 class D3DPixelExecutable
 {
   public:
-    D3DPixelExecutable(const std::vector<GLenum> &outputSignature,
+    D3DPixelExecutable(const angle::CVector<GLenum> &outputSignature,
                        const gl::ImageUnitTextureTypeMap &image2DSignature,
                        ShaderExecutableD3D *shaderExecutable);
     ~D3DPixelExecutable();
 
-    bool matchesSignature(const std::vector<GLenum> &outputSignature,
+    bool matchesSignature(const angle::CVector<GLenum> &outputSignature,
                           const gl::ImageUnitTextureTypeMap &image2DSignature) const
     {
         return mOutputSignature == outputSignature && mImage2DSignature == image2DSignature;
     }
 
-    const std::vector<GLenum> &outputSignature() const { return mOutputSignature; }
+    const angle::CVector<GLenum> &outputSignature() const { return mOutputSignature; }
 
     const gl::ImageUnitTextureTypeMap &image2DSignature() const { return mImage2DSignature; }
 
     ShaderExecutableD3D *shaderExecutable() const { return mShaderExecutable; }
 
   private:
-    const std::vector<GLenum> mOutputSignature;
+    const angle::CVector<GLenum> mOutputSignature;
     const gl::ImageUnitTextureTypeMap mImage2DSignature;
     ShaderExecutableD3D *mShaderExecutable;
 };
@@ -324,14 +324,14 @@ class ProgramExecutableD3D : public ProgramExecutableImpl
     void dirtyAllUniforms();
     void markUniformsClean();
 
-    const std::vector<PixelShaderOutputVariable> &getPixelShaderKey() { return mPixelShaderKey; }
+    const angle::CVector<PixelShaderOutputVariable> &getPixelShaderKey() { return mPixelShaderKey; }
 
     void assignImage2DRegisters(gl::ShaderType shaderType,
                                 unsigned int startImageIndex,
                                 int startLogicalImageUnit,
                                 bool readonly);
 
-    const std::vector<D3DUniform *> &getD3DUniforms() const { return mD3DUniforms; }
+    const angle::CVector<D3DUniform *> &getD3DUniforms() const { return mD3DUniforms; }
     UniformStorageD3D *getShaderUniformStorage(gl::ShaderType shaderType) const
     {
         return mShaderUniformStorages[shaderType].get();
@@ -344,8 +344,8 @@ class ProgramExecutableD3D : public ProgramExecutableImpl
                                                      gl::ShaderType shaderType) const;
     unsigned int getShaderStorageBufferRegisterIndex(GLuint blockIndex,
                                                      gl::ShaderType shaderType) const;
-    const std::vector<D3DUBOCache> &getShaderUniformBufferCache(gl::ShaderType shaderType) const;
-    const std::vector<D3DUBOCacheUseSB> &getShaderUniformBufferCacheUseSB(
+    const angle::CVector<D3DUBOCache> &getShaderUniformBufferCache(gl::ShaderType shaderType) const;
+    const angle::CVector<D3DUBOCacheUseSB> &getShaderUniformBufferCacheUseSB(
         gl::ShaderType shaderType) const;
     GLint getSamplerMapping(gl::ShaderType type,
                             unsigned int samplerIndex,
@@ -456,7 +456,7 @@ class ProgramExecutableD3D : public ProgramExecutableImpl
     static void AssignSamplers(unsigned int startSamplerIndex,
                                const gl::UniformTypeInfo &typeInfo,
                                unsigned int samplerCount,
-                               std::vector<D3DSampler> &outSamplers,
+                               angle::CVector<D3DSampler> &outSamplers,
                                gl::RangeUI *outUsedRange);
 
     void assignAllImageRegisters();
@@ -465,24 +465,24 @@ class ProgramExecutableD3D : public ProgramExecutableImpl
     static void AssignImages(unsigned int startImageIndex,
                              int startLogicalImageUnit,
                              unsigned int imageCount,
-                             std::vector<D3DImage> &outImages,
+                             angle::CVector<D3DImage> &outImages,
                              gl::RangeUI *outUsedRange);
 
     void gatherTransformFeedbackVaryings(
         RendererD3D *renderer,
         const gl::VaryingPacking &varyings,
-        const std::vector<std::string> &transformFeedbackVaryingNames,
+        const angle::CVector<std::string> &transformFeedbackVaryingNames,
         const BuiltinInfo &builtins);
     D3DUniform *getD3DUniformFromLocation(const gl::VariableLocation &locationInfo);
     const D3DUniform *getD3DUniformFromLocation(const gl::VariableLocation &locationInfo) const;
 
     gl::ShaderMap<SharedCompiledShaderStateD3D> mAttachedShaders;
 
-    std::vector<std::unique_ptr<D3DVertexExecutable>> mVertexExecutables;
-    std::vector<std::unique_ptr<D3DPixelExecutable>> mPixelExecutables;
+    angle::CVector<std::unique_ptr<D3DVertexExecutable>> mVertexExecutables;
+    angle::CVector<std::unique_ptr<D3DPixelExecutable>> mPixelExecutables;
     angle::PackedEnumMap<gl::PrimitiveMode, std::unique_ptr<ShaderExecutableD3D>>
         mGeometryExecutables;
-    std::vector<std::unique_ptr<D3DComputeExecutable>> mComputeExecutables;
+    angle::CVector<std::unique_ptr<D3DComputeExecutable>> mComputeExecutables;
 
     gl::ShaderMap<std::string> mShaderHLSL;
     gl::ShaderMap<CompilerWorkaroundsD3D> mShaderWorkarounds;
@@ -492,7 +492,7 @@ class ProgramExecutableD3D : public ProgramExecutableImpl
     bool mHasMultiviewEnabled;
     bool mUsesVertexID;
     bool mUsesViewID;
-    std::vector<PixelShaderOutputVariable> mPixelShaderKey;
+    angle::CVector<PixelShaderOutputVariable> mPixelShaderKey;
 
     // Common code for all dynamic geometry shaders. Consists mainly of the GS input and output
     // structures, built from the linked varying info. We store the string itself instead of the
@@ -504,39 +504,39 @@ class ProgramExecutableD3D : public ProgramExecutableImpl
 
     gl::ShaderMap<std::unique_ptr<UniformStorageD3D>> mShaderUniformStorages;
 
-    gl::ShaderMap<std::vector<D3DSampler>> mShaderSamplers;
+    gl::ShaderMap<angle::CVector<D3DSampler>> mShaderSamplers;
     gl::ShaderMap<gl::RangeUI> mUsedShaderSamplerRanges;
     bool mDirtySamplerMapping;
 
-    gl::ShaderMap<std::vector<D3DImage>> mImages;
-    gl::ShaderMap<std::vector<D3DImage>> mReadonlyImages;
+    gl::ShaderMap<angle::CVector<D3DImage>> mImages;
+    gl::ShaderMap<angle::CVector<D3DImage>> mReadonlyImages;
     gl::ShaderMap<gl::RangeUI> mUsedImageRange;
     gl::ShaderMap<gl::RangeUI> mUsedReadonlyImageRange;
     gl::ShaderMap<gl::RangeUI> mUsedAtomicCounterRange;
 
     // Cache for pixel shader output layout to save reallocations.
-    std::vector<GLenum> mPixelShaderOutputLayoutCache;
+    angle::CVector<GLenum> mPixelShaderOutputLayoutCache;
     Optional<size_t> mCachedPixelExecutableIndex;
 
     AttribIndexArray mAttribLocationToD3DSemantic;
 
-    gl::ShaderMap<std::vector<D3DUBOCache>> mShaderUBOCaches;
-    gl::ShaderMap<std::vector<D3DUBOCacheUseSB>> mShaderUBOCachesUseSB;
+    gl::ShaderMap<angle::CVector<D3DUBOCache>> mShaderUBOCaches;
+    gl::ShaderMap<angle::CVector<D3DUBOCacheUseSB>> mShaderUBOCachesUseSB;
     D3DVertexExecutable::Signature mCachedVertexSignature;
     gl::InputLayout mCachedInputLayout;
     Optional<size_t> mCachedVertexExecutableIndex;
 
-    std::vector<D3DVarying> mStreamOutVaryings;
-    std::vector<D3DUniform *> mD3DUniforms;
+    angle::CVector<D3DVarying> mStreamOutVaryings;
+    angle::CVector<D3DUniform *> mD3DUniforms;
     std::map<std::string, int> mImageBindingMap;
     std::map<std::string, int> mAtomicBindingMap;
-    std::vector<D3DUniformBlock> mD3DUniformBlocks;
-    std::vector<D3DInterfaceBlock> mD3DShaderStorageBlocks;
-    gl::ShaderMap<std::vector<ShaderStorageBlock>> mShaderStorageBlocks;
+    angle::CVector<D3DUniformBlock> mD3DUniformBlocks;
+    angle::CVector<D3DInterfaceBlock> mD3DShaderStorageBlocks;
+    gl::ShaderMap<angle::CVector<ShaderStorageBlock>> mShaderStorageBlocks;
     std::array<unsigned int, gl::IMPLEMENTATION_MAX_ATOMIC_COUNTER_BUFFER_BINDINGS>
         mComputeAtomicCounterBufferRegisterIndices;
 
-    gl::ShaderMap<std::vector<sh::ShaderVariable>> mImage2DUniforms;
+    gl::ShaderMap<angle::CVector<sh::ShaderVariable>> mImage2DUniforms;
     gl::ShaderMap<gl::ImageUnitTextureTypeMap> mImage2DBindLayoutCache;
     Optional<size_t> mCachedComputeExecutableIndex;
 
