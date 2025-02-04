@@ -238,6 +238,30 @@
       },
       "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca4a71d_2966a023",
+        "filename": "util/capture/trace_fixture.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-04T23:40:35Z",
+      "side": 1,
+      "message": "Didn\u0027t realize we aren\u0027t trying to make trace interpreter work for CL.\nImplemented the change without it in patchset 24.\n\nFound that there would be almost nothing in a ```trace_fixture_common.h``` file so I didn\u0027t create one and allowed for a very small amount of duplication. I also kept it as ```trace_fixture.h/.cpp``` instead of making it ```trace_fixture_gl.h/.cpp``` because a lot of files (including GL replay files) would need to be changed to include ```trace_fixture_gl.h``` instead of ```trace_fixture.h```",
+      "parentUuid": "41338c46_7be62111",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "ea11915b542be1ca910483bed9e5bc6e674607b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
