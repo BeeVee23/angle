@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc3daf5_37dbc84a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2025-02-04T10:02:29Z",
+      "side": 1,
+      "message": "Please take a look.\n\nI sent a fix upstream: https://github.com/KhronosGroup/VK-GL-CTS/pull/508 but I suppose it might take a while for that to reach angle.",
+      "revId": "f549cb33a4fc9c9ae9af68edb41f10b0ac8cf271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
