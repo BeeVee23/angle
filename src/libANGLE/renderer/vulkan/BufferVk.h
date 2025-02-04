@@ -42,7 +42,7 @@ class ConversionBuffer
     void setEntireBufferDirty() { mEntireBufferDirty = true; }
     void addDirtyBufferRange(const RangeDeviceSize &range) { mDirtyRanges.emplace_back(range); }
     void consolidateDirtyRanges();
-    const std::vector<RangeDeviceSize> &getDirtyBufferRanges() const { return mDirtyRanges; }
+    const angle::CVector<RangeDeviceSize> &getDirtyBufferRanges() const { return mDirtyRanges; }
     void clearDirty()
     {
         mEntireBufferDirty = false;
@@ -60,7 +60,7 @@ class ConversionBuffer
     // true. If mEntireBufferDirty is false, mDirtyRange is the ranges of data that has been
     // modified. Note that there is no guarantee that ranges will not overlap.
     bool mEntireBufferDirty;
-    std::vector<RangeDeviceSize> mDirtyRanges;
+    angle::CVector<RangeDeviceSize> mDirtyRanges;
 
     // Where the conversion data is stored.
     std::unique_ptr<vk::BufferHelper> mData;
@@ -309,7 +309,7 @@ class BufferVk : public BufferImpl
     vk::BufferHelper mStagingBuffer;
 
     // A cache of converted vertex data.
-    std::vector<VertexConversionBuffer> mVertexConversionBuffers;
+    angle::CVector<VertexConversionBuffer> mVertexConversionBuffers;
 
     // Tracks whether mStagingBuffer has been mapped to user or not
     bool mIsStagingBufferMapped;
