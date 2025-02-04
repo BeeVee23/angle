@@ -1520,6 +1520,7 @@ class SpirvVaryingPrecisionFixer final : angle::NonCopyable
     bool isReplaced(spirv::IdRef id) const { return mFixedVaryingId[id].valid(); }
     spirv::IdRef getReplacementId(spirv::IdRef id) const
     {
+        ASSERT(id < mFixedVaryingId.size());
         return mFixedVaryingId[id].valid() ? mFixedVaryingId[id] : id;
     }
 
@@ -1553,7 +1554,13 @@ void SpirvVaryingPrecisionFixer::visitVariable(const ShaderInterfaceVariableInfo
 {
     if (info.useRelaxedPrecision && info.activeStages[shaderType] && !mFixedVaryingId[id].valid())
     {
-        mFixedVaryingId[id]     = SpirvTransformerBase::GetNewId(blobOut);
+        spirv::IdRef newId = SpirvTransformerBase::GetNewId(blobOut);
+        if (newId >= mFixedVaryingId.size())
+        {
+            mFixedVaryingId.resize(newId);
+        }
+
+        mFixedVaryingId[id]     = newId;
         mFixedVaryingTypeId[id] = typeId;
     }
 }
@@ -3149,7 +3156,8 @@ void SpirvSecondaryOutputTransformer::modifyEntryPointInterfaceList(
     for (size_t index = 0; index < interfaceList->size(); ++index)
     {
         const spirv::IdRef id((*interfaceList)[index]);
-        const ShaderInterfaceVariableInfo *info = variableInfoById[id];
+        const ShaderInterfaceVariableInfo *info =
+            (id < variableInfoById.size()) ? variableInfoById[id] : nullptr;
 
         if (info == nullptr || info->index != 1 || !info->isArray)
         {
