@@ -48,7 +48,7 @@ GLint GetSampleCount(const egl::Config *config)
     return samples;
 }
 
-vk::PresentMode GetDesiredPresentMode(const std::vector<vk::PresentMode> &presentModes,
+vk::PresentMode GetDesiredPresentMode(const angle::CVector<vk::PresentMode> &presentModes,
                                       EGLint interval)
 {
     ASSERT(!presentModes.empty());
@@ -373,7 +373,7 @@ VkRectLayerKHR ToVkRectLayer(const EGLint *eglRect,
 angle::Result GetPresentModes(DisplayVk *displayVk,
                               VkPhysicalDevice physicalDevice,
                               VkSurfaceKHR surface,
-                              std::vector<vk::PresentMode> *outPresentModes)
+                              angle::CVector<vk::PresentMode> *outPresentModes)
 {
 
     uint32_t presentModeCount = 0;
@@ -381,7 +381,7 @@ angle::Result GetPresentModes(DisplayVk *displayVk,
                                                                       &presentModeCount, nullptr));
     ASSERT(presentModeCount > 0);
 
-    std::vector<VkPresentModeKHR> vkPresentModes(presentModeCount);
+    angle::CVector<VkPresentModeKHR> vkPresentModes(presentModeCount);
     ANGLE_VK_TRY(displayVk, vkGetPhysicalDeviceSurfacePresentModesKHR(
                                 physicalDevice, surface, &presentModeCount, vkPresentModes.data()));
 
@@ -511,7 +511,7 @@ void AcquireNextImageUnlocked(VkDevice device,
     acquire->state = impl::ImageAcquireState::NeedToProcessResult;
 }
 
-bool AreAllFencesSignaled(VkDevice device, const std::vector<vk::Fence> &fences)
+bool AreAllFencesSignaled(VkDevice device, const angle::CVector<vk::Fence> &fences)
 {
     for (const vk::Fence &fence : fences)
     {
@@ -1792,7 +1792,7 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
     uint32_t imageCount = 0;
     ANGLE_VK_TRY(context, vkGetSwapchainImagesKHR(device, newSwapChain, &imageCount, nullptr));
 
-    std::vector<VkImage> swapchainImages(imageCount);
+    angle::CVector<VkImage> swapchainImages(imageCount);
     ANGLE_VK_TRY(context, vkGetSwapchainImagesKHR(device, newSwapChain, &imageCount,
                                                   swapchainImages.data()));
 
@@ -2413,7 +2413,7 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
 
     VkPresentRegionKHR presentRegion   = {};
     VkPresentRegionsKHR presentRegions = {};
-    std::vector<VkRectLayerKHR> vkRects;
+    angle::CVector<VkRectLayerKHR> vkRects;
     if (contextVk->getFeatures().supportsIncrementalPresent.enabled && (n_rects > 0))
     {
         EGLint width  = getWidth();
@@ -3455,7 +3455,7 @@ EGLint WindowSurfaceVk::getCompressionRate(const egl::Display *display) const
                                     mSwapchainImages[0].image->getImage().getHandle(),
                                     &imageSubresource2, &subresourceLayout);
 
-    std::vector<EGLint> eglFixedRates = vk_gl::ConvertCompressionFlagsToEGLFixedRate(
+    angle::CVector<EGLint> eglFixedRates = vk_gl::ConvertCompressionFlagsToEGLFixedRate(
         compressionProperties.imageCompressionFixedRateFlags, 1);
     return eglFixedRates.empty() ? EGL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT : eglFixedRates[0];
 }
