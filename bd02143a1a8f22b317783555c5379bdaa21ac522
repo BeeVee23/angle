@@ -16,6 +16,24 @@
       "message": "Dawn has a `\u0026\u0026 defined(__builtin_assume)` in the condition, should there be some sort of \"feature check\" to for this maybe?",
       "revId": "bd02143a1a8f22b317783555c5379bdaa21ac522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "374a79d7_6c65dce1",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-04T23:57:37Z",
+      "side": 1,
+      "message": "Oh, funny. `defined(__builtin_assume)` doesn\u0027t actually evaluate to true at least on current clang. The correct check is `__has_builtin(__builtin_assume)`. Also g++ doesn\u0027t seem to have it. Updated for all this.",
+      "parentUuid": "9057403e_926f17c4",
+      "revId": "bd02143a1a8f22b317783555c5379bdaa21ac522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
