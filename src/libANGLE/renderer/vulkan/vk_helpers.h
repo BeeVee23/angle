@@ -209,7 +209,7 @@ class Context : public ErrorContext
     // or the commands are about to be submitted, a queue family ownership transfer is generated for
     // it (thus far residing in |mForeignImagesInUse|) and added to |mImagesToTransitionToForeign|,
     // it's marked as belonging to the foreign queue, and removed from |mForeignImagesInUse|.
-    std::vector<VkImageMemoryBarrier> mImagesToTransitionToForeign;
+    angle::CVector<VkImageMemoryBarrier> mImagesToTransitionToForeign;
 };
 
 // A dynamic buffer is conceptually an infinitely long buffer. Each time you write to the buffer,
@@ -374,7 +374,7 @@ class DescriptorPoolHelper final : angle::NonCopyable
     bool valid() { return mDescriptorPool.valid(); }
 
     angle::Result init(ErrorContext *context,
-                       const std::vector<VkDescriptorPoolSize> &poolSizesIn,
+                       const angle::CVector<VkDescriptorPoolSize> &poolSizesIn,
                        uint32_t maxSets);
     void destroy(VkDevice device);
 
@@ -499,8 +499,8 @@ class DynamicDescriptorPool final : angle::NonCopyable
     static constexpr uint32_t kMaxSetsPerPoolMax = 512;
     static uint32_t mMaxSetsPerPool;
     static uint32_t mMaxSetsPerPoolMultiplier;
-    std::vector<DescriptorPoolPointer> mDescriptorPools;
-    std::vector<VkDescriptorPoolSize> mPoolSizes;
+    angle::CVector<DescriptorPoolPointer> mDescriptorPools;
+    angle::CVector<VkDescriptorPoolSize> mPoolSizes;
     // This cached handle is used for verifying the layout being used to allocate descriptor sets
     // from the pool matches the layout that the pool was created for, to ensure that the free
     // descriptor count is accurate and new pools are created appropriately.
@@ -584,6 +584,10 @@ class DynamicallyGrowingPool : angle::NonCopyable
     virtual ~DynamicallyGrowingPool();
 
     bool isValid() { return mPoolSize > 0; }
+    void setSourceLocationName(const std::string &locationName)
+    {
+        mPools.setSourceLocationName(locationName);
+    }
 
   protected:
     angle::Result initEntryPool(ErrorContext *contextVk, uint32_t poolSize);
@@ -640,7 +644,7 @@ class DynamicallyGrowingPool : angle::NonCopyable
         // of creating new pools when unnecessary.
         uint32_t freedCount;
     };
-    std::vector<PoolResource> mPools;
+    angle::CVector<PoolResource> mPools;
 
     // Index into mPools indicating pool we are currently allocating from.
     size_t mCurrentPool;
@@ -982,7 +986,7 @@ class PipelineBarrier : angle::NonCopyable
     VkPipelineStageFlags mDstStageMask;
     VkAccessFlags mMemoryBarrierSrcAccess;
     VkAccessFlags mMemoryBarrierDstAccess;
-    std::vector<VkImageMemoryBarrier> mImageMemoryBarriers;
+    angle::CVector<VkImageMemoryBarrier> mImageMemoryBarriers;
 };
 
 class PipelineBarrierArray final
@@ -1419,13 +1423,13 @@ class SecondaryCommandBufferCollector final
     bool empty() const { return mCollectedCommandBuffers.empty(); }
 
   private:
-    std::vector<VulkanSecondaryCommandBuffer> mCollectedCommandBuffers;
+    angle::CVector<VulkanSecondaryCommandBuffer> mCollectedCommandBuffers;
 };
 
 struct CommandsState
 {
-    std::vector<VkSemaphore> waitSemaphores;
-    std::vector<VkPipelineStageFlags> waitSemaphoreStageMasks;
+    angle::CVector<VkSemaphore> waitSemaphores;
+    angle::CVector<VkPipelineStageFlags> waitSemaphoreStageMasks;
     PrimaryCommandBuffer primaryCommands;
     SecondaryCommandBufferCollector secondaryCommands;
 };
@@ -2205,7 +2209,7 @@ class CommandBufferRecycler
 
   private:
     angle::SimpleMutex mMutex;
-    std::vector<CommandBufferHelperT *> mCommandBufferHelperFreeList;
+    angle::CVector<CommandBufferHelperT *> mCommandBufferHelperFreeList;
 };
 
 // The source of update to an ImageHelper
@@ -3443,7 +3447,7 @@ class ImageHelper final : public Resource, public angle::Subject
     // Image formats used for imageless framebuffers.
     ImageFormats mViewFormats;
 
-    std::vector<SubresourceUpdates> mSubresourceUpdates;
+    angle::CVector<SubresourceUpdates> mSubresourceUpdates;
     VkDeviceSize mTotalStagedBufferUpdateSize;
 
     // Optimization for repeated clear with the same value. If this pointer is not null, the entire
@@ -3486,10 +3490,10 @@ ANGLE_INLINE bool RenderPassCommandBufferHelper::startedAndUsesImageWithBarrier(
 }
 
 // A vector of image views, such as one per level or one per layer.
-using ImageViewVector = std::vector<ImageView>;
+using ImageViewVector = angle::CVector<ImageView>;
 
 // A vector of vector of image views.  Primary index is layer, secondary index is level.
-using LayerLevelImageViewVector = std::vector<ImageViewVector>;
+using LayerLevelImageViewVector = angle::CVector<ImageViewVector>;
 
 using SubresourceImageViewMap = angle::HashMap<ImageSubresourceRange, std::unique_ptr<ImageView>>;
 
