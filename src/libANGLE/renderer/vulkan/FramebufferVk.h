@@ -294,7 +294,7 @@ class FramebufferVk : public FramebufferImpl
         const uint32_t fragmentShadingRateBlockHeight,
         const uint32_t foveatedAttachmentWidth,
         const uint32_t foveatedAttachmentHeight,
-        const std::vector<gl::FocalPoint> &activeFocalPoints);
+        const angle::CVector<gl::FocalPoint> &activeFocalPoints);
     angle::Result generateFragmentShadingRateWithCompute(
         ContextVk *contextVk,
         const uint32_t fragmentShadingRateWidth,
@@ -303,7 +303,7 @@ class FramebufferVk : public FramebufferImpl
         const uint32_t fragmentShadingRateBlockHeight,
         const uint32_t foveatedAttachmentWidth,
         const uint32_t foveatedAttachmentHeight,
-        const std::vector<gl::FocalPoint> &activeFocalPoints);
+        const angle::CVector<gl::FocalPoint> &activeFocalPoints);
     angle::Result updateFragmentShadingRateAttachment(ContextVk *contextVk,
                                                       const gl::FoveationState &foveationState,
                                                       const gl::Extents &foveatedAttachmentSize);

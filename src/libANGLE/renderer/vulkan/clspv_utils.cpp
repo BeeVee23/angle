@@ -72,7 +72,7 @@ std::string PrintFormattedString(const std::string &formatString,
     ASSERT(std::count(formatString.begin(), formatString.end(), '%') == 1);
 
     size_t outSize = 1024;
-    std::vector<char> out(outSize);
+    angle::CVector<char> out(outSize);
     out[0] = '\0';
 
     char conversion = std::tolower(getPrintfConversionSpecifier(formatString));

@@ -99,7 +99,7 @@ constexpr size_t kMaxVulkanLayers = 20;
 using VulkanLayerVector           = angle::FixedVector<const char *, kMaxVulkanLayers>;
 
 // Verify that validation layers are available.
-bool GetAvailableValidationLayers(const std::vector<VkLayerProperties> &layerProps,
+bool GetAvailableValidationLayers(const angle::CVector<VkLayerProperties> &layerProps,
                                   bool mustHaveLayers,
                                   VulkanLayerVector *enabledLayerNames);
 
@@ -502,7 +502,7 @@ GarbageObject GetGarbage(T *obj)
 }
 
 // A list of garbage objects. Has no object lifetime information.
-using GarbageObjects = std::vector<GarbageObject>;
+using GarbageObjects = angle::CVector<GarbageObject>;
 
 class MemoryProperties final : angle::NonCopyable
 {
@@ -1521,7 +1521,7 @@ GLint ConvertCompressionFlagsToGLFixedRates(
 
 EGLenum ConvertVkFixedRateToEGLFixedRate(
     const VkImageCompressionFixedRateFlagsEXT vkCompressionRate);
-std::vector<EGLint> ConvertCompressionFlagsToEGLFixedRate(
+angle::CVector<EGLint> ConvertCompressionFlagsToEGLFixedRate(
     VkImageCompressionFixedRateFlagsEXT imageCompressionFixedRateFlags,
     size_t rateSize);
 }  // namespace vk_gl

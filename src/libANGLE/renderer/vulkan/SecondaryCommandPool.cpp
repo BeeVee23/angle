@@ -110,7 +110,7 @@ void SecondaryCommandPool::freeCollectedBuffers(VkDevice device)
 
     if (ANGLE_UNLIKELY(mHasOverflow.load(std::memory_order_relaxed)))
     {
-        std::vector<VkCommandBuffer> buffers;
+        angle::CVector<VkCommandBuffer> buffers;
         {
             std::lock_guard<angle::SimpleMutex> lock(mOverflowMutex);
             buffers = std::move(mCollectedBuffersOverflow);

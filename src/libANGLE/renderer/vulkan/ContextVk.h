@@ -1637,9 +1637,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     vk::DynamicQueryPool mGpuEventQueryPool;
     // A list of queries that have yet to be turned into an event (their result is not yet
     // available).
-    std::vector<GpuEventQuery> mInFlightGpuEventQueries;
+    angle::CVector<GpuEventQuery> mInFlightGpuEventQueries;
     // A list of gpu events since the last clock sync.
-    std::vector<GpuEvent> mGpuEvents;
+    angle::CVector<GpuEvent> mGpuEvents;
     // The current frame index, used to generate a submission-encompassing event tagged with it.
     uint32_t mPrimaryBufferEventCounter;
 
@@ -1684,8 +1684,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     // Semaphores that must be flushed before the current commands. Flushed semaphores will be
     // waited on in the next submission.
-    std::vector<VkSemaphore> mWaitSemaphores;
-    std::vector<VkPipelineStageFlags> mWaitSemaphoreStageMasks;
+    angle::CVector<VkSemaphore> mWaitSemaphores;
+    angle::CVector<VkPipelineStageFlags> mWaitSemaphoreStageMasks;
     // Whether this context has wait semaphores (flushed and unflushed) that must be submitted.
     bool mHasWaitSemaphoresPendingSubmission;
 
@@ -1717,10 +1717,10 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // Storage for default uniforms of ProgramVks and ProgramPipelineVks.
     vk::DynamicBuffer mDefaultUniformStorage;
 
-    std::vector<std::string> mCommandBufferDiagnostics;
+    angle::CVector<std::string> mCommandBufferDiagnostics;
 
     // Record GL API calls for debuggers
-    std::vector<std::string> mEventLog;
+    angle::CVector<std::string> mEventLog;
 
     // Viewport and scissor are handled as dynamic state.
     VkViewport mViewport;

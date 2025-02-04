@@ -14,6 +14,7 @@
 #include <string>
 #include <vector>
 
+#include "common/FastVector.h"
 #include "common/PackedEnums.h"
 #include "common/angleutils.h"
 #include "common/mathutil.h"
@@ -56,6 +57,19 @@ class BinaryInputStream : angle::NonCopyable
     void readInt(IntT *outValue)
     {
         *outValue = readInt<IntT>();
+    }
+
+    template <class T>
+    void readVector(angle::CVector<T> *param)
+    {
+        static_assert(std::is_trivially_copyable<T>(), "must be memcpy-able");
+        ASSERT(param->empty());
+        size_t size = readInt<size_t>();
+        if (size > 0)
+        {
+            param->resize(size);
+            readBytes(reinterpret_cast<uint8_t *>(param->data()), param->size() * sizeof(T));
+        }
     }
 
     template <class T>
@@ -248,6 +262,17 @@ class BinaryOutputStream : angle::NonCopyable
         else
         {
             writeInt(param);
+        }
+    }
+
+    template <class T>
+    void writeVector(const angle::CVector<T> &param)
+    {
+        static_assert(std::is_trivially_copyable<T>(), "must be memcpy-able");
+        writeInt(param.size());
+        if (param.size() > 0)
+        {
+            writeBytes(reinterpret_cast<const uint8_t *>(param.data()), param.size() * sizeof(T));
         }
     }
 

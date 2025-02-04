@@ -27,8 +27,8 @@ constexpr VkDeviceSize kMaxBufferSuballocationGarbageSize = 64 * 1024 * 1024;
 
 void InitializeSubmitInfo(VkSubmitInfo *submitInfo,
                           const PrimaryCommandBuffer &commandBuffer,
-                          const std::vector<VkSemaphore> &waitSemaphores,
-                          const std::vector<VkPipelineStageFlags> &waitSemaphoreStageMasks,
+                          const angle::CVector<VkSemaphore> &waitSemaphores,
+                          const angle::CVector<VkPipelineStageFlags> &waitSemaphoreStageMasks,
                           const VkSemaphore &signalSemaphore)
 {
     // Verify that the submitInfo has been zero'd out.
@@ -541,8 +541,8 @@ angle::Result CommandPoolAccess::flushRenderPassCommands(
 void CommandPoolAccess::flushWaitSemaphores(
     ProtectionType protectionType,
     egl::ContextPriority priority,
-    std::vector<VkSemaphore> &&waitSemaphores,
-    std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
+    angle::CVector<VkSemaphore> &&waitSemaphores,
+    angle::CVector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
 {
     ASSERT(!waitSemaphores.empty());
     ASSERT(waitSemaphores.size() == waitSemaphoreStageMasks.size());
@@ -565,9 +565,9 @@ angle::Result CommandPoolAccess::getCommandsAndWaitSemaphores(
     ProtectionType protectionType,
     egl::ContextPriority priority,
     CommandBatch *batchOut,
-    std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
-    std::vector<VkSemaphore> *waitSemaphoresOut,
-    std::vector<VkPipelineStageFlags> *waitSemaphoreStageMasksOut)
+    angle::CVector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+    angle::CVector<VkSemaphore> *waitSemaphoresOut,
+    angle::CVector<VkPipelineStageFlags> *waitSemaphoreStageMasksOut)
 {
     std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
 
@@ -850,7 +850,7 @@ angle::Result CommandQueue::submitCommands(
     egl::ContextPriority priority,
     VkSemaphore signalSemaphore,
     SharedExternalFence &&externalFence,
-    std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+    angle::CVector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
     const QueueSerial &submitQueueSerial)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::submitCommands");
@@ -867,8 +867,8 @@ angle::Result CommandQueue::submitCommands(
     batch.setQueueSerial(submitQueueSerial);
     batch.setProtectionType(protectionType);
 
-    std::vector<VkSemaphore> waitSemaphores;
-    std::vector<VkPipelineStageFlags> waitSemaphoreStageMasks;
+    angle::CVector<VkSemaphore> waitSemaphores;
+    angle::CVector<VkPipelineStageFlags> waitSemaphoreStageMasks;
 
     ANGLE_TRY(mCommandPoolAccess.getCommandsAndWaitSemaphores(
         context, protectionType, priority, &batch, std::move(imagesToTransitionToForeign),
@@ -1301,11 +1301,12 @@ void QueueFamily::initialize(const VkQueueFamilyProperties &queueFamilyPropertie
     mQueueFamilyIndex = queueFamilyIndex;
 }
 
-uint32_t QueueFamily::FindIndex(const std::vector<VkQueueFamilyProperties> &queueFamilyProperties,
-                                VkQueueFlags includeFlags,
-                                VkQueueFlags optionalFlags,
-                                VkQueueFlags excludeFlags,
-                                uint32_t *matchCount)
+uint32_t QueueFamily::FindIndex(
+    const angle::CVector<VkQueueFamilyProperties> &queueFamilyProperties,
+    VkQueueFlags includeFlags,
+    VkQueueFlags optionalFlags,
+    VkQueueFlags excludeFlags,
+    uint32_t *matchCount)
 {
     // check with both include and optional flags
     VkQueueFlags preferredFlags = includeFlags | optionalFlags;
