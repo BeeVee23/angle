@@ -151,24 +151,24 @@ class DynamicHLSL : angle::NonCopyable
         RendererD3D *renderer,
         const std::string &sourceShader,
         const gl::InputLayout &inputLayout,
-        const std::vector<gl::ProgramInput> &shaderAttributes,
-        const std::vector<rx::ShaderStorageBlock> &shaderStorageBlocks,
+        const angle::CVector<gl::ProgramInput> &shaderAttributes,
+        const angle::CVector<rx::ShaderStorageBlock> &shaderStorageBlocks,
         size_t baseUAVRegister);
     static std::string GeneratePixelShaderForOutputSignature(
         RendererD3D *renderer,
         const std::string &sourceShader,
-        const std::vector<PixelShaderOutputVariable> &outputVariables,
+        const angle::CVector<PixelShaderOutputVariable> &outputVariables,
         FragDepthUsage fragDepthUsage,
         bool usesSampleMask,
-        const std::vector<GLenum> &outputLayout,
-        const std::vector<rx::ShaderStorageBlock> &shaderStorageBlocks,
+        const angle::CVector<GLenum> &outputLayout,
+        const angle::CVector<rx::ShaderStorageBlock> &shaderStorageBlocks,
         size_t baseUAVRegister);
     static std::string GenerateShaderForImage2DBindSignature(
         ProgramExecutableD3D &executableD3D,
         gl::ShaderType shaderType,
         const SharedCompiledShaderStateD3D &shaderData,
         const std::string &shaderHLSL,
-        std::vector<sh::ShaderVariable> &image2DUniforms,
+        angle::CVector<sh::ShaderVariable> &image2DUniforms,
         const gl::ImageUnitTextureTypeMap &image2DBindLayout,
         unsigned int baseUAVRegister);
     static void GenerateShaderLinkHLSL(
@@ -196,12 +196,13 @@ class DynamicHLSL : angle::NonCopyable
                                                   const bool pointSpriteEmulation,
                                                   const std::string &preambleString);
 
-    static void GetPixelShaderOutputKey(RendererD3D *renderer,
-                                        const gl::Caps &caps,
-                                        const gl::Version &clientVersion,
-                                        const gl::ProgramExecutable &executable,
-                                        const ProgramD3DMetadata &metadata,
-                                        std::vector<PixelShaderOutputVariable> *outPixelShaderKey);
+    static void GetPixelShaderOutputKey(
+        RendererD3D *renderer,
+        const gl::Caps &caps,
+        const gl::Version &clientVersion,
+        const gl::ProgramExecutable &executable,
+        const ProgramD3DMetadata &metadata,
+        angle::CVector<PixelShaderOutputVariable> *outPixelShaderKey);
 
   private:
     static void GenerateVaryingLinkHLSL(RendererD3D *renderer,

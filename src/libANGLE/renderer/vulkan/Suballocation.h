@@ -123,7 +123,7 @@ class BufferBlock final : angle::NonCopyable
     DescriptorSetCacheManager mDescriptorSetCacheManager;
 };
 using BufferBlockPointer       = std::unique_ptr<BufferBlock>;
-using BufferBlockPointerVector = std::vector<BufferBlockPointer>;
+using BufferBlockPointerVector = angle::CVector<BufferBlockPointer>;
 
 class BufferBlockGarbageList final : angle::NonCopyable
 {

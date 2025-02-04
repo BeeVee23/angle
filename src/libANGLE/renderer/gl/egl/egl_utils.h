@@ -20,7 +20,7 @@ namespace rx
 namespace native_egl
 {
 
-using AttributeVector = std::vector<EGLint>;
+using AttributeVector = angle::CVector<EGLint>;
 
 // Filter the attribute map and return a vector of attributes that can be passed to the native
 // driver.  Does NOT append EGL_NONE to the vector.

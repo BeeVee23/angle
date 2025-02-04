@@ -35,10 +35,10 @@ rx::RobustnessVideoMemoryPurgeStatus GetRobustnessVideoMemoryPurge(const egl::At
         attribs.get(EGL_GENERATE_RESET_ON_VIDEO_MEMORY_PURGE_NV, GL_FALSE));
 }
 
-std::vector<EGLint> RenderableTypesFromPlatformAttrib(const rx::FunctionsEGL *egl,
-                                                      const EGLAttrib platformAttrib)
+angle::CVector<EGLint> RenderableTypesFromPlatformAttrib(const rx::FunctionsEGL *egl,
+                                                         const EGLAttrib platformAttrib)
 {
-    std::vector<EGLint> renderableTypes;
+    angle::CVector<EGLint> renderableTypes;
     switch (platformAttrib)
     {
         case EGL_PLATFORM_ANGLE_TYPE_OPENGLES_ANGLE:
@@ -130,7 +130,7 @@ egl::Error DisplayEGL::initializeContext(EGLContext shareContext,
     static_assert(EGL_CONTEXT_MINOR_VERSION == EGL_CONTEXT_MINOR_VERSION_KHR,
                   "Minor Version define should match");
 
-    std::vector<egl::AttributeMap> contextAttribLists;
+    angle::CVector<egl::AttributeMap> contextAttribLists;
     if (eglVersion >= gl::Version(1, 5) || mEGL->hasExtension("EGL_KHR_create_context"))
     {
         if (initializeRequested)
@@ -193,7 +193,8 @@ egl::Error DisplayEGL::initializeContext(EGLContext shareContext,
                 attribsWithRobustness.insert(EGL_GENERATE_RESET_ON_VIDEO_MEMORY_PURGE_NV, GL_TRUE);
             }
 
-            native_egl::AttributeVector attribVector = attribsWithRobustness.toIntVector();
+            native_egl::AttributeVector attribVector;
+            attribVector.storage() = attribsWithRobustness.toIntVector();
             EGLContext context = mEGL->createContext(mConfig, shareContext, attribVector.data());
             if (context != EGL_NO_CONTEXT)
             {
@@ -205,7 +206,8 @@ egl::Error DisplayEGL::initializeContext(EGLContext shareContext,
                       "failed.";
         }
 
-        native_egl::AttributeVector attribVector = attribs.toIntVector();
+        native_egl::AttributeVector attribVector;
+        attribVector.storage() = attribs.toIntVector();
         EGLContext context = mEGL->createContext(mConfig, shareContext, attribVector.data());
         if (context != EGL_NO_CONTEXT)
         {
@@ -220,11 +222,12 @@ egl::Error DisplayEGL::initializeContext(EGLContext shareContext,
 egl::Error DisplayEGL::findConfig(egl::Display *display,
                                   bool forMockPbuffer,
                                   EGLConfig *outConfig,
-                                  std::vector<EGLint> *outConfigAttribs)
+                                  angle::CVector<EGLint> *outConfigAttribs)
 {
     const EGLAttrib platformAttrib      = mDisplayAttributes.get(EGL_PLATFORM_ANGLE_TYPE_ANGLE,
                                                                  EGL_PLATFORM_ANGLE_TYPE_OPENGLES_ANGLE);
-    std::vector<EGLint> renderableTypes = RenderableTypesFromPlatformAttrib(mEGL, platformAttrib);
+    angle::CVector<EGLint> renderableTypes =
+        RenderableTypesFromPlatformAttrib(mEGL, platformAttrib);
     if (renderableTypes.empty())
     {
         return egl::Error(EGL_NOT_INITIALIZED, "No available renderable types.");
@@ -291,7 +294,7 @@ egl::Error DisplayEGL::findConfig(egl::Display *display,
                 *outConfig = config;
                 if (outConfigAttribs)
                 {
-                    *outConfigAttribs = configAttribs.toIntVector();
+                    (*outConfigAttribs).storage() = configAttribs.toIntVector();
                 }
                 return egl::NoError();
             }
@@ -575,7 +578,7 @@ egl::ConfigSet DisplayEGL::generateConfigs()
     egl::ConfigSet configSet;
     mConfigIds.clear();
 
-    std::vector<EGLConfig> configs;
+    angle::CVector<EGLConfig> configs;
     if (mSupportsNoConfigContexts)
     {
         // Gather all configs
