@@ -113,7 +113,7 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
                                                    ClearValuesArray *deferredClears,
                                                    uint32_t deferredClearIndex)
 {
-    std::vector<SubresourceUpdate> *currentLevelQueue = getLevelUpdates(levelGL);
+    angle::CVector<SubresourceUpdate> *currentLevelQueue = getLevelUpdates(levelGL);
     if (!currentLevelQueue || currentLevelQueue->empty())
     {
         return angle::Result::Continue;
@@ -123,7 +123,7 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
     wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
     wgpu::ImageCopyTexture dst;
     dst.texture = mTexture;
-    std::vector<wgpu::RenderPassColorAttachment> colorAttachments;
+    angle::CVector<wgpu::RenderPassColorAttachment> colorAttachments;
     wgpu::TextureView textureView;
     ANGLE_TRY(createTextureView(levelGL, 0, textureView));
     bool updateDepth      = false;
@@ -267,7 +267,7 @@ void ImageHelper::stageClear(gl::LevelIndex targetLevel,
 
 void ImageHelper::removeStagedUpdates(gl::LevelIndex levelToRemove)
 {
-    std::vector<SubresourceUpdate> *updateToClear = getLevelUpdates(levelToRemove);
+    angle::CVector<SubresourceUpdate> *updateToClear = getLevelUpdates(levelToRemove);
     if (updateToClear)
     {
         updateToClear->clear();
@@ -431,7 +431,7 @@ void ImageHelper::appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdat
     mSubresourceQueue[level.get()].emplace_back(std::move(update));
 }
 
-std::vector<SubresourceUpdate> *ImageHelper::getLevelUpdates(gl::LevelIndex level)
+angle::CVector<SubresourceUpdate> *ImageHelper::getLevelUpdates(gl::LevelIndex level)
 {
     return static_cast<size_t>(level.get()) < mSubresourceQueue.size()
                ? &mSubresourceQueue[level.get()]

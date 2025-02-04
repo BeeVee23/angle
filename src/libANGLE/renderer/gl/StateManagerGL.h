@@ -129,7 +129,7 @@ struct ExternalContextState
         GLenum textureExternalOES;
         // TODO(boliu): TEXTURE_RECTANGLE_ARB
     };
-    std::vector<TextureBindings> textureBindings;
+    angle::CVector<TextureBindings> textureBindings;
 
     GLenum vertexArrayBinding;
 
@@ -421,7 +421,7 @@ class StateManagerGL final : angle::NonCopyable
 
     const bool mSupportsVertexArrayObjects;
     GLuint mVAO;
-    std::vector<gl::VertexAttribCurrentValueData> mVertexAttribCurrentValues;
+    angle::CVector<gl::VertexAttribCurrentValueData> mVertexAttribCurrentValues;
 
     GLuint mDefaultVAO = 0;
     // The current state of the default VAO is owned by StateManagerGL. It may be shared between
@@ -444,7 +444,7 @@ class StateManagerGL final : angle::NonCopyable
         size_t size;
         GLuint buffer;
     };
-    angle::PackedEnumMap<gl::BufferBinding, std::vector<IndexedBufferBinding>> mIndexedBuffers;
+    angle::PackedEnumMap<gl::BufferBinding, angle::CVector<IndexedBufferBinding>> mIndexedBuffers;
 
     size_t mTextureUnitIndex;
     angle::PackedEnumMap<gl::TextureType, gl::ActiveTextureArray<GLuint>> mTextures;
@@ -463,7 +463,7 @@ class StateManagerGL final : angle::NonCopyable
         GLenum access;
         GLenum format;
     };
-    std::vector<ImageUnitBinding> mImages;
+    angle::CVector<ImageUnitBinding> mImages;
 
     GLuint mTransformFeedback;
     TransformFeedbackGL *mCurrentTransformFeedback;
@@ -490,7 +490,7 @@ class StateManagerGL final : angle::NonCopyable
     GLint mPackSkipPixels;
 
     // TODO(jmadill): Convert to std::array when available
-    std::vector<GLenum> mFramebuffers;
+    angle::CVector<GLenum> mFramebuffers;
     GLuint mRenderbuffer;
     GLuint mPlaceholderFbo;
     GLuint mPlaceholderRbo;

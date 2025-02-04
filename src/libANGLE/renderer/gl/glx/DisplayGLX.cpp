@@ -896,7 +896,7 @@ egl::Error DisplayGLX::createContextAttribs(glx::FBConfig,
                                             int profileMask,
                                             glx::Context *context) const
 {
-    std::vector<int> attribs;
+    angle::CVector<int> attribs;
 
     if (mHasARBCreateContextRobustness)
     {

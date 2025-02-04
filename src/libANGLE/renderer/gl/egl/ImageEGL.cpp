@@ -81,7 +81,7 @@ egl::Error ImageEGL::initialize(const egl::Display *display)
         mNativeInternalFormat = externalImageSibling->getFormat().info->sizedInternalFormat;
 
         // Add any additional attributes this type of image sibline requires
-        std::vector<EGLint> tmp_attributes;
+        angle::CVector<EGLint> tmp_attributes;
         externalImageSibling->getImageCreationAttributes(&tmp_attributes);
 
         attributes.reserve(attributes.size() + tmp_attributes.size());

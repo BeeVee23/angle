@@ -157,7 +157,7 @@ void GetLineLoopIndices(const void *indices,
                         gl::DrawElementsType indexType,
                         GLuint count,
                         bool usePrimitiveRestartFixedIndex,
-                        std::vector<GLuint> *bufferOut)
+                        angle::CVector<GLuint> *bufferOut)
 {
     if (indexType != gl::DrawElementsType::InvalidEnum && usePrimitiveRestartFixedIndex)
     {
@@ -229,7 +229,7 @@ template <typename T>
 void CopyTriangleFanIndicesWithRestart(const void *indices,
                                        GLuint indexCount,
                                        gl::DrawElementsType indexType,
-                                       std::vector<GLuint> *bufferOut)
+                                       angle::CVector<GLuint> *bufferOut)
 {
     GLuint restartIndex    = gl::GetPrimitiveRestartIndex(indexType);
     GLuint d3dRestartIndex = gl::GetPrimitiveRestartIndex(gl::DrawElementsType::UnsignedInt);
@@ -274,7 +274,7 @@ void GetTriFanIndices(const void *indices,
                       gl::DrawElementsType indexType,
                       GLuint count,
                       bool usePrimitiveRestartFixedIndex,
-                      std::vector<GLuint> *bufferOut)
+                      angle::CVector<GLuint> *bufferOut)
 {
     if (indexType != gl::DrawElementsType::InvalidEnum && usePrimitiveRestartFixedIndex)
     {
@@ -1216,7 +1216,7 @@ gl::SupportedSampleSet Renderer11::generateSampleSetForEGLConfig(
 
 egl::ConfigSet Renderer11::generateConfigs()
 {
-    std::vector<GLenum> colorBufferFormats;
+    angle::CVector<GLenum> colorBufferFormats;
 
     // 32-bit supported formats
     colorBufferFormats.push_back(GL_BGRA8_EXT);
@@ -3020,7 +3020,7 @@ angle::Result Renderer11::loadExecutable(d3d::Context *context,
                                          const uint8_t *function,
                                          size_t length,
                                          gl::ShaderType type,
-                                         const std::vector<D3DVarying> &streamOutVaryings,
+                                         const angle::CVector<D3DVarying> &streamOutVaryings,
                                          bool separatedOutputBuffers,
                                          ShaderExecutableD3D **outExecutable)
 {
@@ -3036,7 +3036,7 @@ angle::Result Renderer11::loadExecutable(d3d::Context *context,
 
             if (!streamOutVaryings.empty())
             {
-                std::vector<D3D11_SO_DECLARATION_ENTRY> soDeclaration;
+                angle::CVector<D3D11_SO_DECLARATION_ENTRY> soDeclaration;
                 soDeclaration.reserve(streamOutVaryings.size());
 
                 for (const auto &streamOutVarying : streamOutVaryings)
@@ -3091,7 +3091,7 @@ angle::Result Renderer11::compileToExecutable(d3d::Context *context,
                                               gl::InfoLog &infoLog,
                                               const std::string &shaderHLSL,
                                               gl::ShaderType type,
-                                              const std::vector<D3DVarying> &streamOutVaryings,
+                                              const angle::CVector<D3DVarying> &streamOutVaryings,
                                               bool separatedOutputBuffers,
                                               const CompilerWorkaroundsD3D &workarounds,
                                               ShaderExecutableD3D **outExectuable)
@@ -3135,7 +3135,7 @@ angle::Result Renderer11::compileToExecutable(d3d::Context *context,
     // Sometimes D3DCompile will fail with the default compilation flags for complicated shaders
     // when it would otherwise pass with alternative options.
     // Try the default flags first and if compilation fails, try some alternatives.
-    std::vector<CompileConfig> configs;
+    angle::CVector<CompileConfig> configs;
     configs.push_back(CompileConfig(flags, "default"));
     configs.push_back(CompileConfig(flags | D3DCOMPILE_SKIP_VALIDATION, "skip validation"));
     configs.push_back(CompileConfig(flags | D3DCOMPILE_SKIP_OPTIMIZATION, "skip optimization"));

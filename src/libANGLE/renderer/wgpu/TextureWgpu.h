@@ -219,7 +219,7 @@ class TextureWgpu : public TextureImpl
     // - First dimension: only RenderToTextureImageIndex::Default for now.
     // - Second dimension: level
     // - Third dimension: layer
-    gl::RenderToTextureImageMap<std::vector<std::vector<RenderTargetWgpu>>>
+    gl::RenderToTextureImageMap<angle::CVector<angle::CVector<RenderTargetWgpu>>>
         mSingleLayerRenderTargets;
 };
 

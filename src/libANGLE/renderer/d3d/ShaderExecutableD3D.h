@@ -34,7 +34,7 @@ class ShaderExecutableD3D : angle::NonCopyable
     void appendDebugInfo(const std::string &info);
 
   private:
-    std::vector<uint8_t> mFunctionBuffer;
+    angle::CVector<uint8_t> mFunctionBuffer;
     std::string mDebugInfo;
 };
 

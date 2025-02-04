@@ -19,6 +19,7 @@
 #include "compiler/translator/tree_util/IntermTraverse.h"
 
 #include <cfloat>
+#define resize_down resize
 
 // Extended instructions
 namespace spv

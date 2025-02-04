@@ -110,7 +110,7 @@ egl::Error PixmapSurfaceGLX::initialize(const egl::Display *display)
         }
     }
 
-    std::vector<int> pixmapAttribs;
+    angle::CVector<int> pixmapAttribs;
     if (mState.attributes.contains(EGL_TEXTURE_FORMAT))
     {
         pixmapAttribs.push_back(GLX_TEXTURE_FORMAT_EXT);

@@ -32,7 +32,7 @@ std::string GetPlatformString(cl_platform_id platform, cl::PlatformInfo name)
     if (platform->getDispatch().clGetPlatformInfo(platform, cl::ToCLenum(name), 0u, nullptr,
                                                   &size) == CL_SUCCESS)
     {
-        std::vector<char> str(size, '\0');
+        angle::CVector<char> str(size, '\0');
         if (platform->getDispatch().clGetPlatformInfo(platform, cl::ToCLenum(name), size,
                                                       str.data(), nullptr) == CL_SUCCESS)
         {
@@ -318,13 +318,13 @@ CLDeviceImpl::CreateDatas CLPlatformCL::createDevices() const
     if (mNative->getDispatch().clGetDeviceIDs(mNative, CL_DEVICE_TYPE_ALL, 0u, nullptr,
                                               &numDevices) == CL_SUCCESS)
     {
-        std::vector<cl_device_id> nativeDevices(numDevices, nullptr);
+        angle::CVector<cl_device_id> nativeDevices(numDevices, nullptr);
         if (mNative->getDispatch().clGetDeviceIDs(mNative, CL_DEVICE_TYPE_ALL, numDevices,
                                                   nativeDevices.data(), nullptr) == CL_SUCCESS)
         {
             // Fetch all device types for front end initialization, and find the default device.
             // If none exists declare first device as default.
-            std::vector<cl::DeviceType> types(nativeDevices.size());
+            angle::CVector<cl::DeviceType> types(nativeDevices.size());
             size_t defaultIndex = 0u;
             for (size_t index = 0u; index < nativeDevices.size(); ++index)
             {
@@ -383,7 +383,7 @@ angle::Result CLPlatformCL::createContext(cl::Context &context,
         userSync && mPlatform.isVersionOrNewer(1u, 2u) ? CL_CONTEXT_INTEROP_USER_SYNC : 0, CL_TRUE,
         0};
 
-    std::vector<cl_device_id> nativeDevices;
+    angle::CVector<cl_device_id> nativeDevices;
     for (const cl::DevicePtr &device : devices)
     {
         nativeDevices.emplace_back(device->getImpl<CLDeviceCL>().getNative());
