@@ -1262,6 +1262,8 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
 #undef ANGLE_ADD_PERF_MONITOR_COUNTER_GROUP
 
     mPerfMonitorCounters.push_back(vulkanGroup);
+
+    mCurrentGarbage.setSourceLocationName("ContextVk::mCurrentGarbage");
 }
 
 ContextVk::~ContextVk() {}
@@ -1458,6 +1460,7 @@ angle::Result ContextVk::initialize(const angle::ImageLoadContext &imageLoadCont
     mLastFlushedQueueSerial   = QueueSerial(mCurrentQueueSerialIndex, Serial());
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
 
+    mGpuEventQueryPool.setSourceLocationName("ContextVk::mGpuEventQueryPool");
     if (mGpuEventsEnabled)
     {
         // GPU events should only be available if timestamp queries are available.
