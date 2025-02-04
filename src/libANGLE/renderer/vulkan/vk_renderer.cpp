@@ -37,6 +37,11 @@
 #include "libANGLE/trace.h"
 #include "platform/PlatformMethods.h"
 
+namespace angle
+{
+VectorUsageStatisticData *gVectorUsageStatisticData = nullptr;
+}
+
 // Consts
 namespace
 {
@@ -689,7 +694,7 @@ DebugMessageReport ShouldReportDebugMessage(Renderer *renderer,
     }
 
     // Check with non-syncval messages:
-    const std::vector<const char *> &skippedMessages = renderer->getSkippedValidationMessages();
+    const angle::CVector<const char *> &skippedMessages = renderer->getSkippedValidationMessages();
     if (IsMessageInSkipList(message, skippedMessages.data(), skippedMessages.size()))
     {
         return DebugMessageReport::Ignore;
@@ -1171,7 +1176,7 @@ void ErasePipelineCacheVkChunks(vk::GlobalOps *globalOps,
 
 void CompressAndStorePipelineCacheVk(vk::GlobalOps *globalOps,
                                      Renderer *renderer,
-                                     const std::vector<uint8_t> &cacheData,
+                                     const angle::CVector<uint8_t> &cacheData,
                                      const size_t maxTotalSize)
 {
     // Though the pipeline cache will be compressed and divided into several chunks to store in blob
@@ -1426,7 +1431,7 @@ class CompressAndStorePipelineCacheTask : public angle::Closure
   public:
     CompressAndStorePipelineCacheTask(vk::GlobalOps *globalOps,
                                       Renderer *renderer,
-                                      std::vector<uint8_t> &&cacheData,
+                                      angle::CVector<uint8_t> &&cacheData,
                                       size_t kMaxTotalSize)
         : mGlobalOps(globalOps),
           mRenderer(renderer),
@@ -1443,7 +1448,7 @@ class CompressAndStorePipelineCacheTask : public angle::Closure
   private:
     vk::GlobalOps *mGlobalOps;
     Renderer *mRenderer;
-    std::vector<uint8_t> mCacheData;
+    angle::CVector<uint8_t> mCacheData;
     size_t mMaxTotalSize;
 };
 
@@ -1888,6 +1893,8 @@ Renderer::Renderer()
     {
         mPipelineCacheGraphDumpPath = kDefaultPipelineCacheGraphDumpPath;
     }
+
+    angle::gVectorUsageStatisticData = &mVectorUsageStatisticData;
 }
 
 Renderer::~Renderer() {}
@@ -1899,6 +1906,9 @@ bool Renderer::hasSharedGarbage()
 
 void Renderer::onDestroy(vk::ErrorContext *context)
 {
+    mVectorUsageStatisticData.log();
+    angle::gVectorUsageStatisticData = nullptr;
+
     if (isDeviceLost())
     {
         handleDeviceLost();
@@ -2014,7 +2024,7 @@ angle::Result Renderer::enableInstanceExtensions(vk::ErrorContext *context,
                                   nullptr, &instanceExtensionCount, nullptr));
     }
 
-    std::vector<VkExtensionProperties> instanceExtensionProps(instanceExtensionCount);
+    angle::CVector<VkExtensionProperties> instanceExtensionProps(instanceExtensionCount);
     if (instanceExtensionCount > 0)
     {
         ANGLE_SCOPED_DISABLE_LSAN();
@@ -2218,7 +2228,7 @@ angle::Result Renderer::initialize(vk::ErrorContext *context,
         ANGLE_VK_TRY(context, vkEnumerateInstanceLayerProperties(&instanceLayerCount, nullptr));
     }
 
-    std::vector<VkLayerProperties> instanceLayerProps(instanceLayerCount);
+    angle::CVector<VkLayerProperties> instanceLayerProps(instanceLayerCount);
     if (instanceLayerCount > 0)
     {
         ANGLE_SCOPED_DISABLE_LSAN();
@@ -3873,7 +3883,7 @@ angle::Result Renderer::enableDeviceExtensions(vk::ErrorContext *context,
     // deviceExtensionCount and ask for one more extension property than the first call said there
     // were.  See: http://anglebug.com/42265209 and internal-to-Google bug: b/206733351.
     deviceExtensionCount++;
-    std::vector<VkExtensionProperties> deviceExtensionProps(deviceExtensionCount);
+    angle::CVector<VkExtensionProperties> deviceExtensionProps(deviceExtensionCount);
     ANGLE_VK_TRY(context,
                  vkEnumerateDeviceExtensionProperties(
                      mPhysicalDevice, nullptr, &deviceExtensionCount, deviceExtensionProps.data()));
@@ -4038,7 +4048,7 @@ angle::Result Renderer::setupDevice(vk::ErrorContext *context,
     ANGLE_VK_TRY(context,
                  vkEnumerateDeviceLayerProperties(mPhysicalDevice, &deviceLayerCount, nullptr));
 
-    std::vector<VkLayerProperties> deviceLayerProps(deviceLayerCount);
+    angle::CVector<VkLayerProperties> deviceLayerProps(deviceLayerCount);
     ANGLE_VK_TRY(context, vkEnumerateDeviceLayerProperties(mPhysicalDevice, &deviceLayerCount,
                                                            deviceLayerProps.data()));
 
@@ -4602,7 +4612,7 @@ void Renderer::queryAndCacheFragmentShadingRates()
     ASSERT(result == VK_SUCCESS);
     ASSERT(shadingRatesCount > 0);
 
-    std::vector<VkPhysicalDeviceFragmentShadingRateKHR> shadingRates(
+    angle::CVector<VkPhysicalDeviceFragmentShadingRateKHR> shadingRates(
         shadingRatesCount,
         {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR, nullptr, 0, {0, 0}});
 
@@ -6160,10 +6170,11 @@ void Renderer::initializeFrontendFeatures(angle::FrontendFeatures *features) con
     ANGLE_FEATURE_CONDITION(features, alwaysRunLinkSubJobsThreaded, true);
 }
 
-angle::Result Renderer::getLockedPipelineCacheDataIfNew(vk::ErrorContext *context,
-                                                        size_t *pipelineCacheSizeOut,
-                                                        size_t lastSyncSize,
-                                                        std::vector<uint8_t> *pipelineCacheDataOut)
+angle::Result Renderer::getLockedPipelineCacheDataIfNew(
+    vk::ErrorContext *context,
+    size_t *pipelineCacheSizeOut,
+    size_t lastSyncSize,
+    angle::CVector<uint8_t> *pipelineCacheDataOut)
 {
     // Because this function may call |getCacheData| twice, |mPipelineCacheMutex| is not passed to
     // |PipelineAccessCache|, and is expected to be locked once **by the caller**.
@@ -6243,7 +6254,7 @@ angle::Result Renderer::syncPipelineCacheVk(vk::ErrorContext *context,
     }
 
     size_t pipelineCacheSize = 0;
-    std::vector<uint8_t> pipelineCacheData;
+    angle::CVector<uint8_t> pipelineCacheData;
     {
         std::unique_lock<angle::SimpleMutex> lock(mPipelineCacheMutex);
         ANGLE_TRY(getLockedPipelineCacheDataIfNew(
@@ -6588,7 +6599,7 @@ angle::Result Renderer::submitCommands(
     egl::ContextPriority contextPriority,
     const vk::Semaphore *signalSemaphore,
     const vk::SharedExternalFence *externalFence,
-    std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+    angle::CVector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
     const QueueSerial &submitQueueSerial)
 {
     ASSERT(signalSemaphore == nullptr || signalSemaphore->valid());
@@ -6679,8 +6690,8 @@ angle::Result Renderer::waitForResourceUseToFinishWithUserTimeout(vk::ErrorConte
 angle::Result Renderer::flushWaitSemaphores(
     vk::ProtectionType protectionType,
     egl::ContextPriority priority,
-    std::vector<VkSemaphore> &&waitSemaphores,
-    std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
+    angle::CVector<VkSemaphore> &&waitSemaphores,
+    angle::CVector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::flushWaitSemaphores");
     mCommandQueue.flushWaitSemaphores(protectionType, priority, std::move(waitSemaphores),

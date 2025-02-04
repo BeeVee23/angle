@@ -859,12 +859,12 @@ class ComputePipelineDesc final
         return reinterpret_cast<const T *>(this);
     }
 
-    std::vector<uint32_t> getConstantIds() const { return mConstantIds; }
-    std::vector<uint32_t> getConstants() const { return mConstants; }
+    angle::CVector<uint32_t> getConstantIds() const { return mConstantIds; }
+    angle::CVector<uint32_t> getConstants() const { return mConstants; }
     ComputePipelineOptions getPipelineOptions() const { return mPipelineOptions; }
 
   private:
-    std::vector<uint32_t> mConstantIds, mConstants;
+    angle::CVector<uint32_t> mConstantIds, mConstants;
     ComputePipelineOptions mPipelineOptions = {};
     char mPadding[7]                        = {};
 };
@@ -1613,7 +1613,7 @@ class PipelineHelper final : public Resource
                        const GraphicsPipelineDesc *desc,
                        PipelineHelper *pipeline);
 
-    const std::vector<GraphicsPipelineTransition> getTransitions() const { return mTransitions; }
+    const angle::CVector<GraphicsPipelineTransition> getTransitions() const { return mTransitions; }
 
     void setComputePipeline(Pipeline &&pipeline, CacheLookUpFeedback feedback)
     {
@@ -1637,7 +1637,7 @@ class PipelineHelper final : public Resource
   private:
     void reset();
 
-    std::vector<GraphicsPipelineTransition> mTransitions;
+    angle::CVector<GraphicsPipelineTransition> mTransitions;
     Pipeline mPipeline;
     CacheLookUpFeedback mCacheLookUpFeedback           = CacheLookUpFeedback::None;
     CacheLookUpFeedback mMonolithicCacheLookUpFeedback = CacheLookUpFeedback::None;
@@ -2293,7 +2293,7 @@ class SharedCacheKeyManager
     static constexpr size_t kInvalidSlot  = -1;
     static constexpr size_t kSlotBitCount = 64;
     using SlotBitMask                     = angle::BitSet64<kSlotBitCount>;
-    std::vector<SlotBitMask> mEmptySlotBits;
+    angle::CVector<SlotBitMask> mEmptySlotBits;
 };
 
 using FramebufferCacheManager   = SharedCacheKeyManager<SharedFramebufferCacheKey>;
@@ -3025,6 +3025,8 @@ class UpdateDescriptorSetsBuilder final : angle::NonCopyable
         {
             mVectorCapacity = initialVectorCapacity;
             mDescriptorInfos.emplace_back();
+            mDescriptorInfos.back().setSourceLocationName(
+                "DescriptorInfoAllocator::mDescriptorInfos");
             mDescriptorInfos.back().reserve(mVectorCapacity);
             mCurrentVector = mDescriptorInfos.begin();
             mTotalSize     = 0;
@@ -3045,8 +3047,8 @@ class UpdateDescriptorSetsBuilder final : angle::NonCopyable
 
       protected:
         uint32_t mVectorCapacity = 16;
-        std::deque<std::vector<T>> mDescriptorInfos;
-        typename std::deque<std::vector<T>>::iterator mCurrentVector;
+        std::deque<angle::CVector<T>> mDescriptorInfos;
+        typename std::deque<angle::CVector<T>>::iterator mCurrentVector;
         uint32_t mTotalSize;
     };
 
