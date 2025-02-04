@@ -22,7 +22,7 @@ namespace wgl
 {
 
 PIXELFORMATDESCRIPTOR GetDefaultPixelFormatDescriptor();
-std::vector<int> GetDefaultPixelFormatAttributes(bool preservedSwap);
+angle::CVector<int> GetDefaultPixelFormatAttributes(bool preservedSwap);
 
 int QueryWGLFormatAttrib(HDC dc, int format, int attribName, const FunctionsWGL *functions);
 }  // namespace wgl

@@ -79,7 +79,7 @@ EGLClientBuffer NativeBufferImageSiblingAndroid::getBuffer() const
 }
 
 void NativeBufferImageSiblingAndroid::getImageCreationAttributes(
-    std::vector<EGLint> *outAttributes) const
+    angle::CVector<EGLint> *outAttributes) const
 {
     if (mColorSpace != EGL_GL_COLORSPACE_LINEAR_KHR)
     {

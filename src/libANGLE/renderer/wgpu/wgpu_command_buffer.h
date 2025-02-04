@@ -294,7 +294,7 @@ class CommandBuffer
     static constexpr size_t kCommandBlockStructSize = sizeof(CommandBlock);
     static_assert(kCommandBlockStructSize == kCommandBlockSize, "Size mismatch");
 
-    std::vector<std::unique_ptr<CommandBlock>> mCommandBlocks;
+    angle::CVector<std::unique_ptr<CommandBlock>> mCommandBlocks;
     size_t mCurrentCommandBlock = 0;
 
     size_t mCommandCount = 0;

@@ -3841,7 +3841,7 @@ angle::Result TextureStorage11_2DArray::ensureDropStencilTexture(const gl::Conte
                                          &mDropStencilTexture));
     mDropStencilTexture.setLabels("TexStorage2DArray.DropStencil", &mKHRDebugLabel);
 
-    std::vector<GLsizei> layerCounts(mMipLevels, mTextureDepth);
+    angle::CVector<GLsizei> layerCounts(mMipLevels, mTextureDepth);
 
     ANGLE_TRY(initDropStencilTexture(
         context, gl::ImageIndexIterator::Make2DArray(0, mMipLevels, layerCounts.data())));

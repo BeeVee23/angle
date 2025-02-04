@@ -101,7 +101,7 @@ UINT TransformFeedback11::getNumSOBuffers() const
 }
 
 angle::Result TransformFeedback11::getSOBuffers(const gl::Context *context,
-                                                const std::vector<ID3D11Buffer *> **buffersOut)
+                                                const angle::CVector<ID3D11Buffer *> **buffersOut)
 {
     for (size_t bindingIdx = 0; bindingIdx < mBuffers.size(); bindingIdx++)
     {
@@ -118,7 +118,7 @@ angle::Result TransformFeedback11::getSOBuffers(const gl::Context *context,
     return angle::Result::Continue;
 }
 
-const std::vector<UINT> &TransformFeedback11::getSOBufferOffsets() const
+const angle::CVector<UINT> &TransformFeedback11::getSOBufferOffsets() const
 {
     return mBufferOffsets;
 }

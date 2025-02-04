@@ -46,7 +46,7 @@ class VertexArray11 : public VertexArrayImpl
     // This will check the dynamic attribs mask.
     bool hasActiveDynamicAttrib(const gl::Context *context);
 
-    const std::vector<TranslatedAttribute> &getTranslatedAttribs() const;
+    const angle::CVector<TranslatedAttribute> &getTranslatedAttribs() const;
 
     UniqueSerial getCurrentStateSerial() const { return mCurrentStateSerial; }
 
@@ -84,8 +84,8 @@ class VertexArray11 : public VertexArrayImpl
                                             const void *indices,
                                             bool restartEnabled);
 
-    std::vector<VertexStorageType> mAttributeStorageTypes;
-    std::vector<TranslatedAttribute> mTranslatedAttribs;
+    angle::CVector<VertexStorageType> mAttributeStorageTypes;
+    angle::CVector<TranslatedAttribute> mTranslatedAttribs;
 
     // The mask of attributes marked as dynamic.
     gl::AttributesMask mDynamicAttribsMask;

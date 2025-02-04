@@ -25,7 +25,7 @@ class RenderTargetWgpu final : public FramebufferAttachmentRenderTarget
     RenderTargetWgpu();
     ~RenderTargetWgpu() override;
 
-    // Used in std::vector initialization.
+    // Used in angle::CVector initialization.
     RenderTargetWgpu(RenderTargetWgpu &&other);
 
     void set(webgpu::ImageHelper *image,

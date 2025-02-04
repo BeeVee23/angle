@@ -2448,7 +2448,7 @@ template angle::Result LazyResource<ResourceType::GeometryShader>::resolveImpl(
     d3d::Context *context,
     Renderer11 *renderer,
     const ShaderData &desc,
-    const std::vector<D3D11_SO_DECLARATION_ENTRY> *initData,
+    const angle::CVector<D3D11_SO_DECLARATION_ENTRY> *initData,
     const char *name);
 template angle::Result LazyResource<ResourceType::InputLayout>::resolveImpl(
     d3d::Context *context,

@@ -108,8 +108,8 @@ class ProgramExecutableGL : public ProgramExecutableImpl
     void setUniformBlockBinding(GLuint uniformBlockIndex, GLuint uniformBlockBinding);
     void reapplyUBOBindings();
 
-    std::vector<GLint> mUniformRealLocationMap;
-    std::vector<GLuint> mUniformBlockRealLocationMap;
+    angle::CVector<GLint> mUniformRealLocationMap;
+    angle::CVector<GLuint> mUniformBlockRealLocationMap;
 
     bool mHasAppliedTransformFeedbackVaryings;
 

@@ -165,7 +165,7 @@ void TranslatedShaderInfo::reset()
 // Original mapping of front end from sampler name to multiple sampler slots (in form of
 // slot:count pair)
 using OriginalSamplerBindingMap =
-    std::unordered_map<std::string, std::vector<std::pair<uint32_t, uint32_t>>>;
+    std::unordered_map<std::string, angle::CVector<std::pair<uint32_t, uint32_t>>>;
 
 bool MappedSamplerNameNeedsUserDefinedPrefix(const std::string &originalName)
 {
@@ -236,7 +236,7 @@ void GetAssignedSamplerBindings(const sh::TranslatorMetalReflection *reflection,
         auto original = originalBindings.find(mappedName);
         if (original != originalBindings.end())
         {
-            const std::vector<std::pair<uint32_t, uint32_t>> &resOrignalBindings =
+            const angle::CVector<std::pair<uint32_t, uint32_t>> &resOrignalBindings =
                 originalBindings.at(mappedName);
             uint32_t currentTextureSlot = actualTextureSlot;
             uint32_t currentSamplerSlot = actualSamplerSlot;
@@ -370,7 +370,8 @@ std::string UpdateFragmentShaderOutputs(std::string shaderSourceIn,
     // gl_FragData[0]; for ESSL 3.xx, it is a user-defined output.
     std::string alphaOutputName;
 
-    auto assignLocations = [&](const std::vector<gl::VariableLocation> &locations, bool secondary) {
+    auto assignLocations = [&](const angle::CVector<gl::VariableLocation> &locations,
+                               bool secondary) {
         for (auto &outputLocation : locations)
         {
             if (!outputLocation.used())
@@ -546,14 +547,14 @@ void GenerateTransformFeedbackEmulationOutputs(
     std::string *vertexShader,
     std::array<uint32_t, kMaxShaderXFBs> *xfbBindingRemapOut)
 {
-    const std::vector<gl::TransformFeedbackVarying> &varyings =
+    const angle::CVector<gl::TransformFeedbackVarying> &varyings =
         executable.getLinkedTransformFeedbackVaryings();
-    const std::vector<GLsizei> &bufferStrides = executable.getTransformFeedbackStrides();
+    const angle::CVector<GLsizei> &bufferStrides = executable.getTransformFeedbackStrides();
     const bool isInterleaved =
         executable.getTransformFeedbackBufferMode() == GL_INTERLEAVED_ATTRIBS;
     const size_t bufferCount = isInterleaved ? 1 : varyings.size();
 
-    std::vector<std::string> xfbIndices(bufferCount);
+    angle::CVector<std::string> xfbIndices(bufferCount);
 
     std::string xfbBindings;
 
