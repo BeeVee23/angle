@@ -1002,7 +1002,7 @@ angle::Result TextureVk::clearSubImageImpl(const gl::Context *context,
         usesBufferForClear            = true;
 
         auto pixelSize = static_cast<size_t>(inputFormatInfo.pixelBytes);
-        std::vector<uint8_t> pixelValue(pixelSize, 0);
+        angle::CVector<uint8_t> pixelValue(pixelSize, 0);
         if (data != nullptr)
         {
             memcpy(pixelValue.data(), data, pixelSize);
@@ -1014,7 +1014,7 @@ angle::Result TextureVk::clearSubImageImpl(const gl::Context *context,
             isCubeMap ? clearArea.width * clearArea.height * pixelSize
                       : clearArea.width * clearArea.height * clearArea.depth * pixelSize;
 
-        std::vector<uint8_t> clearBuffer(clearBufferSize, 0);
+        angle::CVector<uint8_t> clearBuffer(clearBufferSize, 0);
         ASSERT(clearBufferSize % pixelSize == 0);
 
         // The pixels in the temporary buffer are tightly packed.
@@ -2372,7 +2372,7 @@ void TextureVk::setImageHelper(ContextVk *contextVk,
     mImage               = imageHelper;
 
     // All render targets must be already destroyed prior to this call.
-    for (auto &renderTargets : mSingleLayerRenderTargets)
+    for (const angle::CVector<RenderTargetVector> &renderTargets : mSingleLayerRenderTargets)
     {
         ASSERT(renderTargets.empty());
     }
@@ -3159,7 +3159,7 @@ angle::Result TextureVk::getAttachmentRenderTarget(const gl::Context *context,
         initSingleLayerRenderTargets(contextVk, imageLayerCount, gl::LevelIndex(requestedLevel),
                                      renderToTextureIndex);
 
-        std::vector<RenderTargetVector> &levelRenderTargets =
+        angle::CVector<RenderTargetVector> &levelRenderTargets =
             mSingleLayerRenderTargets[renderToTextureIndex];
         ASSERT(requestedLevel < static_cast<int32_t>(levelRenderTargets.size()));
 
@@ -3223,7 +3223,7 @@ void TextureVk::initSingleLayerRenderTargets(ContextVk *contextVk,
                                              gl::RenderToTextureImageIndex renderToTextureIndex)
 {
     GLint requestedLevel = levelIndex.get();
-    std::vector<RenderTargetVector> &allLevelsRenderTargets =
+    angle::CVector<RenderTargetVector> &allLevelsRenderTargets =
         mSingleLayerRenderTargets[renderToTextureIndex];
 
     if (allLevelsRenderTargets.size() <= static_cast<uint32_t>(requestedLevel))
