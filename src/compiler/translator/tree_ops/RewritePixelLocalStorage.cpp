@@ -760,8 +760,9 @@ class RewritePLSToFramebufferFetchTraverser : public RewritePLSTraverser
             switch (plsType.getLayoutQualifier().imageInternalFormat)
             {
                 default:
+                    accessVarType = nullptr;
                     UNREACHABLE();
-                    [[fallthrough]];
+                    break;
                 case EiifRGBA8:
                     accessVarType = new TType(EbtFloat, 4);
                     break;
