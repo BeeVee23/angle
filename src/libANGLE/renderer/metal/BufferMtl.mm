@@ -433,9 +433,9 @@ void BufferMtl::clearConversionBuffers()
 }
 
 template <typename T>
-static std::vector<IndexRange> calculateRestartRanges(ContextMtl *ctx, mtl::BufferRef idxBuffer)
+static angle::CVector<IndexRange> calculateRestartRanges(ContextMtl *ctx, mtl::BufferRef idxBuffer)
 {
-    std::vector<IndexRange> result;
+    angle::CVector<IndexRange> result;
     const T *bufferData       = reinterpret_cast<const T *>(idxBuffer->mapReadOnly(ctx));
     const size_t numIndices   = idxBuffer->size() / sizeof(T);
     constexpr T restartMarker = std::numeric_limits<T>::max();
@@ -456,13 +456,13 @@ static std::vector<IndexRange> calculateRestartRanges(ContextMtl *ctx, mtl::Buff
     return result;
 }
 
-const std::vector<IndexRange> &BufferMtl::getRestartIndices(ContextMtl *ctx,
-                                                            gl::DrawElementsType indexType)
+const angle::CVector<IndexRange> &BufferMtl::getRestartIndices(ContextMtl *ctx,
+                                                               gl::DrawElementsType indexType)
 {
     if (!mRestartRangeCache || mRestartRangeCache->indexType != indexType)
     {
         mRestartRangeCache.reset();
-        std::vector<IndexRange> ranges;
+        angle::CVector<IndexRange> ranges;
         switch (indexType)
         {
             case gl::DrawElementsType::UnsignedByte:
@@ -482,12 +482,12 @@ const std::vector<IndexRange> &BufferMtl::getRestartIndices(ContextMtl *ctx,
     return mRestartRangeCache->ranges;
 }
 
-const std::vector<IndexRange> BufferMtl::getRestartIndicesFromClientData(
+const angle::CVector<IndexRange> BufferMtl::getRestartIndicesFromClientData(
     ContextMtl *ctx,
     gl::DrawElementsType indexType,
     mtl::BufferRef idxBuffer)
 {
-    std::vector<IndexRange> restartIndices;
+    angle::CVector<IndexRange> restartIndices;
     switch (indexType)
     {
         case gl::DrawElementsType::UnsignedByte:

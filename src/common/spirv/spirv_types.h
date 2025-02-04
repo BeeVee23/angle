@@ -10,7 +10,8 @@
 #ifndef COMMON_SPIRV_TYPES_H_
 #define COMMON_SPIRV_TYPES_H_
 
-#include "common/FastVector.h"
+// #include "common/FastVector.h"
+#include "common/debug.h"
 
 #include <vector>
 
@@ -61,7 +62,7 @@ using IdRef = BoxedUint32<IdRefHelper>;
 template <>
 inline constexpr BoxedUint32<IdRefHelper>::operator uint32_t() const
 {
-    ASSERT(valid());
+    //    ASSERT(valid());
     return mValue.value;
 }
 
@@ -103,7 +104,8 @@ struct PairIdRefIdRef
 constexpr size_t kFastVectorSize = 8;
 
 template <typename T>
-using FastVectorHelper = angle::FastVector<T, kFastVectorSize>;
+// using FastVectorHelper = angle::FastVector<T, kFastVectorSize>;
+using FastVectorHelper = std::vector<T>;
 
 using IdRefList                   = FastVectorHelper<IdRef>;
 using LiteralIntegerList          = FastVectorHelper<LiteralInteger>;

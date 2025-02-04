@@ -74,7 +74,7 @@ angle::Result ProgramExecutableWgpu::updateUniformsAndGetBindGroup(ContextWgpu *
         ANGLE_TRY(defaultUniformBuffer.unmap());
 
         // Create the BindGroupEntries
-        std::vector<wgpu::BindGroupEntry> bindings;
+        angle::CVector<wgpu::BindGroupEntry> bindings;
         auto addBindingToGroupIfNecessary = [&](uint32_t bindingIndex, gl::ShaderType shaderType) {
             if (mDefaultUniformBlocks[shaderType]->uniformData.size() != 0)
             {
@@ -374,7 +374,7 @@ void ProgramExecutableWgpu::genBindingLayoutIfNecessary(ContextWgpu *context)
     // uniform block. Will need to be extended for driver uniforms, UBOs, and textures/samplers.
     // Also, possibly provide this layout as a compilation hint to createShaderModule().
 
-    std::vector<wgpu::BindGroupLayoutEntry> bindGroupLayoutEntries;
+    angle::CVector<wgpu::BindGroupLayoutEntry> bindGroupLayoutEntries;
     auto addBindGroupLayoutEntryIfNecessary = [&](uint32_t bindingIndex, gl::ShaderType shaderType,
                                                   wgpu::ShaderStage wgpuVisibility) {
         if (mDefaultUniformBlocks[shaderType]->uniformData.size() != 0)

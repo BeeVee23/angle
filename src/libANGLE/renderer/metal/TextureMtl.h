@@ -32,8 +32,8 @@ struct ImageDefinitionMtl
 class TextureMtl : public TextureImpl
 {
   public:
-    using TextureViewVector           = std::vector<mtl::TextureRef>;
-    using LayerLevelTextureViewVector = std::vector<TextureViewVector>;
+    using TextureViewVector           = angle::CVector<mtl::TextureRef>;
+    using LayerLevelTextureViewVector = angle::CVector<TextureViewVector>;
 
     TextureMtl(const gl::TextureState &state);
     // Texture  view

@@ -33,7 +33,7 @@ namespace rx
 {
 namespace
 {
-bool HasFlatInterpolationVarying(const std::vector<sh::ShaderVariable> &varyings)
+bool HasFlatInterpolationVarying(const angle::CVector<sh::ShaderVariable> &varyings)
 {
     // Note: this assumes nested structs can only be packed with one interpolation.
     for (const auto &varying : varyings)
@@ -486,10 +486,11 @@ class ProgramD3D::LinkTaskD3D final : public LinkLoadTaskD3D
     const gl::ProvokingVertexConvention mProvokingVertex;
 };
 
-void ProgramD3D::LinkTaskD3D::link(const gl::ProgramLinkedResources &resources,
-                                   const gl::ProgramMergedVaryings &mergedVaryings,
-                                   std::vector<std::shared_ptr<LinkSubTask>> *linkSubTasksOut,
-                                   std::vector<std::shared_ptr<LinkSubTask>> *postLinkSubTasksOut)
+void ProgramD3D::LinkTaskD3D::link(
+    const gl::ProgramLinkedResources &resources,
+    const gl::ProgramMergedVaryings &mergedVaryings,
+    angle::CVector<std::shared_ptr<LinkSubTask>> *linkSubTasksOut,
+    angle::CVector<std::shared_ptr<LinkSubTask>> *postLinkSubTasksOut)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "LinkTaskD3D::link");
 

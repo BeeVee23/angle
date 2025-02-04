@@ -80,7 +80,7 @@ angle::Result CLCommandQueueCL::enqueueReadBuffer(const cl::Buffer &buffer,
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -104,7 +104,7 @@ angle::Result CLCommandQueueCL::enqueueWriteBuffer(const cl::Buffer &buffer,
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -133,7 +133,7 @@ angle::Result CLCommandQueueCL::enqueueReadBufferRect(const cl::Buffer &buffer,
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -166,7 +166,7 @@ angle::Result CLCommandQueueCL::enqueueWriteBufferRect(const cl::Buffer &buffer,
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -194,7 +194,7 @@ angle::Result CLCommandQueueCL::enqueueCopyBuffer(const cl::Buffer &srcBuffer,
 {
     const cl_mem nativeSrc                   = srcBuffer.getImpl<CLMemoryCL>().getNative();
     const cl_mem nativeDst                   = dstBuffer.getImpl<CLMemoryCL>().getNative();
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -222,7 +222,7 @@ angle::Result CLCommandQueueCL::enqueueCopyBufferRect(const cl::Buffer &srcBuffe
 {
     const cl_mem nativeSrc                   = srcBuffer.getImpl<CLMemoryCL>().getNative();
     const cl_mem nativeDst                   = dstBuffer.getImpl<CLMemoryCL>().getNative();
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -248,7 +248,7 @@ angle::Result CLCommandQueueCL::enqueueFillBuffer(const cl::Buffer &buffer,
                                                   CLEventImpl::CreateFunc *eventCreateFunc)
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -273,7 +273,7 @@ angle::Result CLCommandQueueCL::enqueueMapBuffer(const cl::Buffer &buffer,
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -301,7 +301,7 @@ angle::Result CLCommandQueueCL::enqueueReadImage(const cl::Image &image,
 {
     const cl_mem nativeImage                 = image.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -329,7 +329,7 @@ angle::Result CLCommandQueueCL::enqueueWriteImage(const cl::Image &image,
 {
     const cl_mem nativeImage                 = image.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -355,7 +355,7 @@ angle::Result CLCommandQueueCL::enqueueCopyImage(const cl::Image &srcImage,
 {
     const cl_mem nativeSrc                   = srcImage.getImpl<CLMemoryCL>().getNative();
     const cl_mem nativeDst                   = dstImage.getImpl<CLMemoryCL>().getNative();
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -380,7 +380,7 @@ angle::Result CLCommandQueueCL::enqueueFillImage(const cl::Image &image,
                                                  CLEventImpl::CreateFunc *eventCreateFunc)
 {
     const cl_mem nativeImage                 = image.getImpl<CLMemoryCL>().getNative();
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -406,7 +406,7 @@ angle::Result CLCommandQueueCL::enqueueCopyImageToBuffer(const cl::Image &srcIma
 {
     const cl_mem nativeSrc                   = srcImage.getImpl<CLMemoryCL>().getNative();
     const cl_mem nativeDst                   = dstBuffer.getImpl<CLMemoryCL>().getNative();
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -432,7 +432,7 @@ angle::Result CLCommandQueueCL::enqueueCopyBufferToImage(const cl::Buffer &srcBu
 {
     const cl_mem nativeSrc                   = srcBuffer.getImpl<CLMemoryCL>().getNative();
     const cl_mem nativeDst                   = dstImage.getImpl<CLMemoryCL>().getNative();
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -461,7 +461,7 @@ angle::Result CLCommandQueueCL::enqueueMapImage(const cl::Image &image,
 {
     const cl_mem nativeImage                 = image.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -493,7 +493,7 @@ angle::Result CLCommandQueueCL::enqueueUnmapMemObject(const cl::Memory &memory,
                                                       CLEventImpl::CreateFunc *eventCreateFunc)
 {
     const cl_mem nativeMemory                = memory.getImpl<CLMemoryCL>().getNative();
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -511,14 +511,14 @@ angle::Result CLCommandQueueCL::enqueueMigrateMemObjects(const cl::MemoryPtrs &m
                                                          const cl::EventPtrs &waitEvents,
                                                          CLEventImpl::CreateFunc *eventCreateFunc)
 {
-    std::vector<cl_mem> nativeMemories;
+    angle::CVector<cl_mem> nativeMemories;
     nativeMemories.reserve(memObjects.size());
     for (const cl::MemoryPtr &memory : memObjects)
     {
         nativeMemories.emplace_back(memory->getImpl<CLMemoryCL>().getNative());
     }
     const cl_uint numMemories                = static_cast<cl_uint>(nativeMemories.size());
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -538,7 +538,7 @@ angle::Result CLCommandQueueCL::enqueueNDRangeKernel(const cl::Kernel &kernel,
                                                      CLEventImpl::CreateFunc *eventCreateFunc)
 {
     const cl_kernel nativeKernel             = kernel.getImpl<CLKernelCL>().getNative();
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -563,7 +563,7 @@ angle::Result CLCommandQueueCL::enqueueTask(const cl::Kernel &kernel,
                                             CLEventImpl::CreateFunc *eventCreateFunc)
 {
     const cl_kernel nativeKernel             = kernel.getImpl<CLKernelCL>().getNative();
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -584,8 +584,8 @@ angle::Result CLCommandQueueCL::enqueueNativeKernel(cl::UserFunc userFunc,
                                                     const cl::EventPtrs &waitEvents,
                                                     CLEventImpl::CreateFunc *eventCreateFunc)
 {
-    std::vector<unsigned char> funcArgs;
-    std::vector<const void *> locs;
+    angle::CVector<unsigned char> funcArgs;
+    angle::CVector<const void *> locs;
     if (!bufferPtrOffsets.empty())
     {
         // If argument memory block contains buffers, make a copy.
@@ -608,7 +608,7 @@ angle::Result CLCommandQueueCL::enqueueNativeKernel(cl::UserFunc userFunc,
         args = funcArgs.data();
     }
 
-    std::vector<cl_mem> nativeBuffers;
+    angle::CVector<cl_mem> nativeBuffers;
     nativeBuffers.reserve(buffers.size());
     for (const cl::BufferPtr &buffer : buffers)
     {
@@ -618,7 +618,7 @@ angle::Result CLCommandQueueCL::enqueueNativeKernel(cl::UserFunc userFunc,
     const cl_mem *const nativeBuffersPtr = nativeBuffers.empty() ? nullptr : nativeBuffers.data();
     const void **const locsPtr           = locs.empty() ? nullptr : locs.data();
 
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -635,7 +635,7 @@ angle::Result CLCommandQueueCL::enqueueNativeKernel(cl::UserFunc userFunc,
 angle::Result CLCommandQueueCL::enqueueMarkerWithWaitList(const cl::EventPtrs &waitEvents,
                                                           CLEventImpl::CreateFunc *eventCreateFunc)
 {
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
@@ -662,7 +662,7 @@ angle::Result CLCommandQueueCL::enqueueMarker(CLEventImpl::CreateFunc &eventCrea
 
 angle::Result CLCommandQueueCL::enqueueWaitForEvents(const cl::EventPtrs &events)
 {
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(events);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(events);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
 
     ANGLE_CL_TRY(
@@ -673,7 +673,7 @@ angle::Result CLCommandQueueCL::enqueueWaitForEvents(const cl::EventPtrs &events
 angle::Result CLCommandQueueCL::enqueueBarrierWithWaitList(const cl::EventPtrs &waitEvents,
                                                            CLEventImpl::CreateFunc *eventCreateFunc)
 {
-    const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
+    const angle::CVector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;

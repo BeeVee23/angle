@@ -52,7 +52,7 @@ class HLSLCompiler : angle::NonCopyable
                                   gl::InfoLog &infoLog,
                                   const std::string &hlsl,
                                   const std::string &profile,
-                                  const std::vector<CompileConfig> &configs,
+                                  const angle::CVector<CompileConfig> &configs,
                                   const D3D_SHADER_MACRO *overrideMacros,
                                   ID3DBlob **outCompiledBlob,
                                   std::string *outDebugInfo);

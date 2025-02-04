@@ -80,7 +80,7 @@ EGLClientBuffer DmaBufImageSiblingEGL::getBuffer() const
     return nullptr;
 }
 
-void DmaBufImageSiblingEGL::getImageCreationAttributes(std::vector<EGLint> *outAttributes) const
+void DmaBufImageSiblingEGL::getImageCreationAttributes(angle::CVector<EGLint> *outAttributes) const
 {
     EGLenum kForwardedAttribs[] = {EGL_WIDTH,
                                    EGL_HEIGHT,

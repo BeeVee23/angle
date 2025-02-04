@@ -161,7 +161,7 @@ class ImageHelper
 
   private:
     void appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update);
-    std::vector<SubresourceUpdate> *getLevelUpdates(gl::LevelIndex level);
+    angle::CVector<SubresourceUpdate> *getLevelUpdates(gl::LevelIndex level);
 
     wgpu::Texture mTexture;
     wgpu::TextureDescriptor mTextureDescriptor = {};
@@ -171,7 +171,7 @@ class ImageHelper
     angle::FormatID mIntendedFormatID;
     angle::FormatID mActualFormatID;
 
-    std::vector<std::vector<SubresourceUpdate>> mSubresourceQueue;
+    angle::CVector<angle::CVector<SubresourceUpdate>> mSubresourceQueue;
 };
 struct BufferMapState
 {
