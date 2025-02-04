@@ -512,7 +512,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
     // the cache is lazily created as needed.
     angle::Result initializePipelineCache(vk::ErrorContext *context,
                                           bool compressed,
-                                          const std::vector<uint8_t> &pipelineData);
+                                          const angle::CVector<uint8_t> &pipelineData);
     angle::Result ensurePipelineCacheInitialized(vk::ErrorContext *context);
 
     void initializeWriteDescriptorDesc(vk::ErrorContext *context);
@@ -532,7 +532,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
     // A set of dynamic offsets used with vkCmdBindDescriptorSets for the default uniform buffers.
     VkDescriptorType mUniformBufferDescriptorType;
     gl::ShaderVector<uint32_t> mDynamicUniformDescriptorOffsets;
-    std::vector<uint32_t> mDynamicShaderResourceDescriptorOffsets;
+    angle::CVector<uint32_t> mDynamicShaderResourceDescriptorOffsets;
 
     ShaderInterfaceVariableInfoMap mVariableInfoMap;
 

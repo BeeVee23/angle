@@ -101,7 +101,7 @@ void HLSLTypeString(std::ostringstream &ostream, GLenum type)
 }
 
 const PixelShaderOutputVariable *FindOutputAtLocation(
-    const std::vector<PixelShaderOutputVariable> &outputVariables,
+    const angle::CVector<PixelShaderOutputVariable> &outputVariables,
     unsigned int location,
     size_t index = 0)
 {
@@ -130,7 +130,7 @@ void WriteArrayString(std::ostringstream &strstr, unsigned int i)
     strstr << "]";
 }
 
-bool ReplaceShaderStorageDeclaration(const std::vector<ShaderStorageBlock> &shaderStorageBlocks,
+bool ReplaceShaderStorageDeclaration(const angle::CVector<ShaderStorageBlock> &shaderStorageBlocks,
                                      std::string *hlsl,
                                      size_t baseUAVRegister,
                                      gl::ShaderType shaderType)
@@ -182,8 +182,8 @@ std::string DynamicHLSL::GenerateVertexShaderForInputLayout(
     RendererD3D *renderer,
     const std::string &sourceShader,
     const InputLayout &inputLayout,
-    const std::vector<gl::ProgramInput> &shaderAttributes,
-    const std::vector<rx::ShaderStorageBlock> &shaderStorageBlocks,
+    const angle::CVector<gl::ProgramInput> &shaderAttributes,
+    const angle::CVector<rx::ShaderStorageBlock> &shaderStorageBlocks,
     size_t baseUAVRegister)
 {
     std::ostringstream structStream;
@@ -300,11 +300,11 @@ std::string DynamicHLSL::GenerateVertexShaderForInputLayout(
 std::string DynamicHLSL::GeneratePixelShaderForOutputSignature(
     RendererD3D *renderer,
     const std::string &sourceShader,
-    const std::vector<PixelShaderOutputVariable> &outputVariables,
+    const angle::CVector<PixelShaderOutputVariable> &outputVariables,
     FragDepthUsage fragDepthUsage,
     bool usesSampleMask,
-    const std::vector<GLenum> &outputLayout,
-    const std::vector<ShaderStorageBlock> &shaderStorageBlocks,
+    const angle::CVector<GLenum> &outputLayout,
+    const angle::CVector<ShaderStorageBlock> &shaderStorageBlocks,
     size_t baseUAVRegister)
 {
     const int shaderModel      = renderer->getMajorShaderModel();
@@ -413,7 +413,7 @@ std::string DynamicHLSL::GenerateShaderForImage2DBindSignature(
     gl::ShaderType shaderType,
     const SharedCompiledShaderStateD3D &shaderData,
     const std::string &shaderHLSL,
-    std::vector<sh::ShaderVariable> &image2DUniforms,
+    angle::CVector<sh::ShaderVariable> &image2DUniforms,
     const gl::ImageUnitTextureTypeMap &image2DBindLayout,
     unsigned int baseUAVRegister)
 {
@@ -1438,12 +1438,13 @@ void DynamicHLSL::GenerateAttributeConversionHLSL(angle::FormatID vertexFormatID
 }
 
 // static
-void DynamicHLSL::GetPixelShaderOutputKey(RendererD3D *renderer,
-                                          const gl::Caps &caps,
-                                          const gl::Version &clientVersion,
-                                          const gl::ProgramExecutable &executable,
-                                          const ProgramD3DMetadata &metadata,
-                                          std::vector<PixelShaderOutputVariable> *outPixelShaderKey)
+void DynamicHLSL::GetPixelShaderOutputKey(
+    RendererD3D *renderer,
+    const gl::Caps &caps,
+    const gl::Version &clientVersion,
+    const gl::ProgramExecutable &executable,
+    const ProgramD3DMetadata &metadata,
+    angle::CVector<PixelShaderOutputVariable> *outPixelShaderKey)
 {
     // Two cases when writing to gl_FragColor and using ESSL 1.0:
     // - with a 3.0 context, the output color is copied to channel 0

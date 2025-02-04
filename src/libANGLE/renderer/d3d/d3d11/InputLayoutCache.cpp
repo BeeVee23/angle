@@ -31,7 +31,7 @@ namespace rx
 namespace
 {
 
-GLenum GetGLSLAttributeType(const std::vector<gl::ProgramInput> &shaderAttributes, size_t index)
+GLenum GetGLSLAttributeType(const angle::CVector<gl::ProgramInput> &shaderAttributes, size_t index)
 {
     // Count matrices differently
     for (const gl::ProgramInput &attrib : shaderAttributes)
@@ -112,7 +112,7 @@ void InputLayoutCache::clear()
 angle::Result InputLayoutCache::getInputLayout(
     Context11 *context11,
     const gl::State &state,
-    const std::vector<const TranslatedAttribute *> &currentAttributes,
+    const angle::CVector<const TranslatedAttribute *> &currentAttributes,
     const AttribIndexArray &sortedSemanticIndices,
     gl::PrimitiveMode mode,
     GLsizei vertexCount,
@@ -173,7 +173,7 @@ angle::Result InputLayoutCache::getInputLayout(
 angle::Result InputLayoutCache::createInputLayout(
     Context11 *context11,
     const AttribIndexArray &sortedSemanticIndices,
-    const std::vector<const TranslatedAttribute *> &currentAttributes,
+    const angle::CVector<const TranslatedAttribute *> &currentAttributes,
     gl::PrimitiveMode mode,
     GLsizei vertexCount,
     GLsizei instances,

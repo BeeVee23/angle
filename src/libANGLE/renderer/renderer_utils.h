@@ -285,7 +285,7 @@ struct BufferAndLayout final : private angle::NonCopyable
 
     // Tells us where to write on a call to a setUniform method. They are arranged in uniform
     // location order.
-    std::vector<sh::BlockMemberInfo> uniformLayout;
+    angle::CVector<sh::BlockMemberInfo> uniformLayout;
 };
 
 template <typename T>
