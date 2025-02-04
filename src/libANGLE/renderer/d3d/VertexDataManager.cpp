@@ -244,7 +244,7 @@ angle::Result VertexDataManager::prepareVertexData(
     const gl::Context *context,
     GLint start,
     GLsizei count,
-    std::vector<TranslatedAttribute> *translatedAttribs,
+    angle::CVector<TranslatedAttribute> *translatedAttribs,
     GLsizei instances)
 {
     const gl::State &state                  = context->getState();
@@ -414,7 +414,7 @@ angle::Result VertexDataManager::StoreStaticAttrib(const gl::Context *context,
 
 angle::Result VertexDataManager::storeDynamicAttribs(
     const gl::Context *context,
-    std::vector<TranslatedAttribute> *translatedAttribs,
+    angle::CVector<TranslatedAttribute> *translatedAttribs,
     const gl::AttributesMask &dynamicAttribsMask,
     GLint start,
     size_t count,
@@ -460,7 +460,7 @@ angle::Result VertexDataManager::storeDynamicAttribs(
 
 void VertexDataManager::PromoteDynamicAttribs(
     const gl::Context *context,
-    const std::vector<TranslatedAttribute> &translatedAttribs,
+    const angle::CVector<TranslatedAttribute> &translatedAttribs,
     const gl::AttributesMask &dynamicAttribsMask,
     size_t count)
 {

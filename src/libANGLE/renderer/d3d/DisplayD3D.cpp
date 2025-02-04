@@ -35,7 +35,7 @@ egl::Error CreateRendererD3D(egl::Display *display, RendererD3D **outRenderer)
 {
     ASSERT(outRenderer != nullptr);
 
-    std::vector<CreateRendererD3DFunction> rendererCreationFunctions;
+    angle::CVector<CreateRendererD3DFunction> rendererCreationFunctions;
 
     if (display->getPlatform() == EGL_PLATFORM_ANGLE_ANGLE)
     {

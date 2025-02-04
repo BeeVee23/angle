@@ -82,7 +82,7 @@ bool GetArgString(cl_kernel kernel,
     {
         return false;
     }
-    std::vector<char> valString(size, '\0');
+    angle::CVector<char> valString(size, '\0');
     errorCode = kernel->getDispatch().clGetKernelArgInfo(kernel, index, cl::ToCLenum(name), size,
                                                          valString.data(), nullptr);
     if (errorCode != CL_SUCCESS)
@@ -102,7 +102,7 @@ bool GetKernelString(cl_kernel kernel, cl::KernelInfo name, std::string &string,
     {
         return false;
     }
-    std::vector<char> valString(size, '\0');
+    angle::CVector<char> valString(size, '\0');
     errorCode = kernel->getDispatch().clGetKernelInfo(kernel, cl::ToCLenum(name), size,
                                                       valString.data(), nullptr);
     if (errorCode != CL_SUCCESS)

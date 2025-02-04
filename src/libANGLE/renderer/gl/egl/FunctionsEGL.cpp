@@ -429,7 +429,7 @@ EGLDisplay FunctionsEGL::getPlatformDisplay(EGLAttrib platformType,
                                     reinterpret_cast<void *>(nativeDisplay), nullptr);
 }
 
-std::vector<EGLDeviceEXT> FunctionsEGL::queryDevices(int *major, int *minor)
+angle::CVector<EGLDeviceEXT> FunctionsEGL::queryDevices(int *major, int *minor)
 {
     // Only called after confirming we have the necessary extension.
     PFNEGLQUERYDEVICESEXTPROC queryDevicesEXTPtr;
@@ -441,7 +441,7 @@ std::vector<EGLDeviceEXT> FunctionsEGL::queryDevices(int *major, int *minor)
     // Get a list of native device objects.
     const EGLint kMaxDevices = 32;
     EGLint numDevices        = 0;
-    std::vector<EGLDeviceEXT> devices(kMaxDevices, EGL_NO_DEVICE_EXT);
+    angle::CVector<EGLDeviceEXT> devices(kMaxDevices, EGL_NO_DEVICE_EXT);
     if (!queryDevicesEXTPtr(kMaxDevices, devices.data(), &numDevices))
     {
         return {};
@@ -472,7 +472,7 @@ EGLDisplay FunctionsEGL::getNativeDisplay(int *major, int *minor)
         return EGL_NO_DISPLAY;
     }
 
-    std::vector<EGLDeviceEXT> devices = queryDevices(major, minor);
+    angle::CVector<EGLDeviceEXT> devices = queryDevices(major, minor);
     if (devices.size() == 0)
     {
         return EGL_NO_DISPLAY;
@@ -493,7 +493,7 @@ EGLDisplay FunctionsEGL::getNativeDisplay(int *major, int *minor)
 }
 
 #if defined(ANGLE_HAS_LIBDRM)
-EGLDeviceEXT FunctionsEGL::getPreferredEGLDevice(const std::vector<EGLDeviceEXT> &devices)
+EGLDeviceEXT FunctionsEGL::getPreferredEGLDevice(const angle::CVector<EGLDeviceEXT> &devices)
 {
     // Only called after confirming we have the necessary extension.
     PFNEGLQUERYDEVICESTRINGEXTPROC queryDeviceStringEXTPtr;
@@ -567,7 +567,7 @@ EGLDisplay FunctionsEGL::getPreferredDisplay(int *major, int *minor)
         return EGL_NO_DISPLAY;
     }
 
-    std::vector<EGLDeviceEXT> devices = queryDevices(major, minor);
+    angle::CVector<EGLDeviceEXT> devices = queryDevices(major, minor);
     if (devices.size() == 0)
     {
         return EGL_NO_DISPLAY;

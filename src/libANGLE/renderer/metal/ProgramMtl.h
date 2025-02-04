@@ -61,11 +61,11 @@ class ProgramMtl : public ProgramImpl
 
     angle::Result linkJobImpl(mtl::Context *context,
                               const gl::ProgramLinkedResources &resources,
-                              std::vector<std::shared_ptr<LinkSubTask>> *subTasksOut);
+                              angle::CVector<std::shared_ptr<LinkSubTask>> *subTasksOut);
 
     void linkResources(const gl::ProgramLinkedResources &resources);
     angle::Result compileMslShaderLibs(mtl::Context *context,
-                                       std::vector<std::shared_ptr<LinkSubTask>> *subTasksOut);
+                                       angle::CVector<std::shared_ptr<LinkSubTask>> *subTasksOut);
 
     gl::ShaderMap<SharedCompiledShaderStateMtl> mAttachedShaders;
 };

@@ -561,7 +561,7 @@ class TextureStorage11_EGLImage final : public TextureStorage11ImmutableBase
 
     // Swizzle-related variables
     TextureHelper11 mSwizzleTexture;
-    std::vector<d3d11::RenderTargetView> mSwizzleRenderTargets;
+    angle::CVector<d3d11::RenderTargetView> mSwizzleRenderTargets;
 
     Image11 *mAssociatedImage;
 };

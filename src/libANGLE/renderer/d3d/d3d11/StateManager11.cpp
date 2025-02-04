@@ -161,7 +161,7 @@ int GetWrapBits(GLenum wrap)
 }
 
 Optional<size_t> FindFirstNonInstanced(
-    const std::vector<const TranslatedAttribute *> &currentAttributes)
+    const angle::CVector<const TranslatedAttribute *> &currentAttributes)
 {
     for (size_t index = 0; index < currentAttributes.size(); ++index)
     {
@@ -175,10 +175,10 @@ Optional<size_t> FindFirstNonInstanced(
 }
 
 void SortAttributesByLayout(const ProgramExecutableD3D &executableD3D,
-                            const std::vector<TranslatedAttribute> &vertexArrayAttribs,
-                            const std::vector<TranslatedAttribute> &currentValueAttribs,
+                            const angle::CVector<TranslatedAttribute> &vertexArrayAttribs,
+                            const angle::CVector<TranslatedAttribute> &currentValueAttribs,
                             AttribIndexArray *sortedD3DSemanticsOut,
-                            std::vector<const TranslatedAttribute *> *sortedAttributesOut)
+                            angle::CVector<const TranslatedAttribute *> *sortedAttributesOut)
 {
     sortedAttributesOut->clear();
 
@@ -2116,7 +2116,7 @@ void StateManager11::invalidateCurrentValueAttrib(size_t attribIndex)
 
 angle::Result StateManager11::syncCurrentValueAttribs(
     const gl::Context *context,
-    const std::vector<gl::VertexAttribCurrentValueData> &currentValues)
+    const angle::CVector<gl::VertexAttribCurrentValueData> &currentValues)
 {
     const gl::ProgramExecutable *executable = mExecutableD3D->getExecutable();
     const auto &activeAttribsMask           = executable->getActiveAttribLocationsMask();
@@ -3878,9 +3878,9 @@ angle::Result StateManager11::syncTransformFeedbackBuffers(const gl::Context *co
         return angle::Result::Continue;
     }
 
-    const std::vector<ID3D11Buffer *> *soBuffers = nullptr;
+    const angle::CVector<ID3D11Buffer *> *soBuffers = nullptr;
     ANGLE_TRY(tf11->getSOBuffers(context, &soBuffers));
-    const std::vector<UINT> &soOffsets = tf11->getSOBufferOffsets();
+    const angle::CVector<UINT> &soOffsets = tf11->getSOBufferOffsets();
 
     deviceContext->SOSetTargets(tf11->getNumSOBuffers(), soBuffers->data(), soOffsets.data());
 
