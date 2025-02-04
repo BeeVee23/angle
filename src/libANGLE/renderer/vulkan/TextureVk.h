@@ -683,7 +683,7 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
     // - Second dimension: level M contains render targets with views from
     // mMultisampledImageViews[N][M]
     // - Third dimension: layer
-    gl::RenderToTextureImageMap<std::vector<RenderTargetVector>> mSingleLayerRenderTargets;
+    gl::RenderToTextureImageMap<angle::CVector<RenderTargetVector>> mSingleLayerRenderTargets;
     // Multi-layer render targets stored as a hash map.  This is used for layered attachments
     // which covers the entire layer (glFramebufferTextureLayer) or multiview attachments which
     // cover a range of layers (glFramebufferTextureMultiviewOVR).

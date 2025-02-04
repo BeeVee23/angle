@@ -1735,7 +1735,7 @@ angle::Result FramebufferVk::generateFragmentShadingRateWithCPU(
     const uint32_t fragmentShadingRateBlockHeight,
     const uint32_t foveatedAttachmentWidth,
     const uint32_t foveatedAttachmentHeight,
-    const std::vector<gl::FocalPoint> &activeFocalPoints)
+    const angle::CVector<gl::FocalPoint> &activeFocalPoints)
 {
     // Fill in image with fragment shading rate data
     size_t bufferSize                   = fragmentShadingRateWidth * fragmentShadingRateHeight;
@@ -1852,7 +1852,7 @@ angle::Result FramebufferVk::generateFragmentShadingRateWithCompute(
     const uint32_t fragmentShadingRateBlockHeight,
     const uint32_t foveatedAttachmentWidth,
     const uint32_t foveatedAttachmentHeight,
-    const std::vector<gl::FocalPoint> &activeFocalPoints)
+    const angle::CVector<gl::FocalPoint> &activeFocalPoints)
 {
     ASSERT(activeFocalPoints.size() < gl::IMPLEMENTATION_MAX_FOCAL_POINTS);
 
@@ -1896,7 +1896,7 @@ angle::Result FramebufferVk::updateFragmentShadingRateAttachment(
                                                                fragmentShadingRateHeight));
     ASSERT(mFragmentShadingRateImage.valid());
 
-    std::vector<gl::FocalPoint> activeFocalPoints;
+    angle::CVector<gl::FocalPoint> activeFocalPoints;
     for (uint32_t point = 0; point < gl::IMPLEMENTATION_MAX_FOCAL_POINTS; point++)
     {
         const gl::FocalPoint &focalPoint = foveationState.getFocalPoint(0, point);

@@ -35,7 +35,7 @@ class DeviceEGL : public DeviceImpl
 
     DisplayEGL *mDisplay;
     EGLDeviceEXT mDevice;
-    std::vector<std::string> mExtensions;
+    angle::CVector<std::string> mExtensions;
 };
 
 }  // namespace rx

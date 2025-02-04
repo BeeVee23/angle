@@ -348,7 +348,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(
         uint64_t destOffset;
         uint64_t size;
     };
-    std::vector<BufferCopy> stagingUploads;
+    angle::CVector<BufferCopy> stagingUploads;
 
     if (indexDataNeedsStreaming == IndexDataNeedsStreaming::Yes)
     {

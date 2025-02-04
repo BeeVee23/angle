@@ -149,7 +149,7 @@ HRESULT CreateResource(ID3D11Device *device,
 
 HRESULT CreateResource(ID3D11Device *device,
                        const ShaderData *desc,
-                       const std::vector<D3D11_SO_DECLARATION_ENTRY> *initData,
+                       const angle::CVector<D3D11_SO_DECLARATION_ENTRY> *initData,
                        ID3D11GeometryShader **resourceOut)
 {
     if (initData)
