@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 
+#include "common/FastVector.h"
 #include "common/Optional.h"
 
 namespace angle
@@ -38,6 +39,7 @@ std::vector<std::string> SplitString(const std::string &input,
                                      SplitResult resultType);
 
 void SplitStringAlongWhitespace(const std::string &input, std::vector<std::string> *tokensOut);
+void SplitStringAlongWhitespace(const std::string &input, angle::CVector<std::string> *tokensOut);
 
 std::string TrimString(const std::string &input, const std::string &trimChars);
 

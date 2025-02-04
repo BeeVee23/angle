@@ -739,7 +739,8 @@ mtl::TextureRef &GetLayerLevelTextureView(
     uint32_t layerCount,
     uint32_t levelCount)
 {
-    // Lazily allocate the full layer and level count to not trigger any std::vector reallocations.
+    // Lazily allocate the full layer and level count to not trigger any angle::CVector
+    // reallocations.
     if (layerLevelTextureViews->empty())
     {
         layerLevelTextureViews->resize(layerCount);

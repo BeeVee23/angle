@@ -76,7 +76,7 @@ struct ShaderInterfaceVariableXfbInfo
     } pod;
     ANGLE_DISABLE_STRUCT_PADDING_WARNINGS
     // If empty, the whole array is captured.  Otherwise only the specified members are captured.
-    std::vector<ShaderInterfaceVariableXfbInfo> arrayElements;
+    angle::CVector<ShaderInterfaceVariableXfbInfo> arrayElements;
 };
 
 // Information for each shader interface variable.  Not all fields are relevant to each shader
@@ -141,7 +141,7 @@ struct XFBInterfaceVariableInfo
 {
     // Used for transform feedback extension to decorate vertex shader output.
     ShaderInterfaceVariableXfbInfo xfb;
-    std::vector<ShaderInterfaceVariableXfbInfo> fieldXfb;
+    angle::CVector<ShaderInterfaceVariableXfbInfo> fieldXfb;
 };
 using XFBVariableInfoPtr = std::unique_ptr<XFBInterfaceVariableInfo>;
 

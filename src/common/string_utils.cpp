@@ -79,6 +79,11 @@ std::vector<std::string> SplitString(const std::string &input,
     return result;
 }
 
+void SplitStringAlongWhitespace(const std::string &input, angle::CVector<std::string> *tokensOut)
+{
+    SplitStringAlongWhitespace(input, &(*tokensOut).storage());
+}
+
 void SplitStringAlongWhitespace(const std::string &input, std::vector<std::string> *tokensOut)
 {
 
