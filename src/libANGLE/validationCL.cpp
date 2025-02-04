@@ -2947,7 +2947,7 @@ cl_int ValidateCreateSubDevices(cl_device_id in_device,
     // CL_INVALID_VALUE if values specified in properties are not valid
     // or if values specified in properties are valid but not supported by the device
     const std::vector<cl_device_partition_property> &devProps =
-        device.getInfo().partitionProperties;
+        device.getInfo().partitionProperties.storage();
     if (properties == nullptr ||
         std::find(devProps.cbegin(), devProps.cend(), *properties) == devProps.cend())
     {

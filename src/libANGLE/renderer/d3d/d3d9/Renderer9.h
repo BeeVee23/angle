@@ -241,14 +241,14 @@ class Renderer9 : public RendererD3D
                                  const uint8_t *function,
                                  size_t length,
                                  gl::ShaderType type,
-                                 const std::vector<D3DVarying> &streamOutVaryings,
+                                 const angle::CVector<D3DVarying> &streamOutVaryings,
                                  bool separatedOutputBuffers,
                                  ShaderExecutableD3D **outExecutable) override;
     angle::Result compileToExecutable(d3d::Context *context,
                                       gl::InfoLog &infoLog,
                                       const std::string &shaderHLSL,
                                       gl::ShaderType type,
-                                      const std::vector<D3DVarying> &streamOutVaryings,
+                                      const angle::CVector<D3DVarying> &streamOutVaryings,
                                       bool separatedOutputBuffers,
                                       const CompilerWorkaroundsD3D &workarounds,
                                       ShaderExecutableD3D **outExectuable) override;
@@ -538,12 +538,12 @@ class Renderer9 : public RendererD3D
         size_t baseLevel;
         gl::SamplerState samplerState;
     };
-    std::vector<CurSamplerState> mCurVertexSamplerStates;
-    std::vector<CurSamplerState> mCurPixelSamplerStates;
+    angle::CVector<CurSamplerState> mCurVertexSamplerStates;
+    angle::CVector<CurSamplerState> mCurPixelSamplerStates;
 
     // Currently applied textures
-    std::vector<uintptr_t> mCurVertexTextures;
-    std::vector<uintptr_t> mCurPixelTextures;
+    angle::CVector<uintptr_t> mCurVertexTextures;
+    angle::CVector<uintptr_t> mCurPixelTextures;
 
     unsigned int mAppliedIBSerial;
     IDirect3DVertexShader9 *mAppliedVertexShader;
@@ -551,7 +551,7 @@ class Renderer9 : public RendererD3D
     unsigned int mAppliedProgramSerial;
 
     // A pool of event queries that are currently unused.
-    std::vector<IDirect3DQuery9 *> mEventQueryPool;
+    angle::CVector<IDirect3DQuery9 *> mEventQueryPool;
     VertexShaderCache mVertexShaderCache;
     PixelShaderCache mPixelShaderCache;
 
@@ -578,7 +578,7 @@ class Renderer9 : public RendererD3D
         mNullRenderTargetCache;
     UINT mMaxNullColorbufferLRU;
 
-    std::vector<TranslatedAttribute> mTranslatedAttribCache;
+    angle::CVector<TranslatedAttribute> mTranslatedAttribCache;
 
     DebugAnnotator9 mAnnotator;
 };

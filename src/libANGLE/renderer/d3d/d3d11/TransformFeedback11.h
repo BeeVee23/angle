@@ -42,8 +42,8 @@ class TransformFeedback11 : public TransformFeedbackImpl
 
     UINT getNumSOBuffers() const;
     angle::Result getSOBuffers(const gl::Context *context,
-                               const std::vector<ID3D11Buffer *> **buffersOut);
-    const std::vector<UINT> &getSOBufferOffsets() const;
+                               const angle::CVector<ID3D11Buffer *> **buffersOut);
+    const angle::CVector<UINT> &getSOBufferOffsets() const;
 
     UniqueSerial getSerial() const;
 
@@ -51,8 +51,8 @@ class TransformFeedback11 : public TransformFeedbackImpl
     Renderer11 *mRenderer;
 
     bool mIsDirty;
-    std::vector<ID3D11Buffer *> mBuffers;
-    std::vector<UINT> mBufferOffsets;
+    angle::CVector<ID3D11Buffer *> mBuffers;
+    angle::CVector<UINT> mBufferOffsets;
 
     UniqueSerial mSerial;
 };

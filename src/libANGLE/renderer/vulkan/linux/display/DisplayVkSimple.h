@@ -33,7 +33,7 @@ class DisplayVkSimple : public DisplayVkLinux
     const char *getWSIExtension() const override;
 
   private:
-    std::vector<VkSurfaceFormatKHR> mSurfaceFormats;
+    angle::CVector<VkSurfaceFormatKHR> mSurfaceFormats;
 };
 
 }  // namespace rx

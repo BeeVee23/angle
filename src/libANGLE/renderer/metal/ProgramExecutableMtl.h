@@ -25,23 +25,23 @@ class ContextMtl;
 struct UBOConversionInfo
 {
 
-    UBOConversionInfo(const std::vector<sh::BlockMemberInfo> &stdInfo,
-                      const std::vector<sh::BlockMemberInfo> &metalInfo,
+    UBOConversionInfo(const angle::CVector<sh::BlockMemberInfo> &stdInfo,
+                      const angle::CVector<sh::BlockMemberInfo> &metalInfo,
                       size_t stdSize,
                       size_t metalSize)
         : _stdInfo(stdInfo), _metalInfo(metalInfo), _stdSize(stdSize), _metalSize(metalSize)
     {
         _needsConversion = _calculateNeedsConversion();
     }
-    const std::vector<sh::BlockMemberInfo> &stdInfo() const { return _stdInfo; }
-    const std::vector<sh::BlockMemberInfo> &metalInfo() const { return _metalInfo; }
+    const angle::CVector<sh::BlockMemberInfo> &stdInfo() const { return _stdInfo; }
+    const angle::CVector<sh::BlockMemberInfo> &metalInfo() const { return _metalInfo; }
     size_t stdSize() const { return _stdSize; }
     size_t metalSize() const { return _metalSize; }
 
     bool needsConversion() const { return _needsConversion; }
 
   private:
-    std::vector<sh::BlockMemberInfo> _stdInfo, _metalInfo;
+    angle::CVector<sh::BlockMemberInfo> _stdInfo, _metalInfo;
     size_t _stdSize, _metalSize;
     bool _needsConversion;
 
@@ -111,7 +111,7 @@ struct DefaultUniformBlockMtl final : private angle::NonCopyable
 
     // Since the default blocks are laid out in std140, this tells us where to write on a call
     // to a setUniform method. They are arranged in uniform location order.
-    std::vector<sh::BlockMemberInfo> uniformLayout;
+    angle::CVector<sh::BlockMemberInfo> uniformLayout;
 };
 
 class ProgramExecutableMtl : public ProgramExecutableImpl
@@ -284,10 +284,10 @@ class ProgramExecutableMtl : public ProgramExecutableImpl
     // Scratch data:
     // Legalized buffers and their offsets. For example, uniform buffer's offset=1 is not a valid
     // offset, it will be converted to legal offset and the result is stored in this array.
-    std::vector<std::pair<mtl::BufferRef, uint32_t>> mLegalizedOffsetedUniformBuffers;
+    angle::CVector<std::pair<mtl::BufferRef, uint32_t>> mLegalizedOffsetedUniformBuffers;
     // Stores the render stages usage of each uniform buffer. Only used if the buffers are encoded
     // into an argument buffer.
-    std::vector<uint32_t> mArgumentBufferRenderStageUsages;
+    angle::CVector<uint32_t> mArgumentBufferRenderStageUsages;
 
     uint32_t mShadowCompareModes[mtl::kMaxShaderSamplers];
 
