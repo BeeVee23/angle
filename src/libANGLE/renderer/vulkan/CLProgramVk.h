@@ -55,7 +55,7 @@ class CLProgramVk : public CLProgramImpl
         angle::HashMap<uint32_t, VkPushConstantRange> pushConstants;
         angle::PackedEnumMap<SpecConstantType, uint32_t> specConstantIDs;
         angle::PackedEnumBitSet<SpecConstantType, uint32_t> specConstantsUsed;
-        angle::HashMap<uint32_t, std::vector<ImagePushConstant>> imagePushConstants;
+        angle::HashMap<uint32_t, angle::CVector<ImagePushConstant>> imagePushConstants;
         CLKernelArgsMap kernelArgsMap;
         angle::HashMap<std::string, CLKernelArgument> kernelArgMap;
         angle::HashSet<uint32_t> kernelIDs;
@@ -107,7 +107,7 @@ class CLProgramVk : public CLProgramImpl
 
     struct DeviceProgramData
     {
-        std::vector<char> IR;
+        angle::CVector<char> IR;
         std::string buildLog;
         angle::spirv::Blob binary;
         SpvReflectionData reflectionData;
@@ -288,8 +288,8 @@ class CLProgramVk : public CLProgramImpl
         }
     };
     using DevicePrograms   = angle::HashMap<const _cl_device_id *, DeviceProgramData>;
-    using LinkPrograms     = std::vector<const DeviceProgramData *>;
-    using LinkProgramsList = std::vector<LinkPrograms>;
+    using LinkPrograms     = angle::CVector<const DeviceProgramData *>;
+    using LinkProgramsList = angle::CVector<LinkPrograms>;
 
     CLProgramVk(const cl::Program &program);
 
