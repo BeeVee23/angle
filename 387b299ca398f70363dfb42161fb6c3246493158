@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008d7f13_1e331163",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-02-04T20:57:22Z",
+      "side": 1,
+      "message": "We\u0027re using unsigned short right? Can we ASSERT that unitSize.value() \u003d\u003d 2?\n\nAlso, is this assigning a uint32_t to a uint8_t? Are we always assuming the value fits into a uint8_t? Can we use checked numerics for that?\n\nAlso, if this is unsigned short, isn\u0027t this assigning like this:\nstagingData[0] \u003d uint32\nstagingData[2] \u003d uint32\nstagingData[4] \u003d uint32\n\nLeaving stagingData[1] etc. unassigned? Maybe that\u0027s intentional if it\u0027s always zero?",
+      "range": {
+        "startLine": 300,
+        "startChar": 29,
+        "endLine": 300,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "edb6b963_6ce87084",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "        ASSERT(unitSize.value() \u003d\u003d 2);\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+              "range": {
+                "startLine": 295,
+                "startChar": 0,
+                "endLine": 296,
+                "endChar": 0
+              },
+              "replacement": "                uint16_t unsignedFirstVertex \u003d static_cast\u003cuint16_t\u003e(startVertex);\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "                for (uint16_t i \u003d 0; i \u003c clampedVertexCount; i++)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce7e1b4_6bec1d8f",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-02-04T20:57:22Z",
+      "side": 1,
+      "message": "Happens twice?",
+      "range": {
+        "startLine": 308,
+        "startChar": 16,
+        "endLine": 308,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ebbe5341_44fc8aab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
