@@ -318,9 +318,9 @@ angle::Result CLBufferVk::getRect(const cl::BufferRect &srcRect,
     return angle::Result::Continue;
 }
 
-std::vector<VkBufferCopy> CLBufferVk::rectCopyRegions(const cl::BufferRect &bufferRect)
+angle::CVector<VkBufferCopy> CLBufferVk::rectCopyRegions(const cl::BufferRect &bufferRect)
 {
-    std::vector<VkBufferCopy> copyRegions;
+    angle::CVector<VkBufferCopy> copyRegions;
     for (unsigned int slice = 0; slice < bufferRect.mSize.depth; slice++)
     {
         for (unsigned int row = 0; row < bufferRect.mSize.height; row++)
