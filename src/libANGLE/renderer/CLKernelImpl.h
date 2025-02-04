@@ -76,8 +76,8 @@ class CLKernelImpl : angle::NonCopyable
         cl_uint numArgs = 0u;
         std::string attributes;
 
-        std::vector<WorkGroupInfo> workGroups;
-        std::vector<ArgInfo> args;
+        angle::CVector<WorkGroupInfo> workGroups;
+        angle::CVector<ArgInfo> args;
     };
 
     CLKernelImpl(const cl::Kernel &kernel);

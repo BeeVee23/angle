@@ -20,7 +20,7 @@ std::string GenerateShaderForImage2DBindSignatureImpl(
     gl::ShaderType shaderType,
     const SharedCompiledShaderStateD3D &shaderData,
     const std::string &shaderHLSL,
-    std::vector<sh::ShaderVariable> &image2DUniforms,
+    angle::CVector<sh::ShaderVariable> &image2DUniforms,
     const gl::ImageUnitTextureTypeMap &image2DBindLayout,
     unsigned int baseUAVRegister);
 

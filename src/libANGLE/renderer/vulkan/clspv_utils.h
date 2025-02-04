@@ -32,7 +32,7 @@ struct ClspvPrintfInfo
 {
     uint32_t id = 0;
     std::string formatSpecifier;
-    std::vector<uint32_t> argSizes;
+    angle::CVector<uint32_t> argSizes;
 };
 
 struct ClspvLiteralSampler

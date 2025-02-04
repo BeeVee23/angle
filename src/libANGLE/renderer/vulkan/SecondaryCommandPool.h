@@ -60,7 +60,7 @@ class SecondaryCommandPool final : angle::NonCopyable
     angle::FixedQueue<VkCommandBuffer> mCollectedBuffers;
 
     // Overflow vector to use in cases when FixedQueue is filled.
-    std::vector<VkCommandBuffer> mCollectedBuffersOverflow;
+    angle::CVector<VkCommandBuffer> mCollectedBuffersOverflow;
     angle::SimpleMutex mOverflowMutex;
     std::atomic<bool> mHasOverflow;
 };

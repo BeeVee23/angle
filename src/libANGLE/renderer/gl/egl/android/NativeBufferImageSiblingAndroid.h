@@ -34,7 +34,7 @@ class NativeBufferImageSiblingAndroid : public ExternalImageSiblingEGL
 
     // ExternalImageSiblingEGL interface
     EGLClientBuffer getBuffer() const override;
-    void getImageCreationAttributes(std::vector<EGLint> *outAttributes) const override;
+    void getImageCreationAttributes(angle::CVector<EGLint> *outAttributes) const override;
 
   private:
     EGLClientBuffer mBuffer;

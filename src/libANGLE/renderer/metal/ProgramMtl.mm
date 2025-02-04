@@ -165,7 +165,7 @@ class ProgramMtl::LinkTaskMtl final : public LinkTask, public mtl::Context
 class ProgramMtl::LoadTaskMtl final : public LinkTask
 {
   public:
-    LoadTaskMtl(std::vector<std::shared_ptr<LinkSubTask>> &&subTasks)
+    LoadTaskMtl(angle::CVector<std::shared_ptr<LinkSubTask>> &&subTasks)
         : mSubTasks(std::move(subTasks))
     {}
     ~LoadTaskMtl() override = default;
@@ -186,7 +186,7 @@ class ProgramMtl::LoadTaskMtl final : public LinkTask
     }
 
   private:
-    std::vector<std::shared_ptr<LinkSubTask>> mSubTasks;
+    angle::CVector<std::shared_ptr<LinkSubTask>> mSubTasks;
 };
 
 // ProgramArgumentBufferEncoderMtl implementation
@@ -228,7 +228,7 @@ angle::Result ProgramMtl::load(const gl::Context *context,
     ANGLE_TRY(getExecutable()->load(contextMtl, stream));
 
     // TODO: parallelize the above too.  http://anglebug.com/41488637
-    std::vector<std::shared_ptr<LinkSubTask>> subTasks;
+    angle::CVector<std::shared_ptr<LinkSubTask>> subTasks;
 
     ANGLE_TRY(compileMslShaderLibs(contextMtl, &subTasks));
 
@@ -274,7 +274,7 @@ angle::Result ProgramMtl::link(const gl::Context *context, std::shared_ptr<LinkT
 
 angle::Result ProgramMtl::linkJobImpl(mtl::Context *context,
                                       const gl::ProgramLinkedResources &resources,
-                                      std::vector<std::shared_ptr<LinkSubTask>> *subTasksOut)
+                                      angle::CVector<std::shared_ptr<LinkSubTask>> *subTasksOut)
 {
     ProgramExecutableMtl *executableMtl = getExecutable();
 
@@ -299,7 +299,7 @@ angle::Result ProgramMtl::linkJobImpl(mtl::Context *context,
 
 angle::Result ProgramMtl::compileMslShaderLibs(
     mtl::Context *context,
-    std::vector<std::shared_ptr<LinkSubTask>> *subTasksOut)
+    angle::CVector<std::shared_ptr<LinkSubTask>> *subTasksOut)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "ProgramMtl::compileMslShaderLibs");
     gl::InfoLog &infoLog = mState.getExecutable().getInfoLog();

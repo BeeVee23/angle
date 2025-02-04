@@ -25,7 +25,7 @@ class FunctionsWGL : angle::NonCopyable
     void initialize(HMODULE glModule, HDC context);
 
     // Extension information
-    std::vector<std::string> extensions;
+    angle::CVector<std::string> extensions;
     bool hasExtension(const std::string &ext) const;
 
     // Base WGL functions

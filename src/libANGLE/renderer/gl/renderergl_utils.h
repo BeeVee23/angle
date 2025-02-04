@@ -184,7 +184,8 @@ struct ContextCreationTry
     gl::Version version;
 };
 
-std::vector<ContextCreationTry> GenerateContextCreationToTry(EGLint requestedType, bool isMesaGLX);
+angle::CVector<ContextCreationTry> GenerateContextCreationToTry(EGLint requestedType,
+                                                                bool isMesaGLX);
 
 std::string GetRendererString(const FunctionsGL *functions);
 std::string GetVendorString(const FunctionsGL *functions);
