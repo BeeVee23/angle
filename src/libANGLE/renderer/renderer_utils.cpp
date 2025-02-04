@@ -29,6 +29,11 @@
 
 namespace angle
 {
+VectorUsageStatisticData *gVectorUsageStatisticData = nullptr;
+}
+
+namespace angle
+{
 namespace
 {
 // For the sake of feature name matching, underscore is ignored, and the names are matched

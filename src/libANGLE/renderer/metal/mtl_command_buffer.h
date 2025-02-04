@@ -240,14 +240,14 @@ class CommandBuffer final : public WrappedObject<id<MTLCommandBuffer>>, angle::N
 
     mutable std::mutex mLock;
 
-    std::vector<std::string> mPendingDebugSigns;
+    angle::CVector<std::string> mPendingDebugSigns;
     struct PendingEvent
     {
         angle::ObjCPtr<id<MTLEvent>> event;
         uint64_t signalValue = 0;
     };
-    std::vector<PendingEvent> mPendingSignalEvents;
-    std::vector<std::string> mDebugGroups;
+    angle::CVector<PendingEvent> mPendingSignalEvents;
+    angle::CVector<std::string> mDebugGroups;
 
     angle::HashSet<id> mResourceList;
     size_t mWorkingResourceSize              = 0;
@@ -358,7 +358,7 @@ class IntermediateCommandStream
     inline bool good() const { return mReadPtr < mBuffer.size(); }
 
   private:
-    std::vector<uint8_t> mBuffer;
+    angle::CVector<uint8_t> mBuffer;
     size_t mReadPtr = 0;
 };
 

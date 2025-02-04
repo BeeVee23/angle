@@ -75,7 +75,7 @@ class ShaderTranslateTaskGL final : public ShaderTranslateTask
         // string.
         if (infoLogLength > 1)
         {
-            std::vector<char> buf(infoLogLength);
+            angle::CVector<char> buf(infoLogLength);
             mFunctions->getShaderInfoLog(mShaderID, infoLogLength, nullptr, &buf[0]);
 
             infoLog += buf.data();

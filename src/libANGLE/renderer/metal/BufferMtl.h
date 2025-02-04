@@ -175,10 +175,10 @@ class BufferMtl : public BufferImpl, public BufferHolderMtl
 
     size_t size() const { return static_cast<size_t>(mState.getSize()); }
 
-    const std::vector<IndexRange> &getRestartIndices(ContextMtl *ctx,
-                                                     gl::DrawElementsType indexType);
+    const angle::CVector<IndexRange> &getRestartIndices(ContextMtl *ctx,
+                                                        gl::DrawElementsType indexType);
 
-    static const std::vector<IndexRange> getRestartIndicesFromClientData(
+    static const angle::CVector<IndexRange> getRestartIndicesFromClientData(
         ContextMtl *ctx,
         gl::DrawElementsType indexType,
         const mtl::BufferRef clientBuffer);
@@ -230,22 +230,22 @@ class BufferMtl : public BufferImpl, public BufferHolderMtl
     angle::MemoryBuffer mShadowCopy;
 
     // A cache of converted vertex data.
-    std::vector<VertexConversionBufferMtl> mVertexConversionBuffers;
+    angle::CVector<VertexConversionBufferMtl> mVertexConversionBuffers;
 
-    std::vector<IndexConversionBufferMtl> mIndexConversionBuffers;
+    angle::CVector<IndexConversionBufferMtl> mIndexConversionBuffers;
 
-    std::vector<UniformConversionBufferMtl> mUniformConversionBuffers;
+    angle::CVector<UniformConversionBufferMtl> mUniformConversionBuffers;
 
     struct RestartRangeCache
     {
-        RestartRangeCache(std::vector<IndexRange> &&ranges_, gl::DrawElementsType indexType_)
+        RestartRangeCache(angle::CVector<IndexRange> &&ranges_, gl::DrawElementsType indexType_)
             : ranges(ranges_), indexType(indexType_)
         {}
-        const std::vector<IndexRange> ranges;
+        const angle::CVector<IndexRange> ranges;
         const gl::DrawElementsType indexType;
     };
     std::optional<RestartRangeCache> mRestartRangeCache;
-    std::vector<IndexRange> mRestartIndices;
+    angle::CVector<IndexRange> mRestartIndices;
     size_t mGLSize        = 0;  // size GL asked for (vs size we actually allocated)
     size_t mRevisionCount = 0;  // for generating labels only
     gl::BufferUsage mUsage;

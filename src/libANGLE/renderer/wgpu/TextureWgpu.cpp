@@ -344,11 +344,11 @@ angle::Result TextureWgpu::getAttachmentRenderTarget(const gl::Context *context,
                                                gl::LevelIndex(imageIndex.getLevelIndex()),
                                                renderToTextureIndex));
 
-        std::vector<std::vector<RenderTargetWgpu>> &levelRenderTargets =
+        angle::CVector<angle::CVector<RenderTargetWgpu>> &levelRenderTargets =
             mSingleLayerRenderTargets[renderToTextureIndex];
         ASSERT(imageIndex.getLevelIndex() < static_cast<int32_t>(levelRenderTargets.size()));
 
-        std::vector<RenderTargetWgpu> &layerRenderTargets =
+        angle::CVector<RenderTargetWgpu> &layerRenderTargets =
             levelRenderTargets[imageIndex.getLevelIndex()];
         ASSERT(imageIndex.getLayerIndex() < static_cast<int32_t>(layerRenderTargets.size()));
 
@@ -640,7 +640,7 @@ angle::Result TextureWgpu::initSingleLayerRenderTargets(
     gl::LevelIndex levelIndex,
     gl::RenderToTextureImageIndex renderToTextureIndex)
 {
-    std::vector<std::vector<RenderTargetWgpu>> &allLevelsRenderTargets =
+    angle::CVector<angle::CVector<RenderTargetWgpu>> &allLevelsRenderTargets =
         mSingleLayerRenderTargets[renderToTextureIndex];
 
     if (allLevelsRenderTargets.size() <= static_cast<uint32_t>(levelIndex.get()))
@@ -648,7 +648,7 @@ angle::Result TextureWgpu::initSingleLayerRenderTargets(
         allLevelsRenderTargets.resize(levelIndex.get() + 1);
     }
 
-    std::vector<RenderTargetWgpu> &renderTargets = allLevelsRenderTargets[levelIndex.get()];
+    angle::CVector<RenderTargetWgpu> &renderTargets = allLevelsRenderTargets[levelIndex.get()];
 
     // Lazy init. Check if already initialized.
     if (!renderTargets.empty())

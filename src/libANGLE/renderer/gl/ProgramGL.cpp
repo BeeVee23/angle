@@ -229,7 +229,7 @@ void ProgramGL::save(const gl::Context *context, gl::BinaryOutputStream *stream)
     GLint binaryLength = 0;
     mFunctions->getProgramiv(mProgramID, GL_PROGRAM_BINARY_LENGTH, &binaryLength);
 
-    std::vector<uint8_t> binary(std::max(binaryLength, 1));
+    angle::CVector<uint8_t> binary(std::max(binaryLength, 1));
     GLenum binaryFormat = GL_NONE;
     mFunctions->getProgramBinary(mProgramID, binaryLength, &binaryLength, &binaryFormat,
                                  binary.data());
@@ -306,7 +306,7 @@ angle::Result ProgramGL::linkJobImpl(const gl::Extensions &extensions)
     else
     {
         // Set the transform feedback state
-        std::vector<std::string> transformFeedbackVaryingMappedNames;
+        angle::CVector<std::string> transformFeedbackVaryingMappedNames;
         const gl::ShaderType tfShaderType =
             executable.hasLinkedShaderStage(gl::ShaderType::Geometry) ? gl::ShaderType::Geometry
                                                                       : gl::ShaderType::Vertex;
@@ -333,7 +333,7 @@ angle::Result ProgramGL::linkJobImpl(const gl::Extensions &extensions)
         else
         {
             ASSERT(mFunctions->transformFeedbackVaryings);
-            std::vector<const GLchar *> transformFeedbackVaryings;
+            angle::CVector<const GLchar *> transformFeedbackVaryings;
             for (const auto &varying : transformFeedbackVaryingMappedNames)
             {
                 transformFeedbackVaryings.push_back(varying.c_str());
@@ -665,7 +665,7 @@ bool ProgramGL::checkLinkStatus()
         // string.
         if (infoLogLength > 1)
         {
-            std::vector<char> buf(infoLogLength);
+            angle::CVector<char> buf(infoLogLength);
             mFunctions->getProgramInfoLog(mProgramID, infoLogLength, nullptr, &buf[0]);
 
             mState.getExecutable().getInfoLog() << buf.data();

@@ -715,7 +715,7 @@ void OutputHLSLImage2DUniformGroup(ProgramExecutableD3D &executableD3D,
                                    const SharedCompiledShaderStateD3D &shaderData,
                                    std::ostringstream &out,
                                    const Image2DHLSLGroup textureGroup,
-                                   const std::vector<sh::ShaderVariable> &group,
+                                   const angle::CVector<sh::ShaderVariable> &group,
                                    const gl::ImageUnitTextureTypeMap &image2DBindLayout,
                                    unsigned int baseUAVRegister,
                                    unsigned int *groupTextureRegisterIndex,
@@ -878,11 +878,11 @@ std::string GenerateShaderForImage2DBindSignatureImpl(
     gl::ShaderType shaderType,
     const SharedCompiledShaderStateD3D &shaderData,
     const std::string &shaderHLSL,
-    std::vector<sh::ShaderVariable> &image2DUniforms,
+    angle::CVector<sh::ShaderVariable> &image2DUniforms,
     const gl::ImageUnitTextureTypeMap &image2DBindLayout,
     unsigned int baseUAVRegister)
 {
-    std::vector<std::vector<sh::ShaderVariable>> groupedImage2DUniforms(IMAGE2D_MAX + 1);
+    angle::CVector<angle::CVector<sh::ShaderVariable>> groupedImage2DUniforms(IMAGE2D_MAX + 1);
     unsigned int image2DTexture3DCount = 0, image2DTexture2DArrayCount = 0;
     for (sh::ShaderVariable &image2D : image2DUniforms)
     {
