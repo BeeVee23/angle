@@ -510,6 +510,7 @@ bool X11Window::setPosition(int x, int y)
 
 bool X11Window::resize(int width, int height)
 {
+    WARN() << "width: " << width << "; height: " << height << ";";
     setWindowSizeHints(mDisplay, mWindow, width, height);
     XResizeWindow(mDisplay, mWindow, width, height);
 
