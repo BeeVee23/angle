@@ -28,6 +28,9 @@ namespace rx
 
 namespace
 {
+constexpr bool kRevertCachedSurfaceCaps = false;
+constexpr bool kEnableSizeQueryFix      = false;
+
 angle::SubjectIndex kAnySurfaceImageSubjectIndex = 0;
 
 // Special value for currentExtent if surface size is determined by the swapchain's extent.  See
@@ -1162,6 +1165,9 @@ bool WindowSurfaceVk::updateColorSpace(DisplayVk *displayVk)
 
 angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMatchesOut)
 {
+    WARN() << "kRevertCachedSurfaceCaps: " << kRevertCachedSurfaceCaps;
+    WARN() << "kEnableSizeQueryFix:      " << kEnableSizeQueryFix;
+
     vk::Renderer *renderer = displayVk->getRenderer();
 
     mColorImageMSViews.init(renderer);
@@ -1395,6 +1401,7 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
         }
     }
 
+    WARN() << "-> createSwapChain(extents = {" << extents.width << ", " << extents.height << "})";
     ANGLE_TRY(createSwapChain(displayVk, extents));
 
     // Create the semaphores that will be used for vkAcquireNextImageKHR.
@@ -1540,6 +1547,8 @@ angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl:
     // Save the handle since it is going to be updated in the createSwapChain call below.
     VkSwapchainKHR oldSwapchain = mLastSwapchain;
 
+    WARN() << "-> createSwapChain(extents = {" << swapchainExtents.width << ", "
+           << swapchainExtents.height << "})";
     angle::Result result = createSwapChain(contextVk, swapchainExtents);
 
     // Notify the parent classes of the surface's new state.
@@ -1587,6 +1596,8 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
 
     ASSERT(mAcquireOperation.state != impl::ImageAcquireState::Ready);
     ASSERT(mSwapchain == VK_NULL_HANDLE);
+
+    WARN() << "extents: {" << extents.width << ", " << extents.height << "}";
 
     vk::Renderer *renderer = context->getRenderer();
     VkDevice device        = renderer->getDevice();
@@ -1951,6 +1962,12 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, 
     bool swapchainMissing = (mSwapchain == VK_NULL_HANDLE);
     bool needRecreate     = forceRecreate || presentModeIncompatible || swapchainMissing;
 
+    const char *recreateReason =
+        forceRecreate
+            ? "force recreate"
+            : (presentModeIncompatible ? "present mode incompatible"
+                                       : (swapchainMissing ? "swapchain missing" : "INVALID"));
+
     // If there's no change, early out.
     if (!contextVk->getFeatures().perFrameWindowSizeQuery.enabled && !needRecreate)
     {
@@ -1982,6 +1999,20 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, 
                        mSurfaceCaps.currentExtent.height != swapchainHeight ||
                        GetMinImageCount(contextVk->getRenderer(), mSurfaceCaps,
                                         desiredSwapchainPresentMode) != mMinImageCount;
+
+        if (needRecreate)
+        {
+            recreateReason =
+                mSurfaceCaps.currentTransform != mPreTransform
+                    ? "currentTransform changed"
+                    : (mSurfaceCaps.currentExtent.width != swapchainWidth ||
+                               mSurfaceCaps.currentExtent.height != swapchainHeight
+                           ? "currentExtent changed"
+                           : (GetMinImageCount(contextVk->getRenderer(), mSurfaceCaps,
+                                               desiredSwapchainPresentMode) != mMinImageCount
+                                  ? "mnImageCount changed"
+                                  : "INVALID"));
+        }
     }
 
     // If anything has changed, recreate the swapchain.
@@ -1999,6 +2030,7 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, 
         mPreTransform = mSurfaceCaps.currentTransform;
     }
 
+    WARN() << "-> recreateSwapchain() - " << recreateReason;
     return recreateSwapchain(contextVk, newSwapchainExtents);
 }
 
@@ -2475,9 +2507,13 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
     VkResult presentResult =
         renderer->queuePresent(contextVk, contextVk->getPriority(), presentInfo);
 
-    // Update cached surface capabilities.
-    ANGLE_VK_TRY(contextVk, vkGetPhysicalDeviceSurfaceCapabilitiesKHR(renderer->getPhysicalDevice(),
-                                                                      mSurface, &mSurfaceCaps));
+    if (!kRevertCachedSurfaceCaps)
+    {
+        // Update cached surface capabilities.
+        ANGLE_VK_TRY(contextVk, vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
+                                    renderer->getPhysicalDevice(), mSurface, &mSurfaceCaps));
+    }
+
     // EGL_EXT_buffer_age
     // 4) What is the buffer age of a single buffered surface?
     //     RESOLVED: 0.  This falls out implicitly from the buffer age
@@ -2668,6 +2704,7 @@ angle::Result WindowSurfaceVk::swapImpl(const gl::Context *context,
     {
         // Immediately recreate out of date swapchain, while keeping image acquire deferred.
         ANGLE_VK_TRACE_EVENT_AND_MARKER(contextVk, "Out-of-Date Swapbuffer");
+        WARN() << "-> checkForOutOfDateSwapchain() - presentOutOfDate";
         ANGLE_TRY(checkForOutOfDateSwapchain(contextVk, true));
     }
 
@@ -2755,6 +2792,7 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImageWithUsableSwapchain(
         // continuing.
         if (ANGLE_UNLIKELY(result == VK_ERROR_OUT_OF_DATE_KHR))
         {
+            WARN() << "-> checkForOutOfDateSwapchain() - result == VK_ERROR_OUT_OF_DATE_KHR";
             ANGLE_TRY(checkForOutOfDateSwapchain(contextVk, true));
             // Try one more time and bail if we fail
             result = acquireNextSwapchainImage(contextVk);
@@ -2865,6 +2903,11 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::ErrorContext *context)
         // recreation, error will be returned to an app and result will be processed again in the
         // possible next EGL/GLES call (where swapchain will be recreated).
         return result;
+    }
+
+    if (result == VK_SUBOPTIMAL_KHR)
+    {
+        WARN() << "vkAcquireNextImageKHR() result == VK_SUBOPTIMAL_KHR";
     }
 
     mCurrentSwapchainImageIndex = mAcquireOperation.unlockedAcquireResult.imageIndex;
@@ -3022,7 +3065,8 @@ egl::Error WindowSurfaceVk::getUserWidth(const egl::Display *display, EGLint *va
 {
     DisplayVk *displayVk = vk::GetImpl(display);
 
-    if (mSurfaceCaps.currentExtent.width == kSurfaceSizedBySwapchain)
+    if (mSurfaceCaps.currentExtent.width == kSurfaceSizedBySwapchain ||
+        (kEnableSizeQueryFix && mAcquireOperation.state != impl::ImageAcquireState::NeedToAcquire))
     {
         // Surface has no intrinsic size; use current size.
         *value = getWidth();
@@ -3044,7 +3088,8 @@ egl::Error WindowSurfaceVk::getUserHeight(const egl::Display *display, EGLint *v
 {
     DisplayVk *displayVk = vk::GetImpl(display);
 
-    if (mSurfaceCaps.currentExtent.height == kSurfaceSizedBySwapchain)
+    if (mSurfaceCaps.currentExtent.height == kSurfaceSizedBySwapchain ||
+        (kEnableSizeQueryFix && mAcquireOperation.state != impl::ImageAcquireState::NeedToAcquire))
     {
         // Surface has no intrinsic size; use current size.
         *value = getHeight();
@@ -3065,7 +3110,17 @@ egl::Error WindowSurfaceVk::getUserHeight(const egl::Display *display, EGLint *v
 angle::Result WindowSurfaceVk::getUserExtentsImpl(DisplayVk *displayVk,
                                                   VkSurfaceCapabilitiesKHR *surfaceCaps) const
 {
-    *surfaceCaps = mSurfaceCaps;
+    if (kRevertCachedSurfaceCaps)
+    {
+        const VkPhysicalDevice &physicalDevice = displayVk->getRenderer()->getPhysicalDevice();
+
+        ANGLE_VK_TRY(displayVk, vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, mSurface,
+                                                                          surfaceCaps));
+    }
+    else
+    {
+        *surfaceCaps = mSurfaceCaps;
+    }
 
     // With real prerotation, the surface reports the rotated sizes.  With emulated prerotation,
     // adjust the window extents to match what real pre-rotation would have reported.
