@@ -3060,6 +3060,637 @@ TEST_P(EGLSurfaceTest, DISABLED_RandomClearTearing)
     mOSWindow->resize(kInitialSize, kInitialSize);
 }
 
+// Test to check surface resize and EGL_WIDTH/EGL_HEIGHT attributes behavior on different
+// platforms.  Note: test is expected to fail, goal of the test is to check where and why.
+TEST_P(EGLSurfaceTest, TempWindowResizeTest)
+{
+    constexpr bool kEnableWindowVisible  = false;
+    constexpr bool kEnableInitial10XSwap = false;
+    constexpr bool kEnableInitialDraw    = false;
+    constexpr bool kEnableResizeSleep    = false;
+
+    constexpr int kInitialSize   = 64;
+    constexpr int kWindowWidth1  = 499;
+    constexpr int kWindowHeight1 = 999;
+    constexpr int kWindowWidth2  = 1000;
+    constexpr int kWindowHeight2 = 500;
+    constexpr int kWindowWidth3  = 695;
+    constexpr int kWindowHeight3 = 795;
+
+    WARN() << "kEnableWindowVisible:  " << kEnableWindowVisible;
+    WARN() << "kEnableInitial10XSwap: " << kEnableInitial10XSwap;
+    WARN() << "kEnableInitialDraw:    " << kEnableInitialDraw;
+    WARN() << "kEnableResizeSleep:    " << kEnableResizeSleep;
+
+    if (kEnableWindowVisible)
+    {
+        // Necessary for a window resizing test if there is no per-frame window size query
+        setWindowVisible(mOSWindow, true);
+    }
+
+    mOSWindow->resize(kInitialSize, kInitialSize);
+
+    initializeDisplay();
+    initializeSurfaceWithDefaultConfig(true);
+    initializeMainContext();
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    EGLint height = 0;
+    EGLint width  = 0;
+
+    // Initial size must match the initial window size (surface may not be current).
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    EXPECT_EQ(width, kInitialSize);
+    EXPECT_EQ(height, kInitialSize);
+    const bool check_10 = (width == kInitialSize && height == kInitialSize);
+
+    eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext);
+    ASSERT_EGL_SUCCESS();
+
+    if (kEnableInitial10XSwap)
+    {
+        // Swap few times so the platform really allocate all the buffers.  Enabling this "fixes"
+        // missing OUT_OF_DATE on NVIDIA GPU on Windows on some driver versions.
+        for (int i = 0; i < 10; ++i)
+        {
+            eglSwapBuffers(mDisplay, mWindowSurface);
+            ASSERT_EGL_SUCCESS();
+        }
+    }
+
+    // Draws red rectangle with 1px padding on the green background and returns mismatched pixels.
+    auto drawAndCheckRect = [](GLsizei width, GLsizei height, bool *pass) {
+        glDisable(GL_SCISSOR_TEST);
+        glClearColor(0.0f, 1.0f, 0.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+        glEnable(GL_SCISSOR_TEST);
+        glScissor(1, 1, width - 2, height - 2);
+        glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+        EXPECT_GL_NO_ERROR();
+
+        const angle::GLColor referenceColors[8] = {GLColor::green, GLColor::green, GLColor::red,
+                                                   GLColor::red,   GLColor::red,   GLColor::red,
+                                                   GLColor::green, GLColor::green};
+        angle::GLColor surfaceColors[std::size(referenceColors)];
+
+        // Pixels are listed in a scanning order (left->right, bottom->top).
+        surfaceColors[0] = angle::ReadColor(0, 0);
+        surfaceColors[1] = angle::ReadColor(width - 1, 0);
+        surfaceColors[2] = angle::ReadColor(1, 1);
+        surfaceColors[3] = angle::ReadColor(width - 2, 1);
+        surfaceColors[4] = angle::ReadColor(1, height - 2);
+        surfaceColors[5] = angle::ReadColor(width - 2, height - 2);
+        surfaceColors[6] = angle::ReadColor(0, height - 1);
+        surfaceColors[7] = angle::ReadColor(width - 1, height - 1);
+
+        int numMismatches = 0;
+        for (size_t i = 0; i < std::size(referenceColors); ++i)
+        {
+            if (surfaceColors[i] != referenceColors[i])
+            {
+                WARN() << "pixel " << i << ": surface \"" << surfaceColors[i]
+                       << "\" != reference \"" << referenceColors[i] << "\"";
+                ++numMismatches;
+            }
+        }
+
+        *pass = (numMismatches == 0);
+
+        return numMismatches;
+    };
+
+    // Assume check passes if draw disabled.
+    bool check_20 = true;
+    bool check_30 = true;
+
+    // Enabling this also "fixes" missing present OUT_OF_DATE on NVIDIA GPU on Windows.
+    if (kEnableInitialDraw)
+    {
+        // Use expected sizes.
+        EXPECT_EQ(drawAndCheckRect(kInitialSize, kInitialSize, &check_20), 0);
+        // Use reported surface sizes.
+        EXPECT_EQ(drawAndCheckRect(width, height, &check_30), 0);
+    }
+
+    // RESIZE before frame 1
+    mOSWindow->resize(kWindowWidth1, kWindowHeight1);
+
+    // Start FRAME 1
+    eglSwapBuffers(mDisplay, mWindowSurface);
+    ASSERT_EGL_SUCCESS();
+
+    // Surface is expected to be resized since swap was after resize.
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+    const bool check_40 = (width == kWindowWidth1 && height == kWindowHeight1);
+
+    // Use initial sizes.
+    bool check_50;
+    EXPECT_EQ(drawAndCheckRect(kInitialSize, kInitialSize, &check_50), 0);
+
+    // ANI - Acquire Next Swapchain Image (usually happens at first access to the color buffer).
+    //
+    // Surface Resize Behaviors (note: there may be draw after each ANI):
+    //   before ANI: <swap>, <win_resize>,                      {surface_resize}, <ANI>, <swap>
+    //   at ANI:     <swap>, <win_resize>,                      {ANI + surface_resize}, <swap>
+    //   after swap: <swap>, <win_resize>, <ANI>, <swap>,       {surface_resize}
+    //   after ANI:  <swap>,               <ANI>, <win_resize>, {ANI + surface_resize}, <swap>
+    //
+    // - Both "before ANI" and "after swap" are valid behaviors according to the EGL specification.
+    // - Android have the "after swap" behavior when window is resized in a normal way (screen
+    //   rotation, or directly resized by the user), but have the "before ANI" behavior when window
+    //   resize is emulated with |ANativeWindow_setBuffersGeometry| function. Because of this,
+    //   currently ANGLE can't automatically test real-world window resize behavior.
+    // - "at ANI" behavior is non transparent and therefore considered buggy.
+    // - "after ANI" behavior is valid but requires swapchain recreation mid-frame which is not
+    //   implemented by Android native GLES drivers and not required by the specification. This is
+    //   supplementary behavior end expected to be supported along with the "before ANI" behavior.
+    //
+    // NOTE: failed platforms are listed for the base "perFrameWindowSizeQuery" configuration and
+    // when all boolean options of this test are enabled.
+
+    // Use expected sizes.
+    // Fails on:
+    //   "WSL GPU on Linux X11: Vulkan" - UNEXPECTED
+    bool check_60;
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth1, kWindowHeight1, &check_60), 0);
+
+    // Use reported surface sizes.
+    // Fails on:
+    //   "WSL GPU on Linux X11: Vulkan" - UNEXPECTED
+    bool check_70;
+    EXPECT_EQ(drawAndCheckRect(width, height, &check_70), 0);
+
+    // Start FRAME 2
+    eglSwapBuffers(mDisplay, mWindowSurface);
+    ASSERT_EGL_SUCCESS();
+
+    if (kEnableResizeSleep)
+    {
+        // Sleep some time before resizing.
+        std::this_thread::sleep_for(std::chrono::seconds(10));
+    }
+    // RESIZE inside frame 2 BEFORE any drawing (ANI).
+    mOSWindow->resize(kWindowWidth2, kWindowHeight2);
+    if (kEnableResizeSleep)
+    {
+        // Sleep a little after resizing.
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+    }
+
+    // Check surface sizes
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    // Expected to fail on platforms with "before ANI" behavior.
+    // Fails on:
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "Intel GPU on Windows: OpenGL"
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device SM-G996B: OpenGLES"
+    //   "Android device SM-S921U: OpenGLES"
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+    const bool check_80 = (width == kWindowWidth1 && height == kWindowHeight1);
+
+    // Expected to fail on platforms with "after swap" behavior.
+    // Fails on:
+    //   "Intel GPU on Linux X11: OpenGL"
+    //   "Intel GPU on Linux X11: Vulkan"
+    //   "NVIDIA GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: Vulkan"
+    //   "WSL GPU on Linux X11: OpenGL"
+    //   "WSL GPU on Linux X11: Vulkan"
+    //   "SwiftShader GPU on Linux X11 and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9"
+    //   "NVIDIA GPU on Windows: Vulkan"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: Vulkan"
+    //   "Android device Pixel 4: Vulkan"
+    //   "Android device Pixel 6: Vulkan"
+    //   "Android device SM-G996B: Vulkan"
+    //   "Android device SM-S921U: Vulkan"
+    //   "Android device SM-S921B: Vulkan"
+    EXPECT_EQ(width, kWindowWidth2);
+    EXPECT_EQ(height, kWindowHeight2);
+    const bool check_90 = (width == kWindowWidth2 && height == kWindowHeight2);
+
+    // Use initial sizes.
+    // Fails on:
+    //   "NVIDIA GPU on Linux X11: OpenGL" - UNEXPECTED
+    bool check_100;
+    EXPECT_EQ(drawAndCheckRect(kInitialSize, kInitialSize, &check_100), 0);
+
+    // Check if actual surface sizes match old window sizes.
+    // Expected to fail only if above Window(1) size check also fails.
+    // Fails on:
+    //   "Intel GPU on Linux X11: Vulkan" - UNEXPECTED
+    //   "NVIDIA GPU on Linux X11: OpenGL" - UNEXPECTED
+    //   "WSL GPU on Linux X11: Vulkan" - UNEXPECTED
+    //   "Intel GPU on Windows: Vulkan" - UNEXPECTED
+    //   "Intel GPU on Windows: OpenGL"
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "NVIDIA GPU on Windows: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device Pixel 4: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 6: Vulkan" - UNEXPECTED
+    //   "Android device SM-G996B: OpenGLES"
+    //   "Android device SM-G996B: Vulkan" - UNEXPECTED
+    //   "Android device SM-S921U: OpenGLES"
+    //   "Android device SM-S921U: Vulkan" - UNEXPECTED
+    //   "Android device SM-S921B: Vulkan" - UNEXPECTED
+    bool check_110;
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth1, kWindowHeight1, &check_110), 0);
+
+    // Check if actual surface sizes match new window sizes.
+    // Expected to fail only if above Window(2) size check also fails.
+    // Fails on:
+    //   "Intel GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: Vulkan"
+    //   "WSL GPU on Linux X11: OpenGL"
+    //   "WSL GPU on Linux X11: Vulkan"
+    //   "SwiftShader GPU on Linux X11 and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    bool check_120;
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth2, kWindowHeight2, &check_120), 0);
+
+    // Check if actual surface sizes match reported surface sizes.  Not expected to fail
+    // Fails on:
+    //   "Intel GPU on Linux X11: Vulkan" - UNEXPECTED
+    //   "NVIDIA GPU on Linux X11: OpenGL" - UNEXPECTED
+    //   "WSL GPU on Linux X11: Vulkan" - UNEXPECTED
+    //   "Intel GPU on Windows: Vulkan" - UNEXPECTED
+    //   "NVIDIA GPU on Windows: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 4: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 6: Vulkan" - UNEXPECTED
+    //   "Android device SM-G996B: Vulkan" - UNEXPECTED
+    //   "Android device SM-S921U: Vulkan" - UNEXPECTED
+    //   "Android device SM-S921B: Vulkan" - UNEXPECTED
+    bool check_130;
+    EXPECT_EQ(drawAndCheckRect(width, height, &check_130), 0);
+
+    // Check to detect platforms reporting Window(2) sizes when color buffer has Window(1) sizes.
+    // Such platforms may use reported sizes for checking out of bounds glReadPixels() preventing to
+    // check all of the color buffer pixels.  Not expected to fail
+    // Fails on:
+    //   "NVIDIA GPU on Linux X11: OpenGL" - UNEXPECTED
+    //   "WSL GPU on Linux X11: Vulkan" - UNEXPECTED
+    bool check_140;
+    EXPECT_EQ(drawAndCheckRect(std::min(kWindowWidth1, kWindowWidth2),
+                               std::min(kWindowHeight1, kWindowHeight2), &check_140),
+              0);
+
+    // Check surface sizes AGAIN (after the above draw - ANI).
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    // Expected to fail only if first Window(1) size check also fails.
+    // Surface resize after draw (ANI) is unexpected if there was no other window resize.
+    // Fails on:
+    //   "Intel GPU on Linux X11: Vulkan" - UNEXPECTED
+    //   "Intel GPU on Windows: Vulkan" - UNEXPECTED
+    //   "Intel GPU on Windows: OpenGL"
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "NVIDIA GPU on Windows: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device Pixel 4: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 6: Vulkan" - UNEXPECTED
+    //   "Android device SM-G996B: OpenGLES"
+    //   "Android device SM-G996B: Vulkan" - UNEXPECTED
+    //   "Android device SM-S921U: OpenGLES"
+    //   "Android device SM-S921U: Vulkan" - UNEXPECTED
+    //   "Android device SM-S921B: Vulkan" - UNEXPECTED
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+    const bool check_150 = (width == kWindowWidth1 && height == kWindowHeight1);
+
+    // Expected to fail only if first Window(2) size check also fails.
+    // Surface resize after draw (ANI) is unexpected if there was no other window resize.
+    // Fails on:
+    //   "Intel GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: Vulkan"
+    //   "WSL GPU on Linux X11: OpenGL"
+    //   "WSL GPU on Linux X11: Vulkan"
+    //   "SwiftShader GPU on Linux X11 and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    EXPECT_EQ(width, kWindowWidth2);
+    EXPECT_EQ(height, kWindowHeight2);
+    const bool check_160 = (width == kWindowWidth2 && height == kWindowHeight2);
+
+    // Check if actual surface sizes match reported surface sizes.  Not expected to fail
+    // Fails on:
+    //   "NVIDIA GPU on Linux X11: OpenGL" - UNEXPECTED
+    //   "WSL GPU on Linux X11: Vulkan" - UNEXPECTED
+    bool check_170;
+    EXPECT_EQ(drawAndCheckRect(width, height, &check_170), 0);
+
+    if (kEnableResizeSleep)
+    {
+        // Sleep some time before resizing.
+        std::this_thread::sleep_for(std::chrono::seconds(10));
+    }
+    // RESIZE inside frame 2 AFTER drawing (ANI).
+    mOSWindow->resize(kWindowWidth3, kWindowHeight3);
+    if (kEnableResizeSleep)
+    {
+        // Sleep a little after resizing.
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+    }
+
+    // Check surface sizes LAST time.
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    // Expected to fail on platforms with "before ANI" or "after ANI" behaviors.
+    // Fails on:
+    //   "Intel GPU on Linux X11: Vulkan"
+    //   "Intel GPU on Windows: Vulkan"
+    //   "Intel GPU on Windows: OpenGL"
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "NVIDIA GPU on Windows: Vulkan"
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device Pixel 4: Vulkan"
+    //   "Android device Pixel 6: Vulkan"
+    //   "Android device SM-G996B: OpenGLES"
+    //   "Android device SM-G996B: Vulkan"
+    //   "Android device SM-S921U: OpenGLES"
+    //   "Android device SM-S921U: Vulkan"
+    //   "Android device SM-S921B: Vulkan"
+    EXPECT_EQ(width, kWindowWidth1);
+    EXPECT_EQ(height, kWindowHeight1);
+    const bool check_180 = (width == kWindowWidth1 && height == kWindowHeight1);
+
+    // Expected to fail on platforms with "after swap" or "after ANI" behaviors.
+    // Fails on:
+    //   "Intel GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: Vulkan"
+    //   "WSL GPU on Linux X11: OpenGL"
+    //   "WSL GPU on Linux X11: Vulkan"
+    //   "SwiftShader GPU on Linux X11 and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: OpenGL"
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device SM-S921U: OpenGLES"
+    EXPECT_EQ(width, kWindowWidth2);
+    EXPECT_EQ(height, kWindowHeight2);
+    const bool check_190 = (width == kWindowWidth2 && height == kWindowHeight2);
+
+    // Expected to fail on platforms without "after ANI" behavior.
+    // Fails on:
+    //   "Intel GPU on Linux X11: OpenGL"
+    //   "Intel GPU on Linux X11: Vulkan"
+    //   "NVIDIA GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: Vulkan"
+    //   "WSL GPU on Linux X11: OpenGL"
+    //   "WSL GPU on Linux X11: Vulkan"
+    //   "SwiftShader GPU on Linux X11 and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9"
+    //   "NVIDIA GPU on Windows: Vulkan"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: Vulkan"
+    //   "Android device Pixel 4: Vulkan"
+    //   "Android device Pixel 6: Vulkan"
+    //   "Android device SM-G996B: OpenGLES"
+    //   "Android device SM-G996B: Vulkan"
+    //   "Android device SM-S921U: Vulkan"
+    //   "Android device SM-S921B: Vulkan"
+    EXPECT_EQ(width, kWindowWidth3);
+    EXPECT_EQ(height, kWindowHeight3);
+    const bool check_200 = (width == kWindowWidth3 && height == kWindowHeight3);
+
+    // Use initial sizes.
+    // Fails on:
+    //   "NVIDIA GPU on Linux X11: OpenGL" - UNEXPECTED
+    bool check_210;
+    EXPECT_EQ(drawAndCheckRect(kInitialSize, kInitialSize, &check_210), 0);
+
+    // Check if actual surface sizes match frame-1 window sizes.
+    // Expected to fail only if above Window(1) size check also fails.
+    // Fails on:
+    //   "Intel GPU on Linux X11: Vulkan"
+    //   "NVIDIA GPU on Linux X11: OpenGL" - UNEXPECTED
+    //   "WSL GPU on Linux X11: Vulkan" - UNEXPECTED
+    //   "Intel GPU on Windows: Vulkan"
+    //   "Intel GPU on Windows: OpenGL"
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "NVIDIA GPU on Windows: Vulkan"
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device Pixel 4: Vulkan"
+    //   "Android device Pixel 6: Vulkan"
+    //   "Android device SM-G996B: OpenGLES"
+    //   "Android device SM-G996B: Vulkan"
+    //   "Android device SM-S921U: OpenGLES"
+    //   "Android device SM-S921U: Vulkan"
+    //   "Android device SM-S921B: Vulkan"
+    bool check_220;
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth1, kWindowHeight1, &check_220), 0);
+
+    // Check if actual surface sizes match frame-2 old window sizes.
+    // Expected to fail only if above Window(2) size check also fails.
+    // Fails on:
+    //   "Intel GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: Vulkan"
+    //   "WSL GPU on Linux X11: OpenGL"
+    //   "WSL GPU on Linux X11: Vulkan"
+    //   "SwiftShader GPU on Linux X11 and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: OpenGLES, OpenGL"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: OpenGL"
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device SM-S921U: OpenGLES"
+    bool check_230;
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth2, kWindowHeight2, &check_230), 0);
+
+    // Check if actual surface sizes match frame-2 new window sizes.
+    // Expected to fail only if above Window(3) size check also fails.
+    // Fails on:
+    //   "Intel GPU on Linux X11: OpenGL"
+    //   "Intel GPU on Linux X11: Vulkan"
+    //   "NVIDIA GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: Vulkan"
+    //   "WSL GPU on Linux X11: OpenGL"
+    //   "WSL GPU on Linux X11: Vulkan"
+    //   "SwiftShader GPU on Linux X11 and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9"
+    //   "NVIDIA GPU on Windows: Vulkan"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: Vulkan"
+    //   "Android device Pixel 4: OpenGLES" - UNEXPECTED
+    //   "Android device Pixel 4: Vulkan"
+    //   "Android device Pixel 6: Vulkan"
+    //   "Android device SM-G996B: OpenGLES"
+    //   "Android device SM-G996B: Vulkan"
+    //   "Android device SM-S921U: OpenGLES" - UNEXPECTED
+    //   "Android device SM-S921U: Vulkan"
+    //   "Android device SM-S921B: Vulkan"
+    bool check_240;
+    EXPECT_EQ(drawAndCheckRect(kWindowWidth3, kWindowHeight3, &check_240), 0);
+
+    // Check if actual surface sizes match reported surface sizes.  Not expected to fail.
+    // Fails on:
+    //   "NVIDIA GPU on Linux X11: OpenGL" - UNEXPECTED
+    //   "WSL GPU on Linux X11: Vulkan" - UNEXPECTED
+    //   "Android device Pixel 4: OpenGLES" - UNEXPECTED
+    //   "Android device SM-S921U: OpenGLES" - UNEXPECTED
+    bool check_250;
+    EXPECT_EQ(drawAndCheckRect(width, height, &check_250), 0);
+
+    // Check to detect platforms reporting Window(3) sizes when color buffer has Window(1) sizes.
+    // Expected to fail only if above Window(1) and Window(3) size checks also fails.
+    // Fails on:
+    //   "Intel GPU on Linux X11: Vulkan"
+    //   "NVIDIA GPU on Linux X11: OpenGL"
+    //   "WSL GPU on Linux X11: Vulkan"
+    //   "Intel GPU on Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: Vulkan"
+    //   "Android device Pixel 4: OpenGLES"
+    //   "Android device Pixel 4: Vulkan"
+    //   "Android device Pixel 6: Vulkan"
+    //   "Android device SM-G996B: OpenGLES"
+    //   "Android device SM-G996B: Vulkan"
+    //   "Android device SM-S921U: OpenGLES"
+    //   "Android device SM-S921U: Vulkan"
+    //   "Android device SM-S921B: Vulkan"
+    bool check_260;
+    EXPECT_EQ(drawAndCheckRect(std::min(kWindowWidth1, kWindowWidth3),
+                               std::min(kWindowHeight1, kWindowHeight3), &check_260),
+              0);
+
+    // Check to detect platforms reporting Window(3) sizes when color buffer has Window(2) sizes.
+    // Expected to fail only if above Window(2) and Window(3) size checks also fails.
+    // Fails on:
+    //   "Intel GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: OpenGL"
+    //   "NVIDIA GPU on Linux X11: Vulkan"
+    //   "WSL GPU on Linux X11: OpenGL"
+    //   "WSL GPU on Linux X11: Vulkan"
+    //   "SwiftShader GPU on Linux X11 and Windows: Vulkan"
+    //   "NVIDIA GPU on Windows: D3D11, D3D9"
+    //   "Intel GPU on Windows: D3D11, D3D9"
+    bool check_270;
+    EXPECT_EQ(drawAndCheckRect(std::min(kWindowWidth2, kWindowWidth3),
+                               std::min(kWindowHeight2, kWindowHeight3), &check_270),
+              0);
+
+    const bool preResizeOK   = check_10 && check_20 && check_30;
+    const bool firstResizeOK = check_40 && check_50 && check_60 && check_70;
+
+    const bool afterSwap = preResizeOK && firstResizeOK && check_80 && !check_90 && check_100 &&
+                           check_110 && !check_120 && check_130 && check_140 && check_150 &&
+                           !check_160 && check_170 && check_180 && !check_190 && !check_200 &&
+                           check_210 && check_220 && !check_230 && !check_240 && check_250 &&
+                           check_260 && !check_270;
+
+    const bool afterSwapBug1 = preResizeOK && firstResizeOK && check_80 && !check_90 &&
+                               !check_100 && !check_110 && !check_120 && !check_130 && !check_140 &&
+                               check_150 && !check_160 && !check_170 && check_180 && !check_190 &&
+                               !check_200 && !check_210 && !check_220 && !check_230 && !check_240 &&
+                               !check_250 && !check_260 && !check_270;
+
+    const bool afterSwapBug2 = preResizeOK && check_40 && check_50 && !check_60 && !check_70 &&
+                               check_80 && !check_90 && check_100 && check_110 && !check_120 &&
+                               check_130 && check_140 && check_150 && !check_160 && check_170 &&
+                               check_180 && !check_190 && !check_200 && check_210 && check_220 &&
+                               !check_230 && !check_240 && check_250 && check_260 && !check_270;
+
+    const bool atANI = preResizeOK && firstResizeOK && check_80 && !check_90 && check_100 &&
+                       !check_110 && check_120 && !check_130 && check_140 && !check_150 &&
+                       check_160 && check_170 && !check_180 && check_190 && !check_200 &&
+                       check_210 && !check_220 && check_230 && !check_240 && check_250 &&
+                       !check_260 && check_270;
+
+    const bool beforeANI = preResizeOK && firstResizeOK && !check_80 && check_90 && check_100 &&
+                           !check_110 && check_120 && check_130 && check_140 && !check_150 &&
+                           check_160 && check_170 && !check_180 && check_190 && !check_200 &&
+                           check_210 && !check_220 && check_230 && !check_240 && check_250 &&
+                           !check_260 && check_270;
+
+    const bool beforeANIBug1 = preResizeOK && firstResizeOK && !check_80 && check_90 && check_100 &&
+                               !check_110 && check_120 && check_130 && check_140 && !check_150 &&
+                               check_160 && check_170 && !check_180 && !check_190 && check_200 &&
+                               check_210 && !check_220 && !check_230 && !check_240 && !check_250 &&
+                               !check_260 && check_270;
+
+    const bool beforeANIBug2 = preResizeOK && firstResizeOK && !check_80 && check_90 && check_100 &&
+                               !check_110 && check_120 && check_130 && check_140 && !check_150 &&
+                               check_160 && check_170 && !check_180 && !check_190 && check_200 &&
+                               check_210 && !check_220 && check_230 && !check_240 && !check_250 &&
+                               !check_260 && check_270;
+
+    const bool beforeAndAfterANI = preResizeOK && firstResizeOK && !check_80 && check_90 &&
+                                   check_100 && !check_110 && check_120 && check_130 && check_140 &&
+                                   !check_150 && check_160 && check_170 && !check_180 &&
+                                   !check_190 && check_200 && check_210 && !check_220 &&
+                                   !check_230 && check_240 && check_250 && check_260 && check_270;
+
+    const bool noResize = preResizeOK && check_40 && check_50 && !check_60 && !check_70 &&
+                          check_80 && !check_90 && check_100 && !check_110 && !check_120 &&
+                          !check_130 && !check_140 && check_150 && !check_160 && !check_170 &&
+                          check_180 && !check_190 && !check_200 && check_210 && !check_220 &&
+                          !check_230 && !check_240 && !check_250 && !check_260 && !check_270;
+
+    if (afterSwap)
+    {
+        WARN() << "Surface Resize Behavior: \"after swap\"";
+    }
+    else if (afterSwapBug1)
+    {
+        WARN() << "Surface Resize Behavior: \"after swap (bug 1)\"";
+    }
+    else if (afterSwapBug2)
+    {
+        WARN() << "Surface Resize Behavior: \"after swap (bug 2)\"";
+    }
+    else if (atANI)
+    {
+        WARN() << "Surface Resize Behavior: \"at ANI\"";
+    }
+    else if (beforeANI)
+    {
+        WARN() << "Surface Resize Behavior: \"before ANI\"";
+    }
+    else if (beforeANIBug1)
+    {
+        WARN() << "Surface Resize Behavior: \"before ANI (bug 1)\"";
+    }
+    else if (beforeANIBug2)
+    {
+        WARN() << "Surface Resize Behavior: \"before ANI (bug 2)\"";
+    }
+    else if (beforeAndAfterANI)
+    {
+        WARN() << "Surface Resize Behavior: \"before & after ANI\"";
+    }
+    else if (noResize)
+    {
+        WARN() << "Surface Resize Behavior: \"no resize\"";
+    }
+    else
+    {
+        WARN() << "Surface Resize Behavior: \"UNKNOWN\"";
+    }
+
+    // Force failure to see the above log message.
+    EXPECT_TRUE(false);
+
+    mOSWindow->resize(kInitialSize, kInitialSize);
+}
+
 // Make sure a surface (from the same window) can be recreated after being destroyed, even if it's
 // still current.
 // This is to recreate the app behavior in https://issuetracker.google.com/292285899, which is

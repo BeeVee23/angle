@@ -5099,6 +5099,11 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
                                 IsFuchsia() || isSamsung ||
                                 (IsLinux() && (isNvidia || isMesa) && !isSwiftShader) ||
                                 nativeWindowSystem == angle::NativeWindowSystem::Wayland);
+    WARN() << "perFrameWindowSizeQuery: " << mFeatures.perFrameWindowSizeQuery.enabled;
+    WARN() << "mPhysicalDeviceProperties.vendorID: 0x" << std::hex
+           << mPhysicalDeviceProperties.vendorID;
+    WARN() << "mPhysicalDeviceProperties.deviceID: 0x" << std::hex
+           << mPhysicalDeviceProperties.deviceID;
 
     ANGLE_FEATURE_CONDITION(&mFeatures, padBuffersToMaxVertexAttribStride, isAMD || isSamsung);
     mMaxVertexAttribStride = std::min(static_cast<uint32_t>(gl::limits::kMaxVertexAttribStride),
