@@ -5223,16 +5223,19 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     //   swap, but only if window is visible.
     // - Intel on Windows is disabled because acquire next image result is absent and queue present
     //   result is consistent (resize after swap).
-    ANGLE_FEATURE_CONDITION(
-        &mFeatures, perFrameWindowSizeQuery,
-        !isAcquireOutOfDateConsistent && !isSwiftShader &&
-            (IsAndroid() || (IsWindows() && !isIntel) || (IsLinux() && !isNvidia) || IsFuchsia() ||
-             nativeWindowSystem == angle::NativeWindowSystem::Wayland));
+    ANGLE_FEATURE_CONDITION(&mFeatures, perFrameWindowSizeQuery, false);
 
     // Enable when perFrameWindowSizeQuery is enabled or isAcquireOutOfDateConsistent is true.
     ANGLE_FEATURE_CONDITION(
         &mFeatures, surfaceSizeResolvedAtAcquire,
         mFeatures.perFrameWindowSizeQuery.enabled || isAcquireOutOfDateConsistent);
+
+    WARN() << "perFrameWindowSizeQuery:      " << mFeatures.perFrameWindowSizeQuery.enabled;
+    WARN() << "surfaceSizeResolvedAtAcquire: " << mFeatures.surfaceSizeResolvedAtAcquire.enabled;
+    WARN() << "mPhysicalDeviceProperties.vendorID: 0x" << std::hex
+           << mPhysicalDeviceProperties.vendorID;
+    WARN() << "mPhysicalDeviceProperties.deviceID: 0x" << std::hex
+           << mPhysicalDeviceProperties.deviceID;
 
     ANGLE_FEATURE_CONDITION(&mFeatures, padBuffersToMaxVertexAttribStride, isAMD || isSamsung);
     mMaxVertexAttribStride = std::min(static_cast<uint32_t>(gl::limits::kMaxVertexAttribStride),
