@@ -34,6 +34,24 @@
       "parentUuid": "613be203_410ab886",
       "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5de38c0_5f32096a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-05T13:09:18Z",
+      "side": 1,
+      "message": "Let\u0027s hold off this CL for a bit. I think the spec is self-contradictory in this case because `q` is defined only when mipmapping is used (Section 8.14.3) but the framebuffer attachment completeness rule that refers to `q` does not require mipmap completeness.\n\nWe should resolve the spec ambiguity first.",
+      "parentUuid": "2b8a233c_29085907",
+      "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
