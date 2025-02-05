@@ -6647,6 +6647,17 @@ void main()
             getOSWindow()->resize(width, height);
         }
         swapBuffers();
+
+        EGLint actualWidth  = 0;
+        EGLint actualHeight = 0;
+        // Surface is expected to be resized since swap was after resize.
+        eglQuerySurface(getEGLWindow()->getDisplay(), getEGLWindow()->getSurface(), EGL_WIDTH,
+                        &actualWidth);
+        eglQuerySurface(getEGLWindow()->getDisplay(), getEGLWindow()->getSurface(), EGL_HEIGHT,
+                        &actualHeight);
+        ASSERT_EGL_SUCCESS();
+        WARN() << "width:       " << width << "; height:       " << height;
+        WARN() << "actualWidth: " << actualWidth << "; actualHeight: " << actualHeight;
     };
 
     resizeWindow(kWidth1, kHeight1);
@@ -6674,6 +6685,9 @@ void main()
     resizeWindow(kWidth, kHeight);
 
     ASSERT_GL_NO_ERROR();
+
+    // Force failure to see the warning logs.
+    EXPECT_TRUE(false);
 }
 
 // Tests blits between draw and read surfaces with different pre-rotation values.
