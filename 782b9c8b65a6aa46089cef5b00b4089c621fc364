@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85fe927_bce63e0d",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-05T22:00:37Z",
+      "side": 1,
+      "message": "Since `GetSafeBufferMapSize` adds an adjusted offset to the given size, this stagingBufferSize might be too small for ushort types, `GetSafeBufferMapSize` will return essentially `roundUpPow2(size + 2, kBufferMapOffsetAlignment)`. I think the staging buffer size should also use `GetSafeBufferMapSize` to align with how `mapImmediate` calculates offsets and sizing.\n\nCopying the buffer data should just continue using `roundUpPow2(size, webgpu::kBufferCopyToBufferAlignment)`, though, I just think the total staging buffer size needs to be a bit larger to make sure mapping doesn\u0027t fail.",
+      "range": {
+        "startLine": 591,
+        "startChar": 17,
+        "endLine": 591,
+        "endChar": 34
+      },
+      "revId": "782b9c8b65a6aa46089cef5b00b4089c621fc364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
