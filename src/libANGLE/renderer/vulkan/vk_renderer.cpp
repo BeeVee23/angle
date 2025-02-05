@@ -5307,6 +5307,13 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, avoidInvisibleWindowSwapchainRecreate,
                             (isNvidia && nativeWindowSystem == angle::NativeWindowSystem::X11));
 
+    WARN() << "avoidInvisibleWindowSwapchainRecreate: "
+           << mFeatures.avoidInvisibleWindowSwapchainRecreate.enabled;
+    WARN() << "mPhysicalDeviceProperties.vendorID: 0x" << std::hex
+           << mPhysicalDeviceProperties.vendorID;
+    WARN() << "mPhysicalDeviceProperties.deviceID: 0x" << std::hex
+           << mPhysicalDeviceProperties.deviceID;
+
     ANGLE_FEATURE_CONDITION(&mFeatures, padBuffersToMaxVertexAttribStride, isAMD || isSamsung);
     mMaxVertexAttribStride = std::min(static_cast<uint32_t>(gl::limits::kMaxVertexAttribStride),
                                       mPhysicalDeviceProperties.limits.maxVertexInputBindingStride);
