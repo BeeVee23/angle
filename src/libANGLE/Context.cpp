@@ -9337,6 +9337,12 @@ GLenum Context::getConvertedRenderbufferFormat(GLenum internalformat) const
     {
         return GL_DEPTH24_STENCIL8;
     }
+
+    if (internalformat == GL_BGRA_EXT)
+    {
+        return GL_BGRA8_EXT;
+    }
+
     return internalformat;
 }
 
