@@ -776,6 +776,7 @@ bool Win32Window::setPosition(int x, int y)
 
 bool Win32Window::resize(int width, int height)
 {
+    WARN() << "width: " << width << "; height: " << height << ";";
     if (width == mWidth && height == mHeight)
     {
         return true;
