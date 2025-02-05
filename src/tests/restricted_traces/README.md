@@ -280,6 +280,18 @@ capture. The app should continue rendering after that:
 ANGLE   : INFO: Finished recording graphics API capture
 ```
 
+## Optionally trigger additional captures
+
+It is possible to capture an arbitrary number of traces.
+
+After each trace completes, set the trigger value to the desired number of frames to capture
+for the next trace, optionally create and specify a different out_dir for the new trace data,
+and then start the new trace by again resetting the trigger value to zero.
+
+Note that multiple captures are incompatible with applications using persistent coherent memory.
+If more than one capture is attempted in this situation the tracer will exit immediately.
+The initial capture will remain valid.
+
 ## Pull the trace files
 
 Next, we want to pull those files over to the host and run some scripts.
