@@ -11,7 +11,7 @@
 namespace rx
 {
 
-angle::Result ProgramPipelineImpl::link(const gl::Context *context,
+angle::Result ProgramPipelineImpl::linkGraphics(const gl::Context *context,
                                         const gl::ProgramMergedVaryings &mergedVaryings,
                                         const gl::ProgramVaryingPacking &varyingPacking)
 {

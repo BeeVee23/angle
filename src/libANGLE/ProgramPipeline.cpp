@@ -25,7 +25,7 @@ ProgramPipelineState::ProgramPipelineState(rx::GLImplFactory *factory)
     : mLabel(),
       mActiveShaderProgram(nullptr),
       mValid(false),
-      mExecutable(makeNewExecutable(factory, {})),
+      mGraphicsExecutable(makeNewGraphicsExecutable(factory, {})),
       mIsLinked(false)
 {
     for (const ShaderType shaderType : AllShaderTypes())
@@ -46,13 +46,13 @@ void ProgramPipelineState::activeShaderProgram(Program *shaderProgram)
     mActiveShaderProgram = shaderProgram;
 }
 
-SharedProgramExecutable ProgramPipelineState::makeNewExecutable(
+SharedProgramExecutable ProgramPipelineState::makeNewGraphicsExecutable(
     rx::GLImplFactory *factory,
     ShaderMap<SharedProgramExecutable> &&ppoProgramExecutables)
 {
     SharedProgramExecutable newExecutable = std::make_shared<ProgramExecutable>(factory, &mInfoLog);
-    newExecutable->mIsPPO                 = true;
-    newExecutable->mPPOProgramExecutables = std::move(ppoProgramExecutables);
+    newExecutable->mIsGraphicsPPO                 = true;
+    newExecutable->mPPOGraphicsProgramExecutables = std::move(ppoProgramExecutables);
     return newExecutable;
 }
 
@@ -68,19 +68,23 @@ void ProgramPipelineState::useProgramStage(const Context *context,
         oldProgram->release(context);
     }
 
+    // Note: For graphics, the list of executables is tracked in
+    // |mGraphicsExecutable->mPPOGraphicsProgramExecutables|.  For compute, the executable is
+    // directly placed in |mComputeExecutable|.
+    SharedProgramExecutable *target = shaderType == ShaderType::Compute ? &mComputeExecutable
+        : &mGraphicsExecutable->mPPOGraphicsProgramExecutables[shaderType];
+
     // If program refers to a program object with a valid shader attached for the indicated shader
     // stage, glUseProgramStages installs the executable code for that stage in the indicated
     // program pipeline object pipeline.
-    if (shaderProgram && (shaderProgram->id().value != 0) &&
+    if (shaderProgram && shaderProgram->id().value != 0 &&
         shaderProgram->getExecutable().hasLinkedShaderStage(shaderType))
     {
         mPrograms[shaderType] = shaderProgram;
-        // Install the program executable, if not already
-        if (shaderProgram->getSharedExecutable().get() !=
-            mExecutable->mPPOProgramExecutables[shaderType].get())
+        // Install the program executable, if not already.
+        if (shaderProgram->getSharedExecutable().get() != target->get())
         {
-            InstallExecutable(context, shaderProgram->getSharedExecutable(),
-                              &mExecutable->mPPOProgramExecutables[shaderType]);
+            InstallExecutable(context, shaderProgram->getSharedExecutable(), target);
         }
         shaderProgram->addRef();
     }
@@ -90,11 +94,11 @@ void ProgramPipelineState::useProgramStage(const Context *context,
         // given stage, it is as if the pipeline object has no programmable stage configured for the
         // indicated shader stage.
         mPrograms[shaderType] = nullptr;
-        UninstallExecutable(context, &mExecutable->mPPOProgramExecutables[shaderType]);
+        UninstallExecutable(context, target);
     }
 
     programObserverBinding->bind(mPrograms[shaderType]);
-    programExecutableObserverBinding->bind(mExecutable->mPPOProgramExecutables[shaderType].get());
+    programExecutableObserverBinding->bind(target->get());
 }
 
 void ProgramPipelineState::useProgramStages(
@@ -127,29 +131,29 @@ bool ProgramPipelineState::usesShaderProgram(ShaderProgramID programId) const
 
 void ProgramPipelineState::updateExecutableTextures()
 {
-    for (const ShaderType shaderType : mExecutable->getLinkedShaderStages())
+    for (const ShaderType shaderType : mGraphicsExecutable->getLinkedShaderStages())
     {
-        const SharedProgramExecutable &programExecutable = getShaderProgramExecutable(shaderType);
+        const SharedProgramExecutable &programExecutable = getGraphicsShaderProgramExecutable(shaderType);
         ASSERT(programExecutable);
-        mExecutable->setActiveTextureMask(mExecutable->getActiveSamplersMask() |
+        mGraphicsExecutable->setActiveTextureMask(mGraphicsExecutable->getActiveSamplersMask() |
                                           programExecutable->getActiveSamplersMask());
-        mExecutable->setActiveImagesMask(mExecutable->getActiveImagesMask() |
+        mGraphicsExecutable->setActiveImagesMask(mGraphicsExecutable->getActiveImagesMask() |
                                          programExecutable->getActiveImagesMask());
         // Updates mActiveSamplerRefCounts, mActiveSamplerTypes, and mActiveSamplerFormats
-        mExecutable->updateActiveSamplers(*programExecutable);
+        mGraphicsExecutable->updateActiveSamplers(*programExecutable);
     }
 }
 
 void ProgramPipelineState::updateExecutableSpecConstUsageBits()
 {
     rx::SpecConstUsageBits specConstUsageBits;
-    for (const ShaderType shaderType : mExecutable->getLinkedShaderStages())
+    for (const ShaderType shaderType : mGraphicsExecutable->getLinkedShaderStages())
     {
-        const SharedProgramExecutable &programExecutable = getShaderProgramExecutable(shaderType);
+        const SharedProgramExecutable &programExecutable = getGraphicsShaderProgramExecutable(shaderType);
         ASSERT(programExecutable);
         specConstUsageBits |= programExecutable->getSpecConstUsageBits();
     }
-    mExecutable->mPod.specConstUsageBits = specConstUsageBits;
+    mGraphicsExecutable->mPod.specConstUsageBits = specConstUsageBits;
 }
 
 ProgramPipeline::ProgramPipeline(rx::GLImplFactory *factory, ProgramPipelineID handle)
@@ -184,7 +188,8 @@ void ProgramPipeline::onDestroy(const Context *context)
     }
 
     getImplementation()->destroy(context);
-    UninstallExecutable(context, &mState.mExecutable);
+    UninstallExecutable(context, &mState.mGraphicsExecutable);
+    UninstallExecutable(context, &mState.mComputeExecutable);
 
     mState.destroyDiscardedExecutables(context);
 }
@@ -246,15 +251,25 @@ angle::Result ProgramPipeline::useProgramStages(const Context *context,
     }
     ASSERT(shaderTypes.any());
 
+    const bool isCompute = shaderTypes[ShaderType::Compute];
+
     bool needToUpdatePipelineState = false;
-    for (ShaderType shaderType : shaderTypes)
+    if (isCompute)
     {
-        if (mState.getShaderProgram(shaderType) != shaderProgram ||
-            (shaderProgram &&
-             getShaderProgramExecutable(shaderType) != shaderProgram->getSharedExecutable()))
+        ASSERT(shaderTypes == ShaderBitSet{ShaderType::Compute});
+        needToUpdatePipelineState = true;
+    }
+    else
+    {
+        for (ShaderType shaderType : shaderTypes)
         {
-            needToUpdatePipelineState = true;
-            break;
+            if (mState.getShaderProgram(shaderType) != shaderProgram ||
+                (shaderProgram &&
+                 getGraphicsShaderProgramExecutable(shaderType) != shaderProgram->getSharedExecutable()))
+            {
+                needToUpdatePipelineState = true;
+                break;
+            }
         }
     }
 
@@ -266,7 +281,12 @@ angle::Result ProgramPipeline::useProgramStages(const Context *context,
     mState.useProgramStages(context, shaderTypes, shaderProgram, &mProgramObserverBindings,
                             &mProgramExecutableObserverBindings);
 
-    mState.mIsLinked = false;
+    if (!isCompute)
+    {
+        // When the graphics pipelines change, the PPO needs to be relinked.  For compute, the
+        // linked executable from the program is used directly, so no re-linking is necessary.
+        mState.mIsGraphicsLinked = false;
+    }
     onStateChange(angle::SubjectMessage::ProgramUnlinked);
 
     return angle::Result::Continue;
@@ -274,41 +294,41 @@ angle::Result ProgramPipeline::useProgramStages(const Context *context,
 
 void ProgramPipeline::updateLinkedShaderStages()
 {
-    mState.mExecutable->resetLinkedShaderStages();
+    mState.mGraphicsExecutable->resetLinkedShaderStages();
 
-    for (const ShaderType shaderType : AllShaderTypes())
+    for (const ShaderType shaderType : kAllGraphicsShaderTypes)
     {
-        if (getShaderProgramExecutable(shaderType))
+        if (getGraphicsShaderProgramExecutable(shaderType))
         {
-            mState.mExecutable->setLinkedShaderStages(shaderType);
+            mState.mGraphicsExecutable->setLinkedShaderStages(shaderType);
         }
     }
 
-    mState.mExecutable->updateCanDrawWith();
+    mState.mGraphicsExecutable->updateCanDrawWith();
 }
 
 void ProgramPipeline::updateExecutableAttributes()
 {
     const SharedProgramExecutable &vertexExecutable =
-        getShaderProgramExecutable(ShaderType::Vertex);
+        getGraphicsShaderProgramExecutable(ShaderType::Vertex);
 
     if (!vertexExecutable)
     {
         return;
     }
 
-    mState.mExecutable->mPod.activeAttribLocationsMask =
+    mState.mGraphicsExecutable->mPod.activeAttribLocationsMask =
         vertexExecutable->mPod.activeAttribLocationsMask;
-    mState.mExecutable->mPod.maxActiveAttribLocation =
+    mState.mGraphicsExecutable->mPod.maxActiveAttribLocation =
         vertexExecutable->mPod.maxActiveAttribLocation;
-    mState.mExecutable->mPod.attributesTypeMask = vertexExecutable->mPod.attributesTypeMask;
-    mState.mExecutable->mPod.attributesMask     = vertexExecutable->mPod.attributesMask;
-    mState.mExecutable->mProgramInputs          = vertexExecutable->mProgramInputs;
+    mState.mGraphicsExecutable->mPod.attributesTypeMask = vertexExecutable->mPod.attributesTypeMask;
+    mState.mGraphicsExecutable->mPod.attributesMask     = vertexExecutable->mPod.attributesMask;
+    mState.mGraphicsExecutable->mProgramInputs          = vertexExecutable->mProgramInputs;
 
-    mState.mExecutable->mPod.numViews             = vertexExecutable->mPod.numViews;
-    mState.mExecutable->mPod.drawIDLocation       = vertexExecutable->mPod.drawIDLocation;
-    mState.mExecutable->mPod.baseVertexLocation   = vertexExecutable->mPod.baseVertexLocation;
-    mState.mExecutable->mPod.baseInstanceLocation = vertexExecutable->mPod.baseInstanceLocation;
+    mState.mGraphicsExecutable->mPod.numViews             = vertexExecutable->mPod.numViews;
+    mState.mGraphicsExecutable->mPod.drawIDLocation       = vertexExecutable->mPod.drawIDLocation;
+    mState.mGraphicsExecutable->mPod.baseVertexLocation   = vertexExecutable->mPod.baseVertexLocation;
+    mState.mGraphicsExecutable->mPod.baseInstanceLocation = vertexExecutable->mPod.baseInstanceLocation;
 }
 
 void ProgramPipeline::updateTransformFeedbackMembers()
@@ -321,26 +341,26 @@ void ProgramPipeline::updateTransformFeedbackMembers()
     }
 
     const SharedProgramExecutable &lastPreFragmentExecutable =
-        getShaderProgramExecutable(lastVertexProcessingStage);
+        getGraphicsShaderProgramExecutable(lastVertexProcessingStage);
     ASSERT(lastPreFragmentExecutable);
 
-    mState.mExecutable->mTransformFeedbackStrides =
+    mState.mGraphicsExecutable->mTransformFeedbackStrides =
         lastPreFragmentExecutable->mTransformFeedbackStrides;
-    mState.mExecutable->mLinkedTransformFeedbackVaryings =
+    mState.mGraphicsExecutable->mLinkedTransformFeedbackVaryings =
         lastPreFragmentExecutable->mLinkedTransformFeedbackVaryings;
 }
 
 void ProgramPipeline::updateShaderStorageBlocks()
 {
-    mState.mExecutable->mShaderStorageBlocks.clear();
+    mState.mGraphicsExecutable->mShaderStorageBlocks.clear();
 
     // Only copy the storage blocks from each Program in the PPO once, since each Program could
     // contain multiple shader stages.
     ShaderBitSet handledStages;
 
-    for (const ShaderType shaderType : AllShaderTypes())
+    for (const ShaderType shaderType : kAllGraphicsShaderTypes)
     {
-        const SharedProgramExecutable &programExecutable = getShaderProgramExecutable(shaderType);
+        const SharedProgramExecutable &programExecutable = getGraphicsShaderProgramExecutable(shaderType);
         if (programExecutable && !handledStages.test(shaderType))
         {
             // Only add each Program's blocks once.
@@ -348,7 +368,7 @@ void ProgramPipeline::updateShaderStorageBlocks()
 
             for (const InterfaceBlock &block : programExecutable->getShaderStorageBlocks())
             {
-                mState.mExecutable->mShaderStorageBlocks.emplace_back(block);
+                mState.mGraphicsExecutable->mShaderStorageBlocks.emplace_back(block);
             }
         }
     }
@@ -356,16 +376,16 @@ void ProgramPipeline::updateShaderStorageBlocks()
 
 void ProgramPipeline::updateImageBindings()
 {
-    mState.mExecutable->mImageBindings.clear();
-    mState.mExecutable->mActiveImageShaderBits.fill({});
+    mState.mGraphicsExecutable->mImageBindings.clear();
+    mState.mGraphicsExecutable->mActiveImageShaderBits.fill({});
 
     // Only copy the storage blocks from each Program in the PPO once, since each Program could
     // contain multiple shader stages.
     ShaderBitSet handledStages;
 
-    for (const ShaderType shaderType : AllShaderTypes())
+    for (const ShaderType shaderType : kAllGraphicsShaderTypes)
     {
-        const SharedProgramExecutable &programExecutable = getShaderProgramExecutable(shaderType);
+        const SharedProgramExecutable &programExecutable = getGraphicsShaderProgramExecutable(shaderType);
         if (programExecutable && !handledStages.test(shaderType))
         {
             // Only add each Program's blocks once.
@@ -373,10 +393,10 @@ void ProgramPipeline::updateImageBindings()
 
             for (const ImageBinding &imageBinding : *programExecutable->getImageBindings())
             {
-                mState.mExecutable->mImageBindings.emplace_back(imageBinding);
+                mState.mGraphicsExecutable->mImageBindings.emplace_back(imageBinding);
             }
 
-            mState.mExecutable->updateActiveImages(*programExecutable);
+            mState.mGraphicsExecutable->updateActiveImages(*programExecutable);
         }
     }
 }
@@ -384,62 +404,62 @@ void ProgramPipeline::updateImageBindings()
 void ProgramPipeline::updateExecutableGeometryProperties()
 {
     const SharedProgramExecutable &geometryExecutable =
-        getShaderProgramExecutable(ShaderType::Geometry);
+        getGraphicsShaderProgramExecutable(ShaderType::Geometry);
 
     if (!geometryExecutable)
     {
         return;
     }
 
-    mState.mExecutable->mPod.geometryShaderInputPrimitiveType =
+    mState.mGraphicsExecutable->mPod.geometryShaderInputPrimitiveType =
         geometryExecutable->mPod.geometryShaderInputPrimitiveType;
-    mState.mExecutable->mPod.geometryShaderOutputPrimitiveType =
+    mState.mGraphicsExecutable->mPod.geometryShaderOutputPrimitiveType =
         geometryExecutable->mPod.geometryShaderOutputPrimitiveType;
-    mState.mExecutable->mPod.geometryShaderInvocations =
+    mState.mGraphicsExecutable->mPod.geometryShaderInvocations =
         geometryExecutable->mPod.geometryShaderInvocations;
-    mState.mExecutable->mPod.geometryShaderMaxVertices =
+    mState.mGraphicsExecutable->mPod.geometryShaderMaxVertices =
         geometryExecutable->mPod.geometryShaderMaxVertices;
 }
 
 void ProgramPipeline::updateExecutableTessellationProperties()
 {
     const SharedProgramExecutable &tessControlExecutable =
-        getShaderProgramExecutable(ShaderType::TessControl);
+        getGraphicsShaderProgramExecutable(ShaderType::TessControl);
     const SharedProgramExecutable &tessEvalExecutable =
-        getShaderProgramExecutable(ShaderType::TessEvaluation);
+        getGraphicsShaderProgramExecutable(ShaderType::TessEvaluation);
 
     if (tessControlExecutable)
     {
-        mState.mExecutable->mPod.tessControlShaderVertices =
+        mState.mGraphicsExecutable->mPod.tessControlShaderVertices =
             tessControlExecutable->mPod.tessControlShaderVertices;
     }
 
     if (tessEvalExecutable)
     {
-        mState.mExecutable->mPod.tessGenMode        = tessEvalExecutable->mPod.tessGenMode;
-        mState.mExecutable->mPod.tessGenSpacing     = tessEvalExecutable->mPod.tessGenSpacing;
-        mState.mExecutable->mPod.tessGenVertexOrder = tessEvalExecutable->mPod.tessGenVertexOrder;
-        mState.mExecutable->mPod.tessGenPointMode   = tessEvalExecutable->mPod.tessGenPointMode;
+        mState.mGraphicsExecutable->mPod.tessGenMode        = tessEvalExecutable->mPod.tessGenMode;
+        mState.mGraphicsExecutable->mPod.tessGenSpacing     = tessEvalExecutable->mPod.tessGenSpacing;
+        mState.mGraphicsExecutable->mPod.tessGenVertexOrder = tessEvalExecutable->mPod.tessGenVertexOrder;
+        mState.mGraphicsExecutable->mPod.tessGenPointMode   = tessEvalExecutable->mPod.tessGenPointMode;
     }
 }
 
 void ProgramPipeline::updateFragmentInoutRangeAndEnablesPerSampleShading()
 {
     const SharedProgramExecutable &fragmentExecutable =
-        getShaderProgramExecutable(ShaderType::Fragment);
+        getGraphicsShaderProgramExecutable(ShaderType::Fragment);
 
     if (!fragmentExecutable)
     {
         return;
     }
 
-    mState.mExecutable->mPod.fragmentInoutIndices = fragmentExecutable->mPod.fragmentInoutIndices;
-    mState.mExecutable->mPod.hasDiscard           = fragmentExecutable->mPod.hasDiscard;
-    mState.mExecutable->mPod.enablesPerSampleShading =
+    mState.mGraphicsExecutable->mPod.fragmentInoutIndices = fragmentExecutable->mPod.fragmentInoutIndices;
+    mState.mGraphicsExecutable->mPod.hasDiscard           = fragmentExecutable->mPod.hasDiscard;
+    mState.mGraphicsExecutable->mPod.enablesPerSampleShading =
         fragmentExecutable->mPod.enablesPerSampleShading;
-    mState.mExecutable->mPod.hasDepthInputAttachment =
+    mState.mGraphicsExecutable->mPod.hasDepthInputAttachment =
         fragmentExecutable->mPod.hasDepthInputAttachment;
-    mState.mExecutable->mPod.hasStencilInputAttachment =
+    mState.mGraphicsExecutable->mPod.hasStencilInputAttachment =
         fragmentExecutable->mPod.hasStencilInputAttachment;
 }
 
@@ -448,28 +468,18 @@ void ProgramPipeline::updateLinkedVaryings()
     // Need to check all of the shader stages, not just linked, so we handle Compute correctly.
     for (const ShaderType shaderType : kAllGraphicsShaderTypes)
     {
-        const SharedProgramExecutable &programExecutable = getShaderProgramExecutable(shaderType);
+        const SharedProgramExecutable &programExecutable = getGraphicsShaderProgramExecutable(shaderType);
         if (programExecutable)
         {
-            mState.mExecutable->mLinkedOutputVaryings[shaderType] =
+            mState.mGraphicsExecutable->mLinkedOutputVaryings[shaderType] =
                 programExecutable->getLinkedOutputVaryings(shaderType);
-            mState.mExecutable->mLinkedInputVaryings[shaderType] =
+            mState.mGraphicsExecutable->mLinkedInputVaryings[shaderType] =
                 programExecutable->getLinkedInputVaryings(shaderType);
         }
     }
-
-    const SharedProgramExecutable &computeExecutable =
-        getShaderProgramExecutable(ShaderType::Compute);
-    if (computeExecutable)
-    {
-        mState.mExecutable->mLinkedOutputVaryings[ShaderType::Compute] =
-            computeExecutable->getLinkedOutputVaryings(ShaderType::Compute);
-        mState.mExecutable->mLinkedInputVaryings[ShaderType::Compute] =
-            computeExecutable->getLinkedInputVaryings(ShaderType::Compute);
-    }
 }
 
-void ProgramPipeline::updateExecutable()
+void ProgramPipeline::updateGraphicsExecutable()
 {
     // Vertex Shader ProgramExecutable properties
     updateExecutableAttributes();
@@ -504,23 +514,22 @@ void ProgramPipeline::resolveAttachedPrograms(const Context *context)
     }
 }
 
-// The attached shaders are checked for linking errors by matching up their variables.
-// Uniform, input and output variables get collected.
-// The code gets compiled into binaries.
-angle::Result ProgramPipeline::link(const Context *context)
+// The attached graphics shaders are checked for linking errors by matching up their variables, and
+// uniform, input and output variables are aggregated.  This only pertains to graphics stages.
+angle::Result ProgramPipeline::linkGraphics(const Context *context)
 {
     mState.destroyDiscardedExecutables(context);
 
     // Make a new executable to hold the result of the link.
-    SharedProgramExecutable newExecutable = mState.makeNewExecutable(
+    SharedProgramExecutable newExecutable = mState.makeNewGraphicsExecutable(
         context->getImplementation(), std::move(mState.mExecutable->mPPOProgramExecutables));
 
-    InstallExecutable(context, newExecutable, &mState.mExecutable);
+    InstallExecutable(context, newExecutable, &mState.mGraphicsExecutable);
     onStateChange(angle::SubjectMessage::ProgramUnlinked);
 
     updateLinkedShaderStages();
 
-    ASSERT(!mState.mIsLinked);
+    ASSERT(!mState.mIsGraphicsLinked);
 
     ProgramMergedVaryings mergedVaryings;
     ProgramVaryingPacking varyingPacking;
@@ -535,13 +544,13 @@ angle::Result ProgramPipeline::link(const Context *context)
     const Version &clientVersion   = context->getClientVersion();
     const bool isWebGL             = context->isWebGL();
 
-    if (mState.mExecutable->hasLinkedShaderStage(gl::ShaderType::TessControl) !=
-        mState.mExecutable->hasLinkedShaderStage(gl::ShaderType::TessEvaluation))
+    if (mState.mGraphicsExecutable->hasLinkedShaderStage(gl::ShaderType::TessControl) !=
+        mState.mGraphicsExecutable->hasLinkedShaderStage(gl::ShaderType::TessEvaluation))
     {
         return angle::Result::Stop;
     }
 
-    if (mState.mExecutable->hasLinkedShaderStage(ShaderType::Vertex))
+    if (mState.mGraphicsExecutable->hasLinkedShaderStage(ShaderType::Vertex))
     {
         if (!linkVaryings())
         {
@@ -560,9 +569,9 @@ angle::Result ProgramPipeline::link(const Context *context)
             // We should also be validating SSBO and image uniform counts.
             const GLuint combinedImageUniforms       = 0;
             const GLuint combinedShaderStorageBlocks = 0;
-            ASSERT(mState.mExecutable->mOutputVariables.empty());
-            mState.mExecutable->mOutputVariables = fragmentExecutable->getOutputVariables();
-            if (!mState.mExecutable->linkValidateOutputVariables(
+            ASSERT(mState.mGraphicsExecutable->mOutputVariables.empty());
+            mState.mGraphicsExecutable->mOutputVariables = fragmentExecutable->getOutputVariables();
+            if (!mState.mGraphicsExecutable->linkValidateOutputVariables(
                     caps, clientVersion, combinedImageUniforms, combinedShaderStorageBlocks,
                     fragmentExecutable->getLinkedShaderVersion(ShaderType::Fragment),
                     ProgramAliasedBindings(), ProgramAliasedBindings()))
@@ -592,12 +601,12 @@ angle::Result ProgramPipeline::link(const Context *context)
             tfExecutable = &getShaderProgramExecutable(ShaderType::Vertex);
         }
 
-        mState.mExecutable->mTransformFeedbackVaryingNames =
+        mState.mGraphicsExecutable->mTransformFeedbackVaryingNames =
             (*tfExecutable)->mTransformFeedbackVaryingNames;
-        mState.mExecutable->mPod.transformFeedbackBufferMode =
+        mState.mGraphicsExecutable->mPod.transformFeedbackBufferMode =
             (*tfExecutable)->mPod.transformFeedbackBufferMode;
 
-        if (!mState.mExecutable->linkMergedVaryings(caps, limitations, clientVersion, isWebGL,
+        if (!mState.mGraphicsExecutable->linkMergedVaryings(caps, limitations, clientVersion, isWebGL,
                                                     mergedVaryings, linkingVariables,
                                                     &varyingPacking))
         {
@@ -606,43 +615,42 @@ angle::Result ProgramPipeline::link(const Context *context)
     }
 
     // Merge uniforms.
-    mState.mExecutable->copyUniformsFromProgramMap(mState.mExecutable->mPPOProgramExecutables);
+    mState.mGraphicsExecutable->copyUniformsFromProgramMap(mState.mGraphicsExecutable->mPPOGraphicsProgramExecutables);
 
-    if (mState.mExecutable->hasLinkedShaderStage(ShaderType::Vertex))
+    if (mState.mGraphicsExecutable->hasLinkedShaderStage(ShaderType::Vertex))
     {
         const SharedProgramExecutable &executable = getShaderProgramExecutable(ShaderType::Vertex);
-        mState.mExecutable->copyInputsFromProgram(*executable);
+        mState.mGraphicsExecutable->copyInputsFromProgram(*executable);
     }
 
     // Merge shader buffers (UBOs, SSBOs, and atomic counter buffers) into the executable.
     // Also copy over image and sampler bindings.
-    for (ShaderType shaderType : mState.mExecutable->getLinkedShaderStages())
+    for (ShaderType shaderType : mState.mGraphicsExecutable->getLinkedShaderStages())
     {
         const SharedProgramExecutable &executable = getShaderProgramExecutable(shaderType);
-        mState.mExecutable->copyUniformBuffersFromProgram(*executable, shaderType,
+        mState.mGraphicsExecutable->copyUniformBuffersFromProgram(*executable, shaderType,
                                                           &mState.mUniformBlockMap[shaderType]);
-        mState.mExecutable->copyStorageBuffersFromProgram(*executable, shaderType);
-        mState.mExecutable->copySamplerBindingsFromProgram(*executable);
-        mState.mExecutable->copyImageBindingsFromProgram(*executable);
+        mState.mGraphicsExecutable->copyStorageBuffersFromProgram(*executable, shaderType);
+        mState.mGraphicsExecutable->copySamplerBindingsFromProgram(*executable);
+        mState.mGraphicsExecutable->copyImageBindingsFromProgram(*executable);
     }
 
-    if (mState.mExecutable->hasLinkedShaderStage(ShaderType::Fragment))
+    if (mState.mGraphicsExecutable->hasLinkedShaderStage(ShaderType::Fragment))
     {
         const SharedProgramExecutable &executable =
             getShaderProgramExecutable(ShaderType::Fragment);
-        mState.mExecutable->copyOutputsFromProgram(*executable);
+        mState.mGraphicsExecutable->copyOutputsFromProgram(*executable);
     }
 
-    mState.mExecutable->mActiveSamplerRefCounts.fill(0);
-    updateExecutable();
+    mState.mGraphicsExecutable->mActiveSamplerRefCounts.fill(0);
+    updateGraphicsExecutable();
 
-    if (mState.mExecutable->hasLinkedShaderStage(ShaderType::Vertex) ||
-        mState.mExecutable->hasLinkedShaderStage(ShaderType::Compute))
+    if (mState.mGraphicsExecutable->hasLinkedShaderStage(ShaderType::Vertex))
     {
-        ANGLE_TRY(getImplementation()->link(context, mergedVaryings, varyingPacking));
+        ANGLE_TRY(getImplementation()->linkGraphics(context, mergedVaryings, varyingPacking));
     }
 
-    mState.mIsLinked = true;
+    mState.mIsGraphicsLinked = true;
     onStateChange(angle::SubjectMessage::ProgramRelinked);
 
     return angle::Result::Continue;
@@ -663,7 +671,7 @@ bool ProgramPipeline::linkVaryings()
     ShaderType previousShaderType = ShaderType::InvalidEnum;
     for (ShaderType shaderType : kAllGraphicsShaderTypes)
     {
-        const SharedProgramExecutable &programExecutable = getShaderProgramExecutable(shaderType);
+        const SharedProgramExecutable &programExecutable = getGraphicsShaderProgramExecutable(shaderType);
         if (!programExecutable)
         {
             continue;
@@ -672,7 +680,7 @@ bool ProgramPipeline::linkVaryings()
         if (previousShaderType != ShaderType::InvalidEnum)
         {
             const SharedProgramExecutable &previousExecutable =
-                getShaderProgramExecutable(previousShaderType);
+                getGraphicsShaderProgramExecutable(previousShaderType);
             ASSERT(previousExecutable);
 
             if (!LinkValidateShaderInterfaceMatching(
@@ -692,9 +700,9 @@ bool ProgramPipeline::linkVaryings()
     // This is because the built-in symbols `gl_ClipDistance` and `gl_CullDistance`
     // can be redeclared in Geometry or Tessellation shaders as well.
     const SharedProgramExecutable &vertexExecutable =
-        getShaderProgramExecutable(ShaderType::Vertex);
+        getGraphicsShaderProgramExecutable(ShaderType::Vertex);
     const SharedProgramExecutable &fragmentExecutable =
-        getShaderProgramExecutable(ShaderType::Fragment);
+        getGraphicsShaderProgramExecutable(ShaderType::Fragment);
     if (!vertexExecutable || !fragmentExecutable)
     {
         return true;
@@ -714,8 +722,8 @@ void ProgramPipeline::validate(const Context *context)
     mState.mValid    = true;
     mState.mInfoLog.reset();
 
-    if (mState.mExecutable->hasLinkedShaderStage(gl::ShaderType::TessControl) !=
-        mState.mExecutable->hasLinkedShaderStage(gl::ShaderType::TessEvaluation))
+    if (mState.mGraphicsExecutable->hasLinkedShaderStage(gl::ShaderType::TessControl) !=
+        mState.mGraphicsExecutable->hasLinkedShaderStage(gl::ShaderType::TessEvaluation))
     {
         mState.mValid = false;
         mState.mInfoLog << "Program pipeline must have both a Tessellation Control and Evaluation "
@@ -723,28 +731,15 @@ void ProgramPipeline::validate(const Context *context)
         return;
     }
 
-    for (const ShaderType shaderType : mState.mExecutable->getLinkedShaderStages())
+    for (const ShaderType shaderType : mState.mGraphicsExecutable->getLinkedShaderStages())
     {
-        Program *shaderProgram = mState.mPrograms[shaderType];
-        if (shaderProgram)
-        {
-            shaderProgram->resolveLink(context);
-            shaderProgram->validate(caps);
-            std::string shaderInfoString = shaderProgram->getExecutable().getInfoLogString();
-            if (shaderInfoString.length())
-            {
-                mState.mValid = false;
-                mState.mInfoLog << shaderInfoString << "\n";
-                return;
-            }
-            if (!shaderProgram->isSeparable())
-            {
-                mState.mValid = false;
-                mState.mInfoLog << GetShaderTypeString(shaderType) << " is not marked separable."
-                                << "\n";
-                return;
-            }
-        }
+        validateStage(context, shaderType);
+    }
+    validateStage(context, ShaderType::Compute);
+
+    if (!mState.mValid)
+    {
+        return;
     }
 
     intptr_t programPipelineError = context->getStateCache().getProgramPipelineError(context);
@@ -760,7 +755,7 @@ void ProgramPipeline::validate(const Context *context)
     {
         mState.mValid = false;
 
-        for (const ShaderType shaderType : mState.mExecutable->getLinkedShaderStages())
+        for (const ShaderType shaderType : mState.mGraphicsExecutable->getLinkedShaderStages())
         {
             Program *shaderProgram = mState.mPrograms[shaderType];
             ASSERT(shaderProgram);
@@ -774,71 +769,107 @@ void ProgramPipeline::validate(const Context *context)
     }
 }
 
+void ProgramPipeline::validateStage(const gl::Context *context, ShaderType shaderType)
+{
+    Program *shaderProgram = mState.mPrograms[shaderType];
+    if (shaderProgram)
+    {
+        shaderProgram->resolveLink(context);
+        shaderProgram->validate(caps);
+        std::string shaderInfoString = shaderProgram->getExecutable().getInfoLogString();
+        if (shaderInfoString.length())
+        {
+            mState.mValid = false;
+            mState.mInfoLog << shaderInfoString << "\n";
+        }
+        if (!shaderProgram->isSeparable())
+        {
+            mState.mValid = false;
+            mState.mInfoLog << GetShaderTypeString(shaderType) << " is not marked separable."
+                            << "\n";
+        }
+    }
+}
+
 void ProgramPipeline::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
 {
+    ShaderType shaderType = static_cast<ShaderType>(index);
+    const bool isCompute = shaderType == ShaderType::Compute;
+    SharedProgramExecutable *target = isCompute ? &mComputeExecutable
+        : &mGraphicsExecutable->mPPOGraphicsProgramExecutables[shaderType];
+
     switch (message)
     {
         case angle::SubjectMessage::ProgramTextureOrImageBindingChanged:
-            mState.mExecutable->mActiveSamplerRefCounts.fill(0);
-            mState.updateExecutableTextures();
+            if (!isCompute)
+            {
+                mState.mGraphicsExecutable->mActiveSamplerRefCounts.fill(0);
+                mState.updateExecutableTextures();
+            }
             break;
 
         case angle::SubjectMessage::ProgramUnlinked:
             // A used program is being relinked.  Ensure next usage of the PPO resolve the program
             // link and relinks the PPO.
-            mState.mIsLinked = false;
+            if (!isCompute)
+            {
+                mState.mIsGraphicsLinked = false;
+            }
             onStateChange(angle::SubjectMessage::ProgramUnlinked);
             break;
 
         case angle::SubjectMessage::ProgramRelinked:
-        {
-            ShaderType shaderType = static_cast<ShaderType>(index);
             ASSERT(mState.mPrograms[shaderType] != nullptr);
-            ASSERT(mState.mExecutable->mPPOProgramExecutables[shaderType]);
+            ASSERT(*target);
 
-            mState.mIsLinked = false;
-            mState.mProgramExecutablesToDiscard.emplace_back(
-                std::move(mState.mExecutable->mPPOProgramExecutables[shaderType]));
-            mState.mExecutable->mPPOProgramExecutables[shaderType] =
-                mState.mPrograms[shaderType]->getSharedExecutable();
+            mState.mProgramExecutablesToDiscard.emplace_back(std::move(*target));
+            if (!isCompute)
+            {
+                mState.mIsGraphicsLinked = false;
+                *target = mState.mPrograms[shaderType]->getSharedExecutable();
+            }
 
             break;
-        }
+
         case angle::SubjectMessage::SamplerUniformsUpdated:
-            mState.mExecutable->clearSamplerBindings();
-            for (ShaderType shaderType : mState.mExecutable->getLinkedShaderStages())
+            if (!isCompute)
             {
-                const SharedProgramExecutable &executable = getShaderProgramExecutable(shaderType);
-                mState.mExecutable->copySamplerBindingsFromProgram(*executable);
+                mState.mGraphicsExecutable->clearSamplerBindings();
+                for (ShaderType shaderType : mState.mGraphicsExecutable->getLinkedShaderStages())
+                {
+                    const SharedProgramExecutable &executable = getGraphicsShaderProgramExecutable(shaderType);
+                    mState.mGraphicsExecutable->copySamplerBindingsFromProgram(*executable);
+                }
+                mState.mGraphicsExecutable->mActiveSamplerRefCounts.fill(0);
+                mState.updateExecutableTextures();
             }
-            mState.mExecutable->mActiveSamplerRefCounts.fill(0);
-            mState.updateExecutableTextures();
             break;
         default:
             if (angle::IsProgramUniformBlockBindingUpdatedMessage(message))
             {
-                if (mState.mIsLinked)
+                if (!isCompute && mState.mIsGraphicsLinked)
                 {
-                    ShaderType shaderType = static_cast<ShaderType>(index);
                     const SharedProgramExecutable &executable =
-                        getShaderProgramExecutable(shaderType);
+                        getGraphicsShaderProgramExecutable(shaderType);
                     const GLuint blockIndex =
                         angle::ProgramUniformBlockBindingUpdatedMessageToIndex(message);
                     if (executable->getUniformBlocks()[blockIndex].isActive(shaderType))
                     {
                         const uint32_t blockIndexInPPO =
                             mState.mUniformBlockMap[shaderType][blockIndex];
-                        ASSERT(blockIndexInPPO < mState.mExecutable->mUniformBlocks.size());
+                        ASSERT(blockIndexInPPO < mState.mGraphicsExecutable->mUniformBlocks.size());
 
                         // Set the block buffer binding in the PPO to the same binding as the
                         // program's.
-                        mState.mExecutable->remapUniformBlockBinding(
+                        mState.mGraphicsExecutable->remapUniformBlockBinding(
                             {blockIndexInPPO}, executable->getUniformBlockBinding(blockIndex));
-
-                        // Notify the contexts that the block binding has changed.
-                        onStateChange(angle::ProgramUniformBlockBindingUpdatedMessageFromIndex(
-                            blockIndexInPPO));
                     }
+                }
+                if (isCompute || mState.mIsGraphicsLinked)
+                {
+                    // Notify the contexts that the block binding has changed.
+                    onStateChange(angle::ProgramUniformBlockBindingUpdatedMessageFromIndex(
+                        blockIndexInPPO));
                 }
                 break;
             }

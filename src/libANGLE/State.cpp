@@ -1204,7 +1204,8 @@ void PrivateState::setPatchVertices(GLuint value)
     if (mPatchVertices != value)
     {
         mPatchVertices = value;
-        mDirtyBits.set(state::DIRTY_BIT_PATCH_VERTICES);
+        mDirtyBits.set(state::DIRTY_BIT_EXTENDED);
+        mExtendedDirtyBits.set(state::EXTENDED_DIRTY_BIT_PATCH_VERTICES);
     }
 }
 
@@ -2378,7 +2379,8 @@ void State::initialize(Context *context)
     }
 
     mProgram = nullptr;
-    UninstallExecutable(context, &mExecutable);
+    UninstallExecutable(context, &mGraphicsExecutable);
+    UninstallExecutable(context, &mComputeExecutable);
 
     mReadFramebuffer = nullptr;
     mDrawFramebuffer = nullptr;
@@ -2421,7 +2423,8 @@ void State::reset(const Context *context)
         UpdateBufferBinding(context, &mBoundBuffers[type], nullptr, type);
     }
 
-    UninstallExecutable(context, &mExecutable);
+    UninstallExecutable(context, &mGraphicsExecutable);
+    UninstallExecutable(context, &mComputeExecutable);
     if (mProgram)
     {
         mProgram->release(context);
@@ -2512,11 +2515,11 @@ ANGLE_INLINE void State::setActiveTextureDirty(size_t textureIndex, Texture *tex
 
     // This cache is updated immediately because we use the cache in the validation layer.
     // If we defer the update until syncState it's too late and we've already passed validation.
-    if (texture && mExecutable)
+    if (mGraphicsExecutable)
     {
         // It is invalid to try to sample a non-yuv texture with a yuv sampler.
-        mTexturesIncompatibleWithSamplers[textureIndex] =
-            mExecutable->getActiveYUVSamplers().test(textureIndex) && !texture->isYUV();
+        mTexturesIncompatibleWithGraphicsSamplers[textureIndex] =
+            mGraphicsExecutable->getActiveYUVSamplers().test(textureIndex) && !texture->isYUV();
 
         if (isWebGL())
         {
@@ -2524,16 +2527,20 @@ ANGLE_INLINE void State::setActiveTextureDirty(size_t textureIndex, Texture *tex
             const SamplerState &samplerState =
                 sampler ? sampler->getSamplerState() : texture->getSamplerState();
             if (!texture->getTextureState().compatibleWithSamplerFormatForWebGL(
-                    mExecutable->getSamplerFormatForTextureUnitIndex(textureIndex), samplerState))
+                    mGraphicsExecutable->getSamplerFormatForTextureUnitIndex(textureIndex), samplerState))
             {
-                mTexturesIncompatibleWithSamplers[textureIndex] = true;
+                mTexturesIncompatibleWithGraphicsSamplers[textureIndex] = true;
             }
         }
     }
     else
     {
-        mTexturesIncompatibleWithSamplers[textureIndex] = false;
+        mTexturesIncompatibleWithGraphicsSamplers[textureIndex] = false;
     }
+
+    // Same tracking for the compute executable.  Note that WebGL does not support Compute.
+    mTexturesIncompatibleWithComputeSamplers[textureIndex] =
+        mComputeExecutable && mComputeExecutable->getActiveYUVSamplers().test(textureIndex) && !texture->isYUV();
 }
 
 ANGLE_INLINE void State::updateTextureBinding(const Context *context,

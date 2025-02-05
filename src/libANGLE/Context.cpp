@@ -4647,6 +4647,16 @@ ANGLE_INLINE angle::Result Context::prepareForCopyImage()
 
 ANGLE_INLINE angle::Result Context::prepareForDispatch()
 {
+    // TODO: maybe an easy way is to always set DIRTY_BIT_PROGRAM_EXECUTABLE_GRAPHICS/COMPUTE if
+    // PPO if PPOs has both? TODO: this is getting hairy, sampler / image / ubo / etc tracking needs
+    // to be duplicated, sync may do partial sync, which is all a problem because compute and
+    // graphics resources aren't pooled together.  Instead, how about prioritize installing the
+    // graphics executable so as far as State is concerned, there is just one executable as usual.
+    // Then Here we'd install the ppo's pipeline over the graphics, pretend there's been a program
+    // re-install, then after the dispatch put the graphics executable back.
+    //
+    //
+    // TODO: no relink is done
     // Converting a PPO from graphics to compute requires re-linking it.
     // The compute shader must have successfully linked before being included in the PPO, so no link
     // errors that would have been caught during validation should be possible when re-linking the

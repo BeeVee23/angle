@@ -28,15 +28,16 @@ class ProgramPipelineVk : public ProgramPipelineImpl
     void destroy(const gl::Context *context) override;
     void reset(ContextVk *contextVk);
 
-    const ProgramExecutableVk *getExecutable() const
-    {
-        return vk::GetImpl(&mState.getExecutable());
-    }
-    ProgramExecutableVk *getExecutable() { return vk::GetImpl(&mState.getExecutable()); }
-
-    angle::Result link(const gl::Context *glContext,
+    angle::Result linkGraphics(const gl::Context *glContext,
                        const gl::ProgramMergedVaryings &mergedVaryings,
                        const gl::ProgramVaryingPacking &varyingPacking) override;
+
+  private:
+    const ProgramExecutableVk *getGraphicsExecutable() const
+    {
+        return vk::GetImpl(&mState.getGraphicsExecutable());
+    }
+    ProgramExecutableVk *getGraphicsExecutable() { return vk::GetImpl(&mState.getGraphicsExecutable()); }
 };
 
 }  // namespace rx

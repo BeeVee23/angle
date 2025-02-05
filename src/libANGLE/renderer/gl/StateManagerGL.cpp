@@ -2460,6 +2460,9 @@ angle::Result StateManagerGL::syncState(const gl::Context *context,
                 {
                     switch (extendedDirtyBit)
                     {
+                        case gl::state::EXTENDED_DIRTY_BIT_PATCH_VERTICES:
+                            // Nothing to do until EXT_tessellation_shader is implemented.
+                            break;
                         case gl::state::EXTENDED_DIRTY_BIT_CLIP_CONTROL:
                             if (mFeatures.emulateClipOrigin.enabled)
                             {
@@ -2528,9 +2531,6 @@ angle::Result StateManagerGL::syncState(const gl::Context *context,
             }
             case gl::state::DIRTY_BIT_SAMPLE_SHADING:
                 // Nothing to do until OES_sample_shading is implemented.
-                break;
-            case gl::state::DIRTY_BIT_PATCH_VERTICES:
-                // Nothing to do until EXT_tessellation_shader is implemented.
                 break;
             default:
                 UNREACHABLE();
