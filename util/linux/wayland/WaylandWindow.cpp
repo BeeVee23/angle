@@ -9,6 +9,7 @@
 #include "util/linux/wayland/WaylandWindow.h"
 #include <cerrno>
 #include <cstring>
+#include "common/debug.h"
 
 WaylandWindow::WaylandWindow()
     : mDisplay{nullptr}, mCompositor{nullptr}, mSurface{nullptr}, mWindow{nullptr}
@@ -165,6 +166,7 @@ bool WaylandWindow::setPosition(int x, int y)
 
 bool WaylandWindow::resize(int width, int height)
 {
+    WARN() << "width: " << width << "; height: " << height << ";";
     wl_egl_window_resize(mWindow, width, height, 0, 0);
 
     mWidth  = width;
