@@ -403,7 +403,7 @@ class WindowSurfaceVk : public SurfaceVk
     void setDesiredSwapInterval(EGLint interval);
 
     angle::Result initializeImpl(DisplayVk *displayVk, bool *anyMatchesOut);
-    void invalidateSwapchain(vk::Renderer *renderer);
+    void invalidateSwapchain(vk::ErrorContext *context);
     angle::Result recreateSwapchain(vk::ErrorContext *context);
     angle::Result createSwapChain(vk::ErrorContext *context);
     angle::Result collectOldSwapchain(vk::ErrorContext *context, VkSwapchainKHR swapchain);
@@ -413,7 +413,7 @@ class WindowSurfaceVk : public SurfaceVk
         VkSurfaceCapabilitiesKHR *surfaceCapsOut,
         CompatiblePresentModes *compatiblePresentModesOut) const;
     void adjustSurfaceExtent(VkExtent2D *extent) const;
-    void checkForOutOfDateSwapchain(vk::Renderer *renderer, bool presentOutOfDate);
+    void checkForOutOfDateSwapchain(vk::ErrorContext *context, bool presentOutOfDate);
     angle::Result prepareSwapchainForAcquireNextImage(vk::ErrorContext *context);
     void resizeSwapchainImages(uint32_t imageCount);
     void releaseSwapchainImages(vk::Renderer *renderer);
