@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f6ff86_937af27d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-05T03:28:02Z",
+      "side": 1,
+      "message": "Thanks for following up, this recovers the 44KB that was previously increased.",
+      "revId": "c6a8faf6bcc9bed85d6ebde67f0a61f2fd381f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
