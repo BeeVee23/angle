@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be311a31_7b775aea",
+        "filename": "src/libANGLE/renderer/metal/mtl_common.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-05T16:23:18Z",
+      "side": 1,
+      "message": "I think this could also be moved out of the `mtl` namespace if that simplifies things at all.",
+      "revId": "4df09cf8d35105a472807fd21ecb7de01f1a0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
