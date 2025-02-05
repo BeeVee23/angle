@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633eadfc_010e88ac",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-05T03:36:51Z",
+      "side": 1,
+      "message": "Doesn\u0027t match line 302",
+      "range": {
+        "startLine": 314,
+        "startChar": 12,
+        "endLine": 314,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4db51c38_c5288212",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/common/log_utils.h",
+              "range": {
+                "startLine": 314,
+                "startChar": 0,
+                "endLine": 315,
+                "endChar": 0
+              },
+              "replacement": "#    endif  // defined(__clang__) \u0026\u0026 __has_builtin(__builtin_unreachable)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a6b19940963f16a9d26f5ad488835c494f7ba9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ede2cd_f43076b4",
+        "filename": "src/compiler/translator/tree_ops/RewritePixelLocalStorage.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-05T03:36:51Z",
+      "side": 1,
+      "message": "Is this to supress the compiler warning of uninitialized variable",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 763,
+        "endChar": 44
+      },
+      "revId": "a6b19940963f16a9d26f5ad488835c494f7ba9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
