@@ -87,6 +87,24 @@
       "parentUuid": "e7b82655_f31e0127",
       "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b305667d_2ff50011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-05T17:14:35Z",
+      "side": 1,
+      "message": "There\u0027s a macro for enabling OpenCL (ANGLE_ENABLE_CL) and a macro for enabling capture (ANGLE_CAPTURE_ENABLED).\n\nBut still, I\u0027m confused about the goal of this patch for removing the OpenCL entrypoints. https://chromium-review.googlesource.com/c/angle/angle/+/6102105 This tool will go in the next few days and heavily relies on these entrypoints. Is there really a reason to mess with that and make a change? Seems unnecessary.",
+      "parentUuid": "4e39ae3d_47b52579",
+      "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
