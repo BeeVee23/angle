@@ -110,6 +110,7 @@ bool AndroidWindow::setPosition(int x, int y)
 
 bool AndroidWindow::resize(int width, int height)
 {
+    WARN() << "width: " << width << "; height: " << height << ";";
     mWidth  = width;
     mHeight = height;
 
@@ -139,7 +140,13 @@ bool AndroidWindow::resize(int width, int height)
         currentFormat = 0;
     }
 
-    int32_t err = ANativeWindow_setBuffersGeometry(sApp->window, mWidth, mHeight, currentFormat);
+    constexpr bool kPreserveFormatOnResize = false;
+
+    const int32_t newFormat = kPreserveFormatOnResize && currentFormat >= 0 ? currentFormat : 0;
+
+    WARN() << "currentFormat: " << currentFormat << "; newFormat : " << newFormat;
+
+    int32_t err = ANativeWindow_setBuffersGeometry(sApp->window, mWidth, mHeight, newFormat);
     return err == 0;
 }
 
