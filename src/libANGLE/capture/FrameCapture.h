@@ -44,6 +44,7 @@ class DataCounters final : angle::NonCopyable
     ~DataCounters();
 
     int getAndIncrement(EntryPoint entryPoint, const std::string &paramName);
+    void reset() { mData.clear(); }
 
   private:
     // <CallName, ParamName>
@@ -60,6 +61,7 @@ class StringCounters final : angle::NonCopyable
 
     int getStringCounter(const std::vector<std::string> &str);
     void setStringCounter(const std::vector<std::string> &str, int &counter);
+    void reset() { mStringCounterMap.clear(); }
 
   private:
     std::map<std::vector<std::string>, int> mStringCounterMap;
@@ -73,6 +75,12 @@ class DataTracker final : angle::NonCopyable
 
     DataCounters &getCounters() { return mCounters; }
     StringCounters &getStringCounters() { return mStringCounters; }
+
+    void reset()
+    {
+        mCounters.reset();
+        mStringCounters.reset();
+    }
 
   private:
     DataCounters mCounters;
@@ -123,6 +131,12 @@ class ReplayWriter final : angle::NonCopyable
 
     std::vector<std::string> getAndResetWrittenFiles();
 
+    void reset()
+    {
+        mDataTracker.reset();
+        mFrameIndex = 1;  // This is really the FileIndex
+    }
+
     CaptureAPI captureAPI = CaptureAPI::GL;
 
   private:
@@ -139,7 +153,6 @@ class ReplayWriter final : angle::NonCopyable
 
     DataTracker mDataTracker;
     std::string mFilenamePattern;
-    std::string mCaptureLabel;
     std::string mSourcePrologue;
     std::string mHeaderPrologue;
 
@@ -208,6 +221,17 @@ class TrackedResource final : angle::NonCopyable
 
     ResourceCalls &getResourceRegenCalls() { return mResourceRegenCalls; }
     ResourceCalls &getResourceRestoreCalls() { return mResourceRestoreCalls; }
+
+    void reset()
+    {
+        mResourceRegenCalls.clear();
+        mResourceRestoreCalls.clear();
+        mStartingResources.clear();
+        mNewResources.clear();
+        mResourcesToDelete.clear();
+        mResourcesToRegen.clear();
+        mResourcesToRestore.clear();
+    }
 
   private:
     // Resource regen calls will gen a resource
@@ -308,6 +332,36 @@ class ResourceTracker final : angle::NonCopyable
     {
         ASSERT(mShaderProgramType.find(id) != mShaderProgramType.end());
         return mShaderProgramType[id];
+    }
+
+    void resetTrackedResourceArray(TrackedResourceArray &trackedResourceArray)
+    {
+        for (auto &trackedResource : trackedResourceArray)
+        {
+            trackedResource.reset();
+        }
+    }
+
+    void resetResourceTracking()
+    {
+        resetTrackedResourceArray(mTrackedResourcesShared);
+        for (auto &pair : mTrackedResourcesPerContext)
+        {
+            resetTrackedResourceArray(pair.second);
+        }
+
+        mBufferMapCalls.clear();
+        mBufferUnmapCalls.clear();
+        mBufferBindingCalls.clear();
+        mStartingBuffersMappedInitial.clear();
+        mStartingBuffersMappedCurrent.clear();
+        mMaxShaderPrograms = 0;
+        mStartingFenceSyncs.clear();
+        mFenceSyncRegenCalls.clear();
+        mFenceSyncsToRegen.clear();
+        mDefaultUniformsToReset.clear();
+        mDefaultUniformResetCalls.clear();
+        mDefaultUniformBaseLocations.clear();
     }
 
   private:
@@ -496,6 +550,17 @@ class StateResetHelper final : angle::NonCopyable
         mStartingBufferBindings.insert({binding, bufferID});
     }
 
+    void reset()
+    {
+        mDirtyEntryPoints.clear();
+        mResetCalls.clear();
+        mDirtyTextureBindings.clear();
+        mResetTextureBindings.clear();
+        mResetActiveTexture = 0;
+        mStartingBufferBindings.clear();
+        mDirtyBufferBindings.clear();
+    }
+
   private:
     // Dirty state per entry point
     std::set<angle::EntryPoint> mDirtyEntryPoints;
@@ -660,9 +725,11 @@ class CoherentBufferTracker final : angle::NonCopyable
   public:
     angle::SimpleMutex mMutex;
     HashMap<GLuint, std::shared_ptr<CoherentBuffer>> mBuffers;
+    bool hasBeenReset() { return mHasBeenReset; }
 
   private:
     bool mEnabled;
+    bool mHasBeenReset;
     std::unique_ptr<PageFaultHandler> mPageFaultHandler;
     size_t mPageSize;
 
@@ -848,6 +915,7 @@ class FrameCaptureShared final : angle::NonCopyable
                                         GLuint id,
                                         gl::Range<size_t> range);
 
+    void getOutputDirectory();
     void updateReadBufferSize(size_t readBufferSize)
     {
         mReadBufferSize = std::max(mReadBufferSize, readBufferSize);
@@ -897,6 +965,8 @@ class FrameCaptureShared final : angle::NonCopyable
         return (mDeferredLinkPrograms.find(programID) != mDeferredLinkPrograms.end());
     }
 
+    void resetActiveFrameIndices() { mActiveFrameIndices.clear(); }
+
     static bool isRuntimeEnabled();
 
   private:
@@ -920,6 +990,7 @@ class FrameCaptureShared final : angle::NonCopyable
     void captureCompressedTextureData(const gl::Context *context, const CallCapture &call);
 
     void reset();
+    void resetMidExecutionCapture(gl::Context *context);
     void maybeOverrideEntryPoint(const gl::Context *context,
                                  CallCapture &call,
                                  std::vector<CallCapture> &newCalls);
