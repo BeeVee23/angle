@@ -1424,6 +1424,7 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
         }
     }
 
+    WARN() << "-> prepareSwapchainForAcquireNextImage()";
     ANGLE_TRY(prepareSwapchainForAcquireNextImage(displayVk));
     ASSERT(mSwapchain != VK_NULL_HANDLE);
 
@@ -1590,6 +1591,7 @@ angle::Result WindowSurfaceVk::recreateSwapchain(vk::ErrorContext *context)
     // Save the handle since it is going to be updated in the createSwapChain call below.
     VkSwapchainKHR oldSwapchain = mLastSwapchain;
 
+    WARN() << "-> createSwapChain()";
     angle::Result result = createSwapChain(context);
 
     // Notify the parent classes of the surface's new state.
@@ -1635,6 +1637,8 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
     ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
     ASSERT(mSwapchain == VK_NULL_HANDLE);
     ASSERT(!mIsSurfaceSizeResolved);
+
+    WARN() << "mWidth: " << mWidth << "; mHeight:" << mHeight << ";";
 
     vk::Renderer *renderer = context->getRenderer();
     VkDevice device        = renderer->getDevice();
@@ -2016,6 +2020,7 @@ void WindowSurfaceVk::checkForOutOfDateSwapchain(vk::Renderer *renderer, bool pr
         !IsCompatiblePresentMode(getDesiredSwapchainPresentMode(), mCompatiblePresentModes.data(),
                                  mCompatiblePresentModes.size()))
     {
+        WARN() << "-> invalidateSwapchain() presentOutOfDate: " << presentOutOfDate;
         invalidateSwapchain(renderer);
     }
 }
@@ -2039,6 +2044,8 @@ angle::Result WindowSurfaceVk::prepareSwapchainForAcquireNextImage(vk::ErrorCont
         return angle::Result::Continue;
     }
     ASSERT(renderer->getFeatures().perFrameWindowSizeQuery.enabled || needRecreate);
+
+    const char *recreateReason = needRecreate ? "invalid swapchain" : "INVALID";
 
     const vk::PresentMode desiredSwapchainPresentMode = getDesiredSwapchainPresentMode();
 
@@ -2081,6 +2088,15 @@ angle::Result WindowSurfaceVk::prepareSwapchainForAcquireNextImage(vk::ErrorCont
             }
         }
 
+        recreateReason =
+            (context->getFeatures().enablePreRotateSurfaces.enabled &&
+             surfaceCaps.currentTransform != mPreTransform)
+                ? "currentTransform changed"
+                : (surfaceCaps.currentExtent.width != curSurfaceWidth ||
+                           surfaceCaps.currentExtent.height != curSurfaceHeight
+                       ? "currentExtent changed"
+                       : (minImageCount != mMinImageCount ? "minImageCount changed" : "INVALID"));
+
         invalidateSwapchain(renderer);
     }
     ASSERT(needRecreate);
@@ -2099,6 +2115,7 @@ angle::Result WindowSurfaceVk::prepareSwapchainForAcquireNextImage(vk::ErrorCont
         mPreTransform = surfaceCaps.currentTransform;
     }
 
+    WARN() << "-> recreateSwapchain() - " << recreateReason;
     return recreateSwapchain(context);
 }
 
@@ -2825,6 +2842,7 @@ angle::Result WindowSurfaceVk::swapImpl(ContextVk *contextVk,
         deferAcquireNextImage(renderer);
 
         // Check for out of date swapchain, while keeping image acquire deferred.
+        WARN() << "-> checkForOutOfDateSwapchain(presentOutOfDate = " << presentOutOfDate << ")";
         checkForOutOfDateSwapchain(renderer, presentOutOfDate);
     }
 
@@ -2909,6 +2927,7 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImageWithUsableSwapchain(
             ASSERT(result != VK_SUBOPTIMAL_KHR);
             vk::Renderer *renderer = context->getRenderer();
             // Invalidate the swapchain to cause recreate in the possible prepare call bellow.
+            WARN() << "-> invalidateSwapchain() - result: " << result;
             mAcquireOperation.state = ImageAcquireState::Unacquired;
             invalidateSwapchain(renderer);
             // If OUT_OF_DATE is returned, it's ok, we just need to recreate the swapchain before
@@ -2920,6 +2939,7 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImageWithUsableSwapchain(
                 result = acquireNextSwapchainImage(context);
                 if (ANGLE_UNLIKELY(result != VK_SUCCESS))
                 {
+                    WARN() << "-> invalidateSwapchain() - result: " << result;
                     mAcquireOperation.state = ImageAcquireState::Unacquired;
                     invalidateSwapchain(renderer);
                 }
@@ -3020,6 +3040,11 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::ErrorContext *context)
     if (IsImageAcquireFailed(result))
     {
         return result;
+    }
+
+    if (result == VK_SUBOPTIMAL_KHR)
+    {
+        WARN() << "vkAcquireNextImageKHR() result == VK_SUBOPTIMAL_KHR";
     }
 
     mCurrentSwapchainImageIndex = mAcquireOperation.unlockedAcquireResult.imageIndex;
