@@ -5094,10 +5094,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsMultiDrawIndirect,
                             mPhysicalDeviceFeatures.multiDrawIndirect == VK_TRUE);
 
-    ANGLE_FEATURE_CONDITION(&mFeatures, perFrameWindowSizeQuery,
-                            IsAndroid() || isIntel || (IsWindows() && (isAMD || isNvidia)) ||
-                                IsFuchsia() || isSamsung ||
-                                nativeWindowSystem == angle::NativeWindowSystem::Wayland);
+    ANGLE_FEATURE_CONDITION(&mFeatures, perFrameWindowSizeQuery, false);
+    WARN() << "perFrameWindowSizeQuery: " << mFeatures.perFrameWindowSizeQuery.enabled;
 
     ANGLE_FEATURE_CONDITION(&mFeatures, padBuffersToMaxVertexAttribStride, isAMD || isSamsung);
     mMaxVertexAttribStride = std::min(static_cast<uint32_t>(gl::limits::kMaxVertexAttribStride),
