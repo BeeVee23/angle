@@ -110,6 +110,7 @@ bool AndroidWindow::setPosition(int x, int y)
 
 bool AndroidWindow::resize(int width, int height)
 {
+    WARN() << "width: " << width << "; height: " << height << ";";
     mWidth  = width;
     mHeight = height;
 
@@ -127,9 +128,16 @@ bool AndroidWindow::resize(int width, int height)
         FATAL() << "Window is NULL (is screen locked? e.g. SplashScreen in logcat)";
     }
 
+    constexpr bool kPreserveFormatOnResize = true;
+
+    const int32_t currentFormat = ANativeWindow_getFormat(sApp->window);
+    const int32_t newFormat     = kPreserveFormatOnResize && currentFormat >= 0 ? currentFormat : 0;
+
+    WARN() << "currentFormat: " << currentFormat << "; newFormat : " << newFormat;
+
     // TODO: figure out a way to set the format as well,
     // which is available only after EGLWindow initialization
-    int32_t err = ANativeWindow_setBuffersGeometry(sApp->window, mWidth, mHeight, 0);
+    int32_t err = ANativeWindow_setBuffersGeometry(sApp->window, mWidth, mHeight, newFormat);
     return err == 0;
 }
 
