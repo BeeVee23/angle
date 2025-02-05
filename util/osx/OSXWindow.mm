@@ -784,6 +784,7 @@ bool OSXWindow::setPosition(int x, int y)
 
 bool OSXWindow::resize(int width, int height)
 {
+    NSLog(@"OSXWindow::resize(width = %@, height = %@)", [width], [height]);
     [mWindow setContentSize:NSMakeSize(width, height)];
     return true;
 }
