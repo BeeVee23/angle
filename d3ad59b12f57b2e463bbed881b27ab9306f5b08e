@@ -52,6 +52,24 @@
       "parentUuid": "2b8a233c_29085907",
       "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9675ee37_a4e94dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-05T15:07:44Z",
+      "side": 1,
+      "message": "For tracking purposes, Alexey has created https://gitlab.khronos.org/opengl/API/-/issues/235, thanks!",
+      "parentUuid": "a5de38c0_5f32096a",
+      "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
