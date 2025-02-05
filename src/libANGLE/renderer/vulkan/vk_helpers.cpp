@@ -13344,6 +13344,27 @@ angle::Result BufferViewHelper::getView(ErrorContext *context,
     viewCreateInfo.offset                 = mOffset + bufferOffset;
     viewCreateInfo.range                  = size;
 
+    VkBufferUsageFlags2CreateInfoKHR usageFlags = {};
+    if (renderer->getFeatures().supportsMaintenance5.enabled)
+
+    {
+        usageFlags.sType = VK_STRUCTURE_TYPE_BUFFER_USAGE_FLAGS_2_CREATE_INFO_KHR;
+
+        VkBufferUsageFlags2KHR viewUsageFlags        = 0;
+        VkFormatFeatureFlags bufferFormatFeatureBits = renderer->getBufferFormatFeatureBits(
+            bufferFormat.id, GetDefaultBufferUsageFlags(renderer));
+
+        viewUsageFlags |= ((bufferFormatFeatureBits & VK_FORMAT_FEATURE_UNIFORM_TEXEL_BUFFER_BIT))
+                              ? VK_BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR
+                              : 0;
+        viewUsageFlags |= ((bufferFormatFeatureBits & VK_FORMAT_FEATURE_STORAGE_TEXEL_BUFFER_BIT))
+                              ? VK_BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT_KHR
+                              : 0;
+        ASSERT(viewUsageFlags != 0);
+        usageFlags.usage     = viewUsageFlags;
+        viewCreateInfo.pNext = &usageFlags;
+    }
+
     BufferView view;
     ANGLE_VK_TRY(context, view.init(context->getDevice(), viewCreateInfo));
 
