@@ -69,6 +69,24 @@
       "parentUuid": "525db744_23faac06",
       "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e39ae3d_47b52579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-05T17:01:00Z",
+      "side": 1,
+      "message": "@kkinnunen@apple.com - Sounds like the CI bots don\u0027t build and/or run this tool (or at least do not exercise this code path for OpenCL C/R). Also keep in mind Alex\u0027s PR (above link) has not merged yet, so OpenCL C/R in ANGLE is something new that we are introducing to ANGLE.\n\nI\u0027m curious, how much on binary size were you saving by removing these CL parts for WebGL2?\n\nI sense this change will likely break OpenCL C/R later. If you *must* remove this, perhaps a compromise like using an OpenCL C/R macro/define around these APIs? \n\n@a.dean1@samsung.com - is there such a args.gn variable + macro combo for this?",
+      "parentUuid": "e7b82655_f31e0127",
+      "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
