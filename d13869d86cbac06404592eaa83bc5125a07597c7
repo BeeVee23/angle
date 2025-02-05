@@ -52,6 +52,24 @@
       "parentUuid": "30021db4_0c74be59",
       "revId": "d13869d86cbac06404592eaa83bc5125a07597c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa9bec9_79c96063",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 5090,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-05T12:59:44Z",
+      "side": 1,
+      "message": "We will return to the question regarding the state of `perFrameWindowSizeQuery` for NVIDIA on Windows and other platforms later, once I finish investigating current ANGLE\u0027s behaviour on most platforms.",
+      "parentUuid": "01277e0e_313a0f2a",
+      "revId": "d13869d86cbac06404592eaa83bc5125a07597c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
