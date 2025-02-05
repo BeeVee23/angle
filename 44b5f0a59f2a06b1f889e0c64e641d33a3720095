@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ede0a71_f5d031e1",
+        "filename": "src/common/entry_points_enum_autogen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-02-05T13:42:42Z",
+      "side": 0,
+      "message": "So, as an example here CLCreateCommandQueueWithProperties is being removed. I do not think it is used anywhere in the codebase, neither directly nor indirectly via a macro.",
+      "revId": "44b5f0a59f2a06b1f889e0c64e641d33a3720095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
