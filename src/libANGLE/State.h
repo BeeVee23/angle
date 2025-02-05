@@ -140,7 +140,8 @@ enum DirtyBitType
     DIRTY_BIT_DISPATCH_INDIRECT_BUFFER_BINDING,
     // Note: Fine-grained dirty bits for each index could be an optimization.
     DIRTY_BIT_PROGRAM_BINDING,  // Must be before DIRTY_BIT_PROGRAM_EXECUTABLE
-    DIRTY_BIT_PROGRAM_EXECUTABLE,
+    DIRTY_BIT_PROGRAM_EXECUTABLE_GRAPHICS,
+    DIRTY_BIT_PROGRAM_EXECUTABLE_COMPUTE,
     // Note: Fine-grained dirty bits for each texture/sampler could be an optimization.
     DIRTY_BIT_SAMPLER_BINDINGS,
     DIRTY_BIT_TEXTURE_BINDINGS,
@@ -156,7 +157,6 @@ enum DirtyBitType
     DIRTY_BIT_CURRENT_VALUES,
     DIRTY_BIT_PROVOKING_VERTEX,
     DIRTY_BIT_SAMPLE_SHADING,
-    DIRTY_BIT_PATCH_VERTICES,
     DIRTY_BIT_EXTENDED,  // clip distances, mipmap generation hint, derivative hint,
                          // EXT_clip_control, EXT_depth_clamp
 
@@ -168,6 +168,7 @@ using DirtyBits = angle::BitSet<DIRTY_BIT_MAX>;
 
 enum ExtendedDirtyBitType
 {
+    EXTENDED_DIRTY_BIT_PATCH_VERTICES,
     EXTENDED_DIRTY_BIT_CLIP_CONTROL,                  // EXT_clip_control
     EXTENDED_DIRTY_BIT_CLIP_DISTANCES,                // clip distances
     EXTENDED_DIRTY_BIT_DEPTH_CLAMP_ENABLED,           // EXT_depth_clamp
@@ -885,7 +886,8 @@ class State : angle::NonCopyable
 
     // If both a Program and a ProgramPipeline are bound, the Program will
     // always override the ProgramPipeline.
-    ProgramExecutable *getProgramExecutable() const { return mExecutable.get(); }
+    ProgramExecutable *getGraphicsProgramExecutable() const { return mGraphicsExecutable.get(); }
+    ProgramExecutable *getComputeProgramExecutable() const { return mComputeExecutable.get(); }
     void ensureNoPendingLink(const Context *context) const
     {
         if (mProgram)
@@ -897,10 +899,15 @@ class State : angle::NonCopyable
             mProgramPipeline->resolveLink(context);
         }
     }
-    ProgramExecutable *getLinkedProgramExecutable(const Context *context) const
+    ProgramExecutable *getLinkedGraphicsProgramExecutable(const Context *context) const
     {
         ensureNoPendingLink(context);
-        return mExecutable.get();
+        return mGraphicsExecutable.get();
+    }
+    ProgramExecutable *getLinkedComputeProgramExecutable(const Context *context) const
+    {
+        ensureNoPendingLink(context);
+        return mComputeExecutable.get();
     }
 
     // Program binding manipulation
@@ -1085,9 +1092,8 @@ class State : angle::NonCopyable
         return mDirtyBits.test(state::DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING);
     }
 
-    // Sets the dirty bit for the program executable.
+    // Install the executable(s) from program or program pipeline.
     angle::Result installProgramExecutable(const Context *context);
-    // Sets the dirty bit for the program pipeline executable.
     angle::Result installProgramPipelineExecutable(const Context *context);
 
     const state::DirtyBits getDirtyBits() const
@@ -1192,10 +1198,15 @@ class State : angle::NonCopyable
 
     using BufferBindingSetter = void (State::*)(const Context *, Buffer *);
 
-    ANGLE_INLINE bool validateSamplerFormats() const
+    ANGLE_INLINE bool validateGraphicsSamplerFormats() const
     {
-        return (!mExecutable || !(mTexturesIncompatibleWithSamplers.intersects(
-                                    mExecutable->getActiveSamplersMask())));
+        return (!mGraphicsExecutable || !(mTexturesIncompatibleWithGraphicsSamplers.intersects(
+                                    mGraphicsExecutable->getActiveSamplersMask())));
+    }
+    ANGLE_INLINE bool validateComputeSamplerFormats() const
+    {
+        return (!mComputeExecutable || !(mTexturesIncompatibleWithComputeSamplers.intersects(
+                                    mComputeExecutable->getActiveSamplersMask())));
     }
 
     ANGLE_INLINE void setReadFramebufferBindingDirty()
@@ -1261,9 +1272,13 @@ class State : angle::NonCopyable
         return mShaderStorageBuffers;
     }
 
-    ActiveTextureMask getTexturesIncompatibleWithSamplers() const
+    ActiveTextureMask getTexturesIncompatibleWithGraphicsSamplers() const
     {
-        return mTexturesIncompatibleWithSamplers;
+        return mTexturesIncompatibleWithGraphicsSamplers;
+    }
+    ActiveTextureMask getTexturesIncompatibleWithComputeSamplers() const
+    {
+        return mTexturesIncompatibleWithComputeSamplers;
     }
 
     const std::vector<ImageUnit> &getImageUnits() const { return mImageUnits; }
@@ -1579,7 +1594,10 @@ class State : angle::NonCopyable
     BindingPointer<ProgramPipeline> mProgramPipeline;
     // The _installed_ executable.  Note that this may be different from the program's (or the
     // program pipeline's) executable, as they may have been unsuccessfully relinked.
-    SharedProgramExecutable mExecutable;
+    // Since program pipelines may have both graphics and compute executables in them, they are both
+    // installed with the program pipeline.
+    SharedProgramExecutable mGraphicsExecutable;
+    SharedProgramExecutable mComputeExecutable;
 
     VertexArray *mVertexArray;
 
@@ -1597,7 +1615,8 @@ class State : angle::NonCopyable
     ActiveTexturesCache mActiveTexturesCache;
     std::vector<angle::ObserverBinding> mCompleteTextureBindings;
 
-    ActiveTextureMask mTexturesIncompatibleWithSamplers;
+    ActiveTextureMask mTexturesIncompatibleWithGraphicsSamplers;
+    ActiveTextureMask mTexturesIncompatibleWithComputeSamplers;
 
     SamplerBindingVector mSamplers;
 

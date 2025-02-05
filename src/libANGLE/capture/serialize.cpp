@@ -603,8 +603,10 @@ void SerializeContextState(JsonSerializer *json, const gl::State &state)
             SerializeBindingPointerVector<gl::Texture>(json, textures);
         }
     }
-    json->addScalar("TexturesIncompatibleWithSamplers",
-                    state.getTexturesIncompatibleWithSamplers().to_ulong());
+    json->addScalar("TexturesIncompatibleWithGraphicsSamplers",
+                    state.getTexturesIncompatibleWithGraphicsSamplers().to_ulong());
+    json->addScalar("TexturesIncompatibleWithComputeSamplers",
+                    state.getTexturesIncompatibleWithComputeSamplers().to_ulong());
 
     {
         GroupScope texturesCacheGroup(json, "ActiveTexturesCache");

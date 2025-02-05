@@ -1016,11 +1016,11 @@ class ProgramExecutable final : public angle::Subject
     // been modified.
     UniformBufferBindingArray<ProgramUniformBlockMask> mUniformBufferBindingToUniformBlocks;
 
-    // PPO only: installed executables from the programs.  Note that these may be different from the
+    // PPO only: installed graphics executables from the programs.  Note that these may be different from the
     // programs' current executables, because they may have been unsuccessfully relinked.
-    ShaderMap<SharedProgramExecutable> mPPOProgramExecutables;
-    // Flag for an easy check for PPO without inspecting mPPOProgramExecutables
-    bool mIsPPO;
+    ShaderMap<SharedProgramExecutable> mPPOGraphicsProgramExecutables;
+    // Flag for an easy check for PPO without inspecting mPPOGraphicsProgramExecutables
+    bool mIsGraphicsPPO;
 
     // Cache for sampler validation
     mutable Optional<bool> mCachedValidateSamplersResult;

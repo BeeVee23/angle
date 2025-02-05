@@ -23,7 +23,7 @@ class ProgramPipelineImpl : public angle::NonCopyable
     virtual ~ProgramPipelineImpl() {}
     virtual void destroy(const gl::Context *context) {}
 
-    virtual angle::Result link(const gl::Context *context,
+    virtual angle::Result linkGraphics(const gl::Context *context,
                                const gl::ProgramMergedVaryings &mergedVaryings,
                                const gl::ProgramVaryingPacking &varyingPacking);
 

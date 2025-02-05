@@ -38,16 +38,26 @@ class ProgramPipelineState final : angle::NonCopyable
 
     const std::string &getLabel() const;
 
-    ProgramExecutable &getExecutable() const
+    ProgramExecutable &getGraphicsExecutable() const
     {
-        ASSERT(mExecutable);
-        return *mExecutable;
+        ASSERT(mGraphicsExecutable);
+        return *mGraphicsExecutable;
+    }
+    ProgramExecutable &getComputeExecutable() const
+    {
+        ASSERT(mComputeExecutable);
+        return *mComputeExecutable;
     }
 
-    const SharedProgramExecutable &getSharedExecutable() const
+    const SharedProgramExecutable &getSharedGraphicsExecutable() const
     {
-        ASSERT(mExecutable);
-        return mExecutable;
+        ASSERT(mGraphicsExecutable);
+        return mGraphicsExecutable;
+    }
+    const SharedProgramExecutable &getSharedComputeExecutable() const
+    {
+        ASSERT(mComputeExecutable);
+        return mComputeExecutable;
     }
 
     void activeShaderProgram(Program *shaderProgram);
@@ -62,9 +72,10 @@ class ProgramPipelineState final : angle::NonCopyable
     GLboolean isValid() const { return mValid; }
 
     const Program *getShaderProgram(ShaderType shaderType) const { return mPrograms[shaderType]; }
-    const SharedProgramExecutable &getShaderProgramExecutable(ShaderType shaderType) const
+    const SharedProgramExecutable &getGraphicsShaderProgramExecutable(ShaderType shaderType) const
     {
-        return mExecutable->mPPOProgramExecutables[shaderType];
+        ASSERT(shaderType != ShaderType::Compute);
+        return mExecutable->mPPOGraphicsProgramExecutables[shaderType];
     }
 
     bool usesShaderProgram(ShaderProgramID program) const;
@@ -93,8 +104,9 @@ class ProgramPipelineState final : angle::NonCopyable
     // The shader programs for each stage.
     ShaderMap<Program *> mPrograms;
 
-    // Mapping from program's UBOs into the program executable's UBOs.
-    ShaderMap<ProgramUniformBlockArray<GLuint>> mUniformBlockMap;
+    // Mapping from program's UBOs into the program executable's UBOs, applicable only to the
+    // graphics stages.
+    ShaderMap<ProgramUniformBlockArray<GLuint>> mGraphicsUniformBlockMap;
 
     // A list of executables to be garbage collected.  This is populated as the pipeline is
     // notified about program relinks, but cannot immediately destroy the old executables due to
@@ -105,9 +117,14 @@ class ProgramPipelineState final : angle::NonCopyable
 
     InfoLog mInfoLog;
 
-    SharedProgramExecutable mExecutable;
+    // The graphics executable is a linked version of the program executables that make up the PPO.
+    SharedProgramExecutable mGraphicsExecutable;
+    // The compute executable directly uses the executable of the compute program that is attached
+    // to the PPO at the time it was installed.  Note that this executable is marked isSeparable,
+    // but that's immaterial given that compute is a single stage.
+    SharedProgramExecutable mComputeExecutable;
 
-    bool mIsLinked;
+    bool mIsGraphicsLinked;
 };
 
 class ProgramPipeline final : public RefCountObject<ProgramPipelineID>,
@@ -127,10 +144,15 @@ class ProgramPipeline final : public RefCountObject<ProgramPipelineID>,
     const ProgramPipelineState &getState() const { return mState; }
     ProgramPipelineState &getState() { return mState; }
 
-    ProgramExecutable &getExecutable() const { return mState.getExecutable(); }
-    const SharedProgramExecutable &getSharedExecutable() const
+    ProgramExecutable &getGraphicsExecutable() const { return mState.getGraphicsExecutable(); }
+    ProgramExecutable &getComputeExecutable() const { return mState.getComputeExecutable(); }
+    const SharedProgramExecutable &getSharedGraphicsExecutable() const
     {
-        return mState.getSharedExecutable();
+        return mState.getSharedGraphicsExecutable();
+    }
+    const SharedProgramExecutable &getSharedComputeExecutable() const
+    {
+        return mState.getSharedComputeExecutable();
     }
 
     rx::ProgramPipelineImpl *getImplementation() const;
@@ -155,29 +177,28 @@ class ProgramPipeline final : public RefCountObject<ProgramPipelineID>,
     {
         return mState.getShaderProgram(shaderType);
     }
-    const SharedProgramExecutable &getShaderProgramExecutable(ShaderType shaderType) const
+    const SharedProgramExecutable &getGraphicsShaderProgramExecutable(ShaderType shaderType) const
     {
-        return mState.getShaderProgramExecutable(shaderType);
+        return mState.getGraphicsShaderProgramExecutable(shaderType);
     }
 
-    void resetIsLinked() { mState.mIsLinked = false; }
-    angle::Result link(const gl::Context *context);
+    angle::Result linkGraphics(const gl::Context *context);
 
     InfoLog &getInfoLog() { return mState.mInfoLog; }
     int getInfoLogLength() const;
     void getInfoLog(GLsizei bufSize, GLsizei *length, char *infoLog) const;
 
     // Ensure program pipeline is linked. Inlined to make sure its overhead is as low as possible.
-    void resolveLink(const Context *context)
+    void resolveGraphicsLink(const Context *context)
     {
-        if (mState.mIsLinked)
+        if (mState.mIsGraphicsLinked)
         {
             // Already linked, nothing to do.
             return;
         }
 
         resolveAttachedPrograms(context);
-        angle::Result linkResult = link(context);
+        angle::Result linkResult = linkGraphics(context);
         if (linkResult != angle::Result::Continue)
         {
             // If the link failed then log a warning, swallow the error and move on.
@@ -189,12 +210,16 @@ class ProgramPipeline final : public RefCountObject<ProgramPipelineID>,
 
     void validate(const gl::Context *context);
     GLboolean isValid() const { return mState.isValid(); }
-    bool isLinked() const { return mState.mIsLinked; }
+    bool isGraphicsLinked() const { return mState.mIsGraphicsLinked; }
 
     // ObserverInterface implementation.
     void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
 
   private:
+    void validateStage(const gl::Context *context, ShaderType shaderType);
+
+    // The following helpers are used when linking graphics program executables, and do not apply to
+    // compute.
     bool linkVaryings();
     void updateLinkedShaderStages();
     void updateExecutableAttributes();
@@ -205,7 +230,7 @@ class ProgramPipeline final : public RefCountObject<ProgramPipelineID>,
     void updateExecutableTessellationProperties();
     void updateFragmentInoutRangeAndEnablesPerSampleShading();
     void updateLinkedVaryings();
-    void updateExecutable();
+    void updateGraphicsExecutable();
 
     std::unique_ptr<rx::ProgramPipelineImpl> mProgramPipelineImpl;
 

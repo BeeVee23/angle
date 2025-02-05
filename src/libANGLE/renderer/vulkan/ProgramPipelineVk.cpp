@@ -26,16 +26,16 @@ void ProgramPipelineVk::destroy(const gl::Context *context)
 
 void ProgramPipelineVk::reset(ContextVk *contextVk)
 {
-    getExecutable()->reset(contextVk);
+    getGraphicsExecutable()->reset(contextVk);
 }
 
-angle::Result ProgramPipelineVk::link(const gl::Context *glContext,
+angle::Result ProgramPipelineVk::linkGraphics(const gl::Context *glContext,
                                       const gl::ProgramMergedVaryings &mergedVaryings,
                                       const gl::ProgramVaryingPacking &varyingPacking)
 {
     ContextVk *contextVk                      = vk::GetImpl(glContext);
     vk::Renderer *renderer                    = contextVk->getRenderer();
-    const gl::ProgramExecutable &glExecutable = mState.getExecutable();
+    const gl::ProgramExecutable &glExecutable = mState.getGraphicsExecutable();
     ProgramExecutableVk *executableVk         = vk::GetImpl(&glExecutable);
     SpvSourceOptions options                  = SpvCreateSourceOptions(contextVk->getFeatures(),
                                                                        renderer->getMaxColorInputAttachmentCount());
@@ -56,7 +56,7 @@ angle::Result ProgramPipelineVk::link(const gl::Context *glContext,
         for (const gl::ShaderType shaderType : glExecutable.getLinkedShaderStages())
         {
             const gl::SharedProgramExecutable &glShaderExecutable =
-                mState.getShaderProgramExecutable(shaderType);
+                mState.getGraphicsShaderProgramExecutable(shaderType);
             if (glShaderExecutable && gl::ShaderTypeSupportsTransformFeedback(shaderType))
             {
                 const bool isTransformFeedbackStage =
@@ -78,7 +78,7 @@ angle::Result ProgramPipelineVk::link(const gl::Context *glContext,
     for (const gl::ShaderType shaderType : glExecutable.getLinkedShaderStages())
     {
         const gl::SharedProgramExecutable &glShaderExecutable =
-            mState.getShaderProgramExecutable(shaderType);
+            mState.getGraphicsShaderProgramExecutable(shaderType);
         ProgramExecutableVk *programExecutableVk = vk::GetImpl(glShaderExecutable.get());
         executableVk->mDefaultUniformBlocks[shaderType] =
             programExecutableVk->getSharedDefaultUniformBlock(shaderType);
