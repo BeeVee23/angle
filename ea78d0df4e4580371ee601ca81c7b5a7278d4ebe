@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c04cc7e_7450abc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-05T04:34:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "77132b17_95cef58e",
+      "revId": "ea78d0df4e4580371ee601ca81c7b5a7278d4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eda97f0_31acc6bf",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Good catch! This was in mind and then slipped away. It is now fixed. Basically we need to not just check has event but also accessType. And the multiple shader stages read is now calling this function for each shaderType.\n\nWe do have test covering these, the problem is that some barrier wont necessary fail test. I have added two ASSERT in the latest patch to ensure that when we do early return, event actually covers both pipelineStages and AccessFlags, which catches a few test failures.",
       "parentUuid": "0eda97f0_31acc6bf",
+      "revId": "ea78d0df4e4580371ee601ca81c7b5a7278d4ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "675d492a_2380332c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5941,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-05T04:34:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7d863571_da6a481c",
       "revId": "ea78d0df4e4580371ee601ca81c7b5a7278d4ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
