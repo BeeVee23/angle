@@ -235,6 +235,9 @@ struct UnlockedAcquireData : angle::NonCopyable
     // Before this wait, there were three acquire semaphores in use corresponding to frames i, i+1
     // and i+2.  Frame i+3 can reuse the semaphore of frame i.
     angle::CircularBuffer<vk::Semaphore, impl::kSwapHistorySize + 1> acquireImageSemaphores;
+
+    // For debugging.
+    angle::CircularBuffer<vk::Fence, impl::kSwapHistorySize + 1> acquireImageFences;
 };
 
 struct UnlockedAcquireResult : angle::NonCopyable
@@ -244,6 +247,9 @@ struct UnlockedAcquireResult : angle::NonCopyable
 
     // Semaphore to signal.
     VkSemaphore acquireSemaphore = VK_NULL_HANDLE;
+
+    // For debugging.
+    VkFence acquireFence = VK_NULL_HANDLE;
 
     // Image index that was acquired
     uint32_t imageIndex = std::numeric_limits<uint32_t>::max();
@@ -403,7 +409,7 @@ class WindowSurfaceVk : public SurfaceVk
     void setDesiredSwapInterval(EGLint interval);
 
     angle::Result initializeImpl(DisplayVk *displayVk, bool *anyMatchesOut);
-    void invalidateSwapchain(vk::Renderer *renderer);
+    void invalidateSwapchain(vk::ErrorContext *context);
     angle::Result recreateSwapchain(vk::ErrorContext *context);
     angle::Result createSwapChain(vk::ErrorContext *context);
     angle::Result collectOldSwapchain(vk::ErrorContext *context, VkSwapchainKHR swapchain);
@@ -413,7 +419,7 @@ class WindowSurfaceVk : public SurfaceVk
         VkSurfaceCapabilitiesKHR *surfaceCapsOut,
         CompatiblePresentModes *compatiblePresentModesOut) const;
     void adjustSurfaceExtent(VkExtent2D *extent) const;
-    void checkForOutOfDateSwapchain(vk::Renderer *renderer, bool presentOutOfDate);
+    void checkForOutOfDateSwapchain(vk::ErrorContext *context, bool presentOutOfDate);
     angle::Result prepareSwapchainForAcquireNextImage(vk::ErrorContext *context);
     void resizeSwapchainImages(uint32_t imageCount);
     void releaseSwapchainImages(vk::Renderer *renderer);
