@@ -456,6 +456,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6507e27_181662ec",
+        "filename": "src/tests/angle_traces.gni",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-05T00:07:17Z",
+      "side": 1,
+      "message": "This is gone now.",
+      "parentUuid": "3bfeb71c_f50729d8",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "041e5d0bf6a8fb7475ad8a27bd799b2a32e9dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bb821af_c51d4562",
