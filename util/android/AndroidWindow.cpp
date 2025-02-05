@@ -110,6 +110,7 @@ bool AndroidWindow::setPosition(int x, int y)
 
 bool AndroidWindow::resize(int width, int height)
 {
+    WARN() << "width: " << width << "; height: " << height << ";";
     mWidth  = width;
     mHeight = height;
 
