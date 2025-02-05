@@ -7387,6 +7387,8 @@ TEST_P(VulkanPerformanceCounterTest_SingleBuffer, SwapBuffersAfterFlushIgnored)
 
     // Swap buffers so mode switch takes effect.
     swapBuffers();
+    // Second swap will recreate actually swapchain and present the image for the first time.
+    swapBuffers();
     uint64_t expectedCommandQueueSubmitCalls = getPerfCounters().commandQueueSubmitCallsTotal;
 
     // Further swap buffers should be ineffective.
