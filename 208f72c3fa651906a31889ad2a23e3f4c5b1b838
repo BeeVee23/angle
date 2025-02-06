@@ -123,6 +123,24 @@
       "parentUuid": "b305667d_2ff50011",
       "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac5b9ca_dc0dfafd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T18:09:09Z",
+      "side": 1,
+      "message": "@kkinnunen@apple.com take a look at this change: https://chromium-review.googlesource.com/c/angle/angle/+/6102105 . This is the tool that\u0027s being added within the next few days.\n\nIf you look in ```FrameCaptureCL.cpp```, these entrypoints are NOT dead code. They are used MANY times throughout. To give one example:\n```\n// Update resource IDs in the return value.\n    switch (call.entryPoint)\n    {\n        case EntryPoint::CLCreateContext:\n        case EntryPoint::CLCreateContextFromType:\n            setIndex(\u0026call.params.getReturnValue().value.cl_contextVal);\n            updateResourceCountsFromParamCaptureCL(call.params.getReturnValue(), call);\n            break;\n        case EntryPoint::CLCreateBuffer:\n        case EntryPoint::CLCreateBufferWithProperties:\n        case EntryPoint::CLCreateSubBuffer:\n        case EntryPoint::CLCreateImageWithProperties:\n        case EntryPoint::CLCreateImage:\n        case EntryPoint::CLCreateImage2D:\n        case EntryPoint::CLCreateImage3D:\n        case EntryPoint::CLCreatePipe:\n            setIndex(\u0026call.params.getReturnValue().value.cl_memVal);\n            updateResourceCountsFromParamCaptureCL(call.params.getReturnValue(), call);\n            break;\n        case EntryPoint::CLCreateSampler:\n        case EntryPoint::CLCreateSamplerWithProperties:\n            setIndex(\u0026call.params.getReturnValue().value.cl_samplerVal);\n            updateResourceCountsFromParamCaptureCL(call.params.getReturnValue(), call);\n            break;\n        case EntryPoint::CLCreateCommandQueue:\n        case EntryPoint::CLCreateCommandQueueWithProperties:\n            setIndex(\u0026call.params.getReturnValue().value.cl_command_queueVal);\n            updateResourceCountsFromParamCaptureCL(call.params.getReturnValue(), call);\n            break;\n```\nSo again, do not view these entrypoints as dead code.\n\nIf you absolutely must get this PR in, it would be best if you wrapped this in a ```#ifdef``` looking at the macro ```ANGLE_ENABLE_CL```. It doesn\u0027t make sense for these to be removed, only to be readded within the day.\n\nBut again, I still don\u0027t really understand this PR because:\n1. It isn\u0027t dead code\n2. The memory savings must be very minimal",
+      "parentUuid": "97c9a725_cfead2c9",
+      "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
