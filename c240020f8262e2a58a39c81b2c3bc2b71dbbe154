@@ -16,6 +16,24 @@
       "message": "If you add an ifdef around it based on whether it\u0027s a chromium build or not, you can probably win even more in standalone builds.\n\n(feel free to follow up, or not)",
       "revId": "c240020f8262e2a58a39c81b2c3bc2b71dbbe154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cfc9522_4f47fc72",
+        "filename": "src/common/spirv/spirv_instruction_builder_autogen.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-06T20:13:09Z",
+      "side": 1,
+      "message": "unsure, I\u0027ll leave as is",
+      "parentUuid": "ae109704_d39e088a",
+      "revId": "c240020f8262e2a58a39c81b2c3bc2b71dbbe154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
