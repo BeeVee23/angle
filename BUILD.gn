@@ -1409,6 +1409,10 @@ set_defaults("angle_libGLESv2") {
 template("angle_libGLESv2") {
   angle_shared_library(target_name) {
     sources = invoker.sources + libglesv2_sources
+    if (angle_standalone) {
+      sources += libglesv2_standalone_sources
+    }
+
     deps = invoker.deps + [ ":includes" ]
     defines = [ "LIBGLESV2_IMPLEMENTATION" ]
 
@@ -1469,6 +1473,9 @@ if (angle_has_frame_capture) {
 
 angle_static_library("libGLESv2_static") {
   sources = libglesv2_sources
+  if (angle_standalone) {
+    sources += libglesv2_standalone_sources
+  }
   if (angle_enable_cl) {
     sources += libglesv2_cl_sources
   }
