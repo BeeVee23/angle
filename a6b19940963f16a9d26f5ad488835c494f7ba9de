@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8ee25c_78b35c82",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-06T14:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633eadfc_010e88ac",
+      "range": {
+        "startLine": 314,
+        "startChar": 12,
+        "endLine": 314,
+        "endChar": 54
+      },
+      "revId": "a6b19940963f16a9d26f5ad488835c494f7ba9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ede2cd_f43076b4",
@@ -79,6 +103,30 @@
       "side": 1,
       "message": "Suggest just initializing it at declaration point instead.",
       "parentUuid": "66ede2cd_f43076b4",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 763,
+        "endChar": 44
+      },
+      "revId": "a6b19940963f16a9d26f5ad488835c494f7ba9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8d3b78_e9145229",
+        "filename": "src/compiler/translator/tree_ops/RewritePixelLocalStorage.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-06T14:12:23Z",
+      "side": 1,
+      "message": "Previously we had `[[fallthrough]]` there to avoid an uninitialized var (so it was equivalent to setting it to `EiifRGBA8`). With this change this no longer works because fallthrough is unreachable in release builds making clang sad. It\u0027s the only place in ANGLE where this change lead to a comiple error. Moved nullptr to the declaration point. This will now be a null pointer dereference, line 781.",
+      "parentUuid": "fa0bfc4f_513341ed",
       "range": {
         "startLine": 763,
         "startChar": 0,

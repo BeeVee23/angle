@@ -52,6 +52,24 @@
       "parentUuid": "374a79d7_6c65dce1",
       "revId": "bd02143a1a8f22b317783555c5379bdaa21ac522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11693f21_0f981fa9",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-06T14:12:23Z",
+      "side": 1,
+      "message": "Not sure, maybe that worked at some point because it was a macro and then stopped when the intrinsic implementation was changed?.. The original code is rather old.",
+      "parentUuid": "9ff2e21a_12869923",
+      "revId": "bd02143a1a8f22b317783555c5379bdaa21ac522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
