@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27ee8890_8fb5f8dd",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T23:55:22Z",
+      "side": 1,
+      "message": "Kindly disagree. True that these are basically frontend objects, but the ```Ptr``` objects make it easier to deal with. Sure, right now we still have to do a manual release, but as Austin was saying, there will be a revamp later which will show its benefits, like having refcounts that we want and not needing an extra release.",
+      "parentUuid": "b986c772_68115acd",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c45a4c54_a3c571d6",
         "filename": "src/libANGLE/renderer/vulkan/clspv_utils.h",
         "patchSetId": 3
