@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c67b6de1_78763200",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-06T19:12:52Z",
+      "side": 1,
+      "message": "```suggestion\n    UpdateDescriptorSetsBuilder \u0026literalSamplerDescSetBuilder \u003d\n```",
+      "range": {
+        "startLine": 1561,
+        "startChar": 33,
+        "endLine": 1561,
+        "endChar": 60
+      },
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36c48a95_fe953f3d",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
         "patchSetId": 1
