@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d084bd5c_9ff58ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-06T04:40:47Z",
+      "side": 1,
+      "message": "Apparently I can\u0027t approve the roll since I did manual updates.",
+      "revId": "a49543c7d07958428be479873e46109573866d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
