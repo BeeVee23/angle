@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756b2ba1_40129b1b",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2036,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-06T11:26:09Z",
+      "side": 1,
+      "message": "For the record, this error is specified in the main spec, although in a different place:\n\u003e There is no renderbuffer object corresponding to the name zero, so client attempts to modify or query renderbuffer state for the target RENDERBUFFER while zero is bound will generate GL errors...\n\nConsider updating this comment someday.",
+      "revId": "19ef77a2a0b7b6add1353f719d2b73c56af2deb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
