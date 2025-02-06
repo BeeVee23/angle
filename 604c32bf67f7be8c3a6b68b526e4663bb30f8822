@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "604c32bf67f7be8c3a6b68b526e4663bb30f8822",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ccbfac_c713fc47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-06T23:46:34Z",
+      "side": 1,
+      "message": "looks like there is some issue with bots?\n```\nI 23:44:06.593  181.225s _RunTestsOnDevice(9A211FFAZ000GV)  [ RUN      ] BlitFramebufferANGLETest.ReverseColorBlit/ES3_Vulkan_EmulatedPrerotation270\nINFO:root:../../src/tests/test_utils/ANGLETest.cpp:69: Failure\nI 23:44:06.593  181.226s _RunTestsOnDevice(9A211FFAZ000GV)  ../../src/tests/test_utils/ANGLETest.cpp:69: Failure\nINFO:root:SurfaceVk.cpp:1336 (initializeImpl): \t! Assert failed in initializeImpl (../../src/libANGLE/renderer/vulkan/SurfaceVk.cpp:1336): mPreTransform \u003d\u003d VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR\nI 23:44:06.594  181.226s _RunTestsOnDevice(9A211FFAZ000GV)  SurfaceVk.cpp:1336 (initializeImpl): \t! Assert failed in initializeImpl (../../src/libANGLE/renderer/vulkan/SurfaceVk.cpp:1336): mPreTransform \u003d\u003d VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR\nINFO:root:FATAL: SurfaceVk.cpp:1336 (initializeImpl): \t! Assert failed in initializeImpl (../../src/libANGLE/renderer/vulkan/SurfaceVk.cpp:1336): mPreTransform \u003d\u003d VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR\nI 23:44:06.594  181.226s _RunTestsOnDevice(9A211FFAZ000GV)  FATAL: SurfaceVk.cpp:1336 (initializeImpl): \t! Assert failed in initializeImpl (../../src/libANGLE/renderer/vulkan/SurfaceVk.cpp:1336): mPreTransform \u003d\u003d VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR\nDEBUG:devil.utils.cmd_helper:[host]\u003e /b/swarming/w/ir/third_party/catapult/devil/bin/deps/linux2/x86_64/bin/adb -s 9A211FFAZ000GV shell \u0027( test -e /data/tombstones ) 2\u003e\u00261;echo %$?\u0027\nD 23:44:06.599  181.231s TimeoutThread-1-for-_RunTestsOnDevice(9A211FFAZ000GV)  [host]\u003e /b/swarming/w/ir/third_party/catapult/devil/bin/deps/linux2/x86_64/bin/adb -s 9A211FFAZ000GV shell \u0027( test -e /data/tombstones ) 2\u003e\u00261;echo %$?\u0027\nDEBUG:devil.utils.cmd_helper:STDOUT+STDERR: %0\nD 23:44:06.612  181.244s TimeoutThread-1-for-delete_temporary_file(9A211FFAZ000GV)  STDOUT+STDERR: %0\nDEBUG:devil.utils.cmd_helper:STDOUT+STDERR: %0\nD 23:44:06.622  181.254s TimeoutThread-1-for-_RunTestsOnDevice(9A211FFAZ000GV)  STDOUT+STDERR: %0\nDEBUG:devil.utils.cmd_helper:[host]\u003e /b/swarming/w/ir/third_party/catapult/devil/bin/deps/linux2/x86_64/bin/adb -s 9A211FFAZ000GV shell \u0027( TZ\u003dutc ls -a -l /data/tombstones/ ) 2\u003e\u00261;echo %$?\u0027\nD 23:44:06.624  181.256s TimeoutThread-1-for-_RunTestsOnDevice(9A211FFAZ000GV)  [host]\u003e /b/swarming/w/ir/third_party/catapult/devil/bin/deps/linux2/x86_64/bin/adb -s 9A211FFAZ000GV shell \u0027( TZ\u003dutc ls -a -l /data/tombstones/ ) 2\u003e\u00261;echo %$?\u0027\nDEBUG:devil.utils.cmd_helper:STDOUT+STDERR: total 427\ndrwxrwx--x  2 system     system   3488 2025-02-06 23:44 .\ndrwxrwx--x 47 system     system   4096 2025-02-06 21:07 ..\n-rw-r-----  1 tombstoned system 424516 2025-02-06 23:44 tombstone_33\n%0\n```",
+      "revId": "604c32bf67f7be8c3a6b68b526e4663bb30f8822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
