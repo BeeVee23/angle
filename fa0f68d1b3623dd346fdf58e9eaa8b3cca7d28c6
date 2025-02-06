@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "237545c0_99aab2ac",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-06T20:38:28Z",
+      "side": 1,
+      "message": "create a pointer in CLProgramVk and destroy in its destructor -- return cl::SamplerPtr in the getter.",
+      "parentUuid": "5781736c_a7bc0729",
+      "revId": "fa0f68d1b3623dd346fdf58e9eaa8b3cca7d28c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab03e56_2f62715a",
         "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
         "patchSetId": 2
