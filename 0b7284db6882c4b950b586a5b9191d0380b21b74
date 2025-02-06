@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d3f3f85_10d164d8",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-06T20:34:58Z",
+      "side": 1,
+      "message": "nit: Not worth a `union` IMO, how about adding a comment that `srcHostPtr` can contain `foo, bar, pattern`? It\u0027s still the same thing conceptually, a pointer to the source of transfer in host memory.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "0b7284db6882c4b950b586a5b9191d0380b21b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
