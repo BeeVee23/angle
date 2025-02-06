@@ -55,6 +55,15 @@ CLKernelVk::~CLKernelVk()
 
 angle::Result CLKernelVk::init()
 {
+    // Literal sampler handling
+    for (const ClspvLiteralSampler &literalSampler :
+         mProgram->getDeviceProgramData(mName.c_str())->reflectionData.literalSamplers)
+    {
+        mDescriptorSetLayoutDescs[DescriptorSetIndex::LiteralSampler].addBinding(
+            literalSampler.binding, VK_DESCRIPTOR_TYPE_SAMPLER, 1, VK_SHADER_STAGE_COMPUTE_BIT,
+            nullptr);
+    }
+
     vk::DescriptorSetLayoutDesc &descriptorSetLayoutDesc =
         mDescriptorSetLayoutDescs[DescriptorSetIndex::KernelArguments];
     VkPushConstantRange pcRange = mProgram->getDeviceProgramData(mName.c_str())->pushConstRange;

@@ -39,6 +39,56 @@ constexpr bool kAngleDebug = true;
 constexpr bool kAngleDebug = false;
 #endif
 
+cl::AddressingMode GetAddressingMode(uint32_t mask)
+{
+    cl::AddressingMode addressingMode = cl::AddressingMode::Clamp;
+
+    switch (mask & clspv::kSamplerAddressMask)
+    {
+        case clspv::CLK_ADDRESS_NONE:
+        default:
+            addressingMode =
+                cl::FromCLenum<cl::AddressingMode>(static_cast<CLenum>(CL_ADDRESS_NONE));
+            break;
+        case clspv::CLK_ADDRESS_CLAMP_TO_EDGE:
+            addressingMode =
+                cl::FromCLenum<cl::AddressingMode>(static_cast<CLenum>(CL_ADDRESS_CLAMP_TO_EDGE));
+            break;
+        case clspv::CLK_ADDRESS_CLAMP:
+            addressingMode =
+                cl::FromCLenum<cl::AddressingMode>(static_cast<CLenum>(CL_ADDRESS_CLAMP));
+            break;
+        case clspv::CLK_ADDRESS_MIRRORED_REPEAT:
+            addressingMode =
+                cl::FromCLenum<cl::AddressingMode>(static_cast<CLenum>(CL_ADDRESS_MIRRORED_REPEAT));
+            break;
+        case clspv::CLK_ADDRESS_REPEAT:
+            addressingMode =
+                cl::FromCLenum<cl::AddressingMode>(static_cast<CLenum>(CL_ADDRESS_REPEAT));
+            break;
+    }
+
+    return addressingMode;
+}
+
+cl::FilterMode GetFilterMode(uint32_t mask)
+{
+    cl::FilterMode filterMode = cl::FilterMode::Nearest;
+
+    switch (mask & clspv::kSamplerFilterMask)
+    {
+        case clspv::CLK_FILTER_NEAREST:
+        default:
+            filterMode = cl::FromCLenum<cl::FilterMode>(static_cast<CLenum>(CL_FILTER_NEAREST));
+            break;
+        case clspv::CLK_FILTER_LINEAR:
+            filterMode = cl::FromCLenum<cl::FilterMode>(static_cast<CLenum>(CL_FILTER_LINEAR));
+            break;
+    }
+
+    return filterMode;
+}
+
 // Used by SPIRV-Tools to parse reflection info
 spv_result_t ParseReflection(CLProgramVk::SpvReflectionData &reflectionData,
                              const spv_parsed_instruction_t &spvInstr)
@@ -291,6 +341,23 @@ spv_result_t ParseReflection(CLProgramVk::SpvReflectionData &reflectionData,
                     VkPushConstantRange pcRange = {.stageFlags = 0, .offset = offset, .size = size};
                     reflectionData.imagePushConstants[spvInstr.words[4]].push_back(
                         {.pcRange = pcRange, .ordinal = ordinal});
+                    break;
+                }
+                case NonSemanticClspvReflectionLiteralSampler:
+                {
+                    uint32_t descriptorSet = reflectionData.spvIntLookup[spvInstr.words[5]];
+                    ASSERT(descriptorSet < CLProgramVk::MaxDescriptorSets);
+                    uint32_t binding         = reflectionData.spvIntLookup[spvInstr.words[6]];
+                    uint32_t mask            = reflectionData.spvIntLookup[spvInstr.words[7]];
+                    cl_bool normalizedCoords = (mask & clspv::kSamplerNormalizedCoordsMask) ==
+                                               clspv::CLK_NORMALIZED_COORDS_TRUE;
+                    cl::AddressingMode addressingMode = GetAddressingMode(mask);
+                    cl::FilterMode filterMode         = GetFilterMode(mask);
+                    reflectionData.literalSamplers.push_back({.descriptorSet    = descriptorSet,
+                                                              .binding          = binding,
+                                                              .normalizedCoords = normalizedCoords,
+                                                              .addressingMode   = addressingMode,
+                                                              .filterMode       = filterMode});
                     break;
                 }
                 default:

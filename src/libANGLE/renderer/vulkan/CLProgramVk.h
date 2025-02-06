@@ -61,10 +61,14 @@ class CLProgramVk : public CLProgramImpl
         angle::HashSet<uint32_t> kernelIDs;
         ClspvPrintfBufferStorage printfBufferStorage;
         angle::HashMap<uint32_t, ClspvPrintfInfo> printfInfoMap;
+        std::vector<ClspvLiteralSampler> literalSamplers;
     };
 
     // Output binary structure (for CL_PROGRAM_BINARIES query)
     static constexpr uint32_t kBinaryVersion = 2;
+    static constexpr uint32_t LatestSupportedBinaryVersion = 2;
+
+    static constexpr uint32_t MaxDescriptorSets = 3;
     struct ProgramBinaryOutputHeader
     {
         uint32_t headerVersion{kBinaryVersion};

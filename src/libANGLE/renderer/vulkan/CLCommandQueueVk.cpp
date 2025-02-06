@@ -1556,6 +1556,50 @@ angle::Result CLCommandQueueVk::processKernelResources(CLKernelVk &kernelVk)
 
     // Process each kernel argument/resource
     vk::DescriptorSetArray<UpdateDescriptorSetsBuilder> updateDescriptorSetsBuilders;
+
+    angle::EnumIterator<DescriptorSetIndex> setIndex{DescriptorSetIndex::LiteralSampler};
+    UpdateDescriptorSetsBuilder &updateDescriptorSetsBuilder =
+        updateDescriptorSetsBuilders[DescriptorSetIndex::LiteralSampler];
+    bool areDescriptorSetsUpdated = false;
+
+    // Create/Setup Literal Sampler
+    for (const ClspvLiteralSampler &literalSampler : devProgramData->reflectionData.literalSamplers)
+    {
+        cl::Sampler *clLiteralSampler =
+            cl::Sampler::Cast(this->mContext->getFrontendObject().createSampler(
+                literalSampler.normalizedCoords, literalSampler.addressingMode,
+                literalSampler.filterMode));
+        ASSERT(clLiteralSampler != nullptr);
+        CLSamplerVk &vkLiteralSampler = clLiteralSampler->getImpl<CLSamplerVk>();
+
+        VkDescriptorImageInfo &samplerInfo = updateDescriptorSetsBuilder.allocDescriptorImageInfo();
+        samplerInfo.sampler                = vkLiteralSampler.getSamplerHelper().get().getHandle();
+        samplerInfo.imageView              = VK_NULL_HANDLE;
+        samplerInfo.imageLayout            = VK_IMAGE_LAYOUT_UNDEFINED;
+
+        VkWriteDescriptorSet &writeDescriptorSet =
+            updateDescriptorSetsBuilder.allocWriteDescriptorSet();
+        writeDescriptorSet.descriptorCount = 1;
+        writeDescriptorSet.descriptorType  = VK_DESCRIPTOR_TYPE_SAMPLER;
+        writeDescriptorSet.pImageInfo      = &samplerInfo;
+        writeDescriptorSet.sType           = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+        writeDescriptorSet.dstSet          = kernelVk.getDescriptorSet(*setIndex);
+        writeDescriptorSet.dstBinding      = literalSampler.binding;
+        areDescriptorSetsUpdated           = true;
+    }
+    if (areDescriptorSetsUpdated)
+    {
+        mContext->getPerfCounters().writeDescriptorSets =
+            updateDescriptorSetsBuilder.flushDescriptorSetUpdates(
+                mContext->getRenderer()->getDevice());
+        VkDescriptorSet descriptorSet = kernelVk.getDescriptorSet(*setIndex);
+        mComputePassCommands->getCommandBuffer().bindDescriptorSets(
+            kernelVk.getPipelineLayout(), VK_PIPELINE_BIND_POINT_COMPUTE, *setIndex, 1,
+            &descriptorSet, 0, nullptr);
+        ++setIndex;
+        areDescriptorSetsUpdated = false;
+    }
+
     CLKernelArguments args = kernelVk.getArgs();
     UpdateDescriptorSetsBuilder &kernelArgDescSetBuilder =
         updateDescriptorSetsBuilders[DescriptorSetIndex::KernelArguments];
