@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab55f23e_067b33ad",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T23:21:34Z",
+      "side": 1,
+      "message": "Ok will change. Honestly assumed there is only one based on Gowtham\u0027s statement:\n\"Since this is a program scope object -- move its creation to the CLProgramVk\"",
+      "parentUuid": "fbbc70c1_865eec87",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f054982_ddc25e54",
         "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
         "patchSetId": 3
