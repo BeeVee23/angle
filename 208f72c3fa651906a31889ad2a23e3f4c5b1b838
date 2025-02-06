@@ -141,6 +141,24 @@
       "parentUuid": "97c9a725_cfead2c9",
       "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e4d7fa_f2efc6ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-06T18:17:34Z",
+      "side": 1,
+      "message": "@a.dean1@samsung.com, it\u0027s ok for Apple to want to remove these, FWIW Chrome would also benefit from the binary savings (though ballpark, it looks like the savings are in the order of ~2KB).\n\n@kkinnunen@apple.com, would you be ok adding `#ifdef ANGLE_ENABLE_CL` around these and we can land it? Then you don\u0027t need to follow up after the upcoming CL change reintroduces them and may have accidentially left them in.",
+      "parentUuid": "1ac5b9ca_dc0dfafd",
+      "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
