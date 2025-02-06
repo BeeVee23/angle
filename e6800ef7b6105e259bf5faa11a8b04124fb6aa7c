@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f70f02_a37f4ec3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-06T21:45:01Z",
+      "side": 1,
+      "message": "Are you by any chance also checking the perf of like driver_overhead_2 to see if there is any effect? I guess in the case of `FastVector` it _is_ truly a rare case.",
+      "revId": "e6800ef7b6105e259bf5faa11a8b04124fb6aa7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
