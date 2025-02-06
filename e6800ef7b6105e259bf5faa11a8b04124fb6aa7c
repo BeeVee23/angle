@@ -16,6 +16,24 @@
       "message": "Are you by any chance also checking the perf of like driver_overhead_2 to see if there is any effect? I guess in the case of `FastVector` it _is_ truly a rare case.",
       "revId": "e6800ef7b6105e259bf5faa11a8b04124fb6aa7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e527948a_2506608d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-06T22:20:11Z",
+      "side": 1,
+      "message": "A 100 frame run of do2 -\u003e 105871 ensure_capacity calls and a whole 6 of increase_capacity calls, rendering a single frame also 6 :)",
+      "parentUuid": "80f70f02_a37f4ec3",
+      "revId": "e6800ef7b6105e259bf5faa11a8b04124fb6aa7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
