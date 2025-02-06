@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "688b9600_f756db72",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1576727
+      },
+      "writtenOn": "2025-02-06T23:21:02Z",
+      "side": 1,
+      "message": "Multiple literal samplers for sure is spec legal if I am not mistaken.",
+      "parentUuid": "fbbc70c1_865eec87",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f054982_ddc25e54",
         "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
         "patchSetId": 3
