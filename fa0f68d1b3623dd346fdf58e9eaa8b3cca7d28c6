@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5781736c_a7bc0729",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-06T20:28:40Z",
+      "side": 1,
+      "message": "Adding to this, shouldn\u0027t this be `cl::SamplerPtr` then? And then yes, would take 2 refcounts, so release in the dtor (like podbuffer case).",
+      "parentUuid": "6eb2fdbd_189344ef",
+      "revId": "fa0f68d1b3623dd346fdf58e9eaa8b3cca7d28c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab03e56_2f62715a",
         "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
         "patchSetId": 2
