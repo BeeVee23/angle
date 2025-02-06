@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d1625e28_c6e79a22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-06T22:38:02Z",
+      "side": 1,
+      "message": "Correct. I have updated the commit message.",
+      "parentUuid": "092eb1fa_26d7ddb5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "1fcffb7238198c99c13e3bbe6d68c7d3568c4609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0e3ac252_ad54e950",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
