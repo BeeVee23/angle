@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ae6acb6_642a2838",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T23:50:42Z",
+      "side": 1,
+      "message": "\u003e  these should be constant and coming in from the program itself\n\nKind of. Yes the function to retrieve them is in the program object, but it is dependent on the device that\u0027s trying to be accessed.\nFrom this func:\n```\nconst CLProgramVk::DeviceProgramData *CLProgramVk::getDeviceProgramData(\n    const _cl_device_id *device) const\n{\n    if (!mAssociatedDevicePrograms.contains(device))\n    {\n        WARN() \u003c\u003c \"Device (\" \u003c\u003c device \u003c\u003c \") is not associated with program (\" \u003c\u003c this \u003c\u003c \") !\";\n        return nullptr;\n    }\n    return \u0026mAssociatedDevicePrograms.at(device);\n}\n```\n\n\nOn multiple samplers:\nWould having a vector of ```SamplerPtr```s in the program object be wrong for now? Then we\u0027d be able to keep track of them and release them in the destructor.",
+      "parentUuid": "b4b0317c_c8c51054",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f054982_ddc25e54",
         "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
         "patchSetId": 3
