@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "092eb1fa_26d7ddb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-06T22:24:24Z",
+      "side": 1,
+      "message": "You\u0027re not just unsuppressing it, you\u0027re fixing it, right?\n\nCould you also clarify _why_ your change fixes it?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "1fcffb7238198c99c13e3bbe6d68c7d3568c4609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0e3ac252_ad54e950",
