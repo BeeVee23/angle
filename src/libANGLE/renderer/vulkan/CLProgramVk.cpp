@@ -293,6 +293,22 @@ spv_result_t ParseReflection(CLProgramVk::SpvReflectionData &reflectionData,
                         {.pcRange = pcRange, .ordinal = ordinal});
                     break;
                 }
+                case NonSemanticClspvReflectionLiteralSampler:
+                {
+                    uint32_t descriptorSet = reflectionData.spvIntLookup[spvInstr.words[5]];
+                    ASSERT(descriptorSet < CLProgramVk::MaxDescriptorSets);
+                    uint32_t binding         = reflectionData.spvIntLookup[spvInstr.words[6]];
+                    uint32_t mask            = reflectionData.spvIntLookup[spvInstr.words[7]];
+                    cl_bool normalizedCoords = ClspvSamplerIsNormalizedCoords(mask);
+                    cl::AddressingMode addressingMode = GetAddressingMode(mask);
+                    cl::FilterMode filterMode         = GetFilterMode(mask);
+                    reflectionData.literalSamplers.push_back({.descriptorSet    = descriptorSet,
+                                                              .binding          = binding,
+                                                              .normalizedCoords = normalizedCoords,
+                                                              .addressingMode   = addressingMode,
+                                                              .filterMode       = filterMode});
+                    break;
+                }
                 default:
                     break;
             }
