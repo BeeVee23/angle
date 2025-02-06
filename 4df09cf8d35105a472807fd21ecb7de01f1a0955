@@ -16,6 +16,24 @@
       "message": "I think this could also be moved out of the `mtl` namespace if that simplifies things at all.",
       "revId": "4df09cf8d35105a472807fd21ecb7de01f1a0955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3e6f4c_25f6f750",
+        "filename": "src/libANGLE/renderer/metal/mtl_common.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-02-06T08:56:11Z",
+      "side": 1,
+      "message": "That\u0027s what the next one in the relation chain does.",
+      "parentUuid": "be311a31_7b775aea",
+      "revId": "4df09cf8d35105a472807fd21ecb7de01f1a0955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
