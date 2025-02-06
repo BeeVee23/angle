@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a36408_05fff35b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T20:07:27Z",
+      "side": 1,
+      "message": "Thanks for these comments. Definitely missed some stuff when bringing this change over. Should be good now.",
+      "parentUuid": "f96e436c_1f162b1e",
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0536a715_424ffc79",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-06T19:08:11Z",
       "side": 1,
       "message": "Can be removed (see related comment below for context).",
+      "range": {
+        "startLine": 1560,
+        "startChar": 4,
+        "endLine": 1560,
+        "endChar": 89
+      },
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa964fa_78a6694f",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T20:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0536a715_424ffc79",
       "range": {
         "startLine": 1560,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "592f61c7_489ff3de",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T20:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c67b6de1_78763200",
+      "range": {
+        "startLine": 1561,
+        "startChar": 33,
+        "endLine": 1561,
+        "endChar": 60
+      },
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36c48a95_fe953f3d",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-02-06T19:08:11Z",
       "side": 1,
       "message": "Can be removed.",
+      "range": {
+        "startLine": 1563,
+        "startChar": 4,
+        "endLine": 1563,
+        "endChar": 42
+      },
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20bcbae1_3d33400f",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T20:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36c48a95_fe953f3d",
       "range": {
         "startLine": 1563,
         "startChar": 4,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa125af6_7a76a0eb",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T20:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e01da1f2_d2dc6deb",
+      "range": {
+        "startLine": 1588,
+        "startChar": 8,
+        "endLine": 1588,
+        "endChar": 50
+      },
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d5e8a8c_57d41287",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-02-06T19:08:11Z",
       "side": 1,
       "message": "This `if-block` can be removed, since we loop through each DS at the end of this method:\n```\nangle::EnumIterator\u003cDescriptorSetIndex\u003e descriptorSetIndex(DescriptorSetIndex::LiteralSampler);\n    for (DescriptorSetIndex index : angle::AllEnums\u003cDescriptorSetIndex\u003e())\n    {\n      // Each DS updates are flushed and bound here ...\n    }\n```",
+      "range": {
+        "startLine": 1590,
+        "startChar": 4,
+        "endLine": 1601,
+        "endChar": 5
+      },
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066e6b54_2d24f91e",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T20:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d5e8a8c_57d41287",
       "range": {
         "startLine": 1590,
         "startChar": 4,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75483c8_9110b070",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T20:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f514e734_55444119",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "719d7692_3e876eff",
@@ -169,6 +331,30 @@
       "writtenOn": "2025-02-06T19:08:11Z",
       "side": 1,
       "message": "Seeing clspv namespaces here, lets move this to `clspv_utils.cpp/h`",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2758c9b_8bc65266",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T20:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "719d7692_3e876eff",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46cd21fc_ff7c7b12",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T20:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc0b9d1e_bd078fa2",
+      "range": {
+        "startLine": 352,
+        "startChar": 20,
+        "endLine": 353,
+        "endChar": 81
+      },
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a71f3e0_88633692",
@@ -225,6 +435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "775d9b48_de56a1cd",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T20:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a71f3e0_88633692",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 63
+      },
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72d80b39_be520168",
@@ -238,6 +472,30 @@
       "writtenOn": "2025-02-06T19:08:11Z",
       "side": 1,
       "message": "Nit: Double check for IWYU here",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "c0198e622f8d6d9e07f5d6e9c1be25f9024266c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b9333b_a2b5b6ce",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T20:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d80b39_be520168",
       "range": {
         "startLine": 18,
         "startChar": 0,
