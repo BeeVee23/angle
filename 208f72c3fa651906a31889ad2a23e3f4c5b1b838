@@ -105,6 +105,24 @@
       "parentUuid": "4e39ae3d_47b52579",
       "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c9a725_cfead2c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-02-06T08:34:31Z",
+      "side": 1,
+      "message": "\u003e I\u0027m curious, how much on binary size were you saving by removing these CL parts for WebGL2?\n\nI don\u0027t know, the patch has not yet landed. Let\u0027s say 7 bytes, 70 bytes, 700 bytes, 7000 bytes, 70kbytes. You can pick any number you want to support any thesis you want, but I don\u0027t know what difference does that make. Our ANGLE binary size is dominated by strings, many of them pointless strings, which is the subject of this.\n\n\u003e Is there really a reason to mess with that and make a change? Seems unnecessary.\n\nQuite simply: it is not customary to compile in dead code to binaries if it\u0027s known to be dead code. For Apple specifically: we would prefer to not ship these, we do not use these strings. We would not like to have downstream changes removing these, as that would complicate our upstream merge process needlessly, negating parts of the benefits why we contribute to upstream. This is similar to the case where we spend effort and try to not enable Metal code by default for clients that do not use Metal GL backend.\n\nIf I understand correctly:\n1. The symbols are not used\n2. The symbols are not compiled by default by ANGLE project\n3. The symbols are not tested by default by ANGLE project\n4. You think ifdeffing them out would be a good idea\n\nIf 1. is incorrect, I\u0027d be interested in learning what\u0027s the path they\u0027re used -- I could not figure it out.\n\nGiven the statements would you be ok if we landed this patch to remove the symbols and you would then land a patch to add them as ifdeffed, when they are used by some code?\n\n\nLike:\n If I\u0027m adding Metal code, I\u0027m on the hook for adding it inside Metal ifdefs.\n If you and OpenCL code, you\u0027re on the hook for adding it inside OpenCL ifdefs.\n I do not entirely see why I would be on the hook for adding ifdefs around OpenCL entry point enums that are not used by any code in the repo.",
+      "parentUuid": "b305667d_2ff50011",
+      "revId": "208f72c3fa651906a31889ad2a23e3f4c5b1b838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
