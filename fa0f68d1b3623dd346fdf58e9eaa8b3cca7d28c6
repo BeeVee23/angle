@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b4dbb39_7af318d0",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-06T20:22:16Z",
+      "side": 1,
+      "message": "nit:\n\n```suggestion\n    // Process descriptor sets used by the kernel\n```",
+      "revId": "fa0f68d1b3623dd346fdf58e9eaa8b3cca7d28c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb2fdbd_189344ef",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-06T20:22:16Z",
+      "side": 1,
+      "message": "Sampler takes a reference on the Context -- this needs to be freed after usage.\nSince this is a program scope object -- move its creation to the CLProgramVk and handle its destruction in its destructor. (Similar to your earlier podbuffer change).",
+      "revId": "fa0f68d1b3623dd346fdf58e9eaa8b3cca7d28c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab03e56_2f62715a",
         "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
         "patchSetId": 2
