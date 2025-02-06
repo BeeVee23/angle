@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95016483_bd5ec2b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-06T15:59:03Z",
+      "side": 1,
+      "message": "Hi Kimmo, I\u0027m curious how exactly you\u0027re compiling without GetProcAddress. If I simply remove the egl_stubs_getprocaddress_autogen.cpp from build, it fails link because eglGetProcAddress (ELG_GetProcAddress to be precise) references `egl::GetProcAddress`...\n\nIs this change perhaps missing a stub for that function in that case, or maybe you achieve this via some other build configuration?",
+      "revId": "49e2b5e23215b531e64f797c51471d4e8970b6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
