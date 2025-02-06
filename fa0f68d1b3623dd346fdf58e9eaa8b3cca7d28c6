@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a768f0c_8291e674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-06T20:18:35Z",
+      "side": 1,
+      "message": "Sorry for churn, should be good now.",
+      "revId": "fa0f68d1b3623dd346fdf58e9eaa8b3cca7d28c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab03e56_2f62715a",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-06T20:18:35Z",
+      "side": 1,
+      "message": "```suggestion\n                    ASSERT(descriptorSet \u003c DescriptorSetIndex::EnumCount);\n```",
+      "range": {
+        "startLine": 299,
+        "startChar": 20,
+        "endLine": 299,
+        "endChar": 75
+      },
+      "revId": "fa0f68d1b3623dd346fdf58e9eaa8b3cca7d28c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54290882_5606594d",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-06T20:18:35Z",
+      "side": 1,
+      "message": "Actually, lets remove this hard-code max value here. Instead we will derive the max size from enum-max.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 52
+      },
+      "revId": "fa0f68d1b3623dd346fdf58e9eaa8b3cca7d28c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605794df_5495f2e3",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-06T20:18:35Z",
+      "side": 1,
+      "message": "SuperNit:\n```suggestion\ncl::AddressingMode ClspvSamplerGetAddressingMode(uint32_t mask);\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "fa0f68d1b3623dd346fdf58e9eaa8b3cca7d28c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62b4405_304018e0",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-06T20:18:35Z",
+      "side": 1,
+      "message": "SuperNit: \n```suggestion\ncl::FilterMode ClspvSamplerGetFilterMode(uint32_t mask);\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "fa0f68d1b3623dd346fdf58e9eaa8b3cca7d28c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
