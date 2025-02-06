@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbbc70c1_865eec87",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-06T23:18:06Z",
+      "side": 1,
+      "message": "Also can there be multiple LiteralSamplers here?",
+      "parentUuid": "2cca8f84_32f55b65",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f054982_ddc25e54",
         "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "writtenOn": "2025-02-06T23:13:19Z",
       "side": 1,
       "message": "Confused by this... didn\u0027t you say we should do ```Ptr``` in the other comment? Like how it\u0027s done with ```cl::MemoryPtr mPodBuffer;```. Also why is it that with ```Ptr``` we don\u0027t know that this object is creating and owner of the frontend object?",
+      "parentUuid": "1f054982_ddc25e54",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d74a7c0_569738e3",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-06T23:18:06Z",
+      "side": 1,
+      "message": "The benefit of keeping as `cl::SamplerPtr` is that when object goes out of scope (either dtor routine for owner, or out of scope for other getter handles), is that it deletes for us automatically when ref \u003d\u003d 0 (no need to write duplicate check-\u0026-delete code in each CL object dtor for each of its raw ptr handles to resources, less error-prone IMO):\n```\n    ~RefPointer()\n    {\n        if (mCLObject !\u003d nullptr \u0026\u0026 mCLObject-\u003erelease())\n        {\n            delete mCLObject;\n        }\n    }\n```\nEventually, would like to scrub ANGLE-CL to have a way to return new `\u003cobject\u003ePtr` with refcount of 1 for object creation routines, then refcount + 1 for other users calling `get\u003cobject\u003e()` for it.\n\nNot going to gate change for this, just wanted to share my viewpoint on how I see this.",
       "parentUuid": "1f054982_ddc25e54",
       "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
