@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f84332_7a7b885f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-06T23:37:51Z",
+      "side": 1,
+      "message": "Does it make sense to use the same method for the destination image?",
+      "range": {
+        "startLine": 1446,
+        "startChar": 0,
+        "endLine": 1447,
+        "endChar": 52
+      },
+      "revId": "03c2e8fe3441fb7d8f4ec1b918d9b565dee214fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
