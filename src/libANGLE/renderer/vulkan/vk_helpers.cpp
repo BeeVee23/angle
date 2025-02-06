@@ -5591,6 +5591,9 @@ angle::Result BufferHelper::initExternal(ErrorContext *context,
     initializeBarrierTracker(context);
 
     VkBufferCreateInfo modifiedCreateInfo             = requestedCreateInfo;
+    modifiedCreateInfo.size =
+        std::max(requestedCreateInfo.size,
+                 renderer->getPhysicalDeviceProperties().limits.nonCoherentAtomSize);
     VkExternalMemoryBufferCreateInfo externCreateInfo = {};
     externCreateInfo.sType = VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_BUFFER_CREATE_INFO;
     externCreateInfo.handleTypes =
@@ -5612,7 +5615,7 @@ angle::Result BufferHelper::initExternal(ErrorContext *context,
 
     mSuballocation.initWithEntireBuffer(context, buffer.get(), MemoryAllocationType::BufferExternal,
                                         memoryTypeIndex, deviceMemory.get(), memoryPropertyFlagsOut,
-                                        requestedCreateInfo.size, allocatedSize);
+                                        modifiedCreateInfo.size, allocatedSize);
     if (isHostVisible())
     {
         uint8_t *ptrOut;
