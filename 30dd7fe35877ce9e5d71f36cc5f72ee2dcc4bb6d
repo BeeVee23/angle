@@ -22,6 +22,30 @@
       },
       "revId": "30dd7fe35877ce9e5d71f36cc5f72ee2dcc4bb6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2e7d97_66757f2b",
+        "filename": "src/common/FastVector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-06T21:46:26Z",
+      "side": 1,
+      "message": "Yes definitely, it\u0027s already asserted above.",
+      "parentUuid": "1047332e_55ef9205",
+      "range": {
+        "startLine": 491,
+        "startChar": 4,
+        "endLine": 491,
+        "endChar": 22
+      },
+      "revId": "30dd7fe35877ce9e5d71f36cc5f72ee2dcc4bb6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
