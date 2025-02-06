@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cca8f84_32f55b65",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-06T22:46:33Z",
+      "side": 1,
+      "message": "What if the addressingModes and filterModes are different here? Is that possible? If not do an assert.",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f054982_ddc25e54",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-06T22:46:33Z",
+      "side": 1,
+      "message": "keep this as pointer - that way we know that this object is creating and owner of the frontend object.\n\n```suggestion\n    cl::Sampler* mLiteralSampler;\n```",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45a4c54_a3c571d6",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-06T22:46:33Z",
+      "side": 1,
+      "message": "The signature is little confusing to read -- may be something similar to https://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/libANGLE/renderer/vulkan/vk_cl_utils.h -- have a namespace `clspv_cl` --\u003e that implies conversion from clspv enums to cl enums.\n```suggestion\nnamespace clspv_cl {\n\ncl::FilterMode GetFilterMode(uint32_t mask);\n}\n```",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
