@@ -162,11 +162,8 @@ struct CopyPixelsCommonParams
 struct CopyPixelsFromBufferParams : CopyPixelsCommonParams
 {
     uint32_t bufferDepthPitch = 0;
-
-    // z offset is:
-    //  - slice index if texture is array.
-    //  - depth if texture is 3d.
     gl::Box textureArea;
+    uint32_t slice = 0;
 };
 
 struct CopyPixelsToBufferParams : CopyPixelsCommonParams
@@ -524,37 +521,61 @@ class MipmapUtils final : angle::NonCopyable
     AutoObjCPtr<id<MTLFunction>> mCubeMipGeneratorShader;
 };
 
-// Util class for handling pixels copy between buffers and textures
-class CopyPixelsUtils final : angle::NonCopyable
+// Util class for handling pixels copy from textures to buffers using compute pipelines.
+class PackPixelsUtils final : angle::NonCopyable
 {
   public:
-    CopyPixelsUtils() = default;
-    CopyPixelsUtils(const std::string &readShaderName, const std::string &writeShaderName);
+    PackPixelsUtils() = default;
+    explicit PackPixelsUtils(const std::string &shaderName);
 
-    angle::Result unpackPixelsFromBufferToTexture(ContextMtl *contextMtl,
-                                                  const angle::Format &srcAngleFormat,
-                                                  const CopyPixelsFromBufferParams &params);
     angle::Result packPixelsFromTextureToBuffer(ContextMtl *contextMtl,
                                                 const angle::Format &dstAngleFormat,
                                                 const CopyPixelsToBufferParams &params);
 
   private:
-    angle::Result getPixelsCopyPipeline(
+    angle::Result getPackPixelsPipeline(
         ContextMtl *contextMtl,
         const angle::Format &angleFormat,
         const TextureRef &texture,
-        bool bufferWrite,
         AutoObjCPtr<id<MTLComputePipelineState>> *outComputePipeline);
-    // Copy pixels between buffer and texture compute pipelines:
-    // - First dimension: pixel format.
-    // - Second dimension: texture type * (buffer read/write flag)
-    using PixelsCopyComputeShaderArray =
-        std::array<std::array<AutoObjCPtr<id<MTLFunction>>, mtl_shader::kTextureTypeCount * 2>,
-                   angle::kNumANGLEFormats>;
-    PixelsCopyComputeShaderArray mPixelsCopyComputeShaders;
 
-    const std::string mReadShaderName;
-    const std::string mWriteShaderName;
+    // - First dimension: pixel format
+    // - Second dimension: texture type
+    using PackPixelsComputeShaderArray =
+        std::array<std::array<AutoObjCPtr<id<MTLFunction>>, mtl_shader::kTextureTypeCount>,
+                   angle::kNumANGLEFormats>;
+    PackPixelsComputeShaderArray mComputeShaders;
+
+    const std::string mShaderName;
+};
+
+// Util class for handling pixels copy from textures to buffers using compute pipelines.
+class UnpackPixelsUtils final : angle::NonCopyable
+{
+  public:
+    UnpackPixelsUtils() = default;
+    explicit UnpackPixelsUtils(const std::string &shaderName);
+
+    angle::Result unpackPixelsFromBufferToTexture(ContextMtl *contextMtl,
+                                                  const angle::Format &srcAngleFormat,
+                                                  const angle::Format &dstAngleFormat,
+                                                  const CopyPixelsFromBufferParams &params);
+
+  private:
+    angle::Result getCopyBufferToBufferPipeline(
+        ContextMtl *contextMtl,
+        const angle::Format &srcAngleFormat,
+        const angle::Format &dstAngleFormat,
+        AutoObjCPtr<id<MTLComputePipelineState>> *outComputePipeline);
+
+    // - First dimension: source pixel format
+    // - Second dimension: destination pixel format
+    using CopyBufferToBufferComputeShaderArray =
+        std::array<std::array<AutoObjCPtr<id<MTLFunction>>, angle::kNumANGLEFormats>,
+                   angle::kNumANGLEFormats>;
+    CopyBufferToBufferComputeShaderArray mComputeShaders;
+
+    const std::string mShaderName;
 };
 
 // Util class for handling vertex format conversion on GPU
@@ -659,7 +680,7 @@ class DepthSaturationUtils final : angle::NonCopyable
 class RenderUtils : public Context, angle::NonCopyable
 {
   public:
-    RenderUtils(DisplayMtl *display);
+    explicit RenderUtils(DisplayMtl *display);
     ~RenderUtils() override;
 
     // Clear current framebuffer
@@ -726,6 +747,7 @@ class RenderUtils : public Context, angle::NonCopyable
 
     angle::Result unpackPixelsFromBufferToTexture(ContextMtl *contextMtl,
                                                   const angle::Format &srcAngleFormat,
+                                                  const angle::Format &dstAngleFormat,
                                                   const CopyPixelsFromBufferParams &params);
     angle::Result packPixelsFromTextureToBuffer(ContextMtl *contextMtl,
                                                 const angle::Format &dstAngleFormat,
@@ -788,7 +810,8 @@ class RenderUtils : public Context, angle::NonCopyable
     IndexGeneratorUtils mIndexUtils;
     VisibilityResultUtils mVisibilityResultUtils;
     MipmapUtils mMipmapUtils;
-    std::array<CopyPixelsUtils, angle::EnumSize<PixelType>()> mCopyPixelsUtils;
+    std::array<PackPixelsUtils, angle::EnumSize<PixelType>()> mPackPixelsUtils;
+    std::array<UnpackPixelsUtils, angle::EnumSize<PixelType>()> mUnpackPixelsUtils;
     VertexFormatConversionUtils mVertexFormatUtils;
     BlockLinearizationUtils mBlockLinearizationUtils;
     DepthSaturationUtils mDepthSaturationUtils;
