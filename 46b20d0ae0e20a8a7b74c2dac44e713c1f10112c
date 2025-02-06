@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf9e1b2_52a15df8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-02-06T02:21:59Z",
+      "side": 1,
+      "message": "geofflang@: As we start to support Blink for tvOS, we need to disable some code unsupported by tvOS. PTAL.",
+      "revId": "46b20d0ae0e20a8a7b74c2dac44e713c1f10112c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
