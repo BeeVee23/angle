@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a611b8a_3bd23eba",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T23:13:19Z",
+      "side": 1,
+      "message": "I believe it\u0027s possible if the program is attached to multiple devices, but at the moment that isn\u0027t supported... so for now should I have an assert?",
+      "parentUuid": "2cca8f84_32f55b65",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f054982_ddc25e54",
         "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
         "patchSetId": 3
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2aca1218_4c3c4aa8",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T23:13:19Z",
+      "side": 1,
+      "message": "Confused by this... didn\u0027t you say we should do ```Ptr``` in the other comment? Like how it\u0027s done with ```cl::MemoryPtr mPodBuffer;```. Also why is it that with ```Ptr``` we don\u0027t know that this object is creating and owner of the frontend object?",
+      "parentUuid": "1f054982_ddc25e54",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c45a4c54_a3c571d6",
         "filename": "src/libANGLE/renderer/vulkan/clspv_utils.h",
         "patchSetId": 3
@@ -48,6 +84,24 @@
       "writtenOn": "2025-02-06T22:46:33Z",
       "side": 1,
       "message": "The signature is little confusing to read -- may be something similar to https://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/libANGLE/renderer/vulkan/vk_cl_utils.h -- have a namespace `clspv_cl` --\u003e that implies conversion from clspv enums to cl enums.\n```suggestion\nnamespace clspv_cl {\n\ncl::FilterMode GetFilterMode(uint32_t mask);\n}\n```",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9954d7cc_eaff67f8",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-06T23:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c45a4c54_a3c571d6",
       "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
