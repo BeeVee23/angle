@@ -141,6 +141,30 @@
       },
       "revId": "c862c58d9897efd0f59057786bfd514080c7836c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c115ea_0a04e9fd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5618,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-07T21:58:28Z",
+      "side": 1,
+      "message": "Right, I mean you align the size in both map ands flush, will that work? Change the buffer\u0027s actual size is a bit dangerous since the size is used in a lot of places, which may has other size effects.",
+      "parentUuid": "e28c9166_aa51307d",
+      "range": {
+        "startLine": 5618,
+        "startChar": 40,
+        "endLine": 5618,
+        "endChar": 58
+      },
+      "revId": "c862c58d9897efd0f59057786bfd514080c7836c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
