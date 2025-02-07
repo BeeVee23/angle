@@ -22,6 +22,30 @@
       },
       "revId": "782b9c8b65a6aa46089cef5b00b4089c621fc364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3282433_21721848",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-07T17:14:27Z",
+      "side": 1,
+      "message": "This function is a bit gnarly because it uses a BufferHelper which is already doing offsetting/resizing for allocations and mapping internally. I think the only thing extra we need to handle here is the direct call to `commandEncoder.CopyBufferToBuffer` and it\u0027s alignment requirements.\n\nJust to be safe, I rounded up this size based on both `kBufferCopyToBufferAlignment` and `kBufferMapOffsetAlignment`.",
+      "parentUuid": "a85fe927_bce63e0d",
+      "range": {
+        "startLine": 591,
+        "startChar": 17,
+        "endLine": 591,
+        "endChar": 34
+      },
+      "revId": "782b9c8b65a6aa46089cef5b00b4089c621fc364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
