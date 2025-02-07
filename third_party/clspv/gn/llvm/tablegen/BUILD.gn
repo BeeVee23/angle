@@ -4,6 +4,20 @@ import("//build_overrides/clspv.gni")
 
 import("tablegen.gni")
 
+tablegen("ARMTargetParserDef") {
+  args = [ "-gen-arm-target-def" ]
+  td_file = "//$clspv_llvm_dir/llvm/lib/Target/ARM/ARM.td"
+  tblgen_target = "../tools:clspv-tool-llvm-min-tblgen"
+  output_name = "$clspv_llvm_dir/llvm/TargetParser/ARMTargetParserDef.inc"
+}
+
+tablegen("AArch64TargetParserDef") {
+  args = [ "-gen-arm-target-def" ]
+  td_file = "//$clspv_llvm_dir/llvm/lib/Target/AArch64/AArch64.td"
+  tblgen_target = "../tools:clspv-tool-llvm-min-tblgen"
+  output_name = "$clspv_llvm_dir/llvm/TargetParser/AArch64TargetParserDef.inc"
+}
+
 # For llvm/lib/CodeGen
 tablegen("GenVT") {
   args = [ "-gen-vt" ]
