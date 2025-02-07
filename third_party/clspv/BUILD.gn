@@ -12,12 +12,6 @@ declare_args() {
   clspv_bake_file_size_variable_name = "clspv_builtins_header_size"
   clspv_bake_file_data_base_variable_name = "opencl_base_builtins_header_data"
   clspv_bake_file_size_base_variable_name = "opencl_base_builtins_header_size"
-
-  # clspv builtin library variable names
-  clspv_library_data_var_name = "clspv_builtin_library_data"
-  clspv_library_size_var_name = "clspv_builtin_library_size"
-  clspv64_library_data_var_name = "clspv64_builtin_library_data"
-  clspv64_library_size_var_name = "clspv64_builtin_library_size"
 }
 
 # Action scripts to generate headers
@@ -70,34 +64,6 @@ action("clspv-builtins") {
   outputs = [ "$target_gen_dir/clspv-builtins.h" ]
 
   args = [ "--output-file=" + rebase_path(outputs[0], root_build_dir) ]
-}
-
-# The *.bc files are prebuilt binaries in the clspv. If these need to be regenerated, please refer
-# to the clspv README.md file for instructions.
-action("clspv_builtin_library") {
-  script = "src/cmake/bake_file.py"
-  inputs = [ "src/cmake/clspv--.bc" ]
-  outputs = [ "$target_gen_dir/clspv/clspv_builtin_library.h" ]
-
-  args = [
-    "--input-header-file=" + rebase_path(inputs[0], root_build_dir),
-    "--output-file=" + rebase_path(outputs[0], root_build_dir),
-    "--header-var=" + clspv_library_data_var_name,
-    "--header-size=" + clspv_library_size_var_name,
-  ]
-}
-
-action("clspv64_builtin_library") {
-  script = "src/cmake/bake_file.py"
-  inputs = [ "src/cmake/clspv64--.bc" ]
-  outputs = [ "$target_gen_dir/clspv/clspv64_builtin_library.h" ]
-
-  args = [
-    "--input-header-file=" + rebase_path(inputs[0], root_build_dir),
-    "--output-file=" + rebase_path(outputs[0], root_build_dir),
-    "--header-var=" + clspv64_library_data_var_name,
-    "--header-size=" + clspv64_library_size_var_name,
-  ]
 }
 
 action("clspv_baked_opencl_header") {
@@ -248,9 +214,7 @@ static_library("clspv_core") {
     "gn/llvm/sources:clspv_clang_lib_serialization",
 
     # llvm/clang
-    ":clspv64_builtin_library",
     ":clspv_baked_opencl_header",
-    ":clspv_builtin_library",
     ":clspv_passes",
     "gn/llvm/sources:clspv_llvm_components",
     "gn/llvm/sources:clspv_llvm_lib_irreader",
@@ -288,9 +252,7 @@ shared_library("clspv_core_shared") {
     "gn/llvm/sources:clspv_clang_lib_serialization",
 
     # llvm/clang
-    ":clspv64_builtin_library",
     ":clspv_baked_opencl_header",
-    ":clspv_builtin_library",
     ":clspv_passes",
     "gn/llvm/sources:clspv_llvm_components",
     "gn/llvm/sources:clspv_llvm_lib_irreader",
