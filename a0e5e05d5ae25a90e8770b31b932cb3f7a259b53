@@ -34,6 +34,24 @@
       "parentUuid": "d84bb05e_94f1a1f3",
       "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c081303d_b226878c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-07T19:15:18Z",
+      "side": 1,
+      "message": "@sokcevic@chromium.org will we be able to exclude submodules that are not needed for build if and when gclient is no more?",
+      "parentUuid": "cd147d25_f8f90465",
+      "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
