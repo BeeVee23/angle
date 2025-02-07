@@ -22,6 +22,30 @@
       },
       "revId": "03c2e8fe3441fb7d8f4ec1b918d9b565dee214fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9162c468_8a185125",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-07T00:46:10Z",
+      "side": 1,
+      "message": "I wanted to, haha, but there is an asymmetry. Sometimes you need to know if you can copy into a format before deciding to create an image in that format (so destination image does not necessarily exist).",
+      "parentUuid": "76f84332_7a7b885f",
+      "range": {
+        "startLine": 1446,
+        "startChar": 0,
+        "endLine": 1447,
+        "endChar": 52
+      },
+      "revId": "03c2e8fe3441fb7d8f4ec1b918d9b565dee214fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
