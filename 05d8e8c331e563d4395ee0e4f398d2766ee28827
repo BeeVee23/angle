@@ -16,6 +16,24 @@
       "message": "is this a normal and allowed case?  If not, should we also log here? as ERROR() maybe?",
       "revId": "05d8e8c331e563d4395ee0e4f398d2766ee28827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f36684f_6b3d5c74",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-02-07T23:33:18Z",
+      "side": 1,
+      "message": "\u003e is this a normal\n\nI\u0027m seeing it while testing locally, but I can\u0027t say how normal it is otherwise since we don\u0027t have any data either direction.\n\n\u003e and allowed\n\nBefore this change, the function just skips it and never calls `applyOverride()`, so it\u0027s \"allowed\", but ignored.\n\n\u003e If not, should we also log here? as ERROR() maybe?\n\nI\u0027ll try digging in a bit more and see if I can understand how we\u0027re getting empty strings here before I turn this into an error.",
+      "parentUuid": "995ffc61_441b6d89",
+      "revId": "05d8e8c331e563d4395ee0e4f398d2766ee28827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
