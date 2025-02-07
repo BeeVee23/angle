@@ -16,6 +16,24 @@
       "message": "scoped_lock has expensive deadlock prevention algorithms, please avoid.\n\n```suggestion\n    std::lock_guard\u003cstd::mutex\u003e sl(mCommandQueueMutex);\n```",
       "revId": "d49ebb5260fc27a23a5df77f88a4b2faf0f96134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aecacfb7_b4ab508e",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-07T20:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f95c8db0_4eb254d6",
+      "revId": "d49ebb5260fc27a23a5df77f88a4b2faf0f96134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
