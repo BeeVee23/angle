@@ -70,6 +70,29 @@
       "parentUuid": "c081303d_b226878c",
       "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68e7fbe_ad81f742",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-02-07T19:51:13Z",
+      "side": 1,
+      "message": "I find it weird that we don\u0027t checkout some dependencies, and then we can\u0027t set some combination of GN flags and build it.\nThis at least needs to be synchronized with GN like `gclient_gn_args` above.\n\nBut, reading the bug, you just want to disable some dependencies in your checkout.\nCan I suggest disabling them in your `.gclient` file instead?\ne.g.:\n```\n    \"custom_deps\" : {\n        \"third_party/catapult\": None,\n        \"third_party/clspv/src\": None,\n        \"third_party/dawn\": None,\n        \"third_party/glmark2/src\": None,\n        \"third_party/libjpeg_turbo\": None,\n        \"third_party/llvm/src\": None,\n    },\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
