@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b62503af_d1039f1f",
+        "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-07T21:03:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "98348514_3731b1b0",
+      "revId": "f5a4033ef10d2f79b762e17f3c87cf09bc4357ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "700c9922_4e439bc3",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-02-07T21:00:35Z",
       "side": 1,
       "message": "The `matchNumber` parameter of `QueueFamily::FindIndex` is awkward. I think what you really want is not to assume that the second match is the compute-only queue, but rather change `QueueFamily::FindIndex` to take not just flags to include, but also flags to exclude. You can remove the `matchNumber` parameter.\n\nThen you could say:\n\n- If graphics, include `GRAPHICS|COMPUTE` (and PROTECTED) and exclude `0`\n- If compute, include `COMPUTE` and exclude `GRAPHICS`. If not any found, include `COMPUTE|GRAPHICS` and exclude `0` (which is the case above, so you can put the compute-only case first, and let the graphics check naturally happen as usual (with an `if (queueFamilyMatchCount \u003d\u003d 0)`) to cover both GL and CL.",
+      "revId": "f5a4033ef10d2f79b762e17f3c87cf09bc4357ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d89824_82af5148",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2427,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-07T21:03:04Z",
+      "side": 1,
+      "message": "See where you are going. will update.",
+      "parentUuid": "700c9922_4e439bc3",
       "revId": "f5a4033ef10d2f79b762e17f3c87cf09bc4357ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
