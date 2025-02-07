@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb52d6f_9733ede3",
+        "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-07T20:26:25Z",
+      "side": 1,
+      "message": "Used this as a distinguisher for queue family selection. Feel little odd to put it in here -- inputs?",
+      "revId": "f5a4033ef10d2f79b762e17f3c87cf09bc4357ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
