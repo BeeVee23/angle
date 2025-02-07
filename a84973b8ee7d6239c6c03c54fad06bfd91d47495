@@ -22,6 +22,30 @@
       },
       "revId": "a84973b8ee7d6239c6c03c54fad06bfd91d47495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "046769c2_042150b7",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-07T19:04:15Z",
+      "side": 1,
+      "message": "According to the vendor (as you saw in chat), there\u0027s a driver bug that makes waitFence ineffective. vkQueueWaitIdle can also return DEVICE_LOST, so presumably drivers should be able to deal with device loss and not get stuck.\n\nRight now, I\u0027m seeing crashes in Chrome on Android, we can land this and see if it goes away / new ones crop up? What is your suggestion otherwise?",
+      "parentUuid": "e79dad20_99e65e28",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 34
+      },
+      "revId": "a84973b8ee7d6239c6c03c54fad06bfd91d47495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
