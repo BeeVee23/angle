@@ -52,6 +52,24 @@
       "parentUuid": "cd147d25_f8f90465",
       "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c39fe2_5ccd8ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2025-02-07T19:18:45Z",
+      "side": 1,
+      "message": "We will continue to rely on gclient. The information will be stored in .gitmodules file instead of DEPS file eventually (but no timeline for that yet). Since you have `git_dependencies \u003d \"SYNC\"`, please run `gclient gitmodules` so the conditions are copied to .gitmodules.",
+      "parentUuid": "c081303d_b226878c",
+      "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
