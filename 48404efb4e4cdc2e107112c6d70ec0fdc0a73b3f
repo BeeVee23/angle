@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa122173_44e4bf9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-07T21:56:18Z",
+      "side": 1,
+      "message": "Overall looks reasonable to me.",
+      "revId": "48404efb4e4cdc2e107112c6d70ec0fdc0a73b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657de19b_8c2dd054",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-07T21:56:18Z",
+      "side": 1,
+      "message": "Previously it also check isTilingCompatible. I am not seeing requirement of this in vulkan spec, so maybe it is for perf reason? Maybe you add an assertion here ensure there is no behavior change here (still need to pass the other argumenst here, or just srcImage/dstImage)? If any test fail the assertion, you can at least see exact what\u0027s going on and which way is more correct.\n\n```\nASSERT(srcFormatHasNecessaryFeature \u003d\u003d FormatHasNecessaryFeature(\n        renderer, srcFormatID, srcTilingMode, VK_FORMAT_FEATURE_TRANSFER_SRC_BIT))\n```",
+      "revId": "48404efb4e4cdc2e107112c6d70ec0fdc0a73b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f723d801_591aa327",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3864,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-07T21:56:18Z",
+      "side": 1,
+      "message": "source instead of target?",
+      "range": {
+        "startLine": 3864,
+        "startChar": 14,
+        "endLine": 3864,
+        "endChar": 20
+      },
+      "revId": "48404efb4e4cdc2e107112c6d70ec0fdc0a73b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f65f6bb_974c83df",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3882,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-07T21:56:18Z",
+      "side": 1,
+      "message": "Alternative way is to render to another FBO using target and compare the two FBO result?",
+      "range": {
+        "startLine": 3882,
+        "startChar": 0,
+        "endLine": 3882,
+        "endChar": 61
+      },
+      "revId": "48404efb4e4cdc2e107112c6d70ec0fdc0a73b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
