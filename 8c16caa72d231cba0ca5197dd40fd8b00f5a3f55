@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475bb7b3_dc8852fe",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-07T22:03:05Z",
+      "side": 1,
+      "message": "Here, there is no guarantee that sampler will be deleted here, there could be other active users of this object. but the code was suggesting ow -- i.e. sampler object is specific to this program object and you dont intend anyone to use it post this point.\n\nMay be we can create these samplers from context and use them across the programs -- but the current approach of creating for the program seems reasonable for now atleast.",
+      "revId": "8c16caa72d231cba0ca5197dd40fd8b00f5a3f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

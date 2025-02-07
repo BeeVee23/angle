@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cab7d4e6_b969e501",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-07T22:03:05Z",
+      "side": 1,
+      "message": "\u003e but it is dependent on the device that\u0027s trying to be accessed.\n\nI see. i guess the current version is fine -- may be add a check that they are same - if not an error.\n\n\u003e Would having a vector of SamplerPtrs in the program object be wrong for now?\n\nI think that would be ok, but assuming they would need to be handled appropriately in the command queue -- currently its only checking for one.",
+      "parentUuid": "5ae6acb6_642a2838",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f054982_ddc25e54",
         "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
         "patchSetId": 3
@@ -211,6 +229,24 @@
       "side": 1,
       "message": "Kindly disagree. True that these are basically frontend objects, but the ```Ptr``` objects make it easier to deal with. Sure, right now we still have to do a manual release, but as Austin was saying, there will be a revamp later which will show its benefits, like having refcounts that we want and not needing an extra release.",
       "parentUuid": "b986c772_68115acd",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20827ed_9eb2160c",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-07T22:03:05Z",
+      "side": 1,
+      "message": "Not trying to suggest against the use of Ptr in general, but specific to the usage here. following on the destructor.",
+      "parentUuid": "27ee8890_8fb5f8dd",
       "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
