@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "484a373d_39aa4ff1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5595,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-07T20:14:28Z",
+      "side": 1,
+      "message": "`VUID-VkMappedMemoryRange-size-01390` says that if the size is not `WK_WHOLE_SIZE`, either it should be a multiple of the atom size, or the sum of offset and size should be the memory size.\n\nMaybe it should allocate at least the atom size, but only use up to the actual requested size?",
+      "parentUuid": "b9cce2fc_3b742503",
+      "range": {
+        "startLine": 5595,
+        "startChar": 8,
+        "endLine": 5595,
+        "endChar": 16
+      },
+      "revId": "c862c58d9897efd0f59057786bfd514080c7836c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f28126b_3dbb3a6f",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-07T17:45:51Z",
       "side": 1,
       "message": "I think this should still pass down requestedCreateInfo.size, since this is the  actual buffer size. Maybe the right fix is in the `BufferBlock::map()`, you use the mAllocatedBufferSize instead of mSize. Because otherwise, what if size is more than atom size but not aligned to atom size? You will still have the same complain. The allocSize supposedly should be well aligned.",
+      "range": {
+        "startLine": 5618,
+        "startChar": 40,
+        "endLine": 5618,
+        "endChar": 58
+      },
+      "revId": "c862c58d9897efd0f59057786bfd514080c7836c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8dc983_1dabcb51",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5618,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-07T20:14:28Z",
+      "side": 1,
+      "message": "I tried changing `BufferBlock::map()` to use `mAllocatedBufferSize`, but it is still the same error (Test: `ExternalBufferTestES31.BufferSubData/ES3_1_Vulkan`).\n\nI agree that it makes more sense for the size to be aligned to the atom size.\n\nIn the test, the requested size is 16, atom size is 64, and the allocated buffer size is 4096. The VVL is coming from `BufferSuballocation::flush()`.",
+      "parentUuid": "1f28126b_3dbb3a6f",
       "range": {
         "startLine": 5618,
         "startChar": 40,
