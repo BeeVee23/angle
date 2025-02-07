@@ -6,6 +6,8 @@ executable("clspv-tool-llvm-min-tblgen") {
   configs += clspv_configs_to_append
   configs -= clspv_configs_to_remove
 
+  sources = [ "//$clspv_llvm_dir/llvm/utils/TableGen/llvm-min-tblgen.cpp" ]
+
   deps = [
     "../sources:clspv_llvm_lib_tblgen",
     "../sources:clspv_llvm_tool_min_tblgen_sources",
@@ -18,6 +20,8 @@ executable("clspv-tool-llvm-tblgen") {
   configs += [ "../../build:llvm_code" ]
   configs += clspv_configs_to_append
   configs -= clspv_configs_to_remove
+
+  sources = [ "//$clspv_llvm_dir/llvm/utils/TableGen/llvm-tblgen.cpp" ]
 
   deps = [
     "../config:llvm-config",
@@ -49,6 +53,7 @@ executable("clspv-tool-clang-tblgen") {
     "//$clspv_llvm_dir/clang/utils/TableGen/ClangASTNodesEmitter.cpp",
     "//$clspv_llvm_dir/clang/utils/TableGen/ClangASTPropertiesEmitter.cpp",
     "//$clspv_llvm_dir/clang/utils/TableGen/ClangAttrEmitter.cpp",
+    "//$clspv_llvm_dir/clang/utils/TableGen/ClangBuiltinsEmitter.cpp",
     "//$clspv_llvm_dir/clang/utils/TableGen/ClangCommentCommandInfoEmitter.cpp",
     "//$clspv_llvm_dir/clang/utils/TableGen/ClangCommentHTMLNamedCharacterReferenceEmitter.cpp",
     "//$clspv_llvm_dir/clang/utils/TableGen/ClangCommentHTMLTagsEmitter.cpp",
