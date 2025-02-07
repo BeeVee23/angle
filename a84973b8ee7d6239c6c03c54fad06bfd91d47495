@@ -46,6 +46,30 @@
       },
       "revId": "a84973b8ee7d6239c6c03c54fad06bfd91d47495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4bfc0b_262eb685",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-07T19:37:10Z",
+      "side": 1,
+      "message": "I was thinking this as driver bug workaround, so will be protected by a feature flag that only enable the behavior with that version of driver.\n\nBut land this and see if how it goes sounds fine to me. If bug is gone and no new issue pop up, we are fine.",
+      "parentUuid": "046769c2_042150b7",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 34
+      },
+      "revId": "a84973b8ee7d6239c6c03c54fad06bfd91d47495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
