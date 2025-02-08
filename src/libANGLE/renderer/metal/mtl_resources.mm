@@ -156,6 +156,7 @@ angle::Result Texture::Make2DTexture(ContextMtl *context,
                                      uint32_t mips,
                                      bool renderTargetOnly,
                                      bool allowFormatView,
+                                     bool allowShaderWrite,
                                      TextureRef *refOut)
 {
     ANGLE_MTL_OBJC_SCOPE
@@ -165,7 +166,8 @@ angle::Result Texture::Make2DTexture(ContextMtl *context,
                                                                width:width
                                                               height:height
                                                            mipmapped:mips == 0 || mips > 1];
-        return MakeTexture(context, format, desc, mips, renderTargetOnly, allowFormatView, refOut);
+        return MakeTexture(context, format, desc, mips, renderTargetOnly, allowFormatView,
+                           allowShaderWrite, refOut);
     }  // ANGLE_MTL_OBJC_SCOPE
 }
 
@@ -188,7 +190,8 @@ angle::Result Texture::MakeMemoryLess2DMSTexture(ContextMtl *context,
         desc.sampleCount = samples;
 
         return MakeTexture(context, format, desc, 1, /*renderTargetOnly=*/true,
-                           /*allowFormatView=*/false, /*memoryLess=*/true, refOut);
+                           /*allowFormatView=*/false, /*allowShaderWrite=*/false,
+                           /*memoryLess=*/true, refOut);
     }  // ANGLE_MTL_OBJC_SCOPE
 }
 /** static */
@@ -198,6 +201,7 @@ angle::Result Texture::MakeCubeTexture(ContextMtl *context,
                                        uint32_t mips,
                                        bool renderTargetOnly,
                                        bool allowFormatView,
+                                       bool allowShaderWrite,
                                        TextureRef *refOut)
 {
     ANGLE_MTL_OBJC_SCOPE
@@ -207,7 +211,8 @@ angle::Result Texture::MakeCubeTexture(ContextMtl *context,
                                                                   size:size
                                                              mipmapped:mips == 0 || mips > 1];
 
-        return MakeTexture(context, format, desc, mips, renderTargetOnly, allowFormatView, refOut);
+        return MakeTexture(context, format, desc, mips, renderTargetOnly, allowFormatView,
+                           allowShaderWrite, refOut);
     }  // ANGLE_MTL_OBJC_SCOPE
 }
 
@@ -219,6 +224,7 @@ angle::Result Texture::Make2DMSTexture(ContextMtl *context,
                                        uint32_t samples,
                                        bool renderTargetOnly,
                                        bool allowFormatView,
+                                       bool allowShaderWrite,
                                        TextureRef *refOut)
 {
     ANGLE_MTL_OBJC_SCOPE
@@ -231,7 +237,8 @@ angle::Result Texture::Make2DMSTexture(ContextMtl *context,
         desc.get().mipmapLevelCount              = 1;
         desc.get().sampleCount                   = samples;
 
-        return MakeTexture(context, format, desc, 1, renderTargetOnly, allowFormatView, refOut);
+        return MakeTexture(context, format, desc, 1, renderTargetOnly, allowFormatView,
+                           allowShaderWrite, refOut);
     }  // ANGLE_MTL_OBJC_SCOPE
 }
 
@@ -244,6 +251,7 @@ angle::Result Texture::Make2DArrayTexture(ContextMtl *context,
                                           uint32_t arrayLength,
                                           bool renderTargetOnly,
                                           bool allowFormatView,
+                                          bool allowShaderWrite,
                                           TextureRef *refOut)
 {
     ANGLE_MTL_OBJC_SCOPE
@@ -258,7 +266,8 @@ angle::Result Texture::Make2DArrayTexture(ContextMtl *context,
         desc.textureType = MTLTextureType2DArray;
         desc.arrayLength = arrayLength;
 
-        return MakeTexture(context, format, desc, mips, renderTargetOnly, allowFormatView, refOut);
+        return MakeTexture(context, format, desc, mips, renderTargetOnly, allowFormatView,
+                           allowShaderWrite, refOut);
     }  // ANGLE_MTL_OBJC_SCOPE
 }
 
@@ -271,6 +280,7 @@ angle::Result Texture::Make3DTexture(ContextMtl *context,
                                      uint32_t mips,
                                      bool renderTargetOnly,
                                      bool allowFormatView,
+                                     bool allowShaderWrite,
                                      TextureRef *refOut)
 {
     ANGLE_MTL_OBJC_SCOPE
@@ -288,7 +298,8 @@ angle::Result Texture::Make3DTexture(ContextMtl *context,
         desc.height      = height;
         desc.depth       = depth;
 
-        return MakeTexture(context, format, desc, mips, renderTargetOnly, allowFormatView, refOut);
+        return MakeTexture(context, format, desc, mips, renderTargetOnly, allowFormatView,
+                           allowShaderWrite, refOut);
     }  // ANGLE_MTL_OBJC_SCOPE
 }
 
@@ -299,10 +310,11 @@ angle::Result Texture::MakeTexture(ContextMtl *context,
                                    uint32_t mips,
                                    bool renderTargetOnly,
                                    bool allowFormatView,
+                                   bool allowShaderWrite,
                                    TextureRef *refOut)
 {
-    return MakeTexture(context, mtlFormat, desc, mips, renderTargetOnly, allowFormatView, false,
-                       refOut);
+    return MakeTexture(context, mtlFormat, desc, mips, renderTargetOnly, allowFormatView,
+                       allowShaderWrite, /*memoryless=*/false, refOut);
 }
 
 angle::Result Texture::MakeTexture(ContextMtl *context,
@@ -311,6 +323,7 @@ angle::Result Texture::MakeTexture(ContextMtl *context,
                                    uint32_t mips,
                                    bool renderTargetOnly,
                                    bool allowFormatView,
+                                   bool allowShaderWrite,
                                    bool memoryLess,
                                    TextureRef *refOut)
 {
@@ -320,8 +333,8 @@ angle::Result Texture::MakeTexture(ContextMtl *context,
     }
 
     ASSERT(refOut);
-    Texture *newTexture =
-        new Texture(context, desc, mips, renderTargetOnly, allowFormatView, memoryLess);
+    Texture *newTexture = new Texture(context, desc, mips, renderTargetOnly, allowFormatView,
+                                      allowShaderWrite, memoryLess);
     ANGLE_CHECK_GL_ALLOC(context, newTexture->valid());
     refOut->reset(newTexture);
 
@@ -401,8 +414,15 @@ Texture::Texture(ContextMtl *context,
                  MTLTextureDescriptor *desc,
                  uint32_t mips,
                  bool renderTargetOnly,
-                 bool allowFormatView)
-    : Texture(context, desc, mips, renderTargetOnly, allowFormatView, false)
+                 bool allowFormatView,
+                 bool allowShaderWrite)
+    : Texture(context,
+              desc,
+              mips,
+              renderTargetOnly,
+              allowFormatView,
+              allowShaderWrite,
+              /*memoryless=*/false)
 {}
 
 Texture::Texture(ContextMtl *context,
@@ -410,6 +430,7 @@ Texture::Texture(ContextMtl *context,
                  uint32_t mips,
                  bool renderTargetOnly,
                  bool allowFormatView,
+                 bool allowShaderWrite,
                  bool memoryLess)
     : mColorWritableMask(std::make_shared<MTLColorWriteMask>(MTLColorWriteMaskAll))
 {
@@ -454,11 +475,7 @@ Texture::Texture(ContextMtl *context,
 
         if (!renderTargetOnly || needMultisampleColorFormatShaderReadWorkaround(context, desc))
         {
-            desc.usage = desc.usage | MTLTextureUsageShaderRead;
-            if (context->getNativeFormatCaps(desc.pixelFormat).writable)
-            {
-                desc.usage = desc.usage | MTLTextureUsageShaderWrite;
-            }
+            desc.usage |= MTLTextureUsageShaderRead;
         }
         if (desc.pixelFormat == MTLPixelFormatDepth32Float_Stencil8)
         {
@@ -473,7 +490,12 @@ Texture::Texture(ContextMtl *context,
 
         if (allowFormatView)
         {
-            desc.usage = desc.usage | MTLTextureUsagePixelFormatView;
+            desc.usage |= MTLTextureUsagePixelFormatView;
+        }
+
+        if (allowShaderWrite)
+        {
+            desc.usage |= MTLTextureUsageShaderWrite;
         }
 
         set(metalDevice.newTextureWithDescriptor(desc));
@@ -509,10 +531,6 @@ Texture::Texture(ContextMtl *context,
         if (!renderTargetOnly)
         {
             desc.usage = desc.usage | MTLTextureUsageShaderRead;
-            if (context->getNativeFormatCaps(desc.pixelFormat).writable)
-            {
-                desc.usage = desc.usage | MTLTextureUsageShaderWrite;
-            }
         }
         set(metalDevice.newTextureWithDescriptor(desc, iosurface, plane));
     }

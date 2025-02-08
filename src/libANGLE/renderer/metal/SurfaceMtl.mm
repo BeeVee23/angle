@@ -61,15 +61,14 @@ angle::Result CreateOrResizeTexture(const gl::Context *context,
     else if (samples > 1)
     {
         ANGLE_TRY(mtl::Texture::Make2DMSTexture(contextMtl, format, width, height, samples,
-                                                /** renderTargetOnly */ renderTargetOnly,
-                                                /** allowFormatView */ allowFormatView,
-                                                textureOut));
+                                                renderTargetOnly, allowFormatView,
+                                                /*allowShaderWrite=*/false, textureOut));
     }
     else
     {
         ANGLE_TRY(mtl::Texture::Make2DTexture(contextMtl, format, width, height, 1,
-                                              /** renderTargetOnly */ renderTargetOnly,
-                                              /** allowFormatView */ allowFormatView, textureOut));
+                                              renderTargetOnly, allowFormatView,
+                                              /*allowShaderWrite=*/false, textureOut));
     }
     return angle::Result::Continue;
 }
