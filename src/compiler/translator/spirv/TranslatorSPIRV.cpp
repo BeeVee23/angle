@@ -971,6 +971,32 @@ bool TranslatorSPIRV::translateImpl(TIntermBlock *root,
         }
     }
 
+    if (IsExtensionEnabled(getExtensionBehavior(), TExtension::EXT_YUV_target))
+    {
+        if (!EmulateYUVBuiltIns(this, root, &getSymbolTable()))
+        {
+            return false;
+        }
+
+        const TIntermSymbol *yuvOutput = nullptr;
+
+        for (const ShaderVariable &outputVar : mOutputVariables)
+        {
+            if (outputVar.yuv)
+            {
+                // We can only have one yuv output
+                ASSERT(yuvOutput == nullptr);
+                yuvOutput = FindSymbolNode(root, ImmutableString(outputVar.name));
+                continue;
+            }
+        }
+
+        if (!ReswizzleYUVOps(this, root, &getSymbolTable(), yuvOutput))
+        {
+            return false;
+        }
+    }
+
     switch (packedShaderType)
     {
         case gl::ShaderType::Fragment:
@@ -1013,9 +1039,8 @@ bool TranslatorSPIRV::translateImpl(TIntermBlock *root,
                 }
             }
 
-            bool hasGLSampleMask           = false;
-            bool hasGLSecondaryFragData    = false;
-            const TIntermSymbol *yuvOutput = nullptr;
+            bool hasGLSampleMask        = false;
+            bool hasGLSecondaryFragData = false;
 
             for (const ShaderVariable &outputVar : mOutputVariables)
             {
@@ -1029,13 +1054,6 @@ bool TranslatorSPIRV::translateImpl(TIntermBlock *root,
                 {
                     ASSERT(!hasGLSecondaryFragData);
                     hasGLSecondaryFragData = true;
-                    continue;
-                }
-                if (outputVar.yuv)
-                {
-                    // We can only have one yuv output
-                    ASSERT(yuvOutput == nullptr);
-                    yuvOutput = FindSymbolNode(root, ImmutableString(outputVar.name));
                     continue;
                 }
             }
@@ -1155,19 +1173,6 @@ bool TranslatorSPIRV::translateImpl(TIntermBlock *root,
                         ImmutableString("gl_NumSamples"), getShaderVersion()));
                 TIntermTyped *numSamples = driverUniforms->getNumSamples();
                 if (!ReplaceVariableWithTyped(this, root, numSamplesVar, numSamples))
-                {
-                    return false;
-                }
-            }
-
-            if (IsExtensionEnabled(getExtensionBehavior(), TExtension::EXT_YUV_target))
-            {
-                if (!EmulateYUVBuiltIns(this, root, &getSymbolTable()))
-                {
-                    return false;
-                }
-
-                if (!ReswizzleYUVOps(this, root, &getSymbolTable(), yuvOutput))
                 {
                     return false;
                 }
