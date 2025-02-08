@@ -1712,6 +1712,108 @@ class BlitFramebufferTest : public ANGLETest<>
                         quadVertices.data());
         glDrawArrays(GL_TRIANGLES, 0, 6);
     }
+
+    void BlitSampleStencilToDefault(GLsizei samples)
+    {
+        GLsizei w = 3, h = 2;
+        GLint sten_value = 1;
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+
+        GLRenderbuffer colorbuf;
+        glBindRenderbuffer(GL_RENDERBUFFER, colorbuf);
+        if (samples != 0)
+        {
+            glRenderbufferStorageMultisample(GL_RENDERBUFFER, 4, GL_RGBA8, w, h);
+        }
+        else
+        {
+            glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, w, h);
+        }
+
+        GLRenderbuffer depthstencilbuf;
+        glBindRenderbuffer(GL_RENDERBUFFER, depthstencilbuf);
+        if (samples != 0)
+        {
+            glRenderbufferStorageMultisample(GL_RENDERBUFFER, 4, GL_DEPTH24_STENCIL8, w, h);
+        }
+        else
+        {
+            glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, w, h);
+        }
+
+        GLFramebuffer framebuffer;
+        glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, colorbuf);
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER,
+                                  depthstencilbuf);
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
+                                  depthstencilbuf);
+        glCheckFramebufferStatus(GL_FRAMEBUFFER);
+
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+        glFlush();
+
+        // Clear the stencil of each pixel to a different value.
+        glEnable(GL_STENCIL_TEST);
+        glEnable(GL_SCISSOR_TEST);
+        glViewport(0, 0, w, h);
+        for (GLsizei y = 0; y < h; y++)
+        {
+            for (GLsizei x = 0; x < w; x++)
+            {
+                glScissor(x, y, 1, 1);
+                glClearStencil(sten_value);
+                glClear(GL_STENCIL_BUFFER_BIT);
+                glFlush();
+                sten_value += 1;
+            }
+        }
+        glDisable(GL_SCISSOR_TEST);
+
+        // Blit stencil buffer to default frambuffer.
+        GLenum attachments1[] = {GL_COLOR_ATTACHMENT0};
+        glInvalidateFramebuffer(GL_FRAMEBUFFER, 1, attachments1);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+        glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT,
+                          GL_NEAREST);
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
+
+        // Disable stencil and draw full_screen green color.
+        ANGLE_GL_PROGRAM(drawGreen, essl3_shaders::vs::Simple(), essl3_shaders::fs::Green());
+        glDisable(GL_STENCIL_TEST);
+        drawQuad(drawGreen, essl3_shaders::PositionAttrib(), 0.5f);
+
+        // Get the stencil through drawQuad.
+        // If the blit finished successfully, the stencil test should all pass.
+        ANGLE_GL_PROGRAM(drawColor, essl1_shaders::vs::Simple(), essl1_shaders::fs::UniformColor());
+        GLint colorUniformLocation =
+            glGetUniformLocation(drawColor, angle::essl1_shaders::ColorUniform());
+        ASSERT_NE(colorUniformLocation, -1);
+        glUseProgram(drawColor);
+        glEnable(GL_STENCIL_TEST);
+        for (GLsizei i = 1; i <= 6; i++)
+        {
+            glStencilFunc(GL_EQUAL, i, 255);
+            glUniform4f(colorUniformLocation, i * 1.0f / 255, 0.0f, 0.0f, 1.0f);
+            drawQuad(drawColor, essl1_shaders::PositionAttrib(), 1.0f);
+            ASSERT_GL_NO_ERROR();
+        }
+
+        // Check the result.
+        std::vector<GLColor> pixels(w * h);
+        GLuint color_ref = 1;
+        glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
+        for (GLsizei y = 0; y < h; y++)
+        {
+            for (GLsizei x = 0; x < w; x++)
+            {
+                const int curPos = y * w + x;
+                EXPECT_COLOR_NEAR(GLColor(color_ref, 0, 0, 255), pixels[curPos], 1);
+                color_ref += 1;
+            }
+        }
+    }
 };
 
 class BlitFramebufferTestES31 : public BlitFramebufferTest
@@ -1793,72 +1895,16 @@ TEST_P(BlitFramebufferTest, MultisampleDepth)
     ASSERT_GL_NO_ERROR();
 }
 
-// Blit multisample stencil buffer to default framebuffer without prerotaion.
+// Blit stencil buffer to default framebuffer with prerotaion.
+TEST_P(BlitFramebufferTest, BlitStencilToDefault)
+{
+    BlitSampleStencilToDefault(0);
+}
+
+// Blit multisample stencil buffer to default framebuffer with prerotaion.
 TEST_P(BlitFramebufferTest, BlitMultisampleStencilToDefault)
 {
-    // http://anglebug.com/42262159
-    ANGLE_SKIP_TEST_IF(IsOpenGL() && IsIntel() && IsMac());
-
-    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
-
-    GLRenderbuffer colorbuf;
-    glBindRenderbuffer(GL_RENDERBUFFER, colorbuf);
-    glRenderbufferStorageMultisample(GL_RENDERBUFFER, 4, GL_RGBA8, 128, 128);
-
-    GLRenderbuffer depthstencilbuf;
-    glBindRenderbuffer(GL_RENDERBUFFER, depthstencilbuf);
-    glRenderbufferStorageMultisample(GL_RENDERBUFFER, 4, GL_DEPTH24_STENCIL8, 128, 128);
-
-    GLFramebuffer framebuffer;
-    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
-    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, colorbuf);
-    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER,
-                              depthstencilbuf);
-    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
-                              depthstencilbuf);
-    glCheckFramebufferStatus(GL_FRAMEBUFFER);
-
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
-    glFlush();
-
-    // Replace stencil to 1.
-    ANGLE_GL_PROGRAM(drawRed, essl3_shaders::vs::Simple(), essl3_shaders::fs::Red());
-    glEnable(GL_STENCIL_TEST);
-    glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
-    glStencilFunc(GL_ALWAYS, 1, 255);
-    drawQuad(drawRed, essl3_shaders::PositionAttrib(), 0.8f);
-
-    // Blit multisample stencil buffer to default frambuffer.
-    GLenum attachments1[] = {GL_COLOR_ATTACHMENT0};
-    glInvalidateFramebuffer(GL_FRAMEBUFFER, 1, attachments1);
-    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-    glBlitFramebuffer(0, 0, 128, 128, 0, 0, 128, 128, GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT,
-                      GL_NEAREST);
-    glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
-
-    // Disable stencil and draw full_screen green color.
-    ANGLE_GL_PROGRAM(drawGreen, essl3_shaders::vs::Simple(), essl3_shaders::fs::Green());
-    glDisable(GL_STENCIL_TEST);
-    drawQuad(drawGreen, essl3_shaders::PositionAttrib(), 0.5f);
-
-    // Draw blue color if the stencil is equal to 1.
-    // If the blit finished successfully, the stencil test should all pass.
-    ANGLE_GL_PROGRAM(drawBlue, essl3_shaders::vs::Simple(), essl3_shaders::fs::Blue());
-    glEnable(GL_STENCIL_TEST);
-    glStencilFunc(GL_EQUAL, 1, 255);
-    drawQuad(drawBlue, essl3_shaders::PositionAttrib(), 0.2f);
-
-    // Check the result, especially the boundaries.
-    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
-    EXPECT_PIXEL_COLOR_EQ(127, 0, GLColor::blue);
-    EXPECT_PIXEL_COLOR_EQ(50, 0, GLColor::blue);
-    EXPECT_PIXEL_COLOR_EQ(127, 1, GLColor::blue);
-    EXPECT_PIXEL_COLOR_EQ(0, 127, GLColor::blue);
-    EXPECT_PIXEL_COLOR_EQ(127, 127, GLColor::blue);
-    EXPECT_PIXEL_COLOR_EQ(64, 64, GLColor::blue);
-
-    ASSERT_GL_NO_ERROR();
+    BlitSampleStencilToDefault(4);
 }
 
 // Test blit multisampled framebuffer to MRT framebuffer
@@ -1955,8 +2001,8 @@ TEST_P(BlitFramebufferTest, MultisampleDepthClear)
     glDepthFunc(GL_EQUAL);
     drawQuad(drawRed, essl3_shaders::PositionAttrib(), 0.0f);
 
-    // Resolve the color buffer to make sure the above draw worked correctly, which in turn implies
-    // that the multisampled depth clear worked.
+    // Resolve the color buffer to make sure the above draw worked correctly, which in turn
+    // implies that the multisampled depth clear worked.
     GLFramebuffer framebufferResolved;
     glBindFramebuffer(GL_FRAMEBUFFER, framebufferResolved);
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, colorResolved);
@@ -2016,8 +2062,8 @@ TEST_P(BlitFramebufferTest, MultisampleDepthClearWithFenceSync)
     GLsync sync = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
     EXPECT_GL_NO_ERROR();
 
-    // Resolve the color buffer to make sure the above draw worked correctly, which in turn implies
-    // that the multisampled depth clear worked.
+    // Resolve the color buffer to make sure the above draw worked correctly, which in turn
+    // implies that the multisampled depth clear worked.
     GLFramebuffer framebufferResolved;
     glBindFramebuffer(GL_FRAMEBUFFER, framebufferResolved);
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, colorResolved);
@@ -2174,7 +2220,8 @@ TEST_P(BlitFramebufferTest, ScissoredMultisampleStencil)
     EXPECT_PIXEL_COLOR_EQ(kSize - 1, kSize - 1, gray);
     EXPECT_PIXEL_COLOR_EQ(kSize / 2, kSize / 2, gray);
 
-    // Draw red if the stencil is 0x2, which should be true in the middle after the blit/resolve.
+    // Draw red if the stencil is 0x2, which should be true in the middle after the
+    // blit/resolve.
     glStencilFunc(GL_EQUAL, 0x2, 0xFF);
     drawQuad(drawRed, essl3_shaders::PositionAttrib(), 0.5f);
     EXPECT_PIXEL_COLOR_EQ(0, 0, gray);
@@ -2419,8 +2466,9 @@ TEST_P(BlitFramebufferTest, NonZeroBaseDestinationStencil)
     ASSERT_GL_NO_ERROR();
 }
 
-// Test blitting to a stencil buffer with non-zero base.  Exercises the compute path in the Vulkan
-// backend if stencil export is not supported.  The blit is not 1-to-1 for this path to be taken.
+// Test blitting to a stencil buffer with non-zero base.  Exercises the compute path in the
+// Vulkan backend if stencil export is not supported.  The blit is not 1-to-1 for this path to
+// be taken.
 TEST_P(BlitFramebufferTest, NonZeroBaseDestinationStencilStretch)
 {
     // http://anglebug.com/40644750
@@ -2466,8 +2514,8 @@ TEST_P(BlitFramebufferTest, NonZeroBaseDestinationStencilStretch)
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_TEXTURE_2D, stencilTexture, 1);
     ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
 
-    // Blit stencil.  Note: stretch is intentional so vkCmdBlitImage cannot be used in the Vulkan
-    // backend.
+    // Blit stencil.  Note: stretch is intentional so vkCmdBlitImage cannot be used in the
+    // Vulkan backend.
     glBindFramebuffer(GL_READ_FRAMEBUFFER, srcFramebuffer);
     glBlitFramebuffer(0, 0, 256, 256, -256, -256, 512, 512, GL_STENCIL_BUFFER_BIT, GL_NEAREST);
 
@@ -2633,9 +2681,9 @@ TEST_P(BlitFramebufferTest, BlitStencilScissoredScaled)
     //     |                   |
     //     +----|----|----|----+
     //
-    // The corresponding blit would be: (0, 0, 3/4, 3/4) -> (1/4, 1/4, 3/4, 3/4).  For testing, we
-    // would like to avoid having the destination area and scissor to match.  Using destination
-    // area as (0, 0, 1, 1), and keeping the same scaling, the source area should be
+    // The corresponding blit would be: (0, 0, 3/4, 3/4) -> (1/4, 1/4, 3/4, 3/4).  For testing,
+    // we would like to avoid having the destination area and scissor to match.  Using
+    // destination area as (0, 0, 1, 1), and keeping the same scaling, the source area should be
     // (-3/8, -3/8, 9/8, 9/8).
     //
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER, destFBO);
@@ -2647,8 +2695,8 @@ TEST_P(BlitFramebufferTest, BlitStencilScissoredScaled)
 
     ASSERT_GL_NO_ERROR();
 
-    // Draw blue if the stencil is 0x1, which should be true only in the top and left of the inner
-    // square.
+    // Draw blue if the stencil is 0x1, which should be true only in the top and left of the
+    // inner square.
     glDisable(GL_SCISSOR_TEST);
     glStencilMask(0);
     glStencilFunc(GL_EQUAL, 0x1, 0xFF);
@@ -2754,8 +2802,8 @@ TEST_P(BlitFramebufferTest, PartialBlitSRGBToRGB)
     EXPECT_PIXEL_COLOR_EQ(3 * kWidth / 4, 3 * kHeight / 4, GLColor::blue);
 }
 
-// Blit an SRGB framebuffer with an oversized source area (parts outside the source area should be
-// clipped out).
+// Blit an SRGB framebuffer with an oversized source area (parts outside the source area should
+// be clipped out).
 TEST_P(BlitFramebufferTest, BlitSRGBToRGBOversizedSourceArea)
 {
     constexpr const GLsizei kWidth  = 256;
@@ -2958,9 +3006,9 @@ TEST_P(BlitFramebufferTest, BlitSRGBToRGBOversizedDestArea)
     EXPECT_PIXEL_COLOR_EQ(7 * kWidth / 8, 7 * kHeight / 8, GLColor::yellow);
 }
 
-// This test is to demonstrate a bug that when a program is created and used and then destroyed, we
-// should not have a dangling PipelineHelper pointer in the context point to the already destroyed
-// object.
+// This test is to demonstrate a bug that when a program is created and used and then destroyed,
+// we should not have a dangling PipelineHelper pointer in the context point to the already
+// destroyed object.
 TEST_P(BlitFramebufferTest, useAndDestroyProgramThenBlit)
 {
     constexpr const GLsizei kWidth  = 256;
@@ -3032,12 +3080,12 @@ TEST_P(BlitFramebufferTest, drawBlitAndDrawAgain)
 
     // Draw with depth=0.75, should fail depth test
     drawWithDepthValue(quadVertices, 0.75f);
-    // Now blit  depth buffer from source FBO to the right half of destination FBO, so left half has
-    // depth 0.7f and right half has 0.8f
+    // Now blit  depth buffer from source FBO to the right half of destination FBO, so left half
+    // has depth 0.7f and right half has 0.8f
     glBlitFramebuffer(kWidth / 2, 0, kWidth, kHeight, kWidth / 2, 0, kWidth, kHeight,
                       GL_DEPTH_BUFFER_BIT, GL_NEAREST);
-    // Continue draw without state change and depth==0.75f, now it should pass depth test on right
-    // half
+    // Continue draw without state change and depth==0.75f, now it should pass depth test on
+    // right half
     glDrawArrays(GL_TRIANGLES, 0, 6);
 
     // Now verify dstFBO
@@ -3087,12 +3135,12 @@ TEST_P(BlitFramebufferTest, scissorDrawBlitAndDrawAgain)
     glEnable(GL_SCISSOR_TEST);
     glScissor(0, 0, kWidth, kHeight / 2);
     drawWithDepthValue(quadVertices, 0.75f);
-    // Now blit  depth buffer from source FBO to the right half of destination FBO, so left half has
-    // depth 0.7f and right half has 0.8f
+    // Now blit  depth buffer from source FBO to the right half of destination FBO, so left half
+    // has depth 0.7f and right half has 0.8f
     glBlitFramebuffer(kWidth / 2, 0, kWidth, kHeight, kWidth / 2, 0, kWidth, kHeight,
                       GL_DEPTH_BUFFER_BIT, GL_NEAREST);
-    // Continue draw without state change and depth==0.75f, now it should pass depth test on right
-    // half
+    // Continue draw without state change and depth==0.75f, now it should pass depth test on
+    // right half
     glDrawArrays(GL_TRIANGLES, 0, 6);
 
     // Now verify dstFBO
@@ -3159,9 +3207,10 @@ TEST_P(BlitFramebufferTest, BlitFramebufferSizeOverflow)
     EXPECT_GL_ERROR(GL_INVALID_VALUE);
 }
 
-// Test blitFramebuffer size overflow checks. WebGL 2.0 spec section 5.41. Similar to above test,
-// but this test more accurately duplicates the behavior of the WebGL test
-// conformance2/rendering/blitframebuffer-size-overflow.html, which covers a few more edge cases.
+// Test blitFramebuffer size overflow checks. WebGL 2.0 spec section 5.41. Similar to above
+// test, but this test more accurately duplicates the behavior of the WebGL test
+// conformance2/rendering/blitframebuffer-size-overflow.html, which covers a few more edge
+// cases.
 TEST_P(BlitFramebufferTest, BlitFramebufferSizeOverflow2)
 {
     GLTexture textures[2];
@@ -3234,7 +3283,8 @@ TEST_P(BlitFramebufferTest, BlitFramebufferSizeOverflow2)
     glBlitFramebuffer(0, 0, width, height, max, max, -1, -1, GL_COLOR_BUFFER_BIT, GL_NEAREST);
     EXPECT_GL_ERROR(GL_INVALID_VALUE);
 
-    // Using both source and destination width/height greater than max 32-bit integer should fail.
+    // Using both source and destination width/height greater than max 32-bit integer should
+    // fail.
     glBlitFramebuffer(-1, -1, max, max, -1, -1, max, max, GL_COLOR_BUFFER_BIT, GL_NEAREST);
     EXPECT_GL_ERROR(GL_INVALID_VALUE);
 
@@ -3329,8 +3379,8 @@ TEST_P(BlitFramebufferTest, FlippedBlits)
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
                               dstDepthRB);
 
-    // Fill the source framebuffer with differring values per pixel, so off-by-one errors are more
-    // easily found.
+    // Fill the source framebuffer with differring values per pixel, so off-by-one errors are
+    // more easily found.
     glEnable(GL_SCISSOR_TEST);
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_ALWAYS);
@@ -3501,8 +3551,8 @@ TEST_P(BlitFramebufferTestES31, OOBResolve)
     EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::red);
 }
 
-// Regression test for a bug in the Vulkan backend where vkCmdResolveImage was using the src extents
-// as the resolve area instead of the area passed to glBlitFramebuffer.
+// Regression test for a bug in the Vulkan backend where vkCmdResolveImage was using the src
+// extents as the resolve area instead of the area passed to glBlitFramebuffer.
 TEST_P(BlitFramebufferTestES31, PartialResolve)
 {
     constexpr GLint kWidth  = 16;
@@ -3523,8 +3573,8 @@ TEST_P(BlitFramebufferTestES31, PartialResolve)
     glClearColor(1, 0, 0, 1);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    // Draw framebuffer is single sampled.  It's bound to a texture with base level the same size as
-    // the read framebuffer, but it's bound to mip 1.
+    // Draw framebuffer is single sampled.  It's bound to a texture with base level the same
+    // size as the read framebuffer, but it's bound to mip 1.
     GLTexture drawTexture;
     glBindTexture(GL_TEXTURE_2D, drawTexture);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, kWidth, kHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
@@ -3570,10 +3620,10 @@ TEST_P(BlitFramebufferTestES31, DrawToSmallFBOThenResolveLargeFBO)
     GLFramebuffer fboSS;
     GLTexture textureSS;
 
-    // A bug in the Vulkan backend grew the render area of the previous render pass on blit, even
-    // though the previous render pass belonged to an unrelated framebuffer.  This test only needs
-    // to make sure that the FBO being resolved is not strictly smaller than the previous FBO which
-    // was drawn to.
+    // A bug in the Vulkan backend grew the render area of the previous render pass on blit,
+    // even though the previous render pass belonged to an unrelated framebuffer.  This test
+    // only needs to make sure that the FBO being resolved is not strictly smaller than the
+    // previous FBO which was drawn to.
     constexpr GLsizei kLargeWidth  = 127;
     constexpr GLsizei kLargeHeight = 54;
     constexpr GLsizei kSmallWidth  = 37;
@@ -3730,7 +3780,8 @@ TEST_P(BlitFramebufferTestES31, MultisampleFlippedResolveReadWithBlitAndFlippedD
     EXPECT_PIXEL_NEAR(kResolveFBOWidth - 1, kResolveFBOHeight - 1, 199, 215, 0, 255, 1.0);
 }
 
-// Test resolving a multisampled texture with blit. Draw non-flipped, resolve with read fbo flipped.
+// Test resolving a multisampled texture with blit. Draw non-flipped, resolve with read fbo
+// flipped.
 TEST_P(BlitFramebufferTestES31, MultisampleFlippedResolveReadWithBlitAndNonFlippedDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_MESA_framebuffer_flip_y"));
@@ -3785,7 +3836,8 @@ TEST_P(BlitFramebufferTestES31, MultisampleFlippedResolveReadWithBlitAndNonFlipp
     EXPECT_PIXEL_NEAR(kResolveFBOWidth - 1, kResolveFBOHeight - 1, 199, 40, 0, 255, 1.0);
 }
 
-// Test resolving a multisampled texture with blit. Draw non-flipped, resolve with draw fbo flipped
+// Test resolving a multisampled texture with blit. Draw non-flipped, resolve with draw fbo
+// flipped
 TEST_P(BlitFramebufferTestES31, MultisampleFlippedResolveDrawWithBlitAndNonFlippedDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_MESA_framebuffer_flip_y"));
