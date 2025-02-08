@@ -16,6 +16,24 @@
       "message": "This is currently dead code, I\u0027d rather remove it. I uploaded https://chromium-review.googlesource.com/c/angle/angle/+/6245258.",
       "revId": "2119c4c9e689e3d4c7709054e1a10a28940d8a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b6eeb5_bc73f338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-02-08T01:25:26Z",
+      "side": 1,
+      "message": "Oh, I see. Then I abandon this CL.",
+      "parentUuid": "c98fae6b_bcbe03ad",
+      "revId": "2119c4c9e689e3d4c7709054e1a10a28940d8a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
