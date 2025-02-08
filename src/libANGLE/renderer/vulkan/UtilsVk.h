@@ -490,11 +490,15 @@ class UtilsVk : angle::NonCopyable
         float invSrcExtent[2]    = {};
         int32_t srcLayer         = 0;
         int32_t srcWidth         = 0;
-        int32_t blitArea[4]      = {};
-        int32_t dstPitch         = 0;
-        uint32_t flipX           = 0;
-        uint32_t flipY           = 0;
-        uint32_t rotateXY        = 0;
+        int32_t srcHeight        = 0;
+        // Since uniform blocks have alignment requirements in the shader, paddings are made to be
+        // consistent with the uniform block bytes.
+        int32_t paddings[3] = {};
+        int32_t blitArea[4] = {};
+        int32_t dstPitch    = 0;
+        uint32_t flipX      = 0;
+        uint32_t flipY      = 0;
+        uint32_t rotateXY   = 0;
     };
 
     struct ExportStencilShaderParams
