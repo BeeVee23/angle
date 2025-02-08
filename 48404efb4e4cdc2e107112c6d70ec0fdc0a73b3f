@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91e47691_b1ecec51",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-08T02:20:05Z",
+      "side": 1,
+      "message": "I believe the `isTilingCompatible` was just wrong. I traced it to when it was introduced, and it came with a change where we put the AHBs in the LINEAR layout. That has since been fixed, such that we effectively _always_ use the OPTIMAL layout. (The only exception is if a Vulkan app uses EXT_external_objects with ANGLE and creates a LINEAR image to import into ANGLE, pretty sure it\u0027s never gonna really happen).\n\nThe particular problem that this change works around is that `srcFormatID` is UNDEFINED for external images, so doing a format check becomes more complicated. Instead, I based this on the assumption that if a format doesn\u0027t support a feature that we don\u0027t add the usage bit either (which turned out, we didn\u0027t probably check!)",
+      "parentUuid": "657de19b_8c2dd054",
+      "revId": "48404efb4e4cdc2e107112c6d70ec0fdc0a73b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f723d801_591aa327",
         "filename": "src/tests/gl_tests/ImageTest.cpp",
         "patchSetId": 5
