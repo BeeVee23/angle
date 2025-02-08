@@ -218,6 +218,8 @@ class TextureMtl : public TextureImpl
                                  const mtl::Format &mtlFormat,
                                  const gl::Extents &size);
 
+    angle::Result respecifyImageForShaderWriteIfNeeded(const gl::Context *context);
+
     angle::Result redefineImage(const gl::Context *context,
                                 const gl::ImageIndex &index,
                                 const mtl::Format &mtlFormat,
