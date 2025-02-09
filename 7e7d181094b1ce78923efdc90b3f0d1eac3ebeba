@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0361e91_8055b121",
+        "filename": "src/libANGLE/renderer/vulkan/Suballocation.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-09T03:37:06Z",
+      "side": 1,
+      "message": "Could this overflow `mAllocatedBufferSize`? If not, why not use `mAllocatedBufferSize` and avoid the roundup?",
+      "revId": "7e7d181094b1ce78923efdc90b3f0d1eac3ebeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
