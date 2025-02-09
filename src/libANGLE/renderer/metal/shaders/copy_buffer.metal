@@ -16,7 +16,8 @@
 
 using namespace rx::mtl_shader;
 
-constant int kCopyFormatType [[function_constant(10)]];
+constant int kCopySrcFormatType [[function_constant(10)]];
+constant int kCopyDstFormatType [[function_constant(11)]];
 
 /* -------- copy pixel data between buffer and texture ---------*/
 constant int kCopyTextureType [[function_constant(20)]];
@@ -29,12 +30,16 @@ constant bool kCopyTextureType3D      = kCopyTextureType == kTextureType3D;
 struct CopyPixelParams
 {
     uint3 copySize;
-    uint3 textureOffset;
 
-    uint bufferStartOffset;
-    uint pixelSize;
-    uint bufferRowPitch;
-    uint bufferDepthPitch;
+    uint srcStartOffset;
+    uint srcPixelSize;
+    uint srcRowPitch;
+    uint srcDepthPitch;
+
+    uint dstStartOffset;
+    uint dstPixelSize;
+    uint dstRowPitch;
+    uint dstDepthPitch;
 };
 
 struct WritePixelParams
@@ -54,6 +59,18 @@ struct WritePixelParams
 };
 
 // clang-format off
+#define COMMON_COPY_KERNEL_PARAMS                  \
+   ushort3 gIndices [[thread_position_in_grid]],   \
+   constant CopyPixelParams &options[[buffer(0)]], \
+   constant uchar *srcBuffer [[buffer(1)]],        \
+   device uchar *dstBuffer [[buffer(2)]]
+
+#define COMMON_READ_FUNC_PARAMS \
+    uint bufferOffset,          \
+    constant uchar *buffer
+
+#define FORWARD_COMMON_READ_FUNC_PARAMS bufferOffset, buffer
+
 #define TEXTURE_PARAMS(TYPE, ACCESS, NAME_PREFIX)               \
     texture2d<TYPE, ACCESS> NAME_PREFIX##Texture2d              \
     [[texture(0), function_constant(kCopyTextureType2D)]],      \
@@ -70,23 +87,7 @@ struct WritePixelParams
     NAME_PREFIX##Texture3d,                 \
     NAME_PREFIX##TextureCube
 
-// Params for reading from buffer to texture
-#define DEST_TEXTURE_PARAMS(TYPE)  TEXTURE_PARAMS(TYPE, access::write, dst)
-#define FORWARD_DEST_TEXTURE_PARAMS FORWARD_TEXTURE_PARAMS(dst)
-
-#define COMMON_READ_KERNEL_PARAMS(TEXTURE_TYPE)     \
-    ushort3 gIndices [[thread_position_in_grid]],   \
-    constant CopyPixelParams &options[[buffer(0)]], \
-    constant uchar *buffer [[buffer(1)]],           \
-    DEST_TEXTURE_PARAMS(TEXTURE_TYPE)
-
-#define COMMON_READ_FUNC_PARAMS        \
-    uint bufferOffset,                 \
-    constant uchar *buffer
-
-#define FORWARD_COMMON_READ_FUNC_PARAMS bufferOffset, buffer
-
-// Params for writing to buffer by coping from texture.
+// Params for writing to buffer by copying from texture.
 // (NOTE: it has additional multisample source texture parameter)
 #define SRC_TEXTURE_PARAMS(TYPE)                             \
     TEXTURE_PARAMS(TYPE, access::read, src),                 \
@@ -102,8 +103,6 @@ struct WritePixelParams
     device uchar *buffer [[buffer(1)]]               \
 
 #define COMMON_WRITE_FUNC_PARAMS(TYPE) \
-    ushort2 gIndices,                  \
-    constant WritePixelParams &options,\
     uint bufferOffset,                 \
     vec<TYPE, 4> color,                \
     device uchar *buffer               \
@@ -112,34 +111,9 @@ struct WritePixelParams
 #define COMMON_WRITE_SINT_FUNC_PARAMS COMMON_WRITE_FUNC_PARAMS(int)
 #define COMMON_WRITE_UINT_FUNC_PARAMS COMMON_WRITE_FUNC_PARAMS(uint)
 
-#define FORWARD_COMMON_WRITE_FUNC_PARAMS gIndices, options, bufferOffset, color, buffer
+#define FORWARD_COMMON_WRITE_FUNC_PARAMS bufferOffset, color, buffer
 
 // clang-format on
-
-// Write to texture code based on texture type:
-template <typename T>
-static inline void textureWrite(ushort3 gIndices,
-                                constant CopyPixelParams &options,
-                                vec<T, 4> color,
-                                DEST_TEXTURE_PARAMS(T))
-{
-    uint3 writeIndices = options.textureOffset + uint3(gIndices);
-    switch (kCopyTextureType)
-    {
-        case kTextureType2D:
-            dstTexture2d.write(color, writeIndices.xy);
-            break;
-        case kTextureType2DArray:
-            dstTexture2dArray.write(color, writeIndices.xy, writeIndices.z);
-            break;
-        case kTextureType3D:
-            dstTexture3d.write(color, writeIndices);
-            break;
-        case kTextureTypeCube:
-            dstTextureCube.write(color, writeIndices.xy, writeIndices.z);
-            break;
-    }
-}
 
 // Read from texture code based on texture type:
 template <typename T>
@@ -176,29 +150,30 @@ static inline vec<T, 4> textureRead(ushort2 gIndices,
 }
 
 // Calculate offset into buffer:
-#define CALC_BUFFER_READ_OFFSET(pixelSize)                               \
-    options.bufferStartOffset + (gIndices.z * options.bufferDepthPitch + \
-                                 gIndices.y * options.bufferRowPitch + gIndices.x * pixelSize)
-
 #define CALC_BUFFER_WRITE_OFFSET(pixelSize) \
     options.bufferStartOffset + (gIndices.y * options.bufferRowPitch + gIndices.x * pixelSize)
 
 // Per format handling code:
-#define READ_FORMAT_SWITCH_CASE(format)                                      \
-    case FormatID::format: {                                                 \
-        auto color = read##format(FORWARD_COMMON_READ_FUNC_PARAMS);          \
-        textureWrite(gIndices, options, color, FORWARD_DEST_TEXTURE_PARAMS); \
-    }                                                                        \
-    break;
+#define READ_BUFFER_FORMAT_SWITCH_CASE(format) \
+  case FormatID::format: { \
+    color = read##format(srcBufferOffset, srcBuffer);          \
+  } \
+  break;
 
-#define WRITE_FORMAT_SWITCH_CASE(format)                                         \
+#define WRITE_BUFFER_FORMAT_SWITCH_CASE(format) \
+  case FormatID::format: { \
+    write##format(dstBufferOffset, color, dstBuffer); \
+  } \
+  break;
+
+#define WRITE_TEXTURE_TO_BUFFER_FORMAT_SWITCH_CASE(format)                                         \
     case FormatID::format: {                                                     \
         auto color = textureRead(gIndices, options, FORWARD_SRC_TEXTURE_PARAMS); \
         write##format(FORWARD_COMMON_WRITE_FUNC_PARAMS);                         \
     }                                                                            \
     break;
 
-#define READ_KERNEL_GUARD                                                       \
+#define COPY_KERNEL_GUARD                                                       \
     if (gIndices.x >= options.copySize.x || gIndices.y >= options.copySize.y || \
         gIndices.z >= options.copySize.z)                                       \
     {                                                                           \
@@ -1323,12 +1298,12 @@ ALIAS_READ_INT_FUNCS(32)
 
 ALIAS_READ_INT_FUNC(R10G10B10A2)
 
-// Copy pixels from buffer to texture
-kernel void readFromBufferToFloatTexture(COMMON_READ_KERNEL_PARAMS(float))
+// Copy pixels from buffer to buffer
+kernel void copyFromFloatBufferToBuffer(COMMON_COPY_KERNEL_PARAMS)
 {
-    READ_KERNEL_GUARD
+    COPY_KERNEL_GUARD
 
-#define SUPPORTED_FORMATS(PROC) \
+    #define SUPPORTED_READ_FORMATS(PROC) \
     PROC(R5G6B5_UNORM)          \
     PROC(R8G8B8A8_UNORM)        \
     PROC(R8G8B8A8_UNORM_SRGB)   \
@@ -1369,21 +1344,70 @@ kernel void readFromBufferToFloatTexture(COMMON_READ_KERNEL_PARAMS(float))
     PROC(R32G32B32_FLOAT)       \
     PROC(R32G32B32A32_FLOAT)
 
-    uint bufferOffset = CALC_BUFFER_READ_OFFSET(options.pixelSize);
+    #define SUPPORTED_WRITE_FORMATS(PROC) \
+    PROC(R5G6B5_UNORM)          \
+    PROC(R8G8B8A8_UNORM)        \
+    PROC(R8G8B8A8_UNORM_SRGB)   \
+    PROC(R8G8B8A8_SNORM)        \
+    PROC(B8G8R8A8_UNORM)        \
+    PROC(B8G8R8A8_UNORM_SRGB)   \
+    PROC(R8G8B8_UNORM)          \
+    PROC(R8G8B8_UNORM_SRGB)     \
+    PROC(R8G8B8_SNORM)          \
+    PROC(L8_UNORM)              \
+    PROC(A8_UNORM)              \
+    PROC(L8A8_UNORM)            \
+    PROC(R5G5B5A1_UNORM)        \
+    PROC(R4G4B4A4_UNORM)        \
+    PROC(R8_UNORM)              \
+    PROC(R8_SNORM)              \
+    PROC(R8G8_UNORM)            \
+    PROC(R8G8_SNORM)            \
+    PROC(R16_FLOAT)             \
+    PROC(R16_SNORM)             \
+    PROC(R16_UNORM)             \
+    PROC(A16_FLOAT)             \
+    PROC(L16_FLOAT)             \
+    PROC(L16A16_FLOAT)          \
+    PROC(R16G16_FLOAT)          \
+    PROC(R16G16_SNORM)          \
+    PROC(R16G16_UNORM)          \
+    PROC(R16G16B16A16_FLOAT)    \
+    PROC(R16G16B16A16_SNORM)    \
+    PROC(R16G16B16A16_UNORM)    \
+    PROC(R32_FLOAT)             \
+    PROC(A32_FLOAT)             \
+    PROC(L32_FLOAT)             \
+    PROC(L32A32_FLOAT)          \
+    PROC(R32G32_FLOAT)          \
+    PROC(R32G32B32A32_FLOAT)
 
-    switch (kCopyFormatType)
+    uint srcBufferOffset = options.srcStartOffset + (gIndices.z * options.srcDepthPitch +
+                                 gIndices.y * options.srcRowPitch + gIndices.x * options.srcPixelSize);
+    uint dstBufferOffset = options.dstStartOffset + (gIndices.z * options.dstDepthPitch +
+                                 gIndices.y * options.dstRowPitch + gIndices.x * options.dstPixelSize);
+
+    float4 color;
+
+    switch (kCopySrcFormatType)
     {
-        SUPPORTED_FORMATS(READ_FORMAT_SWITCH_CASE)
+        SUPPORTED_READ_FORMATS(READ_BUFFER_FORMAT_SWITCH_CASE)
     }
 
-#undef SUPPORTED_FORMATS
+    switch (kCopyDstFormatType)
+    {
+        SUPPORTED_WRITE_FORMATS(WRITE_BUFFER_FORMAT_SWITCH_CASE)
+    }
+
+#undef SUPPORTED_READ_FORMATS
+#undef SUPPORTED_WRITE_FORMATS
 }
 
-kernel void readFromBufferToIntTexture(COMMON_READ_KERNEL_PARAMS(int))
+kernel void copyFromIntBufferToBuffer(COMMON_COPY_KERNEL_PARAMS)
 {
-    READ_KERNEL_GUARD
+    COPY_KERNEL_GUARD
 
-#define SUPPORTED_FORMATS(PROC) \
+    #define SUPPORTED_READ_FORMATS(PROC) \
     PROC(R8_SINT)               \
     PROC(R8G8_SINT)             \
     PROC(R8G8B8_SINT)           \
@@ -1395,23 +1419,45 @@ kernel void readFromBufferToIntTexture(COMMON_READ_KERNEL_PARAMS(int))
     PROC(R32_SINT)              \
     PROC(R32G32_SINT)           \
     PROC(R32G32B32_SINT)        \
+    PROC(R32G32B32A32_SINT)     \
+
+    #define SUPPORTED_WRITE_FORMATS(PROC) \
+    PROC(R8_SINT)               \
+    PROC(R8G8_SINT)             \
+    PROC(R8G8B8A8_SINT)         \
+    PROC(R16_SINT)              \
+    PROC(R16G16_SINT)           \
+    PROC(R16G16B16A16_SINT)     \
+    PROC(R32_SINT)              \
+    PROC(R32G32_SINT)           \
     PROC(R32G32B32A32_SINT)
 
-    uint bufferOffset = CALC_BUFFER_READ_OFFSET(options.pixelSize);
+    uint srcBufferOffset = options.srcStartOffset + (gIndices.z * options.srcDepthPitch +
+                                 gIndices.y * options.srcRowPitch + gIndices.x * options.srcPixelSize);
+    uint dstBufferOffset = options.dstStartOffset + (gIndices.z * options.dstDepthPitch +
+                                 gIndices.y * options.dstRowPitch + gIndices.x * options.dstPixelSize);
 
-    switch (kCopyFormatType)
+    int4 color;
+
+    switch (kCopySrcFormatType)
     {
-        SUPPORTED_FORMATS(READ_FORMAT_SWITCH_CASE)
+        SUPPORTED_READ_FORMATS(READ_BUFFER_FORMAT_SWITCH_CASE)
     }
 
-#undef SUPPORTED_FORMATS
+    switch (kCopyDstFormatType)
+    {
+        SUPPORTED_WRITE_FORMATS(WRITE_BUFFER_FORMAT_SWITCH_CASE)
+    }
+
+#undef SUPPORTED_READ_FORMATS
+#undef SUPPORTED_WRITE_FORMATS
 }
 
-kernel void readFromBufferToUIntTexture(COMMON_READ_KERNEL_PARAMS(uint))
+kernel void copyFromUIntBufferToBuffer(COMMON_COPY_KERNEL_PARAMS)
 {
-    READ_KERNEL_GUARD
+    COPY_KERNEL_GUARD
 
-#define SUPPORTED_FORMATS(PROC) \
+    #define SUPPORTED_READ_FORMATS(PROC) \
     PROC(R8_UINT)               \
     PROC(R8G8_UINT)             \
     PROC(R8G8B8_UINT)           \
@@ -1425,14 +1471,36 @@ kernel void readFromBufferToUIntTexture(COMMON_READ_KERNEL_PARAMS(uint))
     PROC(R32G32B32_UINT)        \
     PROC(R32G32B32A32_UINT)
 
-    uint bufferOffset = CALC_BUFFER_READ_OFFSET(options.pixelSize);
+    #define SUPPORTED_WRITE_FORMATS(PROC) \
+    PROC(R8_UINT)               \
+    PROC(R8G8_UINT)             \
+    PROC(R8G8B8A8_UINT)         \
+    PROC(R16_UINT)              \
+    PROC(R16G16_UINT)           \
+    PROC(R16G16B16A16_UINT)     \
+    PROC(R32_UINT)              \
+    PROC(R32G32_UINT)           \
+    PROC(R32G32B32A32_UINT)
 
-    switch (kCopyFormatType)
+    uint srcBufferOffset = options.srcStartOffset + (gIndices.z * options.srcDepthPitch +
+                                 gIndices.y * options.srcRowPitch + gIndices.x * options.srcPixelSize);
+    uint dstBufferOffset = options.dstStartOffset + (gIndices.z * options.dstDepthPitch +
+                                 gIndices.y * options.dstRowPitch + gIndices.x * options.dstPixelSize);
+
+    uint4 color;
+
+    switch (kCopySrcFormatType)
     {
-        SUPPORTED_FORMATS(READ_FORMAT_SWITCH_CASE)
+        SUPPORTED_READ_FORMATS(READ_BUFFER_FORMAT_SWITCH_CASE)
     }
 
-#undef SUPPORTED_FORMATS
+    switch (kCopyDstFormatType)
+    {
+        SUPPORTED_WRITE_FORMATS(WRITE_BUFFER_FORMAT_SWITCH_CASE)
+    }
+
+#undef SUPPORTED_READ_FORMATS
+#undef SUPPORTED_WRITE_FORMATS
 }
 
 // Copy pixels from texture to buffer
@@ -1480,9 +1548,9 @@ kernel void writeFromFloatTextureToBuffer(COMMON_WRITE_KERNEL_PARAMS(float))
 
     uint bufferOffset = CALC_BUFFER_WRITE_OFFSET(options.pixelSize);
 
-    switch (kCopyFormatType)
+    switch (kCopySrcFormatType)
     {
-        SUPPORTED_FORMATS(WRITE_FORMAT_SWITCH_CASE)
+        SUPPORTED_FORMATS(WRITE_TEXTURE_TO_BUFFER_FORMAT_SWITCH_CASE)
     }
 
 #undef SUPPORTED_FORMATS
@@ -1505,9 +1573,9 @@ kernel void writeFromIntTextureToBuffer(COMMON_WRITE_KERNEL_PARAMS(int))
 
     uint bufferOffset = CALC_BUFFER_WRITE_OFFSET(options.pixelSize);
 
-    switch (kCopyFormatType)
+    switch (kCopySrcFormatType)
     {
-        SUPPORTED_FORMATS(WRITE_FORMAT_SWITCH_CASE)
+        SUPPORTED_FORMATS(WRITE_TEXTURE_TO_BUFFER_FORMAT_SWITCH_CASE)
     }
 
 #undef SUPPORTED_FORMATS
@@ -1530,9 +1598,9 @@ kernel void writeFromUIntTextureToBuffer(COMMON_WRITE_KERNEL_PARAMS(uint))
 
     uint bufferOffset = CALC_BUFFER_WRITE_OFFSET(options.pixelSize);
 
-    switch (kCopyFormatType)
+    switch (kCopySrcFormatType)
     {
-        SUPPORTED_FORMATS(WRITE_FORMAT_SWITCH_CASE)
+        SUPPORTED_FORMATS(WRITE_TEXTURE_TO_BUFFER_FORMAT_SWITCH_CASE)
     }
 
 #undef SUPPORTED_FORMATS
@@ -1633,7 +1701,7 @@ static inline void convertToFloatVertexFormat(uint index,
     }                                                      \
     break;
 
-    switch (kCopyFormatType)
+    switch (kCopySrcFormatType)
     {
         SUPPORTED_FORMATS(COMVERT_FLOAT_VERTEX_SWITCH_CASE)
     }

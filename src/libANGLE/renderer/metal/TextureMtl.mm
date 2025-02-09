@@ -941,10 +941,7 @@ void TextureMtl::deallocateNativeStorage(bool keepImages, bool keepSamplerStateA
         }
     }
 
-    for (mtl::TextureRef &view : mLevelViewsWithinBaseMax)
-    {
-        view.reset();
-    }
+    mLevelViewsWithinBaseMax.reset();
 
     if (!keepSamplerStateAndFormat)
     {
@@ -960,8 +957,8 @@ angle::Result TextureMtl::ensureNativeStorageCreated(const gl::Context *context)
         return angle::Result::Continue;
     }
 
-    // This should not be called from immutable texture.
-    ASSERT(!isImmutableOrPBuffer());
+    // This should not be called from immutable texture unless we need shader write usage.
+    ASSERT(!isImmutableOrPBuffer() || mNeedShaderWriteUsage);
     ASSERT(mState.getType() != gl::TextureType::_2DMultisample);
     ASSERT(mState.getType() != gl::TextureType::_2DMultisampleArray);
 
@@ -977,9 +974,16 @@ angle::Result TextureMtl::ensureNativeStorageCreated(const gl::Context *context)
 
     ANGLE_TRY(createNativeStorage(context, mState.getType(), mips, 0, desc.size));
 
-    // Transfer data from defined images to actual texture object
-    int numCubeFaces = static_cast<int>(mNativeTextureStorage->cubeFaces());
-    for (int face = 0; face < numCubeFaces; ++face)
+    transferImagesToNativeStorage(contextMtl);
+
+    return angle::Result::Continue;
+}
+
+void TextureMtl::transferImagesToNativeStorage(ContextMtl *contextMtl)
+{
+    uint32_t numCubeFaces = mNativeTextureStorage->cubeFaces();
+    uint32_t mips         = mNativeTextureStorage->mipmapLevels();
+    for (uint32_t face = 0; face < numCubeFaces; ++face)
     {
         for (mtl::MipmapNativeLevel actualMip = mtl::kZeroNativeMipLevel; actualMip.get() < mips;
              ++actualMip)
@@ -1008,8 +1012,6 @@ angle::Result TextureMtl::ensureNativeStorageCreated(const gl::Context *context)
             }
         }
     }
-
-    return angle::Result::Continue;
 }
 
 angle::Result TextureMtl::createNativeStorage(const gl::Context *context,
@@ -1023,38 +1025,40 @@ angle::Result TextureMtl::createNativeStorage(const gl::Context *context,
 
     // Create actual texture object:
     mSlices              = 1;
+    bool renderTargetOnly = false;
     bool allowFormatView = mFormat.hasDepthAndStencilBits() ||
                            needsFormatViewForPixelLocalStorage(
                                contextMtl->getDisplay()->getNativePixelLocalStorageOptions());
+    bool allowShaderWrite = mNeedShaderWriteUsage;
     mtl::TextureRef nativeTextureStorage;
     switch (type)
     {
         case gl::TextureType::_2D:
-            ANGLE_TRY(mtl::Texture::Make2DTexture(
-                contextMtl, mFormat, size.width, size.height, mips,
-                /** renderTargetOnly */ false, allowFormatView, &nativeTextureStorage));
+            ANGLE_TRY(mtl::Texture::Make2DTexture(contextMtl, mFormat, size.width, size.height,
+                                                  mips, renderTargetOnly, allowFormatView,
+                                                  allowShaderWrite, &nativeTextureStorage));
             break;
         case gl::TextureType::CubeMap:
             mSlices = 6;
             ANGLE_TRY(mtl::Texture::MakeCubeTexture(contextMtl, mFormat, size.width, mips,
-                                                    /** renderTargetOnly */ false, allowFormatView,
-                                                    &nativeTextureStorage));
+                                                    renderTargetOnly, allowFormatView,
+                                                    allowShaderWrite, &nativeTextureStorage));
             break;
         case gl::TextureType::_3D:
             ANGLE_TRY(mtl::Texture::Make3DTexture(
-                contextMtl, mFormat, size.width, size.height, size.depth, mips,
-                /** renderTargetOnly */ false, allowFormatView, &nativeTextureStorage));
+                contextMtl, mFormat, size.width, size.height, size.depth, mips, renderTargetOnly,
+                allowFormatView, allowShaderWrite, &nativeTextureStorage));
             break;
         case gl::TextureType::_2DArray:
             mSlices = size.depth;
             ANGLE_TRY(mtl::Texture::Make2DArrayTexture(
-                contextMtl, mFormat, size.width, size.height, mips, mSlices,
-                /** renderTargetOnly */ false, allowFormatView, &nativeTextureStorage));
+                contextMtl, mFormat, size.width, size.height, mips, mSlices, renderTargetOnly,
+                allowFormatView, allowShaderWrite, &nativeTextureStorage));
             break;
         case gl::TextureType::_2DMultisample:
-            ANGLE_TRY(mtl::Texture::Make2DMSTexture(
-                contextMtl, mFormat, size.width, size.height, samples,
-                /** renderTargetOnly */ false, allowFormatView, &nativeTextureStorage));
+            ANGLE_TRY(mtl::Texture::Make2DMSTexture(contextMtl, mFormat, size.width, size.height,
+                                                    samples, renderTargetOnly, allowFormatView,
+                                                    allowShaderWrite, &nativeTextureStorage));
             break;
         default:
             UNREACHABLE();
@@ -1165,10 +1169,7 @@ angle::Result TextureMtl::onBaseMaxLevelsChanged(const gl::Context *context)
         ANGLE_TRY(createViewFromBaseToMaxLevel());
         // Invalidate base-max per level views so that they can be recreated
         // in generateMipmap()
-        for (mtl::TextureRef &view : mLevelViewsWithinBaseMax)
-        {
-            view.reset();
-        }
+        mLevelViewsWithinBaseMax.reset();
         return angle::Result::Continue;
     }
 
@@ -1227,10 +1228,14 @@ angle::Result TextureMtl::ensureImageCreated(const gl::Context *context,
 angle::Result TextureMtl::ensureLevelViewsWithinBaseMaxCreated()
 {
     ASSERT(mViewFromBaseToMaxLevel);
+    if (!mLevelViewsWithinBaseMax)
+    {
+        mLevelViewsWithinBaseMax.emplace();
+    }
     for (mtl::MipmapNativeLevel mip = mtl::kZeroNativeMipLevel;
          mip.get() < mViewFromBaseToMaxLevel->mipmapLevels(); ++mip)
     {
-        if (mLevelViewsWithinBaseMax[mip])
+        if ((*mLevelViewsWithinBaseMax)[mip])
         {
             continue;
         }
@@ -1241,11 +1246,11 @@ angle::Result TextureMtl::ensureLevelViewsWithinBaseMaxCreated()
             mTexImageDefs[0][mipGLLevel].image)
         {
             // Reuse texture image view.
-            mLevelViewsWithinBaseMax[mip] = mTexImageDefs[0][mipGLLevel].image;
+            (*mLevelViewsWithinBaseMax)[mip] = mTexImageDefs[0][mipGLLevel].image;
         }
         else
         {
-            mLevelViewsWithinBaseMax[mip] = mNativeTextureStorage->createMipView(mipGLLevel);
+            (*mLevelViewsWithinBaseMax)[mip] = mNativeTextureStorage->createMipView(mipGLLevel);
         }
     }
     return angle::Result::Continue;
@@ -1264,10 +1269,10 @@ mtl::TextureRef TextureMtl::createImageViewFromTextureStorage(GLuint cubeFaceOrZ
         if (mViewFromBaseToMaxLevel->isGLLevelSupported(glLevel))
         {
             mtl::MipmapNativeLevel nativeLevel = mViewFromBaseToMaxLevel->getNativeLevel(glLevel);
-            if (mLevelViewsWithinBaseMax[nativeLevel])
+            if (mLevelViewsWithinBaseMax && (*mLevelViewsWithinBaseMax)[nativeLevel])
             {
                 // Reuse the native level view
-                image = mLevelViewsWithinBaseMax[nativeLevel];
+                image = (*mLevelViewsWithinBaseMax)[nativeLevel];
             }
         }
 
@@ -1677,9 +1682,11 @@ angle::Result TextureMtl::generateMipmap(const gl::Context *context)
     {
         // http://anglebug.com/42263496.
         // Use compute for 3D mipmap generation.
+        mNeedShaderWriteUsage = true;
+        ANGLE_TRY(respecifyImageForShaderWriteIfNeeded(context));
         ANGLE_TRY(ensureLevelViewsWithinBaseMaxCreated());
         ANGLE_TRY(contextMtl->getDisplay()->getUtils().generateMipmapCS(
-            contextMtl, *mViewFromBaseToMaxLevel, sRGB, &mLevelViewsWithinBaseMax));
+            contextMtl, *mViewFromBaseToMaxLevel, sRGB, &*mLevelViewsWithinBaseMax));
     }
     else if (!avoidGPUPath && caps.filterable && caps.colorRenderable)
     {
@@ -1834,7 +1841,9 @@ angle::Result TextureMtl::getAttachmentRenderTarget(const gl::Context *context,
                                                     GLsizei samples,
                                                     FramebufferAttachmentRenderTarget **rtOut)
 {
+    ANGLE_TRY(respecifyImageForShaderWriteIfNeeded(context));
     ANGLE_TRY(ensureNativeStorageCreated(context));
+    ANGLE_TRY(ensureSamplerStateCreated(context));
 
     ContextMtl *contextMtl = mtl::GetImpl(context);
     ANGLE_CHECK(contextMtl, mNativeTextureStorage, gl::err::kInternalError, GL_INVALID_OPERATION);
@@ -1885,16 +1894,18 @@ angle::Result TextureMtl::syncState(const gl::Context *context,
             case gl::Texture::DIRTY_BIT_SWIZZLE_BLUE:
             case gl::Texture::DIRTY_BIT_SWIZZLE_ALPHA:
             case gl::Texture::DIRTY_BIT_DEPTH_STENCIL_TEXTURE_MODE:
-            {
                 // Recreate swizzle/stencil view.
                 mSwizzleStencilSamplingView = nullptr;
-            }
-            break;
+                break;
+            case gl::Texture::DIRTY_BIT_BOUND_AS_IMAGE:
+                mNeedShaderWriteUsage = true;
+                break;
             default:
                 break;
         }
     }
 
+    ANGLE_TRY(respecifyImageForShaderWriteIfNeeded(context));
     ANGLE_TRY(ensureNativeStorageCreated(context));
     ANGLE_TRY(ensureSamplerStateCreated(context));
 
@@ -2023,6 +2034,61 @@ angle::Result TextureMtl::bindToShaderImage(const gl::Context *context,
     return angle::Result::Continue;
 }
 
+angle::Result TextureMtl::respecifyImageForShaderWriteIfNeeded(const gl::Context *context)
+{
+    if (!mNeedShaderWriteUsage || !mNativeTextureStorage ||
+        mNativeTextureStorage->getNativeTexture()->isShaderWritable())
+    {
+        return angle::Result::Continue;
+    }
+
+    ContextMtl *contextMtl = mtl::GetImpl(context);
+
+    // Tell the context to rebind textures.
+    contextMtl->invalidateCurrentTextures();
+
+    // Store the old storage.
+    std::unique_ptr<NativeTextureWrapperWithViewSupport> oldStorage =
+        std::move(mNativeTextureStorage);
+
+    bool hasMipmapLevelViews = !!mLevelViewsWithinBaseMax;
+
+    deallocateNativeStorage(/*keepImages=*/true, /*keepSamplerStateAndFormat=*/true);
+
+    // Set depth to arrayLength as expected by createNativeStorage if texture is a texture array.
+    gl::Extents sizeWithArrayLength = oldStorage->sizeAt0();
+    if (mState.getType() == gl::TextureType::_2DArray)
+    {
+        sizeWithArrayLength.depth = oldStorage->arrayLength();
+    }
+
+    // Create new storage, allowing shader writes.
+    ANGLE_TRY(createNativeStorage(context, mState.getType(), oldStorage->mipmapLevels(),
+                                  mState.getSamples(), sizeWithArrayLength));
+
+    // Copy the data.
+    mtl::BlitCommandEncoder *blitEncoder = GetBlitCommandEncoderForResources(
+        contextMtl,
+        {oldStorage->getNativeTexture().get(), mNativeTextureStorage->getNativeTexture().get()});
+
+    // First copy the native storage.
+    blitEncoder->copyTexture(*oldStorage, 0, mtl::MipmapNativeLevel(0), *mNativeTextureStorage, 0,
+                             mtl::MipmapNativeLevel(0), oldStorage->cubeFacesOrArrayLength(),
+                             oldStorage->mipmapLevels());
+
+    // Then transfer any images that were not copied to the native storage yet.
+    transferImagesToNativeStorage(contextMtl);
+
+    if (hasMipmapLevelViews)
+    {
+        ANGLE_TRY(ensureLevelViewsWithinBaseMaxCreated());
+    }
+
+    contextMtl->endEncoding(/*forceSaveRenderPassContent=*/true);
+
+    return angle::Result::Continue;
+}
+
 angle::Result TextureMtl::redefineImage(const gl::Context *context,
                                         const gl::ImageIndex &index,
                                         const mtl::Format &mtlFormat,
@@ -2066,27 +2132,29 @@ angle::Result TextureMtl::redefineImage(const gl::Context *context,
     else
     {
         imageDef.formatID    = mtlFormat.intendedFormatId;
+        bool renderTargetOnly = false;
         bool allowFormatView = mFormat.hasDepthAndStencilBits() ||
                                needsFormatViewForPixelLocalStorage(
                                    contextMtl->getDisplay()->getNativePixelLocalStorageOptions());
+        bool allowShaderWrite = mNeedShaderWriteUsage;
         // Create image to hold texture's data at this level & slice:
         switch (index.getType())
         {
             case gl::TextureType::_2D:
             case gl::TextureType::CubeMap:
                 ANGLE_TRY(mtl::Texture::Make2DTexture(
-                    contextMtl, mtlFormat, size.width, size.height, 1,
-                    /** renderTargetOnly */ false, allowFormatView, &imageDef.image));
+                    contextMtl, mtlFormat, size.width, size.height, 1, renderTargetOnly,
+                    allowFormatView, allowShaderWrite, &imageDef.image));
                 break;
             case gl::TextureType::_3D:
                 ANGLE_TRY(mtl::Texture::Make3DTexture(
-                    contextMtl, mtlFormat, size.width, size.height, size.depth, 1,
-                    /** renderTargetOnly */ false, allowFormatView, &imageDef.image));
+                    contextMtl, mtlFormat, size.width, size.height, size.depth, 1, renderTargetOnly,
+                    allowFormatView, allowShaderWrite, &imageDef.image));
                 break;
             case gl::TextureType::_2DArray:
                 ANGLE_TRY(mtl::Texture::Make2DArrayTexture(
-                    contextMtl, mtlFormat, size.width, size.height, 1, size.depth,
-                    /** renderTargetOnly */ false, allowFormatView, &imageDef.image));
+                    contextMtl, mtlFormat, size.width, size.height, 1, size.depth, renderTargetOnly,
+                    allowFormatView, allowShaderWrite, &imageDef.image));
                 break;
             default:
                 UNREACHABLE();
@@ -2409,6 +2477,7 @@ angle::Result TextureMtl::convertAndSetPerSliceSubImage(const gl::Context *conte
             params.bufferDepthPitch  = static_cast<uint32_t>(pixelsDepthPitch);
             params.texture           = image;
             params.textureArea       = mtl::MTLRegionToGLBox(mtlArea);
+            params.slice             = slice;
 
             // If texture is not array, slice must be zero, if texture is array, mtlArea.origin.z
             // must be zero.
@@ -2416,12 +2485,9 @@ angle::Result TextureMtl::convertAndSetPerSliceSubImage(const gl::Context *conte
             // array textures, and z layer of mtlArea.origin is only used for 3D textures.
             ASSERT(slice == 0 || params.textureArea.z == 0);
 
-            // For mtl::RenderUtils we convert to OpenGL convention: z layer is used as either array
-            // texture's slice or 3D texture's layer index.
-            params.textureArea.z += slice;
-
+            const angle::Format &dstFormat = angle::Format::Get(mFormat.actualFormatId);
             ANGLE_TRY(contextMtl->getDisplay()->getUtils().unpackPixelsFromBufferToTexture(
-                contextMtl, pixelsAngleFormat, params));
+                contextMtl, pixelsAngleFormat, dstFormat, params));
         }
     }  // if (unpackBuffer)
     else
