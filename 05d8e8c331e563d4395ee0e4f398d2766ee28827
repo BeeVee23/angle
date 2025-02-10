@@ -34,6 +34,24 @@
       "parentUuid": "995ffc61_441b6d89",
       "revId": "05d8e8c331e563d4395ee0e4f398d2766ee28827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b94c655_86cd244c",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-02-10T21:08:57Z",
+      "side": 1,
+      "message": "After a bit more digging, this was actually due to a bug in one of my other CLs. Reverted.\n\nGood catch.",
+      "parentUuid": "6f36684f_6b3d5c74",
+      "revId": "05d8e8c331e563d4395ee0e4f398d2766ee28827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
