@@ -86,6 +86,24 @@
       "parentUuid": "59dd3785_333faa34",
       "revId": "0258cf3d495c74435129971ed80a6ef93f334caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa5c6cd_2aba30ec",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-10T19:48:04Z",
+      "side": 1,
+      "message": "Acknowledged, I don\u0027t feel too strongly about it. Just FYI, the reason I don\u0027t like it is that before this change, `outIndices` had an invariant; it always points to the \"next index to be written\". This change breaks the invariant. Obviously the ++ is useless here at this point in the current code, but the compiler optimizes it out anyway. I.e. there\u0027s no perf gain, but the code logic was easier to maintain because of that invariant. FWIW, we have this sort of pattern in a number of other places too.",
+      "parentUuid": "82f28b58_3b0a4c17",
+      "revId": "0258cf3d495c74435129971ed80a6ef93f334caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
