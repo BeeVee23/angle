@@ -16,6 +16,24 @@
       "message": "Hi Kimmo, I\u0027m curious how exactly you\u0027re compiling without GetProcAddress. If I simply remove the egl_stubs_getprocaddress_autogen.cpp from build, it fails link because eglGetProcAddress (ELG_GetProcAddress to be precise) references `egl::GetProcAddress`...\n\nIs this change perhaps missing a stub for that function in that case, or maybe you achieve this via some other build configuration?",
       "revId": "49e2b5e23215b531e64f797c51471d4e8970b6ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cd19c4_9e35e092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-02-10T11:58:09Z",
+      "side": 1,
+      "message": "You are right, there is some invention to be done how to handle that part nicely. In a local WebKit build I have a #if 0 for the case, still.\nI didn\u0027t want to modify that layer in this commit..",
+      "parentUuid": "95016483_bd5ec2b2",
+      "revId": "49e2b5e23215b531e64f797c51471d4e8970b6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
