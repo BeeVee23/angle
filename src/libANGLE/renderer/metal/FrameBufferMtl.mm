@@ -106,7 +106,8 @@ angle::Result Copy2DTextureSlice0Level0ToTempTexture(const gl::Context *context,
     mtl::TextureRef tempTexture;
     ANGLE_TRY(mtl::Texture::Make2DTexture(contextMtl, format, srcTexture->widthAt0(),
                                           srcTexture->heightAt0(), srcTexture->mipmapLevels(),
-                                          false, true, &tempTexture));
+                                          /*renderTargetOnly=*/false, /*allowFormatView=*/true,
+                                          /*allowShaderWrite=*/false, &tempTexture));
 
     auto *blitEncoder = contextMtl->getBlitCommandEncoder();
     blitEncoder->copyTexture(srcTexture,

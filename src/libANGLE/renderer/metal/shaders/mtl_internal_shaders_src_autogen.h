@@ -1325,7 +1325,8 @@ enum
 }
 
 using namespace rx::mtl_shader;
-constant int kCopyFormatType [[function_constant(10)]];
+constant int kCopySrcFormatType [[function_constant(10)]];
+constant int kCopyDstFormatType [[function_constant(11)]];
 constant int kCopyTextureType [[function_constant(20)]];
 constant bool kCopyTextureType2D = kCopyTextureType == kTextureType2D;
 constant bool kCopyTextureType2DArray = kCopyTextureType == kTextureType2DArray;
@@ -1335,11 +1336,14 @@ constant bool kCopyTextureType3D = kCopyTextureType == kTextureType3D;
 struct CopyPixelParams
 {
     uint3 copySize;
-    uint3 textureOffset;
-    uint bufferStartOffset;
-    uint pixelSize;
-    uint bufferRowPitch;
-    uint bufferDepthPitch;
+    uint srcStartOffset;
+    uint srcPixelSize;
+    uint srcRowPitch;
+    uint srcDepthPitch;
+    uint dstStartOffset;
+    uint dstPixelSize;
+    uint dstRowPitch;
+    uint dstDepthPitch;
 };
 struct WritePixelParams
 {
@@ -1352,29 +1356,6 @@ struct WritePixelParams
     uint textureLayer;
     bool reverseTextureRowOrder;
 };
-template <typename T>
-static inline void textureWrite(ushort3 gIndices,
-                                constant CopyPixelParams &options,
-                                vec<T, 4> color,
-                                texture2d<T, access::write> dstTexture2d [[texture(0), function_constant(kCopyTextureType2D)]], texture2d_array<T, access::write> dstTexture2dArray [[texture(0), function_constant(kCopyTextureType2DArray)]], texture3d<T, access::write> dstTexture3d [[texture(0), function_constant(kCopyTextureType3D)]], texturecube<T, access::write> dstTextureCube [[texture(0), function_constant(kCopyTextureTypeCube)]])
-{
-    uint3 writeIndices = options.textureOffset + uint3(gIndices);
-    switch (kCopyTextureType)
-    {
-        case kTextureType2D:
-            dstTexture2d.write(color, writeIndices.xy);
-            break;
-        case kTextureType2DArray:
-            dstTexture2dArray.write(color, writeIndices.xy, writeIndices.z);
-            break;
-        case kTextureType3D:
-            dstTexture3d.write(color, writeIndices);
-            break;
-        case kTextureTypeCube:
-            dstTextureCube.write(color, writeIndices.xy, writeIndices.z);
-            break;
-    }
-}
 template <typename T>
 static inline vec<T, 4> textureRead(ushort2 gIndices,
                                     constant WritePixelParams &options,
@@ -1417,7 +1398,7 @@ static inline float4 readR5G6B5_UNORM(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeR5G6B5_UNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR5G6B5_UNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     ushort dst = shiftData<5, 11>(floatToNormalized<5, ushort>(color.r)) |
                  shiftData<6, 5>(floatToNormalized<6, ushort>(color.g)) |
@@ -1434,7 +1415,7 @@ static inline float4 readR4G4B4A4_UNORM(uint bufferOffset, constant uchar *buffe
     color.a = normalizedToFloat<4>(getShiftedData<4, 0>(src));
     return color;
 }
-static inline void writeR4G4B4A4_UNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR4G4B4A4_UNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     ushort dst = shiftData<4, 12>(floatToNormalized<4, ushort>(color.r)) |
                  shiftData<4, 8>(floatToNormalized<4, ushort>(color.g)) |
@@ -1453,7 +1434,7 @@ static inline float4 readR5G5B5A1_UNORM(uint bufferOffset, constant uchar *buffe
     color.a = normalizedToFloat<1>(getShiftedData<1, 0>(src));
     return color;
 }
-static inline void writeR5G5B5A1_UNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR5G5B5A1_UNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     ushort dst = shiftData<5, 11>(floatToNormalized<5, ushort>(color.r)) |
                  shiftData<5, 6>(floatToNormalized<5, ushort>(color.g)) |
@@ -1504,7 +1485,7 @@ static inline float4 readR8G8B8A8(uint bufferOffset, constant uchar *buffer, boo
     }
     return color;
 }
-static inline void writeR8G8B8A8(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer, bool isSRGB)
+static inline void writeR8G8B8A8(uint bufferOffset, vec<float, 4> color, device uchar *buffer, bool isSRGB)
 {
     uint dst;
     if (isSRGB)
@@ -1530,7 +1511,7 @@ static inline float4 readR8G8B8(uint bufferOffset, constant uchar *buffer, bool 
     }
     return color;
 }
-static inline void writeR8G8B8(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer, bool isSRGB)
+static inline void writeR8G8B8(uint bufferOffset, vec<float, 4> color, device uchar *buffer, bool isSRGB)
 {
     color.a = 1.0;
     uint dst;
@@ -1551,7 +1532,7 @@ static inline float4 readR8G8B8A8_SNORM(uint bufferOffset, constant uchar *buffe
     color = unpack_snorm4x8_to_float(src);
     return color;
 }
-static inline void writeR8G8B8A8_SNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR8G8B8A8_SNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     uint dst = pack_float_to_snorm4x8(color);
     intToBytes(dst, bufferOffset, buffer);
@@ -1565,7 +1546,7 @@ static inline float4 readR8G8B8_SNORM(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeR8G8B8_SNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR8G8B8_SNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     uint dst = pack_float_to_snorm4x8(color);
     int24bitToBytes(dst, bufferOffset, buffer);
@@ -1574,51 +1555,51 @@ static inline float4 readR8G8B8A8_UNORM(uint bufferOffset, constant uchar *buffe
 {
     return readR8G8B8A8(bufferOffset, buffer, false);
 }
-static inline void writeR8G8B8A8_UNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR8G8B8A8_UNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
-    return writeR8G8B8A8(gIndices, options, bufferOffset, color, buffer, false);
+    return writeR8G8B8A8(bufferOffset, color, buffer, false);
 }
 static inline float4 readR8G8B8A8_UNORM_SRGB(uint bufferOffset, constant uchar *buffer)
 {
     return readR8G8B8A8(bufferOffset, buffer, true);
 }
-static inline void writeR8G8B8A8_UNORM_SRGB(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR8G8B8A8_UNORM_SRGB(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
-    return writeR8G8B8A8(gIndices, options, bufferOffset, color, buffer, true);
+    return writeR8G8B8A8(bufferOffset, color, buffer, true);
 }
 static inline float4 readB8G8R8A8_UNORM(uint bufferOffset, constant uchar *buffer)
 {
     return readR8G8B8A8(bufferOffset, buffer, false).bgra;
 }
-static inline void writeB8G8R8A8_UNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeB8G8R8A8_UNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     color.rgba = color.bgra;
-    return writeR8G8B8A8(gIndices, options, bufferOffset, color, buffer, false);
+    return writeR8G8B8A8(bufferOffset, color, buffer, false);
 }
 static inline float4 readB8G8R8A8_UNORM_SRGB(uint bufferOffset, constant uchar *buffer)
 {
     return readR8G8B8A8(bufferOffset, buffer, true).bgra;
 }
-static inline void writeB8G8R8A8_UNORM_SRGB(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeB8G8R8A8_UNORM_SRGB(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     color.rgba = color.bgra;
-    return writeR8G8B8A8(gIndices, options, bufferOffset, color, buffer, true);
+    return writeR8G8B8A8(bufferOffset, color, buffer, true);
 }
 static inline float4 readR8G8B8_UNORM(uint bufferOffset, constant uchar *buffer)
 {
     return readR8G8B8(bufferOffset, buffer, false);
 }
-static inline void writeR8G8B8_UNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR8G8B8_UNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
-    return writeR8G8B8(gIndices, options, bufferOffset, color, buffer, false);
+    return writeR8G8B8(bufferOffset, color, buffer, false);
 }
 static inline float4 readR8G8B8_UNORM_SRGB(uint bufferOffset, constant uchar *buffer)
 {
     return readR8G8B8(bufferOffset, buffer, true);
 }
-static inline void writeR8G8B8_UNORM_SRGB(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR8G8B8_UNORM_SRGB(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
-    return writeR8G8B8(gIndices, options, bufferOffset, color, buffer, true);
+    return writeR8G8B8(bufferOffset, color, buffer, true);
 }
 static inline float4 readL8_UNORM(uint bufferOffset, constant uchar *buffer)
 {
@@ -1627,11 +1608,11 @@ static inline float4 readL8_UNORM(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeL8_UNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeL8_UNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = floatToNormalized<uchar>(color.r);
 }
-static inline void writeA8_UNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeA8_UNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = floatToNormalized<uchar>(color.a);
 }
@@ -1642,7 +1623,7 @@ static inline float4 readL8A8_UNORM(uint bufferOffset, constant uchar *buffer)
     color.a = normalizedToFloat<uchar>(buffer[bufferOffset + 1]);
     return color;
 }
-static inline void writeL8A8_UNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeL8A8_UNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = floatToNormalized<uchar>(color.r);
     buffer[bufferOffset + 1] = floatToNormalized<uchar>(color.a);
@@ -1655,7 +1636,7 @@ static inline float4 readR8_UNORM(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeR8_UNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR8_UNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = floatToNormalized<uchar>(color.r);
 }
@@ -1667,7 +1648,7 @@ static inline float4 readR8_SNORM(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeR8_SNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR8_SNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = as_type<uchar>(floatToNormalized<char>(color.r));
 }
@@ -1679,7 +1660,7 @@ static inline int4 readR8_SINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR8_SINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<int, 4> color, device uchar *buffer)
+static inline void writeR8_SINT(uint bufferOffset, vec<int, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = static_cast<uchar>(color.r);
 }
@@ -1691,7 +1672,7 @@ static inline uint4 readR8_UINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR8_UINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
+static inline void writeR8_UINT(uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = static_cast<uchar>(color.r);
 }
@@ -1704,7 +1685,7 @@ static inline float4 readR8G8_UNORM(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeR8G8_UNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR8G8_UNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = floatToNormalized<uchar>(color.r);
     buffer[bufferOffset + 1] = floatToNormalized<uchar>(color.g);
@@ -1718,7 +1699,7 @@ static inline float4 readR8G8_SNORM(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeR8G8_SNORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR8G8_SNORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = as_type<uchar>(floatToNormalized<char>(color.r));
     buffer[bufferOffset + 1] = as_type<uchar>(floatToNormalized<char>(color.g));
@@ -1732,7 +1713,7 @@ static inline int4 readR8G8_SINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR8G8_SINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<int, 4> color, device uchar *buffer)
+static inline void writeR8G8_SINT(uint bufferOffset, vec<int, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = static_cast<uchar>(color.r);
     buffer[bufferOffset + 1] = static_cast<uchar>(color.g);
@@ -1746,7 +1727,7 @@ static inline uint4 readR8G8_UINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR8G8_UINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
+static inline void writeR8G8_UINT(uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = static_cast<uchar>(color.r);
     buffer[bufferOffset + 1] = static_cast<uchar>(color.g);
@@ -1778,7 +1759,7 @@ static inline int4 readR8G8B8A8_SINT(uint bufferOffset, constant uchar *buffer)
     color.a = as_type<char>(buffer[bufferOffset + 3]);
     return color;
 }
-static inline void writeR8G8B8A8_SINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<int, 4> color, device uchar *buffer)
+static inline void writeR8G8B8A8_SINT(uint bufferOffset, vec<int, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = static_cast<uchar>(color.r);
     buffer[bufferOffset + 1] = static_cast<uchar>(color.g);
@@ -1794,7 +1775,7 @@ static inline uint4 readR8G8B8A8_UINT(uint bufferOffset, constant uchar *buffer)
     color.a = as_type<uchar>(buffer[bufferOffset + 3]);
     return color;
 }
-static inline void writeR8G8B8A8_UINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
+static inline void writeR8G8B8A8_UINT(uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
 {
     buffer[bufferOffset] = static_cast<uchar>(color.r);
     buffer[bufferOffset + 1] = static_cast<uchar>(color.g);
@@ -1809,7 +1790,7 @@ static inline float4 readR16_FLOAT(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeR16_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR16_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     shortToBytes(as_type<ushort>(static_cast<half>(color.r)), bufferOffset, buffer);
 }
@@ -1823,7 +1804,7 @@ static inline float4 readR16_NORM(uint bufferOffset, constant uchar *buffer)
     return color;
 }
 template<typename ShortType>
-static inline void writeR16_NORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR16_NORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     shortToBytes(floatToNormalized<ShortType>(color.r), bufferOffset, buffer);
 }
@@ -1835,7 +1816,7 @@ static inline int4 readR16_SINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR16_SINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<int, 4> color, device uchar *buffer)
+static inline void writeR16_SINT(uint bufferOffset, vec<int, 4> color, device uchar *buffer)
 {
     shortToBytes(static_cast<short>(color.r), bufferOffset, buffer);
 }
@@ -1847,7 +1828,7 @@ static inline uint4 readR16_UINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR16_UINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
+static inline void writeR16_UINT(uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
 {
     shortToBytes(static_cast<ushort>(color.r), bufferOffset, buffer);
 }
@@ -1858,7 +1839,7 @@ static inline float4 readA16_FLOAT(uint bufferOffset, constant uchar *buffer)
     color.rgb = 0.0;
     return color;
 }
-static inline void writeA16_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeA16_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     shortToBytes(as_type<ushort>(static_cast<half>(color.a)), bufferOffset, buffer);
 }
@@ -1869,7 +1850,7 @@ static inline float4 readL16_FLOAT(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeL16_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeL16_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     shortToBytes(as_type<ushort>(static_cast<half>(color.r)), bufferOffset, buffer);
 }
@@ -1880,7 +1861,7 @@ static inline float4 readL16A16_FLOAT(uint bufferOffset, constant uchar *buffer)
     color.a = as_type<half>(bytesToShort<ushort>(buffer, bufferOffset + 2));
     return color;
 }
-static inline void writeL16A16_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeL16A16_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     shortToBytes(as_type<ushort>(static_cast<half>(color.r)), bufferOffset, buffer);
     shortToBytes(as_type<ushort>(static_cast<half>(color.a)), bufferOffset + 2, buffer);
@@ -1894,7 +1875,7 @@ static inline float4 readR16G16_FLOAT(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeR16G16_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR16G16_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     shortToBytes(as_type<ushort>(static_cast<half>(color.r)), bufferOffset, buffer);
     shortToBytes(as_type<ushort>(static_cast<half>(color.g)), bufferOffset + 2, buffer);
@@ -1910,7 +1891,7 @@ static inline float4 readR16G16_NORM(uint bufferOffset, constant uchar *buffer)
     return color;
 }
 template<typename ShortType>
-static inline void writeR16G16_NORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR16G16_NORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     shortToBytes(floatToNormalized<ShortType>(color.r), bufferOffset, buffer);
     shortToBytes(floatToNormalized<ShortType>(color.g), bufferOffset + 2, buffer);
@@ -1924,7 +1905,7 @@ static inline int4 readR16G16_SINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR16G16_SINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<int, 4> color, device uchar *buffer)
+static inline void writeR16G16_SINT(uint bufferOffset, vec<int, 4> color, device uchar *buffer)
 {
     shortToBytes(static_cast<short>(color.r), bufferOffset, buffer);
     shortToBytes(static_cast<short>(color.g), bufferOffset + 2, buffer);
@@ -1938,7 +1919,7 @@ static inline uint4 readR16G16_UINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR16G16_UINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
+static inline void writeR16G16_UINT(uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
 {
     shortToBytes(static_cast<ushort>(color.r), bufferOffset, buffer);
     shortToBytes(static_cast<ushort>(color.g), bufferOffset + 2, buffer);
@@ -1989,7 +1970,7 @@ static inline float4 readR16G16B16A16_FLOAT(uint bufferOffset, constant uchar *b
     color.a = as_type<half>(bytesToShort<ushort>(buffer, bufferOffset + 6));
     return color;
 }
-static inline void writeR16G16B16A16_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR16G16B16A16_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     shortToBytes(as_type<ushort>(static_cast<half>(color.r)), bufferOffset, buffer);
     shortToBytes(as_type<ushort>(static_cast<half>(color.g)), bufferOffset + 2, buffer);
@@ -2007,7 +1988,7 @@ static inline float4 readR16G16B16A16_NORM(uint bufferOffset, constant uchar *bu
     return color;
 }
 template<typename ShortType>
-static inline void writeR16G16B16A16_NORM(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR16G16B16A16_NORM(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     shortToBytes(floatToNormalized<ShortType>(color.r), bufferOffset, buffer);
     shortToBytes(floatToNormalized<ShortType>(color.g), bufferOffset + 2, buffer);
@@ -2023,7 +2004,7 @@ static inline int4 readR16G16B16A16_SINT(uint bufferOffset, constant uchar *buff
     color.a = bytesToShort<short>(buffer, bufferOffset + 6);
     return color;
 }
-static inline void writeR16G16B16A16_SINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<int, 4> color, device uchar *buffer)
+static inline void writeR16G16B16A16_SINT(uint bufferOffset, vec<int, 4> color, device uchar *buffer)
 {
     shortToBytes(static_cast<short>(color.r), bufferOffset, buffer);
     shortToBytes(static_cast<short>(color.g), bufferOffset + 2, buffer);
@@ -2039,7 +2020,7 @@ static inline uint4 readR16G16B16A16_UINT(uint bufferOffset, constant uchar *buf
     color.a = bytesToShort<ushort>(buffer, bufferOffset + 6);
     return color;
 }
-static inline void writeR16G16B16A16_UINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
+static inline void writeR16G16B16A16_UINT(uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
 {
     shortToBytes(static_cast<ushort>(color.r), bufferOffset, buffer);
     shortToBytes(static_cast<ushort>(color.g), bufferOffset + 2, buffer);
@@ -2054,7 +2035,7 @@ static inline float4 readR32_FLOAT(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeR32_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR32_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     intToBytes(as_type<uint>(color.r), bufferOffset, buffer);
 }
@@ -2074,7 +2055,7 @@ static inline float4 readA32_FLOAT(uint bufferOffset, constant uchar *buffer)
     color.rgb = 0.0;
     return color;
 }
-static inline void writeA32_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeA32_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     intToBytes(as_type<uint>(color.a), bufferOffset, buffer);
 }
@@ -2085,7 +2066,7 @@ static inline float4 readL32_FLOAT(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeL32_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeL32_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     intToBytes(as_type<uint>(color.r), bufferOffset, buffer);
 }
@@ -2097,7 +2078,7 @@ static inline int4 readR32_SINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR32_SINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<int, 4> color, device uchar *buffer)
+static inline void writeR32_SINT(uint bufferOffset, vec<int, 4> color, device uchar *buffer)
 {
     intToBytes(color.r, bufferOffset, buffer);
 }
@@ -2118,7 +2099,7 @@ static inline uint4 readR32_UINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR32_UINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
+static inline void writeR32_UINT(uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
 {
     intToBytes(color.r, bufferOffset, buffer);
 }
@@ -2129,7 +2110,7 @@ static inline float4 readL32A32_FLOAT(uint bufferOffset, constant uchar *buffer)
     color.a = as_type<float>(bytesToInt<uint>(buffer, bufferOffset + 4));
     return color;
 }
-static inline void writeL32A32_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeL32A32_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     intToBytes(as_type<uint>(color.r), bufferOffset, buffer);
     intToBytes(as_type<uint>(color.a), bufferOffset + 4, buffer);
@@ -2143,7 +2124,7 @@ static inline float4 readR32G32_FLOAT(uint bufferOffset, constant uchar *buffer)
     color.a = 1.0;
     return color;
 }
-static inline void writeR32G32_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR32G32_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     intToBytes(as_type<uint>(color.r), bufferOffset, buffer);
     intToBytes(as_type<uint>(color.g), bufferOffset + 4, buffer);
@@ -2167,7 +2148,7 @@ static inline int4 readR32G32_SINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR32G32_SINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<int, 4> color, device uchar *buffer)
+static inline void writeR32G32_SINT(uint bufferOffset, vec<int, 4> color, device uchar *buffer)
 {
     intToBytes(color.r, bufferOffset, buffer);
     intToBytes(color.g, bufferOffset + 4, buffer);
@@ -2191,7 +2172,7 @@ static inline uint4 readR32G32_UINT(uint bufferOffset, constant uchar *buffer)
     color.a = 1;
     return color;
 }
-static inline void writeR32G32_UINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
+static inline void writeR32G32_UINT(uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
 {
     intToBytes(color.r, bufferOffset, buffer);
     intToBytes(color.g, bufferOffset + 4, buffer);
@@ -2252,7 +2233,7 @@ static inline float4 readR32G32B32A32_FLOAT(uint bufferOffset, constant uchar *b
     color.a = as_type<float>(bytesToInt<uint>(buffer, bufferOffset + 12));
     return color;
 }
-static inline void writeR32G32B32A32_FLOAT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<float, 4> color, device uchar *buffer)
+static inline void writeR32G32B32A32_FLOAT(uint bufferOffset, vec<float, 4> color, device uchar *buffer)
 {
     intToBytes(as_type<uint>(color.r), bufferOffset, buffer);
     intToBytes(as_type<uint>(color.g), bufferOffset + 4, buffer);
@@ -2278,7 +2259,7 @@ static inline int4 readR32G32B32A32_SINT(uint bufferOffset, constant uchar *buff
     color.a = bytesToInt<int>(buffer, bufferOffset + 12);
     return color;
 }
-static inline void writeR32G32B32A32_SINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<int, 4> color, device uchar *buffer)
+static inline void writeR32G32B32A32_SINT(uint bufferOffset, vec<int, 4> color, device uchar *buffer)
 {
     intToBytes(color.r, bufferOffset, buffer);
     intToBytes(color.g, bufferOffset + 4, buffer);
@@ -2304,7 +2285,7 @@ static inline uint4 readR32G32B32A32_UINT(uint bufferOffset, constant uchar *buf
     color.a = bytesToInt<uint>(buffer, bufferOffset + 12);
     return color;
 }
-static inline void writeR32G32B32A32_UINT(ushort2 gIndices, constant WritePixelParams &options, uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
+static inline void writeR32G32B32A32_UINT(uint bufferOffset, vec<uint, 4> color, device uchar *buffer)
 {
     intToBytes(color.r, bufferOffset, buffer);
     intToBytes(color.g, bufferOffset + 4, buffer);
@@ -2315,58 +2296,82 @@ static inline int4 readR8_SSCALED(uint bufferOffset, constant uchar *buffer) { r
 static inline int4 readR16_SSCALED(uint bufferOffset, constant uchar *buffer) { return readR16_SINT(bufferOffset, buffer); } static inline uint4 readR16_USCALED(uint bufferOffset, constant uchar *buffer) { return readR16_UINT(bufferOffset, buffer); } static inline int4 readR16G16_SSCALED(uint bufferOffset, constant uchar *buffer) { return readR16G16_SINT(bufferOffset, buffer); } static inline uint4 readR16G16_USCALED(uint bufferOffset, constant uchar *buffer) { return readR16G16_UINT(bufferOffset, buffer); } static inline int4 readR16G16B16_SSCALED(uint bufferOffset, constant uchar *buffer) { return readR16G16B16_SINT(bufferOffset, buffer); } static inline uint4 readR16G16B16_USCALED(uint bufferOffset, constant uchar *buffer) { return readR16G16B16_UINT(bufferOffset, buffer); } static inline int4 readR16G16B16A16_SSCALED(uint bufferOffset, constant uchar *buffer) { return readR16G16B16A16_SINT(bufferOffset, buffer); } static inline uint4 readR16G16B16A16_USCALED(uint bufferOffset, constant uchar *buffer) { return readR16G16B16A16_UINT(bufferOffset, buffer); }
 static inline int4 readR32_SSCALED(uint bufferOffset, constant uchar *buffer) { return readR32_SINT(bufferOffset, buffer); } static inline uint4 readR32_USCALED(uint bufferOffset, constant uchar *buffer) { return readR32_UINT(bufferOffset, buffer); } static inline int4 readR32G32_SSCALED(uint bufferOffset, constant uchar *buffer) { return readR32G32_SINT(bufferOffset, buffer); } static inline uint4 readR32G32_USCALED(uint bufferOffset, constant uchar *buffer) { return readR32G32_UINT(bufferOffset, buffer); } static inline int4 readR32G32B32_SSCALED(uint bufferOffset, constant uchar *buffer) { return readR32G32B32_SINT(bufferOffset, buffer); } static inline uint4 readR32G32B32_USCALED(uint bufferOffset, constant uchar *buffer) { return readR32G32B32_UINT(bufferOffset, buffer); } static inline int4 readR32G32B32A32_SSCALED(uint bufferOffset, constant uchar *buffer) { return readR32G32B32A32_SINT(bufferOffset, buffer); } static inline uint4 readR32G32B32A32_USCALED(uint bufferOffset, constant uchar *buffer) { return readR32G32B32A32_UINT(bufferOffset, buffer); }
 static inline int4 readR10G10B10A2_SSCALED(uint bufferOffset, constant uchar *buffer) { return readR10G10B10A2_SINT(bufferOffset, buffer); } static inline uint4 readR10G10B10A2_USCALED(uint bufferOffset, constant uchar *buffer) { return readR10G10B10A2_UINT(bufferOffset, buffer); }
-kernel void readFromBufferToFloatTexture(ushort3 gIndices [[thread_position_in_grid]], constant CopyPixelParams &options[[buffer(0)]], constant uchar *buffer [[buffer(1)]], texture2d<float, access::write> dstTexture2d [[texture(0), function_constant(kCopyTextureType2D)]], texture2d_array<float, access::write> dstTexture2dArray [[texture(0), function_constant(kCopyTextureType2DArray)]], texture3d<float, access::write> dstTexture3d [[texture(0), function_constant(kCopyTextureType3D)]], texturecube<float, access::write> dstTextureCube [[texture(0), function_constant(kCopyTextureTypeCube)]])
+kernel void copyFromFloatBufferToBuffer(ushort3 gIndices [[thread_position_in_grid]], constant CopyPixelParams &options[[buffer(0)]], constant uchar *srcBuffer [[buffer(1)]], device uchar *dstBuffer [[buffer(2)]])
 {
     if (gIndices.x >= options.copySize.x || gIndices.y >= options.copySize.y || gIndices.z >= options.copySize.z) { return; }
-    uint bufferOffset = options.bufferStartOffset + (gIndices.z * options.bufferDepthPitch + gIndices.y * options.bufferRowPitch + gIndices.x * options.pixelSize);
-    switch (kCopyFormatType)
+    uint srcBufferOffset = options.srcStartOffset + (gIndices.z * options.srcDepthPitch +
+                                 gIndices.y * options.srcRowPitch + gIndices.x * options.srcPixelSize);
+    uint dstBufferOffset = options.dstStartOffset + (gIndices.z * options.dstDepthPitch +
+                                 gIndices.y * options.dstRowPitch + gIndices.x * options.dstPixelSize);
+    float4 color;
+    switch (kCopySrcFormatType)
     {
-        case FormatID::R5G6B5_UNORM: { auto color = readR5G6B5_UNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8B8A8_UNORM: { auto color = readR8G8B8A8_UNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8B8A8_UNORM_SRGB: { auto color = readR8G8B8A8_UNORM_SRGB(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8B8A8_SNORM: { auto color = readR8G8B8A8_SNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::B8G8R8A8_UNORM: { auto color = readB8G8R8A8_UNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::B8G8R8A8_UNORM_SRGB: { auto color = readB8G8R8A8_UNORM_SRGB(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8B8_UNORM: { auto color = readR8G8B8_UNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8B8_UNORM_SRGB: { auto color = readR8G8B8_UNORM_SRGB(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8B8_SNORM: { auto color = readR8G8B8_SNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::L8_UNORM: { auto color = readL8_UNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::L8A8_UNORM: { auto color = readL8A8_UNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R5G5B5A1_UNORM: { auto color = readR5G5B5A1_UNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R4G4B4A4_UNORM: { auto color = readR4G4B4A4_UNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8_UNORM: { auto color = readR8_UNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8_SNORM: { auto color = readR8_SNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8_UNORM: { auto color = readR8G8_UNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8_SNORM: { auto color = readR8G8_SNORM(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16_FLOAT: { auto color = readR16_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16_SNORM: { auto color = readR16_NORM<short>(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16_UNORM: { auto color = readR16_NORM<ushort>(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::A16_FLOAT: { auto color = readA16_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::L16_FLOAT: { auto color = readL16_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::L16A16_FLOAT: { auto color = readL16A16_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16_FLOAT: { auto color = readR16G16_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16_SNORM: { auto color = readR16G16_NORM<short>(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16_UNORM: { auto color = readR16G16_NORM<ushort>(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16B16_FLOAT: { auto color = readR16G16B16_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16B16_SNORM: { auto color = readR16G16B16_NORM<short>(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16B16_UNORM: { auto color = readR16G16B16_NORM<ushort>(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16B16A16_FLOAT: { auto color = readR16G16B16A16_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16B16A16_SNORM: { auto color = readR16G16B16A16_NORM<short>(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16B16A16_UNORM: { auto color = readR16G16B16A16_NORM<ushort>(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32_FLOAT: { auto color = readR32_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::A32_FLOAT: { auto color = readA32_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::L32_FLOAT: { auto color = readL32_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::L32A32_FLOAT: { auto color = readL32A32_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32G32_FLOAT: { auto color = readR32G32_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32G32B32_FLOAT: { auto color = readR32G32B32_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32G32B32A32_FLOAT: { auto color = readR32G32B32A32_FLOAT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break;
+        case FormatID::R5G6B5_UNORM: { color = readR5G6B5_UNORM(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8B8A8_UNORM: { color = readR8G8B8A8_UNORM(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8B8A8_UNORM_SRGB: { color = readR8G8B8A8_UNORM_SRGB(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8B8A8_SNORM: { color = readR8G8B8A8_SNORM(srcBufferOffset, srcBuffer); } break; case FormatID::B8G8R8A8_UNORM: { color = readB8G8R8A8_UNORM(srcBufferOffset, srcBuffer); } break; case FormatID::B8G8R8A8_UNORM_SRGB: { color = readB8G8R8A8_UNORM_SRGB(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8B8_UNORM: { color = readR8G8B8_UNORM(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8B8_UNORM_SRGB: { color = readR8G8B8_UNORM_SRGB(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8B8_SNORM: { color = readR8G8B8_SNORM(srcBufferOffset, srcBuffer); } break; case FormatID::L8_UNORM: { color = readL8_UNORM(srcBufferOffset, srcBuffer); } break; case FormatID::L8A8_UNORM: { color = readL8A8_UNORM(srcBufferOffset, srcBuffer); } break; case FormatID::R5G5B5A1_UNORM: { color = readR5G5B5A1_UNORM(srcBufferOffset, srcBuffer); } break; case FormatID::R4G4B4A4_UNORM: { color = readR4G4B4A4_UNORM(srcBufferOffset, srcBuffer); } break; case FormatID::R8_UNORM: { color = readR8_UNORM(srcBufferOffset, srcBuffer); } break; case FormatID::R8_SNORM: { color = readR8_SNORM(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8_UNORM: { color = readR8G8_UNORM(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8_SNORM: { color = readR8G8_SNORM(srcBufferOffset, srcBuffer); } break; case FormatID::R16_FLOAT: { color = readR16_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::R16_SNORM: { color = readR16_NORM<short>(srcBufferOffset, srcBuffer); } break; case FormatID::R16_UNORM: { color = readR16_NORM<ushort>(srcBufferOffset, srcBuffer); } break; case FormatID::A16_FLOAT: { color = readA16_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::L16_FLOAT: { color = readL16_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::L16A16_FLOAT: { color = readL16A16_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16_FLOAT: { color = readR16G16_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16_SNORM: { color = readR16G16_NORM<short>(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16_UNORM: { color = readR16G16_NORM<ushort>(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16B16_FLOAT: { color = readR16G16B16_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16B16_SNORM: { color = readR16G16B16_NORM<short>(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16B16_UNORM: { color = readR16G16B16_NORM<ushort>(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16B16A16_FLOAT: { color = readR16G16B16A16_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16B16A16_SNORM: { color = readR16G16B16A16_NORM<short>(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16B16A16_UNORM: { color = readR16G16B16A16_NORM<ushort>(srcBufferOffset, srcBuffer); } break; case FormatID::R32_FLOAT: { color = readR32_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::A32_FLOAT: { color = readA32_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::L32_FLOAT: { color = readL32_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::L32A32_FLOAT: { color = readL32A32_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::R32G32_FLOAT: { color = readR32G32_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::R32G32B32_FLOAT: { color = readR32G32B32_FLOAT(srcBufferOffset, srcBuffer); } break; case FormatID::R32G32B32A32_FLOAT: { color = readR32G32B32A32_FLOAT(srcBufferOffset, srcBuffer); } break;
+    }
+    switch (kCopyDstFormatType)
+    {
+        case FormatID::R5G6B5_UNORM: { writeR5G6B5_UNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8B8A8_UNORM: { writeR8G8B8A8_UNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8B8A8_UNORM_SRGB: { writeR8G8B8A8_UNORM_SRGB(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8B8A8_SNORM: { writeR8G8B8A8_SNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::B8G8R8A8_UNORM: { writeB8G8R8A8_UNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::B8G8R8A8_UNORM_SRGB: { writeB8G8R8A8_UNORM_SRGB(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8B8_UNORM: { writeR8G8B8_UNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8B8_UNORM_SRGB: { writeR8G8B8_UNORM_SRGB(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8B8_SNORM: { writeR8G8B8_SNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::L8_UNORM: { writeL8_UNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::A8_UNORM: { writeA8_UNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::L8A8_UNORM: { writeL8A8_UNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::R5G5B5A1_UNORM: { writeR5G5B5A1_UNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::R4G4B4A4_UNORM: { writeR4G4B4A4_UNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8_UNORM: { writeR8_UNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8_SNORM: { writeR8_SNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8_UNORM: { writeR8G8_UNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8_SNORM: { writeR8G8_SNORM(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16_FLOAT: { writeR16_FLOAT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16_SNORM: { writeR16_NORM<short>(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16_UNORM: { writeR16_NORM<ushort>(dstBufferOffset, color, dstBuffer); } break; case FormatID::A16_FLOAT: { writeA16_FLOAT(dstBufferOffset, color, dstBuffer); } break; case FormatID::L16_FLOAT: { writeL16_FLOAT(dstBufferOffset, color, dstBuffer); } break; case FormatID::L16A16_FLOAT: { writeL16A16_FLOAT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16G16_FLOAT: { writeR16G16_FLOAT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16G16_SNORM: { writeR16G16_NORM<short>(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16G16_UNORM: { writeR16G16_NORM<ushort>(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16G16B16A16_FLOAT: { writeR16G16B16A16_FLOAT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16G16B16A16_SNORM: { writeR16G16B16A16_NORM<short>(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16G16B16A16_UNORM: { writeR16G16B16A16_NORM<ushort>(dstBufferOffset, color, dstBuffer); } break; case FormatID::R32_FLOAT: { writeR32_FLOAT(dstBufferOffset, color, dstBuffer); } break; case FormatID::A32_FLOAT: { writeA32_FLOAT(dstBufferOffset, color, dstBuffer); } break; case FormatID::L32_FLOAT: { writeL32_FLOAT(dstBufferOffset, color, dstBuffer); } break; case FormatID::L32A32_FLOAT: { writeL32A32_FLOAT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R32G32_FLOAT: { writeR32G32_FLOAT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R32G32B32A32_FLOAT: { writeR32G32B32A32_FLOAT(dstBufferOffset, color, dstBuffer); } break;
     }
 }
-kernel void readFromBufferToIntTexture(ushort3 gIndices [[thread_position_in_grid]], constant CopyPixelParams &options[[buffer(0)]], constant uchar *buffer [[buffer(1)]], texture2d<int, access::write> dstTexture2d [[texture(0), function_constant(kCopyTextureType2D)]], texture2d_array<int, access::write> dstTexture2dArray [[texture(0), function_constant(kCopyTextureType2DArray)]], texture3d<int, access::write> dstTexture3d [[texture(0), function_constant(kCopyTextureType3D)]], texturecube<int, access::write> dstTextureCube [[texture(0), function_constant(kCopyTextureTypeCube)]])
+kernel void copyFromIntBufferToBuffer(ushort3 gIndices [[thread_position_in_grid]], constant CopyPixelParams &options[[buffer(0)]], constant uchar *srcBuffer [[buffer(1)]], device uchar *dstBuffer [[buffer(2)]])
 {
     if (gIndices.x >= options.copySize.x || gIndices.y >= options.copySize.y || gIndices.z >= options.copySize.z) { return; }
-    uint bufferOffset = options.bufferStartOffset + (gIndices.z * options.bufferDepthPitch + gIndices.y * options.bufferRowPitch + gIndices.x * options.pixelSize);
-    switch (kCopyFormatType)
+    uint srcBufferOffset = options.srcStartOffset + (gIndices.z * options.srcDepthPitch +
+                                 gIndices.y * options.srcRowPitch + gIndices.x * options.srcPixelSize);
+    uint dstBufferOffset = options.dstStartOffset + (gIndices.z * options.dstDepthPitch +
+                                 gIndices.y * options.dstRowPitch + gIndices.x * options.dstPixelSize);
+    int4 color;
+    switch (kCopySrcFormatType)
     {
-        case FormatID::R8_SINT: { auto color = readR8_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8_SINT: { auto color = readR8G8_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8B8_SINT: { auto color = readR8G8B8_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8B8A8_SINT: { auto color = readR8G8B8A8_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16_SINT: { auto color = readR16_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16_SINT: { auto color = readR16G16_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16B16_SINT: { auto color = readR16G16B16_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16B16A16_SINT: { auto color = readR16G16B16A16_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32_SINT: { auto color = readR32_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32G32_SINT: { auto color = readR32G32_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32G32B32_SINT: { auto color = readR32G32B32_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32G32B32A32_SINT: { auto color = readR32G32B32A32_SINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break;
+        case FormatID::R8_SINT: { color = readR8_SINT(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8_SINT: { color = readR8G8_SINT(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8B8_SINT: { color = readR8G8B8_SINT(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8B8A8_SINT: { color = readR8G8B8A8_SINT(srcBufferOffset, srcBuffer); } break; case FormatID::R16_SINT: { color = readR16_SINT(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16_SINT: { color = readR16G16_SINT(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16B16_SINT: { color = readR16G16B16_SINT(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16B16A16_SINT: { color = readR16G16B16A16_SINT(srcBufferOffset, srcBuffer); } break; case FormatID::R32_SINT: { color = readR32_SINT(srcBufferOffset, srcBuffer); } break; case FormatID::R32G32_SINT: { color = readR32G32_SINT(srcBufferOffset, srcBuffer); } break; case FormatID::R32G32B32_SINT: { color = readR32G32B32_SINT(srcBufferOffset, srcBuffer); } break; case FormatID::R32G32B32A32_SINT: { color = readR32G32B32A32_SINT(srcBufferOffset, srcBuffer); } break;
+    }
+    switch (kCopyDstFormatType)
+    {
+        case FormatID::R8_SINT: { writeR8_SINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8_SINT: { writeR8G8_SINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8B8A8_SINT: { writeR8G8B8A8_SINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16_SINT: { writeR16_SINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16G16_SINT: { writeR16G16_SINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16G16B16A16_SINT: { writeR16G16B16A16_SINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R32_SINT: { writeR32_SINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R32G32_SINT: { writeR32G32_SINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R32G32B32A32_SINT: { writeR32G32B32A32_SINT(dstBufferOffset, color, dstBuffer); } break;
     }
 }
-kernel void readFromBufferToUIntTexture(ushort3 gIndices [[thread_position_in_grid]], constant CopyPixelParams &options[[buffer(0)]], constant uchar *buffer [[buffer(1)]], texture2d<uint, access::write> dstTexture2d [[texture(0), function_constant(kCopyTextureType2D)]], texture2d_array<uint, access::write> dstTexture2dArray [[texture(0), function_constant(kCopyTextureType2DArray)]], texture3d<uint, access::write> dstTexture3d [[texture(0), function_constant(kCopyTextureType3D)]], texturecube<uint, access::write> dstTextureCube [[texture(0), function_constant(kCopyTextureTypeCube)]])
+kernel void copyFromUIntBufferToBuffer(ushort3 gIndices [[thread_position_in_grid]], constant CopyPixelParams &options[[buffer(0)]], constant uchar *srcBuffer [[buffer(1)]], device uchar *dstBuffer [[buffer(2)]])
 {
     if (gIndices.x >= options.copySize.x || gIndices.y >= options.copySize.y || gIndices.z >= options.copySize.z) { return; }
-    uint bufferOffset = options.bufferStartOffset + (gIndices.z * options.bufferDepthPitch + gIndices.y * options.bufferRowPitch + gIndices.x * options.pixelSize);
-    switch (kCopyFormatType)
+    uint srcBufferOffset = options.srcStartOffset + (gIndices.z * options.srcDepthPitch +
+                                 gIndices.y * options.srcRowPitch + gIndices.x * options.srcPixelSize);
+    uint dstBufferOffset = options.dstStartOffset + (gIndices.z * options.dstDepthPitch +
+                                 gIndices.y * options.dstRowPitch + gIndices.x * options.dstPixelSize);
+    uint4 color;
+    switch (kCopySrcFormatType)
     {
-        case FormatID::R8_UINT: { auto color = readR8_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8_UINT: { auto color = readR8G8_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8B8_UINT: { auto color = readR8G8B8_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R8G8B8A8_UINT: { auto color = readR8G8B8A8_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16_UINT: { auto color = readR16_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16_UINT: { auto color = readR16G16_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16B16_UINT: { auto color = readR16G16B16_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R16G16B16A16_UINT: { auto color = readR16G16B16A16_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32_UINT: { auto color = readR32_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32G32_UINT: { auto color = readR32G32_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32G32B32_UINT: { auto color = readR32G32B32_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break; case FormatID::R32G32B32A32_UINT: { auto color = readR32G32B32A32_UINT(bufferOffset, buffer); textureWrite(gIndices, options, color, dstTexture2d, dstTexture2dArray, dstTexture3d, dstTextureCube); } break;
+        case FormatID::R8_UINT: { color = readR8_UINT(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8_UINT: { color = readR8G8_UINT(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8B8_UINT: { color = readR8G8B8_UINT(srcBufferOffset, srcBuffer); } break; case FormatID::R8G8B8A8_UINT: { color = readR8G8B8A8_UINT(srcBufferOffset, srcBuffer); } break; case FormatID::R16_UINT: { color = readR16_UINT(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16_UINT: { color = readR16G16_UINT(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16B16_UINT: { color = readR16G16B16_UINT(srcBufferOffset, srcBuffer); } break; case FormatID::R16G16B16A16_UINT: { color = readR16G16B16A16_UINT(srcBufferOffset, srcBuffer); } break; case FormatID::R32_UINT: { color = readR32_UINT(srcBufferOffset, srcBuffer); } break; case FormatID::R32G32_UINT: { color = readR32G32_UINT(srcBufferOffset, srcBuffer); } break; case FormatID::R32G32B32_UINT: { color = readR32G32B32_UINT(srcBufferOffset, srcBuffer); } break; case FormatID::R32G32B32A32_UINT: { color = readR32G32B32A32_UINT(srcBufferOffset, srcBuffer); } break;
+    }
+    switch (kCopyDstFormatType)
+    {
+        case FormatID::R8_UINT: { writeR8_UINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8_UINT: { writeR8G8_UINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R8G8B8A8_UINT: { writeR8G8B8A8_UINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16_UINT: { writeR16_UINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16G16_UINT: { writeR16G16_UINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R16G16B16A16_UINT: { writeR16G16B16A16_UINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R32_UINT: { writeR32_UINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R32G32_UINT: { writeR32G32_UINT(dstBufferOffset, color, dstBuffer); } break; case FormatID::R32G32B32A32_UINT: { writeR32G32B32A32_UINT(dstBufferOffset, color, dstBuffer); } break;
     }
 }
 kernel void writeFromFloatTextureToBuffer(ushort2 gIndices [[thread_position_in_grid]], constant WritePixelParams &options[[buffer(0)]], texture2d<float, access::read> srcTexture2d [[texture(0), function_constant(kCopyTextureType2D)]], texture2d_array<float, access::read> srcTexture2dArray [[texture(0), function_constant(kCopyTextureType2DArray)]], texture3d<float, access::read> srcTexture3d [[texture(0), function_constant(kCopyTextureType3D)]], texturecube<float, access::read> srcTextureCube [[texture(0), function_constant(kCopyTextureTypeCube)]], texture2d_ms<float, access::read> srcTexture2dMS [[texture(0), function_constant(kCopyTextureType2DMS)]], device uchar *buffer [[buffer(1)]])
 {
     if (gIndices.x >= options.copySize.x || gIndices.y >= options.copySize.y) { return; }
     uint bufferOffset = options.bufferStartOffset + (gIndices.y * options.bufferRowPitch + gIndices.x * options.pixelSize);
-    switch (kCopyFormatType)
+    switch (kCopySrcFormatType)
     {
-        case FormatID::R5G6B5_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR5G6B5_UNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8B8A8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8A8_UNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8B8A8_UNORM_SRGB: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8A8_UNORM_SRGB(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8B8A8_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8A8_SNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::B8G8R8A8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeB8G8R8A8_UNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::B8G8R8A8_UNORM_SRGB: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeB8G8R8A8_UNORM_SRGB(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8B8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8_UNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8B8_UNORM_SRGB: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8_UNORM_SRGB(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8B8_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8_SNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::L8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL8_UNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::A8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeA8_UNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::L8A8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL8A8_UNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R5G5B5A1_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR5G5B5A1_UNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R4G4B4A4_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR4G4B4A4_UNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8_UNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8_SNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8_UNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8_SNORM(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16_FLOAT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16_NORM<short>(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16_NORM<ushort>(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::A16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeA16_FLOAT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::L16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL16_FLOAT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::L16A16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL16A16_FLOAT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16G16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16_FLOAT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16G16_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16_NORM<short>(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16G16_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16_NORM<ushort>(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16G16B16A16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16B16A16_FLOAT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16G16B16A16_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16B16A16_NORM<short>(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16G16B16A16_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16B16A16_NORM<ushort>(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32_FLOAT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::A32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeA32_FLOAT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::L32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL32_FLOAT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::L32A32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL32A32_FLOAT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R32G32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32_FLOAT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R32G32B32A32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32B32A32_FLOAT(gIndices, options, bufferOffset, color, buffer); } break;
+        case FormatID::R5G6B5_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR5G6B5_UNORM(bufferOffset, color, buffer); } break; case FormatID::R8G8B8A8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8A8_UNORM(bufferOffset, color, buffer); } break; case FormatID::R8G8B8A8_UNORM_SRGB: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8A8_UNORM_SRGB(bufferOffset, color, buffer); } break; case FormatID::R8G8B8A8_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8A8_SNORM(bufferOffset, color, buffer); } break; case FormatID::B8G8R8A8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeB8G8R8A8_UNORM(bufferOffset, color, buffer); } break; case FormatID::B8G8R8A8_UNORM_SRGB: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeB8G8R8A8_UNORM_SRGB(bufferOffset, color, buffer); } break; case FormatID::R8G8B8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8_UNORM(bufferOffset, color, buffer); } break; case FormatID::R8G8B8_UNORM_SRGB: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8_UNORM_SRGB(bufferOffset, color, buffer); } break; case FormatID::R8G8B8_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8_SNORM(bufferOffset, color, buffer); } break; case FormatID::L8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL8_UNORM(bufferOffset, color, buffer); } break; case FormatID::A8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeA8_UNORM(bufferOffset, color, buffer); } break; case FormatID::L8A8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL8A8_UNORM(bufferOffset, color, buffer); } break; case FormatID::R5G5B5A1_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR5G5B5A1_UNORM(bufferOffset, color, buffer); } break; case FormatID::R4G4B4A4_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR4G4B4A4_UNORM(bufferOffset, color, buffer); } break; case FormatID::R8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8_UNORM(bufferOffset, color, buffer); } break; case FormatID::R8_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8_SNORM(bufferOffset, color, buffer); } break; case FormatID::R8G8_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8_UNORM(bufferOffset, color, buffer); } break; case FormatID::R8G8_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8_SNORM(bufferOffset, color, buffer); } break; case FormatID::R16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16_FLOAT(bufferOffset, color, buffer); } break; case FormatID::R16_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16_NORM<short>(bufferOffset, color, buffer); } break; case FormatID::R16_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16_NORM<ushort>(bufferOffset, color, buffer); } break; case FormatID::A16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeA16_FLOAT(bufferOffset, color, buffer); } break; case FormatID::L16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL16_FLOAT(bufferOffset, color, buffer); } break; case FormatID::L16A16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL16A16_FLOAT(bufferOffset, color, buffer); } break; case FormatID::R16G16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16_FLOAT(bufferOffset, color, buffer); } break; case FormatID::R16G16_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16_NORM<short>(bufferOffset, color, buffer); } break; case FormatID::R16G16_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16_NORM<ushort>(bufferOffset, color, buffer); } break; case FormatID::R16G16B16A16_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16B16A16_FLOAT(bufferOffset, color, buffer); } break; case FormatID::R16G16B16A16_SNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16B16A16_NORM<short>(bufferOffset, color, buffer); } break; case FormatID::R16G16B16A16_UNORM: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16B16A16_NORM<ushort>(bufferOffset, color, buffer); } break; case FormatID::R32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32_FLOAT(bufferOffset, color, buffer); } break; case FormatID::A32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeA32_FLOAT(bufferOffset, color, buffer); } break; case FormatID::L32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL32_FLOAT(bufferOffset, color, buffer); } break; case FormatID::L32A32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeL32A32_FLOAT(bufferOffset, color, buffer); } break; case FormatID::R32G32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32_FLOAT(bufferOffset, color, buffer); } break; case FormatID::R32G32B32A32_FLOAT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32B32A32_FLOAT(bufferOffset, color, buffer); } break;
     }
 }
 kernel void writeFromIntTextureToBuffer(ushort2 gIndices [[thread_position_in_grid]], constant WritePixelParams &options[[buffer(0)]], texture2d<int, access::read> srcTexture2d [[texture(0), function_constant(kCopyTextureType2D)]], texture2d_array<int, access::read> srcTexture2dArray [[texture(0), function_constant(kCopyTextureType2DArray)]], texture3d<int, access::read> srcTexture3d [[texture(0), function_constant(kCopyTextureType3D)]], texturecube<int, access::read> srcTextureCube [[texture(0), function_constant(kCopyTextureTypeCube)]], texture2d_ms<int, access::read> srcTexture2dMS [[texture(0), function_constant(kCopyTextureType2DMS)]], device uchar *buffer [[buffer(1)]])
 {
     if (gIndices.x >= options.copySize.x || gIndices.y >= options.copySize.y) { return; }
     uint bufferOffset = options.bufferStartOffset + (gIndices.y * options.bufferRowPitch + gIndices.x * options.pixelSize);
-    switch (kCopyFormatType)
+    switch (kCopySrcFormatType)
     {
-        case FormatID::R8_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8_SINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8_SINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8B8A8_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8A8_SINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16_SINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16G16_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16_SINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16G16B16A16_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16B16A16_SINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R32_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32_SINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R32G32_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32_SINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R32G32B32A32_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32B32A32_SINT(gIndices, options, bufferOffset, color, buffer); } break;
+        case FormatID::R8_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8_SINT(bufferOffset, color, buffer); } break; case FormatID::R8G8_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8_SINT(bufferOffset, color, buffer); } break; case FormatID::R8G8B8A8_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8A8_SINT(bufferOffset, color, buffer); } break; case FormatID::R16_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16_SINT(bufferOffset, color, buffer); } break; case FormatID::R16G16_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16_SINT(bufferOffset, color, buffer); } break; case FormatID::R16G16B16A16_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16B16A16_SINT(bufferOffset, color, buffer); } break; case FormatID::R32_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32_SINT(bufferOffset, color, buffer); } break; case FormatID::R32G32_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32_SINT(bufferOffset, color, buffer); } break; case FormatID::R32G32B32A32_SINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32B32A32_SINT(bufferOffset, color, buffer); } break;
     }
 }
 kernel void writeFromUIntTextureToBuffer(ushort2 gIndices [[thread_position_in_grid]], constant WritePixelParams &options[[buffer(0)]], texture2d<uint, access::read> srcTexture2d [[texture(0), function_constant(kCopyTextureType2D)]], texture2d_array<uint, access::read> srcTexture2dArray [[texture(0), function_constant(kCopyTextureType2DArray)]], texture3d<uint, access::read> srcTexture3d [[texture(0), function_constant(kCopyTextureType3D)]], texturecube<uint, access::read> srcTextureCube [[texture(0), function_constant(kCopyTextureTypeCube)]], texture2d_ms<uint, access::read> srcTexture2dMS [[texture(0), function_constant(kCopyTextureType2DMS)]], device uchar *buffer [[buffer(1)]])
 {
     if (gIndices.x >= options.copySize.x || gIndices.y >= options.copySize.y) { return; }
     uint bufferOffset = options.bufferStartOffset + (gIndices.y * options.bufferRowPitch + gIndices.x * options.pixelSize);
-    switch (kCopyFormatType)
+    switch (kCopySrcFormatType)
     {
-        case FormatID::R8_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8_UINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8_UINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R8G8B8A8_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8A8_UINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16_UINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16G16_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16_UINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R16G16B16A16_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16B16A16_UINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R32_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32_UINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R32G32_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32_UINT(gIndices, options, bufferOffset, color, buffer); } break; case FormatID::R32G32B32A32_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32B32A32_UINT(gIndices, options, bufferOffset, color, buffer); } break;
+        case FormatID::R8_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8_UINT(bufferOffset, color, buffer); } break; case FormatID::R8G8_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8_UINT(bufferOffset, color, buffer); } break; case FormatID::R8G8B8A8_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR8G8B8A8_UINT(bufferOffset, color, buffer); } break; case FormatID::R16_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16_UINT(bufferOffset, color, buffer); } break; case FormatID::R16G16_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16_UINT(bufferOffset, color, buffer); } break; case FormatID::R16G16B16A16_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR16G16B16A16_UINT(bufferOffset, color, buffer); } break; case FormatID::R32_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32_UINT(bufferOffset, color, buffer); } break; case FormatID::R32G32_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32_UINT(bufferOffset, color, buffer); } break; case FormatID::R32G32B32A32_UINT: { auto color = textureRead(gIndices, options, srcTexture2d, srcTexture2dArray, srcTexture3d, srcTextureCube, srcTexture2dMS); writeR32G32B32A32_UINT(bufferOffset, color, buffer); } break;
     }
 }
 struct CopyVertexParams
@@ -2411,7 +2416,7 @@ static inline void convertToFloatVertexFormat(uint index,
                                               device uchar *dstBuffer)
 {
     uint bufferOffset = options.srcBufferStartOffset + options.srcStride * index;
-    switch (kCopyFormatType)
+    switch (kCopySrcFormatType)
     {
         case FormatID::R8_UNORM: { auto data = readR8_UNORM(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8_SNORM: { auto data = readR8_SNORM(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8_UINT: { auto data = readR8_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8_SINT: { auto data = readR8_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8_USCALED: { auto data = readR8_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8_SSCALED: { auto data = readR8_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8_UNORM: { auto data = readR8G8_UNORM(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8_SNORM: { auto data = readR8G8_SNORM(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8_UINT: { auto data = readR8G8_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8_SINT: { auto data = readR8G8_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8_USCALED: { auto data = readR8G8_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8_SSCALED: { auto data = readR8G8_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8_UNORM: { auto data = readR8G8B8_UNORM(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8_SNORM: { auto data = readR8G8B8_SNORM(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8_UINT: { auto data = readR8G8B8_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8_SINT: { auto data = readR8G8B8_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8_USCALED: { auto data = readR8G8B8_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8_SSCALED: { auto data = readR8G8B8_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8A8_UNORM: { auto data = readR8G8B8A8_UNORM(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8A8_SNORM: { auto data = readR8G8B8A8_SNORM(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8A8_UINT: { auto data = readR8G8B8A8_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8A8_SINT: { auto data = readR8G8B8A8_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8A8_USCALED: { auto data = readR8G8B8A8_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R8G8B8A8_SSCALED: { auto data = readR8G8B8A8_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16_UNORM: { auto data = readR16_NORM<ushort>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16_SNORM: { auto data = readR16_NORM<short>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16_UINT: { auto data = readR16_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16_SINT: { auto data = readR16_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16_USCALED: { auto data = readR16_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16_SSCALED: { auto data = readR16_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16_UNORM: { auto data = readR16G16_NORM<ushort>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16_SNORM: { auto data = readR16G16_NORM<short>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16_UINT: { auto data = readR16G16_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16_SINT: { auto data = readR16G16_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16_USCALED: { auto data = readR16G16_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16_SSCALED: { auto data = readR16G16_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16_UNORM: { auto data = readR16G16B16_NORM<ushort>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16_SNORM: { auto data = readR16G16B16_NORM<short>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16_UINT: { auto data = readR16G16B16_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16_SINT: { auto data = readR16G16B16_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16_USCALED: { auto data = readR16G16B16_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16_SSCALED: { auto data = readR16G16B16_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16A16_UNORM: { auto data = readR16G16B16A16_NORM<ushort>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16A16_SNORM: { auto data = readR16G16B16A16_NORM<short>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16A16_UINT: { auto data = readR16G16B16A16_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16A16_SINT: { auto data = readR16G16B16A16_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16A16_USCALED: { auto data = readR16G16B16A16_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16A16_SSCALED: { auto data = readR16G16B16A16_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32_UNORM: { auto data = readR32_NORM<uint>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32_SNORM: { auto data = readR32_NORM<int>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32_UINT: { auto data = readR32_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32_SINT: { auto data = readR32_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32_USCALED: { auto data = readR32_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32_SSCALED: { auto data = readR32_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32_UNORM: { auto data = readR32G32_NORM<uint>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32_SNORM: { auto data = readR32G32_NORM<int>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32_UINT: { auto data = readR32G32_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32_SINT: { auto data = readR32G32_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32_USCALED: { auto data = readR32G32_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32_SSCALED: { auto data = readR32G32_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32_UNORM: { auto data = readR32G32B32_NORM<uint>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32_SNORM: { auto data = readR32G32B32_NORM<int>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32_UINT: { auto data = readR32G32B32_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32_SINT: { auto data = readR32G32B32_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32_USCALED: { auto data = readR32G32B32_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32_SSCALED: { auto data = readR32G32B32_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32A32_UNORM: { auto data = readR32G32B32A32_NORM<uint>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32A32_SNORM: { auto data = readR32G32B32A32_NORM<int>(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32A32_UINT: { auto data = readR32G32B32A32_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32A32_SINT: { auto data = readR32G32B32A32_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32A32_USCALED: { auto data = readR32G32B32A32_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32A32_SSCALED: { auto data = readR32G32B32A32_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16_FLOAT: { auto data = readR16_FLOAT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16_FLOAT: { auto data = readR16G16_FLOAT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16_FLOAT: { auto data = readR16G16B16_FLOAT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R16G16B16A16_FLOAT: { auto data = readR16G16B16A16_FLOAT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32_FLOAT: { auto data = readR32_FLOAT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32_FLOAT: { auto data = readR32G32_FLOAT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32_FLOAT: { auto data = readR32G32B32_FLOAT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32A32_FLOAT: { auto data = readR32G32B32A32_FLOAT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32_FIXED: { auto data = readR32_FIXED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32_FIXED: { auto data = readR32G32_FIXED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32_FIXED: { auto data = readR32G32B32_FIXED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R32G32B32A32_FIXED: { auto data = readR32G32B32A32_FIXED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R10G10B10A2_SINT: { auto data = readR10G10B10A2_SINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R10G10B10A2_UINT: { auto data = readR10G10B10A2_UINT(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R10G10B10A2_SSCALED: { auto data = readR10G10B10A2_SSCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break; case FormatID::R10G10B10A2_USCALED: { auto data = readR10G10B10A2_USCALED(bufferOffset, srcBuffer); writeFloatVertex(options, index, data, dstBuffer); } break;
     }
