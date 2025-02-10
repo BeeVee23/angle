@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12becc05_e78a8010",
+        "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-10T22:09:24Z",
+      "side": 0,
+      "message": "Removed these as well.",
+      "revId": "9e86d8c0c6dce573d013871d6f1ab27c8c64b547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
