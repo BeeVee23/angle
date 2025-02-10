@@ -13,6 +13,7 @@
 #include "common/SimpleMutex.h"
 #include "common/hash_containers.h"
 
+#include "libANGLE/CLSampler.h"
 #include "libANGLE/renderer/vulkan/CLContextVk.h"
 #include "libANGLE/renderer/vulkan/CLKernelVk.h"
 #include "libANGLE/renderer/vulkan/cl_types.h"
@@ -61,6 +62,7 @@ class CLProgramVk : public CLProgramImpl
         angle::HashSet<uint32_t> kernelIDs;
         ClspvPrintfBufferStorage printfBufferStorage;
         angle::HashMap<uint32_t, ClspvPrintfInfo> printfInfoMap;
+        std::vector<ClspvLiteralSampler> literalSamplers;
     };
 
     // Output binary structure (for CL_PROGRAM_BINARIES query)
@@ -345,12 +347,17 @@ class CLProgramVk : public CLProgramImpl
     const angle::HashMap<uint32_t, ClspvPrintfInfo> *getPrintfDescriptors(
         const std::string &kernelName) const;
 
+    cl::Sampler *getLiteralSampler(cl_bool normalizedCoords,
+                                   cl::AddressingMode addressingMode,
+                                   cl::FilterMode filterMode);
+
   private:
     CLContextVk *mContext;
     std::string mProgramOpts;
     vk::ShaderModulePtr mShader;
     DevicePrograms mAssociatedDevicePrograms;
     angle::SimpleMutex mProgramMutex;
+    std::vector<cl::Sampler *> mLiteralSamplers;
 
     std::shared_ptr<angle::WaitableEvent> mAsyncBuildEvent;
 };
