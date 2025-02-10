@@ -16,6 +16,24 @@
       "message": "This does not look correct. Texture buffer size is given in pixels while attrib stride is in bytes.",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c616db38_5310b56d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-10T13:16:07Z",
+      "side": 1,
+      "message": "a buffer texture with max size would be one with format R8. All other multi-component buffer textures would be \u003c `GL_MAX_TEXTURE_BUFFER_SIZE`\n\ni believe that is what the test is looking to do, allocate a buffer texture with max buffer size with R8 format",
+      "parentUuid": "1c101b70_4ca308b4",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
