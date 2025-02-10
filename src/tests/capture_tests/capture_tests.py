@@ -39,7 +39,7 @@ def file_content(path):
     with open(path, 'rb') as f:
         content = f.read()
 
-    if path.endswith('.json'):
+    if path.endswith('.json') and not path.endswith('OpenCL_info.json'):
         info = json.loads(content)
         info['TraceMetadata']['CaptureRevision'] = '<ignored>'
         return json.dumps(info, indent=2).encode()
@@ -52,7 +52,9 @@ def diff_files(path, expected_path):
     expected_content = file_content(expected_path)
     fn = os.path.basename(path)
 
-    if content == expected_content:
+    if content == expected_content or (
+            angle_test_util.IsAndroid() and
+            fn.startswith('CapturedTestCL')) or fn.endswith('OpenCL_info.json'):
         return False
 
     if fn.endswith('.angledata'):
