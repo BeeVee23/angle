@@ -2995,8 +2995,10 @@ class ImageHelper final : public Resource, public angle::Subject
                                           bool hasProtectedContent,
                                           VkMemoryPropertyFlags flags,
                                           VkDeviceSize size);
-
-    size_t getLevelUpdateCount(gl::LevelIndex level) const;
+    const std::vector<SubresourceUpdate> *getLevelUpdates(gl::LevelIndex level) const
+    {
+        return mSubresourceUpdates.getLevelUpdates(level);
+    }
 
     // Create event if needed and record the event in ImageHelper::mCurrentEvent.
     void setCurrentRefCountedEvent(Context *context, RefCountedEventArray *refCountedEventArray);
@@ -3250,14 +3252,16 @@ class ImageHelper final : public Resource, public angle::Subject
                                          uint32_t layerEnd,
                                          const gl::TexLevelMask &skipLevelsAllFaces);
 
-    // Limit the input level to the number of levels in subresource update list.
-    void clipLevelToUpdateListUpperLimit(gl::LevelIndex *level) const;
-
-    std::vector<SubresourceUpdate> *getLevelUpdates(gl::LevelIndex level);
-    const std::vector<SubresourceUpdate> *getLevelUpdates(gl::LevelIndex level) const;
-
-    void appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update);
-    void prependSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update);
+    void appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update)
+    {
+        mSubresourceUpdates.appendSubresourceUpdate(level, update);
+        onStateChange(angle::SubjectMessage::SubjectChanged);
+    }
+    void prependSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update)
+    {
+        mSubresourceUpdates.prependSubresourceUpdate(level, update);
+        onStateChange(angle::SubjectMessage::SubjectChanged);
+    }
 
     enum class PruneReason
     {
@@ -3271,12 +3275,6 @@ class ImageHelper final : public Resource, public angle::Subject
     // Whether there are any updates in [start, end).
     bool hasStagedUpdatesInLevels(gl::LevelIndex levelStart, gl::LevelIndex levelEnd) const;
 
-    // Used only for assertions, these functions verify that
-    // SubresourceUpdate::refcountedObject::image or buffer references have the correct ref count.
-    // This is to prevent accidental leaks.
-    bool validateSubresourceUpdateImageRefConsistent(RefCounted<ImageHelper> *image) const;
-    bool validateSubresourceUpdateBufferRefConsistent(RefCounted<BufferHelper> *buffer) const;
-    bool validateSubresourceUpdateRefCountsConsistent() const;
 
     void resetCachedProperties();
     void setEntireContentDefined();
@@ -3440,8 +3438,30 @@ class ImageHelper final : public Resource, public angle::Subject
     // Image formats used for imageless framebuffers.
     ImageFormats mViewFormats;
 
-    std::vector<std::vector<SubresourceUpdate>> mSubresourceUpdates;
-    VkDeviceSize mTotalStagedBufferUpdateSize;
+    class SubresourceUpdates final : angle::NonCopyable
+    {
+      public:
+        void appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update);
+        void prependSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update);
+        // Limit the input level to the number of levels in subresource update list.
+        void clipLevelToUpdateListUpperLimit(gl::LevelIndex *level) const;
+        std::vector<SubresourceUpdate> *getLevelUpdates(gl::LevelIndex level);
+        const std::vector<SubresourceUpdate> *getLevelUpdates(gl::LevelIndex level) const;
+        size_t getLevelUpdateCount(gl::LevelIndex level) const;
+
+        // Used only for assertions, these functions verify that
+        // SubresourceUpdate::refcountedObject::image or buffer references have the correct ref
+        // count. This is to prevent accidental leaks.
+        bool validateSubresourceUpdateImageRefConsistent(RefCounted<ImageHelper> *image) const;
+        bool validateSubresourceUpdateBufferRefConsistent(RefCounted<BufferHelper> *buffer) const;
+        bool validateSubresourceUpdateRefCountsConsistent() const;
+
+      private:
+        gl::TexLevelArray < std::unique_ptr<std::vector<SubresourceUpdate>> updates;
+        gl::TexLevelMask levelMask;
+        VkDeviceSize mTotalStagedBufferUpdateSize;
+    };
+    SubresourceUpdates mSubresourceUpdates;
 
     // Optimization for repeated clear with the same value. If this pointer is not null, the entire
     // image it has been cleared to the specified clear value. If another clear call is made with

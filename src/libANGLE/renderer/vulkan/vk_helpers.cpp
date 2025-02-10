@@ -10744,7 +10744,7 @@ angle::Result ImageHelper::flushStagedUpdates(ContextVk *contextVk,
     // Process the clear emulated channels from the updates first. They are expected to be at the
     // beginning of the level updates.
     bool otherUpdatesToFlushOut = false;
-    clipLevelToUpdateListUpperLimit(&levelGLEnd);
+    mSubresourceUpdates.clipLevelToUpdateListUpperLimit(&levelGLEnd);
     ANGLE_TRY(flushStagedClearEmulatedChannelsUpdates(contextVk, levelGLStart, levelGLEnd,
                                                       &otherUpdatesToFlushOut));
 
@@ -10949,7 +10949,7 @@ bool ImageHelper::hasBufferSourcedStagedUpdatesInAllLevels() const
     return true;
 }
 
-bool ImageHelper::validateSubresourceUpdateBufferRefConsistent(
+bool ImageHelper::SubresourceUpdates::validateSubresourceUpdateBufferRefConsistent(
     RefCounted<BufferHelper> *buffer) const
 {
     if (buffer == nullptr)
@@ -10959,7 +10959,7 @@ bool ImageHelper::validateSubresourceUpdateBufferRefConsistent(
 
     uint32_t refs = 0;
 
-    for (const std::vector<SubresourceUpdate> &levelUpdates : mSubresourceUpdates)
+    for (const std::vector<SubresourceUpdate> &levelUpdates : updates)
     {
         for (const SubresourceUpdate &update : levelUpdates)
         {
@@ -10973,7 +10973,8 @@ bool ImageHelper::validateSubresourceUpdateBufferRefConsistent(
     return buffer->isRefCountAsExpected(refs);
 }
 
-bool ImageHelper::validateSubresourceUpdateImageRefConsistent(RefCounted<ImageHelper> *image) const
+bool ImageHelper::SubresourceUpdates::validateSubresourceUpdateImageRefConsistent(
+    RefCounted<ImageHelper> *image) const
 {
     if (image == nullptr)
     {
@@ -10982,7 +10983,7 @@ bool ImageHelper::validateSubresourceUpdateImageRefConsistent(RefCounted<ImageHe
 
     uint32_t refs = 0;
 
-    for (const std::vector<SubresourceUpdate> &levelUpdates : mSubresourceUpdates)
+    for (const std::vector<SubresourceUpdate> &levelUpdates : updates)
     {
         for (const SubresourceUpdate &update : levelUpdates)
         {
@@ -10996,9 +10997,9 @@ bool ImageHelper::validateSubresourceUpdateImageRefConsistent(RefCounted<ImageHe
     return image->isRefCountAsExpected(refs);
 }
 
-bool ImageHelper::validateSubresourceUpdateRefCountsConsistent() const
+bool ImageHelper::SubresourceUpdates::validateSubresourceUpdateRefCountsConsistent() const
 {
-    for (const std::vector<SubresourceUpdate> &levelUpdates : mSubresourceUpdates)
+    for (const std::vector<SubresourceUpdate> &levelUpdates : updates)
     {
         for (const SubresourceUpdate &update : levelUpdates)
         {
@@ -12225,62 +12226,57 @@ VkImageAspectFlags ImageHelper::SubresourceUpdate::getDestAspectFlags() const
     }
 }
 
-size_t ImageHelper::getLevelUpdateCount(gl::LevelIndex level) const
+size_t ImageHelper::SubresourceUpdates::getLevelUpdateCount(gl::LevelIndex level) const
 {
-    return static_cast<size_t>(level.get()) < mSubresourceUpdates.size()
-               ? mSubresourceUpdates[level.get()].size()
-               : 0;
+    return updates[level.get()].size();
 }
 
-void ImageHelper::clipLevelToUpdateListUpperLimit(gl::LevelIndex *level) const
+void ImageHelper::SubresourceUpdates::clipLevelToUpdateListUpperLimit(gl::LevelIndex *level) const
 {
-    gl::LevelIndex levelLimit(static_cast<int>(mSubresourceUpdates.size()));
-    *level = std::min(*level, levelLimit);
+    *level = std::min(*level, levelMask.last());
 }
 
-std::vector<ImageHelper::SubresourceUpdate> *ImageHelper::getLevelUpdates(gl::LevelIndex level)
+std::vector<ImageHelper::SubresourceUpdate> *ImageHelper::SubresourceUpdates::getLevelUpdates(
+    gl::LevelIndex level)
 {
-    return static_cast<size_t>(level.get()) < mSubresourceUpdates.size()
-               ? &mSubresourceUpdates[level.get()]
-               : nullptr;
+    return updates[level.get()].get();
 }
 
-const std::vector<ImageHelper::SubresourceUpdate> *ImageHelper::getLevelUpdates(
+const std::vector<ImageHelper::SubresourceUpdate> *ImageHelper::SubresourceUpdates::getLevelUpdates(
     gl::LevelIndex level) const
 {
-    return static_cast<size_t>(level.get()) < mSubresourceUpdates.size()
-               ? &mSubresourceUpdates[level.get()]
-               : nullptr;
+    return updates[level.get()].get();
 }
 
-void ImageHelper::appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update)
+void ImageHelper::SubresourceUpdates::appendSubresourceUpdate(gl::LevelIndex level,
+                                                              SubresourceUpdate &&update)
 {
-    if (mSubresourceUpdates.size() <= static_cast<size_t>(level.get()))
+    if (!updates[level.get()])
     {
-        mSubresourceUpdates.resize(level.get() + 1);
+        updates[level.get()] = std::make_unique<std::vector<SubresourceUpdate>>();
+        levelMask.set(level.get());
     }
     // Update total staging buffer size
     mTotalStagedBufferUpdateSize += update.updateSource == UpdateSource::Buffer
                                         ? update.data.buffer.bufferHelper->getSize()
                                         : 0;
-    mSubresourceUpdates[level.get()].emplace_back(std::move(update));
-    onStateChange(angle::SubjectMessage::SubjectChanged);
+    updates[level.get()].emplace_back(std::move(update));
 }
 
-void ImageHelper::prependSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update)
+void ImageHelper::SubresourceUpdates::prependSubresourceUpdate(gl::LevelIndex level,
+                                                               SubresourceUpdate &&update)
 {
-    if (mSubresourceUpdates.size() <= static_cast<size_t>(level.get()))
+    if (!updates[level.get()])
     {
-        mSubresourceUpdates.resize(level.get() + 1);
+        updates[level.get()] = std::make_unique<std::vector<SubresourceUpdate>>();
+        levelMask.set(level.get());
     }
 
     // Update total staging buffer size
     mTotalStagedBufferUpdateSize += update.updateSource == UpdateSource::Buffer
                                         ? update.data.buffer.bufferHelper->getSize()
                                         : 0;
-    mSubresourceUpdates[level.get()].insert(mSubresourceUpdates[level.get()].begin(),
-                                            std::move(update));
-    onStateChange(angle::SubjectMessage::SubjectChanged);
+    updates[level.get()]->insert(updates[level.get()]->begin(), std::move(update));
 }
 
 bool ImageHelper::hasEmulatedImageChannels() const
