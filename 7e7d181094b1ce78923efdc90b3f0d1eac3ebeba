@@ -16,6 +16,24 @@
       "message": "Could this overflow `mAllocatedBufferSize`? If not, why not use `mAllocatedBufferSize` and avoid the roundup?",
       "revId": "7e7d181094b1ce78923efdc90b3f0d1eac3ebeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d66356_af7f9af8",
+        "filename": "src/libANGLE/renderer/vulkan/Suballocation.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-10T17:41:17Z",
+      "side": 1,
+      "message": "From Amirali\u0027s reply in another comment:\n\n\u003e In the test, the requested size is 16, atom size is 64, and the allocated buffer size is 4096.\n\nI guess use 4096 to flush a actual size of 16 is a bit of waste.\n\nBut to ease the concern of overflow, maybe an assertion here? I shouldn\u0027t hit given the alloc size come from driver, it must accomodate for all possible usages which usually has a larger alignment.",
+      "parentUuid": "a0361e91_8055b121",
+      "revId": "7e7d181094b1ce78923efdc90b3f0d1eac3ebeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
