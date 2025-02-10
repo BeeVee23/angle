@@ -117,6 +117,30 @@
       },
       "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d33bf69_ac686687",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-02-10T15:41:12Z",
+      "side": 1,
+      "message": "I\u0027m fine with that, I just want this better organized.\nE.g. `build_with_catapult` makes no sense to me, since it\u0027s needed for tests on Android - either your check out `catapult`, or you don\u0027t build android tests.\nIt would make sense to have something like `no_tests`, which would not only disable checking out dependencies which are needed only for tests (all of them, not just `catapult`), but would also make test targets disappear from GN.",
+      "parentUuid": "e47ac043_c936771b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
