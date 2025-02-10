@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae16e8d_3e9213f3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-10T15:38:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "91e47691_b1ecec51",
+      "revId": "48404efb4e4cdc2e107112c6d70ec0fdc0a73b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f723d801_591aa327",
@@ -113,6 +131,30 @@
       "writtenOn": "2025-02-07T21:56:18Z",
       "side": 1,
       "message": "Alternative way is to render to another FBO using target and compare the two FBO result?",
+      "range": {
+        "startLine": 3882,
+        "startChar": 0,
+        "endLine": 3882,
+        "endChar": 61
+      },
+      "revId": "48404efb4e4cdc2e107112c6d70ec0fdc0a73b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7624c0_af543792",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3882,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-10T15:38:03Z",
+      "side": 1,
+      "message": "Looks like the ARM driver might have a bug: anglebug.com/395520107",
+      "parentUuid": "7f65f6bb_974c83df",
       "range": {
         "startLine": 3882,
         "startChar": 0,
