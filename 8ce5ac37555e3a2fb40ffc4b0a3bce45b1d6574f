@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6e449d5_0662ed83",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-10T18:44:24Z",
+      "side": 1,
+      "message": "\u003e may be add a check that they are same - if not an error\n\nNot really sure about this. Are you saying I should loop through all the mAssociatedDevicePrograms checking that in at least one case the params match?",
+      "parentUuid": "cab7d4e6_b969e501",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f054982_ddc25e54",
         "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.h",
         "patchSetId": 3
