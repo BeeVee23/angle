@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "140de0bf_e6d46346",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-02-10T18:46:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b9eeb805_d8e8a193",
+      "revId": "0258cf3d495c74435129971ed80a6ef93f334caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59dd3785_333faa34",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-02-10T18:27:24Z",
       "side": 1,
       "message": "I don\u0027t particularly like this change though, if someone adds something after this, the pointer would be wrong. Do we have to comply with clang-tidy somewhere?\n\n```suggestion\n        *outIndices \u003d inIndices[loopStartIndex];\n```",
+      "revId": "0258cf3d495c74435129971ed80a6ef93f334caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f28b58_3b0a4c17",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-02-10T18:46:41Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t particularly like this change though, if someone adds something after this, the pointer would be wrong.\n\nThat doesn\u0027t sound like it would be an issue here. Yes, someone could add more code to modify the output buffer, but this block is meant to be \"the end\". The current `outIndices++` is clearly wasteful/unnecessary, so I would vote for any follow-on CLs being aware of the code they\u0027re modifying and updating as necessary. I don\u0027t think we should keep this wasteful code just for some future \"what if\" scenario.\n\n\u003e Do we have to comply with clang-tidy somewhere?\n\nNo. CLion has clang-tidy enabled by default and signals these issues, so I\u0027m just uploading some cleanup I\u0027m coming across while making other changes in these files. I\u0027m fine with dropping whatever changes there\u0027s disagreement with, but I do think many (most?) of these changes are good to make.\n\n\u003e Suggested edit\n\nDone.",
+      "parentUuid": "59dd3785_333faa34",
       "revId": "0258cf3d495c74435129971ed80a6ef93f334caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
