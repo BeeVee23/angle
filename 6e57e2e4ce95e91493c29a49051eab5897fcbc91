@@ -16,6 +16,24 @@
       "message": "Since it\u0027s not mentioned in validation, but obviously `n_rects \u003c 0` doesn\u0027t make sense, shouldn\u0027t we instead \"ignore\" the call, like clamp `n_rects` to 0?\n\nAsking for clarification in https://gitlab.khronos.org/opengl/API/-/issues/239",
       "revId": "6e57e2e4ce95e91493c29a49051eab5897fcbc91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc5c110_9026aa12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-10T20:34:13Z",
+      "side": 1,
+      "message": "Generally any size parameter that is \u003c 0 is validated. The extension spec says that using 0 resets the damage area so it shouldn\u0027t be ignroed either I think.",
+      "parentUuid": "8ea4fe93_7f0237f4",
+      "revId": "6e57e2e4ce95e91493c29a49051eab5897fcbc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
