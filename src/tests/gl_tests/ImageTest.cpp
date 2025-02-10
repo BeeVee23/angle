@@ -3864,6 +3864,25 @@ TEST_P(ImageTestES3, SourceYUVAHBTargetExternalCopySrc)
     GLTexture yuv;
     createEGLImageTargetTextureExternal(image, yuv);
 
+    // Sample from it to decode
+    GLTexture decoded;
+    glBindTexture(GL_TEXTURE_2D, decoded);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, 2, 2);
+
+    GLFramebuffer decodeFbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, decodeFbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, decoded, 0);
+    EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    glUseProgram(mTextureYUVProgram);
+    glBindTexture(GL_TEXTURE_EXTERNAL_OES, yuv);
+    glUniform1i(mTextureYUVUniformLocation, 0);
+    drawQuad(mTextureYUVProgram, "position", 0.5f);
+
+    std::vector<GLColor> decodedData(2 * 2);
+    glReadPixels(0, 0, 2, 2, GL_RGBA, GL_UNSIGNED_BYTE, decodedData.data());
+
     // Create a texture to be the destination of copy
     GLTexture copyDst;
     glBindTexture(GL_TEXTURE_2D, copyDst);
@@ -3878,6 +3897,13 @@ TEST_P(ImageTestES3, SourceYUVAHBTargetExternalCopySrc)
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, copyDst, 0);
     EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
     ASSERT_GL_NO_ERROR();
+
+    std::vector<GLColor> copiedData(2 * 2);
+    glReadPixels(0, 0, 2, 2, GL_RGBA, GL_UNSIGNED_BYTE, copiedData.data());
+
+    WARN() << decodedData[0] << " " << decodedData[1] << " " << decodedData[2] << " "
+           << decodedData[3];
+    WARN() << copiedData[0] << " " << copiedData[1] << " " << copiedData[2] << " " << copiedData[3];
 
     EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor(92, 0, 0, 255), 2);
     EXPECT_PIXEL_COLOR_NEAR(1, 0, GLColor(143, 0, 41, 255), 2);
