@@ -72,6 +72,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8b18c9_78b35912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3867616
+      },
+      "writtenOn": "2025-02-10T15:46:22Z",
+      "side": 1,
+      "message": "I don\u0027t appear to have permission to abandon this CL, but it should be abandoned.",
+      "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84eb46e7_af0f3eb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3867616
+      },
+      "writtenOn": "2025-02-10T15:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91c39fe2_5ccd8ff4",
+      "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c68e7fbe_ad81f742",
@@ -157,6 +192,30 @@
       "side": 1,
       "message": "Right, I agree with you that the options should be functional rather than dependency availability which has semi-random side effects. That\u0027s why I left this CL as a draft; it was a very rough attempt to find out from upstream if the gclient args approach would make sense, rather than something really polished. Now we know the answer. Thanks for your help!",
       "parentUuid": "0d33bf69_ac686687",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5640ebf_518246dd",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3867616
+      },
+      "writtenOn": "2025-02-10T15:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4137a861_5d3a939a",
       "range": {
         "startLine": 20,
         "startChar": 0,
