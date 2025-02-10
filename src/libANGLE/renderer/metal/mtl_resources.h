@@ -143,6 +143,7 @@ class Texture final : public Resource,
                                        uint32_t mips /** use zero to create full mipmaps chain */,
                                        bool renderTargetOnly,
                                        bool allowFormatView,
+                                       bool allowShaderWrite,
                                        TextureRef *refOut);
 
     // On macOS, memory will still be allocated for this texture.
@@ -159,6 +160,7 @@ class Texture final : public Resource,
                                          uint32_t mips /** use zero to create full mipmaps chain */,
                                          bool renderTargetOnly,
                                          bool allowFormatView,
+                                         bool allowShaderWrite,
                                          TextureRef *refOut);
 
     static angle::Result Make2DMSTexture(ContextMtl *context,
@@ -168,6 +170,7 @@ class Texture final : public Resource,
                                          uint32_t samples,
                                          bool renderTargetOnly,
                                          bool allowFormatView,
+                                         bool allowShaderWrite,
                                          TextureRef *refOut);
 
     static angle::Result Make2DArrayTexture(ContextMtl *context,
@@ -178,6 +181,7 @@ class Texture final : public Resource,
                                             uint32_t arrayLength,
                                             bool renderTargetOnly,
                                             bool allowFormatView,
+                                            bool allowShaderWrite,
                                             TextureRef *refOut);
 
     static angle::Result Make3DTexture(ContextMtl *context,
@@ -188,6 +192,7 @@ class Texture final : public Resource,
                                        uint32_t mips,
                                        bool renderTargetOnly,
                                        bool allowFormatView,
+                                       bool allowShaderWrite,
                                        TextureRef *refOut);
     static TextureRef MakeFromMetal(id<MTLTexture> metalTexture);
 
@@ -326,6 +331,7 @@ class Texture final : public Resource,
                                      uint32_t mips,
                                      bool renderTargetOnly,
                                      bool allowFormatView,
+                                     bool allowShaderWrite,
                                      TextureRef *refOut);
 
     static angle::Result MakeTexture(ContextMtl *context,
@@ -334,6 +340,7 @@ class Texture final : public Resource,
                                      uint32_t mips,
                                      bool renderTargetOnly,
                                      bool allowFormatView,
+                                     bool allowShaderWrite,
                                      bool memoryLess,
                                      TextureRef *refOut);
 
@@ -357,12 +364,14 @@ class Texture final : public Resource,
             MTLTextureDescriptor *desc,
             uint32_t mips,
             bool renderTargetOnly,
-            bool allowFormatView);
+            bool allowFormatView,
+            bool allowShaderWrite);
     Texture(ContextMtl *context,
             MTLTextureDescriptor *desc,
             uint32_t mips,
             bool renderTargetOnly,
             bool allowFormatView,
+            bool allowShaderWrite,
             bool memoryLess);
 
     Texture(ContextMtl *context,
