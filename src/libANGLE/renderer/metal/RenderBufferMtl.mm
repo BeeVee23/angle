@@ -80,8 +80,8 @@ angle::Result RenderbufferMtl::setStorageImpl(const gl::Context *context,
         {
             ANGLE_TRY(mtl::Texture::Make2DTexture(
                 contextMtl, mFormat, static_cast<uint32_t>(width), static_cast<uint32_t>(height), 1,
-                /* renderTargetOnly */ false,
-                /* allowFormatView */ mFormat.hasDepthAndStencilBits(), &mTexture));
+                /*renderTargetOnly=*/false, /*allowFormatView=*/mFormat.hasDepthAndStencilBits(),
+                /*allowShaderWrite=*/false, &mTexture));
 
             if (mode == gl::MultisamplingMode::MultisampledRenderToTexture)
             {
@@ -97,9 +97,9 @@ angle::Result RenderbufferMtl::setStorageImpl(const gl::Context *context,
         {
             ANGLE_TRY(mtl::Texture::Make2DMSTexture(
                 contextMtl, mFormat, static_cast<uint32_t>(width), static_cast<uint32_t>(height),
-                actualSamples,
-                /* renderTargetOnly */ false,
-                /* allowFormatView */ mFormat.hasDepthAndStencilBits(), &mTexture));
+                actualSamples, /*renderTargetOnly=*/false,
+                /*allowFormatView=*/mFormat.hasDepthAndStencilBits(), /*allowShaderWrite=*/false,
+                &mTexture));
         }
 
         mRenderTarget.setWithImplicitMSTexture(mTexture, mImplicitMSTexture,
