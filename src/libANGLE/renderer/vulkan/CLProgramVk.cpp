@@ -293,6 +293,22 @@ spv_result_t ParseReflection(CLProgramVk::SpvReflectionData &reflectionData,
                         {.pcRange = pcRange, .ordinal = ordinal});
                     break;
                 }
+                case NonSemanticClspvReflectionLiteralSampler:
+                {
+                    uint32_t descriptorSet = reflectionData.spvIntLookup[spvInstr.words[5]];
+                    ASSERT(descriptorSet < static_cast<uint32_t>(DescriptorSetIndex::EnumCount));
+                    uint32_t binding         = reflectionData.spvIntLookup[spvInstr.words[6]];
+                    uint32_t mask            = reflectionData.spvIntLookup[spvInstr.words[7]];
+                    cl_bool normalizedCoords = clspv_cl::IsNormalizedCoords(mask);
+                    cl::AddressingMode addressingMode = clspv_cl::GetAddressingMode(mask);
+                    cl::FilterMode filterMode         = clspv_cl::GetFilterMode(mask);
+                    reflectionData.literalSamplers.push_back({.descriptorSet    = descriptorSet,
+                                                              .binding          = binding,
+                                                              .normalizedCoords = normalizedCoords,
+                                                              .addressingMode   = addressingMode,
+                                                              .filterMode       = filterMode});
+                    break;
+                }
                 default:
                     break;
             }
@@ -480,7 +496,14 @@ angle::Result CLProgramVk::init(const size_t *lengths,
     return angle::Result::Continue;
 }
 
-CLProgramVk::~CLProgramVk() {}
+CLProgramVk::~CLProgramVk()
+{
+    for (auto &literalSampler : mLiteralSamplers)
+    {
+        literalSampler->release();
+        delete literalSampler;
+    }
+}
 
 angle::Result CLProgramVk::build(const cl::DevicePtrs &devices,
                                  const char *options,
@@ -1060,6 +1083,16 @@ const angle::HashMap<uint32_t, ClspvPrintfInfo> *CLProgramVk::getPrintfDescripto
         return &deviceProgram->reflectionData.printfInfoMap;
     }
     return nullptr;
+}
+
+cl::Sampler *CLProgramVk::getLiteralSampler(cl_bool normalizedCoords,
+                                            cl::AddressingMode addressingMode,
+                                            cl::FilterMode filterMode)
+{
+    mLiteralSamplers.emplace_back(
+        cl::Sampler::Cast(this->mContext->getFrontendObject().createSampler(
+            normalizedCoords, addressingMode, filterMode)));
+    return mLiteralSamplers.back();
 }
 
 }  // namespace rx
