@@ -16,6 +16,24 @@
       "message": "Taking a bit of a step back, it appears we don\u0027t want this CL (or at least this version of it).\n\nThe issue is that `ApplyFeatureOverrides()` is called in a few different places, most importantly:\n\n```\nrx::ApplyFeatureOverrides (rx)(4 usages)\n    Display::initialize (egl::Display)\n    Renderer::initFeatures (rx::vk::Renderer)\n```\n\n1. `Display::initialize()`: override front-end features (`Display::mFrontendFeatures`)\n2. `Renderer::initFeatures()`: override back-end features (`Renderer::mFeatures`)\n\nThese correspond to:\n\n1. [`include/platform/frontend_features.json`](https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/angle/include/platform/frontend_features.json)\n2. [`include/platform/vk_features.json`](https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/angle/include/platform/vk_features.json)\n\nUsing the \"enabled\" case as an example, the application only specifies a list of feature names in `EGL_FEATURE_OVERRIDES_ENABLED_ANGLE`. There\u0027s no indication which set of features each feature name belongs to, and the same list of passed-in feature names is used in both the front-end and back-end calls. This results in a valid feature name being invalid in at least one of the checks so every feature name is always logged as \"invalid\".\n\nUnfortunately, this means that we can\u0027t do any validation of the feature names without checking both the front-end and back-end lists in series (or combining them somehow). I don\u0027t think it\u0027s impossible, but may be a larger change than what\u0027s currently here.\n\nI\u0027m going to move this back to WIP and play around a bit more to see if there\u0027s a better approach to take.",
       "revId": "3c9c29becd6fcb14866ad226a2c72db6ff6a3d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae63dc0b_7866d1a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-10T21:24:16Z",
+      "side": 1,
+      "message": "IIRC, I tried to do something about this in the past, like outright ASSERT this doesn\u0027t happen to catch mistakes and hit probably what you\u0027ve hit now. There\u0027s probably more context in some CL\u0027s comment or something I wish I could find for you",
+      "parentUuid": "e5cd1b4c_81df6a65",
+      "revId": "3c9c29becd6fcb14866ad226a2c72db6ff6a3d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
