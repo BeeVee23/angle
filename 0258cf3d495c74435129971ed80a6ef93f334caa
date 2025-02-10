@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2685edce_e8b4f78a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-10T18:27:24Z",
+      "side": 1,
+      "message": "Driving by",
+      "revId": "0258cf3d495c74435129971ed80a6ef93f334caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9eeb805_d8e8a193",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-10T18:27:24Z",
+      "side": 1,
+      "message": "In the ANGLE code base, we tend to avoid `auto` except for nested templated types (like iterators). Preferences is to have the type be explicit (it\u0027s clear what the variable type is, and it\u0027s easily searchable)\n\nUnfortunately this file has a lot of `auto`s, which would be good to fix if you can, but at least let\u0027s not add new ones.",
+      "revId": "0258cf3d495c74435129971ed80a6ef93f334caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59dd3785_333faa34",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-10T18:27:24Z",
+      "side": 1,
+      "message": "I don\u0027t particularly like this change though, if someone adds something after this, the pointer would be wrong. Do we have to comply with clang-tidy somewhere?\n\n```suggestion\n        *outIndices \u003d inIndices[loopStartIndex];\n```",
+      "revId": "0258cf3d495c74435129971ed80a6ef93f334caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
