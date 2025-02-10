@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1740278d_1de113a2",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-10T16:03:45Z",
+      "side": 1,
+      "message": "The bounds check was done on X only because only `srcImageCoords.x` was modified. Now that `srcImageCoords.y` may be modified, this is incorrect. Probably works out because `texelFetch` is returning 0, but logically there\u0027s an error; either we don\u0027t do bounds check and rely on `texelFetch`, or we do for the right direction.\n\nCould you please add an end2end test for this that uses an image size with odd dimension sizes to exercise this? You can add the following configs to the test suite (if not already) to make ANGLE do pre-rotation (even on Linux):\n\n```\nES3_VULKAN().enable(Feature::EmulatedPrerotation90),\nES3_VULKAN().enable(Feature::EmulatedPrerotation180),\nES3_VULKAN().enable(Feature::EmulatedPrerotation270)\n```\n\nWe should make sure we test rotation in both source and destination. In `MultisampleTest.cpp`, you can add a test where the source of blit (multisampled) is the default framebuffer and is rotated. In `BlitFramebufferANGLETest.cpp` instead you could add a similar test where the source of blit is a user FBO (not rotated) but the destination (single-sampled) is the default framebuffer and is rotated.",
+      "revId": "f7a1b755e18980a31a0669486a30197521858b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
