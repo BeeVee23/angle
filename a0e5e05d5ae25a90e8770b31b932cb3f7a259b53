@@ -141,6 +141,30 @@
       },
       "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4137a861_5d3a939a",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3867616
+      },
+      "writtenOn": "2025-02-10T15:44:04Z",
+      "side": 1,
+      "message": "Right, I agree with you that the options should be functional rather than dependency availability which has semi-random side effects. That\u0027s why I left this CL as a draft; it was a very rough attempt to find out from upstream if the gclient args approach would make sense, rather than something really polished. Now we know the answer. Thanks for your help!",
+      "parentUuid": "0d33bf69_ac686687",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
