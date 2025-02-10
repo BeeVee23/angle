@@ -52,6 +52,24 @@
       "parentUuid": "11d66356_af7f9af8",
       "revId": "7e7d181094b1ce78923efdc90b3f0d1eac3ebeba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fad98ce_88ff0766",
+        "filename": "src/libANGLE/renderer/vulkan/Suballocation.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-10T19:42:37Z",
+      "side": 1,
+      "message": "Thanks. ASSERT added.",
+      "parentUuid": "30434f32_93b5c725",
+      "revId": "7e7d181094b1ce78923efdc90b3f0d1eac3ebeba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
