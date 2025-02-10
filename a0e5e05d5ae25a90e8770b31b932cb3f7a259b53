@@ -93,6 +93,30 @@
       },
       "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47ac043_c936771b",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3867616
+      },
+      "writtenOn": "2025-02-10T10:55:19Z",
+      "side": 1,
+      "message": "Hey, thanks, this hadn\u0027t occurred to me. I guess if it\u0027s moving to submodules, we\u0027d have to do something to neuter those when it comes to it as well. But if this is the best option for now, then we\u0027ll happily do that, and maybe just submit additional CLs to make some more things optional if we hit dependencies we can\u0027t bear the weight of. WDYT?",
+      "parentUuid": "c68e7fbe_ad81f742",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "a0e5e05d5ae25a90e8770b31b932cb3f7a259b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
