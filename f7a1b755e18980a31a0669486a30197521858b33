@@ -34,6 +34,24 @@
       "parentUuid": "1740278d_1de113a2",
       "revId": "f7a1b755e18980a31a0669486a30197521858b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1c8a08_e21998fe",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-11T02:57:54Z",
+      "side": 1,
+      "message": "Right I understand the logic of the fix, but I suspect there are corner case bugs. If you would be so kind to add the tests I mentioned, we can make sure this is bullet-proof.\n\n\u003e Also, the original cts_test divides the framebuffer into four areas\n\nPerhaps those areas have a size that\u0027s multiple of 4?\n\n---\n\nJust for example, let\u0027s say the framebuffer is 2x1. If there\u0027s no rotation, the loop would fetch coordinates (0, 0) and (1, 0), then `srcImageCoords.x` becomes 2, and the `if` would fail. Right? Now if the framebuffer is rotated (so it becomes 1x2), then the loop will fetch (0, 0), (0, 1), (0, 2), and (0, 3), all the while the `if` passes while fetch is happening out of bounds.",
+      "parentUuid": "2e7219aa_79ca4c87",
+      "revId": "f7a1b755e18980a31a0669486a30197521858b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
