@@ -650,6 +650,67 @@ class PixelLocalStorageImageLoadStore : public PixelLocalStorage
             mSavedImageBindings.emplace_back(state.getImageUnit(i));
         }
 
+        // Guard GL state and bind a scratch framebuffer in case we need to reallocate or clear any
+        // PLS planes.
+        const size_t maxDrawBuffers = context->getCaps().maxDrawBuffers;
+        std::optional<ScopedRestoreDrawFramebuffer> scopedRestoreDrawFramebuffer(context);
+        if (mScratchFramebufferForClearing.value == 0)
+        {
+            context->genFramebuffers(1, &mScratchFramebufferForClearing);
+            context->bindFramebuffer(GL_DRAW_FRAMEBUFFER, mScratchFramebufferForClearing);
+            // Turn on all draw buffers on the scratch framebuffer for clearing.
+            DrawBuffersVector<GLenum> drawBuffers(maxDrawBuffers);
+            std::iota(drawBuffers.begin(), drawBuffers.end(), GL_COLOR_ATTACHMENT0);
+            context->drawBuffers(static_cast<int>(drawBuffers.size()), drawBuffers.data());
+        }
+        else
+        {
+            context->bindFramebuffer(GL_DRAW_FRAMEBUFFER, mScratchFramebufferForClearing);
+        }
+        ScopedDisableScissor scopedDisableScissor(context);
+
+        // Bind and clear the PLS planes.
+        size_t maxClearedAttachments = 0;
+        for (GLsizei i = 0; i < n;)
+        {
+            DrawBuffersVector<int> pendingClears;
+            for (; pendingClears.size() < maxDrawBuffers && i < n; ++i)
+            {
+                GLenum loadop                       = loadops[i];
+                const PixelLocalStoragePlane &plane = getPlane(i);
+                plane.bindToImage(context, i, !mPLSOptions.supportsNativeRGBA8ImageFormats);
+                if (loadop == GL_LOAD_OP_ZERO_ANGLE || loadop == GL_LOAD_OP_CLEAR_ANGLE)
+                {
+                    plane.attachToDrawFramebuffer(
+                        context, GL_COLOR_ATTACHMENT0 + static_cast<GLenum>(pendingClears.size()));
+                    pendingClears.push_back(i);  // Defer the clear for later.
+                }
+            }
+            // Clear in batches in order to be more efficient with GL state.
+            ScopedEnableColorMask scopedEnableColorMask(context,
+                                                        static_cast<int>(pendingClears.size()));
+            ClearBufferCommands clearBufferCommands(context);
+            for (size_t drawBufferIdx = 0; drawBufferIdx < pendingClears.size(); ++drawBufferIdx)
+            {
+                int plsIdx = pendingClears[drawBufferIdx];
+                getPlane(plsIdx).issueClearCommand(
+                    &clearBufferCommands, static_cast<int>(drawBufferIdx), loadops[plsIdx]);
+            }
+            maxClearedAttachments = std::max(maxClearedAttachments, pendingClears.size());
+        }
+
+        // Detach the cleared PLS textures from the scratch framebuffer.
+        for (size_t i = 0; i < maxClearedAttachments; ++i)
+        {
+            context->framebufferTexture2D(GL_DRAW_FRAMEBUFFER,
+                                          GL_COLOR_ATTACHMENT0 + static_cast<GLenum>(i),
+                                          TextureTarget::_2D, TextureID(), 0);
+        }
+
+        scopedRestoreDrawFramebuffer.reset();
+
+        // Do the AMD raster order group workaround after binding the PLS textures since their
+        // native storage could be reallocated after the bind (e.g. to add ShaderWrite usage).
         Framebuffer *framebuffer = state.getDrawFramebuffer();
         if (mPLSOptions.renderPassNeedsAMDRasterOrderGroupsWorkaround)
         {
@@ -709,63 +770,6 @@ class PixelLocalStorageImageLoadStore : public PixelLocalStorage
                                            plsExtents.width);
             context->framebufferParameteri(GL_DRAW_FRAMEBUFFER, GL_FRAMEBUFFER_DEFAULT_HEIGHT,
                                            plsExtents.height);
-        }
-
-        // Guard GL state and bind a scratch framebuffer in case we need to reallocate or clear any
-        // PLS planes.
-        const size_t maxDrawBuffers = context->getCaps().maxDrawBuffers;
-        ScopedRestoreDrawFramebuffer ScopedRestoreDrawFramebuffer(context);
-        if (mScratchFramebufferForClearing.value == 0)
-        {
-            context->genFramebuffers(1, &mScratchFramebufferForClearing);
-            context->bindFramebuffer(GL_DRAW_FRAMEBUFFER, mScratchFramebufferForClearing);
-            // Turn on all draw buffers on the scratch framebuffer for clearing.
-            DrawBuffersVector<GLenum> drawBuffers(maxDrawBuffers);
-            std::iota(drawBuffers.begin(), drawBuffers.end(), GL_COLOR_ATTACHMENT0);
-            context->drawBuffers(static_cast<int>(drawBuffers.size()), drawBuffers.data());
-        }
-        else
-        {
-            context->bindFramebuffer(GL_DRAW_FRAMEBUFFER, mScratchFramebufferForClearing);
-        }
-        ScopedDisableScissor scopedDisableScissor(context);
-
-        // Bind and clear the PLS planes.
-        size_t maxClearedAttachments = 0;
-        for (GLsizei i = 0; i < n;)
-        {
-            DrawBuffersVector<int> pendingClears;
-            for (; pendingClears.size() < maxDrawBuffers && i < n; ++i)
-            {
-                GLenum loadop                       = loadops[i];
-                const PixelLocalStoragePlane &plane = getPlane(i);
-                plane.bindToImage(context, i, !mPLSOptions.supportsNativeRGBA8ImageFormats);
-                if (loadop == GL_LOAD_OP_ZERO_ANGLE || loadop == GL_LOAD_OP_CLEAR_ANGLE)
-                {
-                    plane.attachToDrawFramebuffer(
-                        context, GL_COLOR_ATTACHMENT0 + static_cast<GLenum>(pendingClears.size()));
-                    pendingClears.push_back(i);  // Defer the clear for later.
-                }
-            }
-            // Clear in batches in order to be more efficient with GL state.
-            ScopedEnableColorMask scopedEnableColorMask(context,
-                                                        static_cast<int>(pendingClears.size()));
-            ClearBufferCommands clearBufferCommands(context);
-            for (size_t drawBufferIdx = 0; drawBufferIdx < pendingClears.size(); ++drawBufferIdx)
-            {
-                int plsIdx = pendingClears[drawBufferIdx];
-                getPlane(plsIdx).issueClearCommand(
-                    &clearBufferCommands, static_cast<int>(drawBufferIdx), loadops[plsIdx]);
-            }
-            maxClearedAttachments = std::max(maxClearedAttachments, pendingClears.size());
-        }
-
-        // Detach the cleared PLS textures from the scratch framebuffer.
-        for (size_t i = 0; i < maxClearedAttachments; ++i)
-        {
-            context->framebufferTexture2D(GL_DRAW_FRAMEBUFFER,
-                                          GL_COLOR_ATTACHMENT0 + static_cast<GLenum>(i),
-                                          TextureTarget::_2D, TextureID(), 0);
         }
 
         // Unlike other barriers, GL_SHADER_IMAGE_ACCESS_BARRIER_BIT also synchronizes all types of

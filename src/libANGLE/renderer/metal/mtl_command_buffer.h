@@ -272,6 +272,9 @@ class CommandEncoder : public WrappedObject<id<MTLCommandEncoder>>, angle::NonCo
     virtual void reset();
     Type getType() const { return mType; }
 
+    CommandEncoder &markResourceBeingReadByGPU(const BufferRef &buffer);
+    CommandEncoder &markResourceBeingReadByGPU(const TextureRef &texture);
+
     CommandEncoder &markResourceBeingWrittenByGPU(const BufferRef &buffer);
     CommandEncoder &markResourceBeingWrittenByGPU(const TextureRef &texture);
 
