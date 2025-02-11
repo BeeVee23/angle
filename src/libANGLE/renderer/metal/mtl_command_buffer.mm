@@ -1210,6 +1210,22 @@ void CommandEncoder::set(id<MTLCommandEncoder> metalCmdEncoder)
     cmdBuffer().setActiveCommandEncoder(this);
 }
 
+CommandEncoder &CommandEncoder::markResourceBeingReadByGPU(const BufferRef &buffer)
+{
+    cmdBuffer().setReadDependency(buffer, isRenderEncoder());
+    return *this;
+}
+
+CommandEncoder &CommandEncoder::markResourceBeingReadByGPU(const TextureRef &texture)
+{
+    cmdBuffer().setReadDependency(texture, isRenderEncoder());
+    if (texture->parentTexture())
+    {
+        cmdBuffer().setReadDependency(texture->parentTexture(), isRenderEncoder());
+    }
+    return *this;
+}
+
 CommandEncoder &CommandEncoder::markResourceBeingWrittenByGPU(const BufferRef &buffer)
 {
     cmdBuffer().setWriteDependency(buffer, isRenderEncoder());
@@ -1219,6 +1235,10 @@ CommandEncoder &CommandEncoder::markResourceBeingWrittenByGPU(const BufferRef &b
 CommandEncoder &CommandEncoder::markResourceBeingWrittenByGPU(const TextureRef &texture)
 {
     cmdBuffer().setWriteDependency(texture, isRenderEncoder());
+    if (texture->parentTexture())
+    {
+        cmdBuffer().setWriteDependency(texture->parentTexture(), isRenderEncoder());
+    }
     return *this;
 }
 
@@ -1543,7 +1563,7 @@ inline void RenderCommandEncoder::initAttachmentWriteDependencyAndScissorRect(
     TextureRef texture = attachment.texture;
     if (texture)
     {
-        cmdBuffer().setWriteDependency(texture, /*isRenderCommand=*/true);
+        markResourceBeingWrittenByGPU(texture);
 
         const MipmapNativeLevel &mipLevel = attachment.level;
 
@@ -1558,7 +1578,7 @@ inline void RenderCommandEncoder::initWriteDependency(const TextureRef &texture)
 {
     if (texture)
     {
-        cmdBuffer().setWriteDependency(texture, /*isRenderCommand=*/true);
+        markResourceBeingWrittenByGPU(texture);
     }
 }
 
@@ -1886,7 +1906,7 @@ RenderCommandEncoder &RenderCommandEncoder::setBuffer(gl::ShaderType shaderType,
         return *this;
     }
 
-    cmdBuffer().setReadDependency(buffer, /*isRenderCommand=*/true);
+    markResourceBeingReadByGPU(buffer);
 
     id<MTLBuffer> mtlBuffer = (buffer ? buffer->get() : nil);
 
@@ -1903,7 +1923,7 @@ RenderCommandEncoder &RenderCommandEncoder::setBufferForWrite(gl::ShaderType sha
         return *this;
     }
 
-    cmdBuffer().setWriteDependency(buffer, /*isRenderCommand=*/true);
+    markResourceBeingWrittenByGPU(buffer);
 
     id<MTLBuffer> mtlBuffer = (buffer ? buffer->get() : nil);
 
@@ -2009,7 +2029,7 @@ RenderCommandEncoder &RenderCommandEncoder::setTexture(gl::ShaderType shaderType
         return *this;
     }
 
-    cmdBuffer().setReadDependency(texture, /*isRenderCommand=*/true);
+    markResourceBeingReadByGPU(texture);
 
     id<MTLTexture> mtlTexture = (texture ? texture->get() : nil);
 
@@ -2036,7 +2056,8 @@ RenderCommandEncoder &RenderCommandEncoder::setRWTexture(gl::ShaderType shaderTy
         return *this;
     }
 
-    cmdBuffer().setWriteDependency(texture, /*isRenderCommand=*/true);
+    markResourceBeingWrittenByGPU(texture);
+
     return setTexture(shaderType, texture, index);
 }
 
@@ -2107,7 +2128,8 @@ RenderCommandEncoder &RenderCommandEncoder::drawIndexed(MTLPrimitiveType primiti
     }
 
     mHasDrawCalls = true;
-    cmdBuffer().setReadDependency(indexBuffer, /*isRenderCommand=*/true);
+
+    markResourceBeingReadByGPU(indexBuffer);
 
     mCommands.push(CmdType::DrawIndexed)
         .push(primitiveType)
@@ -2135,7 +2157,8 @@ RenderCommandEncoder &RenderCommandEncoder::drawIndexedInstanced(MTLPrimitiveTyp
     }
 
     mHasDrawCalls = true;
-    cmdBuffer().setReadDependency(indexBuffer, /*isRenderCommand=*/true);
+
+    markResourceBeingReadByGPU(indexBuffer);
 
     mCommands.push(CmdType::DrawIndexedInstanced)
         .push(primitiveType)
@@ -2167,7 +2190,8 @@ RenderCommandEncoder &RenderCommandEncoder::drawIndexedInstancedBaseVertexBaseIn
     }
 
     mHasDrawCalls = true;
-    cmdBuffer().setReadDependency(indexBuffer, /*isRenderCommand=*/true);
+
+    markResourceBeingReadByGPU(indexBuffer);
 
     mCommands.push(CmdType::DrawIndexedInstancedBaseVertexBaseInstance)
         .push(primitiveType)
@@ -2206,7 +2230,7 @@ RenderCommandEncoder &RenderCommandEncoder::useResource(const BufferRef &resourc
         return *this;
     }
 
-    cmdBuffer().setReadDependency(resource, /*isRenderCommand=*/true);
+    markResourceBeingReadByGPU(resource);
 
     mCommands.push(CmdType::UseResource)
         .push([resource->get() ANGLE_MTL_RETAIN])
@@ -2233,7 +2257,7 @@ RenderCommandEncoder &RenderCommandEncoder::memoryBarrierWithResource(const Buff
         return *this;
     }
 
-    cmdBuffer().setWriteDependency(resource, /*isRenderCommand=*/true);
+    markResourceBeingWrittenByGPU(resource);
 
     mCommands.push(CmdType::MemoryBarrierWithResource)
         .push([resource->get() ANGLE_MTL_RETAIN])
@@ -2402,8 +2426,8 @@ BlitCommandEncoder &BlitCommandEncoder::copyBuffer(const BufferRef &src,
         return *this;
     }
 
-    cmdBuffer().setReadDependency(src, /*isRenderCommand=*/false);
-    cmdBuffer().setWriteDependency(dst, /*isRenderCommand=*/false);
+    markResourceBeingReadByGPU(src);
+    markResourceBeingWrittenByGPU(dst);
 
     [get() copyFromBuffer:src->get()
              sourceOffset:srcOffset
@@ -2430,8 +2454,8 @@ BlitCommandEncoder &BlitCommandEncoder::copyBufferToTexture(const BufferRef &src
         return *this;
     }
 
-    cmdBuffer().setReadDependency(src, /*isRenderCommand=*/false);
-    cmdBuffer().setWriteDependency(dst, /*isRenderCommand=*/false);
+    markResourceBeingReadByGPU(src);
+    markResourceBeingWrittenByGPU(dst);
 
     [get() copyFromBuffer:src->get()
                sourceOffset:srcOffset
@@ -2464,8 +2488,8 @@ BlitCommandEncoder &BlitCommandEncoder::copyTextureToBuffer(const TextureRef &sr
         return *this;
     }
 
-    cmdBuffer().setReadDependency(src, /*isRenderCommand=*/false);
-    cmdBuffer().setWriteDependency(dst, /*isRenderCommand=*/false);
+    markResourceBeingReadByGPU(src);
+    markResourceBeingWrittenByGPU(dst);
 
     [get() copyFromTexture:src->get()
                      sourceSlice:srcSlice
@@ -2495,8 +2519,8 @@ BlitCommandEncoder &BlitCommandEncoder::copyTexture(const TextureRef &src,
         return *this;
     }
 
-    cmdBuffer().setReadDependency(src, /*isRenderCommand=*/false);
-    cmdBuffer().setWriteDependency(dst, /*isRenderCommand=*/false);
+    markResourceBeingReadByGPU(src);
+    markResourceBeingWrittenByGPU(dst);
 
     MTLOrigin origin = MTLOriginMake(0, 0, 0);
     for (uint32_t slice = 0; slice < sliceCount; ++slice)
@@ -2534,7 +2558,8 @@ BlitCommandEncoder &BlitCommandEncoder::fillBuffer(const BufferRef &buffer,
         return *this;
     }
 
-    cmdBuffer().setWriteDependency(buffer, /*isRenderCommand=*/false);
+    markResourceBeingWrittenByGPU(buffer);
+
     [get() fillBuffer:buffer->get() range:range value:value];
     return *this;
 }
@@ -2546,7 +2571,8 @@ BlitCommandEncoder &BlitCommandEncoder::generateMipmapsForTexture(const TextureR
         return *this;
     }
 
-    cmdBuffer().setWriteDependency(texture, /*isRenderCommand=*/false);
+    markResourceBeingWrittenByGPU(texture);
+
     [get() generateMipmapsForTexture:texture->get()];
 
     return *this;
@@ -2641,7 +2667,7 @@ ComputeCommandEncoder &ComputeCommandEncoder::setBuffer(const BufferRef &buffer,
         return *this;
     }
 
-    cmdBuffer().setReadDependency(buffer, /*isRenderCommand=*/false);
+    markResourceBeingReadByGPU(buffer);
 
     [get() setBuffer:(buffer ? buffer->get() : nil) offset:offset atIndex:index];
 
@@ -2657,7 +2683,8 @@ ComputeCommandEncoder &ComputeCommandEncoder::setBufferForWrite(const BufferRef 
         return *this;
     }
 
-    cmdBuffer().setWriteDependency(buffer, /*isRenderCommand=*/false);
+    markResourceBeingWrittenByGPU(buffer);
+
     return setBuffer(buffer, offset, index);
 }
 
@@ -2696,7 +2723,8 @@ ComputeCommandEncoder &ComputeCommandEncoder::setTexture(const TextureRef &textu
         return *this;
     }
 
-    cmdBuffer().setReadDependency(texture, /*isRenderCommand=*/false);
+    markResourceBeingReadByGPU(texture);
+
     [get() setTexture:(texture ? texture->get() : nil) atIndex:index];
 
     return *this;
@@ -2709,7 +2737,8 @@ ComputeCommandEncoder &ComputeCommandEncoder::setTextureForWrite(const TextureRe
         return *this;
     }
 
-    cmdBuffer().setWriteDependency(texture, /*isRenderCommand=*/false);
+    markResourceBeingWrittenByGPU(texture);
+
     return setTexture(texture, index);
 }
 
