@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43318310_e004d7d2",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-11T17:02:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3ac5c67a_d146fafc",
+      "revId": "fa0f68d1b3623dd346fdf58e9eaa8b3cca7d28c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bab03e56_2f62715a",

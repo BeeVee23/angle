@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c9c091_f9f7827c",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-11T17:02:03Z",
+      "side": 1,
+      "message": "This looks much better -- and believe will support the case of multiple literal samplers, if they are present -- thanks!",
+      "revId": "d13206b9bb48489213389e2a74ffe436f2568add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
