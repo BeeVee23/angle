@@ -417,6 +417,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb4d6116_28b191b1",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-02-11T22:26:37Z",
+      "side": 1,
+      "message": "\u003e In other words, if we\u0027re assigning some value larger than a uint8_t into stagingData[0] it\u0027ll overflow into stagingData[1], but when that\u0027s copied into the webgpu buffer the final index is the correct value.\n\nAssigning to one location is never going to modify an adjacent location in memory. If you assigned a uint32_t that is over the size of a uint8_t, it\u0027ll just be truncated to uint8_t size. E.g. https://godbolt.org/z/4WGT3bYh3\n\nYou need to use either memcpy or assign byte-by-byte using shifts, as davidben@ explains here: https://github.com/google/woff2/pull/171",
+      "parentUuid": "cec2ae40_f43d0048",
+      "range": {
+        "startLine": 300,
+        "startChar": 29,
+        "endLine": 300,
+        "endChar": 37
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ce7e1b4_6bec1d8f",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 7
