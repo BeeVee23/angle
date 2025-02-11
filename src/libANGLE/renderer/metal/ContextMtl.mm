@@ -2697,9 +2697,10 @@ angle::Result ContextMtl::handleDirtyRenderPass(const gl::Context *context)
         // a small dummy render target would make the render pass ending very cheap.
         if (!mDummyXFBRenderTexture)
         {
-            ANGLE_TRY(mtl::Texture::Make2DTexture(this,
-                                                  getPixelFormat(angle::FormatID::R8G8B8A8_UNORM),
-                                                  1, 1, 1, true, false, &mDummyXFBRenderTexture));
+            ANGLE_TRY(mtl::Texture::Make2DTexture(
+                this, getPixelFormat(angle::FormatID::R8G8B8A8_UNORM), 1, 1, 1,
+                /*renderTargetOnly=*/true, /*allowFormatView=*/false, /*allowShaderWrite=*/false,
+                &mDummyXFBRenderTexture));
         }
         mtl::RenderCommandEncoder *encoder = getTextureRenderCommandEncoder(
             mDummyXFBRenderTexture,

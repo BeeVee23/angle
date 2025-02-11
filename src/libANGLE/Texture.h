@@ -166,6 +166,11 @@ class TextureState final : private angle::NonCopyable
                                             : (format == GL_STENCIL_INDEX);
     }
 
+    GLsizei getSamples() const
+    {
+        return getImageDesc(getBaseImageTarget(), getEffectiveBaseLevel()).samples;
+    }
+
     // GLES1 emulation: For GL_OES_draw_texture
     void setCrop(const Rectangle &rect);
     const Rectangle &getCrop() const;
