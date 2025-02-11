@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c30e8b_8c3b0fde",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-11T17:31:20Z",
+      "side": 1,
+      "message": "Yes. Fixed.",
+      "parentUuid": "67506057_7c7464ae",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 57
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "407689f4_17e10833",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94fc354d_7af1bf55",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-11T17:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "407689f4_17e10833",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 68
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a40563b4_ddb9199b",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-04T20:59:03Z",
       "side": 1,
       "message": "The index type will need to be based on the `vertexOrIndexCount`. Over 16-bit max will require unsigned int indices.",
+      "range": {
+        "startLine": 1053,
+        "startChar": 0,
+        "endLine": 1053,
+        "endChar": 65
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ece0ccd_c31e0d6c",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-11T17:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a40563b4_ddb9199b",
       "range": {
         "startLine": 1053,
         "startChar": 0,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1c514c8_80e9c5f5",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-11T17:31:20Z",
+      "side": 1,
+      "message": "Yes good point, with your refactor I just changed this check to add more conditions within the `else if (mode \u003d\u003d gl::PrimitiveMode::LineLoop)` at the top of `syncClientArrays`. \n\nThis was initially added because `ContextWgpu::setupDraw` changed the DrawElementsType if it was invalid but the mode was a lineloop and passed in the changed type into `syncClientArrays`. `setupDraw` still makes that change, because it needs a valid type for emulating the line loop for draw arrays call, but passes in the initial value into `syncClientArrays` so that it can easily differentiate between drawElements and drawArrays calls.",
+      "parentUuid": "b81211bf_6018f87a",
+      "range": {
+        "startLine": 115,
+        "startChar": 39,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "512412b3_ee8c6ffb",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 7
@@ -106,6 +202,30 @@
       "writtenOn": "2025-02-04T20:59:03Z",
       "side": 1,
       "message": "Same for this check",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 19
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "818bb374_3c1d5a1b",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-11T17:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "512412b3_ee8c6ffb",
       "range": {
         "startLine": 124,
         "startChar": 12,
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9355c7d1_c0064a76",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-11T17:31:20Z",
+      "side": 1,
+      "message": "Yeah initially I had this check because of the change in `syncClientArrays` I mentioned in https://chromium-review.googlesource.com/c/angle/angle/+/6090912/comment/b81211bf_6018f87a/, but they\u0027re no longer necessary now.",
+      "parentUuid": "c1877995_130b0de4",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 9
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d614d84d_5d14b78f",
@@ -152,6 +296,30 @@
       "writtenOn": "2025-02-04T20:59:03Z",
       "side": 1,
       "message": "These caching variables need to be reset in all other code paths that write to `mStreamingIndexBuffer`, if there is another draw that is not a drawArrays with line loop then the data in the buffer may be overwritten but these caching variables will still be set.\n\nMight not be worth doing the tracking at all right now.",
+      "range": {
+        "startLine": 292,
+        "startChar": 12,
+        "endLine": 293,
+        "endChar": 98
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81f7063_40296b78",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-11T17:31:20Z",
+      "side": 1,
+      "message": "I just removed the tracking for now.",
+      "parentUuid": "d614d84d_5d14b78f",
       "range": {
         "startLine": 292,
         "startChar": 12,
@@ -225,6 +393,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cec2ae40_f43d0048",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-11T17:31:20Z",
+      "side": 1,
+      "message": "Based on https://chromium-review.googlesource.com/c/angle/angle/+/6090912/comment/a40563b4_ddb9199b/ we\u0027re not always using unsigned shorts now so I didn\u0027t include the assert.\n\nSince now the index type might be an unsigned int I think it makes sense to keep these as uint32. The unitSize is always going to be either 2 or 4 so that will fit into either, but the vertex count might be larger than an unsigned short. \n\nAnd yes stagingData[1] etc. should be unassigned. When the data is copied into the webgpu buffer, stagingData[0]+stagingData[1] are concantenated into one row (0-3 are concantenated if the index type is unsigned int instead of unsigned short). I think this also should be fine re:assigning a uint32_t to a uint8_t because the max vertex count can be the max value of a GLSizeI (which is a max value of an int), and because when the count becomes larger than one uint8_t it overflows into the adjacent stagingData slots which is WAI. \n\nIn other words, if we\u0027re assigning some value larger than a uint8_t into stagingData[0] it\u0027ll overflow into stagingData[1], but when that\u0027s copied into the webgpu buffer the final index is the correct value.\n\nI\u0027m not worried about overflowing outside the size of the staging buffer because 1) the max buffer size for webgpu is capped by the device to much less than a uint32_t, 2) if the vertex count is the max of a GLSizeI the staging buffer size is going to be _at least_ (max of GLSizeI) * 4.",
+      "parentUuid": "008d7f13_1e331163",
+      "range": {
+        "startLine": 300,
+        "startChar": 29,
+        "endLine": 300,
+        "endChar": 37
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ce7e1b4_6bec1d8f",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 7
@@ -264,6 +456,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1059f789_5e7fb165",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-11T17:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ce7e1b4_6bec1d8f",
+      "range": {
+        "startLine": 308,
+        "startChar": 16,
+        "endLine": 308,
+        "endChar": 55
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9d0cabd_5b9ffc4a",
@@ -277,6 +493,30 @@
       "writtenOn": "2025-02-04T20:59:03Z",
       "side": 1,
       "message": "nit: can be removed.",
+      "range": {
+        "startLine": 311,
+        "startChar": 76,
+        "endLine": 312,
+        "endChar": 18
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec1199a_da02a487",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-11T17:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d0cabd_5b9ffc4a",
       "range": {
         "startLine": 311,
         "startChar": 76,
