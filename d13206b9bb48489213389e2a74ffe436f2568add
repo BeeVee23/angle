@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "880955b8_f5e63158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-11T19:24:45Z",
+      "side": 1,
+      "message": "Nice rework Alex, LGTM",
+      "revId": "d13206b9bb48489213389e2a74ffe436f2568add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "57c9c091_f9f7827c",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
         "patchSetId": 10
@@ -14,6 +31,29 @@
       "writtenOn": "2025-02-11T17:02:03Z",
       "side": 1,
       "message": "This looks much better -- and believe will support the case of multiple literal samplers, if they are present -- thanks!",
+      "revId": "d13206b9bb48489213389e2a74ffe436f2568add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285ca872_514c1dbf",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-02-11T19:24:45Z",
+      "side": 1,
+      "message": "@g.tammana@samsung.com - Thinking we just wrap all of this source file (from this point) in this namespace (including the `Clspv*` functions below and drop that prefix), otherwise we have a mis-match of C++ and C namespace styles. Thoughts?\n\n@a.dean1@samsung.com - Thinking this can be a later change (what you have here is okay).",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 18
+      },
       "revId": "d13206b9bb48489213389e2a74ffe436f2568add",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
