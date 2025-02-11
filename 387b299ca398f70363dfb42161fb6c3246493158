@@ -441,6 +441,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8c2075a_5632c824",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-02-11T22:32:36Z",
+      "side": 1,
+      "message": "I think this works accidentally because the buffer is initialized to 0, and because WebGPU is little endian and we are always assigning to the first location, so we are assigning to the least significant byte, and the most significant byte stays 0.",
+      "parentUuid": "bb4d6116_28b191b1",
+      "range": {
+        "startLine": 300,
+        "startChar": 29,
+        "endLine": 300,
+        "endChar": 37
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ce7e1b4_6bec1d8f",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 7
