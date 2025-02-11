@@ -22,6 +22,30 @@
       },
       "revId": "6ba3858ca676a2664db0c4b209d3bef513304d12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b35f51_c84b9d61",
+        "filename": "src/tests/capture_tests/capture_tests.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-11T16:02:27Z",
+      "side": 1,
+      "message": "The CL capture contains pointers in it, so it will never match golden output system to system.  We\u0027re going to revisit that after we get the code in.",
+      "parentUuid": "d9e33d47_6455aef3",
+      "range": {
+        "startLine": 114,
+        "startChar": 19,
+        "endLine": 114,
+        "endChar": 50
+      },
+      "revId": "6ba3858ca676a2664db0c4b209d3bef513304d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
