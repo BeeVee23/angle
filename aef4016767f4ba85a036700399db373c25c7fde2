@@ -34,6 +34,24 @@
       "parentUuid": "1c101b70_4ca308b4",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fda6fed_71a181b7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-12T16:19:54Z",
+      "side": 1,
+      "message": "It seems the issue is that Samsung/AMD reports 4294967295 as `maxTexelBufferElements` and then fails to allocate a buffer of (4294967295 + 16383) bytes thus failing the test that intentionally hits the max number of elements.\n\nThe fix has two assumptions:\n1. It is possible to allocate a buffer with `maxTexelBufferElements` byte length.\n2. `maxTexelBufferElements \u003e\u003d maxVertexInputBindingStride`\n\nThe Vulkan spec does not guarantee the second assumtion, so at least an assertion is needed here.\n\nBesides, if `VK_KHR_maintenance4` or Vulkan 1.3 are available, it is possible to explicitly query the `maxBufferSize` device limit and do something like\n```\nASSERT(maxBufferSize \u003e\u003d maxVertexInputBindingStride);\nmaxTexelBufferElements \u003d\n    min(maxTexelBufferElements, maxBufferSize - maxVertexInputBindingStride);\n```\nwhich seems more semantically correct.",
+      "parentUuid": "c616db38_5310b56d",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
