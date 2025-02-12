@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2cd1e8_26d615ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-02-12T15:24:47Z",
+      "side": 1,
+      "message": "I wanted https://ci.chromium.org/ui/p/angle/builders/try/android-arm64-exp-test/216/overview to finish before submitting.",
+      "revId": "32dd1bde231e6417ad9a056aa4ff391a2f8084f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
