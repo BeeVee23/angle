@@ -60,11 +60,11 @@ void PersistentCommandPool::destroy(VkDevice device)
 
     ASSERT(mCommandPool.valid());
 
-    for (PrimaryCommandBuffer &cmdBuf : mFreeBuffers)
+    while (!mFreeBuffers.empty())
     {
-        cmdBuf.destroy(device, mCommandPool);
+        mFreeBuffers.back().destroy(device, mCommandPool);
+        mFreeBuffers.pop();
     }
-    mFreeBuffers.clear();
 
     mCommandPool.destroy(device);
 }
@@ -79,7 +79,7 @@ angle::Result PersistentCommandPool::allocate(ErrorContext *context,
     }
 
     *commandBufferOut = std::move(mFreeBuffers.back());
-    mFreeBuffers.pop_back();
+    mFreeBuffers.pop();
 
     return angle::Result::Continue;
 }
@@ -90,7 +90,7 @@ angle::Result PersistentCommandPool::collect(ErrorContext *context, PrimaryComma
     // can still hold the memory resource
     ANGLE_VK_TRY(context, buffer.reset());
 
-    mFreeBuffers.emplace_back(std::move(buffer));
+    mFreeBuffers.push(std::move(buffer));
     return angle::Result::Continue;
 }
 
@@ -108,7 +108,7 @@ angle::Result PersistentCommandPool::allocateCommandBuffer(ErrorContext *context
         ANGLE_VK_TRY(context, commandBuffer.init(context->getDevice(), commandBufferInfo));
     }
 
-    mFreeBuffers.emplace_back(std::move(commandBuffer));
+    mFreeBuffers.push(std::move(commandBuffer));
 
     return angle::Result::Continue;
 }
