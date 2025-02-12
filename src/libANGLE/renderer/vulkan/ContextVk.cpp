@@ -3761,10 +3761,13 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     ASSERT(QueueSerialsHaveDifferentIndexOrSmaller(mLastSubmittedQueueSerial,
                                                    mLastFlushedQueueSerial));
 
+    std::vector<VkImageMemoryBarrier> test = mImagesToTransitionToForeign;
+    mImagesToTransitionToForeign.clear();
+
     finalizeAllForeignImages();
     ANGLE_TRY(mRenderer->submitCommands(
         this, getProtectionType(), mContextPriority, signalSemaphore, externalFence,
-        std::move(mImagesToTransitionToForeign), mLastFlushedQueueSerial));
+        std::move(test), mLastFlushedQueueSerial));
 
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
     mSubmittedResourceUse.setQueueSerial(mLastSubmittedQueueSerial);
