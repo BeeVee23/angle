@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "510d348d_ab37707f",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-02-12T21:59:34Z",
+      "side": 1,
+      "message": "If startVertex is near the end of the range this could overflow--not sure if that could ever happen but maybe best to be defensive? Maybe CheckedNumerics?",
+      "range": {
+        "startLine": 397,
+        "startChar": 78,
+        "endLine": 397,
+        "endChar": 96
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a17d93c4_ec7d2a7a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": "#include \"common/mathutil.h\"\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+              "range": {
+                "startLine": 395,
+                "startChar": 0,
+                "endLine": 398,
+                "endChar": 0
+              },
+              "replacement": "            uint32_t clampedVertexCount \u003d\n                gl::clampCast\u003cuint32_t\u003e(indexRange-\u003evertexCount() + indexRange-\u003estart);\n            uint32_t startVertex        \u003d static_cast\u003cuint32_t\u003e(indexRange-\u003estart % clampedVertexCount);\n            uint32_t endVertex          \u003d static_cast\u003cuint32_t\u003e(startVertex + clampedVertexCount - 1);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a2ce5943d8bc3c5f743abbab9ee575ffe5b3e01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

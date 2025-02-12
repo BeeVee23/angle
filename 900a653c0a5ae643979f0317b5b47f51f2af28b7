@@ -22,6 +22,30 @@
       },
       "revId": "900a653c0a5ae643979f0317b5b47f51f2af28b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f02d26_ec8fad6a",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-02-12T21:59:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d7b56753_1aecc8a1",
+      "range": {
+        "startLine": 326,
+        "startChar": 4,
+        "endLine": 326,
+        "endChar": 34
+      },
+      "revId": "900a653c0a5ae643979f0317b5b47f51f2af28b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
