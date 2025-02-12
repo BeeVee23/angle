@@ -50,6 +50,8 @@ constexpr char kEGLAndroidImageNativeBufferExt[] = "EGL_ANDROID_image_native_buf
 constexpr char kEGLImageStorageExt[]             = "GL_EXT_EGL_image_storage";
 constexpr char kEGLImageStorageCompressionExt[]  = "GL_EXT_EGL_image_storage_compression";
 constexpr char kTextureStorageCompressionExt[]   = "GL_EXT_texture_storage_compression";
+constexpr char kFenceSyncExt[]                   = "EGL_KHR_fence_sync";
+constexpr char kWaitSyncExt[]                    = "EGL_KHR_wait_sync";
 constexpr EGLint kDefaultAttribs[]               = {
     EGL_IMAGE_PRESERVED,
     EGL_TRUE,
@@ -1290,6 +1292,17 @@ void main()
     {
         return IsEGLDisplayExtensionEnabled(getEGLWindow()->getDisplay(),
                                             kEGLAndroidImageNativeBufferExt);
+    }
+
+    bool hasFenceSyncExtension() const
+    {
+        return IsEGLDisplayExtensionEnabled(getEGLWindow()->getDisplay(), kFenceSyncExt);
+    }
+
+    bool hasWaitSyncExtension() const
+    {
+        return hasFenceSyncExtension() &&
+               IsEGLDisplayExtensionEnabled(getEGLWindow()->getDisplay(), kWaitSyncExt);
     }
 
     bool hasEglImageStorageExt() const { return IsGLExtensionEnabled(kEGLImageStorageExt); }
@@ -8680,6 +8693,321 @@ TEST_P(ImageTestES3, DmaBufNegativeValidation)
         ASSERT_EGL_ERROR(EGL_BAD_ATTRIBUTE);
         ASSERT_EQ(image, EGL_NO_IMAGE_KHR);
     }
+}
+
+// Regression test for b/395155346 which sort of replicates the work of the
+// android.graphics.cts.BitmapTest#testDrawingHardwareBitmapNotLeaking test
+// from Android's CtsGraphicsTestCases suite.
+TEST_P(ImageTest, MultithreadedAHBDrawingHardwareBitmap)
+{
+    ANGLE_SKIP_TEST_IF(!hasOESExt() || !hasBaseExt() || !has2DTextureExt());
+    ANGLE_SKIP_TEST_IF(!hasAndroidImageNativeBufferExt() || !hasAndroidHardwareBufferSupport());
+    ANGLE_SKIP_TEST_IF(!hasFenceSyncExtension() || !hasWaitSyncExtension());
+
+    constexpr uint32_t kWidth  = 1024;
+    constexpr uint32_t kHeight = 1024;
+
+    const GLubyte kGreen[] = {0, 255, 0, 255};
+    std::vector<GLubyte> pixelsRGBAGreen;
+    for (size_t h = 0; h < kHeight; h++)
+    {
+        for (size_t w = 0; w < kWidth; w++)
+        {
+            pixelsRGBAGreen.push_back(kGreen[0]);
+            pixelsRGBAGreen.push_back(kGreen[1]);
+            pixelsRGBAGreen.push_back(kGreen[2]);
+            pixelsRGBAGreen.push_back(kGreen[2]);
+        }
+    }
+
+    static constexpr const int kIterations = 100;
+
+    static constexpr const int kNumThreads = 3;
+    std::atomic_int threadsReady{0};
+
+    // HWUI's HardwareBitmapUploader worker thread:
+    std::thread thread1([&]() {
+        EGLDisplay display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+        ASSERT_EGL_SUCCESS() << "Failed to get EGL_DEFAULT_DISPLAY.";
+
+        EXPECT_EGL_TRUE(eglInitialize(display, nullptr, nullptr));
+        ASSERT_EGL_SUCCESS() << "Failed to eglInitialize().";
+
+        const EGLint kConfigAttribs[] = {
+            EGL_RENDERABLE_TYPE,
+            EGL_OPENGL_ES2_BIT,
+            EGL_RED_SIZE,
+            8,
+            EGL_GREEN_SIZE,
+            8,
+            EGL_BLUE_SIZE,
+            8,
+            EGL_ALPHA_SIZE,
+            8,
+            EGL_DEPTH_SIZE,
+            0,
+            EGL_SURFACE_TYPE,
+            EGL_PBUFFER_BIT,
+            EGL_NONE,
+        };
+        EGLConfig config   = EGL_NO_CONFIG_KHR;
+        EGLint configCount = 0;
+        EXPECT_EGL_TRUE(eglChooseConfig(display, kConfigAttribs, &config, 1, &configCount));
+        EXPECT_EGL_TRUE(configCount > 0);
+
+        const EGLint contextAttribs[] = {
+            EGL_CONTEXT_MAJOR_VERSION,
+            2,
+            EGL_NONE,
+        };
+        EGLContext context = eglCreateContext(display, config, nullptr, contextAttribs);
+        ASSERT_EGL_SUCCESS() << "Failed to eglInitialize().";
+
+        const EGLint surfaceAttribs[] = {
+            EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE,
+        };
+        EGLSurface surface = eglCreatePbufferSurface(display, config, surfaceAttribs);
+        ASSERT_EGL_SUCCESS() << "Failed to eglCreatePbufferSurface().";
+
+        EXPECT_EGL_TRUE(eglMakeCurrent(display, surface, surface, context));
+        ASSERT_EGL_SUCCESS() << "Failed to eglMakeCurrent().";
+
+        AHardwareBuffer *ahb = createAndroidHardwareBuffer(
+            kWidth, kHeight, 1, AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM, kDefaultAHBUsage, {});
+        ASSERT_NE(ahb, nullptr);
+
+        ++threadsReady;
+        while (threadsReady.load() != kNumThreads)
+        {
+        }
+
+        for (int i = 0; i < kIterations; i++)
+        {
+            EGLImageKHR ahbImage = eglCreateImageKHR(
+                display, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID,
+                angle::android::AHardwareBufferToClientBuffer(ahb), kDefaultAttribs);
+            ASSERT_EGL_SUCCESS() << "Failed to eglCreateImageKHR().";
+
+            GLTexture ahbTexture;
+            createEGLImageTargetTexture2D(ahbImage, ahbTexture);
+
+            glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, kWidth, kHeight, GL_RGBA, GL_UNSIGNED_BYTE,
+                            pixelsRGBAGreen.data());
+            EGLSyncKHR abhUploadFence = eglCreateSyncKHR(display, EGL_SYNC_FENCE_KHR, nullptr);
+            glFlush();
+
+            eglWaitSyncKHR(display, abhUploadFence, 0);
+            ASSERT_EGL_SUCCESS() << "Failed to eglWaitSyncKHR().";
+
+            ASSERT_EGL_TRUE(eglDestroyImageKHR(display, ahbImage));
+            ASSERT_EGL_TRUE(eglDestroySyncKHR(display, abhUploadFence));
+        }
+
+        destroyAndroidHardwareBuffer(ahb);
+        EXPECT_EGL_TRUE(eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+        EXPECT_EGL_TRUE(eglDestroySurface(display, surface));
+        EXPECT_EGL_TRUE(eglDestroyContext(display, context));
+    });
+
+    // HWUI's RenderThread (the thread actually performing the `canvas.drawBitmap()` work):
+    std::thread thread2([&]() {
+        EGLDisplay display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+        ASSERT_EGL_SUCCESS() << "Failed to get EGL_DEFAULT_DISPLAY.";
+
+        EXPECT_EGL_TRUE(eglInitialize(display, nullptr, nullptr));
+        ASSERT_EGL_SUCCESS() << "Failed to eglInitialize().";
+
+        const EGLint kConfigAttribs[] = {
+            EGL_RENDERABLE_TYPE,
+            EGL_OPENGL_ES2_BIT,
+            EGL_RED_SIZE,
+            8,
+            EGL_GREEN_SIZE,
+            8,
+            EGL_BLUE_SIZE,
+            8,
+            EGL_ALPHA_SIZE,
+            8,
+            EGL_DEPTH_SIZE,
+            0,
+            EGL_SURFACE_TYPE,
+            EGL_PBUFFER_BIT,
+            EGL_NONE,
+        };
+        EGLConfig config   = EGL_NO_CONFIG_KHR;
+        EGLint configCount = 0;
+        EXPECT_EGL_TRUE(eglChooseConfig(display, kConfigAttribs, &config, 1, &configCount));
+        EXPECT_EGL_TRUE(configCount > 0);
+
+        const EGLint contextAttribs[] = {
+            EGL_CONTEXT_MAJOR_VERSION,
+            2,
+            EGL_NONE,
+        };
+        EGLContext context = eglCreateContext(display, config, nullptr, contextAttribs);
+        ASSERT_EGL_SUCCESS() << "Failed to eglInitialize().";
+
+        const EGLint surfaceAttribs[] = {
+            EGL_WIDTH, kWidth, EGL_HEIGHT, kHeight, EGL_NONE,
+        };
+        EGLSurface surface = eglCreatePbufferSurface(display, config, surfaceAttribs);
+        ASSERT_EGL_SUCCESS() << "Failed to eglCreatePbufferSurface().";
+
+        EXPECT_EGL_TRUE(eglMakeCurrent(display, surface, surface, context));
+        ASSERT_EGL_SUCCESS() << "Failed to eglMakeCurrent().";
+
+        GLuint textureExternalProgram = CompileProgram(getVS(), getTextureExternalFS());
+        ASSERT_NE(0u, textureExternalProgram) << "shader compilation failed.";
+
+        GLuint textureExternalUniformLocation = glGetUniformLocation(textureExternalProgram, "tex");
+
+        AHardwareBuffer *ahb = createAndroidHardwareBuffer(
+            kWidth, kHeight, 1, AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM, kDefaultAHBUsage, {});
+        ASSERT_NE(ahb, nullptr);
+
+        ++threadsReady;
+        while (threadsReady.load() != kNumThreads)
+        {
+        }
+
+        for (int i = 0; i < kIterations; i++)
+        {
+            EGLImageKHR ahbImage = eglCreateImageKHR(
+                display, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID,
+                angle::android::AHardwareBufferToClientBuffer(ahb), kDefaultAttribs);
+            ASSERT_EGL_SUCCESS() << "Failed to eglCreateImageKHR().";
+
+            GLTexture ahbTexture;
+            createEGLImageTargetTextureExternal(ahbImage, ahbTexture);
+
+            glUseProgram(textureExternalProgram);
+            glBindTexture(GL_TEXTURE_EXTERNAL_OES, ahbTexture);
+            glUniform1i(textureExternalUniformLocation, 0);
+            drawQuad(textureExternalProgram, "position", 0.5f);
+            ASSERT_GL_NO_ERROR() << "Failed to blit AHB to surface.";
+
+            eglSwapBuffers(display, surface);
+            ASSERT_EGL_SUCCESS() << "Failed to eglSwapBuffers().";
+
+            ASSERT_EGL_TRUE(eglDestroyImageKHR(display, ahbImage));
+        }
+
+        destroyAndroidHardwareBuffer(ahb);
+        EXPECT_EGL_TRUE(eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+        EXPECT_EGL_TRUE(eglDestroySurface(display, surface));
+        EXPECT_EGL_TRUE(eglDestroyContext(display, context));
+    });
+
+    // Test's RenderTargetThread (the thread being a sink GLConsumer):
+    std::thread thread3([&]() {
+        EGLDisplay display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+        ASSERT_EGL_SUCCESS() << "Failed to get EGL_DEFAULT_DISPLAY.";
+
+        EXPECT_EGL_TRUE(eglInitialize(display, nullptr, nullptr));
+        ASSERT_EGL_SUCCESS() << "Failed to eglInitialize().";
+
+        const EGLint kConfigAttribs[] = {
+            EGL_RENDERABLE_TYPE,
+            EGL_OPENGL_ES2_BIT,
+            EGL_RED_SIZE,
+            8,
+            EGL_GREEN_SIZE,
+            8,
+            EGL_BLUE_SIZE,
+            8,
+            EGL_ALPHA_SIZE,
+            8,
+            EGL_DEPTH_SIZE,
+            0,
+            EGL_SURFACE_TYPE,
+            EGL_PBUFFER_BIT,
+            EGL_NONE,
+        };
+        EGLConfig config   = EGL_NO_CONFIG_KHR;
+        EGLint configCount = 0;
+        EXPECT_EGL_TRUE(eglChooseConfig(display, kConfigAttribs, &config, 1, &configCount));
+        EXPECT_EGL_TRUE(configCount > 0);
+
+        const EGLint contextAttribs[] = {
+            EGL_CONTEXT_MAJOR_VERSION,
+            2,
+            EGL_NONE,
+        };
+        EGLContext context = eglCreateContext(display, config, nullptr, contextAttribs);
+        ASSERT_EGL_SUCCESS() << "Failed to eglInitialize().";
+
+        const EGLint surfaceAttribs[] = {
+            EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE,
+        };
+        EGLSurface surface = eglCreatePbufferSurface(display, config, surfaceAttribs);
+        ASSERT_EGL_SUCCESS() << "Failed to eglCreatePbufferSurface().";
+
+        EXPECT_EGL_TRUE(eglMakeCurrent(display, surface, surface, context));
+        ASSERT_EGL_SUCCESS() << "Failed to eglMakeCurrent().";
+
+        AHardwareBuffer *ahb = createAndroidHardwareBuffer(
+            kWidth, kHeight, 1, AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM, kDefaultAHBUsage, {});
+        ASSERT_NE(ahb, nullptr);
+
+        GLTexture ahbTexture;
+
+        ++threadsReady;
+        while (threadsReady.load() != kNumThreads)
+        {
+        }
+
+        for (int i = 0; i < kIterations; i++)
+        {
+            // In the real CTS test case, AHBs are being passed around between
+            // these three threads. This test is greatly simplified compared to
+            // the real CTS test case and this thread would otherwise finish
+            // much sooner than the other two threads above. This adds in a little
+            // sleeping just to slow down this thread so it stays alive longer
+            // and potentially interleaves with the work from the above two
+            // threads.
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+
+            EGLSyncKHR sync1 = eglCreateSyncKHR(display, EGL_SYNC_NATIVE_FENCE_ANDROID, nullptr);
+            ASSERT_EGL_SUCCESS() << "Failed to eglCreateSyncKHR().";
+
+            glFlush();
+
+            int fd = eglDupNativeFenceFDANDROID(display, sync1);
+            ASSERT_EGL_SUCCESS() << "Failed to eglDupNativeFenceFDANDROID().";
+
+            ASSERT_EGL_TRUE(eglDestroySyncKHR(display, sync1));
+
+            EGLImageKHR ahbImage = eglCreateImageKHR(
+                display, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID,
+                angle::android::AHardwareBufferToClientBuffer(ahb), kDefaultAttribs);
+            ASSERT_EGL_SUCCESS() << "Failed to eglCreateImageKHR().";
+
+            createEGLImageTargetTextureExternal(ahbImage, ahbTexture);
+
+            EGLSyncKHR sync2 = eglCreateSyncKHR(display, EGL_SYNC_NATIVE_FENCE_ANDROID, nullptr);
+            ASSERT_EGL_SUCCESS() << "Failed to eglCreateSyncKHR().";
+
+            eglWaitSyncKHR(display, sync2, 0);
+            ASSERT_EGL_SUCCESS() << "Failed to eglWaitSyncKHR().";
+
+            if (fd != EGL_NO_NATIVE_FENCE_FD_ANDROID)
+            {
+                close(fd);
+            }
+
+            ASSERT_EGL_TRUE(eglDestroyImageKHR(display, ahbImage));
+        }
+
+        ahbTexture.reset();
+        destroyAndroidHardwareBuffer(ahb);
+        EXPECT_EGL_TRUE(eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+        EXPECT_EGL_TRUE(eglDestroySurface(display, surface));
+        EXPECT_EGL_TRUE(eglDestroyContext(display, context));
+    });
+
+    thread1.join();
+    thread2.join();
+    thread3.join();
 }
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(ImageTest,
