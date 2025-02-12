@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b56753_1aecc8a1",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-12T17:06:00Z",
+      "side": 1,
+      "message": "As a heads up I\u0027m dropping this ASSERT because it\u0027s now possible for stagingBufferSize to be 0 if there are no client attributes that need to be synced, and the index data needs to be streamed *but* it can be streamed from an element array buffer.",
+      "range": {
+        "startLine": 326,
+        "startChar": 4,
+        "endLine": 326,
+        "endChar": 34
+      },
+      "revId": "900a653c0a5ae643979f0317b5b47f51f2af28b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

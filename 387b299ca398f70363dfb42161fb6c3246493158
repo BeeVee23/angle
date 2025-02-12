@@ -465,6 +465,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53008665_f64b607e",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-12T17:06:00Z",
+      "side": 1,
+      "message": "Ah yes you\u0027re right, forgot webgpu is little endian. I did change this to a memcpy based on your earlier comment anyways.\n\nI do think this should now work intentionally even though it\u0027s copying bytes from a uint32 to a uint8 since it\u0027ll copy either 2 or 4 bytes depending on the index size.",
+      "parentUuid": "a8c2075a_5632c824",
+      "range": {
+        "startLine": 300,
+        "startChar": 29,
+        "endLine": 300,
+        "endChar": 37
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ce7e1b4_6bec1d8f",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 7
