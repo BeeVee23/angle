@@ -167,6 +167,8 @@ class TextureMtl : public TextureImpl
     // to the actual texture.
     angle::Result ensureNativeStorageCreated(const gl::Context *context);
 
+    void transferImagesToNativeStorage(ContextMtl *context);
+
     angle::Result bindToShader(const gl::Context *context,
                                mtl::RenderCommandEncoder *cmdEncoder,
                                gl::ShaderType shaderType,
@@ -217,6 +219,8 @@ class TextureMtl : public TextureImpl
                                  GLuint samples,
                                  const mtl::Format &mtlFormat,
                                  const gl::Extents &size);
+
+    angle::Result respecifyImageForShaderWriteIfNeeded(const gl::Context *context);
 
     angle::Result redefineImage(const gl::Context *context,
                                 const gl::ImageIndex &index,
@@ -347,6 +351,9 @@ class TextureMtl : public TextureImpl
     // Number of slices
     uint32_t mSlices = 1;
 
+    // Whether MTLTextureUsageShaderWrite is needed for generating mipmaps using a compute shader.s
+    bool mNeedShaderWriteUsageForMipmapCS = false;
+
     // Stored images array defined by glTexImage/glCopy*.
     // Once the images array is complete, they will be transferred to real texture object.
     // NOTE:
@@ -366,7 +373,7 @@ class TextureMtl : public TextureImpl
     std::map<MTLPixelFormat, LayerLevelTextureViewVector> mShaderImageViews;
 
     // Mipmap views are indexed from (base GL level -> max GL level):
-    mtl::NativeTexLevelArray mLevelViewsWithinBaseMax;
+    std::optional<mtl::NativeTexLevelArray> mLevelViewsWithinBaseMax;
 
     // The swizzled or stencil view used for shader sampling.
     mtl::TextureRef mSwizzleStencilSamplingView;
