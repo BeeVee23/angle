@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a87eedcf65ff29a2e4fd8cce4a6dbb0ad328e1f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c8db10_2233b43b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-02-12T07:35:54Z",
+      "side": 1,
+      "message": "Actually, the texture view and its parent texture already share the same serial\u0027s pointer https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/metal/mtl_resources.mm;drc\u003d80d0291f109d2b8349b264b45920fbd0616ba2e7;l\u003d96\n\nSo updating a texture view\u0027s serial would affect its parent texture\u0027s serial automatically. So I think this CL is not needed. Do you have any specific scenario where the tracking code doesn\u0027t work correctly?",
+      "revId": "a87eedcf65ff29a2e4fd8cce4a6dbb0ad328e1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
