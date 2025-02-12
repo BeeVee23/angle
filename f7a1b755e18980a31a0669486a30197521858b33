@@ -52,6 +52,24 @@
       "parentUuid": "2e7219aa_79ca4c87",
       "revId": "f7a1b755e18980a31a0669486a30197521858b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c238169f_2f7cb3ff",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-12T09:30:01Z",
+      "side": 1,
+      "message": "\u003e Perhaps those areas have a size that\u0027s multiple of 4?\n\nYes, cts_framebuffer_size is 64.\n***\nI think your analysis is correct. When Rotation is true, width and height should be replaced. But when I changed the size of the original `BlitMultisampleStencilToDefault` test to `w:3,h:2 (w!\u003dh \u0026\u0026 w \u003c 4 \u0026\u0026 h \u003c 4)`, it can pass.\n\nFrom the test results, angle can handle this situation, but I didn\u0027t find it.",
+      "parentUuid": "0f1c8a08_e21998fe",
+      "revId": "f7a1b755e18980a31a0669486a30197521858b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
