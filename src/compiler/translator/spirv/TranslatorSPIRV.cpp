@@ -830,7 +830,8 @@ bool TranslatorSPIRV::translateImpl(TIntermBlock *root,
 
         int removedUniformsCount;
 
-        if (!RewriteStructSamplers(this, root, &getSymbolTable(), &removedUniformsCount))
+        if (!RewriteStructSamplers(this, root, &getSymbolTable(), &removedUniformsCount,
+                                   SamplersFromInactiveUniforms::Extract))
         {
             return false;
         }

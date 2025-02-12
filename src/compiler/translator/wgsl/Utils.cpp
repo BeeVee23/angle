@@ -6,6 +6,7 @@
 
 #include "compiler/translator/wgsl/Utils.h"
 
+#include "compiler/translator/BaseTypes.h"
 #include "compiler/translator/Common.h"
 #include "compiler/translator/ImmutableStringBuilder.h"
 #include "compiler/translator/Symbol.h"
@@ -89,7 +90,7 @@ void WriteWgslBareTypeName(StringStreamType &output,
             else if (IsImage(basicType))
             {
                 // TODO(anglebug.com/42267100): does texture2d also correspond to GLSL's image type?
-                output << "texture2d<";
+                output << "texture_2d<";
                 switch (type.getBasicType())
                 {
                     case EbtImage2D:
