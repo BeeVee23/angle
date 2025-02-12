@@ -180,6 +180,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eaa7df1_b1cd6669",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-12T17:06:03Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "bc1a8bd1_94fb93e7",
+      "revId": "8ce5ac37555e3a2fb40ffc4b0a3bce45b1d6574f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f054982_ddc25e54",
