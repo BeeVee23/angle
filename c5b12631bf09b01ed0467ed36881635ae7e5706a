@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6878bb4_a3ddc5cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-13T21:30:08Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c5b12631bf09b01ed0467ed36881635ae7e5706a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20112706_e53b2039",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-13T21:30:08Z",
+      "side": 1,
+      "message": "nit: probably not needed since it\u0027s just the inverse of the condition right above",
+      "range": {
+        "startLine": 221,
+        "startChar": 5,
+        "endLine": 222,
+        "endChar": 52
+      },
+      "revId": "c5b12631bf09b01ed0467ed36881635ae7e5706a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0007cf0_5f098fc1",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-13T21:30:08Z",
+      "side": 1,
+      "message": "let\u0027s throw an `ERR()` in here to help debug if this happens.",
+      "revId": "c5b12631bf09b01ed0467ed36881635ae7e5706a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
