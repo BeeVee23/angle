@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cce2af9_f9185f14",
+        "filename": "src/android_system_settings/src/com/android/angle/AndroidManifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-13T21:12:03Z",
+      "side": 1,
+      "message": "nit: This looks weird dangling rather than on the previous line, but NBD either way.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "c6f2db72ab1514593e29ed3029bf129ee04ad73a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
