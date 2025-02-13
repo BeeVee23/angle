@@ -177,6 +177,24 @@
       "parentUuid": "19c435ed_b44fb809",
       "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c242b48_f7526299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-02-13T22:47:47Z",
+      "side": 1,
+      "message": "\u003e Most of Metal texture uploads are using staging buffers anyway\n\nThat\u0027s true for texture uploads without PBO. With PBO we don\u0027t use any extra buffers currently IIRC.",
+      "parentUuid": "c78d9c5d_756c0a43",
+      "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
