@@ -352,6 +352,10 @@ void DeriveRenderingInfo(Renderer *renderer,
 
     // Pack color attachments
     vk::PackedAttachmentIndex attachmentCount(0);
+    // Truly binging color attachments. If color attachment is YUV and
+    // nullColorAttachmentWithExternalFormatResolve is VK_TRUE, it will be 1. Otherwise it will be
+    // the same as attachmentCount.
+    vk::PackedAttachmentIndex colorAttachmentCount(0);
     for (uint32_t colorIndexGL = 0; colorIndexGL < desc.colorAttachmentRange(); ++colorIndexGL)
     {
         // For dynamic rendering, the mapping of attachments to shader output locations is given in
@@ -411,6 +415,22 @@ void DeriveRenderingInfo(Renderer *renderer,
             // See description of RenderPassFramebuffer::mImageViews regarding the layout of the
             // attachmentViews.  In short, the draw attachments are packed, while the resolve
             // attachments are not.
+            if (isYUVExternalFormat && renderer->nullColorAttachmentWithExternalFormatResolve())
+            {
+                // If nullColorAttachmentWithExternalFormatResolve is VK_TRUE, attachmentViews has
+                // no color attachment imageView and only has resolveImageView.
+                infoOut->colorAttachmentInfo[attachmentCount.get()].imageView = VK_NULL_HANDLE;
+                infoOut->colorAttachmentInfo[attachmentCount.get()].resolveImageView =
+                    attachmentViews[RenderPassFramebuffer::kColorResolveAttachmentBegin +
+                                    colorIndexGL];
+                infoOut->colorAttachmentInfo[attachmentCount.get()].clearValue =
+                    clearValues[attachmentCount];
+                // ops and clearValues has this resolve attachment information at the first item
+                // just as its a color attachment. Therefore, colorAttachmentCount should be 1 and
+                // attachmentCount should be 0.
+                ++colorAttachmentCount;
+                continue;
+            }
             infoOut->colorAttachmentInfo[attachmentCount.get()].imageView =
                 attachmentViews[attachmentCount.get()];
             if (resolveMode != VK_RESOLVE_MODE_NONE)
@@ -422,11 +442,11 @@ void DeriveRenderingInfo(Renderer *renderer,
             infoOut->colorAttachmentInfo[attachmentCount.get()].clearValue =
                 clearValues[attachmentCount];
         }
-
+        ++colorAttachmentCount;
         ++attachmentCount;
     }
 
-    infoOut->renderingInfo.colorAttachmentCount = attachmentCount.get();
+    infoOut->renderingInfo.colorAttachmentCount = colorAttachmentCount.get();
     infoOut->renderingInfo.pColorAttachments    = infoOut->colorAttachmentInfo.data();
 
     infoOut->depthAttachmentFormat   = VK_FORMAT_UNDEFINED;
@@ -456,7 +476,7 @@ void DeriveRenderingInfo(Renderer *renderer,
                 angleFormat.stencilBits != 0 && desc.hasStencilResolveAttachment();
 
             const VkImageLayout layout = ConvertImageLayoutToVkImageLayout(
-                renderer, static_cast<vk::ImageLayout>(ops[attachmentCount].initialLayout));
+                renderer, static_cast<vk::ImageLayout>(ops[colorAttachmentCount].initialLayout));
             const VkImageLayout resolveImageLayout =
                 VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
             const VkResolveModeFlagBits depthResolveMode =
@@ -464,13 +484,13 @@ void DeriveRenderingInfo(Renderer *renderer,
             const VkResolveModeFlagBits stencilResolveMode =
                 resolveStencil ? VK_RESOLVE_MODE_SAMPLE_ZERO_BIT : VK_RESOLVE_MODE_NONE;
             const RenderPassLoadOp loadOp =
-                static_cast<RenderPassLoadOp>(ops[attachmentCount].loadOp);
+                static_cast<RenderPassLoadOp>(ops[colorAttachmentCount].loadOp);
             const RenderPassStoreOp storeOp =
-                static_cast<RenderPassStoreOp>(ops[attachmentCount].storeOp);
+                static_cast<RenderPassStoreOp>(ops[colorAttachmentCount].storeOp);
             const RenderPassLoadOp stencilLoadOp =
-                static_cast<RenderPassLoadOp>(ops[attachmentCount].stencilLoadOp);
+                static_cast<RenderPassLoadOp>(ops[colorAttachmentCount].stencilLoadOp);
             const RenderPassStoreOp stencilStoreOp =
-                static_cast<RenderPassStoreOp>(ops[attachmentCount].stencilStoreOp);
+                static_cast<RenderPassStoreOp>(ops[colorAttachmentCount].stencilStoreOp);
 
             UnpackAttachmentInfo(layout, loadOp, storeOp, resolveImageLayout, depthResolveMode,
                                  &infoOut->depthAttachmentInfo);
@@ -483,7 +503,7 @@ void DeriveRenderingInfo(Renderer *renderer,
                 infoOut->depthAttachmentInfo.resolveImageView =
                     attachmentViews[RenderPassFramebuffer::kDepthStencilResolveAttachment];
             }
-            infoOut->depthAttachmentInfo.clearValue = clearValues[attachmentCount];
+            infoOut->depthAttachmentInfo.clearValue = clearValues[colorAttachmentCount];
 
             infoOut->stencilAttachmentInfo.imageView = attachmentViews[attachmentCount.get()];
             if (resolveStencil)
@@ -491,7 +511,7 @@ void DeriveRenderingInfo(Renderer *renderer,
                 infoOut->stencilAttachmentInfo.resolveImageView =
                     attachmentViews[RenderPassFramebuffer::kDepthStencilResolveAttachment];
             }
-            infoOut->stencilAttachmentInfo.clearValue = clearValues[attachmentCount];
+            infoOut->stencilAttachmentInfo.clearValue = clearValues[colorAttachmentCount];
 
             infoOut->renderingInfo.pDepthAttachment =
                 angleFormat.depthBits == 0 ? nullptr : &infoOut->depthAttachmentInfo;
@@ -3017,6 +3037,21 @@ void RenderPassDesc::beginRenderPass(
     PackedClearValuesArray &clearValues,
     const VkRenderPassAttachmentBeginInfo *attachmentBeginInfo) const
 {
+    if (hasYUVResolveAttachment() &&
+        context->getRenderer()->nullColorAttachmentWithExternalFormatResolve())
+    {
+        // If nullColorAttachmentWithExternalFormatResolve is VK_TRUE, there is no color attachment.
+        // Therefore, the first color clear value should be in the behind of the depth one, if depth
+        // attachment exists.
+        if (hasDepthStencilAttachment())
+        {
+            auto colorClearValues = clearValues[vk::PackedAttachmentIndex(0)];
+            clearValues.storeDepthStencil(vk::PackedAttachmentIndex(0),
+                                          clearValues[vk::PackedAttachmentIndex(1)]);
+            clearValues.storeColor(vk::PackedAttachmentIndex(1), colorClearValues);
+        }
+    }
+
     VkRenderPassBeginInfo beginInfo    = {};
     beginInfo.sType                    = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
     beginInfo.pNext                    = attachmentBeginInfo;
@@ -7591,6 +7626,10 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
 
     // Pack color attachments
     vk::PackedAttachmentIndex attachmentCount(0);
+    // Truly binging color attachments. If color attachment is YUV and
+    // nullColorAttachmentWithExternalFormatResolve is VK_TRUE, it will be 1. Otherwise it will be
+    // the same as attachmentCount.
+    vk::PackedAttachmentIndex colorAttachmentCount(0);
     for (uint32_t colorIndexGL = 0; colorIndexGL < desc.colorAttachmentRange(); ++colorIndexGL)
     {
         // Vulkan says:
@@ -7618,6 +7657,10 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
             // temporary workaround for ARM driver assertion. Will remove once driver fix lands
             colorAttachmentRefs.back().layout     = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
             colorAttachmentRefs.back().aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+            // ops has this resolve attachment information at the first item just as its a color
+            // attachment. Therefore, colorAttachmentCount should be 1 and attachmentCount should be
+            // 0.
+            ++colorAttachmentCount;
             continue;
         }
 
@@ -7660,6 +7703,7 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
             isMSRTTEmulationColorInvalidated.set(colorIndexGL, ops[attachmentCount].isInvalidated);
         }
 
+        ++colorAttachmentCount;
         ++attachmentCount;
     }
 
@@ -7674,17 +7718,17 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
         depthStencilAttachmentRef.sType      = VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2;
         depthStencilAttachmentRef.attachment = attachmentCount.get();
         depthStencilAttachmentRef.layout     = ConvertImageLayoutToVkImageLayout(
-            renderer, static_cast<vk::ImageLayout>(ops[attachmentCount].initialLayout));
+            renderer, static_cast<vk::ImageLayout>(ops[colorAttachmentCount].initialLayout));
         depthStencilAttachmentRef.aspectMask =
             VK_IMAGE_ASPECT_DEPTH_BIT | VK_IMAGE_ASPECT_STENCIL_BIT;
 
         vk::UnpackAttachmentDesc(renderer, &attachmentDescs[attachmentCount.get()],
-                                 attachmentFormatID, attachmentSamples, ops[attachmentCount]);
+                                 attachmentFormatID, attachmentSamples, ops[colorAttachmentCount]);
 
         if (isRenderToTextureThroughEmulation)
         {
-            isMSRTTEmulationDepthInvalidated   = ops[attachmentCount].isInvalidated;
-            isMSRTTEmulationStencilInvalidated = ops[attachmentCount].isStencilInvalidated;
+            isMSRTTEmulationDepthInvalidated   = ops[colorAttachmentCount].isInvalidated;
+            isMSRTTEmulationStencilInvalidated = ops[colorAttachmentCount].isStencilInvalidated;
         }
 
         ++attachmentCount;
@@ -7739,7 +7783,8 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
         if (isYUVExternalFormat && renderer->nullColorAttachmentWithExternalFormatResolve())
         {
             vk::UnpackAttachmentDesc(renderer, &attachmentDescs[attachmentCount.get()],
-                                     attachmentFormatID, attachmentSamples, ops[attachmentCount]);
+                                     attachmentFormatID, attachmentSamples,
+                                     ops[vk::PackedAttachmentIndex(0)]);
         }
         else
         {
