@@ -39,6 +39,30 @@
       },
       "revId": "b826476bd3f31a87feb421532926d725a7411893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f26e51_5a9f2fa0",
+        "filename": "src/compiler/translator/spirv/TranslatorSPIRV.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-02-13T14:37:32Z",
+      "side": 1,
+      "message": "Then, how about the `yuvOutput` in the `ReswizzleYUVOps` for other shaders. Filling this variable as `nullptr`?",
+      "parentUuid": "5645aa32_a5e93041",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 992,
+        "endChar": 9
+      },
+      "revId": "b826476bd3f31a87feb421532926d725a7411893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
