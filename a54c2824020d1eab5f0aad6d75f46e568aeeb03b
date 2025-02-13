@@ -16,6 +16,23 @@
       "message": "Thanks for checking Jason",
       "revId": "a54c2824020d1eab5f0aad6d75f46e568aeeb03b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29ab830_ca5b8ecd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-13T22:13:26Z",
+      "side": 1,
+      "message": "FYI @i.nazarov@samsung.com since you\u0027re quite familiar with this code by now.",
+      "revId": "a54c2824020d1eab5f0aad6d75f46e568aeeb03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
