@@ -136,6 +136,36 @@ TEST_P(EGLChooseConfigTest, NegativeValidationBadAttributes)
     }
 }
 
+// Test that if all the config ID can be successfully chosen
+TEST_P(EGLChooseConfigTest, ValidateConfigID)
+{
+    EGLDisplay display = getEGLWindow()->getDisplay();
+
+    EGLint nConfigs       = 0;
+    EGLint allConfigCount = 0;
+    ASSERT_EGL_TRUE(eglGetConfigs(display, nullptr, 0, &nConfigs));
+    ASSERT_NE(nConfigs, 0);
+
+    std::vector<EGLConfig> allConfigs(nConfigs);
+    ASSERT_EGL_TRUE(eglGetConfigs(display, allConfigs.data(), nConfigs, &allConfigCount));
+    ASSERT_EQ(nConfigs, allConfigCount);
+
+    EGLint configIDAttributes[] = {EGL_CONFIG_ID, EGL_DONT_CARE, EGL_NONE};
+    for (auto configs : allConfigs)
+    {
+        EGLConfig configsWithID;
+        EGLint configID;
+        EGLint configCount;
+        eglGetConfigAttrib(display, configs, EGL_CONFIG_ID, &configID);
+        configIDAttributes[1] = configID;
+        ASSERT_EGL_TRUE(
+            eglChooseConfig(display, configIDAttributes, &configsWithID, 1, &configCount));
+        ASSERT_EGL_SUCCESS();
+        ASSERT_LE(configCount, allConfigCount);
+        ASSERT_GT(configCount, 0);
+    }
+}
+
 }  // namespace angle
 
 ANGLE_INSTANTIATE_TEST(EGLChooseConfigTest,

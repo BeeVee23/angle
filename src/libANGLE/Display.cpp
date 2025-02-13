@@ -1367,17 +1367,20 @@ std::vector<const Config *> Display::chooseConfig(const egl::AttributeMap &attri
 {
     egl::AttributeMap attribsWithDefaults = AttributeMap();
 
-    // Insert default values for attributes that have either an Exact or Mask selection criteria,
-    // and a default value that matters (e.g. isn't EGL_DONT_CARE):
-    attribsWithDefaults.insert(EGL_COLOR_BUFFER_TYPE, EGL_RGB_BUFFER);
-    attribsWithDefaults.insert(EGL_LEVEL, 0);
-    attribsWithDefaults.insert(EGL_RENDERABLE_TYPE, EGL_OPENGL_ES_BIT);
-    attribsWithDefaults.insert(EGL_SURFACE_TYPE, EGL_WINDOW_BIT);
-    attribsWithDefaults.insert(EGL_TRANSPARENT_TYPE, EGL_NONE);
-    if (getExtensions().pixelFormatFloat)
+    if (!attribs.contains(EGL_CONFIG_ID))
     {
-        attribsWithDefaults.insert(EGL_COLOR_COMPONENT_TYPE_EXT,
-                                   EGL_COLOR_COMPONENT_TYPE_FIXED_EXT);
+        // Insert default values for attributes that have either an Exact or Mask selection
+        // criteria, and a default value that matters (e.g. isn't EGL_DONT_CARE):
+        attribsWithDefaults.insert(EGL_COLOR_BUFFER_TYPE, EGL_RGB_BUFFER);
+        attribsWithDefaults.insert(EGL_LEVEL, 0);
+        attribsWithDefaults.insert(EGL_RENDERABLE_TYPE, EGL_OPENGL_ES_BIT);
+        attribsWithDefaults.insert(EGL_SURFACE_TYPE, EGL_WINDOW_BIT);
+        attribsWithDefaults.insert(EGL_TRANSPARENT_TYPE, EGL_NONE);
+        if (getExtensions().pixelFormatFloat)
+        {
+            attribsWithDefaults.insert(EGL_COLOR_COMPONENT_TYPE_EXT,
+                                       EGL_COLOR_COMPONENT_TYPE_FIXED_EXT);
+        }
     }
 
     // Add the caller-specified values (Note: the poorly-named insert() method will replace any
