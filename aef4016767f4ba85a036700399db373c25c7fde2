@@ -52,6 +52,24 @@
       "parentUuid": "c616db38_5310b56d",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49218c1b_da05411f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-13T12:59:42Z",
+      "side": 1,
+      "message": "\u003e It seems the issue is that Samsung/AMD reports 4294967295 as maxTexelBufferElements and then fails to allocate a buffer of (4294967295 + 16383) bytes\n\n`rx::LimitToInt` caps this to a signed int value and so we end up with a limit of 2147483647\n\nthis change was necessaitated due to the ANGLE memory check added here -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6187981\n\nbefore that change the tests passed fine on samsung devices\n(4294967295 \u003e 2147483647)\n\n\u003e The Vulkan spec does not guarantee the second assumtion, so at least an assertion is needed here\n\ni\u0027d be surprised if stride limit exceeds a size limit but an assert aint going to hurt i suppose. do you want me to do it or could you take care of this one-liner?",
+      "parentUuid": "2fda6fed_71a181b7",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
