@@ -195,6 +195,24 @@
       "parentUuid": "c78d9c5d_756c0a43",
       "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646e8962_380cb349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-13T22:57:48Z",
+      "side": 1,
+      "message": "IIRC, there are intermediate buffers for some texture formats and when PBO offsets are not aligned per Metal requirements.",
+      "parentUuid": "8c242b48_f7526299",
+      "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
