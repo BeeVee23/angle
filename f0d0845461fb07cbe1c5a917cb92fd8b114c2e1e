@@ -33,6 +33,24 @@
       "message": "Could we split this CL into smaller CLs. For example:\n- implement B2T using intermediate buffers.\n- removing shaderWrite usage by default \u0026 recreate texture if needed.\n\nTbh, I\u0027m not feeling that using intermediate buffers for B2T is good enough for practical use cases. Chrome\u0027s rendering might not notice any difference but it would regress many WebGL use cases. `BufferManager` class is meant for updating small dynamic buffers. It\u0027s not expected to be used for allocating temp buffers in T2B yet. It has a limit of max 64MB and if inflight allocations exceed this limit, a flush will have to be triggered [1]. Note that this limit will be shared between BufferMtl and B2T. There are some reports from WebGL devs related to slow perf when they update too many/too large buffers.\n\nNevertheless, maybe we can add a `TODO: optimize B2T using FS` and create a tracker for it.\n\nAnother thing is that: I think it might be better to create a metal feature for this which can be turned on/off. And we can create a respective finch in Chrome.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/metal/mtl_buffer_manager.mm;drc\u003dd193d51bf88e2f5162672eff4c75b3bc3ada9ef6;l\u003d236",
       "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2887397c_e1938326",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128437
+      },
+      "writtenOn": "2025-02-13T20:05:48Z",
+      "side": 1,
+      "message": "First of all, the intermediate buffer is used only when source and dest formats don\u0027t match - is that a common case you\u0027re worried about? Maybe uploading RGBA data to BGRA texture?\n\nWould it be more palatable if instead of an intermediate buffer, we reallocated the texture with shader write usage and used the compute shader copy with it instead?\n\nRe: adding an ANGLE feature for this, I think that makes sense especially if we want to limit it to Apple GPUs. But I don\u0027t think a finch feature is required for a change like this since it will be very well covered by WebGL CTS and ANGLE unit tests.",
+      "parentUuid": "67ddd687_197acbcd",
+      "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
