@@ -159,6 +159,24 @@
       "parentUuid": "311b8013_a56dd099",
       "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78d9c5d_756c0a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-02-13T22:44:05Z",
+      "side": 1,
+      "message": "\u003e just saying it seems that if anyone uses PBO, they tend to use the same format except those special cases.\n\nI meant from OpenGL perspective, many won\u0027t know that glTexImage2D(GL_RGB8, GL_RGB, GL_UNSIGNED_BYTE) will result in format conversions internally. Even though the formats seem identical from OpenGL callers\u0027 view, GL_RGB8 is in fact RGBA in the metal backend. The same for others like glTeximage2D(`GL_RGB565`, `GL_RGB`, `GL_UNSIGNED_SHORT_5_6_5`) on Intel Macs where GL_RGB565 will become RGBA internally.",
+      "parentUuid": "19c435ed_b44fb809",
+      "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
