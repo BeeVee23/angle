@@ -141,6 +141,24 @@
       "parentUuid": "0d309b78_cb332cc6",
       "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19c435ed_b44fb809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-13T22:18:00Z",
+      "side": 1,
+      "message": "Most of Metal texture uploads are using staging buffers anyway and Apple silicon has unified memory so I\u0027d say that doing buffer-to-buffer conversions of incompatible formats via compute is probably the best strategy on the platform. Although it might also be possible to do CPU conversions without creating extra copies.",
+      "parentUuid": "311b8013_a56dd099",
+      "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
