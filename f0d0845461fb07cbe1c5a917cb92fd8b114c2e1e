@@ -87,6 +87,24 @@
       "parentUuid": "6f7403bf_b0c0fa36",
       "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24cb7494_aa6d16b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-13T20:49:00Z",
+      "side": 1,
+      "message": "The BC1 case is unrelated here; it only requires sampler swizzling support.",
+      "parentUuid": "2f276889_ca29258f",
+      "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
