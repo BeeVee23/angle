@@ -51,6 +51,24 @@
       "parentUuid": "67ddd687_197acbcd",
       "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7403bf_b0c0fa36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-02-13T20:41:09Z",
+      "side": 1,
+      "message": "GL_RGB (8, 16, 32 bits, unorm, int), GL_LUMINANCE, GL_LUMINANCE_ALPHA are pretty commonly used IMO. Those formats are emulated, i.e the source \u0026 dest formats won\u0027t match. Because metal doesn\u0027t support those formats natively.\n\nReallocating textures in B2T would be simpler. But we lose the compression benefits which the CL want to gain. Uploaded textures are most common types of textures I think. But at least it would be roughly no different from what we have before. I think we could do that in this CL (reallocating for B2T, mipmap, PLS). And thinking about what we could do to B2T in following CLs (or just leave it). \n\nA finch would be easier to compare the perf between before and after. But it\u0027s just a suggestion anw.",
+      "parentUuid": "2887397c_e1938326",
+      "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
