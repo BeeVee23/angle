@@ -70,6 +70,24 @@
       "parentUuid": "2fda6fed_71a181b7",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f07ef9e_47370dfb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-13T13:57:23Z",
+      "side": 1,
+      "message": "So today on Samsung/AMD:\n\n1. The native value of `maxTexelBufferElements` is 4294967295, capped by ANGLE to 2147483647.\n2. The native value of `maxVertexInputBindingStride` is 16383.\n3. The native value of `maxMemoryAllocationSize` is likely 2147483648.\n4. With the padding feature enabled, the max usable buffer size is 2147467265.\n\nThis means that this code should do the following:\n```\nASSERT(maxVertexInputBindingStride \u003c getMaxMemoryAllocationSize());\nmaxTexelBufferElements \u003d \n    min(maxTexelBufferElements, getMaxMemoryAllocationSize() - maxVertexInputBindingStride);\n```\nbecause the native `maxTexelBufferElements` value could in theory be less than the buffer size reduced by the stride.",
+      "parentUuid": "49218c1b_da05411f",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
