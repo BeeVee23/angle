@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4a832d_d2ee9b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-13T14:17:07Z",
+      "side": 1,
+      "message": "Thank you for the fix! Could you please duplicate one of the tests in ImageTest.cpp (like `SourceYUVAHBTargetExternalYUVSample`) such that sampling is done in VS instead of FS?",
+      "revId": "b826476bd3f31a87feb421532926d725a7411893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
