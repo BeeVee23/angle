@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79bbf6cb_966e25cf",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7272,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-13T04:50:55Z",
+      "side": 1,
+      "message": "Isn\u0027t this always true? (Given that `clear` pops all the vectors until there\u0027s only one left)",
+      "revId": "78e9949e67eddcba5bea8796992e1ea996092903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8cdef06_eae0d9fc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7283,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-13T04:50:55Z",
+      "side": 1,
+      "message": "FYI, iterator acts like a pointer (and understands `-\u003e`)\n\n```suggestion\n    size_t oldSize \u003d mCurrentVector-\u003esize();\n    size_t newSize \u003d oldSize + count;\n    if (newSize \u003c\u003d mCurrentVector-\u003ecapacity())\n    {\n        mCurrentVector-\u003eresize(newSize);\n        mTotalSize +\u003d count;\n        return \u0026(*mCurrentVector)[oldSize];\n    }\n\n    ++mCurrentVector;\n    if (mCurrentVector \u003d\u003d mDescriptorInfos.end())\n    {\n        // If we have reached capacity, grow the storage\n        mVectorCapacity \u003d std::max(count, mVectorCapacity);\n        mDescriptorInfos.emplace_back();\n        mDescriptorInfos.back().reserve(mVectorCapacity);\n        mCurrentVector \u003d mDescriptorInfos.end() - 1;\n    }\n\n    ASSERT(mCurrentVector-\u003eempty());\n    mCurrentVector-\u003eresize(count);\n    mTotalSize +\u003d count;\n```",
+      "range": {
+        "startLine": 7262,
+        "startChar": 0,
+        "endLine": 7283,
+        "endChar": 24
+      },
+      "revId": "78e9949e67eddcba5bea8796992e1ea996092903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ef323b_ab612882",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7295,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-13T04:50:55Z",
+      "side": 1,
+      "message": "If the other comment is true (that `mCurrentVector` is always the one before end), this can be simplified to:\n\n```suggestion\n    for (std::vector\u003cVkWriteDescriptorSet\u003e \u0026vector:  mDescriptorInfos)\n    {\n```\n\nIf I\u0027m mistaken, FWIW, the `std::...::iterator` types are the rare places where we do use `auto` in ANGLE.",
+      "range": {
+        "startLine": 7291,
+        "startChar": 0,
+        "endLine": 7295,
+        "endChar": 58
+      },
+      "revId": "78e9949e67eddcba5bea8796992e1ea996092903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1afe88_0c74f699",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-13T04:50:55Z",
+      "side": 1,
+      "message": "```suggestion\n            mDescriptorInfos.resize(1);\n```",
+      "range": {
+        "startLine": 3036,
+        "startChar": 0,
+        "endLine": 3039,
+        "endChar": 13
+      },
+      "revId": "78e9949e67eddcba5bea8796992e1ea996092903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
