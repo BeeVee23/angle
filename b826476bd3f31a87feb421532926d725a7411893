@@ -63,6 +63,30 @@
       },
       "revId": "b826476bd3f31a87feb421532926d725a7411893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c998b0a_939a8fd3",
+        "filename": "src/compiler/translator/spirv/TranslatorSPIRV.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-13T14:52:53Z",
+      "side": 1,
+      "message": "May I suggest refactoring `spirv/ReswizzleYUVOps.cpp` a bit? That operation implements two unrelated steps:\n1. Adding the swizzle to texture samplers.\n2. Adding the swizzle to the output variable.\n\nProposal:\n1. Move `ReswizzleYUVOpsTraverser::adjustOutput` out of the class (it does not need it anyway) as `AdjustYUVOutput` and call it from the switch for fragment shaders.\n2. Rename `ReswizzleYUVOps` to `ReswizzleYUVTextureAccess` and remove `yuvOutput` from its parameters.",
+      "parentUuid": "59f26e51_5a9f2fa0",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 992,
+        "endChar": 9
+      },
+      "revId": "b826476bd3f31a87feb421532926d725a7411893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
