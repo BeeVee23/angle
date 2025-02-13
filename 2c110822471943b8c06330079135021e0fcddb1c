@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14baac61_ad4fbbad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1379716
+      },
+      "writtenOn": "2025-02-13T20:31:16Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org can you check if the latest patchset resolves the test issues mentioned in b/395155346#comment16?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 4
+      },
+      "revId": "2c110822471943b8c06330079135021e0fcddb1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
