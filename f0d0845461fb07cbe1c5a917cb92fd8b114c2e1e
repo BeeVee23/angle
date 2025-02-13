@@ -69,6 +69,24 @@
       "parentUuid": "2887397c_e1938326",
       "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f276889_ca29258f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-02-13T20:47:02Z",
+      "side": 1,
+      "message": "To add to this: Intel macs also don\u0027t support 16 bits textures (R5G6B6, R4G4B4A4, etc). BC1 (without alpha) also are not supported. I think many ppl also use those formats to save memory.",
+      "parentUuid": "6f7403bf_b0c0fa36",
+      "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
