@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "800f48fb_410a18a6",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8040,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-02-13T19:09:41Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "69e91c08_a8f42dd5",
+      "range": {
+        "startLine": 8040,
+        "startChar": 26,
+        "endLine": 8040,
+        "endChar": 34
+      },
+      "revId": "7014e9ec959f13600f96f075c2524c6f1571cb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faae6ac0_2307f869",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-13T17:39:07Z",
       "side": 0,
       "message": "This goes away on purpose?  If so, also need to remove from header.",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 49
+      },
+      "revId": "7014e9ec959f13600f96f075c2524c6f1571cb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb661192_deb453f4",
+        "filename": "src/libANGLE/capture/FrameCaptureCommon.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-02-13T19:09:41Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "faae6ac0_2307f869",
       "range": {
         "startLine": 612,
         "startChar": 0,

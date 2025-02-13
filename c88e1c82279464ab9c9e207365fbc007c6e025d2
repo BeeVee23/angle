@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9158c90b_7281b1f2",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8172,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-02-13T19:09:41Z",
+      "side": 1,
+      "message": "Protected the resetMidExecutionCapture() call with a check for enabled().",
+      "parentUuid": "70a27436_fc3673b5",
+      "range": {
+        "startLine": 8172,
+        "startChar": 0,
+        "endLine": 8172,
+        "endChar": 42
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fe54ede_b1ac938e",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-13T17:39:07Z",
       "side": 1,
       "message": "This is the same thing we do in `FrameCaptureShared::FrameCaptureShared()` when we detect a trigger has been set.  A bit clunky to have to reset them again, but we use those member variables in several places.\n\nCan you move it to a helper, call in both locations?  Could call it `disableCaptureStartEndFrames`, matching the log entry.",
+      "range": {
+        "startLine": 8173,
+        "startChar": 0,
+        "endLine": 8173,
+        "endChar": 85
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe30158e_ff42905a",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8173,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-02-13T19:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fe54ede_b1ac938e",
       "range": {
         "startLine": 8173,
         "startChar": 0,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa13ac78_b225df3e",
+        "filename": "src/libANGLE/capture/FrameCapture.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-02-13T19:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc0c471_37b5f6bc",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 72
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "971b7c8a_708e38bb",
@@ -123,6 +195,30 @@
       "writtenOn": "2025-02-13T17:39:07Z",
       "side": 1,
       "message": "Not sure this needs to be public, can probably just clear like `mShareGroupSetupCalls`.",
+      "range": {
+        "startLine": 968,
+        "startChar": 0,
+        "endLine": 968,
+        "endChar": 67
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49b69af_cd96b180",
+        "filename": "src/libANGLE/capture/FrameCapture.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-02-13T19:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "971b7c8a_708e38bb",
       "range": {
         "startLine": 968,
         "startChar": 0,
@@ -156,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ee742e_e817e0c4",
+        "filename": "src/libANGLE/capture/FrameCaptureCommon.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-02-13T19:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40bf129e_2483696f",
+      "range": {
+        "startLine": 1120,
+        "startChar": 0,
+        "endLine": 1122,
+        "endChar": 62
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e242f4d3_4cbb0d56",
@@ -169,6 +289,24 @@
       "writtenOn": "2025-02-13T17:39:07Z",
       "side": 1,
       "message": "An example would be useful here, like:\n```\nadb shell mkdir -p /data/data/$PACKAGE_NAME/angle_capture_1\nadb shell mkdir -p /data/data/$PACKAGE_NAME/angle_capture_2\nadb shell mkdir -p /data/data/$PACKAGE_NAME/angle_capture_3\n\n# Set initial output dir and frame count\nadb shell setprop debug.angle.capture.out_dir /data/data/$PACKAGE_NAME/angle_capture_1\nadb shell setprop debug.angle.capture.trigger 100\n\n# Trigger capture\nadb shell setprop debug.angle.capture.trigger 0\n\n# Set the next output dir and frame count\nadb shell setprop debug.angle.capture.out_dir /data/data/$PACKAGE_NAME/angle_capture_2\nadb shell setprop debug.angle.capture.trigger 30\n\n# Trigger capture\nadb shell setprop debug.angle.capture.trigger 0\n\n# Set the next output dir and frame count\nadb shell setprop debug.angle.capture.out_dir /data/data/$PACKAGE_NAME/angle_capture_3\nadb shell setprop debug.angle.capture.trigger 60\n\n# Trigger capture\nadb shell setprop debug.angle.capture.trigger 0\n\n# Pull the traces\nadb pull /data/data/$PACKAGE_NAME/angle_capture_1\nadb pull /data/data/$PACKAGE_NAME/angle_capture_2\nadb pull /data/data/$PACKAGE_NAME/angle_capture_3\n\n```",
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f706f1_45a26258",
+        "filename": "src/tests/restricted_traces/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-02-13T19:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e242f4d3_4cbb0d56",
       "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
