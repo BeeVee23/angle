@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba28fc3_2a756a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-13T17:39:07Z",
+      "side": 1,
+      "message": "Mark, this is working great locally, thanks!\n\nSome questions and feedback.",
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a27436_fc3673b5",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8172,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-13T17:39:07Z",
+      "side": 1,
+      "message": "Slight concern for doing more work here when not enabled, but I\u0027m not sure it is worth the complexity to split this condition up.",
+      "range": {
+        "startLine": 8172,
+        "startChar": 0,
+        "endLine": 8172,
+        "endChar": 42
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe54ede_b1ac938e",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8173,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-13T17:39:07Z",
+      "side": 1,
+      "message": "This is the same thing we do in `FrameCaptureShared::FrameCaptureShared()` when we detect a trigger has been set.  A bit clunky to have to reset them again, but we use those member variables in several places.\n\nCan you move it to a helper, call in both locations?  Could call it `disableCaptureStartEndFrames`, matching the log entry.",
+      "range": {
+        "startLine": 8173,
+        "startChar": 0,
+        "endLine": 8173,
+        "endChar": 85
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d8ec9b_8b999a4b",
+        "filename": "src/libANGLE/capture/FrameCapture.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-13T17:39:07Z",
+      "side": 1,
+      "message": "Yep, used to be one file per frame.  We ended up with lots of tiny files and objects.",
+      "range": {
+        "startLine": 137,
+        "startChar": 48,
+        "endLine": 137,
+        "endChar": 57
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc0c471_37b5f6bc",
+        "filename": "src/libANGLE/capture/FrameCapture.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-13T17:39:07Z",
+      "side": 1,
+      "message": "These didn\u0027t make it into reset.  Any reason?  Definitely a weakness of the reset approach - new tables won\u0027t be automatically added, not clear which ones need it.\n\nFollow up - I\u0027m guessing we need to preserve these across traces since they happen before any traces start and we don\u0027t want to lose the info.  Need some comments explaining which need to be preserved.",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 72
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971b7c8a_708e38bb",
+        "filename": "src/libANGLE/capture/FrameCapture.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-13T17:39:07Z",
+      "side": 1,
+      "message": "Not sure this needs to be public, can probably just clear like `mShareGroupSetupCalls`.",
+      "range": {
+        "startLine": 968,
+        "startChar": 0,
+        "endLine": 968,
+        "endChar": 67
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40bf129e_2483696f",
+        "filename": "src/libANGLE/capture/FrameCaptureCommon.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-13T17:39:07Z",
+      "side": 1,
+      "message": "This comment only makes sense outside of the function.",
+      "range": {
+        "startLine": 1120,
+        "startChar": 0,
+        "endLine": 1122,
+        "endChar": 62
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e242f4d3_4cbb0d56",
+        "filename": "src/tests/restricted_traces/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-13T17:39:07Z",
+      "side": 1,
+      "message": "An example would be useful here, like:\n```\nadb shell mkdir -p /data/data/$PACKAGE_NAME/angle_capture_1\nadb shell mkdir -p /data/data/$PACKAGE_NAME/angle_capture_2\nadb shell mkdir -p /data/data/$PACKAGE_NAME/angle_capture_3\n\n# Set initial output dir and frame count\nadb shell setprop debug.angle.capture.out_dir /data/data/$PACKAGE_NAME/angle_capture_1\nadb shell setprop debug.angle.capture.trigger 100\n\n# Trigger capture\nadb shell setprop debug.angle.capture.trigger 0\n\n# Set the next output dir and frame count\nadb shell setprop debug.angle.capture.out_dir /data/data/$PACKAGE_NAME/angle_capture_2\nadb shell setprop debug.angle.capture.trigger 30\n\n# Trigger capture\nadb shell setprop debug.angle.capture.trigger 0\n\n# Set the next output dir and frame count\nadb shell setprop debug.angle.capture.out_dir /data/data/$PACKAGE_NAME/angle_capture_3\nadb shell setprop debug.angle.capture.trigger 60\n\n# Trigger capture\nadb shell setprop debug.angle.capture.trigger 0\n\n# Pull the traces\nadb pull /data/data/$PACKAGE_NAME/angle_capture_1\nadb pull /data/data/$PACKAGE_NAME/angle_capture_2\nadb pull /data/data/$PACKAGE_NAME/angle_capture_3\n\n```",
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
