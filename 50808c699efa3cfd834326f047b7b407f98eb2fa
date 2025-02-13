@@ -22,6 +22,30 @@
       },
       "revId": "50808c699efa3cfd834326f047b7b407f98eb2fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4edd0bfa_bee151b7",
+        "filename": "src/libANGLE/capture/FrameCaptureCommon.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-02-13T22:22:33Z",
+      "side": 1,
+      "message": "Made the change, and also reworded things to bring the up to date with actual usage. The frame start/end vars are used all the time, and only set to unreasonable values in between captures.",
+      "parentUuid": "247715a2_729bcd1b",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 515,
+        "endChar": 81
+      },
+      "revId": "50808c699efa3cfd834326f047b7b407f98eb2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
