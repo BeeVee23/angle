@@ -278,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec88cb5d_2b4358fe",
+        "filename": "src/libANGLE/capture/FrameCaptureCommon.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-13T21:25:55Z",
+      "side": 1,
+      "message": "I meant we should move it, not delete it.  Keep the comment in the spot it was protected by the enable check, the other call site can be commentless.",
+      "parentUuid": "43ee742e_e817e0c4",
+      "range": {
+        "startLine": 1120,
+        "startChar": 0,
+        "endLine": 1122,
+        "endChar": 62
+      },
+      "revId": "c88e1c82279464ab9c9e207365fbc007c6e025d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e242f4d3_4cbb0d56",
         "filename": "src/tests/restricted_traces/README.md",
         "patchSetId": 2

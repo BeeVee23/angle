@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247715a2_729bcd1b",
+        "filename": "src/libANGLE/capture/FrameCaptureCommon.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-13T21:25:55Z",
+      "side": 1,
+      "message": "Let\u0027s move this and the comment inside the function, keep one small comment here about disabling the ranges when trigger is active.",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 515,
+        "endChar": 81
+      },
+      "revId": "50808c699efa3cfd834326f047b7b407f98eb2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
