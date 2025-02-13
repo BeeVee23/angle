@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6947356b_fc386eee",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-13T22:46:53Z",
+      "side": 1,
+      "message": "Can\u0027t the gl backend automatically do the switcheroo with BGRA8?",
+      "revId": "464f13eab9f52aac34c2de3c7e2cd45e8bca3531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
