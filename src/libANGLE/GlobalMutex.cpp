@@ -10,6 +10,7 @@
 #include <atomic>
 #include <type_traits>
 
+#include "common/SimpleMutex.h"
 #include "common/debug.h"
 #include "common/system_utils.h"
 
@@ -17,7 +18,7 @@ namespace egl
 {
 namespace priv
 {
-using GlobalMutexType = std::mutex;
+using GlobalMutexType = angle::SimpleMutex;
 
 #if !defined(ANGLE_ENABLE_ASSERTS) && !defined(ANGLE_ENABLE_GLOBAL_MUTEX_RECURSION)
 // Default version.

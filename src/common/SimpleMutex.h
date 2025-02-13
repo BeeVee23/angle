@@ -87,6 +87,11 @@ class MutexOnFutex
             futexWake();
         }
     }
+    void try_lock()
+    {
+        // TODO: This is fake and for testing only. DO NOT SUBMIT.
+        lock();
+    }
     void assertLocked() { ASSERT(mState.load(std::memory_order_relaxed) != kUnlocked); }
 
   private:
@@ -107,6 +112,12 @@ class MutexOnStd
     void lock() { mutex.lock(); }
     void unlock() { mutex.unlock(); }
     void assertLocked() { ASSERT(isLocked()); }
+
+    void try_lock()
+    {
+        // TODO: This is fake and for testing only. DO NOT SUBMIT.
+        lock();
+    }
 
   private:
     bool isLocked()
