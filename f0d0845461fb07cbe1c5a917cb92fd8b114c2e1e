@@ -123,6 +123,24 @@
       "parentUuid": "24cb7494_aa6d16b4",
       "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "311b8013_a56dd099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-13T22:09:15Z",
+      "side": 1,
+      "message": "I don\u0027t know about WebGL in particular, but with Vulkan the only PBO format mismatch we observe with apps (including Chrome) is BGRA\u003c-\u003eRGBA and RGB\u003c-\u003eRGBA. So we have a fast path for those, but everything else actually uses a CPU readback path (so, horrible, but no one hits it).\n\nThere are lots of format emulations, just saying it seems that if anyone uses PBO, they tend to use the same format except those special cases.",
+      "parentUuid": "0d309b78_cb332cc6",
+      "revId": "f0d0845461fb07cbe1c5a917cb92fd8b114c2e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
