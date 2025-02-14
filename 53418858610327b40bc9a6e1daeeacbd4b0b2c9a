@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82af5fb1_05e8a23b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-14T19:42:47Z",
+      "side": 1,
+      "message": "The discrepancy between `attachmentCount` and `colorAttachmentCount` is bound to be a source of bugs. Maybe we can make this code a bit safer?\n\nFirst, I\u0027d like to understand, since we\u0027re treating the YUV target as a color attachment (not resolve) when it comes to the ops and clearValues, why is `attachmentCount` not incremented here? Later I see `attachmentViews[attachmentCount.get()]` used for depth/stencil... are we actually not packing anything for the (null) color attachment. It sounds like the better solution would be to add the null attachment as an actual attachment so the indices of ops, clearValues and attachmentViews would match. @cclao@google.com what do you think?",
+      "revId": "53418858610327b40bc9a6e1daeeacbd4b0b2c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e26057a_b3edb4c8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3045,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-14T19:42:47Z",
+      "side": 1,
+      "message": "This looks like a bug fix, could you please add a test?\n\nAlso, this feels like a fix in the wrong place... the path that created the `clearValues` should have ordered them properly.",
+      "revId": "53418858610327b40bc9a6e1daeeacbd4b0b2c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
