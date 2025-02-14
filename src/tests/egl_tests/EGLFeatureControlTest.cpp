@@ -216,8 +216,7 @@ TEST_P(EGLFeatureControlTest, OverrideFeaturesWildcard)
 
         ANGLE_SKIP_TEST_IF(!initTest());
 
-        egl::Display *display       = static_cast<egl::Display *>(mDisplay);
-        angle::FeatureList features = display->getFeatures();
+        const angle::FeatureList &features = static_cast<egl::Display *>(mDisplay)->getFeatures();
 
         // Note that we don't use the broader 'prefer_*' here because
         // prefer_monolithic_pipelines_over_libraries may affect other feature
@@ -264,12 +263,28 @@ TEST_P(EGLFeatureControlTest, OverrideFeaturesWildcard)
         ASSERT_NE(mDisplay, EGL_NO_DISPLAY);
         ASSERT_EQ(eglInitialize(mDisplay, nullptr, nullptr), EGLBoolean(EGL_TRUE));
 
-        // Check that all features have the correct status (even the ones we toggled).
-        for (size_t i = 0; i < features.size(); i++)
+        // Grab updated features
+        const angle::FeatureList &updatedFeatures =
+            static_cast<egl::Display *>(mDisplay)->getFeatures();
+        // Verify that the feature list from the new display has the same size and order as from
+        // previous display
+        ASSERT_EQ(featureNameStorage.size(), updatedFeatures.size());
+        for (size_t i = 0; i < updatedFeatures.size(); i++)
         {
-            EXPECT_STREQ(FeatureStatusToString(shouldBe[i]),
-                         eglQueryStringiANGLE(mDisplay, EGL_FEATURE_STATUS_ANGLE, i))
-                << featureNameStorage[i];
+            ASSERT_EQ(featureNameStorage[i], std::string(updatedFeatures[i]->name));
+        }
+
+        // Check that all overridden features have the correct status.
+        // Do not require non-overridden features to have the same status, it is possible that
+        // force disabling a feature could modify dependent features.
+        for (size_t i = 0; i < updatedFeatures.size(); i++)
+        {
+            if (updatedFeatures[i]->hasOverride)
+            {
+                EXPECT_STREQ(FeatureStatusToString(shouldBe[i]),
+                             eglQueryStringiANGLE(mDisplay, EGL_FEATURE_STATUS_ANGLE, i))
+                    << featureNameStorage[i];
+            }
         }
 
         // Clean up display for next iteration.
