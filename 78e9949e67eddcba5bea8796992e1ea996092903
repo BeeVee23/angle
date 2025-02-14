@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1caca7fd_0ce0b3d6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7272,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-14T03:07:13Z",
+      "side": 1,
+      "message": "True. I was initially not consolidating all vectors in the queue into a sigle large vector, that was the reason that this is needed. But since now I have consolidated into single vector, yes, this check is no longer needed.",
+      "parentUuid": "79bbf6cb_966e25cf",
+      "revId": "78e9949e67eddcba5bea8796992e1ea996092903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8cdef06_eae0d9fc",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-13T04:50:55Z",
       "side": 1,
       "message": "FYI, iterator acts like a pointer (and understands `-\u003e`)\n\n```suggestion\n    size_t oldSize \u003d mCurrentVector-\u003esize();\n    size_t newSize \u003d oldSize + count;\n    if (newSize \u003c\u003d mCurrentVector-\u003ecapacity())\n    {\n        mCurrentVector-\u003eresize(newSize);\n        mTotalSize +\u003d count;\n        return \u0026(*mCurrentVector)[oldSize];\n    }\n\n    ++mCurrentVector;\n    if (mCurrentVector \u003d\u003d mDescriptorInfos.end())\n    {\n        // If we have reached capacity, grow the storage\n        mVectorCapacity \u003d std::max(count, mVectorCapacity);\n        mDescriptorInfos.emplace_back();\n        mDescriptorInfos.back().reserve(mVectorCapacity);\n        mCurrentVector \u003d mDescriptorInfos.end() - 1;\n    }\n\n    ASSERT(mCurrentVector-\u003eempty());\n    mCurrentVector-\u003eresize(count);\n    mTotalSize +\u003d count;\n```",
+      "range": {
+        "startLine": 7262,
+        "startChar": 0,
+        "endLine": 7283,
+        "endChar": 24
+      },
+      "revId": "78e9949e67eddcba5bea8796992e1ea996092903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e3992b_09e1d183",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7283,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-14T03:07:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8cdef06_eae0d9fc",
       "range": {
         "startLine": 7262,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4db5403_dd5d045c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7295,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-14T03:07:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ef323b_ab612882",
+      "range": {
+        "startLine": 7291,
+        "startChar": 0,
+        "endLine": 7295,
+        "endChar": 58
+      },
+      "revId": "78e9949e67eddcba5bea8796992e1ea996092903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c1afe88_0c74f699",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-02-13T04:50:55Z",
       "side": 1,
       "message": "```suggestion\n            mDescriptorInfos.resize(1);\n```",
+      "range": {
+        "startLine": 3036,
+        "startChar": 0,
+        "endLine": 3039,
+        "endChar": 13
+      },
+      "revId": "78e9949e67eddcba5bea8796992e1ea996092903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6274d9_49fdb2c4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-14T03:07:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c1afe88_0c74f699",
       "range": {
         "startLine": 3036,
         "startChar": 0,
