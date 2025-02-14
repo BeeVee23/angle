@@ -3641,7 +3641,7 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
         vk::AddToPNextChain(&mEnabledFeatures, &mVertexInputDynamicStateFeatures);
     }
 
-    if (getFeatures().supportsDynamicRenderingLocalRead.enabled)
+    if (getFeatures().preferDynamicRendering.enabled)
     {
         mEnabledDeviceExtensions.push_back(VK_KHR_DYNAMIC_RENDERING_LOCAL_READ_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mDynamicRenderingLocalReadFeatures);
@@ -3837,7 +3837,7 @@ void Renderer::enableDeviceExtensionsPromotedTo13(const vk::ExtensionNameList &d
         vk::AddToPNextChain(&mEnabledFeatures, &mSynchronization2Features);
     }
 
-    if (getFeatures().supportsDynamicRendering.enabled)
+    if (getFeatures().preferDynamicRendering.enabled)
     {
         mEnabledDeviceExtensions.push_back(VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mDynamicRenderingFeatures);
@@ -3971,7 +3971,7 @@ void Renderer::initDeviceExtensionEntryPoints()
     {
         InitVertexInputDynamicStateEXTFunctions(mDevice);
     }
-    if (mFeatures.supportsDynamicRenderingLocalRead.enabled)
+    if (mFeatures.preferDynamicRendering.enabled)
     {
         InitDynamicRenderingLocalReadFunctions(mDevice);
     }
@@ -4017,7 +4017,7 @@ void Renderer::initDeviceExtensionEntryPoints()
         {
             InitExtendedDynamicState2EXTFunctions(mDevice);
         }
-        if (mFeatures.supportsDynamicRendering.enabled)
+        if (mFeatures.preferDynamicRendering.enabled)
         {
             InitDynamicRenderingFunctions(mDevice);
         }
