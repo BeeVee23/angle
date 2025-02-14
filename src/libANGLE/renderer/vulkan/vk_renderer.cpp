@@ -3641,7 +3641,8 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
         vk::AddToPNextChain(&mEnabledFeatures, &mVertexInputDynamicStateFeatures);
     }
 
-    if (getFeatures().supportsDynamicRenderingLocalRead.enabled)
+    if (getFeatures().supportsDynamicRenderingLocalRead.enabled &&
+        getFeatures().preferDynamicRendering.enabled)
     {
         mEnabledDeviceExtensions.push_back(VK_KHR_DYNAMIC_RENDERING_LOCAL_READ_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mDynamicRenderingLocalReadFeatures);
@@ -3837,7 +3838,8 @@ void Renderer::enableDeviceExtensionsPromotedTo13(const vk::ExtensionNameList &d
         vk::AddToPNextChain(&mEnabledFeatures, &mSynchronization2Features);
     }
 
-    if (getFeatures().supportsDynamicRendering.enabled)
+    if (getFeatures().supportsDynamicRendering.enabled &&
+        getFeatures().preferDynamicRendering.enabled)
     {
         mEnabledDeviceExtensions.push_back(VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mDynamicRenderingFeatures);
@@ -3971,7 +3973,8 @@ void Renderer::initDeviceExtensionEntryPoints()
     {
         InitVertexInputDynamicStateEXTFunctions(mDevice);
     }
-    if (mFeatures.supportsDynamicRenderingLocalRead.enabled)
+    if (mFeatures.supportsDynamicRenderingLocalRead.enabled &&
+        mFeatures.preferDynamicRendering.enabled)
     {
         InitDynamicRenderingLocalReadFunctions(mDevice);
     }
@@ -4017,7 +4020,7 @@ void Renderer::initDeviceExtensionEntryPoints()
         {
             InitExtendedDynamicState2EXTFunctions(mDevice);
         }
-        if (mFeatures.supportsDynamicRendering.enabled)
+        if (mFeatures.supportsDynamicRendering.enabled && mFeatures.preferDynamicRendering.enabled)
         {
             InitDynamicRenderingFunctions(mDevice);
         }
@@ -5919,6 +5922,11 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
                                 !hasLegacyDitheringV1 && !emulatesMultisampledRenderToTexture &&
                                 !(isARM && driverVersion < angle::VersionTriple(52, 0, 0)) &&
                                 !isPowerVR);
+
+    // Do not enable VK_KHR_maintenance5 if we do not want VK_KHR_dynamic_rendering
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, supportsMaintenance5,
+        mFeatures.supportsMaintenance5.enabled && mFeatures.preferDynamicRendering.enabled);
 
     // On tile-based renderers, breaking the render pass is costly.  Changing into and out of
     // framebuffer fetch causes the render pass to break so that the layout of the color attachments

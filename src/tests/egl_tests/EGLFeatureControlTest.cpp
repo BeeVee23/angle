@@ -264,12 +264,26 @@ TEST_P(EGLFeatureControlTest, OverrideFeaturesWildcard)
         ASSERT_NE(mDisplay, EGL_NO_DISPLAY);
         ASSERT_EQ(eglInitialize(mDisplay, nullptr, nullptr), EGLBoolean(EGL_TRUE));
 
-        // Check that all features have the correct status (even the ones we toggled).
-        for (size_t i = 0; i < features.size(); i++)
+        // Grab updated features
+        angle::FeatureList updatedFeatures = static_cast<egl::Display *>(mDisplay)->getFeatures();
+        // Verify that the lists have the same size and order
+        ASSERT_EQ(features.size(), updatedFeatures.size());
+        for (size_t i = 0; i < updatedFeatures.size(); i++)
         {
-            EXPECT_STREQ(FeatureStatusToString(shouldBe[i]),
-                         eglQueryStringiANGLE(mDisplay, EGL_FEATURE_STATUS_ANGLE, i))
-                << featureNameStorage[i];
+            ASSERT_EQ(std::string(features[i]->name), std::string(updatedFeatures[i]->name));
+        }
+
+        // Check that all overridden features have the correct status.
+        // Do not require non-overridden features to have the same status, it is possible that
+        // force disabling a feature modifes dependent features.
+        for (size_t i = 0; i < updatedFeatures.size(); i++)
+        {
+            if (updatedFeatures[i]->hasOverride)
+            {
+                EXPECT_STREQ(FeatureStatusToString(shouldBe[i]),
+                             eglQueryStringiANGLE(mDisplay, EGL_FEATURE_STATUS_ANGLE, i))
+                    << featureNameStorage[i];
+            }
         }
 
         // Clean up display for next iteration.
