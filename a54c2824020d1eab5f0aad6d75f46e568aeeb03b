@@ -33,6 +33,24 @@
       "message": "FYI @i.nazarov@samsung.com since you\u0027re quite familiar with this code by now.",
       "revId": "a54c2824020d1eab5f0aad6d75f46e568aeeb03b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aacc5d51_f9324a37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-14T19:31:34Z",
+      "side": 1,
+      "message": "Thanks for the notification.\n\nIf I understand correctly, code was hitting the assertion: `ASSERT(imagesToTransitionToForeign.empty());` because other thread submitted the command buffer?\nIf true, than there is no classical data race, but rather a high level logic race.",
+      "parentUuid": "f29ab830_ca5b8ecd",
+      "revId": "a54c2824020d1eab5f0aad6d75f46e568aeeb03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
