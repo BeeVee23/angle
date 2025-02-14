@@ -51,6 +51,24 @@
       "parentUuid": "f29ab830_ca5b8ecd",
       "revId": "a54c2824020d1eab5f0aad6d75f46e568aeeb03b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "724340ca_3319790c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-14T19:53:28Z",
+      "side": 1,
+      "message": "Yes, it seems like one context had its secondary command buffers flushed and held on to some images to transition to foreign on submission, but until submission no other commands were recorded. If in between, another context submits the primary command buffer, then the original context upon submission (e.g. because of EGL sync) has nothing to flush to primary CB, so primary CB is not created.\n\nI was thinking about a targeted and reproducible test case, but it\u0027s kind of hard to reliably (and not relying on ANGLE\u0027s heuristics of the day) make a context flush its command buffers yet record no commands after and make no submissions...",
+      "parentUuid": "aacc5d51_f9324a37",
+      "revId": "a54c2824020d1eab5f0aad6d75f46e568aeeb03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
