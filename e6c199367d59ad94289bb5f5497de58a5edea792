@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64aa71b4_7a40f574",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3031,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-14T03:23:09Z",
+      "side": 1,
+      "message": "After the reoder, `mTotalSize` is now 0.",
+      "revId": "e6c199367d59ad94289bb5f5497de58a5edea792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
