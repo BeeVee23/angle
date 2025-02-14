@@ -16,6 +16,24 @@
       "message": "Does range loop not work on deque?",
       "revId": "78e9949e67eddcba5bea8796992e1ea996092903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57b6e10_3a502b97",
+        "filename": "src/libANGLE/renderer/vulkan/PersistentCommandPool.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-14T02:33:07Z",
+      "side": 0,
+      "message": "This should still work. I initially was using std::queue which this for loop does not work. But I think the while loop also avoids walking the queue twice (clear will also walk the queue and trigger destructor call, I think).",
+      "parentUuid": "46f34e8b_adeaa0bb",
+      "revId": "78e9949e67eddcba5bea8796992e1ea996092903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
