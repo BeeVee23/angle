@@ -142,6 +142,24 @@
       "parentUuid": "6e20a8b8_31550df0",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441263c0_5181ce0d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-14T23:50:12Z",
+      "side": 1,
+      "message": "\u003e ANGLE **always** adds stride when allocating a buffer\n\nIf the `maxTexelBufferElements` value is **less** than `maxMemoryAllocationSize - maxVertexInputBindingStride`, there is no need to reduce it further.\n\nFor example if the driver reports `maxTexelBufferElements` as 65536 (required min both in VK and GL) and ANGLE reduces it to 49153, the texture buffer extension (and therefore ES 3.2 support) would have to be disabled completely.",
+      "parentUuid": "9f1285de_923b1807",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
