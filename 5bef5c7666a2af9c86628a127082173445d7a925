@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed6f9f45_9105e3d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-14T11:51:00Z",
+      "side": 1,
+      "message": "\u003e It was \"fixed\" by this reland: https://crrev.com/c/angle/angle/+/4406891\n\nSorry, I was mistaken. Charlie really fixed the issue.\n\nIt is just there are 3 separate issues.\n1. Old issue where ARM on Android destroys oldSwapchain - workaround with `waitIdleBeforeSwapchainRecreation`.\n2. Bug introduced and fixed by Charlie in \"Vulkan: SurfaceVk should only wait for GPU work that uses it\" - fixed by adding `mUse.merge(contextVk-\u003egetSubmittedResourceUse());`\n3. Issue that I fixed here - incorrect check for never used swapchain, causing old swapchain immediate destruction every time.\n\nSo the issue (3) essentially replicates the ARM buggy behavior.\n\nHowever, after close intersection, I think that Charlie\u0027s fix of (2) is still not correct. The real issue is that `WindowSurfaceVk::finish()` was called **after** `releaseSwapchainImages()` after which there is no more \"valid\" (0 serial is technically valid) resource use. Adding `mUse.merge(contextVk-\u003egetSubmittedResourceUse());` fixed the problem just because it includes all uses by the context. I\u0027m going to fix this problem, and as I was saying the previous comment, will try to remove `mUse.merge(contextVk-\u003egetSubmittedResourceUse());`.",
+      "parentUuid": "0c471cc8_393f6433",
+      "revId": "5bef5c7666a2af9c86628a127082173445d7a925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63bc0d3d_7a0f8bef",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 7
