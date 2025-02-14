@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9c1580_ae169946",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5930,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-14T22:01:14Z",
+      "side": 1,
+      "message": "`VK_KHR_maintenance5` has many features not related to DR. Besides, it was promoted to Vulkan 1.4 anyway.",
+      "range": {
+        "startLine": 5926,
+        "startChar": 0,
+        "endLine": 5930,
+        "endChar": 0
+      },
+      "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
