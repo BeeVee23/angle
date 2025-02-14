@@ -124,6 +124,24 @@
       "parentUuid": "7e177eb9_d7bee517",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1285de_923b1807",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-14T23:32:33Z",
+      "side": 1,
+      "message": "re: `maxMemoryAllocationSize`\n\nthat comes from `VkPhysicalDeviceMaintenance3Properties` and the man page explicitly says -\n\u003e `Structure describing **descriptor set** properties`\n(emphasis is mine)\n\n@syoussefi@chromium.org - does the one-line description intend to mean that all members of that struct pertain to descriptor sets?\n\n\u003e On top of this, it\u0027s not correct to always subtract the stride\n\nANGLE **always** adds stride when allocating a buffer",
+      "parentUuid": "6e20a8b8_31550df0",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
