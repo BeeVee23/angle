@@ -22,6 +22,30 @@
       },
       "revId": "c6f2db72ab1514593e29ed3029bf129ee04ad73a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ddd9d32_d25ce0ef",
+        "filename": "src/android_system_settings/src/com/android/angle/AndroidManifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3213380
+      },
+      "writtenOn": "2025-02-14T18:35:49Z",
+      "side": 1,
+      "message": "I agree it looks weird! Thanks for catching that.",
+      "parentUuid": "9cce2af9_f9185f14",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "c6f2db72ab1514593e29ed3029bf129ee04ad73a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
