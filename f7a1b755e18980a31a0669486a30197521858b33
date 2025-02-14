@@ -106,6 +106,24 @@
       "parentUuid": "c238169f_2f7cb3ff",
       "revId": "f7a1b755e18980a31a0669486a30197521858b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6185ef75_14e0d296",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-14T05:32:04Z",
+      "side": 1,
+      "message": "OK, I am also curious about why angle can handle this situation. end2end_test clears stencil to 1. If it returns 0 as you said, then the result should be wrong. angle should be able to return the correct value. But I don\u0027t know the details.",
+      "parentUuid": "e9d16a48_281ef2ae",
+      "revId": "f7a1b755e18980a31a0669486a30197521858b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
