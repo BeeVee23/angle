@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aee29bff_138d57ff",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3645,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-14T22:46:24Z",
+      "side": 1,
+      "message": "I don\u0027t think you really _need_ to do any of these `\u0026\u0026`s. Even if we don\u0027t use dynamic rendering, there\u0027s no harm in enabling the extension.",
+      "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb9c1580_ae169946",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 4
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "without this, logcat is spammed by VVL errors saying we try to enable maintenance5 without dynamic rendering",
       "parentUuid": "fb9c1580_ae169946",
+      "range": {
+        "startLine": 5926,
+        "startChar": 0,
+        "endLine": 5930,
+        "endChar": 0
+      },
+      "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131f1c28_0d9f1670",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5930,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-14T22:46:24Z",
+      "side": 1,
+      "message": "This looks corret, maint5 has dynamic rendering as a requirement.",
+      "parentUuid": "af58a123_688f0ac3",
       "range": {
         "startLine": 5926,
         "startChar": 0,
