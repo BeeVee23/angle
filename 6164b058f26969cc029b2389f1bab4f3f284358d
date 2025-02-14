@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f10efde_f68cf8be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-02-14T20:33:48Z",
+      "side": 1,
+      "message": "Geoff, PTAL.\nI did some hacks to get the new API to work, not sure if correct, esp. wgpu::VertexStepMode::Undefined, but tests seem happy.",
+      "revId": "6164b058f26969cc029b2389f1bab4f3f284358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
