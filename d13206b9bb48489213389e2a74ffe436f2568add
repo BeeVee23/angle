@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae60dab9_f06e4dc8",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-14T19:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2f1467_3ee42751",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 54
+      },
+      "revId": "d13206b9bb48489213389e2a74ffe436f2568add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "285ca872_514c1dbf",
