@@ -88,6 +88,24 @@
       "parentUuid": "c238169f_2f7cb3ff",
       "revId": "f7a1b755e18980a31a0669486a30197521858b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d16a48_281ef2ae",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-14T05:23:40Z",
+      "side": 1,
+      "message": "Ok it probably works because of texelFetch returning 0 for out of bounds access? I can check this with RenderDoc tomorrow. In the meantime, I still think the `if` here should check both `x` and `y`, not just `x`",
+      "parentUuid": "c238169f_2f7cb3ff",
+      "revId": "f7a1b755e18980a31a0669486a30197521858b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
