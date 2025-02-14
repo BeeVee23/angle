@@ -88,6 +88,24 @@
       "parentUuid": "49218c1b_da05411f",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e177eb9_d7bee517",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-14T22:56:06Z",
+      "side": 1,
+      "message": "is it our responsiblity to do such a `min` check? Shouldn\u0027t it be the Vulkan driver that performs the required cross-verification logic and return appropriate values for `maxTexelBufferElements` such that it is within the `maxMemoryAllocationSize` limit?\n\nasserting that `maxTexelBufferElements` \u003e `maxVertexInputBindingStride` is fine by me",
+      "parentUuid": "4f07ef9e_47370dfb",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
