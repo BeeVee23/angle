@@ -124,6 +124,24 @@
       "parentUuid": "e9d16a48_281ef2ae",
       "revId": "f7a1b755e18980a31a0669486a30197521858b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf089cf6_0ef1ecb7",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-14T17:47:54Z",
+      "side": 1,
+      "message": "I think your newly aded test is skipping due to this in the expectation file (src/tests/angle_end2end_tests_expectations.txt)\n```\n42265671 VULKAN : BlitFramebufferTest.BlitMultisampleStencilToDefault/ES3_Vulkan_EmulatedPrerotation90 \u003d SKIP\n42265671 VULKAN : BlitFramebufferTest.BlitMultisampleStencilToDefault/ES3_Vulkan_EmulatedPrerotation270 \u003d SKIP\n```\n\nYou need to remove this (and there is one for GALAXYA23 as well) since you just fixed this. Then the new test might fail.",
+      "parentUuid": "6185ef75_14e0d296",
+      "revId": "f7a1b755e18980a31a0669486a30197521858b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
