@@ -70,6 +70,24 @@
       "parentUuid": "0f1c8a08_e21998fe",
       "revId": "f7a1b755e18980a31a0669486a30197521858b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ea90bb_a64d74e7",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-14T05:22:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c238169f_2f7cb3ff",
+      "revId": "f7a1b755e18980a31a0669486a30197521858b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
