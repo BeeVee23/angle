@@ -39,6 +39,30 @@
       },
       "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af58a123_688f0ac3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5930,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-14T22:28:09Z",
+      "side": 1,
+      "message": "without this, logcat is spammed by VVL errors saying we try to enable maintenance5 without dynamic rendering",
+      "parentUuid": "fb9c1580_ae169946",
+      "range": {
+        "startLine": 5926,
+        "startChar": 0,
+        "endLine": 5930,
+        "endChar": 0
+      },
+      "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
