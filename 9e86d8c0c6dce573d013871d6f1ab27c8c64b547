@@ -16,6 +16,24 @@
       "message": "Removed these as well.",
       "revId": "9e86d8c0c6dce573d013871d6f1ab27c8c64b547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc2ac47_e4c06142",
+        "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-14T21:03:39Z",
+      "side": 0,
+      "message": "Had to bring these back due to CI assserts firing.",
+      "parentUuid": "12becc05_e78a8010",
+      "revId": "9e86d8c0c6dce573d013871d6f1ab27c8c64b547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

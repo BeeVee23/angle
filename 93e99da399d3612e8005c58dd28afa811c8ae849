@@ -16,6 +16,24 @@
       "message": "Removed all these checks, as there is no real display dependency now for renderer init.",
       "revId": "93e99da399d3612e8005c58dd28afa811c8ae849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a337d0c_b0447115",
+        "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-02-14T21:03:39Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "5ff1cb8d_469c990b",
+      "revId": "93e99da399d3612e8005c58dd28afa811c8ae849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
