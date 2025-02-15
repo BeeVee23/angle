@@ -178,6 +178,24 @@
       "parentUuid": "441263c0_5181ce0d",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8546da4_1ba8d49b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-15T01:02:12Z",
+      "side": 1,
+      "message": "1. This is likely fine because ANGLE does not know in advance how a buffer will be used.\n2. Yes, it\u0027s a separate issue. If the `maxTexelBufferElements` value after all adjustments is less than 65536, the texture buffer extension should be disabled.\n3. This is because ANGLE limits native max stride values to 2048. The exact stride value is irrelevant to the issue with this CL - the `maxTexelBufferElements` value should not be changed if it is already less than `getMaxMemoryAllocationSize() - getMaxVertexAttribStride()`.",
+      "parentUuid": "e8b89a42_fd7cfc22",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
