@@ -104,6 +104,30 @@
       },
       "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd766b32_8c74fc9f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5930,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-15T13:29:09Z",
+      "side": 1,
+      "message": "The `VK_KHR_maintenance5` extension does require `VK_KHR_dynamic_rendering` but the `preferDynamicRendering` feature additionally requires `VK_KHR_dynamic_rendering_local_read`.\n\nIt is fine to not _use_ DR when `VK_KHR_dynamic_rendering_local_read` is not supported or when DR is broken on certain drivers, but it\u0027s suboptimal to also disable `VK_KHR_maintenance5` in such cases.",
+      "parentUuid": "131f1c28_0d9f1670",
+      "range": {
+        "startLine": 5926,
+        "startChar": 0,
+        "endLine": 5930,
+        "endChar": 0
+      },
+      "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
