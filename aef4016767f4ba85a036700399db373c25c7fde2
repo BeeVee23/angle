@@ -160,6 +160,24 @@
       "parentUuid": "9f1285de_923b1807",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b89a42_fd7cfc22",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-15T00:11:47Z",
+      "side": 1,
+      "message": "ok, there are many issues being conflated here -\n1. angle unconditionally adds value of `getMaxVertexAttribStride()` to all buffer allocations so we account for that when reporting the max value so we dont go over the limit\n2. re: \"the texture buffer extension ... be disabled completely\" - angle unconditionally enables `textureBufferOES` right now, a separate change is needed where this is updated to take into account value of `maxTexelBufferElements`\n3. the value i see for `getMaxVertexAttribStride()` is `2048` not sure where you see `16,383`",
+      "parentUuid": "441263c0_5181ce0d",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
