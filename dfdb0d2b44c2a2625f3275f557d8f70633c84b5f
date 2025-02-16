@@ -16,6 +16,24 @@
       "message": "@xin.yuan@arm.com can a regression test be written that makes ANGLE fail without this change?",
       "revId": "dfdb0d2b44c2a2625f3275f557d8f70633c84b5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a256f1_ad71f323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-02-16T12:49:53Z",
+      "side": 1,
+      "message": "Of course, the test has been added to end2end test",
+      "parentUuid": "6e3ffd65_c2601c5a",
+      "revId": "dfdb0d2b44c2a2625f3275f557d8f70633c84b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
