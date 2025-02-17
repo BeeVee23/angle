@@ -160,6 +160,24 @@
       "parentUuid": "cf089cf6_0ef1ecb7",
       "revId": "f7a1b755e18980a31a0669486a30197521858b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58184b8_db7dda8e",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-17T08:57:07Z",
+      "side": 1,
+      "message": "This rotation should be for dst, such as default_framebuffer. For example, when rotation\u003d90\n```\nsrc.x \u003d dst.y, src.y \u003d dst.x\n```\nso we don\u0027t need to change the value of srcWidth.",
+      "parentUuid": "21371aaf_c0a0576a",
+      "revId": "f7a1b755e18980a31a0669486a30197521858b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
