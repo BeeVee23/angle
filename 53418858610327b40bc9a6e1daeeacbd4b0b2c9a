@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93c68a4a_f532eb83",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-02-17T10:08:21Z",
+      "side": 1,
+      "message": "I agree that this code should be made safer and more beautiful.\n\nThe related spec is [here](https://docs.vulkan.org/features/latest/features/proposals/VK_ANDROID_external_format_resolve.html).\n\n- Dynamic Rendering. \n`VkRenderingAttachmentInfo` contains both color and resolve color attachment information. Simply make `imageView` as `VK_NULL_HANDLE` can solve the bug. The reason that I still use `colorAttachmentCount` is, `getAttachmentsAndRenderTargets()` function (from `src/libANGLE/renderer/vulkan/FramebufferVk.cpp`) doesn\u0027t pack a null color attachment. So, ops, clearValues and attachmentViews have different orders for color/depth/resolve color attachment. For example, ops and clearValues have [color 0, depth] and attachmentViews have [depth, ..., resolve color]. `colorAttachmentCount` is for ops and clearValues, `attachmentCount` is for attachmentViews. This situation is the main reason why we don\u0027t increase `attachmentCount` for YUV.\n\n- Render Pass Objects.\n`VkSubpassDescription2` uses an unused color `VkAttachmentReference2`. It seems we don\u0027t pack anything for the color attachment. ops and clearValues have the same situation as in the dynamic rendering. In addition, `attachmentCount` controls the attachment index (`VkAttachmentReference2::attachment`) in `VkRenderPassCreateInfo2::pAttachment`.\n\nI\u0027m wondering, in `DeriveRenderingInfo()` and `MakeRenderPass()`, can we pack YUV resolve color attachment as color attachment before depth? In the meanwhile, in the `getAttachmentsAndRenderTargets()`, pack the imageView of resolve color attachment as if it is color attachment, just before the depth one. I\u0027m still working on this way. If it works, we don\u0027t need `colorAttachmentCount` any more.",
+      "parentUuid": "82af5fb1_05e8a23b",
+      "revId": "53418858610327b40bc9a6e1daeeacbd4b0b2c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e26057a_b3edb4c8",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-14T19:42:47Z",
       "side": 1,
       "message": "This looks like a bug fix, could you please add a test?\n\nAlso, this feels like a fix in the wrong place... the path that created the `clearValues` should have ordered them properly.",
+      "revId": "53418858610327b40bc9a6e1daeeacbd4b0b2c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d927b7d_5d682c6a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3045,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-02-17T10:08:21Z",
+      "side": 1,
+      "message": "Is the new test `ImageTestES3.ClearYUVAHBWithDepth` enough for testing clear values?",
+      "parentUuid": "8e26057a_b3edb4c8",
       "revId": "53418858610327b40bc9a6e1daeeacbd4b0b2c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
