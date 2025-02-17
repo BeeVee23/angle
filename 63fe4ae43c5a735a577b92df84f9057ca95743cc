@@ -128,6 +128,30 @@
       },
       "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9e32ec_bf8e27f6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5930,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-17T18:18:54Z",
+      "side": 1,
+      "message": "irrespective of whether it is optimal or not it is invalid to enable `VK_KHR_maintenance5` without enabling `VK_KHR_dynamic_rendering`. Will defer this to shabi since he is the author",
+      "parentUuid": "cd766b32_8c74fc9f",
+      "range": {
+        "startLine": 5926,
+        "startChar": 0,
+        "endLine": 5930,
+        "endChar": 0
+      },
+      "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
