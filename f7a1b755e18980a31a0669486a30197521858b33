@@ -142,6 +142,24 @@
       "parentUuid": "6185ef75_14e0d296",
       "revId": "f7a1b755e18980a31a0669486a30197521858b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21371aaf_c0a0576a",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-17T08:30:35Z",
+      "side": 1,
+      "message": "BlitResolve.inc\n```\nCoordType getSrcImageCoords()\n{\n    // Assume only one direction; x.  We are blitting from source to destination either flipped or\n    // not, with a stretch factor of T.  If resolving, T \u003d\u003d 1.  Note that T here is:\n    //\n    //     T \u003d SrcWidth / DstWidth\n    //\n    // Assume the blit offset in source is S and in destination D.  If flipping, S has the\n    // coordinates of the opposite size of the rectangle.  In this shader, we have the fragment\n    // coordinates, X, which is a point in the destination buffer.  We need to map this to the\n    // source buffer to know where to sample from.\n    //\n    // If there\u0027s no flipping:\n    //\n    //     S Y             D    X\n    //     +-x----+   -\u003e   +----x-----------+\n    //\n    //        Y \u003d S + (X - D) * T\n    //     \u003d\u003e Y \u003d TX - (DT - S)\n    //\n    // If there\u0027s flipping:\n    //\n    //          Y S        D    X\n    //     +----x-+   -\u003e   +----x-----------+\n    //\n    //        Y \u003d S - (X - D) * T\n    //     \u003d\u003e Y \u003d -(TX - (DT + S))\n    //\n    // The above can be implemented as:\n    //\n    //     !Flip: Y \u003d TX - O      where O \u003d DT-S\n    //      Flip: Y \u003d -(TX - O)   where O \u003d DT+S\n    //\n    // Note that T is params.stretch and O is params.offset.\n\n    CoordType srcImageCoords \u003d CoordType(gl_FragCoord.xy);  // X\n#if !IsResolve\n    srcImageCoords *\u003d params.stretch;                       // TX\n#endif\n    srcImageCoords -\u003d params.offset;                        // TX - O\n\n    // If flipping, negate the coordinates.\n    if (params.flipX)\n        srcImageCoords.x \u003d -srcImageCoords.x;\n    if (params.flipY)\n        srcImageCoords.y \u003d -srcImageCoords.y;\n    if (params.rotateXY)\n        srcImageCoords.xy \u003d srcImageCoords.yx;\n\n    return srcImageCoords;\n}\n```\n\nAccording to the comments of this function, `BlitResolveStencilNoExport.comp` should be the same. We should have confused `srcImageCoords` and `destSubImageCoords` before. The shader inverts `srcImageCoords` from `destSubImageCoords`. Therefore, we do not need to change the value of `srcWidth`.",
+      "parentUuid": "cf089cf6_0ef1ecb7",
+      "revId": "f7a1b755e18980a31a0669486a30197521858b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
