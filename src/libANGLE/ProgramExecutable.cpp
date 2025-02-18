@@ -2434,8 +2434,15 @@ void ProgramExecutable::getActiveUniform(GLuint index,
             *length = 0;
         }
 
-        *size = 0;
-        *type = GL_NONE;
+        if (size)
+        {
+            *size = 0;
+        }
+
+        if (type)
+        {
+            *type = GL_NONE;
+        }
     }
 
     ASSERT(index < mUniforms.size());
@@ -2447,8 +2454,26 @@ void ProgramExecutable::getActiveUniform(GLuint index,
         CopyStringToBuffer(name, string, bufsize, length);
     }
 
-    *size = clampCast<GLint>(uniform.getBasicTypeElementCount());
-    *type = uniform.getType();
+    if (length)
+    {
+        if (bufsize > 0)
+        {
+            *length = (int)strlen(name);
+        }
+        else
+        {
+            *length = 0;
+        }
+    }
+
+    if (size)
+    {
+        *size = clampCast<GLint>(uniform.getBasicTypeElementCount());
+    }
+    if (type)
+    {
+        *type = uniform.getType();
+    }
 }
 
 GLint ProgramExecutable::getActiveUniformMaxLength() const
