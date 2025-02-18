@@ -177,6 +177,30 @@
       },
       "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36a00fa_5de14179",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-18T20:42:22Z",
+      "side": 1,
+      "message": "Thanks.\n\nActually this was what misled me:\n\n\u003e If we still have a renderpass with default framebuffer it must be optimized for present.\n\nBecause the case of non-full-screen MSAA render pass is not \"optimized for present\" (i.e. `optimizeRenderPassForPresent`).",
+      "parentUuid": "109abba5_b56ba23a",
+      "range": {
+        "startLine": 2335,
+        "startChar": 12,
+        "endLine": 2336,
+        "endChar": 68
+      },
+      "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6b7544_7f6dae76",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-18T20:42:22Z",
+      "side": 1,
+      "message": "nit: suggest to keep it simple / future proof. There\u0027s already ANGLE_TRY sprinkled everywhere, a couple more is not going to hurt.\n\n```suggestion\n        ANGLE_TRY(contextVk-\u003egetOutsideRenderPassCommandBufferHelper({}, \u0026commandBufferHelper));\n```",
+      "range": {
+        "startLine": 2371,
+        "startChar": 0,
+        "endLine": 2373,
+        "endChar": 91
+      },
+      "revId": "0d28e7beda2830583b4859a4612f8989fabe3bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
