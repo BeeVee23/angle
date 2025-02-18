@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e854f00_23bfb2ec",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2334,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-18T20:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14155310_82a4b19a",
+      "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3f2e1e6_fadf379e",
@@ -127,6 +145,30 @@
       "side": 1,
       "message": "\u003e Oh right, then nothing should go wrong.\n\nI tried to explain the behavior in the comment:\n```\n// If we still have a renderpass with default framebuffer it must be optimized for present.\n// Also image may be already in Present layout if swap without any draw.\n```\n\n\u003e (test would still be useful)\n\nOK, will add the test.",
       "parentUuid": "61c09979_82805006",
+      "range": {
+        "startLine": 2335,
+        "startChar": 12,
+        "endLine": 2336,
+        "endChar": 68
+      },
+      "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109abba5_b56ba23a",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-18T20:34:51Z",
+      "side": 1,
+      "message": "Added the test.",
+      "parentUuid": "4faf28b1_aed64d9b",
       "range": {
         "startLine": 2335,
         "startChar": 12,
