@@ -87,6 +87,30 @@
       },
       "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c09979_82805006",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-18T19:47:15Z",
+      "side": 1,
+      "message": "**Test 1** (64x64 Surface MSAA) \n\n```\nglEnable(GL_SCISSOR_TEST);\nglScissor(0, 0, 32, 32);\ndrawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);\neglSwapBuffers(mDisplay, mWindowSurface);\n```\n\nLogs:\n```SurfaceVk.cpp:2297 (prePresentSubmit): -\u003e optimizeRenderPassForPresent(isSharedPresentMode \u003d 0)\nContextVk.cpp:4676 (optimizeRenderPassForPresent): isSharedPresentMode:      0\nContextVk.cpp:4677 (optimizeRenderPassForPresent): colorImageMS-\u003evalid():    1\nContextVk.cpp:4678 (optimizeRenderPassForPresent): renderArea \u003d\u003d fullExtent: 0\nContextVk.cpp:4679 (optimizeRenderPassForPresent): resolveWithRenderPass:    0\nSurfaceVk.cpp:2304 (prePresentSubmit): mColorImageMS.valid(): 1\nSurfaceVk.cpp:2305 (prePresentSubmit): imageResolved:         0\nSurfaceVk.cpp:2331 (prePresentSubmit): swapchainResolveOutsideSubpass++\nSurfaceVk.cpp:2342 (operator()): isSharedPresentMode():                                   0\nSurfaceVk.cpp:2344 (operator()): contextVk-\u003ehasStartedRenderPassWithDefaultFramebuffer(): 0\nSurfaceVk.cpp:2346 (operator()): image.image-\u003egetCurrentImageLayout():                    28\nSurfaceVk.cpp:2354 (operator()): -\u003e recordReadBarrier(vk::ImageLayout::Present)\nSurfaceVk.cpp:2383 (prePresentSubmit): image.image-\u003egetCurrentImageLayout(): 21\n```\n\n**Test 2** (64x64 Surface MSAA) \n```\ndrawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);\neglSwapBuffers(mDisplay, mWindowSurface);\n```\nLogs:\n```\nSurfaceVk.cpp:2297 (prePresentSubmit): -\u003e optimizeRenderPassForPresent(isSharedPresentMode \u003d 0)\nContextVk.cpp:4676 (optimizeRenderPassForPresent): isSharedPresentMode:      0\nContextVk.cpp:4677 (optimizeRenderPassForPresent): colorImageMS-\u003evalid():    1\nContextVk.cpp:4678 (optimizeRenderPassForPresent): renderArea \u003d\u003d fullExtent: 1\nContextVk.cpp:4679 (optimizeRenderPassForPresent): resolveWithRenderPass:    1\nContextVk.cpp:4688 (optimizeRenderPassForPresent): -\u003e setImageOptimizeForPresent()\nContextVk.cpp:4721 (optimizeRenderPassForPresent): *imageResolved \u003d true\nSurfaceVk.cpp:2304 (prePresentSubmit): mColorImageMS.valid(): 1\nSurfaceVk.cpp:2305 (prePresentSubmit): imageResolved:         1\nSurfaceVk.cpp:2342 (operator()): isSharedPresentMode():                                   0\nSurfaceVk.cpp:2344 (operator()): contextVk-\u003ehasStartedRenderPassWithDefaultFramebuffer(): 1\nSurfaceVk.cpp:2346 (operator()): image.image-\u003egetCurrentImageLayout():                    1\nSurfaceVk.cpp:2383 (prePresentSubmit): image.image-\u003egetCurrentImageLayout(): 21\n```\n\nNo errors or ASSERT in both cases.",
+      "parentUuid": "d8b07574_280be1a1",
+      "range": {
+        "startLine": 2335,
+        "startChar": 12,
+        "endLine": 2336,
+        "endChar": 68
+      },
+      "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
