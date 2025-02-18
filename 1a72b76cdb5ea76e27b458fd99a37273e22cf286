@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3660635_df81d2f5",
+        "filename": "gni/angle.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2025-02-18T04:53:36Z",
+      "side": 1,
+      "message": "FYI, unless these have different semantics in angle than in chrome, this can be simplified to is_linux.",
+      "revId": "1a72b76cdb5ea76e27b458fd99a37273e22cf286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
