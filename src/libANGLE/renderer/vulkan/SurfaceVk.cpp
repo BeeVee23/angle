@@ -2294,18 +2294,9 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         ASSERT(!imageResolved);
 
         ANGLE_TRY(contextVk->optimizeRenderPassForPresent(&image.imageViews, image.image.get(),
-                                                          &mColorImageMS, mSwapchainPresentMode,
+                                                          &mColorImageMS, isSharedPresentMode(),
                                                           &imageResolved));
     }
-
-    // Because the color attachment defers layout changes until endRenderPass time, we must call
-    // finalize the layout transition in the renderpass before we insert layout change to
-    // ImageLayout::Present bellow.
-    contextVk->finalizeImageLayout(image.image.get(), {});
-    contextVk->finalizeImageLayout(&mColorImageMS, {});
-
-    vk::OutsideRenderPassCommandBufferHelper *commandBufferHelper;
-    ANGLE_TRY(contextVk->getOutsideRenderPassCommandBufferHelper({}, &commandBufferHelper));
 
     if (mColorImageMS.valid() && !imageResolved)
     {
@@ -2315,6 +2306,7 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         access.onImageTransferWrite(gl::LevelIndex(0), 1, 0, 1, VK_IMAGE_ASPECT_COLOR_BIT,
                                     image.image.get());
 
+        vk::OutsideRenderPassCommandBufferHelper *commandBufferHelper;
         ANGLE_TRY(contextVk->getOutsideRenderPassCommandBufferHelper(access, &commandBufferHelper));
 
         VkImageResolve resolveRegion                = {};
@@ -2337,11 +2329,24 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
     // with other functionality, especially counters used to validate said functionality.
     const bool shouldDrawOverlay = overlayHasEnabledWidget(contextVk);
 
-    if (renderer->getFeatures().supportsPresentation.enabled && !shouldDrawOverlay)
+    // If we still have a renderpass with default framebuffer it must be optimized for present.
+    // Also image may be already in Present layout if swap without any draw.
+    auto recordPresentLayoutBarrierIfNecessary = [this, renderer, &image, contextVk]() {
+        if (renderer->getFeatures().supportsPresentation.enabled && !isSharedPresentMode() &&
+            !contextVk->hasStartedRenderPassWithDefaultFramebuffer() &&
+            image.image->getCurrentImageLayout() != vk::ImageLayout::Present)
+        {
+            vk::OutsideRenderPassCommandBufferHelper *commandBufferHelper;
+            ANGLE_TRY(contextVk->getOutsideRenderPassCommandBufferHelper({}, &commandBufferHelper));
+            image.image->recordReadBarrier(contextVk, VK_IMAGE_ASPECT_COLOR_BIT,
+                                           vk::ImageLayout::Present, commandBufferHelper);
+        }
+        return angle::Result::Continue;
+    };
+
+    if (!shouldDrawOverlay)
     {
-        // This does nothing if it's already in the requested layout
-        image.image->recordReadBarrier(contextVk, VK_IMAGE_ASPECT_COLOR_BIT,
-                                       vk::ImageLayout::Present, commandBufferHelper);
+        ANGLE_TRY(recordPresentLayoutBarrierIfNecessary());
     }
 
     ANGLE_TRY(contextVk->flushAndSubmitCommands(shouldDrawOverlay ? nullptr : &presentSemaphore,
@@ -2352,16 +2357,14 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         updateOverlay(contextVk);
         ANGLE_TRY(drawOverlay(contextVk, &image));
 
-        if (renderer->getFeatures().supportsPresentation.enabled)
-        {
-            ANGLE_TRY(contextVk->getOutsideRenderPassCommandBufferHelper({}, &commandBufferHelper));
-            image.image->recordReadBarrier(contextVk, VK_IMAGE_ASPECT_COLOR_BIT,
-                                           vk::ImageLayout::Present, commandBufferHelper);
-        }
+        ANGLE_TRY(recordPresentLayoutBarrierIfNecessary());
 
         ANGLE_TRY(contextVk->flushAndSubmitCommands(
             &presentSemaphore, nullptr, RenderPassClosureReason::AlreadySpecifiedElsewhere));
     }
+
+    ASSERT(image.image->getCurrentImageLayout() ==
+           (isSharedPresentMode() ? vk::ImageLayout::SharedPresent : vk::ImageLayout::Present));
 
     return angle::Result::Continue;
 }
