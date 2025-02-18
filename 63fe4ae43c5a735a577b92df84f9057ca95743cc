@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd56c748_75196109",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3645,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-18T16:16:33Z",
+      "side": 1,
+      "message": "sync\u0027d offline with shabi",
+      "parentUuid": "aee29bff_138d57ff",
+      "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb9c1580_ae169946",
@@ -168,6 +186,30 @@
       "side": 1,
       "message": "It\u0027s unfortunate that maint5 actually _depends_ on DR, as Alexey says it has other useful features. How about this, instead of all this extra `preferDynamicRendering` checks, do this:\n\nFor `supportsDynamicRendering`, add `\u0026\u0026 !isSamsung` with a comment. That takes care of almost everything this change tries to do. Then for maint5, add `\u0026\u0026 mFeatures.supportsDynamicRendering.enabled`.",
       "parentUuid": "eb9e32ec_bf8e27f6",
+      "range": {
+        "startLine": 5926,
+        "startChar": 0,
+        "endLine": 5930,
+        "endChar": 0
+      },
+      "revId": "63fe4ae43c5a735a577b92df84f9057ca95743cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7c802e_0fe3e368",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5930,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-18T16:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d89ad3ca_3300712a",
       "range": {
         "startLine": 5926,
         "startChar": 0,
