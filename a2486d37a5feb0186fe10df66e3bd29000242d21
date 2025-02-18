@@ -63,6 +63,30 @@
       },
       "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90aa3e6c_7737b64b",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-18T19:46:50Z",
+      "side": 1,
+      "message": "\u003e When it is false, then colorImageMS-\u003evalid() \u003d\u003d true and renderArea !\u003d fullExtent. In this case there will be outside renderpass resolve - check (mColorImageMS.valid() \u0026\u0026 !imageResolved). This will close the renderpass.\n\nOh right, then nothing should go wrong (test would still be useful).",
+      "parentUuid": "d8b07574_280be1a1",
+      "range": {
+        "startLine": 2335,
+        "startChar": 12,
+        "endLine": 2336,
+        "endChar": 68
+      },
+      "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
