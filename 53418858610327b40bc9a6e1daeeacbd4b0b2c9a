@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ece3abfc_59659284",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-18T16:22:53Z",
+      "side": 1,
+      "message": "\u003e can we pack YUV resolve color attachment as color attachment before depth?\n\nYes, that\u0027s what I was thinking too. Basically from the point of view of code outside this area, there _is_ a color attachment to render to, it\u0027s the YUV image! The fact that there\u0027s this trick with resolve and null attachment is a detail the higher level code doesn\u0027t have to know about.",
+      "parentUuid": "93c68a4a_f532eb83",
+      "revId": "53418858610327b40bc9a6e1daeeacbd4b0b2c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e26057a_b3edb4c8",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
         "patchSetId": 1
