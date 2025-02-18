@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76393f06_d239cf08",
+        "filename": "src/libANGLE/Display.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-18T18:23:33Z",
+      "side": 1,
+      "message": "I think we would also have to apply this logic to eglGetConfig. At that point, we should move the logic into `ConfigSet::filter`.",
+      "revId": "cedcfcb901982957ec4a0a0f446306c56c488728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a503f7b8_2a70c1c5",
+        "filename": "src/libANGLE/Display.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-18T18:23:33Z",
+      "side": 1,
+      "message": "When `EGL_CONFIG_ID` is provided with other attributes, they should also be ignored. Please make sure this is handled in `ConfigSet::filter` and cover it in the test.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 0,
+        "endLine": 1391,
+        "endChar": 5
+      },
+      "revId": "cedcfcb901982957ec4a0a0f446306c56c488728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15c33f0e_ae22d20f",
         "filename": "src/tests/egl_tests/EGLChooseConfigTest.cpp",
         "patchSetId": 3
