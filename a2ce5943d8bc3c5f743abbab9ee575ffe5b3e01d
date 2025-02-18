@@ -50,6 +50,30 @@
       ],
       "revId": "a2ce5943d8bc3c5f743abbab9ee575ffe5b3e01d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1fab11_4eb6df01",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-18T18:24:57Z",
+      "side": 1,
+      "message": "The first vertex is calculated from a GLint, and cout is from a GLsizei, both of which are signed ints so I don\u0027t think they can overflow if I\u0027m adding them into a uint32_t, but I can imagine it could cause other problems if the end vertex was calculated to be much larger than a signed int. The ASSERT right after it would also have caught an overflow I think?\n\nHowever this is actually an extra variable from when I tried tracking the start + end vertices for an optimization and I actually don\u0027t need this at all anymore.\n\nIf I end up re-adding the optimization I\u0027ll use CheckedNumerics.",
+      "parentUuid": "510d348d_ab37707f",
+      "range": {
+        "startLine": 397,
+        "startChar": 78,
+        "endLine": 397,
+        "endChar": 96
+      },
+      "revId": "a2ce5943d8bc3c5f743abbab9ee575ffe5b3e01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

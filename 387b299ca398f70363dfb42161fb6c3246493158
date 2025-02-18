@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab065cb_a3825d01",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-02-18T18:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1c514c8_80e9c5f5",
+      "range": {
+        "startLine": 115,
+        "startChar": 39,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "387b299ca398f70363dfb42161fb6c3246493158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "512412b3_ee8c6ffb",
