@@ -1588,8 +1588,6 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
     vk::Renderer *renderer = context->getRenderer();
     VkDevice device        = renderer->getDevice();
 
-    const vk::Format &format = renderer->getFormat(mState.config->renderTargetFormat);
-
     gl::Extents rotatedExtents = extents;
     if (Is90DegreeRotation(getPreTransform()))
     {
@@ -1814,8 +1812,9 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
         // with the rest of ANGLE, (e.g. which calculates the Vulkan scissor with non-rotated
         // values and then rotates the final rectangle).
         ANGLE_TRY(mColorImageMS.initMSAASwapchain(
-            context, gl::TextureType::_2D, vkExtents, Is90DegreeRotation(getPreTransform()), format,
-            samples, usage, gl::LevelIndex(0), 1, 1, robustInit, mState.hasProtectedContent()));
+            context, gl::TextureType::_2D, vkExtents, Is90DegreeRotation(getPreTransform()),
+            getIntendedFormatID(renderer), getActualFormatID(renderer), samples, usage,
+            gl::LevelIndex(0), 1, 1, robustInit, mState.hasProtectedContent()));
         ANGLE_TRY(mColorImageMS.initMemoryAndNonZeroFillIfNeeded(
             context, mState.hasProtectedContent(), renderer->getMemoryProperties(),
             VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, vk::MemoryAllocationType::SwapchainMSAAImage));
