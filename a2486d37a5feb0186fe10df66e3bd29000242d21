@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14155310_82a4b19a",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2334,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-18T19:00:46Z",
+      "side": 1,
+      "message": "nit: please use a function instead of a lambda.",
+      "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f2e1e6_fadf379e",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-18T19:00:46Z",
+      "side": 1,
+      "message": "This is duplicating the logic of when `optimizeRenderPassForPresent` is called as well as when `setImageOptimizeForPresent` is called inside that function (and the conditions don\u0027t exactly match). Looking at the difference, if `(!colorImageMS-\u003evalid() || resolveWithRenderPass)` is false, then the layout change doesn\u0027t happen as part of the render pass. At the same time, the render pass is still open with this change and the image is not in Present layout. If I\u0027m not mistaken, we then enter the code below and insert the layout change to Present _before_ the render pass.\n\nThe following test should trigger it:\n\n- Use the default framebuffer\n- Use a scissor to draw to like half of it\n- eglSwapBuffers \u003c- observe VVL error about wrong layouts\n\n_That\u0027s_ why the finalize calls existed. You can keep the flushCommandsAndEndRenderPass call in optimizeRenderPassForPresent if it simplifies things; it doesn\u0027t affect performance, does it?",
+      "range": {
+        "startLine": 2335,
+        "startChar": 12,
+        "endLine": 2336,
+        "endChar": 68
+      },
+      "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
