@@ -39,6 +39,30 @@
       },
       "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b07574_280be1a1",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-18T19:41:41Z",
+      "side": 1,
+      "message": "\u003e This is duplicating the logic of when `optimizeRenderPassForPresent` is called as well as when `setImageOptimizeForPresent` is called inside that function\n\nSorry, I fail to see logic duplication...\n\n\u003e (and the conditions don\u0027t exactly match)\n\nI do not think that they should match. Each condition serves specific purpose.\n\n\u003e if `(!colorImageMS-\u003evalid() || resolveWithRenderPass)` is false, then the layout change doesn\u0027t happen as part of the render pass.\n\nWhen it is false, then `colorImageMS-\u003evalid() \u003d\u003d true` and `renderArea !\u003d fullExtent`. In this case there will be outside renderpass resolve - check `(mColorImageMS.valid() \u0026\u0026 !imageResolved)`. This will close the renderpass.\n\n\u003e At the same time, the render pass is still open with this change and the image is not in Present layout. If I\u0027m not mistaken, we then enter the code below and insert the layout change to Present before the render pass.\n\nWe will not, because of the `!contextVk-\u003ehasStartedRenderPassWithDefaultFramebuffer()` check.\n\nHowver, this was happening before this fix. I started to digg into this problem after hitting assertion from the added `commandBufferHelper-\u003eretainImage(image.image.get())` call (in the next CL).\n\n\u003e The following test should trigger it:\n\nI will check this.\n\n\u003e That\u0027s why the finalize calls existed.\n\nIt existed but it had a bug. Layout would be ColorWrite and not Present if we have MSAA image.\n\n\u003e You can keep the flushCommandsAndEndRenderPass call in optimizeRenderPassForPresent if it simplifies things; it doesn\u0027t affect performance, does it?\n\nThis flush cases generation of empty outside command buffer. See comment: `We have to do empty submission...`.",
+      "parentUuid": "e3f2e1e6_fadf379e",
+      "range": {
+        "startLine": 2335,
+        "startChar": 12,
+        "endLine": 2336,
+        "endChar": 68
+      },
+      "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
