@@ -51,6 +51,24 @@
       "parentUuid": "6947356b_fc386eee",
       "revId": "464f13eab9f52aac34c2de3c7e2cd45e8bca3531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e6a45f_d674e3f6",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-18T16:41:49Z",
+      "side": 1,
+      "message": "Added another version of the test that uses `BGRA8_EXT` and fails similarly on some devices.",
+      "parentUuid": "4bd8bf76_aaee350e",
+      "revId": "464f13eab9f52aac34c2de3c7e2cd45e8bca3531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
