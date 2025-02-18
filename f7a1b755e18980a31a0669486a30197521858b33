@@ -178,6 +178,24 @@
       "parentUuid": "21371aaf_c0a0576a",
       "revId": "f7a1b755e18980a31a0669486a30197521858b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc767f41_7a2c692c",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-18T20:13:53Z",
+      "side": 1,
+      "message": "Took a look with RenderDoc. You\u0027re right, ANGLE handles the rotations outside this shader fine. I did notice that with the new test, the compute shader produces this output in the buffer\n\n```\n0x04040401 0x05050502 0x06060603\n```\n\nAnd then a `bufferRowLength` of 4 is used to copy to the destination which is a 2x3 region. So, the end result is _correct_, but clearly the shader has sampled outside the area of the texture and has gotten a clamp-to-edge result. It\u0027s a minor thing at this point, but I still think the if here should check both `x` and `y`, not just `x`.",
+      "parentUuid": "a58184b8_db7dda8e",
+      "revId": "f7a1b755e18980a31a0669486a30197521858b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

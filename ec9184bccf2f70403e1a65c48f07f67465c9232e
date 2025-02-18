@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa33cdd5_df73ca4c",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-18T20:13:53Z",
+      "side": 1,
+      "message": "nit: naming style\n\n```suggestion\n        GLint stencilValue \u003d 1;\n```",
+      "revId": "ec9184bccf2f70403e1a65c48f07f67465c9232e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ce6f46_d82e8f3d",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-18T20:13:53Z",
+      "side": 1,
+      "message": "nit: no need for `glFlush`\n\n```suggestion\n                glClear(GL_STENCIL_BUFFER_BIT);\n```",
+      "range": {
+        "startLine": 1767,
+        "startChar": 0,
+        "endLine": 1768,
+        "endChar": 26
+      },
+      "revId": "ec9184bccf2f70403e1a65c48f07f67465c9232e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53bd6ff_c1259dca",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-18T20:13:53Z",
+      "side": 1,
+      "message": "nit: looks like your editor is doing reformatting incorrectly. Please disable that and let `git cl format` do the formatting. Please undo the unnecessary comment rewarps.",
+      "revId": "ec9184bccf2f70403e1a65c48f07f67465c9232e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
