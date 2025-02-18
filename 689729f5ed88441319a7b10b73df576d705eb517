@@ -57,6 +57,30 @@
       },
       "revId": "689729f5ed88441319a7b10b73df576d705eb517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc38cad8_459963b7",
+        "filename": "src/compiler/translator/tree_ops/spirv/ReswizzleYUVOps.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-18T15:43:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a5a9dd07_4731694d",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "689729f5ed88441319a7b10b73df576d705eb517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
