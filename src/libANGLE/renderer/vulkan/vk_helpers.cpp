@@ -2662,6 +2662,7 @@ void RenderPassCommandBufferHelper::finalizeColorImageLayout(
         else if (image->getCurrentImageLayout() == ImageLayout::SharedPresent)
         {
             // Once you transition to ImageLayout::SharedPresent, you never transition out of it.
+            ASSERT(mImageOptimizeForPresent == nullptr);
             ASSERT(imageLayout == ImageLayout::ColorWrite);
             imageLayout = ImageLayout::SharedPresent;
         }
@@ -2673,6 +2674,11 @@ void RenderPassCommandBufferHelper::finalizeColorImageLayout(
     if (!isResolveImage)
     {
         mAttachmentOps.setLayouts(packedAttachmentIndex, imageLayout, imageLayout);
+    }
+    else if (imageLayout == ImageLayout::SharedPresent)
+    {
+        ASSERT(mImageOptimizeForPresent == nullptr);
+        SetBitField(mAttachmentOps[packedAttachmentIndex].finalResolveLayout, imageLayout);
     }
 
     // Dynamic rendering does not have implicit layout transitions at render pass boundaries.  This
