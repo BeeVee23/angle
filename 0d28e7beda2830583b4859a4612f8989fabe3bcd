@@ -118,6 +118,30 @@
       },
       "revId": "0d28e7beda2830583b4859a4612f8989fabe3bcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "260fd9b5_e820bc0a",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-19T21:29:34Z",
+      "side": 1,
+      "message": "\u003e Otherwise, there\u0027s little point in trying to keep things \"functional\" after the error.\n\nWhat about having invalid or NULL swapchain pointer if recreate fails?\n\nApp may continue to issue draw commands until it finds out about a failure. But because there is no handling of such cases the app will crash before the app could react...\n\n\u003e FWIW almost always a failure with ANGLE_TRY means device loss or out-of-memory\n\nI have a problem that angle try does not print logs where it fails. Why not add logs just for test builds?",
+      "parentUuid": "570a0bbf_b8b23bff",
+      "range": {
+        "startLine": 2371,
+        "startChar": 0,
+        "endLine": 2373,
+        "endChar": 91
+      },
+      "revId": "0d28e7beda2830583b4859a4612f8989fabe3bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
