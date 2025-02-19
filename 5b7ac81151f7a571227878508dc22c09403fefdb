@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b9d7c3_a7247c92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-19T20:29:49Z",
+      "side": 1,
+      "message": "LGTM. For the record, the original fix was done that way mainly trying to avoid the mUse.setQueueSerial(contextVk-\u003egetLastSubmittedQueueSerial()) that you added in line 2357 for every submission. I chosed to do a lazy way since makeCurrent/unMakeCurrent are called much less often (usually once per life of app) compared to present call every frame. But I agree that doing this per frame also will not have any detectable perf impact, so this change is okay.",
+      "revId": "5b7ac81151f7a571227878508dc22c09403fefdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
