@@ -4216,6 +4216,13 @@ angle::Result Renderer::createDeviceAndQueue(vk::ErrorContext *context, uint32_t
     mDefaultUniformBufferSize = std::min(
         mDefaultUniformBufferSize, getPhysicalDeviceProperties().limits.maxUniformBufferRange);
 
+    const VkDeviceSize maxBufferMemorySizeLimit =
+        getFeatures().padBuffersToMaxVertexAttribStride.enabled
+            ? getMaxMemoryAllocationSize() - getMaxVertexAttribStride()
+            : getMaxMemoryAllocationSize();
+    mDefaultUniformBufferSize =
+        std::min(mDefaultUniformBufferSize, static_cast<uint32_t>(maxBufferMemorySizeLimit));
+
     // Vulkan pipeline cache will be initialized lazily in ensurePipelineCacheInitialized() method.
     ASSERT(!mPipelineCacheInitialized);
     ASSERT(!mPipelineCache.valid());

@@ -2892,21 +2892,32 @@ angle::Result ContextVk::handleDirtyShaderResourcesImpl(CommandBufferHelperT *co
 
     mShaderBuffersDescriptorDesc.resize(
         mShaderBufferWriteDescriptorDescs.getTotalDescriptorCount());
+
+    const VkDeviceSize maxBufferMemorySizeLimit =
+        getFeatures().padBuffersToMaxVertexAttribStride.enabled
+            ? mRenderer->getMaxMemoryAllocationSize() - mRenderer->getMaxVertexAttribStride()
+            : mRenderer->getMaxMemoryAllocationSize();
     if (hasUniformBuffers)
     {
+        uint32_t maxUniformBufferRange =
+            std::min(limits.maxUniformBufferRange, static_cast<uint32_t>(maxBufferMemorySizeLimit));
+
         mShaderBuffersDescriptorDesc.updateShaderBuffers(
             this, commandBufferHelper, *executable, variableInfoMap,
             mState.getOffsetBindingPointerUniformBuffers(), executable->getUniformBlocks(),
-            executableVk->getUniformBufferDescriptorType(), limits.maxUniformBufferRange,
-            mEmptyBuffer, mShaderBufferWriteDescriptorDescs, mDeferredMemoryBarriers);
+            executableVk->getUniformBufferDescriptorType(), maxUniformBufferRange, mEmptyBuffer,
+            mShaderBufferWriteDescriptorDescs, mDeferredMemoryBarriers);
     }
     if (hasStorageBuffers)
     {
+        uint32_t maxStorageBufferRange =
+            std::min(limits.maxStorageBufferRange, static_cast<uint32_t>(maxBufferMemorySizeLimit));
+
         mShaderBuffersDescriptorDesc.updateShaderBuffers(
             this, commandBufferHelper, *executable, variableInfoMap,
             mState.getOffsetBindingPointerShaderStorageBuffers(),
             executable->getShaderStorageBlocks(), executableVk->getStorageBufferDescriptorType(),
-            limits.maxStorageBufferRange, mEmptyBuffer, mShaderBufferWriteDescriptorDescs,
+            maxStorageBufferRange, mEmptyBuffer, mShaderBufferWriteDescriptorDescs,
             mDeferredMemoryBarriers);
     }
     if (hasAtomicCounterBuffers)
