@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe4bfd0_d29a983d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-02-19T20:07:42Z",
+      "side": 1,
+      "message": "Passed in https://ci.chromium.org/ui/p/angle/builders/try/linux-asan-test/22952/overview on top of Chromium/Clang roll https://chromium-review.googlesource.com/c/angle/angle/+/6281465.",
+      "revId": "b27f336c73adb21c3de775544785ff9f8f1f0cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
