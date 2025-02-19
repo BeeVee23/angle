@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0490ca_3fa1de51",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T23:20:46Z",
+      "side": 1,
+      "message": "nit: Not really a threshold, more like a \"cap\" or \"maxValue\"",
+      "range": {
+        "startLine": 544,
+        "startChar": 73,
+        "endLine": 544,
+        "endChar": 82
+      },
+      "revId": "f9d43af8e5e56d5676d5551d883ef52b5885219d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0355c2f8_1e12d069",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T23:20:46Z",
+      "side": 1,
+      "message": "A little deduplication:\n\n```suggestion\n    LargerInt result \u003d LimitToInt(physicalDeviceValue);\n```",
+      "range": {
+        "startLine": 546,
+        "startChar": 0,
+        "endLine": 548,
+        "endChar": 99
+      },
+      "revId": "f9d43af8e5e56d5676d5551d883ef52b5885219d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
