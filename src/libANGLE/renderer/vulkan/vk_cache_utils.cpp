@@ -662,7 +662,8 @@ void UnpackColorResolveAttachmentDesc(Renderer *renderer,
                                       VkAttachmentDescription2 *desc,
                                       angle::FormatID formatID,
                                       const AttachmentInfo &info,
-                                      ImageLayout finalLayout)
+                                      VkImageLayout initialLayout,
+                                      VkImageLayout finalLayout)
 {
     *desc        = {};
     desc->sType  = VK_STRUCTURE_TYPE_ATTACHMENT_DESCRIPTION_2;
@@ -686,8 +687,8 @@ void UnpackColorResolveAttachmentDesc(Renderer *renderer,
         info.isInvalidated ? VK_ATTACHMENT_STORE_OP_DONT_CARE : VK_ATTACHMENT_STORE_OP_STORE;
     desc->stencilLoadOp  = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
     desc->stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
-    desc->initialLayout  = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
-    desc->finalLayout    = ConvertImageLayoutToVkImageLayout(renderer, finalLayout);
+    desc->initialLayout  = initialLayout;
+    desc->finalLayout    = finalLayout;
 }
 
 void UnpackDepthStencilResolveAttachmentDesc(vk::ErrorContext *context,
@@ -7768,10 +7769,16 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
             continue;
         }
 
+        const VkImageLayout finalLayout =
+            ConvertImageLayoutToVkImageLayout(renderer, colorResolveImageLayout[colorIndexGL]);
+        const VkImageLayout initialLayout = (finalLayout == VK_IMAGE_LAYOUT_SHARED_PRESENT_KHR
+                                                 ? VK_IMAGE_LAYOUT_SHARED_PRESENT_KHR
+                                                 : VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
+
         VkAttachmentReference2 colorRef = {};
         colorRef.sType                  = VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2;
         colorRef.attachment             = attachmentCount.get();
-        colorRef.layout                 = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+        colorRef.layout                 = initialLayout;
         colorRef.aspectMask             = VK_IMAGE_ASPECT_COLOR_BIT;
 
         // If color attachment is invalidated, try to remove its resolve attachment altogether.
@@ -7788,8 +7795,8 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
 
         vk::UnpackColorResolveAttachmentDesc(
             renderer, &attachmentDescs[attachmentCount.get()], attachmentFormatID,
-            {desc.hasColorUnresolveAttachment(colorIndexGL), isInvalidated, false},
-            colorResolveImageLayout[colorIndexGL]);
+            {desc.hasColorUnresolveAttachment(colorIndexGL), isInvalidated, false}, initialLayout,
+            finalLayout);
 
 #if defined(ANGLE_PLATFORM_ANDROID)
         // For rendering to YUV, chain on the external format info to the resolve attachment
