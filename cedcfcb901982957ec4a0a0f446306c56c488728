@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61f45a2e_08597e03",
+        "filename": "src/libANGLE/Display.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-19T20:56:14Z",
+      "side": 1,
+      "message": "Ah whoops, I saw that `attribs` parameter in the `getConfigs` function above. Still, could this logic be moved into a special case in `ConfigSet::filter`? The bug here is that we don\u0027t filter this parameter properly, fixing it here changes our input and avoids the issue.",
+      "parentUuid": "2521b965_f7a0a813",
+      "revId": "cedcfcb901982957ec4a0a0f446306c56c488728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a503f7b8_2a70c1c5",
         "filename": "src/libANGLE/Display.cpp",
         "patchSetId": 3
