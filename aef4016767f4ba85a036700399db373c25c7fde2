@@ -196,6 +196,24 @@
       "parentUuid": "e8b89a42_fd7cfc22",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cafab89_0aff2631",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-19T20:12:20Z",
+      "side": 1,
+      "message": "1. indeed and this unconditional addition needs to be accounted for as well\n\n2. https://chromium-review.googlesource.com/c/angle/angle/+/6282905\n\n3. i am not yet convinced of this. The first step in all of this is the allocation of a buffer and on AMD and Samsung we need to add `getMaxVertexAttribStride()` to the requested size since we do not yet know how this buffer will be used.\n\nThis needs to be done irrespective of whether buffer size is `\u003c` or `\u003e` than `getMaxMemoryAllocationSize() - getMaxVertexAttribStride()` in order to accommodate the case where the buffer is used as a vertex buffer (i dont recall the issue enough to summarize but i think this bug can shed some light -\u003e http://anglebug.com/42263049)",
+      "parentUuid": "f8546da4_1ba8d49b",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
