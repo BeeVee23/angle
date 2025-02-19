@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab09b6b9_5eaa33a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T17:26:47Z",
+      "side": 1,
+      "message": "If you could also report these in https://gitlab.khronos.org/Tracker/vk-gl-cts/-/issues, that would be great.",
+      "revId": "b4e7a9b56218d5075c1eb9c02edd957e60e0f1e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
