@@ -94,6 +94,30 @@
       },
       "revId": "0d28e7beda2830583b4859a4612f8989fabe3bcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570a0bbf_b8b23bff",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T21:01:30Z",
+      "side": 1,
+      "message": "Oh and:\n\n\u003e What it is future proofing\n\nIt\u0027s future proofing against this comment becoming wrong in the future:\n\n\u003e // Always successful with empty access.",
+      "parentUuid": "c9a89b2e_9ec717c3",
+      "range": {
+        "startLine": 2371,
+        "startChar": 0,
+        "endLine": 2373,
+        "endChar": 91
+      },
+      "revId": "0d28e7beda2830583b4859a4612f8989fabe3bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
