@@ -46,6 +46,30 @@
       },
       "revId": "3ec54b99c8e3dd9e9a7f116c1917b56bcd0b9788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c04f322_df236898",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-19T16:41:27Z",
+      "side": 1,
+      "message": "AFAIK, samsung is the only vendor that has `nullColorAttachmentWithExternalFormatResolve \u003d\u003d VK_FALSE` hence this was not caught until now",
+      "parentUuid": "1f3cdb20_b2d0a171",
+      "range": {
+        "startLine": 1109,
+        "startChar": 0,
+        "endLine": 1110,
+        "endChar": 81
+      },
+      "revId": "3ec54b99c8e3dd9e9a7f116c1917b56bcd0b9788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
