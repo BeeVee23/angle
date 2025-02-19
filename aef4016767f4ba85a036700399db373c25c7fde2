@@ -214,6 +214,24 @@
       "parentUuid": "f8546da4_1ba8d49b",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b79828_45f97f67",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T20:42:24Z",
+      "side": 1,
+      "message": "See the comment on the other CL (https://chromium-review.googlesource.com/c/angle/angle/+/6282905). I\u0027m thinking now that this was the wrong fix.\n\nWith this feature, when creating a buffer, we create one with a size of S + Padding. When _binding_ the texture buffer, we can still bind it with a size of S. The limit of S and the size of buffer are _not_ related.\n\nSo if I understand correctly, your problem is that after https://chromium-review.googlesource.com/c/angle/angle/+/6187981, we fail memory allocation because the test takes this limit and creates a buffer with it, right? Then the solution is not to reduce the padding from the limit. Instead, we should make sure _all_ buffer-related limits (texture buffers, uniform buffers, storage buffers etc) are within `maxGLBufferSize \u003d getMaxMemoryAllocationSize() - getMaxVertexAttribStride()`. That is, instead of `LimitToInt`, we should use a `LimitToIntAnd(..., maxGLBufferSize);`.",
+      "parentUuid": "9cafab89_0aff2631",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
