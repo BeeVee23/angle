@@ -70,6 +70,30 @@
       },
       "revId": "883fd6805faf687a2bc92eacc06afdd8452a4ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5399a35_adfdf8db",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T21:02:25Z",
+      "side": 1,
+      "message": "(race condition, Igor replied as I was typing)",
+      "parentUuid": "648fe86a_892c5da3",
+      "range": {
+        "startLine": 2357,
+        "startChar": 8,
+        "endLine": 2357,
+        "endChar": 64
+      },
+      "revId": "883fd6805faf687a2bc92eacc06afdd8452a4ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
