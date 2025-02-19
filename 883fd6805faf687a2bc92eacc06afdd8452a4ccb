@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80878c05_c422cb9f",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-19T20:12:40Z",
+      "side": 1,
+      "message": "I guess the line 2301 finalizeImageLayout() is removed is just because of this check. It would be nice to separate out this check in its own if and add assert:\n// Note that renderpass will be automatically closed in case of outside renderpass resolve.\nif(contextVk-\u003ehasStartedRenderPassWithDefaultFramebuffer())\n{\n   // When we have a renderpass with default framebuffer it must be optimized for present.\n    ASSERT(image-\u003eisOptimizedForPresent());\n    return angle::Result::Continue;\n}",
+      "range": {
+        "startLine": 2357,
+        "startChar": 8,
+        "endLine": 2357,
+        "endChar": 64
+      },
+      "revId": "883fd6805faf687a2bc92eacc06afdd8452a4ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
