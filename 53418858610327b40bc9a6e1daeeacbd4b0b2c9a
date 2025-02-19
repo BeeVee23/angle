@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a72c7e_428825f2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T20:16:04Z",
+      "side": 1,
+      "message": "Looking better 😊",
+      "parentUuid": "1b3617ce_581bba3e",
+      "revId": "53418858610327b40bc9a6e1daeeacbd4b0b2c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e26057a_b3edb4c8",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Is the new test `ImageTestES3.ClearYUVAHBWithDepth` enough for testing clear values?",
       "parentUuid": "8e26057a_b3edb4c8",
+      "revId": "53418858610327b40bc9a6e1daeeacbd4b0b2c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cca3630_7bcd1593",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3045,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T20:16:04Z",
+      "side": 1,
+      "message": "Should be, thanks!",
+      "parentUuid": "0d927b7d_5d682c6a",
       "revId": "53418858610327b40bc9a6e1daeeacbd4b0b2c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
