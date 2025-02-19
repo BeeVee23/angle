@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf25394_94d6bfcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-19T21:34:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure if the fix is most optimal. This code is new for me. I tried to only fix the problem and keep old behavior unchanged. Maybe there is a simpler solution.",
+      "revId": "6346a5ce9e042e7a857e8cbb191dcbf958daf400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
