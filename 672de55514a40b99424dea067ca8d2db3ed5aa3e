@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa43e509_71a6f0f3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-19T20:39:51Z",
+      "side": 1,
+      "message": "\u003e However it doesn\u0027t matter what the size of the buffer is for texture buffers\n\nthe 2 extension specs explicitly say the size must be at least 65536, and apparently some vendors could return bad limits? at least that was my interpretation of the discussion in this change -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6244611",
+      "parentUuid": "6e508790_7445ca28",
+      "range": {
+        "startLine": 1100,
+        "startChar": 15,
+        "endLine": 1100,
+        "endChar": 40
+      },
+      "revId": "672de55514a40b99424dea067ca8d2db3ed5aa3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e4ef6c1_dffe4828",
         "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
         "patchSetId": 6
@@ -78,6 +102,30 @@
       "writtenOn": "2025-02-19T20:23:52Z",
       "side": 1,
       "message": "Looking at the Vulkan spec (https://docs.vulkan.org/spec/latest/chapters/limits.html#limits-minmax (Table 2)), 65536 is the maximum possible value for minTexelBufferOffsetAlignment is already 256 so this check is unnecessary.",
+      "range": {
+        "startLine": 1101,
+        "startChar": 43,
+        "endLine": 1101,
+        "endChar": 90
+      },
+      "revId": "672de55514a40b99424dea067ca8d2db3ed5aa3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccde7ad_5b63df27",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-19T20:39:51Z",
+      "side": 1,
+      "message": "this is making sure angle\u0027s final cap value meets spec requirements. a bad change modifying the `LimitToInt` function or replacing that with another function would be caught by this check. not sure i see the harm in having this",
+      "parentUuid": "9e4ef6c1_dffe4828",
       "range": {
         "startLine": 1101,
         "startChar": 43,
