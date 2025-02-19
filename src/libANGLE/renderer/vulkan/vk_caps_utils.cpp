@@ -1088,12 +1088,12 @@ void Renderer::ensureCapsInitialized() const
     //    GL_RGBA32UI                  Y                           Y
     mNativeExtensions.textureBufferOES = true;
     mNativeExtensions.textureBufferEXT = true;
-    mNativeCaps.maxTextureBufferSize   = rx::LimitToInt(limitsVk.maxTexelBufferElements);
-    if (getFeatures().padBuffersToMaxVertexAttribStride.enabled)
-    {
-        // Account for buffer padding
-        mNativeCaps.maxTextureBufferSize -= getMaxVertexAttribStride();
-    }
+
+    const VkDeviceSize maxBufferMemorySizeLimit =
+        getMaxMemoryAllocationSize() - getMaxVertexAttribStride();
+    mNativeCaps.maxTextureBufferSize = rx::LimitToIntAnd(
+        limitsVk.maxTexelBufferElements, static_cast<uint32_t>(maxBufferMemorySizeLimit));
+
     mNativeCaps.textureBufferOffsetAlignment =
         rx::LimitToInt(limitsVk.minTexelBufferOffsetAlignment);
 

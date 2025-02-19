@@ -654,7 +654,7 @@ class Renderer : angle::NonCopyable
 
     void requestAsyncCommandsAndGarbageCleanup(vk::ErrorContext *context);
 
-    VkDeviceSize getMaxMemoryAllocationSize()
+    VkDeviceSize getMaxMemoryAllocationSize() const
     {
         return mMaintenance3Properties.maxMemoryAllocationSize;
     }

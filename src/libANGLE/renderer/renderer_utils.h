@@ -540,6 +540,15 @@ GLint LimitToInt(const LargerInt physicalDeviceValue)
         std::min(physicalDeviceValue, static_cast<LargerInt>(std::numeric_limits<int32_t>::max())));
 }
 
+template <typename LargerInt>
+GLint LimitToIntAnd(const LargerInt physicalDeviceValue, const LargerInt threshold)
+{
+    static_assert(sizeof(LargerInt) >= sizeof(int32_t), "Incorrect usage of LimitToIntAnd");
+    LargerInt result =
+        std::min(physicalDeviceValue, static_cast<LargerInt>(std::numeric_limits<int32_t>::max()));
+    return static_cast<GLint>(std::min(result, threshold));
+}
+
 bool TextureHasAnyRedefinedLevels(const gl::CubeFaceArray<gl::TexLevelMask> &redefinedLevels);
 bool IsTextureLevelRedefined(const gl::CubeFaceArray<gl::TexLevelMask> &redefinedLevels,
                              gl::TextureType textureType,
