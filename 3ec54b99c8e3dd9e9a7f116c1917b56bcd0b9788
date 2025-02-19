@@ -70,6 +70,30 @@
       },
       "revId": "3ec54b99c8e3dd9e9a7f116c1917b56bcd0b9788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfeac5d8_177f3a66",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T17:23:02Z",
+      "side": 1,
+      "message": "You won\u0027t be the only one BTW. But my point is, the description says that if `supports_yuv_target` is true, that ANGLE supports !nullAttachment. That\u0027s not true today.\n\nToday, if `supports_yuv_target` is true, it means that nullAttachment is true. When ANGLE is fixed to support !nullAttachment, then the ` with nullColorAttachmentWithExternalFormatResolve` part can be dropped.",
+      "parentUuid": "4c04f322_df236898",
+      "range": {
+        "startLine": 1109,
+        "startChar": 0,
+        "endLine": 1110,
+        "endChar": 81
+      },
+      "revId": "3ec54b99c8e3dd9e9a7f116c1917b56bcd0b9788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
