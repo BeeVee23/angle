@@ -45,6 +45,23 @@
       },
       "revId": "f9d43af8e5e56d5676d5551d883ef52b5885219d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad65b285_69d9f13d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-19T23:43:28Z",
+      "side": 1,
+      "message": "Stride should be subtracted from the max buffer size only if it is added implicitly because of `padBuffersToMaxVertexAttribStride`.",
+      "revId": "f9d43af8e5e56d5676d5551d883ef52b5885219d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
