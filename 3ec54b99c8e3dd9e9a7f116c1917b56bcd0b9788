@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c79d690_b30fd2ff",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T14:28:47Z",
+      "side": 1,
+      "message": "The description seems incorrect\n\n```suggestion\n                \"VkDevice supports VK_ANDROID_external_format_resolve with nullColorAttachmentWithExternalFormatResolve\"\n```",
+      "range": {
+        "startLine": 1109,
+        "startChar": 0,
+        "endLine": 1110,
+        "endChar": 81
+      },
+      "revId": "3ec54b99c8e3dd9e9a7f116c1917b56bcd0b9788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
