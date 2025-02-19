@@ -232,6 +232,24 @@
       "parentUuid": "9cafab89_0aff2631",
       "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57fe4d7b_82ed8d48",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-19T20:51:09Z",
+      "side": 1,
+      "message": "\u003e we fail memory allocation because the test takes this limit and creates a buffer with it, right?\n\nyes\n\n\u003e Then the solution is not to reduce the padding from the limit\n\ni am not familiar with that change, could we get some help from @abdolrashidi@google.com to make the proper fix and make sure the 2 tests in the commit message do not fail on samsung?",
+      "parentUuid": "f0b79828_45f97f67",
+      "revId": "aef4016767f4ba85a036700399db373c25c7fde2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
