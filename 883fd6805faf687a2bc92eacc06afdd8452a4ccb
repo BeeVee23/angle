@@ -46,6 +46,30 @@
       },
       "revId": "883fd6805faf687a2bc92eacc06afdd8452a4ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648fe86a_892c5da3",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T21:00:32Z",
+      "side": 1,
+      "message": "That wouldn\u0027t work for MSAA configs where the render pass does not cover the entire area. We talked about it in the other thread, in that case the resolve happens with vkCmdResolveImage outside render pass and `isOptimizedForPresent` wouldn\u0027t be true.",
+      "parentUuid": "80878c05_c422cb9f",
+      "range": {
+        "startLine": 2357,
+        "startChar": 8,
+        "endLine": 2357,
+        "endChar": 64
+      },
+      "revId": "883fd6805faf687a2bc92eacc06afdd8452a4ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

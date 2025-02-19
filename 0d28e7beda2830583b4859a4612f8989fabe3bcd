@@ -70,6 +70,30 @@
       },
       "revId": "0d28e7beda2830583b4859a4612f8989fabe3bcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a89b2e_9ec717c3",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T21:00:32Z",
+      "side": 1,
+      "message": "\u003e Can I add getOutsideRenderPassCommandBufferHelper() overload without the access argument?\n\nNo, we used to have that and it was the source of a million bugs 😕\n\n\u003e IMO, the code should not generate crashes (undefined behaviors) in case if any return happens.\n\nYou\u0027re right, and there are places we handle this (like with `DeviceScoped`). In this case, the missing barrier is at worst a data corruption.\n\n\u003e Otherwise, what is the point of returning if not handling properly\n\nFWIW almost always a failure with ANGLE_TRY means device loss or out-of-memory, at which point the application should really just tear down and start over. Trying to continue without undefined behavior after such a catastrophic failure is not really meaningful. In the case of `DeviceScoped` for example, we make sure we don\u0027t leak memory when the app does tear down. Otherwise, there\u0027s little point in trying to keep things \"functional\" after the error.",
+      "parentUuid": "b69865c2_491beb4e",
+      "range": {
+        "startLine": 2371,
+        "startChar": 0,
+        "endLine": 2373,
+        "endChar": 91
+      },
+      "revId": "0d28e7beda2830583b4859a4612f8989fabe3bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
