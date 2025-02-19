@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b3617ce_581bba3e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-02-19T14:33:16Z",
+      "side": 1,
+      "message": "The patchset 2 uses this strategy.",
+      "parentUuid": "ece3abfc_59659284",
+      "revId": "53418858610327b40bc9a6e1daeeacbd4b0b2c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e26057a_b3edb4c8",
