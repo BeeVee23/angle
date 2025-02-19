@@ -16,6 +16,24 @@
       "message": "LGTM. For the record, the original fix was done that way mainly trying to avoid the mUse.setQueueSerial(contextVk-\u003egetLastSubmittedQueueSerial()) that you added in line 2357 for every submission. I chosed to do a lazy way since makeCurrent/unMakeCurrent are called much less often (usually once per life of app) compared to present call every frame. But I agree that doing this per frame also will not have any detectable perf impact, so this change is okay.",
       "revId": "5b7ac81151f7a571227878508dc22c09403fefdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f33f0ce_472ce9fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-19T20:44:52Z",
+      "side": 1,
+      "message": "\u003e For the record, the original fix was done that way mainly trying to avoid the mUse.setQueueSerial(contextVk-\u003egetLastSubmittedQueueSerial()) that you added in line 2357 for every submission. \n\nI was thinking about this and there is a difference.\n\nWith lazy way you will include submission unrelated to the window surface. So even if surface was never used we will still wait for last submission.\n\nWith per present tracking we will only track what was really used by surface. IMO this way is better and more closely to the \"SurfaceVk should only wait for GPU work that uses it\" message.\n\nOther point to remove lazy adding submit serial is to remove dependecy on ContextVk in recreateSwapchain(). The work is still in progress...\n\nI also have a question. What is the point of merging individual images in case of lazily adding context submit serial? It looks like, that contexts submit serial already covers all possible individual image uses.",
+      "parentUuid": "03b9d7c3_a7247c92",
+      "revId": "5b7ac81151f7a571227878508dc22c09403fefdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
