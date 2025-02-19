@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f1d5983_9dab559e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-19T21:13:15Z",
+      "side": 1,
+      "message": "As a general approach, I\u0027d have assertions for all exposed limits. Maybe they should reside in the frontend code though.",
+      "parentUuid": "5686705a_b2fba92b",
+      "range": {
+        "startLine": 1100,
+        "startChar": 15,
+        "endLine": 1100,
+        "endChar": 40
+      },
+      "revId": "672de55514a40b99424dea067ca8d2db3ed5aa3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e4ef6c1_dffe4828",
         "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
         "patchSetId": 6
