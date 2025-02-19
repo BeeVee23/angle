@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d0153a_74eb07e3",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-19T03:43:08Z",
+      "side": 1,
+      "message": "nit: you can also keep this simple like most of the other cases\n\n```suggestion\n                \"VkDevice supports VK_KHR_swapchain_mutable_format extension\"\n```",
+      "range": {
+        "startLine": 1896,
+        "startChar": 0,
+        "endLine": 1897,
+        "endChar": 62
+      },
+      "revId": "48a2707282521948d64aeb1ac59394268a988da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
