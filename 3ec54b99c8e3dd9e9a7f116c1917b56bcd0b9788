@@ -22,6 +22,30 @@
       },
       "revId": "3ec54b99c8e3dd9e9a7f116c1917b56bcd0b9788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3cdb20_b2d0a171",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-19T16:22:52Z",
+      "side": 1,
+      "message": "nack\n\nANGLE should be able to support yuv_target irrespective of whether vulkan icd supports `nullColorAttachmentWithExternalFormatResolve` or not. Right now ANGLE lacks the required plumbing / code paths to support vendors that have `nullColorAttachmentWithExternalFormatResolve \u003d\u003d VK_FALSE`",
+      "parentUuid": "9c79d690_b30fd2ff",
+      "range": {
+        "startLine": 1109,
+        "startChar": 0,
+        "endLine": 1110,
+        "endChar": 81
+      },
+      "revId": "3ec54b99c8e3dd9e9a7f116c1917b56bcd0b9788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
