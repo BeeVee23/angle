@@ -34,6 +34,24 @@
       "parentUuid": "03b9d7c3_a7247c92",
       "revId": "5b7ac81151f7a571227878508dc22c09403fefdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca1ec93_ce8a2917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-19T21:55:37Z",
+      "side": 1,
+      "message": "\u003e With lazy way you will include submission unrelated to the window surface. So even if surface was never used we will still wait for last submission.\n\nRight, the point is thoese cases are rare cases compared to per frame submisison which almost every app eat the cost.\n\nAs I exaplined in earlier comment, I am fine with this new appoarch as well, for the sake of consistency and cleaness.\n \n\u003e What is the point of merging individual images in case of lazily adding context submit serial? It looks like, that contexts submit serial already covers all possible individual image uses.\n\nNot sure, maybe not needed or because of the one off submisison which you just fixed in this CL?",
+      "parentUuid": "3f33f0ce_472ce9fb",
+      "revId": "5b7ac81151f7a571227878508dc22c09403fefdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
