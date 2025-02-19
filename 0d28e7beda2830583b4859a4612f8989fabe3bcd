@@ -22,6 +22,30 @@
       },
       "revId": "0d28e7beda2830583b4859a4612f8989fabe3bcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d093487b_726e6fdb",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-19T10:34:36Z",
+      "side": 1,
+      "message": "Returning in the middle of the function is more complex - creates more execution paths. It hard for me to ignore these possible code paths when I make new changes in the code. Otherwise, what is the point of returning if not handling properly - may just add assert instead.\n\nIMO, the code should not generate crashes (undefined behaviors) in case if any return happens. One example is handling of invalid mSwapchain if recreate fails somewhere.\n\nWhat is the point of such return if the rest of the code are not properly handles if it really happens. What it is future proofing - the undefined behavior?\n\nCan I add `getOutsideRenderPassCommandBufferHelper()` overload without the access argument? It may even remove unnecessary overhead iterating over empty access.",
+      "parentUuid": "4b6b7544_7f6dae76",
+      "range": {
+        "startLine": 2371,
+        "startChar": 0,
+        "endLine": 2373,
+        "endChar": 91
+      },
+      "revId": "0d28e7beda2830583b4859a4612f8989fabe3bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

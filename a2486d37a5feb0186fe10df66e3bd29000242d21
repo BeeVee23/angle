@@ -201,6 +201,30 @@
       },
       "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb49b60_cc434768",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-19T10:34:36Z",
+      "side": 1,
+      "message": "\u003e Because the case of non-full-screen MSAA render pass is not \"optimized for present\" (i.e. `optimizeRenderPassForPresent`).\n\nCorrect. But this is not new behavior. This was before my change.\n\nExcept that before my change there also was `flushCommandsAndEndRenderPass()` after render pass resolve and two `finalizeImageLayout()` calls.\n\nThe `flushCommandsAndEndRenderPass()` is unnecessary. But if just remove this call, then there will be a bug, because of incorrect `finalizeImageLayout()` call order - rendrpass final layout will be ColorWrite and not Present. In the old code, `recordReadBarrier()` will insert the barrier *before* the render pass. New code - will skip the barrier (layout will be incorrect, but this is because of buggy `finalizeImageLayout()`).\n\nAt the same time, if there was no `setImageOptimizeForPresent()` but also no outside renderpass resolve - then this is another bug - no resolve at all. But let\u0027s ignore this fact. Then `finalizeImageLayout()` calls will set layout to ColorWrite keeping the renderpass opened. Therefore `recordReadBarrier()` would insert a barrier *before* the renderpass (still opened).\n\nSo as you can see, calling `finalizeImageLayout()` does not help in the situation where we do not call `setImageOptimizeForPresent()` and do not do outside renderpass resolve (bug if skip resolve). Also it is not needed if we call `flushCommandsAndEndRenderPass()` if resolve with renderpass or do the outside resolve.\n\nThe only use for `finalizeImageLayout()` is to skip `recordReadBarrier()` if layout will be Present at the renderpass end (currently working only if no MSAA). However because in the future change I added `retainImage()` I wanted to also skip this call. Also, IMO the trick with `finalizeImageLayout()` is a lot more complex (and therefore currently buggy), than a new explicit check.\n\n\u003e If we still have a renderpass with default framebuffer it must be optimized for present.\n\nI will add more clarification about outside renderpass resolve closing the renderpass. This is the reason in the first place (in my understanding) why `optimizeRenderPassForPresent()` skipped calling `setImageOptimizeForPresent()` if need to resolve with the command. However, I did not expect that this is unclear, since `optimizeRenderPassForPresent()` is \"tied\" with the outside logic with `imageResolved` parameter - so the resolve operation is not complete and we can\u0027t ignore code outside of this function *before* the `recordReadBarrier()` call.",
+      "parentUuid": "c36a00fa_5de14179",
+      "range": {
+        "startLine": 2335,
+        "startChar": 12,
+        "endLine": 2336,
+        "endChar": 68
+      },
+      "revId": "a2486d37a5feb0186fe10df66e3bd29000242d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
