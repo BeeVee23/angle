@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2521b965_f7a0a813",
+        "filename": "src/libANGLE/Display.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-02-19T03:12:32Z",
+      "side": 1,
+      "message": "eglGetConfigs dosn\u0027t have any attributes input, why do we need to apply this logic as well?",
+      "parentUuid": "76393f06_d239cf08",
+      "revId": "cedcfcb901982957ec4a0a0f446306c56c488728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a503f7b8_2a70c1c5",
         "filename": "src/libANGLE/Display.cpp",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-18T18:23:33Z",
       "side": 1,
       "message": "When `EGL_CONFIG_ID` is provided with other attributes, they should also be ignored. Please make sure this is handled in `ConfigSet::filter` and cover it in the test.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 0,
+        "endLine": 1391,
+        "endChar": 5
+      },
+      "revId": "cedcfcb901982957ec4a0a0f446306c56c488728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4911bd01_3f3b756e",
+        "filename": "src/libANGLE/Display.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-02-19T03:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a503f7b8_2a70c1c5",
       "range": {
         "startLine": 1386,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18c4ab5_b9e011fb",
+        "filename": "src/tests/egl_tests/EGLChooseConfigTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-02-19T03:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15c33f0e_ae22d20f",
+      "revId": "cedcfcb901982957ec4a0a0f446306c56c488728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05028e30_b421bb0c",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-02-18T16:13:56Z",
       "side": 1,
       "message": "Should `configCount` be 1 because config ID uniquely identifies the config?",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 34
+      },
+      "revId": "cedcfcb901982957ec4a0a0f446306c56c488728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628e9159_dc5dffb8",
+        "filename": "src/tests/egl_tests/EGLChooseConfigTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-02-19T03:12:32Z",
+      "side": 1,
+      "message": "yes, you are right, it\u0027s done now.",
+      "parentUuid": "05028e30_b421bb0c",
       "range": {
         "startLine": 164,
         "startChar": 0,
