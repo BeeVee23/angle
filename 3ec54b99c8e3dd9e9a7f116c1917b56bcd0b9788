@@ -94,6 +94,30 @@
       },
       "revId": "3ec54b99c8e3dd9e9a7f116c1917b56bcd0b9788",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a51c92e_877c49ab",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-19T17:32:54Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "bfeac5d8_177f3a66",
+      "range": {
+        "startLine": 1109,
+        "startChar": 0,
+        "endLine": 1110,
+        "endChar": 81
+      },
+      "revId": "3ec54b99c8e3dd9e9a7f116c1917b56bcd0b9788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
