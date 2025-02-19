@@ -22,6 +22,30 @@
       },
       "revId": "883fd6805faf687a2bc92eacc06afdd8452a4ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25309a27_33d6e4b8",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-19T20:57:58Z",
+      "side": 1,
+      "message": "\u003e I guess the line 2301 finalizeImageLayout() is removed is just because of this check.\n\nIt was removed because of the bug in finalize calls (wrong call order). I could have fixed the order, but decided to remove the calls instead for simplicity.\n\nAlso, adding finalize will not affect this check.\n\nThis check was added in order to perform `(image-\u003egetCurrentImageLayout() !\u003d vk::ImageLayout::Present)` check without the finalize. So it is the opposite - check was added because finalize calls were removed.\n\nRegarding the `ASSERT(image-\u003eisOptimizedForPresent())`. It is currently not possible to implement exactly this way. Possible option is like this: `ASSERT(contextVk-\u003egetStartedRenderPassCommands().isImageOptimizedForPresent(image))`. I implemented it this way, please take a look.",
+      "parentUuid": "80878c05_c422cb9f",
+      "range": {
+        "startLine": 2357,
+        "startChar": 8,
+        "endLine": 2357,
+        "endChar": 64
+      },
+      "revId": "883fd6805faf687a2bc92eacc06afdd8452a4ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
