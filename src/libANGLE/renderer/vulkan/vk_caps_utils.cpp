@@ -1086,8 +1086,6 @@ void Renderer::ensureCapsInitialized() const
     //    GL_RGBA32F                   Y                           Y
     //    GL_RGBA32I                   Y                           Y
     //    GL_RGBA32UI                  Y                           Y
-    mNativeExtensions.textureBufferOES = true;
-    mNativeExtensions.textureBufferEXT = true;
     mNativeCaps.maxTextureBufferSize   = rx::LimitToInt(limitsVk.maxTexelBufferElements);
     if (getFeatures().padBuffersToMaxVertexAttribStride.enabled)
     {
@@ -1096,6 +1094,13 @@ void Renderer::ensureCapsInitialized() const
     }
     mNativeCaps.textureBufferOffsetAlignment =
         rx::LimitToInt(limitsVk.minTexelBufferOffsetAlignment);
+
+    // Extension requires GL_MAX_TEXTURE_BUFFER_SIZE_[OES | EXT] to be at least 65536 and
+    // GL_TEXTURE_BUFFER_OFFSET_ALIGNMENT_[OES | EXT] to be atmost 256
+    const bool satisfiesSizeRequirements = mNativeCaps.maxTextureBufferSize >= 65536 &&
+                                           mNativeCaps.textureBufferOffsetAlignment <= 256;
+    mNativeExtensions.textureBufferOES = satisfiesSizeRequirements;
+    mNativeExtensions.textureBufferEXT = satisfiesSizeRequirements;
 
     // From the GL_EXT_texture_norm16 spec: Accepted by the <internalFormat> parameter of
     // TexImage2D,TexImage3D, TexStorage2D, TexStorage3D and TexStorage2DMultisample,
