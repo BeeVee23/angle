@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ae5dad_525da518",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-19T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa33cdd5_df73ca4c",
+      "revId": "ec9184bccf2f70403e1a65c48f07f67465c9232e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4ce6f46_d82e8f3d",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee6f39d_4e6122a9",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-19T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ce6f46_d82e8f3d",
+      "range": {
+        "startLine": 1767,
+        "startChar": 0,
+        "endLine": 1768,
+        "endChar": 26
+      },
+      "revId": "ec9184bccf2f70403e1a65c48f07f67465c9232e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c53bd6ff_c1259dca",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-02-18T20:13:53Z",
       "side": 1,
       "message": "nit: looks like your editor is doing reformatting incorrectly. Please disable that and let `git cl format` do the formatting. Please undo the unnecessary comment rewarps.",
+      "revId": "ec9184bccf2f70403e1a65c48f07f67465c9232e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07e1518_48c77f55",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-19T08:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c53bd6ff_c1259dca",
       "revId": "ec9184bccf2f70403e1a65c48f07f67465c9232e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
