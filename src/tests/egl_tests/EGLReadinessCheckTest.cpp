@@ -37,6 +37,9 @@ TEST_P(EGLReadinessCheckTest, GetProcAddressNegativeTest)
 {
     auto check = eglGetProcAddress("WigglyWombats");
     EXPECT_EQ(nullptr, check);
+
+    auto checkNull = eglGetProcAddress(nullptr);
+    EXPECT_EQ(nullptr, checkNull);
 }
 
 // Tests that our allowlist function generally maps to our support function.

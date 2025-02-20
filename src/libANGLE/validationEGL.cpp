@@ -6767,6 +6767,11 @@ bool ValidateGetError(const ValidationContext *val)
 
 bool ValidateGetProcAddress(const ValidationContext *val, const char *procname)
 {
+    if (procname == nullptr)
+    {
+        return false;
+    }
+
     return true;
 }
 
