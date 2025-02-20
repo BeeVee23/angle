@@ -16,6 +16,46 @@
       "message": "thanks @abdolrashidi@google.com, do you know if these 2 tests continue to pass with this change? -\n```\nKHR-GLES31.core.texture_buffer.texture_buffer_max_size\nKHR-GLES32.core.texture_buffer.texture_buffer_max_size\n```",
       "revId": "7ad026f051c35207039e41a535bda1e27752d27e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01177301_ded5570b",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2904,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T15:46:24Z",
+      "side": 1,
+      "message": "You don\u0027t need these changes, the \"range\" that can be bound is unrelated to the allocation bound. So using `limits.maxUniformBufferRange` should not be affected by the added vertex attrib stride.\n\nIf you really want to make the range here more precise (which should be done in a follow up), then instead of recalculating the range every time, we can cache the values calculated in vk_caps_utils.cpp for these ranges and use them. TBH, I do think we need to properly cap these for robustness (especially for storage buffers), but what we currently do is wrong either way (we use the buffer size capped with the limit, but it should really have been the _GL_ buffer binding size, not the Vulkan allocation size). We\u0027ll need to talk about a proper fix here separately from this change.",
+      "range": {
+        "startLine": 2902,
+        "startChar": 0,
+        "endLine": 2904,
+        "endChar": 0
+      },
+      "revId": "7ad026f051c35207039e41a535bda1e27752d27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99946c8f_f12bde6d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T15:46:24Z",
+      "side": 1,
+      "message": "nit: if you make `maxBufferMemorySizeLimit` a cached value in the Renderer, you don\u0027t need to reclaculate it in other places.",
+      "revId": "7ad026f051c35207039e41a535bda1e27752d27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
