@@ -22,6 +22,30 @@
       },
       "revId": "1e27b4b0a192513ab3a92016f4b35bc6976ed456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99115764_fb16acfe",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4038,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-20T18:15:26Z",
+      "side": 1,
+      "message": "Yea, I was a bit skeptical, but I think you are right.",
+      "parentUuid": "5463ea61_e8f0c444",
+      "range": {
+        "startLine": 4036,
+        "startChar": 0,
+        "endLine": 4038,
+        "endChar": 63
+      },
+      "revId": "1e27b4b0a192513ab3a92016f4b35bc6976ed456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
