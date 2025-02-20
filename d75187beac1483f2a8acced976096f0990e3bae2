@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee29eaec_5fbdb866",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 12106,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-20T18:37:30Z",
+      "side": 1,
+      "message": "Do we not need to set `refCounted.buffer \u003d nullptr;` in `ClearPartial` case?",
+      "revId": "d75187beac1483f2a8acced976096f0990e3bae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
