@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65cbc00a_078565f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T02:40:02Z",
+      "side": 1,
+      "message": "Ouch, these cases are also going to see a barrier between every copy. We do avoid barrier for copies between levels/layers, but never tried to optimize for non-overlapping updates to the same subresource.\n\nMight be easy-ish if we only consider updates to the same subresource being back-to-back (not jumping between subresources).",
+      "revId": "b19ed5f7395895691f293fc53d12d7a2ac9914f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
