@@ -22,6 +22,30 @@
       },
       "revId": "febba52af3c65846077596765217ea41702cf949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e4288a_2848d0de",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-20T14:50:09Z",
+      "side": 1,
+      "message": "Changed here: https://crrev.com/c/angle/angle/+/6285627",
+      "parentUuid": "1b9d7e6f_402cc10d",
+      "range": {
+        "startLine": 2224,
+        "startChar": 0,
+        "endLine": 2227,
+        "endChar": 28
+      },
+      "revId": "febba52af3c65846077596765217ea41702cf949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
