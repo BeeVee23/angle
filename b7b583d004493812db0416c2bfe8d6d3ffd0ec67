@@ -71,6 +71,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "162b53b0_0543217a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524687
+      },
+      "writtenOn": "2025-02-20T01:12:53Z",
+      "side": 1,
+      "message": "Hi Joel,\nThanks for your contribution for the Wayland support!\nThis comment is not related with the patch itself, while I just have some questions about the support scope, it\u0027s appreciated that you can provide some information:\n1, What\u0027s the target compositor for the first Wayland in ANGLE will support, like Weston or Mutter or else?\n2, In case of the compositor is Weston:\n   2.1 Does the implementation will cover the DRM with the GBM as well?\n   2.2 Since the renderer of Weston is EGL/GLES, does it mean the Weston itself \n       will also passthrough ANGLE, not only the Wayland application?",
+      "revId": "b7b583d004493812db0416c2bfe8d6d3ffd0ec67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d5df1bc_94412688",
