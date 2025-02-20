@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c0de478_0a2120ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1417158
+      },
+      "writtenOn": "2025-02-20T23:26:17Z",
+      "side": 1,
+      "message": "\u003e \u003e Yeah, I think a reasonable hard-coded limit would be a good idea.\n\u003e \n\u003e You mean like this?\n\u003e \n\u003e https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d1180;drc\u003d29646f92766d515808be74c85bd5b511e032c023\n\u003e \nNo, take a look at this trace: https://ui.perfetto.dev/#!/?s\u003d88758add1f97d5cc8cb1d5e699f64c7e7b1c4039baa8731b97372dcf3ef803ff\n\nIt\u0027s not going through CompressAndStorePipelineCacheVk, it\u0027s going through putProgram here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/MemoryProgramCache.cpp;l\u003d189\n\n\u003e \u003e Perhaps another thing to do would be to move this cache insertion into a different thread.\n\u003e \n\u003e Do you mean this?\n\u003e \n\u003e https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d6264;drc\u003d29646f92766d515808be74c85bd5b511e032c023\n\nSame answer, this is specifically happening during this stack: https://screenshot.googleplex.com/B23xfhfAhcNQuWA.png",
+      "parentUuid": "c72dd3b4_02bab53c",
+      "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a854b2c_1a105551",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
