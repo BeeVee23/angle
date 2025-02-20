@@ -218,6 +218,30 @@
       },
       "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ab5a3b_605a1a47",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5681,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T20:25:38Z",
+      "side": 1,
+      "message": "Ack. But beware that `disableProgramCaching` also disables ANGLE\u0027s front-end in-memory program cache.",
+      "parentUuid": "db2e7112_f081cfac",
+      "range": {
+        "startLine": 5679,
+        "startChar": 0,
+        "endLine": 5681,
+        "endChar": 19
+      },
+      "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
