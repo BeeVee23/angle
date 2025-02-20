@@ -170,6 +170,30 @@
       },
       "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cb1bd2_f44ae285",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5681,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T20:01:34Z",
+      "side": 1,
+      "message": "1.5MB per program does sound like a lot. This thing about `isNvidia` is already in, so I\u0027m not objecting to this CL in particular, but yes a specific don\u0027t-cache flag is more meaningful for such a workaround, even if it\u0027s functionally the same thing as this one. Or maybe we can just rename this one and add a comment why it\u0027s disabled for swiftshader 😊",
+      "parentUuid": "5514f259_b2ed7916",
+      "range": {
+        "startLine": 5679,
+        "startChar": 0,
+        "endLine": 5681,
+        "endChar": 19
+      },
+      "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
