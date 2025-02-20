@@ -33,6 +33,24 @@
       "message": "Some context is in b/358380399, but I would also like to just prevent ANGLE from attempting to save the blob cache if it\u0027s too large. Android has limits to the blob cache size, and we should just not try to write to the blob cache if the blob is larger than that size.",
       "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a14c6b_20720813",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-02-20T18:21:12Z",
+      "side": 1,
+      "message": "the default behavior is the system use https://registry.khronos.org/EGL/extensions/ANDROID/EGL_ANDROID_blob_cache.txt\nto set and get blob cache. this function don\u0027t have size limit parameter. while at android  loader side. it does. so it seems angle don\u0027t know the size limit. we may just hard code to 256kb ( suppose the compress ratio around 4:1)",
+      "parentUuid": "da211739_22872929",
+      "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
