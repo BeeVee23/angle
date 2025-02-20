@@ -105,6 +105,47 @@
       "parentUuid": "1806dbcc_346e81fe",
       "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72dd3b4_02bab53c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T19:17:19Z",
+      "side": 1,
+      "message": "\u003e Yeah, I think a reasonable hard-coded limit would be a good idea.\n\nYou mean like this?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d1180;drc\u003d29646f92766d515808be74c85bd5b511e032c023\n\n\u003e Perhaps another thing to do would be to move this cache insertion into a different thread.\n\nDo you mean this?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d6264;drc\u003d29646f92766d515808be74c85bd5b511e032c023",
+      "parentUuid": "123e833f_ac2f15cc",
+      "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a854b2c_1a105551",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5681,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T19:17:19Z",
+      "side": 1,
+      "message": "That _is_ the renderer\u0027s VkPipelineCache, it contains everything. What\u0027s described here should have nothing to do with Nvida, maybe just Nvidia\u0027s blobs are larger than other vendors?\n\nEither way, putting `\u0026\u0026 !isNvidia` in the condition of `hasEffectivePipelineCacheSerialization` was logically incorrect; Nvidia _does_ produce valid contents for the cache (unlike swiftshader).\n\nWhat you really want is to disable `syncMonolithicPipelinesToBlobCache` instead.",
+      "range": {
+        "startLine": 5679,
+        "startChar": 0,
+        "endLine": 5681,
+        "endChar": 19
+      },
+      "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
