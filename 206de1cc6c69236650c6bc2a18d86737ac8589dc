@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2efeae99_66758c73",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T21:54:37Z",
+      "side": 1,
+      "message": "Integer division has the exact same effect, doesn\u0027t it?\n\n```suggestion\n            mHeight \u003d config-\u003emaxPBufferPixels / mWidth;\n```",
+      "range": {
+        "startLine": 673,
+        "startChar": 22,
+        "endLine": 673,
+        "endChar": 96
+      },
+      "revId": "206de1cc6c69236650c6bc2a18d86737ac8589dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7c6b1d_74f67277",
+        "filename": "src/tests/gl_tests/PbufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T21:54:37Z",
+      "side": 1,
+      "message": "Could you please also add a test here that using this exact config the returned pbuffer is 1x1 (and not largest size)?",
+      "revId": "206de1cc6c69236650c6bc2a18d86737ac8589dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
