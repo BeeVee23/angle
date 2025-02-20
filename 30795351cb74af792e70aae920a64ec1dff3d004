@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8748ac61_e144db18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T22:11:53Z",
+      "side": 1,
+      "message": "Clarifying a bit as it took me a minute to notice what was wrong.\n\n```suggestion\nVulkan: Fix swap optimization after staged clear for MSAA\n\nIf the MSAA image only had a clear update and the update wasn\u0027t going\nto be applied to the swapchain image, the clear update was accidentally\ndropped because `flushStagedUpdates` wouldn\u0027t see the clear update which\nis already extracted in `deferredClearValues`.\n\nTest: angle_end2end_tests --gtest_filter\u003dEGLSingleBufferTest.StagedClearResolveOnSwap/*\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "30795351cb74af792e70aae920a64ec1dff3d004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb115b30_8de73d75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T22:11:53Z",
+      "side": 1,
+      "message": "Oops! Good catch!",
+      "revId": "30795351cb74af792e70aae920a64ec1dff3d004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b128bd4_18774c50",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2762,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T22:11:53Z",
+      "side": 1,
+      "message": "FYI, the flush does nothing here, the read pixels that follows already does it.",
+      "revId": "30795351cb74af792e70aae920a64ec1dff3d004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
