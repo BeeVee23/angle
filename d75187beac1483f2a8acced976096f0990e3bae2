@@ -16,6 +16,24 @@
       "message": "Do we not need to set `refCounted.buffer \u003d nullptr;` in `ClearPartial` case?",
       "revId": "d75187beac1483f2a8acced976096f0990e3bae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241da45a_10ac19ef",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 12106,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-20T20:11:59Z",
+      "side": 1,
+      "message": "There is no buffer in ClearPartialUpdate struct.",
+      "parentUuid": "ee29eaec_5fbdb866",
+      "revId": "d75187beac1483f2a8acced976096f0990e3bae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
