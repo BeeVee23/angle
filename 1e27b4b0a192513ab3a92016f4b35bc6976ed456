@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5463ea61_e8f0c444",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4038,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T02:36:04Z",
+      "side": 1,
+      "message": "nit: looks like range for still works?\n\n```suggestion\n    for (std::unique_ptr\u003cBufferBlock\u003e \u0026block : mBufferBlocks)\n    {\n```",
+      "range": {
+        "startLine": 4036,
+        "startChar": 0,
+        "endLine": 4038,
+        "endChar": 63
+      },
+      "revId": "1e27b4b0a192513ab3a92016f4b35bc6976ed456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
