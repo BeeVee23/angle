@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f417eb5_c5db78f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-20T19:48:36Z",
+      "side": 1,
+      "message": "No problem! Yes, I was able to test them locally.",
+      "parentUuid": "db9e73f9_fb7bd204",
+      "revId": "7ad026f051c35207039e41a535bda1e27752d27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01177301_ded5570b",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab3f8c4_62d793b3",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2904,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-20T19:48:36Z",
+      "side": 1,
+      "message": "Thanks! I moved these changes into the follow-up for now.",
+      "parentUuid": "01177301_ded5570b",
+      "range": {
+        "startLine": 2902,
+        "startChar": 0,
+        "endLine": 2904,
+        "endChar": 0
+      },
+      "revId": "7ad026f051c35207039e41a535bda1e27752d27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99946c8f_f12bde6d",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-02-20T15:46:24Z",
       "side": 1,
       "message": "nit: if you make `maxBufferMemorySizeLimit` a cached value in the Renderer, you don\u0027t need to reclaculate it in other places.",
+      "revId": "7ad026f051c35207039e41a535bda1e27752d27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef0d9e3_d94de37d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-20T19:48:36Z",
+      "side": 1,
+      "message": "Done (`mMaxBufferMemorySizeLimit`)",
+      "parentUuid": "99946c8f_f12bde6d",
       "revId": "7ad026f051c35207039e41a535bda1e27752d27e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
