@@ -1689,6 +1689,33 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context,
         swapchainInfo.flags |= VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_EXT;
     }
 
+    // To support sRGB related GLES extensions any render target could be respecified causing
+    // it to be interpreted in a different colorspace. Create the swapchain color image accordingly.
+    VkImageFormatListCreateInfoKHR imageFormatListInfoStorage = {};
+    std::array<VkFormat, 2> imageListFormatsStorage;
+    if (context->getFeatures().supportsSwapchainMutableFormat.enabled &&
+        context->getFeatures().supportsImageFormatList.enabled)
+    {
+        const angle::Format &actualFormat = angle::Format::Get(actualFormatID);
+        angle::FormatID additionalFormatID =
+            actualFormat.isSRGB ? ConvertToLinear(actualFormatID) : ConvertToSRGB(actualFormatID);
+
+        if (renderer->haveSameFormatFeatureBits(actualFormatID, additionalFormatID))
+        {
+            imageFormatListInfoStorage.sType = VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO_KHR;
+            imageListFormatsStorage[0]       = swapchainInfo.imageFormat;
+            imageListFormatsStorage[1] = vk::GetVkFormatFromFormatID(renderer, additionalFormatID);
+
+            // There is just 1 additional format we might use to create a VkImageView for this
+            // VkImage
+            imageFormatListInfoStorage.viewFormatCount = 2;
+            imageFormatListInfoStorage.pViewFormats    = imageListFormatsStorage.data();
+            vk::AddToPNextChain(&swapchainInfo, &imageFormatListInfoStorage);
+
+            swapchainInfo.flags |= VK_SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR;
+        }
+    }
+
     // Get the list of compatible present modes to avoid unnecessary swapchain recreation.
     if (renderer->getFeatures().supportsSurfaceMaintenance1.enabled)
     {
