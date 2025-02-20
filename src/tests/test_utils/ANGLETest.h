@@ -522,6 +522,7 @@ class ANGLETestBase
     void setMutableRenderBuffer(bool enabled);
     void setContextProgramCacheEnabled(bool enabled);
     void setContextResetStrategy(EGLenum resetStrategy);
+    void setConfigColorSpace(EGLenum colorSpace);
     void forceNewDisplay();
 
     // Some EGL extension tests would like to defer the Context init until the test body.
