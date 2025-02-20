@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df10efc7_59f47c90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T21:58:12Z",
+      "side": 1,
+      "message": "FYI, this is not always true. Some vendors do have renderable RGB8.",
+      "range": {
+        "startLine": 12,
+        "startChar": 65,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "16bb32e1b9f6a779242922190731a7e5450b4201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2acc8741_3ec534b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T21:58:12Z",
+      "side": 1,
+      "message": "Doesn\u0027t it fix the above VU failure?",
+      "revId": "16bb32e1b9f6a779242922190731a7e5450b4201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
