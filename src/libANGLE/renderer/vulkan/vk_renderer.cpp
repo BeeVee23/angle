@@ -5110,6 +5110,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
                                     ? getMaxMemoryAllocationSize() - mMaxVertexAttribStride
                                     : getMaxMemoryAllocationSize();
 
+    mDefaultUniformBufferSize =
+        std::min(mDefaultUniformBufferSize, static_cast<uint32_t>(mMaxBufferMemorySizeLimit));
+
     ANGLE_FEATURE_CONDITION(&mFeatures, forceD16TexFilter, IsAndroid() && isQualcommProprietary);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, disableFlippingBlitWithCommand,
