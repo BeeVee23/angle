@@ -146,6 +146,30 @@
       },
       "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5514f259_b2ed7916",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5681,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-02-20T19:58:08Z",
+      "side": 1,
+      "message": "the case is program based cache.\nthe store is at here. \nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/Program.cpp;drc\u003dc0d806b43856bfacd801b7b270d54e02166fe5c2;l\u003d2373. \nthe searialzed data is around 1.5MB. set hasEffectivePipelineCacheSerialization  \u003d false, skip the pipeline data. from the name is may not match the means. but it does reduce the size. I actually think disableProgramCaching , just like samsung.\nsyncMonolithicPipelinesToBlobCache  not solve the problem. what do you think?",
+      "parentUuid": "4a854b2c_1a105551",
+      "range": {
+        "startLine": 5679,
+        "startChar": 0,
+        "endLine": 5681,
+        "endChar": 19
+      },
+      "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
