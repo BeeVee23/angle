@@ -52,6 +52,24 @@
       "parentUuid": "3f33f0ce_472ce9fb",
       "revId": "5b7ac81151f7a571227878508dc22c09403fefdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a9a5b3_3a272709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-20T10:58:56Z",
+      "side": 1,
+      "message": "Thanks for the reply.\n\n\u003e Right, the point is thoese cases are rare cases compared to per frame submisison which almost every app eat the cost.\n\nI do not have data to state this. But wonder why to implement the \"Vulkan: SurfaceVk should only wait for GPU work that uses it\" in the first place then? My guess is that using last submitted serial by the current context in most cases is the same as just finish submission on all contexts, since we generally have single context, or in case of multiple contexts, the context that doing swap is more active and more likely have the last submission.\n\nWhat I want to say, we either make everything simple and stick with the old code, that just calls finish on the renderer, or try to really wait for GPU work that uses the surface resources, even if on practice benefits is unlikely (but some time rare cases may make big difference - you newer know). IMO, having solution in between these two a little bit odd.\n\n\u003e As I exaplined in earlier comment, I am fine with this new appoarch as well, for the sake of consistency and cleaness.\n\nChange is not for consistency. The main motivation for this change was to remove dependency on `ContextVk` when recreating a swapchain and acquiring next image (needed for lockSurface). That is why I decided to fix the image use merging logic, rather than remove it completely.\n\n\u003e Not sure, maybe not needed or because of the one off submisison which you just fixed in this CL?\n\nOne off was already fixed by me previously. But then I directly updated the `mUse`. This time I updated the `image` use for consistency.\n\nSo yes, it looks like that we could just remove all merges from image uses and only use context submission serials lazily before finish/unMakeCurrent and explicitly for the one off. Still having merges with image uses was confusing to me. This is also considering, that merging was missing in `releaseSwapchainImages()`, making the entire image use merging logic broken",
+      "parentUuid": "9ca1ec93_ce8a2917",
+      "revId": "5b7ac81151f7a571227878508dc22c09403fefdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
