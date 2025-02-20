@@ -56,6 +56,30 @@
       },
       "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481135f1_aa167779",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-20T06:06:49Z",
+      "side": 1,
+      "message": "According to what you said, the test will fail, but I don\u0027t know the specific reason.\nFrom the perspective of code readability, I prefer the current modification. The order of fields in `BlitResolveStencilNoExportShaderParams` and `PushConstants` is the same.",
+      "parentUuid": "752f4fa7_89534d13",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
