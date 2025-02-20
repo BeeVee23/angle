@@ -16,6 +16,23 @@
       "message": "Confirmed that this fixes the roll with:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/6285331\nhttps://ci.chromium.org/ui/p/chromium/builders/try/chromeos-amd64-generic-rel-gtest/373221/overview\n\nThis will need a review, since presubmit complained about missing a comment which I added in PS2.",
       "revId": "aadc226ec47ca486a8ef585d60aaedcd4438587f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bdd46ce_e79ccfe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T15:35:23Z",
+      "side": 1,
+      "message": "Caused by this:\n\n```\nWARN: Debug.cpp:186 (insertMessage): GL error: HIGH: Error: 0x00000501, in ../../third_party/angle/src/libANGLE/renderer/gl/TextureGL.cpp, setImageHelper:276. Internal error: 0x00000501: Unexpected driver error.\n```\n\nIt\u0027s glTexImage2D returning GL_INVALID_VALUE... which is strange because that\u0027s not generated for format-related problems? Failures are all on ChromeOS, and the bot output pages all seem to say \"gpu: none\", so I can\u0027t tell if this is specific to one driver or not.",
+      "revId": "aadc226ec47ca486a8ef585d60aaedcd4438587f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
