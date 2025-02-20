@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f00292_02ecad67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-20T21:41:07Z",
+      "side": 1,
+      "message": "For @geofflang@chromium.org\u0027s benefit in case you missed the chat, clang-format is unstable on the generated file, I\u0027ll force land this once the bots are green (other than presubmit obviously)",
+      "revId": "369a37a92e5076f210d4c97cb6ec37efd1446b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
