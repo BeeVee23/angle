@@ -51,6 +51,24 @@
       "parentUuid": "da211739_22872929",
       "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6dcaec_0dc63861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1417158
+      },
+      "writtenOn": "2025-02-20T18:34:39Z",
+      "side": 1,
+      "message": "Yeah, I think a reasonable hard-coded limit would be a good idea. The problem we\u0027re having is actually the time it takes to compress a very large cache is causing frame stuttering. We can either set the limit based on how long we expect the compressing to take, and how long is reasonable for us to delay the ui thread, or we can set the limit based on the max size of the blob cache. I\u0027m fine with either way. \n\nPerhaps another thing to do would be to move this cache insertion into a different thread. There\u0027s no reason we need to do this synchronously during GLUseProgram is there?",
+      "parentUuid": "02a14c6b_20720813",
+      "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
