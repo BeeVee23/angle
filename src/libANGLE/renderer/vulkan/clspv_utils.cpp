@@ -493,6 +493,9 @@ std::string ClspvGetCompilerOptions(const CLDeviceVk *device)
         nativeBuiltins += builtin + ",";
     }
     options += " --use-native-builtins=" + nativeBuiltins;
+
+    options += " --rewrite-packed-structs";
+
     std::vector<std::string> rteModes;
     if (rendererVk->getFeatures().supportsRoundingModeRteFp32.enabled)
     {
