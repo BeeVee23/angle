@@ -49,14 +49,13 @@ layout(push_constant) uniform PushConstants {
     int srcLayer;
     int srcWidth;
     int srcHeight;
-    int paddings[3];
-    // Output.
-    ivec4 blitArea;
-    int destPitch;
     // Flip control.
     bool flipX;
     bool flipY;
     bool rotateXY;
+    // Output.
+    ivec4 blitArea;
+    int destPitch;
 } params;
 
 layout (set = 0, binding = 0) buffer dst
