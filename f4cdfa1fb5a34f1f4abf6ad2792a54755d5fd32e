@@ -242,6 +242,30 @@
       },
       "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4199fe98_e064a750",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5681,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-02-20T20:35:40Z",
+      "side": 1,
+      "message": "I\u0027m wondering most game may have there own cache scheme. not sure how much system level cache can help for games.",
+      "parentUuid": "e1ab5a3b_605a1a47",
+      "range": {
+        "startLine": 5679,
+        "startChar": 0,
+        "endLine": 5681,
+        "endChar": 19
+      },
+      "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
