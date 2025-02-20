@@ -1558,6 +1558,11 @@ void ANGLETestBase::setContextResetStrategy(EGLenum resetStrategy)
     mFixture->configParams.resetStrategy = resetStrategy;
 }
 
+void ANGLETestBase::setConfigColorSpace(EGLenum colorSpace)
+{
+    mFixture->configParams.colorSpace = colorSpace;
+}
+
 void ANGLETestBase::forceNewDisplay()
 {
     mForceNewDisplay = true;

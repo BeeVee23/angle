@@ -49,6 +49,12 @@ class SRGBFramebufferTest : public ANGLETest<>
 class SRGBFramebufferTestES3 : public SRGBFramebufferTest
 {};
 
+class SRGBDefaultFramebufferTest : public SRGBFramebufferTest
+{
+  protected:
+    SRGBDefaultFramebufferTest() { setConfigColorSpace(EGL_COLORSPACE_sRGB); }
+};
+
 // Test basic validation of GL_EXT_sRGB_write_control
 TEST_P(SRGBFramebufferTest, Validation)
 {
@@ -192,6 +198,70 @@ TEST_P(SRGBFramebufferTest, NegativeAlreadyLinear)
 
     glDisable(GL_FRAMEBUFFER_SRGB_EXT);
     drawQuad(mProgram, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, linearColor, 1.0);
+}
+
+// Test disable "GL_FRAMEBUFFER_SRGB_EXT" on default SRGB framebuffer
+TEST_P(SRGBDefaultFramebufferTest, DisableSrgbAndDraw)
+{
+    if (!IsGLExtensionEnabled("GL_EXT_sRGB_write_control") ||
+        (!IsGLExtensionEnabled("GL_EXT_sRGB") && getClientMajorVersion() < 3))
+    {
+        std::cout
+            << "Test skipped because GL_EXT_sRGB_write_control and GL_EXT_sRGB are not available."
+            << std::endl;
+        return;
+    }
+
+    // Android support VK_KHR_swapchain_mutable_format
+    ANGLE_SKIP_TEST_IF(!IsAndroid());
+
+    constexpr char kVS[] =
+        "precision highp float;\n"
+        "attribute vec4 position;\n"
+        "varying vec2 texcoord;\n"
+        "\n"
+        "void main()\n"
+        "{\n"
+        "   gl_Position = vec4(position.xy, 0.0, 1.0);\n"
+        "   texcoord = (position.xy * 0.5) + 0.5;\n"
+        "}\n";
+
+    constexpr char kFS[] =
+        "precision highp float;\n"
+        "uniform sampler2D tex;\n"
+        "varying vec2 texcoord;\n"
+        "\n"
+        "void main()\n"
+        "{\n"
+        "   gl_FragColor = texture2D(tex, texcoord);\n"
+        "}\n";
+
+    mProgram = CompileProgram(kVS, kFS);
+    ASSERT_NE(0u, mProgram);
+
+    glUseProgram(mProgram);
+    EXPECT_GL_ERROR(GL_NO_ERROR);
+
+    GLint textureLocation = -1;
+    textureLocation       = glGetUniformLocation(mProgram, "tex");
+    ASSERT_NE(-1, textureLocation);
+
+    constexpr angle::GLColor srgbColor(64, 127, 191, 255);
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, srgbColor.data());
+    EXPECT_GL_ERROR(GL_NO_ERROR);
+
+    glDisable(GL_FRAMEBUFFER_SRGB_EXT);
+    EXPECT_GL_ERROR(GL_NO_ERROR);
+
+    GLboolean value = GL_FALSE;
+    glGetBooleanv(GL_FRAMEBUFFER_SRGB_EXT, &value);
+    EXPECT_GL_TRUE(value);
+    EXPECT_GL_ERROR(GL_NO_ERROR);
+
+    drawQuad(mProgram, "position", 0.5f);
     EXPECT_PIXEL_COLOR_NEAR(0, 0, linearColor, 1.0);
 }
 
@@ -363,6 +433,7 @@ TEST_P(SRGBFramebufferTest, DrawToSmallFBOClearLargeFBO)
 // Use this to select which configurations (e.g. which renderer, which GLES major version) these
 // tests should be run against.
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(SRGBFramebufferTest);
+ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(SRGBDefaultFramebufferTest);
 ANGLE_INSTANTIATE_TEST_ES3(SRGBFramebufferTestES3);
 
 }  // namespace angle
