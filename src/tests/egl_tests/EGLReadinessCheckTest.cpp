@@ -32,10 +32,17 @@ TEST_P(EGLReadinessCheckTest, HasGetPlatformDisplayEXT)
     ASSERT_NE(eglGetPlatformDisplayEXT, nullptr);
 }
 
-// Checks that calling GetProcAddress for a non-existant function fails.
+// Checks that calling GetProcAddress for a non-existent function fails.
 TEST_P(EGLReadinessCheckTest, GetProcAddressNegativeTest)
 {
     auto check = eglGetProcAddress("WigglyWombats");
+    EXPECT_EQ(nullptr, check);
+}
+
+// Checks that calling GetProcAddress for a null pointer function fails.
+TEST_P(EGLReadinessCheckTest, GetProcAddressNullInput)
+{
+    auto check = eglGetProcAddress(nullptr);
     EXPECT_EQ(nullptr, check);
 }
 
