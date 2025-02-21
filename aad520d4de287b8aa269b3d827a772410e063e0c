@@ -69,6 +69,24 @@
       "parentUuid": "7a88d0f3_3f3dd269",
       "revId": "aad520d4de287b8aa269b3d827a772410e063e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0890b6_b837325c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6182,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-21T19:16:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure if that\u0027s sufficient; definitely lowers the impact on Chrome though.\n\nYes, the cached linkage information includes lots of metadata that ANGLE gathers in the front-end, agnostic of the backend. The memory cache serves to avoid relinking the same programs over and over, which happens in Chrome for example if you refresh the page (with WebGL content).",
+      "parentUuid": "9618500f_66d2ec23",
+      "revId": "aad520d4de287b8aa269b3d827a772410e063e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
