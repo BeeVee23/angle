@@ -231,6 +231,30 @@
       },
       "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfab5d84_db274526",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-21T19:46:25Z",
+      "side": 1,
+      "message": "Could we do the newline after you\u0027ve applied each group of features, so all the `enabled` are on one line, all the `disabled` on the next?",
+      "parentUuid": "59f987a4_3fc8f44e",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1420,
+        "endChar": 56
+      },
+      "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
