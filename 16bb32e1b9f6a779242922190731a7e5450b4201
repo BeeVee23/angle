@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8a6d76e7_fb86827b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T11:06:53Z",
+      "side": 1,
+      "message": "What vendors?\n\nI really tried to find. Even checked NVIDIA and Intel on Windows and Linux (only Intel has some support, but not renderable).",
+      "parentUuid": "df10efc7_59f47c90",
+      "range": {
+        "startLine": 12,
+        "startChar": 65,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "16bb32e1b9f6a779242922190731a7e5450b4201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2acc8741_3ec534b4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-20T21:58:12Z",
       "side": 1,
       "message": "Doesn\u0027t it fix the above VU failure?",
+      "revId": "16bb32e1b9f6a779242922190731a7e5450b4201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d57737_7b27af6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T11:06:53Z",
+      "side": 1,
+      "message": "Yes it does, but only if ANGLE exposes RGB8 in surface configuration and Vulkan driver supports RGB8 as renderable.\n\nIn order to reproduce the problem I forced RGB8 format, by removing all fallback alternatives. There was other VU errors, but I was interested specifically in resolve error.\n\nBy \"cosmetic\" I meant that RGB8 is exposed in surface configuration only on Android (also on Offscreen, Simple, Headless, and Null). And as far as I checked (ARM, Qualcomm, Samsung) all do not support RGB8. Also buts did not detect the problem, therefore fix will not fix the issue for buts either. So the fix will be only for some Android platform which supports RGB8.",
+      "parentUuid": "2acc8741_3ec534b4",
       "revId": "16bb32e1b9f6a779242922190731a7e5450b4201",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
