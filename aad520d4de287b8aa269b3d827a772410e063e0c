@@ -87,6 +87,24 @@
       "parentUuid": "9618500f_66d2ec23",
       "revId": "aad520d4de287b8aa269b3d827a772410e063e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e51e52d_a2fee2d2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6182,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-02-21T19:27:48Z",
+      "side": 1,
+      "message": "ok, looks better to revert to old version changes. \nbut still wondering. the host side compiler version change could affect the linkage information. although that might be a rare case.",
+      "parentUuid": "af0890b6_b837325c",
+      "revId": "aad520d4de287b8aa269b3d827a772410e063e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
