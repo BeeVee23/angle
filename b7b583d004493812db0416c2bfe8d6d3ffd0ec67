@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6729ed84_b6cf18e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524687
+      },
+      "writtenOn": "2025-02-21T09:22:26Z",
+      "side": 1,
+      "message": "And will consider using the Vulkan as ANGLE\u0027s backend renderer as well? I just find that angle_enable_vulkan is false in the args.gn of this CL.",
+      "parentUuid": "5fd66591_1d6ad0c6",
+      "revId": "b7b583d004493812db0416c2bfe8d6d3ffd0ec67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d5df1bc_94412688",
