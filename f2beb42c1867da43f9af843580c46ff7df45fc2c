@@ -303,6 +303,30 @@
       },
       "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0569cdc_189dca7d",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-02-21T20:39:01Z",
+      "side": 1,
+      "message": "\u003e Could we do the newline after you\u0027ve applied each group of features, so all the enabled are on one line, all the disabled on the next?\n\nDone.\n\n\u003e Any line length limits to be worried about?\n\nCould be. We won\u0027t know for sure until we hit it.\n\nThe other side is that logcat may drop lines if we spam it with too many at once, so there\u0027s a tradeoff.\n\n\u003e Also, please don\u0027t use ERR(), I believe it would cause test failures. WARN() works though.\n\nThe ERR was just to get sample output; you can see INFO is used here in the review.\n\n----\n\nSample output with the newline for each feature:\n```\n02-21 13:26:00.861  3815  3969 E libEGL  : ANGLE Error:renderer_utils.cpp:1404 (ApplyFeatureOverrides): Feature: disableSeparateShaderObjects enabled\n02-21 13:26:00.861  3815  3969 E libEGL  : Feature: forceFallbackFormat enabled\n02-21 13:26:00.861  3815  3969 E libEGL  : Feature: preferSubmitAtFBOBoundary disabled\n02-21 13:26:00.861  3815  3969 E libEGL  : Feature: clampPointSize disabled\n```\n\nSample output for the newline with batched features:\n```\n02-21 13:34:25.367  1832  1975 E libEGL  : ANGLE Error:renderer_utils.cpp:1408 (ApplyFeatureOverrides): Feature: disableSeparateShaderObjects enabled, Feature: forceFallbackFormat enabled, \n02-21 13:34:25.367  1832  1975 E libEGL  : Feature: preferSubmitAtFBOBoundary disabled, Feature: clampPointSize disabled, \n```",
+      "parentUuid": "d6a6bfca_4716f2c0",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1420,
+        "endChar": 56
+      },
+      "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
