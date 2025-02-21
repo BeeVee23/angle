@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "bf57663eeb351b12f4f14c570977f8f3f1adc5d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212756ea_5471172c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-21T20:48:11Z",
+      "side": 1,
+      "message": "Whoops, I had drafted comments.",
+      "parentUuid": "80e3a8a9_f686fa71",
+      "revId": "bf57663eeb351b12f4f14c570977f8f3f1adc5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c66b4b_9a3340ea",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-21T20:48:11Z",
+      "side": 1,
+      "message": "This was easier to read before.",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 794,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f126668b_1a34d332",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/renderer_utils.cpp",
+              "range": {
+                "startLine": 794,
+                "startChar": 0,
+                "endLine": 795,
+                "endChar": 0
+              },
+              "replacement": "        for (size_t i \u003d 0; i \u003c kCubeMapArraySize; ++i)\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/renderer_utils.cpp",
+              "range": {
+                "startLine": 796,
+                "startChar": 0,
+                "endLine": 800,
+                "endChar": 0
+              },
+              "replacement": "            incompleteCubeArrayPixels[i][0] \u003d incompleteTextureParam.clearColor[0];\n            incompleteCubeArrayPixels[i][1] \u003d incompleteTextureParam.clearColor[1];\n            incompleteCubeArrayPixels[i][2] \u003d incompleteTextureParam.clearColor[2];\n            incompleteCubeArrayPixels[i][3] \u003d incompleteTextureParam.clearColor[3];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bf57663eeb351b12f4f14c570977f8f3f1adc5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f16482_9dc554af",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-21T20:48:11Z",
+      "side": 1,
+      "message": "This is a change in behavior, but I guess has no effect?",
+      "range": {
+        "startLine": 444,
+        "startChar": 9,
+        "endLine": 444,
+        "endChar": 19
+      },
+      "revId": "bf57663eeb351b12f4f14c570977f8f3f1adc5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
