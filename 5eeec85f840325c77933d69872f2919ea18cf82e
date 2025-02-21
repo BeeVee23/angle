@@ -104,6 +104,30 @@
       },
       "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e95caf1_52cbb793",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-21T01:04:16Z",
+      "side": 1,
+      "message": "Your patch does not have the blit_test I wrote, and when I test it locally, blit_test will fail.",
+      "parentUuid": "8a87f60d_bae69849",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
