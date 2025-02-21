@@ -189,6 +189,24 @@
       "parentUuid": "737e77c6_2b4466f6",
       "revId": "b1829058ce60783c2d286f37fc1115a7e9579aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56486db2_e164ab62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T19:28:35Z",
+      "side": 1,
+      "message": "\u003e Is it OK that it changes what tests are testing vs what is really running in release?\n\nI looked at `ANGLE_VK_TRACE_EVENT_AND_MARKER` more closely. I was wrong - marker is **always inserted** regardless if build is release of for testing.\n\nNevertheless, I still think that marker should be disabled by default. Maybe also enable add check for `\u0016contextVk-\u003eisDebugEnabled()`.",
+      "parentUuid": "0739a096_11035172",
+      "revId": "b1829058ce60783c2d286f37fc1115a7e9579aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
