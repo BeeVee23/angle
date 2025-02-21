@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bdd2d723_14e5e421",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T12:19:28Z",
+      "side": 1,
+      "message": "Sorry, and thanks.",
+      "parentUuid": "8748ac61_e144db18",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "30795351cb74af792e70aae920a64ec1dff3d004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cb115b30_8de73d75",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2025-02-20T22:11:53Z",
       "side": 1,
       "message": "FYI, the flush does nothing here, the read pixels that follows already does it.",
+      "revId": "30795351cb74af792e70aae920a64ec1dff3d004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8897ac8_962a5651",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2762,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T12:19:28Z",
+      "side": 1,
+      "message": "It is more complex than that.\n\nIf just do read pixels without `glFlush()` (swap), the test will pass, since buggy code in `prePresentSubmit()` would not be run. Problem happens *before* the flush. Read pixels performs resolve into temporary `resolvedImage` staging image.\n\nThe `glFLush()` is the call that tests the buggy code and is very important. I added comments why flush and read pixels are in this specific order.\n\nBy the way, if swap places flush and read pixels then flush will be ignored, which is also a bug. Bug can be only visually confirmed. Also, swap should also happen on implicit flush. There are other spec violations. I think all bugs related to flush-\u003eswap should be fixed in a single CL. I will also check native GLES behavior on Android.",
+      "parentUuid": "4b128bd4_18774c50",
       "revId": "30795351cb74af792e70aae920a64ec1dff3d004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
