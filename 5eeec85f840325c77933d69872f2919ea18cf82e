@@ -128,6 +128,30 @@
       },
       "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3e3c71_e473fa94",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-21T01:20:25Z",
+      "side": 1,
+      "message": "Sorry, your patch is based on my patch. I will try your modification.",
+      "parentUuid": "9e95caf1_52cbb793",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
