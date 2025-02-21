@@ -51,6 +51,24 @@
       "parentUuid": "1f0f4aca_cf439eb5",
       "revId": "aad520d4de287b8aa269b3d827a772410e063e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9618500f_66d2ec23",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6182,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-02-21T19:01:02Z",
+      "side": 1,
+      "message": "not sure if  !IsChromeOS() can works or not.\n\nfor emulator flag, maybe check for deviceType \u003d\u003d VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU.\n\n\nI\u0027m quite surprised. the cached shader linkage information seems independent of host compiler versions. is this intended?",
+      "parentUuid": "7a88d0f3_3f3dd269",
+      "revId": "aad520d4de287b8aa269b3d827a772410e063e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
