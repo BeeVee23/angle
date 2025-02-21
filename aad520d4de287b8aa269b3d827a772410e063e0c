@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e691cbd_efc37b2c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6178,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-21T01:19:36Z",
+      "side": 1,
+      "message": "nit: suggest moving this comment right above the line `ANGLE_FEATURE_CONDITION(features, disableProgramCaching, isSamsung || IsNvidia);`",
+      "revId": "aad520d4de287b8aa269b3d827a772410e063e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0f4aca_cf439eb5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6182,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-21T01:19:36Z",
+      "side": 1,
+      "message": "I am not very knowledgeable about this feature, from reading code, this means the shader program has to be linked every time app calls glCreateShaderProgram: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/Program.cpp;l\u003d962;drc\u003d29646f92766d515808be74c85bd5b511e032c023. We can land this and observe if there is performance regression.\n\nIf it is only on windows, suggests limit it with `IsWindows()`.",
+      "revId": "aad520d4de287b8aa269b3d827a772410e063e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
