@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf2c2be_4cd49db3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-21T16:32:16Z",
+      "side": 1,
+      "message": "thanks, i did not know you had access to a samsung device locally",
+      "parentUuid": "6f417eb5_c5db78f3",
+      "revId": "7ad026f051c35207039e41a535bda1e27752d27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01177301_ded5570b",
