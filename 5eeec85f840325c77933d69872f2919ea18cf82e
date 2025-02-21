@@ -152,6 +152,30 @@
       },
       "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94aa20d8_5f0613d0",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-21T01:44:46Z",
+      "side": 1,
+      "message": "According to the changes you said, it will not affect the result pass.\n***\nI have a question once, `sizeof(BlitResolveStencilNoExportShaderParams)` is 68, but `PushConstants` should be 80 according to 16-byte alignment, but there is no error. It means `PushConstants` should be 68. But if I don\u0027t adjust it according to your method, I only add an int srcHeight.\n```\nlayout(push_constant) uniform PushConstants {\n    // Translation from source to destination coordinates.\n    CoordType offset;\n    vec2 stretch;\n    vec2 invSrcExtent;\n    int srcLayer;\n    int srcWidth;\n    int srcHeight;\n    // Output.\n    ivec4 blitArea;\n    int destPitch;\n    // Flip control.\n    bool flipX;\n    bool flipY;\n    bool rotateXY;\n} params;\n```\nWhen running the test, there will be an error like this:\n```\npCreateInfos[0].stage SPIR-V (VK_SHADER_STAGE_COMPUTE_BIT) has a push constant buffer Block with range [0, 80] which outside the VkPushConstantRange of [0, 68].\nThe Vulkan spec states: If a push constant block is declared in a shader, the block must be contained inside the push constant range in layout that matches the stage (https://docs.vulkan.org/spec/latest/chapters/pipelines.html#VUID-VkComputePipelineCreateInfo-layout-10069)\n```\nDoes it mean that the last field does not need to be aligned?",
+      "parentUuid": "fa3e3c71_e473fa94",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
