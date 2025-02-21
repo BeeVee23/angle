@@ -142,6 +142,30 @@
       },
       "revId": "883fd6805faf687a2bc92eacc06afdd8452a4ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e902d625_4f2797f1",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T11:57:42Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org\n\nSorry, you \"+1\" vote was dropped because of code change in the patches 6. Please take a look at the new changes. Thanks.",
+      "parentUuid": "685ce345_19b8fcb0",
+      "range": {
+        "startLine": 2357,
+        "startChar": 8,
+        "endLine": 2357,
+        "endChar": 64
+      },
+      "revId": "883fd6805faf687a2bc92eacc06afdd8452a4ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
