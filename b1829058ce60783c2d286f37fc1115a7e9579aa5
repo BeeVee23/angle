@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0211881e_745183be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-21T16:49:16Z",
+      "side": 1,
+      "message": "Thanks. If you\u0027re interested in the details:\n\nSince our issue tracker was migrated from Monorail to Buganizer, the bug ids for b/N, angleproject:N, chromium:N etc are all the same. However, within Buganizer itself, the angle tracker (angleproject:N), chromium tracker (chromium:N) and Google-internal tracker (b/N) are considered separate. So if I open this link with b/N, I see a warning on top that says \"this issue is part of angle tracker, do you want to switch to it?\".\n\nSince this is a public repo, I\u0027d prefer we don\u0027t reference the Google-internal tracker if we don\u0027t need to.\n\nThe change that used b/N should have used angleproject:N instead. Alternatively, it\u0027s possible that the issue was originally in the Google-internal tracker, and I\u0027ve moved it the public angle tracker so that it\u0027s visible to you and other partners.",
+      "parentUuid": "5933c5a6_26ac8751",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "b1829058ce60783c2d286f37fc1115a7e9579aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a57ea8ea_58b2c38f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -103,6 +127,24 @@
       "side": 1,
       "message": "OK I will add the description.\n\nAnd what about `ANGLE_VK_TRACE_EVENT_AND_MARKER`. Is it OK that it changes what tests are testing vs what is really running in release? I think we need to add build option or maybe `constexpr` to only enable during debugging.",
       "parentUuid": "a57ea8ea_58b2c38f",
+      "revId": "b1829058ce60783c2d286f37fc1115a7e9579aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "737e77c6_2b4466f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-21T16:49:16Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s not ideal. That marker feels useful, but probably not enough to justify keeping it. Putting it behind a `constexpr bool` that\u0027s `false` by default is fine. Or we can just remove it, anyone who needs it for debugging can just put in a marker?",
+      "parentUuid": "0950f83a_04a92457",
       "revId": "b1829058ce60783c2d286f37fc1115a7e9579aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

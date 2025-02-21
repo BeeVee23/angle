@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3e34b7_d0e91570",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-21T16:49:16Z",
+      "side": 1,
+      "message": "nit: this is probably going to fail presubmit\n\n```suggestion\nBug: angleproject:237449314\n```",
+      "revId": "82c2c0ba2310674f161deb796a20603d417a1c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
