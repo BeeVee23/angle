@@ -288,10 +288,15 @@ void LinkTaskVk::initDefaultUniformLayoutMapping(gl::ShaderMap<sh::BlockLayoutMa
     ProgramExecutableVk *executableVk = vk::GetImpl(mExecutable);
     const auto &uniforms              = mExecutable->getUniforms();
 
+    gl::ShaderMap<std::vector<sh::BlockMemberInfo>> layoutInfo;
+    // Reserve enough storage for the layoutInfo.
+    for (const gl::ShaderType shaderType : mExecutable->getLinkedShaderStages())
+    {
+        layoutInfo[shaderType].reserve(mExecutable->getUniformLocations().size());
+    }
+
     for (const gl::VariableLocation &location : mExecutable->getUniformLocations())
     {
-        gl::ShaderMap<sh::BlockMemberInfo> layoutInfo;
-
         if (location.used() && !location.ignored)
         {
             const auto &uniform = uniforms[location.index];
@@ -315,19 +320,23 @@ void LinkTaskVk::initDefaultUniformLayoutMapping(gl::ShaderMap<sh::BlockLayoutMa
                     if (it != (*layoutMapOut)[shaderType].end())
                     {
                         found                  = true;
-                        layoutInfo[shaderType] = it->second;
+                        layoutInfo[shaderType].push_back(it->second);
                     }
                 }
-
                 ASSERT(found);
             }
         }
+    }
 
-        for (const gl::ShaderType shaderType : mExecutable->getLinkedShaderStages())
-        {
-            executableVk->getSharedDefaultUniformBlock(shaderType)
-                ->uniformLayout.push_back(layoutInfo[shaderType]);
-        }
+    // Copy the layoutInfo into defaultUniformBlock
+    for (const gl::ShaderType shaderType : mExecutable->getLinkedShaderStages())
+    {
+        ASSERT(executableVk->getSharedDefaultUniformBlock(shaderType)->uniformLayout.empty());
+        executableVk->getSharedDefaultUniformBlock(shaderType)
+            ->uniformLayout.resize(layoutInfo[shaderType].size());
+        memcpy(executableVk->getSharedDefaultUniformBlock(shaderType)->uniformLayout.data(),
+               layoutInfo[shaderType].data(),
+               sizeof(sh::BlockMemberInfo) * layoutInfo[shaderType].size());
     }
 }
 }  // anonymous namespace
