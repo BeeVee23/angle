@@ -176,6 +176,30 @@
       },
       "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1e15fd_7e75391c",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-02-21T02:15:04Z",
+      "side": 1,
+      "message": "I had a misunderstanding about the alignment rules of uniform blocks before, but now I have checked the relevant information. Thank you for your guidance in this regard.",
+      "parentUuid": "94aa20d8_5f0613d0",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
