@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0ebffa7_f330a6a0",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-21T21:53:36Z",
+      "side": 1,
+      "message": "nit: `mWidth \u003d std::min(mWidth, config-\u003emaxPBufferWidth)` (and the height)",
+      "range": {
+        "startLine": 661,
+        "startChar": 8,
+        "endLine": 664,
+        "endChar": 9
+      },
+      "revId": "206de1cc6c69236650c6bc2a18d86737ac8589dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2efeae99_66758c73",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 2
