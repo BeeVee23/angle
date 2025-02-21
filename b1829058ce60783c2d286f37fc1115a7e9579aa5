@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c4004203_0332c39b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T17:22:05Z",
+      "side": 1,
+      "message": "Thank you for the explanation.\n\n\u003e I see a warning on top that says \"this issue is part of angle tracker, do you want to switch to it?\".\n\nI also noticed that. I will further \"click\" on b/N and if it shows this message, rather than \"access denied message\" - I will use angleproject/N.",
+      "parentUuid": "0211881e_745183be",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "b1829058ce60783c2d286f37fc1115a7e9579aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a57ea8ea_58b2c38f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
