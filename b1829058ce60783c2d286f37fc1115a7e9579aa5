@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "457426d2_34985bac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T11:16:45Z",
+      "side": 1,
+      "message": "I\u0027m confused. This is the commit massage of CL that added the `hasStagedUpdates()`\n\n```\n    Vulkan: Don\u0027t optimize away flush after clear for single buffer\n    \n    Bug: b/237449314\n    Change-Id: I04421398e2e68541d4713c7e8b80715be68672b2\n    Reviewed-on: https://chromium-review.googlesource.com/c/angle/angle/+/3733808\n ```\n why `angleproject`?\n \n If I see `b/*` in the original - I also use `b/*` as-is in the fix.",
+      "parentUuid": "68d80c02_e916c8e8",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "b1829058ce60783c2d286f37fc1115a7e9579aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a57ea8ea_58b2c38f",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-20T22:00:59Z",
       "side": 1,
       "message": "The change LGTM, though the commit message better actually say what the problem was that is fixed 😊",
+      "revId": "b1829058ce60783c2d286f37fc1115a7e9579aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0950f83a_04a92457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T11:16:45Z",
+      "side": 1,
+      "message": "OK I will add the description.\n\nAnd what about `ANGLE_VK_TRACE_EVENT_AND_MARKER`. Is it OK that it changes what tests are testing vs what is really running in release? I think we need to add build option or maybe `constexpr` to only enable during debugging.",
+      "parentUuid": "a57ea8ea_58b2c38f",
       "revId": "b1829058ce60783c2d286f37fc1115a7e9579aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
