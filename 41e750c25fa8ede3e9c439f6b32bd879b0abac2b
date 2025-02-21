@@ -16,6 +16,24 @@
       "message": "What\u0027s going on here? What makes the shared present image special?",
       "revId": "41e750c25fa8ede3e9c439f6b32bd879b0abac2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b414a5_b18f8655",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T15:45:28Z",
+      "side": 1,
+      "message": "This is described by the comment:\n```\nOnce you transition to ImageLayout::SharedPresent, you never transition out of it.\n```\n\nIn case of MSAA single buffered surface we have:\n- normal MSAA image -\u003e `ImageLayout::ColorWrite`\n- resolve swapchain image -\u003e `ImageLayout::SharedPresent`\n\nCurrent logic **only** calls `mAttachmentOps.setLayouts()` when finalizing layout for the MSAA image in that case. And since it is not swpachain image, it sets `initialLayout`, `finalLayout`, and `finalResolveLayout` to `ImageLayout::ColorWrite`.\n\nWhen finalizing the swapchain resolve image - `mAttachmentOps.setLayouts()` is skipped - keeping the `finalResolveLayout \u003d\u003d ImageLayout::ColorWrite`.\n\nBecause of the above, `RenderPassCache::MakeRenderPass()` uses `VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL` for the resolve swapchain image, which should be kept `VK_IMAGE_LAYOUT_SHARED_PRESENT_KHR`",
+      "parentUuid": "13b346a3_d6bf5c70",
+      "revId": "41e750c25fa8ede3e9c439f6b32bd879b0abac2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
