@@ -80,6 +80,30 @@
       },
       "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a87f60d_bae69849",
+        "filename": "src/libANGLE/renderer/vulkan/shaders/src/BlitResolveStencilNoExport.comp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-21T00:58:29Z",
+      "side": 1,
+      "message": "Seems to work fine? https://chromium-review.googlesource.com/c/angle/angle/+/6288586\n\nAnd it\u0027s just moving a \"block\" of related params, so it\u0027s not an awkward fit.",
+      "parentUuid": "481135f1_aa167779",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "5eeec85f840325c77933d69872f2919ea18cf82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
