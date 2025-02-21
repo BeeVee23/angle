@@ -171,6 +171,24 @@
       "parentUuid": "0950f83a_04a92457",
       "revId": "b1829058ce60783c2d286f37fc1115a7e9579aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0739a096_11035172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T17:26:53Z",
+      "side": 1,
+      "message": "\u003e  Or we can just remove it, anyone who needs it for debugging can just put in a marker?\n\nThat someone need to at least know about it existing)\nI like adding `constexpr bool` more. Will see if it is easy to implement. If not, then remove the marker.",
+      "parentUuid": "737e77c6_2b4466f6",
+      "revId": "b1829058ce60783c2d286f37fc1115a7e9579aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
