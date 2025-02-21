@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "15f159f8_f2da5b1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-02-21T14:47:00Z",
+      "side": 1,
+      "message": "Maybe ARM had this support but dropped at some point. I added \"generally\" into the commit message, in case there is support on some devices.",
+      "parentUuid": "ca24c378_482bd549",
+      "range": {
+        "startLine": 12,
+        "startChar": 65,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "16bb32e1b9f6a779242922190731a7e5450b4201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2acc8741_3ec534b4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
