@@ -207,6 +207,30 @@
       },
       "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f987a4_3fc8f44e",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-02-21T19:29:05Z",
+      "side": 1,
+      "message": "Here is sample logcat output with this change:\n\n```\n02-21 12:16:18.536  2469  2482 E libEGL  : ANGLE Error:renderer_utils.cpp:1439 (ApplyFeatureOverrides): Feature: disableSeparateShaderObjects enabled\n02-21 12:16:18.536  2469  2482 E libEGL  : Feature: preferSubmitAtFBOBoundary enabled\n```\n\nIt\u0027s close, just with the addition of the first line having the file:line#.\n\nAlso, note that I\u0027m using `ERR()` here, so the output makes it to logcat. Otherwise, `INFO()` isn\u0027t high enough priority and is dropped by ANGLE.",
+      "parentUuid": "43c3141e_6273369a",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1420,
+        "endChar": 56
+      },
+      "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
