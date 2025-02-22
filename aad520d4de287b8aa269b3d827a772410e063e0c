@@ -105,6 +105,24 @@
       "parentUuid": "af0890b6_b837325c",
       "revId": "aad520d4de287b8aa269b3d827a772410e063e0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34e2d71_eb973c35",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6182,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-22T01:19:31Z",
+      "side": 1,
+      "message": "I am still reading through code, but for now I agree that it is better to just skip saving PipelineCache to program binary cache (disable feature hasEffectivePipelineCacheSerialization), than skipping the entire program binary cache.",
+      "parentUuid": "0e51e52d_a2fee2d2",
+      "revId": "aad520d4de287b8aa269b3d827a772410e063e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
