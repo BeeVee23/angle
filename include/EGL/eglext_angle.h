@@ -450,6 +450,7 @@ EGLAPI void EGLAPIENTRY eglSetValidationEnabledANGLE(EGLBoolean validationState)
 #define EGL_CONTEXT_MEMORY_USAGE_ANGLE 0x3462
 #endif /* EGL_ANGLE_memory_usage_report */
 
+<<<<<<< HEAD
 #ifndef EGL_ANGLE_device_webgpu
 #define EGL_ANGLE_device_webgpu 1
 #define EGL_WEBGPU_DEVICE_ANGLE 0x34F3
@@ -462,6 +463,12 @@ EGLAPI void EGLAPIENTRY eglSetValidationEnabledANGLE(EGLBoolean validationState)
 #define EGL_TEXTURE_TYPE_ANGLE 0x345C
 #define EGL_TEXTURE_INTERNAL_FORMAT_ANGLE 0x345D
 #endif /* ANGLE_webgpu_texture_client_buffer */
+=======
+#ifndef EGL_ANGLE_create_context_passthrough_shaders
+#define EGL_ANGLE_create_context_passthrough_shaders 1
+#define EGL_CONTEXT_PASSTHROUGH_SHADERS_ANGLE 0x3463
+#endif /* EGL_ANGLE_create_context_passthrough_shaders */
+>>>>>>> f823ba592d (Reland: GL: Allow untranslated shaders to pass through on GLES)
 
 // clang-format on
 
