@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ea4ea2_fa1539fe",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-24T18:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d892fae2_7f1006a6",
+      "revId": "51d56e70733940a6457f10a81ec296a113a48bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "def6733c_a094bfaf",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-02-23T13:26:48Z",
       "side": 1,
       "message": "This helper is currently unused. Is it intended?",
+      "revId": "51d56e70733940a6457f10a81ec296a113a48bf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88192f3e_6228da90",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-24T18:52:53Z",
+      "side": 1,
+      "message": "Thanks! It was left from the previous draft. Removed.",
+      "parentUuid": "def6733c_a094bfaf",
       "revId": "51d56e70733940a6457f10a81ec296a113a48bf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
