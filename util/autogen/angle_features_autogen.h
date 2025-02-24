@@ -285,6 +285,7 @@ enum class Feature
     SetZeroLevelBeforeGenerateMipmap,
     ShiftInstancedArrayDataWithOffset,
     SingleThreadedTextureDecompression,
+    SkipShaderTranslation,
     SkipVSConstantRegisterZero,
     SlowDownMonolithicPipelineCreationForTesting,
     SrgbBlendingBroken,
