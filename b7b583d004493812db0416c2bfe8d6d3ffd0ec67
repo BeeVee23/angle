@@ -209,6 +209,75 @@
       },
       "revId": "b7b583d004493812db0416c2bfe8d6d3ffd0ec67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45619999_13215b50",
+        "filename": "third_party/wayland-protocols/README.chromium",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2025-02-24T06:31:07Z",
+      "side": 1,
+      "message": "Use spdx id \u0027LGPL-2.0\u0027",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "b7b583d004493812db0416c2bfe8d6d3ffd0ec67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8a6da6_da7c126b",
+        "filename": "third_party/wayland-protocols/README.chromium",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2025-02-24T06:31:07Z",
+      "side": 1,
+      "message": "Use spdx identifier \u0027LGPL-2.1\u0027\n\nThe allowlist is at https://crsrc.org/d/metadata/fields/custom/license_allowlist.py",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 21
+      },
+      "revId": "b7b583d004493812db0416c2bfe8d6d3ffd0ec67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8318f80c_8c21a448",
+        "filename": "third_party/wayland-protocols/README.chromium",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2025-02-24T06:31:07Z",
+      "side": 1,
+      "message": "Make sure a copy of this is included in the chromium checkout so the presubmits can find it if the submodule is not checked out. Same for the others.",
+      "range": {
+        "startLine": 64,
+        "startChar": 14,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "b7b583d004493812db0416c2bfe8d6d3ffd0ec67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
