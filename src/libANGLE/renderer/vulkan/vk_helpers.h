@@ -2970,12 +2970,14 @@ class ImageHelper final : public Resource, public angle::Subject
     bool hasSubresourceDefinedStencilContent(gl::LevelIndex level,
                                              uint32_t layerIndex,
                                              uint32_t layerCount) const;
-    void invalidateSubresourceContent(ContextVk *contextVk,
+    void invalidateSubresourceContent(vk::ErrorContext *context,
+                                      ContextVk *contextVk,
                                       gl::LevelIndex level,
                                       uint32_t layerIndex,
                                       uint32_t layerCount,
                                       bool *preferToKeepContentsDefinedOut);
-    void invalidateSubresourceStencilContent(ContextVk *contextVk,
+    void invalidateSubresourceStencilContent(vk::ErrorContext *context,
+                                             ContextVk *contextVk,
                                              gl::LevelIndex level,
                                              uint32_t layerIndex,
                                              uint32_t layerCount,
@@ -3302,7 +3304,8 @@ class ImageHelper final : public Resource, public angle::Subject
                            uint32_t layerStart,
                            uint32_t layerCount,
                            VkImageAspectFlags aspectFlags);
-    void invalidateSubresourceContentImpl(ContextVk *contextVk,
+    void invalidateSubresourceContentImpl(vk::ErrorContext *context,
+                                          ContextVk *contextVk,
                                           gl::LevelIndex level,
                                           uint32_t layerIndex,
                                           uint32_t layerCount,
