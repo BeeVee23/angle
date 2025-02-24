@@ -351,6 +351,30 @@
       },
       "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6646c1c_23ace879",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-02-24T17:25:15Z",
+      "side": 1,
+      "message": "Done\n\n```\n02-24 10:20:46.941  4987  4998 E libEGL  : ANGLE Error:renderer_utils.cpp:1412 (ApplyFeatureOverrides): Feature overrides: disableSeparateShaderObjects enabled, forceFallbackFormat enabled, \n02-24 10:20:46.941  4987  4998 E libEGL  : Feature overrides: preferSubmitAtFBOBoundary disabled, clampPointSize disabled, \n```",
+      "parentUuid": "26a9bd0f_56142a16",
+      "range": {
+        "startLine": 1420,
+        "startChar": 0,
+        "endLine": 1420,
+        "endChar": 56
+      },
+      "revId": "f2beb42c1867da43f9af843580c46ff7df45fc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
