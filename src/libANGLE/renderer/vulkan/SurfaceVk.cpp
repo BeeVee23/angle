@@ -1425,7 +1425,8 @@ angle::Result WindowSurfaceVk::getAttachmentRenderTarget(const gl::Context *cont
     return SurfaceVk::getAttachmentRenderTarget(context, binding, imageIndex, samples, rtOut);
 }
 
-angle::Result WindowSurfaceVk::collectOldSwapchain(ContextVk *contextVk, VkSwapchainKHR swapchain)
+angle::Result WindowSurfaceVk::collectOldSwapchain(vk::ErrorContext *context,
+                                                   VkSwapchainKHR swapchain)
 {
     ASSERT(swapchain != VK_NULL_HANDLE);
     ASSERT(swapchain != mLastSwapchain);
@@ -1442,7 +1443,7 @@ angle::Result WindowSurfaceVk::collectOldSwapchain(ContextVk *contextVk, VkSwapc
     if (mPresentHistory.empty())
     {
         // Destroy the current (never-used) swapchain.
-        vkDestroySwapchainKHR(contextVk->getDevice(), swapchain, nullptr);
+        vkDestroySwapchainKHR(context->getDevice(), swapchain, nullptr);
         return angle::Result::Continue;
     }
 
@@ -1478,9 +1479,9 @@ angle::Result WindowSurfaceVk::collectOldSwapchain(ContextVk *contextVk, VkSwapc
     mOldSwapchains.emplace_back(std::move(cleanupData));
 
     // Try to cleanup old swapchains first, before checking the kMaxOldSwapchains limit.
-    if (contextVk->getFeatures().supportsSwapchainMaintenance1.enabled)
+    if (context->getFeatures().supportsSwapchainMaintenance1.enabled)
     {
-        ANGLE_TRY(cleanUpOldSwapchains(contextVk));
+        ANGLE_TRY(cleanUpOldSwapchains(context));
     }
 
     // If too many old swapchains have accumulated, wait idle and destroy them.  This is to prevent
@@ -1491,12 +1492,12 @@ angle::Result WindowSurfaceVk::collectOldSwapchain(ContextVk *contextVk, VkSwapc
     static constexpr size_t kMaxOldSwapchains = 5;
     if (mOldSwapchains.size() > kMaxOldSwapchains)
     {
-        ANGLE_TRY(finish(contextVk));
+        ANGLE_TRY(finish(context));
         for (SwapchainCleanupData &oldSwapchain : mOldSwapchains)
         {
-            oldSwapchain.waitFences(contextVk->getDevice(),
-                                    contextVk->getRenderer()->getMaxFenceWaitTimeNs());
-            oldSwapchain.destroy(contextVk->getDevice(), &mPresentFenceRecycler,
+            oldSwapchain.waitFences(context->getDevice(),
+                                    context->getRenderer()->getMaxFenceWaitTimeNs());
+            oldSwapchain.destroy(context->getDevice(), &mPresentFenceRecycler,
                                  &mPresentSemaphoreRecycler);
         }
         mOldSwapchains.clear();
@@ -1505,9 +1506,10 @@ angle::Result WindowSurfaceVk::collectOldSwapchain(ContextVk *contextVk, VkSwapc
     return angle::Result::Continue;
 }
 
-angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl::Extents &extents)
+void WindowSurfaceVk::invalidateSwapchain(ContextVk *contextVk)
 {
     ASSERT(mAcquireOperation.state != impl::ImageAcquireState::Ready);
+    ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     // Invalidate the current swapchain while keep the last handle to create the new swapchain.
     // mSwapchain may be already NULL if this is a repeated call (after a previous failure).
@@ -1515,6 +1517,14 @@ angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl:
     mSwapchain = VK_NULL_HANDLE;
 
     releaseSwapchainImages(contextVk);
+}
+
+angle::Result WindowSurfaceVk::recreateSwapchain(vk::ErrorContext *context,
+                                                 const gl::Extents &extents)
+{
+    // Swapchain must be already invalidated.
+    ASSERT(mAcquireOperation.state != impl::ImageAcquireState::Ready);
+    ASSERT(mSwapchain == VK_NULL_HANDLE);
 
     // If prerotation is emulated, adjust the window extents to match what real prerotation would
     // have reported.
@@ -1528,15 +1538,15 @@ angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl:
     // On Android, vkCreateSwapchainKHR destroys mLastSwapchain, which is incorrect.  Wait idle in
     // that case as a workaround.
     if (mLastSwapchain != VK_NULL_HANDLE &&
-        contextVk->getFeatures().waitIdleBeforeSwapchainRecreation.enabled)
+        context->getFeatures().waitIdleBeforeSwapchainRecreation.enabled)
     {
-        ANGLE_TRY(finish(contextVk));
+        ANGLE_TRY(finish(context));
     }
 
     // Save the handle since it is going to be updated in the createSwapChain call below.
     VkSwapchainKHR oldSwapchain = mLastSwapchain;
 
-    angle::Result result = createSwapChain(contextVk, swapchainExtents);
+    angle::Result result = createSwapChain(context, swapchainExtents);
 
     // Notify the parent classes of the surface's new state.
     onStateChange(angle::SubjectMessage::SurfaceChanged);
@@ -1544,7 +1554,7 @@ angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl:
     // oldSwapchain was retired in the createSwapChain call above and can be collected.
     if (oldSwapchain != VK_NULL_HANDLE && oldSwapchain != mLastSwapchain)
     {
-        ANGLE_TRY(collectOldSwapchain(contextVk, oldSwapchain));
+        ANGLE_TRY(collectOldSwapchain(context, oldSwapchain));
     }
 
     return result;
@@ -1994,6 +2004,11 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(ContextVk *contextVk, 
     {
         // Update the surface's transform, which can change even if the window size does not.
         mPreTransform = mSurfaceCaps.currentTransform;
+    }
+
+    if (mSwapchain != VK_NULL_HANDLE)
+    {
+        invalidateSwapchain(contextVk);
     }
 
     return recreateSwapchain(contextVk, newSwapchainExtents);
@@ -2837,17 +2852,12 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
 {
     ASSERT(mAcquireOperation.state != impl::ImageAcquireState::Ready);
 
-    // |mSwapchain| may be invalid in case if previous recreate attempt failed.
-    if (mSwapchain == VK_NULL_HANDLE)
-    {
-        return VK_ERROR_OUT_OF_DATE_KHR;
-    }
-
     VkDevice device = context->getDevice();
 
     if (skipAcquireNextSwapchainImageForSharedPresentMode())
     {
         ASSERT(mAcquireOperation.state == impl::ImageAcquireState::Unacquired);
+        ASSERT(mSwapchain != VK_NULL_HANDLE);
         // This will check for OUT_OF_DATE when in single image mode. and prevent
         // re-AcquireNextImage.
         VkResult result = vkGetSwapchainStatusKHR(device, mSwapchain);
@@ -3399,6 +3409,16 @@ egl::Error WindowSurfaceVk::lockSurface(const egl::Display *display,
 
     if (mAcquireOperation.state != impl::ImageAcquireState::Ready)
     {
+        if (mAcquireOperation.state == impl::ImageAcquireState::Unacquired &&
+            mSwapchain == VK_NULL_HANDLE)
+        {
+            gl::Extents extents(static_cast<int>(mWidth), static_cast<int>(mHeight), 1);
+            angle::Result result = recreateSwapchain(displayVk, extents);
+            if (result != angle::Result::Continue)
+            {
+                return angle::ToEGL(result, EGL_BAD_ACCESS);
+            }
+        }
         VkResult result = acquireNextSwapchainImage(displayVk);
         if (result != VK_SUCCESS)
         {
