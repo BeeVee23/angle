@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1917d715_bafeb97c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8067,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-24T13:09:10Z",
+      "side": 1,
+      "message": "IIUC, The current issue is that there are 2 command sequences {cmdA, cmdB} where `cmdA` causes a layout transition to foreign (but angle caches this, which is the bug) and `cmdB` by default assumes it need to transition from foreign layout\n\nit looks like this flush and submit is more suited / fits existing patter of the `onResourceAccess` code path which checks if a read/ write resource will be incompatibly used and in which case will flush and submit an open RP.\n\nWhy force a flush after `cmdA` instead of waiting until we have a `cmdB` that uses the same image?",
+      "revId": "58e0919154b926640e8f882dcccaae01821a98e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
