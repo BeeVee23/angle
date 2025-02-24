@@ -189,6 +189,7 @@ enum class Feature
     ForceNearestFiltering,
     ForceNearestMipFiltering,
     ForceNonCSBaseMipmapGeneration,
+    ForcePassthroughShaders,
     ForceRobustResourceInit,
     ForceSampleUsageForAhbBackedImages,
     ForceSubmitImmutableTextureUpdates,
