@@ -380,7 +380,6 @@ class WindowSurfaceVk : public SurfaceVk
 
     EGLNativeWindowType mNativeWindowType;
     VkSurfaceKHR mSurface;
-    VkSurfaceCapabilitiesKHR mSurfaceCaps;
     VkBool32 mSupportsProtectedSwapchain;
 
   private:
@@ -394,8 +393,8 @@ class WindowSurfaceVk : public SurfaceVk
 
     angle::Result initializeImpl(DisplayVk *displayVk, bool *anyMatchesOut);
     void invalidateSwapchain(vk::ErrorContext *context);
-    angle::Result recreateSwapchain(vk::ErrorContext *context, const gl::Extents &extents);
-    angle::Result createSwapChain(vk::ErrorContext *context, const gl::Extents &extents);
+    angle::Result recreateSwapchain(vk::ErrorContext *context);
+    angle::Result createSwapChain(vk::ErrorContext *context);
     angle::Result collectOldSwapchain(vk::ErrorContext *context, VkSwapchainKHR swapchain);
     angle::Result queryAndAdjustSurfaceCaps(vk::ErrorContext *context,
                                             VkSurfaceCapabilitiesKHR *surfaceCaps);
@@ -462,6 +461,8 @@ class WindowSurfaceVk : public SurfaceVk
 
     angle::FormatID getIntendedFormatID(vk::Renderer *renderer);
     angle::FormatID getActualFormatID(vk::Renderer *renderer);
+
+    bool mIsSurfaceSizedBySwapchain;
 
     std::vector<vk::PresentMode> mPresentModes;
 
