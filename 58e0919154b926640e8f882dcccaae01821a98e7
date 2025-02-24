@@ -70,6 +70,24 @@
       "parentUuid": "6367ebac_24c33ce5",
       "revId": "58e0919154b926640e8f882dcccaae01821a98e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc1365a_4dc416cd",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8067,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-24T17:31:24Z",
+      "side": 1,
+      "message": "\u003e add special handling for these everywhere there might be a barrier\n\nall uses are initially processed via `ContextVk::onResourceAccess(...)`\n\n\u003e Not sure what you have in mind\n\nWe already track `mCurrentDeviceQueueIndex`, a foreign image is incompatible if `cmdB` access needs `mCurrentDeviceQueueIndex \u003d\u003d kForeignDeviceQueueIndex` but `cmdA` left it at `mCurrentDeviceQueueIndex !\u003d kForeignDeviceQueueIndex` or vice versa\n\nanyways, going to +1 for now",
+      "parentUuid": "81ad25e0_cb9130f9",
+      "revId": "58e0919154b926640e8f882dcccaae01821a98e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
