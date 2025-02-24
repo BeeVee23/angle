@@ -9484,30 +9484,33 @@ bool ImageHelper::hasSubresourceDefinedStencilContent(gl::LevelIndex level,
         .any();
 }
 
-void ImageHelper::invalidateSubresourceContent(ContextVk *contextVk,
+void ImageHelper::invalidateSubresourceContent(vk::ErrorContext *context,
+                                               ContextVk *contextVk,
                                                gl::LevelIndex level,
                                                uint32_t layerIndex,
                                                uint32_t layerCount,
                                                bool *preferToKeepContentsDefinedOut)
 {
     invalidateSubresourceContentImpl(
-        contextVk, level, layerIndex, layerCount,
+        context, contextVk, level, layerIndex, layerCount,
         static_cast<VkImageAspectFlagBits>(getAspectFlags() & ~VK_IMAGE_ASPECT_STENCIL_BIT),
         &getLevelContentDefined(toVkLevel(level)), preferToKeepContentsDefinedOut);
 }
 
-void ImageHelper::invalidateSubresourceStencilContent(ContextVk *contextVk,
+void ImageHelper::invalidateSubresourceStencilContent(vk::ErrorContext *context,
+                                                      ContextVk *contextVk,
                                                       gl::LevelIndex level,
                                                       uint32_t layerIndex,
                                                       uint32_t layerCount,
                                                       bool *preferToKeepContentsDefinedOut)
 {
     invalidateSubresourceContentImpl(
-        contextVk, level, layerIndex, layerCount, VK_IMAGE_ASPECT_STENCIL_BIT,
+        context, contextVk, level, layerIndex, layerCount, VK_IMAGE_ASPECT_STENCIL_BIT,
         &getLevelStencilContentDefined(toVkLevel(level)), preferToKeepContentsDefinedOut);
 }
 
-void ImageHelper::invalidateSubresourceContentImpl(ContextVk *contextVk,
+void ImageHelper::invalidateSubresourceContentImpl(vk::ErrorContext *context,
+                                                   ContextVk *contextVk,
                                                    gl::LevelIndex level,
                                                    uint32_t layerIndex,
                                                    uint32_t layerCount,
@@ -9515,6 +9518,12 @@ void ImageHelper::invalidateSubresourceContentImpl(ContextVk *contextVk,
                                                    LevelContentDefinedMask *contentDefinedMask,
                                                    bool *preferToKeepContentsDefinedOut)
 {
+    // Some code path's (like in |WindowSurfaceVk|) may not have |contextVk| available.  At the same
+    // time |contextVk| is only required to print a performance warning when |layerIndex| exceeds
+    // the maximum count (which is impossible in case of a |WindowSurfaceVk|).
+    ASSERT(context != nullptr);
+    ASSERT(contextVk == context || (contextVk == nullptr && layerIndex == 0));
+
     // If the aspect being invalidated doesn't exist, skip invalidation altogether.
     if ((getAspectFlags() & aspect) == 0)
     {
@@ -9544,7 +9553,7 @@ void ImageHelper::invalidateSubresourceContentImpl(ContextVk *contextVk,
             break;
         case VK_IMAGE_ASPECT_COLOR_BIT:
             skip = hasEmulatedChannels &&
-                   contextVk->getFeatures().preferSkippingInvalidateForEmulatedFormats.enabled;
+                   context->getFeatures().preferSkippingInvalidateForEmulatedFormats.enabled;
             break;
         default:
             UNREACHABLE();
@@ -9571,6 +9580,7 @@ void ImageHelper::invalidateSubresourceContentImpl(ContextVk *contextVk,
         {
             aspectName = "stencil";
         }
+        ASSERT(contextVk != nullptr);
         ANGLE_VK_PERF_WARNING(
             contextVk, GL_DEBUG_SEVERITY_LOW,
             "glInvalidateFramebuffer (%s) ineffective on attachments with layer >= 8", aspectName);
