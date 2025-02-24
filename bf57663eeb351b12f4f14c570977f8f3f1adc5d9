@@ -87,6 +87,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36639d1_8e4b7e22",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-02-24T17:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19c66b4b_9a3340ea",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 794,
+        "endChar": 79
+      },
+      "revId": "bf57663eeb351b12f4f14c570977f8f3f1adc5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95f16482_9dc554af",
@@ -100,6 +124,30 @@
       "writtenOn": "2025-02-21T20:48:11Z",
       "side": 1,
       "message": "This is a change in behavior, but I guess has no effect?",
+      "range": {
+        "startLine": 444,
+        "startChar": 9,
+        "endLine": 444,
+        "endChar": 19
+      },
+      "revId": "bf57663eeb351b12f4f14c570977f8f3f1adc5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cb0aa1_478006a3",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-02-24T17:03:41Z",
+      "side": 1,
+      "message": "Correct. The incremented pointer value is never used, since this is the last step, so it\u0027s unnecessary work.",
+      "parentUuid": "95f16482_9dc554af",
       "range": {
         "startLine": 444,
         "startChar": 9,
