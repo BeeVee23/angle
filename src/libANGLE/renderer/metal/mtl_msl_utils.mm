@@ -23,7 +23,6 @@ namespace
 {
 constexpr char kXfbBindingsMarker[]     = "@@XFB-Bindings@@";
 constexpr char kXfbOutMarker[]          = "ANGLE_@@XFB-OUT@@";
-constexpr char kUserDefinedNamePrefix[] = "_u";  // Defined in GLSLANG/ShaderLang.h
 constexpr char kAttribBindingsMarker[]  = "@@Attrib-Bindings@@\n";
 
 std::string GetXfbBufferNameMtl(const uint32_t bufferIndex)
@@ -39,7 +38,7 @@ struct UserDefinedNameExpr
 
 std::ostream &operator<<(std::ostream &stream, const UserDefinedNameExpr &expr)
 {
-    return stream << kUserDefinedNamePrefix << expr.name;
+    return stream << sh::kUserDefinedNamePrefix << expr.name;
 }
 
 struct UserDefinedNameComponentExpr
@@ -513,7 +512,7 @@ std::string GenerateTransformFeedbackVaryingOutput(const gl::TransformFeedbackVa
                        << "] = " << "as_type<float>" << "(" << "ANGLE_vertexOut.";
                 if (!varying.isBuiltIn())
                 {
-                    result << kUserDefinedNamePrefix;
+                    result << sh::kUserDefinedNamePrefix;
                 }
                 result << varying.name;
 
