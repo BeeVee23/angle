@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a4d47f_ec07fc3f",
+        "filename": "src/tests/gl_tests/PbufferTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-24T15:13:52Z",
+      "side": 1,
+      "message": "nit: This is unnecessary given the ASSERT_NE above (gtest early-outs if that fails).\n\nIs it possible to also check the resulting width and height of the pbuffer? As it stands, if ANGLE regresses to ignore the value of `EGL_LARGEST_PBUFFER` and always assume EGL_TRUE, the test still passes.",
+      "revId": "15f974b3c628e8237c8b8d22f93b754b61a7ac20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
