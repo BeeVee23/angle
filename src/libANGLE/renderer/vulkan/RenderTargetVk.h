@@ -169,14 +169,20 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
     {
         mFramebufferCacheManager.releaseKeys(contextVk);
     }
-    // Releases framebuffers and resets Image and ImageView pointers, while keeping other
-    // members intact, in order to allow |updateSwapchainImage| call later.
-    void releaseImageAndViews(ContextVk *contextVk)
+    // Resets Image and ImageView pointers, while keeping other members intact, in order to allow
+    // |updateSwapchainImage| call later.
+    void releaseSwapchainImage()
     {
-        releaseFramebuffers(contextVk);
-        invalidateImageAndViews();
+        // Window Surface framebuffers are not managed by the cache.
+        reset();
     }
     // Releases framebuffers and resets all members to the initial state.
+    void release(ContextVk *contextVk)
+    {
+        releaseFramebuffers(contextVk);
+        reset();
+    }
+    // Destroys framebuffers and resets all members to the initial state.
     void destroy(vk::Renderer *renderer)
     {
         mFramebufferCacheManager.destroyKeys(renderer);
@@ -206,7 +212,6 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
     }
 
   private:
-    void invalidateImageAndViews();
     void reset();
 
     angle::Result getImageViewImpl(vk::ErrorContext *context,
