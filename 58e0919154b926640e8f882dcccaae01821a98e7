@@ -88,6 +88,24 @@
       "parentUuid": "81ad25e0_cb9130f9",
       "revId": "58e0919154b926640e8f882dcccaae01821a98e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3007ca_53402b19",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8067,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-24T18:43:16Z",
+      "side": 1,
+      "message": "\u003e all uses are initially processed via ContextVk::onResourceAccess(...)\n\nThat\u0027s only one of many ways we deal with barriers. Render pass attachments, textures, storage images, etc don\u0027t use that function.\n\nNot saying it can\u0027t be done, just not easily automatized, so there\u0027s an easy risk of bugs. Absolutely doable (because we do make \"do I close the render pass\" decisions in all those places), but I\u0027d rather we do that only if it proves necessary.",
+      "parentUuid": "1fc1365a_4dc416cd",
+      "revId": "58e0919154b926640e8f882dcccaae01821a98e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
