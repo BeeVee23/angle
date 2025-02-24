@@ -23,6 +23,7 @@ const char *getBasicMetalString(const TType *t);
 const char *getBuiltInMetalTypeNameString(const TType *t);
 
 ImmutableString GetMetalTypeName(const TType &type,
+                                 char prefix,
                                  ShHashFunction64 hashFunction,
                                  NameMap *nameMap);
 

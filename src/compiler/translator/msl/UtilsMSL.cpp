@@ -294,10 +294,13 @@ const char *getBuiltInMetalTypeNameString(const TType *t)
     return getBasicMetalString(t);
 }
 
-ImmutableString GetMetalTypeName(const TType &type, ShHashFunction64 hashFunction, NameMap *nameMap)
+ImmutableString GetMetalTypeName(const TType &type,
+                                 char prefix,
+                                 ShHashFunction64 hashFunction,
+                                 NameMap *nameMap)
 {
     if (type.getBasicType() == EbtStruct)
-        return HashName(type.getStruct(), hashFunction, nameMap);
+        return HashName(type.getStruct(), prefix, hashFunction, nameMap);
     else
         return ImmutableString(getBuiltInMetalTypeNameString(&type));
 }
