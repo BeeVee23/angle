@@ -16,6 +16,24 @@
       "message": "IIUC, The current issue is that there are 2 command sequences {cmdA, cmdB} where `cmdA` causes a layout transition to foreign (but angle caches this, which is the bug) and `cmdB` by default assumes it need to transition from foreign layout\n\nit looks like this flush and submit is more suited / fits existing patter of the `onResourceAccess` code path which checks if a read/ write resource will be incompatibly used and in which case will flush and submit an open RP.\n\nWhy force a flush after `cmdA` instead of waiting until we have a `cmdB` that uses the same image?",
       "revId": "58e0919154b926640e8f882dcccaae01821a98e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cdd8c7_aaa5f5c3",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8067,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-24T14:46:38Z",
+      "side": 1,
+      "message": "`onResourceAccess` is not enough FWIW, for example the test that\u0027s added in this change uses the image as sampler in both `cmdA` and `cmdB`. So to answer your question:\n\n1. This is a sure fix, while trying to submit at `cmdB` can get more complicated. I agree that could be more optimal (like, we may not need to submit, a (potential) render pass break + issuing the barrier right away instead of deferring it would be sufficient), but:\n2. This is supposed to be a rare situation; it\u0027s only happening when the texture that\u0027s attached to the image is released (and the texture was used, and submission hasn\u0027t happened already). When the application decides to release an EGL-image-based texture it was using, I\u0027m betting on it already having used an EGL sync for synchronization and caused a submission.\n\nIf this proves inefficient, we can try to optimize it later.",
+      "parentUuid": "1917d715_bafeb97c",
+      "revId": "58e0919154b926640e8f882dcccaae01821a98e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
