@@ -462,7 +462,7 @@ angle::Result BufferHelper::initBuffer(wgpu::Device device,
 
     if (mappedAtCreation == MapAtCreation::Yes)
     {
-        mMappedState = {wgpu::MapMode::Read | wgpu::MapMode::Write, 0, size};
+        mMappedState = {wgpu::MapMode::Read | wgpu::MapMode::Write, 0, descriptor.size};
     }
     else
     {
@@ -487,8 +487,10 @@ angle::Result BufferHelper::mapImmediate(ContextWgpu *context,
             *pStatus = status;
         };
     wgpu::FutureWaitInfo waitInfo;
+    size_t safeBufferMapOffset = GetSafeBufferMapOffset(offset);
+    size_t safeBufferMapSize   = GetSafeBufferMapSize(offset, size);
     waitInfo.future =
-        mBuffer.MapAsync(mode, GetSafeBufferMapOffset(offset), GetSafeBufferMapSize(offset, size),
+        mBuffer.MapAsync(mode, safeBufferMapOffset, safeBufferMapSize,
                          wgpu::CallbackMode::WaitAnyOnly, mapAsyncCallback, &mapResult);
 
     wgpu::Instance instance = context->getDisplay()->getInstance();
@@ -497,16 +499,18 @@ angle::Result BufferHelper::mapImmediate(ContextWgpu *context,
 
     ASSERT(waitInfo.completed);
 
-    mMappedState = {mode, offset, size};
+    mMappedState = {mode, safeBufferMapOffset, safeBufferMapSize};
 
     return angle::Result::Continue;
 }
 
 angle::Result BufferHelper::unmap()
 {
-    ASSERT(mMappedState.has_value());
-    mBuffer.Unmap();
-    mMappedState.reset();
+    if (mMappedState.has_value())
+    {
+        mBuffer.Unmap();
+        mMappedState.reset();
+    }
     return angle::Result::Continue;
 }
 

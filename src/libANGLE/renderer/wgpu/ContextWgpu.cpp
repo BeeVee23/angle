@@ -608,7 +608,7 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                     }
                 }
             }
-                break;
+            break;
             case gl::state::DIRTY_BIT_BLEND_COLOR:
                 mDirtyBits.set(DIRTY_BIT_BLEND_CONSTANT);
                 break;
@@ -627,7 +627,7 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                     }
                 }
             }
-                break;
+            break;
             case gl::state::DIRTY_BIT_BLEND_EQUATIONS:
             {
                 const gl::BlendStateExt &blendState = mState.getBlendStateExt();
@@ -641,7 +641,7 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                     }
                 }
             }
-                break;
+            break;
             case gl::state::DIRTY_BIT_COLOR_MASK:
             {
                 const gl::BlendStateExt &blendStateExt = mState.getBlendStateExt();

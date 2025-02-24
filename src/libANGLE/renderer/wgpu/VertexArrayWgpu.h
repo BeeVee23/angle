@@ -65,6 +65,13 @@ class VertexArrayWgpu : public VertexArrayImpl
                                    const void **adjustedIndicesPtr,
                                    uint32_t *indexCountOut);
 
+    angle::Result handleLineLoop(const gl::Context *context,
+                                 GLint firstVertex,
+                                 GLsizei vertexOrIndexCount,
+                                 gl::DrawElementsType indexTypeOrInvalid,
+                                 const void *indices,
+                                 uint32_t *indexCountOut);
+
   private:
     angle::Result syncDirtyAttrib(ContextWgpu *contextWgpu,
                                   const gl::VertexAttribute &attrib,
@@ -88,6 +95,7 @@ class VertexArrayWgpu : public VertexArrayImpl
 
     webgpu::BufferHelper mStreamingIndexBuffer;
     webgpu::BufferHelper *mCurrentIndexBuffer = nullptr;
+    webgpu::BufferHelper mLineLoopIndexBuffer;
 };
 
 }  // namespace rx
