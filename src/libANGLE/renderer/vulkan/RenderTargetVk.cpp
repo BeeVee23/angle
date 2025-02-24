@@ -439,16 +439,16 @@ void RenderTargetVk::invalidateEntireContent(ContextVk *contextVk,
                                              bool *preferToKeepContentsDefinedOut)
 {
     vk::ImageHelper *image = getOwnerOfData();
-    image->invalidateSubresourceContent(contextVk, mLevelIndexGL, mLayerIndex, mLayerCount,
-                                        preferToKeepContentsDefinedOut);
+    image->invalidateSubresourceContent(contextVk, contextVk, mLevelIndexGL, mLayerIndex,
+                                        mLayerCount, preferToKeepContentsDefinedOut);
 }
 
 void RenderTargetVk::invalidateEntireStencilContent(ContextVk *contextVk,
                                                     bool *preferToKeepContentsDefinedOut)
 {
     vk::ImageHelper *image = getOwnerOfData();
-    image->invalidateSubresourceStencilContent(contextVk, mLevelIndexGL, mLayerIndex, mLayerCount,
-                                               preferToKeepContentsDefinedOut);
+    image->invalidateSubresourceStencilContent(contextVk, contextVk, mLevelIndexGL, mLayerIndex,
+                                               mLayerCount, preferToKeepContentsDefinedOut);
 }
 
 gl::ImageIndex RenderTargetVk::getImageIndexForClear(uint32_t layerCount) const
