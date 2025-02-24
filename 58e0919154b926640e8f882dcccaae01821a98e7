@@ -34,6 +34,24 @@
       "parentUuid": "1917d715_bafeb97c",
       "revId": "58e0919154b926640e8f882dcccaae01821a98e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6367ebac_24c33ce5",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8067,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-02-24T16:54:35Z",
+      "side": 1,
+      "message": "\u003e uses the image as sampler in both cmdA and cmdB\n\nwith the introduction of \"foreign queue transition\" we should expand the meaning of what defines \"incompatibility? when it is a foreign image along with RAW / WAR hazards we can take into account its queue ownership as well\n\n\u003e This is supposed to be a rare situation\n\u003e I\u0027m betting on it already having used an EGL sync for synchronization and caused a submission\n\nhmm, not quite sure we can be so assertive about it being rare, we dont really run CI with assertions enabled on production builds so might be missing coverage\n\nare there other usecases where \"finalizeImageLayout\" triggers a flush and submit?",
+      "parentUuid": "18cdd8c7_aaa5f5c3",
+      "revId": "58e0919154b926640e8f882dcccaae01821a98e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
