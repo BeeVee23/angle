@@ -650,6 +650,12 @@ struct FeaturesGL : FeatureSetBase
         &members,
     };
 
+    FeatureInfo skipShaderTranslation = {
+        "skipShaderTranslation",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
 };
 
 inline FeaturesGL::FeaturesGL()  = default;

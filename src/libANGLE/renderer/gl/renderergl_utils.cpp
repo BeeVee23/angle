@@ -12,6 +12,7 @@
 #include <array>
 #include <limits>
 
+#include "GLSLANG/ShaderLang.h"
 #include "common/android_util.h"
 #include "common/mathutil.h"
 #include "common/platform.h"
@@ -275,12 +276,15 @@ uint32_t GetDeviceID(const FunctionsGL *functions)
     return 0;
 }
 
-ShShaderOutput GetShaderOutputType(const FunctionsGL *functions)
+ShShaderOutput GetShaderOutputType(const FunctionsGL *functions, const angle::FeaturesGL &features)
 {
     ASSERT(functions);
 
     if (functions->standard == STANDARD_GL_DESKTOP)
     {
+        // Skipping shader translation is only possible for ESSL -> ESSL
+        ASSERT(features.skipShaderTranslation.enabled);
+
         // GLSL outputs
         if (functions->isAtLeastGL(gl::Version(4, 5)))
         {
@@ -330,7 +334,14 @@ ShShaderOutput GetShaderOutputType(const FunctionsGL *functions)
     else if (functions->standard == STANDARD_GL_ES)
     {
         // ESSL outputs
-        return SH_ESSL_OUTPUT;
+        if (features.skipShaderTranslation.enabled)
+        {
+            return SH_NULL_OUTPUT;
+        }
+        else
+        {
+            return SH_ESSL_OUTPUT;
+        }
     }
     else
     {

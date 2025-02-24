@@ -17,7 +17,7 @@
 namespace rx
 {
 CompilerGL::CompilerGL(const ContextGL *context)
-    : mTranslatorOutputType(GetShaderOutputType(context->getFunctions()))
+    : mTranslatorOutputType(GetShaderOutputType(context->getFunctions(), context->getFeaturesGL()))
 {}
 
 ShShaderOutput CompilerGL::getTranslatorOutputType() const
