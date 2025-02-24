@@ -52,6 +52,24 @@
       "parentUuid": "18cdd8c7_aaa5f5c3",
       "revId": "58e0919154b926640e8f882dcccaae01821a98e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ad25e0_cb9130f9",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8067,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-24T17:00:28Z",
+      "side": 1,
+      "message": "None for foreign images. `finalizeImageLayout` is always called (for these images) when the texture/renderbuffer is being released.\n\n\u003e  when it is a foreign image along with RAW / WAR hazards we can take into account its queue ownership as well\n\nNot sure what you have in mind... QFOT is already taken into account, the issue is transition back to FOREIGN is not immediately done (because then there would be too many back and forths), so we\u0027d have to add special handling for these everywhere there might be a barrier. Note that barriers are issued in generic Vulkan helpers, but the logic of _when_ we are able to add that special handling needs information in ContextVk that\u0027s not available there.\n\nLike, some barriers are generated during ContextVk dirty bit handling, we can\u0027t just cause a submission or render pass break then.",
+      "parentUuid": "6367ebac_24c33ce5",
+      "revId": "58e0919154b926640e8f882dcccaae01821a98e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
