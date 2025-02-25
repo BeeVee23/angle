@@ -67,6 +67,22 @@ TEST_P(ProgramPipelineTest, GenerateProgramPipelineObjectEXT)
     }
 }
 
+// Test that glGetProgramPipelineInfoLog works in special cases.
+TEST_P(ProgramPipelineTest, PipelineLogTest)
+{
+    if (getClientMajorVersion() >= 3 && getClientMinorVersion() >= 1)
+    {
+        GLuint pipeline;
+        GLint log_length = -1;
+        glGenProgramPipelines(1, &pipeline);
+        glGetProgramPipelineiv(pipeline, GL_INFO_LOG_LENGTH, &log_length);
+        glGetProgramPipelineInfoLog(pipeline, 0, NULL, NULL);
+        EXPECT_GL_NO_ERROR();
+        glDeleteProgramPipelines(1, &pipeline);
+        EXPECT_GL_NO_ERROR();
+    }
+}
+
 class ProgramPipelineTest31 : public ProgramPipelineTest
 {
   protected:
