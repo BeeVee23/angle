@@ -177,6 +177,21 @@ void BufferBlock::calculateStats(vma::StatInfo *pStatInfo) const
     mVirtualBlock.calculateStats(pStatInfo);
 }
 
+void BufferBlock::onNewDescriptorSet(const SharedDescriptorSetCacheKey &sharedCacheKey,
+                                     const std::string &logString)
+{
+    mDescriptorSetCacheManager.addKey(sharedCacheKey, logString);
+}
+
+void BufferBlock::releaseAllCachedDescriptorSetCacheKeys(Renderer *renderer)
+{
+    if (!mDescriptorSetCacheManager.empty())
+    {
+        ASSERT(mDescriptorSetCacheManager.allValidEntriesAreCached(nullptr));
+        mDescriptorSetCacheManager.releaseKeys(renderer);
+    }
+}
+
 // BufferSuballocation implementation.
 VkResult BufferSuballocation::map(ErrorContext *context)
 {
