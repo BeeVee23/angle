@@ -414,6 +414,7 @@ enum class Feature
     SupportsVertexInputDynamicState,
     SupportsYUVSamplerConversion,
     SupportsYuvTarget,
+    SurfaceSizeResolvedAtAcquire,
     SwapbuffersOnFlushOrFinishWithSingleBuffer,
     SyncAllVertexArraysToDefault,
     SyncDefaultVertexArraysToDefault,
