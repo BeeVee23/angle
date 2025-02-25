@@ -2273,6 +2273,7 @@ class SharedCacheKeyManager
     ~SharedCacheKeyManager() { ASSERT(empty()); }
     // Store the pointer to the cache key and retains it
     void addKey(const SharedCacheKeyT &key);
+    void addKey(const SharedCacheKeyT &key, const std::string &logString);
     // Iterate over the descriptor array and release the descriptor and cache.
     void releaseKeys(ContextVk *contextVk);
     void releaseKeys(Renderer *renderer);
@@ -2283,12 +2284,17 @@ class SharedCacheKeyManager
     // The following APIs are expected to be used for assertion only
     bool empty() const { return mSharedCacheKeys.empty(); }
     bool allValidEntriesAreCached(ContextVk *contextVk) const;
+    size_t size() const { return mSharedCacheKeys.size(); }
+    void log(std::ostringstream &out) const;
 
   private:
     size_t updateEmptySlotBits();
 
     bool containsKeyWithOwnerEqual(const SharedCacheKeyT &key) const;
     void assertAllEntriesDestroyed() const;
+    void checkDuplicateKey(const SharedCacheKeyT &key, const std::string &logString) const;
+    void checkSameDescriptorSetDataWithDifferentKey(const SharedCacheKeyT &key,
+                                                    const std::string &logString) const;
 
     // Tracks an array of cache keys with refcounting. Note this owns one refcount of
     // SharedCacheKeyT object.
@@ -2301,6 +2307,8 @@ class SharedCacheKeyManager
     static constexpr size_t kSlotBitCount = 64;
     using SlotBitMask                     = angle::BitSet64<kSlotBitCount>;
     std::vector<SlotBitMask> mEmptySlotBits;
+
+    std::vector<std::string> mLogString;
 };
 
 using FramebufferCacheManager   = SharedCacheKeyManager<SharedFramebufferCacheKey>;
@@ -3012,6 +3020,12 @@ class UpdateDescriptorSetsBuilder final : angle::NonCopyable
     // Returns the number of written descriptor sets.
     uint32_t flushDescriptorSetUpdates(VkDevice device);
 
+    void log(std::ostringstream &out, uint32_t count, bool hideDescriptorSet) const
+    {
+        mWriteDescriptorSets.log(out, count, hideDescriptorSet);
+    }
+    uint32_t getWriteDescriptorSetsTotalSize() const { return mWriteDescriptorSets.getTotalSize(); }
+
   private:
     // Manage the storage for VkDescriptorBufferInfo and VkDescriptorImageInfo. The storage is not
     // required to be continuous, but the requested allocation from allocate() call must be
@@ -3042,6 +3056,8 @@ class UpdateDescriptorSetsBuilder final : angle::NonCopyable
 
         bool empty() const { return mTotalSize == 0; }
 
+        uint32_t getTotalSize() const { return mTotalSize; }
+
       protected:
         uint32_t mVectorCapacity = 16;
         std::deque<std::vector<T>> mDescriptorInfos;
@@ -3053,6 +3069,7 @@ class UpdateDescriptorSetsBuilder final : angle::NonCopyable
     {
       public:
         uint32_t updateDescriptorSets(VkDevice device) const;
+        void log(std::ostringstream &out, uint32_t count, bool hideDescriptorSet) const;
     };
 
     DescriptorInfoAllocator<VkDescriptorBufferInfo> mDescriptorBufferInfos;
