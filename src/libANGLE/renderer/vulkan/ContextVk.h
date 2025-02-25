@@ -1438,7 +1438,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void updateStencilWriteWorkaround();
 
     void updateShaderResourcesWithSharedCacheKey(
-        const vk::SharedDescriptorSetCacheKey &sharedCacheKey);
+        const vk::SharedDescriptorSetCacheKey &sharedCacheKey,
+        const std::string &logString);
 
     angle::Result createGraphicsPipeline();
 
