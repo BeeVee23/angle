@@ -16,6 +16,24 @@
       "message": "This is essentially a new patchset of https://chromium-review.googlesource.com/c/angle/angle/+/6091211. Making a new PR with the changes I made to get windows to build.",
       "revId": "4308a31ffead6af0a17be48bc1856fc9df40b3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d34a847_621ea752",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-25T14:29:18Z",
+      "side": 1,
+      "message": "In the future, please upload the original change once and then the modified version. Then reviewers can see the diff 😊\n\n(this also applies to relanding a reverted change)",
+      "parentUuid": "fc7eaae3_09060e8a",
+      "revId": "4308a31ffead6af0a17be48bc1856fc9df40b3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
