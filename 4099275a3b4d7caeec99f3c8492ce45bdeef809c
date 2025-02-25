@@ -16,6 +16,52 @@
       "message": "typo: `timei` --\u003e `time`",
       "revId": "4099275a3b4d7caeec99f3c8492ce45bdeef809c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9852f3_f21fcfb2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5524,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-25T04:06:39Z",
+      "side": 1,
+      "message": "IIUC, the reason ContextVk is being passed around everywhere is that FramebufferCache::get() takes a ContextVk, right?\n\nThat function doesn\u0027t actually need a ContextVk, it can be changed to take an ErrorContext. We can keep more of these functions taking ErrorContext and not have to change the signature of `releaseBufferAndDescriptorSetCache`.",
+      "range": {
+        "startLine": 5524,
+        "startChar": 65,
+        "endLine": 5524,
+        "endChar": 74
+      },
+      "revId": "4099275a3b4d7caeec99f3c8492ce45bdeef809c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b835f591_1dd19fe7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7229,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-25T04:06:39Z",
+      "side": 1,
+      "message": "nit:\n\n```suggestion\n    for (const SharedCacheKeyT \u0026sharedCacheKey : mSharedCacheKeys)\n    {\n        if (sharedCacheKey-\u003evalid() \u0026\u0026 !sharedCacheKey-\u003ehasValidCachedObject(contextVk))\n        {\n            return false;\n        }\n    }\n    return true;\n```",
+      "range": {
+        "startLine": 7221,
+        "startChar": 0,
+        "endLine": 7229,
+        "endChar": 26
+      },
+      "revId": "4099275a3b4d7caeec99f3c8492ce45bdeef809c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
