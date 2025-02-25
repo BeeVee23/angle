@@ -490,6 +490,8 @@ class DynamicDescriptorPool final : angle::NonCopyable
     static void SetMaxSetsPerPoolForTesting(uint32_t maxSetsPerPool);
     static uint32_t GetMaxSetsPerPoolMultiplierForTesting();
     static void SetMaxSetsPerPoolMultiplierForTesting(uint32_t maxSetsPerPool);
+    void addLogString(const SharedDescriptorSetCacheKey &sharedCacheKey,
+                      const std::string &logString);
 
   private:
     angle::Result allocateNewPool(ErrorContext *context);
@@ -516,6 +518,7 @@ class DynamicDescriptorPool final : angle::NonCopyable
     {
         SharedDescriptorSetCacheKey sharedCacheKey;
         DescriptorSetPointer descriptorSet;
+        std::string logString;
     };
     using DescriptorSetLRUList         = std::list<DescriptorSetLRUEntry>;
     using DescriptorSetLRUListIterator = DescriptorSetLRUList::iterator;
