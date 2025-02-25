@@ -1881,7 +1881,8 @@ angle::Result ProgramExecutableVk::getOrAllocateDescriptorSet(
     const vk::DescriptorSetDescBuilder &descriptorSetDesc,
     const vk::WriteDescriptorDescs &writeDescriptorDescs,
     DescriptorSetIndex setIndex,
-    vk::SharedDescriptorSetCacheKey *newSharedCacheKeyOut)
+    vk::SharedDescriptorSetCacheKey *newSharedCacheKeyOut,
+    std::string *logStringOut)
 {
     vk::Renderer *renderer = context->getRenderer();
 
@@ -1895,9 +1896,17 @@ angle::Result ProgramExecutableVk::getOrAllocateDescriptorSet(
         if (*newSharedCacheKeyOut)
         {
             ASSERT((*newSharedCacheKeyOut)->valid());
+            uint32_t sizeBefore = updateBuilder->getWriteDescriptorSetsTotalSize();
             // Cache miss. A new cache entry has been created.
             descriptorSetDesc.updateDescriptorSet(renderer, writeDescriptorDescs, updateBuilder,
                                                   mDescriptorSets[setIndex]->getDescriptorSet());
+            uint32_t sizeAfter = updateBuilder->getWriteDescriptorSetsTotalSize();
+
+            std::ostringstream out;
+            updateBuilder->log(out, sizeAfter - sizeBefore, true);
+            // WARN() << out.str();
+            mDynamicDescriptorPools[setIndex]->addLogString(*newSharedCacheKeyOut, out.str());
+            *logStringOut = out.str();
         }
     }
     else
@@ -1919,7 +1928,8 @@ angle::Result ProgramExecutableVk::updateShaderResourcesDescriptorSet(
     UpdateDescriptorSetsBuilder *updateBuilder,
     const vk::WriteDescriptorDescs &writeDescriptorDescs,
     const vk::DescriptorSetDescBuilder &shaderResourcesDesc,
-    vk::SharedDescriptorSetCacheKey *newSharedCacheKeyOut)
+    vk::SharedDescriptorSetCacheKey *newSharedCacheKeyOut,
+    std::string *logStringOut)
 {
     if (!mDynamicDescriptorPools[DescriptorSetIndex::ShaderResource])
     {
@@ -1929,7 +1939,7 @@ angle::Result ProgramExecutableVk::updateShaderResourcesDescriptorSet(
 
     ANGLE_TRY(getOrAllocateDescriptorSet(context, currentFrame, updateBuilder, shaderResourcesDesc,
                                          writeDescriptorDescs, DescriptorSetIndex::ShaderResource,
-                                         newSharedCacheKeyOut));
+                                         newSharedCacheKeyOut, logStringOut));
 
     size_t numOffsets = writeDescriptorDescs.getDynamicDescriptorSetCount();
     mDynamicShaderResourceDescriptorOffsets.resize(numOffsets);
@@ -1949,14 +1959,15 @@ angle::Result ProgramExecutableVk::updateUniformsAndXfbDescriptorSet(
     const vk::WriteDescriptorDescs &writeDescriptorDescs,
     vk::BufferHelper *defaultUniformBuffer,
     vk::DescriptorSetDescBuilder *uniformsAndXfbDesc,
-    vk::SharedDescriptorSetCacheKey *sharedCacheKeyOut)
+    vk::SharedDescriptorSetCacheKey *sharedCacheKeyOut,
+    std::string *logStringOut)
 {
     mCurrentDefaultUniformBufferSerial =
         defaultUniformBuffer ? defaultUniformBuffer->getBufferSerial() : vk::kInvalidBufferSerial;
 
     return getOrAllocateDescriptorSet(context, currentFrame, updateBuilder, *uniformsAndXfbDesc,
                                       writeDescriptorDescs, DescriptorSetIndex::UniformsAndXfb,
-                                      sharedCacheKeyOut);
+                                      sharedCacheKeyOut, logStringOut);
 }
 
 angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
@@ -1987,10 +1998,13 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
         if (newSharedCacheKey)
         {
             ASSERT(newSharedCacheKey->valid());
+
+            uint32_t sizeBefore = updateBuilder->getWriteDescriptorSetsTotalSize();
             ANGLE_TRY(UpdateFullTexturesDescriptorSet(
                 context, mVariableInfoMap, mTextureWriteDescriptorDescs, updateBuilder,
                 *mExecutable, textures, samplers,
                 mDescriptorSets[DescriptorSetIndex::Texture]->getDescriptorSet()));
+            uint32_t sizeAfter = updateBuilder->getWriteDescriptorSetsTotalSize();
 
             const gl::ActiveTextureMask &activeTextureMask = mExecutable->getActiveSamplersMask();
             for (size_t textureUnit : activeTextureMask)
@@ -1998,6 +2012,12 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
                 ASSERT(textures[textureUnit] != nullptr);
                 textures[textureUnit]->onNewDescriptorSet(newSharedCacheKey);
             }
+
+            std::ostringstream out;
+            updateBuilder->log(out, sizeAfter - sizeBefore, true);
+            // WARN() << out.str();
+            mDynamicDescriptorPools[DescriptorSetIndex::Texture]->addLogString(newSharedCacheKey,
+                                                                               out.str());
         }
     }
     else
@@ -2185,12 +2205,14 @@ angle::Result ProgramExecutableVk::updateUniforms(vk::Context *context,
             mExecutable->hasTransformFeedbackOutput() ? transformFeedbackVk : nullptr);
 
         vk::SharedDescriptorSetCacheKey newSharedCacheKey;
-        ANGLE_TRY(updateUniformsAndXfbDescriptorSet(context, currentFrame, updateBuilder,
-                                                    writeDescriptorDescs, defaultUniformBuffer,
-                                                    &uniformsAndXfbDesc, &newSharedCacheKey));
+        std::string logString;
+        ANGLE_TRY(updateUniformsAndXfbDescriptorSet(
+            context, currentFrame, updateBuilder, writeDescriptorDescs, defaultUniformBuffer,
+            &uniformsAndXfbDesc, &newSharedCacheKey, &logString));
         if (newSharedCacheKey)
         {
-            defaultUniformBuffer->getBufferBlock()->onNewDescriptorSet(newSharedCacheKey);
+            defaultUniformBuffer->getBufferBlock()->onNewDescriptorSet(newSharedCacheKey,
+                                                                       logString);
             if (mExecutable->hasTransformFeedbackOutput() &&
                 context->getFeatures().emulateTransformFeedback.enabled)
             {
