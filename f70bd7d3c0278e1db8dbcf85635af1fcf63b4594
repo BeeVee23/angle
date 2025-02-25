@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "abc7b948_e33699a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-25T02:06:34Z",
+      "side": 1,
+      "message": "I created a ticket b/398956813 and set that as the Bug number.",
+      "parentUuid": "517cef54_d122c04a",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "f70bd7d3c0278e1db8dbcf85635af1fcf63b4594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0fb3dc5c_2d32a53d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
