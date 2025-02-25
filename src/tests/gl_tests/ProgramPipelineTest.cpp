@@ -2302,6 +2302,18 @@ void main()
     EXPECT_GL_NO_ERROR();
 }
 
+// Test that glGetProgramPipelineInfoLog works in special cases.
+TEST_P(ProgramPipelineTest31, PipelineLogTest)
+{
+    GLuint pipeline;
+    glGenProgramPipelines(1, &pipeline);
+    glBindProgramPipeline(pipeline);
+    glGetProgramPipelineInfoLog(pipeline, 0, NULL, NULL);
+    EXPECT_GL_NO_ERROR();
+    glDeleteProgramPipelines(1, &pipeline);
+    EXPECT_GL_NO_ERROR();
+}
+
 class ProgramPipelineTest32 : public ProgramPipelineTest
 {
   protected:
