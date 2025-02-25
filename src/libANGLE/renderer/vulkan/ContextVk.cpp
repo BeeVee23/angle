@@ -813,7 +813,8 @@ void UpdateImagesWithSharedCacheKey(const gl::ActiveTextureArray<TextureVk *> &a
 
 void UpdateBufferWithSharedCacheKey(const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding,
                                     VkDescriptorType descriptorType,
-                                    const vk::SharedDescriptorSetCacheKey &sharedCacheKey)
+                                    const vk::SharedDescriptorSetCacheKey &sharedCacheKey,
+                                    const std::string &logString)
 {
     if (bufferBinding.get() != nullptr)
     {
@@ -824,7 +825,7 @@ void UpdateBufferWithSharedCacheKey(const gl::OffsetBindingPointer<gl::Buffer> &
         vk::BufferHelper &bufferHelper = bufferVk->getBuffer();
         if (vk::IsDynamicDescriptor(descriptorType))
         {
-            bufferHelper.getBufferBlock()->onNewDescriptorSet(sharedCacheKey);
+            bufferHelper.getBufferBlock()->onNewDescriptorSet(sharedCacheKey, logString);
         }
         else
         {
@@ -2939,15 +2940,17 @@ angle::Result ContextVk::handleDirtyShaderResourcesImpl(CommandBufferHelperT *co
     mDeferredMemoryBarriers = 0;
 
     vk::SharedDescriptorSetCacheKey newSharedCacheKey;
+    std::string logString;
     ANGLE_TRY(executableVk->updateShaderResourcesDescriptorSet(
         this, getCurrentFrameCount(), mShareGroupVk->getUpdateDescriptorSetsBuilder(),
-        mShaderBufferWriteDescriptorDescs, mShaderBuffersDescriptorDesc, &newSharedCacheKey));
+        mShaderBufferWriteDescriptorDescs, mShaderBuffersDescriptorDesc, &newSharedCacheKey,
+        &logString));
 
     if (newSharedCacheKey)
     {
         // A new cache entry has been created. We record this cache key in the images and buffers so
         // that the descriptorSet cache can be destroyed when buffer/image is destroyed.
-        updateShaderResourcesWithSharedCacheKey(newSharedCacheKey);
+        updateShaderResourcesWithSharedCacheKey(newSharedCacheKey, logString);
     }
 
     // Record usage of storage buffers and images in the command buffer to aid handling of
@@ -2997,16 +3000,18 @@ angle::Result ContextVk::handleDirtyUniformBuffersImpl(CommandBufferT *commandBu
     }
 
     vk::SharedDescriptorSetCacheKey newSharedCacheKey;
+    std::string logString;
     ANGLE_TRY(executableVk->updateShaderResourcesDescriptorSet(
         this, getCurrentFrameCount(), mShareGroupVk->getUpdateDescriptorSetsBuilder(),
-        mShaderBufferWriteDescriptorDescs, mShaderBuffersDescriptorDesc, &newSharedCacheKey));
+        mShaderBufferWriteDescriptorDescs, mShaderBuffersDescriptorDesc, &newSharedCacheKey,
+        &logString));
 
     if (newSharedCacheKey)
     {
         // A new cache entry has been created. We record this cache key in the images and
         // buffers so that the descriptorSet cache can be destroyed when buffer/image is
         // destroyed.
-        updateShaderResourcesWithSharedCacheKey(newSharedCacheKey);
+        updateShaderResourcesWithSharedCacheKey(newSharedCacheKey, logString);
     }
 
     return angle::Result::Continue;
@@ -3066,15 +3071,18 @@ angle::Result ContextVk::handleDirtyGraphicsTransformFeedbackBuffersEmulation(
         mState.isTransformFeedbackActiveUnpaused(), transformFeedbackVk);
 
     vk::SharedDescriptorSetCacheKey newSharedCacheKey;
+    std::string logString;
     ANGLE_TRY(executableVk->updateUniformsAndXfbDescriptorSet(
         this, getCurrentFrameCount(), mShareGroupVk->getUpdateDescriptorSetsBuilder(),
-        writeDescriptorDescs, currentUniformBuffer, &uniformsAndXfbDesc, &newSharedCacheKey));
+        writeDescriptorDescs, currentUniformBuffer, &uniformsAndXfbDesc, &newSharedCacheKey,
+        &logString));
 
     if (newSharedCacheKey)
     {
         if (currentUniformBuffer)
         {
-            currentUniformBuffer->getBufferBlock()->onNewDescriptorSet(newSharedCacheKey);
+            currentUniformBuffer->getBufferBlock()->onNewDescriptorSet(newSharedCacheKey,
+                                                                       logString);
         }
         transformFeedbackVk->onNewDescriptorSet(*executable, newSharedCacheKey);
     }
@@ -6523,7 +6531,8 @@ angle::Result ContextVk::invalidateCurrentShaderUniformBuffers(gl::Command comma
 }
 
 void ContextVk::updateShaderResourcesWithSharedCacheKey(
-    const vk::SharedDescriptorSetCacheKey &sharedCacheKey)
+    const vk::SharedDescriptorSetCacheKey &sharedCacheKey,
+    const std::string &logString)
 {
     const gl::ProgramExecutable *executable = mState.getProgramExecutable();
     ProgramExecutableVk *executableVk       = vk::GetImpl(executable);
@@ -6536,7 +6545,7 @@ void ContextVk::updateShaderResourcesWithSharedCacheKey(
             const GLuint binding = executable->getUniformBlockBinding(bufferIndex);
             UpdateBufferWithSharedCacheKey(mState.getOffsetBindingPointerUniformBuffers()[binding],
                                            executableVk->getUniformBufferDescriptorType(),
-                                           sharedCacheKey);
+                                           sharedCacheKey, logString);
         }
     }
     if (executable->hasStorageBuffers())
@@ -6547,7 +6556,7 @@ void ContextVk::updateShaderResourcesWithSharedCacheKey(
             const GLuint binding = executable->getShaderStorageBlockBinding(bufferIndex);
             UpdateBufferWithSharedCacheKey(
                 mState.getOffsetBindingPointerShaderStorageBuffers()[binding],
-                executableVk->getStorageBufferDescriptorType(), sharedCacheKey);
+                executableVk->getStorageBufferDescriptorType(), sharedCacheKey, logString);
         }
     }
     if (executable->hasAtomicCounterBuffers())
@@ -6558,7 +6567,7 @@ void ContextVk::updateShaderResourcesWithSharedCacheKey(
             const GLuint binding = executable->getAtomicCounterBufferBinding(bufferIndex);
             UpdateBufferWithSharedCacheKey(
                 mState.getOffsetBindingPointerAtomicCounterBuffers()[binding],
-                executableVk->getAtomicCounterBufferDescriptorType(), sharedCacheKey);
+                executableVk->getAtomicCounterBufferDescriptorType(), sharedCacheKey, logString);
         }
     }
     if (executable->hasImages())

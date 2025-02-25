@@ -26,7 +26,9 @@ BufferBlock::BufferBlock()
       mMemoryAllocationType(MemoryAllocationType::InvalidEnum),
       mMemoryTypeIndex(kInvalidMemoryTypeIndex),
       mMappedMemory(nullptr)
-{}
+{
+    mLogged = false;
+}
 
 BufferBlock::BufferBlock(BufferBlock &&other)
     : mVirtualBlock(std::move(other.mVirtualBlock)),
