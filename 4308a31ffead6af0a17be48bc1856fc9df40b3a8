@@ -34,6 +34,24 @@
       "parentUuid": "fc7eaae3_09060e8a",
       "revId": "4308a31ffead6af0a17be48bc1856fc9df40b3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16ded73_b9570c6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-02-25T17:05:46Z",
+      "side": 1,
+      "message": "Fair should\u0027ve done that. For what\u0027s different, see ```third_party/clspv/gn/build/BUILD.gn```",
+      "parentUuid": "4d34a847_621ea752",
+      "revId": "4308a31ffead6af0a17be48bc1856fc9df40b3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
