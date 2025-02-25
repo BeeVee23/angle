@@ -100,74 +100,74 @@ enum class ImageLayout
     // PackedAttachmentOpsDesc.
 
     // Color (Write):
-    ColorWrite,
+    ColorWrite = 1,
     // Used only with dynamic rendering, because it needs a different VkImageLayout
-    ColorWriteAndInput,
-    MSRTTEmulationColorUnresolveAndResolve,
+    ColorWriteAndInput                     = 2,
+    MSRTTEmulationColorUnresolveAndResolve = 3,
 
     // Depth (Write), Stencil (Write)
-    DepthWriteStencilWrite,
+    DepthWriteStencilWrite = 4,
     // Used only with dynamic rendering, because it needs a different VkImageLayout.  For
     // simplicity, depth/stencil attachments when used as input attachments don't attempt to
     // distinguish read-only aspects.  That's only useful for supporting feedback loops, but if an
     // application is reading depth or stencil through an input attachment, it's safe to assume they
     // wouldn't be accessing the other aspect through a sampler!
-    DepthStencilWriteAndInput,
+    DepthStencilWriteAndInput = 5,
 
     // Depth (Write), Stencil (Read)
-    DepthWriteStencilRead,
-    DepthWriteStencilReadFragmentShaderStencilRead,
-    DepthWriteStencilReadAllShadersStencilRead,
+    DepthWriteStencilRead                          = 6,
+    DepthWriteStencilReadFragmentShaderStencilRead = 7,
+    DepthWriteStencilReadAllShadersStencilRead     = 8,
 
     // Depth (Read), Stencil (Write)
-    DepthReadStencilWrite,
-    DepthReadStencilWriteFragmentShaderDepthRead,
-    DepthReadStencilWriteAllShadersDepthRead,
+    DepthReadStencilWrite                        = 9,
+    DepthReadStencilWriteFragmentShaderDepthRead = 10,
+    DepthReadStencilWriteAllShadersDepthRead     = 11,
 
     // Depth (Read), Stencil (Read)
-    DepthReadStencilRead,
-    DepthReadStencilReadFragmentShaderRead,
-    DepthReadStencilReadAllShadersRead,
+    DepthReadStencilRead                   = 12,
+    DepthReadStencilReadFragmentShaderRead = 13,
+    DepthReadStencilReadAllShadersRead     = 14,
 
     // The GENERAL layout is used when there's a feedback loop.  For depth/stencil it doesn't matter
     // which aspect is participating in feedback and whether the other aspect is read-only.
-    ColorWriteFragmentShaderFeedback,
-    ColorWriteAllShadersFeedback,
-    DepthStencilFragmentShaderFeedback,
-    DepthStencilAllShadersFeedback,
+    ColorWriteFragmentShaderFeedback   = 15,
+    ColorWriteAllShadersFeedback       = 16,
+    DepthStencilFragmentShaderFeedback = 17,
+    DepthStencilAllShadersFeedback     = 18,
 
     // Depth/stencil resolve is special because it uses the _color_ output stage and mask
-    DepthStencilResolve,
-    MSRTTEmulationDepthStencilUnresolveAndResolve,
+    DepthStencilResolve                           = 19,
+    MSRTTEmulationDepthStencilUnresolveAndResolve = 20,
 
-    Present,
-    SharedPresent,
+    Present       = 21,
+    SharedPresent = 22,
     // The rest of the layouts.
-    ExternalPreInitialized,
-    ExternalShadersReadOnly,
-    ExternalShadersWrite,
-    ForeignAccess,
-    TransferSrc,
-    TransferDst,
-    TransferSrcDst,
+    ExternalPreInitialized  = 23,
+    ExternalShadersReadOnly = 24,
+    ExternalShadersWrite    = 25,
+    ForeignAccess           = 26,
+    TransferSrc             = 27,
+    TransferDst             = 28,
+    TransferSrcDst          = 29,
     // Used when the image is transitioned on the host for use by host image copy
-    HostCopy,
-    VertexShaderReadOnly,
-    VertexShaderWrite,
+    HostCopy             = 30,
+    VertexShaderReadOnly = 31,
+    VertexShaderWrite    = 32,
     // PreFragment == Vertex, Tessellation and Geometry stages
-    PreFragmentShadersReadOnly,
-    PreFragmentShadersWrite,
-    FragmentShadingRateAttachmentReadOnly,
-    FragmentShaderReadOnly,
-    FragmentShaderWrite,
-    ComputeShaderReadOnly,
-    ComputeShaderWrite,
-    AllGraphicsShadersReadOnly,
-    AllGraphicsShadersWrite,
-    TransferDstAndComputeWrite,
+    PreFragmentShadersReadOnly            = 33,
+    PreFragmentShadersWrite               = 34,
+    FragmentShadingRateAttachmentReadOnly = 35,
+    FragmentShaderReadOnly                = 36,
+    FragmentShaderWrite                   = 37,
+    ComputeShaderReadOnly                 = 38,
+    ComputeShaderWrite                    = 39,
+    AllGraphicsShadersReadOnly            = 40,
+    AllGraphicsShadersWrite               = 41,
+    TransferDstAndComputeWrite            = 42,
 
-    InvalidEnum,
-    EnumCount = InvalidEnum,
+    InvalidEnum = 43,
+    EnumCount   = InvalidEnum,
 };
 
 VkImageCreateFlags GetImageCreateFlags(gl::TextureType textureType);
@@ -492,6 +492,8 @@ class DynamicDescriptorPool final : angle::NonCopyable
     static void SetMaxSetsPerPoolForTesting(uint32_t maxSetsPerPool);
     static uint32_t GetMaxSetsPerPoolMultiplierForTesting();
     static void SetMaxSetsPerPoolMultiplierForTesting(uint32_t maxSetsPerPool);
+    void addLogString(const SharedDescriptorSetCacheKey &sharedCacheKey,
+                      const std::string &logString);
 
   private:
     angle::Result allocateNewPool(ErrorContext *context);
@@ -518,6 +520,7 @@ class DynamicDescriptorPool final : angle::NonCopyable
     {
         SharedDescriptorSetCacheKey sharedCacheKey;
         DescriptorSetPointer descriptorSet;
+        std::string logString;
     };
     using DescriptorSetLRUList         = std::list<DescriptorSetLRUEntry>;
     using DescriptorSetLRUListIterator = DescriptorSetLRUList::iterator;

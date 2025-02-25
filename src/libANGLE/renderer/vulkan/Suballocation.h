@@ -84,9 +84,18 @@ class BufferBlock final : angle::NonCopyable
     int32_t getAndIncrementEmptyCounter();
     void calculateStats(vma::StatInfo *pStatInfo) const;
 
-    void onNewDescriptorSet(const SharedDescriptorSetCacheKey &sharedCacheKey)
+    void onNewDescriptorSet(const SharedDescriptorSetCacheKey &sharedCacheKey,
+                            const std::string &logString)
     {
-        mDescriptorSetCacheManager.addKey(sharedCacheKey);
+        mDescriptorSetCacheManager.addKey(sharedCacheKey, logString);
+        if (mDescriptorSetCacheManager.size() > 6400)
+        {
+            ALOG("BufferBlock:%p, size:%u", this,
+                 static_cast<uint32_t>(mDescriptorSetCacheManager.size()));
+            std::ostringstream out;
+            mDescriptorSetCacheManager.log(out);
+            // ALOG("%s", out.str().c_str());
+        }
     }
     void releaseAllCachedDescriptorSetCacheKeys(Renderer *renderer)
     {

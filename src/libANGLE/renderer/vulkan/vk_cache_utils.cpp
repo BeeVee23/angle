@@ -6301,10 +6301,7 @@ void DescriptorSetDesc::updateDescriptorSet(Renderer *renderer,
                         mDescriptorInfos[infoDescIndex + arrayElement];
                     VkDescriptorImageInfo &imageInfo = writeImages[arrayElement];
 
-                    ImageLayout imageLayout = static_cast<ImageLayout>(infoDesc.imageLayoutOrRange);
-
-                    imageInfo.imageLayout =
-                        ConvertImageLayoutToVkImageLayout(renderer, imageLayout);
+                    imageInfo.imageLayout = static_cast<VkImageLayout>(infoDesc.imageLayoutOrRange);
                     imageInfo.imageView = handles[infoDescIndex + arrayElement].imageView;
                     imageInfo.sampler   = handles[infoDescIndex + arrayElement].sampler;
                 }
@@ -6461,6 +6458,7 @@ void DescriptorSetDescBuilder::updatePreCacheActiveTextures(
     const gl::ActiveTextureArray<TextureVk *> &textures,
     const gl::SamplerBindingVector &samplers)
 {
+    Renderer *renderer                                     = context->getRenderer();
     const std::vector<gl::SamplerBinding> &samplerBindings = executable.getSamplerBindings();
     const gl::ActiveTextureMask &activeTextures            = executable.getActiveSamplersMask();
     const ProgramExecutableVk *executableVk                = vk::GetImpl(&executable);
@@ -6526,7 +6524,7 @@ void DescriptorSetDescBuilder::updatePreCacheActiveTextures(
                     textureVk->getImageViewSubresourceSerial(
                         samplerState, samplerUniform.isTexelFetchStaticUse());
 
-                ImageLayout imageLayout = textureVk->getImage().getCurrentImageLayout();
+                VkImageLayout imageLayout = textureVk->getImage().getCurrentLayout(renderer);
                 SetBitField(infoDesc.imageLayoutOrRange, imageLayout);
                 infoDesc.imageViewSerialOrOffset = imageViewSerial.viewSerial.getValue();
                 infoDesc.samplerOrBufferSerial   = samplerHelper.getSamplerSerial().getValue();
@@ -6927,8 +6925,9 @@ angle::Result DescriptorSetDescBuilder::updateImages(
                 // Note: binding.access is unused because it is implied by the shader.
 
                 DescriptorInfoDesc &infoDesc = mDesc.getInfoDesc(infoIndex);
-                SetBitField(infoDesc.imageLayoutOrRange, image->getCurrentImageLayout());
-                memcpy(&infoDesc.imageSubresourceRange, &serial.subresource, sizeof(uint32_t));
+                SetBitField(infoDesc.imageLayoutOrRange, image->getCurrentLayout(renderer));
+                // memcpy(&infoDesc.imageSubresourceRange, &serial.subresource, sizeof(uint32_t));
+                infoDesc.imageSubresourceRange   = 0;
                 infoDesc.imageViewSerialOrOffset = serial.viewSerial.getValue();
                 infoDesc.samplerOrBufferSerial   = 0;
 
@@ -7045,7 +7044,8 @@ void DescriptorSetDescBuilder::updateInputAttachment(
     DescriptorInfoDesc &infoDesc = mDesc.getInfoDesc(infoIndex);
 
     // The serial is not totally precise.
-    SetBitField(infoDesc.imageLayoutOrRange, layout);
+    VkImageLayout imageLayout = ConvertImageLayoutToVkImageLayout(context->getRenderer(), layout);
+    SetBitField(infoDesc.imageLayoutOrRange, imageLayout);
     infoDesc.imageViewSerialOrOffset = serial.viewSerial.getValue();
     memcpy(&infoDesc.imageSubresourceRange, &serial.subresource, sizeof(uint32_t));
     infoDesc.samplerOrBufferSerial = 0;
@@ -7228,6 +7228,75 @@ bool SharedCacheKeyManager<SharedCacheKeyT>::allValidEntriesAreCached(ContextVk 
     return true;
 }
 
+template <class SharedCacheKeyT>
+void SharedCacheKeyManager<SharedCacheKeyT>::addKey(const SharedCacheKeyT &key,
+                                                    const std::string &logString)
+{
+    // Search for available slots and use that if any
+    size_t slot = 0;
+    for (SlotBitMask &emptyBits : mEmptySlotBits)
+    {
+        if (emptyBits.any())
+        {
+            slot += emptyBits.first();
+            SharedCacheKeyT &sharedCacheKey = mSharedCacheKeys[slot];
+            ASSERT(!sharedCacheKey->valid());
+            sharedCacheKey = key;
+            emptyBits.reset(slot % kSlotBitCount);
+            mLogString[slot] = logString;
+            return;
+        }
+        slot += kSlotBitCount;
+    }
+
+    // Some cached entries may have been released. Try to update and use any available slot if any.
+    slot = updateEmptySlotBits();
+    if (slot != kInvalidSlot)
+    {
+        SharedCacheKeyT &sharedCacheKey = mSharedCacheKeys[slot];
+        ASSERT(!sharedCacheKey->valid());
+        sharedCacheKey         = key;
+        SlotBitMask &emptyBits = mEmptySlotBits[slot / kSlotBitCount];
+        emptyBits.reset(slot % kSlotBitCount);
+        mLogString[slot] = logString;
+        return;
+    }
+
+    // No slot available, expand mSharedCacheKeys
+    ASSERT(mSharedCacheKeys.size() == mEmptySlotBits.size() * kSlotBitCount);
+    if (!mEmptySlotBits.empty())
+    {
+        // On first insertion, let std::vector allocate a single entry for minimal memory overhead,
+        // since this is the most common usage case. If that exceeds, reserve a larger chunk to
+        // avoid storage reallocation for efficiency (enough storage enough for 512 cache entries).
+        mEmptySlotBits.reserve(8);
+    }
+    mEmptySlotBits.emplace_back(0xFFFFFFFE);
+    mSharedCacheKeys.emplace_back(key);
+    mLogString.emplace_back(logString);
+    while (mSharedCacheKeys.size() < mEmptySlotBits.size() * kSlotBitCount)
+    {
+        mSharedCacheKeys.emplace_back();
+        mLogString.emplace_back(std::string());
+        SharedCacheKeyT &sharedCacheKey = mSharedCacheKeys.back();
+        // Insert an empty cache key so that sharedCacheKey will not be null.
+        MakeInvalidCachedObject(&sharedCacheKey);
+        ASSERT(!sharedCacheKey->valid());
+    }
+}
+
+template <class SharedCacheKeyT>
+void SharedCacheKeyManager<SharedCacheKeyT>::log(std::ostringstream &out) const
+{
+    ASSERT(mSharedCacheKeys.size() == mLogString.size());
+    for (size_t i = 0; i < mLogString.size(); i++)
+    {
+        std::ostringstream os;
+        os << mLogString[i];
+        ALOG("%s", os.str().c_str());
+    }
+}
+
 // Explict instantiate for FramebufferCacheManager
 template class SharedCacheKeyManager<SharedFramebufferCacheKey>;
 // Explict instantiate for DescriptorSetCacheManager
@@ -7305,7 +7374,7 @@ T *UpdateDescriptorSetsBuilder::DescriptorInfoAllocator<T>::allocate(uint32_t co
     size_t newSize = oldSize + count;
     if (newSize <= mCurrentVector->capacity())
     {
-        (*mCurrentVector).resize(newSize);
+        mCurrentVector->resize(newSize);
         mTotalSize += count;
         return &(*mCurrentVector)[oldSize];
     }
@@ -7338,6 +7407,78 @@ uint32_t UpdateDescriptorSetsBuilder::WriteDescriptorSetAllocator::updateDescrip
         }
     }
     return mTotalSize;
+}
+
+// Walk backwards and dump out the last "count" VkWriteDescriptorSet
+void UpdateDescriptorSetsBuilder::WriteDescriptorSetAllocator::log(std::ostringstream &out,
+                                                                   uint32_t count,
+                                                                   bool hideDescriptorSet) const
+{
+    ASSERT(mTotalSize >= count);
+
+    uint32_t index = 0, indexStart = mTotalSize - count;
+    out << "WriteDescriptorSets[" << count << "]={";
+    for (auto pCurrentVector = mDescriptorInfos.cbegin(); pCurrentVector != mDescriptorInfos.cend();
+         ++pCurrentVector)
+    {
+        for (auto pWriteDescriptorSet = pCurrentVector->cbegin();
+             pWriteDescriptorSet != pCurrentVector->cend(); ++pWriteDescriptorSet, ++index)
+        {
+            if (index < indexStart)
+            {
+                continue;
+            }
+
+            const VkWriteDescriptorSet &writeDescriptorSet = *pWriteDescriptorSet;
+
+            out << "{" << writeDescriptorSet.descriptorCount << ","
+                << writeDescriptorSet.descriptorType << "," << writeDescriptorSet.dstArrayElement
+                << "," << writeDescriptorSet.dstBinding;
+            if (hideDescriptorSet)
+            {
+                out << "}";
+            }
+            else
+            {
+                out << "," << writeDescriptorSet.dstSet << "}";
+            }
+
+            if (writeDescriptorSet.pBufferInfo != nullptr)
+            {
+                const VkDescriptorBufferInfo *pBufferInfo = writeDescriptorSet.pBufferInfo;
+                out << " pBufferInfo:{";
+                for (uint32_t j = 0; j < writeDescriptorSet.descriptorCount; j++)
+                {
+                    out << "{" << pBufferInfo[j].buffer << "," << pBufferInfo[j].offset << ","
+                        << pBufferInfo[j].range << "}";
+                }
+                out << "}";
+            }
+
+            if (writeDescriptorSet.pImageInfo != nullptr)
+            {
+                const VkDescriptorImageInfo *pImageInfo = writeDescriptorSet.pImageInfo;
+                out << " pImageInfo:{";
+                for (uint32_t j = 0; j < writeDescriptorSet.descriptorCount; j++)
+                {
+                    out << "{" << pImageInfo[j].imageLayout << "," << pImageInfo[j].imageView << ","
+                        << pImageInfo[j].sampler << "}";
+                }
+                out << "}";
+            }
+
+            if (writeDescriptorSet.pTexelBufferView != nullptr)
+            {
+                const VkBufferView *pTexelBufferView = writeDescriptorSet.pTexelBufferView;
+                out << " pTexelBufferView:{";
+                for (uint32_t j = 0; j < writeDescriptorSet.descriptorCount; j++)
+                {
+                    out << "{" << pTexelBufferView[j] << "}";
+                }
+                out << "}";
+            }
+        }
+    }
 }
 
 uint32_t UpdateDescriptorSetsBuilder::flushDescriptorSetUpdates(VkDevice device)
