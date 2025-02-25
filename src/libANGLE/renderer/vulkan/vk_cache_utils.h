@@ -3005,6 +3005,12 @@ class UpdateDescriptorSetsBuilder final : angle::NonCopyable
     // Returns the number of written descriptor sets.
     uint32_t flushDescriptorSetUpdates(VkDevice device);
 
+    void log(std::ostringstream &out, uint32_t count, bool hideDescriptorSet) const
+    {
+        mWriteDescriptorSets.log(out, count, hideDescriptorSet);
+    }
+    uint32_t getWriteDescriptorSetsTotalSize() const { return mWriteDescriptorSets.getTotalSize(); }
+
   private:
     // Manage the storage for VkDescriptorBufferInfo and VkDescriptorImageInfo. The storage is not
     // required to be continuous, but the requested allocation from allocate() call must be
@@ -3035,6 +3041,8 @@ class UpdateDescriptorSetsBuilder final : angle::NonCopyable
 
         bool empty() const { return mTotalSize == 0; }
 
+        uint32_t getTotalSize() const { return mTotalSize; }
+
       protected:
         uint32_t mVectorCapacity = 16;
         std::deque<std::vector<T>> mDescriptorInfos;
@@ -3046,6 +3054,7 @@ class UpdateDescriptorSetsBuilder final : angle::NonCopyable
     {
       public:
         uint32_t updateDescriptorSets(VkDevice device) const;
+        void log(std::ostringstream &out, uint32_t count, bool hideDescriptorSet) const;
     };
 
     DescriptorInfoAllocator<VkDescriptorBufferInfo> mDescriptorBufferInfos;
