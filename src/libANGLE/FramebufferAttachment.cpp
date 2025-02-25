@@ -172,12 +172,12 @@ GLuint FramebufferAttachment::getStencilSize() const
 
 GLenum FramebufferAttachment::getComponentType() const
 {
-    return getFormat().info->componentType;
+    return getSize().empty() ? GL_NONE : getFormat().info->componentType;
 }
 
 GLenum FramebufferAttachment::getColorEncoding() const
 {
-    return getFormat().info->colorEncoding;
+    return getSize().empty() ? GL_LINEAR : getFormat().info->colorEncoding;
 }
 
 GLuint FramebufferAttachment::id() const
