@@ -16,6 +16,24 @@
       "message": "Android presubmit is failing with this change: https://android-review.git.corp.google.com/c/platform/external/angle/+/3506755.\n\nPresubmit with this change: https://android-build.corp.google.com/abtd/run/L23600030009898250/?referrer\u003demail (failed with flakiness)\n\nPresubmit without this change: https://android-build.corp.google.com/abtd/run/L90900030009844441/?referrer\u003demail (passed)",
       "revId": "91fe334eadd279746e06367142de6e8d9f8d00ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10223ad4_9fa07579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-25T17:07:18Z",
+      "side": 1,
+      "message": "Edit the link of the test run without this change: https://android-build.corp.google.com/abtd/run/L78400030009846442/?referrer\u003demail (passed).",
+      "parentUuid": "d986e01a_992c23ea",
+      "revId": "91fe334eadd279746e06367142de6e8d9f8d00ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
