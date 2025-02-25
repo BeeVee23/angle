@@ -1898,6 +1898,10 @@ angle::Result ProgramExecutableVk::getOrAllocateDescriptorSet(
             // Cache miss. A new cache entry has been created.
             descriptorSetDesc.updateDescriptorSet(renderer, writeDescriptorDescs, updateBuilder,
                                                   mDescriptorSets[setIndex]->getDescriptorSet());
+
+            std::ostringstream out;
+            updateBuilder->log(out, static_cast<uint32_t>(writeDescriptorDescs.size()));
+            WARN() << out.str();
         }
     }
     else
@@ -1998,6 +2002,10 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
                 ASSERT(textures[textureUnit] != nullptr);
                 textures[textureUnit]->onNewDescriptorSet(newSharedCacheKey);
             }
+
+            std::ostringstream out;
+            updateBuilder->log(out, static_cast<uint32_t>(mTextureWriteDescriptorDescs.size()));
+            WARN() << out.str();
         }
     }
     else

@@ -7279,7 +7279,7 @@ T *UpdateDescriptorSetsBuilder::DescriptorInfoAllocator<T>::allocate(uint32_t co
     size_t newSize = oldSize + count;
     if (newSize <= mCurrentVector->capacity())
     {
-        (*mCurrentVector).resize(newSize);
+        mCurrentVector->resize(newSize);
         mTotalSize += count;
         return &(*mCurrentVector)[oldSize];
     }
@@ -7312,6 +7312,69 @@ uint32_t UpdateDescriptorSetsBuilder::WriteDescriptorSetAllocator::updateDescrip
         }
     }
     return mTotalSize;
+}
+
+// Walk backwards and dump out the last "count" VkWriteDescriptorSet
+void UpdateDescriptorSetsBuilder::WriteDescriptorSetAllocator::log(std::ostringstream &out,
+                                                                   uint32_t count) const
+{
+    ASSERT(mTotalSize >= count);
+
+    uint32_t index = 0, indexStart = mTotalSize - count;
+    out << "WriteDescriptorSets[" << count << "]={";
+    for (auto pCurrentVector = mDescriptorInfos.cbegin(); pCurrentVector != mDescriptorInfos.cend();
+         ++pCurrentVector)
+    {
+        for (auto pWriteDescriptorSet = pCurrentVector->cbegin();
+             pWriteDescriptorSet != pCurrentVector->cend(); ++pWriteDescriptorSet, ++index)
+        {
+            if (index < indexStart)
+            {
+                continue;
+            }
+
+            const VkWriteDescriptorSet &writeDescriptorSet = *pWriteDescriptorSet;
+
+            out << "{" << writeDescriptorSet.descriptorCount << ","
+                << writeDescriptorSet.descriptorType << "," << writeDescriptorSet.dstArrayElement
+                << "," << writeDescriptorSet.dstBinding << "," << writeDescriptorSet.dstSet << "}";
+
+            if (writeDescriptorSet.pBufferInfo != nullptr)
+            {
+                const VkDescriptorBufferInfo *pBufferInfo = writeDescriptorSet.pBufferInfo;
+                out << " pBufferInfo:{";
+                for (uint32_t j = 0; j < writeDescriptorSet.descriptorCount; j++)
+                {
+                    out << "{" << pBufferInfo[j].buffer << "," << pBufferInfo[j].offset << ","
+                        << pBufferInfo[j].range << "}";
+                }
+                out << "}";
+            }
+
+            if (writeDescriptorSet.pImageInfo != nullptr)
+            {
+                const VkDescriptorImageInfo *pImageInfo = writeDescriptorSet.pImageInfo;
+                out << " pImageInfo:{";
+                for (uint32_t j = 0; j < writeDescriptorSet.descriptorCount; j++)
+                {
+                    out << "{" << pImageInfo[j].imageLayout << "," << pImageInfo[j].imageView << ","
+                        << pImageInfo[j].sampler << "}";
+                }
+                out << "}";
+            }
+
+            if (writeDescriptorSet.pTexelBufferView != nullptr)
+            {
+                const VkBufferView *pTexelBufferView = writeDescriptorSet.pTexelBufferView;
+                out << " pTexelBufferView:{";
+                for (uint32_t j = 0; j < writeDescriptorSet.descriptorCount; j++)
+                {
+                    out << "{" << pTexelBufferView[j] << "}";
+                }
+                out << "}";
+            }
+        }
+    }
 }
 
 uint32_t UpdateDescriptorSetsBuilder::flushDescriptorSetUpdates(VkDevice device)
