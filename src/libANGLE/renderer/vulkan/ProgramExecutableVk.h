@@ -228,7 +228,8 @@ class ProgramExecutableVk : public ProgramExecutableImpl
         UpdateDescriptorSetsBuilder *updateBuilder,
         const vk::WriteDescriptorDescs &writeDescriptorDescs,
         const vk::DescriptorSetDescBuilder &shaderResourcesDesc,
-        vk::SharedDescriptorSetCacheKey *newSharedCacheKeyOut);
+        vk::SharedDescriptorSetCacheKey *newSharedCacheKeyOut,
+        std::string *logStringOut);
 
     angle::Result updateUniformsAndXfbDescriptorSet(
         vk::Context *context,
@@ -237,7 +238,8 @@ class ProgramExecutableVk : public ProgramExecutableImpl
         const vk::WriteDescriptorDescs &writeDescriptorDescs,
         vk::BufferHelper *defaultUniformBuffer,
         vk::DescriptorSetDescBuilder *uniformsAndXfbDesc,
-        vk::SharedDescriptorSetCacheKey *sharedCacheKeyOut);
+        vk::SharedDescriptorSetCacheKey *sharedCacheKeyOut,
+        std::string *logStringOut);
 
     template <typename CommandBufferT>
     angle::Result bindDescriptorSets(vk::ErrorContext *context,
@@ -506,7 +508,8 @@ class ProgramExecutableVk : public ProgramExecutableImpl
                                              const vk::DescriptorSetDescBuilder &descriptorSetDesc,
                                              const vk::WriteDescriptorDescs &writeDescriptorDescs,
                                              DescriptorSetIndex setIndex,
-                                             vk::SharedDescriptorSetCacheKey *newSharedCacheKeyOut);
+                                             vk::SharedDescriptorSetCacheKey *newSharedCacheKeyOut,
+                                             std::string *logStringOut);
 
     // When loading from cache / binary, initialize the pipeline cache with given data.  Otherwise
     // the cache is lazily created as needed.
