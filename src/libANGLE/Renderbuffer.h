@@ -45,6 +45,7 @@ class RenderbufferState final : angle::NonCopyable
     MultisamplingMode getMultisamplingMode() const;
     InitState getInitState() const;
     void setProtectedContent(bool hasProtectedContent);
+    bool getDefaultParameters() const;
 
   private:
     friend class Renderbuffer;
@@ -65,6 +66,9 @@ class RenderbufferState final : angle::NonCopyable
 
     // For robust resource init.
     InitState mInitState;
+
+    // Whether the renderbuffer parameters are default value
+    bool mDefaultParameters;
 };
 
 class Renderbuffer final : public RefCountObject<RenderbufferID>,

@@ -40,7 +40,8 @@ RenderbufferState::RenderbufferState()
       mSamples(0),
       mMultisamplingMode(MultisamplingMode::Regular),
       mHasProtectedContent(false),
-      mInitState(InitState::Initialized)
+      mInitState(InitState::Initialized),
+      mDefaultParameters(true)
 {}
 
 RenderbufferState::~RenderbufferState() {}
@@ -75,6 +76,11 @@ InitState RenderbufferState::getInitState() const
     return mInitState;
 }
 
+bool RenderbufferState::getDefaultParameters() const
+{
+    return mDefaultParameters;
+}
+
 void RenderbufferState::update(GLsizei width,
                                GLsizei height,
                                const Format &format,
@@ -89,6 +95,7 @@ void RenderbufferState::update(GLsizei width,
     mMultisamplingMode   = multisamplingMode;
     mInitState           = initState;
     mHasProtectedContent = false;
+    mDefaultParameters   = false;
 }
 
 void RenderbufferState::setProtectedContent(bool hasProtectedContent)
@@ -272,22 +279,22 @@ MultisamplingMode Renderbuffer::getMultisamplingMode() const
 
 GLuint Renderbuffer::getRedSize() const
 {
-    return mState.mFormat.info->redBits;
+    return mState.getDefaultParameters() ? 0 : mState.mFormat.info->redBits;
 }
 
 GLuint Renderbuffer::getGreenSize() const
 {
-    return mState.mFormat.info->greenBits;
+    return mState.getDefaultParameters() ? 0 : mState.mFormat.info->greenBits;
 }
 
 GLuint Renderbuffer::getBlueSize() const
 {
-    return mState.mFormat.info->blueBits;
+    return mState.getDefaultParameters() ? 0 : mState.mFormat.info->blueBits;
 }
 
 GLuint Renderbuffer::getAlphaSize() const
 {
-    return mState.mFormat.info->alphaBits;
+    return mState.getDefaultParameters() ? 0 : mState.mFormat.info->alphaBits;
 }
 
 GLuint Renderbuffer::getDepthSize() const
