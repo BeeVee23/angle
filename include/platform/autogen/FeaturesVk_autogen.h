@@ -260,6 +260,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo surfaceSizeResolvedAtAcquire = {
+        "surfaceSizeResolvedAtAcquire",
+        FeatureCategory::VulkanWorkarounds,
+        &members,
+    };
+
     FeatureInfo padBuffersToMaxVertexAttribStride = {
         "padBuffersToMaxVertexAttribStride",
         FeatureCategory::VulkanWorkarounds,
