@@ -84,9 +84,19 @@ class BufferBlock final : angle::NonCopyable
     int32_t getAndIncrementEmptyCounter();
     void calculateStats(vma::StatInfo *pStatInfo) const;
 
-    void onNewDescriptorSet(const SharedDescriptorSetCacheKey &sharedCacheKey)
+    void onNewDescriptorSet(const SharedDescriptorSetCacheKey &sharedCacheKey,
+                            const std::string &logString)
     {
-        mDescriptorSetCacheManager.addKey(sharedCacheKey);
+        mDescriptorSetCacheManager.addKey(sharedCacheKey, logString);
+        /*if (mDescriptorSetCacheManager.size() > 6400 && !mLogged)
+        {
+            ALOG("BufferBlock:%p, size:%u", this,
+                 static_cast<uint32_t>(mDescriptorSetCacheManager.size()));
+            std::ostringstream out;
+            mDescriptorSetCacheManager.log(out);
+            // ALOG("%s", out.str().c_str());
+            mLogged = true;
+        }*/
     }
     void releaseAllCachedDescriptorSetCacheKeys(Renderer *renderer)
     {
@@ -122,6 +132,7 @@ class BufferBlock final : angle::NonCopyable
     int32_t mCountRemainsEmpty;
     // Manages the descriptorSet cache that created with this BufferBlock.
     DescriptorSetCacheManager mDescriptorSetCacheManager;
+    bool mLogged;
 };
 using BufferBlockPointer       = std::unique_ptr<BufferBlock>;
 using BufferBlockPointerVector = std::vector<BufferBlockPointer>;
