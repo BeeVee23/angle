@@ -504,10 +504,27 @@ bool IsCompatiblePresentMode(vk::PresentMode mode,
     return std::find(compatibleModes, compatibleModesEnd, vkMode) != compatibleModesEnd;
 }
 
+impl::SurfaceSizeState GetSizeState(const std::atomic<impl::SurfaceSizeState> &sizeState)
+{
+    return sizeState.load(std::memory_order_relaxed);
+}
+
+void SetSizeState(std::atomic<impl::SurfaceSizeState> *sizeState, impl::SurfaceSizeState value)
+{
+    sizeState->store(value, std::memory_order_relaxed);
+}
+
+// VK_SUBOPTIMAL_KHR is ok since we still have an Image that can be presented successfully
+bool IsImageAcquireFailed(VkResult result)
+{
+    return ANGLE_UNLIKELY(result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR);
+}
+
 // This function MUST only be called from a thread where Surface is current.
 void AcquireNextImageUnlocked(VkDevice device,
                               VkSwapchainKHR swapchain,
-                              impl::ImageAcquireOperation *acquire)
+                              impl::ImageAcquireOperation *acquire,
+                              std::atomic<impl::SurfaceSizeState> *sizeState)
 {
     ASSERT(acquire->state == impl::ImageAcquireState::Unacquired);
     ASSERT(swapchain != VK_NULL_HANDLE);
@@ -523,6 +540,20 @@ void AcquireNextImageUnlocked(VkDevice device,
     // Try to acquire an image.
     result->result = vkAcquireNextImageKHR(device, swapchain, UINT64_MAX, result->acquireSemaphore,
                                            VK_NULL_HANDLE, &result->imageIndex);
+
+    if (!IsImageAcquireFailed(result->result))
+    {
+        SetSizeState(sizeState, impl::SurfaceSizeState::Resolved);
+    }
+    else if (GetSizeState(*sizeState) == impl::SurfaceSizeState::Resolved)
+    {
+        WARN() << "vkAcquireNextImageKHR() failed: " << VulkanResultString(result->result);
+        WARN() << "Mark surface size unresolved."
+               << (result->result == VK_ERROR_OUT_OF_DATE_KHR
+                       ? " Consider enabling perFrameWindowSizeQuery."
+                       : "");
+        SetSizeState(sizeState, impl::SurfaceSizeState::Unresolved);
+    }
 
     // Result processing will be done later in the same thread.
     acquire->state = impl::ImageAcquireState::NeedToProcessResult;
@@ -995,6 +1026,7 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
       mSurface(VK_NULL_HANDLE),
       mSupportsProtectedSwapchain(false),
       mIsSurfaceSizedBySwapchain(false),
+      mSizeState(SurfaceSizeState::Unresolved),
       mSwapchain(VK_NULL_HANDLE),
       mLastSwapchain(VK_NULL_HANDLE),
       mSwapchainPresentMode(vk::PresentMode::FifoKHR),
@@ -1374,6 +1406,7 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
     if ((mState.attributes.getAsInt(EGL_RENDER_BUFFER, EGL_BACK_BUFFER) == EGL_SINGLE_BUFFER) &&
         supportsPresentMode(vk::PresentMode::SharedDemandRefreshKHR))
     {
+        mSwapchainPresentMode = vk::PresentMode::SharedDemandRefreshKHR;
         setDesiredSwapchainPresentMode(vk::PresentMode::SharedDemandRefreshKHR);
     }
 
@@ -1401,7 +1434,7 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
         }
     }
 
-    ANGLE_TRY(prepareForAcquireNextSwapchainImage(displayVk));
+    ANGLE_TRY(prepareSwapchainForAcquireNextImage(displayVk));
     ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     // Create the semaphores that will be used for vkAcquireNextImageKHR.
@@ -1515,22 +1548,25 @@ angle::Result WindowSurfaceVk::collectOldSwapchain(vk::ErrorContext *context,
     return angle::Result::Continue;
 }
 
-void WindowSurfaceVk::invalidateSwapchain(vk::ErrorContext *context)
+void WindowSurfaceVk::invalidateSwapchain(vk::Renderer *renderer)
 {
-    ASSERT(mAcquireOperation.state != ImageAcquireState::Ready);
+    ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
     ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     // Invalidate the current swapchain while keep the last handle to create the new swapchain.
     ASSERT(mSwapchain == mLastSwapchain);
     mSwapchain = VK_NULL_HANDLE;
 
-    releaseSwapchainImages(context->getRenderer());
+    // Surface size is unresolved since new swapchain may have new size.
+    setSizeState(SurfaceSizeState::Unresolved);
+
+    releaseSwapchainImages(renderer);
 }
 
 angle::Result WindowSurfaceVk::recreateSwapchain(vk::ErrorContext *context)
 {
     // Swapchain must be already invalidated.
-    ASSERT(mAcquireOperation.state != ImageAcquireState::Ready);
+    ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
     ASSERT(mSwapchain == VK_NULL_HANDLE);
 
     // May happen in case if it is recreate after a previous failure.
@@ -1578,7 +1614,7 @@ angle::Result WindowSurfaceVk::recreateSwapchain(vk::ErrorContext *context)
     return result;
 }
 
-angle::Result WindowSurfaceVk::resizeSwapchainImages(vk::ErrorContext *context, uint32_t imageCount)
+void WindowSurfaceVk::resizeSwapchainImages(uint32_t imageCount)
 {
     if (static_cast<size_t>(imageCount) != mSwapchainImages.size())
     {
@@ -1600,15 +1636,14 @@ angle::Result WindowSurfaceVk::resizeSwapchainImages(vk::ErrorContext *context, 
             mSwapchainImageBindings[index].bind(mSwapchainImages[index].image.get());
         }
     }
-
-    return angle::Result::Continue;
 }
 
 angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::createSwapchain");
 
-    ASSERT(mAcquireOperation.state != ImageAcquireState::Ready);
+    ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
+    ASSERT(mSizeState != SurfaceSizeState::Resolved);
     ASSERT(mSwapchain == VK_NULL_HANDLE);
 
     vk::Renderer *renderer = context->getRenderer();
@@ -1692,7 +1727,7 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
     }
 #endif
 
-    if (context->getFeatures().supportsSwapchainMaintenance1.enabled)
+    if (renderer->getFeatures().supportsSwapchainMaintenance1.enabled)
     {
         swapchainInfo.flags |= VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_EXT;
     }
@@ -1787,7 +1822,7 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
                                 gl::LevelIndex(0), 0, 1, RenderTargetTransience::Default);
     }
 
-    ANGLE_TRY(resizeSwapchainImages(context, imageCount));
+    resizeSwapchainImages(imageCount);
 
     for (uint32_t imageIndex = 0; imageIndex < imageCount; ++imageIndex)
     {
@@ -1836,8 +1871,12 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
 
     // Assign swapchain after all initialization is finished.
     mSwapchain = newSwapChain;
-    // Need to acquire a new image before the swapchain can be used.
-    mAcquireOperation.state = ImageAcquireState::Unacquired;
+
+    if (!renderer->getFeatures().perFrameWindowSizeQuery.enabled)
+    {
+        // When feature is disabled, size is resolved as long the swapchain is valid.
+        setSizeState(SurfaceSizeState::Resolved);
+    }
 
     context->getPerfCounters().swapchainCreate++;
 
@@ -1979,45 +2018,50 @@ void WindowSurfaceVk::adjustSurfaceExtent(VkExtent2D *extent) const
     }
 }
 
-angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(vk::ErrorContext *context,
-                                                          bool forceRecreate)
+void WindowSurfaceVk::checkForOutOfDateSwapchain(vk::Renderer *renderer, bool presentOutOfDate)
 {
-    ASSERT(mAcquireOperation.state != ImageAcquireState::Ready);
+    ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
+    ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     const vk::PresentMode desiredSwapchainPresentMode = getDesiredSwapchainPresentMode();
 
-    bool needRecreate = (mSwapchain == VK_NULL_HANDLE);
-
-    if (!needRecreate)
+    if (presentOutOfDate ||
+        !IsCompatiblePresentMode(desiredSwapchainPresentMode, mCompatiblePresentModes.data(),
+                                 mCompatiblePresentModes.size()))
     {
-        if (forceRecreate ||
-            !IsCompatiblePresentMode(desiredSwapchainPresentMode, mCompatiblePresentModes.data(),
-                                     mCompatiblePresentModes.size()))
-        {
-            // Invalidate swapchain now, in order to update the |mCompatiblePresentModes| in the
-            // |queryAndAdjustSurfaceCaps| call below.
-            invalidateSwapchain(context);
-            needRecreate = true;
-        }
-        else if (!context->getFeatures().perFrameWindowSizeQuery.enabled)
-        {
-            // If there's no change, early out.
-            return angle::Result::Continue;
-        }
+        invalidateSwapchain(renderer);
+        mSwapchainPresentMode = desiredSwapchainPresentMode;
     }
-    ASSERT(context->getFeatures().perFrameWindowSizeQuery.enabled || needRecreate);
+}
+
+angle::Result WindowSurfaceVk::prepareSwapchainForAcquireNextImage(vk::ErrorContext *context)
+{
+    ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
+
+    vk::Renderer *renderer = context->getRenderer();
+
+    const bool isSwapchainValid = (mSwapchain != VK_NULL_HANDLE);
+
+    if (isSwapchainValid && (!renderer->getFeatures().perFrameWindowSizeQuery.enabled ||
+                             skipAcquireNextSwapchainImageForSharedPresentMode()))
+    {
+        // If feature is disabled or image is already acquired in shared present mode, early out.
+        ASSERT(mSizeState == SurfaceSizeState::Resolved);
+        return angle::Result::Continue;
+    }
+    ASSERT(renderer->getFeatures().perFrameWindowSizeQuery.enabled || !isSwapchainValid);
+    ASSERT(mSizeState != SurfaceSizeState::Resolved);
 
     // Get the latest surface capabilities.  Also update the compatible present modes if recreate
     // was probably cased by the incompatible desired present mode.  Note, that we must not update
     // compatible present modes while swapchain is still valid, but must do it otherwise.
     VkSurfaceCapabilitiesKHR surfaceCaps;
-    ANGLE_TRY(queryAndAdjustSurfaceCaps(context, desiredSwapchainPresentMode, &surfaceCaps,
-                                        needRecreate ? &mCompatiblePresentModes : nullptr));
+    ANGLE_TRY(queryAndAdjustSurfaceCaps(context, mSwapchainPresentMode, &surfaceCaps,
+                                        isSwapchainValid ? nullptr : &mCompatiblePresentModes));
 
-    const uint32_t minImageCount =
-        GetMinImageCount(context->getRenderer(), surfaceCaps, desiredSwapchainPresentMode);
+    const uint32_t minImageCount = GetMinImageCount(renderer, surfaceCaps, mSwapchainPresentMode);
 
-    if (context->getFeatures().perFrameWindowSizeQuery.enabled && !needRecreate)
+    if (renderer->getFeatures().perFrameWindowSizeQuery.enabled && isSwapchainValid)
     {
         // This device generates neither VK_ERROR_OUT_OF_DATE_KHR nor VK_SUBOPTIMAL_KHR.  Check for
         // whether the size and/or rotation have changed since the swapchain was created.
@@ -2025,29 +2069,27 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(vk::ErrorContext *cont
         uint32_t curSurfaceHeight = mHeight;
 
         // On Android, rotation can cause the minImageCount to change
-        needRecreate = (context->getFeatures().enablePreRotateSurfaces.enabled &&
-                        surfaceCaps.currentTransform != mPreTransform) ||
-                       surfaceCaps.currentExtent.width != curSurfaceWidth ||
-                       surfaceCaps.currentExtent.height != curSurfaceHeight ||
-                       minImageCount != mMinImageCount;
-
-        if (!needRecreate)
+        if ((!renderer->getFeatures().enablePreRotateSurfaces.enabled ||
+             surfaceCaps.currentTransform == mPreTransform) &&
+            surfaceCaps.currentExtent.width == curSurfaceWidth &&
+            surfaceCaps.currentExtent.height == curSurfaceHeight && minImageCount == mMinImageCount)
         {
             return angle::Result::Continue;
         }
 
-        invalidateSwapchain(context);
+        invalidateSwapchain(renderer);
     }
-    ASSERT(needRecreate);
     ASSERT(mSwapchain == VK_NULL_HANDLE);
 
-    mWidth  = surfaceCaps.currentExtent.width;
-    mHeight = surfaceCaps.currentExtent.height;
+    {
+        std::lock_guard<angle::SimpleMutex> lock(mSizeMutex);
+        mWidth  = surfaceCaps.currentExtent.width;
+        mHeight = surfaceCaps.currentExtent.height;
+    }
 
-    mMinImageCount        = minImageCount;
-    mSwapchainPresentMode = desiredSwapchainPresentMode;
+    mMinImageCount = minImageCount;
 
-    if (context->getFeatures().enablePreRotateSurfaces.enabled)
+    if (renderer->getFeatures().enablePreRotateSurfaces.enabled)
     {
         // Update the surface's transform, which can change even if the window size does not.
         mPreTransform = surfaceCaps.currentTransform;
@@ -2058,7 +2100,7 @@ angle::Result WindowSurfaceVk::checkForOutOfDateSwapchain(vk::ErrorContext *cont
 
 void WindowSurfaceVk::releaseSwapchainImages(vk::Renderer *renderer)
 {
-    ASSERT(mAcquireOperation.state != ImageAcquireState::Ready);
+    ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
     ASSERT(mSwapchain == VK_NULL_HANDLE);
 
     // This is the last chance when resource uses may be merged.
@@ -2169,7 +2211,7 @@ egl::Error WindowSurfaceVk::prepareSwap(const gl::Context *context)
 
     ContextVk *contextVk = vk::GetImpl(context);
 
-    angle::Result result = prepareForAcquireNextSwapchainImage(contextVk);
+    angle::Result result = prepareSwapchainForAcquireNextImage(contextVk);
     if (result != angle::Result::Continue)
     {
         return angle::ToEGL(result, EGL_BAD_SURFACE);
@@ -2196,6 +2238,7 @@ egl::Error WindowSurfaceVk::prepareSwap(const gl::Context *context)
     //   mAcquireOperation.unlockedAcquireResult
     // - contextVk->getDevice(), which doesn't need external synchronization
     // - mSwapchain
+    // - mSizeState, which is atomic
     //
     // All these members MUST only be accessed from a thread where Surface is current.
     // The |AcquireNextImageUnlocked| itself is also possible only from this thread, therefore there
@@ -2204,12 +2247,13 @@ egl::Error WindowSurfaceVk::prepareSwap(const gl::Context *context)
     // The result of this call is processed in doDeferredAcquireNextImage() by whoever ends up
     // calling it (likely the eglSwapBuffers call that follows)
 
+    // Release the mutex to unlock it directly in the tail call.
     egl::Display::GetCurrentThreadUnlockedTailCall()->add(
-        [device = contextVk->getDevice(), swapchain = mSwapchain,
-         acquire = &mAcquireOperation](void *resultOut) {
+        [device = contextVk->getDevice(), swapchain = mSwapchain, acquire = &mAcquireOperation,
+         surfaceSizeState = &mSizeState](void *resultOut) {
             ANGLE_TRACE_EVENT0("gpu.angle", "Acquire Swap Image Before Swap");
             ANGLE_UNUSED_VARIABLE(resultOut);
-            AcquireNextImageUnlocked(device, swapchain, acquire);
+            AcquireNextImageUnlocked(device, swapchain, acquire, surfaceSizeState);
         });
 
     return egl::NoError();
@@ -2260,11 +2304,28 @@ angle::Result WindowSurfaceVk::computePresentOutOfDate(vk::ErrorContext *context
 {
     // If OUT_OF_DATE is returned, it's ok, we just need to recreate the swapchain before
     // continuing.  We do the same when VK_SUBOPTIMAL_KHR is returned to avoid visual degradation
-    // and handle device rotation / screen resize.
-    *presentOutOfDate = result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR;
-    if (!*presentOutOfDate)
+    // and handle device rotation / screen resize, except when not in shared present mode.
+    switch (result)
     {
-        ANGLE_VK_TRY(context, result);
+        case VK_SUCCESS:
+            *presentOutOfDate = false;
+            break;
+        case VK_SUBOPTIMAL_KHR:
+            *presentOutOfDate = !isSharedPresentMode();
+            break;
+        case VK_ERROR_OUT_OF_DATE_KHR:
+            *presentOutOfDate = true;
+            break;
+        default:
+            // Defer acquire and invalidate the swapchain to be able to recover from the error.
+            {
+                vk::Renderer *renderer = context->getRenderer();
+                deferAcquireNextImage(renderer);
+                invalidateSwapchain(renderer);
+            }
+            ANGLE_VK_TRY(context, result);
+            UNREACHABLE();
+            break;
     }
     return angle::Result::Continue;
 }
@@ -2459,6 +2520,7 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
                                        bool *presentOutOfDate)
 {
     ASSERT(mAcquireOperation.state == ImageAcquireState::Ready);
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
     ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::present");
@@ -2731,7 +2793,7 @@ angle::Result WindowSurfaceVk::swapImpl(ContextVk *contextVk,
 
     // prepareSwap() has already called vkAcquireNextImageKHR if necessary, but its results need to
     // be processed now if not already.  doDeferredAcquireNextImage() will
-    // automatically skip the prepareForAcquireNextSwapchainImage() and vkAcquireNextImageKHR calls
+    // automatically skip the prepareSwapchainForAcquireNextImage() and vkAcquireNextImageKHR calls
     // in that case.  The swapchain recreation path in
     // doDeferredAcquireNextImageWithUsableSwapchain() is acceptable because it only happens if
     // previous vkAcquireNextImageKHR failed.
@@ -2745,15 +2807,13 @@ angle::Result WindowSurfaceVk::swapImpl(ContextVk *contextVk,
     bool presentOutOfDate = false;
     ANGLE_TRY(present(contextVk, rects, n_rects, pNextChain, &presentOutOfDate));
 
-    // Defer acquiring the next swapchain image regardless if the swapchain is out-of-date or not.
-    deferAcquireNextImage();
+    vk::Renderer *renderer = contextVk->getRenderer();
 
-    if (presentOutOfDate)
-    {
-        // Immediately recreate out of date swapchain, while keeping image acquire deferred.
-        ANGLE_VK_TRACE_EVENT_AND_MARKER(contextVk, "Out-of-Date Swapbuffer");
-        ANGLE_TRY(checkForOutOfDateSwapchain(contextVk, true));
-    }
+    // Defer acquiring the next swapchain image regardless if swapchain is out-of-date or not.
+    deferAcquireNextImage(renderer);
+
+    // Check for out of date swapchain, while keeping image acquire deferred.
+    checkForOutOfDateSwapchain(renderer, presentOutOfDate);
 
     // |mColorRenderTarget| may be invalid at this point (in case of swapchain recreate above),
     // however it will not be accessed until update in the |postProcessUnlockedAcquire| call.
@@ -2779,11 +2839,19 @@ void WindowSurfaceVk::setTimestampsEnabled(bool enabled)
     ASSERT(IsAndroid());
 }
 
-void WindowSurfaceVk::deferAcquireNextImage()
+void WindowSurfaceVk::deferAcquireNextImage(vk::Renderer *renderer)
 {
     ASSERT(mAcquireOperation.state == ImageAcquireState::Ready);
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     mAcquireOperation.state = ImageAcquireState::Unacquired;
+
+    if (renderer->getFeatures().perFrameWindowSizeQuery.enabled && !isSharedPresentMode())
+    {
+        // Swapchain may be recreated in prepareSwapchainForAcquireNextImage() call.
+        setSizeState(SurfaceSizeState::Unresolved);
+    }
 
     // Set gl::Framebuffer::DIRTY_BIT_COLOR_BUFFER_CONTENTS_0 via subject-observer message-passing
     // to the front-end Surface, Framebuffer, and Context classes.  The DIRTY_BIT_COLOR_ATTACHMENT_0
@@ -2795,21 +2863,14 @@ void WindowSurfaceVk::deferAcquireNextImage()
     onStateChange(angle::SubjectMessage::SwapchainImageChanged);
 }
 
-angle::Result WindowSurfaceVk::prepareForAcquireNextSwapchainImage(vk::ErrorContext *context)
-{
-    ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
-
-    return checkForOutOfDateSwapchain(context, false);
-}
-
 angle::Result WindowSurfaceVk::doDeferredAcquireNextImage(vk::ErrorContext *context)
 {
     ASSERT(mAcquireOperation.state != ImageAcquireState::Ready);
-    // prepareForAcquireNextSwapchainImage() may recreate Swapchain even if there is an image
+    // prepareSwapchainForAcquireNextImage() may recreate Swapchain even if there is an image
     // acquired. Avoid this, by skipping the prepare call.
     if (mAcquireOperation.state == ImageAcquireState::Unacquired)
     {
-        ANGLE_TRY(prepareForAcquireNextSwapchainImage(context));
+        ANGLE_TRY(prepareSwapchainForAcquireNextImage(context));
     }
     return doDeferredAcquireNextImageWithUsableSwapchain(context);
 }
@@ -2818,6 +2879,7 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImageWithUsableSwapchain(
     vk::ErrorContext *context)
 {
     ASSERT(mAcquireOperation.state != ImageAcquireState::Ready);
+    ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     {
         // Note: TRACE_EVENT0 is put here instead of inside the function to workaround this issue:
@@ -2827,16 +2889,28 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImageWithUsableSwapchain(
         // Get the next available swapchain image.
         VkResult result = acquireNextSwapchainImage(context);
 
-        ASSERT(result != VK_SUBOPTIMAL_KHR);
-        // If OUT_OF_DATE is returned, it's ok, we just need to recreate the swapchain before
-        // continuing.
-        if (ANGLE_UNLIKELY(result == VK_ERROR_OUT_OF_DATE_KHR))
+        if (ANGLE_UNLIKELY(result != VK_SUCCESS))
         {
-            ANGLE_TRY(checkForOutOfDateSwapchain(context, true));
-            // Try one more time and bail if we fail
-            result = acquireNextSwapchainImage(context);
+            ASSERT(result != VK_SUBOPTIMAL_KHR);
+            vk::Renderer *renderer = context->getRenderer();
+            // Invalidate the swapchain to cause recreate in the possible prepare call bellow.
+            mAcquireOperation.state = ImageAcquireState::Unacquired;
+            invalidateSwapchain(renderer);
+            // If OUT_OF_DATE is returned, it's ok, we just need to recreate the swapchain before
+            // continuing.
+            if (ANGLE_UNLIKELY(result == VK_ERROR_OUT_OF_DATE_KHR))
+            {
+                ANGLE_TRY(prepareSwapchainForAcquireNextImage(context));
+                // Try one more time and bail if we fail
+                result = acquireNextSwapchainImage(context);
+                if (ANGLE_UNLIKELY(result != VK_SUCCESS))
+                {
+                    mAcquireOperation.state = ImageAcquireState::Unacquired;
+                    invalidateSwapchain(renderer);
+                }
+            }
+            ANGLE_VK_TRY(context, result);
         }
-        ANGLE_VK_TRY(context, result);
     }
 
     // Auto-invalidate the contents of the surface.  According to EGL, on swap:
@@ -2890,20 +2964,22 @@ bool WindowSurfaceVk::skipAcquireNextSwapchainImageForSharedPresentMode() const
 VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
 {
     ASSERT(mAcquireOperation.state != ImageAcquireState::Ready);
+    ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     VkDevice device = context->getDevice();
 
     if (skipAcquireNextSwapchainImageForSharedPresentMode())
     {
         ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
-        ASSERT(mSwapchain != VK_NULL_HANDLE);
         // This will check for OUT_OF_DATE when in single image mode. and prevent
         // re-AcquireNextImage.
         VkResult result = vkGetSwapchainStatusKHR(device, mSwapchain);
-        if (ANGLE_UNLIKELY(result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR))
+        if (IsImageAcquireFailed(result))
         {
             return result;
         }
+        // We do not unresolve size in |deferAcquireNextImage| when in shared present mode.
+        ASSERT(mSizeState == SurfaceSizeState::Resolved);
         // Note that an acquire and result processing is no longer needed.
         mAcquireOperation.state = ImageAcquireState::Ready;
         return VK_SUCCESS;
@@ -2912,7 +2988,7 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
     // If calling vkAcquireNextImageKHR is necessary, do so first.
     if (mAcquireOperation.state == ImageAcquireState::Unacquired)
     {
-        AcquireNextImageUnlocked(device, mSwapchain, &mAcquireOperation);
+        AcquireNextImageUnlocked(device, mSwapchain, &mAcquireOperation, &mSizeState);
     }
 
     // After the above call result is always ready for processing.
@@ -2926,13 +3002,8 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::ErrorContext *context)
 
     const VkResult result = mAcquireOperation.unlockedAcquireResult.result;
 
-    // VK_SUBOPTIMAL_KHR is ok since we still have an Image that can be presented successfully
-    if (ANGLE_UNLIKELY(result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR))
+    if (IsImageAcquireFailed(result))
     {
-        // Skip processing the result on failure.  Acquire operation will be allowed again after
-        // possible swapchain recreation caused by this failure.  In case if there will be no
-        // recreation, error will be returned to an app and result will be processed again in the
-        // possible next EGL/GLES call (where swapchain will be recreated).
         return result;
     }
 
@@ -3005,6 +3076,7 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::ErrorContext *context)
         onStateChange(angle::SubjectMessage::SwapchainImageChanged);
     }
 
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
     // Note that an acquire and result processing is no longer needed.
     mAcquireOperation.state = ImageAcquireState::Ready;
 
@@ -3087,64 +3159,76 @@ void WindowSurfaceVk::setSwapInterval(const egl::Display *display, EGLint interv
     }
 }
 
+SurfaceSizeState WindowSurfaceVk::getSizeState() const
+{
+    return GetSizeState(mSizeState);
+}
+
+void WindowSurfaceVk::setSizeState(SurfaceSizeState sizeState)
+{
+    SetSizeState(&mSizeState, sizeState);
+}
+
 egl::Error WindowSurfaceVk::getUserWidth(const egl::Display *display, EGLint *value) const
 {
-    DisplayVk *displayVk = vk::GetImpl(display);
-
-    if (mIsSurfaceSizedBySwapchain)
+    if (getSizeState() == SurfaceSizeState::Resolved)
     {
-        // Surface has no intrinsic size; use current size.
+        std::lock_guard<angle::SimpleMutex> lock(mSizeMutex);
+        // Surface size is resolved; use current size.
         *value = getWidth();
         return egl::NoError();
     }
 
-    VkSurfaceCapabilitiesKHR surfaceCaps;
-    angle::Result result = getUserExtentsImpl(displayVk, &surfaceCaps);
+    VkExtent2D extent;
+    angle::Result result = getUserExtentsImpl(vk::GetImpl(display), &extent);
     if (result == angle::Result::Continue)
     {
         // The EGL spec states that value is not written if there is an error
-        ASSERT(surfaceCaps.currentExtent.width != kSurfaceSizedBySwapchain);
-        *value = static_cast<EGLint>(surfaceCaps.currentExtent.width);
+        *value = static_cast<EGLint>(extent.width);
     }
     return angle::ToEGL(result, EGL_BAD_SURFACE);
 }
 
 egl::Error WindowSurfaceVk::getUserHeight(const egl::Display *display, EGLint *value) const
 {
-    DisplayVk *displayVk = vk::GetImpl(display);
-
-    if (mIsSurfaceSizedBySwapchain)
+    if (getSizeState() == SurfaceSizeState::Resolved)
     {
-        // Surface has no intrinsic size; use current size.
+        std::lock_guard<angle::SimpleMutex> lock(mSizeMutex);
+        // Surface size is resolved; use current size.
         *value = getHeight();
         return egl::NoError();
     }
 
-    VkSurfaceCapabilitiesKHR surfaceCaps;
-    angle::Result result = getUserExtentsImpl(displayVk, &surfaceCaps);
+    VkExtent2D extent;
+    angle::Result result = getUserExtentsImpl(vk::GetImpl(display), &extent);
     if (result == angle::Result::Continue)
     {
         // The EGL spec states that value is not written if there is an error
-        ASSERT(surfaceCaps.currentExtent.height != kSurfaceSizedBySwapchain);
-        *value = static_cast<EGLint>(surfaceCaps.currentExtent.height);
+        *value = static_cast<EGLint>(extent.height);
     }
     return angle::ToEGL(result, EGL_BAD_SURFACE);
 }
 
-angle::Result WindowSurfaceVk::getUserExtentsImpl(DisplayVk *displayVk,
-                                                  VkSurfaceCapabilitiesKHR *surfaceCaps) const
+angle::Result WindowSurfaceVk::getUserExtentsImpl(vk::ErrorContext *context,
+                                                  VkExtent2D *extentOut) const
 {
-    const VkPhysicalDevice &physicalDevice = displayVk->getRenderer()->getPhysicalDevice();
-
-    ANGLE_VK_TRY(displayVk,
-                 vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, mSurface, surfaceCaps));
-
-    // With real prerotation, the surface reports the rotated sizes.  With emulated prerotation,
-    // adjust the window extents to match what real pre-rotation would have reported.
-    if (Is90DegreeRotation(mEmulatedPreTransform))
+    if (mIsSurfaceSizedBySwapchain)
     {
-        std::swap(surfaceCaps->currentExtent.width, surfaceCaps->currentExtent.height);
+        gl::Extents windowExtents;
+        ANGLE_TRY(getCurrentWindowSize(context, &windowExtents));
+        extentOut->width  = windowExtents.width;
+        extentOut->height = windowExtents.height;
     }
+    else
+    {
+        VkSurfaceCapabilitiesKHR surfaceCaps;
+        ANGLE_VK_TRY(context,
+                     vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
+                         context->getRenderer()->getPhysicalDevice(), mSurface, &surfaceCaps));
+        *extentOut = surfaceCaps.currentExtent;
+    }
+
+    adjustSurfaceExtent(extentOut);
 
     return angle::Result::Continue;
 }
@@ -3170,6 +3254,8 @@ angle::Result WindowSurfaceVk::getCurrentFramebuffer(ContextVk *contextVk,
 
     // FramebufferVk dirty-bit processing should ensure that a new image was acquired.
     ASSERT(mAcquireOperation.state == ImageAcquireState::Ready);
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     // Track the new fetch mode
     mFramebufferFetchMode = fetchMode;
@@ -3363,10 +3449,9 @@ egl::Error WindowSurfaceVk::getBufferAge(const gl::Context *context, EGLint *age
         // In case of shared present mode |doDeferredAcquireNextImageWithUsableSwapchain| must be
         // already called in the |prepareSwap| call.
         ASSERT(!isSharedPresentMode());
-        // Using this method and not |postProcessUnlockedAcquire|, in order to handle possible
-        // VK_ERROR_OUT_OF_DATE_KHR error and recreate the swapchain, instead of failing.
-        egl::Error result =
-            angle::ToEGL(doDeferredAcquireNextImageWithUsableSwapchain(contextVk), EGL_BAD_SURFACE);
+        // Using this method and not |postProcessUnlockedAcquire|, for simplicity and in order to
+        // handle possible OUT_OF_DATE error and recreate the swapchain, instead of failing.
+        egl::Error result = angle::ToEGL(doDeferredAcquireNextImage(contextVk), EGL_BAD_SURFACE);
         if (result.isError())
         {
             return result;
