@@ -5312,10 +5312,31 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsMultiDrawIndirect,
                             mPhysicalDeviceFeatures.multiDrawIndirect == VK_TRUE);
 
-    ANGLE_FEATURE_CONDITION(&mFeatures, perFrameWindowSizeQuery,
-                            IsAndroid() || isIntel || (IsWindows() && (isAMD || isNvidia)) ||
-                                IsFuchsia() || isSamsung ||
-                                nativeWindowSystem == angle::NativeWindowSystem::Wayland);
+    // Enable on platforms where acquire next image VK_ERROR_OUT_OF_DATE_KHR result is consistent in
+    // response to window size changes.
+    const bool isAcquireOutOfDateConsistent = false;
+
+    // Enable if:
+    // - acquire next image VK_ERROR_OUT_OF_DATE_KHR result is inconsistent.
+    // - acquire next image VK_ERROR_OUT_OF_DATE_KHR result is absent and:
+    //   - queue present VK_ERROR_OUT_OF_DATE_KHR result is absent or inconsistent.
+    //   - surface must be resized before acquire next image.
+    // Notes:
+    // - NVIDIA on Linux is disabled because of the possible driver bug, despite acquire next image
+    //   and queue present results are inconsistent (when window is invisible).  Will resize after
+    //   swap, but only if window is visible.
+    // - Intel on Windows is disabled because acquire next image result is absent and queue present
+    //   result is consistent (resize after swap).
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, perFrameWindowSizeQuery,
+        !isAcquireOutOfDateConsistent && !isSwiftShader &&
+            (IsAndroid() || (IsWindows() && !isIntel) || (IsLinux() && !isNvidia) || IsFuchsia() ||
+             nativeWindowSystem == angle::NativeWindowSystem::Wayland));
+
+    // Enable when perFrameWindowSizeQuery is enabled or isAcquireOutOfDateConsistent is true.
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, surfaceSizeResolvedAtAcquire,
+        mFeatures.perFrameWindowSizeQuery.enabled || isAcquireOutOfDateConsistent);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, padBuffersToMaxVertexAttribStride, isAMD || isSamsung);
     mMaxVertexAttribStride = std::min(static_cast<uint32_t>(gl::limits::kMaxVertexAttribStride),
