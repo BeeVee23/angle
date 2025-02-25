@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf80b16c_6167a532",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-25T02:40:19Z",
+      "side": 1,
+      "message": "typo: `timei` --\u003e `time`",
+      "revId": "4099275a3b4d7caeec99f3c8492ce45bdeef809c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
