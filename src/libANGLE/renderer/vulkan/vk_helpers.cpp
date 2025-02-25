@@ -4755,7 +4755,7 @@ angle::Result DynamicDescriptorPool::getOrAllocateDescriptorSet(
     SharedDescriptorSetCacheKey sharedCacheKey = CreateSharedDescriptorSetCacheKey(desc, this);
 
     // Add to the front of the LRU list and add list iterator to the cache
-    mLRUList.push_front({sharedCacheKey, *descriptorSetOut});
+    mLRUList.push_front({sharedCacheKey, *descriptorSetOut, std::string()});
     mDescriptorSetCache.insertDescriptorSet(desc, mLRUList.begin());
     mCacheStats.missAndIncrementSize();
 
@@ -4909,6 +4909,26 @@ uint32_t DynamicDescriptorPool::GetMaxSetsPerPoolMultiplierForTesting()
 void DynamicDescriptorPool::SetMaxSetsPerPoolMultiplierForTesting(uint32_t maxSetsPerPoolMultiplier)
 {
     mMaxSetsPerPoolMultiplier = maxSetsPerPoolMultiplier;
+}
+
+void DynamicDescriptorPool::addLogString(const SharedDescriptorSetCacheKey &sharedCacheKey,
+                                         const std::string &logString)
+{
+    ASSERT(!logString.empty());
+
+    auto iter = mLRUList.begin();
+    ASSERT(iter->sharedCacheKey.get() == sharedCacheKey.get());
+    ASSERT(iter->descriptorSet->valid());
+    ASSERT(iter->logString.empty());
+    iter->logString = logString;
+    ASSERT(iter->logString == logString);
+
+    // This must be unique. Otherwise we should have a cache hit
+    for (++iter; iter != mLRUList.end(); ++iter)
+    {
+        ASSERT(iter->sharedCacheKey.get() != sharedCacheKey.get());
+        ASSERT(iter->logString != logString);
+    }
 }
 
 // DynamicallyGrowingPool implementation

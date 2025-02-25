@@ -1895,9 +1895,16 @@ angle::Result ProgramExecutableVk::getOrAllocateDescriptorSet(
         if (*newSharedCacheKeyOut)
         {
             ASSERT((*newSharedCacheKeyOut)->valid());
+            uint32_t sizeBefore = updateBuilder->getWriteDescriptorSetsTotalSize();
             // Cache miss. A new cache entry has been created.
             descriptorSetDesc.updateDescriptorSet(renderer, writeDescriptorDescs, updateBuilder,
                                                   mDescriptorSets[setIndex]->getDescriptorSet());
+            uint32_t sizeAfter = updateBuilder->getWriteDescriptorSetsTotalSize();
+
+            std::ostringstream out;
+            updateBuilder->log(out, sizeAfter - sizeBefore, true);
+            // WARN() << out.str();
+            mDynamicDescriptorPools[setIndex]->addLogString(*newSharedCacheKeyOut, out.str());
         }
     }
     else
@@ -1987,10 +1994,13 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
         if (newSharedCacheKey)
         {
             ASSERT(newSharedCacheKey->valid());
+
+            uint32_t sizeBefore = updateBuilder->getWriteDescriptorSetsTotalSize();
             ANGLE_TRY(UpdateFullTexturesDescriptorSet(
                 context, mVariableInfoMap, mTextureWriteDescriptorDescs, updateBuilder,
                 *mExecutable, textures, samplers,
                 mDescriptorSets[DescriptorSetIndex::Texture]->getDescriptorSet()));
+            uint32_t sizeAfter = updateBuilder->getWriteDescriptorSetsTotalSize();
 
             const gl::ActiveTextureMask &activeTextureMask = mExecutable->getActiveSamplersMask();
             for (size_t textureUnit : activeTextureMask)
@@ -1998,6 +2008,12 @@ angle::Result ProgramExecutableVk::updateTexturesDescriptorSet(
                 ASSERT(textures[textureUnit] != nullptr);
                 textures[textureUnit]->onNewDescriptorSet(newSharedCacheKey);
             }
+
+            std::ostringstream out;
+            updateBuilder->log(out, sizeAfter - sizeBefore, true);
+            // WARN() << out.str();
+            mDynamicDescriptorPools[DescriptorSetIndex::Texture]->addLogString(newSharedCacheKey,
+                                                                               out.str());
         }
     }
     else
