@@ -34,6 +34,24 @@
       "parentUuid": "15a4d47f_ec07fc3f",
       "revId": "15f974b3c628e8237c8b8d22f93b754b61a7ac20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52df7062_63162bca",
+        "filename": "src/tests/gl_tests/PbufferTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-25T14:26:47Z",
+      "side": 1,
+      "message": "Say I introduce a bug that queries whether `EGL_LARGEST_PBUFFER` is in the attribute, and doesn\u0027t check if it\u0027s set to EGL_FALSE or EGL_TRUE, just assumes it\u0027s true.\n\nIn that case, the pbuffer here would be large instead of 1x1. But the test still passes, right? Querying the width/height after creation makes sure that bug can never be introduced.",
+      "parentUuid": "4367a2a6_c2574c1c",
+      "revId": "15f974b3c628e8237c8b8d22f93b754b61a7ac20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
