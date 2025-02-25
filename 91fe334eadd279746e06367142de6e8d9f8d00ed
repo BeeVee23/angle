@@ -34,6 +34,24 @@
       "parentUuid": "d986e01a_992c23ea",
       "revId": "91fe334eadd279746e06367142de6e8d9f8d00ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5d7bdc_9ef9984b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-25T19:27:32Z",
+      "side": 1,
+      "message": "A bunch of tests failed with \"Fail (Runtime check failed: \u0027program.isOk()\":\n\n```\n02-25 04:13:27.469 10311 11217 11238 I dEQP    : Test case \u0027dEQP-EGL.functional.image.api.image_target_gles2_renderbuffer\u0027..\n02-25 04:13:27.470 10311 11217 11238 I dEQP    :   Pass (Pass)\n02-25 04:13:27.476 10311 11217 11238 I dEQP    : Test case \u0027dEQP-EGL.functional.image.create.gles2_texture_rgb8_texture\u0027..\n02-25 04:13:27.495 10311 11217 11238 I dEQP    :   Fail (Runtime check failed: \u0027program.isOk()\u0027 at teglImageFormatTests.cpp:589)\n02-25 04:13:27.495 10311 11217 11238 I dEQP    : Test case \u0027dEQP-EGL.functional.image.create.gles2_texture_rgb8_read_pixels\u0027..\n02-25 04:13:27.499 10311 11217 11238 I dEQP    :   NotSupported (Image format not allowed for glReadPixels.)\n02-25 04:13:27.499 10311 11217 11238 I dEQP    : Test case \u0027dEQP-EGL.functional.image.create.gles2_texture_rgb565_texture\u0027..\n02-25 04:13:27.506 10311 11217 11238 I dEQP    :   Fail (Runtime check failed: \u0027program.isOk()\u0027 at teglImageFormatTests.cpp:589)\n02-25 04:13:27.506 10311 11217 11238 I dEQP    : Test case \u0027dEQP-EGL.functional.image.create.gles2_texture_rgb565_read_pixels\u0027..\n02-25 04:13:27.512 10311 11217 11238 I dEQP    :   Pass (Pass)\n02-25 04:13:27.512 10311 11217 11238 I dEQP    : Test case \u0027dEQP-EGL.functional.image.create.gles2_texture_rgba8_texture\u0027..\n02-25 04:13:27.520 10311 11217 11238 I dEQP    :   Fail (Runtime check failed: \u0027program.isOk()\u0027 at teglImageFormatTests.cpp:589)\n02-25 04:13:27.520 10311 11217 11238 I dEQP    : Test case \u0027dEQP-EGL.functional.image.create.gles2_texture_rgba8_read_pixels\u0027..\n02-25 04:13:27.525 10311 11217 11238 I dEQP    :   NotSupported (Image format not allowed for glReadPixels.)\n02-25 04:13:27.525 10311 11217 11238 I dEQP    : Test case \u0027dEQP-EGL.functional.image.create.gles2_texture_rgb5_a1_texture\u0027..\n02-25 04:13:27.532 10311 11217 11238 I dEQP    :   Fail (Runtime check failed: \u0027program.isOk()\u0027 at teglImageFormatTests.cpp:589)\n02-25 04:13:27.532 10311 11217 11238 I dEQP    : Test case \u0027dEQP-EGL.functional.image.create.gles2_texture_rgb5_a1_read_pixels\u0027..\n02-25 04:13:27.538 10311 11217 11238 I dEQP    :   Pass (Pass)\n02-25 04:13:27.538 10311 11217 11238 I dEQP    : Test case \u0027dEQP-EGL.functional.image.create.gles2_texture_rgba4_texture\u0027..\n02-25 04:13:27.545 10311 11217 11238 I dEQP    :   Fail (Runtime check failed: \u0027program.isOk()\u0027 at teglImageFormatTests.cpp:589)\n```",
+      "parentUuid": "10223ad4_9fa07579",
+      "revId": "91fe334eadd279746e06367142de6e8d9f8d00ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
