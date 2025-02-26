@@ -2113,26 +2113,22 @@ angle::Result CLCommandQueueVk::processWaitlist(const cl::EventPtrs &waitEvents)
 {
     if (!waitEvents.empty())
     {
-        bool insertedBarrier = false;
+        bool needsBarrier = false;
         for (const cl::EventPtr &event : waitEvents)
         {
             if (event->getImpl<CLEventVk>().isUserEvent() ||
                 event->getCommandQueue() != &mCommandQueue)
             {
-                // We cannot use a barrier in these cases, therefore defer the event
-                // handling till submission time
-                // TODO: Perhaps we could utilize VkEvents here instead and have GPU wait(s)
-                // https://anglebug.com/42267109
+                // Track the user and external cq events separately
                 mExternalEvents.push_back(event);
             }
-            else if (event->getCommandQueue() == &mCommandQueue && !insertedBarrier)
-            {
-                // As long as there is at least one dependant command in same queue,
-                // we just need to insert one execution barrier
-                ANGLE_TRY(insertBarrier());
-
-                insertedBarrier = true;
-            }
+            // At the moment, the vulkan backend is set up with single queue for all the command
+            // buffer recording. So inserting a barrier is enough to ensure dependencies here.
+            needsBarrier = true;
+        }
+        if (needsBarrier)
+        {
+            ANGLE_TRY(insertBarrier());
         }
     }
     return angle::Result::Continue;
@@ -2334,9 +2330,9 @@ angle::Result CLCommandQueueVk::flushInternal()
                 }
                 else
                 {
-                    // Otherwise, we just need to submit/finish for dependant event queues
-                    // here that are not associated with this queue
-                    ANGLE_TRY(depEvent->getCommandQueue()->finish());
+                    // We have inserted appropriate pipeline barriers, we just need to flush the
+                    // dependent queue before we submit the commands here.
+                    ANGLE_TRY(depEvent->getCommandQueue()->flush());
                 }
             }
             mExternalEvents.clear();
