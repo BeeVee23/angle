@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e314b5e2_67afeff2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-26T18:25:25Z",
+      "side": 1,
+      "message": "VVL message changed in https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-ValidationLayers/+/48c93ad7cc9e0da74ed21c8bf7d56324d995644d%5E%21/#F0. Updating the string.",
+      "revId": "137b1570cc04263c96354aa25c6aa35e075d1233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
