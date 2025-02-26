@@ -68,6 +68,24 @@
       "parentUuid": "513656a1_0ac02960",
       "revId": "137b1570cc04263c96354aa25c6aa35e075d1233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9137a4f8_da3d0002",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-26T22:01:54Z",
+      "side": 1,
+      "message": "I checked with Shabi offline. These are new formats, but the extra properties are not being checked until we set this flag `kSyncValCheckExtraProperties` to true: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d108;drc\u003d1c06e0576884e703f3534bce8455c9e97dfdae9b. We need some work to turn all the old formats VVL skipped message to new formats, and then turn on the flag `kSyncValCheckExtraProperties`. I will work with \n Roman to get this done when he is back.",
+      "parentUuid": "d424e959_4aed4fb6",
+      "revId": "137b1570cc04263c96354aa25c6aa35e075d1233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
