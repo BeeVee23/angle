@@ -33,6 +33,41 @@
       "message": "Artem warned us about this 😞\n\nIdeally, we should take a minute to completely switch to the new format which is expected to be stable, and not have these manual rolls.",
       "revId": "137b1570cc04263c96354aa25c6aa35e075d1233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99f3578_543b9319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-02-26T19:34:36Z",
+      "side": 1,
+      "message": "I see some more hazards.",
+      "revId": "137b1570cc04263c96354aa25c6aa35e075d1233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d424e959_4aed4fb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-02-26T19:34:36Z",
+      "side": 1,
+      "message": "These are in the new format, no?",
+      "parentUuid": "513656a1_0ac02960",
+      "revId": "137b1570cc04263c96354aa25c6aa35e075d1233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
