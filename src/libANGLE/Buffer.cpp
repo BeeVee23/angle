@@ -117,7 +117,7 @@ angle::Result Buffer::bufferStorage(Context *context,
                                     const void *data,
                                     GLbitfield flags)
 {
-    return bufferDataImpl(context, target, data, size, BufferUsage::InvalidEnum, flags);
+    return bufferDataImpl(context, target, data, size, BufferUsage::DynamicDraw, flags);
 }
 
 angle::Result Buffer::bufferData(Context *context,
@@ -181,7 +181,7 @@ angle::Result Buffer::bufferDataImpl(Context *context,
     mIndexRangeCache.clear();
     mState.mUsage                = usage;
     mState.mSize                 = size;
-    mState.mImmutable            = (usage == BufferUsage::InvalidEnum);
+    mState.mImmutable            = (usage == BufferUsage::DynamicDraw);
     mState.mStorageExtUsageFlags = flags;
 
     // Notify when storage changes.

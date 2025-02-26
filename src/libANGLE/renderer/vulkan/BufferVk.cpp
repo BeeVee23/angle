@@ -453,7 +453,7 @@ angle::Result BufferVk::setDataWithUsageFlags(const gl::Context *context,
 
     switch (usage)
     {
-        case gl::BufferUsage::InvalidEnum:
+        case gl::BufferUsage::DynamicDraw:
         {
             // glBufferStorage API call
             memoryPropertyFlags =
