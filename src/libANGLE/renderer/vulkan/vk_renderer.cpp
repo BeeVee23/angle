@@ -583,7 +583,7 @@ constexpr vk::SkippedSyncvalMessage kSkippedSyncvalMessages[] = {
     },
     // http://anglebug.com/399191283
     {"SYNC-HAZARD-WRITE-AFTER-WRITE",
-     "vkCmdBeginRenderingKHR writes pRenderingInfo.pDepthAttachment",
+     "vkCmdBeginRenderingKHR potentially modifies pRenderingInfo.pDepthAttachment",
      "which was previously written during an image layout transition initiated by "
      "vkCmdPipelineBarrier.",
      false,
@@ -598,7 +598,7 @@ constexpr vk::SkippedSyncvalMessage kSkippedSyncvalMessages[] = {
       "command = vkCmdBeginRenderingKHR"}},
     // http://anglebug.com/399191283
     {"SYNC-HAZARD-WRITE-AFTER-WRITE",
-     "vkCmdBeginRenderingKHR writes pRenderingInfo.pStencilAttachment",
+     "vkCmdBeginRenderingKHR potentially modifies pRenderingInfo.pStencilAttachment",
      "which was previously written during an image layout transition initiated by "
      "vkCmdPipelineBarrier.",
      false,
