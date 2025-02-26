@@ -41,7 +41,8 @@ class BufferImpl : public angle::Subject
                                                 const void *data,
                                                 size_t size,
                                                 gl::BufferUsage usage,
-                                                GLbitfield flags);
+                                                GLbitfield flags,
+                                                bool immutable);
     virtual angle::Result setData(const gl::Context *context,
                                   gl::BufferBinding target,
                                   const void *data,
