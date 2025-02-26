@@ -86,7 +86,11 @@ class BufferBlock final : angle::NonCopyable
 
     void onNewDescriptorSet(const SharedDescriptorSetCacheKey &sharedCacheKey)
     {
-        mDescriptorSetCacheManager.addKey(sharedCacheKey);
+        if (!mLastAddedSharedCacheKey || !mLastAddedSharedCacheKey.owner_equal(sharedCacheKey))
+        {
+            mDescriptorSetCacheManager.addKey(sharedCacheKey);
+            mLastAddedSharedCacheKey = sharedCacheKey;
+        }
     }
     void releaseAllCachedDescriptorSetCacheKeys(Renderer *renderer)
     {
@@ -122,6 +126,7 @@ class BufferBlock final : angle::NonCopyable
     int32_t mCountRemainsEmpty;
     // Manages the descriptorSet cache that created with this BufferBlock.
     DescriptorSetCacheManager mDescriptorSetCacheManager;
+    SharedDescriptorSetCacheKey mLastAddedSharedCacheKey;
 };
 using BufferBlockPointer       = std::unique_ptr<BufferBlock>;
 using BufferBlockPointerVector = std::vector<BufferBlockPointer>;
