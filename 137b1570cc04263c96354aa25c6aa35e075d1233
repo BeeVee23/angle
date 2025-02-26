@@ -16,6 +16,23 @@
       "message": "VVL message changed in https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-ValidationLayers/+/48c93ad7cc9e0da74ed21c8bf7d56324d995644d%5E%21/#F0. Updating the string.",
       "revId": "137b1570cc04263c96354aa25c6aa35e075d1233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513656a1_0ac02960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-26T18:45:38Z",
+      "side": 1,
+      "message": "Artem warned us about this 😞\n\nIdeally, we should take a minute to completely switch to the new format which is expected to be stable, and not have these manual rolls.",
+      "revId": "137b1570cc04263c96354aa25c6aa35e075d1233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
