@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d125a68d_36ecf4db",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-26T02:57:15Z",
+      "side": 1,
+      "message": "Why do we need to change `GLuint` data type to `auto`?",
+      "revId": "661d5baac94d79c34ab09cb5de3de401cd2accac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af161a72_15fb3bf0",
         "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
         "patchSetId": 2
