@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29c392f_f557442b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-26T03:05:11Z",
+      "side": 1,
+      "message": "This was done because of the `\u003d static_cast\u003c\u003e`. However, it is now been changed back with `LimitToIntAnd()` being used.",
+      "parentUuid": "d125a68d_36ecf4db",
+      "revId": "661d5baac94d79c34ab09cb5de3de401cd2accac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af161a72_15fb3bf0",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-26T02:40:11Z",
       "side": 1,
       "message": "Might as well use `LimitToIntAnd` here too.",
+      "range": {
+        "startLine": 724,
+        "startChar": 31,
+        "endLine": 725,
+        "endChar": 94
+      },
+      "revId": "661d5baac94d79c34ab09cb5de3de401cd2accac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0b79b7_6a9c2880",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-26T03:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af161a72_15fb3bf0",
       "range": {
         "startLine": 724,
         "startChar": 31,
