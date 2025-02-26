@@ -444,7 +444,8 @@ angle::Result BufferVk::setDataWithUsageFlags(const gl::Context *context,
                                               const void *data,
                                               size_t size,
                                               gl::BufferUsage usage,
-                                              GLbitfield flags)
+                                              GLbitfield flags,
+                                              bool immutable)
 {
     ContextVk *contextVk                      = vk::GetImpl(context);
     VkMemoryPropertyFlags memoryPropertyFlags = 0;
@@ -453,12 +454,22 @@ angle::Result BufferVk::setDataWithUsageFlags(const gl::Context *context,
 
     switch (usage)
     {
-        case gl::BufferUsage::InvalidEnum:
+        case gl::BufferUsage::DynamicDraw:
         {
-            // glBufferStorage API call
-            memoryPropertyFlags =
-                GetStorageMemoryType(contextVk->getRenderer(), flags, isExternalBuffer);
-            persistentMapRequired = (flags & GL_MAP_PERSISTENT_BIT_EXT) != 0;
+            if (immutable)
+            {
+                // glBufferStorage API call
+                memoryPropertyFlags =
+                    GetStorageMemoryType(contextVk->getRenderer(), flags, isExternalBuffer);
+                persistentMapRequired = (flags & GL_MAP_PERSISTENT_BIT_EXT) != 0;
+            }
+            else
+            {
+                // glBufferData API call
+                memoryPropertyFlags =
+                    GetPreferredMemoryType(contextVk->getRenderer(), target, usage);
+            }
+
             break;
         }
         default:
