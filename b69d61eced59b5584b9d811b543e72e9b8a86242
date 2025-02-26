@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23fc77e_f9ff9151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-02-26T12:02:53Z",
+      "side": 1,
+      "message": "The failure in \"KHR-GLES31.core.sepshaderobjs.PipelineApi\" is not the problem of my change.\nThis cts test fails in es31cSeparateShaderObjsTests.cpp line 1143:\n```\n1132 gl.genProgramPipelines(1, pipelines); // Unvalidated\n1133 gl.getProgramPipelineiv(pipelines[0], GL_VALIDATE_STATUS, (glw::GLint *)\u0026value);\n1134 if (value !\u003d 0)\n1135 {\n1136     TCU_FAIL(\"ValidateProgramPipeline failed\");\n1137 }\n1138\n1139 gl.validateProgramPipeline(pipelines[0]); // Not bound yet\n1140 gl.getProgramPipelineiv(pipelines[0], GL_VALIDATE_STATUS, (glw::GLint *)\u0026value);\n1141 if (value !\u003d 0)\n1142 {\n1143    TCU_FAIL(\"ValidateProgramPipeline failed\");\n1144 }\n```\nIn line 1133, because of my change, a pipeline object is created and the states are initialized. Then in line 1139, when validateProgramPipeline is called, the function can call ProgramPipeline::validate function which sets mState.mValid to true at first and then does not set it to false later. value is assigned that true in line 1140. So it fails.\nSo the solution could be, in function ProgramPipeline::validate, set mState.mValid for some reason. But spec is not very clear on this:\nhttps://registry.khronos.org/OpenGL-Refpages/es3.1/html/glValidateProgramPipeline.xhtml\n\u003e After a program pipeline has been validated, its validation status is set to GL_TRUE.\nSpec is not very clear when this should be false. But since on native GLES, this test can pass on these GPU vendors, angle may find a way to make it pass.",
+      "revId": "b69d61eced59b5584b9d811b543e72e9b8a86242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
