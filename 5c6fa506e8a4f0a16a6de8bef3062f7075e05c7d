@@ -16,6 +16,24 @@
       "message": "Can you make the patchset 1 your original change, and patchset 2 the new change? So that we can see the diff between reland and the original change: https://chromium.googlesource.com/angle/angle/+/HEAD/doc/ContributingCode.md#relanding-a-reverted-cl.",
       "revId": "5c6fa506e8a4f0a16a6de8bef3062f7075e05c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f026997_aa762929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-26T02:35:18Z",
+      "side": 1,
+      "message": "Patchset 1 is the same as the originally submitted CL: https://chromium-review.googlesource.com/c/angle/angle/+/6283625",
+      "parentUuid": "7a057566_f2d9ffe6",
+      "revId": "5c6fa506e8a4f0a16a6de8bef3062f7075e05c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
