@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8576c61e_82939987",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8226,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-02-26T01:04:22Z",
+      "side": 1,
+      "message": "When logging `getRenderPassWriteCommandCount()` for `mOutsideRenderPassCommands` in \"`syncState()` -\u003e FBO boundary check\", it always seemed to be 0.",
+      "parentUuid": "66ad7afe_5b78e6b7",
+      "revId": "16368ade8aca91b4b1da63de4a5affacec62214c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b5b0dd6_9c057b5b",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
         "patchSetId": 1
