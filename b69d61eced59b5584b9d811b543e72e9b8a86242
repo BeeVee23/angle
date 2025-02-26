@@ -16,6 +16,24 @@
       "message": "The failure in \"KHR-GLES31.core.sepshaderobjs.PipelineApi\" is not the problem of my change.\nThis cts test fails in es31cSeparateShaderObjsTests.cpp line 1143:\n```\n1132 gl.genProgramPipelines(1, pipelines); // Unvalidated\n1133 gl.getProgramPipelineiv(pipelines[0], GL_VALIDATE_STATUS, (glw::GLint *)\u0026value);\n1134 if (value !\u003d 0)\n1135 {\n1136     TCU_FAIL(\"ValidateProgramPipeline failed\");\n1137 }\n1138\n1139 gl.validateProgramPipeline(pipelines[0]); // Not bound yet\n1140 gl.getProgramPipelineiv(pipelines[0], GL_VALIDATE_STATUS, (glw::GLint *)\u0026value);\n1141 if (value !\u003d 0)\n1142 {\n1143    TCU_FAIL(\"ValidateProgramPipeline failed\");\n1144 }\n```\nIn line 1133, because of my change, a pipeline object is created and the states are initialized. Then in line 1139, when validateProgramPipeline is called, the function can call ProgramPipeline::validate function which sets mState.mValid to true at first and then does not set it to false later. value is assigned that true in line 1140. So it fails.\nSo the solution could be, in function ProgramPipeline::validate, set mState.mValid for some reason. But spec is not very clear on this:\nhttps://registry.khronos.org/OpenGL-Refpages/es3.1/html/glValidateProgramPipeline.xhtml\n\u003e After a program pipeline has been validated, its validation status is set to GL_TRUE.\nSpec is not very clear when this should be false. But since on native GLES, this test can pass on these GPU vendors, angle may find a way to make it pass.",
       "revId": "b69d61eced59b5584b9d811b543e72e9b8a86242",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1adee02e_cbcd1242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-26T15:28:29Z",
+      "side": 1,
+      "message": "Pretty sure `mValidate` should be set to false if validation fails. I see the function does try to set it to false on every failure case, under what circumstances is that not being set? Are you saying we shouldn\u0027t consider the PPO valid, but we are not checking some rule?\n\nAnyway, how about splitting the change? We can land the null-check part first, while investigating why the change to use `checkProgramPipelineAllocation` is causing this failure.",
+      "parentUuid": "c23fc77e_f9ff9151",
+      "revId": "b69d61eced59b5584b9d811b543e72e9b8a86242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
