@@ -52,6 +52,24 @@
       "parentUuid": "4367a2a6_c2574c1c",
       "revId": "15f974b3c628e8237c8b8d22f93b754b61a7ac20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc6de75_92e10d4d",
+        "filename": "src/tests/gl_tests/PbufferTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-02-26T07:00:01Z",
+      "side": 1,
+      "message": "No matter EGL_LARGEST_PBUFFER is set to EGL_TRUE or EGL_FALSE, width/height would remain equal to 1. EGL_LARGEST_PBUFFER means that when the allocation would fail (out of memory, for example), largest available pbuffer surface should be allocated. 1x1 pbuffer would rarely cause allocation failure. Therefore, I don\u0027t think it\u0027s meaningful to test 1x1 pbuffer.",
+      "parentUuid": "52df7062_63162bca",
+      "revId": "15f974b3c628e8237c8b8d22f93b754b61a7ac20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
