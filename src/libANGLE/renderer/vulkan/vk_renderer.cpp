@@ -105,7 +105,7 @@ constexpr uint32_t kPipelineCacheVkUpdatePeriod = 60;
 constexpr uint32_t kPreferredVulkanAPIVersion = VK_API_VERSION_1_1;
 
 // Development flag for transition period when both old and new syncval fitlers are used
-constexpr bool kSyncValCheckExtraProperties = false;
+constexpr bool kSyncValCheckExtraProperties = true;
 
 bool IsVulkan11(uint32_t apiVersion)
 {
