@@ -22,6 +22,30 @@
       },
       "revId": "c11e7baf029ba77a9b774215ec85ca44d191960d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00be5f59_98f73e21",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-02-27T09:42:55Z",
+      "side": 0,
+      "message": "Ah, I see you have https://chromium-review.googlesource.com/c/angle/angle/+/6306838 for this, great!",
+      "parentUuid": "3a347f5e_9ea57eeb",
+      "range": {
+        "startLine": 585,
+        "startChar": 0,
+        "endLine": 614,
+        "endChar": 0
+      },
+      "revId": "c11e7baf029ba77a9b774215ec85ca44d191960d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
