@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a347f5e_9ea57eeb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-02-27T09:40:36Z",
+      "side": 0,
+      "message": "We needed to keep the old formats because of vulkan-deps version difference between Chromium and ANGLE.\nNow Chromium has old vulkan-deps, so ANGLE can\u0027t roll into it with the new suppressions\nhttps://chromium-review.googlesource.com/c/chromium/src/+/6307727.\nBut vulkan-deps can\u0027t roll into Chromium without the new suppressions.\nTo resolve this we need to:\n1. Restore the old suppressions\n2. Roll ANGLE into Chromium\n3. Roll vulkan-deps into Chromium\n4. Remove old suppressions",
+      "range": {
+        "startLine": 585,
+        "startChar": 0,
+        "endLine": 614,
+        "endChar": 0
+      },
+      "revId": "c11e7baf029ba77a9b774215ec85ca44d191960d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
