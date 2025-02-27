@@ -694,6 +694,8 @@ class Renderer : angle::NonCopyable
         return mPlaceHolderDescriptorSetLayout;
     }
 
+    VkResult retrieveDeviceLostDetails() const;
+
   private:
     angle::Result setupDevice(vk::ErrorContext *context,
                               const angle::FeatureOverrides &featureOverrides,
@@ -892,6 +894,7 @@ class Renderer : angle::NonCopyable
     VkPhysicalDeviceFloatControlsProperties mFloatControlProperties;
     VkPhysicalDeviceUniformBufferStandardLayoutFeaturesKHR mUniformBufferStandardLayoutFeatures;
     VkPhysicalDeviceMaintenance3Properties mMaintenance3Properties;
+    VkPhysicalDeviceFaultFeaturesEXT mFaultFeatures;
 
     uint32_t mLegacyDitheringVersion = 0;
 
