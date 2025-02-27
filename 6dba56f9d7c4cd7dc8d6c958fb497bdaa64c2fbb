@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff56510_85c2a269",
+        "filename": "src/libANGLE/ProgramExecutable.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-27T16:06:48Z",
+      "side": 1,
+      "message": "Doesn\u0027t `CopyStringToBuffer` set this?\n\nI suggest moving the `if (length) { *length \u003d 0; }` in the `if (mUniforms.empty()))` to the begining of the function, then you should be able to remove the `if (length)` here altogether.",
+      "revId": "6dba56f9d7c4cd7dc8d6c958fb497bdaa64c2fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
