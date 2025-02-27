@@ -1757,6 +1757,109 @@ bool CanSupportMSRTSSForRGBA8(Renderer *renderer)
 
     return supportsMSRTTUsageRGBA8 && supportsMSRTTUsageRGBA8SRGB;
 }
+
+VkResult RetrieveDeviceLostInfoFromDevice(const Renderer *renderer)
+{
+    // Currently, some of the entry points are not present on some platforms. In those cases, this
+    // function is skipped.
+#if !defined(ANGLE_PLATFORM_APPLE)
+    VkPhysicalDeviceFaultFeaturesEXT faultFeatures = renderer->getFaultFeatures();
+    if (faultFeatures.deviceFault == VK_FALSE)
+    {
+        return VK_SUCCESS;
+    }
+
+    // For VkDeviceFaultAddressTypeEXT in VK_EXT_device_fault
+    constexpr const char *kDeviceFaultAddressTypeMessage[] = {
+        "None",
+        "InvalidRead",
+        "InvalidWrite",
+        "InvalidExecute",
+        "InstructionPointerUnknown",
+        "InstructionPointerInvalid",
+        "InstructionPointerFault",
+    };
+
+    // At first, the data regarding the number of faults is collected, so the proper allocations can
+    // be made to store the incoming data.
+    VkDeviceFaultCountsEXT faultCounts = {};
+    faultCounts.sType                  = VK_STRUCTURE_TYPE_DEVICE_FAULT_COUNTS_EXT;
+
+    VkResult result = vkGetDeviceFaultInfoEXT(renderer->getDevice(), &faultCounts, nullptr);
+    if (result != VK_SUCCESS)
+    {
+        return result;
+    }
+
+    VkDeviceFaultInfoEXT faultInfos = {};
+    faultInfos.sType                = VK_STRUCTURE_TYPE_DEVICE_FAULT_INFO_EXT;
+
+    std::vector<VkDeviceFaultAddressInfoEXT> addressInfos;
+    addressInfos.resize(faultCounts.addressInfoCount);
+    faultInfos.pAddressInfos = addressInfos.data();
+
+    std::vector<VkDeviceFaultVendorInfoEXT> vendorInfos;
+    vendorInfos.resize(faultCounts.vendorInfoCount);
+    faultInfos.pVendorInfos = vendorInfos.data();
+
+    std::vector<uint8_t> vendorBinaryData;
+    ASSERT(faultCounts.vendorBinarySize <=
+           static_cast<VkDeviceSize>(std::numeric_limits<uint32_t>::max()));
+    vendorBinaryData.resize(static_cast<uint32_t>(faultCounts.vendorBinarySize));
+    faultInfos.pVendorBinaryData = vendorBinaryData.data();
+
+    result = vkGetDeviceFaultInfoEXT(renderer->getDevice(), &faultCounts, &faultInfos);
+    if (result != VK_SUCCESS)
+    {
+        return result;
+    }
+
+    // Collect the fault information from the device.
+    std::stringstream faultString;
+    faultString << "Fault description: <" << faultInfos.description << ">" << std::endl;
+
+    for (auto &addressFault : addressInfos)
+    {
+        // Based on the spec, The address precision is a power of two, and shows the lower and upper
+        // address ranges where the error could be:
+        // - lowerAddress = (reportedAddress & ~(addressPrecision - 1))
+        // - upperAddress = (reportedAddress |  (addressPrecision - 1))
+        // For example, if the reported address is 0x12345 and the precision is 16, it shows that
+        // the address could be between 0x12340 and 0x1234F.
+        faultString << "--> Address fault reported at 0x" << std::hex
+                    << addressFault.reportedAddress << " | Precision range: " << std::dec
+                    << addressFault.addressPrecision
+                    << " | Operation: " << kDeviceFaultAddressTypeMessage[addressFault.addressType]
+                    << std::endl;
+    }
+
+    for (auto &vendorFault : vendorInfos)
+    {
+        faultString << "--> Vendor-specific fault reported (Code " << vendorFault.vendorFaultCode
+                    << "): <" << vendorFault.description
+                    << "> | Fault Data: " << vendorFault.vendorFaultData << std::endl;
+    }
+
+    if (faultFeatures.deviceFaultVendorBinary)
+    {
+        // The binary data must start with the header in the format of the following type:
+        // - VkDeviceFaultVendorBinaryHeaderVersionOneEXT
+        faultString << "--> Vendor-specific binary crash dump (" << faultCounts.vendorBinarySize
+                    << " bytes, in hex): <";
+
+        for (uint32_t i = 0; i < faultCounts.vendorBinarySize; i++)
+        {
+            faultString << std::hex << std::setw(2) << std::setfill('0')
+                        << static_cast<uint32_t>(vendorBinaryData[i]);
+        }
+        faultString << ">" << std::endl;
+    }
+
+    // Output the log stream.
+    WARN() << faultString.str();
+#endif
+    return VK_SUCCESS;
+}
 }  // namespace
 
 // OneOffCommandPool implementation.
@@ -1993,6 +2096,11 @@ void Renderer::onDestroy(vk::ErrorContext *context)
     {
         DumpPipelineCacheGraph(this, mPipelineCacheGraph);
     }
+}
+
+VkResult Renderer::retrieveDeviceLostDetails() const
+{
+    return RetrieveDeviceLostInfoFromDevice(this);
 }
 
 void Renderer::notifyDeviceLost()
@@ -2869,6 +2977,10 @@ void Renderer::appendDeviceExtensionFeaturesNotPromoted(
     {
         vk::AddToPNextChain(deviceFeatures, &mImageCompressionControlSwapchainFeatures);
     }
+    if (ExtensionFound(VK_EXT_DEVICE_FAULT_EXTENSION_NAME, deviceExtensionNames))
+    {
+        vk::AddToPNextChain(deviceFeatures, &mFaultFeatures);
+    }
 }
 
 // The following features and properties used by ANGLE have been promoted to Vulkan 1.1:
@@ -3113,6 +3225,9 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
     mMaintenance3Properties       = {};
     mMaintenance3Properties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES;
 
+    mFaultFeatures       = {};
+    mFaultFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FAULT_FEATURES_EXT;
+
     mDriverProperties       = {};
     mDriverProperties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES;
 
@@ -3349,6 +3464,7 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
     mTextureCompressionASTCHDRFeatures.pNext          = nullptr;
     mUniformBufferStandardLayoutFeatures.pNext        = nullptr;
     mMaintenance3Properties.pNext                     = nullptr;
+    mFaultFeatures.pNext                              = nullptr;
 #if defined(ANGLE_PLATFORM_ANDROID)
     mExternalFormatResolveFeatures.pNext   = nullptr;
     mExternalFormatResolveProperties.pNext = nullptr;
@@ -3679,6 +3795,12 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
     if (mFeatures.supportsSwapchainMutableFormat.enabled)
     {
         mEnabledDeviceExtensions.push_back(VK_KHR_SWAPCHAIN_MUTABLE_FORMAT_EXTENSION_NAME);
+    }
+
+    if (ExtensionFound(VK_EXT_DEVICE_FAULT_EXTENSION_NAME, deviceExtensionNames))
+    {
+        mEnabledDeviceExtensions.push_back(VK_EXT_DEVICE_FAULT_EXTENSION_NAME);
+        vk::AddToPNextChain(&mEnabledFeatures, &mFaultFeatures);
     }
 
 #if defined(ANGLE_PLATFORM_WINDOWS)
