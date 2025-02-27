@@ -16,6 +16,24 @@
       "message": "Or you can revert, then you don\u0027t need review, BotCommit+1 takes care of it.",
       "revId": "38c630d4bca9f06a04297c119134632c0abdb44f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ecb32a8_ef352e9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-27T19:53:35Z",
+      "side": 1,
+      "message": "Thank you Yuly. I agree that revert makes more sense. I will abandon this one and land the revert: https://chromium-review.googlesource.com/c/angle/angle/+/6309746.",
+      "parentUuid": "9b993c54_63269a73",
+      "revId": "38c630d4bca9f06a04297c119134632c0abdb44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
