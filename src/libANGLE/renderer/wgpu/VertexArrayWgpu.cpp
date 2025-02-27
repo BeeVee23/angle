@@ -244,18 +244,53 @@ angle::Result VertexArrayWgpu::syncClientArrays(
     }
 
     GLsizei adjustedCount = count;
+    gl::Buffer *elementArrayBuffer       = mState.getElementArrayBuffer();
+    const uint8_t *elementArrayBufferPtr = nullptr;
+    ContextWgpu *contextWgpu             = webgpu::GetImpl(context);
+    wgpu::Device device                  = webgpu::GetDevice(context);
+
     if (mode == gl::PrimitiveMode::LineLoop)
     {
-        adjustedCount++;
+        if (primitiveRestartEnabled && elementArrayBuffer)
+        {
+            BufferWgpu *elementArrayBufferWgpu = GetImplAs<BufferWgpu>(elementArrayBuffer);
+            size_t sourceOffset = rx::roundDownPow2(reinterpret_cast<size_t>(indices),
+                                                    webgpu::kBufferMapOffsetAlignment);
+            ASSERT(sourceOffset < elementArrayBufferWgpu->getBuffer().actualSize());
+            size_t mapReadSize = rx::roundUpPow2(
+                static_cast<size_t>(elementArrayBufferWgpu->getBuffer().actualSize()) -
+                    sourceOffset,
+                webgpu::kBufferCopyToBufferAlignment);
+            if (!elementArrayBufferWgpu->getBuffer().canMapForRead())
+            {
+                if (elementArrayBufferWgpu->getBuffer().canMapForWrite())
+                {
+                    ANGLE_TRY(elementArrayBufferWgpu->getBuffer().unmap());
+                }
+                ANGLE_TRY(elementArrayBufferWgpu->getBuffer().mapImmediate(
+                    contextWgpu, wgpu::MapMode::Read, sourceOffset, mapReadSize));
+            }
+            elementArrayBufferPtr =
+                elementArrayBufferWgpu->getBuffer().getMapReadPointer(sourceOffset, mapReadSize);
+
+            adjustedCount = GetLineLoopWithRestartIndexCount(destDrawElementsTypeOrInvalid, count,
+                                                             elementArrayBufferPtr);
+        }
+        else if (primitiveRestartEnabled)
+        {
+            adjustedCount = GetLineLoopWithRestartIndexCount(destDrawElementsTypeOrInvalid, count,
+                                                             static_cast<const uint8_t *>(indices));
+        }
+        else
+        {
+            adjustedCount++;
+        }
     }
 
     if (indexCountOut)
     {
         *indexCountOut = adjustedCount;
     }
-
-    ContextWgpu *contextWgpu = webgpu::GetImpl(context);
-    wgpu::Device device      = webgpu::GetDevice(context);
 
     // If any attributes need to be streamed, we need to know the index range. We also need to know
     // the index range if there is a draw arrays call and we have to stream the index data for it.
@@ -280,7 +315,6 @@ angle::Result VertexArrayWgpu::syncClientArrays(
 
     std::optional<size_t> destIndexDataSize;
     std::optional<size_t> destIndexUnitSize;
-    gl::Buffer *elementArrayBuffer = mState.getElementArrayBuffer();
     if (indexDataNeedsStreaming != IndexDataNeedsStreaming::No)
     {
         destIndexUnitSize =
@@ -289,7 +323,8 @@ angle::Result VertexArrayWgpu::syncClientArrays(
 
         // Allocating staging buffer space for indices is only needed when there is no source index
         // buffer or index data conversion is needed
-        if (!elementArrayBuffer || sourceDrawElementsTypeOrInvalid != destDrawElementsTypeOrInvalid)
+        if (primitiveRestartEnabled || !elementArrayBuffer ||
+            sourceDrawElementsTypeOrInvalid != destDrawElementsTypeOrInvalid)
         {
             stagingBufferSize +=
                 rx::roundUpPow2(destIndexDataSize.value(), webgpu::kBufferCopyToBufferAlignment);
@@ -363,7 +398,26 @@ angle::Result VertexArrayWgpu::syncClientArrays(
         ANGLE_TRY(ensureBufferCreated(context, mStreamingIndexBuffer, destIndexBufferSize, 0,
                                       wgpu::BufferUsage::CopyDst | wgpu::BufferUsage::Index,
                                       BufferType::IndexBuffer));
-        if (sourceDrawElementsTypeOrInvalid == destDrawElementsTypeOrInvalid && elementArrayBuffer)
+        if (primitiveRestartEnabled)
+        {
+            if (elementArrayBuffer)
+            {
+                BufferWgpu *elementArrayBufferWgpu = GetImplAs<BufferWgpu>(elementArrayBuffer);
+                rx::HandlePrimitiveRestart(destDrawElementsTypeOrInvalid, count,
+                                           elementArrayBufferPtr, stagingData, true);
+                ANGLE_TRY(elementArrayBufferWgpu->getBuffer().unmap());
+            }
+            else
+            {
+                rx::HandlePrimitiveRestart(destDrawElementsTypeOrInvalid, count,
+                                           static_cast<const uint8_t *>(indices), stagingData,
+                                           true);
+            }
+            stagingUploads.push_back({currentStagingDataPosition, &stagingBuffer,
+                                      &mStreamingIndexBuffer, 0, destIndexBufferSize});
+        }
+        else if (sourceDrawElementsTypeOrInvalid == destDrawElementsTypeOrInvalid &&
+                 elementArrayBuffer)
         {
             // Use the element array buffer as the source for the new streaming index buffer. This
             // condition is only hit when an indexed draw call has an element array buffer and is
