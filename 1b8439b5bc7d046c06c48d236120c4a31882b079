@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b3b561_56e22c97",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6064,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-27T15:02:38Z",
+      "side": 1,
+      "message": "To fix the OpenCL capture/replay failure, you\u0027d need `\u0026\u0026 useVulkanSwapchain \u003d\u003d UseVulkanSwapchain::Yes` here.",
+      "revId": "1b8439b5bc7d046c06c48d236120c4a31882b079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
