@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa3737d3_7ea7504c",
+        "filename": "src/libANGLE/Renderbuffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T14:33:43Z",
+      "side": 1,
+      "message": "I\u0027m wondering, instead of adding `mDefaultParameter`, what happens if we set `GL_NONE` here, and when querying the internal format of the renderbuffer instead check if format is GL_NONE and return GL_RGBA4 to satisfy the spec? The other queries wouldn\u0027t need to be touched in that case.",
+      "revId": "94793f01a0d33023d58d12a82d0a5b648b48877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
