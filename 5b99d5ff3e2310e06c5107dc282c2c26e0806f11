@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd13d37_5b8bd6b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T05:42:42Z",
+      "side": 1,
+      "message": "So very nice! If only Android hadn\u0027t skipped 1.2, we might have been able to remove more already 😞",
+      "revId": "5b99d5ff3e2310e06c5107dc282c2c26e0806f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
