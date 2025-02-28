@@ -268,6 +268,18 @@ angle::Result TextureGL::setImageHelper(const gl::Context *context,
 
     if (nativegl::UseTexImage2D(getType()))
     {
+        if (texImageFormat.internalFormat == GL_BGRA8_EXT ||
+            texImageFormat.internalFormat == GL_BGRA_EXT || texImageFormat.format == GL_BGRA8_EXT ||
+            texImageFormat.format == GL_BGRA_EXT)
+        {
+            WARN() << "CLN: Calling texImage2D with "
+                   << " target=" << target << " level=" << level
+                   << " texImageFormat.internalFormat=" << std::hex << texImageFormat.internalFormat
+                   << " size.width=" << std::dec << size.width << " size.height=" << size.height
+                   << " texImageFormat.format=" << std::hex << texImageFormat.format
+                   << " texImageFormat.type=" << texImageFormat.type;
+        }
+
         ASSERT(size.depth == 1);
         ANGLE_GL_TRY_ALWAYS_CHECK(
             context, functions->texImage2D(nativegl::GetTextureBindingTarget(target),
