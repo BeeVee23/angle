@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6248f8e0_04bda695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-02-28T19:48:24Z",
+      "side": 1,
+      "message": "Congrats, this rolled https://chromium-review.googlesource.com/c/chromium/src/+/6311940",
+      "revId": "8f2fbbd1a0d16471596afad57c88f950a1ee3032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36253485_4c6ec20e",
