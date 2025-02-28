@@ -33,6 +33,24 @@
       "message": "This part is confusing. If two ImageLayout have the exact same `VkImageLayout`, wouldn\u0027t we hit the cache but hit the wrong cache..?",
       "revId": "b7b243288dfd34cc385ff8f0635cb738196aa11d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda3dab3_bfc1c19d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-28T01:43:01Z",
+      "side": 1,
+      "message": "The intention is as long as VkImageLayout matches (and other args also match), it should match. The bug right now is that it is checking ImageLayout, which means if one layout is VertexShaderReadOnly and another layout is FragmentShaderReadOnly, it will consider mismatch , even though they should match.",
+      "parentUuid": "c3ec234a_a35f3d88",
+      "revId": "b7b243288dfd34cc385ff8f0635cb738196aa11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
