@@ -16,6 +16,63 @@
       "message": "Can you please add more details on when the cached descriptorSets will be evicted?",
       "revId": "b528553c588e277c5cbee201a15f2674cf308e89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d0a03f_536c273a",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6529,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T05:36:08Z",
+      "side": 1,
+      "message": "```suggestion\n        !executableVk-\u003eusesDynamicUniformBufferDescriptors())\n```",
+      "range": {
+        "startLine": 6529,
+        "startChar": 9,
+        "endLine": 6529,
+        "endChar": 80
+      },
+      "revId": "b528553c588e277c5cbee201a15f2674cf308e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4fd2b7_313a2551",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6540,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T05:36:08Z",
+      "side": 1,
+      "message": "```suggestion\n        !executableVk-\u003eusesDynamicShaderStorageBufferDescriptors())\n```",
+      "revId": "b528553c588e277c5cbee201a15f2674cf308e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8ee8b6_173b6eaf",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T05:36:08Z",
+      "side": 1,
+      "message": "```suggestion\n        !executableVk-\u003eusesDynamicAtomicCounterBufferDescriptors())\n```",
+      "revId": "b528553c588e277c5cbee201a15f2674cf308e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
