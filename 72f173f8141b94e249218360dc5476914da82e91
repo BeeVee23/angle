@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28938184_8a09def4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T18:28:23Z",
+      "side": 1,
+      "message": "Thanks for putting this together! If you have a device with this extension available, would be nice to have one of our tests intentionally fault (like take a test that writes to a storage buffer (SSBO) and write to a super large index of it), to make sure the code works as expected.\n\nIt\u0027ll be a shame if this goes untested until we actually need it, only to find out it has a small bug and we\u0027ve missed a rare repro or something 😊",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903450f5_c3e6ce04",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T18:28:23Z",
+      "side": 1,
+      "message": "I believe what you need instead is to load the entry points like it\u0027s done for other extensions in `Renderer::initDeviceExtensionEntryPoints`. That\u0027s tied to `ANGLE_SHARED_LIBVULKAN` FYI, it just so happens that it\u0027s default to true on Apple platforms.\n\nIf you\u0027d like to try locally (instead of the bots), set `angle_shared_libvulkan \u003d false` in your gn args, and you should see this crash first, and get fixed once you load the entry points.",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f9a5ef_cbccc3cc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T18:28:23Z",
+      "side": 1,
+      "message": "nit: a little shorter. Same with the other vectors below.\n\n```suggestion\n    std::vector\u003cVkDeviceFaultAddressInfoEXT\u003e addressInfos(faultCounts.addressInfoCount);\n```",
+      "range": {
+        "startLine": 1797,
+        "startChar": 0,
+        "endLine": 1798,
+        "endChar": 54
+      },
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0fdb436_7c889b28",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T18:28:23Z",
+      "side": 1,
+      "message": "Seeing the precision in power of 2 is likely better, it will match up with the reported address.",
+      "range": {
+        "startLine": 1830,
+        "startChar": 81,
+        "endLine": 1830,
+        "endChar": 89
+      },
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f22608_11abea7d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T18:28:23Z",
+      "side": 1,
+      "message": "Given the fields of `VkDeviceFaultVendorBinaryHeaderVersionOneEXT` are all 4-byte or 4k-byte values, it\u0027ll probably make sense to output this like:\n\n```\n0x12345678 0xABCDEF01 ....\n```\n\nThat is, reinterpret_cast to uint32_t (in the constructor of `vendorBinaryData`, you can round up to a multiple of 4, and initialize with 0 if you\u0027re worried about it), then output with 0x and size 8. A space between them helps readability, as well as a std::endl every, I don\u0027t know, 8 uint32_ts.",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbdaa3c_c7a40156",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3800,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T18:28:23Z",
+      "side": 1,
+      "message": "nit: it would be nice to add an ANGLE feature for `supportsDeviceFault` too, if nothing it gives a quick way to check if the extension is supported (like in Chrome://gpu, or in tests).",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d21e57f_765e3d98",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T18:28:23Z",
+      "side": 1,
+      "message": "nit: This can be removed if you inline `RetrieveDeviceLostInfoFromDevice`",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
