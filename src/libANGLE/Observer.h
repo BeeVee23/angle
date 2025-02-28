@@ -13,6 +13,8 @@
 #ifndef LIBANGLE_OBSERVER_H_
 #define LIBANGLE_OBSERVER_H_
 
+#include <source_location>
+
 #include "common/FastVector.h"
 #include "common/angleutils.h"
 #include "libANGLE/Constants.h"
@@ -143,7 +145,8 @@ class Subject : NonCopyable
     Subject();
     virtual ~Subject();
 
-    void onStateChange(SubjectMessage message) const;
+    void onStateChange(SubjectMessage message,
+                       const std::source_location location = std::source_location::current()) const;
     bool hasObservers() const;
     void resetObservers();
     ANGLE_INLINE size_t getObserversCount() const { return mObservers.size(); }
