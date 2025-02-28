@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc3c475_ec025dda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-28T02:03:34Z",
+      "side": 1,
+      "message": "Can you please add more details on when the cached descriptorSets will be evicted?",
+      "revId": "b528553c588e277c5cbee201a15f2674cf308e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
