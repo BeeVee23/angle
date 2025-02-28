@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28189898_8a875cfa",
+        "filename": "src/libANGLE/Buffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T15:02:13Z",
+      "side": 1,
+      "message": "We tend to avoid `bool` parameters because `true`/`false` is unclear at call site, like here. Please add an `enum class BufferStorage { Mutable, Immutable, };` to `angletypes.h` under `namespace gl`. Then the bool parameters both here and in the backends can use a named value.",
+      "range": {
+        "startLine": 120,
+        "startChar": 88,
+        "endLine": 120,
+        "endChar": 92
+      },
+      "revId": "4958fc6e065f9c03a93dc580e8ad6ba0f1cd395b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50df15fc_0ff88798",
+        "filename": "src/libANGLE/Buffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T15:02:13Z",
+      "side": 1,
+      "message": "The crash on Android is due to this. Previously, all cases of `BufferUsage::InvalidEnum` would use the `glBufferStorage API call` path in the backend, but this one now uses the mutable path. Marking external buffers as immutable should fix it.",
+      "revId": "4958fc6e065f9c03a93dc580e8ad6ba0f1cd395b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fe6f7a9_96d501e9",
         "filename": "src/tests/gl_tests/BufferDataTest.cpp",
         "patchSetId": 3
@@ -14,6 +54,23 @@
       "writtenOn": "2025-02-28T13:55:03Z",
       "side": 1,
       "message": "This test is already ES3-only, so there is not need to check the major context version here.",
+      "revId": "4958fc6e065f9c03a93dc580e8ad6ba0f1cd395b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09983ce_37c5951b",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T15:02:13Z",
+      "side": 1,
+      "message": "The trace build failure is due to `CaptureGetBufferParameteri64v_params` being unimplemented. You can skip the test by adding a line in `capture_replay_expectations.txt` for the test with `SKIP_FOR_CAPTURE`. Alternatively, you can consider just implementing the `CaptureGetBufferParameteri64v_params` function yourself. @cnorthrop@google.com would be able to help you figure out how to implement that function.",
       "revId": "4958fc6e065f9c03a93dc580e8ad6ba0f1cd395b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
