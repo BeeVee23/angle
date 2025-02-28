@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb461a93_8dfefbfa",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-28T20:02:18Z",
+      "side": 1,
+      "message": "`__builtin_unreachable()` cannot be put in `UNREACHABLE()` because it changes the behavior from no-op to undefined behavior, and that may cause unintended consequences (the showstopper was fuzzer discovering an apparent security bug introduced by this)\n\nA couple of thoughts.\n\n1) The way you personally and other people interpret `UNREACHABLE()` is not necessarily the same, especially when combined with other things such as:\n```\nUNREACHABLE();\nreturn false;\n```\nThere are many cases like this in the codebase. You may have a strong opinion regarding the \"correct\" way to use the entity but others can a) see it differently and b) simply make a mistake (in part because they don\u0027t necessarily feel about it as strongly as you are).\n\n2) The keyword `UNREACHABLE` does not hint at \"there be dragons if this is reached\". It is very possible that many people would intuitively think this is equivalent to `ASSERT(false)` and expect it to be a no-op in release builds. Hence the \"ugly\" (but explicit) name.\n\n3) The whole concept of branch elimination and its potential consequences are not something most people are familiar with, so it\u0027s a little bit of a minefield for both current _and future_ use of the keyword.\n\n\n---\n\nOne \"safe\" alternative I can think of is completely getting rid of `UNREACHABLE()` by replacing all of its uses by either `ASSERT(false);  // unreachable` or `UNREACHABLE_UNDEFINED_BEHAVIOR()`, and then ditching the `UNREACHABLE()` macro. This way we would end up with 2 entities instead of 3.",
+      "parentUuid": "7d7740b6_da2e6866",
+      "revId": "5c2265cafb3c834d1ceeb9bb03c4b1bbae85f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7b9b10c_235f2174",
         "filename": "src/common/log_utils.h",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-28T18:51:01Z",
       "side": 1,
       "message": "The point of `do { } while (0)` is to make this safe in a single-line block, like:\n\n```\nif (x)\n    UNREACHABLE_UNDEFINED_BEHAVIOR();\n```\n\nSo:\n\n```suggestion\n        do                                   \\\n        {                                    \\\n            UNREACHABLE();                   \\\n            __builtin_unreachable();         \\\n        } while (0)\n```",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 19
+      },
+      "revId": "5c2265cafb3c834d1ceeb9bb03c4b1bbae85f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0107452_50cc2098",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-02-28T20:02:18Z",
+      "side": 1,
+      "message": "Oops, good catch",
+      "parentUuid": "f7b9b10c_235f2174",
       "range": {
         "startLine": 312,
         "startChar": 0,
