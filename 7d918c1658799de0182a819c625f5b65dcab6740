@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c34d05_aaaba6b3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T16:05:10Z",
+      "side": 1,
+      "message": "nit: clickable link:\n\n```suggestion\n    // TODO(http://anglebug.com/391284743): Ongoing transition from textual matches to extraProperties.\n```",
+      "range": {
+        "startLine": 725,
+        "startChar": 12,
+        "endLine": 725,
+        "endChar": 34
+      },
+      "revId": "7d918c1658799de0182a819c625f5b65dcab6740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
