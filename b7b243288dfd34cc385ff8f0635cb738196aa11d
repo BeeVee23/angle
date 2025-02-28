@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da20a9f_d775eae4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-28T01:34:27Z",
+      "side": 1,
+      "message": "typo: `tow` --\u003e `two`",
+      "revId": "b7b243288dfd34cc385ff8f0635cb738196aa11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ec234a_a35f3d88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-02-28T01:34:27Z",
+      "side": 1,
+      "message": "This part is confusing. If two ImageLayout have the exact same `VkImageLayout`, wouldn\u0027t we hit the cache but hit the wrong cache..?",
+      "revId": "b7b243288dfd34cc385ff8f0635cb738196aa11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
