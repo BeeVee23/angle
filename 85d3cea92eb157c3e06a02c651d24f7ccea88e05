@@ -16,6 +16,23 @@
       "message": "`glClearColor` only changes the global clear color state. Why was it even disallowed before? Regardless, `glClearDepth` and `glClearStencil` should be allowed as well.",
       "revId": "85d3cea92eb157c3e06a02c651d24f7ccea88e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86f8bf2_c8d99b59",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4813,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T14:25:08Z",
+      "side": 1,
+      "message": "In the Vulkan backend at least, a mid-render-pass clear is going to use vkCmdClearAttachments or a draw call if the conditions are right (and given PLS restrictions, I suspect they are), you wouldn\u0027t need to break the render pass (which I think interrupt() does?).\n\nIn other words, clear can be done any time without a problem, right? Maybe a property can be added so this render pass break happens only for backends that can\u0027t deal with it.",
+      "revId": "85d3cea92eb157c3e06a02c651d24f7ccea88e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
