@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d7740b6_da2e6866",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T18:51:01Z",
+      "side": 1,
+      "message": "Sorry it\u0027s been a while, remind me again why `__builtin_unreachable()` cannot be put in `UNREACHABLE()`?\n\nWhat I find odd is having two macros, one of which (the new one here) says \"really unreachable, I\u0027m so sure of it that I accept being wrong means undefined behavior because I\u0027m definitely not wrong\".\n\nBut then, what does `UNREACHABLE()` mean in that context? That \"this is unreachable, but I\u0027m not 100% sure\"? Anywhere we can\u0027t use `UNREACHABLE_UNDEFINED_BEHAVIOR()` and we have to use `UNREACHABLE()` just sounds like a logic error.\n\n---\n\nIf we have to keep this, I\u0027d rather this sound less like \"undefined behavior\" and more like something more intentional (even if in reality it\u0027s still undefined behavior). Like `UNREACHABLE_AND_CRASH()`, which does `UNREACHABLE()`, then `ANGLE_CRASH()` and then `__builtin_unreachable()`.\n\nThat said, if we really cannot put `__builtin_unreachable()` in `UNREACHABLE()` right now because we\u0027re not using `UNREACHABLE()` correctly, I\u0027d prefer to change all the places that `UNREACHABLE()` is wrongly used, turn those into `ASSERT(false)` (such that when they fail, it means our assumption was wrong, not that the code is unreachable), and then make `UNREACHABLE()` have `__builtin_unreachable()` in it.",
+      "revId": "5c2265cafb3c834d1ceeb9bb03c4b1bbae85f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b9b10c_235f2174",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T18:51:01Z",
+      "side": 1,
+      "message": "The point of `do { } while (0)` is to make this safe in a single-line block, like:\n\n```\nif (x)\n    UNREACHABLE_UNDEFINED_BEHAVIOR();\n```\n\nSo:\n\n```suggestion\n        do                                   \\\n        {                                    \\\n            UNREACHABLE();                   \\\n            __builtin_unreachable();         \\\n        } while (0)\n```",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 19
+      },
+      "revId": "5c2265cafb3c834d1ceeb9bb03c4b1bbae85f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
