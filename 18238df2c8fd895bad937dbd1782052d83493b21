@@ -52,6 +52,29 @@
       "parentUuid": "98449159_66ead006",
       "revId": "18238df2c8fd895bad937dbd1782052d83493b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7909b95e_09437b50",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7098,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-02-28T05:22:24Z",
+      "side": 1,
+      "message": "nit:\n\n```suggestion\n    mLastAddedSharedCacheKey \u003d key;\n    ASSERT(!containsKeyWithOwnerEqual(key));\n\n```",
+      "range": {
+        "startLine": 7093,
+        "startChar": 0,
+        "endLine": 7098,
+        "endChar": 0
+      },
+      "revId": "18238df2c8fd895bad937dbd1782052d83493b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
