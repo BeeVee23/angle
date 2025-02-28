@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36253485_4c6ec20e",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-28T16:08:01Z",
+      "side": 1,
+      "message": "This comment should end with\n\u003e ... as a format.",
+      "revId": "8f2fbbd1a0d16471596afad57c88f950a1ee3032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
