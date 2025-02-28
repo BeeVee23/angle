@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e25cbe_c97b2a99",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-02-28T09:40:14Z",
+      "side": 1,
+      "message": "`glClearColor` only changes the global clear color state. Why was it even disallowed before? Regardless, `glClearDepth` and `glClearStencil` should be allowed as well.",
+      "revId": "85d3cea92eb157c3e06a02c651d24f7ccea88e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
