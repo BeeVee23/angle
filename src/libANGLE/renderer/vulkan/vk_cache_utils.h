@@ -2295,6 +2295,8 @@ class SharedCacheKeyManager
     // available (i.e, empty) slot
     static constexpr size_t kInvalidSlot  = -1;
     static constexpr size_t kSlotBitCount = 64;
+    static constexpr size_t kMaxEmptySlots            = 4;
+    static constexpr size_t kMaxSharedCacheKeyTracked = kSlotBitCount * kMaxEmptySlots;
     using SlotBitMask                     = angle::BitSet64<kSlotBitCount>;
     std::vector<SlotBitMask> mEmptySlotBits;
 };
