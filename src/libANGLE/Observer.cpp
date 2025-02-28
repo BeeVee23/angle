@@ -37,10 +37,16 @@ bool Subject::hasObservers() const
     return !mObservers.empty();
 }
 
-void Subject::onStateChange(SubjectMessage message) const
+void Subject::onStateChange(SubjectMessage message, const std::source_location location) const
 {
     if (mObservers.empty())
         return;
+
+    if (mObservers.size() > 4)
+    {
+        ALOG("large observer size %d call at from %s:%d", static_cast<int>(mObservers.size()),
+             location.file_name(), location.line());
+    }
 
     for (const ObserverBindingBase *binding : mObservers)
     {
