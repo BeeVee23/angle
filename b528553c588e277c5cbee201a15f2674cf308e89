@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c95bd14_4b5d8d30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-28T18:21:35Z",
+      "side": 1,
+      "message": "Added a \"See evictStaleDescriptorSets for detail\". I dont want this CL end up explaining all the complex logic for eviction.\n\nBut FYI: When we run out of descriptorSets in the curren pool, we will look at the LRU list and if the LRU descriptor set is older than 10 frames and not currently bound to any program, we will reuse it.",
+      "parentUuid": "3bc3c475_ec025dda",
+      "revId": "b528553c588e277c5cbee201a15f2674cf308e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0d0a03f_536c273a",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-28T05:36:08Z",
       "side": 1,
       "message": "```suggestion\n        !executableVk-\u003eusesDynamicUniformBufferDescriptors())\n```",
+      "range": {
+        "startLine": 6529,
+        "startChar": 9,
+        "endLine": 6529,
+        "endChar": 80
+      },
+      "revId": "b528553c588e277c5cbee201a15f2674cf308e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65832948_c7687327",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6529,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-28T18:21:35Z",
+      "side": 1,
+      "message": "Thanks. Didn\u0027t know there is a helper func there.",
+      "parentUuid": "e0d0a03f_536c273a",
       "range": {
         "startLine": 6529,
         "startChar": 9,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a0761c_da54c910",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6540,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-28T18:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab4fd2b7_313a2551",
+      "revId": "b528553c588e277c5cbee201a15f2674cf308e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb8ee8b6_173b6eaf",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-02-28T05:36:08Z",
       "side": 1,
       "message": "```suggestion\n        !executableVk-\u003eusesDynamicAtomicCounterBufferDescriptors())\n```",
+      "revId": "b528553c588e277c5cbee201a15f2674cf308e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1d2ff9_8b34a008",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-28T18:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8ee8b6_173b6eaf",
       "revId": "b528553c588e277c5cbee201a15f2674cf308e89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
