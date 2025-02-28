@@ -16,6 +16,41 @@
       "message": "I\u0027m wondering, instead of adding `mDefaultParameter`, what happens if we set `GL_NONE` here, and when querying the internal format of the renderbuffer instead check if format is GL_NONE and return GL_RGBA4 to satisfy the spec? The other queries wouldn\u0027t need to be touched in that case.",
       "revId": "94793f01a0d33023d58d12a82d0a5b648b48877f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef6c6c2_c04aa5f1",
+        "filename": "src/libANGLE/Renderbuffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-28T15:35:50Z",
+      "side": 1,
+      "message": "Agreed, I think the only strange query is that GL_RENDERBUFFER_INTERNAL_FORMAT defaults to GL_RGBA4 so if we can handle that as the special case instead it would be cleaner.",
+      "parentUuid": "aa3737d3_7ea7504c",
+      "revId": "94793f01a0d33023d58d12a82d0a5b648b48877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93270fe0_ba4e5bbc",
+        "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-02-28T15:35:50Z",
+      "side": 1,
+      "message": "Thanks for adding coverage!",
+      "revId": "94793f01a0d33023d58d12a82d0a5b648b48877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
