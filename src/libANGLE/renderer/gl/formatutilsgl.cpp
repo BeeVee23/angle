@@ -528,6 +528,9 @@ static GLenum GetNativeInternalFormat(const FunctionsGL *functions,
 
         if (internalFormat.sizedInternalFormat == GL_BGRA8_EXT)
         {
+            WARN() << "CLN: In GetNativeInternalFormat, replacing GL_BGRA_EXT/GL_BGRA8_EXT with "
+                      "GL_RGBA8";
+
             // GLES accepts GL_BGRA as an internal format but desktop GL only accepts it as a type.
             // Update the internal format to GL_RGBA.
             result = GL_RGBA8;
