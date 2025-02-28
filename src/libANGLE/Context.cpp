@@ -1374,7 +1374,7 @@ gl::LabeledObject *Context::getLabeledObject(GLenum identifier, GLuint name) con
         case GL_PROGRAM_PIPELINE_OBJECT_EXT:
             return getProgramPipeline({name});
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return nullptr;
     }
 }

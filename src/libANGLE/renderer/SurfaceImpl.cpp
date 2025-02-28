@@ -34,14 +34,14 @@ egl::Error SurfaceImpl::swapWithDamage(const gl::Context *context,
                                        const EGLint *rects,
                                        EGLint n_rects)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_SURFACE, "swapWithDamage implementation missing.");
 }
 
 egl::Error SurfaceImpl::swapWithFrameToken(const gl::Context *context,
                                            EGLFrameTokenANGLE frameToken)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_DISPLAY);
 }
 
@@ -51,58 +51,58 @@ egl::Error SurfaceImpl::postSubBuffer(const gl::Context *context,
                                       EGLint width,
                                       EGLint height)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_SURFACE, "getMscRate implementation missing.");
 }
 
 egl::Error SurfaceImpl::setPresentationTime(EGLnsecsANDROID time)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_SURFACE, "setPresentationTime implementation missing.");
 }
 
 egl::Error SurfaceImpl::querySurfacePointerANGLE(EGLint attribute, void **value)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_SURFACE, "querySurfacePointerANGLE implementation missing.");
 }
 
 egl::Error SurfaceImpl::getSyncValues(EGLuint64KHR *ust, EGLuint64KHR *msc, EGLuint64KHR *sbc)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_SURFACE, "getSyncValues implementation missing.");
 }
 
 egl::Error SurfaceImpl::getMscRate(EGLint *numerator, EGLint *denominator)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_SURFACE, "getMscRate implementation missing.");
 }
 
 void SurfaceImpl::setFixedWidth(EGLint width)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
 }
 
 void SurfaceImpl::setFixedHeight(EGLint height)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
 }
 
 void SurfaceImpl::setTimestampsEnabled(bool enabled)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
 }
 
 const angle::Format *SurfaceImpl::getD3DTextureColorFormat() const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return nullptr;
 }
 
 egl::SupportedCompositorTimings SurfaceImpl::getSupportedCompositorTimings() const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::SupportedCompositorTimings();
 }
 
@@ -110,19 +110,19 @@ egl::Error SurfaceImpl::getCompositorTiming(EGLint numTimestamps,
                                             const EGLint *names,
                                             EGLnsecsANDROID *values) const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_DISPLAY);
 }
 
 egl::Error SurfaceImpl::getNextFrameId(EGLuint64KHR *frameId) const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_DISPLAY);
 }
 
 egl::SupportedTimestamps SurfaceImpl::getSupportedTimestamps() const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::SupportedTimestamps();
 }
 
@@ -131,7 +131,7 @@ egl::Error SurfaceImpl::getFrameTimestamps(EGLuint64KHR frameId,
                                            const EGLint *timestamps,
                                            EGLnsecsANDROID *values) const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_DISPLAY);
 }
 egl::Error SurfaceImpl::getUserWidth(const egl::Display *display, EGLint *value) const
@@ -148,7 +148,7 @@ egl::Error SurfaceImpl::getUserHeight(const egl::Display *display, EGLint *value
 
 EGLint SurfaceImpl::isPostSubBufferSupported() const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return EGL_FALSE;
 }
 
@@ -169,13 +169,13 @@ egl::Error SurfaceImpl::lockSurface(const egl::Display *display,
                                     uint8_t **bufferPtrOut,
                                     EGLint *bufferPitchOut)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_MATCH);
 }
 
 egl::Error SurfaceImpl::unlockSurface(const egl::Display *display, bool preservePixels)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_MATCH);
 }
 
@@ -191,7 +191,7 @@ egl::Error SurfaceImpl::setRenderBuffer(EGLint renderBuffer)
 
 EGLint SurfaceImpl::getCompressionRate(const egl::Display *display) const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return EGL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT;
 }
 

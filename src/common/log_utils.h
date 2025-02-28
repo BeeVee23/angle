@@ -306,6 +306,18 @@ std::ostream &FmtHex(std::ostream &os, T value)
         } while (0)
 #endif  // defined(ANGLE_TRACE_ENABLED) || defined(ANGLE_ENABLE_ASSERTS)
 
+// Enables branch elimination which can lead to (intentional) undefined behavior
+#if defined(__clang__) && __has_builtin(__builtin_unreachable)
+#    define UNREACHABLE_UNDEFINED_BEHAVIOR() \
+        UNREACHABLE();                       \
+        do                                   \
+        {                                    \
+            __builtin_unreachable();         \
+        } while (0)
+#else
+#    define UNREACHABLE_UNDEFINED_BEHAVIOR() UNREACHABLE()
+#endif  // defined(__clang__) && __has_builtin(__builtin_unreachable)
+
 #if defined(ANGLE_PLATFORM_WINDOWS)
 #    define ANGLE_FUNCTION __FUNCTION__
 #else
