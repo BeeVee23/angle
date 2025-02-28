@@ -16,6 +16,24 @@
       "message": "Is below scenario possible?\n\n```\naddKey(key1) // mLastAddedSharedCacheKey \u003d key1\naddKey(key2) // mLastAddedSharedCacheKey \u003d key2\naddKey(key1) // going to else condition, assert fires.\n```",
       "revId": "18238df2c8fd895bad937dbd1782052d83493b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98449159_66ead006",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7089,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-02-28T01:22:55Z",
+      "side": 1,
+      "message": "No, that is unexpected, and should hit assertion.",
+      "parentUuid": "7c2ff3f6_61470c3d",
+      "revId": "18238df2c8fd895bad937dbd1782052d83493b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
