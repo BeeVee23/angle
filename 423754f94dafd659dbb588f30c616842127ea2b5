@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba429af9_7fef5a0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-02-28T01:45:13Z",
+      "side": 1,
+      "message": "There were some changes made to `main.star` which in turn maybe generates `commit-queue.cfg` but this requires special permissions. Perhaps it is not necessary but the changes are ready if needed.",
+      "revId": "423754f94dafd659dbb588f30c616842127ea2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
