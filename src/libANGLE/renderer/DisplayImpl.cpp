@@ -24,7 +24,7 @@ class MockDevice : public DeviceImpl
     egl::Error initialize() override { return egl::NoError(); }
     egl::Error getAttribute(const egl::Display *display, EGLint attribute, void **outValue) override
     {
-        UNREACHABLE();
+        UNREACHABLE_UNDEFINED_BEHAVIOR();
         return egl::Error(EGL_BAD_ATTRIBUTE);
     }
     void generateExtensions(egl::DeviceExtensions *outExtensions) const override
@@ -84,7 +84,7 @@ egl::Error DisplayImpl::validateClientBuffer(const egl::Config *configuration,
                                              EGLClientBuffer clientBuffer,
                                              const egl::AttributeMap &attribs) const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_DISPLAY, "DisplayImpl::validateClientBuffer unimplemented.");
 }
 
@@ -93,7 +93,7 @@ egl::Error DisplayImpl::validateImageClientBuffer(const gl::Context *context,
                                                   EGLClientBuffer clientBuffer,
                                                   const egl::AttributeMap &attribs) const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_DISPLAY, "DisplayImpl::validateImageClientBuffer unimplemented.");
 }
 
@@ -101,7 +101,7 @@ egl::Error DisplayImpl::validatePixmap(const egl::Config *config,
                                        EGLNativePixmapType pixmap,
                                        const egl::AttributeMap &attributes) const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::Error(EGL_BAD_DISPLAY, "DisplayImpl::valdiatePixmap unimplemented.");
 }
 
@@ -128,13 +128,13 @@ angle::NativeWindowSystem DisplayImpl::getWindowSystem() const
 
 bool DisplayImpl::supportsDmaBufFormat(EGLint format) const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return false;
 }
 
 egl::Error DisplayImpl::queryDmaBufFormats(EGLint max_formats, EGLint *formats, EGLint *num_formats)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::NoError();
 }
 
@@ -144,7 +144,7 @@ egl::Error DisplayImpl::queryDmaBufModifiers(EGLint format,
                                              EGLBoolean *external_only,
                                              EGLint *num_modifiers)
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::NoError();
 }
 
@@ -154,7 +154,7 @@ egl::Error DisplayImpl::querySupportedCompressionRates(const egl::Config *config
                                                        EGLint rate_size,
                                                        EGLint *num_rates) const
 {
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return egl::NoError();
 }
 }  // namespace rx

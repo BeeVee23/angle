@@ -1824,7 +1824,7 @@ GLenum ConvertVkFixedRateToGLFixedRate(const VkImageCompressionFixedRateFlagsEXT
         case VK_IMAGE_COMPRESSION_FIXED_RATE_12BPC_BIT_EXT:
             return GL_SURFACE_COMPRESSION_FIXED_RATE_12BPC_EXT;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return GL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT;
     }
 }
@@ -1897,7 +1897,7 @@ EGLenum ConvertVkFixedRateToEGLFixedRate(
         case VK_IMAGE_COMPRESSION_FIXED_RATE_12BPC_BIT_EXT:
             return EGL_SURFACE_COMPRESSION_FIXED_RATE_12BPC_EXT;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return EGL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT;
     }
 }

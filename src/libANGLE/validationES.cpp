@@ -4602,7 +4602,7 @@ void RecordDrawModeError(const Context *context, angle::EntryPoint entryPoint, P
     }
 
     // An error should be recorded.
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
 }
 
 bool ValidateDrawArraysInstancedANGLE(const Context *context,

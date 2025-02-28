@@ -1499,7 +1499,7 @@ void PrivateState::setEnableFeature(GLenum feature, bool enabled)
             mGLES1State.setLogicOpEnabled(enabled);
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
     }
 }
 
@@ -1658,7 +1658,7 @@ bool PrivateState::getEnableFeature(GLenum feature) const
         case GL_COLOR_LOGIC_OP:
             return mGLES1State.mLogicOpEnabled;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return false;
     }
 }
@@ -2180,7 +2180,7 @@ void PrivateState::getIntegerv(GLenum pname, GLint *params) const
             break;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
