@@ -42,7 +42,7 @@ ColorGeneric ConvertToColor(const GLfloat *params)
 {
     if (isPureInteger)
     {
-        UNREACHABLE();
+        UNREACHABLE_UNDEFINED_BEHAVIOR();
         return ColorGeneric(ColorI());
     }
     else
@@ -74,7 +74,7 @@ ColorGeneric ConvertToColor(const GLuint *params)
     }
     else
     {
-        UNREACHABLE();
+        UNREACHABLE_UNDEFINED_BEHAVIOR();
         return ColorGeneric(ColorF());
     }
 }
@@ -84,7 +84,7 @@ void ConvertFromColor(const ColorGeneric &color, GLfloat *outParams)
 {
     if (isPureInteger)
     {
-        UNREACHABLE();
+        UNREACHABLE_UNDEFINED_BEHAVIOR();
     }
     else
     {
@@ -125,7 +125,7 @@ void ConvertFromColor(const ColorGeneric &color, GLuint *outParams)
     }
     else
     {
-        UNREACHABLE();
+        UNREACHABLE_UNDEFINED_BEHAVIOR();
     }
 }
 
@@ -230,7 +230,7 @@ void QueryTexLevelParameterBase(const Texture *texture,
                 pname, static_cast<GLint>(GetBoundBufferAvailableSize(texture->getBuffer())));
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -393,7 +393,7 @@ void QueryTexParameterBase(const Context *context,
                                                          texture->getImageCompressionRate(context));
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -518,7 +518,7 @@ void SetTexParameterBase(Context *context, Texture *texture, GLenum pname, const
             texture->setMinPixelDensity(ConvertToGLfloat(params[0]));
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -565,7 +565,7 @@ void QuerySamplerParameterBase(const Sampler *sampler, GLenum pname, ParamType *
             ConvertFromColor<isPureInteger>(sampler->getBorderColor(), params);
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -615,7 +615,7 @@ void SetSamplerParameterBase(Context *context,
             sampler->setBorderColor(context, ConvertToColor<isPureInteger>(params));
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 
@@ -671,7 +671,7 @@ void QueryVertexAttribBase(const VertexAttribute &attrib,
             *params = CastFromGLintStateValue<ParamType>(pname, attrib.relativeOffset);
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -718,7 +718,7 @@ void QueryBufferParameterBase(const Buffer *buffer, GLenum pname, ParamType *par
                 pname, ConvertToGLBoolean(buffer->initState() == InitState::Initialized));
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -741,7 +741,7 @@ GLint GetCommonVariableProperty(const T &var, GLenum prop)
             return clampCast<GLint>(var.name.size() + 1u);
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return GL_INVALID_VALUE;
     }
 }
@@ -784,7 +784,7 @@ GLint GetInputResourceProperty(const Program *program, GLuint index, GLenum prop
             return variable.isPatch();
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return GL_INVALID_VALUE;
     }
 }
@@ -835,7 +835,7 @@ GLint GetOutputResourceProperty(const Program *program, GLuint index, const GLen
             return outputVariable.pod.isPatch;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return GL_INVALID_VALUE;
     }
 }
@@ -859,7 +859,7 @@ GLint GetTransformFeedbackVaryingResourceProperty(const Program *program,
             return clampCast<GLint>(tfVariable.nameWithArrayIndex().size() + 1);
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return GL_INVALID_VALUE;
     }
 }
@@ -894,7 +894,7 @@ GLint QueryProgramInterfaceActiveResources(const Program *program, GLenum progra
             return clampCast<GLint>(executable.getLinkedTransformFeedbackVaryings().size());
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return 0;
     }
 }
@@ -953,7 +953,7 @@ GLint QueryProgramInterfaceMaxNameLength(const Program *program, GLenum programI
             return clampCast<GLint>(executable.getTransformFeedbackVaryingMaxLength());
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return 0;
     }
     // This length includes an extra character for the null terminator.
@@ -976,7 +976,7 @@ GLint QueryProgramInterfaceMaxNumActiveVariables(const Program *program, GLenum 
             return FindMaxSize(executable.getShaderStorageBlocks(), &InterfaceBlock::memberIndexes);
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return 0;
     }
 }
@@ -1082,7 +1082,7 @@ void GetShaderVariableBufferResourceProperty(const ShaderVariableT &buffer,
                 static_cast<GLint>(buffer.isActive(ShaderType::TessEvaluation));
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -1235,7 +1235,7 @@ void QueryFramebufferAttachmentParameteriv(const Context *context,
                 break;
 
             default:
-                UNREACHABLE();
+                UNREACHABLE_UNDEFINED_BEHAVIOR();
                 break;
         }
 
@@ -1331,7 +1331,7 @@ void QueryFramebufferAttachmentParameteriv(const Context *context,
             break;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -1355,7 +1355,7 @@ void QueryBufferPointerv(const Buffer *buffer, GLenum pname, void **params)
             break;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -1484,7 +1484,7 @@ void QueryProgramiv(Context *context, Program *program, GLenum pname, GLint *par
             *params = program->getExecutable().getTessGenPointMode() ? GL_TRUE : GL_FALSE;
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -1550,7 +1550,7 @@ void QueryRenderbufferiv(const Context *context,
             *params = (renderbuffer->initState(GL_NONE, ImageIndex()) == InitState::Initialized);
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -1590,7 +1590,7 @@ void QueryShaderiv(const Context *context, Shader *shader, GLenum pname, GLint *
             *params = shader->getTranslatedSourceWithDebugInfoLength(context);
             return;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -1700,7 +1700,7 @@ void QueryVertexAttribPointerv(const VertexAttribute &attrib, GLenum pname, void
             break;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -1779,7 +1779,7 @@ void QueryInternalFormativ(const Context *context,
             break;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -1809,7 +1809,7 @@ void QueryFramebufferParameteriv(const Framebuffer *framebuffer, GLenum pname, G
             *params = ConvertToGLBoolean(framebuffer->getFlipY());
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -1856,7 +1856,7 @@ angle::Result QuerySynciv(const Context *context,
             break;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 
@@ -1966,7 +1966,7 @@ void SetFramebufferParameteri(const Context *context,
             framebuffer->setFlipY(ConvertToBool(param));
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -1984,7 +1984,7 @@ void SetProgramParameteri(const Context *context, Program *program, GLenum pname
             program->setSeparable(context, ConvertToBool(value));
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -2046,7 +2046,7 @@ GLint GetUniformResourceProperty(const Program *program, GLuint index, const GLe
             return (uniform.isAtomicCounter() ? uniform.getBufferIndex() : -1);
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return 0;
     }
 }
@@ -2103,7 +2103,7 @@ GLint GetBufferVariableResourceProperty(const Program *program, GLuint index, co
             return bufferVariable.pod.blockInfo.topLevelArrayStride;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return 0;
     }
 }
@@ -2138,7 +2138,7 @@ GLuint QueryProgramResourceIndex(const Program *program,
             return executable.getTransformFeedbackVaryingResourceIndex(name);
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return GL_INVALID_INDEX;
     }
 }
@@ -2184,7 +2184,7 @@ void QueryProgramResourceName(const Context *context,
             break;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
     }
 }
 
@@ -2206,7 +2206,7 @@ GLint QueryProgramResourceLocation(const Program *program,
             return executable.getUniformLocation(name).value;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return -1;
     }
 }
@@ -2283,7 +2283,7 @@ void QueryProgramResourceiv(const Program *program,
                 break;
 
             default:
-                UNREACHABLE();
+                UNREACHABLE_UNDEFINED_BEHAVIOR();
                 params[i] = GL_INVALID_VALUE;
         }
         if (pos == bufSize)
@@ -2320,7 +2320,7 @@ void QueryProgramInterfaceiv(const Program *program,
             break;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
     }
 }
 
@@ -2340,7 +2340,7 @@ angle::Result SetMemoryObjectParameteriv(const Context *context,
             break;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
     }
 
     return angle::Result::Continue;
@@ -2359,7 +2359,7 @@ void QueryMemoryObjectParameteriv(const MemoryObject *memoryObject, GLenum pname
             break;
 
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
     }
 }
 
@@ -2401,7 +2401,7 @@ ClientVertexArrayType ParamToVertexArrayType(GLenum param)
         case GL_TEXTURE_COORD_ARRAY_POINTER:
             return ClientVertexArrayType::TextureCoord;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return ClientVertexArrayType::InvalidEnum;
     }
 }
@@ -2653,7 +2653,7 @@ unsigned int GetLightModelParameterCount(GLenum pname)
         case GL_LIGHT_MODEL_TWO_SIDE:
             return 1;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return 0;
     }
 }
@@ -2677,7 +2677,7 @@ unsigned int GetLightParameterCount(LightParameter pname)
         case LightParameter::QuadraticAttenuation:
             return 1;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return 0;
     }
 }
@@ -2695,7 +2695,7 @@ unsigned int GetMaterialParameterCount(MaterialParameter pname)
         case MaterialParameter::Shininess:
             return 1;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             return 0;
     }
 }
@@ -2817,7 +2817,7 @@ void ConvertTextureEnvFromInt(TextureEnvParameter pname, const GLint *input, GLf
             }
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -2843,7 +2843,7 @@ void ConvertTextureEnvFromFixed(TextureEnvParameter pname, const GLfixed *input,
             }
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -2869,7 +2869,7 @@ void ConvertTextureEnvToInt(TextureEnvParameter pname, const GLfloat *input, GLi
             }
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -2895,7 +2895,7 @@ void ConvertTextureEnvToFixed(TextureEnvParameter pname, const GLfloat *input, G
             }
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -2969,7 +2969,7 @@ void SetTextureEnv(unsigned int unit,
                     env.alphaScale = params[0];
                     break;
                 default:
-                    UNREACHABLE();
+                    UNREACHABLE_UNDEFINED_BEHAVIOR();
                     break;
             }
             break;
@@ -2980,12 +2980,12 @@ void SetTextureEnv(unsigned int unit,
                     env.pointSpriteCoordReplace = static_cast<bool>(params[0]);
                     break;
                 default:
-                    UNREACHABLE();
+                    UNREACHABLE_UNDEFINED_BEHAVIOR();
                     break;
             }
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -3058,7 +3058,7 @@ void GetTextureEnv(unsigned int unit,
                     *params = env.alphaScale;
                     break;
                 default:
-                    UNREACHABLE();
+                    UNREACHABLE_UNDEFINED_BEHAVIOR();
                     break;
             }
             break;
@@ -3069,12 +3069,12 @@ void GetTextureEnv(unsigned int unit,
                     *params = static_cast<GLfloat>(env.pointSpriteCoordReplace);
                     break;
                 default:
-                    UNREACHABLE();
+                    UNREACHABLE_UNDEFINED_BEHAVIOR();
                     break;
             }
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -3117,7 +3117,7 @@ void SetPointParameter(GLES1State *state, PointParameter pname, const GLfloat *p
             }
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
     }
 }
 
@@ -3143,7 +3143,7 @@ void GetPointParameter(const GLES1State *state, PointParameter pname, GLfloat *p
             }
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
     }
 }
 
@@ -4601,7 +4601,7 @@ void QueryConfigAttrib(const Config *config, EGLint attribute, EGLint *value)
             *value = config->matchFormat;
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -4650,7 +4650,7 @@ void QueryContextAttrib(const gl::Context *context, EGLint attribute, EGLint *va
         }
         break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
 }
@@ -4793,7 +4793,7 @@ egl::Error QuerySurfaceAttrib(const Display *display,
             *value = surface->getCompressionRate(display);
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
     return NoError();
@@ -4873,7 +4873,7 @@ egl::Error SetSurfaceAttrib(Surface *surface, EGLint attribute, EGLint value)
             surface->setRequestedRenderBuffer(value);
             break;
         default:
-            UNREACHABLE();
+            UNREACHABLE_UNDEFINED_BEHAVIOR();
             break;
     }
     return NoError();
@@ -4899,7 +4899,7 @@ Error GetSyncAttrib(Display *display, SyncID sync, EGLint attribute, EGLint *val
             break;
     }
 
-    UNREACHABLE();
+    UNREACHABLE_UNDEFINED_BEHAVIOR();
     return NoError();
 }
 }  // namespace egl
