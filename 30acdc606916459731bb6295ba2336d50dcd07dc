@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99bc0879_d46713ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-02-28T03:51:14Z",
+      "side": 1,
+      "message": "Okay, the key change is in `src/libANGLE/renderer/gl/formatutilsgl.cpp` between patchsets 4 and 5.  I had the intended formats swapped.  It is actually GL_BGRA8_EXT that wasn\u0027t historically listed as an internal format, so drivers don\u0027t support it.",
+      "revId": "30acdc606916459731bb6295ba2336d50dcd07dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
