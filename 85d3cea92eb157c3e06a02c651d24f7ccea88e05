@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8bbbfc_ba60f21a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-01T01:10:07Z",
+      "side": 1,
+      "message": "I responded this morning but forgot Gerrit keeps them in draft until you send. Responses inline!",
+      "revId": "85d3cea92eb157c3e06a02c651d24f7ccea88e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59e25cbe_c97b2a99",
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e74e0225_20990544",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-01T01:10:07Z",
+      "side": 1,
+      "message": "I\u0027m going to delete this entire allow list as soon as the remaining issues are worked out (clear, textures, and enabled state). The only reason I\u0027ve been messing with the list before then is to allow entrypoints through for testing. Hopefully the entire list will be gone within a week!",
+      "parentUuid": "59e25cbe_c97b2a99",
+      "revId": "85d3cea92eb157c3e06a02c651d24f7ccea88e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b86f8bf2_c8d99b59",
         "filename": "src/libANGLE/Context.cpp",
         "patchSetId": 1
@@ -48,6 +83,24 @@
       "writtenOn": "2025-02-28T14:25:08Z",
       "side": 1,
       "message": "In the Vulkan backend at least, a mid-render-pass clear is going to use vkCmdClearAttachments or a draw call if the conditions are right (and given PLS restrictions, I suspect they are), you wouldn\u0027t need to break the render pass (which I think interrupt() does?).\n\nIn other words, clear can be done any time without a problem, right? Maybe a property can be added so this render pass break happens only for backends that can\u0027t deal with it.",
+      "revId": "85d3cea92eb157c3e06a02c651d24f7ccea88e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9aa1a02_2e054449",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4813,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-01T01:10:07Z",
+      "side": 1,
+      "message": "\u003e In other words, clear can be done any time without a problem, right? Maybe a property can be added so this render pass break happens only for backends that can\u0027t deal with it.\n\nThe reason for the interrupt was because if pixel local storage is implemented via framebuffer fetch, then `glClear` also erases your pixel local storage data.\n\nMy original purpose for the interrupt was to just detach the PLS planes so `glClear` wouldn\u0027t affect them, but I forgot that the interrupt invalidates memoryless planes.\n\nHow would you recommend handling this?\n* Scoped disable of the pixel local storage draw buffers before `glClear`?\n* Call `glClearBuffer*v` individually on each non-PLS draw buffer?",
+      "parentUuid": "b86f8bf2_c8d99b59",
       "revId": "85d3cea92eb157c3e06a02c651d24f7ccea88e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
