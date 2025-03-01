@@ -16,6 +16,24 @@
       "message": "Can we be sure that when `mSharedCacheKeys` size exceeds `kMaxSharedCacheKeyTracked` (64 * 4), it is due to `texture or buffer being part of many descriptorSets`?",
       "revId": "ed62d6017dcb50de318c31b8fbf621865989b523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f63b9127_0b77de06",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7092,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-01T00:33:58Z",
+      "side": 1,
+      "message": "Unless there is a bug with cache, that when it should have a cache hit case but somehow we end up with different cache key and have a cache miss. But there is no way to detect this easily. That is what the whole debug process is doing. See https://chromium-review.googlesource.com/c/angle/angle/+/6300289 if interested.",
+      "parentUuid": "abce4ed8_8de5c7a9",
+      "revId": "ed62d6017dcb50de318c31b8fbf621865989b523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
