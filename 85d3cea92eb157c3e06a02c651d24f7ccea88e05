@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37949ab3_c48b7efb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-01T00:57:26Z",
+      "side": 1,
+      "message": "lgtm with Alexey and Shabi\u0027s feedback addressed.\n\nThe PixelLocalStorageTest.Clear/ES3_Vulkan_EmulatePixelLocalStorage failure on android-arm64-test looks real. If the code changes significantly while fixing it I\u0027d appreciate the chance to re-review; thanks.",
+      "revId": "85d3cea92eb157c3e06a02c651d24f7ccea88e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59e25cbe_c97b2a99",
