@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f1c926_9ad1531e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-01T01:48:57Z",
+      "side": 1,
+      "message": "Thanks :) I managed to induce a device-lost on Pixel using a modified SSBO test to access a large index. An infinite-loop shader may also be used.",
+      "parentUuid": "28938184_8a09def4",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "903450f5_c3e6ce04",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "270b4e09_bf8abccd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-01T01:48:57Z",
+      "side": 1,
+      "message": "Thanks! Added the entry points.",
+      "parentUuid": "903450f5_c3e6ce04",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7f9a5ef_cbccc3cc",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-02-28T18:28:23Z",
       "side": 1,
       "message": "nit: a little shorter. Same with the other vectors below.\n\n```suggestion\n    std::vector\u003cVkDeviceFaultAddressInfoEXT\u003e addressInfos(faultCounts.addressInfoCount);\n```",
+      "range": {
+        "startLine": 1797,
+        "startChar": 0,
+        "endLine": 1798,
+        "endChar": 54
+      },
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e951ef_f0d93c16",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1798,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-01T01:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7f9a5ef_cbccc3cc",
       "range": {
         "startLine": 1797,
         "startChar": 0,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad8e145_e24a3ca2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-01T01:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0fdb436_7c889b28",
+      "range": {
+        "startLine": 1830,
+        "startChar": 81,
+        "endLine": 1830,
+        "endChar": 89
+      },
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50f22608_11abea7d",
@@ -94,6 +178,24 @@
       "writtenOn": "2025-02-28T18:28:23Z",
       "side": 1,
       "message": "Given the fields of `VkDeviceFaultVendorBinaryHeaderVersionOneEXT` are all 4-byte or 4k-byte values, it\u0027ll probably make sense to output this like:\n\n```\n0x12345678 0xABCDEF01 ....\n```\n\nThat is, reinterpret_cast to uint32_t (in the constructor of `vendorBinaryData`, you can round up to a multiple of 4, and initialize with 0 if you\u0027re worried about it), then output with 0x and size 8. A space between them helps readability, as well as a std::endl every, I don\u0027t know, 8 uint32_ts.",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb965c20_a3c0cefe",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-01T01:48:57Z",
+      "side": 1,
+      "message": "Makes sense. I made the vector into a `uint32_t` type with the size aligned to 4 bytes; logged with 8 4-byte chunks per line.",
+      "parentUuid": "50f22608_11abea7d",
       "revId": "72f173f8141b94e249218360dc5476914da82e91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb693d25_33b3585c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3800,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-01T01:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfbdaa3c_c7a40156",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d21e57f_765e3d98",
@@ -128,6 +248,24 @@
       "writtenOn": "2025-02-28T18:28:23Z",
       "side": 1,
       "message": "nit: This can be removed if you inline `RetrieveDeviceLostInfoFromDevice`",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06553d0_8d147bad",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-01T01:48:57Z",
+      "side": 1,
+      "message": "I made `RetrieveDeviceLostInfoFromDevice` as `ANGLE_INLINE` and passed the necessary data as args. Is this what you meant?",
+      "parentUuid": "3d21e57f_765e3d98",
       "revId": "72f173f8141b94e249218360dc5476914da82e91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
