@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d16b574_01c293d5",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-02T03:40:46Z",
+      "side": 1,
+      "message": "My preference is the last suggestion, by basically removing UNREACHABLE, and slowly reintroducing it again with the stronger assumption. I keep trying to find a better name for `UNREACHABLE_UNDEFINED_BEHAVIOR`, but I can\u0027t find any (`UNREACHABLE_AND_EXPLODE`? 😄). Maybe `UNREACHABLE_AND_UNDEFINED_BEHAVIOR()` as it otherwise reads like it\u0027s an undefined behavior that is unreachable (which doesn\u0027t make any sense).\n\nInterested to know what Geoff thinks about this too.",
+      "parentUuid": "fb461a93_8dfefbfa",
+      "revId": "5c2265cafb3c834d1ceeb9bb03c4b1bbae85f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7b9b10c_235f2174",
         "filename": "src/common/log_utils.h",
         "patchSetId": 3
