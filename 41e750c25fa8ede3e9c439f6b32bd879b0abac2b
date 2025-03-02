@@ -34,6 +34,24 @@
       "parentUuid": "13b346a3_d6bf5c70",
       "revId": "41e750c25fa8ede3e9c439f6b32bd879b0abac2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b90e23d_fa6e9931",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-02T04:05:39Z",
+      "side": 1,
+      "message": "Barring the `ASSERT` (which you can move out to be separately checked), if this line simply becomes `else`, isn\u0027t that still correct? Logically speaking, we _are_ determining a layout for the resolve image, it didn\u0027t make sense that we never set that layout in `finalResolveLayout` and instead we set the resolve layout when determining the MSAA image\u0027s layout :/\n\nWe actually have the same weirdness in `RenderPassCommandBufferHelper::finalizeDepthStencilResolveImageLayout`, I kind of feel like `setLayouts` shouldn\u0027t be setting `finalResolveLayout` at all, and a new `setResolveLayout` should do that, but we could experiment with that in a follow up (in case MSRTT causes unforeseen issues)\n\n```suggestion\n    else\n```",
+      "parentUuid": "19b414a5_b18f8655",
+      "revId": "41e750c25fa8ede3e9c439f6b32bd879b0abac2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
