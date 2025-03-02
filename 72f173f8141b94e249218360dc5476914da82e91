@@ -268,6 +268,24 @@
       "parentUuid": "3d21e57f_765e3d98",
       "revId": "72f173f8141b94e249218360dc5476914da82e91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99361b0_a9f7a8ac",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-02T03:27:42Z",
+      "side": 1,
+      "message": "Passing the feature is fine. What I meant by inline was to literally put the code in the renderer function instead of a helper function (because there\u0027s only one call site, and there\u0027s nothing else at that call site, so it\u0027s just forwarding to a helper for no reason).\n\nBut not a big deal now, there\u0027s no effect on the header, and whatever\u0027s going on in the cpp is private to renderer, so you might as well keep it as is.",
+      "parentUuid": "c06553d0_8d147bad",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

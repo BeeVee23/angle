@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51310fd1_023104ef",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-02T03:27:42Z",
+      "side": 1,
+      "message": "No reason to want this to be force inlined (given the other comment)\n\n```suggestion\nVkResult\n```",
+      "revId": "c634253bf1a53a548b55ec43f443122abe9fd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db470cf1_d926b435",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3841,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-02T03:27:42Z",
+      "side": 1,
+      "message": "```suggestion\n    if (mFeatures.supportsDeviceFault.enabled)\n```",
+      "revId": "c634253bf1a53a548b55ec43f443122abe9fd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
