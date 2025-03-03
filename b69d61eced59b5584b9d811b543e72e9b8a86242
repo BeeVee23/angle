@@ -34,6 +34,24 @@
       "parentUuid": "c23fc77e_f9ff9151",
       "revId": "b69d61eced59b5584b9d811b543e72e9b8a86242",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729fa21b_1b1855ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-03-03T03:17:55Z",
+      "side": 1,
+      "message": "Done\nBut there are still two failures (linux trace and win-trace). I have checked the log but do not understand why.",
+      "parentUuid": "1adee02e_cbcd1242",
+      "revId": "b69d61eced59b5584b9d811b543e72e9b8a86242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
