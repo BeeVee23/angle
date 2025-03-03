@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f7a906_f08c9295",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-03T07:32:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74e0225_20990544",
+      "revId": "85d3cea92eb157c3e06a02c651d24f7ccea88e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b86f8bf2_c8d99b59",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Disabling writes to PLS draw buffers and one glClear can be more efficient than individual clear calls I believe.",
       "parentUuid": "b9aa1a02_2e054449",
+      "revId": "85d3cea92eb157c3e06a02c651d24f7ccea88e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb48a60_5ee71702",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4813,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-03T07:32:22Z",
+      "side": 1,
+      "message": "Thanks for the insight! Done.",
+      "parentUuid": "7bd564b3_951977b4",
       "revId": "85d3cea92eb157c3e06a02c651d24f7ccea88e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
