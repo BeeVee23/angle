@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59f62568_aa2a2bb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-03-03T19:32:20Z",
+      "side": 1,
+      "message": "this maybe need angle team to do more fine optimization here.",
+      "parentUuid": "7c0de478_0a2120ef",
+      "revId": "f4cdfa1fb5a34f1f4abf6ad2792a54755d5fd32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a854b2c_1a105551",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
