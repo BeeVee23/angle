@@ -70,6 +70,24 @@
       "parentUuid": "7b90e23d_fa6e9931",
       "revId": "41e750c25fa8ede3e9c439f6b32bd879b0abac2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f2be29_423d84a8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-03T15:15:14Z",
+      "side": 1,
+      "message": "- removed `else if` and updated the `ASSERT`\n- updated `DeriveRenderingInfo()`\n- added `ASSERT` to chek if `initalLayout` and `finalLayout` are both `SharedPresent` or not.",
+      "parentUuid": "0d0aa29d_936c0f03",
+      "revId": "41e750c25fa8ede3e9c439f6b32bd879b0abac2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
