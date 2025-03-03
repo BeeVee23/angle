@@ -286,6 +286,24 @@
       "parentUuid": "c06553d0_8d147bad",
       "revId": "72f173f8141b94e249218360dc5476914da82e91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77775009_359d8bde",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-03T19:03:48Z",
+      "side": 1,
+      "message": "Thanks! I see. I added the helper because of the platform macro at the time. However, it can remain as is now.",
+      "parentUuid": "e99361b0_a9f7a8ac",
+      "revId": "72f173f8141b94e249218360dc5476914da82e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

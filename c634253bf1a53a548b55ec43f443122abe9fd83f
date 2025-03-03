@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04678bd2_ce236b92",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-03T19:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51310fd1_023104ef",
+      "revId": "c634253bf1a53a548b55ec43f443122abe9fd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db470cf1_d926b435",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-02T03:27:42Z",
       "side": 1,
       "message": "```suggestion\n    if (mFeatures.supportsDeviceFault.enabled)\n```",
+      "revId": "c634253bf1a53a548b55ec43f443122abe9fd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdcad6c_7142ee73",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3841,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-03T19:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db470cf1_d926b435",
       "revId": "c634253bf1a53a548b55ec43f443122abe9fd83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
