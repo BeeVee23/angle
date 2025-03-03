@@ -59,7 +59,7 @@ static constexpr size_t kMaxSyncValExtraProperties = 9;
 struct SkippedSyncvalMessage
 {
     const char *messageId;
-    const char *messageContents1;
+    const char *messageContents1                            = "";
     const char *messageContents2                            = "";
     bool isDueToNonConformantCoherentColorFramebufferFetch  = false;
     const char *extraProperties[kMaxSyncValExtraProperties] = {};
