@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eba9938_c7b4f116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-03T17:39:08Z",
+      "side": 1,
+      "message": "Sorry that I have to revise a bit after you guys +1/+2 on the CL. The main reason and the diff is try to limit the behavior changes in recent wo CLs to  DescriptorSetCacheManager, while keep FramebufferCacheManager behavior unchanged.",
+      "revId": "2082c13b14e2daa01c6f2c0edda2d93465f22ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
