@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2edfba9_4ac64ac4",
+        "filename": "src/libANGLE/Renderbuffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-03-03T08:51:16Z",
+      "side": 1,
+      "message": "Thanks. The latest patch set removes mDefaultParameter, set GL_NONE as internal format. Return value for GL_RENDERBUFFER_INTERNAL_FORMAT would be GL_RGBA4 if it finds that internal format is GL_NONE",
+      "parentUuid": "cef6c6c2_c04aa5f1",
+      "revId": "94793f01a0d33023d58d12a82d0a5b648b48877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "93270fe0_ba4e5bbc",
