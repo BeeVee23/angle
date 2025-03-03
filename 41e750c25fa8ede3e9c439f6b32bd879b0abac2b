@@ -52,6 +52,24 @@
       "parentUuid": "19b414a5_b18f8655",
       "revId": "41e750c25fa8ede3e9c439f6b32bd879b0abac2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0aa29d_936c0f03",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-03T13:45:18Z",
+      "side": 1,
+      "message": "\u003e Barring the `ASSERT` (which you can move out to be separately checked), if this line simply becomes `else`, isn\u0027t that still correct? \n\nLooks like it. I added else, because `setLayouts()` will already set `finalResolveLayout`.\n\nI first wanted to remove setting `finalResolveLayout` from `setLayouts()`, but since this code is new for me, I was afraid that I may introduce some side effect. Therefore I made the minimal change possible just to fix the bug.\n\n\u003e Logically speaking, we are determining a layout for the resolve image, it didn\u0027t make sense that we never set that layout in finalResolveLayout and instead we set the resolve layout when determining the MSAA image\u0027s layout :/\n\nI agree. I did not do the refactoring, since do not know the reason why it is like it is.\n\n\u003e We actually have the same weirdness in `RenderPassCommandBufferHelper::finalizeDepthStencilResolveImageLayout`, I kind of feel like `setLayouts` shouldn\u0027t be setting `finalResolveLayout` at all, and a new `setResolveLayout` should do that, but we could experiment with that in a follow up (in case MSRTT causes unforeseen issues)\n\nAlso agree. I will remove replace `else if` with `else` and will try to remove `finalResolveLayout` from `setLayouts` in the follow up.\n\n---\n\nI think that I found another bug. Looks like `DeriveRenderingInfo()` only using `initialLayout` and ignores others. I can\u0027t test this since do not have a device that supports both the shared present mode and dynamic rendering. I will try to fix it the same way as in the `MakeRenderPass()` method.",
+      "parentUuid": "7b90e23d_fa6e9931",
+      "revId": "41e750c25fa8ede3e9c439f6b32bd879b0abac2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
