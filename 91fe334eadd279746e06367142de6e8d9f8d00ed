@@ -52,6 +52,24 @@
       "parentUuid": "10223ad4_9fa07579",
       "revId": "91fe334eadd279746e06367142de6e8d9f8d00ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccf89d2_d197960a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-03T22:44:49Z",
+      "side": 1,
+      "message": "Thanks! The issue was addressed in the reland: https://chromium-review.googlesource.com/c/angle/angle/+/6303408",
+      "parentUuid": "6e5d7bdc_9ef9984b",
+      "revId": "91fe334eadd279746e06367142de6e8d9f8d00ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
