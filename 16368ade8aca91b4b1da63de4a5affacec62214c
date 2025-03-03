@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb6e43d_c0c59d03",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8226,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-03T22:39:45Z",
+      "side": 1,
+      "message": "It seems that `getRenderPassWriteCommandCount()` is currently only updated for drawing and clearing attachments.\n\nWe can look into the effect of accounting for the outside render pass command counts in a follow-up.",
+      "parentUuid": "c5cd3fa0_5305337a",
+      "revId": "16368ade8aca91b4b1da63de4a5affacec62214c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b5b0dd6_9c057b5b",
