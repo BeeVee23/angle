@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7d90e11_35ed014c",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-03T14:11:35Z",
+      "side": 1,
+      "message": "I suppose `_OR_` would make more sense? (either not reached or kaboom)\n\n\u003e Interested to know what Geoff thinks about this too.\n\n+1",
+      "parentUuid": "9d16b574_01c293d5",
+      "revId": "5c2265cafb3c834d1ceeb9bb03c4b1bbae85f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7b9b10c_235f2174",
         "filename": "src/common/log_utils.h",
         "patchSetId": 3
