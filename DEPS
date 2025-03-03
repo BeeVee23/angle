@@ -43,7 +43,7 @@ vars = {
   'checkout_angle_mesa': False,
 
   # Version of Chromium our Chromium-based DEPS are mirrored from.
-  'chromium_revision': '91a51a25fcada1ade9f3f95e2cfdda9ed9ab9003',
+  'chromium_revision': '5f659f34a472885949a7e76953eb77f776be831a',
   # We never want to checkout chromium,
   # but need a dummy DEPS entry for the autoroller
   'dummy_checkout_chromium': False,
@@ -453,12 +453,12 @@ vars = {
 deps = {
 
   'build': {
-    'url': Var('chromium_git') + '/chromium/src/build.git@e965c4ffb4edcc47a07dd270aec7a170580a5e2c',
+    'url': Var('chromium_git') + '/chromium/src/build.git@1d99135b5dc07ea99de9bd4e99b5fb1a60ef9011',
     'condition': 'not build_with_chromium',
   },
 
   'buildtools': {
-    'url': Var('chromium_git') + '/chromium/src/buildtools.git@b248db940ef3dd7e5f4694ebf4d8a3f67aa0086d',
+    'url': Var('chromium_git') + '/chromium/src/buildtools.git@849c8e6116aadc11f19e4680e97b58b00365dd0d',
     'condition': 'not build_with_chromium',
   },
 
@@ -512,7 +512,7 @@ deps = {
   },
 
   'testing': {
-    'url': '{chromium_git}/chromium/src/testing@f81aaec981a6028197fdc2c7db28c38141eb3221',
+    'url': '{chromium_git}/chromium/src/testing@9ec464f83751d022ce3c9ec1f027bdc8f7880ea8',
     'condition': 'not build_with_chromium',
   },
 
@@ -615,7 +615,7 @@ deps = {
   },
 
   'third_party/android_deps': {
-    'url': Var('chromium_git') + '/chromium/src/third_party/android_deps@669df6926401bd6b2ad935ecf56827977732b57f',
+    'url': Var('chromium_git') + '/chromium/src/third_party/android_deps@2b3cce7b2a084e14f0b78985b1cb3efda2ba24f7',
     'condition': 'checkout_android and not build_with_chromium',
   },
 
@@ -845,7 +845,7 @@ deps = {
    },
 
   'third_party/libc++/src': {
-    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libcxx.git@7f8b68f91ca8b192375f5e71cd81fb3ed9650ef3',
+    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libcxx.git@5acaab3b484a29a3b326f5a893dc392336f63157',
     'condition': 'not build_with_chromium',
   },
 
@@ -978,7 +978,7 @@ deps = {
   },
 
   'third_party/rust': {
-    'url': Var('chromium_git') + '/chromium/src/third_party/rust@7f2e443447270aca6eb80f365cdab2bf4f1a87f5',
+    'url': Var('chromium_git') + '/chromium/src/third_party/rust@a42ecdc19fd9f5148a23e085c676ff6f5a45e9a0',
     'condition': 'not build_with_chromium',
   },
 
@@ -1144,7 +1144,7 @@ deps = {
   },
 
   'tools/perf': {
-    'url': Var('chromium_git') + '/chromium/src/tools/perf@cab8061a80ff485ee3a78a99d06175baa41ffc7d',
+    'url': Var('chromium_git') + '/chromium/src/tools/perf@1f5b9742c660da213cc0bc14ff42695ddbffc8ad',
     'condition': 'not build_with_chromium',
   },
 
