@@ -843,6 +843,13 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     size_t getMemoryUsage() const;
 
+    void onSwapChainImageChanged()
+    {
+        mDefaultFramebuffer->onSwapChainImageChanged();
+        mState.setReadFramebufferDirty();
+        mState.setDrawFramebufferDirty();
+    }
+
   private:
     void initializeDefaultResources();
     void releaseSharedObjects();

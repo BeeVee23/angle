@@ -100,7 +100,7 @@ egl::Error WindowSurfaceWGL::makeCurrent(const gl::Context *context)
     return egl::NoError();
 }
 
-egl::Error WindowSurfaceWGL::swap(const gl::Context *context)
+egl::Error WindowSurfaceWGL::swap(const gl::Context *context, SurfaceImplSwapReturnData *returnData)
 {
     if (!mFunctionsWGL->swapBuffers(mDeviceContext))
     {

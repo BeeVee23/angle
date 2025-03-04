@@ -66,7 +66,8 @@ egl::Error OffscreenSurfaceWgpu::initialize(const egl::Display *display)
     return angle::ResultToEGL(initializeImpl(display));
 }
 
-egl::Error OffscreenSurfaceWgpu::swap(const gl::Context *context)
+egl::Error OffscreenSurfaceWgpu::swap(const gl::Context *context,
+                                      SurfaceImplSwapReturnData *returnData)
 {
     UNREACHABLE();
     return egl::NoError();
@@ -206,7 +207,8 @@ void WindowSurfaceWgpu::destroy(const egl::Display *display)
     mDepthStencilAttachment.texture.resetImage();
 }
 
-egl::Error WindowSurfaceWgpu::swap(const gl::Context *context)
+egl::Error WindowSurfaceWgpu::swap(const gl::Context *context,
+                                   SurfaceImplSwapReturnData *returnData)
 {
     return angle::ResultToEGL(swapImpl(context));
 }

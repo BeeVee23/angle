@@ -70,7 +70,8 @@ egl::Error PbufferSurfaceCGL::makeCurrent(const gl::Context *context)
     return egl::NoError();
 }
 
-egl::Error PbufferSurfaceCGL::swap(const gl::Context *context)
+egl::Error PbufferSurfaceCGL::swap(const gl::Context *context,
+                                   SurfaceImplSwapReturnData *returnData)
 {
     return egl::NoError();
 }
