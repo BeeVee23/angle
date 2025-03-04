@@ -10063,6 +10063,11 @@ size_t Context::getMemoryUsage() const
     return memoryUsage;
 }
 
+void Context::onSwapChainImageChanged() const
+{
+    mDefaultFramebuffer->onSwapChainImageChanged();
+}
+
 // ErrorSet implementation.
 ErrorSet::ErrorSet(Debug *debug,
                    const angle::FrontendFeatures &frontendFeatures,

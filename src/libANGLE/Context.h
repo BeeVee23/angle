@@ -843,6 +843,8 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     size_t getMemoryUsage() const;
 
+    void onSwapChainImageChanged() const;
+
   private:
     void initializeDefaultResources();
     void releaseSharedObjects();
