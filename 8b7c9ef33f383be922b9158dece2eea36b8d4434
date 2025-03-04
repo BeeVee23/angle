@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66ad09a_10613a0f",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-04T18:35:50Z",
+      "side": 1,
+      "message": "Can you add more comments explaning what the value of `resultOut.type` would be if any one test run fails in the middle?",
+      "revId": "8b7c9ef33f383be922b9158dece2eea36b8d4434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
