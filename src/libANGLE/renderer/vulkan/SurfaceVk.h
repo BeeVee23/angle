@@ -423,7 +423,7 @@ class WindowSurfaceVk : public SurfaceVk
     VkResult postProcessUnlockedAcquire(vk::ErrorContext *context);
     // This method is called when a swapchain image is presented.  It schedules
     // acquireNextSwapchainImage() to be called later.
-    void deferAcquireNextImage();
+    void deferAcquireNextImage(const gl::Context *context);
     bool skipAcquireNextSwapchainImageForSharedPresentMode() const;
 
     angle::Result computePresentOutOfDate(vk::ErrorContext *context,
