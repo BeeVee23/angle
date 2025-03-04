@@ -1202,6 +1202,103 @@ TEST_P(BlitFramebufferANGLETest, BlitDifferentSizes)
     EXPECT_GL_NO_ERROR();
 }
 
+// Test that blit with FBOs with multiple attachments of different size.
+TEST_P(BlitFramebufferANGLETest, BlitWithDifferentSizesAttachments)
+{
+    GLFramebuffer srcFramebuffer;
+    glBindFramebuffer(GL_FRAMEBUFFER, srcFramebuffer);
+    constexpr GLint kWidth  = 32;
+    constexpr GLint kHeight = 48;
+    GLubyte texture_pattern[kWidth * kHeight * 4];
+
+    // Prepare texture pattern
+    for (int y = 0; y < kHeight; y++)
+    {
+        for (int x = 0; x < kWidth; x++)
+        {
+            if (x % 3 == 0)
+            {
+                texture_pattern[y * kWidth * 4 + x * 4 + 0] = 255;
+                texture_pattern[y * kWidth * 4 + x * 4 + 1] = 0;
+                texture_pattern[y * kWidth * 4 + x * 4 + 2] = 0;
+                texture_pattern[y * kWidth * 4 + x * 4 + 3] = 255;
+            }
+            else if (x % 3 == 1)
+            {
+                texture_pattern[y * kWidth * 4 + x * 4 + 0] = 0;
+                texture_pattern[y * kWidth * 4 + x * 4 + 1] = 255;
+                texture_pattern[y * kWidth * 4 + x * 4 + 2] = 0;
+                texture_pattern[y * kWidth * 4 + x * 4 + 3] = 255;
+            }
+            else
+            {
+                texture_pattern[y * kWidth * 4 + x * 4 + 0] = 0;
+                texture_pattern[y * kWidth * 4 + x * 4 + 1] = 0;
+                texture_pattern[y * kWidth * 4 + x * 4 + 2] = 255;
+                texture_pattern[y * kWidth * 4 + x * 4 + 3] = 255;
+            }
+        }
+    }
+
+    GLTexture largeColorBuffer;
+    glBindTexture(GL_TEXTURE_2D, largeColorBuffer);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, kWidth, kHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 (GLvoid *)texture_pattern);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, largeColorBuffer,
+                           0);
+    EXPECT_GL_NO_ERROR();
+
+    GLTexture smallColorBuffer;
+    glBindTexture(GL_TEXTURE_2D, smallColorBuffer);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, kWidth / 2, kHeight / 2, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 nullptr);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, smallColorBuffer,
+                           0);
+    EXPECT_GL_NO_ERROR();
+
+    GLFramebuffer dstFramebuffer;
+    GLRenderbuffer dstRenderbuffer;
+    glBindFramebuffer(GL_FRAMEBUFFER, dstFramebuffer);
+    glBindRenderbuffer(GL_RENDERBUFFER, dstRenderbuffer);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, kWidth, kHeight);
+    glFramebufferRenderbuffer(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER,
+                              dstRenderbuffer);
+    float clearColor[4] = {1.0, 1.0, 1.0, 1.0};
+    glClearBufferfv(GL_COLOR, 0, clearColor);
+
+    EXPECT_GL_NO_ERROR();
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, srcFramebuffer);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, dstFramebuffer);
+    glReadBuffer(GL_COLOR_ATTACHMENT0);
+    glBlitFramebuffer(0, 0, kWidth / 2 + 1, kHeight / 2 + 1, 0, 0, kWidth / 2 + 1, kHeight / 2 + 1,
+                      GL_COLOR_BUFFER_BIT, GL_NEAREST);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, dstFramebuffer);
+
+    for (int i = 0; i < kWidth / 2; i++)
+    {
+        for (int j = 0; j < kHeight / 2; j++)
+        {
+            switch (i % 3)
+            {
+                case 0:
+                    EXPECT_PIXEL_COLOR_EQ(i, j, GLColor::red) << i << " " << j;
+                    break;
+                case 1:
+                    EXPECT_PIXEL_COLOR_EQ(i, j, GLColor::green) << i << " " << j;
+                    break;
+                case 2:
+                    EXPECT_PIXEL_COLOR_EQ(i, j, GLColor::blue) << i << " " << j;
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    EXPECT_GL_NO_ERROR();
+}
+
 // Test that blit with missing attachments is ignored.
 TEST_P(BlitFramebufferANGLETest, BlitWithMissingAttachments)
 {

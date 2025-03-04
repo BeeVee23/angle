@@ -47,6 +47,8 @@
 42265238 OPENGL : SimpleStateChangeTestES3.RespecifyBufferAfterBeginTransformFeedback/* = SKIP
 42265238 GLES : SimpleStateChangeTestES3.RespecifyBufferAfterBeginTransformFeedback/* = SKIP
 
+400584608 : BlitFramebufferANGLETest.BlitWithDifferentSizesAttachments/ES2_* = SKIP
+
 // Accessing an enabled but invalid vertex attribute.
 359729255 OPENGL : VertexAttributeTest.VertexAttribPointerCopyBufferFromInvalid* = SKIP
 359729255 GLES : VertexAttributeTest.VertexAttribPointerCopyBufferFromInvalid* = SKIP
