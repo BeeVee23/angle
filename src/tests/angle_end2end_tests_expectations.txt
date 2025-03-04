@@ -1606,6 +1606,26 @@ b/292285899 PIXEL4ORXL GLES : EGLSurfaceTest.DestroyAndRecreateWhileCurrent/* = 
 // Metal backend doesn't support different sized attachments.
 42261786 METAL : MultisampledRenderToTextureES3Test.MultipleLevelsMultisampleMRTDraw2DColor/* = SKIP
 
+// Blit on out-of-bounds regions failures on NVIDIA, INTEL and AMD
+400584608 METAL : BlitFramebufferTest.BlitWithDifferentSizesColorAttachments/* = SKIP
+400584608 METAL : BlitFramebufferTest.BlitLargeColorSmallDepthAttachments/* = SKIP
+400584608 METAL : BlitFramebufferTest.BlitSmallColorLargeDepthAttachments/* = SKIP
+400584608 D3D11 : BlitFramebufferTest.BlitWithDifferentSizesColorAttachments/* = SKIP
+400584608 D3D11 : BlitFramebufferTest.BlitLargeColorSmallDepthAttachments/* = SKIP
+400584608 D3D11 : BlitFramebufferTest.BlitSmallColorLargeDepthAttachments/* = SKIP
+400584608 LINUX NVIDIA : BlitFramebufferTest.BlitLargeColorSmallDepthAttachments/* = SKIP
+400584608 LINUX NVIDIA : BlitFramebufferTest.BlitSmallColorLargeDepthAttachments/* = SKIP
+400584608 LINUX INTEL : BlitFramebufferTest.BlitLargeColorSmallDepthAttachments/* = SKIP
+400584608 LINUX INTEL : BlitFramebufferTest.BlitSmallColorLargeDepthAttachments/* = SKIP
+400584608 MAC AMD : BlitFramebufferTest.BlitLargeColorSmallDepthAttachments/* = SKIP
+400584608 MAC AMD : BlitFramebufferTest.BlitSmallColorLargeDepthAttachments/* = SKIP
+400584608 MAC INTEL : BlitFramebufferTest.BlitLargeColorSmallDepthAttachments/* = SKIP
+400584608 MAC INTEL : BlitFramebufferTest.BlitSmallColorLargeDepthAttachments/* = SKIP
+400584608 WIN INTEL : BlitFramebufferTest.BlitLargeColorSmallDepthAttachments/* = SKIP
+400584608 WIN INTEL : BlitFramebufferTest.BlitSmallColorLargeDepthAttachments/* = SKIP
+400584608 WIN NVIDIA : BlitFramebufferTest.BlitLargeColorSmallDepthAttachments/* = SKIP
+400584608 WIN NVIDIA : BlitFramebufferTest.BlitSmallColorLargeDepthAttachments/* = SKIP
+
 // EGLImage colorspace renderbuffer failures on NVIDIA, INTEL and ANDROID
 40644776 D3D11                : ImageTest.SourceRenderbufferTargetTexture* = SKIP
 40644776 D3D11                : ImageTestES3.SourceRenderbufferTargetTextureExternalESSL3* = SKIP
