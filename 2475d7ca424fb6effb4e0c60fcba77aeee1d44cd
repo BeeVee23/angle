@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccffe823_51007751",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-04T23:34:37Z",
+      "side": 1,
+      "message": "Can you please update the Bug Id to point to https://g-issues.angleproject.org/issues/400789178?",
+      "revId": "2475d7ca424fb6effb4e0c60fcba77aeee1d44cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
