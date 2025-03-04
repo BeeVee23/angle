@@ -2675,7 +2675,7 @@ angle::Result WindowSurfaceVk::swapImpl(const gl::Context *context,
     ANGLE_TRY(present(contextVk, rects, n_rects, pNextChain, &presentOutOfDate));
 
     // Defer acquiring the next swapchain image regardless if the swapchain is out-of-date or not.
-    deferAcquireNextImage();
+    deferAcquireNextImage(context);
 
     if (presentOutOfDate)
     {
@@ -2708,7 +2708,7 @@ void WindowSurfaceVk::setTimestampsEnabled(bool enabled)
     ASSERT(IsAndroid());
 }
 
-void WindowSurfaceVk::deferAcquireNextImage()
+void WindowSurfaceVk::deferAcquireNextImage(const gl::Context *context)
 {
     ASSERT(mAcquireOperation.state == impl::ImageAcquireState::Ready);
 
@@ -2721,7 +2721,8 @@ void WindowSurfaceVk::deferAcquireNextImage()
     // WindowSurfaceVk::getAttachmentRenderTarget() to be called (which will acquire the next image)
     // before any RenderTargetVk accesses.  The processing of other dirty bits as well as other
     // setup for draws and reads will then access a properly-updated RenderTargetVk.
-    onStateChange(angle::SubjectMessage::SwapchainImageChanged);
+    // onStateChange(angle::SubjectMessage::SwapchainImageChanged);
+    context->onSwapChainImageChanged();
 }
 
 angle::Result WindowSurfaceVk::prepareForAcquireNextSwapchainImage(const gl::Context *context,
