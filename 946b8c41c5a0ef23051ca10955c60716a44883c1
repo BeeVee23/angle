@@ -39,6 +39,30 @@
       },
       "revId": "946b8c41c5a0ef23051ca10955c60716a44883c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d058f0_d7b45914",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 5885,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-04T20:00:09Z",
+      "side": 1,
+      "message": "Some traces showed regression in terms of walltime without the clear and the invalidate flushes (the latter was mainly in one trace). I am not sure why yet. However, if the exceptions are removed after addressing the underlying issues, there will be more opportunities for CPU time reduction for other traces.",
+      "parentUuid": "43e789ce_788f10d4",
+      "range": {
+        "startLine": 5884,
+        "startChar": 57,
+        "endLine": 5885,
+        "endChar": 94
+      },
+      "revId": "946b8c41c5a0ef23051ca10955c60716a44883c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
