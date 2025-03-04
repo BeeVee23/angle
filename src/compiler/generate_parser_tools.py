@@ -17,34 +17,45 @@ is_mac = platform.system() == 'Darwin'
 is_windows = platform.system() == 'Windows'
 
 
-def get_tool_path_platform(tool_name, platform):
-    exe_path = os.path.join(sys.path[0], '..', '..', '..', 'tools', 'flex-bison', platform)
+def get_tool_platform_name():
+    if is_linux:
+        return 'linux'
+    elif is_mac:
+        return 'mac'
+    else:
+        assert (is_windows)
+        return 'windows'
 
-    return os.path.join(exe_path, tool_name)
+
+def get_tool_directory_platform(platform):
+    return os.path.join(sys.path[0], '..', '..', '..', 'tools', 'flex-bison', platform)
+
+
+def get_tool_directory():
+    return get_tool_directory_platform(get_tool_platform_name())
+
+
+def get_tool_ext(platform):
+    if platform == 'windows':
+        return '.exe'
+    else:
+        return ''
+
+
+def get_tool_path_platform(tool_name, platform):
+    return os.path.join(get_tool_directory_platform(platform), tool_name + get_tool_ext(platform))
 
 
 def get_tool_path(tool_name):
-    if is_linux:
-        platform = 'linux'
-        ext = ''
-    elif is_mac:
-        platform = 'mac'
-        ext = ''
-    else:
-        assert (is_windows)
-        platform = 'windows'
-        ext = '.exe'
-
-    return get_tool_path_platform(tool_name + ext, platform)
-
+    return get_tool_path_platform(tool_name, get_tool_platform_name())
 
 def get_tool_file_sha1s():
     files = [
         get_tool_path_platform('flex', 'linux'),
         get_tool_path_platform('bison', 'linux'),
-        get_tool_path_platform('flex.exe', 'windows'),
-        get_tool_path_platform('bison.exe', 'windows'),
-        get_tool_path_platform('m4.exe', 'windows'),
+        get_tool_path_platform('flex', 'windows'),
+        get_tool_path_platform('bison', 'windows'),
+        get_tool_path_platform('m4', 'windows'),
         get_tool_path_platform('flex', 'mac'),
         get_tool_path_platform('bison', 'mac'),
     ]
@@ -66,7 +77,7 @@ def run_flex(basename):
 
     flex_env = os.environ.copy()
     if is_windows:
-        flex_env['M4'] = get_tool_path_platform('m4.exe', 'windows')
+        flex_env['PATH'] += ';' + get_tool_directory()
 
     process = subprocess.Popen(flex_args, env=flex_env, cwd=sys.path[0])
     process.communicate()
@@ -118,7 +129,7 @@ def run_bison(basename, generate_header):
     bison_env = os.environ.copy()
     bison_env['BISON_PKGDATADIR'] = get_tool_path_platform('', 'third_party')
     if is_windows:
-        bison_env['M4'] = get_tool_path_platform('m4.exe', 'windows')
+        bison_env['PATH'] += ';' + get_tool_directory()
 
     process = subprocess.Popen(bison_args, env=bison_env, cwd=sys.path[0])
     process.communicate()
