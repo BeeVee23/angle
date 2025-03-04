@@ -2675,7 +2675,7 @@ angle::Result WindowSurfaceVk::swapImpl(const gl::Context *context,
     ANGLE_TRY(present(contextVk, rects, n_rects, pNextChain, &presentOutOfDate));
 
     // Defer acquiring the next swapchain image regardless if the swapchain is out-of-date or not.
-    deferAcquireNextImage();
+    deferAcquireNextImage(context);
 
     if (presentOutOfDate)
     {
@@ -2708,20 +2708,11 @@ void WindowSurfaceVk::setTimestampsEnabled(bool enabled)
     ASSERT(IsAndroid());
 }
 
-void WindowSurfaceVk::deferAcquireNextImage()
+void WindowSurfaceVk::deferAcquireNextImage(const gl::Context *context)
 {
     ASSERT(mAcquireOperation.state == impl::ImageAcquireState::Ready);
-
     mAcquireOperation.state = impl::ImageAcquireState::NeedToAcquire;
-
-    // Set gl::Framebuffer::DIRTY_BIT_COLOR_BUFFER_CONTENTS_0 via subject-observer message-passing
-    // to the front-end Surface, Framebuffer, and Context classes.  The DIRTY_BIT_COLOR_ATTACHMENT_0
-    // is processed before all other dirty bits.  However, since the attachments of the default
-    // framebuffer cannot change, this bit will be processed before all others.  It will cause
-    // WindowSurfaceVk::getAttachmentRenderTarget() to be called (which will acquire the next image)
-    // before any RenderTargetVk accesses.  The processing of other dirty bits as well as other
-    // setup for draws and reads will then access a properly-updated RenderTargetVk.
-    onStateChange(angle::SubjectMessage::SwapchainImageChanged);
+    context->onSwapChainImageChanged();
 }
 
 angle::Result WindowSurfaceVk::prepareForAcquireNextSwapchainImage(const gl::Context *context,
@@ -2773,6 +2764,13 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImageWithUsableSwapchain(
             result = acquireNextSwapchainImage(contextVk);
         }
         ANGLE_VK_TRY(contextVk, result);
+
+        // Notify the owning framebuffer there may be staged updates.
+        if (mSwapchainImages[mCurrentSwapchainImageIndex]
+                .image->hasStagedUpdatesInAllocatedLevels())
+        {
+            context->onSwapChainImageChanged();
+        }
     }
 
     // Auto-invalidate the contents of the surface.  According to EGL, on swap:
@@ -2941,12 +2939,6 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::ErrorContext *context)
     {
         mColorRenderTarget.updateSwapchainImage(image.image.get(), &image.imageViews, nullptr,
                                                 nullptr);
-    }
-
-    // Notify the owning framebuffer there may be staged updates.
-    if (image.image->hasStagedUpdatesInAllocatedLevels())
-    {
-        onStateChange(angle::SubjectMessage::SwapchainImageChanged);
     }
 
     // Note that an acquire and result processing is no longer needed.
