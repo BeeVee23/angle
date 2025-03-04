@@ -301,6 +301,7 @@ class Surface : public LabeledObject, public gl::FramebufferAttachmentObject
 
     Error destroyImpl(const Display *display);
 
+    void finally(gl::Context *context, const rx::SurfaceSwapFeedback &feedback);
     void postSwap(const gl::Context *context);
     Error releaseRef(const Display *display);
 
