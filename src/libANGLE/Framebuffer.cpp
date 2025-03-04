@@ -2771,6 +2771,12 @@ std::unique_ptr<PixelLocalStorage> Framebuffer::detachPixelLocalStorage()
     return std::move(mPixelLocalStorage);
 }
 
+void Framebuffer::onSwapChainImageChanged()
+{
+    mDirtyBits.set(DIRTY_BIT_COLOR_BUFFER_CONTENTS_0);
+    onStateChange(angle::SubjectMessage::DirtyBitsFlagged);
+}
+
 angle::Result Framebuffer::syncAllDrawAttachmentState(const Context *context, Command command) const
 {
     for (size_t drawbufferIdx = 0; drawbufferIdx < mState.getDrawBufferCount(); ++drawbufferIdx)
