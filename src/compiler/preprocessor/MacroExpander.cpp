@@ -302,6 +302,7 @@ bool MacroExpander::expandMacro(const Macro &macro,
 
         if (macro.predefined)
         {
+            /*
             const char kLine[] = "__LINE__";
             const char kFile[] = "__FILE__";
 
@@ -315,6 +316,7 @@ bool MacroExpander::expandMacro(const Macro &macro,
             {
                 repl.text = ToString(identifier.location.file);
             }
+            */
         }
     }
     else

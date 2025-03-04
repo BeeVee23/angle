@@ -482,7 +482,7 @@ yy_size_t string_input(char* buf, yy_size_t max_size, yyscan_t yyscanner) {
     yyget_extra(yyscanner)->getPreprocessor().lex(&token);
     yy_size_t len = token.type == angle::pp::Token::LAST ? 0 : token.text.size();
     if (len < max_size)
-        memcpy(buf, token.text.c_str(), len);
+        memcpy(buf, token.text.data(), len);
     yyset_column(token.location.file, yyscanner);
     yyset_lineno(token.location.line, yyscanner);
 
@@ -944,7 +944,7 @@ int glslang_scan(size_t count, const char* const string[], const int length[],
         return 1;
 
     if (context->getFragmentPrecisionHigh())
-        preprocessor->predefineMacro("GL_FRAGMENT_PRECISION_HIGH", 1);
+        preprocessor->predefineMacro("GL_FRAGMENT_PRECISION_HIGH", "1");
 
     preprocessor->setMaxTokenSize(sh::GetGlobalMaxTokenSize(context->getShaderSpec()));
 

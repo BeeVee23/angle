@@ -1,14 +1,14 @@
 {
   "src/compiler/generate_parser_tools.py":
-    "bb5b9d7e3b890ad55fe9dba470cd86fe",
+    "cf2eb888c4bb0805c3fa9d059ef25e52",
   "src/compiler/preprocessor/generate_parser.py":
     "9a4588fdf009298fe49c52b9252789c7",
   "src/compiler/preprocessor/preprocessor.l":
-    "31b4f8bc0bb8f713f5e4db8ae04925e2",
+    "c26fd0dc490317edc1e464d406fd4253",
   "src/compiler/preprocessor/preprocessor.y":
     "770be78579281bd332f2277dcd3be7d3",
   "src/compiler/preprocessor/preprocessor_lex_autogen.cpp":
-    "39caf992f2baeb3de0198a216ac71951",
+    "cc84ee58809ec2cde25c1350c95a3935",
   "src/compiler/preprocessor/preprocessor_tab_autogen.cpp":
     "3f39a629435b363bb4b9d24cecf2b13d",
   "tools/flex-bison/linux/bison.sha1":
@@ -24,11 +24,5 @@
   "tools/flex-bison/windows/flex.exe.sha1":
     "c0213d97938af52cc29960381c77e608",
   "tools/flex-bison/windows/m4.exe.sha1":
-    "98b1183972580437dffe690b29915c09",
-  "tools/flex-bison/windows/msys-2.0.dll.sha1":
-    "8f76dc025488db997861057d7283ce20",
-  "tools/flex-bison/windows/msys-iconv-2.dll.sha1":
-    "3892b2095dbfca5a71a30ffc7c895dad",
-  "tools/flex-bison/windows/msys-intl-8.dll.sha1":
-    "ff2f3d05584d43fbd77d6251988b83ac"
+    "98b1183972580437dffe690b29915c09"
 }

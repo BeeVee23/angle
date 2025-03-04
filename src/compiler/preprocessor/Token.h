@@ -91,7 +91,7 @@ struct Token
     int type;
     unsigned int flags;
     SourceLocation location;
-    std::string text;
+    std::string_view text;
 };
 
 inline bool operator==(const Token &lhs, const Token &rhs)

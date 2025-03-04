@@ -86,7 +86,7 @@ class Diagnostics
 
     virtual ~Diagnostics();
 
-    void report(ID id, const SourceLocation &loc, const std::string &text);
+    void report(ID id, const SourceLocation &loc, const std::string_view &text);
 
   protected:
     bool isError(ID id);

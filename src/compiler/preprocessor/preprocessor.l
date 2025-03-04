@@ -61,7 +61,7 @@ IF YOU MODIFY THIS FILE YOU ALSO NEED TO RUN scripts/run_code_generation.py
 #endif
 #endif
 
-typedef std::string YYSTYPE;
+typedef std::string_view YYSTYPE;
 typedef angle::pp::SourceLocation YYLTYPE;
 
 // Use the unused yycolumn variable to track file (string) number.
@@ -141,119 +141,119 @@ FRACTIONAL_CONSTANT  ({DIGIT}*"."{DIGIT}+)|({DIGIT}+".")
 
 # {
     // # is only valid at start of line for preprocessor directives.
-    yylval->assign(1, yytext[0]);
+    *yylval = YYSTYPE(yytext, 1);
     return yyextra->lineStart ? angle::pp::Token::PP_HASH : angle::pp::Token::PP_OTHER;
 }
 
 {IDENTIFIER} {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::IDENTIFIER;
 }
 
 ({DECIMAL_CONSTANT}[uU]?)|({OCTAL_CONSTANT}[uU]?)|({HEXADECIMAL_CONSTANT}[uU]?) {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::CONST_INT;
 }
 
 ({DIGIT}+{EXPONENT_PART}[fF]?)|({FRACTIONAL_CONSTANT}{EXPONENT_PART}?[fF]?) {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::CONST_FLOAT;
 }
 
     /* Anything that starts with a {DIGIT} or .{DIGIT} must be a number. */
     /* Rule to catch all invalid integers and floats. */
 ({DIGIT}+[_a-zA-Z0-9.]*)|("."{DIGIT}+[_a-zA-Z0-9.]*) {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::PP_NUMBER;
 }
 
 "++" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_INC;
 }
 "--" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_DEC;
 }
 "<<" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_LEFT;
 }
 ">>" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_RIGHT;
 }
 "<=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_LE;
 }
 ">=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_GE;
 }
 "==" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_EQ;
 }
 "!=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_NE;
 }
 "&&" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_AND;
 }
 "^^" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_XOR;
 }
 "||" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_OR;
 }
 "+=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_ADD_ASSIGN;
 }
 "-=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_SUB_ASSIGN;
 }
 "*=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_MUL_ASSIGN;
 }
 "/=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_DIV_ASSIGN;
 }
 "%=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_MOD_ASSIGN;
 }
 "<<=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_LEFT_ASSIGN;
 }
 ">>=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_RIGHT_ASSIGN;
 }
 "&=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_AND_ASSIGN;
 }
 "^=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_XOR_ASSIGN;
 }
 "|=" {
-    yylval->assign(yytext, yyleng);
+    *yylval = YYSTYPE(yytext, yyleng);
     return angle::pp::Token::OP_OR_ASSIGN;
 }
 
 {PUNCTUATOR} {
-    yylval->assign(1, yytext[0]);
+    *yylval = YYSTYPE(yytext, 1);
     return yytext[0];
 }
 
@@ -266,12 +266,12 @@ FRACTIONAL_CONSTANT  ({DIGIT}*"."{DIGIT}+)|({DIGIT}+".")
         return angle::pp::Token::GOT_ERROR;
     }
     ++yylineno;
-    yylval->assign(1, '\n');
+    *yylval = YYSTYPE("\n", 1);
     return '\n';
 }
 
 . {
-    yylval->assign(1, yytext[0]);
+    *yylval = YYSTYPE(yytext, 1);
     return angle::pp::Token::PP_OTHER;
 }
 
@@ -291,7 +291,7 @@ FRACTIONAL_CONSTANT  ({DIGIT}*"."{DIGIT}+)|({DIGIT}+".")
     }
     yylloc->file = yyfileno;
     yylloc->line = yylineno;
-    yylval->clear();
+    *yylval = YYSTYPE("");
 
     // Line number overflows fake EOFs to exit early, check for this case.
     if (yylineno == INT_MAX) {
@@ -368,7 +368,7 @@ void Tokenizer::lex(Token *token)
     {
         mContext.diagnostics->report(Diagnostics::PP_TOKEN_TOO_LONG,
                                      token->location, token->text);
-        token->text.erase(mMaxTokenSize);
+        token->text = std::string_view(token->text.data(), mMaxTokenSize);
     }
 
     token->flags = 0;

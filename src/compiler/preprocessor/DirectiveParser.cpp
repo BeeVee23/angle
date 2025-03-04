@@ -121,18 +121,18 @@ void skipUntilEOD(pp::Lexer *lexer, pp::Token *token)
     }
 }
 
-bool isMacroNameReserved(const std::string &name)
+bool isMacroNameReserved(const std::string_view &name)
 {
     // Names prefixed with "GL_" and the name "defined" are reserved.
     return name == "defined" || (name.substr(0, 3) == "GL_");
 }
 
-bool hasDoubleUnderscores(const std::string &name)
+bool hasDoubleUnderscores(const std::string_view &name)
 {
     return (name.find("__") != std::string::npos);
 }
 
-bool isMacroPredefined(const std::string &name, const pp::MacroSet &macroSet)
+bool isMacroPredefined(const std::string_view &name, const pp::MacroSet &macroSet)
 {
     pp::MacroSet::const_iterator iter = macroSet.find(name);
     return iter != macroSet.end() ? iter->second->predefined : false;
@@ -732,6 +732,7 @@ void DirectiveParser::parseVersion(Token *token)
 
     bool valid  = true;
     int version = 0;
+    std::string_view versionString;
     int state   = VERSION_NUMBER;
 
     mTokenizer->lex(token);
@@ -762,6 +763,7 @@ void DirectiveParser::parseVersion(Token *token)
                     {
                         state = VERSION_PROFILE_ES;
                     }
+                    versionString = token->text;
                 }
                 break;
             case VERSION_PROFILE_ES:
@@ -800,6 +802,7 @@ void DirectiveParser::parseVersion(Token *token)
     if (valid)
     {
         mShaderVersion = version;
+        mShaderVersionString = versionString;
         handleVersion(token->location);
     }
 }
@@ -970,7 +973,7 @@ int DirectiveParser::parseExpressionIfdef(Token *token)
 
 void DirectiveParser::handleVersion(const SourceLocation &location)
 {
-    PredefineMacro(mMacroSet, "__VERSION__", mShaderVersion);
+    PredefineMacro(mMacroSet, "__VERSION__", mShaderVersionString);
     mDirectiveHandler->handleVersion(location, mShaderVersion, mSettings.shaderSpec, mMacroSet);
     mHandledVersion = true;
 }
