@@ -70,6 +70,30 @@
       },
       "revId": "19c5668cab83aae2481b77af1db830a29eb5e7e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ff6736_23f8ce8b",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7449,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-04T13:17:07Z",
+      "side": 1,
+      "message": "Yea, turns out to be one extra check for IsValid since there\u0027s no unsafe getter. I still think it\u0027s more clear this way and ReadPixels isn\u0027t a hot path 😊",
+      "parentUuid": "e15d2450_461201e6",
+      "range": {
+        "startLine": 7449,
+        "startChar": 12,
+        "endLine": 7449,
+        "endChar": 76
+      },
+      "revId": "19c5668cab83aae2481b77af1db830a29eb5e7e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
