@@ -328,6 +328,15 @@ Error Surface::prepareSwap(const gl::Context *context)
     return mImplementation->prepareSwap(context);
 }
 
+#define FINALLY                                 \
+    {                                           \
+        if (feedback.swapChainImageChanged)     \
+        {                                       \
+            context->onSwapChainImageChanged(); \
+        }                                       \
+        postSwap(context);                      \
+    }
+
 Error Surface::swap(gl::Context *context)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "egl::Surface::swap");
@@ -336,8 +345,9 @@ Error Surface::swap(gl::Context *context)
     context->getState().getOverlay()->onSwap();
 
     ANGLE_TRY(updatePropertiesOnSwap(context));
-    ANGLE_TRY(mImplementation->swap(context));
-    postSwap(context);
+
+    rx::SurfaceSwapFeedback feedback;
+    ANGLE_TRY_WITH_FINALLY(mImplementation->swap(context, &feedback), FINALLY);
     return NoError();
 }
 
@@ -349,8 +359,10 @@ Error Surface::swapWithDamage(gl::Context *context, const EGLint *rects, EGLint 
     context->getState().getOverlay()->onSwap();
 
     ANGLE_TRY(updatePropertiesOnSwap(context));
-    ANGLE_TRY(mImplementation->swapWithDamage(context, rects, n_rects));
-    postSwap(context);
+
+    rx::SurfaceSwapFeedback feedback;
+    ANGLE_TRY_WITH_FINALLY(mImplementation->swapWithDamage(context, rects, n_rects, &feedback),
+                           FINALLY);
     return NoError();
 }
 
@@ -772,9 +784,6 @@ void Surface::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMess
             break;
         case angle::SubjectMessage::SurfaceChanged:
             onStateChange(angle::SubjectMessage::SurfaceChanged);
-            break;
-        case angle::SubjectMessage::SwapchainImageChanged:
-            onStateChange(angle::SubjectMessage::SwapchainImageChanged);
             break;
         default:
             UNREACHABLE();
