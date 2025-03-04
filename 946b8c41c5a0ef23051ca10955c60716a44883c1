@@ -16,6 +16,29 @@
       "message": "Thanks",
       "revId": "946b8c41c5a0ef23051ca10955c60716a44883c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e789ce_788f10d4",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 5885,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-04T02:27:39Z",
+      "side": 1,
+      "message": "Curious why clear and invalidate specifically trigger the deferred flush? If anything, I\u0027d have expected them to be the calls that are _excepted_, such that flush is not done if they are the source of the call!",
+      "range": {
+        "startLine": 5884,
+        "startChar": 57,
+        "endLine": 5885,
+        "endChar": 94
+      },
+      "revId": "946b8c41c5a0ef23051ca10955c60716a44883c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
