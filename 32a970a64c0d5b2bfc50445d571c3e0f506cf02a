@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb6ef445_234102fc",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-04T01:54:59Z",
+      "side": 1,
+      "message": "Good catch, please add a test! It\u0027s the sort of bug you don\u0027t wanna debug from a user report :-S",
+      "parentUuid": "a4e6d7d9_4908810a",
+      "revId": "32a970a64c0d5b2bfc50445d571c3e0f506cf02a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bba0e1d_da6bbffe",
         "filename": "src/libANGLE/Context.cpp",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-03T07:36:44Z",
       "side": 1,
       "message": "Too verbose?",
+      "revId": "32a970a64c0d5b2bfc50445d571c3e0f506cf02a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30692eb_ebcc4539",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4838,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-04T01:54:59Z",
+      "side": 1,
+      "message": "Not really, I\u0027d even not abbreviate Fb.\n\n```suggestion\n    ScopedPLSFramebufferFetchDrawBuffersDisable scopedPLSDrawBuffersDisable(this);\n```",
+      "parentUuid": "8bba0e1d_da6bbffe",
       "revId": "32a970a64c0d5b2bfc50445d571c3e0f506cf02a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
