@@ -1112,6 +1112,73 @@ angle::Result FramebufferVk::blitWithCommand(ContextVk *contextVk,
     return angle::Result::Continue;
 }
 
+angle::Result FramebufferVk::preBlit(gl::Rectangle &sourceArea,
+                                     gl::Rectangle &destArea,
+                                     gl::Rectangle &srcClippedDestArea,
+                                     gl::Rectangle srcAttachmentDimensions,
+                                     gl::Rectangle dstFramebufferDimensions,
+                                     SurfaceRotation srcFramebufferRotation,
+                                     SurfaceRotation &dstFramebufferRotation,
+                                     SurfaceRotation rotation,
+                                     bool srcFramebufferFlippedY,
+                                     bool dstFramebufferFlippedY,
+                                     const bool isResolve,
+                                     bool &flipX,
+                                     bool &flipY)
+{
+    // If framebuffers are flipped in Y, flip the source and destination area (which define the
+    // transformation regardless of clipping), as well as the blit area (which is the clipped
+    // destination area).
+    if (srcFramebufferFlippedY)
+    {
+        sourceArea.y      = srcAttachmentDimensions.height - sourceArea.y;
+        sourceArea.height = -sourceArea.height;
+    }
+    if (dstFramebufferFlippedY)
+    {
+        destArea.y      = dstFramebufferDimensions.height - destArea.y;
+        destArea.height = -destArea.height;
+
+        srcClippedDestArea.y =
+            dstFramebufferDimensions.height - srcClippedDestArea.y - srcClippedDestArea.height;
+    }
+
+    flipX = sourceArea.isReversedX() != destArea.isReversedX();
+    flipY = sourceArea.isReversedY() != destArea.isReversedY();
+
+    // GLES doesn't allow flipping the parameters of glBlitFramebuffer if performing a resolve.
+    ASSERT(!isResolve ||
+           (flipX == false && flipY == (srcFramebufferFlippedY != dstFramebufferFlippedY)));
+
+    // Again, transfer the destination flip to source, so destination is unflipped.  Note that
+    // destArea was not reversed until the final possible Y-flip.
+    ASSERT(!destArea.isReversedX());
+    sourceArea = sourceArea.flip(false, destArea.isReversedY());
+    destArea   = destArea.removeReversal();
+
+    // Now that clipping and flipping is done, rotate certain values that will be used for
+    // UtilsVk::BlitResolveParameters
+    gl::Rectangle sourceAreaOld = sourceArea;
+    gl::Rectangle destAreaOld   = destArea;
+    if (srcFramebufferRotation == rotation)
+    {
+        AdjustBlitAreaForPreRotation(srcFramebufferRotation, sourceAreaOld, srcAttachmentDimensions,
+                                     &sourceArea);
+        AdjustDimensionsAndFlipForPreRotation(srcFramebufferRotation, &srcAttachmentDimensions,
+                                              &flipX, &flipY);
+    }
+    SurfaceRotation rememberDestFramebufferRotation = dstFramebufferRotation;
+    if (srcFramebufferRotation == SurfaceRotation::Rotated90Degrees)
+    {
+        dstFramebufferRotation = rotation;
+    }
+    AdjustBlitAreaForPreRotation(dstFramebufferRotation, destAreaOld, dstFramebufferDimensions,
+                                 &destArea);
+    dstFramebufferRotation = rememberDestFramebufferRotation;
+
+    return angle::Result::Continue;
+}
+
 angle::Result FramebufferVk::blit(const gl::Context *context,
                                   const gl::Rectangle &sourceAreaIn,
                                   const gl::Rectangle &destAreaIn,
@@ -1261,92 +1328,59 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
         }
     }
 
-    // If framebuffers are flipped in Y, flip the source and destination area (which define the
-    // transformation regardless of clipping), as well as the blit area (which is the clipped
-    // destination area).
-    if (srcFramebufferFlippedY)
-    {
-        sourceArea.y      = srcFramebufferDimensions.height - sourceArea.y;
-        sourceArea.height = -sourceArea.height;
-    }
-    if (dstFramebufferFlippedY)
-    {
-        destArea.y      = dstFramebufferDimensions.height - destArea.y;
-        destArea.height = -destArea.height;
-
-        srcClippedDestArea.y =
-            dstFramebufferDimensions.height - srcClippedDestArea.y - srcClippedDestArea.height;
-    }
-
-    bool flipX = sourceArea.isReversedX() != destArea.isReversedX();
-    bool flipY = sourceArea.isReversedY() != destArea.isReversedY();
-
-    // GLES doesn't allow flipping the parameters of glBlitFramebuffer if performing a resolve.
-    ASSERT(!isResolve ||
-           (flipX == false && flipY == (srcFramebufferFlippedY != dstFramebufferFlippedY)));
-
-    // Again, transfer the destination flip to source, so destination is unflipped.  Note that
-    // destArea was not reversed until the final possible Y-flip.
-    ASSERT(!destArea.isReversedX());
-    sourceArea = sourceArea.flip(false, destArea.isReversedY());
-    destArea   = destArea.removeReversal();
-
-    // Now that clipping and flipping is done, rotate certain values that will be used for
-    // UtilsVk::BlitResolveParameters
-    gl::Rectangle sourceAreaOld = sourceArea;
-    gl::Rectangle destAreaOld   = destArea;
-    if (srcFramebufferRotation == rotation)
-    {
-        AdjustBlitAreaForPreRotation(srcFramebufferRotation, sourceAreaOld,
-                                     srcFramebufferDimensions, &sourceArea);
-        AdjustDimensionsAndFlipForPreRotation(srcFramebufferRotation, &srcFramebufferDimensions,
-                                              &flipX, &flipY);
-    }
-    SurfaceRotation rememberDestFramebufferRotation = dstFramebufferRotation;
-    if (srcFramebufferRotation == SurfaceRotation::Rotated90Degrees)
-    {
-        dstFramebufferRotation = rotation;
-    }
-    AdjustBlitAreaForPreRotation(dstFramebufferRotation, destAreaOld, dstFramebufferDimensions,
-                                 &destArea);
-    dstFramebufferRotation = rememberDestFramebufferRotation;
-
-    // Clip the destination area to the framebuffer size and scissor.  Note that we don't care
-    // about the source area anymore.  The offset translation is done based on the original source
-    // and destination rectangles.  The stretch factor is already calculated as well.
-    gl::Rectangle blitArea;
-    if (!gl::ClipRectangle(getRotatedScissoredRenderArea(contextVk), srcClippedDestArea, &blitArea))
-    {
-        return angle::Result::Continue;
-    }
-
-    bool noClip = blitArea == destArea && stretch[0] == 1.0f && stretch[1] == 1.0f;
-    bool noFlip = !flipX && !flipY;
-    bool disableFlippingBlitWithCommand =
-        renderer->getFeatures().disableFlippingBlitWithCommand.enabled;
-
-    UtilsVk::BlitResolveParameters commonParams;
-    commonParams.srcOffset[0]           = sourceArea.x;
-    commonParams.srcOffset[1]           = sourceArea.y;
-    commonParams.dstOffset[0]           = destArea.x;
-    commonParams.dstOffset[1]           = destArea.y;
-    commonParams.rotatedOffsetFactor[0] = std::abs(sourceArea.width);
-    commonParams.rotatedOffsetFactor[1] = std::abs(sourceArea.height);
-    commonParams.stretch[0]             = static_cast<float>(stretch[0]);
-    commonParams.stretch[1]             = static_cast<float>(stretch[1]);
-    commonParams.srcExtents[0]          = srcFramebufferDimensions.width;
-    commonParams.srcExtents[1]          = srcFramebufferDimensions.height;
-    commonParams.blitArea               = blitArea;
-    commonParams.linear                 = filter == GL_LINEAR && !isResolve;
-    commonParams.flipX                  = flipX;
-    commonParams.flipY                  = flipY;
-    commonParams.rotation               = rotation;
+    bool flipX                          = false;
+    bool flipY                          = false;
+    bool noClip                         = false;
+    bool noFlip                         = false;
+    bool disableFlippingBlitWithCommand = false;
 
     if (blitColorBuffer)
     {
-        RenderTargetVk *readRenderTarget      = srcFramebufferVk->getColorReadRenderTarget();
-        UtilsVk::BlitResolveParameters params = commonParams;
-        params.srcLayer                       = readRenderTarget->getLayerIndex();
+        RenderTargetVk *readRenderTarget = srcFramebufferVk->getColorReadRenderTarget();
+        const gl::Extents readExtent     = readRenderTarget->getExtents();
+        gl::Rectangle srcColorAttachmentDimensions =
+            gl::Rectangle(0, 0, readExtent.width, readExtent.height);
+        gl::Rectangle sourceColorArea               = sourceArea;
+        gl::Rectangle destColorArea                 = destArea;
+        gl::Rectangle srcClippedColorDestArea       = srcClippedDestArea;
+        SurfaceRotation dstColorFramebufferRotation = dstFramebufferRotation;
+        ANGLE_TRY(preBlit(sourceColorArea, destColorArea, srcClippedColorDestArea,
+                          srcColorAttachmentDimensions, dstFramebufferDimensions,
+                          srcFramebufferRotation, dstColorFramebufferRotation, rotation,
+                          srcFramebufferFlippedY, dstFramebufferFlippedY, isResolve, flipX, flipY));
+
+        // Clip the destination area to the framebuffer size and scissor.  Note that we don't care
+        // about the source area anymore.  The offset translation is done based on the original
+        // source and destination rectangles.  The stretch factor is already calculated as well.
+        gl::Rectangle blitArea;
+        if (!gl::ClipRectangle(getRotatedScissoredRenderArea(contextVk), srcClippedColorDestArea,
+                               &blitArea))
+        {
+            return angle::Result::Continue;
+        }
+
+        noClip = blitArea == destArea && stretch[0] == 1.0f && stretch[1] == 1.0f;
+        noFlip = !flipX && !flipY;
+        disableFlippingBlitWithCommand =
+            renderer->getFeatures().disableFlippingBlitWithCommand.enabled;
+
+        UtilsVk::BlitResolveParameters params;
+        params.srcOffset[0]           = sourceArea.x;
+        params.srcOffset[1]           = sourceArea.y;
+        params.dstOffset[0]           = destArea.x;
+        params.dstOffset[1]           = destArea.y;
+        params.rotatedOffsetFactor[0] = std::abs(sourceArea.width);
+        params.rotatedOffsetFactor[1] = std::abs(sourceArea.height);
+        params.stretch[0]             = static_cast<float>(stretch[0]);
+        params.stretch[1]             = static_cast<float>(stretch[1]);
+        params.srcExtents[0]          = srcColorAttachmentDimensions.width;
+        params.srcExtents[1]          = srcColorAttachmentDimensions.height;
+        params.blitArea               = blitArea;
+        params.linear                 = filter == GL_LINEAR && !isResolve;
+        params.flipX                  = flipX;
+        params.flipY                  = flipY;
+        params.rotation               = rotation;
+        params.srcLayer               = readRenderTarget->getLayerIndex();
 
         // Multisampled images are not allowed to have mips.
         ASSERT(!isColorResolve || readRenderTarget->getLevelIndex() == gl::LevelIndex(0));
@@ -1490,7 +1524,46 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
     {
         RenderTargetVk *readRenderTarget      = srcFramebufferVk->getDepthStencilRenderTarget();
         RenderTargetVk *drawRenderTarget      = mRenderTargetCache.getDepthStencil();
-        UtilsVk::BlitResolveParameters params = commonParams;
+
+        const gl::Extents readExtent = readRenderTarget->getExtents();
+        gl::Rectangle srcAttachmentDimensions =
+            gl::Rectangle(0, 0, readExtent.width, readExtent.height);
+        ANGLE_TRY(preBlit(sourceArea, destArea, srcClippedDestArea, srcAttachmentDimensions,
+                          dstFramebufferDimensions, srcFramebufferRotation, dstFramebufferRotation,
+                          rotation, srcFramebufferFlippedY, dstFramebufferFlippedY, isResolve,
+                          flipX, flipY));
+
+        // Clip the destination area to the framebuffer size and scissor.  Note that we don't care
+        // about the source area anymore.  The offset translation is done based on the original
+        // source and destination rectangles.  The stretch factor is already calculated as well.
+        gl::Rectangle blitArea;
+        if (!gl::ClipRectangle(getRotatedScissoredRenderArea(contextVk), srcClippedDestArea,
+                               &blitArea))
+        {
+            return angle::Result::Continue;
+        }
+
+        noClip = blitArea == destArea && stretch[0] == 1.0f && stretch[1] == 1.0f;
+        noFlip = !flipX && !flipY;
+        disableFlippingBlitWithCommand =
+            renderer->getFeatures().disableFlippingBlitWithCommand.enabled;
+
+        UtilsVk::BlitResolveParameters params;
+        params.srcOffset[0]                   = sourceArea.x;
+        params.srcOffset[1]                   = sourceArea.y;
+        params.dstOffset[0]                   = destArea.x;
+        params.dstOffset[1]                   = destArea.y;
+        params.rotatedOffsetFactor[0]         = std::abs(sourceArea.width);
+        params.rotatedOffsetFactor[1]         = std::abs(sourceArea.height);
+        params.stretch[0]                     = static_cast<float>(stretch[0]);
+        params.stretch[1]                     = static_cast<float>(stretch[1]);
+        params.srcExtents[0]                  = srcAttachmentDimensions.width;
+        params.srcExtents[1]                  = srcAttachmentDimensions.height;
+        params.blitArea                       = blitArea;
+        params.linear                         = filter == GL_LINEAR && !isResolve;
+        params.flipX                          = flipX;
+        params.flipY                          = flipY;
+        params.rotation                       = rotation;
         params.srcLayer                       = readRenderTarget->getLayerIndex();
 
         // Multisampled images are not allowed to have mips.
