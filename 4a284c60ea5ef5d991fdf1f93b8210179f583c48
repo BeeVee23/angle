@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ece2c3_82f0c966",
+        "filename": "src/libANGLE/FramebufferAttachment.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-04T13:23:31Z",
+      "side": 1,
+      "message": "this likely needs to default to `GL_LINEAR` on a zero-sized framebuffer",
+      "range": {
+        "startLine": 180,
+        "startChar": 11,
+        "endLine": 180,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa8936ca_409a82b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/FramebufferAttachment.cpp",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "    return getSize().empty() ? GL_LINEAR : getFormat().info-\u003ecolorEncoding;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4a284c60ea5ef5d991fdf1f93b8210179f583c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
