@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5664db37_91d8ea1e",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T18:29:47Z",
+      "side": 1,
+      "message": "We don\u0027t have Samsung Qualcomm on CI, that\u0027s why I asked Cody to test it.\nCould you change it back for now?",
+      "parentUuid": "1553c1fb_86a208a4",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "9f6171e644ca9b6c4734782e3761a214d65583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bd0d8b0_57dd9043",
         "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
         "patchSetId": 6
