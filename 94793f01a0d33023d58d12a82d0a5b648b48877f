@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a1ba34_f4649692",
+        "filename": "src/libANGLE/Renderbuffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-04T13:21:20Z",
+      "side": 1,
+      "message": "\u003e Changing it to GL_NONE would cause many failures.\n\nMost failures could be attributed to the `GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING` query. I think they could be resolved by changing the initial state of `InternalFormat::colorEncoding` to `GL_LINEAR` (because `GL_NONE` is never a valid color encoding value anyway).",
+      "parentUuid": "7b789c7e_92e0e5c8",
+      "revId": "94793f01a0d33023d58d12a82d0a5b648b48877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "93270fe0_ba4e5bbc",
