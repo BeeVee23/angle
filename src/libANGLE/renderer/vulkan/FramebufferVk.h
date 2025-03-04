@@ -72,6 +72,20 @@ class FramebufferVk : public FramebufferImpl
                              gl::Buffer *packBuffer,
                              void *pixels) override;
 
+    angle::Result preBlit(gl::Rectangle &sourceArea,
+                          gl::Rectangle &destArea,
+                          gl::Rectangle &srcClippedDestArea,
+                          gl::Rectangle &srcAttachmentDimensions,
+                          gl::Rectangle dstFramebufferDimensions,
+                          SurfaceRotation srcFramebufferRotation,
+                          SurfaceRotation &dstFramebufferRotation,
+                          SurfaceRotation rotation,
+                          bool srcFramebufferFlippedY,
+                          bool dstFramebufferFlippedY,
+                          const bool isResolve,
+                          bool &flipX,
+                          bool &flipY);
+
     angle::Result blit(const gl::Context *context,
                        const gl::Rectangle &sourceArea,
                        const gl::Rectangle &destArea,
