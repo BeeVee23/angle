@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d65a0b83_bc3e27c8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3021,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-04T02:21:54Z",
+      "side": 1,
+      "message": "You applied the change to the wrong spot 😊\n\nAt this point, the ANGLE features haven\u0027t been initialized.\n\n```suggestion\n    if (ExtensionFound(VK_EXT_DEVICE_FAULT_EXTENSION_NAME, deviceExtensionNames))\n```",
+      "revId": "055efa5a743fcb15038333b68a92649d7084c67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a75d0d_e9499efb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3841,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-04T02:21:54Z",
+      "side": 1,
+      "message": "This is where the change needs to be applied, _after_ ANGLE features are initialized and we want to create a device based on that.\n\n```suggestion\n    if (mFeatures.supportsDeviceFault.enabled)\n```",
+      "revId": "055efa5a743fcb15038333b68a92649d7084c67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
