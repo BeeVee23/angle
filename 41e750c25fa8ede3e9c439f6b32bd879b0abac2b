@@ -88,6 +88,24 @@
       "parentUuid": "0d0aa29d_936c0f03",
       "revId": "41e750c25fa8ede3e9c439f6b32bd879b0abac2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45618ed8_ac53548b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-04T02:04:18Z",
+      "side": 1,
+      "message": "Great, thanks! The fix for dynamic rendering also makes sense.\n\nI think the entire time I did this stuff it never occurred to me that a single buffer swapchain can also be multisampled... sounds kind of counter to the point of single buffer!",
+      "parentUuid": "13f2be29_423d84a8",
+      "revId": "41e750c25fa8ede3e9c439f6b32bd879b0abac2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

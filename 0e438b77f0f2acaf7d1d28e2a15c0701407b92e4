@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6fe90af_cd0db564",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 2664,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-04T02:04:18Z",
+      "side": 1,
+      "message": "super nit:\n\n```suggestion\n        // Shared present mode must not change layout\n```",
+      "revId": "0e438b77f0f2acaf7d1d28e2a15c0701407b92e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
