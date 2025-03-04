@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "405a8932_855f7cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-04T23:01:27Z",
+      "side": 1,
+      "message": "Still lgtm\n\nAlexey and Shabi reviewed this much more thoroughly than me, so perhaps best to wait for their re-reviews.",
+      "revId": "05783dd788ba878c348b5847dd14b259c5bc77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91af2e72_1901c816",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-04T23:01:27Z",
+      "side": 1,
+      "message": "How about an ASSERT that mContext-\u003egetCaps().maxDrawBuffers \u003c\u003d IMPLEMENTATION_MAX_DRAW_BUFFERS? Also, would std::copy be nicer nowadays than memcpy?",
+      "revId": "05783dd788ba878c348b5847dd14b259c5bc77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a77824_75a5c29b",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3211,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-04T23:01:27Z",
+      "side": 1,
+      "message": "High-level comment that this single \"Clear\" test is kind of large and it would be easier to debug later failures if it were smaller. Understood that perhaps all of the necessary setup would be even bigger if split into multiple tests.",
+      "revId": "05783dd788ba878c348b5847dd14b259c5bc77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
