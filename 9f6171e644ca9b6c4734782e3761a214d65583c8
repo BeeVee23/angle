@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a98636c_2e277f7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 1,
+      "message": "Solti, FYI if this breaks Perf bots like https://ci.chromium.org/ui/p/angle/builders/ci/linux-intel-uhd630-perf",
+      "revId": "9f6171e644ca9b6c4734782e3761a214d65583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98bfc02_b78896e9",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 1,
+      "message": "This can get outdated, probably not really needed here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "9f6171e644ca9b6c4734782e3761a214d65583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3399d07f_6ec729fb",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 1,
+      "message": "nit: others aren\u0027t categorized, so probably this isn\u0027t needed either",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "9f6171e644ca9b6c4734782e3761a214d65583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d442f22c_df3b9964",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 1,
+      "message": "The original comment says Pixel 4.\n@cnorthrop@google.com, can we try adding PIXEL4 condition and checking it doesn\u0027t break on Samsung Qualcomm?\n\nSame question about the other 3 Qualcomm expectations above.",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "9f6171e644ca9b6c4734782e3761a214d65583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd0d8b0_57dd9043",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 1,
+      "message": "WIN",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "9f6171e644ca9b6c4734782e3761a214d65583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62068e55_2ae17666",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 1,
+      "message": "I don\u0027t see this in original expectations",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 51
+      },
+      "revId": "9f6171e644ca9b6c4734782e3761a214d65583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f310bf_6816fa79",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 1,
+      "message": "42265598",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 9
+      },
+      "revId": "9f6171e644ca9b6c4734782e3761a214d65583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3053798_78f2ecd4",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 1,
+      "message": "42265598",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "9f6171e644ca9b6c4734782e3761a214d65583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb9c6c0_688109f5",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 1,
+      "message": "That\u0027s not in the original expectations.",
+      "range": {
+        "startLine": 131,
+        "startChar": 10,
+        "endLine": 131,
+        "endChar": 27
+      },
+      "revId": "9f6171e644ca9b6c4734782e3761a214d65583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb27d86e_3baa6bea",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 1,
+      "message": "These aren\u0027t relevant for Perf tests",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "9f6171e644ca9b6c4734782e3761a214d65583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

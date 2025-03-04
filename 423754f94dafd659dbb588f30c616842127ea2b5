@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "240a1660_f816ed26",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 1,
+      "message": "I think we don\u0027t even need to check the `renderer` in that case, can just return `GPUTestConfig::kAPINative` directly.\nAnd we can then omit `EGL_PLATFORM_ANGLE_TYPE_DEFAULT_ANGLE` from the `renderer` case, since I don\u0027t think it would necessarily be native if someone does use ANGLE but doesn\u0027t specify the backend explicitly?",
+      "parentUuid": "ffc0b669_f95f2a81",
+      "range": {
+        "startLine": 808,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 55
+      },
+      "revId": "423754f94dafd659dbb588f30c616842127ea2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77024f25_fdb44374",
         "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
         "patchSetId": 5

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a43bfa96_e55e4f86",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 0,
+      "message": "Missing in expectations file.",
+      "range": {
+        "startLine": 1253,
+        "startChar": 21,
+        "endLine": 1253,
+        "endChar": 40
+      },
+      "revId": "e914b53d7fc2840196db980ea90aa4c0fbef0118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1be24d4_38da5b38",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 0,
+      "message": "These 2 are missing in the new expectations (but there is extra WIN NVIDIA VULKAN).",
+      "range": {
+        "startLine": 1862,
+        "startChar": 12,
+        "endLine": 1862,
+        "endChar": 49
+      },
+      "revId": "e914b53d7fc2840196db980ea90aa4c0fbef0118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbf3b14_050bdbe1",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-04T13:18:36Z",
+      "side": 0,
+      "message": "Missing in the new expectations.",
+      "range": {
+        "startLine": 1868,
+        "startChar": 0,
+        "endLine": 1880,
+        "endChar": 0
+      },
+      "revId": "e914b53d7fc2840196db980ea90aa4c0fbef0118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
