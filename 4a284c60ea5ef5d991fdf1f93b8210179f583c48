@@ -40,6 +40,30 @@
       ],
       "revId": "4a284c60ea5ef5d991fdf1f93b8210179f583c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a35bbe6_6518587c",
+        "filename": "src/libANGLE/FramebufferAttachment.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-04T13:30:34Z",
+      "side": 1,
+      "message": "Let\u0027s try changing the initial value of that field first.",
+      "parentUuid": "c2ece2c3_82f0c966",
+      "range": {
+        "startLine": 180,
+        "startChar": 11,
+        "endLine": 180,
+        "endChar": 43
+      },
+      "revId": "4a284c60ea5ef5d991fdf1f93b8210179f583c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
