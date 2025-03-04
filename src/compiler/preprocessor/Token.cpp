@@ -20,7 +20,7 @@ void Token::reset()
     type     = 0;
     flags    = 0;
     location = SourceLocation();
-    text.clear();
+    text     = "";
 }
 
 bool Token::equals(const Token &other) const

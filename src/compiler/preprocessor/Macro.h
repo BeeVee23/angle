@@ -12,6 +12,8 @@
 #include <string>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
+
 namespace angle
 {
 
@@ -27,7 +29,7 @@ struct Macro
         kTypeObj,
         kTypeFunc
     };
-    typedef std::vector<std::string> Parameters;
+    typedef std::vector<std::string_view> Parameters;
     typedef std::vector<Token> Replacements;
 
     Macro();
@@ -39,14 +41,16 @@ struct Macro
     mutable int expansionCount;
 
     Type type;
-    std::string name;
+    std::string_view name;
     Parameters parameters;
     Replacements replacements;
 };
 
-typedef std::map<std::string, std::shared_ptr<Macro>> MacroSet;
+typedef absl::flat_hash_map<std::string_view, std::shared_ptr<Macro>> MacroSet;
 
-void PredefineMacro(MacroSet *macroSet, const char *name, int value);
+void PredefineMacro(MacroSet *macroSet,
+                    const std::string_view &name,
+                    const std::string_view &value);
 
 }  // namespace pp
 

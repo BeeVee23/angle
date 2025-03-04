@@ -28,7 +28,7 @@ TEST(TokenTest, Assignment)
     token.flags         = 1;
     token.location.line = 1;
     token.location.file = 1;
-    token.text.assign("foo");
+    token.text          = "foo";
 
     token = pp::Token();
     EXPECT_EQ(0, token.type);
@@ -59,9 +59,9 @@ TEST(TokenTest, Equals)
     EXPECT_FALSE(token.equals(pp::Token()));
     token.location.file = 0;
 
-    token.text.assign("foo");
+    token.text = "foo";
     EXPECT_FALSE(token.equals(pp::Token()));
-    token.text.clear();
+    token.text = "";
 
     EXPECT_TRUE(token.equals(pp::Token()));
 }
@@ -79,7 +79,7 @@ TEST(TokenTest, HasLeadingSpace)
 TEST(TokenTest, Write)
 {
     pp::Token token;
-    token.text.assign("foo");
+    token.text = "foo";
     std::stringstream out1;
     out1 << token;
     EXPECT_TRUE(out1.good());

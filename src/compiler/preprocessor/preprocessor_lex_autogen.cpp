@@ -719,7 +719,7 @@ IF YOU MODIFY THIS FILE YOU ALSO NEED TO RUN scripts/run_code_generation.py
 #    endif
 #endif
 
-typedef std::string YYSTYPE;
+typedef std::string_view YYSTYPE;
 typedef angle::pp::SourceLocation YYLTYPE;
 
 // Use the unused yycolumn variable to track file (string) number.
@@ -1123,7 +1123,7 @@ YY_DECL
                     YY_RULE_SETUP
                     {
                         // # is only valid at start of line for preprocessor directives.
-                        yylval->assign(1, yytext[0]);
+                        *yylval = YYSTYPE(yytext, 1);
                         return yyextra->lineStart ? angle::pp::Token::PP_HASH
                                                   : angle::pp::Token::PP_OTHER;
                     }
@@ -1131,21 +1131,21 @@ YY_DECL
                 case 8:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::IDENTIFIER;
                     }
                     YY_BREAK
                 case 9:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::CONST_INT;
                     }
                     YY_BREAK
                 case 10:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::CONST_FLOAT;
                     }
                     YY_BREAK
@@ -1154,161 +1154,161 @@ YY_DECL
                 case 11:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::PP_NUMBER;
                     }
                     YY_BREAK
                 case 12:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_INC;
                     }
                     YY_BREAK
                 case 13:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_DEC;
                     }
                     YY_BREAK
                 case 14:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_LEFT;
                     }
                     YY_BREAK
                 case 15:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_RIGHT;
                     }
                     YY_BREAK
                 case 16:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_LE;
                     }
                     YY_BREAK
                 case 17:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_GE;
                     }
                     YY_BREAK
                 case 18:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_EQ;
                     }
                     YY_BREAK
                 case 19:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_NE;
                     }
                     YY_BREAK
                 case 20:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_AND;
                     }
                     YY_BREAK
                 case 21:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_XOR;
                     }
                     YY_BREAK
                 case 22:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_OR;
                     }
                     YY_BREAK
                 case 23:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_ADD_ASSIGN;
                     }
                     YY_BREAK
                 case 24:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_SUB_ASSIGN;
                     }
                     YY_BREAK
                 case 25:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_MUL_ASSIGN;
                     }
                     YY_BREAK
                 case 26:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_DIV_ASSIGN;
                     }
                     YY_BREAK
                 case 27:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_MOD_ASSIGN;
                     }
                     YY_BREAK
                 case 28:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_LEFT_ASSIGN;
                     }
                     YY_BREAK
                 case 29:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_RIGHT_ASSIGN;
                     }
                     YY_BREAK
                 case 30:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_AND_ASSIGN;
                     }
                     YY_BREAK
                 case 31:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_XOR_ASSIGN;
                     }
                     YY_BREAK
                 case 32:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(yytext, yyleng);
+                        *yylval = YYSTYPE(yytext, yyleng);
                         return angle::pp::Token::OP_OR_ASSIGN;
                     }
                     YY_BREAK
                 case 33:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(1, yytext[0]);
+                        *yylval = YYSTYPE(yytext, 1);
                         return yytext[0];
                     }
                     YY_BREAK
@@ -1328,14 +1328,14 @@ YY_DECL
                             return angle::pp::Token::GOT_ERROR;
                         }
                         ++yylineno;
-                        yylval->assign(1, '\n');
+                        *yylval = YYSTYPE("\n", 1);
                         return '\n';
                     }
                     YY_BREAK
                 case 36:
                     YY_RULE_SETUP
                     {
-                        yylval->assign(1, yytext[0]);
+                        *yylval = YYSTYPE(yytext, 1);
                         return angle::pp::Token::PP_OTHER;
                     }
                     YY_BREAK
@@ -1359,7 +1359,7 @@ YY_DECL
                     }
                     yylloc->file = yyfileno;
                     yylloc->line = yylineno;
-                    yylval->clear();
+                    *yylval      = YYSTYPE("");
 
                     // Line number overflows fake EOFs to exit early, check for this case.
                     if (yylineno == INT_MAX)
@@ -1508,8 +1508,8 @@ YY_DECL
                 default:
                     YY_FATAL_ERROR("fatal flex scanner internal error--no action found");
             } /* end of action switch */
-        }     /* end of scanning one token */
-    }         /* end of user's declarations */
+        } /* end of scanning one token */
+    } /* end of user's declarations */
 } /* end of yylex */
 
 /* yy_get_next_buffer - try to read in a new buffer
@@ -2592,7 +2592,7 @@ void Tokenizer::lex(Token *token)
     if (token->text.size() > mMaxTokenSize)
     {
         mContext.diagnostics->report(Diagnostics::PP_TOKEN_TOO_LONG, token->location, token->text);
-        token->text.erase(mMaxTokenSize);
+        token->text = std::string_view(token->text.data(), mMaxTokenSize);
     }
 
     token->flags = 0;

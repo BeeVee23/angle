@@ -9,7 +9,8 @@
 #ifndef COMPILER_PREPROCESSOR_NUMERICLEX_H_
 #define COMPILER_PREPROCESSOR_NUMERICLEX_H_
 
-#include <sstream>
+#include <istream>
+#include <streambuf>
 
 namespace angle
 {
@@ -17,7 +18,7 @@ namespace angle
 namespace pp
 {
 
-inline std::ios::fmtflags numeric_base_int(const std::string &str)
+inline std::ios::fmtflags numeric_base_int(const std::string_view &str)
 {
     if ((str.size() >= 2) && (str[0] == '0') && (str[1] == 'x' || str[1] == 'X'))
     {
@@ -36,9 +37,24 @@ inline std::ios::fmtflags numeric_base_int(const std::string &str)
 // in which case false is returned.
 
 template <typename IntType>
-bool numeric_lex_int(const std::string &str, IntType *value)
+bool numeric_lex_int(const std::string_view &str, IntType *value)
 {
-    std::istringstream stream(str);
+    struct membuf : std::streambuf
+    {
+        membuf(char const *base, size_t size)
+        {
+            char *p(const_cast<char *>(base));
+            this->setg(p, p, p + size);
+        }
+    };
+    struct imemstream : virtual membuf, std::istream
+    {
+        imemstream(char const *base, size_t size)
+            : membuf(base, size), std::istream(static_cast<std::streambuf *>(this))
+        {}
+    };
+
+    imemstream stream(str.data(), str.size());
     // This should not be necessary, but MSVS has a buggy implementation.
     // It returns incorrect results if the base is not specified.
     stream.setf(numeric_base_int(str), std::ios::basefield);
