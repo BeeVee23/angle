@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b789c7e_92e0e5c8",
+        "filename": "src/libANGLE/Renderbuffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-03-04T03:18:29Z",
+      "side": 1,
+      "message": "Still use Patchset 1 now. You can find that many test failures for patchset 2. The internal implementation defaults that the initial format is GL_RGBA4, not GL_NONE. Changing it to GL_NONE would cause many failures.",
+      "parentUuid": "d2edfba9_4ac64ac4",
+      "revId": "94793f01a0d33023d58d12a82d0a5b648b48877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "93270fe0_ba4e5bbc",
