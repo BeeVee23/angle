@@ -1133,6 +1133,7 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
     {
         srcFramebufferVk->restageDeferredClearsForReadFramebuffer(contextVk);
     }
+    const gl::Extents &srcAttachmentExtents = srcFramebufferVk->getReadImageExtents();
 
     // We can sometimes end up in a blit with some clear commands saved. Ensure all clear commands
     // are issued before we issue the blit command.
@@ -1169,6 +1170,8 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
 
     gl::Rectangle srcFramebufferDimensions = srcFramebufferVk->getNonRotatedCompleteRenderArea();
     gl::Rectangle dstFramebufferDimensions = getNonRotatedCompleteRenderArea();
+    gl::Rectangle srcAttachmentDimensions =
+        gl::Rectangle(0, 0, srcAttachmentExtents.width, srcAttachmentExtents.height);
 
     // If the destination is flipped in either direction, we will flip the source instead so that
     // the destination area is always unflipped.
@@ -1266,7 +1269,7 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
     // destination area).
     if (srcFramebufferFlippedY)
     {
-        sourceArea.y      = srcFramebufferDimensions.height - sourceArea.y;
+        sourceArea.y      = srcAttachmentDimensions.height - sourceArea.y;
         sourceArea.height = -sourceArea.height;
     }
     if (dstFramebufferFlippedY)
@@ -1297,9 +1300,9 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
     gl::Rectangle destAreaOld   = destArea;
     if (srcFramebufferRotation == rotation)
     {
-        AdjustBlitAreaForPreRotation(srcFramebufferRotation, sourceAreaOld,
-                                     srcFramebufferDimensions, &sourceArea);
-        AdjustDimensionsAndFlipForPreRotation(srcFramebufferRotation, &srcFramebufferDimensions,
+        AdjustBlitAreaForPreRotation(srcFramebufferRotation, sourceAreaOld, srcAttachmentDimensions,
+                                     &sourceArea);
+        AdjustDimensionsAndFlipForPreRotation(srcFramebufferRotation, &srcAttachmentDimensions,
                                               &flipX, &flipY);
     }
     SurfaceRotation rememberDestFramebufferRotation = dstFramebufferRotation;
@@ -1334,8 +1337,8 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
     commonParams.rotatedOffsetFactor[1] = std::abs(sourceArea.height);
     commonParams.stretch[0]             = static_cast<float>(stretch[0]);
     commonParams.stretch[1]             = static_cast<float>(stretch[1]);
-    commonParams.srcExtents[0]          = srcFramebufferDimensions.width;
-    commonParams.srcExtents[1]          = srcFramebufferDimensions.height;
+    commonParams.srcExtents[0]          = srcAttachmentDimensions.width;
+    commonParams.srcExtents[1]          = srcAttachmentDimensions.height;
     commonParams.blitArea               = blitArea;
     commonParams.linear                 = filter == GL_LINEAR && !isResolve;
     commonParams.flipX                  = flipX;
