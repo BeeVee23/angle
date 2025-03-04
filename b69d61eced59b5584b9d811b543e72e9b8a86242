@@ -52,6 +52,24 @@
       "parentUuid": "1adee02e_cbcd1242",
       "revId": "b69d61eced59b5584b9d811b543e72e9b8a86242",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a1591f_1f7b50dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-04T01:49:07Z",
+      "side": 1,
+      "message": "Please open a bug about the failure and suppress the test in `capture_replay_expectations.txt` (with SKIP_FOR_CAPTURE). The folks focused on capture/replay would deal with it.",
+      "parentUuid": "729fa21b_1b1855ce",
+      "revId": "b69d61eced59b5584b9d811b543e72e9b8a86242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
