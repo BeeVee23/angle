@@ -1599,12 +1599,18 @@ b/292285899 PIXEL4ORXL GLES : EGLSurfaceTest.DestroyAndRecreateWhileCurrent/* = 
 
 // MSRTT D3D11 failures
 40644740 D3D11 : MultisampledRenderToTextureES3Test.MultipleLevelsMultisampleMRTDraw2DColor/* = SKIP
+400584608 D3D11: BlitFramebufferTest.BlitWithDifferentSizesColorAttachments/* = SKIP
+400584608 D3D11: BlitFramebufferTest.BlitLargeColorSmallDepthAttachments/* = SKIP
+400584608 D3D11: BlitFramebufferTest.BlitSmallColorLargeDepthAttachments/* = SKIP
 
 // EGL_experimental_present_path_angle D3D11 failure
 347060511 D3D11 : EGLPresentPathD3D11.ClientBufferPresentPathFast/* = SKIP
 
 // Metal backend doesn't support different sized attachments.
 42261786 METAL : MultisampledRenderToTextureES3Test.MultipleLevelsMultisampleMRTDraw2DColor/* = SKIP
+400584608 METAL: BlitFramebufferTest.BlitWithDifferentSizesColorAttachments/* = SKIP
+400584608 METAL: BlitFramebufferTest.BlitLargeColorSmallDepthAttachments/* = SKIP
+400584608 METAL: BlitFramebufferTest.BlitSmallColorLargeDepthAttachments/* = SKIP
 
 // EGLImage colorspace renderbuffer failures on NVIDIA, INTEL and ANDROID
 40644776 D3D11                : ImageTest.SourceRenderbufferTargetTexture* = SKIP
