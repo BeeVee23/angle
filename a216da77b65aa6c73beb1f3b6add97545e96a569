@@ -16,6 +16,24 @@
       "message": "This could be declared as `enum class BufferStorage : bool` for slightly better codegen.",
       "revId": "a216da77b65aa6c73beb1f3b6add97545e96a569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23dbbfa8_7200bc71",
+        "filename": "src/libANGLE/angletypes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-03-04T03:09:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6b02032_68d5bcae",
+      "revId": "a216da77b65aa6c73beb1f3b6add97545e96a569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
