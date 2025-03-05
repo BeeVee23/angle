@@ -29,10 +29,17 @@ class TCompiler;
 class TIntermBlock;
 class TSymbolTable;
 
-[[nodiscard]] bool RewriteStructSamplers(TCompiler *compiler,
-                                         TIntermBlock *root,
-                                         TSymbolTable *symbolTable,
-                                         int *removedUniformsCountOut);
+enum class SamplersFromInactiveUniforms
+{
+    Extract,
+    Delete
+};
+
+bool RewriteStructSamplers(TCompiler *compiler,
+                           TIntermBlock *root,
+                           TSymbolTable *symbolTable,
+                           int *removedUniformsCountOut,
+                           SamplersFromInactiveUniforms extractBehavior);
 }  // namespace sh
 
 #endif  // COMPILER_TRANSLATOR_TREEOPS_REWRITESTRUCTSAMPLERS_H_
