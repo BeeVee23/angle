@@ -177,20 +177,24 @@ class PLSTestTexture
 {
   public:
     PLSTestTexture(GLenum internalformat) { reset(internalformat); }
-    PLSTestTexture(GLenum internalformat, int w, int h) { reset(internalformat, w, h); }
+    PLSTestTexture(GLenum internalformat, int w, int h) { reset(internalformat, w, h, 1); }
+    PLSTestTexture(GLenum internalformat, int w, int h, int mipLevels)
+    {
+        reset(internalformat, w, h, mipLevels);
+    }
     PLSTestTexture(PLSTestTexture &&that) : mID(std::exchange(that.mID, 0)) {}
     void reset()
     {
         glDeleteTextures(1, &mID);
         mID = 0;
     }
-    void reset(GLenum internalformat) { reset(internalformat, W, H); }
-    void reset(GLenum internalformat, int w, int h)
+    void reset(GLenum internalformat) { reset(internalformat, W, H, 1); }
+    void reset(GLenum internalformat, int w, int h, int mipLevels)
     {
         GLuint id;
         glGenTextures(1, &id);
         glBindTexture(GL_TEXTURE_2D, id);
-        glTexStorage2D(GL_TEXTURE_2D, 1, internalformat, w, h);
+        glTexStorage2D(GL_TEXTURE_2D, mipLevels, internalformat, w, h);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
         if (mID)
@@ -4163,6 +4167,15 @@ class PixelLocalStorageValidationTest : public ANGLETest<>
     std::vector<std::string> mErrorMessages;
 };
 
+class PixelLocalStorageWebGLValidationTest : public PixelLocalStorageValidationTest
+{
+  public:
+    PixelLocalStorageWebGLValidationTest() { setWebGLCompatibilityEnabled(true); }
+
+  protected:
+    void testSetUp() override { PixelLocalStorageValidationTest::testSetUp(); }
+};
+
 class ScopedEnable
 {
   public:
@@ -6133,6 +6146,64 @@ TEST_P(PixelLocalStorageValidationTest, BlendFuncDuringPLS)
     }
 }
 
+// Test that binding overlapping regions of a texture to a sampler and a PLS plane is an error.
+TEST_P(PixelLocalStorageWebGLValidationTest, FeedbackLoopValidation)
+{
+    PLSProgram program;
+    program.compile(R"(
+        layout(binding=0, rgba8) uniform lowp pixelLocalANGLE plane1;
+        layout(rgba8i, binding=1) uniform lowp ipixelLocalANGLE plane2;
+        layout(binding=2, rgba8ui) uniform lowp upixelLocalANGLE plane3;
+        uniform sampler2D tex;
+        void main()
+        {
+            vec2 texcoord = vec2(0, 0);
+            vec4 sampledValue = texture(tex, texcoord);
+            pixelLocalStoreANGLE(plane1, sampledValue + color + pixelLocalLoadANGLE(plane1));
+            pixelLocalStoreANGLE(plane2, ivec4(aux1) + pixelLocalLoadANGLE(plane2));
+            pixelLocalStoreANGLE(plane3, uvec4(aux2) + pixelLocalLoadANGLE(plane3));
+        })");
+
+    GLuint samplerLocation = glGetUniformLocation(program, "tex");
+    glUniform1i(samplerLocation, 0);
+
+    PLSTestTexture tex1(GL_RGBA8, W * 2, H * 2, 2);
+    PLSTestTexture tex2(GL_RGBA8I);
+    PLSTestTexture tex3(GL_RGBA8UI);
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexturePixelLocalStorageANGLE(0, tex1, 1, 0);
+    glFramebufferTexturePixelLocalStorageANGLE(1, tex2, 0, 0);
+    glFramebufferTexturePixelLocalStorageANGLE(2, tex3, 0, 0);
+    glViewport(0, 0, W, H);
+    glDrawBuffers(0, nullptr);
+
+    auto doSinglePLSDraw = [&]() {
+        glBeginPixelLocalStorageANGLE(
+            3, GLenumArray({GL_LOAD_OP_ZERO_ANGLE, GL_LOAD_OP_ZERO_ANGLE, GL_LOAD_OP_ZERO_ANGLE}));
+        program.drawBoxes({{FULLSCREEN, {-1.5, 0, 0, 0}, {0x000000ff, 0, 0, 0}}});
+        glEndPixelLocalStorageANGLE(
+            3, GLenumArray(
+                   {GL_STORE_OP_STORE_ANGLE, GL_STORE_OP_STORE_ANGLE, GL_STORE_OP_STORE_ANGLE}));
+    };
+
+    // Bind tex1 for sampling and PLS in mip 1. Should generate an error.
+    glBindTexture(GL_TEXTURE_2D, tex1);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_BASE_LEVEL, 1);
+
+    ASSERT_GL_NO_ERROR();
+    doSinglePLSDraw();
+    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    EXPECT_GL_SINGLE_ERROR_MSG("Feedback loop formed between Framebuffer and active Texture.");
+
+    // Set tex1 to have a non-overlapping mip range
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_BASE_LEVEL, 0);
+
+    ASSERT_GL_NO_ERROR();
+    doSinglePLSDraw();
+    ASSERT_GL_NO_ERROR();
+}
 // Check that glEnable(GL_BLEND) and glColorMask() do not generate errors, and are ignored for
 // overridden draw buffers during PLS.
 TEST_P(PixelLocalStorageValidationTest, BlendMaskDuringPLS)
@@ -6606,7 +6677,13 @@ TEST_P(PixelLocalStorageValidationTest, LoseContext)
 }
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(PixelLocalStorageValidationTest);
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(PixelLocalStorageWebGLValidationTest);
 ANGLE_INSTANTIATE_TEST(PixelLocalStorageValidationTest,
+                       WithRobustness(ES31_NULL()).enable(Feature::EmulatePixelLocalStorage),
+                       WithRobustness(ES31_NULL())
+                           .enable(Feature::EmulatePixelLocalStorage)
+                           .enable(Feature::DisableDrawBuffersIndexed));
+ANGLE_INSTANTIATE_TEST(PixelLocalStorageWebGLValidationTest,
                        WithRobustness(ES31_NULL()).enable(Feature::EmulatePixelLocalStorage),
                        WithRobustness(ES31_NULL())
                            .enable(Feature::EmulatePixelLocalStorage)
