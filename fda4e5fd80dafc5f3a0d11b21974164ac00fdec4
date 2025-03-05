@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b73c56_33499826",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-05T19:48:56Z",
+      "side": 1,
+      "message": "Isn\u0027t this the same as the block in line 664?",
+      "revId": "fda4e5fd80dafc5f3a0d11b21974164ac00fdec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c49b4b7_e88912fd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-05T19:48:56Z",
+      "side": 1,
+      "message": "This looks the same as the block in line 674.",
+      "revId": "fda4e5fd80dafc5f3a0d11b21974164ac00fdec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
