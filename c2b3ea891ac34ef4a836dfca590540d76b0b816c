@@ -1,0 +1,206 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a6d34d_72e6bb7c",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-05T00:05:24Z",
+      "side": 1,
+      "message": "I think this got flipped and should be just `if (shouldConvertUint8)`",
+      "range": {
+        "startLine": 1429,
+        "startChar": 17,
+        "endLine": 1429,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69a6529b_9666f0f5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/renderer_utils.cpp",
+              "range": {
+                "startLine": 1429,
+                "startChar": 0,
+                "endLine": 1430,
+                "endChar": 0
+              },
+              "replacement": "            if (shouldConvertUint8)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9dff3a_9a809ffa",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-05T00:05:24Z",
+      "side": 1,
+      "message": "I think we settled on `StreamEmulatedLineLoopIndices()` for this one https://chromium-review.googlesource.com/c/angle/angle/+/6086120/comment/d56eb56e_219ee065/",
+      "range": {
+        "startLine": 448,
+        "startChar": 5,
+        "endLine": 448,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "64e31864_dafb264d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/renderer_utils.h",
+              "range": {
+                "startLine": 448,
+                "startChar": 0,
+                "endLine": 453,
+                "endChar": 0
+              },
+              "replacement": "void StreamEmulatedLineLoopIndices(gl::DrawElementsType glIndexType,\n                                  GLsizei indexCount,\n                                  const uint8_t *srcPtr,\n                                  uint8_t *outPtr,\n                                  bool shouldConvertUint8);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579036b9_49e36f3b",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-05T00:05:24Z",
+      "side": 1,
+      "message": "I think actually this is unnecessary since actualSize() will always be a multiple of 4 and sourceOffset is a multiple of 8, but let\u0027s leave as is.",
+      "range": {
+        "startLine": 260,
+        "startChar": 37,
+        "endLine": 260,
+        "endChar": 48
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eced8f80_93a91567",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-05T00:05:24Z",
+      "side": 1,
+      "message": "Is this different from `if (elementArrayBufferWgpu-\u003egetBuffer())`?",
+      "range": {
+        "startLine": 266,
+        "startChar": 16,
+        "endLine": 266,
+        "endChar": 73
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539a514d_f772a6a3",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-05T00:05:24Z",
+      "side": 1,
+      "message": "Could we avoid the stagingBuffer if primitive restart is enabled but there aren\u0027t any primitive restart values in the actual index buffer? I.e. `adjustedCount \u003d\u003d count + 1`. then we\u0027d just do the same thing as if primitive restart weren\u0027t enabled since it\u0027d be the same case. Might be over-optimization",
+      "range": {
+        "startLine": 326,
+        "startChar": 12,
+        "endLine": 326,
+        "endChar": 35
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5edf68cd_20cffdb8",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-05T00:05:24Z",
+      "side": 1,
+      "message": "Label what this is (shouldConvertUint8) or switch to enum 😊",
+      "range": {
+        "startLine": 407,
+        "startChar": 79,
+        "endLine": 407,
+        "endChar": 83
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5467a25_1b57701d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+              "range": {
+                "startLine": 407,
+                "startChar": 0,
+                "endLine": 408,
+                "endChar": 0
+              },
+              "replacement": "                                           elementArrayBufferPtr, stagingData,\n                                           /* shouldConvertUint8\u003d */ true);\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+              "range": {
+                "startLine": 414,
+                "startChar": 0,
+                "endLine": 415,
+                "endChar": 0
+              },
+              "replacement": "                                           /* shouldConvertUint8\u003d */ true);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
