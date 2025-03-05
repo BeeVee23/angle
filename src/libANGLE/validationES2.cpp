@@ -51,6 +51,12 @@ bool IsPartialBlit(const Context *context,
                    GLint dstX1,
                    GLint dstY1)
 {
+    if (writeBuffer->ensureSizeResolved(context->getDisplay()).isError() ||
+        readBuffer->ensureSizeResolved(context->getDisplay()).isError())
+    {
+        return false;
+    }
+
     const Extents &writeSize = writeBuffer->getSize();
     const Extents &readSize  = readBuffer->getSize();
 

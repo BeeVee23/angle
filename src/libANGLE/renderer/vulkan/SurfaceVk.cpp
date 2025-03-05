@@ -1425,9 +1425,6 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
         }
     }
 
-    ANGLE_TRY(prepareSwapchainForAcquireNextImage(displayVk));
-    ASSERT(mSwapchain != VK_NULL_HANDLE);
-
     // Create the semaphores that will be used for vkAcquireNextImageKHR.
     for (vk::Semaphore &semaphore : mAcquireOperation.unlockedAcquireData.acquireImageSemaphores)
     {
@@ -1437,6 +1434,10 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
     // Keep the image acquire deferred.  |mColorRenderTarget| will not be accessed until update in
     // the |postProcessUnlockedAcquire| call.
     ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
+
+    // Defer swapchain creation until acquire next swapchain image.
+    ASSERT(mSwapchain == VK_NULL_HANDLE);
+    ASSERT(!mIsSurfaceSizeResolved);
 
     *anyMatchesOut = true;
     return angle::Result::Continue;
@@ -2040,8 +2041,8 @@ angle::Result WindowSurfaceVk::prepareSwapchainForAcquireNextImage(vk::ErrorCont
     {
         // This device generates neither VK_ERROR_OUT_OF_DATE_KHR nor VK_SUBOPTIMAL_KHR.  Check for
         // whether the size and/or rotation have changed since the swapchain was created.
-        uint32_t curSurfaceWidth  = getWidth();
-        uint32_t curSurfaceHeight = getHeight();
+        uint32_t curSurfaceWidth  = mWidth;
+        uint32_t curSurfaceHeight = mHeight;
 
         // On Android, rotation can cause the minImageCount to change
         needRecreate = (context->getFeatures().enablePreRotateSurfaces.enabled &&
@@ -3115,6 +3116,43 @@ void WindowSurfaceVk::setSwapInterval(const egl::Display *display, EGLint interv
     {
         setDesiredSwapInterval(interval);
     }
+}
+
+egl::Error WindowSurfaceVk::ensureSizeResolved(const egl::Display *display)
+{
+    if (mIsSurfaceSizeResolved.load(std::memory_order_relaxed))
+    {
+        return egl::NoError();
+    }
+    ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
+
+    DisplayVk *displayVk = vk::GetImpl(display);
+    angle::Result result;
+
+    if (displayVk->getFeatures().surfaceSizeResolvedAtAcquire.enabled)
+    {
+        result = doDeferredAcquireNextImage(displayVk);
+    }
+    else
+    {
+        ASSERT(mSurface == VK_NULL_HANDLE);
+        result = prepareSwapchainForAcquireNextImage(displayVk);
+    }
+    ASSERT(mIsSurfaceSizeResolved || result != angle::Result::Continue);
+
+    return angle::ToEGL(result, EGL_BAD_SURFACE);
+}
+
+EGLint WindowSurfaceVk::getWidth() const
+{
+    ASSERT(mIsSurfaceSizeResolved);
+    return mWidth;
+}
+
+EGLint WindowSurfaceVk::getHeight() const
+{
+    ASSERT(mIsSurfaceSizeResolved);
+    return mHeight;
 }
 
 egl::Error WindowSurfaceVk::getUserWidth(const egl::Display *display, EGLint *value) const
