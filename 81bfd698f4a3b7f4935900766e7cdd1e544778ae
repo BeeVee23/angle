@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9793a74_66c67ec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-05T19:33:01Z",
+      "side": 1,
+      "message": "Passed \"gn gen\" in https://ci.chromium.org/ui/p/chromium/builders/try.shadow/ios-angle-try-intel/1/overview, so should fix this roll failure https://chromium-review.googlesource.com/c/chromium/src/+/6326900.",
+      "revId": "81bfd698f4a3b7f4935900766e7cdd1e544778ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
