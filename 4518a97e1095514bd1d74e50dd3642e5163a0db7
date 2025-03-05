@@ -16,6 +16,24 @@
       "message": "This is not a good precedence to set, the backend shouldn\u0027t directly manipulate the front-end; the observer system has been the only mechanism for that so far (and in a limited \"dirty\"ness propagaion way).\n\nYou should be able to achieve this optimization still with observer callbacks, no? Basically make sure that there\u0027s only a single Context observer in the surface, so the message ends up being processed only once. When the message reaches the context, you can directly call `mDefaultFramebuffer-\u003eonSwapChainImageChanged();` and not have to do more observer notifications to the framebuffers.",
       "revId": "4518a97e1095514bd1d74e50dd3642e5163a0db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64b4705_d9180ac2",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2715,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-05T17:39:10Z",
+      "side": 1,
+      "message": "Subject/Observer system is a bit inefficient and unflexible: aside from everything being a virtual function call, you also ave the problem that eveyr message will be delivered to all observers. In this specific case, the current context\u0027s default framebuffer\u0027s color and depth and stencil are all observers of Surfce. They need to be, because if surface property (like resize) changed, depth/stencil also needs to be dirtied. But for the most common usage case where the swap chain image being swapped, the ideal way is only notify color attachment, but we can\u0027t. depth/stencil will still receieve messages and early out. Yes, we can stick to the subject/observer mechasnim here and just reduce the number of observers for now, but it will still less optimal.\n\nI was thinking to start the new way to allow call backs without using subject/observer mechansim in a way that is much readable and efficient and flexible. I did run into issues with later CLs, that context itself is const which does not allow me to set dirty bits. Lets have a dicussison offline on this.",
+      "parentUuid": "89026b9e_146165f3",
+      "revId": "4518a97e1095514bd1d74e50dd3642e5163a0db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
