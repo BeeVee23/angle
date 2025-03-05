@@ -1111,6 +1111,17 @@ angle::Result TextureGL::setStorage(const gl::Context *context,
         ASSERT(size.depth == 1);
         if (functions->texStorage2D)
         {
+
+            if (texStorageFormat.internalFormat == GL_BGRA8_EXT ||
+                texStorageFormat.internalFormat == GL_BGRA_EXT)
+            {
+                WARN() << "CLN: Calling texStorage2D with "
+                       << " type=" << ToGLenum(type) << " levels=" << levels
+                       << " texStorageFormat.internalFormat=" << std::hex
+                       << texStorageFormat.internalFormat << " size.width=" << std::dec
+                       << size.width << " size.height=" << size.height;
+            }
+
             ANGLE_GL_TRY_ALWAYS_CHECK(
                 context,
                 functions->texStorage2D(ToGLenum(type), static_cast<GLsizei>(levels),
