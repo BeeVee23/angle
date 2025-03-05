@@ -94,6 +94,30 @@
       },
       "revId": "19c5668cab83aae2481b77af1db830a29eb5e7e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9bb1aa_bdd05c1f",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7449,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-03-05T07:12:05Z",
+      "side": 1,
+      "message": "I got it, thanks a lot!",
+      "parentUuid": "46ff6736_23f8ce8b",
+      "range": {
+        "startLine": 7449,
+        "startChar": 12,
+        "endLine": 7449,
+        "endChar": 76
+      },
+      "revId": "19c5668cab83aae2481b77af1db830a29eb5e7e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
