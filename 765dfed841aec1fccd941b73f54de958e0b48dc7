@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5ab662_cd4c6436",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-05T01:34:52Z",
+      "side": 1,
+      "message": "```suggestion\n    constexpr GLint kWidth \u003d 32;\n    constexpr GLint kHeight \u003d 32;\n```\n\nAnd FWIW, it\u0027d be best to avoid square sizes; makes sure there are no bugs where width and height are swapped by mistake. For example, we can make width be 48 while height is 32.",
+      "range": {
+        "startLine": 1210,
+        "startChar": 0,
+        "endLine": 1211,
+        "endChar": 17
+      },
+      "revId": "765dfed841aec1fccd941b73f54de958e0b48dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e2691c_e4955fa7",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-05T01:34:52Z",
+      "side": 1,
+      "message": "For easier debugging:\n\n```suggestion\n                case 0:\n                    EXPECT_PIXEL_COLOR_EQ(i, j, GLColor::red) \u003c\u003c i \u003c\u003c \" \" \u003c\u003c j;\n                    break;\n                case 1:\n                    EXPECT_PIXEL_COLOR_EQ(i, j, GLColor::green) \u003c\u003c i \u003c\u003c \" \" \u003c\u003c j;\n                    break;\n                case 2:\n                    EXPECT_PIXEL_COLOR_EQ(i, j, GLColor::blue) \u003c\u003c i \u003c\u003c \" \" \u003c\u003c j;\n```",
+      "range": {
+        "startLine": 1284,
+        "startChar": 0,
+        "endLine": 1291,
+        "endChar": 63
+      },
+      "revId": "765dfed841aec1fccd941b73f54de958e0b48dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
