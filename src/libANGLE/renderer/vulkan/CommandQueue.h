@@ -444,6 +444,7 @@ class CommandQueue : angle::NonCopyable
 
     // All these private APIs are called with mutex locked, so we must not take lock again.
   private:
+    VkResult checkFenceStatusAsync(CommandBatch &batch, VkDevice device);
     // Check the first command buffer in mInFlightCommands and update mLastCompletedSerials if
     // finished
     angle::Result checkOneCommandBatchLocked(ErrorContext *context, bool *finished);

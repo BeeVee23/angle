@@ -9,6 +9,7 @@
 
 #include "libANGLE/renderer/vulkan/CommandQueue.h"
 #include <algorithm>
+#include <future>
 #include "common/system_utils.h"
 #include "libANGLE/renderer/vulkan/SyncVk.h"
 #include "libANGLE/renderer/vulkan/vk_renderer.h"
@@ -1097,6 +1098,14 @@ angle::Result CommandQueue::cleanupSomeGarbage(ErrorContext *context,
     return angle::Result::Continue;
 }
 
+VkResult CommandQueue::checkFenceStatusAsync(CommandBatch &batch, VkDevice device)
+{
+    std::future<VkResult> fenceStatus = std::async(
+        std::launch::async, [&batch, device]() { return batch.fence.getStatus(device); });
+    fenceStatus.wait();
+    return fenceStatus.get();
+}
+
 // CommandQueue private API implementation. These are called by public API, so lock already held.
 angle::Result CommandQueue::checkOneCommandBatchLocked(ErrorContext *context, bool *finished)
 {
@@ -1106,7 +1115,7 @@ angle::Result CommandQueue::checkOneCommandBatchLocked(ErrorContext *context, bo
     *finished           = false;
     if (batch.hasFence())
     {
-        VkResult status = batch.getFenceStatus(context->getDevice());
+        VkResult status = checkFenceStatusAsync(batch, context->getDevice());
         if (status == VK_NOT_READY)
         {
             return angle::Result::Continue;
