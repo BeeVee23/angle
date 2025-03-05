@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7b2d7f_0219c3fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-05T18:28:43Z",
+      "side": 1,
+      "message": "Yep, that was it. Thanks for pointing this out.",
+      "parentUuid": "882668bc_8330b802",
+      "revId": "05783dd788ba878c348b5847dd14b259c5bc77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91af2e72_1901c816",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6c9a25_890c0797",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-05T18:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91af2e72_1901c816",
+      "revId": "05783dd788ba878c348b5847dd14b259c5bc77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74a77824_75a5c29b",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-03-04T23:01:27Z",
       "side": 1,
       "message": "High-level comment that this single \"Clear\" test is kind of large and it would be easier to debug later failures if it were smaller. Understood that perhaps all of the necessary setup would be even bigger if split into multiple tests.",
+      "revId": "05783dd788ba878c348b5847dd14b259c5bc77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8bdd35_eb6936ce",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3211,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-05T18:28:43Z",
+      "side": 1,
+      "message": "I think it reasonably split into two tests.",
+      "parentUuid": "74a77824_75a5c29b",
       "revId": "05783dd788ba878c348b5847dd14b259c5bc77fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
