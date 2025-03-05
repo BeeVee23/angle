@@ -526,10 +526,11 @@ static GLenum GetNativeInternalFormat(const FunctionsGL *functions,
             result = GL_RGB8;
         }
 
-        if (internalFormat.sizedInternalFormat == GL_BGRA8_EXT)
+        if (internalFormat.sizedInternalFormat == GL_BGRA_EXT ||
+            internalFormat.sizedInternalFormat == GL_BGRA8_EXT)
         {
-            // GLES accepts GL_BGRA as an internal format but desktop GL only accepts it as a type.
-            // Update the internal format to GL_RGBA.
+            // GLES accepts GL_BGRA as an internal format but desktop GL only accepts it as a
+            // format. Update the internal format to GL_RGBA.
             result = GL_RGBA8;
         }
 
@@ -615,6 +616,13 @@ static GLenum GetNativeInternalFormat(const FunctionsGL *functions,
                 result = internalFormat.sizedInternalFormat;
             }
         }
+        else if (internalFormat.sizedInternalFormat == GL_BGRA_EXT)
+        {
+            // GL_BGRA_EXT and GL_BGRA8_EXT are both allowed as sized internal formats now, but not
+            // all drivers support that behavior.  Map to the previously sized for internal format.
+            // For details: https://github.com/KhronosGroup/OpenGL-API/issues/92
+            result = GL_BGRA8_EXT;
+        }
     }
 
     return result;
@@ -686,6 +694,14 @@ static GLenum GetNativeFormat(const FunctionsGL *functions,
     if (type == GL_UNSIGNED_INT_2_10_10_10_REV && format == GL_RGB && features.emulateRGB10.enabled)
     {
         result = GL_RGBA;
+    }
+
+    if (format == GL_BGRA8_EXT)
+    {
+        // GL_BGRA_EXT and GL_BGRA8_EXT are both allowed as sized internal formats now, but not
+        // all drivers support that behavior.  Map to the previously unsized for format.
+        // For details: https://github.com/KhronosGroup/OpenGL-API/issues/92
+        result = GL_BGRA_EXT;
     }
 
     return result;
