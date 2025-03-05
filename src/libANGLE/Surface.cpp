@@ -614,6 +614,16 @@ Error Surface::releaseTexImageFromTexture(const gl::Context *context)
     return releaseRef(context->getDisplay());
 }
 
+egl::Error Surface::ensureSizeResolved(const egl::Display *display)
+{
+    return mImplementation->ensureSizeResolved(display);
+}
+
+bool Surface::hasSubresource(const gl::ImageIndex & /*imageIndex*/) const
+{
+    return true;
+}
+
 gl::Extents Surface::getAttachmentSize(const gl::ImageIndex & /*target*/) const
 {
     return gl::Extents(getWidth(), getHeight(), 1);

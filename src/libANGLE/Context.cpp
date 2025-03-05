@@ -975,6 +975,11 @@ egl::Error Context::makeCurrent(egl::Display *display,
 {
     mDisplay = display;
 
+    if (drawSurface != nullptr)
+    {
+        ANGLE_TRY(drawSurface->ensureSizeResolved(display));
+    }
+
     if (!mHasBeenCurrent)
     {
         initializeDefaultResources();

@@ -2707,13 +2707,21 @@ bool ValidateBlitFramebufferANGLE(const Context *context,
             }
 
             GLint samples = readFramebuffer->getSamples(context);
-            if (samples != 0 &&
-                IsPartialBlit(context, readColorAttachment, drawColorAttachment, srcX0, srcY0,
-                              srcX1, srcY1, dstX0, dstY0, dstX1, dstY1))
+            if (samples != 0)
             {
-                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,
-                                       kBlitExtensionMultisampledWholeBufferBlit);
-                return false;
+                if (readColorAttachment->ensureSizeResolved(context->getDisplay()).isError() ||
+                    drawColorAttachment->ensureSizeResolved(context->getDisplay()).isError())
+                {
+                    ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInternalError);
+                    return false;
+                }
+                if (IsPartialBlit(context, readColorAttachment, drawColorAttachment, srcX0, srcY0,
+                                  srcX1, srcY1, dstX0, dstY0, dstX1, dstY1))
+                {
+                    ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,
+                                           kBlitExtensionMultisampledWholeBufferBlit);
+                    return false;
+                }
             }
         }
     }
@@ -2731,6 +2739,12 @@ bool ValidateBlitFramebufferANGLE(const Context *context,
 
             if (readBuffer && drawBuffer)
             {
+                if (readBuffer->ensureSizeResolved(context->getDisplay()).isError() ||
+                    drawBuffer->ensureSizeResolved(context->getDisplay()).isError())
+                {
+                    ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInternalError);
+                    return false;
+                }
                 if (IsPartialBlit(context, readBuffer, drawBuffer, srcX0, srcY0, srcX1, srcY1,
                                   dstX0, dstY0, dstX1, dstY1))
                 {
