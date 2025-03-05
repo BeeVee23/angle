@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89026b9e_146165f3",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2715,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-05T01:19:47Z",
+      "side": 1,
+      "message": "This is not a good precedence to set, the backend shouldn\u0027t directly manipulate the front-end; the observer system has been the only mechanism for that so far (and in a limited \"dirty\"ness propagaion way).\n\nYou should be able to achieve this optimization still with observer callbacks, no? Basically make sure that there\u0027s only a single Context observer in the surface, so the message ends up being processed only once. When the message reaches the context, you can directly call `mDefaultFramebuffer-\u003eonSwapChainImageChanged();` and not have to do more observer notifications to the framebuffers.",
+      "revId": "4518a97e1095514bd1d74e50dd3642e5163a0db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
