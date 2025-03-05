@@ -7675,6 +7675,12 @@ bool ValidateReadPixelsBase(const Context *context,
         return true;
     };
 
+    if (readBuffer->ensureSizeResolved(context->getDisplay()).isError())
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInternalError);
+        return false;
+    }
+
     GLsizei writtenColumns = 0;
     if (!getClippedExtent(x, width, readBuffer->getSize().width, &writtenColumns))
     {
