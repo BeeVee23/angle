@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29cb1e13_fff0a95c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-03-06T17:21:10Z",
+      "side": 1,
+      "message": "This was wrong and fixed in https://crrev.com/c/6325931.  \n\nMy doubt is, why did the CL pass the presubmit?",
+      "range": {
+        "startLine": 672,
+        "startChar": 18,
+        "endLine": 672,
+        "endChar": 35
+      },
+      "revId": "b6301fb14112f5462b076623c27af067b760d086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
