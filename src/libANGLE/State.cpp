@@ -460,7 +460,9 @@ void PrivateState::initialize(Context *context)
     // glEnable() or glDisable() with the symbolic constant GL_BLEND_ADVANCED_COHERENT_KHR.
     mBlendAdvancedCoherent = context->getExtensions().blendEquationAdvancedCoherentKHR;
 
-    mPrimitiveRestart = false;
+    // Primitive restart defaults to enabled for WebGL2 and cannot be changed. Set it with the
+    // public setter so that the dirty bit is also set.
+    setPrimitiveRestart(isWebGL2());
 
     mNoSimultaneousConstantColorAndAlphaBlendFunc =
         context->getLimitations().noSimultaneousConstantColorAndAlphaBlendFunc ||

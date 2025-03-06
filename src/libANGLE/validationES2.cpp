@@ -638,6 +638,10 @@ bool ValidCapUncommon(const PrivateState &state, ErrorSet *errors, GLenum cap, b
             return state.getExtensions().depthClampEXT;
 
         case GL_PRIMITIVE_RESTART_FIXED_INDEX:
+            // Primitive restart was removed from WebGL.
+            return (state.getClientMajorVersion() >= 3) &&
+                   !state.getExtensions().webglCompatibilityANGLE;
+
         case GL_RASTERIZER_DISCARD:
             return (state.getClientMajorVersion() >= 3);
 
