@@ -34,6 +34,24 @@
       "parentUuid": "89026b9e_146165f3",
       "revId": "4518a97e1095514bd1d74e50dd3642e5163a0db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d86cec3_5bdbada9",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2715,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-06T00:20:17Z",
+      "side": 1,
+      "message": "\u003e Lets have a dicussison offline on this.\n\nOk sure. I was thinking `SwapchainImageChanged`\u0027s handling would automatically only affect color, so the diff with your change would be just one virtual call.",
+      "parentUuid": "d64b4705_d9180ac2",
+      "revId": "4518a97e1095514bd1d74e50dd3642e5163a0db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
