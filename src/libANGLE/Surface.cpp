@@ -260,7 +260,7 @@ Error Surface::initialize(const Display *display)
         mState.supportedTimestamps        = mImplementation->getSupportedTimestamps();
     }
 
-    mImplObserverBinding.bind(mImplementation);
+    mImplementation->setObserver(mImplObserverBinding);
 
     return NoError();
 }
@@ -769,9 +769,8 @@ Error Surface::getFrameTimestamps(EGLuint64KHR frameId,
     return mImplementation->getFrameTimestamps(frameId, numTimestamps, timestamps, values);
 }
 
-void Surface::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
+void Surface::onSurfaceImplStateChange(angle::SubjectMessage message)
 {
-    ASSERT(index == kSurfaceImplSubjectIndex);
     switch (message)
     {
         case angle::SubjectMessage::SubjectChanged:
@@ -988,5 +987,4 @@ void SurfaceDeleter::operator()(Surface *surface)
 {
     ANGLE_SWALLOW_ERR(surface->onDestroy(mDisplay));
 }
-
 }  // namespace egl
