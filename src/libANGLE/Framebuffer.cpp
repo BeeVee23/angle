@@ -915,6 +915,8 @@ egl::Error Framebuffer::setSurfaces(const Context *context,
 
         // Ensure the backend has a chance to synchronize its content for a new backbuffer.
         mDirtyBits.set(DIRTY_BIT_COLOR_BUFFER_CONTENTS_0);
+
+        surface->setObserver(SurfaceObserver(this, -1));
     }
 
     setReadSurface(context, readSurface);
@@ -2199,17 +2201,7 @@ void Framebuffer::onSubjectStateChange(angle::SubjectIndex index, angle::Subject
             return;
         }
 
-        // Swapchain changes should only result in color buffer changes.
-        if (message == angle::SubjectMessage::SwapchainImageChanged)
-        {
-            if (index < DIRTY_BIT_COLOR_ATTACHMENT_MAX)
-            {
-                mDirtyBits.set(DIRTY_BIT_COLOR_BUFFER_CONTENTS_0 + index);
-                onStateChange(angle::SubjectMessage::DirtyBitsFlagged);
-            }
-            return;
-        }
-
+        ASSERT(message != angle::SubjectMessage::SwapchainImageChanged);
         ASSERT(message != angle::SubjectMessage::BindingChanged);
 
         // This can be triggered by external changes to the default framebuffer.

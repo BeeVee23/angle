@@ -30,6 +30,8 @@ namespace gl
 class Context;
 class Framebuffer;
 class Texture;
+
+using SurfaceObserver = angle::ObserverBindingBaseT<Framebuffer>;
 }  // namespace gl
 
 namespace rx
@@ -235,6 +237,9 @@ class Surface : public LabeledObject, public gl::FramebufferAttachmentObject
     }
     bool isReferenced() const { return mRefCount > 0; }
 
+    void onSurfaceImplStateChange(angle::SubjectMessage message);
+    void setObserver(const gl::SurfaceObserver &observer);
+
   protected:
     Surface(EGLint surfaceType,
             SurfaceID id,
@@ -311,13 +316,14 @@ class Surface : public LabeledObject, public gl::FramebufferAttachmentObject
     Error releaseRef(const Display *display);
 
     // ObserverInterface implementation.
-    void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
+    void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override {}
 
     Error updatePropertiesOnSwap(const gl::Context *context);
 
     gl::InitState mColorInitState;
     gl::InitState mDepthStencilInitState;
-    angle::ObserverBinding mImplObserverBinding;
+
+    gl::SurfaceObserver mSurfaceObserver;
 };
 
 class WindowSurface final : public Surface

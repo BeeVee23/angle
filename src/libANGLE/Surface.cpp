@@ -103,8 +103,7 @@ Surface::Surface(EGLint surfaceType,
       mBufferAgeQueriedSinceLastSwap(false),
       mIsDamageRegionSet(false),
       mColorInitState(gl::InitState::Initialized),
-      mDepthStencilInitState(gl::InitState::Initialized),
-      mImplObserverBinding(this, kSurfaceImplSubjectIndex)
+      mDepthStencilInitState(gl::InitState::Initialized)
 {
     mPostSubBufferRequested =
         (attributes.get(EGL_POST_SUB_BUFFER_SUPPORTED_NV, EGL_FALSE) == EGL_TRUE);
@@ -221,6 +220,8 @@ Error Surface::initialize(const Display *display)
         mDSFormat    = gl::Format(mState.config->depthStencilFormat);
     }
 
+    mImplementation->setObserver(SurfaceImplObserver(this, kSurfaceImplSubjectIndex));
+
     ANGLE_TRY(mImplementation->initialize(display));
 
     // Initialized here since impl is nullptr in the constructor.
@@ -259,8 +260,6 @@ Error Surface::initialize(const Display *display)
         mState.supportedCompositorTimings = mImplementation->getSupportedCompositorTimings();
         mState.supportedTimestamps        = mImplementation->getSupportedTimestamps();
     }
-
-    mImplObserverBinding.bind(mImplementation);
 
     return NoError();
 }
@@ -769,9 +768,8 @@ Error Surface::getFrameTimestamps(EGLuint64KHR frameId,
     return mImplementation->getFrameTimestamps(frameId, numTimestamps, timestamps, values);
 }
 
-void Surface::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
+void Surface::onSurfaceImplStateChange(angle::SubjectMessage message)
 {
-    ASSERT(index == kSurfaceImplSubjectIndex);
     switch (message)
     {
         case angle::SubjectMessage::SubjectChanged:
@@ -781,12 +779,17 @@ void Surface::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMess
             onStateChange(angle::SubjectMessage::SurfaceChanged);
             break;
         case angle::SubjectMessage::SwapchainImageChanged:
-            onStateChange(angle::SubjectMessage::SwapchainImageChanged);
+            mSurfaceObserver.getObserver()->onSurfaceSwapchainImageChanged();
             break;
         default:
             UNREACHABLE();
             break;
     }
+}
+
+void Surface::setObserver(const gl::SurfaceObserver &observer)
+{
+    mSurfaceObserver = observer;
 }
 
 Error Surface::setRenderBuffer(EGLint renderBuffer)
@@ -988,5 +991,4 @@ void SurfaceDeleter::operator()(Surface *surface)
 {
     ANGLE_SWALLOW_ERR(surface->onDestroy(mDisplay));
 }
-
 }  // namespace egl
