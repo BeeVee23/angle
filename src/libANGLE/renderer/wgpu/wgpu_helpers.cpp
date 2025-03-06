@@ -139,9 +139,15 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
         switch (srcUpdate.updateSource)
         {
             case UpdateSource::Texture:
+            {
                 dst.mipLevel = toWgpuLevel(srcUpdate.targetLevel).get();
-                encoder.CopyBufferToTexture(&srcUpdate.textureData, &dst, &mTextureDescriptor.size);
-                break;
+                wgpu::Extent3D copyExtent = mTextureDescriptor.size;
+                copyExtent.width          = std::max(1, copyExtent.width >> dst.mipLevel);
+                copyExtent.height         = std::max(1, copyExtent.height >> dst.mipLevel);
+                encoder.CopyBufferToTexture(&srcUpdate.textureData, &dst, &copyExtent);
+            }
+            break;
+
             case UpdateSource::Clear:
                 if (deferredClears)
                 {
