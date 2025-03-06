@@ -32,6 +32,7 @@ namespace egl
 {
 class Display;
 struct Config;
+class Surface;
 struct SurfaceState;
 class Thread;
 
@@ -41,7 +42,7 @@ using SupportedCompositorTimings = angle::PackedEnumBitSet<CompositorTiming>;
 
 namespace rx
 {
-class SurfaceImpl : public FramebufferAttachmentObjectImpl
+class SurfaceImpl : public FramebufferAttachmentObjectImpl, public angle::SubjectT<egl::Surface>
 {
   public:
     SurfaceImpl(const egl::SurfaceState &surfaceState);

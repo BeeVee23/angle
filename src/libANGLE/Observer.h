@@ -193,6 +193,83 @@ class ObserverBinding final : public ObserverBindingBase
     Subject *mSubject;
 };
 
+// templated version of subject observers
+// ObserverInterface is replaced with templated parameter
+template <class ObserverT, class Storage = angle::FastVector<ObserverT *, kMaxFixedObservers>>
+class SubjectT : NonCopyable
+{
+  public:
+    SubjectT();
+    ~SubjectT();
+
+    void onStateChange(SubjectMessage message) const;
+    bool hasObservers() const;
+    void resetObservers();
+    ANGLE_INLINE size_t getObserversCount() const { return mObservers.size(); }
+
+    ANGLE_INLINE void addObserver(ObserverT *observer)
+    {
+        ASSERT(!IsInContainer(mObservers, observer));
+        mObservers.push_back(observer);
+    }
+    ANGLE_INLINE void removeObserver(ObserverT *observer)
+    {
+        ASSERT(IsInContainer(mObservers, observer));
+        mObservers.remove_and_permute(observer);
+    }
+
+  private:
+    // Keep a short list of observers so we can allocate/free them quickly. But since we support
+    // unlimited bindings, have a spill-over list of that uses dynamic allocation.
+    Storage mObservers;
+};
+
+template <class ObserverT>
+class ObserverBindingBaseT
+{
+  public:
+    ObserverBindingBaseT(ObserverT *observer, SubjectIndex subjectIndex)
+        : mObserver(observer), mIndex(subjectIndex)
+    {}
+    ~ObserverBindingBaseT() {}
+
+    ObserverBindingBaseT(const ObserverBindingBaseT &other)            = default;
+    ObserverBindingBaseT &operator=(const ObserverBindingBaseT &other) = default;
+
+    ObserverT *getObserver() const { return mObserver; }
+    SubjectIndex getSubjectIndex() const { return mIndex; }
+
+    void onSubjectReset() {}
+
+  private:
+    ObserverT *mObserver;
+    SubjectIndex mIndex;
+};
+
+template <class ObserverT>
+class ObserverBindingT final : public ObserverBindingBaseT<ObserverT>
+{
+  public:
+    ObserverBindingT();
+    ObserverBindingT(ObserverT *observer, SubjectIndex index);
+    ~ObserverBindingT();
+    ObserverBindingT(const ObserverBindingT &other);
+    ObserverBindingT &operator=(const ObserverBindingT &other);
+
+    void bind(SubjectT<ObserverT> *subject);
+
+    ANGLE_INLINE void reset() { bind(nullptr); }
+
+    void onStateChange(SubjectMessage message) const;
+    void onSubjectReset();
+
+    ANGLE_INLINE const SubjectT<ObserverT> *getSubject() const { return mSubject; }
+
+    ANGLE_INLINE void assignSubject(SubjectT<ObserverT> *subject) { mSubject = subject; }
+
+  private:
+    SubjectT<ObserverT> *mSubject;
+};
 }  // namespace angle
 
 #endif  // LIBANGLE_OBSERVER_H_

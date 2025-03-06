@@ -317,7 +317,7 @@ class Surface : public LabeledObject, public gl::FramebufferAttachmentObject
 
     gl::InitState mColorInitState;
     gl::InitState mDepthStencilInitState;
-    angle::ObserverBinding mImplObserverBinding;
+    angle::ObserverBindingT<Surface> mImplObserverBinding;
 };
 
 class WindowSurface final : public Surface

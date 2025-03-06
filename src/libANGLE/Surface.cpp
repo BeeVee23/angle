@@ -990,3 +990,7 @@ void SurfaceDeleter::operator()(Surface *surface)
 }
 
 }  // namespace egl
+
+// Explicit instantiation
+template class angle::SubjectT<egl::Surface>;
+template class angle::ObserverBindingT<egl::Surface>;

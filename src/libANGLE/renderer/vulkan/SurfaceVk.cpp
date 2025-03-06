@@ -565,7 +565,7 @@ angle::Result SurfaceVk::getAttachmentRenderTarget(const gl::Context *context,
 void SurfaceVk::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
 {
     // Forward the notification to parent class that the staging buffer changed.
-    onStateChange(angle::SubjectMessage::SubjectChanged);
+    SubjectT<egl::Surface>::onStateChange(angle::SubjectMessage::SubjectChanged);
 }
 
 EGLint SurfaceVk::getWidth() const
@@ -1551,7 +1551,7 @@ angle::Result WindowSurfaceVk::recreateSwapchain(ContextVk *contextVk, const gl:
     angle::Result result = createSwapChain(contextVk, swapchainExtents);
 
     // Notify the parent classes of the surface's new state.
-    onStateChange(angle::SubjectMessage::SurfaceChanged);
+    SubjectT<egl::Surface>::onStateChange(angle::SubjectMessage::SurfaceChanged);
 
     // oldSwapchain was retired in the createSwapChain call above and can be collected.
     if (oldSwapchain != VK_NULL_HANDLE && oldSwapchain != mLastSwapchain)
@@ -2747,7 +2747,7 @@ void WindowSurfaceVk::deferAcquireNextImage()
     // WindowSurfaceVk::getAttachmentRenderTarget() to be called (which will acquire the next image)
     // before any RenderTargetVk accesses.  The processing of other dirty bits as well as other
     // setup for draws and reads will then access a properly-updated RenderTargetVk.
-    onStateChange(angle::SubjectMessage::SwapchainImageChanged);
+    SubjectT<egl::Surface>::onStateChange(angle::SubjectMessage::SwapchainImageChanged);
 }
 
 angle::Result WindowSurfaceVk::prepareForAcquireNextSwapchainImage(const gl::Context *context,
@@ -2972,7 +2972,7 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::ErrorContext *context)
     // Notify the owning framebuffer there may be staged updates.
     if (image.image->hasStagedUpdatesInAllocatedLevels())
     {
-        onStateChange(angle::SubjectMessage::SwapchainImageChanged);
+        SubjectT<egl::Surface>::onStateChange(angle::SubjectMessage::SwapchainImageChanged);
     }
 
     // Note that an acquire and result processing is no longer needed.
