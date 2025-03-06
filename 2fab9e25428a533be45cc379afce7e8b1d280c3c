@@ -39,6 +39,30 @@
       },
       "revId": "2fab9e25428a533be45cc379afce7e8b1d280c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850e299f_57cc39af",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3621,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-06T00:17:15Z",
+      "side": 1,
+      "message": "Yes indeed, but I\u0027m betting on the IR for now (when all this is rewritten anyway)",
+      "parentUuid": "aee2402e_551e0d97",
+      "range": {
+        "startLine": 3619,
+        "startChar": 0,
+        "endLine": 3621,
+        "endChar": 63
+      },
+      "revId": "2fab9e25428a533be45cc379afce7e8b1d280c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
