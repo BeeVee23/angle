@@ -16,6 +16,23 @@
       "message": "Hi, Could you help review this patch again? Maybe it can be +2ed and merged. Thanks.",
       "revId": "f4396d237a83b4da68e8c3f5ab5a215cd7ec6eda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c06d3e5_b0b41583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-03-06T03:36:20Z",
+      "side": 1,
+      "message": "LGTM, thanks Yuxiang!",
+      "revId": "f4396d237a83b4da68e8c3f5ab5a215cd7ec6eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
