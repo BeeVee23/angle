@@ -240,6 +240,7 @@ class PrivateState : angle::NonCopyable
 
     bool isWebGL() const { return getExtensions().webglCompatibilityANGLE; }
     bool isWebGL1() const { return isWebGL() && getClientVersion().major == 2; }
+    bool isWebGL2() const { return isWebGL() && getClientVersion() == ES_3_0; }
     bool isGLES1() const { return getClientVersion() < ES_2_0; }
 
     const Caps &getCaps() const { return mCaps; }
@@ -800,6 +801,7 @@ class State : angle::NonCopyable
 
     bool isWebGL() const { return mPrivateState.isWebGL(); }
     bool isWebGL1() const { return mPrivateState.isWebGL1(); }
+    bool isWebGL2() const { return mPrivateState.isWebGL2(); }
     bool isGLES1() const { return mPrivateState.isGLES1(); }
 
     const Caps &getCaps() const { return mPrivateState.getCaps(); }
