@@ -221,6 +221,8 @@ Error Surface::initialize(const Display *display)
         mDSFormat    = gl::Format(mState.config->depthStencilFormat);
     }
 
+    mImplementation->setObserver(mImplObserverBinding);
+
     ANGLE_TRY(mImplementation->initialize(display));
 
     // Initialized here since impl is nullptr in the constructor.
@@ -259,8 +261,6 @@ Error Surface::initialize(const Display *display)
         mState.supportedCompositorTimings = mImplementation->getSupportedCompositorTimings();
         mState.supportedTimestamps        = mImplementation->getSupportedTimestamps();
     }
-
-    mImplObserverBinding.bind(mImplementation);
 
     return NoError();
 }
@@ -769,9 +769,8 @@ Error Surface::getFrameTimestamps(EGLuint64KHR frameId,
     return mImplementation->getFrameTimestamps(frameId, numTimestamps, timestamps, values);
 }
 
-void Surface::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
+void Surface::onSurfaceImplStateChange(angle::SubjectMessage message)
 {
-    ASSERT(index == kSurfaceImplSubjectIndex);
     switch (message)
     {
         case angle::SubjectMessage::SubjectChanged:
@@ -988,5 +987,4 @@ void SurfaceDeleter::operator()(Surface *surface)
 {
     ANGLE_SWALLOW_ERR(surface->onDestroy(mDisplay));
 }
-
 }  // namespace egl

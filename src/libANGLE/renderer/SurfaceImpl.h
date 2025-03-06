@@ -33,10 +33,12 @@ namespace egl
 class Display;
 struct Config;
 struct SurfaceState;
+class Surface;
 class Thread;
 
 using SupportedTimestamps        = angle::PackedEnumBitSet<Timestamp>;
 using SupportedCompositorTimings = angle::PackedEnumBitSet<CompositorTiming>;
+using SurfaceImplObserver        = angle::ObserverBindingBaseT<egl::Surface>;
 }  // namespace egl
 
 namespace rx
@@ -129,8 +131,12 @@ class SurfaceImpl : public FramebufferAttachmentObjectImpl
 
     virtual EGLint getCompressionRate(const egl::Display *display) const;
 
+    void onStateChange(angle::SubjectMessage message);
+    void setObserver(const egl::SurfaceImplObserver &observer);
+
   protected:
     const egl::SurfaceState &mState;
+    egl::SurfaceImplObserver mObserver;
 };
 
 }  // namespace rx
