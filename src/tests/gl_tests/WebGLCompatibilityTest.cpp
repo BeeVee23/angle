@@ -1886,7 +1886,7 @@ void main()
     glEnableVertexAttribArray(posLocation);
     glVertexAttribPointer(posLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 0, nullptr);
 
-    const uint8_t testIndices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 255};
+    const uint8_t testIndices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 254};
 
     GLBuffer indexBuffer;
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);
@@ -6842,6 +6842,21 @@ void main()
         glDrawArraysInstancedBaseInstanceANGLE(GL_POINTS, 120, 359, 1, 14);
         EXPECT_GL_ERROR(GL_INVALID_OPERATION);
     }
+}
+
+// WebGL removed the PRIMITIVE_RESTART_FIXED_INDEX state. Verify that errors are generated when
+// attempting to set or query the state
+TEST_P(WebGL2CompatibilityTest, PrimitiveRestartStateDisabled)
+{
+    glEnable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
+    EXPECT_GL_ERROR(GL_INVALID_ENUM);
+
+    glDisable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
+    EXPECT_GL_ERROR(GL_INVALID_ENUM);
+
+    GLint queryValue = 0;
+    glGetIntegerv(GL_PRIMITIVE_RESTART_FIXED_INDEX, &queryValue);
+    EXPECT_GL_ERROR(GL_INVALID_ENUM);
 }
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(WebGLCompatibilityTest);
