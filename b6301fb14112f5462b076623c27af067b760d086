@@ -22,6 +22,30 @@
       },
       "revId": "b6301fb14112f5462b076623c27af067b760d086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e1ce33_122021f1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-06T18:06:34Z",
+      "side": 1,
+      "message": "Maybe the VVL error is not 100% repro. There is a race condition and we only hit the VVL error occasionally.",
+      "parentUuid": "29cb1e13_fff0a95c",
+      "range": {
+        "startLine": 672,
+        "startChar": 18,
+        "endLine": 672,
+        "endChar": 35
+      },
+      "revId": "b6301fb14112f5462b076623c27af067b760d086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
