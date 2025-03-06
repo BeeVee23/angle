@@ -988,5 +988,16 @@ void SurfaceDeleter::operator()(Surface *surface)
 {
     ANGLE_SWALLOW_ERR(surface->onDestroy(mDisplay));
 }
-
 }  // namespace egl
+
+template <>
+void angle::SubjectT<egl::Surface>::onNewStateChange(angle::SubjectMessage message) const
+{
+    if (mObservers.empty())
+        return;
+
+    for (const auto &binding : mObservers)
+    {
+        binding->getObserver()->onSubjectStateChange(binding->getSubjectIndex(), message);
+    }
+}

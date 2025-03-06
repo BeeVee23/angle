@@ -37,11 +37,12 @@ class Thread;
 
 using SupportedTimestamps        = angle::PackedEnumBitSet<Timestamp>;
 using SupportedCompositorTimings = angle::PackedEnumBitSet<CompositorTiming>;
+using SurfaceSubject             = angle::SubjectT<Surface>;
 }  // namespace egl
 
 namespace rx
 {
-class SurfaceImpl : public FramebufferAttachmentObjectImpl
+class SurfaceImpl : public FramebufferAttachmentObjectImpl, public egl::SurfaceSubject
 {
   public:
     SurfaceImpl(const egl::SurfaceState &surfaceState);

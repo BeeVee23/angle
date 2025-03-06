@@ -235,6 +235,9 @@ class Surface : public LabeledObject, public gl::FramebufferAttachmentObject
     }
     bool isReferenced() const { return mRefCount > 0; }
 
+    // ObserverInterface implementation.
+    void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
+
   protected:
     Surface(EGLint surfaceType,
             SurfaceID id,
@@ -310,14 +313,13 @@ class Surface : public LabeledObject, public gl::FramebufferAttachmentObject
     void postSwap(const gl::Context *context);
     Error releaseRef(const Display *display);
 
-    // ObserverInterface implementation.
-    void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
-
     Error updatePropertiesOnSwap(const gl::Context *context);
 
     gl::InitState mColorInitState;
     gl::InitState mDepthStencilInitState;
-    angle::ObserverBinding mImplObserverBinding;
+
+    using SurfaceObserver = angle::ObserverBindingT<Surface, SurfaceSubject>;
+    SurfaceObserver mImplObserverBinding;
 };
 
 class WindowSurface final : public Surface

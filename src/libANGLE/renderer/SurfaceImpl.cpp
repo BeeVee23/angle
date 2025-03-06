@@ -194,5 +194,7 @@ EGLint SurfaceImpl::getCompressionRate(const egl::Display *display) const
     UNREACHABLE();
     return EGL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT;
 }
-
 }  // namespace rx
+
+// Explicit instantiation
+template class angle::SubjectT<egl::Surface>;
