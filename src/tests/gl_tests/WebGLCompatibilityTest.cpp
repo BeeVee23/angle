@@ -6844,6 +6844,21 @@ void main()
     }
 }
 
+// WebGL removed the PRIMITIVE_RESTART_FIXED_INDEX state. Verify that errors are generated when
+// attempting to set or query the state
+TEST_P(WebGL2CompatibilityTest, PrimitiveRestartStateDisabled)
+{
+    glEnable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
+    EXPECT_GL_ERROR(GL_INVALID_ENUM);
+
+    glDisable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
+    EXPECT_GL_ERROR(GL_INVALID_ENUM);
+
+    GLint queryValue = 0;
+    glGetIntegerv(GL_PRIMITIVE_RESTART_FIXED_INDEX, &queryValue);
+    EXPECT_GL_ERROR(GL_INVALID_ENUM);
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(WebGLCompatibilityTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(WebGL2CompatibilityTest);

@@ -468,6 +468,12 @@ void PrivateState::initialize(Context *context)
 
     mNoUnclampedBlendColor = context->getLimitations().noUnclampedBlendColor;
 
+    if (context->getExtensions().webglCompatibilityANGLE)
+    {
+        // Primitive restart defaults to enabled for WebGL and cannot be changed.
+        setPrimitiveRestart(true);
+    }
+
     // GLES1 emulation: Initialize state for GLES1 if version applies
     if (context->getClientVersion() < Version(2, 0))
     {

@@ -3995,7 +3995,6 @@ bool GetQueryParameterInfo(const State &glState,
 
         case GL_TRANSFORM_FEEDBACK_ACTIVE:
         case GL_TRANSFORM_FEEDBACK_PAUSED:
-        case GL_PRIMITIVE_RESTART_FIXED_INDEX:
         case GL_RASTERIZER_DISCARD:
         {
             *type      = GL_BOOL;
@@ -4008,6 +4007,20 @@ bool GetQueryParameterInfo(const State &glState,
             *type      = GL_FLOAT;
             *numParams = 1;
             return true;
+        }
+    }
+
+    if (!extensions.webglCompatibilityANGLE)
+    {
+        switch (pname)
+        {
+            case GL_PRIMITIVE_RESTART_FIXED_INDEX:
+            {
+                // Primitive restart query and state setting was removed from WebGL
+                *type      = GL_BOOL;
+                *numParams = 1;
+                return true;
+            }
         }
     }
 
