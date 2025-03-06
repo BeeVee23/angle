@@ -500,7 +500,7 @@ angle::Result BufferHelper::mapImmediate(ContextWgpu *context,
 
     ASSERT(waitInfo.completed);
 
-    mMappedState = {mode, offset, size};
+    mMappedState = {mode, safeBufferMapOffset, safeBufferMapSize};
 
     return angle::Result::Continue;
 }
