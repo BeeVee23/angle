@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c12d458_d590599d",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-06T17:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a6d34d_72e6bb7c",
+      "range": {
+        "startLine": 1429,
+        "startChar": 17,
+        "endLine": 1429,
+        "endChar": 35
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a9dff3a_9a809ffa",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45bfbad_a812a8cd",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-06T17:01:15Z",
+      "side": 1,
+      "message": "Yes, you are right, I am bad at settling merge conflicts.",
+      "parentUuid": "2a9dff3a_9a809ffa",
+      "range": {
+        "startLine": 448,
+        "startChar": 5,
+        "endLine": 448,
+        "endChar": 27
+      },
       "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -131,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb7ecae4_7f2821bd",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-06T17:01:15Z",
+      "side": 1,
+      "message": "Yes, I struggled to come up with the most coherent version of conditionals. But `if (elementArrayBufferWgpu-\u003egetBuffer())` will return if a buffer helper is allocated, but does not give any information into whether the buffer is mapped or unmapped. \n\n`elementArrayBufferWgpu-\u003egetBuffer().canMapForWrite()` only returns if the buffer has been mapped for writes, and likewise `elementArrayBufferWgpu-\u003egetBuffer().canMapForRead()` only returns if a buffer has been mapped for reads. We also have a helper to return if a buffer has been mapped _at all_.\n\nBut, if a buffer has _not_ been mapped for reads, we need to make sure it is not mapped before trying to unmap it hence line 266.\n\n`elementArrayBufferWgpu-\u003egetBuffer().mapImmediate` checks if a buffer is mapped and fails an assert if it is. We could arguably change that (e.g., swap out an ASSERT to just unampping), but I think the current design pattern where a caller is expected to only map when they know a buffer is unmapped makes sense.\n\nThis comment says map and unmap way too many times so let me know if this doesn\u0027t make sense.",
+      "parentUuid": "eced8f80_93a91567",
+      "range": {
+        "startLine": 266,
+        "startChar": 16,
+        "endLine": 266,
+        "endChar": 73
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "539a514d_f772a6a3",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 5
@@ -142,6 +214,30 @@
       "writtenOn": "2025-03-05T00:05:24Z",
       "side": 1,
       "message": "Could we avoid the stagingBuffer if primitive restart is enabled but there aren\u0027t any primitive restart values in the actual index buffer? I.e. `adjustedCount \u003d\u003d count + 1`. then we\u0027d just do the same thing as if primitive restart weren\u0027t enabled since it\u0027d be the same case. Might be over-optimization",
+      "range": {
+        "startLine": 326,
+        "startChar": 12,
+        "endLine": 326,
+        "endChar": 35
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da2fccf_7272dbc9",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-06T17:01:15Z",
+      "side": 1,
+      "message": "I opened a bug for this since we should do it eventually but doesn\u0027t make sense to do atm.",
+      "parentUuid": "539a514d_f772a6a3",
       "range": {
         "startLine": 326,
         "startChar": 12,
@@ -199,6 +295,30 @@
           ]
         }
       ],
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68ffb14_d8b94ba2",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-06T17:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5edf68cd_20cffdb8",
+      "range": {
+        "startLine": 407,
+        "startChar": 79,
+        "endLine": 407,
+        "endChar": 83
+      },
       "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
