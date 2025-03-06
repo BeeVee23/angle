@@ -7,6 +7,7 @@
 // SurfaceImpl.cpp: Implementation of Surface stub method class
 
 #include "libANGLE/renderer/SurfaceImpl.h"
+#include "libANGLE/Surface.h"
 
 namespace rx
 {
@@ -195,4 +196,16 @@ EGLint SurfaceImpl::getCompressionRate(const egl::Display *display) const
     return EGL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT;
 }
 
+void SurfaceImpl::setObserver(const egl::SurfaceImplObserver &observer)
+{
+    mObserver = observer;
+}
+
+void SurfaceImpl::onStateChange(angle::SubjectMessage message)
+{
+    mObserver.getObserver()->onSurfaceImplStateChange(message);
+}
 }  // namespace rx
+
+// Explicit instantiation
+template class angle::SubjectT<egl::Surface>;
