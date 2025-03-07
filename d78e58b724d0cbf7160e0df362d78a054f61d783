@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce1be82_26a633a7",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-07T15:59:01Z",
+      "side": 1,
+      "message": "Maybe `bool`?",
+      "revId": "d78e58b724d0cbf7160e0df362d78a054f61d783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
