@@ -16,6 +16,23 @@
       "message": "Drive-by, as I was also looking into updating clspv in crrev.com/c/6244456 and now noticed this CL:\n\nIf I go to this commit on github, I get a warning \"This commit does not belong to any branch on this repository, and may belong to a fork outside of the repository\". Why is that?\nhttps://github.com/google/clspv/commit/60f822e8123ca414dddc0e0f944440c99cb3c04d",
       "revId": "fb648546b16ac67cab5d93a6c334b8ff5bdcca92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8601174c_0694872c",
+        "filename": "third_party/clspv/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1339017
+      },
+      "writtenOn": "2025-03-07T11:06:44Z",
+      "side": 1,
+      "message": "FWIW: Last time I looked into this, I talked to hans@ and it seems we would need an action() that replicates the commands issued to build libclc ([public?](https://github.com/llvm/llvm-project/blob/af755af2003464f1cb9268de86b34d373cc6ac2d/libclc/CMakeLists.txt#L360), , [private](http://google3/third_party/llvm/llvm-project/libclc/BUILD;l\u003d157-168;rcl\u003d724137590)). Trying to use a static_library() doesn\u0027t work, even the .cl file extensions are rejected",
+      "revId": "fb648546b16ac67cab5d93a6c334b8ff5bdcca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
