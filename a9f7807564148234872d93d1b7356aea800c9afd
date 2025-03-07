@@ -33,6 +33,23 @@
       "message": "Looks like this is ready now. Once I have a +2 i\u0027ll land.",
       "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a5fe9e_954bb1a4",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-07T22:53:06Z",
+      "side": 1,
+      "message": "This does not seem fully correct (although it somehow passes the tests now).\n\nIf the draw framebuffer has an attachment object at index 0, this variable will be true and the workaround will be disabled even if the `DRAW_BUFFER0` state is `NONE`. \n\nSince the backend does not have the attachment 0 when the `DRAW_BUFFER0` state is `NONE`, the AMD bug should appear.\n\nSee I62352eb5d6fb1cce4b6a4723d41862c6c213b9d8.",
+      "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
