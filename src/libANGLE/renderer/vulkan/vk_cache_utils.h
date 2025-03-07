@@ -1101,6 +1101,13 @@ class GraphicsPipelineDesc final
         return mFragmentOutput;
     }
 
+    bool hasPipelineProtectedAccess() const
+    {
+        return mVertexInput.inputAssembly.bits.isProtectedContext ||
+               mShaders.bits.isProtectedContext ||
+               mFragmentOutput.blendMaskAndLogic.bits.isProtectedContext;
+    }
+
   private:
     void updateSubpass(GraphicsPipelineTransitionBits *transition, uint32_t subpass);
 
