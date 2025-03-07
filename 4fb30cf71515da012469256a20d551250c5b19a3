@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba0160e_66be9506",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-07T16:53:08Z",
+      "side": 1,
+      "message": "nit: I\u0027d name this something very specific to avoid confusion with the *way too many variables* we have in this function. There are a couple cases where we do a condition on non-null elementArrayBufferPtr and use `indicies` vs this.\n\nWhat about calling this `sourceIndexData` and have a block right here that sets it to `indices` or reads back the `elementArrayBuffer` data if indexDataNeedsStreaming is needed?",
+      "range": {
+        "startLine": 248,
+        "startChar": 19,
+        "endLine": 248,
+        "endChar": 40
+      },
+      "revId": "4fb30cf71515da012469256a20d551250c5b19a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5ad615_f148ac77",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-07T16:53:08Z",
+      "side": 1,
+      "message": "this condition block could disappear, it would just use `sourceIndexData` combined with the above block.",
+      "range": {
+        "startLine": 279,
+        "startChar": 7,
+        "endLine": 283,
+        "endChar": 9
+      },
+      "revId": "4fb30cf71515da012469256a20d551250c5b19a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb25c5e6_3839c0de",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-07T16:53:08Z",
+      "side": 1,
+      "message": "nit: small comment on this line would be good given that it\u0027s nested now.",
+      "revId": "4fb30cf71515da012469256a20d551250c5b19a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0709925_3f5a7b9e",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-07T16:53:08Z",
+      "side": 1,
+      "message": "It\u0027s not clear that we\u0027re always drawing line loops here.",
+      "range": {
+        "startLine": 408,
+        "startChar": 20,
+        "endLine": 408,
+        "endChar": 49
+      },
+      "revId": "4fb30cf71515da012469256a20d551250c5b19a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
