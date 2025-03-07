@@ -1664,6 +1664,16 @@ void Program::setTransformFeedbackVaryings(const Context *context,
     }
 
     mState.mTransformFeedbackBufferMode = bufferMode;
+
+    // Recalculate program hash as it includes mTransformFeedbackVaryingNames
+    MemoryProgramCache *cache = context->getMemoryProgramCache();
+    // TODO: http://anglebug.com/42263141: Enable program caching for separable programs
+    if (cache && !isSeparable() &&
+        (mState.mExecutable->mLinkedTransformFeedbackVaryings.empty() ||
+         !context->getFrontendFeatures().disableProgramCachingForTransformFeedback.enabled))
+    {
+        MemoryProgramCache::ComputeHash(context, this, &mProgramHash);
+    }
 }
 
 bool Program::linkValidateShaders()
