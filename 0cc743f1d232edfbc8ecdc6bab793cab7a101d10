@@ -46,6 +46,30 @@
       },
       "revId": "0cc743f1d232edfbc8ecdc6bab793cab7a101d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6c1894_2390b47f",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-07T13:14:10Z",
+      "side": 1,
+      "message": "Yeah, good point about the user-provided index buffers.\nPrevious code already formed pointers of T, so that part doesn\u0027t change.",
+      "parentUuid": "7af411d1_3579460f",
+      "range": {
+        "startLine": 639,
+        "startChar": 16,
+        "endLine": 639,
+        "endChar": 26
+      },
+      "revId": "0cc743f1d232edfbc8ecdc6bab793cab7a101d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
