@@ -70,6 +70,30 @@
       },
       "revId": "0cc743f1d232edfbc8ecdc6bab793cab7a101d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb7eb5b_83419950",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-07T13:29:23Z",
+      "side": 1,
+      "message": "FWIW I adhoc tested this in https://godbolt.org/z/GEnrPqWj6\nvariants are: void* memcpy (may be unaligned), T* memcpy (c++ says must be aligned), T* assignment (c++ says must be aligned)\n32-bit arm gcc generates unaligned load op on memcpy for T*\n32-bit arm clang generates aligned load on memcpy for T*\n64-bit arm clang generates identical code for all variants",
+      "parentUuid": "ef6c1894_2390b47f",
+      "range": {
+        "startLine": 639,
+        "startChar": 16,
+        "endLine": 639,
+        "endChar": 26
+      },
+      "revId": "0cc743f1d232edfbc8ecdc6bab793cab7a101d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
