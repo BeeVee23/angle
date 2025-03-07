@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa600b4_b46dc812",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-07T13:12:38Z",
+      "side": 0,
+      "message": "Here the previous code already had the indices pointer as must-be-aligned pointer.\nUsing memcpy or not for this sort of pointer is a moot point -- the compiler assumes it\u0027s already aligned.\nThe new code below doesn\u0027t change this fact.",
+      "range": {
+        "startLine": 319,
+        "startChar": 44,
+        "endLine": 319,
+        "endChar": 49
+      },
+      "revId": "822b1881dc7c7297003cdb7f225f11770f54c801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
