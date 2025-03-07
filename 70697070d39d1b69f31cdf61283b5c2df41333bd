@@ -16,6 +16,24 @@
       "message": "I need one more committer stamp, ptal",
       "revId": "70697070d39d1b69f31cdf61283b5c2df41333bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc29f3a4_eb89dea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339017
+      },
+      "writtenOn": "2025-03-07T14:26:37Z",
+      "side": 1,
+      "message": "Oh, race condition ;). Thanks for the review",
+      "parentUuid": "f19f36ad_a1caf55f",
+      "revId": "70697070d39d1b69f31cdf61283b5c2df41333bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
