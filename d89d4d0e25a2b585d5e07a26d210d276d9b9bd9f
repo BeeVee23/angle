@@ -16,6 +16,41 @@
       "message": "lgtm",
       "revId": "d89d4d0e25a2b585d5e07a26d210d276d9b9bd9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d494df_6dd95974",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3088,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-07T02:14:35Z",
+      "side": 1,
+      "message": "Minor nit that the Gtest conventional wisdom is that each of these blocks would be its own test.",
+      "fixSuggestions": [
+        {
+          "fixId": "aaebb43c_9591c3d1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+              "range": {
+                "startLine": 3088,
+                "startChar": 0,
+                "endLine": 3089,
+                "endChar": 0
+              },
+              "replacement": "    // PLS clears still pass when RASTERIZER_DISCARD is disabled.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d89d4d0e25a2b585d5e07a26d210d276d9b9bd9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
