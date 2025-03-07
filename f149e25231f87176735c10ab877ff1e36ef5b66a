@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91064a3_1861bf68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-07T20:46:00Z",
+      "side": 1,
+      "message": "The `WebGLCompatibilityTest.DrawElementsBufferOutOfBoundsInVertexBuffer` test is technically incorrect.\n\nIt unconditionally expects an error for the `255` index value but it is valid now for ES 3.0 / WebGL 2.0.",
+      "revId": "f149e25231f87176735c10ab877ff1e36ef5b66a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
