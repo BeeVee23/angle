@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ada58b_ea1e4eda",
+        "filename": "src/libANGLE/renderer/wgpu/SurfaceWgpu.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-07T11:24:12Z",
+      "side": 1,
+      "message": "Do we need a warning for this?",
+      "range": {
+        "startLine": 400,
+        "startChar": 8,
+        "endLine": 400,
+        "endChar": 81
+      },
+      "revId": "e173a2ebd69656cc22201fabe13305cf0e4b3458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7a56ce_8ab45367",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-07T11:24:12Z",
+      "side": 1,
+      "message": "No idea if this is correct, just my educated guess.",
+      "range": {
+        "startLine": 215,
+        "startChar": 54,
+        "endLine": 215,
+        "endChar": 97
+      },
+      "revId": "e173a2ebd69656cc22201fabe13305cf0e4b3458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
