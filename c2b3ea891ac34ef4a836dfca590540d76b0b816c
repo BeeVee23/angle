@@ -275,6 +275,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c951f2d_83afe368",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-07T23:19:41Z",
+      "side": 1,
+      "message": "I\u0027m 50/50 on changing the behavior of the API, it\u0027s probably fine as is, since it makes unmapping explicit, though BufferHelper::readDataImmediate() does unmap automatically.\n\n\u003e Technically speaking we can map a buffer for reads if it is mapped for writes, we just need to unmap it first.\n\nThis makes sense to me and is probably what I\u0027m missing, I just feel like the spec says otherwise?\nIf we want to do a `mapImmediate(wgpu::MapMode::Read)`, the spec says (https://www.w3.org/TR/webgpu/#dom-gpumapmode-read:~:text\u003dOnly%20valid%20with%20buffers%20created%20with%20the%20MAP_READ%20usage.) that the buffer needed to be created with the `wgpu::BufferUsage::MapRead`.\n\nSo I would think that `elementArrayBufferWgpu-\u003egetBuffer().canMapForRead()` can never be false because the usage flags contain `wgpu::BufferUsage::MapRead`.\nIf it is false, then just taking from the canMapForRead() code, this has to be false:\n```\n(mBuffer \u0026\u0026 (mBuffer.GetUsage() \u0026 wgpu::BufferUsage::MapRead))\n```\nAnd so either `mBuffer` isn\u0027t valid or the usage flags doesn\u0027t contain MAP_READ. I think either case would result in an error in the `mapImmediate()` that follows. I am definitely missing something, but based on the fairly strict buffer usage restrictions in the spec I\u0027m just confused how we can enter the `if (!elementArrayBufferWgpu-\u003egetBuffer().canMapForRead())` conditional at all and then succeed in `mapImmediate()`.",
+      "parentUuid": "992a292c_71a692d9",
+      "range": {
+        "startLine": 266,
+        "startChar": 16,
+        "endLine": 266,
+        "endChar": 73
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "539a514d_f772a6a3",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 5
