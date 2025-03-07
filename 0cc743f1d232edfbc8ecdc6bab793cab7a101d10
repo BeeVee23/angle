@@ -118,6 +118,30 @@
       },
       "revId": "0cc743f1d232edfbc8ecdc6bab793cab7a101d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfca485_67ca053d",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-07T14:10:01Z",
+      "side": 1,
+      "message": "In fact, I won\u0027t rewrite for this patch. The calls executed up to this point already have unaligned pointer access in plenty of places, such as ComputeTypedIndexRange",
+      "parentUuid": "641b2123_e2fd0499",
+      "range": {
+        "startLine": 639,
+        "startChar": 16,
+        "endLine": 639,
+        "endChar": 26
+      },
+      "revId": "0cc743f1d232edfbc8ecdc6bab793cab7a101d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
