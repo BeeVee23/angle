@@ -16,6 +16,24 @@
       "message": "Tom, since you authored https://github.com/KhronosGroup/Vulkan-Headers/pull/534, do you perhaps have better ideas about how to workaround it?",
       "revId": "68bce01fc2a4d534adbea497acb0beb33d6053df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "811db2e7_b88901f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1166470
+      },
+      "writtenOn": "2025-03-07T16:42:32Z",
+      "side": 1,
+      "message": "The workaround in this CL lgtm.  It\u0027s fairly common to undef the absolutely bonkers macros that Xlib provides, eg:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/src/dawn/common/xlib_with_undefs.h;drc\u003dfab658d209f09779c7e2f90fb34cebdf7ded681e;l\u003d49\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/mediapipe/src/mediapipe/gpu/gl_base.h;l\u003d78",
+      "parentUuid": "f73513de_8ca68a1f",
+      "revId": "68bce01fc2a4d534adbea497acb0beb33d6053df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
