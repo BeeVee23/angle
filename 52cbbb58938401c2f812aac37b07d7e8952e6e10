@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32d6791_96af4af6",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-07T14:59:33Z",
+      "side": 1,
+      "message": "Hmm. If degenerate cases *were* allowed for Metal, I\u0027m wondering if CopyLineLoopIndicesWithRestart would just work instead of this..",
+      "revId": "52cbbb58938401c2f812aac37b07d7e8952e6e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
