@@ -2177,8 +2177,8 @@ angle::Result Program::serialize(const Context *context)
     stream.writeBool(mState.mSeparable);
     stream.writeInt(mState.mTransformFeedbackBufferMode);
 
-    stream.writeInt(mState.mTransformFeedbackVaryingNames.size());
-    for (const std::string &name : mState.mTransformFeedbackVaryingNames)
+    stream.writeInt(mState.mExecutable->mTransformFeedbackVaryingNames.size());
+    for (const std::string &name : mState.mExecutable->mTransformFeedbackVaryingNames)
     {
         stream.writeString(name);
     }
@@ -2277,10 +2277,13 @@ bool Program::deserialize(const Context *context, BinaryInputStream &stream)
     mState.mSeparable                   = stream.readBool();
     mState.mTransformFeedbackBufferMode = stream.readInt<GLenum>();
 
-    mState.mTransformFeedbackVaryingNames.resize(stream.readInt<size_t>());
+    // Expected to match mState values here as deserialize is called on a hash match.
+    size_t transformFeedbackVaryingSize = stream.readInt<size_t>();
+    ASSERT(mState.mTransformFeedbackVaryingNames.size() == transformFeedbackVaryingSize);
     for (std::string &name : mState.mTransformFeedbackVaryingNames)
     {
-        name = stream.readString();
+        const std::string transformFeedbackVaryingName = stream.readString();
+        ASSERT(name == transformFeedbackVaryingName);
     }
 
     // mSeparable must be before mExecutable->load(), since it uses the value.  This state is
