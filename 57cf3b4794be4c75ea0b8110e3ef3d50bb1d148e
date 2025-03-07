@@ -16,6 +16,23 @@
       "message": "Could you help give review +2 and submit this patch? Thanks. THe win-test failure is not related to this patch. I also see this test failure in other patches.",
       "revId": "57cf3b4794be4c75ea0b8110e3ef3d50bb1d148e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67abcbd0_301c86c2",
+        "filename": "src/libANGLE/FramebufferAttachment.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-07T07:24:31Z",
+      "side": 1,
+      "message": "Could you try changing the initial value of `InternalFormat::colorEncoding` (in `formatutils.cpp`, L376) to `GL_LINEAR` instead of adding a runtime check here?",
+      "revId": "57cf3b4794be4c75ea0b8110e3ef3d50bb1d148e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
