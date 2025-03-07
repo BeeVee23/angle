@@ -110,6 +110,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6b4812b4_3d7ec5a8",
+        "filename": "src/libANGLE/Renderbuffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-07T01:51:58Z",
+      "side": 1,
+      "message": "Looks like the change in PS4 did it, resolving this!",
+      "parentUuid": "3bd1c517_5b43db03",
+      "revId": "94793f01a0d33023d58d12a82d0a5b648b48877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "93270fe0_ba4e5bbc",
         "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
         "patchSetId": 1
