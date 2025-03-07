@@ -227,6 +227,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19a829b7_0ff96117",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-07T16:24:57Z",
+      "side": 1,
+      "message": "Eh it would work in that we can use it to check if the buffer is mapped for reads or writes, but I\u0027d still a conditional th",
+      "parentUuid": "601e4e9a_199c1846",
+      "range": {
+        "startLine": 266,
+        "startChar": 16,
+        "endLine": 266,
+        "endChar": 73
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992a292c_71a692d9",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-07T16:24:57Z",
+      "side": 1,
+      "message": "Ohhh I see where the confusion lies. So the conditional isn\u0027t so much `if (we can\u0027t map the buffer for reading)` it should be read more as `if (the buffer is not currently mapped for reading)`. \n\nTechnically speaking we _can_ map a buffer for reads if it is mapped for writes, we just need to unmap it first. Since these calls are all done synchronously if some other method previously mapped this buffer for writes it is safe to assume that whatever write that method needed to do has already happened. \n\nThe way a lot of the BufferHelper APIs are written rn, however, is that they ASSERT that various states are true because they expect callers to know that. E.g., `unmap()` asserts that there is a mapped state and will crash if not.\n\nI could change that and turn the ASSERT into a conditional, so the `unmap()` method will go from \n\n```\nASSERT(mMappedState.has_value());\n    mBuffer.Unmap();\n    mMappedState.reset();\n```\n\nto\n\n```\nif (mMappedState.has_value())\n{\nmBuffer.Unmap();\n    mMappedState.reset();\n}\n```\n\nThis way an `unmap()` call is just a no-op if there is no mapped state.\n\nI can also change `getMapReadPointer` to internally handle mapping a buffer if it is not mapped for reading, and leave the whole \"is this actually mapped for a read yet\" tidbits abstracted for callers, which would remove this conditional entirely, as we could just call `getMapReadPointer`.\n\nI think initially these various ASSERTS were added in just to make debugging easier as well. I didn\u0027t initially make these changes \u0027cause I didn\u0027t want to change the underlying APIs too much, but it might make more sense to since it sounds like it might make it easier to understand their usage. It\u0027ll also make future methods that make these calls simpler since they won\u0027t need to worry about making similar checks.\n\n`getMappedState()` for these conditionals will work as well, but without the changes described above it would still require roughly the same set of conditionals here anyways.",
+      "parentUuid": "601e4e9a_199c1846",
+      "range": {
+        "startLine": 266,
+        "startChar": 16,
+        "endLine": 266,
+        "endChar": 73
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "539a514d_f772a6a3",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 5
