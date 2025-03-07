@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7390d0_e72497ea",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-07T08:57:33Z",
+      "side": 1,
+      "message": "Consider adding a `static_assert` that `IndexType` is one of the three supported types.",
+      "revId": "853feec7225ff9661ae12ad893cad7e155e486d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ceb1cb_51380dfb",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-07T08:57:33Z",
+      "side": 1,
+      "message": "Since index buffer data is _usually_ somewhat sorted, we may get better perf here by using `std::minmax_element` (needs testing on real traces though).",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "853feec7225ff9661ae12ad893cad7e155e486d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
