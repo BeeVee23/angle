@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e224f53_f5fa62a6",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-03-07T11:51:29Z",
+      "side": 1,
+      "message": "Drive by: Just curious, I guess this is uncommon but would this still work if the indices offset is not aligned to sizeof(T)? Like for example, an user uses GL_UNSIGNED_SHORT but passing offset\u003d3.\n\nOn some arm platforms, unaligned accesses used to cause crashes but I\u0027m not sure the compiler can handle that nowaday without memcpy. Or whether GL standard disallows unaligned offsets or not.",
+      "range": {
+        "startLine": 639,
+        "startChar": 16,
+        "endLine": 639,
+        "endChar": 26
+      },
+      "revId": "0cc743f1d232edfbc8ecdc6bab793cab7a101d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
