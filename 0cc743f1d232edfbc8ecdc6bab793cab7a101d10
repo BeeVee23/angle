@@ -22,6 +22,30 @@
       },
       "revId": "0cc743f1d232edfbc8ecdc6bab793cab7a101d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af411d1_3579460f",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-07T12:05:20Z",
+      "side": 1,
+      "message": "When using GPU index buffers, ANGLE validation enforces `indices` alignment to the index type size.\n\nWhen using CPU index buffers, `indices` is just a `void *` memory pointer. CPU index buffers are not allowed in WebGL.",
+      "parentUuid": "2e224f53_f5fa62a6",
+      "range": {
+        "startLine": 639,
+        "startChar": 16,
+        "endLine": 639,
+        "endChar": 26
+      },
+      "revId": "0cc743f1d232edfbc8ecdc6bab793cab7a101d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
