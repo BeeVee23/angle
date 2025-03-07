@@ -51,6 +51,24 @@
       "parentUuid": "67abcbd0_301c86c2",
       "revId": "57cf3b4794be4c75ea0b8110e3ef3d50bb1d148e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf8ceef_2aa04c33",
+        "filename": "src/libANGLE/FramebufferAttachment.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-07T07:48:17Z",
+      "side": 1,
+      "message": "According to the spec, color encoding is `GL_SRGB` for sRGB formats and `GL_LINEAR` in _all_ other cases, including non-color formats or missing attachments.",
+      "parentUuid": "19be3d8c_df462f74",
+      "revId": "57cf3b4794be4c75ea0b8110e3ef3d50bb1d148e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
