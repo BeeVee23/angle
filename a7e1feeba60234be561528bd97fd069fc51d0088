@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "451168e2_8d431ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-07T16:02:07Z",
+      "side": 1,
+      "message": "(I\u0027ll get back to you for a real review)",
+      "revId": "a7e1feeba60234be561528bd97fd069fc51d0088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cbe632b_0e6906c1",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-07T16:02:07Z",
+      "side": 1,
+      "message": "This doesn\u0027t use `this`, right? Please move it to the anonymous namespace at the top, we can call it for example `AdjustBlitAreas()`.",
+      "revId": "a7e1feeba60234be561528bd97fd069fc51d0088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65487928_3509cd04",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-07T16:02:07Z",
+      "side": 1,
+      "message": "For complex read-only parameters, please use `const \u0026`.\n\nFor output parameters, please use `*` instead of `\u0026` per ANGLE\u0027s style.",
+      "revId": "a7e1feeba60234be561528bd97fd069fc51d0088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
