@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6abeb9_72e9d47c",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6847,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-07T06:29:13Z",
+      "side": 1,
+      "message": "This test must be removed once webgl start validating primitive restart toggle",
+      "revId": "ce8b499656fefe1e303a109fd21c907f09b68d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
