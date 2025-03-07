@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52082f6_123d92b7",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1339017
+      },
+      "writtenOn": "2025-03-07T10:49:03Z",
+      "side": 1,
+      "message": "Drive-by, as I was also looking into updating clspv in crrev.com/c/6244456 and now noticed this CL:\n\nIf I go to this commit on github, I get a warning \"This commit does not belong to any branch on this repository, and may belong to a fork outside of the repository\". Why is that?\nhttps://github.com/google/clspv/commit/60f822e8123ca414dddc0e0f944440c99cb3c04d",
+      "revId": "fb648546b16ac67cab5d93a6c334b8ff5bdcca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
