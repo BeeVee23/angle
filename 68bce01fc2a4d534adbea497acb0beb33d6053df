@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73513de_8ca68a1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-07T15:05:45Z",
+      "side": 1,
+      "message": "Tom, since you authored https://github.com/KhronosGroup/Vulkan-Headers/pull/534, do you perhaps have better ideas about how to workaround it?",
+      "revId": "68bce01fc2a4d534adbea497acb0beb33d6053df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
