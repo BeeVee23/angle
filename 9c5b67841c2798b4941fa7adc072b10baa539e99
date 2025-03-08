@@ -16,6 +16,24 @@
       "message": "This should be unnecessary, the libraries themselves have the flag, this pipeline is just a link of the pipelines that have already taken protected access into account.\n\nActually `VK_PIPELINE_CREATE_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR` above should also be unnecessary by the same logic.",
       "revId": "9c5b67841c2798b4941fa7adc072b10baa539e99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54b104b_1a99c479",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-08T02:13:33Z",
+      "side": 1,
+      "message": "see this VVL error -\u003e `VUID-VkPipelineLibraryCreateInfoKHR-pipeline-07405` -\n```\nvk_renderer.cpp:860 (DebugUtilsMessenger): [ VUID-VkPipelineLibraryCreateInfoKHR-pipeline-07405 ] Validation Error: [ VUID-VkPipelineLibraryCreateInfoKHR-pipeline-07405 ] Object 0: handle \u003d 0x3da00000003da, type \u003d VK_OBJECT_TYPE_PIPELINE; | MessageID \u003d 0x98b18b81 | vkCreateGraphicsPipelines(): pCreateInfos[0].pNext\u003cVkPipelineLibraryCreateInfoKHR\u003e.pLibraries[0] (VK_GRAPHICS_PIPELINE_LIBRARY_VERTEX_INPUT_INTERFACE_BIT_EXT) was created with VK_PIPELINE_CREATE_2_LIBRARY_BIT_KHR|VK_PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT, which includes VK_PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT not included in pCreateInfos[0].flags (VkPipelineCreateFlags2(0)).\nThe Vulkan spec states: If pipeline is being created without VK_PIPELINE_CREATE_NO_PROTECTED_ACCESS_BIT, every element of pLibraries must have been created without VK_PIPELINE_CREATE_NO_PROTECTED_ACCESS_BIT (https://docs.vulkan.org/spec/latest/chapters/pipelines.html#VUID-VkPipelineLibraryCreateInfoKHR-pipeline-07405)\n                            Object: 0x3da00000003da (type \u003d Pipeline(19))\n```\n\neither a bug in VVL or we need this change",
+      "parentUuid": "39b8cac9_2bf56d50",
+      "revId": "9c5b67841c2798b4941fa7adc072b10baa539e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
