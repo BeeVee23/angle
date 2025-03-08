@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc11082_16947e91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-08T15:33:31Z",
+      "side": 1,
+      "message": "Is the windows bot acting up or does this test somehow affect `MultithreadingTest.ProgramLinkAndBind/ES3_Vulkan`?",
+      "revId": "b59c07ffbb4556715c3f7c6f68da16136f4ed314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
