@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ac03deb_0dc34cd1",
+        "filename": "src/libANGLE/IndexRangeCache.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-08T21:33:38Z",
+      "side": 1,
+      "message": "Drive by question, what does `inline` mean here?",
+      "revId": "53865f5e97de48f23261ca74ebbb55388f64da6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28dc5b16_989d92f7",
         "filename": "src/libANGLE/validationESEXT.cpp",
         "patchSetId": 3
