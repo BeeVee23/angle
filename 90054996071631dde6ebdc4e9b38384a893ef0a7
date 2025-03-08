@@ -16,6 +16,24 @@
       "message": "There\u0027s a missed opportunity here. GLES drivers have to reorder commands to avoid breaking the render pass, but your PLS extension made it such that GLES applications would have to nicely separate outside and inside render pass commands like mordern APIs do.\n\nUnless disallowing these commands makes browsers complicated or something like that, I think it would be better to keep disallowing these commands and force applications to order their commands more efficiently.\n\nSo I guess what I\u0027m asking for is a little more context as to why these should be allowed.",
       "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748edcbe_26f4e228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-08T22:06:53Z",
+      "side": 1,
+      "message": "The context is just that the most realistic way to actually ship this extension is to get rid of the allow list, and make everything else behave as similarly to OpenGL as possible. In this case that would mean just allowing commands as normal unless we absolutely can\u0027t (like modifying a PLS backing texture).\n\nIf a WebGL app is render-pass-aware, it can always choose to structure its command stream in a way that limits breaks, right?",
+      "parentUuid": "578e05c2_b60b533b",
+      "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
