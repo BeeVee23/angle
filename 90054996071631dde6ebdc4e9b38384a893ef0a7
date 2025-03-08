@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "578e05c2_b60b533b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-08T21:26:51Z",
+      "side": 1,
+      "message": "There\u0027s a missed opportunity here. GLES drivers have to reorder commands to avoid breaking the render pass, but your PLS extension made it such that GLES applications would have to nicely separate outside and inside render pass commands like mordern APIs do.\n\nUnless disallowing these commands makes browsers complicated or something like that, I think it would be better to keep disallowing these commands and force applications to order their commands more efficiently.\n\nSo I guess what I\u0027m asking for is a little more context as to why these should be allowed.",
+      "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
