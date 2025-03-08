@@ -34,6 +34,24 @@
       "parentUuid": "39b8cac9_2bf56d50",
       "revId": "9c5b67841c2798b4941fa7adc072b10baa539e99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ed994c_bb06e536",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-08T21:29:31Z",
+      "side": 1,
+      "message": "Oh ok, I didn\u0027t remember writing that :/",
+      "parentUuid": "f54b104b_1a99c479",
+      "revId": "9c5b67841c2798b4941fa7adc072b10baa539e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
