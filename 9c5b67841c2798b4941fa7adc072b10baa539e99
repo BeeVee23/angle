@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b8cac9_2bf56d50",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-08T02:02:42Z",
+      "side": 1,
+      "message": "This should be unnecessary, the libraries themselves have the flag, this pipeline is just a link of the pipelines that have already taken protected access into account.\n\nActually `VK_PIPELINE_CREATE_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR` above should also be unnecessary by the same logic.",
+      "revId": "9c5b67841c2798b4941fa7adc072b10baa539e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
