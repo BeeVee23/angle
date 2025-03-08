@@ -34,6 +34,24 @@
       "parentUuid": "578e05c2_b60b533b",
       "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "befebbe7_5950b3e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-08T22:11:04Z",
+      "side": 1,
+      "message": "Ack, I\u0027m not opposing the change, just wish the restriction could be used to do some good.\n\nEvidently, no one in GL land is render-pass-aware, this extension could have been what made developers aware!",
+      "parentUuid": "748edcbe_26f4e228",
+      "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
