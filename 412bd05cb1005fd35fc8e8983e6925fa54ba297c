@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ab5f63_bfebb655",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-08T21:42:58Z",
+      "side": 1,
+      "message": "Drive-by question: `MAX_COMBINED_SHADER_OUTPUT_RESOURCES` exists so that the driver can expose a limit _smaller_ than the sum of these three. What evidence do we have that the hardware does not in fact have any limitations and all these resources can be used at the same time?\n\nLike looking at https://opengles.gpuinfo.org/displaycapability.php?name\u003dGL_MAX_COMBINED_SHADER_OUTPUT_RESOURCES\u0026esversion\u003d31, PowerVR sets this value to 8, which is higher than the minimum required (4), it all seems legal.",
+      "revId": "412bd05cb1005fd35fc8e8983e6925fa54ba297c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
