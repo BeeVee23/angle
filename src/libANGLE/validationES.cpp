@@ -5763,16 +5763,25 @@ bool ValidateGetFramebufferAttachmentParameterivBase(const Context *context,
             }
             break;
 
-        case GL_COLOR_ATTACHMENT0:
         case GL_DEPTH_ATTACHMENT:
         case GL_STENCIL_ATTACHMENT:
+            break;
+
+        case GL_COLOR_ATTACHMENT0:
+            if (context->getPrivateState().isActivelyOverriddenPLSDrawBuffer(0))
+            {
+                ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidAttachment);
+                return false;
+            }
             break;
 
         default:
             if ((clientVersion < 3 && !context->getExtensions().drawBuffersEXT) ||
                 attachment < GL_COLOR_ATTACHMENT0_EXT ||
                 (attachment - GL_COLOR_ATTACHMENT0_EXT) >=
-                    static_cast<GLuint>(context->getCaps().maxColorAttachments))
+                    static_cast<GLuint>(context->getCaps().maxColorAttachments) ||
+                context->getPrivateState().isActivelyOverriddenPLSDrawBuffer(
+                    attachment - GL_COLOR_ATTACHMENT0_EXT))
             {
                 ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidAttachment);
                 return false;
@@ -5947,6 +5956,12 @@ bool ValidateGetFramebufferParameterivBase(const Context *context,
     {
         case GL_FRAMEBUFFER_DEFAULT_WIDTH:
         case GL_FRAMEBUFFER_DEFAULT_HEIGHT:
+            if (context->getState().getPixelLocalStorageActivePlanes() != 0)
+            {
+                ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kPLSActive);
+                return false;
+            }
+            break;
         case GL_FRAMEBUFFER_DEFAULT_SAMPLES:
         case GL_FRAMEBUFFER_DEFAULT_FIXED_SAMPLE_LOCATIONS:
             break;
