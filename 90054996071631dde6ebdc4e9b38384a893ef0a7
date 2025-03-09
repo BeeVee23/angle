@@ -52,6 +52,24 @@
       "parentUuid": "748edcbe_26f4e228",
       "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5829e34_8ce8bc6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-09T18:11:34Z",
+      "side": 1,
+      "message": "While enforcing the entire allow list would be hard, we *could* continue bouncing all texture modifications, regardless of whether they\u0027re backing PLS. What do you think @kbr@chromium.org @lexa.knyazev@gmail.com ?",
+      "parentUuid": "befebbe7_5950b3e0",
+      "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
