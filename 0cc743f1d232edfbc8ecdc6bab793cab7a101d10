@@ -142,6 +142,30 @@
       },
       "revId": "0cc743f1d232edfbc8ecdc6bab793cab7a101d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51f7b7d_ee3c5166",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-03-09T10:01:20Z",
+      "side": 1,
+      "message": "That\u0027s interesting. I didn\u0027t know that compilers would inline the memcpy code and generate different instructions depending on the inputs. I thought they would have just called a library function named `memcpy` and that function only knows `void*` inputs.\n\nbtw, it seems `ComputeTypedIndexRange` is only called when ANGLE is in WebGL mode or robust access mode (which is mostly enabled by WebGL). In WebGL mode, client indices are not allowed anw. Furthermore, on arm64 it seems unaligned accesses are handled transparently IIUC given that clang generates the same instructions for void* and T*. So we probably don\u0027t need to care about the unaligned accesses here.",
+      "parentUuid": "6cfca485_67ca053d",
+      "range": {
+        "startLine": 639,
+        "startChar": 16,
+        "endLine": 639,
+        "endChar": 26
+      },
+      "revId": "0cc743f1d232edfbc8ecdc6bab793cab7a101d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
