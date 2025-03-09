@@ -57,9 +57,8 @@ bool Validate(const Blob &blob)
 
         if (!result)
         {
-            std::string readableSpirv;
-            spirvTools.Disassemble(blob, &readableSpirv, 0);
-            WARN() << "Invalid SPIR-V:\n" << readableSpirv;
+            WARN() << "Invalid SPIR-V:\n";
+            Print(blob);
         }
 
         return result;
