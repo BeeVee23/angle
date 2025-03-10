@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a344eb0e_e03c1d0a",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-10T12:29:47Z",
+      "side": 1,
+      "message": "Reworked to use CopyLineLoopIndicesWithRestart",
+      "parentUuid": "a32d6791_96af4af6",
+      "revId": "52cbbb58938401c2f812aac37b07d7e8952e6e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91c91a54_8b627e35",
