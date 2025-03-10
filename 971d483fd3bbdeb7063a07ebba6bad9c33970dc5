@@ -16,6 +16,24 @@
       "message": "This function takes a `Context` pointer anyway, so it could do `context-\u003egetState().isPrimitiveRestartEnabled()` internally without expecting call sites to do that.",
       "revId": "971d483fd3bbdeb7063a07ebba6bad9c33970dc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba39c26_f568e6a3",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-10T13:21:04Z",
+      "side": 1,
+      "message": "That was the previous implementation. It was removed due to this being a circular include.\n\nThere\u0027s precedent in accepting primitiveRestartEnabled for other functions with same signature.",
+      "parentUuid": "5eea75a0_71974152",
+      "revId": "971d483fd3bbdeb7063a07ebba6bad9c33970dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
