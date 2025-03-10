@@ -33,6 +33,24 @@
       "message": "There was a reason for this difference. The `Print()` function uses fancy styling of the SPIR-V, which has to process the SPIR-V first and then print it. If the SPIR-V has an error (which is the case here), there is a higher chance that attempting to disassemble it would crash and nothing gets printed.\n\nSo since this is a broken SPIR-V, I opted to disassemble it as simple as possible.",
       "revId": "398575eb1656bed4f35d2c5249e5f12711a47fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e104fa61_4e026e5f",
+        "filename": "src/common/spirv/angle_spirv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-10T12:56:13Z",
+      "side": 1,
+      "message": "this is the print function -\n```\nvoid Print(const Blob \u0026blob)\n{\n    spvtools::SpirvTools spirvTools(GetEnv(blob));\n    std::string readableSpirv;\n    spirvTools.Disassemble(blob, \u0026readableSpirv,\n                           SPV_BINARY_TO_TEXT_OPTION_COMMENT | SPV_BINARY_TO_TEXT_OPTION_INDENT |\n                               SPV_BINARY_TO_TEXT_OPTION_NESTED_INDENT);\n    INFO() \u003c\u003c \"Disassembled SPIR-V:\\n\" \u003c\u003c readableSpirv.c_str();\n}\n```\n\nthe only difference i see is the `SPV_BINARY...` flags. We can change the `Print` function to take in a flag instead so we have better code reuse?",
+      "parentUuid": "362aa5ff_5cff25ac",
+      "revId": "398575eb1656bed4f35d2c5249e5f12711a47fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
