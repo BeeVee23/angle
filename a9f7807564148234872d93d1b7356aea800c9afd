@@ -68,6 +68,24 @@
       "parentUuid": "64a5fe9e_954bb1a4",
       "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8571bb2_f9469edc",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-10T14:49:38Z",
+      "side": 1,
+      "message": "So when I originally wrote this workaround, the way it\u0027s done in this CL worked. Then, presumably, the ANGLE Metal backend changed and we had to switch to the stricter method in https://chromium-review.googlesource.com/c/angle/angle/+/5230638 .\n\nDo you think what\u0027s going on is that the ANGLE Metal backend has changed again, and this version of the workaround works again?",
+      "parentUuid": "a373a344_4d963a5e",
+      "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
