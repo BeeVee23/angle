@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b2b949_2e4a2735",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-10T06:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cbe632b_0e6906c1",
+      "revId": "a7e1feeba60234be561528bd97fd069fc51d0088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65487928_3509cd04",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-07T16:02:07Z",
       "side": 1,
       "message": "For complex read-only parameters, please use `const \u0026`.\n\nFor output parameters, please use `*` instead of `\u0026` per ANGLE\u0027s style.",
+      "revId": "a7e1feeba60234be561528bd97fd069fc51d0088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15eaff6_508b84bd",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-10T06:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65487928_3509cd04",
       "revId": "a7e1feeba60234be561528bd97fd069fc51d0088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
