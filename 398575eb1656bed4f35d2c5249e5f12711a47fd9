@@ -51,6 +51,24 @@
       "parentUuid": "362aa5ff_5cff25ac",
       "revId": "398575eb1656bed4f35d2c5249e5f12711a47fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9315191_ce09a7f7",
+        "filename": "src/common/spirv/angle_spirv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-10T19:13:51Z",
+      "side": 1,
+      "message": "That would complicate the callers of Print()? There\u0027s also the WARN() vs INFO() difference + the message, as well as the fact that SpirvTools does not need to be reinitialized here.\n\nHonestly, I don\u0027t see much of a duplication here, they are both just calling `Disassemble()` :shrug:",
+      "parentUuid": "e104fa61_4e026e5f",
+      "revId": "398575eb1656bed4f35d2c5249e5f12711a47fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
