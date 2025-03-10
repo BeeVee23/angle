@@ -33,6 +33,24 @@
       "message": "Would it be reasonable to add an assertion here that `offset` is not greater than the buffer size?",
       "revId": "52cbbb58938401c2f812aac37b07d7e8952e6e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e03766_99b3e5b1",
+        "filename": "src/libANGLE/renderer/metal/mtl_resources.mm",
+        "patchSetId": 7
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-10T12:29:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91c91a54_8b627e35",
+      "revId": "52cbbb58938401c2f812aac37b07d7e8952e6e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
