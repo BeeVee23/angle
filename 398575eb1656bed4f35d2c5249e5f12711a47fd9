@@ -16,6 +16,23 @@
       "message": "PTAL - trivial change",
       "revId": "398575eb1656bed4f35d2c5249e5f12711a47fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362aa5ff_5cff25ac",
+        "filename": "src/common/spirv/angle_spirv_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-10T02:51:13Z",
+      "side": 1,
+      "message": "There was a reason for this difference. The `Print()` function uses fancy styling of the SPIR-V, which has to process the SPIR-V first and then print it. If the SPIR-V has an error (which is the case here), there is a higher chance that attempting to disassemble it would crash and nothing gets printed.\n\nSo since this is a broken SPIR-V, I opted to disassemble it as simple as possible.",
+      "revId": "398575eb1656bed4f35d2c5249e5f12711a47fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
