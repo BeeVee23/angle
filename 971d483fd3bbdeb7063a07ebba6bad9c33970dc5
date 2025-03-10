@@ -34,6 +34,24 @@
       "parentUuid": "5eea75a0_71974152",
       "revId": "971d483fd3bbdeb7063a07ebba6bad9c33970dc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9baa3300_a89477ee",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-10T13:56:00Z",
+      "side": 1,
+      "message": "I think this CL would be better scoped if the `VertexArray::getIndexRange` signature remained unaltered for now to keep `renderer/*` and `validation*` files unaffeccted.\n\nFWIW, it\u0027s not obvious to me that other functions with similar signatures are good examples. In most cases they pass the arguments through or don\u0027t use some of them at all.",
+      "parentUuid": "bba39c26_f568e6a3",
+      "revId": "971d483fd3bbdeb7063a07ebba6bad9c33970dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
