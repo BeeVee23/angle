@@ -234,6 +234,8 @@ adb shell setprop debug.angle.capture.frame_start 1
 adb shell setprop debug.angle.capture.frame_end 100.
 ```
 
+But if you do want to capture OpenCL and the end frame isn't clear, use the trigger. See [Trigger the capture](./README.md#trigger-the-capture) for more info on the differences in triggering OpenGL and OpenCL.
+
 ## Create output location
 
 We need to write out the trace file in a location accessible by the app. We use the app's data
@@ -258,6 +260,8 @@ ANGLE   : INFO: Limiting draw buffer count to 4 while FrameCapture enabled
 ```
 ## Trigger the capture
 
+### OpenGL
+
 Note: If you have set the start and end frame, this step does not apply.
 
 When you have reached the content in your application that you want to record, set the trigger
@@ -279,6 +283,24 @@ capture. The app should continue rendering after that:
 ```
 ANGLE   : INFO: Finished recording graphics API capture
 ```
+
+### OpenCL
+
+The OpenCL capture trigger is helpful when capturing an application that doesn't have an explicit end to the OpenCL calls and/or you aren't sure the exact ending frame.
+
+Set frame_start. frame_end is irrelevant for the OpenCL capture trigger.
+```
+adb shell setprop debug.angle.capture.frame_start 1
+```
+Set the capture trigger to any number greater than 0. The value doesn't matter, as long as it's greater than 0.
+```
+adb shell setprop debug.angle.capture.trigger 1
+```
+Run the application. At the moment you want the capture to be done, set the trigger to 0
+```
+adb shell setprop debug.angle.capture.trigger 0
+```
+This will capture everything up to the time you triggered the end of the capture.
 
 ## Optionally trigger additional captures
 
