@@ -33,6 +33,24 @@
       "message": "Since the initial renderbuffer format is `GL_NONE` now, this change seems redundant.",
       "revId": "e5d0142f97965571259f26f2d1c7d97824540bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2faa17f5_0c27b222",
+        "filename": "src/libANGLE/FramebufferAttachment.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-03-10T07:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c87af198_07b3bdb7",
+      "revId": "e5d0142f97965571259f26f2d1c7d97824540bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
