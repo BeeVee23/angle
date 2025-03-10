@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18461c77_037d18f6",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 11
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-10T13:28:50Z",
+      "side": 1,
+      "message": "FWIW, this routine is also present in D3D and Vulkan backends with slight variations (e.g., using typed pointers instead of `memcpy`). We should eventually move this code to backend-neutral helpers.",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 52
+      },
+      "revId": "1bbc022bfb56ff56e71c1d10fcfc8a40b7490c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
