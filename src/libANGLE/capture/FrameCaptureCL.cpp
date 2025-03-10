@@ -1624,6 +1624,25 @@ void FrameCaptureShared::captureCLCall(CallCapture &&inCall, bool isCallValid)
         mBinaryData.clear();
         mCallCaptured = true;
         std::atexit(onCLProgramEnd);
+        if (mCaptureTrigger)
+        {
+            std::string startFromEnv =
+                GetEnvironmentVarOrUnCachedAndroidProperty(kFrameStartVarName, kAndroidFrameStart);
+            if (!startFromEnv.empty())
+            {
+                mCaptureStartFrame = atoi(startFromEnv.c_str());
+            }
+            if (mCaptureStartFrame < 1)
+            {
+                mCaptureStartFrame = 1;
+            }
+        }
+    }
+
+    if (isCaptureTriggeredCL())
+    {
+        mCaptureEndFrame = 0;
+        return;
     }
 
     if (mFrameIndex <= mCaptureEndFrame)
@@ -2024,6 +2043,30 @@ bool FrameCaptureShared::onEndCLCapture()
     return false;
 }
 
+bool FrameCaptureShared::isCaptureTriggeredCL()
+{
+    if (mCaptureTrigger == 0)
+    {
+        return false;
+    }
+
+    std::string captureTriggerStr = GetCaptureTrigger();
+    if (captureTriggerStr.empty())
+    {
+        return false;
+    }
+
+    uint32_t captureTrigger = atoi(captureTriggerStr.c_str());
+    if ((mCaptureTrigger > 0) && (captureTrigger == 0))
+    {
+        mCaptureEndFrame = mFrameIndex;
+        mCaptureTrigger  = 0;
+        onEndCLCapture();
+        return true;
+    }
+    return false;
+}
+
 ResourceTrackerCL::ResourceTrackerCL() = default;
 
 ResourceTrackerCL::~ResourceTrackerCL() = default;
@@ -2202,8 +2245,7 @@ void FrameCaptureShared::saveCLGetInfo(const CallCapture &call)
                 .value.size_tPointerVal;
         if (!sizePointer)
         {
-            size =
-                call.params.getParam("param_value_size", ParamType::Tcl_uint, 3).value.cl_uintVal;
+            size = call.params.getParam("num_entries", ParamType::Tcl_uint, 3).value.cl_uintVal;
         }
         else
         {

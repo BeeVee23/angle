@@ -759,6 +759,7 @@ class FrameCaptureShared final : angle::NonCopyable
 #ifdef ANGLE_ENABLE_CL
     void captureCLCall(CallCapture &&call, bool isCallValid);
     static void onCLProgramEnd();
+    bool isCaptureTriggeredCL();
 
     template <typename T>
     size_t getIndex(const T *object)
@@ -1108,6 +1109,8 @@ class FrameCaptureShared final : angle::NonCopyable
     // Initialize it to the number of frames you want to capture, and then clear the value to 0 when
     // you reach the content you want to capture. Currently only available on Android.
     uint32_t mCaptureTrigger;
+
+    bool mCaptureTriggerActive;
 
     bool mCaptureActive;
     std::vector<uint32_t> mActiveFrameIndices;
@@ -1602,6 +1605,8 @@ template <>
 void WriteInlineData<GLchar>(const std::vector<uint8_t> &vec, std::ostream &out);
 
 void AddComment(std::vector<CallCapture> *outCalls, const std::string &comment);
+
+std::string GetCaptureTrigger();
 
 }  // namespace angle
 
