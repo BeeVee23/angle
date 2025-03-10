@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aabb3264_bf195c54",
+        "filename": "src/libANGLE/IndexRangeCache.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-10T10:17:31Z",
+      "side": 1,
+      "message": "That it is a small cache stored \"inline\", near the the query site.\nhttps://en.wikipedia.org/wiki/Inline_caching",
+      "parentUuid": "2ac03deb_0dc34cd1",
+      "revId": "53865f5e97de48f23261ca74ebbb55388f64da6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28dc5b16_989d92f7",
