@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fffb32f0_5883244f",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-10T12:40:54Z",
+      "side": 1,
+      "message": "This test does require adjusting `Renderer11::drawLineLoop` as in Patchset 7.",
+      "revId": "604f5cd8c700ac94a192bd0ea768b976ef4858b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
