@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d036ad2d_b79acb22",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-10T16:30:55Z",
+      "side": 1,
+      "message": "In which cases is the second condition violated?",
+      "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13744418_d4a7f44f",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-10T16:30:55Z",
+      "side": 1,
+      "message": "Why is this error needed?",
+      "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
