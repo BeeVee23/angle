@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be29c48f_b3d90265",
+        "filename": "src/libANGLE/capture/FrameCaptureCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2248,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-03-10T19:44:47Z",
+      "side": 1,
+      "message": "This also addresses a small bug I found only with the call ```clGetSupportedImageFormats```",
+      "range": {
+        "startLine": 2248,
+        "startChar": 41,
+        "endLine": 2248,
+        "endChar": 52
+      },
+      "revId": "c5431c9805e0c3414afad629d77e29e430edd437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
