@@ -22,6 +22,30 @@
       },
       "revId": "1bbc022bfb56ff56e71c1d10fcfc8a40b7490c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32000990_58cb42ad",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 11
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-10T13:46:01Z",
+      "side": 1,
+      "message": "Yep. (Typed pointers cannot be used if we want to support unaligned access)",
+      "parentUuid": "18461c77_037d18f6",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 52
+      },
+      "revId": "1bbc022bfb56ff56e71c1d10fcfc8a40b7490c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
