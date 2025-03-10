@@ -759,6 +759,7 @@ class FrameCaptureShared final : angle::NonCopyable
 #ifdef ANGLE_ENABLE_CL
     void captureCLCall(CallCapture &&call, bool isCallValid);
     static void onCLProgramEnd();
+    bool isCaptureTriggeredCL();
 
     template <typename T>
     size_t getIndex(const T *object)
@@ -1602,6 +1603,8 @@ template <>
 void WriteInlineData<GLchar>(const std::vector<uint8_t> &vec, std::ostream &out);
 
 void AddComment(std::vector<CallCapture> *outCalls, const std::string &comment);
+
+std::string GetCaptureTrigger();
 
 }  // namespace angle
 

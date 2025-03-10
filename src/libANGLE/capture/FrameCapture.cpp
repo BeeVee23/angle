@@ -126,12 +126,6 @@ struct VertexArrayCaptureFuncs
     decltype(&gl::CaptureIsVertexArray) isVertexArray;
 };
 
-std::string GetCaptureTrigger()
-{
-    // Use the GetAndSet variant to improve future lookup times
-    return GetAndSetEnvironmentVarOrUnCachedAndroidProperty(kTriggerVarName, kAndroidTrigger);
-}
-
 struct FmtGetSerializedContextStateFunction
 {
     FmtGetSerializedContextStateFunction(gl::ContextID contextIdIn,

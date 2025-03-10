@@ -1149,6 +1149,12 @@ void CaptureString(const GLchar *str, ParamCapture *paramCapture)
     CaptureMemory(str, strlen(str) + 1, paramCapture);
 }
 
+std::string GetCaptureTrigger()
+{
+    // Use the GetAndSet variant to improve future lookup times
+    return GetAndSetEnvironmentVarOrUnCachedAndroidProperty(kTriggerVarName, kAndroidTrigger);
+}
+
 TrackedResource::TrackedResource() = default;
 
 TrackedResource::~TrackedResource() = default;
