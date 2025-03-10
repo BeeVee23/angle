@@ -15447,6 +15447,120 @@ TEST_P(CopyImageTestES31, MultisampleRenderbufferCopyImageSubData)
     EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::red);
 }
 
+// Verify that copying compressed texture
+TEST_P(CopyImageTestES31, CompressedTextureWithInvalidValue)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_copy_image") ||
+                       !IsGLExtensionEnabled("GL_KHR_texture_compression_astc_ldr"));
+
+    {
+        GLTexture tex1, tex2;
+        glBindTexture(GL_TEXTURE_2D, tex1);
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_COMPRESSED_RGBA_ASTC_6x5_KHR, 12, 10);
+        glBindTexture(GL_TEXTURE_2D, tex2);
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_COMPRESSED_RGBA_ASTC_6x5_KHR, 12, 10);
+        ASSERT_GL_NO_ERROR();
+        /* Alignment */
+
+        /* unaligned width */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 0, 0, 0, 5,
+                              5, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* unaligned height */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 0, 0, 0, 6,
+                              6, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* unaligned src-x, src-y, width, height */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 1, 1, 0, tex2, GL_TEXTURE_2D, 0, 0, 0, 0, 5,
+                              4, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* unaligned src-x, src-y and aligned width, height */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 1, 1, 0, tex2, GL_TEXTURE_2D, 0, 0, 0, 0, 6,
+                              5, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* unaligned dst-x, dst-y and aligned width, height */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 1, 1, 0, 6,
+                              5, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+
+        /* Bounds */
+
+        /* OOB src-x + width */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 6, 0, 0, tex2, GL_TEXTURE_2D, 0, 0, 0, 0, 12,
+                              5, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* OOB src-y + height */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 5, 0, tex2, GL_TEXTURE_2D, 0, 0, 0, 0, 6,
+                              10, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* OOB dst-x + width */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 6, 0, 0, 12,
+                              5, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* OOB dst-y + height */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 0, 5, 0, 6,
+                              10, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+    }
+
+    /* Case: non-compressed to compressed */
+    {
+        GLTexture tex1, tex2;
+        glBindTexture(GL_TEXTURE_2D, tex1);
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA32UI, 3, 3);
+        glBindTexture(GL_TEXTURE_2D, tex2);
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_COMPRESSED_RGBA_ASTC_6x5_KHR, 12, 10);
+        ASSERT_GL_NO_ERROR();
+        /* Bounds */
+
+        /* 18x5 destination region in 12x10 texture */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 0, 0, 0, 3,
+                              1, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* 12x5 destination region at (6,0) in 12x10 texture */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 6, 0, 0, 2,
+                              1, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* 6x15 destination region in 12x10 texture */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 0, 0, 0, 1,
+                              3, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* 6x10 destination region at (0,5) in 12x10 texture */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 0, 5, 0, 1,
+                              2, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+    }
+
+    /* Case: compressed to non-compressed */
+    {
+        GLTexture tex1, tex2;
+        glBindTexture(GL_TEXTURE_2D, tex1);
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_COMPRESSED_RGBA_ASTC_6x5_KHR, 18, 15);
+        glBindTexture(GL_TEXTURE_2D, tex2);
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA32UI, 2, 2);
+        ASSERT_GL_NO_ERROR();
+
+        /* Bounds */
+
+        /* 3x1 destination region in 2x2 texture */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 0, 0, 0, 18,
+                              5, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* 2x1 destination region at (1,0) in 2x2 texture */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 1, 0, 0, 12,
+                              5, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* 1x3 destination region in 2x2 texture */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 0, 0, 0, 1,
+                              15, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+        /* 1x2 destination region at (0,1) in 2x2 texture */
+        glCopyImageSubDataEXT(tex1, GL_TEXTURE_2D, 0, 0, 0, 0, tex2, GL_TEXTURE_2D, 0, 0, 0, 1, 1,
+                              10, 1);
+        ASSERT_GL_ERROR(GL_INVALID_VALUE);
+    }
+}
+
 class TextureChangeStorageUploadTest : public ANGLETest<>
 {
   protected:

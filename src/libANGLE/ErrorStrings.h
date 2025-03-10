@@ -655,6 +655,7 @@ inline constexpr const char *kWebglNameLengthLimitExceeded = "Location name leng
 inline constexpr const char *kYUVOutputMissmatch = "Program and framebuffer YUV output state does not match.";
 inline constexpr const char *kYUVTargetExtensionRequired = "GL_EXT_YUV_target not enabled.";
 inline constexpr const char *kZeroBoundToTarget = "Zero is bound to target.";
+inline constexpr const char *kUnalignedCompressedSubregion  = "Unaligned subregion in compressed formats.";
 inline constexpr const char *kUnrecognizedShaderStageBit = "Unrecognized shader stage bit.";
 inline constexpr const char *kProgramNotSeparable = "Program object was not linked with its PROGRAM_SEPARABLE status set.";
 inline constexpr const char *kProgramPipelineDoesNotExist = "Program pipeline does not exist.";

@@ -3814,21 +3814,43 @@ bool ValidateCopyImageSubDataBase(const Context *context,
     // When copying from a compressed image to an uncompressed image the image texel dimensions
     // written to the uncompressed image will be source extent divided by the compressed texel block
     // dimensions.
-    if ((srcFormatInfo.compressed) && (!dstFormatInfo.compressed))
+    if (srcFormatInfo.compressed)
     {
-        ASSERT(srcFormatInfo.compressedBlockWidth != 0);
-        ASSERT(srcFormatInfo.compressedBlockHeight != 0);
+        if (srcX % srcFormatInfo.compressedBlockWidth ||
+            srcY % srcFormatInfo.compressedBlockHeight ||
+            srcZ % srcFormatInfo.compressedBlockDepth ||
+            srcWidth % srcFormatInfo.compressedBlockWidth ||
+            srcHeight % srcFormatInfo.compressedBlockHeight ||
+            srcDepth % srcFormatInfo.compressedBlockDepth)
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kUnalignedCompressedSubregion);
+            return false;
+        }
+        if (!dstFormatInfo.compressed)
+        {
+            ASSERT(srcFormatInfo.compressedBlockWidth != 0);
+            ASSERT(srcFormatInfo.compressedBlockHeight != 0);
 
-        dstWidth /= srcFormatInfo.compressedBlockWidth;
-        dstHeight /= srcFormatInfo.compressedBlockHeight;
+            dstWidth /= srcFormatInfo.compressedBlockWidth;
+            dstHeight /= srcFormatInfo.compressedBlockHeight;
+        }
     }
     // When copying from an uncompressed image to a compressed image the image texel dimensions
     // written to the compressed image will be the source extent multiplied by the compressed texel
     // block dimensions.
-    else if ((!srcFormatInfo.compressed) && (dstFormatInfo.compressed))
+    if (dstFormatInfo.compressed)
     {
-        dstWidth *= dstFormatInfo.compressedBlockWidth;
-        dstHeight *= dstFormatInfo.compressedBlockHeight;
+        if (dstX % dstFormatInfo.compressedBlockWidth ||
+            dstY % dstFormatInfo.compressedBlockHeight || dstZ % dstFormatInfo.compressedBlockDepth)
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kUnalignedCompressedSubregion);
+            return false;
+        }
+        if (!srcFormatInfo.compressed)
+        {
+            dstWidth *= dstFormatInfo.compressedBlockWidth;
+            dstHeight *= dstFormatInfo.compressedBlockHeight;
+        }
     }
 
     if (!ValidateCopyImageSubDataTargetRegion(context, entryPoint, dstName, dstTarget, dstLevel,
