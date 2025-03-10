@@ -78,11 +78,6 @@ NativeT CastQueryValueToInt(GLenum pname, QueryT value)
 
 }  // anonymous namespace
 
-GLint CastMaskValue(GLuint value)
-{
-    return clampCast<GLint>(value);
-}
-
 template <typename QueryT, typename InternalT>
 QueryT CastFromGLintStateValue(GLenum pname, InternalT value)
 {
