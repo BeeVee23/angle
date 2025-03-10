@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5279e0cd_4cd0c5af",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-10T19:40:50Z",
+      "side": 1,
+      "message": "There are two ways the number of non-PLS framebuffer attachments in a render pass can be limited:\n\n1) MAX_COLOR_ATTACHMENTS_WITH_ACTIVE_PIXEL_LOCAL_STORAGE_ANGLE -- this will be zero if color attachments aren\u0027t supported at all with PLS (e.g., when we don\u0027t have draw_buffers_indexed)\n\n2) MAX_COMBINED_DRAW_BUFFERS_AND_PIXEL_LOCAL_STORAGE_PLANES_ANGLE -- this will be violated if you have more color attachments than are supported with your pixel local storage planes.\n\ne.g., Say MAX_COMBINED_DRAW_BUFFERS_AND_PIXEL_LOCAL_STORAGE_PLANES_ANGLE \u003d\u003d 8 and ACTIVE_PIXEL_LOCAL_STORAGE_PLANES_ANGLE \u003d\u003d 6. Then the most color attachments you can use is 2, and GetFramebufferAttachmentParameteriv() will fail if you query COLOR_ATTACHMENT2.",
+      "parentUuid": "d036ad2d_b79acb22",
+      "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13744418_d4a7f44f",
         "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-10T16:30:55Z",
       "side": 1,
       "message": "Why is this error needed?",
+      "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf47488_207515cd",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-10T19:40:50Z",
+      "side": 1,
+      "message": "Because when PLS uses shader images, it overwrites FRAMEBUFFER_DEFAULT_WIDTH and FRAMEBUFFER_DEFAULT_HEIGHT. I\u0027d be totally happy other alternatives as well:\n\n* Just return whatever the current values are (the ones set by PLS)\n* Return whatever the *original* values were, before PLS overwrote them\n* Always fail glGetFramebufferParameteriv() while PLS is active, regardless of arguments.\n\nI don\u0027t have a strong opinion on which we go with. Does anybody else?",
+      "parentUuid": "13744418_d4a7f44f",
       "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
