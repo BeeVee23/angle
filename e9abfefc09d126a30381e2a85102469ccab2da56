@@ -123,6 +123,24 @@
       "parentUuid": "d55a52d4_ed5c0140",
       "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52ab184_7dc32017",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-11T16:35:25Z",
+      "side": 1,
+      "message": "Agreed with @lexa.knyazev@gmail.com. I updated it to just return the current values and not worry about it. Does this look ok to you @kbr@chromium.org?",
+      "parentUuid": "dc71a559_c3fcb40d",
+      "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
