@@ -1663,7 +1663,7 @@ bool ValidateES2TexImageParametersBase(const Context *context,
 
         if (format != textureInternalFormat.format)
         {
-            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, err::kTextureFormatMismatch);
+            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kTextureFormatMismatch);
             return false;
         }
 
@@ -2122,6 +2122,12 @@ bool ValidateDebugMessageControlKHR(const Context *context,
             ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidDebugSeverity);
             return false;
         }
+
+        if (ids == nullptr)
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kDebugMessageControlIdsNULL);
+            return false;
+        }
     }
     else if (count < 0)
     {
@@ -2147,13 +2153,6 @@ bool ValidateDebugMessageInsertKHR(const Context *context,
         return false;
     }
 
-    if (!context->getState().getDebug().isOutputEnabled())
-    {
-        // If the DEBUG_OUTPUT state is disabled calls to DebugMessageInsert are discarded and do
-        // not generate an error.
-        return false;
-    }
-
     if (!ValidDebugSeverity(severity))
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidDebugSource);
@@ -2169,6 +2168,12 @@ bool ValidateDebugMessageInsertKHR(const Context *context,
     if (!ValidDebugSource(source, true))
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidDebugSource);
+        return false;
+    }
+
+    if (buf == nullptr)
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kDebugMessageInsertBufNULL);
         return false;
     }
 
@@ -3988,6 +3993,12 @@ bool ValidateBindAttribLocation(const Context *context,
         return false;
     }
 
+    if (name == nullptr)
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kAttributeLocationNull);
+        return false;
+    }
+
     if (strncmp(name, "gl_", 3) == 0)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kNameBeginsWithGL);
@@ -4659,6 +4670,12 @@ bool ValidateGetAttribLocation(const Context *context,
                                ShaderProgramID program,
                                const GLchar *name)
 {
+    if (name == nullptr)
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kAttributeLocationNull);
+        return false;
+    }
+
     if (strncmp(name, "gl_", 3) == 0)
     {
         return false;
@@ -4710,7 +4727,7 @@ bool ValidateGetBooleanv(const Context *context,
 
     if (params == nullptr)
     {
-        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, err::kPLSParamsNULL);
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kPLSParamsNULL);
         return false;
     }
 
@@ -4732,7 +4749,7 @@ bool ValidateGetFloatv(const Context *context,
 
     if (params == nullptr)
     {
-        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, err::kPLSParamsNULL);
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kPLSParamsNULL);
         return false;
     }
 
@@ -4749,7 +4766,7 @@ bool ValidateGetIntegerv(const Context *context,
 
     if (params == nullptr)
     {
-        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, err::kPLSParamsNULL);
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kPLSParamsNULL);
         return false;
     }
 
@@ -4871,6 +4888,12 @@ bool ValidateGetUniformLocation(const Context *context,
                                 ShaderProgramID program,
                                 const GLchar *name)
 {
+    if (name == nullptr)
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kUniformLocationNull);
+        return false;
+    }
+
     if (strstr(name, "gl_") == name)
     {
         return false;
