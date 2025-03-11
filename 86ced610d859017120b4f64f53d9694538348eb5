@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd853b5_baaa1b79",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 3449,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T19:08:27Z",
+      "side": 1,
+      "message": "This is basically a duplicate of `checkForOutOfDateSwapchain(..., false)`, except `perFrameWindowSizeQuery` is also considered false, isn\u0027t it?\n\nLet\u0027s deduplicate that, `lockSurface` is not commonly called, and anyone touching `checkForOutOfDateSwapchain` could easily forget to update this. A helper that\u0027s a more parametrized version of `checkForOutOfDateSwapchain` would do.",
+      "range": {
+        "startLine": 3434,
+        "startChar": 0,
+        "endLine": 3449,
+        "endChar": 13
+      },
+      "revId": "86ced610d859017120b4f64f53d9694538348eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
