@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4b18fc_cd0cf1ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-11T06:40:12Z",
+      "side": 1,
+      "message": "lgtm+2, thanks for pushing these updates over the finish line!",
+      "revId": "86ffec88821489d29e031c04b495fd3d5525c637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
