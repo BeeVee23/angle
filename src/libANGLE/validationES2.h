@@ -208,6 +208,12 @@ ANGLE_INLINE bool ValidateVertexAttrib1fv(const PrivateState &state,
                                           GLuint index,
                                           const GLfloat *values)
 {
+    if (values == nullptr)
+    {
+        errors->validationError(entryPoint, GL_INVALID_VALUE, err::kPLSParamsNULL);
+        return false;
+    }
+
     return ValidateVertexAttribIndex(state, errors, entryPoint, index);
 }
 
@@ -227,6 +233,12 @@ ANGLE_INLINE bool ValidateVertexAttrib2fv(const PrivateState &state,
                                           GLuint index,
                                           const GLfloat *values)
 {
+    if (values == nullptr)
+    {
+        errors->validationError(entryPoint, GL_INVALID_VALUE, err::kPLSParamsNULL);
+        return false;
+    }
+
     return ValidateVertexAttribIndex(state, errors, entryPoint, index);
 }
 
@@ -247,6 +259,12 @@ ANGLE_INLINE bool ValidateVertexAttrib3fv(const PrivateState &state,
                                           GLuint index,
                                           const GLfloat *values)
 {
+    if (values == nullptr)
+    {
+        errors->validationError(entryPoint, GL_INVALID_VALUE, err::kPLSParamsNULL);
+        return false;
+    }
+
     return ValidateVertexAttribIndex(state, errors, entryPoint, index);
 }
 
@@ -268,6 +286,12 @@ ANGLE_INLINE bool ValidateVertexAttrib4fv(const PrivateState &state,
                                           GLuint index,
                                           const GLfloat *values)
 {
+    if (values == nullptr)
+    {
+        errors->validationError(entryPoint, GL_INVALID_VALUE, err::kPLSParamsNULL);
+        return false;
+    }
+
     return ValidateVertexAttribIndex(state, errors, entryPoint, index);
 }
 
