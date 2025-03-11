@@ -122,6 +122,24 @@
       "parentUuid": "43b141c4_1595c8c1",
       "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2f935f_fde590cf",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-11T21:16:26Z",
+      "side": 1,
+      "message": "I think it\u0027s clear that the workaround is still needed and thus it should be fixed to restore the GL state when PLS ends.",
+      "parentUuid": "a5cffba9_7c12de77",
+      "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
