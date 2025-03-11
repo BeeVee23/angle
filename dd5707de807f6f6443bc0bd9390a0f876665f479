@@ -16,6 +16,24 @@
       "message": "I recall @lexa.knyazev@gmail.com previously fixed issues where our checks for compressed image sizes where wrong, when for example the compressed image was mipped and therefore the last 1x1 mip wasn\u0027t a multiple of the block size. IIRC, we used to reject that, but should have accepted it.\n\nThe failures in this change are likely similar.",
       "revId": "dd5707de807f6f6443bc0bd9390a0f876665f479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d5a5190_0c585081",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-03-11T09:28:48Z",
+      "side": 1,
+      "message": "thanks for your clarification, I will now abandon this change currently",
+      "parentUuid": "493757cf_303a96cb",
+      "revId": "dd5707de807f6f6443bc0bd9390a0f876665f479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
