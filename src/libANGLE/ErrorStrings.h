@@ -88,6 +88,7 @@ inline constexpr const char *kCubemapFacesEqualDimensions = "Each cubemap face m
 inline constexpr const char *kCubemapIncomplete = "Texture is not cubemap complete. All cubemaps faces must be defined and be the same size.";
 inline constexpr const char *kCubemapInvalidDepth = "The cubemap depth must be a multiple of 6.";
 inline constexpr const char *kDataTypeNotAligned = "Data is not evenly divisible into the number of bytes needed to store in memory a datum indicated by type.";
+inline constexpr const char *kDebugMessageInsertParamsNULL = "DebugMessage inserts <buffer> cannot be null.";
 inline constexpr const char *kDefaultFramebuffer = "Default framebuffer is bound.";
 inline constexpr const char *kDefaultFramebufferAttachmentOnUserFBO = "Invalid attachment when a user framebuffer is bound.";
 inline constexpr const char *kDefaultFramebufferInvalidAttachment = "Invalid attachment when the default framebuffer is bound.";
