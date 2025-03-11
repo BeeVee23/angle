@@ -86,6 +86,24 @@
       "parentUuid": "a373a344_4d963a5e",
       "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b141c4_1595c8c1",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-11T18:38:51Z",
+      "side": 1,
+      "message": "Existing but disabled or incompatible attachments are excluded from Metal render pass descriptors (see `FramebufferMtl::prepareRenderPass`).\n\nLet\u0027s consider all possible cases that can happen on affected AMD GPUs assuming for now that attachments are compatible with shader outputs.\n\n### There is an object on attachment zero and the attachment is enabled\n\nIn this case the original attachment should be present in Metal and the workaround is skipped both before and after this CL.\n\n### There is an object on attachment zero and the attachment is disabled\n\n#### Before this CL\n\n- The original attachment is not present in Metal RP\n- The workaround is active\n- On PLS begin:\n  - PLS plane 0 is attached to color attachment 0\n  - Color attachment 0 is enabled\n  - Color mask 0 is all-disabled\n- On PLS end:\n  - Color attachment 0 is reset\n  - Color attachment 0 is disabled\n  - Color mask 0 is restored\n- **Bug: original attachment 0 object is not restored after PLS**\n\n#### After this CL\n\n- The original attachment is not present in Metal RP\n- The workaround is skipped\n- **Bug: PLS draws may be broken because of the AMD issue**\n\n### There is no object on attachment zero and the attachment is either enabled or disabled\n\nThis CL makes no difference.\n\n---\n\nThe failures for the new test on Patchset 9 include invalid operation errors so I think they caught the lost attachment bug that existed before.\n\n### Proposal\n\nAdd a new _simple_ test that would fail if the workaround is needed but disabled because of this CL. E.g., one present but disabled attachment, one PLS plane, start PLS, draw with PLS, end PLS, check the PLS plane contents.\n- If the test fails on AMD, we need to restore the old behavior and fix the lost attachment bug.\n- If the test passes on AMD, maybe the workaround is obsolete at this point; consider checking that by disabling it altogether.",
+      "parentUuid": "a8571bb2_f9469edc",
+      "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
