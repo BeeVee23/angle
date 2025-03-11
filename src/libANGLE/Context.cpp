@@ -5949,13 +5949,21 @@ angle::Result Context::syncTextureForCopy(Texture *texture)
 
 void Context::activeShaderProgram(ProgramPipelineID pipeline, ShaderProgramID program)
 {
-    Program *shaderProgram = getProgramNoResolveLink(program);
-    ProgramPipeline *programPipeline =
-        mState.mProgramPipelineManager->checkProgramPipelineAllocation(mImplementation.get(),
-                                                                       pipeline);
-    ASSERT(programPipeline);
+    if (pipeline.value != 0)
+    {
 
-    programPipeline->activeShaderProgram(shaderProgram);
+        Program *shaderProgram = getProgramNoResolveLink(program);
+        ProgramPipeline *programPipeline =
+            mState.mProgramPipelineManager->checkProgramPipelineAllocation(mImplementation.get(),
+                                                                           pipeline);
+        ASSERT(programPipeline);
+
+        programPipeline->activeShaderProgram(shaderProgram);
+    }
+    else
+    {
+        useProgram(program);
+    }
 }
 
 void Context::blendBarrier()
