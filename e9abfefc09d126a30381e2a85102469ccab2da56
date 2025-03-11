@@ -69,6 +69,24 @@
       "parentUuid": "13744418_d4a7f44f",
       "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55a52d4_ed5c0140",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-11T07:01:03Z",
+      "side": 1,
+      "message": "Not really, though slight preference to return the original values before PLS overwrote them and not generate an error. Rationale is just one less slightly surprising GL error. The specific behavior for this query should be documented in the extension though.",
+      "parentUuid": "bcf47488_207515cd",
+      "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
