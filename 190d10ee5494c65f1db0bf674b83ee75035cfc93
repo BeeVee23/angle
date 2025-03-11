@@ -16,6 +16,40 @@
       "message": "Okay, key change this time is specially treating TexImage and TexStorage in the GL backend.",
       "revId": "190d10ee5494c65f1db0bf674b83ee75035cfc93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7676073d_1ea9da20",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-11T23:29:52Z",
+      "side": 1,
+      "message": "super nit: The comment should say `GL_RGBA8`.",
+      "revId": "190d10ee5494c65f1db0bf674b83ee75035cfc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efcd71bf_440f936c",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-11T23:29:52Z",
+      "side": 1,
+      "message": "Why is this change needed? `GL_BGRA8_EXT` is a sized enum but this function is supposed to be used for adjusting a _format_, not an _internal format_.",
+      "revId": "190d10ee5494c65f1db0bf674b83ee75035cfc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
