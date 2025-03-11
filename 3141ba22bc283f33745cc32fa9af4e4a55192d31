@@ -16,6 +16,24 @@
       "message": "Side note: Looks like we can remove `invalidateImageAndViews` (inline it in `reset()`) and call `reset()` here too.",
       "revId": "3141ba22bc283f33745cc32fa9af4e4a55192d31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5461623b_6887ac1d",
+        "filename": "src/libANGLE/renderer/vulkan/RenderTargetVk.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-11T19:37:42Z",
+      "side": 1,
+      "message": "`RenderTargetVk::updateSwapchainImage()` only updates members invalidated by `releaseSwapchainImage()` -\u003e `invalidateImageAndViews()`.\n\n`reset()` also clears `mLayerCount`. Clearing other members (`mImageSiblingSerial`, `mLevelIndexGL`, and `mLayerIndex`) is fine, since they empty for swapchain image.\n\nSo in order to remove and inline `invalidateImageAndViews()` need to also update `updateSwapchainImage()` to set `mLayerCount` back to `1` and add assert, that other members are zero.\n\nWhat do you think about this?",
+      "parentUuid": "ff78beba_7bca9802",
+      "revId": "3141ba22bc283f33745cc32fa9af4e4a55192d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
