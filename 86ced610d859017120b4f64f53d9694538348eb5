@@ -22,6 +22,30 @@
       },
       "revId": "86ced610d859017120b4f64f53d9694538348eb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733c5591_16e602df",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 3449,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-11T19:17:16Z",
+      "side": 1,
+      "message": "\u003e  except perFrameWindowSizeQuery is also considered false, isn\u0027t it?\n\nYes. But not only that. It is also missing `invalidateSwapchain()` call, which is currently requiring `ContextVk`.\n\n\u003e A helper that\u0027s a more parametrized version of checkForOutOfDateSwapchain would do.\n\nThis code will be removed in the follow up. It will call `prepareForAcquireNextSwapchainImage()` insterad of this code.",
+      "parentUuid": "7dd853b5_baaa1b79",
+      "range": {
+        "startLine": 3434,
+        "startChar": 0,
+        "endLine": 3449,
+        "endChar": 13
+      },
+      "revId": "86ced610d859017120b4f64f53d9694538348eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
