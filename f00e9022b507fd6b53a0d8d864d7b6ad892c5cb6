@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc8c3ab_c8a30e5e",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-11T20:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c63fe31b_c631d550",
+      "revId": "f00e9022b507fd6b53a0d8d864d7b6ad892c5cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7238a01b_fad0f0f4",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7065956_a57573d8",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-11T20:44:43Z",
+      "side": 1,
+      "message": "As discovered by bots, `ProgramBinaryTransformFeedbackTest.GetTransformFeedbackVarying` fails this kind of asserts, as it does `glGetProgramBinaryOES` -\u003e `glProgramBinaryOES` - so the assumption about a hash match is not always valid. Reverted to updating `mState` as before.",
+      "parentUuid": "fca37271_e87bc6ad",
+      "revId": "f00e9022b507fd6b53a0d8d864d7b6ad892c5cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "508c248a_8a438d65",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-03-11T19:17:46Z",
       "side": 1,
       "message": "Similar ASSERT for `mTransformFeedbackBufferMode`.",
+      "revId": "f00e9022b507fd6b53a0d8d864d7b6ad892c5cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8363adb_d355e29c",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-11T20:44:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "508c248a_8a438d65",
       "revId": "f00e9022b507fd6b53a0d8d864d7b6ad892c5cb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
