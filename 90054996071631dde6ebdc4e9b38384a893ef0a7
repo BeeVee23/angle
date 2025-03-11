@@ -70,6 +70,24 @@
       "parentUuid": "befebbe7_5950b3e0",
       "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e6467f_1dbf755c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-11T07:21:45Z",
+      "side": 1,
+      "message": "That\u0027s fine with me. The JavaScript process doesn\u0027t cache anything about textures\u0027 levels or state (in any browser, I\u0027d guess), so generating GL errors upon those calls while PLS is active would be a more strict way of handling them.",
+      "parentUuid": "e5829e34_8ce8bc6d",
+      "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
