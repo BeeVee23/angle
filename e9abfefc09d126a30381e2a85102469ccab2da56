@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4258a2_3d0ccf01",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-11T14:29:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5279e0cd_4cd0c5af",
+      "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13744418_d4a7f44f",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Not really, though slight preference to return the original values before PLS overwrote them and not generate an error. Rationale is just one less slightly surprising GL error. The specific behavior for this query should be documented in the extension though.",
       "parentUuid": "bcf47488_207515cd",
+      "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc71a559_c3fcb40d",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-11T14:29:27Z",
+      "side": 1,
+      "message": "Note that these queries are not visible in WebGL because they require OpenGL ES 3.1 so there\u0027s no strong reason to filter them out. I\u0027d return the current values just to not add any extra code related to them.",
+      "parentUuid": "d55a52d4_ed5c0140",
       "revId": "e9abfefc09d126a30381e2a85102469ccab2da56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
