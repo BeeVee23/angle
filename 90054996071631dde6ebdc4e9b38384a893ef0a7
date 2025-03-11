@@ -106,6 +106,41 @@
       "parentUuid": "22e6467f_1dbf755c",
       "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b96aeae_d09dce5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-11T22:10:00Z",
+      "side": 1,
+      "message": "Shabi - appreciate your thought and input.\n\nAfter more thought, given the direction already underway for a bunch of the other entry points while PLS is active (auto-disable PLS), on the whole I think it would be a little inconsistent to generate errors only for the texture redefinition APIs. Note that DeleteTexture has to work - e.g. never fail to do its job even if PLS is active, so there\u0027s an argument that these should work similarly. I\u0027d like to proceed with this patch as it stands.",
+      "parentUuid": "b3b24f2c_f4b236cb",
+      "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a55ab42_e7e11fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-11T22:10:00Z",
+      "side": 1,
+      "message": "lgtm as well",
+      "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
