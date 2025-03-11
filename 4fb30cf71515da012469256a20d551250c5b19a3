@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30be64e6_5714f33d",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-11T17:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba0160e_66be9506",
+      "range": {
+        "startLine": 248,
+        "startChar": 19,
+        "endLine": 248,
+        "endChar": 40
+      },
+      "revId": "4fb30cf71515da012469256a20d551250c5b19a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d5ad615_f148ac77",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-07T16:53:08Z",
       "side": 1,
       "message": "this condition block could disappear, it would just use `sourceIndexData` combined with the above block.",
+      "range": {
+        "startLine": 279,
+        "startChar": 7,
+        "endLine": 283,
+        "endChar": 9
+      },
+      "revId": "4fb30cf71515da012469256a20d551250c5b19a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ae5382_d7c513a0",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-11T17:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d5ad615_f148ac77",
       "range": {
         "startLine": 279,
         "startChar": 7,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0e83eb_83b6cbd7",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-11T17:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb25c5e6_3839c0de",
+      "revId": "4fb30cf71515da012469256a20d551250c5b19a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0709925_3f5a7b9e",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-03-07T16:53:08Z",
       "side": 1,
       "message": "It\u0027s not clear that we\u0027re always drawing line loops here.",
+      "range": {
+        "startLine": 408,
+        "startChar": 20,
+        "endLine": 408,
+        "endChar": 49
+      },
+      "revId": "4fb30cf71515da012469256a20d551250c5b19a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eadf9b8_d5d0a81f",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-11T17:09:46Z",
+      "side": 1,
+      "message": "You\u0027re right, I modified the conditional to also check that we are drawing line loops because if we\u0027re not the indices should be streamed within the else block of these statements.",
+      "parentUuid": "b0709925_3f5a7b9e",
       "range": {
         "startLine": 408,
         "startChar": 20,

@@ -299,6 +299,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7287a79a_f7312657",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-11T17:09:46Z",
+      "side": 1,
+      "message": "Yeah that\u0027s a really good point, somehow my brain just fully ignored the actual usage flags that are checked and only cared about whether it is actively mapped.\n\nI added `isMappedForRead` and `isMappedForWrite` to the buffer helper that just checks if the buffer is currently mapped for either of those cases.\n\nI am still considering changing the other APIs a bit to make the unmapping more implicit, because the other APIs were used mostly internally within the BufferHelper when they were written, so I think having more of the mapping/unmapping processes abstracted to other callers (like it is in `ReadDataImmediate`) makes more sense, but I won\u0027t worry about that for this change.",
+      "parentUuid": "3c951f2d_83afe368",
+      "range": {
+        "startLine": 266,
+        "startChar": 16,
+        "endLine": 266,
+        "endChar": 73
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "539a514d_f772a6a3",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 5
