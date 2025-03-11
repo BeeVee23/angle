@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b99f14_c4fb99ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-11T07:23:56Z",
+      "side": 1,
+      "message": "lgtm\n\nSince this code\u0027s unused let me +2 this directly.",
+      "revId": "822b1881dc7c7297003cdb7f225f11770f54c801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
