@@ -308,12 +308,8 @@ class PrivateState : angle::NonCopyable
     bool isClipDepthModeZeroToOne() const { return mClipDepthMode == ClipDepthMode::ZeroToOne; }
 
     // Blend state manipulation
-    bool isBlendEnabled() const { return mBlendStateExt.getEnabledMask().test(0); }
-    bool isBlendEnabledIndexed(GLuint index) const
-    {
-        ASSERT(static_cast<size_t>(index) < mBlendStateExt.getDrawBufferCount());
-        return mBlendStateExt.getEnabledMask().test(index);
-    }
+    bool isBlendEnabled() const { return isBlendEnabledIndexed(0); }
+    bool isBlendEnabledIndexed(GLuint index) const;
     DrawBufferMask getBlendEnabledDrawBufferMask() const { return mBlendStateExt.getEnabledMask(); }
     void setBlend(bool enabled);
     void setBlendIndexed(bool enabled, GLuint index);
@@ -709,6 +705,9 @@ class PrivateState : angle::NonCopyable
 
     // GL_ANGLE_shader_pixel_local_storage
     GLsizei mPixelLocalStorageActivePlanes;
+    // Cache overridden PLS blend & color mask state, so we can restore it when PLS ends.
+    bool mPLSBlendCache[IMPLEMENTATION_MAX_DRAW_BUFFERS];
+    uint8_t mPLSColorMaskCache[IMPLEMENTATION_MAX_DRAW_BUFFERS];
 
     // GLES1 emulation: state specific to GLES1
     GLES1State mGLES1State;
@@ -1375,10 +1374,6 @@ class State : angle::NonCopyable
     GLenum getCoverageModulation() const { return mPrivateState.getCoverageModulation(); }
     bool getFramebufferSRGB() const { return mPrivateState.getFramebufferSRGB(); }
     GLuint getPatchVertices() const { return mPrivateState.getPatchVertices(); }
-    void setPixelLocalStorageActivePlanes(GLsizei n)
-    {
-        mPrivateState.setPixelLocalStorageActivePlanes(n);
-    }
     GLsizei getPixelLocalStorageActivePlanes() const
     {
         return mPrivateState.getPixelLocalStorageActivePlanes();
