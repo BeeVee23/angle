@@ -52,6 +52,24 @@
       "parentUuid": "5461623b_6887ac1d",
       "revId": "3141ba22bc283f33745cc32fa9af4e4a55192d31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83b0ab8_4944f65b",
+        "filename": "src/libANGLE/renderer/vulkan/RenderTargetVk.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-11T21:28:59Z",
+      "side": 1,
+      "message": "Done like this:\n\n\u003e update `updateSwapchainImage()` to set `mLayerCount` back to `1` and add assert, that other members are zero.",
+      "parentUuid": "a94b98ea_709b82f0",
+      "revId": "3141ba22bc283f33745cc32fa9af4e4a55192d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
