@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63fe31b_c631d550",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T19:17:46Z",
+      "side": 1,
+      "message": "```suggestion\n    stream.writeBool(mState.mExecutable-\u003emPod.isSeparable);\n```",
+      "revId": "f00e9022b507fd6b53a0d8d864d7b6ad892c5cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7238a01b_fad0f0f4",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2178,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T19:17:46Z",
+      "side": 1,
+      "message": "```suggestion\n    stream.writeInt(mState.mExecutable-\u003emPod.transformFeedbackBufferMode);\n```",
+      "revId": "f00e9022b507fd6b53a0d8d864d7b6ad892c5cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca37271_e87bc6ad",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T19:17:46Z",
+      "side": 1,
+      "message": "I _think_ you should be able to also ASSERT for `mSeparable`.",
+      "revId": "f00e9022b507fd6b53a0d8d864d7b6ad892c5cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508c248a_8a438d65",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T19:17:46Z",
+      "side": 1,
+      "message": "Similar ASSERT for `mTransformFeedbackBufferMode`.",
+      "revId": "f00e9022b507fd6b53a0d8d864d7b6ad892c5cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
