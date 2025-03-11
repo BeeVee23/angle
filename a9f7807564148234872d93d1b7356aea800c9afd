@@ -104,6 +104,24 @@
       "parentUuid": "a8571bb2_f9469edc",
       "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cffba9_7c12de77",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-11T19:59:10Z",
+      "side": 1,
+      "message": "Ok, I\u0027ve added the simple test. Let\u0027s see what happens.\n\nAlso NOTE: when the workaround is active, glGetFramebufferAttachmentParameteriv(GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME) will return a different value than what the client has set. We may want to consider avoiding this by completely disallowing `glGetFramebufferAttachmentParameteriv` while PLS is active.",
+      "parentUuid": "43b141c4_1595c8c1",
+      "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
