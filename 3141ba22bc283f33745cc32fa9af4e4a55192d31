@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff78beba_7bca9802",
+        "filename": "src/libANGLE/renderer/vulkan/RenderTargetVk.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T19:27:38Z",
+      "side": 1,
+      "message": "Side note: Looks like we can remove `invalidateImageAndViews` (inline it in `reset()`) and call `reset()` here too.",
+      "revId": "3141ba22bc283f33745cc32fa9af4e4a55192d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
