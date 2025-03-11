@@ -5528,7 +5528,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // Whether non-conformant configurations and extensions should be exposed.
     ANGLE_FEATURE_CONDITION(&mFeatures, exposeNonConformantExtensionsAndVersions,
-                            kExposeNonConformantExtensionsAndVersions);
+                            kExposeNonConformantExtensionsAndVersions || isSamsung);
 
     // http://issuetracker.google.com/376899587
     // Currently some testing platforms do not fully support ES 3.2 due to lack of certain features
