@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1817027a_e13f98cb",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T04:26:54Z",
+      "side": 1,
+      "message": "IIUC, `foo[]` and `foo[ ]` behave differently now, is that going to cause a problem?\n\nTaking a quick look at where `ParseResourceName` is used, it seems to be only used to parse captured transfrom feedback varyings, I didn\u0027t spot where the spec defines the format, but it looks like `foo [1]` is also parsed incorrectly here (it would return `foo ` (with space) as the name.",
+      "revId": "6167315c0dfcf0a0a3a632be07c90ad5098c506c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
