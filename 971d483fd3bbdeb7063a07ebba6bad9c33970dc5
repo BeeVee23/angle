@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2dac005_34006370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-11T07:10:52Z",
+      "side": 1,
+      "message": "lgtm from my standpoint even with the change to VertexArray::getIndexRange\u0027s signature. If it\u0027s important for that to be in the header for performance reasons then it\u0027s worth passing the primitive restart state to break the circular includes.",
+      "revId": "971d483fd3bbdeb7063a07ebba6bad9c33970dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eea75a0_71974152",
