@@ -1765,7 +1765,7 @@ bool ValidateUseProgramStagesBase(const Context *context,
     // GL_INVALID_OPERATION is generated if pipeline is not a name previously returned from a call
     // to glGenProgramPipelines or if such a name has been deleted by a call to
     // glDeleteProgramPipelines.
-    if (!context->isProgramPipelineGenerated({pipeline}))
+    if ((pipeline.value == 0) || (!context->isProgramPipelineGenerated({pipeline})))
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kObjectNotGenerated);
         return false;
@@ -1976,6 +1976,12 @@ bool ValidateGetProgramPipelineInfoLogBase(const Context *context,
     if (bufSize < 0)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kNegativeBufSize);
+        return false;
+    }
+
+    if (bufSize > 0 && infoLog == nullptr)
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, err::kPLSParamsNULL);
         return false;
     }
 
