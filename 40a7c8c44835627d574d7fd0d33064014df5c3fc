@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b0b313_58b06cb0",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-11T17:05:51Z",
+      "side": 1,
+      "message": "The `kPLSColorAttachmentReserved` error message acknowledges that the attachment exists so this is probably an `INVALID_OPERATION`.",
+      "revId": "40a7c8c44835627d574d7fd0d33064014df5c3fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
