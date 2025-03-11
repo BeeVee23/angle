@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3aa67e_c364d002",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-11T19:24:09Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org, @syoussefi@chromium.org\n\nRebase dropped \"+1\" and \"+2\" because support GGP was removed (",
+      "revId": "526034e007c94fe2f81a6163542051f2b08c176c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
