@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b890b6_1a7356b5",
+        "filename": "src/common/frame_capture_utils_autogen.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-11T17:02:18Z",
+      "side": 0,
+      "message": "Slight concern about this removal - if this was ever persisted somewhere, changing the values of the following enums can have weird results.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "ca3e2abcadedeb234c974b58849e3de4edcd8bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
