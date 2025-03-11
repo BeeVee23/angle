@@ -34,6 +34,24 @@
       "parentUuid": "9558bbd5_044348dd",
       "revId": "fb118c00c5750c468a958d39e8fc4a155edc32a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14eb364_4042fe7b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 9525,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-11T21:35:35Z",
+      "side": 1,
+      "message": "The `kMaxContentDefinedLayerCount` is private to the `ImageHelper`.\n\nThe `invalidateSubresourceContentImpl()` performs `layerIndex \u003e\u003d kMaxContentDefinedLayerCount` check only if there is not skip, in which case `*preferToKeepContentsDefinedOut` is assigned `true`.\nIt seems that moving `layerIndex \u003e\u003d kMaxContentDefinedLayerCount` check before calling `invalidateSubresourceContentImpl()` is incorrect, since it may skip the call and generate a warning even if invalidate is not required in the first place (zero aspect or has emulated channels).\n\nBecause of the above problems I performed different refactoring.\n\nOther question. Should we also set `preferToKeepContentsDefinedOut \u003d true` if `layerIndex \u003e\u003d kMaxContentDefinedLayerCount`?",
+      "parentUuid": "b940c17e_bdc318bc",
+      "revId": "fb118c00c5750c468a958d39e8fc4a155edc32a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
