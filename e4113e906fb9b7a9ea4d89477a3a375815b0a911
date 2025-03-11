@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef184cf_d5516767",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T20:14:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t fail in any way\n\n```suggestion\nvoid AdjustBlitAreas(gl::Rectangle *sourceArea,\n```",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ccde63c_377f1561",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T20:14:10Z",
+      "side": 1,
+      "message": "```suggestion\n                              const gl::Rectangle \u0026dstFramebufferDimensions,\n```",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8095a6f4_0303bbbf",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T20:14:10Z",
+      "side": 1,
+      "message": "If you pass the render target to `AdjustBlitAreas`, this part can also be deduplicated between color and depth/stencil.",
+      "range": {
+        "startLine": 1343,
+        "startChar": 0,
+        "endLine": 1351,
+        "endChar": 9
+      },
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e4d433_b4d8f163",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T20:14:10Z",
+      "side": 1,
+      "message": "Is this return correct? Could you please add a test like this?\n\n* Create a color attachment of size, say 20x50\n* Create a depth attachment of size, say 40x120\n* Call glBlitFramebuffer with coordinates 30x60 to 40x90 on _both_ color and depth.\n\nWhen the code gets here, it fails because the blit area is out of bounds of the color attachment, right? But the depth area is still in bounds. The return here skips the depth blit too, but what is the expected behavior? If the expected behavior is to in fact ignore the whole call, then the opposite scenario is buggy (please add this test too):\n\n* Create a color attachment of size, say 40x120\n* Create a depth attachment of size, say 20x50\n* Call glBlitFramebuffer with coordinates 30x60 to 40x90 on _both_ color and depth.\n\n(in that test, the area is within bounds of color but not depth, so color blit is done but not depth).",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f10d9c43_e0f674a6",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T20:14:10Z",
+      "side": 1,
+      "message": "You can pass a `UtilsVk::BlitResolveParameters *` to `AdjustBlitArea` to deduplicate between color and depth/stencil. You might also as well return a `bool *zeroOverlap` or something that contains the result of `gl::ClipRectangle`.",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e7934f_4c98b3d7",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T20:14:10Z",
+      "side": 1,
+      "message": "If this test uses ES3 functions, please put it in the `BlitFramebufferTest` test suite instead. Then it just won\u0027t run on ES2 configs and you wouldn\u0027t need to skip it.",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670372ef_718d1eca",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T20:14:10Z",
+      "side": 1,
+      "message": "Per ANGLE\u0027s style:\n\n```suggestion\n    GLColor texturePattern[kWidth * kHeight];\n```",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db2c35c_f66ec39a",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T20:14:10Z",
+      "side": 1,
+      "message": "How about we make this condition be based on say `(x + 2 * y) % 3`? The current pattern would pass the test if the blit stretch in the y direction is wrong, but if the stripes are slightly slanted, we could catch such an error.",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360af23b_b2e63b59",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T20:14:10Z",
+      "side": 1,
+      "message": "```suggestion\n            if (x % 3 \u003d\u003d 0)\n            {\n                texture_pattern[y * kWidth + x] \u003d GLColor::red;\n            }\n            else if (x % 3 \u003d\u003d 1)\n            {\n                texture_pattern[y * kWidth + x] \u003d GLColor::green;\n            }\n            else\n            {\n                texture_pattern[y * kWidth + x] \u003d GLColor::blue;\n            }\n```",
+      "range": {
+        "startLine": 1219,
+        "startChar": 0,
+        "endLine": 1239,
+        "endChar": 13
+      },
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e86147c_4aec3059",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T20:14:10Z",
+      "side": 1,
+      "message": "Per our style (no C-style casts)\n\n```suggestion\n                 texture_pattern);\n```",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484c4159_6eaac377",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-11T20:14:10Z",
+      "side": 1,
+      "message": "Given the blit size, should it be this?\n\n```suggestion\n    for (int i \u003d 0; i \u003c\u003d kWidth / 2; i++)\n    {\n        for (int j \u003d 0; j \u003c\u003d kHeight / 2; j++)\n```",
+      "range": {
+        "startLine": 1278,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 45
+      },
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
