@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d5ed42_523e6018",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-03-11T07:52:29Z",
+      "side": 1,
+      "message": "Sorry that this wasn\u0027t true.\nThis CL already migrated Ninja to Siso.\n\nI looked at the following builds. They seem fine except Siso log upload steps. I will fix the permission error for them.\n\ntry\nhttps://ci.chromium.org/ui/p/angle/builders/try/linux-test/26380/overview\nhttps://ci.chromium.org/ui/p/angle/builders/try/android-arm-compile/23389/overview\nhttps://ci.chromium.org/ui/p/angle/builders/try/win-msvc-compile/23225/overview\nhttps://ci.chromium.org/ui/p/angle/builders/try/win-test/25854/overview\nhttps://ci.chromium.org/ui/p/angle/builders/try/mac-test/24413/overview\n\nci\nhttps://ci.chromium.org/ui/p/angle/builders/ci/linux-test/7921/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-arm-compile/7953/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/mac-test/7953/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/win-test/7853/overview\nhttps://ci.chromium.org/ui/p/angle/builders/try/win-msvc-compile/23225/overview",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "ace2d6ce4082e54ac986590b82a1547d4bb8f365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
