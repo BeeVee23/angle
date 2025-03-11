@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd2f860_b7cdf32d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-03-11T23:14:17Z",
+      "side": 1,
+      "message": "Okay, key change this time is specially treating TexImage and TexStorage in the GL backend.",
+      "revId": "190d10ee5494c65f1db0bf674b83ee75035cfc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
