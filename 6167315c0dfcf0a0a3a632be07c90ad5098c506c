@@ -16,6 +16,24 @@
       "message": "IIUC, `foo[]` and `foo[ ]` behave differently now, is that going to cause a problem?\n\nTaking a quick look at where `ParseResourceName` is used, it seems to be only used to parse captured transfrom feedback varyings, I didn\u0027t spot where the spec defines the format, but it looks like `foo [1]` is also parsed incorrectly here (it would return `foo ` (with space) as the name.",
       "revId": "6167315c0dfcf0a0a3a632be07c90ad5098c506c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22ec075_6a32a36b",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-03-11T07:34:33Z",
+      "side": 1,
+      "message": "From the API perspective, our expected result is that the program will fail to link. Both \"foo[]\" and \"foo[ ]\" will fail to link, and we haven\u0027t found any problem here.\n\"foo [1]\" will also fail to link if it cannot match a varying.\n\nThe relevant spec description is under TransformFeedbackVaryings(): \n“To capture a single element, the name of the output array is specified with a constant-integer index \"name[x]\" where name is the name of the array variable and x is the constant-integer index of the array element. To capture the whole of the output array, name is specified without the array index or square brackets.\n...”",
+      "parentUuid": "1817027a_e13f98cb",
+      "revId": "6167315c0dfcf0a0a3a632be07c90ad5098c506c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
