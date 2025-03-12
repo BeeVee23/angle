@@ -212,6 +212,24 @@
       "parentUuid": "6d6cfffc_d2c29e84",
       "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2dda6b_d67dc21e",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-12T08:23:19Z",
+      "side": 1,
+      "message": "To keep this CL in scope (it\u0027s about allowing `glClear`), let\u0027s:\n- suppress `ColorAttachment0Workaround` on Metal AMD for now;\n- fix `ColorAttachment0Workaround` on NVIDIA by adjusting the colors (see the comment there);\n- rebase and land as-is.",
+      "parentUuid": "dc40448f_48836ac3",
+      "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
