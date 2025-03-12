@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1234b444_cc66f6fa",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-03-12T00:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7676073d_1ea9da20",
+      "revId": "190d10ee5494c65f1db0bf674b83ee75035cfc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efcd71bf_440f936c",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-11T23:29:52Z",
       "side": 1,
       "message": "Why is this change needed? `GL_BGRA8_EXT` is a sized enum but this function is supposed to be used for adjusting a _format_, not an _internal format_.",
+      "revId": "190d10ee5494c65f1db0bf674b83ee75035cfc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5278ac5_5749f8b5",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-03-12T00:42:54Z",
+      "side": 1,
+      "message": "Oof, I think I was just trying to catch everything while debugging ChromeOS tests on the bots.  You\u0027re right that this shouldn\u0027t be needed here.  If there was a need for it, we\u0027ll see a failure return. Thank you for the review!",
+      "parentUuid": "efcd71bf_440f936c",
       "revId": "190d10ee5494c65f1db0bf674b83ee75035cfc93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
