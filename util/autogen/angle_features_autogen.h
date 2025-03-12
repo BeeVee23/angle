@@ -50,6 +50,7 @@ enum class Feature
     AsyncCommandBufferResetAndGarbageCleanup,
     Avoid1BitAlphaTextureFormats,
     AvoidBindFragDataLocation,
+    AvoidInvisibleWindowSwapchainRecreate,
     AvoidOpSelectWithMismatchingRelaxedPrecision,
     AvoidStencilTextureSwizzle,
     BgraTexImageFormatsBroken,
