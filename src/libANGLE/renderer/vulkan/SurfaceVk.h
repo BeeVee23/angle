@@ -385,6 +385,7 @@ class WindowSurfaceVk : public SurfaceVk
     virtual angle::Result createSurfaceVk(vk::ErrorContext *context)          = 0;
     virtual angle::Result getCurrentWindowSize(vk::ErrorContext *context,
                                                gl::Extents *extentsOut) const = 0;
+    virtual angle::Result getWindowVisibility(vk::ErrorContext *context, bool *isVisibleOut) const;
 
     angle::Result getUserExtentsImpl(vk::ErrorContext *context, VkExtent2D *extentOut) const;
 
@@ -469,7 +470,7 @@ class WindowSurfaceVk : public SurfaceVk
 
     bool mIsSurfaceSizeResolved;
     // Protects following members against getUserWidth()/getUserHeight() calls:
-    //   mIsSurfaceSizeResolved, mWidth, mHeight.
+    //   mIsSurfaceSizeResolved, mWidth, mHeight, mSwapchain.
     mutable angle::SimpleMutex mSizeMutex;
 
     std::vector<vk::PresentMode> mPresentModes;
