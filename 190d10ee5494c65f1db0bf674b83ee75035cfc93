@@ -86,6 +86,24 @@
       "parentUuid": "efcd71bf_440f936c",
       "revId": "190d10ee5494c65f1db0bf674b83ee75035cfc93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e511bdb3_d2b0ded2",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-03-12T18:05:54Z",
+      "side": 1,
+      "message": "Bots look clean with it removed.",
+      "parentUuid": "d5278ac5_5749f8b5",
+      "revId": "190d10ee5494c65f1db0bf674b83ee75035cfc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
