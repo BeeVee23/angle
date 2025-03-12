@@ -70,6 +70,24 @@
       "parentUuid": "d4f416d3_68cd8ef1",
       "revId": "d29af53638c28564d2b72d44d3aae541672ad335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757c47bd_f195b23e",
+        "filename": "src/tests/gl_tests/PbufferTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-12T14:31:23Z",
+      "side": 1,
+      "message": "Sure, something very simple like this would do: https://issues.angleproject.org/u/1/issues/377537290",
+      "parentUuid": "081a9e83_aa666902",
+      "revId": "d29af53638c28564d2b72d44d3aae541672ad335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
