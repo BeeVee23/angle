@@ -52,6 +52,24 @@
       "parentUuid": "f3fd6703_6a115bc3",
       "revId": "821725284c6890882c3368d117f9d313c2e0771d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f868bd8_4141dc38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-03-12T03:20:48Z",
+      "side": 1,
+      "message": "Many deqp tests, like dEQP-GLES2.functional.state_query.integers.stencil_back_value_mask_getfloat, have covered this. Before, glFloat* returns floating-point version of 0x7FFFFFFF, now it returns floating-point version of 0xFFFFFFFF. They do not fail before or after the fix because they only require glGetFloat* return a value greater or equal than a certain value ((1 \u003c\u003c stencilBits) -1).",
+      "parentUuid": "040bafe1_6141c23c",
+      "revId": "821725284c6890882c3368d117f9d313c2e0771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
