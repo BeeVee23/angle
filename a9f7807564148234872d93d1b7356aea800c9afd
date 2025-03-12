@@ -230,6 +230,24 @@
       "parentUuid": "dc40448f_48836ac3",
       "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8258fca_bf213b92",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-12T23:32:02Z",
+      "side": 1,
+      "message": "Sounds good to me to restrict the scope a bit and get this CL landed.",
+      "parentUuid": "9f2dda6b_d67dc21e",
+      "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
