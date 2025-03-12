@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c482c43_b1fa06d3",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-12T14:38:47Z",
+      "side": 1,
+      "message": "this error is `\u003cparams\u003e cannot be null.` which wouldn\u0027t make much sense to the user since this is `\u003cbuf\u003e`. `PLS` in this error string also stands for pixel local storage. Let\u0027s make new strings.",
+      "range": {
+        "startLine": 2177,
+        "startChar": 49,
+        "endLine": 2177,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "be4a0ddf_5bb2ddd6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/validationES2.cpp",
+              "range": {
+                "startLine": 2177,
+                "startChar": 0,
+                "endLine": 2178,
+                "endChar": 0
+              },
+              "replacement": "        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kDebugMessageInsertParamsNULL);\n"
+            },
+            {
+              "path": "src/libANGLE/validationES2.cpp",
+              "range": {
+                "startLine": 3999,
+                "startChar": 0,
+                "endLine": 4000,
+                "endChar": 0
+              },
+              "replacement": "        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kBindAttribLocationParamsNULL);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "170279206f5c476413bdbe2044d4efec03a27fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
