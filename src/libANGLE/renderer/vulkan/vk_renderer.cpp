@@ -5306,21 +5306,24 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     //   - queue present VK_ERROR_OUT_OF_DATE_KHR result is absent or inconsistent.
     //   - surface must be resized before acquire next image.
     // Notes:
-    // - NVIDIA on Linux is disabled because of the possible driver bug, despite acquire next image
-    //   and queue present results are inconsistent (when window is invisible).  Will resize after
-    //   swap, but only if window is visible.
     // - Intel on Windows is disabled because acquire next image result is absent and queue present
     //   result is consistent (resize after swap).
     ANGLE_FEATURE_CONDITION(
         &mFeatures, perFrameWindowSizeQuery,
         !isAcquireOutOfDateConsistent && !isSwiftShader &&
-            (IsAndroid() || (IsWindows() && !isIntel) || (IsLinux() && !isNvidia) || IsFuchsia() ||
+            (IsAndroid() || (IsWindows() && !isIntel) || IsLinux() || IsFuchsia() ||
              nativeWindowSystem == angle::NativeWindowSystem::Wayland));
 
     // Enable when perFrameWindowSizeQuery is enabled or isAcquireOutOfDateConsistent is true.
     ANGLE_FEATURE_CONDITION(
         &mFeatures, surfaceSizeResolvedAtAcquire,
         mFeatures.perFrameWindowSizeQuery.enabled || isAcquireOutOfDateConsistent);
+
+    // The perFrameWindowSizeQuery must be enabled and |WindowSurfaceVk::getWindowVisibility|
+    // implemented.  Currently only some NVIDIA drivers on X11 require this workaround.
+    ANGLE_FEATURE_CONDITION(&mFeatures, avoidInvisibleWindowSwapchainRecreate,
+                            mFeatures.perFrameWindowSizeQuery.enabled &&
+                                nativeWindowSystem == angle::NativeWindowSystem::X11 && isNvidia);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, padBuffersToMaxVertexAttribStride, isAMD || isSamsung);
     mMaxVertexAttribStride = std::min(static_cast<uint32_t>(gl::limits::kMaxVertexAttribStride),
