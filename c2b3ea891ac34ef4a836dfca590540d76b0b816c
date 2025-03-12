@@ -347,6 +347,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e24d085_c9d951ea",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-12T23:39:35Z",
+      "side": 1,
+      "message": "Oh I think I get it, we just create an entirely new buffer if modifying it:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/wgpu/BufferWgpu.cpp;drc\u003d9f8d7cc290fe316fc681941e31767d95f8d74369;l\u003d85\n\nI think we just want to ASSERT() that the element array buffer is mapped for reading, instead of the if statement--I think because of the usage flags, the element array buffer will never be able to be mapped for reading if isn\u0027t already.",
+      "parentUuid": "b73b9ba6_82d3b6d4",
+      "range": {
+        "startLine": 266,
+        "startChar": 16,
+        "endLine": 266,
+        "endChar": 73
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "539a514d_f772a6a3",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 5
