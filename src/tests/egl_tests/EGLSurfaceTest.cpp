@@ -3648,6 +3648,54 @@ TEST_P(EGLSurfaceTest, ResizeAfterDraw)
     }
 }
 
+// Tests that window surface resize when window is invisible does not case failure.
+TEST_P(EGLSurfaceTest, ResizeInvisibleWindow)
+{
+    // http://anglebug.com/42263074
+    ANGLE_SKIP_TEST_IF(IsLinux() && IsARM());
+    // http://anglebug.com/42264022
+    ANGLE_SKIP_TEST_IF(IsIOS());
+    // http://anglebug.com/373659619
+    ANGLE_SKIP_TEST_IF(IsMac());
+
+    constexpr size_t kSizeCount = 2;
+    constexpr std::array<int, kSizeCount> kWidths{499, 1000};
+    constexpr std::array<int, kSizeCount> kHeights{999, 500};
+
+    setWindowVisible(mOSWindow, false);
+
+    initializeDisplay();
+    initializeSurfaceWithDefaultConfig(true);
+    initializeMainContext();
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext);
+    ASSERT_EGL_SUCCESS();
+
+    // http://anglebug.com/397848903
+    ANGLE_SKIP_TEST_IF(IsLinux() && IsNVIDIA() && IsOpenGL());
+
+    for (size_t i = 0; i < kSizeCount; ++i)
+    {
+        // Resize before swap.
+        mOSWindow->resize(kWidths[i], kHeights[i]);
+
+        // Swap should resize the surface if it is not already resized.
+        eglSwapBuffers(mDisplay, mWindowSurface);
+        ASSERT_EGL_SUCCESS();
+
+        EGLint height = 0;
+        EGLint width  = 0;
+
+        // Query surface size but skip the check since size may not change when window is invisible.
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+        ASSERT_EGL_SUCCESS();
+
+        // Actual buffer size must match the reported size.
+        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, width, height), 0);
+    }
+}
 }  // anonymous namespace
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EGLSingleBufferTest);
