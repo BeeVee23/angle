@@ -70,6 +70,24 @@
       "parentUuid": "040bafe1_6141c23c",
       "revId": "821725284c6890882c3368d117f9d313c2e0771d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dff8b77_7165a986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-12T03:28:44Z",
+      "side": 1,
+      "message": "Ah right, I thought the int queries may need a test, but I had misremembered our conversation on the issue. Sorry about that",
+      "parentUuid": "5f868bd8_4141dc38",
+      "revId": "821725284c6890882c3368d117f9d313c2e0771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
