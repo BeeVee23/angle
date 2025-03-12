@@ -16,6 +16,24 @@
       "message": "Thank you for the fix, would you mind adding an end2end test to make sure we don\u0027t regress this in the future?",
       "revId": "821725284c6890882c3368d117f9d313c2e0771d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fd6703_6a115bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-03-12T02:35:17Z",
+      "side": 1,
+      "message": "Currently the deqp tests have covered this, so do we really need end2end tests that do the same thing?",
+      "parentUuid": "ae973943_b501ecc8",
+      "revId": "821725284c6890882c3368d117f9d313c2e0771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
