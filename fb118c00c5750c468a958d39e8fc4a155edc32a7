@@ -52,6 +52,24 @@
       "parentUuid": "b940c17e_bdc318bc",
       "revId": "fb118c00c5750c468a958d39e8fc4a155edc32a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068b5ff8_5ee6b68c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 9525,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-12T19:22:07Z",
+      "side": 1,
+      "message": "The new methods look good.\n\n\u003e Should we also set preferToKeepContentsDefinedOut \u003d true if layerIndex \u003e\u003d kMaxContentDefinedLayerCount?\n\nYes I think we should, but let\u0027s keep that for another change. We\u0027d need a few tests to exercise that, which we probably don\u0027t have right now.",
+      "parentUuid": "f14eb364_4042fe7b",
+      "revId": "fb118c00c5750c468a958d39e8fc4a155edc32a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
