@@ -16,6 +16,29 @@
       "message": "Mind reviewing a test suppression?",
       "revId": "bffb0fd9b95a4cf67c78688a45149657b19ae723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c7fe61_d4798378",
+        "filename": "src/tests/deqp_support/deqp_gles2_test_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-12T20:34:26Z",
+      "side": 1,
+      "message": "I don\u0027t think this suite can handle flaky expectations. You can just mark it as failing if the bots don\u0027t accept this change.",
+      "range": {
+        "startLine": 142,
+        "startChar": 74,
+        "endLine": 142,
+        "endChar": 79
+      },
+      "revId": "bffb0fd9b95a4cf67c78688a45149657b19ae723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
