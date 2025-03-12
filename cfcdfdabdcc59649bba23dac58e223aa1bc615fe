@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fbf6dbd_4334839b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-12T19:26:12Z",
+      "side": 1,
+      "message": "Sorry. Forget about this...",
+      "parentUuid": "701eccb2_c439d939",
+      "revId": "cfcdfdabdcc59649bba23dac58e223aa1bc615fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38679a80_76d75868",
         "filename": "/COMMIT_MSG",
         "patchSetId": 23
@@ -65,6 +83,30 @@
       "writtenOn": "2025-03-12T19:10:02Z",
       "side": 1,
       "message": "nit: suggest calling this once and store in a local variable before the `if` since it\u0027s called multiple times here and in `else`.",
+      "range": {
+        "startLine": 1849,
+        "startChar": 50,
+        "endLine": 1849,
+        "endChar": 82
+      },
+      "revId": "cfcdfdabdcc59649bba23dac58e223aa1bc615fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c400ea_b4ed9a32",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-12T19:26:12Z",
+      "side": 1,
+      "message": "It is called multiple times here just for the `ASSERT`s which do not require micro optimizations. The else part is mutually exclusive to the `if`, so in release call `getDesiredSwapchainPresentMode()` will be called only once.\n\nHowever, `queryAndAdjustSurfaceCaps()` is called from `checkForOutOfDateSwapchain()` where `getDesiredSwapchainPresentMode()` is also called. I think I will pass `desiredSwapchainPresentMode` as parameter.",
+      "parentUuid": "3cb328a6_1926a2cb",
       "range": {
         "startLine": 1849,
         "startChar": 50,
