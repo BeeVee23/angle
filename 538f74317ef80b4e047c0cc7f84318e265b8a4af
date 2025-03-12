@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d885abd1_063f9e42",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5965,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-12T03:27:16Z",
+      "side": 1,
+      "message": "Something doesn\u0027t look right here. `glActiveShaderProgram` is just a pointer update so that `glUniform*` calls get redirected to the right program. Turning the call into `glUseProgram` seems wrong.\n\nAlso, the spec says:\n\n\u003e An INVALID_OPERATION error is generated if pipeline is not a name returned from a previous call to GenProgramPipelines or if such a name has since been deleted by DeleteProgramPipelines.\n\nso this shouldn\u0027t even be possible?",
+      "revId": "538f74317ef80b4e047c0cc7f84318e265b8a4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625e6fa5_2098c08c",
+        "filename": "src/libANGLE/validationES31.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-12T03:27:16Z",
+      "side": 1,
+      "message": "nit: suggest renaming this error to `kParamsNULL` given its use all over the place now (maybe a quick follow up with a `sed` to keep this change simpler).",
+      "range": {
+        "startLine": 1984,
+        "startChar": 54,
+        "endLine": 1984,
+        "endChar": 68
+      },
+      "revId": "538f74317ef80b4e047c0cc7f84318e265b8a4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
