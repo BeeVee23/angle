@@ -552,6 +552,7 @@ class Renderer11 : public RendererD3D
     HRESULT callD3D11CreateDevice(PFN_D3D11_CREATE_DEVICE createDevice, bool debug);
     HRESULT callD3D11On12CreateDevice(PFN_D3D12_CREATE_DEVICE createDevice12,
                                       PFN_D3D11ON12_CREATE_DEVICE createDevice11on12,
+                                      PFN_D3D12_GET_DEBUG_INTERFACE getD3D12DebugInterface,
                                       bool debug);
     egl::Error initializeDXGIAdapter();
     egl::Error initializeD3DDevice();

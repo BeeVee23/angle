@@ -18,7 +18,8 @@ namespace rx
 class Device11 : public DeviceImpl
 {
   public:
-    Device11(void *nativeDevice);
+    Device11(void *d3d11Device, void *d3d12Device);
+    Device11(void *d3d11Device);
     ~Device11() override;
 
     egl::Error initialize() override;
@@ -31,6 +32,7 @@ class Device11 : public DeviceImpl
 
   private:
     ID3D11Device *mDevice = nullptr;
+    ID3D12Device *mD3D12Device = nullptr;
 };
 
 }  // namespace rx

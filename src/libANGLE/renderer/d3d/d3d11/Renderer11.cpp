@@ -799,9 +799,21 @@ egl::Error Renderer11::initializeAdapterFromDevice()
 
 HRESULT Renderer11::callD3D11On12CreateDevice(PFN_D3D12_CREATE_DEVICE createDevice12,
                                               PFN_D3D11ON12_CREATE_DEVICE createDevice11on12,
+                                              PFN_D3D12_GET_DEBUG_INTERFACE getD3D12DebugInterface,
                                               bool debug)
 {
     HRESULT result = S_OK;
+    if (debug && getD3D12DebugInterface != nullptr)
+    {
+        // Also enable debug layer for D3D12 in addition to D3D11.
+        angle::ComPtr<ID3D12Debug3> debugController;
+        if (SUCCEEDED(getD3D12DebugInterface(IID_PPV_ARGS(&debugController))))
+        {
+            ASSERT(debugController != nullptr);
+            debugController->EnableDebugLayer();
+        }
+    }
+
     if (mDxgiAdapter)
     {
         // Passing nullptr into pAdapter chooses the default adapter which will be the hardware
@@ -863,6 +875,8 @@ egl::Error Renderer11::initializeD3DDevice()
         PFN_D3D11_CREATE_DEVICE D3D11CreateDevice         = nullptr;
         PFN_D3D12_CREATE_DEVICE D3D12CreateDevice         = nullptr;
         PFN_D3D11ON12_CREATE_DEVICE D3D11On12CreateDevice = nullptr;
+        PFN_D3D12_GET_DEBUG_INTERFACE D3D12GetDebugInterface = nullptr;
+
         {
             ANGLE_TRACE_EVENT0("gpu.angle", "Renderer11::initialize (Load DLLs)");
             mD3d11Module = LoadLibrary(TEXT("d3d11.dll"));
@@ -899,6 +913,9 @@ egl::Error Renderer11::initializeD3DDevice()
                     return egl::Error(EGL_NOT_INITIALIZED, D3D11_INIT_MISSING_DEP,
                                       "Could not retrieve D3D11On12CreateDevice address.");
                 }
+
+                D3D12GetDebugInterface = reinterpret_cast<PFN_D3D12_GET_DEBUG_INTERFACE>(
+                    GetProcAddress(mD3d12Module, "D3D12GetDebugInterface"));
             }
             else
             {
@@ -925,7 +942,8 @@ egl::Error Renderer11::initializeD3DDevice()
             ANGLE_TRACE_EVENT0("gpu.angle", "D3D11CreateDevice (Debug)");
             if (createD3D11on12Device)
             {
-                result = callD3D11On12CreateDevice(D3D12CreateDevice, D3D11On12CreateDevice, true);
+                result = callD3D11On12CreateDevice(D3D12CreateDevice, D3D11On12CreateDevice,
+                                                   D3D12GetDebugInterface, true);
             }
             else
             {
@@ -941,8 +959,8 @@ egl::Error Renderer11::initializeD3DDevice()
                 mAvailableFeatureLevels.erase(mAvailableFeatureLevels.begin());
                 if (createD3D11on12Device)
                 {
-                    result =
-                        callD3D11On12CreateDevice(D3D12CreateDevice, D3D11On12CreateDevice, true);
+                    result = callD3D11On12CreateDevice(D3D12CreateDevice, D3D11On12CreateDevice,
+                                                       D3D12GetDebugInterface, true);
                 }
                 else
                 {
@@ -961,7 +979,8 @@ egl::Error Renderer11::initializeD3DDevice()
             ANGLE_TRACE_EVENT0("gpu.angle", "D3D11CreateDevice");
             if (createD3D11on12Device)
             {
-                result = callD3D11On12CreateDevice(D3D12CreateDevice, D3D11On12CreateDevice, false);
+                result = callD3D11On12CreateDevice(D3D12CreateDevice, D3D11On12CreateDevice,
+                                                   nullptr, false);
             }
             else
             {
@@ -977,8 +996,8 @@ egl::Error Renderer11::initializeD3DDevice()
                 mAvailableFeatureLevels.erase(mAvailableFeatureLevels.begin());
                 if (createD3D11on12Device)
                 {
-                    result =
-                        callD3D11On12CreateDevice(D3D12CreateDevice, D3D11On12CreateDevice, false);
+                    result = callD3D11On12CreateDevice(D3D12CreateDevice, D3D11On12CreateDevice,
+                                                       nullptr, false);
                 }
                 else
                 {
@@ -4136,7 +4155,7 @@ void Renderer11::initializeFrontendFeatures(angle::FrontendFeatures *features) c
 
 DeviceImpl *Renderer11::createEGLDevice()
 {
-    return new Device11(mDevice.Get());
+    return new Device11(mDevice.Get(), mDevice12.Get());
 }
 
 ContextImpl *Renderer11::createContext(const gl::State &state, gl::ErrorSet *errorSet)

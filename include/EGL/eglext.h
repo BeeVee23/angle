@@ -560,6 +560,7 @@ EGLAPI EGLBoolean EGLAPIENTRY eglPresentationTimeANDROID (EGLDisplay dpy, EGLSur
 #define EGL_ANGLE_device_d3d 1
 #define EGL_D3D9_DEVICE_ANGLE             0x33A0
 #define EGL_D3D11_DEVICE_ANGLE            0x33A1
+#define EGL_D3D12_DEVICE_ANGLE            0x33A2
 #endif /* EGL_ANGLE_device_d3d */
 
 #ifndef EGL_ANGLE_query_surface_pointer

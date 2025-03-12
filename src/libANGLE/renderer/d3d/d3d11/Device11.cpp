@@ -16,16 +16,39 @@
 namespace rx
 {
 
-Device11::Device11(void *nativeDevice)
+Device11::Device11(void *d3d11Device, void *d3d12Device)
 {
-    // Validate the device
-    IUnknown *iunknown = static_cast<IUnknown *>(nativeDevice);
+    {
+        // Validate the device
+        IUnknown *iunknown = static_cast<IUnknown *>(d3d11Device);
 
-    // The QI to ID3D11Device adds a ref to the D3D11 device.
-    // Deliberately don't release the ref here, so that the Device11 holds a ref to the
-    // D3D11 device.
-    iunknown->QueryInterface(__uuidof(ID3D11Device), reinterpret_cast<void **>(&mDevice));
+        // The QI to ID3D11Device adds a ref to the D3D11 device.
+        // Deliberately don't release the ref here, so that the Device11 holds a ref to the
+        // D3D11 device.
+        iunknown->QueryInterface(__uuidof(ID3D11Device), reinterpret_cast<void **>(&mDevice));
+    }
+
+    if (!d3d12Device)
+    {
+        angle::ComPtr<ID3D11On12Device1> device11On12;
+        mDevice->QueryInterface(__uuidof(ID3D11On12Device1),
+                                reinterpret_cast<void **>(device11On12.GetAddressOf()));
+
+        if (device11On12)
+        {
+            device11On12->GetD3D12Device(__uuidof(ID3D12Device),
+                                         reinterpret_cast<void **>(&mD3D12Device));
+        }
+    }
+    else
+    {
+        IUnknown *iunknown = static_cast<IUnknown *>(d3d12Device);
+
+        iunknown->QueryInterface(__uuidof(ID3D12Device), reinterpret_cast<void **>(&mD3D12Device));
+    }
 }
+
+Device11::Device11(void *d3d11Device) : Device11(d3d11Device, nullptr) {}
 
 Device11::~Device11()
 {
@@ -35,12 +58,26 @@ Device11::~Device11()
         mDevice->Release();
         mDevice = nullptr;
     }
+    if (mD3D12Device)
+    {
+        mD3D12Device->Release();
+        mD3D12Device = nullptr;
+    }
 }
 
 egl::Error Device11::getAttribute(const egl::Display *display, EGLint attribute, void **outValue)
 {
-    ASSERT(attribute == EGL_D3D11_DEVICE_ANGLE);
-    *outValue = mDevice;
+    switch (attribute)
+    {
+        case EGL_D3D11_DEVICE_ANGLE:
+            *outValue = mDevice;
+            break;
+        case EGL_D3D12_DEVICE_ANGLE:
+            *outValue = mD3D12Device;
+            break;
+        default:
+            UNREACHABLE();
+    }
     return egl::NoError();
 }
 
