@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667c40e3_24380ae1",
+        "filename": "src/tests/gl_tests/PbufferTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-12T13:58:29Z",
+      "side": 1,
+      "message": "There\u0027s a rule that says `eglCreatePbufferSurface` should fail if width/height are not power of two and GLES doesn\u0027t support NPOT (non-power-of-two) textures.\n\nSo assuming at this point in time everyone supports NPOT textures, this should never fail? Out of curiosity, which backends are failing this?",
+      "revId": "d29af53638c28564d2b72d44d3aae541672ad335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
