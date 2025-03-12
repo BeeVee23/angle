@@ -105,8 +105,9 @@ def GetGnArgsStr(args, extra_gn_args=[]):
     gn_args = [('angle_with_capture_by_default', 'true'),
                ('angle_enable_vulkan_api_dump_layer', 'false'),
                ('angle_enable_wgpu', 'false')] + extra_gn_args
-    if args.use_reclient:
+    if args.use_remoteexec:
         gn_args.append(('use_remoteexec', 'true'))
+        gn_args.append(('use_reclient', 'false'))
     if not args.debug:
         gn_args.append(('is_debug', 'false'))
         gn_args.append(('symbol_level', '1'))
@@ -822,10 +823,11 @@ if __name__ == '__main__':
         action='store_true',
         help='Whether to keep the temp files and folders. Off by default')
     parser.add_argument(
-        '--use-reclient',
+        '--use-remoteexec',
+        '--use-reclient',  # TODO: b/401959048 - Remove this once the recipe changes the flag name.
         default=False,
         action='store_true',
-        help='Set use_remoteexec=true in args.gn.')
+        help='Set use_remoteexec=true use_reclient=false in args.gn.')
     parser.add_argument(
         '--result-file',
         default=DEFAULT_RESULT_FILE,
