@@ -140,6 +140,24 @@
       "parentUuid": "a5cffba9_7c12de77",
       "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f3517a_8fec026a",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-12T06:53:12Z",
+      "side": 1,
+      "message": "Yep, it\u0027s still needed.\n\nI tried reserving GL_COLOR_ATTACHMENT7 for the workaround, but it doesn\u0027t work. It has to be GL_COLOR_ATTACHMENT0.\n\nMeaning, we have to restore the GL state.\n\nIs there another example in ANGLE of this happening? I\u0027m not seeing one, and I\u0027d rather not re-implement the wheel if it\u0027s already been done, but it looks like we\u0027re going to have to make a lot of queries about what\u0027s attached, and then restore either a renderbuffer, multiview texture, texture2dMultisample, texture2D, texture3D, or any other kind of texture ANGLE supports.",
+      "parentUuid": "a5cffba9_7c12de77",
+      "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
