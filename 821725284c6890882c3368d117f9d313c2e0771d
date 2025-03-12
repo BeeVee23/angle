@@ -34,6 +34,24 @@
       "parentUuid": "ae973943_b501ecc8",
       "revId": "821725284c6890882c3368d117f9d313c2e0771d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040bafe1_6141c23c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-12T03:12:19Z",
+      "side": 1,
+      "message": "Maybe I missed something, if there are tests that failed before this fux, then we must have suppressed them in one of the expectations files under `src/tests/deqp_support/`. Please remove the suppressions, in which case, no an end2end test is not necessary.\n\nIf no tests were failing, then I guess that means deqp didn\u0027t really cover it?",
+      "parentUuid": "f3fd6703_6a115bc3",
+      "revId": "821725284c6890882c3368d117f9d313c2e0771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
