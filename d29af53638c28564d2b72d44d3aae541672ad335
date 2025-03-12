@@ -16,6 +16,24 @@
       "message": "There\u0027s a rule that says `eglCreatePbufferSurface` should fail if width/height are not power of two and GLES doesn\u0027t support NPOT (non-power-of-two) textures.\n\nSo assuming at this point in time everyone supports NPOT textures, this should never fail? Out of curiosity, which backends are failing this?",
       "revId": "d29af53638c28564d2b72d44d3aae541672ad335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e125ccd6_dd45c9d8",
+        "filename": "src/tests/gl_tests/PbufferTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-12T14:12:02Z",
+      "side": 1,
+      "message": "\u003e There\u0027s a rule that says `eglCreatePbufferSurface` should fail if width/height are not power of two and GLES doesn\u0027t support NPOT (non-power-of-two) textures.\n\nI checked, it sohuld return `EGL_BAD_MATCH`.\n\n\u003e So assuming at this point in time everyone supports NPOT textures, this \nshould never fail? Out of curiosity, which backends are failing this?\n\nWindows on OpenGL/ES with `EGL_BAD_ALLOC`.\n\nHere: https://ci.chromium.org/ui/p/angle/builders/try/win-test/25866/overview\n\nFailed code:\n```\negl::Error PbufferSurfaceWGL::initialize(const egl::Display *display)\n{\n...\n\n    mPbuffer \u003d mFunctionsWGL-\u003ecreatePbufferARB(mParentDeviceContext, mPixelFormat, mWidth, mHeight,\n                                               pbufferCreationAttributes);\n    if (mPbuffer \u003d\u003d nullptr)\n    {\n        DWORD error \u003d GetLastError();\n        std::ostringstream err;\n        err \u003c\u003c \"Failed to create a native WGL pbuffer, \" \u003c\u003c gl::FmtErr(HRESULT_CODE(error));\n        return egl::Error(EGL_BAD_ALLOC, err.str());\n    }\n```",
+      "parentUuid": "667c40e3_24380ae1",
+      "revId": "d29af53638c28564d2b72d44d3aae541672ad335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
