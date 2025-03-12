@@ -323,6 +323,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b73b9ba6_82d3b6d4",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-12T23:30:06Z",
+      "side": 1,
+      "message": "Okay so now here\u0027s my question: the default usage flags do not include MAP_READ. https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/wgpu/BufferWgpu.cpp;drc\u003d9f8d7cc290fe316fc681941e31767d95f8d74369;l\u003d32. I verified these are the flags that get used. So, does this only work because it\u0027s MappedOnCreation? But then this buffer gets unmapped so we can use it in copy operations, so what happens if we then modify the buffer again and try to draw again? Will the buffer be able to be mapped?",
+      "parentUuid": "7287a79a_f7312657",
+      "range": {
+        "startLine": 266,
+        "startChar": 16,
+        "endLine": 266,
+        "endChar": 73
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "539a514d_f772a6a3",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
         "patchSetId": 5
