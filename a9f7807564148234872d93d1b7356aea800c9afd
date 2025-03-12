@@ -194,6 +194,24 @@
       "parentUuid": "23f3517a_8fec026a",
       "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc40448f_48836ac3",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-12T07:50:15Z",
+      "side": 1,
+      "message": "Maybe what you suggested would be simplest -- just forbid a present, but disabled attachment 0.\n\nOther copouts:\n* Forbid color attachments anywhere the correspoinding draw buffer is disabled\n* MAX_COLOR_ATTACHMENTS_WITH_PIXEL_LOCAL_STORAGE \u003d\u003d 0 if you need the workaround\n* Just disable the extension entirely if you need the workaround",
+      "parentUuid": "6d6cfffc_d2c29e84",
+      "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
