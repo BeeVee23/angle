@@ -176,6 +176,24 @@
       "parentUuid": "23f3517a_8fec026a",
       "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6cfffc_d2c29e84",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-12T07:45:19Z",
+      "side": 1,
+      "message": "Oh, that\u0027s a good use case you thought of.\n\nIn fact it should also implicitly end PLS because it is spec\u0027d to be implicitly disabled if you modify the framebuffer.\n\nWhat about the Metal backend? Are you familiar with where render passes are set up there? I think the better place to apply this workaround might be internally inside of Metal. There it might be easier to detect when a render pass has read_write textures but no attachments, and simply just attach one to the framebuffer.",
+      "parentUuid": "23f3517a_8fec026a",
+      "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
