@@ -158,6 +158,24 @@
       "parentUuid": "a5cffba9_7c12de77",
       "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd104dc_00de2d9f",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-12T07:07:06Z",
+      "side": 1,
+      "message": "Instead of generic GL queries and commands, we could use the internal API. It does not seem to have a complete \"backup/restore\" functionality but it would certainly be faster and safer. Note yet another corner case here: start PLS with the workaround active, delete the original attachment object, end PLS. After these commands, there\u0027s nothing to restore.\n\nAlternatively, we could try to forbid this case (present but disabled attachment 0) entirely.",
+      "parentUuid": "23f3517a_8fec026a",
+      "revId": "a9f7807564148234872d93d1b7356aea800c9afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
