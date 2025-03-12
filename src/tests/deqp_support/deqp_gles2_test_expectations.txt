@@ -138,6 +138,9 @@
 42261982 OPENGL INTEL LINUX : dEQP-GLES2.functional.texture.vertex.cube.filtering.linear_mipmap_linear_nearest_repeat = FAIL
 42261982 OPENGL INTEL LINUX : dEQP-GLES2.functional.texture.vertex.cube.wrap.repeat_repeat = FAIL
 
+// Linux SWANGLE
+402821115 LINUX SWIFTSHADER : dEQP-GLES2.functional.debug_marker.random = FLAKY
+
 // Mac OpenGL specific failures
 42262130 MAC OPENGL : dEQP-GLES2.functional.attribute_location.bind_aliasing.cond* = SKIP
 42262096 MAC OPENGL : dEQP-GLES2.functional.shaders.preprocessor.pragmas.pragma_vertex = FAIL
