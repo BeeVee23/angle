@@ -2022,6 +2022,8 @@ void WindowSurfaceVk::checkForOutOfDateSwapchain(vk::Renderer *renderer, bool pr
 angle::Result WindowSurfaceVk::prepareSwapchainForAcquireNextImage(vk::ErrorContext *context)
 {
     ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
+    ASSERT(context->getFeatures().perFrameWindowSizeQuery.enabled ||
+           !context->getFeatures().avoidInvisibleWindowSwapchainRecreate.enabled);
 
     vk::Renderer *renderer = context->getRenderer();
 
@@ -2063,6 +2065,16 @@ angle::Result WindowSurfaceVk::prepareSwapchainForAcquireNextImage(vk::ErrorCont
             surfaceCaps.currentExtent.height == curSurfaceHeight && minImageCount == mMinImageCount)
         {
             return angle::Result::Continue;
+        }
+
+        if (renderer->getFeatures().avoidInvisibleWindowSwapchainRecreate.enabled)
+        {
+            bool isWindowVisible = false;
+            ANGLE_TRY(getWindowVisibility(context, &isWindowVisible));
+            if (!isWindowVisible)
+            {
+                return angle::Result::Continue;
+            }
         }
 
         invalidateSwapchain(renderer);
@@ -3156,6 +3168,13 @@ void WindowSurfaceVk::setSwapInterval(const egl::Display *display, EGLint interv
     }
 }
 
+angle::Result WindowSurfaceVk::getWindowVisibility(vk::ErrorContext *context,
+                                                   bool *isVisibleOut) const
+{
+    UNIMPLEMENTED();
+    return angle::Result::Stop;
+}
+
 egl::Error WindowSurfaceVk::getUserWidth(const egl::Display *display, EGLint *value) const
 {
     std::lock_guard<angle::SimpleMutex> lock(mSizeMutex);
@@ -3220,6 +3239,24 @@ angle::Result WindowSurfaceVk::getUserExtentsImpl(vk::ErrorContext *context,
     }
 
     adjustSurfaceExtent(extentOut);
+
+    // Must return current surface size if swapchain recreate will be skipped in the future
+    // |prepareSwapchainForAcquireNextImage| call.  Can't skip recreate if swapchain is already
+    // invalid.  Avoid unnecessary |getWindowVisibility| call if window and surface sizes match.
+    if (context->getFeatures().avoidInvisibleWindowSwapchainRecreate.enabled &&
+        mSwapchain != VK_NULL_HANDLE &&
+        (extentOut->width != static_cast<uint32_t>(mWidth) ||
+         extentOut->height != static_cast<uint32_t>(mHeight)))
+    {
+        bool isWindowVisible = false;
+        ANGLE_TRY(getWindowVisibility(context, &isWindowVisible));
+        if (!isWindowVisible)
+        {
+            extentOut->width  = mWidth;
+            extentOut->height = mHeight;
+            return angle::Result::Continue;
+        }
+    }
 
     return angle::Result::Continue;
 }
