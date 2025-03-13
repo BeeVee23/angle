@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ec281d7_c790c8b1",
+        "filename": "src/common/mathutil.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-13T12:00:59Z",
+      "side": 1,
+      "message": "No, used in the tests.",
+      "parentUuid": "e21d8d3d_3c065ad7",
+      "revId": "792c757654ca29ba4ce63eea1d45c264b7bb4c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43e003a4_d2cd653a",
         "filename": "src/common/mathutil.h",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-13T11:41:51Z",
       "side": 1,
       "message": "If `count` is zero, min and max index values will be incorrect. Since it\u0027s not an expected use case, consider adding `ASSERT(count \u003e 0)` at the function start.",
+      "revId": "792c757654ca29ba4ce63eea1d45c264b7bb4c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc820ce_0f42c3c2",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-13T12:00:59Z",
+      "side": 1,
+      "message": "No, it\u0027s correctly handled. It\u0027s also tested.",
+      "parentUuid": "8426c4a3_8cbd783a",
       "revId": "792c757654ca29ba4ce63eea1d45c264b7bb4c72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
