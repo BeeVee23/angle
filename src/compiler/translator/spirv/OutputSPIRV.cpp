@@ -1045,8 +1045,21 @@ spirv::IdRef OutputSPIRVTraverser::accessChainLoad(NodeData *data,
     }
 
     // Upon loading values, cast them to the default SPIR-V variant.
-    const spirv::IdRef castResult =
+    spirv::IdRef castResult =
         cast(loadResult, valueType, accessChain.typeSpec, {}, resultTypeIdOut);
+
+    // If the value is a RelaxedPrecision scalar or vector, use OpQuantizeToF16 to make sure fp16 is
+    // used instead of leaving it to the driver to decide.
+    if (mCompileOptions.castMediumpFloatTo16Bit && valueType.getBasicType() == EbtFloat &&
+        valueType.getPrecision() != EbpHigh && !valueType.isArray() &&
+        (valueType.isScalar() || valueType.isVector()))
+    {
+        const spirv::IdRef quantizedResult = mBuilder.getNewId(decorations);
+
+        spirv::WriteQuantizeToF16(mBuilder.getSpirvCurrentFunctionBlock(), *resultTypeIdOut,
+                                  quantizedResult, castResult);
+        castResult = quantizedResult;
+    }
 
     return castResult;
 }
