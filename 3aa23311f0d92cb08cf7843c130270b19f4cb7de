@@ -16,6 +16,29 @@
       "message": "Strictly speaking, this value represents the difference (plus 1) between min and max index values found in the range. It has nothing to do with the \"number of vertices\" as the comment says.\n\nCalling it `vertexRange` (and `mRange`) would be an improvement in my opinion but this could be done in a follow up.",
       "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9442324_8eab750e",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T20:49:18Z",
+      "side": 1,
+      "message": "Before this CL, this check was done after `ValidateDrawAttribs`, because the latter may generate an error. Now that error is not generated if the range is empty.\n\nI\u0027m not sure what\u0027s the correct behavior here but we need to add a test case for that.",
+      "range": {
+        "startLine": 1322,
+        "startChar": 0,
+        "endLine": 1326,
+        "endChar": 9
+      },
+      "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
