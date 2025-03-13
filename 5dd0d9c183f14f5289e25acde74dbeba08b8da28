@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3859081_3c975bbb",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3999,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-13T13:49:09Z",
+      "side": 1,
+      "message": "And `name` here",
+      "revId": "5dd0d9c183f14f5289e25acde74dbeba08b8da28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850c6375_5bf61c5a",
+        "filename": "src/libANGLE/validationES2.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-13T13:49:09Z",
+      "side": 1,
+      "message": "Wouldn\u0027t these similarly need a new error message to reference `values` instead of `params`?",
+      "revId": "5dd0d9c183f14f5289e25acde74dbeba08b8da28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c95a9a_f93a12bd",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 4506,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-13T13:49:09Z",
+      "side": 1,
+      "message": "And `v` here",
+      "revId": "5dd0d9c183f14f5289e25acde74dbeba08b8da28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72295d6f_d53cc507",
+        "filename": "src/libANGLE/validationES31.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-13T13:49:09Z",
+      "side": 1,
+      "message": "And `infoLog` here",
+      "revId": "5dd0d9c183f14f5289e25acde74dbeba08b8da28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
