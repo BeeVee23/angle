@@ -86,6 +86,24 @@
       "parentUuid": "8426c4a3_8cbd783a",
       "revId": "792c757654ca29ba4ce63eea1d45c264b7bb4c72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9a8e22_7c6bbb63",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T12:52:57Z",
+      "side": 1,
+      "message": "Sure, the function returns all zeros in such a case but it\u0027s not semantically correct because an empty range cannot have min or max values.\n\nThat said, if the calling functions do pass zero count here, then it\u0027s probably fine as-is.",
+      "parentUuid": "afc820ce_0f42c3c2",
+      "revId": "792c757654ca29ba4ce63eea1d45c264b7bb4c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
