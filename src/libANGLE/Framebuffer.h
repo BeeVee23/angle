@@ -269,7 +269,7 @@ class Framebuffer final : public angle::ObserverInterface,
     const FramebufferAttachment *getAttachment(const Context *context, GLenum attachment) const;
     bool isMultiview() const;
     bool readDisallowedByMultiview() const;
-    GLsizei getNumViews() const;
+    ANGLE_INLINE GLsizei getNumViews() const { return mState.getNumViews(); }
     GLint getBaseViewIndex() const;
     Extents getExtents() const;
 
@@ -577,6 +577,42 @@ inline bool FramebufferState::isDefault() const
 }
 
 using UniqueFramebufferPointer = angle::UniqueObjectPointer<Framebuffer, Context>;
+
+ANGLE_INLINE const FramebufferAttachment *FramebufferState::getFirstNonNullAttachment() const
+{
+    auto *colorAttachment = getFirstColorAttachment();
+    if (colorAttachment)
+    {
+        return colorAttachment;
+    }
+    return getDepthOrStencilAttachment();
+}
+
+ANGLE_INLINE const FramebufferAttachment *FramebufferState::getFirstColorAttachment() const
+{
+    for (const FramebufferAttachment &colorAttachment : mColorAttachments)
+    {
+        if (colorAttachment.isAttached())
+        {
+            return &colorAttachment;
+        }
+    }
+
+    return nullptr;
+}
+
+ANGLE_INLINE const FramebufferAttachment *FramebufferState::getDepthOrStencilAttachment() const
+{
+    if (mDepthAttachment.isAttached())
+    {
+        return &mDepthAttachment;
+    }
+    if (mStencilAttachment.isAttached())
+    {
+        return &mStencilAttachment;
+    }
+    return nullptr;
+}
 
 }  // namespace gl
 
