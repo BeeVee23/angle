@@ -960,12 +960,9 @@ spirv::IdRef OutputSPIRVTraverser::accessChainLoad(NodeData *data,
 
     AccessChain &accessChain = data->accessChain;
 
-    if (resultTypeIdOut)
-    {
-        *resultTypeIdOut = getAccessChainTypeId(data);
-    }
-
+    spirv::IdRef resultTypeId = getAccessChainTypeId(data);
     spirv::IdRef loadResult = data->baseId;
+    bool valueIsLoaded        = false;
 
     if (IsAccessChainRValue(accessChain))
     {
@@ -1003,6 +1000,7 @@ spirv::IdRef OutputSPIRVTraverser::accessChainLoad(NodeData *data,
                 loadResult                       = mBuilder.getNewId(decorations);
                 spirv::WriteLoad(mBuilder.getSpirvCurrentFunctionBlock(),
                                  accessChain.preSwizzleTypeId, loadResult, accessChainId, nullptr);
+                valueIsLoaded = true;
             }
         }
     }
@@ -1013,6 +1011,7 @@ spirv::IdRef OutputSPIRVTraverser::accessChainLoad(NodeData *data,
         loadResult                       = mBuilder.getNewId(decorations);
         spirv::WriteLoad(mBuilder.getSpirvCurrentFunctionBlock(), accessChain.preSwizzleTypeId,
                          loadResult, accessChainId, nullptr);
+        valueIsLoaded = true;
     }
 
     if (!accessChain.swizzles.empty())
@@ -1045,9 +1044,28 @@ spirv::IdRef OutputSPIRVTraverser::accessChainLoad(NodeData *data,
     }
 
     // Upon loading values, cast them to the default SPIR-V variant.
-    const spirv::IdRef castResult =
-        cast(loadResult, valueType, accessChain.typeSpec, {}, resultTypeIdOut);
+    spirv::IdRef castResult = cast(loadResult, valueType, accessChain.typeSpec, {}, &resultTypeId);
 
+    // If the value is a RelaxedPrecision scalar or vector, once load is finished use
+    // OpQuantizeToF16 to make sure fp16 is used instead of leaving it to the driver to decide.
+    const bool quantizeLoadedValueToFp16 =
+        mCompileOptions.castMediumpFloatTo16Bit && valueType.getBasicType() == EbtFloat &&
+        valueType.getPrecision() != EbpHigh && !valueType.isArray() &&
+        (valueType.isScalar() || valueType.isVector());
+
+    if (valueIsLoaded && quantizeLoadedValueToFp16)
+    {
+        const spirv::IdRef quantizedResult = mBuilder.getNewId(decorations);
+
+        spirv::WriteQuantizeToF16(mBuilder.getSpirvCurrentFunctionBlock(), resultTypeId,
+                                  quantizedResult, castResult);
+        castResult = quantizedResult;
+    }
+
+    if (resultTypeIdOut)
+    {
+        *resultTypeIdOut = resultTypeId;
+    }
     return castResult;
 }
 
