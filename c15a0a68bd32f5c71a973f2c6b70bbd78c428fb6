@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c8a756_a57590ac",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-13T21:28:49Z",
+      "side": 1,
+      "message": "Good catch!!",
+      "parentUuid": "0b8f6ba4_d57701c7",
+      "revId": "c15a0a68bd32f5c71a973f2c6b70bbd78c428fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33d7d6e4_8ef776c5",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-03-13T16:49:59Z",
       "side": 1,
       "message": "This code could be shortened to two lines without reducing readability:\n```\nreturn isActivelyOverriddenPLSDrawBuffer(index) ? mPLSDeferredBlendEnables.test(index)\n                                                : mBlendStateExt.getEnabledMask().test(index);\n```",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 33
+      },
+      "revId": "c15a0a68bd32f5c71a973f2c6b70bbd78c428fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891d7190_92ba6b9d",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-13T21:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33d7d6e4_8ef776c5",
       "range": {
         "startLine": 670,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8962be_84815283",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-13T21:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba064ab_8369ce4b",
+      "revId": "c15a0a68bd32f5c71a973f2c6b70bbd78c428fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2c57cb2_ef2b4023",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-03-13T16:49:59Z",
       "side": 1,
       "message": "nit: `const GLuint`",
+      "revId": "c15a0a68bd32f5c71a973f2c6b70bbd78c428fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe465a5d_e3739389",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-13T21:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c57cb2_ef2b4023",
       "revId": "c15a0a68bd32f5c71a973f2c6b70bbd78c428fb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67674f1_074cd7de",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-13T21:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c39e6f_bfe12765",
+      "revId": "c15a0a68bd32f5c71a973f2c6b70bbd78c428fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e57f3ac_6fce7de6",
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "825bc2a2_6407bb9a",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-13T21:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e57f3ac_6fce7de6",
+      "revId": "c15a0a68bd32f5c71a973f2c6b70bbd78c428fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15db214e_1e499813",
@@ -122,6 +236,24 @@
       "writtenOn": "2025-03-13T16:49:59Z",
       "side": 1,
       "message": "nit: `const uint8_t`",
+      "revId": "c15a0a68bd32f5c71a973f2c6b70bbd78c428fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7197be5f_b90458ed",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2308,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-13T21:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15db214e_1e499813",
       "revId": "c15a0a68bd32f5c71a973f2c6b70bbd78c428fb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
