@@ -134,6 +134,30 @@
       },
       "revId": "8ad38fd8701b233f5852b32953fd395f17d94de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "937a3fe5_19111056",
+        "filename": "src/libANGLE/State.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T16:49:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca2994c0_0b625833",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 0
+      },
+      "revId": "8ad38fd8701b233f5852b32953fd395f17d94de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
