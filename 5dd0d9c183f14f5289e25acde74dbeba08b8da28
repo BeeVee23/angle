@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9939b6ba_94fb184b",
+        "filename": "src/libANGLE/ErrorStrings.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T15:20:47Z",
+      "side": 1,
+      "message": "This should be called `kDebugMessageInsertBufNULL` and the message should be just\n\u003e \u003cbuf\u003e is null.",
+      "revId": "5dd0d9c183f14f5289e25acde74dbeba08b8da28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3859081_3c975bbb",
         "filename": "src/libANGLE/validationES2.cpp",
         "patchSetId": 6
@@ -65,6 +82,23 @@
       "writtenOn": "2025-03-13T13:49:09Z",
       "side": 1,
       "message": "And `infoLog` here",
+      "revId": "5dd0d9c183f14f5289e25acde74dbeba08b8da28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073ec1cb_13f4bf66",
+        "filename": "src/libANGLE/validationES32.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T15:20:47Z",
+      "side": 1,
+      "message": "When `count` is positive, `ids` should probably be checked for `nullptr`.",
       "revId": "5dd0d9c183f14f5289e25acde74dbeba08b8da28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
