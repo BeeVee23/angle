@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "688f97a0_5b7a5ecf",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T13:57:40Z",
+      "side": 1,
+      "message": "Those members represent \"deferred\" GL state, i.e., GL state requested by the application but not yet applied due to PLS being active.",
+      "parentUuid": "8ad45df6_056b2492",
+      "revId": "8ad38fd8701b233f5852b32953fd395f17d94de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "faa20730_607233a6",
         "filename": "src/libANGLE/State.h",
         "patchSetId": 2
