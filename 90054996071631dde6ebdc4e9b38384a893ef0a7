@@ -159,6 +159,24 @@
       "parentUuid": "5a55ab42_e7e11fae",
       "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f548ba36_941600d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-13T19:56:54Z",
+      "side": 1,
+      "message": "Good find Chris; sounds fine to me to continue blocking everything in the EXT_shader_pixel_local_storage spec so that this extension doesn\u0027t preclude its use under the hood.",
+      "parentUuid": "bc061afa_dd905bcb",
+      "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
