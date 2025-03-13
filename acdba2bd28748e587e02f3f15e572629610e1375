@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf855440_e4a02901",
+        "filename": "src/libANGLE/VaryingPacking.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-03-13T23:15:12Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b98b1d1d_19a259da",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "acdba2bd28748e587e02f3f15e572629610e1375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "547c0ba4_cb550fb8",
