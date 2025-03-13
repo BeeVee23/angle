@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21d8d3d_3c065ad7",
+        "filename": "src/common/mathutil.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T11:41:51Z",
+      "side": 1,
+      "message": "This looks like an unused debugging feature.",
+      "revId": "792c757654ca29ba4ce63eea1d45c264b7bb4c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e003a4_d2cd653a",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T11:41:51Z",
+      "side": 1,
+      "message": "This property is referenced only in `ValidateDrawElementsCommon` without actually being used:\n```\nreturn (indexRange.vertexIndexCount \u003e 0);\n```\n\nLet\u0027s replace it with two booleans that would be easier to fill and more useful in practice: `hasVertexIndices` and `hasPrimitiveRestart`.",
+      "revId": "792c757654ca29ba4ce63eea1d45c264b7bb4c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8426c4a3_8cbd783a",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T11:41:51Z",
+      "side": 1,
+      "message": "If `count` is zero, min and max index values will be incorrect. Since it\u0027s not an expected use case, consider adding `ASSERT(count \u003e 0)` at the function start.",
+      "revId": "792c757654ca29ba4ce63eea1d45c264b7bb4c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
