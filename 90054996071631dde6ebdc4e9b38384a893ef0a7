@@ -177,6 +177,24 @@
       "parentUuid": "bc061afa_dd905bcb",
       "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3ac221_086c17b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T20:04:09Z",
+      "side": 1,
+      "message": "This extension no longer relies on `EXT_shader_pixel_local_storage` at all - that implemenation was removed.",
+      "parentUuid": "f548ba36_941600d9",
+      "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
