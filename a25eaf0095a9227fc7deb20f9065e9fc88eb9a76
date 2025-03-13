@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0af54a8_91c78577",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T13:38:33Z",
+      "side": 1,
+      "message": "nit: Style guide requires braces even for one-line blocks.",
+      "revId": "a25eaf0095a9227fc7deb20f9065e9fc88eb9a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a33306_ded7baf2",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T13:38:33Z",
+      "side": 1,
+      "message": "Please add a comment here that it\u0027s a no-op (because no error is generated).",
+      "revId": "a25eaf0095a9227fc7deb20f9065e9fc88eb9a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4860d89_7f6868aa",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T13:38:33Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "a25eaf0095a9227fc7deb20f9065e9fc88eb9a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
