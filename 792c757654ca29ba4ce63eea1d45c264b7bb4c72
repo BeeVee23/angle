@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81071bef_36fdae46",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-13T13:00:20Z",
+      "side": 1,
+      "message": "\u003eLet\u0027s replace it with two booleans that would be easier to fill and more useful in practice: hasVertexIndices\n\nI\u0027m not a fan of this since the existing code is buggy and not querying that. However, this is now there.\n\n\n\u003e and hasPrimitiveRestart.\n\nThis can be added once needed.",
+      "parentUuid": "43e003a4_d2cd653a",
+      "revId": "792c757654ca29ba4ce63eea1d45c264b7bb4c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8426c4a3_8cbd783a",
         "filename": "src/common/utilities.cpp",
         "patchSetId": 5
