@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98b1d1d_19a259da",
+        "filename": "src/libANGLE/VaryingPacking.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-13T17:37:40Z",
+      "side": 1,
+      "message": "```suggestion\n    return backName \u003d\u003d frontName \u0026\u0026 back.location \u003d\u003d front.location;\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "acdba2bd28748e587e02f3f15e572629610e1375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547c0ba4_cb550fb8",
+        "filename": "src/tests/gl_tests/ProgramPipelineTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2318,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-13T17:37:40Z",
+      "side": 1,
+      "message": "Nit: a little more precise:\n\n```suggestion\n// Test that shader interface matching does not accidentally match by name\n// when location is specified in separable programs.\n```",
+      "revId": "acdba2bd28748e587e02f3f15e572629610e1375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
