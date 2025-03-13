@@ -108,6 +108,13 @@ bool InterfaceVariablesMatch(const sh::ShaderVariable &front, const sh::ShaderVa
     // Compare names, or if shader I/O blocks, block names.
     const std::string &backName  = back.isShaderIOBlock ? back.structOrBlockName : back.name;
     const std::string &frontName = front.isShaderIOBlock ? front.structOrBlockName : front.name;
+    if (backName == frontName)
+    {
+        if (back.location != front.location)
+        {
+            return false;
+        }
+    }
     return backName == frontName;
 }
 
