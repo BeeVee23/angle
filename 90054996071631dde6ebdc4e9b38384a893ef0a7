@@ -141,6 +141,24 @@
       "message": "lgtm as well",
       "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc061afa_dd905bcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-13T19:46:09Z",
+      "side": 1,
+      "message": "I just noticed that EXT_shader_pixel_local_storage specifically calls out texture modifications for textures that are attached to the framebuffer: https://registry.khronos.org/OpenGL/extensions/EXT/EXT_shader_pixel_local_storage.txt\n\nHere we disallowed modifying PLS textures, but still allow modifying normal color attachments.\n\n@syoussefi@chromium.org would it reslove some of your render-pass-breaking concerns if we expand the restriction to anything attached to the framebuffer? Or would it still be most idea to disallow any texture modifications at all?\n\n@kbr@chromium.org as I\u0027m removing the allow list now, I\u0027m starting to think it might be a good idea to continue blocking everything explicitly called out in that spec, which would include modifications to any texture attached to the current framebuffer as an attachment.",
+      "parentUuid": "5a55ab42_e7e11fae",
+      "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
