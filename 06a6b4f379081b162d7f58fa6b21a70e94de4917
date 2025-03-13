@@ -16,6 +16,23 @@
       "message": "As this patch has been +2ed, could you help merge it? Thanks.",
       "revId": "06a6b4f379081b162d7f58fa6b21a70e94de4917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c327c6fb_d1e4360b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-03-13T06:18:53Z",
+      "side": 1,
+      "message": "Could you help submit this patch again? It seems like the previous queues failed.",
+      "revId": "06a6b4f379081b162d7f58fa6b21a70e94de4917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
