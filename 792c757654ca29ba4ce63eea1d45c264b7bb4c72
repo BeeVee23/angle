@@ -104,6 +104,24 @@
       "parentUuid": "afc820ce_0f42c3c2",
       "revId": "792c757654ca29ba4ce63eea1d45c264b7bb4c72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ec8797d_8c2c2847",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-13T12:59:07Z",
+      "side": 1,
+      "message": "\u003eSure, the function returns all zeros in such a case but it\u0027s not semantically correct because an empty range cannot have min or max values.\n\nBut that was also the previous behavior. And the min/max values were not valid unless vertexIndexCount was queried. And it wasn\u0027t, in most places.",
+      "parentUuid": "3d9a8e22_7c6bbb63",
+      "revId": "792c757654ca29ba4ce63eea1d45c264b7bb4c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
