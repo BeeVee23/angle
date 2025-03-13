@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ad45df6_056b2492",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-13T13:54:27Z",
+      "side": 1,
+      "message": "I don\u0027t know, it\u0027s kind of weird to see `mPLSBlendCache` and `mPLSColorMaskCache` in `PrivateState` because that\u0027s supposed to represent the OpenGL state; the cache is more of an implementation detail of PLS.\n\nCan we make these members live in the PLS implementation instead? Hopefully not a big logic duplication?",
+      "parentUuid": "80a532dc_49128cae",
+      "revId": "8ad38fd8701b233f5852b32953fd395f17d94de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "faa20730_607233a6",
         "filename": "src/libANGLE/State.h",
         "patchSetId": 2
