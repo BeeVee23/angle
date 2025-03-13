@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f913f669_b89665fb",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-13T17:01:25Z",
+      "side": 1,
+      "message": "Strictly speaking, this value represents the difference (plus 1) between min and max index values found in the range. It has nothing to do with the \"number of vertices\" as the comment says.\n\nCalling it `vertexRange` (and `mRange`) would be an improvement in my opinion but this could be done in a follow up.",
+      "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
