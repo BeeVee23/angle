@@ -80,6 +80,8 @@ def _InitializeAndroid(apk_path):
             logging.warning(
                 'Using app dir for external storage, may not work with chromium scripts, may require `setenforce 0`'
             )
+            logging.warning('Enabling SELinux Permissive mode.')
+            _AdbShell('setenforce 0')
             _Global.external_storage = _Global.base_dir + 'chromium_tests_root/'
     else:
         # /sdcard/ is slow (see https://crrev.com/c/3615081 for details)
@@ -232,7 +234,8 @@ def _AddRestrictedTracesJson():
         '../../src/tests/restricted_traces/*/*.json',
         'gen/trace_list.json',
     ])
-    _AdbShell('r=' + _Global.external_storage + '; tar -xf $r/t.tar -C $r/ && rm $r/t.tar')
+    _AdbShell('r=' + _Global.external_storage +
+              '; tar -xf $r/t.tar -C $r/ && rm $r/t.tar && chmod -R o+r $r/')
 
 
 def _AddDeqpFiles(suite_name):
@@ -255,7 +258,8 @@ def _AddDeqpFiles(suite_name):
         patterns.append('gen/vk_gl_cts_data/data/gles2/data/brick.png')
 
     _MakeTar(_Global.external_storage + 'deqp.tar', patterns)
-    _AdbShell('r=' + _Global.external_storage + '; tar -xf $r/deqp.tar -C $r/ && rm $r/deqp.tar')
+    _AdbShell('r=' + _Global.external_storage +
+              '; tar -xf $r/deqp.tar -C $r/ && rm $r/deqp.tar && chmod -R o+r $r/')
 
 
 def _GetDeviceApkPath():
