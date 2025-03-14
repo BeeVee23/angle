@@ -257,28 +257,47 @@ class ColorBlitUtils final : angle::NonCopyable
   private:
     struct ShaderKey
     {
-        uint32_t numColorAttachments = 0;
         int sourceTextureType        = 0;
-        bool unmultiplyAlpha         = false;
-        bool premultiplyAlpha        = false;
-        bool transformLinearToSrgb   = false;
+        uint32_t numColorAttachments : 22;
+        uint32_t unmultiplyAlpha : 1;
+        uint32_t premultiplyAlpha : 1;
+        uint32_t transformLinearToSrgb : 1;
+        ShaderKey()
+            : numColorAttachments(0),
+              unmultiplyAlpha(false),
+              premultiplyAlpha(false),
+              transformLinearToSrgb(false)
+        {}
+        ShaderKey(int sourceTextureType,
+                  uint32_t numColorAttachments,
+                  bool unpremultiplyAlpha,
+                  bool premultiplyAlpha,
+                  bool transformLinearToSrgb)
+            : sourceTextureType(sourceTextureType),
+              numColorAttachments(numColorAttachments),
+              unmultiplyAlpha(unpremultiplyAlpha != premultiplyAlpha ? unpremultiplyAlpha : false),
+              premultiplyAlpha(unpremultiplyAlpha != premultiplyAlpha ? premultiplyAlpha : false),
+              transformLinearToSrgb(transformLinearToSrgb)
+        {}
         bool operator==(const ShaderKey &other) const
         {
             return numColorAttachments == other.numColorAttachments &&
+                   sourceTextureType == other.sourceTextureType &&
                    unmultiplyAlpha == other.unmultiplyAlpha &&
                    premultiplyAlpha == other.premultiplyAlpha &&
-                   transformLinearToSrgb == other.transformLinearToSrgb &&
-                   sourceTextureType == other.sourceTextureType;
+                   transformLinearToSrgb == other.transformLinearToSrgb;
         }
         struct Hash
         {
             size_t operator()(const ShaderKey &k) const noexcept
             {
-                return angle::HashMultiple(k.numColorAttachments, k.unmultiplyAlpha,
-                                           k.premultiplyAlpha, k.sourceTextureType);
+                return angle::HashMultiple(k.numColorAttachments, k.sourceTextureType,
+                                           k.unmultiplyAlpha, k.premultiplyAlpha,
+                                           k.transformLinearToSrgb);
             }
         };
     };
+    static_assert(sizeof(ShaderKey) == 8);
     angle::Result ensureShadersInitialized(ContextMtl *ctx,
                                            const ShaderKey &key,
                                            angle::ObjCPtr<id<MTLFunction>> *fragmentShaderOut);
