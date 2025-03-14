@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94e3ad05_78c85247",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-14T18:03:39Z",
+      "side": 1,
+      "message": "Can we link to a bug for context what you\u0027re trying to do?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e20833ea_f0e3908e",
         "filename": "src/tests/py_utils/android_helper.py",
         "patchSetId": 1
@@ -38,6 +61,30 @@
       "side": 1,
       "message": "I wanted to ask if there was a good place to reset it at the end of the test. Would that be reasonable? Right now, the log line can be easy to miss and the test fails without permissive mode.",
       "parentUuid": "e20833ea_f0e3908e",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6c93b7_d6379854",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-14T18:03:39Z",
+      "side": 1,
+      "message": "Also this requires root so it would break running without root?\n\nDo you know what specifically requires you to change this setting? Maybe there\u0027s something we could do differently to avoid it?",
+      "parentUuid": "2f4325f5_83bf8857",
       "range": {
         "startLine": 84,
         "startChar": 0,
