@@ -237,6 +237,30 @@
       },
       "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5078b9f1_dafbfea0",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2025-03-14T20:08:14Z",
+      "side": 1,
+      "message": "I think `_Global.base_dir` requires root to access even if the directories have rwx permissions. In my system, that path is `/data/user/10/com.android.angle.test/`. Two tests:\n\n\n1) Fails with `tar: /data/user/10/com.android.angle.test/chromium_tests_root//t.tar: Permission denied`\n```\n@@ -235,7 +233,7 @@ def _AddRestrictedTracesJson():\n         \u0027gen/trace_list.json\u0027,\n     ])\n     _AdbShell(\u0027r\u003d\u0027 + _Global.external_storage +\n-              \u0027; tar -xf $r/t.tar -C $r/ \u0026\u0026 rm $r/t.tar \u0026\u0026 chmod -R o+r $r/\u0027)\n+              \u0027; su 10 tar -xf $r/t.tar -C $r/ \u0026\u0026 rm $r/t.tar\u0027)\n \n \n def _AddDeqpFiles(suite_name):\n@@ -259,7 +257,7 @@ def _AddDeqpFiles(suite_name):\n \n     _MakeTar(_Global.external_storage + \u0027deqp.tar\u0027, patterns)\n     _AdbShell(\u0027r\u003d\u0027 + _Global.external_storage +\n-              \u0027; tar -xf $r/deqp.tar -C $r/ \u0026\u0026 rm $r/deqp.tar \u0026\u0026 chmod -R o+r $r/\u0027)\n+              \u0027; su 10 tar -xf $r/deqp.tar -C $r/ \u0026\u0026 rm $r/deqp.tar\u0027)\n```\n\n2) \n```\n[hi on] [ssh-0] cloudtop:~/angle$ adb shell\nbrya:/ $ whoami                                                                                                                                             \nshell\nbrya:/ $ su 10\nbrya:/ $ echo $?\n0\nbrya:/ $ ls /data/user/10/\nls: /data/user/10/: Permission denied\n1|brya:/ $ ls /data/user/\nls: /data/user/: Permission denied\n1|brya:/ $ ls /data/                                                                                                                                        \nls: /data/: Permission denied\n1|brya:/ $ ls /                                                                                                                                             \nadb_keys        bugreports  data           etc              metadata  ...\n```\n\nThat said, I think what I\u0027ll do here is just make this warning more noticeable.\n\nThough when we enable these traces on devices that hit this in the lab, we\u0027ll probably need a better solution. I\u0027ll open a bug for this.",
+      "parentUuid": "0f2b4483_110cf1bd",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
