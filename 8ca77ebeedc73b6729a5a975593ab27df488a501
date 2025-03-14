@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc528fbe_67e3ab8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2025-03-14T18:14:56Z",
+      "side": 1,
+      "message": "I don\u0027t have a bug because I hit this when I was just trying to run the restricted traces on my system and hit this myself.\n\nMy system does not enable world-readable permissions by default for some reason. `tar` maintains the original permissions and uid/gid when it creates an archive so when files are deployed to a target device, the uid/gid don\u0027t exist and are not world-readable, meaning they are not accessible.",
+      "parentUuid": "94e3ad05_78c85247",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e20833ea_f0e3908e",
         "filename": "src/tests/py_utils/android_helper.py",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Also this requires root so it would break running without root?\n\nDo you know what specifically requires you to change this setting? Maybe there\u0027s something we could do differently to avoid it?",
       "parentUuid": "2f4325f5_83bf8857",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c88f5c_35d2d4b2",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2025-03-14T18:14:56Z",
+      "side": 1,
+      "message": "Line 74 checks `adb root`. The first thing I found that requires permissive mode (there may be more) is the expectations file pushed in line 350. That reaches the device with user:group root:root and permissions rw:rw:rw. Permissions are fine but to read from something owned by root, permissive mode needs to be enabled.\n\nI believe `adb push` chooses the owner and group and based on path. It seems that in multiuser mode, the path choosen maps to root:root. We could change the owner of the path recursively before the test starts and maybe that would be enough. Any suggests as to what owner/group to use? I\u0027d have to experiment.",
+      "parentUuid": "9e6c93b7_d6379854",
       "range": {
         "startLine": 84,
         "startChar": 0,
