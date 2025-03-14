@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d283cbb0_6d7cd5fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-14T18:25:03Z",
+      "side": 1,
+      "message": "LGTM from my perspective independent of what you decide based on Alexey\u0027s comment",
+      "revId": "098b04064603bb5d941152ecb3860b371d158915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
