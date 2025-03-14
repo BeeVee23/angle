@@ -195,6 +195,24 @@
       "parentUuid": "f548ba36_941600d9",
       "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb37700_2decc63d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-14T04:21:16Z",
+      "side": 1,
+      "message": "@lexa.knyazev@gmail.com you\u0027re right, ANGLE doesn\u0027t, and probably never will, use `EXT_shader_pixel_local_storage` for this extension again. No implementation will probably ever use it.\n\nI was just wondering if we could easily shape the spec in a way the didn\u0027t preclude it from being used in the future.\n\nBUT! I forgot that this is all a moot point because if you use `EXT_shader_pixel_local_storage`, `MAX_COLOR_ATTACHMENTS_WITH_PIXEL_LOCAL_STORAGE` has to be zero, meaning, there will be no textures attached and modifying a texture attached to the framebuffer is impossible.\n\nI will, however, block the other functions it calls out when I remove the allow list -- `glFlush`, `glFinish`, and `glClientWaitSync`.",
+      "parentUuid": "2c3ac221_086c17b9",
+      "revId": "90054996071631dde6ebdc4e9b38384a893ef0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
