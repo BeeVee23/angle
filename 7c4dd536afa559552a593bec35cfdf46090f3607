@@ -70,6 +70,24 @@
       "parentUuid": "c2eb5e25_6f126fd3",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1659b8_eb81d7a6",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-14T20:29:05Z",
+      "side": 1,
+      "message": "\u003e If we still have to keep it, we should try to limit its scope\n\nI think that limiting scope is not necessary, since it is not expected that some application will really query surface size from the other thread.\n\n\u003e I guess, we can put independent mutex lock into `deferAcquireNextImage()` and `invalidateSwapchain()`.\n\nI can\u0027t. It will be a dead lock because `doDeferredAcquireNextImage()` locks `mSizeMutex`, calls `prepareSwapchainForAcquireNextImage()` which calls `invalidateSwapchain()`.\n\nI\u0027m afraid that I may add bugs trying to fix this mutex problem. Hate to do changes last minute after spending many hours thinking every detail. It is safer to have larger mutex scope than many little scopes.",
+      "parentUuid": "737b54f0_5c0527a2",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
