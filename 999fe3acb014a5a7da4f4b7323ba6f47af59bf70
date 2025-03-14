@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd8b42e_b5e57828",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 5315,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-14T19:23:38Z",
+      "side": 1,
+      "message": "👍 Yes, we are in agreement about all of that. Follow up is good.",
+      "parentUuid": "cb8c150c_be2d65b5",
+      "revId": "999fe3acb014a5a7da4f4b7323ba6f47af59bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eb6f2da_fc1e86ea",
@@ -186,6 +204,30 @@
       "side": 1,
       "message": "Inverted `perFrameWindowSizeQuery` logic. Only disable for NVIDIA/X11 (until the next CL).",
       "parentUuid": "34ab8c63_1ad8c522",
+      "range": {
+        "startLine": 5318,
+        "startChar": 0,
+        "endLine": 5320,
+        "endChar": 72
+      },
+      "revId": "999fe3acb014a5a7da4f4b7323ba6f47af59bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa761ce3_a679da81",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 5320,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-14T19:23:38Z",
+      "side": 1,
+      "message": "\u003e So I\u0027m confused. Why you suggest enabling perFrameWindowSizeQuery for \"Linux/Nvidia/X\" and not for \"windows/Intel\".\n\nThansk for the info. I didn\u0027t want it disabled on Intel/windows, I just didn\u0027t know if it\u0027s a bug workaround (so we _have to_ disable it), or just optimization. Since it\u0027s an optimization on a single platform (that we also don\u0027t care much about), I\u0027d totally be happy to see the flag universally enabled (and deleted).\n\nAll good 😊",
+      "parentUuid": "5f69d587_5e5e99a7",
       "range": {
         "startLine": 5318,
         "startChar": 0,
