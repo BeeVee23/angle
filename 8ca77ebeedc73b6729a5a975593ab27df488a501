@@ -285,6 +285,30 @@
       },
       "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479e22cf_cd6a554b",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2025-03-14T20:20:04Z",
+      "side": 1,
+      "message": "I\u0027m thinking about adding selinux rules that avoid enabling permissive. I\u0027ll share more in the future bug.",
+      "parentUuid": "61725d99_1a29e287",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
