@@ -22,6 +22,30 @@
       },
       "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4325f5_83bf8857",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2025-03-14T17:56:49Z",
+      "side": 1,
+      "message": "I wanted to ask if there was a good place to reset it at the end of the test. Would that be reasonable? Right now, the log line can be easy to miss and the test fails without permissive mode.",
+      "parentUuid": "e20833ea_f0e3908e",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
