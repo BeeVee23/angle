@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20833ea_f0e3908e",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-03-14T17:53:39Z",
+      "side": 1,
+      "message": "We can\u0027t do this because it affects all tests running on the device.  Has to be handled locally.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
