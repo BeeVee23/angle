@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e1b6b39_2a0788f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-14T18:42:11Z",
+      "side": 1,
+      "message": "Fair enough, but let\u0027s file a bug and link it here before landing CL, to ensure context doesn\u0027t get lost in CL threads.\n\nHave you tried playing around with `tar` flags to avoid preserving permissions?",
+      "parentUuid": "bc528fbe_67e3ab8c",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e20833ea_f0e3908e",
         "filename": "src/tests/py_utils/android_helper.py",
         "patchSetId": 1
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Line 74 checks `adb root`. The first thing I found that requires permissive mode (there may be more) is the expectations file pushed in line 350. That reaches the device with user:group root:root and permissions rw:rw:rw. Permissions are fine but to read from something owned by root, permissive mode needs to be enabled.\n\nI believe `adb push` chooses the owner and group and based on path. It seems that in multiuser mode, the path choosen maps to root:root. We could change the owner of the path recursively before the test starts and maybe that would be enough. Any suggests as to what owner/group to use? I\u0027d have to experiment.",
       "parentUuid": "9e6c93b7_d6379854",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504e865a_22cd908b",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-14T18:42:11Z",
+      "side": 1,
+      "message": "I haven\u0027t looked into the multiuser case but maybe `run-as com.android.angle.test` could help (already used in a few places by this script). Also maybe `adb shell su {user} ...`, and if nothing works maybe we could do `adb exec-in` with stdin redirect instead of a push.\n\nI wish we knew the \"right\" way to do this.. but yes this is often based on trying things until something works. Moving files to a different location would be a possibility if that simplifies the logic.",
+      "parentUuid": "57c88f5c_35d2d4b2",
       "range": {
         "startLine": 84,
         "startChar": 0,
