@@ -63,6 +63,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a0a540_eccbe7bb",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-14T22:23:46Z",
+      "side": 1,
+      "message": "Now that we\u0027re using `BlendStateExt::ColorMaskStorage::GetValueIndexed`, that does the assert for us.",
+      "parentUuid": "030f14d0_a2bd51dc",
+      "revId": "a63b4341fa2732307a3161720f9596f2c0c54d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbcd8e6c_2b0b66c5",
@@ -76,6 +94,24 @@
       "writtenOn": "2025-03-14T19:17:34Z",
       "side": 1,
       "message": "Consider using the same type as in `BlendStateExt`.",
+      "revId": "a63b4341fa2732307a3161720f9596f2c0c54d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65eb991_c81af0dd",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-14T22:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbcd8e6c_2b0b66c5",
       "revId": "a63b4341fa2732307a3161720f9596f2c0c54d06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

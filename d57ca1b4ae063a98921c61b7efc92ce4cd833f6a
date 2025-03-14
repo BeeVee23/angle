@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8783a8ea_87d5949c",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-14T22:23:46Z",
+      "side": 1,
+      "message": "I added these ifs. Let me know if you think they\u0027re overkill.",
+      "revId": "d57ca1b4ae063a98921c61b7efc92ce4cd833f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
