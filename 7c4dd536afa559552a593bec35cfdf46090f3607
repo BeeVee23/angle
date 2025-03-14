@@ -52,6 +52,24 @@
       "parentUuid": "d6a10047_16f5fa7a",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737b54f0_5c0527a2",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-14T20:13:41Z",
+      "side": 1,
+      "message": "\u003e I do wish it could be simplified further though, like, shouldn\u0027t that flag be more or less equal to ANI not being acquired or something along those lines? That is, if per-frame query is not done, it feels like size should be always resolved at around ANI time, so you might not need a bool to track it.\n\nYou are right. The `mIsSurfaceSizeResolved` bool is not required.\n\nI attempted to remove it, but the code was becoming more complex. Also the bool was atomic originally.\n\nHowever, bool is not the problem. Without the bool, we need to check for `mSwapchain`, `mAcquireOperation.state`, and `mAcquireOperation.unlockedAcquireResult.result`. So we still need the same mutex lock.\n\nUntil `avoidInvisibleWindowSwapchainRecreate` feature, `mSwapchain` was not checked in the `getUserExtentsImpl()` and I had atomic `mIsSurfaceSizeResolved` so we do need to take a mutex lock.\n\nBut let me think more. Maybe we do not need to access `mSwapchain` (because the per-frame query feature is removed). Or maybe we can change `mIsSurfaceSizeResolved` into atomic enum.\n\nRegardless, mutex lock in the `doDeferredAcquireNextImage()` and in `prepareSwap()` is still required.",
+      "parentUuid": "c2eb5e25_6f126fd3",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
