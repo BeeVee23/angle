@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77f470df_075c9cb3",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-14T07:15:21Z",
+      "side": 1,
+      "message": "I moved it back to the header to wrap up with Alexey\u0027s suggestions, but I\u0027m totally open to figuring out how to move this logic somewhere else if `PrivateState` isn\u0027t the right home for it.",
+      "parentUuid": "9eb6de1f_108e2dcd",
+      "revId": "8ad38fd8701b233f5852b32953fd395f17d94de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "faa20730_607233a6",
         "filename": "src/libANGLE/State.h",
         "patchSetId": 2
