@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f386a8f4_1472e4b2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 5303,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-14T16:33:08Z",
+      "side": 1,
+      "message": "\u003e ANI is not required to return OOD on size change and evidently no one does.\n\nSame goes for the present, as far as I know)\n\nOOD is returned if further ANI/present is not possible, which is platform dependent.\n\nThe `isAcquireOutOfDateConsistent ` is placeholder for platforms that happens to return OOD from ANI if size changes. It must be used in `surfaceSizeResolvedAtAcquire` feature initialization. Without this bool, `surfaceSizeResolvedAtAcquire \u003d\u003d perFrameWindowSizeQuery`.\n\nIt was actually [enabled for Pixel4](https://chromium-review.googlesource.com/c/angle/angle/+/6300645/3..4/src/libANGLE/renderer/vulkan/vk_renderer.cpp), until I tested with different surface formats and found that the OOD was because `ANativeWindow_setBuffersGeometry()` was resetting the format (fixed here: https://chromium-review.googlesource.com/c/angle/angle/+/6322789).\n\nI will remove the bool, since we agree that `surfaceSizeResolvedAtAcquire` should be also removed.",
+      "parentUuid": "efddff3a_59875fe1",
+      "revId": "999fe3acb014a5a7da4f4b7323ba6f47af59bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da526a23_7a6e621a",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 34
@@ -55,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec3e0338_b11eb83d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 5315,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-14T16:33:08Z",
+      "side": 1,
+      "message": "\u003e Is this a bug workaround or an optimization? \n\nOptimization (possibly premature).\n\nHere: https://issues.angleproject.org/action/issues/397848903/attachments/63534235?download\u003dfalse\n\nAll platforms except NVIDIA X11 on the local PC2 has `\"before ANI\"` behavior if enable `perFrameWindowSizeQuery`. Without the feature, on platforms with consistent OOD from present, behavior will be `\"after swap\"`.\n\nMy point was to show that `perFrameWindowSizeQuery` is required for most cases to fix bugs.\n\nBecause of the above I was expecting that you suggest to enable the feature on all platforms (for robust and consistent behavior across platforms) and maybe even remove the feature (for code simplicity). It is just seeing it in the code and in test results is a lot clear than if I just described you the problem without tests and code changes in the first place.\n\n\u003e At which point by the way `surfaceSizeResolvedAtAcquire` becomes unnecessary too (and more code can be simplified).\n\nThis was also my plan.\n\nThe code was to demonstrate the problem and complexity for better understanding of why `perFrameWindowSizeQuery` should be enabled on all platforms. A lot of things can go wrong if not enable the feature.\n\n\u003e If this works for Intel/windows, it might be best to land your next CL first (if it\u0027s not too much trouble to reorder), so that instead of adding a feature in this CL, we can just remove `perFrameWindowSizeQuery` instead.\n\nReorder is complicated. `avoidInvisibleWindowSwapchainRecreate` touches code that was added in this CL. If reorder, `avoidInvisibleWindowSwapchainRecreate` will be split in two commits.\n\n\u003e If reordering the CLs is complicated, we could also possibly land them in the same order, then follow up with a change that removes the two features.\n\nThis is better.\n\nI can remove (not add) `surfaceSizeResolvedAtAcquire` feature here and enable `perFrameWindowSizeQuery` on all platforms except on NVIDIA X11 because of the bug.\n\nThen in the follow up remove the `perFrameWindowSizeQuery` feature.",
+      "parentUuid": "f99bee87_aa747fba",
+      "revId": "999fe3acb014a5a7da4f4b7323ba6f47af59bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5eb6f2da_fc1e86ea",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 34
@@ -66,6 +102,30 @@
       "writtenOn": "2025-03-14T15:14:57Z",
       "side": 1,
       "message": "Since we\u0027re moving towards enabling `perFrameWindowSizeQuery` unconditionally:\n\n* Can we not exclude swiftshader? Even if it doesn\u0027t strictly need it, perf doesn\u0027t matter so much on it and one added query per frame won\u0027t hurt.\n* You can invert the logic to only mention where this is disabled (basically Linux/Nvidia/X and windows/Intel), where the next change removes one of the two cases and it becomes a simple case of skipping it for windows/Intel.",
+      "range": {
+        "startLine": 5318,
+        "startChar": 0,
+        "endLine": 5320,
+        "endChar": 72
+      },
+      "revId": "999fe3acb014a5a7da4f4b7323ba6f47af59bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ab8c63_1ad8c522",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 5320,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-14T16:33:08Z",
+      "side": 1,
+      "message": "\u003e Can we not exclude swiftshader?\n\nYes.\n\nPlease look at the [test results](https://issues.angleproject.org/action/issues/397848903/attachments/63534235?download\u003dfalse).\n\nOn swiftshader:\n- `perFrameWindowSizeQuery \u003d false` -\u003e `\"after swap\"`\n- `perFrameWindowSizeQuery \u003d true` -\u003e `\"before ANI\"`\n\nAnd I have a personal question, why for so long it was OK to have `\"after swap\"` behavior and currently OK to have this behavior on D3D, and not was not OK in [my previous CL](https://chromium-review.googlesource.com/c/angle/angle/+/6203063) where I wanted to make all platforms to have `\"after swap\"` behavior? About: \"There\u0027s one wrinkle we should pay attention to.\"\n\nAlso, why it was OK to merge [this change](https://chromium-review.googlesource.com/c/angle/angle/+/6158264), which was moving towards `\"after swap\"` behavior? I just continued moving in that direction.\n\n\u003e You can invert the logic to only mention where this is disabled (basically Linux/Nvidia/X and windows/Intel), \n\nI was going to do this.\n\nHowever, we need to also enable it for \"windows/Intel\".\n\n\"windows/Intel\"\n- `perFrameWindowSizeQuery \u003d false` -\u003e `\"after swap\"`\n- `perFrameWindowSizeQuery \u003d true` -\u003e `\"before ANI\"`\n\n\"Linux/Nvidia/X\"\n- window visiblw\n  - `perFrameWindowSizeQuery \u003d false` -\u003e `\"after swap\"`\n  - `perFrameWindowSizeQuery \u003d true` -\u003e `\"before ANI\"`\n- window NOT visible\n  - `perFrameWindowSizeQuery \u003d false` -\u003e `\"ignore\"`\n  - `perFrameWindowSizeQuery \u003d true` -\u003e `\"FAIL\"`\n\nAbove results are from the [same table](https://issues.angleproject.org/action/issues/397848903/attachments/63534235?download\u003dfalse).\n\nSo the question is. Is it OK to have `\"after swap\"`?\nIf yes - we can skip enabling `perFrameWindowSizeQuery`.\n\nSo NVIDIA/X11 has `\"after swap\"` when window is visible. If it is OK, then we can simply disable `perFrameWindowSizeQuery`. In which case - no need to implement `avoidInvisibleWindowSwapchainRecreate` feature in the next CL.\n\nWe only need to enable `perFrameWindowSizeQuery` on NVIDIA/X11 to have `\"before ANI\"` behavior. But in this case, we need `avoidInvisibleWindowSwapchainRecreate` workaround.\n\nRegardless, NVIDIA/X11 will have `\"ignore\"` behavior if window is **not** visible.\n\nSo I\u0027m confused. Why you suggest enabling `perFrameWindowSizeQuery` for \"Linux/Nvidia/X\" and not for \"windows/Intel\".\n\nIf you think that there is a problem enabling the feature on \"windows/Intel\" - there is no problem (it is visible in the result table).\n\nTherefore, we can do as I already wrote in the first comment:\n\u003eI can remove (not add) surfaceSizeResolvedAtAcquire feature here and enable perFrameWindowSizeQuery on all platforms except on NVIDIA X11 because of the bug.\n\n\u003eThen in the follow up remove the perFrameWindowSizeQuery feature.",
+      "parentUuid": "5eb6f2da_fc1e86ea",
       "range": {
         "startLine": 5318,
         "startChar": 0,
