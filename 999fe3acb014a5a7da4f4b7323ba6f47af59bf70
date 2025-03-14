@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f99bee87_aa747fba",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 5315,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-14T15:17:17Z",
+      "side": 1,
+      "message": "At which point by the way `surfaceSizeResolvedAtAcquire` becomes unnecessary too (and more code can be simplified).\n\nIf this works for Intel/windows, it might be best to land your next CL first (if it\u0027s not too much trouble to reorder), so that instead of adding a feature in this CL, we can just remove `perFrameWindowSizeQuery` instead.\n\nIf reordering the CLs is complicated, we could also possibly land them in the same order, then follow up with a change that removes the two features.",
+      "parentUuid": "da526a23_7a6e621a",
+      "revId": "999fe3acb014a5a7da4f4b7323ba6f47af59bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5eb6f2da_fc1e86ea",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 34
