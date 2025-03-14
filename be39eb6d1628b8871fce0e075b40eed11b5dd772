@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5cb1749_87a2bc60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-14T19:56:15Z",
+      "side": 1,
+      "message": "LGTM, but the code needs to move",
+      "revId": "be39eb6d1628b8871fce0e075b40eed11b5dd772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e602167d_0bedb584",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-14T19:56:15Z",
+      "side": 1,
+      "message": "We have `Context.inl.h` for these inline functions.",
+      "revId": "be39eb6d1628b8871fce0e075b40eed11b5dd772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
