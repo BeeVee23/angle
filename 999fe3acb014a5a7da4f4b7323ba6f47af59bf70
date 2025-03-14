@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efddff3a_59875fe1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 5303,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-14T15:14:57Z",
+      "side": 1,
+      "message": "Since this is always `false`, maybe just remove it. ANI is not required to return OOD on size change and evidently no one does.",
+      "revId": "999fe3acb014a5a7da4f4b7323ba6f47af59bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da526a23_7a6e621a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 5315,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-14T15:14:57Z",
+      "side": 1,
+      "message": "Is this a bug workaround or an optimization? If `perFrameWindowSizeQuery` _works_ on Intel/windows, my preference is to enable it even if it doesn\u0027t really need it.\n\nIf we can converge to `perFrameWindowSizeQuery` being unconditionally enabled, we can remove the feature basically and simplify the code.",
+      "revId": "999fe3acb014a5a7da4f4b7323ba6f47af59bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb6f2da_fc1e86ea",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 34
+      },
+      "lineNbr": 5320,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-14T15:14:57Z",
+      "side": 1,
+      "message": "Since we\u0027re moving towards enabling `perFrameWindowSizeQuery` unconditionally:\n\n* Can we not exclude swiftshader? Even if it doesn\u0027t strictly need it, perf doesn\u0027t matter so much on it and one added query per frame won\u0027t hurt.\n* You can invert the logic to only mention where this is disabled (basically Linux/Nvidia/X and windows/Intel), where the next change removes one of the two cases and it becomes a simple case of skipping it for windows/Intel.",
+      "range": {
+        "startLine": 5318,
+        "startChar": 0,
+        "endLine": 5320,
+        "endChar": 72
+      },
+      "revId": "999fe3acb014a5a7da4f4b7323ba6f47af59bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
