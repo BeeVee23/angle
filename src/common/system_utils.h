@@ -67,6 +67,10 @@ uint64_t GetCurrentThreadUniqueId();
 ThreadId GetCurrentThreadId();
 // Returns id that does not represent a thread.
 ThreadId InvalidThreadId();
+// Assign a name string to the current thread
+void SetCurrentThreadName(const char *name);
+// Assign thread priority of threadToAdjust to match current calling thread's priority.
+int SetThreadPriorityMatchCurrentThread(std::thread *threadToAdjust);
 
 // Run an application and get the output.  Gets a nullptr-terminated set of args to execute the
 // application with, and returns the stdout and stderr outputs as well as the exit code.
@@ -255,8 +259,6 @@ ANGLE_INLINE ThreadId InvalidThreadId()
     return ThreadId();
 }
 #endif
-
-void SetCurrentThreadName(const char *name);
 }  // namespace angle
 
 #endif  // COMMON_SYSTEM_UTILS_H_

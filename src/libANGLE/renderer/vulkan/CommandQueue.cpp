@@ -429,7 +429,8 @@ angle::Result CleanUpThread::processTasksImpl(bool *exitThread)
 angle::Result CleanUpThread::init()
 {
     mTaskThread = std::thread(&CleanUpThread::processTasks, this);
-
+    int retVal  = angle::SetThreadPriorityMatchCurrentThread(&mTaskThread);
+    ASSERT(retVal != -1);
     return angle::Result::Continue;
 }
 

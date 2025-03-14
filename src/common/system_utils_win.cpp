@@ -300,4 +300,9 @@ void SetCurrentThreadName(const char *name)
 {
     // Not implemented
 }
+int SetThreadPriorityMatchCurrentThread(std::thread *threadToAdjust)
+{
+    // Not implemented
+    return 0;
+}
 }  // namespace angle

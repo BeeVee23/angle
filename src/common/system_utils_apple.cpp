@@ -61,4 +61,22 @@ void SetCurrentThreadName(const char *name)
 {
     pthread_setname_np(name);
 }
+
+int SetThreadPriorityMatchCurrentThread(std::thread *threadToAdjust)
+{
+    struct sched_param param_src;
+    int policy;
+    if (pthread_getschedparam(pthread_self(), &policy, &param_src) != 0)
+    {
+        return -1;
+    }
+
+    struct sched_param param_dst;
+    param_dst.sched_priority = param_src.sched_priority;
+    if (pthread_setschedparam(threadToAdjust->native_handle(), policy, &param_dst) != 0)
+    {
+        return -1;
+    }
+    return 0;
+}
 }  // namespace angle
