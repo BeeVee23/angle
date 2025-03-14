@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd8247b1_82d90d50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2025-03-14T21:05:56Z",
+      "side": 1,
+      "message": "I fixed it locally but can\u0027t seem to upload -_-\n\nAny tips? Not sure what this is about.\n\n```\n[hi on] [ssh-0] cloudtop:~/angle$ git cl upload\nProcessing 1 commit...\nRunning presubmit upload checks on branch fix_permissions ...\n** Presubmit ERRORS: 1 **\nIncorrect bug tag \"403616641\".\n\nAcceptable bugtags:\n    project:bugnumber - where project is one of (angleproject, chromium, dawn, fuchsia, skia, swiftshader, tint)\n    b/bugnumber - for Buganizer/IssueTracker bugs\n\n\nPresubmit checks took 4.9s to calculate.\nThere were presubmit errors.\n```",
+      "parentUuid": "45967c89_fdd6d649",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "2443ae2b57d66ebdfdd55006335342d0c8b7a369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2865b25e_c761cb55",
         "filename": "src/tests/py_utils/android_helper.py",
         "patchSetId": 2
@@ -157,6 +181,30 @@
       "side": 1,
       "message": "Oh actually, one more thing - sorry if you said earlier and I missed - does `run-as com.android.angle.test tar ...` run into the same issue? That one shouldn\u0027t be creating files as root?..",
       "parentUuid": "e733f90d_66d391b5",
+      "range": {
+        "startLine": 236,
+        "startChar": 56,
+        "endLine": 236,
+        "endChar": 75
+      },
+      "revId": "2443ae2b57d66ebdfdd55006335342d0c8b7a369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4818c6_a6f95387",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2025-03-14T21:05:56Z",
+      "side": 1,
+      "message": "It hit a permission issue also. I hadn\u0027t mentioned it but it\u0027s the same as when I tried `su 10 tar ...`",
+      "parentUuid": "313474cb_ce4ba66d",
       "range": {
         "startLine": 236,
         "startChar": 56,
