@@ -34,6 +34,24 @@
       "parentUuid": "d6a10047_16f5fa7a",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2eb5e25_6f126fd3",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-14T20:03:38Z",
+      "side": 1,
+      "message": "\u003e Will `mSizeMutex` go away after removing the per frame query feature?\n\nNo. We are only removing the feature, while keeping the code as if the feature is always enabled.\n\n\u003e It\u0027s hard to reason about it now, it\u0027s protecting something that\u0027s not visible in the same scope as the lock.\n\nWhat `mSizeMutex` is protecting and why is described in the comment for the mutex. \n\nI guess, we can put independent mutex lock into `deferAcquireNextImage()` and `invalidateSwapchain()`.\n\n`invalidateSwapchain()` is not called each frame, so it should be OK to have redundant locking in this case.\n\n\u003e If we still have to keep it, we should try to limit its scope (now or after refactor). Like \"lock and set width/height\" in a small section, or \"lock and cache width/height\". I realize mIsSurfaceSizeResolved makes it more complicated right now.\n\nIt was this way before as you suggesting, but it does not fix the race condition.\n\nAlso there was not mutex here and `mIsSurfaceSizeResolved` was atomic to allow reset it in the thread. However, after `avoidInvisibleWindowSwapchainRecreate` we now also need to protect `mSwapchain`. After this I changed atomic to regular bool and added the mutex lock around these methods.\n\nThread that query `EGL_WIDTH`/`EGL_HEIGHT` must not go to `getUserExtentsImpl()` path, while we are in the middle of image acquire, which may cause swapchain recreate.\n\nPossible situation:\n- Thread 1: calls `doDeferredAcquireNextImage()`\n- Thread 1: calls `prepareSwapchainForAcquireNextImage()`\n- Thread 1: calls `queryAndAdjustSurfaceCaps()` and **stores the result**.\n- Thread 2: resizes the window.\n- Thread 2: calls `getUserWidth()`\n- Thread 2: calls `getUserExtentsImpl()` since `mIsSurfaceSizeResolved \u003d\u003d false`.\n- Thread 2: returns **new window size** in the size query - **the problem**\n- Thread 1: calls `recreateSwapchain()` with **old window sizes**\n- Thread 1: calls `doDeferredAcquireNextImageWithUsableSwapchain()`\n- Thread 1: calls `AcquireNextImageUnlocked()`\n- Thread 1: sets `mIsSurfaceSizeResolved \u003d true`\n- Thread 2: calls `getUserWidth()`\n- Thread 2: calls `getWidth()` since `mIsSurfaceSizeResolved \u003d\u003d true`.\n- Thread 2: returns **old window size** in the size query\n\nAbove may be not the only problematic scenario.",
+      "parentUuid": "d6a10047_16f5fa7a",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
