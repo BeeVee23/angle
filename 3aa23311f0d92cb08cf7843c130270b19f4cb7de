@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cedf342_c7121044",
+        "filename": "src/common/mathutil.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-14T15:16:25Z",
+      "side": 1,
+      "message": "End() is intended to be inclusive. Fixed.",
+      "parentUuid": "57c8afca_2f0dce6c",
+      "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f913f669_b89665fb",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-14T14:21:01Z",
       "side": 1,
       "message": "Some more corner cases (though I guess some of them are tested below too)\n\n```suggestion\n    EXPECT_EQ(ComputeIndexRange(b, vertices1, 15, false), gl::IndexRange(1, 255));\n    EXPECT_EQ(ComputeIndexRange(b, vertices1 + 9, 3, false), gl::IndexRange(255, 255));\n    EXPECT_EQ(ComputeIndexRange(b, vertices1 + 9, 3, true), gl::IndexRange());\n    EXPECT_EQ(ComputeIndexRange(b, vertices1 + 9, 4, false), gl::IndexRange(9, 255));\n    EXPECT_EQ(ComputeIndexRange(b, vertices1 + 9, 4, true), gl::IndexRange(9, 9));\n    EXPECT_EQ(ComputeIndexRange(b, vertices1 + 8, 4, false), gl::IndexRange(10, 255));\n    EXPECT_EQ(ComputeIndexRange(b, vertices1 + 8, 4, true), gl::IndexRange(10, 10));\n```",
+      "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d0a37f_e3b4ae16",
+        "filename": "src/common/utilities_unittest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-14T15:16:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a4f208b_0f706063",
       "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
