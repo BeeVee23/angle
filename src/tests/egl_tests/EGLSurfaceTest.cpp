@@ -3731,6 +3731,57 @@ TEST_P(EGLSurfaceTest, ResizeAfterDraw)
     }
 }
 
+// Tests window surface resize using large window sizes.
+TEST_P(EGLSurfaceTest, ResizeLargeWindow)
+{
+    // http://anglebug.com/42263074
+    ANGLE_SKIP_TEST_IF(IsLinux() && IsARM());
+
+    constexpr size_t kSizeCount = 2;
+    constexpr std::array<int, kSizeCount> kWidths{1079, 999};
+    constexpr std::array<int, kSizeCount> kHeights{999, 1079};
+
+    // Necessary for some platforms (NVIDIA on Linux) if there is no per-frame window size query.
+    setWindowVisible(mOSWindow, true);
+
+    initializeDisplay();
+    initializeSurfaceWithDefaultConfig(true);
+    initializeMainContext();
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext);
+    ASSERT_EGL_SUCCESS();
+
+    for (size_t i = 0; i < kSizeCount; ++i)
+    {
+        // Resize before swap.
+        mOSWindow->resize(kWidths[i], kHeights[i]);
+
+        // Swap must resize the surface if it is not already resized.
+        eglSwapBuffers(mDisplay, mWindowSurface);
+        ASSERT_EGL_SUCCESS();
+
+        // A warm-up draw in order to acquire the back buffer image before size query.
+        glEnable(GL_SCISSOR_TEST);
+        glScissor(1, 1, 1, 1);
+        glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+        EXPECT_GL_NO_ERROR();
+
+        EGLint height = 0;
+        EGLint width  = 0;
+
+        // Surface must have window size after swap and draw.
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+        ASSERT_EGL_SUCCESS();
+        EXPECT_EQ(width, kWidths[i]);
+        EXPECT_EQ(height, kHeights[i]);
+
+        // Actual buffer size must match the reported size.
+        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, width, height), 0);
+    }
+}
 }  // anonymous namespace
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EGLSingleBufferTest);
