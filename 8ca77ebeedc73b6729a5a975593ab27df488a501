@@ -189,6 +189,30 @@
       },
       "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c177ca_393b61d0",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2025-03-14T19:32:11Z",
+      "side": 1,
+      "message": "I think we need root to access `_Global.base_dir` in the multiuser case. (At least I get permission denied when I try to access the path without root.) Maybe that\u0027s why `_Global.has_adb_root` is there? I\u0027m not very familiar with the code or its history.\n\nIf we indeed need root to access that location, I\u0027m not sure we can do away without permissive mode without changing the base dir altogether. If we keep the base dir as is, I\u0027d like to go with enabling permissive mode as I\u0027ve done but disabling it at the end of the test. I just need to know where to do that.\n\nI\u0027m happy to fork that off into it\u0027s own CL for ease of revert if that makes it better, too.",
+      "parentUuid": "504e865a_22cd908b",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
