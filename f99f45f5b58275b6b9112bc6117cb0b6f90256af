@@ -34,6 +34,24 @@
       "parentUuid": "b815a795_ca77548c",
       "revId": "f99f45f5b58275b6b9112bc6117cb0b6f90256af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d2a4f6_51481893",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-14T17:32:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75c3b9a0_4b94d2cd",
+      "revId": "f99f45f5b58275b6b9112bc6117cb0b6f90256af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
