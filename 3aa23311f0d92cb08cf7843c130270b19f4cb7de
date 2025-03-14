@@ -39,6 +39,30 @@
       },
       "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b038c340_4ffbf418",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-14T07:07:24Z",
+      "side": 1,
+      "message": "```\nANGLE_INLINE bool ValidateDrawAttribs(const Context *context,\n                                      angle::EntryPoint entryPoint,\n                                      int64_t maxVertex)\n{\n    // For non-instanced attributes, the maximum vertex must be accessible in the attribute buffers.\n    // For instanced attributes, in non-instanced draw calls only attribute 0 is accessed.  In\n    // instanced draw calls, the instance limit is checked in ValidateDrawInstancedAttribs.\n    if (maxVertex \u003e\u003d context-\u003egetStateCache().getNonInstancedVertexElementLimit() ||\n        context-\u003egetStateCache().getInstancedVertexElementLimit() \u003c 1)\n    {\n        RecordDrawAttribsError(context, entryPoint);\n        return false;\n    }\n``` \n    \n\n\nThe previous call was incorrect when the indexRange was empty. It didn\u0027t check for emptyness, so the range was 0,0, indicating that vertex index 0 was used, when in reality it was not used and maybe not even referenced by the call.\n\nI suppose the question is that whether `context-\u003egetStateCache().getInstancedVertexElementLimit() \u003c 1` should error out?",
+      "parentUuid": "d9442324_8eab750e",
+      "range": {
+        "startLine": 1322,
+        "startChar": 0,
+        "endLine": 1326,
+        "endChar": 9
+      },
+      "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
