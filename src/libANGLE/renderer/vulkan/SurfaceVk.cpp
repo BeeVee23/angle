@@ -527,7 +527,7 @@ void AcquireNextImageUnlocked(VkDevice device,
                               std::atomic<impl::SurfaceSizeState> *sizeState)
 {
     ASSERT(acquire->state == impl::ImageAcquireState::Unacquired);
-    ASSERT(*sizeState != impl::SurfaceSizeState::InvalidSwapchain);
+    ASSERT(*sizeState == impl::SurfaceSizeState::Unresolved);
     ASSERT(swapchain != VK_NULL_HANDLE);
 
     impl::UnlockedAcquireData *data     = &acquire->unlockedAcquireData;
@@ -545,15 +545,6 @@ void AcquireNextImageUnlocked(VkDevice device,
     if (!IsImageAcquireFailed(result->result))
     {
         SetSizeState(sizeState, impl::SurfaceSizeState::Resolved);
-    }
-    else if (GetSizeState(*sizeState) == impl::SurfaceSizeState::Resolved)
-    {
-        WARN() << "vkAcquireNextImageKHR() failed: " << VulkanResultString(result->result);
-        WARN() << "Mark surface size unresolved."
-               << (result->result == VK_ERROR_OUT_OF_DATE_KHR
-                       ? " Consider enabling perFrameWindowSizeQuery."
-                       : "");
-        SetSizeState(sizeState, impl::SurfaceSizeState::Unresolved);
     }
 
     // Result processing will be done later in the same thread.
@@ -1874,16 +1865,8 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
     // Assign swapchain after all initialization is finished.
     mSwapchain = newSwapChain;
 
-    if (renderer->getFeatures().perFrameWindowSizeQuery.enabled)
-    {
-        // Swapchain is now valid, but size is still unresolved until acquire next image.
-        setSizeState(SurfaceSizeState::Unresolved);
-    }
-    else
-    {
-        // When feature is disabled, size is resolved as long the swapchain is valid.
-        setSizeState(SurfaceSizeState::Resolved);
-    }
+    // Swapchain is now valid, but size is still unresolved until acquire next image.
+    setSizeState(SurfaceSizeState::Unresolved);
 
     context->getPerfCounters().swapchainCreate++;
 
@@ -2044,21 +2027,17 @@ void WindowSurfaceVk::checkForOutOfDateSwapchain(vk::Renderer *renderer, bool pr
 angle::Result WindowSurfaceVk::prepareSwapchainForAcquireNextImage(vk::ErrorContext *context)
 {
     ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
-    ASSERT(context->getFeatures().perFrameWindowSizeQuery.enabled ||
-           !context->getFeatures().avoidInvisibleWindowSwapchainRecreate.enabled);
 
     vk::Renderer *renderer = context->getRenderer();
 
     const bool isSwapchainValid = (mSwapchain != VK_NULL_HANDLE);
 
-    if (isSwapchainValid && (!renderer->getFeatures().perFrameWindowSizeQuery.enabled ||
-                             skipAcquireNextSwapchainImageForSharedPresentMode()))
+    if (isSwapchainValid && skipAcquireNextSwapchainImageForSharedPresentMode())
     {
-        // If feature is disabled or image is already acquired in shared present mode, early out.
+        // If image is already acquired in shared present mode, early out.
         ASSERT(mSizeState == SurfaceSizeState::Resolved);
         return angle::Result::Continue;
     }
-    ASSERT(renderer->getFeatures().perFrameWindowSizeQuery.enabled || !isSwapchainValid);
     ASSERT(mSizeState != SurfaceSizeState::Resolved);
 
     // Get the latest surface capabilities.  Also update the compatible present modes if recreate
@@ -2070,7 +2049,7 @@ angle::Result WindowSurfaceVk::prepareSwapchainForAcquireNextImage(vk::ErrorCont
 
     const uint32_t minImageCount = GetMinImageCount(renderer, surfaceCaps, mSwapchainPresentMode);
 
-    if (renderer->getFeatures().perFrameWindowSizeQuery.enabled && isSwapchainValid)
+    if (isSwapchainValid)
     {
         // This device generates neither VK_ERROR_OUT_OF_DATE_KHR nor VK_SUBOPTIMAL_KHR.  Check for
         // whether the size and/or rotation have changed since the swapchain was created.
@@ -2867,7 +2846,7 @@ void WindowSurfaceVk::deferAcquireNextImage(vk::Renderer *renderer)
 
     mAcquireOperation.state = ImageAcquireState::Unacquired;
 
-    if (renderer->getFeatures().perFrameWindowSizeQuery.enabled && !isSharedPresentMode())
+    if (!isSharedPresentMode())
     {
         // Swapchain may be recreated in prepareSwapchainForAcquireNextImage() call.
         setSizeState(SurfaceSizeState::Unresolved);
