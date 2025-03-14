@@ -34,7 +34,7 @@ std::string PrintToStringParamName(const ::testing::TestParamInfo<QueryObjectTes
 class QueryObjectTest : public ANGLETest<QueryObjectTestParams>
 {
   protected:
-    QueryObjectTest() : mQueryObjectName(0), mQueryResult(false)
+    QueryObjectTest() : mQueryObjectName(0), mQueryResult(false), mQueryResultivEXT(false)
     {
         setNoErrorEnabled(testing::get<1>(GetParam()));
     }
@@ -58,6 +58,7 @@ class QueryObjectTest : public ANGLETest<QueryObjectTestParams>
 
     GLuint mQueryObjectName = 0;
     GLuint mQueryResult     = 0;
+    GLint mQueryResultivEXT = 0;
 };
 
 class QueryObjectTestES32 : public QueryObjectTest
@@ -137,6 +138,22 @@ TEST_P(QueryObjectTestES32, QueryObjectResultAfterEndPrimitivesGenerated)
     GLboolean isQueryResult = glIsQuery(mQueryObjectName);
     ASSERT_GL_NO_ERROR();
     ASSERT_TRUE(isQueryResult);
+}
+
+// Test glQueryCounterEXT with target GL_TIMESTAMP_EXT after query id has been used for
+// GL_ANY_SAMPLES_PASSED
+TEST_P(QueryObjectTestES32, QueryCounterEXTWithTypeMismatch)
+{
+    bool isNoError = testing::get<1>(GetParam());
+    ANGLE_SKIP_TEST_IF(isNoError);
+
+    glBeginQuery(GL_ANY_SAMPLES_PASSED, mQueryObjectName);
+    glEndQuery(GL_ANY_SAMPLES_PASSED);
+    glGetQueryObjectivEXT(mQueryObjectName, GL_QUERY_RESULT_EXT, &mQueryResultivEXT);
+    ASSERT_GL_NO_ERROR();
+
+    glQueryCounterEXT(mQueryObjectName, GL_TIMESTAMP_EXT);
+    ASSERT_EQ(glGetError(), (GLenum)GL_INVALID_OPERATION);
 }
 
 static const bool noErrorFlags[] = {true, false};
