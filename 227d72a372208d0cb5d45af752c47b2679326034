@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba4fc0e_cb369dbb",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-14T23:37:27Z",
+      "side": 1,
+      "message": "Although this operation semantically means \"two structs are equal iff all their corresponding fields are equal\", the generated code extracts and compares all fields one by one.\n\nCodegen could be improved by doing the following:\n- Wrapping the struct definition with `ANGLE_ENABLE_STRUCT_PADDING_WARNINGS` and `ANGLE_DISABLE_STRUCT_PADDING_WARNINGS` macros.\n- Adding `bool reserved \u003d false` to the struct members to ensure no padding bytes.\n- Replacing the `operator\u003d\u003d` implementation with `memcmp`.",
+      "range": {
+        "startLine": 267,
+        "startChar": 12,
+        "endLine": 271,
+        "endChar": 72
+      },
+      "revId": "227d72a372208d0cb5d45af752c47b2679326034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
