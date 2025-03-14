@@ -15,6 +15,7 @@
 
 #include <unordered_map>
 
+#include "common/hash_utils.h"
 #include "libANGLE/State.h"
 #include "libANGLE/angletypes.h"
 #include "libANGLE/renderer/metal/mtl_common.h"
@@ -34,39 +35,47 @@ class ContextMtl;
 
 namespace mtl
 {
+
 struct alignas(1) StencilDesc
 {
+    void reset() { *this = {}; }
     bool operator==(const StencilDesc &rhs) const;
-
-    // Set default values
-    void reset();
+    size_t hash() const;
 
     // Use uint8_t instead of MTLStencilOperation to compact space
-    uint8_t stencilFailureOperation : 3;
-    uint8_t depthFailureOperation : 3;
-    uint8_t depthStencilPassOperation : 3;
+    uint8_t stencilFailureOperation : 3   = static_cast<uint8_t>(MTLStencilOperationKeep);
+    uint8_t depthFailureOperation : 3     = static_cast<uint8_t>(MTLStencilOperationKeep);
+    uint8_t depthStencilPassOperation : 3 = static_cast<uint8_t>(MTLStencilOperationKeep);
 
     // Use uint8_t instead of MTLCompareFunction to compact space
-    uint8_t stencilCompareFunction : 3;
+    uint8_t stencilCompareFunction : 3 = static_cast<uint8_t>(MTLCompareFunctionAlways);
 
-    uint8_t readMask : 8;
-    uint8_t writeMask : 8;
+    uint8_t readMask  = mtl::kStencilMaskAll;
+    uint8_t writeMask = mtl::kStencilMaskAll;
 };
+
+inline bool StencilDesc::operator==(const StencilDesc &rhs) const
+{
+    return stencilFailureOperation == rhs.stencilFailureOperation &&
+           depthFailureOperation == rhs.depthFailureOperation &&
+           depthStencilPassOperation == rhs.depthStencilPassOperation &&
+           stencilCompareFunction == rhs.stencilCompareFunction && readMask == rhs.readMask &&
+           writeMask == rhs.writeMask;
+}
+
+inline size_t StencilDesc::hash() const
+{
+    return angle::HashMultiple(stencilFailureOperation, depthFailureOperation,
+                               depthStencilPassOperation, stencilCompareFunction, readMask,
+                               writeMask);
+}
 
 struct alignas(4) DepthStencilDesc
 {
-    DepthStencilDesc();
-    DepthStencilDesc(const DepthStencilDesc &src);
-    DepthStencilDesc(DepthStencilDesc &&src);
-
-    DepthStencilDesc &operator=(const DepthStencilDesc &src);
+    // Default is depth/stencil test disabled. Depth/stencil write enabled.
+    void reset() { *this = {}; }
 
     bool operator==(const DepthStencilDesc &rhs) const;
-
-    // Set default values.
-    // Default is depth/stencil test disabled. Depth/stencil write enabled.
-    void reset();
-
     size_t hash() const;
 
     void updateDepthTestEnabled(const gl::DepthStencilState &dsState);
@@ -84,108 +93,209 @@ struct alignas(4) DepthStencilDesc
     StencilDesc frontFaceStencil;
 
     // Use uint8_t instead of MTLCompareFunction to compact space
-    uint8_t depthCompareFunction : 3;
-    bool depthWriteEnabled : 1;
+    uint8_t depthCompareFunction : 3 = static_cast<uint8_t>(MTLCompareFunctionAlways);
+    uint8_t depthWriteEnabled : 1    = true;
 };
+
+inline bool DepthStencilDesc::operator==(const DepthStencilDesc &rhs) const
+{
+    return backFaceStencil == rhs.backFaceStencil && frontFaceStencil == rhs.frontFaceStencil &&
+           depthCompareFunction == rhs.depthCompareFunction &&
+           depthWriteEnabled == rhs.depthWriteEnabled;
+}
+
+inline size_t DepthStencilDesc::hash() const
+{
+    return angle::HashMultiple(backFaceStencil, frontFaceStencil, depthCompareFunction,
+                               static_cast<bool>(depthWriteEnabled));
+}
 
 struct alignas(4) SamplerDesc
 {
-    SamplerDesc();
-    SamplerDesc(const SamplerDesc &src);
-    SamplerDesc(SamplerDesc &&src);
+    SamplerDesc()                       = default;
+    SamplerDesc(const SamplerDesc &src) = default;
+    SamplerDesc(SamplerDesc &&src)      = default;
 
     explicit SamplerDesc(const gl::SamplerState &glState);
-
-    SamplerDesc &operator=(const SamplerDesc &src);
+    SamplerDesc &operator=(const SamplerDesc &src) = default;
+    SamplerDesc &operator=(SamplerDesc &&src)      = default;
 
     // Set default values. All filters are nearest, and addresModes are clamp to edge.
-    void reset();
+    void reset() { *this = {}; }
 
     bool operator==(const SamplerDesc &rhs) const;
-
     size_t hash() const;
 
     // Use uint8_t instead of MTLSamplerAddressMode to compact space
-    uint8_t rAddressMode : 3;
-    uint8_t sAddressMode : 3;
-    uint8_t tAddressMode : 3;
+    uint8_t rAddressMode : 3 = static_cast<uint8_t>(MTLSamplerAddressModeClampToEdge);
+    uint8_t sAddressMode : 3 = static_cast<uint8_t>(MTLSamplerAddressModeClampToEdge);
+    uint8_t tAddressMode : 3 = static_cast<uint8_t>(MTLSamplerAddressModeClampToEdge);
 
     // Use uint8_t instead of MTLSamplerMinMagFilter to compact space
-    uint8_t minFilter : 1;
-    uint8_t magFilter : 1;
-    uint8_t mipFilter : 2;
+    uint8_t minFilter : 1 = static_cast<uint8_t>(MTLSamplerMinMagFilterNearest);
+    uint8_t magFilter : 1 = static_cast<uint8_t>(MTLSamplerMinMagFilterNearest);
+    uint8_t mipFilter : 2 = static_cast<uint8_t>(MTLSamplerMipFilterNearest);
 
-    uint8_t maxAnisotropy : 5;
+    uint8_t maxAnisotropy : 5 = 1;
 
     // Use uint8_t instead of MTLCompareFunction to compact space
-    uint8_t compareFunction : 3;
+    uint8_t compareFunction : 3 = static_cast<uint8_t>(MTLCompareFunctionNever);
 };
+
+inline bool SamplerDesc::operator==(const SamplerDesc &rhs) const
+{
+    return rAddressMode == rhs.rAddressMode && sAddressMode == rhs.sAddressMode &&
+           tAddressMode == rhs.tAddressMode && minFilter == rhs.minFilter &&
+           magFilter == rhs.magFilter && mipFilter == rhs.mipFilter &&
+           maxAnisotropy == rhs.maxAnisotropy && compareFunction == rhs.compareFunction;
+}
+
+inline size_t SamplerDesc::hash() const
+{
+    return angle::HashMultiple(rAddressMode, sAddressMode, tAddressMode, minFilter, magFilter,
+                               mipFilter, maxAnisotropy, compareFunction);
+}
 
 struct VertexAttributeDesc
 {
-    inline bool operator==(const VertexAttributeDesc &rhs) const
-    {
-        return format == rhs.format && offset == rhs.offset && bufferIndex == rhs.bufferIndex;
-    }
+    bool operator==(const VertexAttributeDesc &rhs) const;
     inline bool operator!=(const VertexAttributeDesc &rhs) const { return !(*this == rhs); }
+    size_t hash() const;
 
     // Use uint8_t instead of MTLVertexFormat to compact space
-    uint8_t format : 6;
+    uint8_t format : 6 = 0;
     // Offset is only used for default attributes buffer. So 8 bits are enough.
-    uint8_t offset : 8;
-    uint8_t bufferIndex : 5;
+    uint8_t offset : 8      = 0;
+    uint8_t bufferIndex : 5 = 0;
 };
+
+inline bool VertexAttributeDesc::operator==(const VertexAttributeDesc &rhs) const
+{
+    return format == rhs.format && offset == rhs.offset && bufferIndex == rhs.bufferIndex;
+}
+
+inline size_t VertexAttributeDesc::hash() const
+{
+    return angle::HashMultiple(format, offset, bufferIndex);
+}
 
 struct VertexBufferLayoutDesc
 {
-    inline bool operator==(const VertexBufferLayoutDesc &rhs) const
-    {
-        return stepFunction == rhs.stepFunction && stepRate == rhs.stepRate && stride == rhs.stride;
-    }
+    bool operator==(const VertexBufferLayoutDesc &rhs) const;
     inline bool operator!=(const VertexBufferLayoutDesc &rhs) const { return !(*this == rhs); }
+    size_t hash() const;
 
-    uint32_t stepRate;
-    uint32_t stride;
+    uint32_t stepRate = 0;
+    uint32_t stride   = 0;
 
     // Use uint8_t instead of MTLVertexStepFunction to compact space
-    uint8_t stepFunction;
+    uint8_t stepFunction = static_cast<uint8_t>(MTLVertexStepFunctionConstant);
 };
+
+inline bool VertexBufferLayoutDesc::operator==(const VertexBufferLayoutDesc &rhs) const
+{
+    return stepRate == rhs.stepRate && stride == rhs.stride && stepFunction == rhs.stepFunction;
+}
+
+inline size_t VertexBufferLayoutDesc::hash() const
+{
+    return angle::HashMultiple(stepRate, stride, stepFunction);
+}
 
 struct VertexDesc
 {
+    bool operator==(const VertexDesc &rhs) const;
+    size_t hash() const;
+
     VertexAttributeDesc attributes[kMaxVertexAttribs];
     VertexBufferLayoutDesc layouts[kMaxVertexAttribs];
 
-    uint8_t numAttribs;
-    uint8_t numBufferLayouts;
+    uint8_t numAttribs       = 0;
+    uint8_t numBufferLayouts = 0;
 };
+
+inline bool VertexDesc::operator==(const VertexDesc &rhs) const
+{
+    if (numAttribs != rhs.numAttribs || numBufferLayouts != rhs.numBufferLayouts)
+        return false;
+    for (uint8_t i = 0; i < numAttribs; ++i)
+    {
+        if (attributes[i] != rhs.attributes[i])
+            return false;
+    }
+    for (uint8_t i = 0; i < numBufferLayouts; ++i)
+    {
+        if (layouts[i] != rhs.layouts[i])
+            return false;
+    }
+    return true;
+}
+
+inline size_t VertexDesc::hash() const
+{
+    size_t hash = 0;
+    angle::HashCombine(hash, numAttribs);
+    angle::HashCombine(hash, numBufferLayouts);
+    for (uint8_t i = 0; i < numAttribs; ++i)
+    {
+        angle::HashCombine(hash, attributes[i]);
+    }
+    for (uint8_t i = 0; i < numBufferLayouts; ++i)
+    {
+        angle::HashCombine(hash, layouts[i]);
+    }
+    return hash;
+}
 
 struct BlendDesc
 {
     bool operator==(const BlendDesc &rhs) const;
-    BlendDesc &operator=(const BlendDesc &src) = default;
+    size_t hash() const;
 
     // Set default values
-    void reset();
-    void reset(MTLColorWriteMask writeMask);
+    void reset() { *this = {}; }
+    void reset(MTLColorWriteMask mask)
+    {
+        reset();
+        writeMask = mask;
+    }
 
-    void updateWriteMask(const uint8_t angleMask);
+    void updateWriteMask(uint8_t angleMask);
 
     // Use uint8_t instead of MTLColorWriteMask to compact space
-    uint8_t writeMask : 4;
+    uint8_t writeMask : 4 = static_cast<uint8_t>(MTLColorWriteMaskAll);
 
     // Use uint8_t instead of MTLBlendOperation to compact space
-    uint8_t alphaBlendOperation : 3;
-    uint8_t rgbBlendOperation : 3;
+    uint8_t alphaBlendOperation : 3 = static_cast<uint8_t>(MTLBlendOperationAdd);
+    uint8_t rgbBlendOperation : 3   = static_cast<uint8_t>(MTLBlendOperationAdd);
 
     // Use uint8_t instead of MTLBlendFactor to compact space
-    uint8_t destinationAlphaBlendFactor : 5;
-    uint8_t destinationRGBBlendFactor : 5;
-    uint8_t sourceAlphaBlendFactor : 5;
-    uint8_t sourceRGBBlendFactor : 5;
+    uint8_t destinationAlphaBlendFactor : 5 = static_cast<uint8_t>(MTLBlendFactorZero);
+    uint8_t destinationRGBBlendFactor : 5   = static_cast<uint8_t>(MTLBlendFactorZero);
+    uint8_t sourceAlphaBlendFactor : 5      = static_cast<uint8_t>(MTLBlendFactorOne);
+    uint8_t sourceRGBBlendFactor : 5        = static_cast<uint8_t>(MTLBlendFactorOne);
 
-    bool blendingEnabled : 1;
+    uint8_t blendingEnabled : 1 = false;
 };
+
+inline bool BlendDesc::operator==(const BlendDesc &rhs) const
+{
+    return writeMask == rhs.writeMask && alphaBlendOperation == rhs.alphaBlendOperation &&
+           rgbBlendOperation == rhs.rgbBlendOperation &&
+           destinationAlphaBlendFactor == rhs.destinationAlphaBlendFactor &&
+           destinationRGBBlendFactor == rhs.destinationRGBBlendFactor &&
+           sourceAlphaBlendFactor == rhs.sourceAlphaBlendFactor &&
+           sourceRGBBlendFactor == rhs.sourceRGBBlendFactor &&
+           blendingEnabled == rhs.blendingEnabled;
+}
+
+inline size_t BlendDesc::hash() const
+{
+    return angle::HashMultiple(writeMask, alphaBlendOperation, rgbBlendOperation,
+                               destinationAlphaBlendFactor, destinationRGBBlendFactor,
+                               sourceAlphaBlendFactor, sourceRGBBlendFactor,
+                               static_cast<bool>(blendingEnabled));
+}
 
 using BlendDescArray = std::array<BlendDesc, kMaxRenderTargets>;
 using WriteMaskArray = std::array<uint8_t, kMaxRenderTargets>;
@@ -197,34 +307,52 @@ struct alignas(2) RenderPipelineColorAttachmentDesc : public BlendDesc
     {
         return !(*this == rhs);
     }
+    size_t hash() const;
 
     // Set default values
-    void reset();
-    void reset(MTLPixelFormat format);
+    void reset() { *this = {}; }
+    void reset(MTLPixelFormat format)
+    {
+        reset();
+        pixelFormat = format;
+    }
     void reset(MTLPixelFormat format, MTLColorWriteMask writeMask);
     void reset(MTLPixelFormat format, const BlendDesc &blendDesc);
 
     // Use uint16_t instead of MTLPixelFormat to compact space
-    uint16_t pixelFormat : 16;
+    uint16_t pixelFormat = static_cast<uint16_t>(MTLPixelFormatInvalid);
 };
+
+inline bool RenderPipelineColorAttachmentDesc::operator==(
+    const RenderPipelineColorAttachmentDesc &rhs) const
+{
+    return BlendDesc::operator==(rhs) && pixelFormat == rhs.pixelFormat;
+}
+
+inline size_t RenderPipelineColorAttachmentDesc::hash() const
+{
+    size_t hash = BlendDesc::hash();
+    angle::HashCombine(hash, pixelFormat);
+    return hash;
+}
 
 struct RenderPipelineOutputDesc
 {
     bool operator==(const RenderPipelineOutputDesc &rhs) const;
+    size_t hash() const;
 
     void updateEnabledDrawBuffers(gl::DrawBufferMask enabledBuffers);
 
     std::array<RenderPipelineColorAttachmentDesc, kMaxRenderTargets> colorAttachments;
 
     // Use uint16_t instead of MTLPixelFormat to compact space
-    uint16_t depthAttachmentPixelFormat : 16;
-    uint16_t stencilAttachmentPixelFormat : 16;
-
-    uint8_t numColorAttachments;
-    uint8_t rasterSampleCount;
+    uint16_t depthAttachmentPixelFormat   = 0;
+    uint16_t stencilAttachmentPixelFormat = 0;
+    uint16_t numColorAttachments          = 0;
+    uint16_t rasterSampleCount            = 1;
 };
 
-enum class RenderPipelineRasterization : uint32_t
+enum class RenderPipelineRasterization : uint8_t
 {
     // This flag is used for vertex shader not writing any stage output (e.g gl_Position).
     // This will disable fragment shader stage. This is useful for transform feedback ouput vertex
@@ -248,12 +376,6 @@ using RenderPipelineRasterStateMap = angle::PackedEnumMap<RenderPipelineRasteriz
 
 struct alignas(4) RenderPipelineDesc
 {
-    RenderPipelineDesc();
-    RenderPipelineDesc(const RenderPipelineDesc &src);
-    RenderPipelineDesc(RenderPipelineDesc &&src);
-
-    RenderPipelineDesc &operator=(const RenderPipelineDesc &src);
-
     bool operator==(const RenderPipelineDesc &rhs) const;
     size_t hash() const;
     bool rasterizationEnabled() const;
@@ -267,39 +389,58 @@ struct alignas(4) RenderPipelineDesc
     RenderPipelineOutputDesc outputDescriptor;
 
     // Use uint8_t instead of MTLPrimitiveTopologyClass to compact space.
-    uint8_t inputPrimitiveTopology : 2;
-
-    bool alphaToCoverageEnabled : 1;
+    uint8_t inputPrimitiveTopology : 2 = static_cast<uint8_t>(MTLPrimitiveTopologyClassUnspecified);
+    uint8_t alphaToCoverageEnabled : 1 = false;
 
     // These flags are for emulation and do not correspond to any flags in
     // MTLRenderPipelineDescriptor descriptor. These flags should be used by
     // RenderPipelineCacheSpecializeShaderFactory.
-    RenderPipelineRasterization rasterizationType : 2;
+    RenderPipelineRasterization rasterizationType : 2 = RenderPipelineRasterization::Enabled;
 };
+
+inline bool RenderPipelineDesc::operator==(const RenderPipelineDesc &rhs) const
+{
+    return vertexDescriptor == rhs.vertexDescriptor && outputDescriptor == rhs.outputDescriptor &&
+           inputPrimitiveTopology == rhs.inputPrimitiveTopology &&
+           alphaToCoverageEnabled == rhs.alphaToCoverageEnabled &&
+           rasterizationType == rhs.rasterizationType;
+}
+
+inline size_t RenderPipelineDesc::hash() const
+{
+    return angle::HashMultiple(vertexDescriptor, outputDescriptor, inputPrimitiveTopology,
+                               static_cast<bool>(alphaToCoverageEnabled), rasterizationType);
+}
 
 struct alignas(4) ProvokingVertexComputePipelineDesc
 {
-    ProvokingVertexComputePipelineDesc();
-    ProvokingVertexComputePipelineDesc(const ProvokingVertexComputePipelineDesc &src);
-    ProvokingVertexComputePipelineDesc(ProvokingVertexComputePipelineDesc &&src);
-
-    ProvokingVertexComputePipelineDesc &operator=(const ProvokingVertexComputePipelineDesc &src);
-
     bool operator==(const ProvokingVertexComputePipelineDesc &rhs) const;
-    bool operator!=(const ProvokingVertexComputePipelineDesc &rhs) const;
     size_t hash() const;
 
-    gl::PrimitiveMode primitiveMode;
-    uint8_t elementType;
-    bool primitiveRestartEnabled;
-    bool generateIndices;
+    gl::PrimitiveMode primitiveMode = gl::PrimitiveMode::InvalidEnum;
+    uint8_t elementType             = 0;
+    bool primitiveRestartEnabled    = false;
+    bool generateIndices            = false;
 };
+
+inline bool ProvokingVertexComputePipelineDesc::operator==(
+    const ProvokingVertexComputePipelineDesc &rhs) const
+{
+    return primitiveMode == rhs.primitiveMode && elementType == rhs.elementType &&
+           primitiveRestartEnabled == rhs.primitiveRestartEnabled &&
+           generateIndices == rhs.generateIndices;
+}
+
+inline size_t ProvokingVertexComputePipelineDesc::hash() const
+{
+    return angle::HashMultiple(primitiveMode, elementType, primitiveRestartEnabled,
+                               generateIndices);
+}
 
 struct RenderPassAttachmentDesc
 {
-    RenderPassAttachmentDesc();
     // Set default values
-    void reset();
+    void reset() { *this = {}; }
 
     bool equalIgnoreLoadStoreOptions(const RenderPassAttachmentDesc &other) const;
     bool operator==(const RenderPassAttachmentDesc &other) const;
@@ -315,14 +456,14 @@ struct RenderPassAttachmentDesc
     // Implicit multisample texture that will be rendered into and discarded at the end of
     // a render pass. Its result will be resolved into normal texture above.
     TextureRef implicitMSTexture;
-    MipmapNativeLevel level;
-    uint32_t sliceOrDepth;
+    MipmapNativeLevel level = mtl::kZeroNativeMipLevel;
+    uint32_t sliceOrDepth   = 0;
 
     // This attachment is blendable or not.
-    bool blendable;
-    MTLLoadAction loadAction;
-    MTLStoreAction storeAction;
-    MTLStoreActionOptions storeActionOptions;
+    bool blendable                           = false;
+    MTLLoadAction loadAction                 = MTLLoadActionLoad;
+    MTLStoreAction storeAction               = MTLStoreActionStore;
+    MTLStoreActionOptions storeActionOptions = MTLStoreActionOptionNone;
 };
 
 struct RenderPassColorAttachmentDesc : public RenderPassAttachmentDesc
@@ -407,6 +548,12 @@ namespace std
 {
 
 template <>
+struct hash<rx::mtl::StencilDesc>
+{
+    size_t operator()(const rx::mtl::StencilDesc &key) const { return key.hash(); }
+};
+
+template <>
 struct hash<rx::mtl::DepthStencilDesc>
 {
     size_t operator()(const rx::mtl::DepthStencilDesc &key) const { return key.hash(); }
@@ -416,6 +563,45 @@ template <>
 struct hash<rx::mtl::SamplerDesc>
 {
     size_t operator()(const rx::mtl::SamplerDesc &key) const { return key.hash(); }
+};
+
+template <>
+struct hash<rx::mtl::VertexAttributeDesc>
+{
+    size_t operator()(const rx::mtl::VertexAttributeDesc &key) const { return key.hash(); }
+};
+
+template <>
+struct hash<rx::mtl::VertexBufferLayoutDesc>
+{
+    size_t operator()(const rx::mtl::VertexBufferLayoutDesc &key) const { return key.hash(); }
+};
+
+template <>
+struct hash<rx::mtl::VertexDesc>
+{
+    size_t operator()(const rx::mtl::VertexDesc &key) const { return key.hash(); }
+};
+
+template <>
+struct hash<rx::mtl::BlendDesc>
+{
+    size_t operator()(const rx::mtl::BlendDesc &key) const { return key.hash(); }
+};
+
+template <>
+struct hash<rx::mtl::RenderPipelineColorAttachmentDesc>
+{
+    size_t operator()(const rx::mtl::RenderPipelineColorAttachmentDesc &key) const
+    {
+        return key.hash();
+    }
+};
+
+template <>
+struct hash<rx::mtl::RenderPipelineOutputDesc>
+{
+    size_t operator()(const rx::mtl::RenderPipelineOutputDesc &key) const { return key.hash(); }
 };
 
 template <>
@@ -432,6 +618,7 @@ struct hash<rx::mtl::ProvokingVertexComputePipelineDesc>
         return key.hash();
     }
 };
+
 }  // namespace std
 
 namespace rx

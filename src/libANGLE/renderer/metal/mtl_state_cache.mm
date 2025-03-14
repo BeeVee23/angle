@@ -13,7 +13,6 @@
 #include <sstream>
 
 #include "common/debug.h"
-#include "common/hash_utils.h"
 #include "libANGLE/renderer/metal/ContextMtl.h"
 #include "libANGLE/renderer/metal/mtl_resources.h"
 #include "libANGLE/renderer/metal/mtl_utils.h"
@@ -21,8 +20,6 @@
 
 #define ANGLE_OBJC_CP_PROPERTY(DST, SRC, PROPERTY) \
     (DST).PROPERTY = static_cast<__typeof__((DST).PROPERTY)>(ToObjC((SRC).PROPERTY))
-
-#define ANGLE_PROP_EQ(LHS, RHS, PROP) ((LHS).PROP == (RHS).PROP)
 
 namespace rx
 {
@@ -223,66 +220,6 @@ MTLColorWriteMask AdjustColorWriteMaskForSharedExponent(MTLColorWriteMask mask)
 
 }  // namespace
 
-// StencilDesc implementation
-bool StencilDesc::operator==(const StencilDesc &rhs) const
-{
-    return ANGLE_PROP_EQ(*this, rhs, stencilFailureOperation) &&
-           ANGLE_PROP_EQ(*this, rhs, depthFailureOperation) &&
-           ANGLE_PROP_EQ(*this, rhs, depthStencilPassOperation) &&
-
-           ANGLE_PROP_EQ(*this, rhs, stencilCompareFunction) &&
-
-           ANGLE_PROP_EQ(*this, rhs, readMask) && ANGLE_PROP_EQ(*this, rhs, writeMask);
-}
-
-void StencilDesc::reset()
-{
-    stencilFailureOperation = depthFailureOperation = depthStencilPassOperation =
-        MTLStencilOperationKeep;
-
-    stencilCompareFunction = MTLCompareFunctionAlways;
-    readMask = writeMask = std::numeric_limits<uint32_t>::max() & mtl::kStencilMaskAll;
-}
-
-// DepthStencilDesc implementation
-DepthStencilDesc::DepthStencilDesc()
-{
-    memset(this, 0, sizeof(*this));
-}
-DepthStencilDesc::DepthStencilDesc(const DepthStencilDesc &src)
-{
-    memcpy(this, &src, sizeof(*this));
-}
-DepthStencilDesc::DepthStencilDesc(DepthStencilDesc &&src)
-{
-    memcpy(this, &src, sizeof(*this));
-}
-
-DepthStencilDesc &DepthStencilDesc::operator=(const DepthStencilDesc &src)
-{
-    memcpy(this, &src, sizeof(*this));
-    return *this;
-}
-
-bool DepthStencilDesc::operator==(const DepthStencilDesc &rhs) const
-{
-    return ANGLE_PROP_EQ(*this, rhs, backFaceStencil) &&
-           ANGLE_PROP_EQ(*this, rhs, frontFaceStencil) &&
-
-           ANGLE_PROP_EQ(*this, rhs, depthCompareFunction) &&
-
-           ANGLE_PROP_EQ(*this, rhs, depthWriteEnabled);
-}
-
-void DepthStencilDesc::reset()
-{
-    frontFaceStencil.reset();
-    backFaceStencil.reset();
-
-    depthCompareFunction = MTLCompareFunctionAlways;
-    depthWriteEnabled    = true;
-}
-
 void DepthStencilDesc::updateDepthTestEnabled(const gl::DepthStencilState &dsState)
 {
     if (!dsState.depthTest)
@@ -396,25 +333,6 @@ void DepthStencilDesc::updateStencilBackWriteMask(const gl::DepthStencilState &d
     backFaceStencil.writeMask = dsState.stencilBackWritemask & mtl::kStencilMaskAll;
 }
 
-size_t DepthStencilDesc::hash() const
-{
-    return angle::ComputeGenericHash(*this);
-}
-
-// SamplerDesc implementation
-SamplerDesc::SamplerDesc()
-{
-    memset(this, 0, sizeof(*this));
-}
-SamplerDesc::SamplerDesc(const SamplerDesc &src)
-{
-    memcpy(this, &src, sizeof(*this));
-}
-SamplerDesc::SamplerDesc(SamplerDesc &&src)
-{
-    memcpy(this, &src, sizeof(*this));
-}
-
 SamplerDesc::SamplerDesc(const gl::SamplerState &glState) : SamplerDesc()
 {
     rAddressMode = GetSamplerAddressMode(glState.getWrapR());
@@ -430,78 +348,7 @@ SamplerDesc::SamplerDesc(const gl::SamplerState &glState) : SamplerDesc()
     compareFunction = GetCompareFunc(glState.getCompareFunc());
 }
 
-SamplerDesc &SamplerDesc::operator=(const SamplerDesc &src)
-{
-    memcpy(this, &src, sizeof(*this));
-    return *this;
-}
-
-void SamplerDesc::reset()
-{
-    rAddressMode = MTLSamplerAddressModeClampToEdge;
-    sAddressMode = MTLSamplerAddressModeClampToEdge;
-    tAddressMode = MTLSamplerAddressModeClampToEdge;
-
-    minFilter = MTLSamplerMinMagFilterNearest;
-    magFilter = MTLSamplerMinMagFilterNearest;
-    mipFilter = MTLSamplerMipFilterNearest;
-
-    maxAnisotropy = 1;
-
-    compareFunction = MTLCompareFunctionNever;
-}
-
-bool SamplerDesc::operator==(const SamplerDesc &rhs) const
-{
-    return ANGLE_PROP_EQ(*this, rhs, rAddressMode) && ANGLE_PROP_EQ(*this, rhs, sAddressMode) &&
-           ANGLE_PROP_EQ(*this, rhs, tAddressMode) &&
-
-           ANGLE_PROP_EQ(*this, rhs, minFilter) && ANGLE_PROP_EQ(*this, rhs, magFilter) &&
-           ANGLE_PROP_EQ(*this, rhs, mipFilter) &&
-
-           ANGLE_PROP_EQ(*this, rhs, maxAnisotropy) &&
-
-           ANGLE_PROP_EQ(*this, rhs, compareFunction);
-}
-
-size_t SamplerDesc::hash() const
-{
-    return angle::ComputeGenericHash(*this);
-}
-
-// BlendDesc implementation
-bool BlendDesc::operator==(const BlendDesc &rhs) const
-{
-    return ANGLE_PROP_EQ(*this, rhs, writeMask) &&
-
-           ANGLE_PROP_EQ(*this, rhs, alphaBlendOperation) &&
-           ANGLE_PROP_EQ(*this, rhs, rgbBlendOperation) &&
-
-           ANGLE_PROP_EQ(*this, rhs, destinationAlphaBlendFactor) &&
-           ANGLE_PROP_EQ(*this, rhs, destinationRGBBlendFactor) &&
-           ANGLE_PROP_EQ(*this, rhs, sourceAlphaBlendFactor) &&
-           ANGLE_PROP_EQ(*this, rhs, sourceRGBBlendFactor) &&
-
-           ANGLE_PROP_EQ(*this, rhs, blendingEnabled);
-}
-
-void BlendDesc::reset()
-{
-    reset(MTLColorWriteMaskAll);
-}
-
-void BlendDesc::reset(MTLColorWriteMask _writeMask)
-{
-    writeMask = _writeMask;
-
-    blendingEnabled     = false;
-    alphaBlendOperation = rgbBlendOperation = MTLBlendOperationAdd;
-
-    destinationAlphaBlendFactor = destinationRGBBlendFactor = MTLBlendFactorZero;
-    sourceAlphaBlendFactor = sourceRGBBlendFactor = MTLBlendFactorOne;
-}
-
-void BlendDesc::updateWriteMask(const uint8_t angleMask)
+void BlendDesc::updateWriteMask(uint8_t angleMask)
 {
     ASSERT(angleMask == (angleMask & 0xF));
 
@@ -530,52 +377,27 @@ void BlendDesc::updateWriteMask(const uint8_t angleMask)
 #endif
 }
 
-// RenderPipelineColorAttachmentDesc implementation
-bool RenderPipelineColorAttachmentDesc::operator==(
-    const RenderPipelineColorAttachmentDesc &rhs) const
-{
-    if (!BlendDesc::operator==(rhs))
-    {
-        return false;
-    }
-    return ANGLE_PROP_EQ(*this, rhs, pixelFormat);
-}
-
-void RenderPipelineColorAttachmentDesc::reset()
-{
-    reset(MTLPixelFormatInvalid);
-}
-
-void RenderPipelineColorAttachmentDesc::reset(MTLPixelFormat format)
-{
-    reset(format, MTLColorWriteMaskAll);
-}
-
 void RenderPipelineColorAttachmentDesc::reset(MTLPixelFormat format, MTLColorWriteMask _writeMask)
 {
-    this->pixelFormat = format;
-
-    if (format == MTLPixelFormatRGB9E5Float)
-    {
-        _writeMask = AdjustColorWriteMaskForSharedExponent(_writeMask);
-    }
-
-    BlendDesc::reset(_writeMask);
-}
-
-void RenderPipelineColorAttachmentDesc::reset(MTLPixelFormat format, const BlendDesc &blendDesc)
-{
-    this->pixelFormat = format;
-
-    BlendDesc::operator=(blendDesc);
-
-    if (format == MTLPixelFormatRGB9E5Float)
+    reset();
+    pixelFormat = format;
+    writeMask   = _writeMask;
+    if (pixelFormat == MTLPixelFormatRGB9E5Float)
     {
         writeMask = AdjustColorWriteMaskForSharedExponent(writeMask);
     }
 }
 
-// RenderPipelineOutputDesc implementation
+void RenderPipelineColorAttachmentDesc::reset(MTLPixelFormat format, const BlendDesc &blendDesc)
+{
+    BlendDesc::operator=(blendDesc);
+    pixelFormat = format;
+    if (pixelFormat == MTLPixelFormatRGB9E5Float)
+    {
+        writeMask = AdjustColorWriteMaskForSharedExponent(writeMask);
+    }
+}
+
 bool RenderPipelineOutputDesc::operator==(const RenderPipelineOutputDesc &rhs) const
 {
     if (numColorAttachments != rhs.numColorAttachments)
@@ -591,8 +413,23 @@ bool RenderPipelineOutputDesc::operator==(const RenderPipelineOutputDesc &rhs) c
         }
     }
 
-    return ANGLE_PROP_EQ(*this, rhs, depthAttachmentPixelFormat) &&
-           ANGLE_PROP_EQ(*this, rhs, stencilAttachmentPixelFormat);
+    return depthAttachmentPixelFormat == rhs.depthAttachmentPixelFormat &&
+           stencilAttachmentPixelFormat == rhs.stencilAttachmentPixelFormat &&
+           rasterSampleCount == rhs.rasterSampleCount;
+}
+
+size_t RenderPipelineOutputDesc::hash() const
+{
+    size_t hash = 0;
+    angle::HashCombine(hash, numColorAttachments);
+    for (uint8_t i = 0; i < numColorAttachments; ++i)
+    {
+        angle::HashCombine(hash, colorAttachments[i]);
+    }
+    angle::HashCombine(hash, depthAttachmentPixelFormat);
+    angle::HashCombine(hash, stencilAttachmentPixelFormat);
+    angle::HashCombine(hash, rasterSampleCount);
+    return hash;
 }
 
 void RenderPipelineOutputDesc::updateEnabledDrawBuffers(gl::DrawBufferMask enabledBuffers)
@@ -604,43 +441,6 @@ void RenderPipelineOutputDesc::updateEnabledDrawBuffers(gl::DrawBufferMask enabl
             this->colorAttachments[colorIndex].writeMask = MTLColorWriteMaskNone;
         }
     }
-}
-
-// RenderPipelineDesc implementation
-RenderPipelineDesc::RenderPipelineDesc()
-{
-    memset(this, 0, sizeof(*this));
-    outputDescriptor.rasterSampleCount = 1;
-    rasterizationType                  = RenderPipelineRasterization::Enabled;
-}
-
-RenderPipelineDesc::RenderPipelineDesc(const RenderPipelineDesc &src)
-{
-    memcpy(this, &src, sizeof(*this));
-}
-
-RenderPipelineDesc::RenderPipelineDesc(RenderPipelineDesc &&src)
-{
-    memcpy(this, &src, sizeof(*this));
-}
-
-RenderPipelineDesc &RenderPipelineDesc::operator=(const RenderPipelineDesc &src)
-{
-    memcpy(this, &src, sizeof(*this));
-    return *this;
-}
-
-bool RenderPipelineDesc::operator==(const RenderPipelineDesc &rhs) const
-{
-    // NOTE(hqle): Use a faster way to compare, i.e take into account
-    // the number of active vertex attributes & render targets.
-    // If that way is used, hash() method must be changed also.
-    return memcmp(this, &rhs, sizeof(*this)) == 0;
-}
-
-size_t RenderPipelineDesc::hash() const
-{
-    return angle::ComputeGenericHash(*this);
 }
 
 bool RenderPipelineDesc::rasterizationEnabled() const
@@ -676,24 +476,6 @@ angle::ObjCPtr<MTLRenderPipelineDescriptor> RenderPipelineDesc::createMetalDesc(
     objCDesc.get().fragmentFunction = objCDesc.get().rasterizationEnabled ? fragmentShader : nil;
 
     return objCDesc;
-}
-
-// RenderPassDesc implementation
-RenderPassAttachmentDesc::RenderPassAttachmentDesc()
-{
-    reset();
-}
-
-void RenderPassAttachmentDesc::reset()
-{
-    texture.reset();
-    implicitMSTexture.reset();
-    level              = mtl::kZeroNativeMipLevel;
-    sliceOrDepth       = 0;
-    blendable          = false;
-    loadAction         = MTLLoadActionLoad;
-    storeAction        = MTLStoreActionStore;
-    storeActionOptions = MTLStoreActionOptionNone;
 }
 
 bool RenderPassAttachmentDesc::equalIgnoreLoadStoreOptions(
@@ -836,20 +618,14 @@ bool RenderPassDesc::operator==(const RenderPassDesc &other) const
 
     for (uint32_t i = 0; i < numColorAttachments; ++i)
     {
-        auto &renderPassColorAttachment = colorAttachments[i];
-        auto &otherRPAttachment         = other.colorAttachments[i];
-        if (renderPassColorAttachment != (otherRPAttachment))
+        if (colorAttachments[i] != other.colorAttachments[i])
         {
             return false;
         }
     }
-
-    if (defaultWidth != other.defaultWidth || defaultHeight != other.defaultHeight)
-    {
-        return false;
-    }
-
-    return depthAttachment == other.depthAttachment && stencilAttachment == other.stencilAttachment;
+    return depthAttachment == other.depthAttachment &&
+           stencilAttachment == other.stencilAttachment && defaultWidth == other.defaultWidth &&
+           defaultHeight == other.defaultHeight && rasterSampleCount == other.rasterSampleCount;
 }
 
 // Convert to Metal object
@@ -882,42 +658,6 @@ void RenderPassDesc::convertToMetalDesc(MTLRenderPassDescriptor *objCDesc,
         objCDesc.renderTargetHeight       = defaultHeight;
         objCDesc.defaultRasterSampleCount = 1;
     }
-}
-
-// ProvokingVertexPipelineDesc
-ProvokingVertexComputePipelineDesc::ProvokingVertexComputePipelineDesc()
-{
-    memset(this, 0, sizeof(*this));
-}
-ProvokingVertexComputePipelineDesc::ProvokingVertexComputePipelineDesc(
-    const ProvokingVertexComputePipelineDesc &src)
-{
-    memcpy(this, &src, sizeof(*this));
-}
-ProvokingVertexComputePipelineDesc::ProvokingVertexComputePipelineDesc(
-    ProvokingVertexComputePipelineDesc &&src)
-{
-    memcpy(this, &src, sizeof(*this));
-}
-ProvokingVertexComputePipelineDesc &ProvokingVertexComputePipelineDesc::operator=(
-    const ProvokingVertexComputePipelineDesc &src)
-{
-    memcpy(this, &src, sizeof(*this));
-    return *this;
-}
-bool ProvokingVertexComputePipelineDesc::operator==(
-    const ProvokingVertexComputePipelineDesc &rhs) const
-{
-    return memcmp(this, &rhs, sizeof(*this)) == 0;
-}
-bool ProvokingVertexComputePipelineDesc::operator!=(
-    const ProvokingVertexComputePipelineDesc &rhs) const
-{
-    return !(*this == rhs);
-}
-size_t ProvokingVertexComputePipelineDesc::hash() const
-{
-    return angle::ComputeGenericHash(*this);
 }
 
 // StateCache implementation
