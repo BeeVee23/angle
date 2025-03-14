@@ -63,6 +63,30 @@
       },
       "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c0d8d7_4dd7489c",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-14T07:09:57Z",
+      "side": 1,
+      "message": "Comparing existing implementation of ValidateDrawArraysCommon, it early exits before checking for that state.",
+      "parentUuid": "b038c340_4ffbf418",
+      "range": {
+        "startLine": 1322,
+        "startChar": 0,
+        "endLine": 1326,
+        "endChar": 9
+      },
+      "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
