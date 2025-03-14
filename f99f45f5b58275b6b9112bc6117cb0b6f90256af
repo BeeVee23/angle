@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b815a795_ca77548c",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-14T15:06:27Z",
+      "side": 1,
+      "message": "typo nit\n\n```suggestion\n                \"window is invisible even if its size is changed. This is a workaround for the \",\n```",
+      "revId": "f99f45f5b58275b6b9112bc6117cb0b6f90256af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
