@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45967c89_fdd6d649",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-14T20:59:30Z",
+      "side": 1,
+      "message": "needs `b/` prefix",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "2443ae2b57d66ebdfdd55006335342d0c8b7a369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2865b25e_c761cb55",
         "filename": "src/tests/py_utils/android_helper.py",
         "patchSetId": 2
@@ -86,6 +109,30 @@
       "side": 1,
       "message": "`adb push` seems to be unique in knowing that it should add additional permissions after the push. All pushed files end up with rw:rw:rw permissions (root:root ownership)",
       "parentUuid": "be4401c4_bc32d964",
+      "range": {
+        "startLine": 236,
+        "startChar": 56,
+        "endLine": 236,
+        "endChar": 75
+      },
+      "revId": "2443ae2b57d66ebdfdd55006335342d0c8b7a369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e733f90d_66d391b5",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-14T20:59:30Z",
+      "side": 1,
+      "message": "Thanks for checking!",
+      "parentUuid": "0a8191bd_56997b75",
       "range": {
         "startLine": 236,
         "startChar": 56,
