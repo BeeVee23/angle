@@ -141,6 +141,30 @@
       },
       "revId": "2443ae2b57d66ebdfdd55006335342d0c8b7a369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313474cb_ce4ba66d",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-14T21:03:29Z",
+      "side": 1,
+      "message": "Oh actually, one more thing - sorry if you said earlier and I missed - does `run-as com.android.angle.test tar ...` run into the same issue? That one shouldn\u0027t be creating files as root?..",
+      "parentUuid": "e733f90d_66d391b5",
+      "range": {
+        "startLine": 236,
+        "startChar": 56,
+        "endLine": 236,
+        "endChar": 75
+      },
+      "revId": "2443ae2b57d66ebdfdd55006335342d0c8b7a369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
