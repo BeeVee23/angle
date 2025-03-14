@@ -14783,6 +14783,62 @@ void main()
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
 }
 
+// Test that drawing with a texture buffer after changing its content using transform feedback.
+TEST_P(TextureBufferTestES31, UseAsXFBThenAsTextureBuffer)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_texture_buffer"));
+
+    constexpr char kXFBVS[] = R"(#version 310 es
+    flat out highp vec4 v;
+    void main()
+    {
+        gl_Position = vec4(0, 0, 0, 1);
+        v = vec4(1.0, 0.0, 1.0, 1.0);
+    })";
+
+    // Capture the varying "v".
+    const std::vector<std::string> tfVaryings = {"v"};
+    ANGLE_GL_PROGRAM_TRANSFORM_FEEDBACK(programXFB, kXFBVS, essl31_shaders::fs::Green(), tfVaryings,
+                                        GL_INTERLEAVED_ATTRIBS);
+    EXPECT_GL_NO_ERROR();
+    glUseProgram(programXFB);
+
+    GLTransformFeedback tf;
+    glBindTransformFeedback(GL_TRANSFORM_FEEDBACK, tf);
+
+    // Initializing the buffer with 0. After the transform feedback writes to it, the data will
+    // change.
+    const std::array<GLfloat, 4> data = {0.0, 0.0, 0.0, 0.0};
+    GLBuffer buffer;
+    glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 0, buffer);
+    glBufferData(GL_TRANSFORM_FEEDBACK_BUFFER, data.size() * sizeof(data[0]), data.data(),
+                 GL_DYNAMIC_DRAW);
+    // Fill the buffer using transform feedback.
+    glBeginTransformFeedback(GL_POINTS);
+    glDrawArrays(GL_POINTS, 0, 1);
+    glEndTransformFeedback();
+
+    // Render with the texture buffer, expecting it to be changed by the transform feedback.
+    constexpr char kTextureBufferFS[] = R"(#version 310 es
+    #extension GL_EXT_texture_buffer : require
+    precision mediump float;
+    uniform highp samplerBuffer sampler_buffer;
+    out vec4 colorOut;
+    void main()
+    {
+        colorOut = texelFetch(sampler_buffer, 0);
+    })";
+    ANGLE_GL_PROGRAM(programTextureBuffer, essl31_shaders::vs::Simple(), kTextureBufferFS);
+    glUseProgram(programTextureBuffer);
+
+    glBindBuffer(GL_TEXTURE_BUFFER, buffer);
+    glTexBufferEXT(GL_TEXTURE_BUFFER, GL_RGBA32F, buffer);
+
+    drawQuad(programTextureBuffer, essl31_shaders::PositionAttrib(), 0.5);
+    EXPECT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor(255, 0, 255, 255));
+}
+
 // Test workaround in Vulkan backend for mismatched texture buffer and sampler formats
 TEST_P(TextureBufferTestES31, TexBufferFormatMismatch)
 {
