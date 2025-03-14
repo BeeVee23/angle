@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a10047_16f5fa7a",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-14T19:41:15Z",
+      "side": 1,
+      "message": "Will `mSizeMutex` go away after removing the per frame query feature? It\u0027s hard to reason about it now, it\u0027s protecting something that\u0027s not visible in the same scope as the lock.\n\nIf we still have to keep it, we should try to limit its scope (now or after refactor). Like \"lock and set width/height\" in a small section, or \"lock and cache width/height\". I realize mIsSurfaceSizeResolved makes it more complicated right now.",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
