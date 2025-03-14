@@ -261,6 +261,30 @@
       },
       "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61725d99_1a29e287",
+        "filename": "src/tests/py_utils/android_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-14T20:18:28Z",
+      "side": 1,
+      "message": "SG thanks.\n\nIf later we are unable find a way to solve this without `setenforce 0` I think another alternative we should consider is adding a mode where dependencies are packaged into the apk instead of being pushed by the script. This would probably make things (much) simpler (but IIRC Cody has reasons to not make this the default mode). https://crrev.com/c/6072349 did it this way to support standalone mode.",
+      "parentUuid": "5078b9f1_dafbfea0",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "8ca77ebeedc73b6729a5a975593ab27df488a501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
