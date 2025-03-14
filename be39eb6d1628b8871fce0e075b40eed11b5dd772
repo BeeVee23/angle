@@ -33,6 +33,24 @@
       "message": "We have `Context.inl.h` for these inline functions.",
       "revId": "be39eb6d1628b8871fce0e075b40eed11b5dd772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1db97e_c9b0cde8",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-14T20:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e602167d_0bedb584",
+      "revId": "be39eb6d1628b8871fce0e075b40eed11b5dd772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
