@@ -88,6 +88,24 @@
       "parentUuid": "737b54f0_5c0527a2",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2fc2911_0ed0e0a6",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-14T23:28:53Z",
+      "side": 1,
+      "message": "I have replaced `mIsSurfaceSizeResolved` boolean with atomic `mSizeState` enum.\n\nInitially, it will have `Unresolved` and `Resolved` enumerations. Then, `avoidInvisibleWindowSwapchainRecreate` feature will add `InvalidSwapchain`. It is acts like `Unresolved`, except we also know why. It could be bool in this CL and replaced with enum in the next CL, but I decided to reduce the code diff.\n\nTechnically, it is possible to remove `mSizeState` and replace it with function. But this function need to access many members. I already mentioned `mSwapchain`, `mAcquireOperation.state`, and `mAcquireOperation.unlockedAcquireResult.result`. However, it also need to call `skipAcquireNextSwapchainImageForSharedPresentMode()` which accesses `mSwapchainImages`. Yes, `mSwapchain` check is required, because size may be not resolved because of deferred ANI (if `perFrameWindowSizeQuery` enabled) or after swapchain invalidate (present out of date or present mode change) and for `avoidInvisibleWindowSwapchainRecreate` we need to tell the difference.\n\nAlso with the function we need to protect all of these members with the mutex. With atomic we can avoid this.\n\n---\n\nRegarding the `avoidInvisibleWindowSwapchainRecreate` itself.\n\nI do not like it very much.\n\nIt is not robust. Rendering may be done in one thread, while window visibility is controlled in other thread. So when render thread checks that window is visible and already made decision to recreate the swapchain, window may be hidden from the other thread, causing the problem.\n\nI think it is much safer just to disable `perFrameWindowSizeQuery` for this case. The only difference is that we will have `\"after swap\"` (same as native OpenGL on Linux) behavior instead of `\"before ANI\"` when window is visible. When window is invisible behavior is `\"ignored\"` regardless.\n\nHowever in both cases (with and without `avoidInvisibleWindowSwapchainRecreate`), we may still have a problem with swapchain recreate while window is not visible in case of present mode change. I do not think that we should also ignore it.\n\nBut there is universal solution. In case of repeated OUT_OF_DATE from ANI we can create offscreen image and render into it instead. Then we try to ANI again at swap. If it fails again, just skip present and continue using the offscreen image (possibly with prior invalidation). If it does not - copy offscreen image to the acquired image and present (partially implemented `EGL_BUFFER_PRESERVED`).\n\nOffscreen image is better than `avoidInvisibleWindowSwapchainRecreate` since it will only be used if there is a bug in the driver. The Linux bots for example, do not have this bug, but we still ignore resize when window is not visible.\n\nRegardless if use `avoidInvisibleWindowSwapchainRecreate` or the offscreen image, the `perFrameWindowSizeQuery` may be removed.\n\nSo what we should do?\n1. Merge `avoidInvisibleWindowSwapchainRecreate` and remove `perFrameWindowSizeQuery` now\n2. Do the (1), wait until ofscreen image feature and remove `avoidInvisibleWindowSwapchainRecreate`.\n3. Disable `perFrameWindowSizeQuery` for NVIDIA/X11, wait until offscreen image feature, and only then remove `perFrameWindowSizeQuery`\n\nNote, that offscreen image feature may take some time. Especially after all these changes. I was hoping to simplify everything [here](https://chromium-review.googlesource.com/c/angle/angle/+/6203063), but you wanted a more complex solution). Yes, supporting `\"before ANI\"` is complex, compared to `\"after swap\"`. And the worst part, that on Android, there is only difference if use `ANativeWindow_setBuffersGeometry()`...",
+      "parentUuid": "7c1659b8_eb81d7a6",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
