@@ -115,6 +115,16 @@ bool IsTextureCompatibleWithSampler(TextureType texture, TextureType sampler)
     return false;
 }
 
+// While pixel local storage is active, the drawbuffers on and after 'FirstOverriddenDrawBuffer'
+// are blocked from the client and reserved for internal use by PLS.
+//
+// NOTE: if FirstOverriddenDrawBuffer is >= maxDrawBuffers, it means no drawbuffers are overridden.
+GLint FirstOverriddenDrawBuffer(const Caps &caps, GLuint numActivePlanes)
+{
+    ASSERT(numActivePlanes > 0);
+    return caps.maxCombinedDrawBuffersAndPixelLocalStoragePlanes - numActivePlanes;
+}
+
 uint32_t gIDCounter = 1;
 }  // namespace
 
@@ -1158,7 +1168,7 @@ bool PrivateState::hasActivelyOverriddenPLSDrawBuffers(GLint *firstActivePLSDraw
     if (mPixelLocalStorageActivePlanes != 0)
     {
         *firstActivePLSDrawBuffer =
-            PixelLocalStorage::FirstOverriddenDrawBuffer(mCaps, mPixelLocalStorageActivePlanes);
+            FirstOverriddenDrawBuffer(mCaps, mPixelLocalStorageActivePlanes);
         return *firstActivePLSDrawBuffer < mCaps.maxDrawBuffers;
     }
     return false;
@@ -1167,8 +1177,7 @@ bool PrivateState::hasActivelyOverriddenPLSDrawBuffers(GLint *firstActivePLSDraw
 bool PrivateState::isActivelyOverriddenPLSDrawBuffer(GLint drawbuffer) const
 {
     return mPixelLocalStorageActivePlanes != 0 &&
-           drawbuffer >=
-               PixelLocalStorage::FirstOverriddenDrawBuffer(mCaps, mPixelLocalStorageActivePlanes);
+           drawbuffer >= FirstOverriddenDrawBuffer(mCaps, mPixelLocalStorageActivePlanes);
 }
 
 void PrivateState::setUnpackSkipImages(GLint skipImages)
@@ -1224,26 +1233,28 @@ void PrivateState::setPixelLocalStorageActivePlanes(GLsizei n)
     {
         // Pixel local storage is beginning.
         ASSERT(mPixelLocalStorageActivePlanes == 0);
-        const GLuint firstActivePLSDrawBuffer =
-            PixelLocalStorage::FirstOverriddenDrawBuffer(mCaps, n);
+        const GLint firstActivePLSDrawBuffer = FirstOverriddenDrawBuffer(mCaps, n);
 
-        // Save the original blend & color mask state so we can restore it when PLS ends.
-        mPLSDeferredBlendEnables = mBlendStateExt.getEnabledMask();
-        mPLSDeferredColorMasks   = mBlendStateExt.getColorMaskBits();
+        if (firstActivePLSDrawBuffer < mCaps.maxDrawBuffers)
+        {
+            // Save the original blend & color mask state so we can restore it when PLS ends.
+            mPLSDeferredBlendEnables = mBlendStateExt.getEnabledMask();
+            mPLSDeferredColorMasks   = mBlendStateExt.getColorMaskBits();
 
-        // Disable blend & enable color mask on the reserved PLS planes.
-        if (firstActivePLSDrawBuffer == 0)
-        {
-            setBlend(false);
-            setColorMask(true, true, true, true);
-        }
-        else
-        {
-            ASSERT(mExtensions.drawBuffersIndexedAny());
-            for (GLint i = firstActivePLSDrawBuffer; i < mCaps.maxDrawBuffers; ++i)
+            // Disable blend & enable color mask on the reserved PLS planes.
+            if (firstActivePLSDrawBuffer == 0)
             {
-                setBlendIndexed(false, i);
-                setColorMaskIndexed(true, true, true, true, i);
+                setBlend(false);
+                setColorMask(true, true, true, true);
+            }
+            else
+            {
+                ASSERT(mExtensions.drawBuffersIndexedAny());
+                for (GLint i = firstActivePLSDrawBuffer; i < mCaps.maxDrawBuffers; ++i)
+                {
+                    setBlendIndexed(false, i);
+                    setColorMaskIndexed(true, true, true, true, i);
+                }
             }
         }
 
@@ -1255,33 +1266,36 @@ void PrivateState::setPixelLocalStorageActivePlanes(GLsizei n)
     {
         // Pixel local storage is ending.
         ASSERT(mPixelLocalStorageActivePlanes != 0);
-        const GLuint firstActivePLSDrawBuffer =
-            PixelLocalStorage::FirstOverriddenDrawBuffer(mCaps, mPixelLocalStorageActivePlanes);
+        const GLint firstActivePLSDrawBuffer =
+            FirstOverriddenDrawBuffer(mCaps, mPixelLocalStorageActivePlanes);
 
         // Set mPixelLocalStorageActivePlanes first, so the following calls to
         // setBlend()/setColorMask() don't bounce.
         mPixelLocalStorageActivePlanes = 0;
 
-        // Restore and/or apply deferred updates to blend and color mask state on the overridden PLS
-        // draw buffers.
-        bool r, g, b, a;
-        if (!mExtensions.drawBuffersIndexedAny())
+        if (firstActivePLSDrawBuffer < mCaps.maxDrawBuffers)
         {
-            setBlend(mPLSDeferredBlendEnables.test(0));
-            const uint8_t colorMask =
-                BlendStateExt::ColorMaskStorage::GetValueIndexed(0, mPLSDeferredColorMasks);
-            BlendStateExt::UnpackColorMask(colorMask, &r, &g, &b, &a);
-            setColorMask(r, g, b, a);
-        }
-        else
-        {
-            for (GLint i = firstActivePLSDrawBuffer; i < mCaps.maxDrawBuffers; ++i)
+            // Restore and/or apply deferred updates to blend and color mask state on the overridden
+            // PLS draw buffers.
+            bool r, g, b, a;
+            if (!mExtensions.drawBuffersIndexedAny())
             {
-                setBlendIndexed(mPLSDeferredBlendEnables.test(i), i);
+                setBlend(mPLSDeferredBlendEnables.test(0));
                 const uint8_t colorMask =
-                    BlendStateExt::ColorMaskStorage::GetValueIndexed(i, mPLSDeferredColorMasks);
+                    BlendStateExt::ColorMaskStorage::GetValueIndexed(0, mPLSDeferredColorMasks);
                 BlendStateExt::UnpackColorMask(colorMask, &r, &g, &b, &a);
-                setColorMaskIndexed(r, g, b, a, i);
+                setColorMask(r, g, b, a);
+            }
+            else
+            {
+                for (GLint i = firstActivePLSDrawBuffer; i < mCaps.maxDrawBuffers; ++i)
+                {
+                    setBlendIndexed(mPLSDeferredBlendEnables.test(i), i);
+                    const uint8_t colorMask =
+                        BlendStateExt::ColorMaskStorage::GetValueIndexed(i, mPLSDeferredColorMasks);
+                    BlendStateExt::UnpackColorMask(colorMask, &r, &g, &b, &a);
+                    setColorMaskIndexed(r, g, b, a, i);
+                }
             }
         }
     }

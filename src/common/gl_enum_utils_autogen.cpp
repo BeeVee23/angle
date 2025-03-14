@@ -2852,8 +2852,6 @@ const char *GLenumToString(GLESEnum enumGroup, unsigned int value)
                     return "GL_SURFACE_COMPRESSION_FIXED_RATE_12BPC_EXT";
                 case 0x96E0:
                     return "GL_MAX_PIXEL_LOCAL_STORAGE_PLANES_ANGLE";
-                case 0x96E1:
-                    return "GL_MAX_COLOR_ATTACHMENTS_WITH_ACTIVE_PIXEL_LOCAL_STORAGE_ANGLE";
                 case 0x96E2:
                     return "GL_MAX_COMBINED_DRAW_BUFFERS_AND_PIXEL_LOCAL_STORAGE_PLANES_ANGLE";
                 case 0x96E3:
@@ -21804,7 +21802,6 @@ static StringEnumEntry g_stringEnumTable[] = {
     {"GL_MAX_COLOR_ATTACHMENTS", 0x8CDF},
     {"GL_MAX_COLOR_ATTACHMENTS_EXT", 0x8CDF},
     {"GL_MAX_COLOR_ATTACHMENTS_NV", 0x8CDF},
-    {"GL_MAX_COLOR_ATTACHMENTS_WITH_ACTIVE_PIXEL_LOCAL_STORAGE_ANGLE", 0x96E1},
     {"GL_MAX_COLOR_FRAMEBUFFER_SAMPLES_AMD", 0x91B3},
     {"GL_MAX_COLOR_FRAMEBUFFER_STORAGE_SAMPLES_AMD", 0x91B4},
     {"GL_MAX_COLOR_MATRIX_STACK_DEPTH", 0x80B3},
