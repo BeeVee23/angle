@@ -51,6 +51,40 @@
       "parentUuid": "275d7e00_dc8e57a4",
       "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ca434c_7d78bf94",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-15T03:13:14Z",
+      "side": 1,
+      "message": "You can make this clearer with another helper like\n\n```\nbool AnyPLSOverridenDrawBuffer(...)\n{\n    return FirstOverriddenDrawBuffer(...) \u003c mCaps.maxDrawBuffers;\n}\n```",
+      "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b81eb06_245ab93c",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-15T03:13:14Z",
+      "side": 1,
+      "message": "nit: More context!\n\n```suggestion\nGLint FirstPLSOverriddenDrawBuffer(const Caps \u0026caps, GLuint numActivePlanes)\n```",
+      "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
