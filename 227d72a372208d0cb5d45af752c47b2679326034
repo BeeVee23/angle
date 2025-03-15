@@ -22,6 +22,30 @@
       },
       "revId": "227d72a372208d0cb5d45af752c47b2679326034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bcb519c_00b2e60a",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T09:44:48Z",
+      "side": 1,
+      "message": "It\u0027s worth mentioning that the codegen difference is negligible for the most trivial case but it is observable if the structs are compared by value or passed by pointers:\n```\nShaderKey \u0026a;\nShaderKey \u0026b;\na \u003d\u003d b; // always good\n\nShaderKey c;\nShaderKey d;\nc \u003d\u003d d; // better with memcmp\n\nShaderKey *e;\nShaderKey *f;\n*e \u003d\u003d *f; // better with memcmp\n\n```",
+      "parentUuid": "cba4fc0e_cb369dbb",
+      "range": {
+        "startLine": 267,
+        "startChar": 12,
+        "endLine": 271,
+        "endChar": 72
+      },
+      "revId": "227d72a372208d0cb5d45af752c47b2679326034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
