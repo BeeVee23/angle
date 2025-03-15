@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e8bef1_3123af54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T17:16:58Z",
+      "side": 1,
+      "message": "That bug was closed long time ago. Since the CL contains only a trivial rename with no functional changes, it should be fine to use `None`.",
+      "revId": "586bcfee4d88d2261d33a716fc206d929051cb21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
