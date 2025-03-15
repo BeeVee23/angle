@@ -175,6 +175,30 @@
       },
       "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aab5404_76fdea48",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T14:32:21Z",
+      "side": 1,
+      "message": "If the index buffer never references any actual vertices (i.e., it\u0027s empty or contains only restart values), it should be valid for the attributes to also be empty, thus the new code looks correct.",
+      "parentUuid": "42c0d8d7_4dd7489c",
+      "range": {
+        "startLine": 1322,
+        "startChar": 0,
+        "endLine": 1326,
+        "endChar": 9
+      },
+      "revId": "3aa23311f0d92cb08cf7843c130270b19f4cb7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
