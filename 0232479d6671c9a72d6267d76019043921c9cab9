@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18902dff_7a080d8f",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-03-15T16:31:02Z",
+      "side": 1,
+      "message": "The reason we used bitfields before is because the struct would be compact and the hashing would be faster because the number of bytes it needs to calculate the hash would be fewer. For example, packed StencilDesc would act as one single integer in hashing.\n\nNow that this CL changes the hashing method to use `HashMultiple`, which will use all the fiedls as if they are full integer types. I think it doesn\u0027t make sense to use bitfields anymore. And we don\u0027t need to use packed struct either.\n\nAlso it\u0027s worth to re-evalute whether we want to move forward with `HashMultiple` (which might have slower hashing) but easier to maintain. Or keep using compact bitfields + `ComputeGenericHash`, but need to consistently use `memset`, `memcmp`, etc",
+      "parentUuid": "9442e62c_df9b589e",
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea48e9e_e87fb964",
         "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
         "patchSetId": 1
