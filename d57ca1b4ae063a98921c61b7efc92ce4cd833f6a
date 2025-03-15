@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2fb2ace_ebc9fa86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-15T01:20:25Z",
+      "side": 1,
+      "message": "Still lgtm; reviving my earlier +2.",
+      "revId": "d57ca1b4ae063a98921c61b7efc92ce4cd833f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8783a8ea_87d5949c",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-03-14T22:23:46Z",
       "side": 1,
       "message": "I added these ifs. Let me know if you think they\u0027re overkill.",
+      "revId": "d57ca1b4ae063a98921c61b7efc92ce4cd833f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06dc4b86_93b29892",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-15T01:20:25Z",
+      "side": 1,
+      "message": "lgtm if you think they\u0027ll improve performance.",
+      "parentUuid": "8783a8ea_87d5949c",
       "revId": "d57ca1b4ae063a98921c61b7efc92ce4cd833f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
