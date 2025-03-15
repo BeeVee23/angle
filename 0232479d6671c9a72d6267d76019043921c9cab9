@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7358daad_740d036b",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T20:53:03Z",
+      "side": 1,
+      "message": "\u003e combining two stencil desc into one 64 bits value, combining two last depth states into one 32 bits value\n\nYes, that would be even better but such reinterpretations would need to be done carefully.\n\n\u003e Also isn\u0027t comparing `StencilDesc` using 32 bits values directly faster than `memcmp`?\n\nThat would produce identical machine code so `memcmp` is not actually needed for `StencilDesc`. That said, I think that `memcmp` is easier to use than reinterpretations especially when a struct needs more than 8 bytes.\n\nThe real issue is that Clang sometimes cannot see that explicit per-member comparisons (like those added in this CL) cover the whole struct and instead of comparing the contiguous region of memory it extracts every field and injects early exits. This happens even with `operator\u003d\u003d` set to `default` (requires C++20).",
+      "parentUuid": "6eb61c6f_45a20f0d",
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea48e9e_e87fb964",
         "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
         "patchSetId": 1
