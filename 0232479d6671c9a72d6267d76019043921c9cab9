@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9442e62c_df9b589e",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T00:35:30Z",
+      "side": 1,
+      "message": "ANGLE usually does the following for layout-sensitive structs:\n```\nANGLE_ENABLE_STRUCT_PADDING_WARNINGS\nstruct StencilDesc\n{\n    uint8_t stencilFailureOperation : 3;\n    uint8_t depthFailureOperation : 3;\n    uint8_t padding1 : 2;\n    uint8_t depthStencilPassOperation : 3;\n    uint8_t stencilCompareFunction : 3;\n    uint8_t padding2 : 2;\n    uint8_t readMask;\n    uint8_t writeMask;\n};\nANGLE_DISABLE_STRUCT_PADDING_WARNINGS\nstatic_assert(sizeof(StencilDesc) \u003d\u003d 4);\n```\n\nWould that be enough for robust use of `memset`, `memcpy`, and `memcmp`?",
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea48e9e_e87fb964",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T00:35:30Z",
+      "side": 1,
+      "message": "Default values on bitsets require C++20. This may cause issues with rolling to Skia.",
+      "range": {
+        "startLine": 46,
+        "startChar": 42,
+        "endLine": 46,
+        "endChar": 90
+      },
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
