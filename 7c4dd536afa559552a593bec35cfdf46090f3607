@@ -106,6 +106,24 @@
       "parentUuid": "7c1659b8_eb81d7a6",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09d2fe1_cf3f322c",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-15T00:14:50Z",
+      "side": 1,
+      "message": "There is possibility to limit `mSizeMutex` scope. I tried it [here](https://chromium-review.googlesource.com/c/angle/angle/+/6300645/2..3), but discarded because IMO it is too complex. Maybe there was other reasons, but I do not remember now...\n\nAlso note how small the `mSizeMutex` was in the patchset 2. However, it has the race condition problem, described previously.\n\nI think, that we can\u0027t reduce `mSizeMutex` any less than in the patchset 3 (except maybe if move `invalidateSwapchain()` out, but I do not think that it is worth the complications.)\n\nThe main idea is to resolve size as soon as possible, assuming that further create swapchain and ANI will be successful. But then we need to use `ScopedSurfaceSizeUnresolver` to handle any possible errors.\n\nI decided that you will not like the complexity of `ScopedSurfaceSizeUnresolver`. Maybe I was wrong.\n\nThe reduced scope may be better (with `ScopedSurfaceSizeUnresolver`) if there is really some app that queries surface size in other thread (maybe for debugging). If include ANI into the scope the query may block for a long time...\n\nI will try to make `ScopedSurfaceSizeUnresolver` on Monday. I will try my best to make it as simple as possible. I always try to do that. It is just there are always many details, preventing simple solutions.",
+      "parentUuid": "a2fc2911_0ed0e0a6",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
