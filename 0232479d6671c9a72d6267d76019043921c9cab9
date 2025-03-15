@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98e487b0_96e4ae30",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T20:13:09Z",
+      "side": 1,
+      "message": "\u003e `xxHash` with single 32 bits word would still be faster than combining `std::hash` of 8 fields (even inlined)\n\n`std::hash\u003cint\u003e` returns the value directly so we should use that wherever possible.\n\nTaking `DepthStencilDesc` as an example, the `HashMultiple` arguments would be `(uint32_t, uint32_t, uint8_t, uint8_t)`. That compiles to ~20 instructions on `armv8`. `XXH64` for a 12-byte range uses ~40 instructions.",
+      "parentUuid": "05a49893_9abd07d8",
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea48e9e_e87fb964",
         "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
         "patchSetId": 1
