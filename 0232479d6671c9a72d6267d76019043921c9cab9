@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdd2b231_6750b1d7",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T19:02:17Z",
+      "side": 1,
+      "message": "The issue is that bitfields do not cross type boundaries. So four consequitive 3-bit `uint8_t` members end up taking 16 bits, four of which are undefined. Explicit padding members make that clear.\n\nMy high-level proposal for all these structs is:\n- Make them explicitly tight by adding placeholder members or selectively adjusting bit width.\n  - For example, changing all 3-bit members to 4 bits in `StencilDesc` fixes all padding issues without changing the struct size and also slightly improves codegen for accessing `stencilCompareFunction`.\n- Enable padding warnings and add static asserts everywhere.\n- Keep using `memcmp` for now because unfortunately it produces more optimal code than functionally equivalent explicit comparisons.\n\n`ComputeGenericHash` uses `xxHash` internally and likely has higher overhead than `HashMultiple`, which seems to be much simpler and should be statically inlined based on the number of inputs. FWIW, the hash value of `StencilDesc` could be just its 32-bit represenation so `StencilDesc::hash()` doesn\u0027t need any hash functions at all.",
+      "parentUuid": "18902dff_7a080d8f",
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea48e9e_e87fb964",
         "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
         "patchSetId": 1
