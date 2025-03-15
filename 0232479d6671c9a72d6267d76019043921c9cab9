@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6eb61c6f_45a20f0d",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-03-15T20:37:57Z",
+      "side": 1,
+      "message": "\u003e Taking DepthStencilDesc as an example, the HashMultiple arguments would be (uint32_t, uint32_t, uint8_t, uint8_t). That compiles to ~20 instructions on armv8. XXH64 for a 12-byte range uses ~40 instructions.\n\nWell if you want absolute fastest solution then the `DepthStencilDesc` should use `HashMultiple(uint64_t, uint32_t)`: combining two stencil desc into one 64 bits value, combining two last depth states into one 32 bits value before feeding into `HashMultiple`?\n\nAlso isn\u0027t comparing `StencilDesc` using 32 bits values directly faster than `memcmp`? I think we should do that too, shouldn\u0027t we?",
+      "parentUuid": "05a49893_9abd07d8",
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea48e9e_e87fb964",
         "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
         "patchSetId": 1
