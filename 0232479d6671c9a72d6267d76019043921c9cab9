@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05a49893_9abd07d8",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-03-15T19:32:20Z",
+      "side": 1,
+      "message": "\u003e  FWIW, the hash value of StencilDesc could be just its 32-bit represenation so StencilDesc::hash() doesn\u0027t need any hash functions at all.\n\nYes, the point is that if we want to use bitfields, we should use their compact representation to compute hash, instead of using `HashMultiple` with all the fields. The same is true for comparisons.\n\nThough for StencilDesc, I think `xxHash` with single 32 bits word would still be faster than combining `std::hash` of 8 fields (even inlined). Ofc the fastest is just using its 32 bits value directly.",
+      "parentUuid": "bdd2b231_6750b1d7",
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea48e9e_e87fb964",
         "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
         "patchSetId": 1
