@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "550ee50e_738bd79e",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T20:56:49Z",
+      "side": 1,
+      "message": "Most of this function could be skipped when shader images are used.",
+      "revId": "d57ca1b4ae063a98921c61b7efc92ce4cd833f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8783a8ea_87d5949c",
         "filename": "src/libANGLE/State.cpp",
         "patchSetId": 13
@@ -49,6 +66,23 @@
       "side": 1,
       "message": "lgtm if you think they\u0027ll improve performance.",
       "parentUuid": "8783a8ea_87d5949c",
+      "revId": "d57ca1b4ae063a98921c61b7efc92ce4cd833f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d576a9_0e022965",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T20:56:49Z",
+      "side": 1,
+      "message": "nit: assert that `isActivelyOverriddenPLSDrawBuffer(i) \u003d\u003d false` and query `mBlendStateExt` directly.",
       "revId": "d57ca1b4ae063a98921c61b7efc92ce4cd833f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
