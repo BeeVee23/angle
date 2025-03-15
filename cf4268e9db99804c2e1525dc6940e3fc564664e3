@@ -85,6 +85,46 @@
       "message": "nit: More context!\n\n```suggestion\nGLint FirstPLSOverriddenDrawBuffer(const Caps \u0026caps, GLuint numActivePlanes)\n```",
       "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a288743f_1c31cad2",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T21:23:41Z",
+      "side": 1,
+      "message": "nit: `extensions-\u003edrawBuffersIndexedAny()`.",
+      "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdff444b_31bc21dc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-15T21:23:41Z",
+      "side": 1,
+      "message": "This branch implies that `mIsColorFramebufferFetchCoherent` is true.\n\nA device that has neither coherent framebuffer fetch, nor fragment shader pixel interlock should probably get non-coherent PLS backed by FF instead of shader images.\n\nNote that when independent blend is not supported, ANGLE restricts context version to ES 2.0 and thus PLS becomes disabled.",
+      "range": {
+        "startLine": 1351,
+        "startChar": 0,
+        "endLine": 1354,
+        "endChar": 115
+      },
+      "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
