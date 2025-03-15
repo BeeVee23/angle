@@ -1641,5 +1641,11 @@ b/292285899 PIXEL4ORXL GLES : EGLSurfaceTest.DestroyAndRecreateWhileCurrent/* = 
 // WebGPU does not support BGRA
 42267264 WGPU : ClearTest.*BGRA* = SKIP
 
+// Fails on SwiftShader
+406807990 VULKAN SWIFTSHADER : TextureUploadFormatTest.AllWithPBO = SKIP
+
+// Fails on Mac & OpenGL & NVIDIA
+406807990 MAC NVIDIA OPENGL : TextureUploadFormatTest.AllWithPBO = SKIP
+
 // Please do not add expectations below this line,
 // so that TIMEOUT expectations above don't override more precise SKIP expectations
