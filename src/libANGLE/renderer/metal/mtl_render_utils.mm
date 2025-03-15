@@ -111,14 +111,13 @@ struct Generate3DMipmapUniform
 // See libANGLE/renderer/metal/shaders/copy_buffer.metal
 struct CopyPixelFromBufferUniforms
 {
-    uint32_t copySize[3];
-    uint32_t padding1;
-    uint32_t textureOffset[3];
-    uint32_t padding2;
     uint32_t bufferStartOffset;
     uint32_t pixelSize;
     uint32_t bufferRowPitch;
     uint32_t bufferDepthPitch;
+
+    uint32_t textureOffset[2];
+    uint8_t padding[8];
 };
 struct WritePixelToBufferUniforms
 {
@@ -397,9 +396,9 @@ int GetPixelTypeIndex(const angle::Format &angleFormat)
     }
 }
 
-angle::Result EnsureComputeShaderInitialized(ContextMtl *context,
-                                             NSString *functionName,
-                                             angle::ObjCPtr<id<MTLFunction>> *shaderOut)
+angle::Result EnsureShaderInitialized(ContextMtl *context,
+                                      NSString *functionName,
+                                      angle::ObjCPtr<id<MTLFunction>> *shaderOut)
 {
     angle::ObjCPtr<id<MTLFunction>> &shader = *shaderOut;
     if (shader)
@@ -416,15 +415,15 @@ angle::Result EnsureComputeShaderInitialized(ContextMtl *context,
     }
 }
 
-angle::Result EnsureSpecializedComputeShaderInitialized(ContextMtl *context,
-                                                        NSString *functionName,
-                                                        MTLFunctionConstantValues *funcConstants,
-                                                        angle::ObjCPtr<id<MTLFunction>> *shaderOut)
+angle::Result EnsureSpecializedShaderInitialized(ContextMtl *context,
+                                                 NSString *functionName,
+                                                 MTLFunctionConstantValues *funcConstants,
+                                                 angle::ObjCPtr<id<MTLFunction>> *shaderOut)
 {
     if (!funcConstants)
     {
         // Non specialized constants provided, use default creation function.
-        return EnsureComputeShaderInitialized(context, functionName, shaderOut);
+        return EnsureShaderInitialized(context, functionName, shaderOut);
     }
 
     angle::ObjCPtr<id<MTLFunction>> &shader = *shaderOut;
@@ -685,9 +684,9 @@ RenderUtils::RenderUtils()
                       ColorBlitUtils("blitFloatFS")},
       mCopyTextureFloatToUIntUtils("copyTextureFloatToUIntFS"),
       mCopyPixelsUtils{
-          CopyPixelsUtils("readFromBufferToIntTexture", "writeFromIntTextureToBuffer"),
-          CopyPixelsUtils("readFromBufferToUIntTexture", "writeFromUIntTextureToBuffer"),
-          CopyPixelsUtils("readFromBufferToFloatTexture", "writeFromFloatTextureToBuffer")}
+          CopyPixelsUtils("readFromBufferToIntTextureFS", "writeFromIntTextureToBufferCS"),
+          CopyPixelsUtils("readFromBufferToUIntTextureFS", "writeFromUIntTextureToBufferCS"),
+          CopyPixelsUtils("readFromBufferToFloatTextureFS", "writeFromFloatTextureToBufferCS")}
 {}
 
 // Clear current framebuffer
@@ -838,21 +837,19 @@ angle::Result RenderUtils::generateMipmapCS(ContextMtl *contextMtl,
     return mMipmapUtils.generateMipmapCS(contextMtl, srcTexture, sRGBMipmap, mipmapOutputViews);
 }
 
-angle::Result RenderUtils::unpackPixelsFromBufferToTexture(ContextMtl *contextMtl,
-                                                           const angle::Format &srcAngleFormat,
-                                                           const CopyPixelsFromBufferParams &params)
+angle::Result RenderUtils::unpackPixelsWithDraw(const gl::Context *context,
+                                                const angle::Format &srcAngleFormat,
+                                                const CopyPixelsFromBufferParams &params)
 {
     int index = GetPixelTypeIndex(srcAngleFormat);
-    return mCopyPixelsUtils[index].unpackPixelsFromBufferToTexture(contextMtl, srcAngleFormat,
-                                                                   params);
+    return mCopyPixelsUtils[index].unpackPixelsWithDraw(context, srcAngleFormat, params);
 }
-angle::Result RenderUtils::packPixelsFromTextureToBuffer(ContextMtl *contextMtl,
-                                                         const angle::Format &dstAngleFormat,
-                                                         const CopyPixelsToBufferParams &params)
+angle::Result RenderUtils::packPixelsCS(ContextMtl *contextMtl,
+                                        const angle::Format &dstAngleFormat,
+                                        const CopyPixelsToBufferParams &params)
 {
     int index = GetPixelTypeIndex(dstAngleFormat);
-    return mCopyPixelsUtils[index].packPixelsFromTextureToBuffer(contextMtl, dstAngleFormat,
-                                                                 params);
+    return mCopyPixelsUtils[index].packPixelsCS(contextMtl, dstAngleFormat, params);
 }
 
 angle::Result RenderUtils::convertVertexFormatToFloatCS(ContextMtl *contextMtl,
@@ -1320,8 +1317,8 @@ angle::Result DepthStencilBlitUtils::getStencilToBufferComputePipelineState(
     {
         ANGLE_MTL_OBJC_SCOPE
         {
-            auto shaderLib     = contextMtl->getDisplay()->getDefaultShadersLib();
-            NSError *err       = nil;
+            auto shaderLib = contextMtl->getDisplay()->getDefaultShadersLib();
+            NSError *err   = nil;
             angle::ObjCPtr<MTLFunctionConstantValues> funcConstants =
                 angle::adoptObjCPtr([[MTLFunctionConstantValues alloc] init]);
 
@@ -1358,8 +1355,8 @@ angle::Result DepthStencilBlitUtils::getDepthStencilBlitRenderPipelineState(
     pipelineDesc.inputPrimitiveTopology = MTLPrimitiveTopologyClassTriangle;
 
     angle::ObjCPtr<id<MTLFunction>> *fragmentShader = nullptr;
-    int depthTextureType                         = GetShaderTextureType(params.src);
-    int stencilTextureType                       = GetShaderTextureType(params.srcStencil);
+    int depthTextureType                            = GetShaderTextureType(params.src);
+    int stencilTextureType                          = GetShaderTextureType(params.srcStencil);
     if (params.src && params.srcStencil)
     {
         fragmentShader = &mDepthStencilBlitFragmentShaders[depthTextureType][stencilTextureType];
@@ -1569,9 +1566,9 @@ angle::Result IndexGeneratorUtils::getIndexConversionPipeline(
     uint32_t srcOffset,
     angle::ObjCPtr<id<MTLComputePipelineState>> *outComputePipeline)
 {
-    size_t elementSize                   = gl::GetDrawElementsTypeSize(srcType);
-    BOOL aligned                         = (srcOffset % elementSize) == 0;
-    int srcTypeKey                       = static_cast<int>(srcType);
+    size_t elementSize                      = gl::GetDrawElementsTypeSize(srcType);
+    BOOL aligned                            = (srcOffset % elementSize) == 0;
+    int srcTypeKey                          = static_cast<int>(srcType);
     angle::ObjCPtr<id<MTLFunction>> &shader = mIndexConversionShaders[srcTypeKey][aligned ? 1 : 0];
 
     if (!shader)
@@ -1603,8 +1600,8 @@ angle::Result IndexGeneratorUtils::getIndexConversionPipeline(
                     UNREACHABLE();
             }
 
-            ANGLE_TRY(EnsureSpecializedComputeShaderInitialized(contextMtl, shaderName,
-                                                                funcConstants, &shader));
+            ANGLE_TRY(
+                EnsureSpecializedShaderInitialized(contextMtl, shaderName, funcConstants, &shader));
         }
     }
 
@@ -1665,8 +1662,8 @@ angle::Result IndexGeneratorUtils::getIndicesFromElemArrayGeneratorPipeline(
                                        type:MTLDataTypeBool
                                    withName:SOURCE_IDX_IS_U32_CONSTANT_NAME];
 
-            ANGLE_TRY(EnsureSpecializedComputeShaderInitialized(contextMtl, shaderName,
-                                                                funcConstants, &shader));
+            ANGLE_TRY(
+                EnsureSpecializedShaderInitialized(contextMtl, shaderName, funcConstants, &shader));
         }
     }
 
@@ -1678,8 +1675,8 @@ angle::Result IndexGeneratorUtils::getTriFanFromArrayGeneratorPipeline(
     ContextMtl *contextMtl,
     angle::ObjCPtr<id<MTLComputePipelineState>> *outComputePipeline)
 {
-    ANGLE_TRY(EnsureComputeShaderInitialized(contextMtl, @"genTriFanIndicesFromArray",
-                                             &mTriFanFromArraysGeneratorShader));
+    ANGLE_TRY(EnsureShaderInitialized(contextMtl, @"genTriFanIndicesFromArray",
+                                      &mTriFanFromArraysGeneratorShader));
     return contextMtl->getPipelineCache().getComputePipeline(
         contextMtl, mTriFanFromArraysGeneratorShader, outComputePipeline);
 }
@@ -1688,8 +1685,8 @@ angle::Result IndexGeneratorUtils::getLineLoopFromArrayGeneratorPipeline(
     ContextMtl *contextMtl,
     angle::ObjCPtr<id<MTLComputePipelineState>> *outComputePipeline)
 {
-    ANGLE_TRY(EnsureComputeShaderInitialized(contextMtl, @"genLineLoopIndicesFromArray",
-                                             &mLineLoopFromArraysGeneratorShader));
+    ANGLE_TRY(EnsureShaderInitialized(contextMtl, @"genLineLoopIndicesFromArray",
+                                      &mLineLoopFromArraysGeneratorShader));
     return contextMtl->getPipelineCache().getComputePipeline(
         contextMtl, mLineLoopFromArraysGeneratorShader, outComputePipeline);
 }
@@ -2069,7 +2066,7 @@ angle::Result VisibilityResultUtils::getVisibilityResultCombinePipeline(
     angle::ObjCPtr<id<MTLComputePipelineState>> *outComputePipeline)
 {
     // There is no guarantee Objective-C's BOOL is equal to bool, so casting just in case.
-    BOOL keepOldValueVal                 = keepOldValue;
+    BOOL keepOldValueVal = keepOldValue;
     angle::ObjCPtr<id<MTLFunction>> &shader =
         mVisibilityResultCombineComputeShaders[keepOldValueVal];
     if (!shader)
@@ -2083,8 +2080,8 @@ angle::Result VisibilityResultUtils::getVisibilityResultCombinePipeline(
                                        type:MTLDataTypeBool
                                    withName:VISIBILITY_RESULT_KEEP_OLD_VAL_CONSTANT_NAME];
 
-            ANGLE_TRY(EnsureSpecializedComputeShaderInitialized(
-                contextMtl, @"combineVisibilityResult", funcConstants, &shader));
+            ANGLE_TRY(EnsureSpecializedShaderInitialized(contextMtl, @"combineVisibilityResult",
+                                                         funcConstants, &shader));
         }
     }
 
@@ -2136,8 +2133,7 @@ angle::Result MipmapUtils::get3DMipGeneratorPipeline(
     ContextMtl *contextMtl,
     angle::ObjCPtr<id<MTLComputePipelineState>> *outComputePipeline)
 {
-    ANGLE_TRY(
-        EnsureComputeShaderInitialized(contextMtl, @"generate3DMipmaps", &m3DMipGeneratorShader));
+    ANGLE_TRY(EnsureShaderInitialized(contextMtl, @"generate3DMipmaps", &m3DMipGeneratorShader));
     return contextMtl->getPipelineCache().getComputePipeline(contextMtl, m3DMipGeneratorShader,
                                                              outComputePipeline);
 }
@@ -2146,8 +2142,7 @@ angle::Result MipmapUtils::get2DMipGeneratorPipeline(
     ContextMtl *contextMtl,
     angle::ObjCPtr<id<MTLComputePipelineState>> *outComputePipeline)
 {
-    ANGLE_TRY(
-        EnsureComputeShaderInitialized(contextMtl, @"generate2DMipmaps", &m2DMipGeneratorShader));
+    ANGLE_TRY(EnsureShaderInitialized(contextMtl, @"generate2DMipmaps", &m2DMipGeneratorShader));
     return contextMtl->getPipelineCache().getComputePipeline(contextMtl, m2DMipGeneratorShader,
                                                              outComputePipeline);
 }
@@ -2156,8 +2151,8 @@ angle::Result MipmapUtils::get2DArrayMipGeneratorPipeline(
     ContextMtl *contextMtl,
     angle::ObjCPtr<id<MTLComputePipelineState>> *outComputePipeline)
 {
-    ANGLE_TRY(EnsureComputeShaderInitialized(contextMtl, @"generate2DArrayMipmaps",
-                                             &m2DArrayMipGeneratorShader));
+    ANGLE_TRY(EnsureShaderInitialized(contextMtl, @"generate2DArrayMipmaps",
+                                      &m2DArrayMipGeneratorShader));
     return contextMtl->getPipelineCache().getComputePipeline(contextMtl, m2DArrayMipGeneratorShader,
                                                              outComputePipeline);
 }
@@ -2166,8 +2161,8 @@ angle::Result MipmapUtils::getCubeMipGeneratorPipeline(
     ContextMtl *contextMtl,
     angle::ObjCPtr<id<MTLComputePipelineState>> *outComputePipeline)
 {
-    ANGLE_TRY(EnsureComputeShaderInitialized(contextMtl, @"generateCubeMipmaps",
-                                             &mCubeMipGeneratorShader));
+    ANGLE_TRY(
+        EnsureShaderInitialized(contextMtl, @"generateCubeMipmaps", &mCubeMipGeneratorShader));
     return contextMtl->getPipelineCache().getComputePipeline(contextMtl, mCubeMipGeneratorShader,
                                                              outComputePipeline);
 }
@@ -2298,22 +2293,20 @@ CopyPixelsUtils::CopyPixelsUtils(const std::string &readShaderName,
     : mReadShaderName(readShaderName), mWriteShaderName(writeShaderName)
 {}
 
-angle::Result CopyPixelsUtils::getPixelsCopyPipeline(
+angle::Result CopyPixelsUtils::getT2BComputePipeline(
     ContextMtl *contextMtl,
     const angle::Format &angleFormat,
     const TextureRef &texture,
-    bool bufferWrite,
     angle::ObjCPtr<id<MTLComputePipelineState>> *outComputePipeline)
 {
     int formatIDValue     = static_cast<int>(angleFormat.id);
     int shaderTextureType = GetShaderTextureType(texture);
-    int index2 = mtl_shader::kTextureTypeCount * (bufferWrite ? 1 : 0) + shaderTextureType;
 
-    auto &shader = mPixelsCopyComputeShaders[formatIDValue][index2];
+    auto &shader = mT2BComputeShaders[formatIDValue][shaderTextureType];
 
     if (!shader)
     {
-        // Pipeline not cached, create it now:
+        // Shader not cached, create it now:
         ANGLE_MTL_OBJC_SCOPE
         {
             angle::ObjCPtr<MTLFunctionConstantValues> funcConstants =
@@ -2326,18 +2319,10 @@ angle::Result CopyPixelsUtils::getPixelsCopyPipeline(
                                        type:MTLDataTypeInt
                                    withName:PIXEL_COPY_TEXTURE_TYPE_CONSTANT_NAME];
 
-            NSString *shaderName = nil;
-            if (bufferWrite)
-            {
-                shaderName = [NSString stringWithUTF8String:mWriteShaderName.c_str()];
-            }
-            else
-            {
-                shaderName = [NSString stringWithUTF8String:mReadShaderName.c_str()];
-            }
+            NSString *shaderName = [NSString stringWithUTF8String:mWriteShaderName.c_str()];
 
-            ANGLE_TRY(EnsureSpecializedComputeShaderInitialized(contextMtl, shaderName,
-                                                                funcConstants, &shader));
+            ANGLE_TRY(
+                EnsureSpecializedShaderInitialized(contextMtl, shaderName, funcConstants, &shader));
         }
     }
 
@@ -2345,55 +2330,117 @@ angle::Result CopyPixelsUtils::getPixelsCopyPipeline(
                                                              outComputePipeline);
 }
 
-angle::Result CopyPixelsUtils::unpackPixelsFromBufferToTexture(
+angle::Result CopyPixelsUtils::getB2TRenderPipeline(
     ContextMtl *contextMtl,
-    const angle::Format &srcAngleFormat,
-    const CopyPixelsFromBufferParams &params)
+    RenderCommandEncoder *cmdEncoder,
+    const angle::Format &angleFormat,
+    angle::ObjCPtr<id<MTLRenderPipelineState>> *outRenderPipeline)
 {
-    ComputeCommandEncoder *cmdEncoder = contextMtl->getComputeCommandEncoder();
+
+    // Vertex shader
+    ANGLE_TRY(EnsureShaderInitialized(contextMtl, @"readFromBufferToTextureVS", &mB2TVertexShader));
+
+    // Fragment shader:
+    int formatIDValue    = static_cast<int>(angleFormat.id);
+    auto &fragmentShader = mB2TFragmentShaders[formatIDValue];
+
+    if (!fragmentShader)
+    {
+        // Shader not cached, create it now:
+        ANGLE_MTL_OBJC_SCOPE
+        {
+            angle::ObjCPtr<MTLFunctionConstantValues> funcConstants =
+                angle::adoptObjCPtr([[MTLFunctionConstantValues alloc] init]);
+
+            [funcConstants setConstantValue:&formatIDValue
+                                       type:MTLDataTypeInt
+                                   withName:COPY_FORMAT_TYPE_CONSTANT_NAME];
+
+            NSString *shaderName = [NSString stringWithUTF8String:mReadShaderName.c_str()];
+
+            ANGLE_TRY(EnsureSpecializedShaderInitialized(contextMtl, shaderName, funcConstants,
+                                                         &fragmentShader));
+        }
+    }
+
+    RenderPipelineDesc pipelineDesc;
+    const RenderPassDesc &renderPassDesc = cmdEncoder->renderPassDesc();
+    renderPassDesc.populateRenderPipelineOutputDesc(&pipelineDesc.outputDescriptor);
+
+    pipelineDesc.inputPrimitiveTopology = MTLPrimitiveTopologyClassTriangle;
+
+    return contextMtl->getPipelineCache().getRenderPipeline(
+        contextMtl, mB2TVertexShader, fragmentShader, pipelineDesc, outRenderPipeline);
+}
+
+angle::Result CopyPixelsUtils::unpackPixelsWithDraw(const gl::Context *context,
+                                                    const angle::Format &srcAngleFormat,
+                                                    const CopyPixelsFromBufferParams &params)
+{
+    ContextMtl *contextMtl           = mtl::GetImpl(context);
+    RenderCommandEncoder *cmdEncoder = contextMtl->getTextureRenderCommandEncoder(
+        params.texture, kZeroNativeMipLevel, params.textureSliceOrDepth);
     ASSERT(cmdEncoder);
 
-    angle::ObjCPtr<id<MTLComputePipelineState>> pipeline;
-    ANGLE_TRY(getPixelsCopyPipeline(contextMtl, srcAngleFormat, params.texture, false, &pipeline));
+    angle::ObjCPtr<id<MTLRenderPipelineState>> pipeline;
+    ANGLE_TRY(getB2TRenderPipeline(contextMtl, cmdEncoder, srcAngleFormat, &pipeline));
 
-    cmdEncoder->setComputePipelineState(pipeline);
-    cmdEncoder->setBuffer(params.buffer, 0, 1);
-    cmdEncoder->setTextureForWrite(params.texture, 0);
+    // Setup states
+    SetupFullscreenQuadDrawCommonStates(cmdEncoder);
+    cmdEncoder->setRenderPipelineState(pipeline);
+    cmdEncoder->setFragmentBuffer(params.buffer, 0, 1);
 
+    id<MTLDepthStencilState> dsState =
+        contextMtl->getDisplay()->getStateCache().getNullDepthStencilState(
+            contextMtl->getMetalDevice());
+    cmdEncoder->setDepthStencilState(dsState);
+
+    // Viewports
+    MTLViewport viewport;
+    MTLScissorRect scissorRect;
+
+    const gl::Rectangle rect(params.textureArea.x, params.textureArea.y, params.textureArea.width,
+                             params.textureArea.height);
+    viewport = GetViewport(rect);
+
+    scissorRect = GetScissorRect(rect);
+
+    cmdEncoder->setViewport(viewport);
+    cmdEncoder->setScissorRect(scissorRect);
+
+    // uniform
     CopyPixelFromBufferUniforms options;
-    options.copySize[0]       = params.textureArea.width;
-    options.copySize[1]       = params.textureArea.height;
-    options.copySize[2]       = params.textureArea.depth;
     options.bufferStartOffset = params.bufferStartOffset;
     options.pixelSize         = srcAngleFormat.pixelBytes;
     options.bufferRowPitch    = params.bufferRowPitch;
     options.bufferDepthPitch  = params.bufferDepthPitch;
     options.textureOffset[0]  = params.textureArea.x;
     options.textureOffset[1]  = params.textureArea.y;
-    options.textureOffset[2]  = params.textureArea.z;
-    cmdEncoder->setData(options, 0);
+    cmdEncoder->setFragmentData(options, 0);
 
-    NSUInteger w                  = pipeline.get().threadExecutionWidth;
-    MTLSize threadsPerThreadgroup = MTLSizeMake(w, 1, 1);
+    angle::Result result;
+    {
+        // Need to disable occlusion query, otherwise blitting will affect the occlusion counting
+        ScopedDisableOcclusionQuery disableOcclusionQuery(contextMtl, cmdEncoder, &result);
+        // Draw the screen aligned quad
+        cmdEncoder->draw(MTLPrimitiveTypeTriangleStrip, 0, 4);
+    }
 
-    MTLSize threads =
-        MTLSizeMake(params.textureArea.width, params.textureArea.height, params.textureArea.depth);
+    // Invalidate current context's state
+    contextMtl->invalidateState(context);
 
-    DispatchCompute(contextMtl, cmdEncoder,
-                    /** allowNonUniform */ true, threads, threadsPerThreadgroup);
-
-    return angle::Result::Continue;
+    return result;
 }
 
-angle::Result CopyPixelsUtils::packPixelsFromTextureToBuffer(ContextMtl *contextMtl,
-                                                             const angle::Format &dstAngleFormat,
-                                                             const CopyPixelsToBufferParams &params)
+angle::Result CopyPixelsUtils::packPixelsCS(ContextMtl *contextMtl,
+                                            const angle::Format &dstAngleFormat,
+                                            const CopyPixelsToBufferParams &params)
 {
     ComputeCommandEncoder *cmdEncoder = contextMtl->getComputeCommandEncoder();
     ASSERT(cmdEncoder);
 
     angle::ObjCPtr<id<MTLComputePipelineState>> pipeline;
-    ANGLE_TRY(getPixelsCopyPipeline(contextMtl, dstAngleFormat, params.texture, true, &pipeline));
+    ANGLE_TRY(getT2BComputePipeline(contextMtl, dstAngleFormat, params.texture, &pipeline));
 
     cmdEncoder->setComputePipelineState(pipeline);
     cmdEncoder->setTexture(params.texture, 0);
@@ -2408,7 +2455,7 @@ angle::Result CopyPixelsUtils::packPixelsFromTextureToBuffer(ContextMtl *context
     options.textureOffset[0]       = params.textureArea.x;
     options.textureOffset[1]       = params.textureArea.y;
     options.textureLevel           = params.textureLevel.get();
-    options.textureLayer           = params.textureSliceOrDeph;
+    options.textureLayer           = params.textureSliceOrDepth;
     options.reverseTextureRowOrder = params.reverseTextureRowOrder;
     cmdEncoder->setData(options, 0);
 
@@ -2589,8 +2636,8 @@ angle::Result VertexFormatConversionUtils::getComponentsExpandComputePipeline(
     ContextMtl *contextMtl,
     angle::ObjCPtr<id<MTLComputePipelineState>> *outPipelineState)
 {
-    ANGLE_TRY(EnsureComputeShaderInitialized(contextMtl, @"expandVertexFormatComponentsCS",
-                                             &mComponentsExpandComputeShader));
+    ANGLE_TRY(EnsureShaderInitialized(contextMtl, @"expandVertexFormatComponentsCS",
+                                      &mComponentsExpandComputeShader));
     return contextMtl->getPipelineCache().getComputePipeline(
         contextMtl, mComponentsExpandComputeShader, outPipelineState);
 }
@@ -2604,7 +2651,7 @@ angle::Result VertexFormatConversionUtils::getComponentsExpandRenderPipeline(
     {
         if (!mComponentsExpandVertexShader)
         {
-            id<MTLLibrary> shaderLib     = contextMtl->getDisplay()->getDefaultShadersLib();
+            id<MTLLibrary> shaderLib      = contextMtl->getDisplay()->getDefaultShadersLib();
             mComponentsExpandVertexShader = angle::adoptObjCPtr(
                 [shaderLib newFunctionWithName:@"expandVertexFormatComponentsVS"]);
             ANGLE_CHECK(contextMtl, mComponentsExpandVertexShader, gl::err::kInternalError,
@@ -2640,7 +2687,7 @@ angle::Result VertexFormatConversionUtils::getFloatConverstionComputePipeline(
                                        type:MTLDataTypeInt
                                    withName:COPY_FORMAT_TYPE_CONSTANT_NAME];
 
-            ANGLE_TRY(EnsureSpecializedComputeShaderInitialized(
+            ANGLE_TRY(EnsureSpecializedShaderInitialized(
                 contextMtl, @"convertToFloatVertexFormatCS", funcConstants, &shader));
         }
     }
@@ -2719,8 +2766,8 @@ angle::Result BlockLinearizationUtils::getBlockLinearizationComputePipeline(
     ContextMtl *contextMtl,
     angle::ObjCPtr<id<MTLComputePipelineState>> *outPipelineState)
 {
-    ANGLE_TRY(EnsureComputeShaderInitialized(contextMtl, @"linearizeBlocks",
-                                             &mLinearizeBlocksComputeShader));
+    ANGLE_TRY(
+        EnsureShaderInitialized(contextMtl, @"linearizeBlocks", &mLinearizeBlocksComputeShader));
     return contextMtl->getPipelineCache().getComputePipeline(
         contextMtl, mLinearizeBlocksComputeShader, outPipelineState);
 }
@@ -2757,8 +2804,7 @@ angle::Result DepthSaturationUtils::getDepthSaturationComputePipeline(
     ContextMtl *contextMtl,
     angle::ObjCPtr<id<MTLComputePipelineState>> *outPipelineState)
 {
-    ANGLE_TRY(
-        EnsureComputeShaderInitialized(contextMtl, @"saturateDepth", &mSaturateDepthComputeShader));
+    ANGLE_TRY(EnsureShaderInitialized(contextMtl, @"saturateDepth", &mSaturateDepthComputeShader));
     return contextMtl->getPipelineCache().getComputePipeline(
         contextMtl, mSaturateDepthComputeShader, outPipelineState);
 }
