@@ -469,7 +469,8 @@ config("angle_common_config") {
     libs += [ "log" ]
   }
 
-  if (is_win && !angle_is_winuwp && !build_with_chromium) {
+  if (is_win && (!angle_is_winuwp || angle_is_winappsdk) &&
+      !build_with_chromium) {
     # Needed for futex support
     libs += [ "synchronization.lib" ]
   }
