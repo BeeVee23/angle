@@ -33,6 +33,23 @@
       "message": "i believe the android bot has a vulkan driver bug exposed by rendering artifact in aliexpress angle_restricted_trace",
       "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e31415b_ca282392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-16T01:49:44Z",
+      "side": 1,
+      "message": "As far as I can tell this is correct. But it\u0027s hard to verify it as is, basically we need to make sure that `handleDirtyGraphicsDriverUniforms` and `handleDirtyComputeDriverUniforms` don\u0027t access the program executable at all.\n\nWe can do that by:\n\n- Using a global pipeline layout (not from the program) since all pipeline layouts have the same push constant range anyway.\n- Refactor the functions into two helpers outside of the context, pass everything needed to them, and explicitly not pass the program executable.\n\nWe could consider a refactor like that in a follow up.",
+      "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
