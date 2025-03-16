@@ -68,6 +68,42 @@
       "parentUuid": "8245f722_a8610e53",
       "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1444632_9634cc3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-16T12:37:25Z",
+      "side": 1,
+      "message": "\u003e I ran the android exp bots too though with the newer QC drivers\n\nit looks like aliexpress is skipped on those? there are still trace failures but they all seem like generic differences instead of the clear missing text i see in aliexpress on the `android-arm64-test` bot here -\u003e https://angle-gold.skia.org/detail?grouping\u003dname%3Daliexpress%26source_type%3Dangle\u0026digest\u003d257849c97daec86e6681fc17ab9d7ecc\u0026changelist_id\u003d6358315\u0026crs\u003dgerrit",
+      "parentUuid": "84ed7066_23b996a8",
+      "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05c0126_9a67df84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-16T12:37:25Z",
+      "side": 1,
+      "message": "\u003e basically we need to make sure that handle...Uniforms ... don\u0027t access the program executable at all\n\nall programs are silent consumers of push constants, are you covering for a case where someone in the future tries to update `handle*Uniforms` to query the current program executable and modify the GraphicsDriverUniforms based on that info?",
+      "parentUuid": "6e31415b_ca282392",
+      "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
