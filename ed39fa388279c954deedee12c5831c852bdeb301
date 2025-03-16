@@ -104,6 +104,24 @@
       "parentUuid": "6e31415b_ca282392",
       "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5a4867_c93450be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-16T12:38:51Z",
+      "side": 1,
+      "message": "\u003e there are still trace failures\n\ni meant the new `exp` bots do have trace failures but they all seem like generic differences",
+      "parentUuid": "b1444632_9634cc3e",
+      "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
