@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b78c9c_fdf14065",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-16T21:39:47Z",
+      "side": 1,
+      "message": "I actually started doing this in https://chromium-review.googlesource.com/c/angle/angle/+/6354657/1/src/libANGLE/State.cpp",
+      "parentUuid": "550ee50e_738bd79e",
+      "revId": "d57ca1b4ae063a98921c61b7efc92ce4cd833f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8783a8ea_87d5949c",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce33f339_13c087df",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-16T21:39:47Z",
+      "side": 1,
+      "message": "I think it couldn\u0027t hurt. It\u0027s probably negligible, but I assume the ifs will almost always fail on the PLS draw buffers anyway and branch prediction will win out.",
+      "parentUuid": "06dc4b86_93b29892",
+      "revId": "d57ca1b4ae063a98921c61b7efc92ce4cd833f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9d576a9_0e022965",
@@ -83,6 +119,24 @@
       "writtenOn": "2025-03-15T20:56:49Z",
       "side": 1,
       "message": "nit: assert that `isActivelyOverriddenPLSDrawBuffer(i) \u003d\u003d false` and query `mBlendStateExt` directly.",
+      "revId": "d57ca1b4ae063a98921c61b7efc92ce4cd833f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6671c765_7454ea58",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-16T21:39:47Z",
+      "side": 1,
+      "message": "Switched to querying `mBlendStateExt` directly.\n\nisActivelyOverriddenPLSDrawBuffer(i) will always be false because at this point we haven\u0027t updated `mPixelLocalStorageActivePlanes`.",
+      "parentUuid": "a9d576a9_0e022965",
       "revId": "d57ca1b4ae063a98921c61b7efc92ce4cd833f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
