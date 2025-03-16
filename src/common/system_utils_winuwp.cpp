@@ -46,11 +46,18 @@ void *OpenSystemLibraryWithExtensionAndGetError(const char *libraryName,
     switch (searchType)
     {
         case SearchType::ModuleDir:
-            if (errorOut)
-            {
-                *errorOut = libraryName;
-            }
             libraryModule = LoadPackagedLibrary(Widen(libraryName).c_str(), 0);
+#if !defined(ANGLE_ENABLE_WINDOWS_UWP)
+            if (libraryModule == nullptr && GetLastError() == APPMODEL_ERROR_NO_PACKAGE)
+            {
+                libraryModule = LoadLibraryW(Widen(libraryName).c_str());
+            }
+#endif
+            if (libraryModule == nullptr && errorOut)
+            {
+                *errorOut =
+                    std::string("failed to load library (SearchType::ModuleDir) ") + libraryName;
+            }
             break;
         case SearchType::SystemDir:
         case SearchType::AlreadyLoaded:
