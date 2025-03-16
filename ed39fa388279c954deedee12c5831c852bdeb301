@@ -50,6 +50,24 @@
       "message": "As far as I can tell this is correct. But it\u0027s hard to verify it as is, basically we need to make sure that `handleDirtyGraphicsDriverUniforms` and `handleDirtyComputeDriverUniforms` don\u0027t access the program executable at all.\n\nWe can do that by:\n\n- Using a global pipeline layout (not from the program) since all pipeline layouts have the same push constant range anyway.\n- Refactor the functions into two helpers outside of the context, pass everything needed to them, and explicitly not pass the program executable.\n\nWe could consider a refactor like that in a follow up.",
       "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ed7066_23b996a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-16T01:56:17Z",
+      "side": 1,
+      "message": "@cnorthrop@google.com if we have to disable the trace on Pixel4, I\u0027d be ok with that. The ANGLE/Vulkan experiment in Chrome should already be excluding these old Qualcomm drivers, so there should be no risk there.\n\nI ran the android exp bots too though with the newer QC drivers, let\u0027s make sure those pass first. If they still fail, we may need a feature to continue doing the dirty bit thing on QC.",
+      "parentUuid": "8245f722_a8610e53",
+      "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
