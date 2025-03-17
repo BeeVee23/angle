@@ -16,6 +16,24 @@
       "message": "Thanks @lexa.knyazev@gmail.com for pointing this out, this shouldn\u0027t be a validation failure. If the call is a no-op, please return `true` (so validation passes), and in the `Context` where the entry point starts (`Context::debugMessageInsert()`) you can early out.",
       "revId": "eccb837e8646338d8b9d3c6091170bbf70a217b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d60ae4d_229e3051",
+        "filename": "src/libANGLE/validationES32.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-03-17T00:59:52Z",
+      "side": 1,
+      "message": "The approach you are talking about is no different from what Angle is doing now. `return false` is just to not call the function, and no corresponding error is generated.",
+      "parentUuid": "fabc3052_23704eae",
+      "revId": "eccb837e8646338d8b9d3c6091170bbf70a217b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
