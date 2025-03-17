@@ -70,6 +70,30 @@
       },
       "revId": "227d72a372208d0cb5d45af752c47b2679326034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1dc6c8_b17ec79c",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-17T08:30:37Z",
+      "side": 1,
+      "message": "\u003eReplacing the operator\u003d\u003d implementation with memcmp.\n\u003eIt\u0027s worth mentioning that the codegen difference is negligible for the most trivial case but it is observable if the structs are compared by value or passed by pointers:\n\nThis is incorrect. Calling memcmp is always the worst. It is more expensive to set up the stack frame pointlessly and then loop over bytes/words. The memberwise comparision is *always* faster, it is the same thing except without the overhead of loops and stack frames and such.\n\nNot to mention the need for memset in the construction. Totally pointless.\nNot to mention the incorrectness.\nNot to mention the neeed for random ANGLE_ENABLE_WARNING.. cruft.\n\nhttps://godbolt.org/z/5o7qKr3z3",
+      "parentUuid": "11a73e5a_c9fa1864",
+      "range": {
+        "startLine": 267,
+        "startChar": 12,
+        "endLine": 271,
+        "endChar": 72
+      },
+      "revId": "227d72a372208d0cb5d45af752c47b2679326034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
