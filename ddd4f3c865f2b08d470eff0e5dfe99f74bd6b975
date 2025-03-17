@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "248210e9_ef760ff9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-17T16:11:16Z",
+      "side": 1,
+      "message": "the `graphicsPipelineLibraryFastLinking` property is only valid when the pipeline is being linked from libraries. clearly current patch no longer only links pipeline libs (since it is creating vert input and frag output during pipeline creation) and hence this assumption might no longer be valid\n\n1. we cant be assertive about this anymore?\n2. i dont have \"jank\" data with this change, it would be something i will need to confirm - whether baking in this state into pipeline creation and thus by definition increasing pipeline permutation count, will result in increased jank at drawtime",
+      "range": {
+        "startLine": 37,
+        "startChar": 47,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "ddd4f3c865f2b08d470eff0e5dfe99f74bd6b975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff89c0d8_e1c59f22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-17T16:11:16Z",
+      "side": 1,
+      "message": "since i dont have enough data one way or another, in the interest of code removal +1",
+      "revId": "ddd4f3c865f2b08d470eff0e5dfe99f74bd6b975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "833033b7_36092130",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
         "patchSetId": 4
