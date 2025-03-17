@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab27026b_01cdd8d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-17T20:31:28Z",
+      "side": 1,
+      "message": "when this extension is not supported i believe it is emulated, is that not sufficient?",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23d7939_3aba7c81",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-17T20:31:28Z",
+      "side": 1,
+      "message": "interenally we enable `exposeNonConformantExtensionsAndVersions` by writing out this `angle_expose_non_conformant_extensions_and_versions` in our `args.gn` and we are able to create 3.2 context without issues. any reason it wouldnt work here?",
+      "range": {
+        "startLine": 5540,
+        "startChar": 8,
+        "endLine": 5540,
+        "endChar": 18
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
