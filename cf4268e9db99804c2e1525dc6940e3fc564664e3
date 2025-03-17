@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95f9d9eb_3418ddec",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-17T19:55:01Z",
+      "side": 1,
+      "message": "Updated.\n\nSo to merge this, we:\n\n* suppress the WEBGL_pls tests in Chrome\n* land this CL\n* update the enums in Chrome and turn the WEBGL_pls tests back on?\n\nIs that right?",
+      "parentUuid": "f930bcdc_8e26b76a",
+      "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91ca434c_7d78bf94",
         "filename": "src/libANGLE/State.cpp",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "writtenOn": "2025-03-15T03:13:14Z",
       "side": 1,
       "message": "You can make this clearer with another helper like\n\n```\nbool AnyPLSOverridenDrawBuffer(...)\n{\n    return FirstOverriddenDrawBuffer(...) \u003c mCaps.maxDrawBuffers;\n}\n```",
+      "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fdff743_564b3aec",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-17T19:55:01Z",
+      "side": 1,
+      "message": "What do you think of this alternate approach?",
+      "parentUuid": "91ca434c_7d78bf94",
       "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d973be5_326801a9",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-17T19:55:01Z",
+      "side": 1,
+      "message": "Thanks for catching the missing `PLS`! Derp.",
+      "parentUuid": "9b81eb06_245ab93c",
+      "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a288743f_1c31cad2",
@@ -104,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6515528_1580b9a6",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-17T19:55:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a288743f_1c31cad2",
+      "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdff444b_31bc21dc",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-03-15T21:23:41Z",
       "side": 1,
       "message": "This branch implies that `mIsColorFramebufferFetchCoherent` is true.\n\nA device that has neither coherent framebuffer fetch, nor fragment shader pixel interlock should probably get non-coherent PLS backed by FF instead of shader images.\n\nNote that when independent blend is not supported, ANGLE restricts context version to ES 2.0 and thus PLS becomes disabled.",
+      "range": {
+        "startLine": 1351,
+        "startChar": 0,
+        "endLine": 1354,
+        "endChar": 115
+      },
+      "revId": "cf4268e9db99804c2e1525dc6940e3fc564664e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d122147a_96ae8476",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-17T19:55:01Z",
+      "side": 1,
+      "message": "Good catch Alexey. Agreed that FF should be preferred if neither FF nor shader images can be coherent.\n\nAlso, noted: pixel local storage won\u0027t be supported if `drawBuffersIndexedAny()` is false. But I still left the check because it seems harmless and felt wrong not to. Would you prefer I convert it to an assert? (Or maybe just a comment since Context.cpp already asserts?)",
+      "parentUuid": "fdff444b_31bc21dc",
       "range": {
         "startLine": 1351,
         "startChar": 0,
