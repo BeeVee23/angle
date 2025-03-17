@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6705d6_439392b4",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-17T12:02:55Z",
+      "side": 1,
+      "message": "nit: Use `unmultiplyAlpha` for consistency with the member name.",
+      "range": {
+        "startLine": 274,
+        "startChar": 23,
+        "endLine": 274,
+        "endChar": 41
+      },
+      "revId": "ef80e2dd810793631a100bdc7c28c5d9177b5a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
