@@ -46,6 +46,30 @@
       },
       "revId": "60ac2ca9487d23b05468f75313b22ee813cf78c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7434c07_5a229b52",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-17T17:07:28Z",
+      "side": 1,
+      "message": "Didn\u0027t mean as options, just separated for clarity (which led to confusion.. sigh). That\u0027s my suggestion on how to change this to keep android_helper better encapsulated. `_AdbShell(with_run_as\u003dTrue)` may also be useful in a couple of spots in android_helper itself, and the added complexity is minimal.",
+      "parentUuid": "3e0447bc_b714d3fc",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "60ac2ca9487d23b05468f75313b22ee813cf78c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
