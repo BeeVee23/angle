@@ -122,6 +122,42 @@
       "parentUuid": "b1444632_9634cc3e",
       "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb9b18a_1e208a50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-17T14:41:26Z",
+      "side": 1,
+      "message": "AFAICT, aliexpress is not skipped on newer QC devices, what makes you say that? Anyway, please verify @cnorthrop@google.com.\n\nGiven no failures on newer drivers, accepting failure on P4 SGTM.",
+      "parentUuid": "6d5a4867_c93450be",
+      "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13506662_b1882b69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-17T14:41:26Z",
+      "side": 1,
+      "message": "Yes, I\u0027m concerned one day a driver uniform is added that depends on some property of the program executable, at which point there\u0027d be a silent bug here.",
+      "parentUuid": "c05c0126_9a67df84",
+      "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
