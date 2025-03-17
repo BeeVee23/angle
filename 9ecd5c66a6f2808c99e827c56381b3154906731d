@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2987e81_56741379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-17T23:03:37Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromium/src/+/6362959 is in the CQ on the Chrome side suppressing the WEBGL_shader_pixel_local_storage test. Once that lands, Chromium must be rolled into ANGLE in order for this CL to be able to land.",
+      "revId": "9ecd5c66a6f2808c99e827c56381b3154906731d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
