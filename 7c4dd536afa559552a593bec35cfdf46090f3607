@@ -142,6 +142,24 @@
       "parentUuid": "c09d2fe1_cf3f322c",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2005a5e4_2eec10e6",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-17T15:00:06Z",
+      "side": 1,
+      "message": "I have checks the behavior on native ARM GLES driver and it looks like it has the race condition scenario described in details in on of the above comments.\n\n\n```\n22477 I native-activity: eglSwapBuffers() begin\n22478 I native-activity: width: 121; hight: 121; time: 3 us;\n22477 I native-activity: eglSwapBuffers() end\n22477 I native-activity: glClear() begin\n22478 I native-activity: width: 130; hight: 130; time: 2 us;\n22478 I native-activity: width: 131; hight: 131; time: 3 us;\n22478 I native-activity: width: 132; hight: 132; time: 5 us;\n22478 I native-activity: width: 133; hight: 133; time: 5 us;\n22478 I native-activity: width: 134; hight: 134; time: 5 us;\n22478 I native-activity: width: 135; hight: 135; time: 5 us;\n22478 I native-activity: width: 136; hight: 136; time: 8 us;\n22478 I native-activity: width: 137; hight: 137; time: 4 us;\n22478 I native-activity: width: 138; hight: 138; time: 9 us;\n22478 I native-activity: width: 139; hight: 139; time: 6 us;\n22478 I native-activity: width: 140; hight: 140; time: 9 us;\n22478 I native-activity: width: 141; hight: 141; time: 12 us;\n22478 I native-activity: width: 142; hight: 142; time: 10 us;\n22478 I native-activity: width: 143; hight: 143; time: 11 us;\n22477 I native-activity: glClear() end\n22477 I native-activity: eglSwapBuffers() begin\n22478 I native-activity: width: 129; hight: 129; time: 3 us;\n22477 I native-activity: eglSwapBuffers() end\n```\n\nHere `22477` is the render thread, that simply runs `glClear()` and `eglSwapBuffers()` on 60Hz screen.\n\nThe `22478` resizes the window (100, 101,... 200, 100,...) and queries `EGL_WIDTH`/`EHL_HEIGHT` at `1 ms` intervals.\n\nNotice how size was `121` and then suddenly changed to `130` after `eglSwapBuffers() end`. This is expected - size was **unresolved after swap**.\n\nThen, size was changing from `130` to `143` during `glClear()` -\u003e during ANI. This is because size was **still unresolved**.\n\nThen, size suddenly reduced to `129` - this is unexpected, because window was never actually resized this way. However, this is explainable. Once the size **was resolved** at the `glClear() end`, surface reports the actual image size, that was cached at `glClear() begin`.\n\nAbove is the same behavior as I originally implemented in this CL\u0027s [patchest 2](https://chromium-review.googlesource.com/c/angle/angle/+/6300645/2). But then I started to think about edge cases, which led to `mSizeMutex` covering the entire `doDeferredAcquireNextImage()` method.\n\nSo maybe we should also ignore this problem?",
+      "parentUuid": "c862df8a_76870a82",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
