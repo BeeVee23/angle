@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc543a70_484fc728",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-03-17T11:06:52Z",
+      "side": 1,
+      "message": "\u003e Since I\u0027m working on this, I\u0027m proposing the simple path that relies on sound C++. I\u0027d like this not to block on any comment that is not actually substantiated in sound rationale and knowledge\n\nFYI, hashing multiple bit fields is slower than hashing the whole struct in 32 bits chunks https://www.programiz.com/online-compiler/5WvESwVFh3Xyq\nOfc the code in the link is optimized for inlining unlike the current `xxHash`. but the general idea is the same.\n\nI\u0027m not blocking you anw. This is considered micro optimization. It might not matter much in practice consider the mac computers are so fast now.\n\nThe purpose of discussions are for discussing about tradeoffs. Each solution has pro \u0026 con. IMO I don\u0027t believe in things such as \"no point doing this\", \"this is terible, this is absolutely better\".",
+      "parentUuid": "7358daad_740d036b",
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea48e9e_e87fb964",
         "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
         "patchSetId": 1
