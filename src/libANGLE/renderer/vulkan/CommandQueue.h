@@ -102,15 +102,26 @@ class CommandBatch final : angle::NonCopyable
     const PrimaryCommandBuffer &getPrimaryCommands() const;
     const SharedExternalFence &getExternalFence();
 
-    bool hasFence() const;
-    VkFence getFenceHandle() const;
-    VkResult getFenceStatus(VkDevice device) const;
-    VkResult waitFence(VkDevice device, uint64_t timeout) const;
-    VkResult waitFenceUnlocked(VkDevice device,
-                               uint64_t timeout,
-                               std::unique_lock<angle::SimpleMutex> *lock) const;
+    // If the compilation flag for extra submit fence is enabled, the submit fence object in the
+    // batch will be used. Otherwise, it will return the result for the general/external fences.
+    VkResult initSubmitFenceIfEnabled(VkDevice device, FenceRecycler *recycler);
+    bool hasSubmitFence() const;
+    VkFence getSubmitFenceHandle() const;
+    VkResult getSubmitFenceStatus(VkDevice device) const;
+    VkResult waitSubmitFence(VkDevice device, uint64_t timeout) const;
+    VkResult waitSubmitFenceUnlocked(VkDevice device,
+                                     uint64_t timeout,
+                                     std::unique_lock<angle::SimpleMutex> *lock) const;
 
   private:
+    bool hasFenceImpl() const;
+    VkFence getFenceHandleImpl() const;
+    VkResult getFenceStatusImpl(VkDevice device) const;
+    VkResult waitFenceImpl(VkDevice device, uint64_t timeout) const;
+    VkResult waitFenceUnlockedImpl(VkDevice device,
+                                   uint64_t timeout,
+                                   std::unique_lock<angle::SimpleMutex> *lock) const;
+
     QueueSerial mQueueSerial;
     ProtectionType mProtectionType;
     PrimaryCommandBuffer mPrimaryCommands;
@@ -119,6 +130,9 @@ class CommandBatch final : angle::NonCopyable
     SecondaryCommandBufferCollector mSecondaryCommands;
     SharedFence mFence;
     SharedExternalFence mExternalFence;
+
+    // Extra submit fence to be used in case the corresponding compilation flag is enabled.
+    SharedFence mExtraSubmitFence;
 };
 using CommandBatchQueue = angle::FixedQueue<CommandBatch>;
 

@@ -37,6 +37,10 @@ declare_args() {
 
   # Enable using CRC for pipeline cache data
   angle_enable_crc_for_pipeline_cache = true
+
+  # Enable extra submission fence for command batches
+  # TODO: false
+  angle_enable_extra_submit_fence = true
 }
 
 angle_source_set("angle_vk_mem_alloc_wrapper") {
@@ -74,6 +78,10 @@ config("angle_vulkan_backend_config") {
   }
   if (angle_enable_vulkan_api_dump_layer) {
     defines += [ "ANGLE_ENABLE_VULKAN_API_DUMP_LAYER" ]
+  }
+
+  if (angle_enable_extra_submit_fence) {
+    defines += [ "ANGLE_ENABLE_EXTRA_SUBMIT_FENCE" ]
   }
 
   defines += [ "ANGLE_ENABLE_VULKAN_SHARED_RING_BUFFER_CMD_ALLOC=" +
