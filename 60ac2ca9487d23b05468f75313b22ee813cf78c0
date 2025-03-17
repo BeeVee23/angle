@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e169197_41426164",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-17T16:39:22Z",
+      "side": 1,
+      "message": "Suggest this instead:\n\n1) `cmd \u003d \"run-as com.android.angle.test sh -c \u0027{cmd}\u0027\".format(cmd\u003dcmd)`\n\nhttps://crsrc.org/c/third_party/angle/src/tests/py_utils/android_helper.py;drc\u003dd50cd35e934ad045f81b52a277e79b1ef48a7cf0;l\u003d297\n\nThis is a bit more generic, allows to chain commands with `\u0026\u0026`, all executed under run-as\n\n2) Move it to `android_helper._AdbShell(cmd, with_run_as\u003dTrue)`. Default to `with_run_as\u003dFalse`.\n\n`run_adb_shell_command` then just passes the arg to `_AdbShell`\n\nVar naming could be different, `maybe_run_as` or whatever makes most sense.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "60ac2ca9487d23b05468f75313b22ee813cf78c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
