@@ -34,6 +34,24 @@
       "parentUuid": "fabc3052_23704eae",
       "revId": "eccb837e8646338d8b9d3c6091170bbf70a217b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0b84fc_b336b5c7",
+        "filename": "src/libANGLE/validationES32.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-17T15:31:52Z",
+      "side": 1,
+      "message": "There _is_ a difference. ANGLE supports the `EGL_KHR_create_context_no_error` extension, which means ANGLE\u0027s validation can be disabled by the app. If the call needs to be no-op (e.g. because otherwise ANGLE crashes because it expects _something_ to do) and the application skips validation, then ANGLE wouldn\u0027t correclty no-op the call.",
+      "parentUuid": "4d60ae4d_229e3051",
+      "revId": "eccb837e8646338d8b9d3c6091170bbf70a217b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
