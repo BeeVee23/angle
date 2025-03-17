@@ -158,6 +158,42 @@
       "parentUuid": "c05c0126_9a67df84",
       "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0651a1e3_6273d192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-17T16:20:18Z",
+      "side": 1,
+      "message": "\u003e driver uniform is added that depends on some property of the program executable\n\nin which case the update to uniform can happen in any place there is a state change to program executable. I guess we just need to monitor additions to `GraphicsDriverUniforms` more closely",
+      "parentUuid": "13506662_b1882b69",
+      "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b8046d_ab82b1b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-17T16:20:18Z",
+      "side": 1,
+      "message": "\u003e what makes you say that?\n\nah, you are correct. it passes on both",
+      "parentUuid": "0fb9b18a_1e208a50",
+      "revId": "ed39fa388279c954deedee12c5831c852bdeb301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
