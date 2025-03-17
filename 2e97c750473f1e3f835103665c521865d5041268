@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04298e2a_1c0759a9",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7663,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-17T20:57:03Z",
+      "side": 1,
+      "message": "See `ContextVk::dispatchComputeIndirect` for a similar check, that may be a little faster:\n\n```\n    if (mCurrentTransformFeedbackQueueSerial.valid() \u0026\u0026\n        buffer.writtenByCommandBuffer(mCurrentTransformFeedbackQueueSerial))\n    {\n        ANGLE_TRY(flushCommandsAndEndRenderPass(\n            RenderPassClosureReason::XfbWriteThenIndirectDispatchBuffer));\n    }\n```",
+      "range": {
+        "startLine": 7659,
+        "startChar": 0,
+        "endLine": 7663,
+        "endChar": 13
+      },
+      "revId": "2e97c750473f1e3f835103665c521865d5041268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7c08c96_5334f5e5",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 1
