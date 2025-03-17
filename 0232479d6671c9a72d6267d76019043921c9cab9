@@ -180,6 +180,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "712bbed6_c9bb834d",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-17T13:36:58Z",
+      "side": 1,
+      "message": "Resolved offline.\n\nSince these structs contain padding bits, it\u0027s _very_ unsafe to use `mem*` functions on them. Even if those bits were set to zeros at some point, they are not guaranteed to stay that way.\n\nThis CL fixes correctness. Any layout optimizations (they are certainly possible) could be done separately.",
+      "parentUuid": "bc543a70_484fc728",
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ea48e9e_e87fb964",
