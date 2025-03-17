@@ -22,6 +22,30 @@
       },
       "revId": "ddd4f3c865f2b08d470eff0e5dfe99f74bd6b975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cf40c9_cd486372",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-17T14:07:25Z",
+      "side": 1,
+      "message": "Yes, it\u0027s only used in `AttachPipelineRenderingInfo` (for dynamic rendering).\n\nThe purpose is to use readable names instead of `true`/`false`.",
+      "parentUuid": "833033b7_36092130",
+      "range": {
+        "startLine": 552,
+        "startChar": 11,
+        "endLine": 552,
+        "endChar": 29
+      },
+      "revId": "ddd4f3c865f2b08d470eff0e5dfe99f74bd6b975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
