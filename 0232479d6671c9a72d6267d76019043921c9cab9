@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1173d52_b19b2483",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-17T09:08:56Z",
+      "side": 1,
+      "message": "\u003eWould that be enough for robust use of memset, memcpy, and memcmp?\n\nNothing is robust enough for that. These are worse than whatever they can be replaced with, unless otherwise concretely shown with benchmarks. For trivial sized data, these are terrible functions.\n\nIf these were good functions for the use-case, *c++ compilers would use them* by default.",
+      "parentUuid": "d920aa41_993771c8",
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea48e9e_e87fb964",
         "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
         "patchSetId": 1
