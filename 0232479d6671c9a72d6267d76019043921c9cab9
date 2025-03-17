@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d920aa41_993771c8",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-17T09:05:30Z",
+      "side": 1,
+      "message": "I\u0027m willing to attend the perf discussion of the hash function and operator\u003d\u003d if you have a concrete benchmark measurement you used when the optimizations here were made.\n\nI cannot make any samples hit the mentioned code-paths in my benchmarks. This leads me to actually guess that no measurement was done.\n\nJudging the arguments\u0005in isolation, in the discussion seems to be absolutely incorrect, totally opposite of what performance impact various pieces of code has in my mind. Counting instructions is not rational, memcmp is not fast, memset to initialize does not make sense, manual alignment munging is detrimental, and the list goes on.\n\nPrimarily I am interested to fixing the hash and equality operators to not be random number generators they are now. \n\nSince I\u0027m working on this, I\u0027m proposing the simple path that relies on sound C++. I\u0027d like this not to block on any comment that is not actually substantiated in sound rationale and knowledge, if possible. Later work, that would not perhaps involve me, could then concentrate on other aspects, hopefully with real-world logical proofs.",
+      "parentUuid": "7358daad_740d036b",
+      "revId": "0232479d6671c9a72d6267d76019043921c9cab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ea48e9e_e87fb964",
         "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
         "patchSetId": 1
