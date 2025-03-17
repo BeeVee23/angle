@@ -233,17 +233,6 @@ def _MakeTar(path, patterns):
         _AdbRun(['push', tempfile_path, path])
 
 
-def _AddRestrictedTracesJson():
-    _MakeTar(_Global.external_storage + 't.tar', [
-        '../../src/tests/restricted_traces/*/*.json',
-        'gen/trace_list.json',
-    ])
-    _AdbShell(
-        'r=' + _Global.external_storage +
-        '; tar --no-same-permissions --no-same-owner -xf $r/t.tar -C $r/ && rm $r/t.tar && chmod -R o+r $r/'
-    )
-
-
 def _AddDeqpFiles(suite_name):
     patterns = [
         '../../third_party/VK-GL-CTS/src/external/openglcts/data/gl_cts/data/mustpass/*/*/main/*.txt',
@@ -350,13 +339,6 @@ def PrepareTestSuite(suite_name):
 
     _AdbShell('mkdir -p ' + _Global.external_storage)
     _AdbShell('mkdir -p %s' % _Global.temp_dir)
-
-    if suite_name == ANGLE_TRACE_TEST_SUITE:
-        _AddRestrictedTracesJson()
-        _AdbRun([
-            'push', '../../src/tests/perf_tests/angle_trace_tests_expectations.txt',
-            _Global.external_storage + 'src/tests/perf_tests/angle_trace_tests_expectations.txt'
-        ])
 
     if '_deqp_' in suite_name:
         _AddDeqpFiles(suite_name)

@@ -134,8 +134,8 @@ class TracePerfTest : public ANGLERenderTest
         return strncmp(name, mParams->traceInfo.name, kTraceInfoMaxNameLen) == 0;
     }
 
-    bool loadTestExpectationsFromFileWithConfig(const GPUTestConfig &config,
-                                                const std::string &fileName);
+    bool loadTestExpectationsWithConfig(const GPUTestConfig &config,
+                                        const std::string &expectationFileContents);
 
   private:
     struct QueryInfo
@@ -794,7 +794,7 @@ bool FindTraceTestDataPath(const char *traceName, char *testDataDirOut, size_t m
     return angle::FindTestDataPath(relativeTestDataDir, testDataDirOut, maxDataDirLen);
 }
 
-bool FindRootTraceTestDataPath(char *testDataDirOut, size_t maxDataDirLen)
+[[maybe_unused]] bool FindRootTraceTestDataPath(char *testDataDirOut, size_t maxDataDirLen)
 {
     return angle::FindTestDataPath(kTraceTestFolder, testDataDirOut, maxDataDirLen);
 }
@@ -844,10 +844,10 @@ GPUTestConfig::API getTestConfigAPIFromRenderer(angle::GLESDriverType driverType
     }
 }
 
-bool TracePerfTest::loadTestExpectationsFromFileWithConfig(const GPUTestConfig &config,
-                                                           const std::string &fileName)
+bool TracePerfTest::loadTestExpectationsWithConfig(const GPUTestConfig &config,
+                                                   const std::string &expectationFileContents)
 {
-    if (!mTestExpectationsParser.loadTestExpectationsFromFile(config, fileName))
+    if (!mTestExpectationsParser.loadTestExpectations(config, expectationFileContents))
     {
         std::stringstream errorMsgStream;
         for (const auto &message : mTestExpectationsParser.getErrorMessages())
@@ -867,6 +867,14 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
       mStartFrame(0),
       mEndFrame(0)
 {
+    angle::GPUTestConfig::API api = getTestConfigAPIFromRenderer(
+        mParams->driver, mParams->eglParameters.renderer, mParams->eglParameters.deviceType);
+
+    GPUTestConfig testConfig = GPUTestConfig(api, 0);
+    std::string expectationFileContents;
+#if defined(ANGLE_PLATFORM_ANDROID)
+    expectationFileContents = AndroidWindow::ReadAsset("angle_trace_tests_expectations.txt");
+#else
     constexpr char kTestExpectationsPath[] =
         "src/tests/perf_tests/angle_trace_tests_expectations.txt";
     constexpr size_t kMaxPath = 512;
@@ -878,25 +886,25 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
         return;
     }
 
-    angle::GPUTestConfig::API api = getTestConfigAPIFromRenderer(
-        mParams->driver, mParams->eglParameters.renderer, mParams->eglParameters.deviceType);
-
-    GPUTestConfig testConfig = GPUTestConfig(api, 0);
-    if (!loadTestExpectationsFromFileWithConfig(testConfig, std::string(foundDataPath.data())))
+    if (!angle::ReadFileToString(foundDataPath.data(), &expectationFileContents))
     {
-        failTest(std::string("Unable to load ANGLE trace tests expectations file: ") +
+        failTest(std::string("Unable to read ANGLE trace tests expectations file: ") +
                  std::string(foundDataPath.data()));
         return;
     }
-    else
-    {
-        int32_t testExpectation =
-            mTestExpectationsParser.getTestExpectation(mParams->traceInfo.name);
+#endif
 
-        if (testExpectation == GPUTestExpectationsParser::kGpuTestSkip)
-        {
-            skipTest("Test skipped on this config");
-        }
+    if (!loadTestExpectationsWithConfig(testConfig, expectationFileContents))
+    {
+        failTest("Unable to parse angle_trace_tests_expectations.txt");
+        return;
+    }
+
+    if (mTestExpectationsParser.getTestExpectation(mParams->traceInfo.name) ==
+        GPUTestExpectationsParser::kGpuTestSkip)
+    {
+        skipTest("Test skipped on this config");
+        return;
     }
 
     if (!mParams->traceInfo.initialized)
@@ -2297,16 +2305,26 @@ void RegisterTraceTests()
             GetANGLEDeviceTypeFromArg(gUseANGLE, EGL_PLATFORM_ANGLE_DEVICE_TYPE_HARDWARE_ANGLE);
     }
 
+#if !defined(ANGLE_PLATFORM_ANDROID)
     char rootTracePath[kMaxPath] = {};
     if (!FindRootTraceTestDataPath(rootTracePath, kMaxPath))
     {
         ERR() << "Unable to find trace folder " << rootTracePath;
         return;
     }
+#endif
 
     // Load JSON data.
     std::vector<std::string> traces;
     {
+#if defined(ANGLE_PLATFORM_ANDROID)
+        std::string traceListContents = AndroidWindow::ReadAsset("trace_list.json");
+        if (!LoadTraceNamesFromJSON(traceListContents, &traces))
+        {
+            ERR() << "Unable to load traces from JSON file: " << traceListContents;
+            return;
+        }
+#else
         char traceListPath[kMaxPath] = {};
         if (!angle::FindTestDataPath("gen/trace_list.json", traceListPath, kMaxPath))
         {
@@ -2314,24 +2332,44 @@ void RegisterTraceTests()
             return;
         }
 
-        if (!LoadTraceNamesFromJSON(traceListPath, &traces))
+        std::string traceListContents;
+        if (!angle::ReadFileToString(traceListPath, &traceListContents))
+        {
+            ERR() << "Failed to read " << traceListPath;
+            return;
+        }
+
+        if (!LoadTraceNamesFromJSON(traceListContents, &traces))
         {
             ERR() << "Unable to load traces from JSON file: " << traceListPath;
             return;
         }
+#endif
     }
 
     std::vector<TraceInfo> traceInfos;
     for (const std::string &trace : traces)
     {
+        TraceInfo traceInfo = {};
+        strncpy(traceInfo.name, trace.c_str(), kTraceInfoMaxNameLen);
+#if defined(ANGLE_PLATFORM_ANDROID)
+        std::stringstream traceJsonAssetStream;
+        traceJsonAssetStream << trace << ".json";
+        std::string traceListContent = AndroidWindow::ReadAsset(traceJsonAssetStream.str());
+        traceInfo.initialized        = LoadTraceInfoFromJSON(traceListContent, &traceInfo);
+#else
         std::stringstream traceJsonStream;
         traceJsonStream << rootTracePath << GetPathSeparator() << trace << GetPathSeparator()
                         << trace << ".json";
         std::string traceJsonPath = traceJsonStream.str();
-
-        TraceInfo traceInfo = {};
-        strncpy(traceInfo.name, trace.c_str(), kTraceInfoMaxNameLen);
-        traceInfo.initialized = LoadTraceInfoFromJSON(trace, traceJsonPath, &traceInfo);
+        std::string traceJsonContents;
+        if (!angle::ReadFileToString(traceJsonPath, &traceJsonContents))
+        {
+            ERR() << "Failed to read " << traceJsonPath;
+            return;
+        }
+        traceInfo.initialized = LoadTraceInfoFromJSON(traceJsonContents, &traceInfo);
+#endif
 
         traceInfos.push_back(traceInfo);
     }
