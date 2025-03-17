@@ -5537,11 +5537,12 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // ES 3.2, it should be unlisted.
     ANGLE_FEATURE_CONDITION(
         &mFeatures, exposeES32ForTesting,
-        mFeatures.exposeNonConformantExtensionsAndVersions.enabled &&
-            (isSwiftShader ||
-             IsPixel4(mPhysicalDeviceProperties.vendorID, mPhysicalDeviceProperties.deviceID) ||
-             (IsLinux() && isNvidia && driverVersion < angle::VersionTriple(441, 0, 0)) ||
-             (IsWindows() && isIntel)));
+        isSamsung ||
+            (mFeatures.exposeNonConformantExtensionsAndVersions.enabled &&
+             (isSwiftShader ||
+              IsPixel4(mPhysicalDeviceProperties.vendorID, mPhysicalDeviceProperties.deviceID) ||
+              (IsLinux() && isNvidia && driverVersion < angle::VersionTriple(441, 0, 0)) ||
+              (IsWindows() && isIntel))));
 
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsMemoryBudget,
