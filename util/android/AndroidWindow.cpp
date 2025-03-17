@@ -441,6 +441,21 @@ std::string AndroidWindow::GetExternalStorageDirectory()
     return std::string(path) + "/chromium_tests_root";
 }
 
+std::string AndroidWindow::ReadAsset(const std::string &name)
+{
+    std::string result;
+
+    AAssetManager *mgr = sApp->activity->assetManager;
+    AAsset *file       = AAssetManager_open(mgr, name.c_str(), AASSET_MODE_BUFFER);
+    size_t length      = AAsset_getLength(file);
+    result.resize(length + 1);
+    AAsset_read(file, result.data(), length);
+    result[length] = 0;
+    AAsset_close(file);
+
+    return result;
+}
+
 // static
 OSWindow *OSWindow::New()
 {

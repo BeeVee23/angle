@@ -73,6 +73,7 @@ template("angle_trace_libs") {
   _trace_list = []
   _trace_targets = []
   _trace_lib_files = []
+  _trace_json_files = []
 
   if (invoker.short_names) {
     _trace_counter = 1
@@ -117,8 +118,6 @@ template("angle_trace_libs") {
         "$_trace_dir/$_trace.angledata.gz",
       ]
 
-      deps = []
-
       if (angle_enable_cl) {
         deps += [ "$angle_root/src/libOpenCL:OpenCL_ANGLE" ]
       }
@@ -135,6 +134,14 @@ template("angle_trace_libs") {
 
     _trace_targets += [ ":$_target" ]
     _trace_lib_files += [ "${root_out_dir}/lib${_target}.so" ]
+    _trace_json_files +=
+        [ "//src/tests/restricted_traces/" + _trace + "/" + _trace + ".json" ]
+  }
+
+  if (is_android) {
+    android_assets("trace_json_assets") {
+      sources = _trace_json_files
+    }
   }
 
   angle_shared_library(target_name) {
@@ -142,6 +149,9 @@ template("angle_trace_libs") {
     data = [ invoker.json_path ]
     data_deps = _trace_targets
     deps = [ "$angle_root:angle_common" ]
+    if (is_android) {
+      deps += [ ":trace_json_assets" ]
+    }
     public_deps = [ "$angle_root/util:angle_trace_loader" ]
   }
 

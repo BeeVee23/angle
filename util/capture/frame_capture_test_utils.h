@@ -120,7 +120,7 @@ class TraceLibrary : angle::NonCopyable, angle::TraceCallbacks
     angle::TraceFunctions *mTraceFunctions = nullptr;
 };
 
-bool LoadTraceNamesFromJSON(const std::string jsonFilePath, std::vector<std::string> *namesOut);
+bool LoadTraceNamesFromJSON(const std::string jsonFileContent, std::vector<std::string> *namesOut);
 bool LoadTraceInfoFromJSON(const std::string &traceName,
                            const std::string &traceJsonPath,
                            TraceInfo *traceInfoOut);

@@ -2308,6 +2308,14 @@ void RegisterTraceTests()
     std::vector<std::string> traces;
     {
         char traceListPath[kMaxPath] = {};
+#if defined(ANGLE_PLATFORM_ANDROID)
+        std::string traceListContent = AndroidWindow::ReadAsset("trace_list.json");
+        if (!LoadTraceNamesFromJSON(traceListContent, &traces))
+        {
+            ERR() << "Unable to load traces from JSON file: " << traceListPath;
+            return;
+        }
+#else
         if (!angle::FindTestDataPath("gen/trace_list.json", traceListPath, kMaxPath))
         {
             ERR() << "Cannot find gen/trace_list.json";
@@ -2319,6 +2327,7 @@ void RegisterTraceTests()
             ERR() << "Unable to load traces from JSON file: " << traceListPath;
             return;
         }
+#endif
     }
 
     std::vector<TraceInfo> traceInfos;

@@ -122,10 +122,11 @@ void SaveDebugFile(const std::string &outputDir,
 }
 }  // namespace
 
-bool LoadTraceNamesFromJSON(const std::string jsonFilePath, std::vector<std::string> *namesOut)
+bool LoadTraceNamesFromJSON(const std::string jsonFileContent, std::vector<std::string> *namesOut)
 {
     rapidjson::Document doc;
-    if (!LoadJSONFromFile(jsonFilePath, &doc))
+    doc.Parse(jsonFileContent.c_str());
+    if (doc.HasParseError())
     {
         return false;
     }

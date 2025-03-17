@@ -36,6 +36,7 @@ class AndroidWindow : public OSWindow
 
     ANGLE_UTIL_EXPORT static std::string GetExternalStorageDirectory();
     ANGLE_UTIL_EXPORT static std::string GetApplicationDirectory();
+    ANGLE_UTIL_EXPORT static std::string ReadAsset(const std::string &name);
 
   private:
     bool initializeImpl(const std::string &name, int width, int height) override;
