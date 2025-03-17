@@ -45,6 +45,30 @@
       },
       "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8caa471_8f7df2f2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-17T21:02:39Z",
+      "side": 1,
+      "message": "Is this just for the older phones in CI maybe?\n\nIn the very least, this should be conditional to `exposeNonConformantExtensionsAndVersions` too like all the other cases, and ideally with a version limit so newer devices that are not expected to need it don\u0027t get it.\n\n@m.maiya@samsung.com for your latest drivers, it\u0027s not expected that you\u0027d need `exposeNonConformantExtensionsAndVersions`. If you still have to use that, we should look into why and what we can do about it.",
+      "parentUuid": "b23d7939_3aba7c81",
+      "range": {
+        "startLine": 5540,
+        "startChar": 8,
+        "endLine": 5540,
+        "endChar": 18
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
