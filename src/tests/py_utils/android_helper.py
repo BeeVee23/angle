@@ -117,6 +117,11 @@ def IsAndroid():
     return _Global.is_android
 
 
+def UseRunAs():
+    assert _Global.initialized, 'Initialize not called'
+    return _Global.use_run_as
+
+
 def _EnsureTestSuite(suite_name):
     assert IsAndroid()
 
