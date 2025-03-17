@@ -124,6 +124,24 @@
       "parentUuid": "a2fc2911_0ed0e0a6",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c862df8a_76870a82",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-17T13:53:13Z",
+      "side": 1,
+      "message": "\u003e Maybe there was other reasons, but I do not remember now...\n\nYes, there was other reason. There is still possible race condition in case if ANI returns OUT_OF_DATE. Because of this, `mSizeMutex` must lock starting from `queryAndAdjustSurfaceCaps()` until `AcquireNextImageUnlocked()`.\n\nBut we still can reduce the `mSizeMutex` scope. For this we need to call `AcquireNextImageUnlocked()` (with other changes in separate CL) before `queryAndAdjustSurfaceCaps()`. Then there will be no long NI inside the lock.\n\nThe above change will allow to call `AcquireNextImageUnlocked()` easily right after swap to move ANI out from the global mutex lock (the pre-acquire feature we discussed).\n\nThe only new problem is that in case of window size changes we will need to recreate a swapchain while we still have an image acquired. So we need to handle possibly unsignaled acquire semaphore. Related issue: https://gitlab.khronos.org/vulkan/vulkan/-/issues/3503",
+      "parentUuid": "c09d2fe1_cf3f322c",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
