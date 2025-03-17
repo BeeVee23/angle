@@ -769,6 +769,9 @@ struct ClientExtensions
     // EGL_EXT_platform_wayland
     bool platformWaylandEXT = false;
 
+    // EGL_KHR_platform_android
+    bool platformAndroidKHR = false;
+
     // EGL_MESA_platform_surfaceless
     bool platformSurfacelessMESA = false;
 

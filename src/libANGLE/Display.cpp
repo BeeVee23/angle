@@ -952,6 +952,7 @@ Display::~Display()
         case EGL_PLATFORM_GBM_KHR:
         case EGL_PLATFORM_WAYLAND_EXT:
         case EGL_PLATFORM_SURFACELESS_MESA:
+        case EGL_PLATFORM_ANDROID_KHR:
         {
             std::lock_guard<angle::SimpleMutex> lock(*ANGLEPlatformDisplayMapMutex());
             ANGLEPlatformDisplayMap *displays      = GetANGLEPlatformDisplayMap();
@@ -2131,6 +2132,10 @@ static ClientExtensions GenerateClientExtensions()
 
 #if defined(ANGLE_USE_WAYLAND)
     extensions.platformWaylandEXT = true;
+#endif
+
+#if defined(ANGLE_PLATFORM_ANDROID)
+    extensions.platformAndroidKHR = true;
 #endif
 
 #if defined(ANGLE_PLATFORM_LINUX) && (defined(ANGLE_ENABLE_OPENGL) || defined(ANGLE_ENABLE_VULKAN))

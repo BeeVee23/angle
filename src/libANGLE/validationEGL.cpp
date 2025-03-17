@@ -676,8 +676,15 @@ bool ValidateGetPlatformDisplayCommon(const ValidationContext *val,
                 return false;
             }
             break;
+        case EGL_PLATFORM_ANDROID_KHR:
+            if (!clientExtensions.platformAndroidKHR)
+            {
+                val->setError(EGL_BAD_PARAMETER, "Platform Android extension is not active");
+                return false;
+            }
+            break;
         default:
-            val->setError(EGL_BAD_CONFIG, "Bad platform type.");
+            val->setError(EGL_BAD_PARAMETER, "Bad platform type.");
             return false;
     }
 

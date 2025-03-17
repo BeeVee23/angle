@@ -173,6 +173,24 @@ TEST_P(EGLDisplayTest, ContextLeakAfterTerminate)
     EXPECT_EQ(eglGetError(), EGL_NOT_INITIALIZED);
 }
 
+// Tests current Context leaking when call eglTerminate() while it is current.
+TEST_P(EGLDisplayTest, GetPlatformDisplayAndroidValidation)
+{
+    ANGLE_SKIP_TEST_IF(!IsAndroid() || !IsEGLClientExtensionEnabled("EGL_KHR_platform_android"));
+
+    // Get an EGLDisplay on GBM platform, expect EGL_BAD_PARAMETER
+    EGLDisplay display1 = eglGetPlatformDisplayEXT(
+        EGL_PLATFORM_GBM_KHR, reinterpret_cast<void *>(EGL_DEFAULT_DISPLAY), nullptr);
+    ASSERT_EQ(EGL_NO_DISPLAY, display1);
+    ASSERT_EGL_ERROR(EGL_BAD_PARAMETER);
+
+    // Get an EGLDisplay on Android platform, expect EGL_SUCCESS
+    EGLDisplay display2 = eglGetPlatformDisplayEXT(
+        EGL_PLATFORM_ANDROID_KHR, reinterpret_cast<void *>(EGL_DEFAULT_DISPLAY), nullptr);
+    ASSERT_NE(EGL_NO_DISPLAY, display2);
+    ASSERT_EGL_SUCCESS();
+}
+
 ANGLE_INSTANTIATE_TEST(EGLDisplayTest,
                        WithNoFixture(ES2_D3D9()),
                        WithNoFixture(ES2_D3D11()),
