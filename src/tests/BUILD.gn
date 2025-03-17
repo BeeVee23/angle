@@ -40,7 +40,12 @@ if (is_android) {
         }
       }
     }
+  } else {
+    android_assets("trace_list_assets") {
+      sources = [ "$root_gen_dir/trace_list.json" ]
+    }
   }
+
   android_library("native_test_java") {
     testonly = true
     sources = [
@@ -58,6 +63,10 @@ if (is_android) {
       deps += [ ":angle_standalone_benchmark_assets" ]
     } else {
       sources += [ "test_utils/runner/android/java/src/com/android/angle/test/AngleUnitTestActivity.java" ]
+      deps += [
+        ":trace_list_assets",
+        "restricted_traces:trace_json_assets",
+      ]
     }
   }
 
