@@ -21,19 +21,6 @@ namespace angle
 
 namespace
 {
-bool LoadJSONFromFile(const std::string &fileName, rapidjson::Document *doc)
-{
-    std::ifstream ifs(fileName);
-    if (!ifs.is_open())
-    {
-        return false;
-    }
-
-    rapidjson::IStreamWrapper inWrapper(ifs);
-    doc->ParseStream(inWrapper);
-    return !doc->HasParseError();
-}
-
 // Branched from:
 // https://crsrc.org/c/third_party/zlib/google/compression_utils_portable.cc;drc=9fc44ce454cc889b603900ccd14b7024ea2c284c;l=167
 // Unmodified other than inlining ZlibStreamWrapperType and z_stream arg to access .msg
@@ -122,10 +109,11 @@ void SaveDebugFile(const std::string &outputDir,
 }
 }  // namespace
 
-bool LoadTraceNamesFromJSON(const std::string jsonFilePath, std::vector<std::string> *namesOut)
+bool LoadTraceNamesFromJSON(const std::string &jsonFileContents, std::vector<std::string> *namesOut)
 {
     rapidjson::Document doc;
-    if (!LoadJSONFromFile(jsonFilePath, &doc))
+    doc.Parse(jsonFileContents.c_str());
+    if (doc.HasParseError())
     {
         return false;
     }
@@ -155,12 +143,11 @@ bool LoadTraceNamesFromJSON(const std::string jsonFilePath, std::vector<std::str
     return true;
 }
 
-bool LoadTraceInfoFromJSON(const std::string &traceName,
-                           const std::string &traceJsonPath,
-                           TraceInfo *traceInfoOut)
+bool LoadTraceInfoFromJSON(const std::string &traceJsonFileContents, TraceInfo *traceInfoOut)
 {
     rapidjson::Document doc;
-    if (!LoadJSONFromFile(traceJsonPath, &doc))
+    doc.Parse(traceJsonFileContents.c_str());
+    if (doc.HasParseError())
     {
         return false;
     }
@@ -172,7 +159,6 @@ bool LoadTraceInfoFromJSON(const std::string &traceName,
 
     const rapidjson::Document::Object &meta = doc["TraceMetadata"].GetObj();
 
-    strncpy(traceInfoOut->name, traceName.c_str(), kTraceInfoMaxNameLen);
     traceInfoOut->frameEnd               = meta["FrameEnd"].GetInt();
     traceInfoOut->frameStart             = meta["FrameStart"].GetInt();
     traceInfoOut->isBinaryDataCompressed = meta["IsBinaryDataCompressed"].GetBool();
