@@ -94,6 +94,30 @@
       },
       "revId": "227d72a372208d0cb5d45af752c47b2679326034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a647e091_9338abe0",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-17T08:31:29Z",
+      "side": 1,
+      "message": "If it was better to memcmp, C++ compiler would use that for memberwise equality. In which case, still, it would be more correct to write out memberwise equality, because that\u0027s what\u0027s correct.",
+      "parentUuid": "db1dc6c8_b17ec79c",
+      "range": {
+        "startLine": 267,
+        "startChar": 12,
+        "endLine": 271,
+        "endChar": 72
+      },
+      "revId": "227d72a372208d0cb5d45af752c47b2679326034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
