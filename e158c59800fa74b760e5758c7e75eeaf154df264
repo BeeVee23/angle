@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d173b34_eb2809d2",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 43
+      },
+      "lineNbr": 2253,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-18T18:09:53Z",
+      "side": 1,
+      "message": "nit: if `std::move(lock)` is used, doesn\u0027t that make both explicit `release()` and `unlock()` calls around here unnecessary?",
+      "range": {
+        "startLine": 2253,
+        "startChar": 41,
+        "endLine": 2253,
+        "endChar": 64
+      },
+      "revId": "e158c59800fa74b760e5758c7e75eeaf154df264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
