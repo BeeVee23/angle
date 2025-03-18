@@ -37,7 +37,12 @@ angle::TraceEventHandle AddTraceEvent(PlatformMethods *platform,
 {
     ASSERT(platform);
 
+#if defined(ANGLE_PLATFORM_ANDROID)
+    // Android platform's addTraceEvent ignores the timestamp and time() is a relatively heavy call.
+    double timestamp = 1.0;
+#else
     double timestamp = platform->monotonicallyIncreasingTime(platform);
+#endif
 
     if (timestamp != 0)
     {
