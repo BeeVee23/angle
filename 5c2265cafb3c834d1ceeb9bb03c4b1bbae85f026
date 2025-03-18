@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0e1b711_84b39e0c",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-18T21:17:20Z",
+      "side": 1,
+      "message": "\u003e a message to the ANGLE chat about the new behaviour\n\nI don\u0027t think this is sufficient - some of the affected code we were looking at earlier was contributed by an external (to Google) contributor.\n\n\u003e We didn\u0027t used to have the return statements but it started generating compiler warnings\n\nCouple of things here:\n* We\u0027ll have to define a no-op UNREACHABLE for some compilers (assuming we can\u0027t use `__builtin_unreachable` everywhere) in release builds so we do need a return there for those special cases\n* Clang doesn\u0027t generate a warning with UNREACHABLE -\u003e `__builtin_unreachable` only when we use the `do { } while(0)` trick. If you define UNREACHABLE to just `__builtin_unreachable()`, this sequence results in `error: code will never be executed [-Werror,-Wunreachable-code]`. This applies to UNREACHABLE followed by `return` or any other code. If anything, it\u0027s a weird clang quirk that you don\u0027t get that same warning with `do { __builtin_unreachable(); } while(0);` as you do with just `__builtin_unreachable();` despite it being the exact same thing functionally.\n\nIf we _only_ had to support clang I think the best option would be to directly use `__builtin_unreachable()` without any macro around it, as that would be most clear. Introducing a concept which is \"sometimes `__builtin_unreachable` but sometimes not\" makes this way more complicated :/ The only reason we can even do `__builtin_unreachable(); return x;` in clang is because of the do/while trick. Good luck figuring out what `UNREACHABLE(); return x;` actually means, everyone, when sometimes it\u0027s a no-op and sometimes it\u0027s a normally incorrect sequence that we managed to get around with do/while :]\n\nFrankly, I\u0027m not sure there is a good way forward with a macro that wouldn\u0027t lead to confusion. The least confusing would probably be to have an equivalent of this (inline, not hidden behind a macro, yes I know it looks ugly but at least it conveys the intent precisely):\n```\nvoid my_function() {\n#if HAS_UNREACHABLE\n  __builtin_unreachable();\n#else\n  return 1;\n#endif\n}\n```",
+      "parentUuid": "c292e044_bf27fcee",
+      "revId": "5c2265cafb3c834d1ceeb9bb03c4b1bbae85f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7b9b10c_235f2174",
         "filename": "src/common/log_utils.h",
         "patchSetId": 3
