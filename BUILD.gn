@@ -301,6 +301,11 @@ config("internal_config") {
   if (angle_enable_cl) {
     defines += [ "ANGLE_ENABLE_CL" ]
   }
+
+  if (is_android && angle_standalone) {
+    # Android platform's addTraceEvent ignores the timestamp and time() is a relatively heavy call.
+    defines += [ "ANGLE_TRACE_EVENTS_IGNORE_TIMESTAMP" ]
+  }
 }
 
 config("constructor_and_destructor_warnings") {
