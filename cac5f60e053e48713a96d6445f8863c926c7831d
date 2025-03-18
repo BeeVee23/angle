@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2931b220_537017f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-18T13:09:02Z",
+      "side": 1,
+      "message": "emulation of `primitivesGeneratedQuery` is done using `pipelineStatisticsQuery` and AFAICT, it should be sufficient to cover the GS and TES usecase\n\n@syoussefi@chromium.org - i believe you implemented this, could you provide confirmation?",
+      "parentUuid": "4f8bff16_50afae2c",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b23d7939_3aba7c81",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Context: https://b.corp.google.com/issues/333987915#comment20.\n\nThere is an Android VTS test, which will run on top of ANGLE in system partition. We don\u0027t enable the flag `exposeNonConformantExtensionsAndVersions` when compiling ANGLE in system partition. When the test requests a GLES 3.2 context, the ANGLE in system partition failed to create the context, because these two 3.2 mandatory extensions are missing: https://b.corp.google.com/issues/333987915#comment29, and that is caused by missing primitivesGeneratedQuery: https://b.corp.google.com/issues/333987915#comment31.\n\n@cnorthrop@google.com told me offline that we should not enable `exposeES32ForTesting` flag in aosp, either. We are on another plan to change the test to not requests 3.2 context (because they don\u0027t have to). So let me mark this change as WIP while we are working on that alternative solution.",
       "parentUuid": "d8caa471_8f7df2f2",
+      "range": {
+        "startLine": 5540,
+        "startChar": 8,
+        "endLine": 5540,
+        "endChar": 18
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea04c1b_f0975328",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-18T13:09:02Z",
+      "side": 1,
+      "message": "\u003e If you still have to use that, we should look into why and what we can do about it\n\n@syoussefi@chromium.org - see other comment",
+      "parentUuid": "8fd936ac_438dfab0",
       "range": {
         "startLine": 5540,
         "startChar": 8,
