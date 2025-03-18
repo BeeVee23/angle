@@ -71,9 +71,6 @@
 40096882 VULKAN NVIDIA : KHR-GLES3.packed_pixels.rectangle.rg8_snorm = SKIP
 40096882 VULKAN NVIDIA : KHR-GLES3.packed_pixels.rectangle.rgba8_snorm = SKIP
 
-// New failures with latest dEQP roll (2020-04-28)
-42263198 SWIFTSHADER : KHR-GLES3.core.nearest_edge.offset_left = FAIL
-
 // Test is too slow
 42264814 SWIFTSHADER : KHR-GLES3.framebuffer_blit.scissor_blit = TIMEOUT
 
