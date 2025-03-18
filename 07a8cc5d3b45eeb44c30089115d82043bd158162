@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c6db76a_b30ff1d9",
+        "filename": "src/libANGLE/validationES32.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-18T02:34:13Z",
+      "side": 1,
+      "message": "Oh I just noticed something since you removed the no-op code from `ValidateDebugMessageInsertKHR`. The stuff added here is a copy of the validation of that function, isn\u0027t it? In that case, the pattern to use (and avoid duplication) is:\n\n```\nbool ValidateFooKHR(...)\n{\n    if (!has_extension) { ... }\n    return ValidateFooCommon(...);\n}\n\nbool ValidateFoo(...)\n{\n    if (!has_version) { ... }\n    return ValidateFooCommon(...);\n}\n\nbool ValidateCommon(...)\n{\n    // common stuff\n}\n```\n\nPlease deduplicate accordingly, and add the missing ES3.2 version check to these functions. Thanks!",
+      "revId": "07a8cc5d3b45eeb44c30089115d82043bd158162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
