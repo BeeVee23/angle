@@ -16,6 +16,24 @@
       "message": "Highly recommend turning this into a build flag. You never know which downstream project may suddenly realize they need to enable timestamps, and waiting for an upstream fix is not always fast enough.",
       "revId": "777f8b196e133ff841e5d05ce51d922fecb4bc71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7424ba59_c0466274",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-18T19:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74843fd8_b8e28e84",
+      "revId": "777f8b196e133ff841e5d05ce51d922fecb4bc71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
