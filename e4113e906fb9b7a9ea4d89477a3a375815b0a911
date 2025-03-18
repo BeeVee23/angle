@@ -211,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ce607d_4539bbd0",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T09:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3e7934f_4c98b3d7",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670372ef_718d1eca",
