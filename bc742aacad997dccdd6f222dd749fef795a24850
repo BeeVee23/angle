@@ -34,6 +34,24 @@
       "parentUuid": "45aeb98f_cb8eb8a2",
       "revId": "bc742aacad997dccdd6f222dd749fef795a24850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f615be_c685867c",
+        "filename": "src/common/event_tracer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-18T17:23:13Z",
+      "side": 1,
+      "message": "Probably needs a build arg or something, so it can default to `is_android \u0026\u0026 angle_standalone`, something like that. The usual pattern is to have `constexpr bool` flag at the top in an anonymous namespace, set to `true`/`false` based on a define that\u0027s itself based on that build arg, then do something here based on that flag.",
+      "parentUuid": "7800a0c9_37ba223f",
+      "revId": "bc742aacad997dccdd6f222dd749fef795a24850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
