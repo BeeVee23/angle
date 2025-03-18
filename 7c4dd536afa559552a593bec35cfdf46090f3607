@@ -178,6 +178,24 @@
       "parentUuid": "2005a5e4_2eec10e6",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20fdb1a_ef7b8cea",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-18T18:45:58Z",
+      "side": 1,
+      "message": "\u003e About the threading problem... \n\nEGL says, that surface should be resized in response to the window size changes. However, it may delay the resize until swap. So `\"after swap\"` is valid behavior.\n\nIt is just strange that surface size from the POV of a thread was resizing with the window, but then suddenly reverted back to the old size.\n\nI will update code to reduce the mutex locking scope to avoid potential locking problems, and revisit it later. The behavior will be like on ARM\u0027s GLES driver.\n\n\u003e Given Android\u0027s firm stance that calling acquire after swap is not correct, I\u0027d say let\u0027s not cater to that possibility, and we can avoid dealing with that Vulkan issue you\u0027ve opened 😊\n\nBut I still need to do this in order to move ANI out of the global mutex. We talked about it.\n\nAnd the Vulkan problem technically is still exists when we destroy the Surface. And I recently got a reply from James Jones (NVIDIA Corporation). It seems it is safe to destroy the semaphore without waiting. And I already in the middle of handling the semaphore in 100% safe way just in case.\n\n\u003e Like, the problem is that ANI keeps failing, right?\n\nYes. Until window is made visible again.\n\n\u003e Could we just have the flag ignore the second ANI\u0027s failure and restore the old swapchain and move on as if nothing happened? \n\nDo not completely understand how to do \"restore the old swapchain\". However I tried similar thing without any luck.\n\nOld swapchain is retired when we create a new one, so can\u0027t use it anymore. I tried to create swapchain with previous extend, but this is not possible, since surface caps has min/max/current extent equal to the new window size. However, even if ignore the Vulkan spec violation - ANI still fails.\n\nSo if we do not recreate the swapchain while window is visible - everything works (except no OUT_OF_DATE from present). But once we created new swaphcain while window is invisible - constant OUT_OF_DATE from ANI.",
+      "parentUuid": "bc135813_55bd0bde",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

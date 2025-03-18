@@ -22,6 +22,30 @@
       },
       "revId": "e158c59800fa74b760e5758c7e75eeaf154df264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb1b22f_fc2036ed",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 43
+      },
+      "lineNbr": 2253,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-18T18:45:58Z",
+      "side": 1,
+      "message": "Correct, howver the `std::move(lock)` does not work with `std::function\u003c\u003e`. Need to use `std::move_only_function\u003c\u003e` (C++23)",
+      "parentUuid": "7d173b34_eb2809d2",
+      "range": {
+        "startLine": 2253,
+        "startChar": 41,
+        "endLine": 2253,
+        "endChar": 64
+      },
+      "revId": "e158c59800fa74b760e5758c7e75eeaf154df264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
