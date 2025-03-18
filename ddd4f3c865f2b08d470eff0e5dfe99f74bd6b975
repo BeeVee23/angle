@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "216fbc3d_e350a52c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-18T16:31:32Z",
+      "side": 1,
+      "message": "\u003e the graphicsPipelineLibraryFastLinking property is only valid when the pipeline is being linked from libraries\n\nThat\u0027s a good point. It probably doesn\u0027t make sense for ANGLE to check it after this change, but I\u0027m a bit worried a driver setting that to `false` could mean much more slowness than just patching in interface states. For now, let\u0027s leave ANGLE enforcing it for the sake of the ecosystem ;)\n\n\u003e thus by definition increasing pipeline permutation count\n\nThe count of pipelines doesn\u0027t increase at all with this change. It slightly decreases in fact. We always had to have one complete pipeline per combined set of shaders+state that the application uses, either some of the state came from a library and linked, or baked in this case doesn\u0027t change that number at all.\n\nThe only difference is that we avoid creating libraries for interface state only to then link it right away, so we have fewer pipelines (no interface libraries anymore). The flip side is that if the driver does anything substantive about interface state, that\u0027s no longer cached, but I suspect drivers don\u0027t do anything substantive so that\u0027s not a big deal.",
+      "parentUuid": "248210e9_ef760ff9",
+      "range": {
+        "startLine": 37,
+        "startChar": 47,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "ddd4f3c865f2b08d470eff0e5dfe99f74bd6b975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ff89c0d8_e1c59f22",
