@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04cbea57_309137f6",
+        "filename": "src/tests/gl_tests/QueryObjectValidation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-18T15:14:57Z",
+      "side": 1,
+      "message": "`glQueryCounterEXT` is defined in the `GL_EXT_disjoint_timer_query` extension that is supported since OpenGL ES 2.0. The test should be in `TimerQueriesTest.cpp`.",
+      "revId": "e4eea914ecd7a9751162295841d6ff6d0d248eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
