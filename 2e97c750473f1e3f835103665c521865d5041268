@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87949386_56909272",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7663,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-03-18T05:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04298e2a_1c0759a9",
+      "range": {
+        "startLine": 7659,
+        "startChar": 0,
+        "endLine": 7663,
+        "endChar": 13
+      },
+      "revId": "2e97c750473f1e3f835103665c521865d5041268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7c08c96_5334f5e5",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-03-17T20:55:07Z",
       "side": 1,
       "message": "Thank you for the test! Could you please expand it to something like this for more coverage?\n\n* Create two programs, one is xfb, one is with samplerBuffer (like this test already does). Would be great if the xfb program took a uniform value so the buffer contents could be controlled.\n* Issue a draw call with xfb, set buffer to red\n* Issue a draw call with samplerBuffer, sample from buffer and write to color attachment\n* Issue a draw call with xfb, set buffer to green\n* Enable blend, with glBlendFunc(GL_ONE, GL_ONE)\n* Issue a draw call with samplerBuffer\n\nIn particular, I want to make sure that if the textures are processed once, that redoing the draws without rebinding the textures still works. I believe it should, but just to make sure.",
+      "revId": "2e97c750473f1e3f835103665c521865d5041268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb719103_a191fa1b",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 14786,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-03-18T05:08:28Z",
+      "side": 1,
+      "message": "Thanks for helping review. The test has been updated based on the suggestion.",
+      "parentUuid": "f7c08c96_5334f5e5",
       "revId": "2e97c750473f1e3f835103665c521865d5041268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
