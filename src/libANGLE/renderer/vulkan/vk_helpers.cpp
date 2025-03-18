@@ -11785,6 +11785,9 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
         // Create some temp views because copyImage works in terms of them
         gl::TextureType textureType = Get2DTextureType(1, resolvedImage.get().getSamples());
 
+        VkFilter originalFilter = src->getYcbcrConversionDesc().getChromaFilter();
+        src->updateChromaFilter(renderer, VK_FILTER_NEAREST);
+
         // Surely we have a view of this already!
         vk::ImageView srcView;
         ANGLE_TRY(src->initLayerImageView(contextVk, textureType, VK_IMAGE_ASPECT_COLOR_BIT,
@@ -11818,6 +11821,9 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
         // Mark our temp views as garbage immediately
         contextVk->addGarbage(&srcView);
         contextVk->addGarbage(&stagingView);
+
+        // Restore the filter
+        src->updateChromaFilter(renderer, originalFilter);
     }
 
     if (isMultisampled)
