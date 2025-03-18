@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbef3d8f_c11b682b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-18T16:22:55Z",
+      "side": 1,
+      "message": "Thanks for bearing with me, looking much better now! Feel free to suppress the failing tests on D3D and Metal.",
+      "revId": "f7aa94d651198b4e5d23ffc468640be6bc97c224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
