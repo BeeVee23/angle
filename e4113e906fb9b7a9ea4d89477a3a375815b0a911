@@ -153,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5bca38f_0c48e60e",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T10:28:30Z",
+      "side": 1,
+      "message": "When the filter is set to GL_NEAREST, the OpenGL specification does not explicitly define the behavior for out-of-bounds source regions. Consequently, the results in such cases are undefined and may vary depending on the implementation. Remove these OOB end2end tests.",
+      "parentUuid": "22a1e367_3b5b8e46",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f10d9c43_e0f674a6",
