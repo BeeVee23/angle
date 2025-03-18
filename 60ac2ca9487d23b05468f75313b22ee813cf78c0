@@ -70,6 +70,30 @@
       },
       "revId": "60ac2ca9487d23b05468f75313b22ee813cf78c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "200f4b6b_660c8bd0",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-03-18T22:47:25Z",
+      "side": 1,
+      "message": "Based on our conversation, added `_AdbShellWithRunAs`",
+      "parentUuid": "e7434c07_5a229b52",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "60ac2ca9487d23b05468f75313b22ee813cf78c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
