@@ -214,6 +214,24 @@
       "parentUuid": "b20fdb1a_ef7b8cea",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb52856_893011f6",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-18T20:06:42Z",
+      "side": 1,
+      "message": "\u003e If ANI was already done at the end of previous swap, this draw would be to the wrong swapchain size, and there is no next frame to \"fix it quickly\" even\n\nThis will not happen normally. Window will have new size **only** (as far as I tested, and I tested a lot on many devices) after `ANativeWindow_setBuffersGeometry()` call.\n\nSo after `swap/present` window size will not change not matter how long app will sleep. I already shared you a test application with logs regarding this. The application was responding to app rotate/resize events. And the window/surface sizes was fixed until swap.\n\nHowever, even if size will change - swapchain will still be recreated. So we will have: swap -\u003e ANI -\u003e long wait -\u003e window resize -\u003e surface size check -\u003e swapchain recreate -\u003e ANI -\u003e draw.\n\n\u003e Do I misremember something?\n\nI think yes.\n\n\u003e Wasn\u0027t the point of making every config do per-frame query exactly so that swapchain creation / ANI can consistently be done at the beginning of the frame?\n\nNo. Per-frame query is needed to fix EGL surface resize bugs *or* to implement `\"before ANI\"` resize behavior (like on Android **if use `ANativeWindow_setBuffersGeometry()`**). Turns out most platforms require the feature.\n\n\u003e Or do you plan on calling ANI pre-emptively after swap, then discard at the beginning of next frame in case swapchain recreate is necessary? That would probably work.\n\nExactly this. This was always the plan. So do not worry about size difference. I was always saying, that outside behavior will be almost the same (except latency).\n\nAnd this will be only if per-frame query check fails. The present mode and present out-of-date is checked after swap.\n\nAnd the problem is the \"discard\" part. Need to discard ANI semaphore without ContextVk. I already tried to wait ANI semaphore/fence after swapchain destruction. Works everywhere except Intel - [crashing](https://ci.chromium.org/ui/p/angle/builders/try/win-test/26063/overview) (bots still use old drivers?)\n\nNow will try destroy pending semaphores before swapchain - the easiest way.",
+      "parentUuid": "76966734_e113d08b",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
