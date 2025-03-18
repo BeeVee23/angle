@@ -160,6 +160,24 @@
       "parentUuid": "c862df8a_76870a82",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc135813_55bd0bde",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-18T18:02:01Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t get a chance to keep up with the changes.\n\nFor the mutex scope, I trust your analysis and judgement, please choose whichever worked out the best. The latest code looks pretty simple as far as `mSizeMutex` goes IMO, thanks!\n\n---\n\nAbout the threading problem... I\u0027m honestly not sure what EGL says is valid or not, it\u0027s quite vague. Given native drivers don\u0027t handle it and no app is doing this, if providing that guarantee in ANGLE is too complicated, maybe we can open an issue about it and defer to fixing it if it _ever_ becomes problem.\n\n---\n\n\u003e The above change will allow to call AcquireNextImageUnlocked() easily right after swap to move ANI out from the global mutex lock (the pre-acquire feature we discussed).\n\u003e\n\u003e The only new problem is that ...\n\nGiven Android\u0027s firm stance that calling acquire after swap is not correct, I\u0027d say let\u0027s not cater to that possibility, and we can avoid dealing with that Vulkan issue you\u0027ve opened 😊\n\n---\n\nAbout `avoidInvisibleWindowSwapchainRecreate`, the change doesn\u0027t look too bad, but I agree it\u0027s even better if it weren\u0027t necessary. Your idea to render to a temp image is sound, we already need to implement that for `EGL_BUFFER_PRESERVED` support: anglebug.com/42266772. So I\u0027d say let\u0027s go with option (2), we can merge `avoidInvisibleWindowSwapchainRecreate` and remove it once `EGL_BUFFER_PRESERVED` is in place.\n\nThat is unless, we can avoid `avoidInvisibleWindowSwapchainRecreate` in a different way maybe? Like, the problem is that ANI keeps failing, right? Could we just have the flag ignore the second ANI\u0027s failure and restore the old swapchain and move on as if nothing happened? Then there\u0027s no need for visibility check and no race condition.",
+      "parentUuid": "2005a5e4_2eec10e6",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
