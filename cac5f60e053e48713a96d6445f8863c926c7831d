@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b02a3ea_fc72ad38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-18T15:59:45Z",
+      "side": 1,
+      "message": "\u003e is a works-in-practice-but-it\u0027s-not-really-correct fallback\n\nwe dont fail any deqp test, so assume it works until it doesn\u0027t?\n\n\u003e Doesn\u0027t your driver already support primitivesGeneratedQuery?\n\nnot yet, tracking it internally but not available in any production device",
+      "parentUuid": "d5c704c1_bf0b0d5f",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b23d7939_3aba7c81",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "\u003e If you still have to use that, we should look into why and what we can do about it\n\n@syoussefi@chromium.org - see other comment",
       "parentUuid": "8fd936ac_438dfab0",
+      "range": {
+        "startLine": 5540,
+        "startChar": 8,
+        "endLine": 5540,
+        "endChar": 18
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a01636_0f47ff6b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-18T15:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ea04c1b_f0975328",
       "range": {
         "startLine": 5540,
         "startChar": 8,
