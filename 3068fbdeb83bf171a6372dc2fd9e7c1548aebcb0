@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892a61db_47bdd6ce",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-18T19:25:35Z",
+      "side": 1,
+      "message": "super nit: to have",
+      "range": {
+        "startLine": 1336,
+        "startChar": 49,
+        "endLine": 1336,
+        "endChar": 53
+      },
+      "revId": "3068fbdeb83bf171a6372dc2fd9e7c1548aebcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
