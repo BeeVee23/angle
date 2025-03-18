@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c292e044_bf27fcee",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-18T19:29:15Z",
+      "side": 1,
+      "message": "I am also for migrating to use one macro which uses __builtin_unreachable.\n\nThe list of contributors to this project is not *that* large, we can broadcast to the team any new meaning of the macro without having too worry too much about missconceptions.\n\nI respect the desire for a verbose name, I prefer `UNREACHABLE_UNDEFINED_BEHAVIOR` but I also think it\u0027s pretty reasonable to update `UNREACHABLE` with appropriate commenting on the macro and a message to the ANGLE chat about the new behaviour.\n\n\nAn aside:\n```\nUNREACHABLE();\nreturn false;\n``` \nWe didn\u0027t used to have the return statements but it started generating compiler warnings, maybe because of that it used to be more clear that all bets are off and you\u0027re asking the compiler to optimize around the unreachability.",
+      "parentUuid": "f7d90e11_35ed014c",
+      "revId": "5c2265cafb3c834d1ceeb9bb03c4b1bbae85f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7b9b10c_235f2174",
         "filename": "src/common/log_utils.h",
         "patchSetId": 3
