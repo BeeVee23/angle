@@ -196,6 +196,24 @@
       "parentUuid": "bc135813_55bd0bde",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76966734_e113d08b",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-18T19:39:21Z",
+      "side": 1,
+      "message": "\u003e The behavior will be like on ARM\u0027s GLES driver.\n\nSounds good for now. I meant whether EGL considers that an application concurrency bug or not, that\u0027s not clear.\n\n\u003e But I still need to do this in order to move ANI out of the global mutex. We talked about it.\n\nOh no, maybe there\u0027s a misunderstanding (and I can\u0027t seem to find the previous conversation 😞). My recollection is that I talked with the Android folks, and they said calling ANI after swap is not correct, because the app could do:\n\n* draw + swap\n* Sleep indefinitely until an event arrives that says a redraw is needed\n  * The event might very well have been due to surface size change, rotation etc\n* draw + swap + sleep indefinitely again\n  * If ANI was already done at the end of previous swap, this draw would be to the wrong swapchain size, and there is no next frame to \"fix it quickly\" even.\n\nDo I misremember something? Wasn\u0027t the point of making every config do per-frame query exactly so that swapchain creation / ANI can consistently be done at the beginning of the frame?\n\nOr do you plan on calling ANI pre-emptively after swap, then discard at the beginning of next frame in case swapchain recreate is necessary? That would probably work.\n\n---\n\n\u003e However I tried similar thing without any luck.\n\nOk let\u0027s forget about that, we can land the workaround for now and change it once `EGL_BUFFER_PRESERVED` is done.",
+      "parentUuid": "b20fdb1a_ef7b8cea",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
