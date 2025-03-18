@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5c704c1_bf0b0d5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-18T15:11:42Z",
+      "side": 1,
+      "message": "`pipelineStatisticsQuery` is a works-in-practice-but-it\u0027s-not-really-correct fallback. Doesn\u0027t your driver already support `primitivesGeneratedQuery`? That extension went out years ago.",
+      "parentUuid": "2931b220_537017f6",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b23d7939_3aba7c81",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
