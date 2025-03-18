@@ -19,6 +19,7 @@
 #include "libANGLE/validationES32.h"
 
 #include <optional>
+#include <tuple>
 
 namespace gl
 {
@@ -2595,13 +2596,64 @@ bool ValidateBeginPixelLocalStorageANGLE(const Context *context,
         }
         else
         {
-            // INVALID_OPERATION is generated if <loadops>[0..<n>-1] is
-            // LOAD_OP_LOAD_ANGLE and the pixel local storage plane at that same
-            // index is memoryless.
+            // INVALID_OPERATION is generated if <loadops>[0..<n>-1] is LOAD_OP_LOAD_ANGLE and the
+            // pixel local storage plane at that same index is memoryless.
             if (loadops[i] == GL_LOAD_OP_LOAD_ANGLE)
             {
                 ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kPLSKeepingMemorylessPlane);
                 return false;
+            }
+        }
+
+        if (!plane.isMemoryless())
+        {
+            ASSERT(plane.getTextureID() != TextureID());
+
+            const ImageIndex &planeImageIdx = plane.getTextureImageIndex();
+            ASSERT(planeImageIdx.getLayerCount() == 1);
+            ASSERT(planeImageIdx.getLevelIndex() >= 0);
+
+            // INVALID_OPERATION is generated if a single texture image is bound to more than one
+            // active pixel local storage plane.
+            for (GLsizei j = i + 1; j < n; ++j)
+            {
+                const PixelLocalStoragePlane &otherPlane = pls->getPlane(j);
+                if (!otherPlane.isMemoryless() &&
+                    plane.getTextureID() == otherPlane.getTextureID() &&
+                    planeImageIdx == otherPlane.getTextureImageIndex())
+                {
+                    ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kPLSSingleTexImageMultiplePlanes);
+                    return false;
+                }
+            }
+
+            // INVALID_OPERATION is generated if a single texture image is simultaneously bound to
+            // an active pixel local storage plane and attached to an enabled drawbuffer.
+            for (int j =
+                     std::min<int>(caps.maxCombinedDrawBuffersAndPixelLocalStoragePlanes - n - 1,
+                                   caps.maxDrawBuffers - 1);
+                 j >= 0; --j)
+            {
+                if (framebuffer->getDrawBufferMask().test(j) &&
+                    framebuffer->getColorAttachment(j)->isTextureWithId(plane.getTextureID()))
+                {
+                    // Compare the ImageIndex values for the PLS plane and framebuffer attachment
+                    // manually. The framebuffer uses a levelIndex of -1 for texture2d attachments,
+                    // whereas PLS uses a levelIndex of 0.
+                    const ImageIndex &attachmentImageIdx =
+                        framebuffer->getColorAttachment(j)->getTextureImageIndex();
+                    ASSERT(attachmentImageIdx.getLayerCount() == 1);
+                    if (std::make_tuple(planeImageIdx.getType(), planeImageIdx.getLevelIndex(),
+                                        planeImageIdx.getLayerIndex()) ==
+                        std::make_tuple(attachmentImageIdx.getType(),
+                                        attachmentImageIdx.getLevelIndex(),
+                                        std::max(attachmentImageIdx.getLayerIndex(), 0)))
+                    {
+                        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,
+                                               kPLSSingleTexImagePLSAndAttachment);
+                        return false;
+                    }
+                }
             }
         }
     }
@@ -2630,18 +2682,6 @@ bool ValidateBeginPixelLocalStorageANGLE(const Context *context,
             return false;
         }
     }
-
-    // INVALID_OPERATION is generated if a single texture image is bound to more than one pixel
-    // local storage plane.
-    //
-    //   TODO(anglebug.com/40096838): Block feedback loops
-    //
-
-    // INVALID_OPERATION is generated if a single texture image is simultaneously bound to a pixel
-    // local storage plane and attached to the draw framebuffer.
-    //
-    //   TODO(anglebug.com/40096838): Block feedback loops
-    //
 
     return true;
 }
