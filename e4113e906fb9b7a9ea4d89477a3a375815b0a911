@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b89870_bedecfd7",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T09:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef184cf_d5516767",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ccde63c_377f1561",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-11T20:14:10Z",
       "side": 1,
       "message": "```suggestion\n                              const gl::Rectangle \u0026dstFramebufferDimensions,\n```",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f35d9fd_8ef1bbe7",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T09:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ccde63c_377f1561",
       "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23483951_4f6497cb",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T09:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8095a6f4_0303bbbf",
+      "range": {
+        "startLine": 1343,
+        "startChar": 0,
+        "endLine": 1351,
+        "endChar": 9
+      },
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e4d433_b4d8f163",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a1e367_3b5b8e46",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T09:18:08Z",
+      "side": 1,
+      "message": "Move this return to the common area, as the condition has nothing to do with the size of the attachment. Added these two end2end tests.",
+      "parentUuid": "52e4d433_b4d8f163",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f10d9c43_e0f674a6",
@@ -88,6 +166,24 @@
       "writtenOn": "2025-03-11T20:14:10Z",
       "side": 1,
       "message": "You can pass a `UtilsVk::BlitResolveParameters *` to `AdjustBlitArea` to deduplicate between color and depth/stencil. You might also as well return a `bool *zeroOverlap` or something that contains the result of `gl::ClipRectangle`.",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04149b2_f4a7d1ab",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T09:18:08Z",
+      "side": 1,
+      "message": "Pass UtilsVk::BlitResolveParameters * to AdjustBlitArea. As the gl::ClipRectangle has nothing to do with the size of the attachment, move it to the common area.",
+      "parentUuid": "f10d9c43_e0f674a6",
       "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4d4b20_e9f5894a",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T09:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670372ef_718d1eca",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4db2c35c_f66ec39a",
@@ -145,6 +259,24 @@
       "writtenOn": "2025-03-11T20:14:10Z",
       "side": 1,
       "message": "How about we make this condition be based on say `(x + 2 * y) % 3`? The current pattern would pass the test if the blit stretch in the y direction is wrong, but if the stripes are slightly slanted, we could catch such an error.",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d0a60d6_ac4ef886",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T09:18:08Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "4db2c35c_f66ec39a",
       "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +304,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2e28a6_54c27d69",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T09:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360af23b_b2e63b59",
+      "range": {
+        "startLine": 1219,
+        "startChar": 0,
+        "endLine": 1239,
+        "endChar": 13
+      },
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e86147c_4aec3059",
@@ -189,6 +345,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2062a70_992ef48f",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T09:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e86147c_4aec3059",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "484c4159_6eaac377",
@@ -202,6 +376,30 @@
       "writtenOn": "2025-03-11T20:14:10Z",
       "side": 1,
       "message": "Given the blit size, should it be this?\n\n```suggestion\n    for (int i \u003d 0; i \u003c\u003d kWidth / 2; i++)\n    {\n        for (int j \u003d 0; j \u003c\u003d kHeight / 2; j++)\n```",
+      "range": {
+        "startLine": 1278,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 45
+      },
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34e52d6_773bf368",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-18T09:18:08Z",
+      "side": 1,
+      "message": "The smallest size of the src attachments is kWidth / 2, kHeight / 2. Even though the setting of blit area is larger than that, the blit only happens on the smallest area.",
+      "parentUuid": "484c4159_6eaac377",
       "range": {
         "startLine": 1278,
         "startChar": 0,
