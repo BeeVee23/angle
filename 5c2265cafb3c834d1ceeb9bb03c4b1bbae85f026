@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1899b378_1ba960ba",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-19T00:02:05Z",
+      "side": 1,
+      "message": "Are we perhaps reading too much into it? If I see `UNREACHABLE()`, I assume it\u0027s unreachable. If some compiler doesn\u0027t understand that and can\u0027t optimize accordingly, too bad for it. _Semantically_ that code is still supposed to be unreachable.\n\nAs for what `UNREACHABLE(); return x;` means, it quite simply means `return x` is dead code, even if some compiler (msvc) doesn\u0027t understand that it is dead code. Sucks that we have to write `return x;`, but is it really confusing? Would you be happier with a second `UNREACHABLE_RETURN()` that does `__builtin_unreachable` on clang and `return {};` otherwise?\n\nSo in other words, we shouldn\u0027t see `UNREACHABLE()` as \"sometimes `__builtin_unreachable` but sometimes not\". It\u0027s _always_ `__builtin_unreachable`, but some compilers don\u0027t understand it (again, too bad for them, not our concern).",
+      "parentUuid": "a0e1b711_84b39e0c",
+      "revId": "5c2265cafb3c834d1ceeb9bb03c4b1bbae85f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7b9b10c_235f2174",
         "filename": "src/common/log_utils.h",
         "patchSetId": 3
