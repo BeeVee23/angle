@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bc1b7e5_e19012b4",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-19T21:41:44Z",
+      "side": 1,
+      "message": "As of today, `sourceTextureType` has at least 5 valid values and -1 for invalid (which probably could be avoided). The related code will be slightly altered soon, please keep the `sourceTextureType` intact for now.",
+      "parentUuid": "cb7e91de_5104db28",
+      "range": {
+        "startLine": 261,
+        "startChar": 8,
+        "endLine": 261,
+        "endChar": 41
+      },
+      "revId": "291374d5835602f596aecaac572ac6a3dd3acfe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ab89cfe_79ad76db",
         "filename": "src/libANGLE/renderer/metal/mtl_render_utils.h",
         "patchSetId": 4
