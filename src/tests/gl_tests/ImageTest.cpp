@@ -8345,6 +8345,51 @@ TEST_P(ImageTestES31, TargetRenderbufferDeletedWhileInUseAsResolve2)
     framebufferResolveAttachmentDeletedWhileInUseHelper(false, true);
 }
 
+// Test that texture created from egl image can be used to image load or store
+TEST_P(ImageTestES31, Source2DTargetBindImageTexture)
+{
+    ANGLE_SKIP_TEST_IF(getClientMajorVersion() < 3 && getClientMinorVersion() >= 1);
+    ANGLE_SKIP_TEST_IF(!hasOESExt() || !hasBaseExt() || !IsVulkan() || !has2DTextureExt() ||
+                       !hasEglImageStorageExt());
+    constexpr uint32_t kExpect = 0xFF00FFFF;
+    constexpr char kCS[]       = R"(#version 310 es
+layout(local_size_x=8, local_size_y=8) in;
+layout(rgba8) uniform highp writeonly image2D img;
+void main()
+{
+    imageStore(img, ivec2(gl_GlobalInvocationID.xy), vec4(1, 1, 0, 1));
+})";
+
+    // Create the Image
+    GLTexture source;
+    EGLImageKHR image;
+    createEGLImage2DTextureSource(1, 1, GL_RGBA, GL_UNSIGNED_BYTE, nullptr, nullptr, source,
+                                  &image);
+
+    GLTexture target;
+    createEGLImageTargetTextureStorage(image, GL_TEXTURE_2D, target, nullptr);
+
+    ANGLE_GL_COMPUTE_PROGRAM(program, kCS);
+    glUseProgram(program);
+
+    glBindImageTexture(0, target, 0, GL_FALSE, 0, GL_WRITE_ONLY, GL_RGBA8);
+    glDispatchCompute(2, 2, 1);
+    EXPECT_GL_NO_ERROR();
+
+    glMemoryBarrier(GL_FRAMEBUFFER_BARRIER_BIT);
+
+    GLFramebuffer framebuffer;
+    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, target, 0);
+
+    uint32_t pixel = 0u;
+    glReadPixels(0, 0, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, &pixel);
+    EXPECT_GL_NO_ERROR();
+
+    EXPECT_EQ(pixel, kExpect);
+    EXPECT_GL_NO_ERROR();
+}
+
 // Test that the AHB can be used in some way in GL, then accessed by foreign entity, then used again
 // by GL.  This makes sure transitions in and out of the FOREIGN Vulkan queue are correctly
 // implemented.
