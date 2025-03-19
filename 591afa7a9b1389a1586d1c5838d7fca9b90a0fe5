@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08581231_e23e5ea9",
+        "filename": "src/compiler/translator/wgsl/Utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-19T17:48:55Z",
+      "side": 1,
+      "message": "If it\u0027s reachable, then it\u0027s not `UNREACHABLE`. `UNIMPLEMENTED` is what you want.",
+      "revId": "591afa7a9b1389a1586d1c5838d7fca9b90a0fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
