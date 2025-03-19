@@ -34,6 +34,24 @@
       "parentUuid": "56f5316c_caded854",
       "revId": "e9b85bb989f32b723e2ee652915eeee195c65db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cfb254_5031888d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-03-19T23:55:18Z",
+      "side": 1,
+      "message": "Thanks. `AngleAllowlistTraceTest` is passed. I also left a comment -https://partnerissuetracker.corp.google.com/u/0/issues/333987915#comment36\nLet me resolve this.",
+      "parentUuid": "5ea3abcd_f5e0d300",
+      "revId": "e9b85bb989f32b723e2ee652915eeee195c65db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
