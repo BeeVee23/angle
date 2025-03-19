@@ -218,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc4da896_d7197c41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-19T20:26:11Z",
+      "side": 1,
+      "message": "Practically exposeNonConformantExtensionsAndVersions will just serve the purpose for Samsung, but given that we want to retire this flag, add a new feature flag is cleaner and formal, and if assumption holds, this can be an official solution for SLSI.",
+      "parentUuid": "8c24f505_e18fc37c",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b23d7939_3aba7c81",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
