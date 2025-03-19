@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eae3b85_9fcce0d6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5385,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-19T17:26:43Z",
+      "side": 1,
+      "message": "Please remove this constructor, as it\u0027s not expected to be ever used.",
+      "revId": "d1e51ad7181f87cf86978490d069d36edcb616cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3642a329_bfb61345",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5401,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-19T17:26:43Z",
+      "side": 1,
+      "message": "nit:\n\n```suggestion\nTemporaryFilterUpdater::TemporaryFilterUpdater(Renderer *renderer,\n                                               ImageHelper *img,\n                                               const VkFilter \u0026filter):\n    mRenderer(renderer),\n    mImage(img),\n    mOriginalFilter(img-\u003egetYcbcrConversionDesc().getChromaFilter())\n{\n```",
+      "range": {
+        "startLine": 5395,
+        "startChar": 0,
+        "endLine": 5401,
+        "endChar": 70
+      },
+      "revId": "d1e51ad7181f87cf86978490d069d36edcb616cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cd58d9c_b1811116",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 4
@@ -37,6 +77,24 @@
       "writtenOn": "2025-03-19T17:24:01Z",
       "side": 1,
       "message": "nit: please move to the cpp file itself, it should be in the anonymous namespace at the top of the file.",
+      "revId": "d1e51ad7181f87cf86978490d069d36edcb616cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb74c13f_c2dfc983",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-19T17:26:43Z",
+      "side": 1,
+      "message": "And one more nit, please put `[[nodiscard]]` after `class`.",
+      "parentUuid": "0021d5a8_b912db0e",
       "revId": "d1e51ad7181f87cf86978490d069d36edcb616cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
