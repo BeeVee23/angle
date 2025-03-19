@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2db447e7_aa337497",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-19T18:51:21Z",
+      "side": 1,
+      "message": "@m.maiya@samsung.com, `pipelineStatisticsQuery` may not serve as the same function as `primitivesGeneratedQuery` on other hardwares, so we can\u0027t add `pipelineStatisticsQuery` as a precondition for `tessellationShaderEXT` and `geometryShaderEXT`.\n\n@cnorthrop@google.com, would you mind explaining why we can\u0027t land this in aosp?\n\n@cclao@google.com, given that we are on the path of removing the `exposeNonConformantExtensionsAndVersions` feature flag, can we use  `exposeES32ForTesting` feature flag instead? This is the same as enabling `exposeNonConformantExtensionsAndVersions`, and `exposeES32ForTesting` is what is actually being queried in `getMaxSupportedESVersion()`.",
+      "parentUuid": "7b02a3ea_fc72ad38",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b23d7939_3aba7c81",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
