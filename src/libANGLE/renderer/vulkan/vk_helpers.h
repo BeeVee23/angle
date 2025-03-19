@@ -829,6 +829,21 @@ class SemaphoreHelper final : angle::NonCopyable
     const Semaphore *mSemaphore;
 };
 
+// Temporarily updating an image's chromaFilter and restore it at the end.
+class TemporaryFilterUpdater final
+{
+  public:
+    TemporaryFilterUpdater();
+    ~TemporaryFilterUpdater();
+
+    TemporaryFilterUpdater(Renderer *renderer, ImageHelper *img, const VkFilter &filter);
+
+  private:
+    Renderer *mRenderer;
+    ImageHelper *mImage;
+    VkFilter mOriginalFilter;
+};
+
 // This defines enum for VkPipelineStageFlagBits so that we can use it to compare and index into
 // array.
 enum class PipelineStage : uint32_t

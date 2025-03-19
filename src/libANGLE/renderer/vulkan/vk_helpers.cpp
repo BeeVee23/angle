@@ -5381,6 +5381,27 @@ void SemaphoreHelper::deinit()
     mSemaphore          = nullptr;
 }
 
+TemporaryFilterUpdater::TemporaryFilterUpdater()
+    : mRenderer(nullptr), mImage(nullptr), mOriginalFilter(VK_FILTER_LINEAR)
+{}
+
+TemporaryFilterUpdater::~TemporaryFilterUpdater()
+{
+    mImage->updateChromaFilter(mRenderer, mOriginalFilter);
+    mRenderer = nullptr;
+    mImage    = nullptr;
+}
+
+TemporaryFilterUpdater::TemporaryFilterUpdater(Renderer *renderer,
+                                               ImageHelper *img,
+                                               const VkFilter &filter)
+{
+    mRenderer       = renderer;
+    mImage          = img;
+    mOriginalFilter = img->getYcbcrConversionDesc().getChromaFilter();
+    img->updateChromaFilter(renderer, filter);
+}
+
 PipelineStage GetPipelineStage(gl::ShaderType stage)
 {
     const PipelineStage pipelineStage = kPipelineStageShaderMap[stage];
@@ -11784,6 +11805,8 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
 
         // Create some temp views because copyImage works in terms of them
         gl::TextureType textureType = Get2DTextureType(1, resolvedImage.get().getSamples());
+
+        TemporaryFilterUpdater filterUpdater(renderer, src, VK_FILTER_NEAREST);
 
         // Surely we have a view of this already!
         vk::ImageView srcView;
