@@ -52,6 +52,24 @@
       "parentUuid": "d64b4705_d9180ac2",
       "revId": "4518a97e1095514bd1d74e50dd3642e5163a0db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afcbd82_561118f4",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2715,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-19T21:13:48Z",
+      "side": 1,
+      "message": "Per offline discussion, modified SurfaceImpl::swap() API to return data back from backend to frontend.",
+      "parentUuid": "4d86cec3_5bdbada9",
+      "revId": "4518a97e1095514bd1d74e50dd3642e5163a0db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
