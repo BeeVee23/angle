@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77716a3d_2688b7f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-19T22:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2971201f_1e30bed7",
+      "revId": "576ad16c1dd64c3d485a650a797482d81fac7d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2665374_13ab4a14",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "988a7c70_25b607a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-19T22:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2665374_13ab4a14",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 50
+      },
+      "revId": "576ad16c1dd64c3d485a650a797482d81fac7d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "193804fc_9f51101a",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-03-19T21:27:59Z",
       "side": 1,
       "message": "why not make this condition -\n```\nmFeatures.supportsPipelineStatisticsQuery.enabled \u0026\u0026 isSamsung\n```\n\nso you can minimize the conditions in `vk_caps_utils.cpp`",
+      "range": {
+        "startLine": 5031,
+        "startChar": 89,
+        "endLine": 5031,
+        "endChar": 98
+      },
+      "revId": "576ad16c1dd64c3d485a650a797482d81fac7d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed90565_9537286e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5031,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-19T22:25:22Z",
+      "side": 1,
+      "message": "I agree that this makes the code in `vk_caps_utils.cpp` more readable, and I have made the change you suggested. Thank you.",
+      "parentUuid": "193804fc_9f51101a",
       "range": {
         "startLine": 5031,
         "startChar": 89,
