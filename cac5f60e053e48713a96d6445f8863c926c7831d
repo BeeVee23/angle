@@ -264,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abc5427_3e6bbc42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-19T21:27:59Z",
+      "side": 1,
+      "message": "1. Ack\n2. I\u0027m still gathering data to confirm this but for now we can go ahead with the assumption that they match\n3. \"implementing pgq is trivial, why not just get it done?\" - i believe the other features of PGQ extension (rasterizerDiscard and nonZeroStreams) is holding back the implementation",
+      "parentUuid": "7c695a40_77b2fa80",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c547de8_ea7435db",

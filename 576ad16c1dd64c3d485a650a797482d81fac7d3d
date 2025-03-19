@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2971201f_1e30bed7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-19T21:27:59Z",
+      "side": 1,
+      "message": "`Vulkan:` tag is missing",
+      "revId": "576ad16c1dd64c3d485a650a797482d81fac7d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2665374_13ab4a14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-19T21:27:59Z",
+      "side": 1,
+      "message": "this is a much stronger claim than we can make right now. instead we can word it to something like -\n```\nWe fallback to using pipelineStatisticsQuery as an approximation\nfor VK_EXT_primitives_generated_query on some devices to broaden\nsupport for GLES 3.2 contexts. This is an opt-in feature for\nvendors that can functionally substitute PGQ with PSQ\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 50
+      },
+      "revId": "576ad16c1dd64c3d485a650a797482d81fac7d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193804fc_9f51101a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5031,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-19T21:27:59Z",
+      "side": 1,
+      "message": "why not make this condition -\n```\nmFeatures.supportsPipelineStatisticsQuery.enabled \u0026\u0026 isSamsung\n```\n\nso you can minimize the conditions in `vk_caps_utils.cpp`",
+      "range": {
+        "startLine": 5031,
+        "startChar": 89,
+        "endLine": 5031,
+        "endChar": 98
+      },
+      "revId": "576ad16c1dd64c3d485a650a797482d81fac7d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
