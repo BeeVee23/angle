@@ -242,6 +242,87 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c547de8_ea7435db",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5539,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-19T20:28:10Z",
+      "side": 1,
+      "message": "Instead of enable  exposeES32ForTesting, suggest doing it in https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_caps_utils.cpp;l\u003d1197 (and similarly for tesselation).",
+      "range": {
+        "startLine": 5539,
+        "startChar": 20,
+        "endLine": 5539,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f552c0e7_f2414e35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+              "range": {
+                "startLine": 4554,
+                "startChar": 0,
+                "endLine": 4561,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+              "range": {
+                "startLine": 4732,
+                "startChar": 0,
+                "endLine": 4737,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+              "range": {
+                "startLine": 5533,
+                "startChar": 0,
+                "endLine": 5547,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+              "range": {
+                "startLine": 5629,
+                "startChar": 0,
+                "endLine": 5637,
+                "endChar": 0
+              },
+              "replacement": "    // Without VK_GOOGLE_surfaceless_query, there is no way to automatically deduce this support.\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+              "range": {
+                "startLine": 5638,
+                "startChar": 0,
+                "endLine": 5641,
+                "endChar": 0
+              },
+              "replacement": "        IsAndroid() || !isIntel || (isIntel \u0026\u0026 IsLinux());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b23d7939_3aba7c81",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
