@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e083e9_97183a23",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8374,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-19T17:43:25Z",
+      "side": 1,
+      "message": "The change is good, but I wonder if there are even more bugs here.\n\nWhat if another similar test did a draw call here first (sample from the texture), and then dispatch happens?\n\nWe normally avoid adding `VK_IMAGE_USAGE_STORAGE_BIT` when creating textures, and then recreate the image when `glDispatchCompute` happens. What I\u0027m worried about is, if we recreate the image for the texture that we lose the connection to the EGL image. So a test could do this:\n\n* Create EGL image, import to texture\n* Draw (initializes the image without the storage bit)\n* Dispatch (recreates the image with the storage bit)\n* Import the EGL image into a _new_ texture\n* Verify the dispatch output is visible in the new texture",
+      "revId": "aed153a06277a9ebea9a1ef4484a8b623b4d433c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
