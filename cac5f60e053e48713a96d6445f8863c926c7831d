@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "045e7dd9_0d05e4bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-19T19:01:28Z",
+      "side": 1,
+      "message": "I had a chat with Charlie, please add a new feature like `allowPipelineStatisticsForPrimitivesGeneratedQuery` (so wordy!) which is enabled on Samsung, and then make the conditon for geometry/tessellation shader be: `pgq | (allow \u0026\u0026 psq)`.\n\nThis is under the assmuption that psq is indeed a valid substitute for pgq on Samsung hardware, in which case we don\u0027t really have to require pgq. With the allow flag, we also avoid accidentally enabling it on hardware where that\u0027s not a valid substitute.",
+      "parentUuid": "2db447e7_aa337497",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b23d7939_3aba7c81",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
