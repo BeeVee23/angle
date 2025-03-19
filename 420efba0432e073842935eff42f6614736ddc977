@@ -16,6 +16,24 @@
       "message": "Is this still necessary after the `+ vec2(0.5)` change? If so, there\u0027s a small bug that if any of `ANGLE_TRY` calls below fails, the state is not restored. If we still need to do this, we\u0027d need a small RAII class so that restoring state is done in the destructor.",
       "revId": "420efba0432e073842935eff42f6614736ddc977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e542ea_e7936b36",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 11789,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-03-19T05:06:57Z",
+      "side": 1,
+      "message": "\u003e Is this still necessary after the + vec2(0.5) change?\n\nYes. `+vec2(0.5)` only fixes linear sampling difference. It still has linear interpolation results.\n\nThanks for pointing out this bug.",
+      "parentUuid": "06f24045_8eb01f17",
+      "revId": "420efba0432e073842935eff42f6614736ddc977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
