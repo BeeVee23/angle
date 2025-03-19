@@ -16,6 +16,57 @@
       "message": "for my own clarity - you have confirmed this allows exposing GLES 3.2 in your actual test case that started this conversation in the first place, right?",
       "revId": "154aa63f36b5a1db34c8d1addd6159aac17cad0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d37f6637_77392f46",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 5031,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-19T22:57:30Z",
+      "side": 1,
+      "message": "This is before supportsPipelineStatisticsQuery is set (at line 5475), so won\u0027t work. You will either have to move this after supportsPipelineStatisticsQuery, or change the feaure flag indepdent to each other. I personally think we should make the feature flag indepdent so that this kind of bug does not accidentally creep in.",
+      "range": {
+        "startLine": 5031,
+        "startChar": 0,
+        "endLine": 5031,
+        "endChar": 88
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8df90f4_e0d94fdc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+              "range": {
+                "startLine": 4018,
+                "startChar": 0,
+                "endLine": 4018,
+                "endChar": 0
+              },
+              "replacement": "\n    ANGLE_FEATURE_CONDITION(\u0026mFeatures, allowPipelineStaticsForPrimitivesGeneratedQuery,\n                            mFeatures.supportsPipelineStatisticsQuery.enabled \u0026\u0026 isSamsung);\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+              "range": {
+                "startLine": 5031,
+                "startChar": 0,
+                "endLine": 5034,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "154aa63f36b5a1db34c8d1addd6159aac17cad0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
