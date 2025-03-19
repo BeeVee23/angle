@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2729d0_e6f1572e",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-19T16:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00dfce41_6a143592",
+      "range": {
+        "startLine": 2633,
+        "startChar": 35,
+        "endLine": 2633,
+        "endChar": 96
+      },
+      "revId": "9cb98740cf577ccf5a6462189de724675545cfa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2cf016d_53d26b42",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ae1004_2b5bf718",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-19T16:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2cf016d_53d26b42",
+      "revId": "9cb98740cf577ccf5a6462189de724675545cfa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9d587de_2e3d3f5e",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-03-19T15:34:20Z",
       "side": 1,
       "message": "nit: Is `make_tuple` actually helping here? It\u0027s just my personal opinion, but I find the following clearer.\n\n```suggestion\n                    if (planeImageIdx.getType() \u003d\u003d attachmentImageIdx.getType() \u0026\u0026\n                        planeImageIdx.getLevelIndex() \u003d\u003dattachmentImageIdx.getLevelIndex() \u0026\u0026\n                        planeImageIdx.getLayerIndex() \u003d\u003d std::max(attachmentImageIdx.getLayerIndex(), 0))\n\n```",
+      "range": {
+        "startLine": 2646,
+        "startChar": 0,
+        "endLine": 2650,
+        "endChar": 89
+      },
+      "revId": "9cb98740cf577ccf5a6462189de724675545cfa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c56455_4f15f475",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-19T16:03:22Z",
+      "side": 1,
+      "message": "Agreed this is better. I was just copying `ImageIndex::operator\u003d\u003d`.",
+      "parentUuid": "d9d587de_2e3d3f5e",
       "range": {
         "startLine": 2646,
         "startChar": 0,
