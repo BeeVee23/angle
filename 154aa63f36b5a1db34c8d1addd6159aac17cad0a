@@ -150,6 +150,30 @@
       },
       "revId": "154aa63f36b5a1db34c8d1addd6159aac17cad0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f93b86_0b55b56e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 5031,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-19T23:13:34Z",
+      "side": 1,
+      "message": "\u003e This is before supportsPipelineStatisticsQuery is set (at line 5475), so won\u0027t work. \n\nThank you very much @cclao@google.com for catching this.",
+      "parentUuid": "6e2177c9_4b0c1e5c",
+      "range": {
+        "startLine": 5031,
+        "startChar": 0,
+        "endLine": 5031,
+        "endChar": 88
+      },
+      "revId": "154aa63f36b5a1db34c8d1addd6159aac17cad0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
