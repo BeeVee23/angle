@@ -108,6 +108,30 @@
       },
       "revId": "154aa63f36b5a1db34c8d1addd6159aac17cad0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e2177c9_4b0c1e5c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 5031,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-19T23:06:52Z",
+      "side": 1,
+      "message": "\u003e otherwise we could accidentally enable allowPipelineStaticsForPrimitivesGeneratedQuery on samsung devices that dont support supportsPipelineStatisticsQuery\n\nRight, but it will do no harm if two feature flags are harmless and the place use it are checking both flags.\n\nBut, either way works.",
+      "parentUuid": "5ff25831_2a4acb97",
+      "range": {
+        "startLine": 5031,
+        "startChar": 0,
+        "endLine": 5031,
+        "endChar": 88
+      },
+      "revId": "154aa63f36b5a1db34c8d1addd6159aac17cad0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
