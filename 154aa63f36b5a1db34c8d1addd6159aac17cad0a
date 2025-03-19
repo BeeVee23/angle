@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83bec80e_488590a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-19T23:12:27Z",
+      "side": 1,
+      "message": "Yes, please see and https://partnerissuetracker.corp.google.com/333987915#comment29, and  https://partnerissuetracker.corp.google.com/333987915#comment31. After exposing `tessellationShaderEXT` and `geometryShaderEXT` on the test device, the test passed.",
+      "parentUuid": "7c4ef710_5bafc723",
+      "revId": "154aa63f36b5a1db34c8d1addd6159aac17cad0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d37f6637_77392f46",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 13
