@@ -5028,6 +5028,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     ANGLE_FEATURE_CONDITION(&mFeatures, appendAliasedMemoryDecorations, true);
 
+    ANGLE_FEATURE_CONDITION(&mFeatures, allowPipelineStaticsForPrimitivesGeneratedQuery,
+                            mFeatures.supportsPipelineStatisticsQuery.enabled && isSamsung);
+
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsSharedPresentableImageExtension,
         ExtensionFound(VK_KHR_SHARED_PRESENTABLE_IMAGE_EXTENSION_NAME, deviceExtensionNames));
