@@ -2098,11 +2098,6 @@ GLint TextureVk::getImageCompressionRate(const gl::Context *context)
     ASSERT(mImage != nullptr && mImage->valid());
     ASSERT(renderer->getFeatures().supportsImageCompressionControl.enabled);
 
-    if (!mOwnsImage)
-    {
-        return 0;
-    }
-
     VkImageSubresource2EXT imageSubresource2      = {};
     imageSubresource2.sType                       = VK_STRUCTURE_TYPE_IMAGE_SUBRESOURCE_2_EXT;
     imageSubresource2.imageSubresource.aspectMask = mImage->getAspectFlags();
@@ -2319,6 +2314,11 @@ void TextureVk::initImageUsageFlags(ContextVk *contextVk, angle::FormatID actual
                                                  VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT))
     {
         mImageUsageFlags |= kColorAttachmentImageFlags;
+    }
+
+    if (mState.hasBeenBoundAsImage())
+    {
+        mImageUsageFlags |= VK_IMAGE_USAGE_STORAGE_BIT;
     }
 }
 
