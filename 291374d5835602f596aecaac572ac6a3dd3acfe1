@@ -3,6 +3,77 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb7e91de_5104db28",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-19T21:22:14Z",
+      "side": 1,
+      "message": "Looks like this has only 4 values and -1 for invalid. It could definitely be packed into the other bits (numColorAttachments can be smaller) and fit everything into 2 or 4 bytes.",
+      "range": {
+        "startLine": 261,
+        "startChar": 8,
+        "endLine": 261,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dfdc5b45_597d2f1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": "        uint32_t sourceTextureType : 2;\n        uint32_t numColorAttachments : 28;\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+              "range": {
+                "startLine": 267,
+                "startChar": 0,
+                "endLine": 268,
+                "endChar": 0
+              },
+              "replacement": "            : sourceTextureType(0),\n              numColorAttachments(0),\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+              "range": {
+                "startLine": 272,
+                "startChar": 0,
+                "endLine": 273,
+                "endChar": 0
+              },
+              "replacement": "        ShaderKey(uint32_t sourceTextureType,\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+              "range": {
+                "startLine": 302,
+                "startChar": 0,
+                "endLine": 303,
+                "endChar": 0
+              },
+              "replacement": "    static_assert(sizeof(ShaderKey) \u003d\u003d 4);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "291374d5835602f596aecaac572ac6a3dd3acfe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ab89cfe_79ad76db",
         "filename": "src/libANGLE/renderer/metal/mtl_render_utils.h",
         "patchSetId": 4
