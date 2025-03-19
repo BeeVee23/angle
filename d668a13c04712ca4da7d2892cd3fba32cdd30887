@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7241908_7f6cc91b",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 14787,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-19T21:11:06Z",
+      "side": 1,
+      "message": "This test appaers to fail on swiftsahder sometimes. One example: https://chromium-swarm.appspot.com/task?id\u003d6fc8966401991510\n\nCould you double check what barrier is inserted here between XFB write and textureBuffer read? At least for now we need to skip the test on swiftsahder to unblock other CLs.",
+      "revId": "d668a13c04712ca4da7d2892cd3fba32cdd30887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
