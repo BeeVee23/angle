@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca21dceb_1dfe3f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-19T23:01:58Z",
+      "side": 1,
+      "message": "actually, let me",
+      "revId": "154aa63f36b5a1db34c8d1addd6159aac17cad0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d37f6637_77392f46",
@@ -65,6 +82,30 @@
           ]
         }
       ],
+      "revId": "154aa63f36b5a1db34c8d1addd6159aac17cad0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff25831_2a4acb97",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 5031,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-19T23:01:58Z",
+      "side": 1,
+      "message": "i ran into a similar dependency issue here -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6267100/8/src/libANGLE/renderer/vulkan/vk_renderer.cpp#5897 where i had to move `supportsDynamicRendering` before `supportsMaintenance5`\n\ni dont think we have a clean way of handling it right now, until we have features implemented as a DAG that automatically takes care of propagating changes up the dependency tree\n\nback to this feature specifically, `allowPipelineStaticsForPrimitivesGeneratedQuery` must be enabled ONLY IF `supportsPipelineStatisticsQuery` is enabled otherwise we could accidentally enable `allowPipelineStaticsForPrimitivesGeneratedQuery` on samsung devices that dont support `supportsPipelineStatisticsQuery`",
+      "parentUuid": "d37f6637_77392f46",
+      "range": {
+        "startLine": 5031,
+        "startChar": 0,
+        "endLine": 5031,
+        "endChar": 88
+      },
       "revId": "154aa63f36b5a1db34c8d1addd6159aac17cad0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
