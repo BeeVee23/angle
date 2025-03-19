@@ -194,6 +194,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c24f505_e18fc37c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-19T19:39:29Z",
+      "side": 1,
+      "message": "1. psq has no guarantee that it matches pgq. It\u0027s a hardware counter that \"is incremented each time a primitive reaches the primitive clipping stage.\" Some vendors replay the same render pass multiple times, so the same primitive hits that stage multiple times and is overcounted.\n2. I don\u0027t think it\u0027s a corner case so much as psq just isn\u0027t valid on some hardware (tilers notably). If your psq and pgq return the exact same thing no matter what on your hardware, there is no way to make it fail. If they don\u0027t always return the same count, I don\u0027t know what the mismatch condition could be, you can check with your driver team. Which gets me to:\n3. I was thinking the same. That said:\n  * Either psq \u003d\u003d pgq for your hardware, in which case implementing pgq is trivial, why not just get it done?\n  * Or psq !\u003d pgq for your hardware, in which case why do you insist we use it? 😄",
+      "parentUuid": "7bd8f91e_637eec0a",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b23d7939_3aba7c81",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
