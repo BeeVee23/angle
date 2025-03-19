@@ -240,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c695a40_77b2fa80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-19T21:04:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc4da896_d7197c41",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c547de8_ea7435db",
@@ -317,6 +341,30 @@
           ]
         }
       ],
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d9084d_652cb2d7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5539,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-19T21:04:42Z",
+      "side": 1,
+      "message": "I did what Shabi suggested: add a new feature flag `allowPipelineStaticsForPrimitivesGeneratedQuery`, and check this flag when evaluating whether `tessellationShaderEXT` and `geometryShaderEXT` can be exposed.",
+      "parentUuid": "5c547de8_ea7435db",
+      "range": {
+        "startLine": 5539,
+        "startChar": 20,
+        "endLine": 5539,
+        "endChar": 40
+      },
       "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
