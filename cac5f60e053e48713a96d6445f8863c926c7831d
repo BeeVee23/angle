@@ -170,6 +170,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bd8f91e_637eec0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-19T19:24:08Z",
+      "side": 1,
+      "message": "a couple of questions -\n\n1. you said - \"pipelineStatisticsQuery may not serve as the same function as primitivesGeneratedQuery on other hardwares\" - could you point to spec or something that explains why this could be the case?\n2. if possible, can we add an end2end test that hits the corner case described in (1) so we can use that as a reference for when a real world app triggers such a corner case?\n3. can the android vulkan requirement be updated to strictly require `pgq` so i have more data to bump up the priority for this extension?",
+      "parentUuid": "045e7dd9_0d05e4bf",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "cac5f60e053e48713a96d6445f8863c926c7831d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b23d7939_3aba7c81",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
