@@ -102,7 +102,7 @@ void RefCountedEvent::releaseImpl(Renderer *renderer, RecyclerT *recycler)
     if (isLastReference)
     {
         ASSERT(recycler != nullptr);
-        recycler->recycle(std::move(*this));
+        destroy(renderer->getDevice());
         ASSERT(mHandle == nullptr);
     }
     else
