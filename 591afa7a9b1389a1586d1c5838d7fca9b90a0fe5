@@ -264,6 +264,30 @@
       },
       "revId": "591afa7a9b1389a1586d1c5838d7fca9b90a0fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9322f9_4e43e1a1",
+        "filename": "src/compiler/translator/wgsl/Utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-20T14:57:36Z",
+      "side": 1,
+      "message": "Ah I didn\u0027t realize ANGLE didn\u0027t support that, nvm then",
+      "parentUuid": "626d6d2c_9869ec5b",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 6
+      },
+      "revId": "591afa7a9b1389a1586d1c5838d7fca9b90a0fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
