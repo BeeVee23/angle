@@ -1022,6 +1022,11 @@ egl::Error Context::makeCurrent(egl::Display *display,
 {
     mDisplay = display;
 
+    if (drawSurface != nullptr)
+    {
+        ANGLE_TRY(drawSurface->ensureSizeResolved(display, false));
+    }
+
     if (!mHasBeenCurrent)
     {
         initializeDefaultResources();
@@ -1034,8 +1039,8 @@ egl::Error Context::makeCurrent(egl::Display *display,
         int height = 0;
         if (drawSurface != nullptr)
         {
-            width  = drawSurface->getWidth();
-            height = drawSurface->getHeight();
+            width  = drawSurface->Surface_getRawWidth();
+            height = drawSurface->Surface_getRawHeight();
         }
 
         ContextPrivateViewport(getMutablePrivateState(), getMutablePrivateStateCache(), 0, 0, width,
