@@ -1,0 +1,698 @@
+Additional test environment:
+    CHROME_HEADLESS=1
+    LANG=en_US.UTF-8
+Command: /usr/local/google/home/yuxinhu/.cache/vpython-root.887854/store/python_venv-s1gg0b2mc0m1gvf3tgol32stss/contents/bin/python3 src/tests/angle_android_test_runner.py gtest --output-directory out/AndroidDebug --wrapper-script-args out/AndroidDebug/bin/run_angle_end2end_tests --gtest_filter=MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan --verbose --local-output --runtime-deps-path out/AndroidDebug/gen.runtime/src/tests/angle_end2end_tests__test_runner_script.runtime_deps --suite angle_end2end_tests --use-local-devil-tools --gtest_filter=MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan --verbose --local-output
+
+INFO:root:adb --version: Android Debug Bridge version 1.0.41, Version 35.0.1-11580240, Installed as /usr/local/google/home/yuxinhu/angle/third_party/android_sdk/public/platform-tools/adb, Running on Linux 6.10.11-1rodete2-amd64 (x86_64)
+INFO:root:command: src/tests/angle_android_test_runner.py gtest --output-directory out/AndroidDebug --wrapper-script-args 'out/AndroidDebug/bin/run_angle_end2end_tests --gtest_filter=MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan --verbose --local-output' --runtime-deps-path out/AndroidDebug/gen.runtime/src/tests/angle_end2end_tests__test_runner_script.runtime_deps --suite angle_end2end_tests --use-local-devil-tools --gtest_filter=MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan --verbose --local-output
+I 15:56:40.353    0.000s Main  command: src/tests/angle_android_test_runner.py gtest --output-directory out/AndroidDebug --wrapper-script-args 'out/AndroidDebug/bin/run_angle_end2end_tests --gtest_filter=MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan --verbose --local-output' --runtime-deps-path out/AndroidDebug/gen.runtime/src/tests/angle_end2end_tests__test_runner_script.runtime_deps --suite angle_end2end_tests --use-local-devil-tools --gtest_filter=MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan --verbose --local-output
+INFO:devil.utils.timeout_retry:condition '<lambda>' met
+I 15:56:40.363    0.010s Main  condition '<lambda>' met
+INFO:devil.utils.timeout_retry:condition '<lambda>' met
+I 15:56:40.367    0.013s anonymous  condition '<lambda>' met
+INFO:devil.utils.timeout_retry:condition '<lambda>' met
+I 15:56:40.370    0.017s Main  condition '<lambda>' met
+INFO:devil.utils.timeout_retry:condition 'is_boot_completed' met (0.0s)
+I 15:56:40.544    0.191s TimeoutThread-1-for-prepare_device(51061FDCR000CT)  condition 'is_boot_completed' met (0.0s)
+INFO:devil.utils.timeout_retry:condition 'is_device_connection_ready' met (0.1s)
+I 15:56:40.589    0.236s TimeoutThread-1-for-prepare_device(51061FDCR000CT)  condition 'is_device_connection_ready' met (0.1s)
+INFO:devil.utils.timeout_retry:condition 'is_sd_card_ready' met (0.1s)
+I 15:56:40.618    0.265s TimeoutThread-1-for-prepare_device(51061FDCR000CT)  condition 'is_sd_card_ready' met (0.1s)
+INFO:devil.utils.timeout_retry:condition 'is_pm_ready' met (0.2s)
+I 15:56:40.674    0.321s TimeoutThread-1-for-prepare_device(51061FDCR000CT)  condition 'is_pm_ready' met (0.2s)
+INFO:devil.android.device_utils:Skipping installation of package com.android.angle.test
+I 15:56:40.995    0.642s TimeoutThread-1-for-individual_device_set_up(51061FDCR000CT)  Skipping installation of package com.android.angle.test
+INFO:devil.android.device_utils:Setting permissions for com.android.angle.test.
+I 15:56:41.137    0.784s TimeoutThread-1-for-individual_device_set_up(51061FDCR000CT)  Setting permissions for com.android.angle.test.
+INFO:root:flags:
+I 15:56:41.634    1.281s list_tests(51061FDCR000CT)  flags:
+INFO:root:  --gtest_list_tests
+I 15:56:41.634    1.281s list_tests(51061FDCR000CT)    --gtest_list_tests
+INFO:devil.utils.timeout_retry:condition '<lambda>' met (0.0s)
+I 15:56:41.778    1.425s TimeoutThread-1-for-list_tests(51061FDCR000CT)  condition '<lambda>' met (0.0s)
+CRITICAL:root:Logcat saved to file:///usr/local/google/home/yuxinhu/angle/out/AndroidDebug/TEST_RESULTS_2025_03_06T15_56_40/logcat/logcat_list_tests_shard0_20250306T235641-UTC_51061FDCR000CT
+C 15:56:43.144    2.791s list_tests(51061FDCR000CT)  Logcat saved to file:///usr/local/google/home/yuxinhu/angle/out/AndroidDebug/TEST_RESULTS_2025_03_06T15_56_40/logcat/logcat_list_tests_shard0_20250306T235641-UTC_51061FDCR000CT
+INFO:root:Using external sharding settings. This is shard 0/1
+I 15:56:43.277    2.924s Main  Using external sharding settings. This is shard 0/1
+INFO:root:STARTING TRY #1/3
+I 15:56:43.277    2.924s Main  STARTING TRY #1/3
+INFO:root:Will run 1 tests, grouped into 1 groups, on 1 devices: 51061FDCR000CT
+I 15:56:43.277    2.924s Main  Will run 1 tests, grouped into 1 groups, on 1 devices: 51061FDCR000CT
+INFO:root:flags:
+I 15:56:43.396    3.043s _RunTestsOnDevice(51061FDCR000CT)  flags:
+CRITICAL:root:Logcat saved to file:///usr/local/google/home/yuxinhu/angle/out/AndroidDebug/TEST_RESULTS_2025_03_06T15_56_40/logcat/logcat_7016339724941551603_shard0_20250306T235643-UTC_51061FDCR000CT
+C 15:56:46.294    5.941s _RunTestsOnDevice(51061FDCR000CT)  Logcat saved to file:///usr/local/google/home/yuxinhu/angle/out/AndroidDebug/TEST_RESULTS_2025_03_06T15_56_40/logcat/logcat_7016339724941551603_shard0_20250306T235643-UTC_51061FDCR000CT
+INFO:devil.android.device_utils:Setting permissions for com.android.angle.test.
+I 15:56:46.371    6.017s TimeoutThread-1-for-_RunTestsOnDevice(51061FDCR000CT)  Setting permissions for com.android.angle.test.
+INFO:root:>>ScopedMainEntryLogger
+I 15:56:46.549    6.196s _RunTestsOnDevice(51061FDCR000CT)  >>ScopedMainEntryLogger
+INFO:root:Skipping tests using configuration ES2_OpenGL_NoFixture because it is not available.
+I 15:56:46.549    6.196s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_NoFixture because it is not available.
+INFO:root:INFO: ANGLE DisplayEGL initialized: PowerVR D-Series DXT-48-1536
+I 15:56:46.550    6.196s _RunTestsOnDevice(51061FDCR000CT)  INFO: ANGLE DisplayEGL initialized: PowerVR D-Series DXT-48-1536
+INFO:root:Skipping tests using configuration ES2_OpenGL because it is not available.
+I 15:56:46.550    6.197s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL because it is not available.
+I 15:56:46.550    6.197s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+I 15:56:46.550    6.197s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+I 15:56:46.550    6.197s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+I 15:56:46.550    6.197s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_CorruptProgramBinaryForTesting because it is not available.
+I 15:56:46.550    6.197s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_CorruptProgramBinaryForTesting because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_NoFixture because it is not available.
+I 15:56:46.550    6.197s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader because it is not available.
+I 15:56:46.550    6.197s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+I 15:56:46.550    6.197s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL because it is not available.
+I 15:56:46.553    6.199s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_NoFixture because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES1_Vulkan_SwiftShader because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES1_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_NoSupportsGraphicsPipelineLibrary because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_NoSupportsGraphicsPipelineLibrary because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_NoFixture because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_NoFixture because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2D because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2D because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2D because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2D because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+INFO:root:Skipping tests using configuration ES1_OpenGL because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES1_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulateAdvancedBlendEquations_NoSupportsBlendOperationAdvanced because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulateAdvancedBlendEquations_NoSupportsBlendOperationAdvanced because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_ForceInitShaderVariables because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_ForceInitShaderVariables because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_ScalarizeVecAndMatConstructorArgs because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_ScalarizeVecAndMatConstructorArgs because it is not available.
+INFO:root:Skipping tests using configuration ES3_2_Vulkan_SwiftShader because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_2_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:46.553    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:46.554    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:46.554    6.200s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_NoMergeProgramPipelineCachesToGlobalCache because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_NoMergeProgramPipelineCachesToGlobalCache because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+INFO:root:Skipping tests using configuration ES3_ANGLE_Vulkan_Secondaries_SwiftShader because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_ANGLE_Vulkan_Secondaries_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_ForceMinimumMaxVertexAttributes because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_ForceMinimumMaxVertexAttributes because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+INFO:root:Note: Google Test filter = MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  Note: Google Test filter = MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+INFO:root:[==========] Running 1 test from 1 test suite.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  [==========] Running 1 test from 1 test suite.
+INFO:root:[----------] Global test environment set-up.
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  [----------] Global test environment set-up.
+INFO:root:[----------] 1 test from MultithreadingTestES3
+I 15:56:46.554    6.201s _RunTestsOnDevice(51061FDCR000CT)  [----------] 1 test from MultithreadingTestES3
+INFO:root:[ RUN      ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+I 15:56:46.555    6.201s _RunTestsOnDevice(51061FDCR000CT)  [ RUN      ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+INFO:root:WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Currently allocated size for memory allocation type (OffscreenSurfaceAttachmentImage): 8192 | Count: 2
+I 15:56:46.555    6.201s _RunTestsOnDevice(51061FDCR000CT)  WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Currently allocated size for memory allocation type (OffscreenSurfaceAttachmentImage): 8192 | Count: 2
+INFO:root:--> Heap index 0: 8192 | Count: 2
+I 15:56:46.555    6.201s _RunTestsOnDevice(51061FDCR000CT)  --> Heap index 0: 8192 | Count: 2
+INFO:root:--> Heap index 1: 0 | Count: 0
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  --> Heap index 1: 0 | Count: 0
+INFO:root:
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Currently allocated size for memory allocation type (Buffer): 4325376 | Count: 12
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Currently allocated size for memory allocation type (Buffer): 4325376 | Count: 12
+INFO:root:--> Heap index 0: 4325376 | Count: 12
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  --> Heap index 0: 4325376 | Count: 12
+INFO:root:--> Heap index 1: 0 | Count: 0
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  --> Heap index 1: 0 | Count: 0
+INFO:root:
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Memory heap info
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Memory heap info
+INFO:root:
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:* Available memory heaps:
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  * Available memory heaps:
+INFO:root:0 | Heap size: 11963392000 | Flags: 0x1
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  0 | Heap size: 11963392000 | Flags: 0x1
+INFO:root:1 | Heap size: 11963392000 | Flags: 0x1
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  1 | Heap size: 11963392000 | Flags: 0x1
+INFO:root:
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:* Available memory types:
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  * Available memory types:
+INFO:root:0 | Heap index: 0 | Property flags: 0x1
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  0 | Heap index: 0 | Property flags: 0x1
+INFO:root:1 | Heap index: 0 | Property flags: 0x11
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  1 | Heap index: 0 | Property flags: 0x11
+INFO:root:2 | Heap index: 0 | Property flags: 0x7
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  2 | Heap index: 0 | Property flags: 0x7
+INFO:root:3 | Heap index: 0 | Property flags: 0xb
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  3 | Heap index: 0 | Property flags: 0xb
+INFO:root:4 | Heap index: 0 | Property flags: 0x21
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  4 | Heap index: 0 | Property flags: 0x21
+INFO:root:
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:WARN: Debug.cpp:186 (insertMessage): GL error: HIGH: Error: 0x00000502, in ../../src/libANGLE/renderer/vulkan/CommandQueue.cpp, finishResourceUse:740. Internal Vulkan error (2): A wait operation has not completed in the specified time.
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  WARN: Debug.cpp:186 (insertMessage): GL error: HIGH: Error: 0x00000502, in ../../src/libANGLE/renderer/vulkan/CommandQueue.cpp, finishResourceUse:740. Internal Vulkan error (2): A wait operation has not completed in the specified time.
+INFO:root:INFO: Feature overrides: exposeNonConformantExtensionsAndVersions enabled, 
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  INFO: Feature overrides: exposeNonConformantExtensionsAndVersions enabled, 
+INFO:root:
+I 15:56:46.555    6.202s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels
+I 15:56:46.556    6.202s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels
+I 15:56:46.556    6.202s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels
+I 15:56:46.556    6.202s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels (this message will no longer repeat)
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels (this message will no longer repeat)
+INFO:root:../../src/tests/gl_tests/MultithreadingTest.cpp:4294: Failure
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  ../../src/tests/gl_tests/MultithreadingTest.cpp:4294: Failure
+INFO:root:Value of: ctxProgram.valid()
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  Value of: ctxProgram.valid()
+INFO:root:  Actual: false
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)    Actual: false
+INFO:root:Expected: true
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  Expected: true
+INFO:root:[  FAILED  ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan, where GetParam() = ES3_Vulkan (1454 ms)
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  [  FAILED  ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan, where GetParam() = ES3_Vulkan (1454 ms)
+INFO:root:[----------] 1 test from MultithreadingTestES3 (1454 ms total)
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  [----------] 1 test from MultithreadingTestES3 (1454 ms total)
+INFO:root:
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:[----------] Global test environment tear-down
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  [----------] Global test environment tear-down
+INFO:root:[==========] 1 test from 1 test suite ran. (1455 ms total)
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  [==========] 1 test from 1 test suite ran. (1455 ms total)
+INFO:root:[  PASSED  ] 0 tests.
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  [  PASSED  ] 0 tests.
+INFO:root:[  FAILED  ] 1 test, listed below:
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  [  FAILED  ] 1 test, listed below:
+INFO:root:[  FAILED  ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan, where GetParam() = ES3_Vulkan
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  [  FAILED  ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan, where GetParam() = ES3_Vulkan
+INFO:root:
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root: 1 FAILED TEST
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)   1 FAILED TEST
+INFO:root:<<ScopedMainEntryLogger
+I 15:56:46.556    6.203s _RunTestsOnDevice(51061FDCR000CT)  <<ScopedMainEntryLogger
+INFO:root:Finished running tests on this device.
+I 15:56:46.557    6.204s _RunTestsOnDevice(51061FDCR000CT)  Finished running tests on this device.
+INFO:root:FINISHED TRY #1/3
+I 15:56:46.557    6.204s Main  FINISHED TRY #1/3
+INFO:root:1 failed tests remain.
+I 15:56:46.558    6.204s Main  1 failed tests remain.
+INFO:root:STARTING TRY #2/3
+I 15:56:46.558    6.205s Main  STARTING TRY #2/3
+INFO:root:Will run 1 tests, grouped into 1 groups, on 1 devices: 51061FDCR000CT
+I 15:56:46.558    6.205s Main  Will run 1 tests, grouped into 1 groups, on 1 devices: 51061FDCR000CT
+INFO:root:flags:
+I 15:56:46.652    6.299s _RunTestsOnDevice(51061FDCR000CT)  flags:
+CRITICAL:root:Logcat saved to file:///usr/local/google/home/yuxinhu/angle/out/AndroidDebug/TEST_RESULTS_2025_03_06T15_56_40/logcat/logcat_7016339724941551603_shard0_20250306T235646-UTC_51061FDCR000CT
+C 15:56:49.439    9.086s _RunTestsOnDevice(51061FDCR000CT)  Logcat saved to file:///usr/local/google/home/yuxinhu/angle/out/AndroidDebug/TEST_RESULTS_2025_03_06T15_56_40/logcat/logcat_7016339724941551603_shard0_20250306T235646-UTC_51061FDCR000CT
+INFO:devil.android.device_utils:Setting permissions for com.android.angle.test.
+I 15:56:49.528    9.174s TimeoutThread-1-for-_RunTestsOnDevice(51061FDCR000CT)  Setting permissions for com.android.angle.test.
+INFO:root:>>ScopedMainEntryLogger
+I 15:56:49.719    9.366s _RunTestsOnDevice(51061FDCR000CT)  >>ScopedMainEntryLogger
+INFO:root:Skipping tests using configuration ES2_OpenGL_NoFixture because it is not available.
+I 15:56:49.720    9.367s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_NoFixture because it is not available.
+INFO:root:INFO: ANGLE DisplayEGL initialized: PowerVR D-Series DXT-48-1536
+I 15:56:49.720    9.367s _RunTestsOnDevice(51061FDCR000CT)  INFO: ANGLE DisplayEGL initialized: PowerVR D-Series DXT-48-1536
+INFO:root:Skipping tests using configuration ES2_OpenGL because it is not available.
+I 15:56:49.723    9.369s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_CorruptProgramBinaryForTesting because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_CorruptProgramBinaryForTesting because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_NoFixture because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_NoFixture because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES1_Vulkan_SwiftShader because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES1_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_NoSupportsGraphicsPipelineLibrary because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_NoSupportsGraphicsPipelineLibrary because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_NoFixture because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_NoFixture because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+I 15:56:49.723    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2D because it is not available.
+I 15:56:49.724    9.370s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2D because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2D because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2D because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+INFO:root:Skipping tests using configuration ES1_OpenGL because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES1_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulateAdvancedBlendEquations_NoSupportsBlendOperationAdvanced because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulateAdvancedBlendEquations_NoSupportsBlendOperationAdvanced because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_ForceInitShaderVariables because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_ForceInitShaderVariables because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_ScalarizeVecAndMatConstructorArgs because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_ScalarizeVecAndMatConstructorArgs because it is not available.
+INFO:root:Skipping tests using configuration ES3_2_Vulkan_SwiftShader because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_2_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+I 15:56:49.724    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+I 15:56:49.725    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries because it is not available.
+I 15:56:49.725    9.371s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_NoMergeProgramPipelineCachesToGlobalCache because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_NoMergeProgramPipelineCachesToGlobalCache because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+I 15:56:49.725    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+I 15:56:49.726    9.372s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+INFO:root:Skipping tests using configuration ES3_ANGLE_Vulkan_Secondaries_SwiftShader because it is not available.
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_ANGLE_Vulkan_Secondaries_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_ForceMinimumMaxVertexAttributes because it is not available.
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_ForceMinimumMaxVertexAttributes because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+INFO:root:Note: Google Test filter = MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  Note: Google Test filter = MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+INFO:root:[==========] Running 1 test from 1 test suite.
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  [==========] Running 1 test from 1 test suite.
+INFO:root:[----------] Global test environment set-up.
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  [----------] Global test environment set-up.
+INFO:root:[----------] 1 test from MultithreadingTestES3
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  [----------] 1 test from MultithreadingTestES3
+INFO:root:[ RUN      ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  [ RUN      ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+INFO:root:WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Currently allocated size for memory allocation type (OffscreenSurfaceAttachmentImage): 8192 | Count: 2
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Currently allocated size for memory allocation type (OffscreenSurfaceAttachmentImage): 8192 | Count: 2
+INFO:root:--> Heap index 0: 8192 | Count: 2
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  --> Heap index 0: 8192 | Count: 2
+INFO:root:--> Heap index 1: 0 | Count: 0
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  --> Heap index 1: 0 | Count: 0
+INFO:root:
+I 15:56:49.726    9.373s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Currently allocated size for memory allocation type (Buffer): 4341760 | Count: 13
+I 15:56:49.727    9.373s _RunTestsOnDevice(51061FDCR000CT)  WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Currently allocated size for memory allocation type (Buffer): 4341760 | Count: 13
+INFO:root:--> Heap index 0: 4341760 | Count: 13
+I 15:56:49.727    9.373s _RunTestsOnDevice(51061FDCR000CT)  --> Heap index 0: 4341760 | Count: 13
+INFO:root:--> Heap index 1: 0 | Count: 0
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  --> Heap index 1: 0 | Count: 0
+INFO:root:
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Memory heap info
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  WARN: MemoryTracking.cpp:50 (OutputMemoryLogStream): Memory heap info
+INFO:root:
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:* Available memory heaps:
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  * Available memory heaps:
+INFO:root:0 | Heap size: 11963392000 | Flags: 0x1
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  0 | Heap size: 11963392000 | Flags: 0x1
+INFO:root:1 | Heap size: 11963392000 | Flags: 0x1
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  1 | Heap size: 11963392000 | Flags: 0x1
+INFO:root:
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:* Available memory types:
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  * Available memory types:
+INFO:root:0 | Heap index: 0 | Property flags: 0x1
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  0 | Heap index: 0 | Property flags: 0x1
+INFO:root:1 | Heap index: 0 | Property flags: 0x11
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  1 | Heap index: 0 | Property flags: 0x11
+INFO:root:2 | Heap index: 0 | Property flags: 0x7
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  2 | Heap index: 0 | Property flags: 0x7
+INFO:root:3 | Heap index: 0 | Property flags: 0xb
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  3 | Heap index: 0 | Property flags: 0xb
+INFO:root:4 | Heap index: 0 | Property flags: 0x21
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  4 | Heap index: 0 | Property flags: 0x21
+INFO:root:
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:WARN: Debug.cpp:186 (insertMessage): GL error: HIGH: Error: 0x00000502, in ../../src/libANGLE/renderer/vulkan/CommandQueue.cpp, finishResourceUse:740. Internal Vulkan error (2): A wait operation has not completed in the specified time.
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  WARN: Debug.cpp:186 (insertMessage): GL error: HIGH: Error: 0x00000502, in ../../src/libANGLE/renderer/vulkan/CommandQueue.cpp, finishResourceUse:740. Internal Vulkan error (2): A wait operation has not completed in the specified time.
+INFO:root:INFO: Feature overrides: exposeNonConformantExtensionsAndVersions enabled, 
+I 15:56:49.727    9.374s _RunTestsOnDevice(51061FDCR000CT)  INFO: Feature overrides: exposeNonConformantExtensionsAndVersions enabled, 
+INFO:root:
+I 15:56:49.728    9.374s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels (this message will no longer repeat)
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels (this message will no longer repeat)
+INFO:root:../../src/tests/gl_tests/MultithreadingTest.cpp:4294: Failure
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  ../../src/tests/gl_tests/MultithreadingTest.cpp:4294: Failure
+INFO:root:Value of: ctxProgram.valid()
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  Value of: ctxProgram.valid()
+INFO:root:  Actual: false
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)    Actual: false
+INFO:root:Expected: true
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  Expected: true
+INFO:root:[  FAILED  ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan, where GetParam() = ES3_Vulkan (1350 ms)
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  [  FAILED  ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan, where GetParam() = ES3_Vulkan (1350 ms)
+INFO:root:[----------] 1 test from MultithreadingTestES3 (1350 ms total)
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  [----------] 1 test from MultithreadingTestES3 (1350 ms total)
+INFO:root:
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:[----------] Global test environment tear-down
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  [----------] Global test environment tear-down
+INFO:root:[==========] 1 test from 1 test suite ran. (1351 ms total)
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  [==========] 1 test from 1 test suite ran. (1351 ms total)
+INFO:root:[  PASSED  ] 0 tests.
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  [  PASSED  ] 0 tests.
+INFO:root:[  FAILED  ] 1 test, listed below:
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  [  FAILED  ] 1 test, listed below:
+INFO:root:[  FAILED  ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan, where GetParam() = ES3_Vulkan
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  [  FAILED  ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan, where GetParam() = ES3_Vulkan
+INFO:root:
+I 15:56:49.728    9.375s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root: 1 FAILED TEST
+I 15:56:49.729    9.375s _RunTestsOnDevice(51061FDCR000CT)   1 FAILED TEST
+INFO:root:<<ScopedMainEntryLogger
+I 15:56:49.729    9.375s _RunTestsOnDevice(51061FDCR000CT)  <<ScopedMainEntryLogger
+INFO:root:Finished running tests on this device.
+I 15:56:49.730    9.377s _RunTestsOnDevice(51061FDCR000CT)  Finished running tests on this device.
+INFO:root:FINISHED TRY #2/3
+I 15:56:49.730    9.377s Main  FINISHED TRY #2/3
+INFO:root:1 failed tests remain.
+I 15:56:49.731    9.378s Main  1 failed tests remain.
+INFO:root:STARTING TRY #3/3
+I 15:56:49.731    9.378s Main  STARTING TRY #3/3
+INFO:root:Will run 1 tests, grouped into 1 groups, on 1 devices: 51061FDCR000CT
+I 15:56:49.731    9.378s Main  Will run 1 tests, grouped into 1 groups, on 1 devices: 51061FDCR000CT
+INFO:root:flags:
+I 15:56:49.824    9.471s _RunTestsOnDevice(51061FDCR000CT)  flags:
+CRITICAL:root:Logcat saved to file:///usr/local/google/home/yuxinhu/angle/out/AndroidDebug/TEST_RESULTS_2025_03_06T15_56_40/logcat/logcat_7016339724941551603_shard0_20250306T235649-UTC_51061FDCR000CT
+C 15:56:53.374   13.021s _RunTestsOnDevice(51061FDCR000CT)  Logcat saved to file:///usr/local/google/home/yuxinhu/angle/out/AndroidDebug/TEST_RESULTS_2025_03_06T15_56_40/logcat/logcat_7016339724941551603_shard0_20250306T235649-UTC_51061FDCR000CT
+INFO:devil.android.device_utils:Setting permissions for com.android.angle.test.
+I 15:56:53.471   13.118s TimeoutThread-1-for-_RunTestsOnDevice(51061FDCR000CT)  Setting permissions for com.android.angle.test.
+INFO:root:>>ScopedMainEntryLogger
+I 15:56:53.700   13.347s _RunTestsOnDevice(51061FDCR000CT)  >>ScopedMainEntryLogger
+INFO:root:Skipping tests using configuration ES2_OpenGL_NoFixture because it is not available.
+I 15:56:53.700   13.347s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_NoFixture because it is not available.
+INFO:root:INFO: ANGLE DisplayEGL initialized: PowerVR D-Series DXT-48-1536
+I 15:56:53.700   13.347s _RunTestsOnDevice(51061FDCR000CT)  INFO: ANGLE DisplayEGL initialized: PowerVR D-Series DXT-48-1536
+INFO:root:Skipping tests using configuration ES2_OpenGL because it is not available.
+I 15:56:53.701   13.347s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL because it is not available.
+I 15:56:53.701   13.348s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+I 15:56:53.701   13.348s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+I 15:56:53.701   13.348s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+I 15:56:53.701   13.348s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_CorruptProgramBinaryForTesting because it is not available.
+I 15:56:53.703   13.350s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_CorruptProgramBinaryForTesting because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_NoFixture because it is not available.
+I 15:56:53.704   13.350s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_NoFixture because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES1_Vulkan_SwiftShader because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES1_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_NoSupportsGraphicsPipelineLibrary because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_NoSupportsGraphicsPipelineLibrary because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_NoFixture because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_NoFixture because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_NoFixture because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2D because it is not available.
+I 15:56:53.704   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2D because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+I 15:56:53.705   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2D because it is not available.
+I 15:56:53.705   13.351s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2D because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+INFO:root:Skipping tests using configuration ES1_OpenGL because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES1_OpenGL because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulateAdvancedBlendEquations_NoSupportsBlendOperationAdvanced because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulateAdvancedBlendEquations_NoSupportsBlendOperationAdvanced because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_ForceInitShaderVariables because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_ForceInitShaderVariables because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_ScalarizeVecAndMatConstructorArgs because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_ScalarizeVecAndMatConstructorArgs because it is not available.
+INFO:root:Skipping tests using configuration ES3_2_Vulkan_SwiftShader because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_2_Vulkan_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES2_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EnableMultisampledRenderToTexture because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_NoMergeProgramPipelineCachesToGlobalCache because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PreferMonolithicPipelinesOverLibraries_NoMergeProgramPipelineCachesToGlobalCache because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_PermanentlySwitchToFramebufferFetchMode_PreferMonolithicPipelinesOverLibraries_SlowDownMonolithicPipelineCreationForTesting because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+I 15:56:53.705   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+I 15:56:53.706   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+I 15:56:53.706   13.352s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+INFO:root:Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage because it is not available.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_EmulatePixelLocalStorage_DisableDrawBuffersIndexed because it is not available.
+INFO:root:Skipping tests using configuration ES3_ANGLE_Vulkan_Secondaries_SwiftShader because it is not available.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_ANGLE_Vulkan_Secondaries_SwiftShader because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_ForceMinimumMaxVertexAttributes because it is not available.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_ForceMinimumMaxVertexAttributes because it is not available.
+INFO:root:Skipping tests using configuration ES2_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES2_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+INFO:root:Skipping tests using configuration ES3_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_OpenGL_SyncAllVertexArraysToDefault because it is not available.
+INFO:root:Skipping tests using configuration ES3_1_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Skipping tests using configuration ES3_1_Vulkan_SwiftShader_ForceFallbackFormat because it is not available.
+INFO:root:Note: Google Test filter = MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  Note: Google Test filter = MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+INFO:root:[==========] Running 1 test from 1 test suite.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  [==========] Running 1 test from 1 test suite.
+INFO:root:[----------] Global test environment set-up.
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  [----------] Global test environment set-up.
+INFO:root:[----------] 1 test from MultithreadingTestES3
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  [----------] 1 test from MultithreadingTestES3
+INFO:root:[ RUN      ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  [ RUN      ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan
+INFO:root:INFO: Feature overrides: exposeNonConformantExtensionsAndVersions enabled, 
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  INFO: Feature overrides: exposeNonConformantExtensionsAndVersions enabled, 
+INFO:root:
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels
+INFO:root:INFO: GL performance: HIGH: GPU stall due to ReadPixels (this message will no longer repeat)
+I 15:56:53.706   13.353s _RunTestsOnDevice(51061FDCR000CT)  INFO: GL performance: HIGH: GPU stall due to ReadPixels (this message will no longer repeat)
+INFO:root:[       OK ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan (2079 ms)
+I 15:56:53.707   13.353s _RunTestsOnDevice(51061FDCR000CT)  [       OK ] MultithreadingTestES3.CmdFlushAndSubmitNotDeadlocked/ES3_Vulkan (2079 ms)
+INFO:root:[----------] 1 test from MultithreadingTestES3 (2079 ms total)
+I 15:56:53.707   13.353s _RunTestsOnDevice(51061FDCR000CT)  [----------] 1 test from MultithreadingTestES3 (2079 ms total)
+INFO:root:
+I 15:56:53.707   13.354s _RunTestsOnDevice(51061FDCR000CT)  
+INFO:root:[----------] Global test environment tear-down
+I 15:56:53.707   13.354s _RunTestsOnDevice(51061FDCR000CT)  [----------] Global test environment tear-down
+INFO:root:[==========] 1 test from 1 test suite ran. (2080 ms total)
+I 15:56:53.707   13.354s _RunTestsOnDevice(51061FDCR000CT)  [==========] 1 test from 1 test suite ran. (2080 ms total)
+INFO:root:[  PASSED  ] 1 test.
+I 15:56:53.707   13.354s _RunTestsOnDevice(51061FDCR000CT)  [  PASSED  ] 1 test.
+INFO:root:<<ScopedMainEntryLogger
+I 15:56:53.707   13.354s _RunTestsOnDevice(51061FDCR000CT)  <<ScopedMainEntryLogger
+INFO:root:Finished running tests on this device.
+I 15:56:53.709   13.355s _RunTestsOnDevice(51061FDCR000CT)  Finished running tests on this device.
+INFO:root:FINISHED TRY #3/3
+I 15:56:53.709   13.356s Main  FINISHED TRY #3/3
+INFO:root:All tests completed.
+I 15:56:53.709   13.356s Main  All tests completed.
+CRITICAL:root:********************************************************************************
+C 15:56:53.709   13.356s Main  ********************************************************************************
+CRITICAL:root:Summary
+C 15:56:53.709   13.356s Main  Summary
+CRITICAL:root:********************************************************************************
+C 15:56:53.709   13.356s Main  ********************************************************************************
+CRITICAL:root:[==========] 1 test ran.
+C 15:56:53.709   13.356s Main  [==========] 1 test ran.
+CRITICAL:root:[  PASSED  ] 1 test.
+C 15:56:53.710   13.356s Main  [  PASSED  ] 1 test.
+CRITICAL:root:********************************************************************************
+C 15:56:53.710   13.357s Main  ********************************************************************************
+INFO:root:Wrote device cache: /usr/local/google/home/yuxinhu/angle/out/AndroidDebug/device_cache_51061FDCR000CT.json
+I 15:56:53.712   13.359s tear_down_device(51061FDCR000CT)  Wrote device cache: /usr/local/google/home/yuxinhu/angle/out/AndroidDebug/device_cache_51061FDCR000CT.json
+INFO:root:Generated json results file at /tmp/tmpcbzrkefk
+I 15:56:53.712   13.359s Main  Generated json results file at /tmp/tmpcbzrkefk
+CRITICAL:root:TEST RESULTS: file:///usr/local/google/home/yuxinhu/angle/out/AndroidDebug/TEST_RESULTS_2025_03_06T15_56_40/test_results_presentation/test_results_presentation.html
+C 15:56:53.730   13.377s Main  TEST RESULTS: file:///usr/local/google/home/yuxinhu/angle/out/AndroidDebug/TEST_RESULTS_2025_03_06T15_56_40/test_results_presentation/test_results_presentation.html
+INFO:root:Finishing archiving output.
+I 15:56:53.730   13.377s Main  Finishing archiving output.
