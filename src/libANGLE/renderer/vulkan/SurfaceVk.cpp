@@ -1405,9 +1405,6 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
         }
     }
 
-    ANGLE_TRY(prepareSwapchainForAcquireNextImage(displayVk));
-    ASSERT(mSwapchain != VK_NULL_HANDLE);
-
     // Create the semaphores that will be used for vkAcquireNextImageKHR.
     for (vk::Semaphore &semaphore : mAcquireOperation.unlockedAcquireData.acquireImageSemaphores)
     {
@@ -1417,6 +1414,10 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
     // Keep the image acquire deferred.  |mColorRenderTarget| will not be accessed until update in
     // the |acquireNextSwapchainImage| call.
     ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
+
+    // Defer swapchain creation until acquire next swapchain image.
+    ASSERT(mSwapchain == VK_NULL_HANDLE);
+    ASSERT(mSizeState == SurfaceSizeState::InvalidSwapchain);
 
     *anyMatchesOut = true;
     return angle::Result::Continue;
@@ -1434,6 +1435,10 @@ angle::Result WindowSurfaceVk::getAttachmentRenderTarget(const gl::Context *cont
         ContextVk *contextVk = vk::GetImpl(context);
         ANGLE_VK_TRACE_EVENT_AND_MARKER(contextVk, "First Swap Image Use");
         ANGLE_TRY(doDeferredAcquireNextImage(contextVk));
+    }
+    else
+    {
+        setSizeState(SurfaceSizeState::Resolved);
     }
     return SurfaceVk::getAttachmentRenderTarget(context, binding, imageIndex, samples, rtOut);
 }
@@ -2800,6 +2805,7 @@ angle::Result WindowSurfaceVk::swapImpl(ContextVk *contextVk,
     {
         ANGLE_TRY(doDeferredAcquireNextImage(contextVk));
     }
+    setSizeState(SurfaceSizeState::Resolved);
 
     ANGLE_TRY(present(contextVk, rects, n_rects, pNextChain, feedback));
 
@@ -3124,6 +3130,51 @@ SurfaceSizeState WindowSurfaceVk::getSizeState() const
 void WindowSurfaceVk::setSizeState(SurfaceSizeState sizeState)
 {
     SetSizeState(&mSizeState, sizeState);
+}
+
+egl::Error WindowSurfaceVk::ensureSizeResolved(const egl::Display *display, bool markResolved)
+{
+    if (getSizeState() == SurfaceSizeState::Resolved)
+    {
+        return egl::NoError();
+    }
+    angle::Result result = angle::Result::Continue;
+
+    if (mAcquireOperation.state != ImageAcquireState::Ready)
+    {
+        result = doDeferredAcquireNextImage(vk::GetImpl(display));
+        ASSERT(mSizeState == SurfaceSizeState::Resolved || result != angle::Result::Continue);
+    }
+
+    if (result == angle::Result::Continue)
+    {
+        ASSERT(mSwapchain != VK_NULL_HANDLE);
+        setSizeState(markResolved ? SurfaceSizeState::Resolved : SurfaceSizeState::Unresolved);
+    }
+
+    return angle::ToEGL(result, EGL_BAD_SURFACE);
+}
+
+EGLint WindowSurfaceVk::getWidth() const
+{
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    return mWidth;
+}
+
+EGLint WindowSurfaceVk::getHeight() const
+{
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    return mHeight;
+}
+
+EGLint WindowSurfaceVk::getRawWidth() const
+{
+    return mWidth;
+}
+
+EGLint WindowSurfaceVk::getRawHeight() const
+{
+    return mHeight;
 }
 
 egl::Error WindowSurfaceVk::getUserWidth(const egl::Display *display, EGLint *value) const

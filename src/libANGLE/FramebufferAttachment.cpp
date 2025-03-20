@@ -318,6 +318,12 @@ FramebufferAttachmentObject::FramebufferAttachmentObject() {}
 
 FramebufferAttachmentObject::~FramebufferAttachmentObject() {}
 
+Extents FramebufferAttachmentObject::FramebufferAttachmentObject_getAttachmentRawSize(
+    const ImageIndex &imageIndex) const
+{
+    return FramebufferAttachmentObject_getAttachmentSize(imageIndex);
+}
+
 angle::Result FramebufferAttachmentObject::getAttachmentRenderTarget(
     const Context *context,
     GLenum binding,
@@ -340,7 +346,7 @@ angle::Result FramebufferAttachmentObject::initializeContents(const Context *con
     if (imageIndex.usesTex3D() && imageIndex.hasLayer())
     {
         // Compute the layer count so we get a correct layer index.
-        const gl::Extents &size = getAttachmentSize(imageIndex);
+        const gl::Extents &size = FramebufferAttachmentObject_getAttachmentSize(imageIndex);
 
         ImageIndex fullMipIndex = ImageIndex::MakeFromType(
             imageIndex.getType(), imageIndex.getLevelIndex(), ImageIndex::kEntireLevel, size.depth);

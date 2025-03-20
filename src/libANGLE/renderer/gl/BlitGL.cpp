@@ -521,7 +521,7 @@ angle::Result BlitGL::blitColorBufferWithShader(const gl::Context *context,
     // Compute the part of the source that will be sampled.
     gl::Rectangle inBoundsSource;
     {
-        gl::Extents sourceSize = readAttachment->getSize();
+        gl::Extents sourceSize = readAttachment->FramebufferAttachment_getSize();
         gl::Rectangle sourceBounds(0, 0, sourceSize.width, sourceSize.height);
         if (!gl::ClipRectangle(sourceArea, sourceBounds, &inBoundsSource))
         {

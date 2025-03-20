@@ -79,9 +79,13 @@ class SurfaceImpl : public FramebufferAttachmentObjectImpl
     virtual void setFixedWidth(EGLint width);
     virtual void setFixedHeight(EGLint height);
 
+    virtual egl::Error ensureSizeResolved(const egl::Display *display, bool markResolved);
     // width and height can change with client window resizing
     virtual EGLint getWidth() const  = 0;
     virtual EGLint getHeight() const = 0;
+    // For debugging.
+    virtual EGLint getRawWidth() const;
+    virtual EGLint getRawHeight() const;
     // Sizes that Surface will have after render target is first accessed (e.g. after draw).
     virtual egl::Error getUserWidth(const egl::Display *display, EGLint *value) const;
     virtual egl::Error getUserHeight(const egl::Display *display, EGLint *value) const;
