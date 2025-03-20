@@ -59,8 +59,8 @@ static BlitFramebufferBounds GetBlitFramebufferBounds(const gl::Context *context
     const Framebuffer *sourceFramebuffer = context->getState().getReadFramebuffer();
     const Framebuffer *destFramebuffer   = context->getState().getDrawFramebuffer();
 
-    gl::Extents readSize = sourceFramebuffer->getExtents();
-    gl::Extents drawSize = destFramebuffer->getExtents();
+    gl::Extents readSize = sourceFramebuffer->Framebuffer_getExtents();
+    gl::Extents drawSize = destFramebuffer->Framebuffer_getExtents();
 
     bounds.sourceBounds = gl::Rectangle(0, 0, readSize.width, readSize.height);
     bounds.sourceRegion = sourceArea.removeReversal();
@@ -722,7 +722,7 @@ angle::Result FramebufferGL::readPixels(const gl::Context *context,
 
     // Clip read area to framebuffer.
     const auto *readAttachment = mState.getReadPixelsAttachment(format);
-    const gl::Extents fbSize   = readAttachment->getSize();
+    const gl::Extents fbSize   = readAttachment->FramebufferAttachment_getSize();
     const gl::Rectangle fbRect(0, 0, fbSize.width, fbSize.height);
     gl::Rectangle clippedArea;
     if (!ClipRectangle(area, fbRect, &clippedArea))

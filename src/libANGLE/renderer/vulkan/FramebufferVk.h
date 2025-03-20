@@ -106,14 +106,14 @@ class FramebufferVk : public FramebufferImpl
     // the dimensions of the framebuffer, IS NOT rotated, and IS NOT y-flipped
     gl::Rectangle getNonRotatedCompleteRenderArea() const
     {
-        const gl::Box &dimensions = mState.getDimensions();
-        return gl::Rectangle(0, 0, dimensions.width, dimensions.height);
+        const gl::Extents &extents = mState.FramebufferState_getExtents();
+        return gl::Rectangle(0, 0, extents.width, extents.height);
     }
     gl::Rectangle getRotatedCompleteRenderArea(ContextVk *contextVk) const;
     gl::Rectangle getRotatedScissoredRenderArea(ContextVk *contextVk) const;
     // Returns render area with deferred clears in consideration. When deferred clear is used
     // in the render pass, the render area must cover the whole framebuffer.
-    gl::Rectangle getRenderArea(ContextVk *contextVk) const;
+    gl::Rectangle FramebufferVk_getRenderArea(ContextVk *contextVk) const;
     uint32_t getLayerCount() const { return mCurrentFramebufferDesc.getLayerCount(); }
 
     const gl::DrawBufferMask &getEmulatedAlphaAttachmentMask() const;
@@ -133,14 +133,21 @@ class FramebufferVk : public FramebufferImpl
 
     const vk::RenderPassDesc &getRenderPassDesc() const { return mRenderPassDesc; }
 
-    angle::Result getFramebuffer(ContextVk *contextVk, vk::RenderPassFramebuffer *framebufferOut);
+    angle::Result FramebufferVk_getFramebuffer(ContextVk *contextVk,
+                                               vk::RenderPassFramebuffer *framebufferOut);
 
     bool hasDeferredClears() const { return !mDeferredClears.empty(); }
     bool hasDeferredDepthClear() const { return mDeferredClears.testDepth(); }
     bool hasDeferredStencilClear() const { return mDeferredClears.testStencil(); }
     angle::Result flushDepthStencilDeferredClear(ContextVk *contextVk,
                                                  VkImageAspectFlagBits aspect);
-    void restageDeferredClearsAfterNoopDraw(ContextVk *contextVk);
+    void restageDeferredClears(ContextVk *contextVk)
+    {
+        if (mDeferredClears.any())
+        {
+            restageDeferredClearsImpl(contextVk);
+        }
+    }
 
     void switchToColorFramebufferFetchMode(ContextVk *contextVk, bool hasColorFramebufferFetch);
 
@@ -254,8 +261,6 @@ class FramebufferVk : public FramebufferImpl
                                 uint8_t stencilMask,
                                 const gl::DrawBuffersArray<VkClearColorValue> &clearColorValues,
                                 const VkClearDepthStencilValue &clearDepthStencilValue);
-    void restageDeferredClears(ContextVk *contextVk);
-    void restageDeferredClearsForReadFramebuffer(ContextVk *contextVk);
     void restageDeferredClearsImpl(ContextVk *contextVk);
     angle::Result flushDeferredClears(ContextVk *contextVk);
     void clearWithCommand(ContextVk *contextVk,

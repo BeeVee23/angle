@@ -2368,7 +2368,7 @@ angle::Result ContextVk::handleDirtyGraphicsRenderPass(DirtyBits::Iterator *dirt
 {
     FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
 
-    gl::Rectangle renderArea = drawFramebufferVk->getRenderArea(this);
+    gl::Rectangle renderArea = drawFramebufferVk->FramebufferVk_getRenderArea(this);
     // Check to see if we can reactivate the current renderPass, if all arguments that we use to
     // start the render pass is the same. We don't need to check clear values since mid render pass
     // clear are handled differently.
@@ -4824,7 +4824,7 @@ angle::Result ContextVk::handleNoopMultiDrawEvent()
     // This call is made in case all draw calls of multi-draw are no-op'd, so deferred clears can be
     // handled.
     FramebufferVk *framebufferVk = vk::GetImpl(mState.getDrawFramebuffer());
-    framebufferVk->restageDeferredClearsAfterNoopDraw(this);
+    framebufferVk->restageDeferredClears(this);
 
     return handleNoopDrawEvent();
 }
@@ -5052,10 +5052,10 @@ void ContextVk::updateViewport(FramebufferVk *framebufferVk,
                                float farPlane)
 {
 
-    gl::Box fbDimensions        = framebufferVk->getState().getDimensions();
+    gl::Extents fbExtents       = framebufferVk->getState().FramebufferState_getExtents();
     gl::Rectangle correctedRect = getCorrectedViewport(viewport);
     gl::Rectangle rotatedRect;
-    RotateRectangle(getRotationDrawFramebuffer(), false, fbDimensions.width, fbDimensions.height,
+    RotateRectangle(getRotationDrawFramebuffer(), false, fbExtents.width, fbExtents.height,
                     correctedRect, &rotatedRect);
 
     const bool invertViewport = isViewportFlipEnabledForDrawFBO();
@@ -5067,7 +5067,7 @@ void ContextVk::updateViewport(FramebufferVk *framebufferVk,
         mState.getClipOrigin() == gl::ClipOrigin::UpperLeft,
         // If the surface is rotated 90/270 degrees, use the framebuffer's width instead of the
         // height for calculating the final viewport.
-        isRotatedAspectRatioForDrawFBO() ? fbDimensions.width : fbDimensions.height, &mViewport);
+        isRotatedAspectRatioForDrawFBO() ? fbExtents.width : fbExtents.height, &mViewport);
 
     // Ensure viewport is within Vulkan requirements
     vk::ClampViewport(&mViewport);
@@ -7062,8 +7062,9 @@ angle::Result ContextVk::handleDirtyGraphicsDriverUniforms(DirtyBits::Iterator *
     static_assert(gl::IMPLEMENTATION_MAX_RENDERBUFFER_SIZE <= 0xFFFF,
                   "Not enough bits for render area");
     uint16_t renderAreaWidth, renderAreaHeight;
-    SetBitField(renderAreaWidth, drawFramebufferVk->getState().getDimensions().width);
-    SetBitField(renderAreaHeight, drawFramebufferVk->getState().getDimensions().height);
+    const gl::Extents &extents = drawFramebufferVk->getState().FramebufferState_getExtents();
+    SetBitField(renderAreaWidth, extents.width);
+    SetBitField(renderAreaHeight, extents.height);
     const uint32_t renderArea = renderAreaHeight << 16 | renderAreaWidth;
 
     bool flipX = false;
