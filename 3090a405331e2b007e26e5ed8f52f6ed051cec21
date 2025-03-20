@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8559137f_dda0c556",
+        "filename": "src/libANGLE/Framebuffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-20T21:37:10Z",
+      "side": 1,
+      "message": "Previously the `index` matters:\n\n```\nmDirtyBits.set(DIRTY_BIT_COLOR_BUFFER_CONTENTS_0 + index);\n```\n\nWhy the new change only sets the `DIRTY_BIT_COLOR_BUFFER_CONTENTS_0` dirty bit?",
+      "fixSuggestions": [
+        {
+          "fixId": "572975ed_c5e866bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/Framebuffer.h",
+              "range": {
+                "startLine": 473,
+                "startChar": 0,
+                "endLine": 474,
+                "endChar": 0
+              },
+              "replacement": "    void onSwapChainImageChanged(size_t index)\n"
+            },
+            {
+              "path": "src/libANGLE/Framebuffer.h",
+              "range": {
+                "startLine": 475,
+                "startChar": 0,
+                "endLine": 476,
+                "endChar": 0
+              },
+              "replacement": "        mDirtyBits.set(DIRTY_BIT_COLOR_BUFFER_CONTENTS_0 + index);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3090a405331e2b007e26e5ed8f52f6ed051cec21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
