@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdf5f69_2e7c3a73",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-20T17:29:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e2920e6_b6a90557",
+      "revId": "04f0e755f45f0c4c128b42cdfef54d5e00bd54fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5be0a0e8_bc7c3f37",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "507a8560_ac4b80a5",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-20T17:29:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5be0a0e8_bc7c3f37",
+      "revId": "04f0e755f45f0c4c128b42cdfef54d5e00bd54fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7f83a42_a9c8c0ca",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-03-20T14:16:45Z",
       "side": 1,
       "message": "And then similarly `feedback` as the arg name.",
+      "range": {
+        "startLine": 61,
+        "startChar": 83,
+        "endLine": 61,
+        "endChar": 93
+      },
+      "revId": "04f0e755f45f0c4c128b42cdfef54d5e00bd54fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5368c2e0_3c34132c",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-20T17:29:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7f83a42_a9c8c0ca",
       "range": {
         "startLine": 61,
         "startChar": 83,

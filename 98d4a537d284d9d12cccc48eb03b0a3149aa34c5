@@ -16,6 +16,24 @@
       "message": "One difference now is that when `ContextVk::flushImpl` is called which calls into `onSharedPresentContextFlush` and subsequently `swapImpl`, the dirty bit is no longer set. Have you verified that the dirty bit for shared present was completely unnecessary?",
       "revId": "98d4a537d284d9d12cccc48eb03b0a3149aa34c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040410bd_db9de93f",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2795,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-20T17:29:29Z",
+      "side": 0,
+      "message": "That is right. From what I understand, this onSharedPresentContextFlush was from https://issues.angleproject.org/42265370, CL: https://chromium-review.googlesource.com/c/angle/angle/+/3373739. The bug it try to fix is someone called glFLush on a single buffer context without render to it. What it really want here is ANI and then present. The FBO dirty bits should already set when createSwapChain is called (which will still send the message to all observers), so no need to set drity bits again.",
+      "parentUuid": "59c771bc_be6b2c65",
+      "revId": "98d4a537d284d9d12cccc48eb03b0a3149aa34c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
