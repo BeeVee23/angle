@@ -755,10 +755,6 @@ angle::Result FramebufferVk::clearImpl(const gl::Context *context,
         const bool clearAnyWithDraw =
             clearColorWithDraw || clearDepthWithDraw || clearStencilWithDraw;
 
-        bool isAnyAttachment3DWithoutAllLayers =
-            IsAnyAttachment3DWithoutAllLayers(mRenderTargetCache, mState.getColorAttachmentsMask(),
-                                              mCurrentFramebufferDesc.getLayerCount());
-
         // If we are in an active renderpass that has recorded commands and the framebuffer hasn't
         // changed, inline the clear.
         if (isMidRenderPassClear)
@@ -785,6 +781,10 @@ angle::Result FramebufferVk::clearImpl(const gl::Context *context,
         }
         else
         {
+            const bool isAnyAttachment3DWithoutAllLayers = IsAnyAttachment3DWithoutAllLayers(
+                mRenderTargetCache, mState.getColorAttachmentsMask(),
+                mCurrentFramebufferDesc.getLayerCount());
+
             if (contextVk->hasActiveRenderPass())
             {
                 // Typically, clears are deferred such that it's impossible to have a render pass
@@ -815,14 +815,15 @@ angle::Result FramebufferVk::clearImpl(const gl::Context *context,
             }
             else
             {
-                restageDeferredClears(contextVk);
+                restageDeferredClearsImpl(contextVk);
             }
         }
+
+        ASSERT(mDeferredClears.empty());
 
         // If nothing left to clear, early out.
         if (!clearAnyWithDraw)
         {
-            ASSERT(mDeferredClears.empty());
             return angle::Result::Continue;
         }
     }
@@ -1008,8 +1009,11 @@ angle::Result FramebufferVk::readPixels(const gl::Context *context,
                                         gl::Buffer *packBuffer,
                                         void *pixels)
 {
+    ASSERT(mDeferredClears.empty());
+
     // Clip read area to framebuffer.
-    const gl::Extents &fbSize = getState().getReadPixelsAttachment(format)->getSize();
+    const gl::Extents &fbSize =
+        getState().getReadPixelsAttachment(format)->FramebufferAttachment_getSize();
     const gl::Rectangle fbRect(0, 0, fbSize.width, fbSize.height);
     ContextVk *contextVk = vk::GetImpl(context);
 
@@ -1019,9 +1023,6 @@ angle::Result FramebufferVk::readPixels(const gl::Context *context,
         // nothing to read
         return angle::Result::Continue;
     }
-
-    // Flush any deferred clears.
-    ANGLE_TRY(flushDeferredClears(contextVk));
 
     GLuint outputSkipBytes = 0;
     PackPixelsParams params;
@@ -1210,18 +1211,16 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
     const gl::State &glState              = contextVk->getState();
     const gl::Framebuffer *srcFramebuffer = glState.getReadFramebuffer();
     FramebufferVk *srcFramebufferVk       = vk::GetImpl(srcFramebuffer);
-    if (srcFramebufferVk->mDeferredClears.any())
-    {
-        srcFramebufferVk->restageDeferredClearsForReadFramebuffer(contextVk);
-    }
-
-    // We can sometimes end up in a blit with some clear commands saved. Ensure all clear commands
-    // are issued before we issue the blit command.
-    ANGLE_TRY(flushDeferredClears(contextVk));
+    srcFramebufferVk->restageDeferredClears(contextVk);
 
     const bool blitColorBuffer   = (mask & GL_COLOR_BUFFER_BIT) != 0;
     const bool blitDepthBuffer   = (mask & GL_DEPTH_BUFFER_BIT) != 0;
     const bool blitStencilBuffer = (mask & GL_STENCIL_BUFFER_BIT) != 0;
+
+    ASSERT(!blitColorBuffer || mDeferredClears.getColorMask().none());
+    ASSERT(!blitDepthBuffer || !mDeferredClears.testDepth());
+    ASSERT(!blitStencilBuffer || !mDeferredClears.testStencil());
+    restageDeferredClears(contextVk);
 
     // If a framebuffer contains a mixture of multisampled and multisampled-render-to-texture
     // attachments, this function could be simultaneously doing a blit on one attachment and resolve
@@ -2533,6 +2532,8 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
                 shouldUpdateLayerCount = true;
                 break;
             case gl::Framebuffer::DIRTY_BIT_FOVEATION:
+                static_assert(gl::Framebuffer::DIRTY_BIT_FOVEATION >=
+                              gl::Framebuffer::DIRTY_BIT_COLOR_ATTACHMENT_MAX);
                 // This dirty bit is set iff the framebuffer itself is foveated
                 ASSERT(mState.isFoveationEnabled());
 
@@ -2569,7 +2570,7 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
                     newFoveationState = attachment->getFoveationState();
                     ASSERT(newFoveationState != nullptr);
 
-                    foveatedAttachmentSize = attachment->getSize();
+                    foveatedAttachmentSize = attachment->FramebufferAttachment_getSize();
                 }
 
                 // Window system framebuffer only have one color attachment and its property should
@@ -2612,43 +2613,57 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
         ANGLE_TRY(updateFoveationState(contextVk, *newFoveationState, foveatedAttachmentSize));
     }
 
-    // Defer clears for draw framebuffer ops.  Note that this will result in a render area that
-    // completely covers the framebuffer, even if the operation that follows is scissored.
-    //
-    // Additionally, defer clears for read framebuffer attachments that are not taking part in a
-    // blit operation.
-    const bool isBlitCommand = command >= gl::Command::Blit && command <= gl::Command::BlitAll;
+    // Note that deferring clears may result in a render area that completely covers the
+    // framebuffer, even if the operation that follows is scissored.
+    bool deferColorClears, deferDepthStencilClears;
 
-    bool deferColorClears        = binding == GL_DRAW_FRAMEBUFFER;
-    bool deferDepthStencilClears = binding == GL_DRAW_FRAMEBUFFER;
-    if (binding == GL_READ_FRAMEBUFFER && isBlitCommand)
+    switch (command)
     {
-        uint32_t blitMask =
-            static_cast<uint32_t>(command) - static_cast<uint32_t>(gl::Command::Blit);
-        if ((blitMask & gl::CommandBlitBufferColor) == 0)
-        {
-            deferColorClears = true;
-        }
-        if ((blitMask & (gl::CommandBlitBufferDepth | gl::CommandBlitBufferStencil)) == 0)
-        {
+        // These commands expect deferred clears to perform potential optimization.
+        case gl::Command::Clear:
+        case gl::Command::Draw:
+        case gl::Command::Invalidate:
+            ASSERT(binding == GL_DRAW_FRAMEBUFFER ||
+                   (command == gl::Command::Invalidate && binding == GL_READ_FRAMEBUFFER));
+            deferColorClears        = true;
             deferDepthStencilClears = true;
+            break;
+        // These commands do not expect deferred clears.
+        case gl::Command::CopyImage:
+        case gl::Command::ReadPixels:
+        case gl::Command::Other:
+            ASSERT((command != gl::Command::Other && binding == GL_READ_FRAMEBUFFER) ||
+                   (command == gl::Command::Other &&
+                    (binding == GL_DRAW_FRAMEBUFFER || binding == GL_FRAMEBUFFER)));
+            deferColorClears        = false;
+            deferDepthStencilClears = false;
+            break;
+        default:
+        {
+            // Defer clears for framebuffer attachments that are not taking part in a blit operation
+            // in order to restage them to then possibly use a load op in a future render pass.
+            ASSERT(binding == GL_DRAW_FRAMEBUFFER || binding == GL_READ_FRAMEBUFFER);
+            ASSERT(command >= gl::Command::Blit && command <= gl::Command::BlitAll);
+            const uint32_t blitMask =
+                static_cast<uint32_t>(command) - static_cast<uint32_t>(gl::Command::Blit);
+            deferColorClears        = ((blitMask & gl::CommandBlitBufferColor) == 0);
+            deferDepthStencilClears = ((blitMask & gl::CommandBlitBufferDepthStencil) == 0);
+            break;
         }
     }
 
     // If we are notified that any attachment is dirty, but we have deferred clears for them, a
-    // flushDeferredClears() call is missing somewhere.  ASSERT this to catch these bugs.
-    vk::ClearValuesArray previousDeferredClears = mDeferredClears;
+    // flushDeferredClears() or restageDeferredClears() call is missing somewhere.  ASSERT this to
+    // catch these bugs.
+    ASSERT(mDeferredClears.empty());
 
     for (size_t colorIndexGL : dirtyColorAttachments)
     {
-        ASSERT(!previousDeferredClears.test(colorIndexGL));
         ANGLE_TRY(flushColorAttachmentUpdates(context, deferColorClears,
                                               static_cast<uint32_t>(colorIndexGL)));
     }
     if (dirtyDepthStencilAttachment)
     {
-        ASSERT(!previousDeferredClears.testDepth());
-        ASSERT(!previousDeferredClears.testStencil());
         ANGLE_TRY(flushDepthStencilAttachmentUpdates(context, deferDepthStencilClears));
     }
 
@@ -3260,29 +3275,16 @@ VkClearValue FramebufferVk::getCorrectedColorClearValue(size_t colorIndexGL,
     return clearValue;
 }
 
-void FramebufferVk::restageDeferredClears(ContextVk *contextVk)
+void FramebufferVk::restageDeferredClearsImpl(ContextVk *contextVk)
 {
     // Called when restaging clears of the draw framebuffer.  In that case, there can't be any
     // render passes open, otherwise the clear would have applied to the render pass.  In the
     // exceptional occasion in blit where the read framebuffer accumulates deferred clears, it can
     // be deferred while this assumption doesn't hold (and restageDeferredClearsForReadFramebuffer
     // should be used instead).
-    ASSERT(!contextVk->hasActiveRenderPass() || !mDeferredClears.any());
-    restageDeferredClearsImpl(contextVk);
-}
+    ASSERT(!contextVk->hasActiveRenderPass() || mDeferredClears.empty() ||
+           this != vk::GetImpl(contextVk->getState().getDrawFramebuffer()));
 
-void FramebufferVk::restageDeferredClearsForReadFramebuffer(ContextVk *contextVk)
-{
-    restageDeferredClearsImpl(contextVk);
-}
-
-void FramebufferVk::restageDeferredClearsAfterNoopDraw(ContextVk *contextVk)
-{
-    restageDeferredClearsImpl(contextVk);
-}
-
-void FramebufferVk::restageDeferredClearsImpl(ContextVk *contextVk)
-{
     // Set the appropriate aspect and clear values for depth and stencil.
     VkImageAspectFlags dsAspectFlags  = 0;
     VkClearValue dsClearValue         = {};

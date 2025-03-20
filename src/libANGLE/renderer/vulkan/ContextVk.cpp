@@ -4820,7 +4820,7 @@ angle::Result ContextVk::handleNoopMultiDrawEvent()
     // This call is made in case all draw calls of multi-draw are no-op'd, so deferred clears can be
     // handled.
     FramebufferVk *framebufferVk = vk::GetImpl(mState.getDrawFramebuffer());
-    framebufferVk->restageDeferredClearsAfterNoopDraw(this);
+    framebufferVk->restageDeferredClears(this);
 
     return handleNoopDrawEvent();
 }

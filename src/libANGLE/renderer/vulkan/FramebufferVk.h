@@ -140,7 +140,13 @@ class FramebufferVk : public FramebufferImpl
     bool hasDeferredStencilClear() const { return mDeferredClears.testStencil(); }
     angle::Result flushDepthStencilDeferredClear(ContextVk *contextVk,
                                                  VkImageAspectFlagBits aspect);
-    void restageDeferredClearsAfterNoopDraw(ContextVk *contextVk);
+    void restageDeferredClears(ContextVk *contextVk)
+    {
+        if (mDeferredClears.any())
+        {
+            restageDeferredClearsImpl(contextVk);
+        }
+    }
 
     void switchToColorFramebufferFetchMode(ContextVk *contextVk, bool hasColorFramebufferFetch);
 
@@ -254,8 +260,6 @@ class FramebufferVk : public FramebufferImpl
                                 uint8_t stencilMask,
                                 const gl::DrawBuffersArray<VkClearColorValue> &clearColorValues,
                                 const VkClearDepthStencilValue &clearDepthStencilValue);
-    void restageDeferredClears(ContextVk *contextVk);
-    void restageDeferredClearsForReadFramebuffer(ContextVk *contextVk);
     void restageDeferredClearsImpl(ContextVk *contextVk);
     angle::Result flushDeferredClears(ContextVk *contextVk);
     void clearWithCommand(ContextVk *contextVk,
