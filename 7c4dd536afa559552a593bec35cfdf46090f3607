@@ -232,6 +232,24 @@
       "parentUuid": "76966734_e113d08b",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c581fa_9f2bcbbf",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-20T00:15:14Z",
+      "side": 1,
+      "message": "\u003e Sounds good for now. I meant whether EGL considers that an application concurrency bug or not, that\u0027s not clear.\n\nI have reduced `mSizeMutex` scope to the minimum, so the behavior will be like on ARM\u0027s GLES driver.",
+      "parentUuid": "beb52856_893011f6",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
