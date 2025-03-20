@@ -189,6 +189,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5871c911_037d2aea",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-20T08:02:41Z",
+      "side": 1,
+      "message": "Tests have been added and can run successfully on android.",
+      "parentUuid": "706a5e74_fdbccc49",
+      "revId": "e4113e906fb9b7a9ea4d89477a3a375815b0a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f10d9c43_e0f674a6",

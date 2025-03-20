@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6688d25d_7588a44e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-20T08:02:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2c27412_d5f4aaec",
+      "revId": "452b45ee1bd5d1f7baad9f74cb7c274d1912a890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "220c419f_79ad50de",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-20T03:52:16Z",
       "side": 1,
       "message": "It\u0027s best to create a different issue for each backend, since they\u0027d get fixed by different people at different times.",
+      "revId": "452b45ee1bd5d1f7baad9f74cb7c274d1912a890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d279d7_3600e7b7",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-20T08:02:41Z",
+      "side": 1,
+      "message": "OK. Created different issues for different backend.",
+      "parentUuid": "220c419f_79ad50de",
       "revId": "452b45ee1bd5d1f7baad9f74cb7c274d1912a890",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb9f14d_109a64c5",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-20T08:02:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54bd698_3f9efb08",
+      "revId": "452b45ee1bd5d1f7baad9f74cb7c274d1912a890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "336da0a3_8db5dd38",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-03-20T03:52:16Z",
       "side": 1,
       "message": "Based on METAL already skipping this, I suspect this needs to include `OPENGL`",
+      "revId": "452b45ee1bd5d1f7baad9f74cb7c274d1912a890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716765a8_02fa4381",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-20T08:02:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "336da0a3_8db5dd38",
       "revId": "452b45ee1bd5d1f7baad9f74cb7c274d1912a890",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
