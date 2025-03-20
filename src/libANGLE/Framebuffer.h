@@ -96,8 +96,7 @@ class FramebufferState final : angle::NonCopyable
     bool attachmentsHaveSameDimensions() const;
     bool hasSeparateDepthAndStencilAttachments() const;
     bool colorAttachmentsAreUniqueImages() const;
-    Box getDimensions() const;
-    Extents getExtents() const;
+    Extents FramebufferState_getExtents() const;
 
     const FramebufferAttachment *getDrawBuffer(size_t drawBufferIdx) const;
     size_t getDrawBufferCount() const;
@@ -263,7 +262,7 @@ class Framebuffer final : public angle::ObserverInterface,
     bool readDisallowedByMultiview() const;
     ANGLE_INLINE GLsizei getNumViews() const { return mState.getNumViews(); }
     GLint getBaseViewIndex() const;
-    Extents getExtents() const;
+    Extents Framebuffer_getExtents() const;
 
     size_t getDrawbufferStateCount() const;
     GLenum getDrawBufferState(size_t drawBuffer) const;
@@ -460,7 +459,6 @@ class Framebuffer final : public angle::ObserverInterface,
 
     // Conservatively initializes both read color and depth. Blit can access the depth buffer.
     angle::Result ensureReadAttachmentsInitialized(const Context *context);
-    Box getDimensions() const;
 
     // ANGLE_shader_pixel_local_storage.
     // Lazily creates a PixelLocalStorage object for this Framebuffer.

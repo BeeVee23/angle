@@ -58,7 +58,7 @@ FramebufferStatus CheckMultiviewStateMatchesForCompleteness(
                                              err::kFramebufferIncompleteMultiviewViewsMismatch);
     }
     if (checkAttachment->getBaseViewIndex() + checkAttachment->getNumViews() >
-        checkAttachment->getSize().depth)
+        checkAttachment->FramebufferAttachment_getSize().depth)
     {
         return FramebufferStatus::Incomplete(GL_FRAMEBUFFER_INCOMPLETE_VIEW_TARGETS_OVR,
                                              err::kFramebufferIncompleteMultiviewBaseViewMismatch);
@@ -72,7 +72,7 @@ FramebufferStatus CheckAttachmentCompleteness(const Context *context,
 {
     ASSERT(attachment.isAttached());
 
-    const Extents &size = attachment.getSize();
+    const Extents &size = attachment.FramebufferAttachment_getSize();
     if (size.width == 0 || size.height == 0)
     {
         return FramebufferStatus::Incomplete(GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT,
@@ -597,21 +597,21 @@ const Extents FramebufferState::getAttachmentExtentsIntersection() const
     {
         if (attachment.isAttached())
         {
-            width  = std::min(width, attachment.getSize().width);
-            height = std::min(height, attachment.getSize().height);
+            width  = std::min(width, attachment.FramebufferAttachment_getSize().width);
+            height = std::min(height, attachment.FramebufferAttachment_getSize().height);
         }
     }
 
     if (mDepthAttachment.isAttached())
     {
-        width  = std::min(width, mDepthAttachment.getSize().width);
-        height = std::min(height, mDepthAttachment.getSize().height);
+        width  = std::min(width, mDepthAttachment.FramebufferAttachment_getSize().width);
+        height = std::min(height, mDepthAttachment.FramebufferAttachment_getSize().height);
     }
 
     if (mStencilAttachment.isAttached())
     {
-        width  = std::min(width, mStencilAttachment.getSize().width);
-        height = std::min(height, mStencilAttachment.getSize().height);
+        width  = std::min(width, mStencilAttachment.FramebufferAttachment_getSize().width);
+        height = std::min(height, mStencilAttachment.FramebufferAttachment_getSize().height);
     }
 
     return Extents(width, height, 0);
@@ -629,12 +629,12 @@ bool FramebufferState::attachmentsHaveSameDimensions() const
 
         if (!attachmentSize.valid())
         {
-            attachmentSize = attachment.getSize();
+            attachmentSize = attachment.FramebufferAttachment_getSize();
             return false;
         }
 
         const auto &prevSize = attachmentSize.value();
-        const auto &curSize  = attachment.getSize();
+        const auto &curSize  = attachment.FramebufferAttachment_getSize();
         return (curSize.width != prevSize.width || curSize.height != prevSize.height);
     };
 
@@ -672,19 +672,9 @@ const FramebufferAttachment *FramebufferState::getDrawBuffer(size_t drawBufferId
         ASSERT(mDrawBufferStates[drawBufferIdx] == GL_COLOR_ATTACHMENT0 + drawBufferIdx ||
                (drawBufferIdx == 0 && mDrawBufferStates[drawBufferIdx] == GL_BACK));
 
-        if (mDrawBufferStates[drawBufferIdx] == GL_BACK)
-        {
-            return getColorAttachment(0);
-        }
-        else
-        {
-            return getColorAttachment(mDrawBufferStates[drawBufferIdx] - GL_COLOR_ATTACHMENT0);
-        }
+        return getColorAttachment(drawBufferIdx);
     }
-    else
-    {
-        return nullptr;
-    }
+    return nullptr;
 }
 
 size_t FramebufferState::getDrawBufferCount() const
@@ -770,13 +760,7 @@ int FramebufferState::getBaseViewIndex() const
     return attachment->getBaseViewIndex();
 }
 
-Box FramebufferState::getDimensions() const
-{
-    Extents extents = getExtents();
-    return Box(0, 0, 0, extents.width, extents.height, extents.depth);
-}
-
-Extents FramebufferState::getExtents() const
+Extents FramebufferState::FramebufferState_getExtents() const
 {
     // OpenGLES3.0 (https://www.khronos.org/registry/OpenGL/specs/es/3.0/es_spec_3.0.pdf
     // section 4.4.4.2) allows attachments have unequal size.
@@ -805,7 +789,9 @@ Framebuffer::Framebuffer(const Context *context, rx::GLImplFactory *factory)
       mAttachmentChangedAfterEnablingFoveation(false)
 {
     mDirtyColorAttachmentBindings.emplace_back(this, DIRTY_BIT_COLOR_ATTACHMENT_0);
+    ASSERT(mState.mDrawBufferTypeMask.none());
     SetComponentTypeMask(getDrawbufferWriteType(0), 0, &mState.mDrawBufferTypeMask);
+    ASSERT(mState.mDrawBufferTypeMask.none());
 }
 
 Framebuffer::Framebuffer(const Context *context, rx::GLImplFactory *factory, FramebufferID id)
@@ -2679,14 +2665,9 @@ void Framebuffer::markAttachmentsInitialized(const DrawBufferMask &color, bool d
     }
 }
 
-Box Framebuffer::getDimensions() const
+Extents Framebuffer::Framebuffer_getExtents() const
 {
-    return mState.getDimensions();
-}
-
-Extents Framebuffer::getExtents() const
-{
-    return mState.getExtents();
+    return mState.FramebufferState_getExtents();
 }
 
 GLuint Framebuffer::getFoveatedFeatureBits() const

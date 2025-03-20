@@ -1489,7 +1489,7 @@ angle::Result TextureMtl::copyImage(const gl::Context *context,
 
     ANGLE_TRY(redefineImage(context, index, mtlFormat, newImageSize));
 
-    gl::Extents fbSize = source->getReadColorAttachment()->getSize();
+    gl::Extents fbSize = source->getReadColorAttachment()->FramebufferAttachment_getSize();
     gl::Rectangle fbRect(0, 0, fbSize.width, fbSize.height);
     if (context->isWebGL() && !fbRect.encloses(sourceArea))
     {

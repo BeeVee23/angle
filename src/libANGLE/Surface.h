@@ -113,8 +113,11 @@ class Surface : public LabeledObject, public gl::FramebufferAttachmentObject
     const Config *getConfig() const;
 
     // width and height can change with client window resizing
-    EGLint getWidth() const;
-    EGLint getHeight() const;
+    EGLint Surface_getWidth() const;
+    EGLint Surface_getHeight() const;
+    // For debugging.
+    EGLint Surface_getRawWidth() const;
+    EGLint Surface_getRawHeight() const;
     // Sizes that Surface will have after render target is first accessed (e.g. after draw).
     egl::Error getUserWidth(const egl::Display *display, EGLint *value) const;
     egl::Error getUserHeight(const egl::Display *display, EGLint *value) const;
@@ -160,7 +163,8 @@ class Surface : public LabeledObject, public gl::FramebufferAttachmentObject
 
     // FramebufferAttachmentObject implementation
     bool isAttachmentSpecified(const gl::ImageIndex &imageIndex) const override;
-    gl::Extents getAttachmentSize(const gl::ImageIndex &imageIndex) const override;
+    gl::Extents FramebufferAttachmentObject_getAttachmentSize(
+        const gl::ImageIndex &imageIndex) const override;
     gl::Format getAttachmentFormat(GLenum binding, const gl::ImageIndex &imageIndex) const override;
     GLsizei getAttachmentSamples(const gl::ImageIndex &imageIndex) const override;
     bool isRenderable(const gl::Context *context,
