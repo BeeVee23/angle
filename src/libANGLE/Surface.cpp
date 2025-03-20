@@ -336,6 +336,7 @@ Error Surface::prepareSwap(const gl::Context *context)
 Error Surface::swap(gl::Context *context)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "egl::Surface::swap");
+    ANGLE_TRY(ensureSizeResolved(context->getDisplay(), true));
     context->onPreSwap();
 
     context->getState().getOverlay()->onSwap();
@@ -350,6 +351,7 @@ Error Surface::swap(gl::Context *context)
 Error Surface::swapWithDamage(gl::Context *context, const EGLint *rects, EGLint n_rects)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "egl::Surface::swapWithDamage");
+    ANGLE_TRY(ensureSizeResolved(context->getDisplay(), true));
     context->onPreSwap();
 
     context->getState().getOverlay()->onSwap();
@@ -526,14 +528,24 @@ EGLint Surface::isFixedSize() const
     return mFixedSize;
 }
 
-EGLint Surface::getWidth() const
+EGLint Surface::Surface_getWidth() const
 {
     return mFixedSize ? static_cast<EGLint>(mFixedWidth) : mImplementation->getWidth();
 }
 
-EGLint Surface::getHeight() const
+EGLint Surface::Surface_getHeight() const
 {
     return mFixedSize ? static_cast<EGLint>(mFixedHeight) : mImplementation->getHeight();
+}
+
+EGLint Surface::Surface_getRawWidth() const
+{
+    return mFixedSize ? static_cast<EGLint>(mFixedWidth) : mImplementation->getRawWidth();
+}
+
+EGLint Surface::Surface_getRawHeight() const
+{
+    return mFixedSize ? static_cast<EGLint>(mFixedHeight) : mImplementation->getRawHeight();
 }
 
 egl::Error Surface::getUserWidth(const egl::Display *display, EGLint *value) const
@@ -610,15 +622,27 @@ Error Surface::releaseTexImageFromTexture(const gl::Context *context)
     return releaseRef(context->getDisplay());
 }
 
+egl::Error Surface::ensureSizeResolved(const egl::Display *display, bool markResolved)
+{
+    return mImplementation->ensureSizeResolved(display, markResolved);
+}
+
 bool Surface::isAttachmentSpecified(const gl::ImageIndex & /*imageIndex*/) const
 {
     // Surface is always specified even if it has 0 sizes.
     return true;
 }
 
-gl::Extents Surface::getAttachmentSize(const gl::ImageIndex & /*target*/) const
+gl::Extents Surface::FramebufferAttachmentObject_getAttachmentSize(
+    const gl::ImageIndex & /*target*/) const
 {
-    return gl::Extents(getWidth(), getHeight(), 1);
+    return gl::Extents(Surface_getWidth(), Surface_getHeight(), 1);
+}
+
+gl::Extents Surface::FramebufferAttachmentObject_getAttachmentRawSize(
+    const gl::ImageIndex &imageIndex) const
+{
+    return gl::Extents(Surface_getRawWidth(), Surface_getRawHeight(), 1);
 }
 
 gl::Format Surface::getAttachmentFormat(GLenum binding, const gl::ImageIndex &target) const
