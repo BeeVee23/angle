@@ -69,6 +69,24 @@
       "parentUuid": "bba39c26_f568e6a3",
       "revId": "971d483fd3bbdeb7063a07ebba6bad9c33970dc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95662d4b_53602b9a",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-20T08:28:45Z",
+      "side": 1,
+      "message": "This should be addressed separately, to get this work landed.",
+      "parentUuid": "9baa3300_a89477ee",
+      "revId": "971d483fd3bbdeb7063a07ebba6bad9c33970dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
