@@ -217,6 +217,29 @@
       "parentUuid": "fc1bb8ab_75733948",
       "revId": "591afa7a9b1389a1586d1c5838d7fca9b90a0fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b04f091_ed7d146d",
+        "filename": "src/compiler/translator/wgsl/Utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-20T14:35:50Z",
+      "side": 1,
+      "message": "Are we not supporting 1D texture sampler types?",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 6
+      },
+      "revId": "591afa7a9b1389a1586d1c5838d7fca9b90a0fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
