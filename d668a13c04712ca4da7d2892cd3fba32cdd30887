@@ -52,6 +52,24 @@
       "parentUuid": "0a2cc258_b8c25b0c",
       "revId": "d668a13c04712ca4da7d2892cd3fba32cdd30887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d3a3954_95fb01df",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 14787,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T16:26:59Z",
+      "side": 1,
+      "message": "Can\u0027t be a synchronization issue, swiftshader ignores barriers and oversynchronizes internally.\n\nMore likely some uninitialized value is getting in there or OOB access, though I don\u0027t see how that\u0027s possible by reading the test. One possibility is to enable robustness (add `setRobustAccess(true)` to the test suite\u0027s constructor), and see if the test fails more consistently.",
+      "parentUuid": "b18cd30b_db4e2f04",
+      "revId": "d668a13c04712ca4da7d2892cd3fba32cdd30887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
