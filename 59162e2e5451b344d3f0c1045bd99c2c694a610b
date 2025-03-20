@@ -34,6 +34,24 @@
       "parentUuid": "f0a0dfc7_eb79da34",
       "revId": "59162e2e5451b344d3f0c1045bd99c2c694a610b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "240a5872_7858d7da",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-03-20T15:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3595f96_d0c22407",
+      "revId": "59162e2e5451b344d3f0c1045bd99c2c694a610b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
