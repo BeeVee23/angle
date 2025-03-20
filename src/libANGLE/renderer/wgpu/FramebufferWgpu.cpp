@@ -195,7 +195,8 @@ angle::Result FramebufferWgpu::readPixels(const gl::Context *context,
     }
 
     // Clip read area to framebuffer.
-    const gl::Extents fbSize = getState().getReadPixelsAttachment(format)->getSize();
+    const gl::Extents fbSize =
+        getState().getReadPixelsAttachment(format)->FramebufferAttachment_getSize();
     const gl::Rectangle fbRect(0, 0, fbSize.width, fbSize.height);
     gl::Rectangle clippedArea;
     if (!ClipRectangle(origArea, fbRect, &clippedArea))

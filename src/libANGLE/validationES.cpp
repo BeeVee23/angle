@@ -7676,15 +7676,23 @@ bool ValidateReadPixelsBase(const Context *context,
         return true;
     };
 
+    if (readBuffer->ensureSizeResolved(context->getDisplay(), false).isError())
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInternalError);
+        return false;
+    }
+
     GLsizei writtenColumns = 0;
-    if (!getClippedExtent(x, width, readBuffer->getSize().width, &writtenColumns))
+    if (!getClippedExtent(x, width, readBuffer->FramebufferAttachment_getRawSize().width,
+                          &writtenColumns))
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kIntegerOverflow);
         return false;
     }
 
     GLsizei writtenRows = 0;
-    if (!getClippedExtent(y, height, readBuffer->getSize().height, &writtenRows))
+    if (!getClippedExtent(y, height, readBuffer->FramebufferAttachment_getRawSize().height,
+                          &writtenRows))
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kIntegerOverflow);
         return false;

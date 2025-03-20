@@ -662,7 +662,8 @@ class Texture final : public RefCountObject<TextureID>,
     rx::TextureImpl *getImplementation() const { return mTexture; }
 
     // FramebufferAttachmentObject implementation
-    Extents getAttachmentSize(const ImageIndex &imageIndex) const override;
+    Extents FramebufferAttachmentObject_getAttachmentSize(
+        const ImageIndex &imageIndex) const override;
     Format getAttachmentFormat(GLenum binding, const ImageIndex &imageIndex) const override;
     GLsizei getAttachmentSamples(const ImageIndex &imageIndex) const override;
     bool isRenderable(const Context *context,
