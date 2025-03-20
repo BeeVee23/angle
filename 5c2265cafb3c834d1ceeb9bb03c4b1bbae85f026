@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6777ab5f_0fa80e57",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-20T14:12:11Z",
+      "side": 1,
+      "message": "\u003e Sucks that we have to write return x;, but is it really confusing?\n\nYes, I find it confusing because `UNREACHABLE` means it shouldn\u0027t be reachable so a return after it makes no sense. Something like `UNREACHABLE_OR_RETURN` would make more sense I suppose, not sure if there would be other cases than just `return {}` though, need to check.\n\n\u003e we shouldn\u0027t see UNREACHABLE() as \"sometimes __builtin_unreachable but sometimes not\"\n\nSG, I think this would require replacing it with e.g. `ASSERT(false)` in a bunch of places where we intend to have a fallback. It might be tricky to decide whether the fallback was intentional or accidental in each particular case, so it\u0027s not a trivial task (not for me anyways) but yeah this can be done.",
+      "parentUuid": "af6a7174_25d0ecc3",
+      "revId": "5c2265cafb3c834d1ceeb9bb03c4b1bbae85f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7b9b10c_235f2174",
         "filename": "src/common/log_utils.h",
         "patchSetId": 3
