@@ -49,6 +49,7 @@ class ImageSibling : public gl::FramebufferAttachmentObject
     gl::InitState sourceEGLImageInitState() const;
     void setSourceEGLImageInitState(gl::InitState initState) const;
 
+    egl::Error ensureSizeResolved(const egl::Display *display, bool markResolved) override;
     bool isAttachmentSpecified(const gl::ImageIndex &imageIndex) const override;
     bool isRenderable(const gl::Context *context,
                       GLenum binding,
@@ -104,7 +105,8 @@ class ExternalImageSibling : public ImageSibling
 
     Error initialize(const Display *display, const gl::Context *context);
 
-    gl::Extents getAttachmentSize(const gl::ImageIndex &imageIndex) const override;
+    gl::Extents FramebufferAttachmentObject_getAttachmentSize(
+        const gl::ImageIndex &imageIndex) const override;
     gl::Format getAttachmentFormat(GLenum binding, const gl::ImageIndex &imageIndex) const override;
     GLsizei getAttachmentSamples(const gl::ImageIndex &imageIndex) const override;
     GLuint getLevelCount() const;

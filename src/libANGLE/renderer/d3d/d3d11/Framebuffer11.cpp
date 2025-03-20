@@ -107,7 +107,7 @@ angle::Result Framebuffer11::clearImpl(const gl::Context *context,
         // active, and the scissor rect is enabled, then we should invert the scissor rect
         // vertically
         ClearParameters presentPathFastClearParams = clearParams;
-        gl::Extents framebufferSize                = colorAttachment->getSize();
+        gl::Extents framebufferSize = colorAttachment->FramebufferAttachment_getSize();
         presentPathFastClearParams.scissor.y       = framebufferSize.height -
                                                presentPathFastClearParams.scissor.y -
                                                presentPathFastClearParams.scissor.height;

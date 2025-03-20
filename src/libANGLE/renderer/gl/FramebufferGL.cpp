@@ -722,7 +722,7 @@ angle::Result FramebufferGL::readPixels(const gl::Context *context,
 
     // Clip read area to framebuffer.
     const auto *readAttachment = mState.getReadPixelsAttachment(format);
-    const gl::Extents fbSize   = readAttachment->getSize();
+    const gl::Extents fbSize   = readAttachment->FramebufferAttachment_getSize();
     const gl::Rectangle fbRect(0, 0, fbSize.width, fbSize.height);
     gl::Rectangle clippedArea;
     if (!ClipRectangle(area, fbRect, &clippedArea))

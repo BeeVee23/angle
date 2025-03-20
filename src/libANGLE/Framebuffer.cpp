@@ -58,7 +58,7 @@ FramebufferStatus CheckMultiviewStateMatchesForCompleteness(
                                              err::kFramebufferIncompleteMultiviewViewsMismatch);
     }
     if (checkAttachment->getBaseViewIndex() + checkAttachment->getNumViews() >
-        checkAttachment->getSize().depth)
+        checkAttachment->FramebufferAttachment_getSize().depth)
     {
         return FramebufferStatus::Incomplete(GL_FRAMEBUFFER_INCOMPLETE_VIEW_TARGETS_OVR,
                                              err::kFramebufferIncompleteMultiviewBaseViewMismatch);
@@ -72,7 +72,7 @@ FramebufferStatus CheckAttachmentCompleteness(const Context *context,
 {
     ASSERT(attachment.isAttached());
 
-    const Extents &size = attachment.getSize();
+    const Extents &size = attachment.FramebufferAttachment_getSize();
     if (size.width == 0 || size.height == 0)
     {
         return FramebufferStatus::Incomplete(GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT,
@@ -597,21 +597,21 @@ const Extents FramebufferState::getAttachmentExtentsIntersection() const
     {
         if (attachment.isAttached())
         {
-            width  = std::min(width, attachment.getSize().width);
-            height = std::min(height, attachment.getSize().height);
+            width  = std::min(width, attachment.FramebufferAttachment_getSize().width);
+            height = std::min(height, attachment.FramebufferAttachment_getSize().height);
         }
     }
 
     if (mDepthAttachment.isAttached())
     {
-        width  = std::min(width, mDepthAttachment.getSize().width);
-        height = std::min(height, mDepthAttachment.getSize().height);
+        width  = std::min(width, mDepthAttachment.FramebufferAttachment_getSize().width);
+        height = std::min(height, mDepthAttachment.FramebufferAttachment_getSize().height);
     }
 
     if (mStencilAttachment.isAttached())
     {
-        width  = std::min(width, mStencilAttachment.getSize().width);
-        height = std::min(height, mStencilAttachment.getSize().height);
+        width  = std::min(width, mStencilAttachment.FramebufferAttachment_getSize().width);
+        height = std::min(height, mStencilAttachment.FramebufferAttachment_getSize().height);
     }
 
     return Extents(width, height, 0);
@@ -629,12 +629,12 @@ bool FramebufferState::attachmentsHaveSameDimensions() const
 
         if (!attachmentSize.valid())
         {
-            attachmentSize = attachment.getSize();
+            attachmentSize = attachment.FramebufferAttachment_getSize();
             return false;
         }
 
         const auto &prevSize = attachmentSize.value();
-        const auto &curSize  = attachment.getSize();
+        const auto &curSize  = attachment.FramebufferAttachment_getSize();
         return (curSize.width != prevSize.width || curSize.height != prevSize.height);
     };
 
