@@ -706,7 +706,7 @@ egl::Error Renderer11::initializeDXGIAdapter()
 
         return initializeAdapterFromDevice();
     }
-    else
+    else if (mRequestedDriverType == D3D_DRIVER_TYPE_HARDWARE)
     {
         angle::ComPtr<IDXGIFactory1> factory;
         HRESULT hr = CreateDXGIFactory1(IID_PPV_ARGS(&factory));
