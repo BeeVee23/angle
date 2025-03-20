@@ -16,6 +16,24 @@
       "message": "This test appaers to fail on swiftsahder sometimes. One example: https://chromium-swarm.appspot.com/task?id\u003d6fc8966401991510\n\nCould you double check what barrier is inserted here between XFB write and textureBuffer read? At least for now we need to skip the test on swiftsahder to unblock other CLs.",
       "revId": "d668a13c04712ca4da7d2892cd3fba32cdd30887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2cc258_b8c25b0c",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 14787,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-03-20T05:44:41Z",
+      "side": 1,
+      "message": "I checked, and in this case, synchronization is currently being done using vkCmdSetEvent and vkCmdWaitEvents.\n\n```\nvkCmdSetEvent(commandBuffer, event, stageMask) returns void:\n    commandBuffer:                  VkCommandBuffer \u003d 0x55555a3f7270\n    event:                          VkEvent \u003d 0x2b000000002b\n    stageMask:                      VkPipelineStageFlags \u003d 16777216 (VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT)\n```\n\nand\n```\nvkCmdWaitEvents(commandBuffer, eventCount, pEvents, srcStageMask, dstStageMask, memoryBarrierCount, pMemoryBarriers, bufferMemoryBarrierCount, pBufferMemoryBarriers, imageMemoryBarrierCount, pImageMemoryBarriers) returns void:\n    commandBuffer:                  VkCommandBuffer \u003d 0x55555a3f7270\n    eventCount:                     uint32_t \u003d 1\n    pEvents:                        const VkEvent* \u003d 0x55555a898538\n        pEvents[0]:                     const VkEvent \u003d 0x2b000000002b\n    srcStageMask:                   VkPipelineStageFlags \u003d 16777216 (VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT)\n    dstStageMask:                   VkPipelineStageFlags \u003d 128 (VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT)\n    memoryBarrierCount:             uint32_t \u003d 1\n    pMemoryBarriers:                const VkMemoryBarrier* \u003d 0x7fffffffb5a0\n        pMemoryBarriers[0]:             const VkMemoryBarrier \u003d 0x7fffffffb5a0:\n            sType:                          VkStructureType \u003d VK_STRUCTURE_TYPE_MEMORY_BARRIER (46)\n            pNext:                          const void* \u003d NULL\n            srcAccessMask:                  VkAccessFlags \u003d 33554432 (VK_ACCESS_TRANSFORM_FEEDBACK_WRITE_BIT_EXT)\n            dstAccessMask:                  VkAccessFlags \u003d 32 (VK_ACCESS_SHADER_READ_BIT)\n    bufferMemoryBarrierCount:       uint32_t \u003d 0\n    pBufferMemoryBarriers:          const VkBufferMemoryBarrier* \u003d NULL\n    imageMemoryBarrierCount:        uint32_t \u003d 0\n    pImageMemoryBarriers:           const VkImageMemoryBarrier* \u003d NULL\n```",
+      "parentUuid": "d7241908_7f6cc91b",
+      "revId": "d668a13c04712ca4da7d2892cd3fba32cdd30887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
