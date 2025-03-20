@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "072f4d1e_559e1b32",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T14:55:41Z",
+      "side": 1,
+      "message": "SGTM, thanks for looking into it.",
+      "parentUuid": "6777ab5f_0fa80e57",
+      "revId": "5c2265cafb3c834d1ceeb9bb03c4b1bbae85f026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7b9b10c_235f2174",
         "filename": "src/common/log_utils.h",
         "patchSetId": 3
