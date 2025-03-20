@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a740d8_78f86053",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5385,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-03-20T07:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eae3b85_9fcce0d6",
+      "revId": "d1e51ad7181f87cf86978490d069d36edcb616cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3642a329_bfb61345",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a32d62_b14d8894",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5401,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-03-20T07:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3642a329_bfb61345",
+      "range": {
+        "startLine": 5395,
+        "startChar": 0,
+        "endLine": 5401,
+        "endChar": 70
+      },
+      "revId": "d1e51ad7181f87cf86978490d069d36edcb616cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cd58d9c_b1811116",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-03-19T17:24:01Z",
       "side": 1,
       "message": "Our convention is to call this something like `ScopedOverrideYCbCrFilter`",
+      "range": {
+        "startLine": 11809,
+        "startChar": 8,
+        "endLine": 11809,
+        "endChar": 30
+      },
+      "revId": "d1e51ad7181f87cf86978490d069d36edcb616cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33a5c0a_5ca7258b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 11809,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-03-20T07:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd58d9c_b1811116",
       "range": {
         "startLine": 11809,
         "startChar": 8,
@@ -95,6 +161,24 @@
       "side": 1,
       "message": "And one more nit, please put `[[nodiscard]]` after `class`.",
       "parentUuid": "0021d5a8_b912db0e",
+      "revId": "d1e51ad7181f87cf86978490d069d36edcb616cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0380816_c6d5b584",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-03-20T07:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb74c13f_c2dfc983",
       "revId": "d1e51ad7181f87cf86978490d069d36edcb616cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
