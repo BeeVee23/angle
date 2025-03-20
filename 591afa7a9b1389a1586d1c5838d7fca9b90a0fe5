@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3c21b6_74beca51",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-20T00:23:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f77de818_456d6afd",
+      "range": {
+        "startLine": 1428,
+        "startChar": 36,
+        "endLine": 1428,
+        "endChar": 39
+      },
+      "revId": "591afa7a9b1389a1586d1c5838d7fca9b90a0fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e669635e_22890008",
@@ -55,6 +79,24 @@
       "writtenOn": "2025-03-19T21:16:08Z",
       "side": 1,
       "message": "Maybe worth writing a bit more here like what the args/order is and an example?",
+      "revId": "591afa7a9b1389a1586d1c5838d7fca9b90a0fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e498b7_66109494",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-20T00:23:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e669635e_22890008",
       "revId": "591afa7a9b1389a1586d1c5838d7fca9b90a0fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -96,6 +138,30 @@
           ]
         }
       ],
+      "revId": "591afa7a9b1389a1586d1c5838d7fca9b90a0fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8bba67_d96a2d54",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-03-20T00:23:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea310a24_9b680273",
+      "range": {
+        "startLine": 1805,
+        "startChar": 4,
+        "endLine": 1805,
+        "endChar": 11
+      },
       "revId": "591afa7a9b1389a1586d1c5838d7fca9b90a0fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
