@@ -2819,24 +2819,26 @@ angle::Result WindowSurfaceVk::doDeferredAcquireNextImageWithUsableSwapchain(
 {
     ASSERT(mAcquireOperation.state != ImageAcquireState::Ready);
 
+    for (int attempt = 1;; ++attempt)
     {
-        // Note: TRACE_EVENT0 is put here instead of inside the function to workaround this issue:
-        // http://anglebug.com/42261625
-        ANGLE_TRACE_EVENT0("gpu.angle", "acquireNextSwapchainImage");
-
         // Get the next available swapchain image.
         VkResult result = acquireNextSwapchainImage(context);
 
-        ASSERT(result != VK_SUBOPTIMAL_KHR);
-        // If OUT_OF_DATE is returned, it's ok, we just need to recreate the swapchain before
-        // continuing.
-        if (ANGLE_UNLIKELY(result == VK_ERROR_OUT_OF_DATE_KHR))
+        if (ANGLE_UNLIKELY(result != VK_SUCCESS))
         {
-            ANGLE_TRY(checkForOutOfDateSwapchain(context, true));
-            // Try one more time and bail if we fail
-            result = acquireNextSwapchainImage(context);
+            ASSERT(result != VK_SUBOPTIMAL_KHR);
+            // If OUT_OF_DATE is returned on the first attempt, it's ok, we just need to recreate
+            // the swapchain before continuing.
+            if (result == VK_ERROR_OUT_OF_DATE_KHR && attempt == 1)
+            {
+                ANGLE_TRY(checkForOutOfDateSwapchain(context, true));
+                // Try one more time and bail if we fail
+                continue;
+            }
+            ANGLE_VK_TRY(context, result);
         }
-        ANGLE_VK_TRY(context, result);
+
+        break;
     }
 
     // Auto-invalidate the contents of the surface.  According to EGL, on swap:
@@ -2889,6 +2891,7 @@ bool WindowSurfaceVk::skipAcquireNextSwapchainImageForSharedPresentMode() const
 // the return value won't be VK_SUBOPTIMAL_KHR.
 VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
 {
+    ANGLE_TRACE_EVENT0("gpu.angle", "acquireNextSwapchainImage");
     ASSERT(mAcquireOperation.state != ImageAcquireState::Ready);
 
     VkDevice device = context->getDevice();
@@ -2922,7 +2925,6 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
 VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::ErrorContext *context)
 {
     ASSERT(mAcquireOperation.state == ImageAcquireState::NeedToProcessResult);
-    ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     const VkResult result = mAcquireOperation.unlockedAcquireResult.result;
 
@@ -2935,6 +2937,9 @@ VkResult WindowSurfaceVk::postProcessUnlockedAcquire(vk::ErrorContext *context)
         // possible next EGL/GLES call (where swapchain will be recreated).
         return result;
     }
+
+    // Swapchain must be valid if acquire result is success (but may be NULL if error).
+    ASSERT(mSwapchain != VK_NULL_HANDLE);
 
     mCurrentSwapchainImageIndex = mAcquireOperation.unlockedAcquireResult.imageIndex;
     ASSERT(!isSharedPresentMode() || mCurrentSwapchainImageIndex == 0);
