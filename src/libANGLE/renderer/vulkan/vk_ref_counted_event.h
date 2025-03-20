@@ -434,7 +434,7 @@ class RefCountedEventsGarbage final
 class RefCountedEventRecycler final
 {
   public:
-    RefCountedEventRecycler() {}
+    RefCountedEventRecycler() { mEventToResetCount.store(0); }
     ~RefCountedEventRecycler()
     {
         ASSERT(mEventsToReset.empty());
@@ -454,6 +454,7 @@ class RefCountedEventRecycler final
             mEventsToReset.emplace_back();
         }
         mEventsToReset.back().emplace_back(std::move(garbageObject));
+        mEventToResetCount.store(mEventsToReset.size(), std::memory_order_relaxed);
     }
 
     // Add a list of events to the toReset list
@@ -466,6 +467,7 @@ class RefCountedEventRecycler final
         }
         std::lock_guard<angle::SimpleMutex> lock(mMutex);
         mEventsToReset.emplace_back(std::move(garbageObjects));
+        mEventToResetCount.store(mEventsToReset.size(), std::memory_order_relaxed);
     }
 
     // Reset all events in the toReset list and move them to the toReuse list
@@ -481,7 +483,15 @@ class RefCountedEventRecycler final
     // returned.
     bool fetchEventsToReuse(RefCountedEventCollector *eventsToReuseOut);
 
+    bool hasAnyEventToReset() const
+    {
+        return mEventToResetCount.load(std::memory_order_relaxed) != 0;
+    }
+
   private:
+    // Provide a lock free check if mEventsToReset is empty or not.
+    std::atomic<size_t> mEventToResetCount;
+
     angle::SimpleMutex mMutex;
     // RefCountedEvent list that has been released, needs to be reset.
     std::deque<RefCountedEventCollector> mEventsToReset;

@@ -566,6 +566,7 @@ angle::Result CommandPoolAccess::getCommandsAndWaitSemaphores(
     egl::ContextPriority priority,
     CommandBatch *batchOut,
     std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+    RefCountedEventRecycler *eventRecycler,
     std::vector<VkSemaphore> *waitSemaphoresOut,
     std::vector<VkPipelineStageFlags> *waitSemaphoreStageMasksOut)
 {
@@ -574,19 +575,28 @@ angle::Result CommandPoolAccess::getCommandsAndWaitSemaphores(
     CommandsState &state = mCommandsStateMap[priority][protectionType];
     ASSERT(state.primaryCommands.valid() || state.secondaryCommands.empty());
 
-    // If there are foreign images to transition, issue the barrier now.
-    if (!imagesToTransitionToForeign.empty())
+    if (!imagesToTransitionToForeign.empty() || eventRecycler->hasAnyEventToReset())
     {
         // It is possible for another thread to have made a submission just now, such that there is
         // no primary command buffer anymore.  In that case, one has to be allocated to hold the
         // barriers.
         ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, protectionType, priority));
 
-        state.primaryCommands.pipelineBarrier(
-            VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, 0, 0, nullptr, 0,
-            nullptr, static_cast<uint32_t>(imagesToTransitionToForeign.size()),
-            imagesToTransitionToForeign.data());
-        imagesToTransitionToForeign.clear();
+        // If there are foreign images to transition, issue the barrier now.
+        if (!imagesToTransitionToForeign.empty())
+        {
+            state.primaryCommands.pipelineBarrier(
+                VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, 0, 0,
+                nullptr, 0, nullptr, static_cast<uint32_t>(imagesToTransitionToForeign.size()),
+                imagesToTransitionToForeign.data());
+            imagesToTransitionToForeign.clear();
+        }
+
+        if (eventRecycler->hasAnyEventToReset())
+        {
+            // Proactively reset all released events before ending command buffer.
+            eventRecycler->resetEvents(context, batchOut->getQueueSerial(), &state.primaryCommands);
+        }
     }
 
     // Store the primary CommandBuffer and the reference to CommandPoolAccess in the in-flight list.
@@ -851,6 +861,7 @@ angle::Result CommandQueue::submitCommands(
     VkSemaphore signalSemaphore,
     SharedExternalFence &&externalFence,
     std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+    RefCountedEventRecycler *eventRecycler,
     const QueueSerial &submitQueueSerial)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::submitCommands");
@@ -872,7 +883,7 @@ angle::Result CommandQueue::submitCommands(
 
     ANGLE_TRY(mCommandPoolAccess.getCommandsAndWaitSemaphores(
         context, protectionType, priority, &batch, std::move(imagesToTransitionToForeign),
-        &waitSemaphores, &waitSemaphoreStageMasks));
+        eventRecycler, &waitSemaphores, &waitSemaphoreStageMasks));
 
     mPerfCounters.commandQueueWaitSemaphoresTotal += waitSemaphores.size();
 

@@ -265,6 +265,7 @@ void RefCountedEventRecycler::destroy(VkDevice device)
         DestroyRefCountedEvents(device, mEventsToReset.back());
         mEventsToReset.pop_back();
     }
+    mEventToResetCount.store(0, std::memory_order_relaxed);
 
     ASSERT(mResettingQueue.empty());
 
@@ -279,14 +280,8 @@ void RefCountedEventRecycler::resetEvents(ErrorContext *context,
                                           const QueueSerial queueSerial,
                                           PrimaryCommandBuffer *commandbuffer)
 {
-    std::lock_guard<angle::SimpleMutex> lock(mMutex);
-
-    if (mEventsToReset.empty())
-    {
-        return;
-    }
-
     Renderer *renderer = context->getRenderer();
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
     while (!mEventsToReset.empty())
     {
         RefCountedEventCollector &events = mEventsToReset.back();
@@ -299,6 +294,7 @@ void RefCountedEventRecycler::resetEvents(ErrorContext *context,
         mResettingQueue.emplace(queueSerial, std::move(events));
         mEventsToReset.pop_back();
     }
+    mEventToResetCount.store(0, std::memory_order_relaxed);
 }
 
 size_t RefCountedEventRecycler::cleanupResettingEvents(Renderer *renderer)
