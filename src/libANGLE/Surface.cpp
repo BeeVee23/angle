@@ -533,12 +533,12 @@ EGLint Surface::isFixedSize() const
     return mFixedSize;
 }
 
-EGLint Surface::getWidth() const
+EGLint Surface::Surface_getWidth() const
 {
     return mFixedSize ? static_cast<EGLint>(mFixedWidth) : mImplementation->getWidth();
 }
 
-EGLint Surface::getHeight() const
+EGLint Surface::Surface_getHeight() const
 {
     return mFixedSize ? static_cast<EGLint>(mFixedHeight) : mImplementation->getHeight();
 }
@@ -623,9 +623,10 @@ bool Surface::isAttachmentSpecified(const gl::ImageIndex & /*imageIndex*/) const
     return true;
 }
 
-gl::Extents Surface::getAttachmentSize(const gl::ImageIndex & /*target*/) const
+gl::Extents Surface::FramebufferAttachmentObject_getAttachmentSize(
+    const gl::ImageIndex & /*target*/) const
 {
-    return gl::Extents(getWidth(), getHeight(), 1);
+    return gl::Extents(Surface_getWidth(), Surface_getHeight(), 1);
 }
 
 gl::Format Surface::getAttachmentFormat(GLenum binding, const gl::ImageIndex &target) const

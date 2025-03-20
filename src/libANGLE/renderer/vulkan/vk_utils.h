@@ -1206,8 +1206,10 @@ class ClearValuesArray final
     ClearValuesArray(const ClearValuesArray &other);
     ClearValuesArray &operator=(const ClearValuesArray &rhs);
 
-    void store(uint32_t index, VkImageAspectFlags aspectFlags, const VkClearValue &clearValue);
-    void storeNoDepthStencil(uint32_t index, const VkClearValue &clearValue);
+    void ClearValuesArray_store(uint32_t index,
+                                VkImageAspectFlags aspectFlags,
+                                const VkClearValue &clearValue);
+    void ClearValuesArray_storeNoDepthStencil(uint32_t index, const VkClearValue &clearValue);
 
     void reset(size_t index)
     {

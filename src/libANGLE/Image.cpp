@@ -131,7 +131,7 @@ void ImageSibling::setSourceEGLImageInitState(gl::InitState initState) const
 
 bool ImageSibling::isAttachmentSpecified(const gl::ImageIndex &imageIndex) const
 {
-    return !getAttachmentSize(imageIndex).empty();
+    return !FramebufferAttachmentObject_getAttachmentSize(imageIndex).empty();
 }
 
 bool ImageSibling::isRenderable(const gl::Context *context,
@@ -197,7 +197,8 @@ Error ExternalImageSibling::initialize(const egl::Display *display, const gl::Co
     return mImplementation->initialize(display);
 }
 
-gl::Extents ExternalImageSibling::getAttachmentSize(const gl::ImageIndex &imageIndex) const
+gl::Extents ExternalImageSibling::FramebufferAttachmentObject_getAttachmentSize(
+    const gl::ImageIndex &imageIndex) const
 {
     return mImplementation->getSize();
 }
@@ -550,7 +551,7 @@ Error Image::initialize(const Display *display, const gl::Context *context)
         mState.yuv = gl::IsYuvFormat(mState.format.info->sizedInternalFormat);
     }
 
-    mState.size    = mState.source->getAttachmentSize(mState.imageIndex);
+    mState.size = mState.source->FramebufferAttachmentObject_getAttachmentSize(mState.imageIndex);
     mState.samples = mState.source->getAttachmentSamples(mState.imageIndex);
 
     if (IsTextureTarget(mState.target))

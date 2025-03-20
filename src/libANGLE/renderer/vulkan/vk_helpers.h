@@ -3030,7 +3030,7 @@ class ImageHelper final : public Resource, public angle::Subject
         VkClearValue value;
         uint32_t levelIndex;
         uint32_t layerIndex;
-        uint32_t layerCount;
+        uint32_t ClearUpdate_layerCount;
         // For ClearEmulatedChannelsOnly, mask of which channels to clear.
         VkColorComponentFlags colorMaskFlags;
     };
@@ -3046,7 +3046,7 @@ class ImageHelper final : public Resource, public angle::Subject
         VkClearValue clearValue;
         uint32_t levelIndex;
         uint32_t layerIndex;
-        uint32_t layerCount;
+        uint32_t ClearPartialUpdate_layerCount;
         VkOffset3D offset;
         VkExtent3D extent;
         gl::TextureType textureType;

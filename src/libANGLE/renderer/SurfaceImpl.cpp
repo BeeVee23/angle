@@ -128,6 +128,7 @@ egl::Error SurfaceImpl::getFrameTimestamps(EGLuint64KHR frameId,
     UNREACHABLE();
     return egl::Error(EGL_BAD_DISPLAY);
 }
+
 egl::Error SurfaceImpl::getUserWidth(const egl::Display *display, EGLint *value) const
 {
     *value = getWidth();

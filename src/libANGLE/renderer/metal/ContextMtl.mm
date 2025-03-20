@@ -2079,8 +2079,9 @@ void ContextMtl::updateViewport(FramebufferMtl *framebufferMtl,
                                 float nearPlane,
                                 float farPlane)
 {
-    mViewport = mtl::GetViewport(viewport, framebufferMtl->getState().getDimensions().height,
-                                 framebufferMtl->flipY(), nearPlane, farPlane);
+    mViewport =
+        mtl::GetViewport(viewport, framebufferMtl->getState().FramebufferState_getExtents().height,
+                         framebufferMtl->flipY(), nearPlane, farPlane);
     mDirtyBits.set(DIRTY_BIT_VIEWPORT);
 
     invalidateDriverUniforms();
@@ -2778,8 +2779,9 @@ angle::Result ContextMtl::handleDirtyDriverUniforms(const gl::Context *context,
     mDriverUniforms.depthRange[0] = mState.getNearPlane();
     mDriverUniforms.depthRange[1] = mState.getFarPlane();
 
-    mDriverUniforms.renderArea = mDrawFramebuffer->getState().getDimensions().height << 16 |
-                                 mDrawFramebuffer->getState().getDimensions().width;
+    mDriverUniforms.renderArea = mDrawFramebuffer->getState().FramebufferState_getExtents().height
+                                     << 16 |
+                                 mDrawFramebuffer->getState().FramebufferState_getExtents().width;
 
     const float flipX      = 1.0;
     const float flipY      = mDrawFramebuffer->flipY() ? -1.0f : 1.0f;
