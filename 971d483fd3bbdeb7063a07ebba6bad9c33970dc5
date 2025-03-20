@@ -87,6 +87,24 @@
       "parentUuid": "9baa3300_a89477ee",
       "revId": "971d483fd3bbdeb7063a07ebba6bad9c33970dc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4afe09_3abaf802",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-20T08:28:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95662d4b_53602b9a",
+      "revId": "971d483fd3bbdeb7063a07ebba6bad9c33970dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
