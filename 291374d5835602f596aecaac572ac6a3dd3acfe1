@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e03533_7a2dae70",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-03-20T08:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91474d45_a28902c2",
+      "range": {
+        "startLine": 261,
+        "startChar": 8,
+        "endLine": 261,
+        "endChar": 41
+      },
+      "revId": "291374d5835602f596aecaac572ac6a3dd3acfe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ab89cfe_79ad76db",
