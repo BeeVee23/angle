@@ -372,13 +372,13 @@ angle::Result Clear11::clearFramebuffer(const gl::Context *context,
     const auto *depthStencilAttachment = fboData.getDepthOrStencilAttachment();
     if (depthStencilAttachment != nullptr)
     {
-        framebufferSize = depthStencilAttachment->getSize();
+        framebufferSize = depthStencilAttachment->FramebufferAttachment_getSize();
     }
     else
     {
         const gl::FramebufferAttachment *colorAttachment = fboData.getFirstColorAttachment();
         ASSERT(colorAttachment);
-        framebufferSize = colorAttachment->getSize();
+        framebufferSize = colorAttachment->FramebufferAttachment_getSize();
     }
 
     bool needScissoredClear = false;

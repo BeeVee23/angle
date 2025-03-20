@@ -44,7 +44,8 @@ ClearParameters GetClearParameters(const gl::State &state, GLbitfield mask)
     clearParams.stencilWriteMask = state.getDepthStencilState().stencilWritemask;
 
     const auto *framebufferObject      = state.getDrawFramebuffer();
-    const gl::Extents &framebufferSize = framebufferObject->getFirstNonNullAttachment()->getSize();
+    const gl::Extents &framebufferSize =
+        framebufferObject->getFirstNonNullAttachment()->FramebufferAttachment_getSize();
     const gl::Offset &surfaceTextureOffset = framebufferObject->getSurfaceTextureOffset();
     if (state.isScissorTestEnabled())
     {

@@ -862,7 +862,8 @@ void StateManager11::checkPresentPath(const gl::Context *context)
     const bool presentPathFastActive =
         UsePresentPathFast(mRenderer, firstColorAttachment) || clipSpaceOriginUpperLeft;
 
-    const int colorBufferHeight = firstColorAttachment ? firstColorAttachment->getSize().height : 0;
+    const int colorBufferHeight =
+        firstColorAttachment ? firstColorAttachment->FramebufferAttachment_getSize().height : 0;
 
     if ((mCurPresentPathFastEnabled != presentPathFastActive) ||
         (presentPathFastActive && (colorBufferHeight != mCurPresentPathFastColorBufferHeight)))
@@ -1605,7 +1606,7 @@ void StateManager11::processFramebufferInvalidation(const gl::Context *context)
         const auto *firstAttachment = fbo->getFirstNonNullAttachment();
         if (firstAttachment)
         {
-            const auto &size = firstAttachment->getSize();
+            const auto &size = firstAttachment->FramebufferAttachment_getSize();
             if (mViewportBounds.width != size.width || mViewportBounds.height != size.height)
             {
                 mViewportBounds = gl::Extents(size.width, size.height, 1);
