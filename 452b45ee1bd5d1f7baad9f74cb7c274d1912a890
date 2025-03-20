@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c27412_d5f4aaec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T03:52:16Z",
+      "side": 1,
+      "message": "You can suppress the trace failures too in `capture_replay_expectations.txt`.",
+      "revId": "452b45ee1bd5d1f7baad9f74cb7c274d1912a890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220c419f_79ad50de",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T03:52:16Z",
+      "side": 1,
+      "message": "It\u0027s best to create a different issue for each backend, since they\u0027d get fixed by different people at different times.",
+      "revId": "452b45ee1bd5d1f7baad9f74cb7c274d1912a890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54bd698_3f9efb08",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T03:52:16Z",
+      "side": 1,
+      "message": "Some of these are missing the renderer, like is this one failing on both GL and Vulkan?",
+      "revId": "452b45ee1bd5d1f7baad9f74cb7c274d1912a890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336da0a3_8db5dd38",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T03:52:16Z",
+      "side": 1,
+      "message": "Based on METAL already skipping this, I suspect this needs to include `OPENGL`",
+      "revId": "452b45ee1bd5d1f7baad9f74cb7c274d1912a890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
