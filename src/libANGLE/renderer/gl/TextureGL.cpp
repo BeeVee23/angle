@@ -714,7 +714,8 @@ angle::Result TextureGL::copyImage(const gl::Context *context,
     stateManager->bindTexture(getType(), mTextureID);
 
     const FramebufferGL *sourceFramebufferGL = GetImplAs<FramebufferGL>(source);
-    gl::Extents fbSize = sourceFramebufferGL->getState().getReadAttachment()->getSize();
+    gl::Extents fbSize =
+        sourceFramebufferGL->getState().getReadAttachment()->FramebufferAttachment_getSize();
 
     // Did the read area go outside the framebuffer?
     bool outside = sourceArea.x < 0 || sourceArea.y < 0 ||
@@ -886,7 +887,8 @@ angle::Result TextureGL::copySubImage(const gl::Context *context,
     const FramebufferGL *sourceFramebufferGL = GetImplAs<FramebufferGL>(source);
 
     // Clip source area to framebuffer.
-    const gl::Extents fbSize = sourceFramebufferGL->getState().getReadAttachment()->getSize();
+    const gl::Extents fbSize =
+        sourceFramebufferGL->getState().getReadAttachment()->FramebufferAttachment_getSize();
     gl::Rectangle clippedArea;
     if (!ClipRectangle(sourceArea, gl::Rectangle(0, 0, fbSize.width, fbSize.height), &clippedArea))
     {

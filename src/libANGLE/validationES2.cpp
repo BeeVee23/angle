@@ -44,9 +44,25 @@ void RecordVersionErrorES20(const Context *context, angle::EntryPoint entryPoint
 namespace
 {
 
+bool GetAttachmentSizes(const Context *context,
+                        const FramebufferAttachment *readBuffer,
+                        const FramebufferAttachment *writeBuffer,
+                        Extents *readSizeOut,
+                        Extents *writeSizeOut)
+{
+    if (readBuffer->ensureSizeResolved(context->getDisplay(), false).isError() ||
+        writeBuffer->ensureSizeResolved(context->getDisplay(), false).isError())
+    {
+        return false;
+    }
+    *readSizeOut  = readBuffer->FramebufferAttachment_getRawSize();
+    *writeSizeOut = writeBuffer->FramebufferAttachment_getRawSize();
+    return true;
+}
+
 bool IsPartialBlit(const Context *context,
-                   const FramebufferAttachment *readBuffer,
-                   const FramebufferAttachment *writeBuffer,
+                   const Extents &readSize,
+                   const Extents &writeSize,
                    GLint srcX0,
                    GLint srcY0,
                    GLint srcX1,
@@ -56,9 +72,6 @@ bool IsPartialBlit(const Context *context,
                    GLint dstX1,
                    GLint dstY1)
 {
-    const Extents &writeSize = writeBuffer->getSize();
-    const Extents &readSize  = readBuffer->getSize();
-
     if (srcX0 != 0 || srcY0 != 0 || dstX0 != 0 || dstY0 != 0 || dstX1 != writeSize.width ||
         dstY1 != writeSize.height || srcX1 != readSize.width || srcY1 != readSize.height)
     {
@@ -2626,13 +2639,22 @@ bool ValidateBlitFramebufferANGLE(const Context *context,
             }
 
             GLint samples = readFramebuffer->getSamples(context);
-            if (samples != 0 &&
-                IsPartialBlit(context, readColorAttachment, drawColorAttachment, srcX0, srcY0,
-                              srcX1, srcY1, dstX0, dstY0, dstX1, dstY1))
+            if (samples != 0)
             {
-                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,
-                                       kBlitExtensionMultisampledWholeBufferBlit);
-                return false;
+                Extents readSize, writeSize;
+                if (!GetAttachmentSizes(context, readColorAttachment, drawColorAttachment,
+                                        &readSize, &writeSize))
+                {
+                    ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInternalError);
+                    return false;
+                }
+                if (IsPartialBlit(context, readSize, writeSize, srcX0, srcY0, srcX1, srcY1, dstX0,
+                                  dstY0, dstX1, dstY1))
+                {
+                    ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,
+                                           kBlitExtensionMultisampledWholeBufferBlit);
+                    return false;
+                }
             }
         }
     }
@@ -2650,8 +2672,14 @@ bool ValidateBlitFramebufferANGLE(const Context *context,
 
             if (readBuffer && drawBuffer)
             {
-                if (IsPartialBlit(context, readBuffer, drawBuffer, srcX0, srcY0, srcX1, srcY1,
-                                  dstX0, dstY0, dstX1, dstY1))
+                Extents readSize, writeSize;
+                if (!GetAttachmentSizes(context, readBuffer, drawBuffer, &readSize, &writeSize))
+                {
+                    ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInternalError);
+                    return false;
+                }
+                if (IsPartialBlit(context, readSize, writeSize, srcX0, srcY0, srcX1, srcY1, dstX0,
+                                  dstY0, dstX1, dstY1))
                 {
                     // only whole-buffer copies are permitted
                     ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,

@@ -1513,7 +1513,7 @@ angle::Result Texture::copyImage(Context *context,
     if (context->isRobustResourceInitEnabled())
     {
         const FramebufferAttachment *sourceReadAttachment = source->getReadColorAttachment();
-        Extents fbSize                                    = sourceReadAttachment->getSize();
+        Extents fbSize = sourceReadAttachment->FramebufferAttachment_getSize();
         // Force using copySubImage when the source area is out of bounds AND
         // we're not copying to and from the same texture
         forceCopySubImage = ((sourceArea.x < 0) || (sourceArea.y < 0) ||
@@ -1579,7 +1579,7 @@ angle::Result Texture::copySubImage(Context *context,
     Box destBox;
     if (context->isRobustResourceInitEnabled())
     {
-        Extents fbSize = source->getReadColorAttachment()->getSize();
+        Extents fbSize = source->getReadColorAttachment()->FramebufferAttachment_getSize();
         Rectangle clippedArea;
         if (ClipRectangle(sourceArea, Rectangle(0, 0, fbSize.width, fbSize.height), &clippedArea))
         {
@@ -2056,7 +2056,7 @@ angle::Result Texture::bindTexImageFromSurface(Context *context, egl::Surface *s
 
     // Set the image info to the size and format of the surface
     ASSERT(mState.mType == TextureType::_2D || mState.mType == TextureType::Rectangle);
-    Extents size(surface->getWidth(), surface->getHeight(), 1);
+    Extents size(surface->Surface_getWidth(), surface->Surface_getHeight(), 1);
     ImageDesc desc(size, surface->getBindTexImageFormat(), InitState::Initialized);
     mState.setImageDesc(NonCubeTextureTypeToTarget(mState.mType), 0, desc);
     mState.mHasProtectedContent = surface->hasProtectedContent();
@@ -2214,7 +2214,7 @@ angle::Result Texture::setStorageEGLImageTarget(Context *context,
     return angle::Result::Continue;
 }
 
-Extents Texture::getAttachmentSize(const ImageIndex &imageIndex) const
+Extents Texture::FramebufferAttachmentObject_getAttachmentSize(const ImageIndex &imageIndex) const
 {
     // As an ImageIndex that represents an entire level of a cube map corresponds to 6 ImageDescs,
     // we only allow querying ImageDesc on a complete cube map, and this ImageDesc is exactly the

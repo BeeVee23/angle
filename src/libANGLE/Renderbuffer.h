@@ -138,7 +138,8 @@ class Renderbuffer final : public RefCountObject<RenderbufferID>,
     GLint getMemorySize() const;
 
     // FramebufferAttachmentObject Impl
-    Extents getAttachmentSize(const ImageIndex &imageIndex) const override;
+    Extents FramebufferAttachmentObject_getAttachmentSize(
+        const ImageIndex &imageIndex) const override;
     Format getAttachmentFormat(GLenum binding, const ImageIndex &imageIndex) const override;
     GLsizei getAttachmentSamples(const ImageIndex &imageIndex) const override;
     bool isRenderable(const Context *context,

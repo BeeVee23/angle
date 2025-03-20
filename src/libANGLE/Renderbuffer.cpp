@@ -337,7 +337,8 @@ GLuint Renderbuffer::getId() const
     return id().value;
 }
 
-Extents Renderbuffer::getAttachmentSize(const gl::ImageIndex & /*imageIndex*/) const
+Extents Renderbuffer::FramebufferAttachmentObject_getAttachmentSize(
+    const gl::ImageIndex & /*imageIndex*/) const
 {
     return Extents(mState.mWidth, mState.mHeight, 1);
 }
