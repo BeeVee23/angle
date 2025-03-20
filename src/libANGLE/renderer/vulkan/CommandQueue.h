@@ -239,6 +239,7 @@ class CommandPoolAccess : angle::NonCopyable
         egl::ContextPriority priority,
         CommandBatch *batchOut,
         std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+        RefCountedEventRecycler *eventRecycler,
         std::vector<VkSemaphore> *waitSemaphoresOut,
         std::vector<VkPipelineStageFlags> *waitSemaphoreStageMasksOut);
 
@@ -356,6 +357,7 @@ class CommandQueue : angle::NonCopyable
                                  VkSemaphore signalSemaphore,
                                  SharedExternalFence &&externalFence,
                                  std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+                                 RefCountedEventRecycler *eventRecycler,
                                  const QueueSerial &submitQueueSerial);
 
     angle::Result queueSubmitOneOff(ErrorContext *context,

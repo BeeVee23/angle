@@ -6858,7 +6858,7 @@ angle::Result Renderer::submitCommands(
 
     ANGLE_TRY(mCommandQueue.submitCommands(
         context, protectionType, contextPriority, signalVkSemaphore, std::move(externalFenceCopy),
-        std::move(imagesToTransitionToForeign), submitQueueSerial));
+        std::move(imagesToTransitionToForeign), &mRefCountedEventRecycler, submitQueueSerial));
 
     ANGLE_TRY(mCommandQueue.postSubmitCheck(context));
 

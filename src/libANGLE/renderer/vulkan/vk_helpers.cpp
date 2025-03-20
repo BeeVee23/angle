@@ -2183,10 +2183,6 @@ angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(Context *cont
     // Call VkCmdSetEvent to track the completion of this renderPass.
     flushSetEventsImpl(context, &commandsState->primaryCommands);
 
-    // Proactively reset all released events before ending command buffer.
-    context->getRenderer()->getRefCountedEventRecycler()->resetEvents(
-        context, mQueueSerial, &commandsState->primaryCommands);
-
     // Restart the command buffer.
     return reset(context, &commandsState->secondaryCommands);
 }
