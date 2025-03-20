@@ -10351,7 +10351,8 @@ angle::Result ImageHelper::flushSingleSubresourceStagedUpdates(ContextVk *contex
             const ClearUpdate &update = (*levelUpdates)[foundIndex].data.clear;
 
             // Note that this set command handles combined or separate depth/stencil clears.
-            deferredClears->store(deferredClearIndex, update.aspectFlags, update.value);
+            deferredClears->ClearValuesArray_store(deferredClearIndex, update.aspectFlags,
+                                                   update.value);
 
             // Do not call onWrite as it removes mCurrentSingleClearValue, but instead call
             // setContentDefined directly.
@@ -10638,7 +10639,8 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                     uint32_t clearBaseLayer =
                         shouldUseDepthAsLayer ? clearArea.z : clearPartialUpdate.layerIndex;
                     uint32_t clearLayerCount =
-                        shouldUseDepthAsLayer ? clearArea.depth : clearPartialUpdate.layerCount;
+                        shouldUseDepthAsLayer ? clearArea.depth
+                                              : clearPartialUpdate.ClearPartialUpdate_layerCount;
 
                     for (uint32_t layerIndex = clearBaseLayer;
                          layerIndex < clearBaseLayer + clearLayerCount; ++layerIndex)
@@ -12052,7 +12054,7 @@ ImageHelper::SubresourceUpdate::SubresourceUpdate(const VkImageAspectFlags aspec
     data.clearPartial.levelIndex  = levelIndex;
     data.clearPartial.textureType = textureType;
     data.clearPartial.layerIndex  = layerIndex;
-    data.clearPartial.layerCount  = layerCount;
+    data.clearPartial.ClearPartialUpdate_layerCount = layerCount;
     data.clearPartial.offset      = {clearArea.x, clearArea.y, clearArea.z};
     data.clearPartial.extent      = {static_cast<uint32_t>(clearArea.width),
                                      static_cast<uint32_t>(clearArea.height),
@@ -12112,7 +12114,7 @@ ImageHelper::SubresourceUpdate::SubresourceUpdate(VkImageAspectFlags aspectFlags
     data.clear.value          = clearValue;
     data.clear.levelIndex     = level.get();
     data.clear.layerIndex     = layerIndex;
-    data.clear.layerCount     = layerCount;
+    data.clear.ClearUpdate_layerCount = layerCount;
     data.clear.colorMaskFlags = 0;
 }
 
@@ -12126,7 +12128,7 @@ ImageHelper::SubresourceUpdate::SubresourceUpdate(VkColorComponentFlags colorMas
     data.clear.value.color = clearValue;
     data.clear.levelIndex  = imageIndex.getLevelIndex();
     data.clear.layerIndex  = imageIndex.hasLayer() ? imageIndex.getLayerIndex() : 0;
-    data.clear.layerCount =
+    data.clear.ClearUpdate_layerCount =
         imageIndex.hasLayer() ? imageIndex.getLayerCount() : VK_REMAINING_ARRAY_LAYERS;
     data.clear.colorMaskFlags = colorMaskFlags;
 }
@@ -12266,7 +12268,7 @@ void ImageHelper::SubresourceUpdate::getDestSubresource(uint32_t imageLayerCount
     if (IsClear(updateSource))
     {
         *baseLayerOut  = data.clear.layerIndex;
-        *layerCountOut = data.clear.layerCount;
+        *layerCountOut = data.clear.ClearUpdate_layerCount;
 
         if (*layerCountOut == static_cast<uint32_t>(gl::ImageIndex::kEntireLevel))
         {
@@ -12276,7 +12278,7 @@ void ImageHelper::SubresourceUpdate::getDestSubresource(uint32_t imageLayerCount
     else if (updateSource == UpdateSource::ClearPartial)
     {
         *baseLayerOut  = data.clearPartial.layerIndex;
-        *layerCountOut = data.clearPartial.layerCount;
+        *layerCountOut = data.clearPartial.ClearPartialUpdate_layerCount;
 
         if (*layerCountOut == static_cast<uint32_t>(gl::ImageIndex::kEntireLevel))
         {

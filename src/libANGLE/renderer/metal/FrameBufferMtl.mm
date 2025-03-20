@@ -313,7 +313,7 @@ angle::Result FramebufferMtl::readPixels(const gl::Context *context,
                                          void *pixels)
 {
     // Clip read area to framebuffer.
-    const gl::Extents &fbSize = getState().getReadAttachment()->getSize();
+    const gl::Extents &fbSize = getState().getReadAttachment()->FramebufferAttachment_getSize();
     const gl::Rectangle fbRect(0, 0, fbSize.width, fbSize.height);
 
     gl::Rectangle clippedArea;
@@ -868,7 +868,8 @@ int FramebufferMtl::getSamples() const
 
 gl::Rectangle FramebufferMtl::getCompleteRenderArea() const
 {
-    return gl::Rectangle(0, 0, mState.getDimensions().width, mState.getDimensions().height);
+    return gl::Rectangle(0, 0, mState.FramebufferState_getExtents().width,
+                         mState.FramebufferState_getExtents().height);
 }
 
 bool FramebufferMtl::renderPassHasStarted(ContextMtl *contextMtl) const
@@ -1357,11 +1358,11 @@ angle::Result FramebufferMtl::clearImpl(const gl::Context *context,
     }
 
     ContextMtl *contextMtl = mtl::GetImpl(context);
-    const gl::Rectangle renderArea(0, 0, mState.getDimensions().width,
-                                   mState.getDimensions().height);
+    const gl::Rectangle renderArea(0, 0, mState.FramebufferState_getExtents().width,
+                                   mState.FramebufferState_getExtents().height);
 
     clearOpts.colorFormat    = mRenderPassFirstColorAttachmentFormat;
-    clearOpts.dstTextureSize = mState.getExtents();
+    clearOpts.dstTextureSize = mState.FramebufferState_getExtents();
     clearOpts.clearArea      = ClipRectToScissor(contextMtl->getState(), renderArea, false);
     clearOpts.flipY          = mFlipY;
 

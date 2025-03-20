@@ -813,9 +813,9 @@ ClearValuesArray::ClearValuesArray(const ClearValuesArray &other) = default;
 
 ClearValuesArray &ClearValuesArray::operator=(const ClearValuesArray &rhs) = default;
 
-void ClearValuesArray::store(uint32_t index,
-                             VkImageAspectFlags aspectFlags,
-                             const VkClearValue &clearValue)
+void ClearValuesArray::ClearValuesArray_store(uint32_t index,
+                                              VkImageAspectFlags aspectFlags,
+                                              const VkClearValue &clearValue)
 {
     ASSERT(aspectFlags != 0);
 
@@ -826,16 +826,17 @@ void ClearValuesArray::store(uint32_t index,
         ASSERT(index == kUnpackedDepthIndex ||
                (index == kUnpackedStencilIndex && aspectFlags == VK_IMAGE_ASPECT_STENCIL_BIT));
 
-        storeNoDepthStencil(kUnpackedStencilIndex, clearValue);
+        ClearValuesArray_storeNoDepthStencil(kUnpackedStencilIndex, clearValue);
     }
 
     if (aspectFlags != VK_IMAGE_ASPECT_STENCIL_BIT)
     {
-        storeNoDepthStencil(index, clearValue);
+        ClearValuesArray_storeNoDepthStencil(index, clearValue);
     }
 }
 
-void ClearValuesArray::storeNoDepthStencil(uint32_t index, const VkClearValue &clearValue)
+void ClearValuesArray::ClearValuesArray_storeNoDepthStencil(uint32_t index,
+                                                            const VkClearValue &clearValue)
 {
     mValues[index] = clearValue;
     mEnabled.set(index);

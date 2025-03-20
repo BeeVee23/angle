@@ -1303,7 +1303,7 @@ angle::Result ContextWgpu::handleDirtyRenderPipelineBinding(DirtyBits::Iterator 
 angle::Result ContextWgpu::handleDirtyViewport(DirtyBits::Iterator *dirtyBitsIterator)
 {
     const gl::Framebuffer *framebuffer = mState.getDrawFramebuffer();
-    const gl::Extents &framebufferSize = framebuffer->getExtents();
+    const gl::Extents &framebufferSize = framebuffer->Framebuffer_getExtents();
     const gl::Rectangle framebufferRect(0, 0, framebufferSize.width, framebufferSize.height);
 
     gl::Rectangle clampedViewport;
@@ -1337,8 +1337,8 @@ angle::Result ContextWgpu::handleDirtyViewport(DirtyBits::Iterator *dirtyBitsIte
     FramebufferWgpu *drawFramebufferWgpu = webgpu::GetImpl(mState.getDrawFramebuffer());
     if (drawFramebufferWgpu->flipY())
     {
-        clampedViewport.y =
-            drawFramebufferWgpu->getState().getDimensions().height - clampedViewport.y1();
+        clampedViewport.y = drawFramebufferWgpu->getState().FramebufferState_getExtents().height -
+                            clampedViewport.y1();
     }
 
     ASSERT(mCurrentGraphicsPipeline);
@@ -1351,7 +1351,7 @@ angle::Result ContextWgpu::handleDirtyViewport(DirtyBits::Iterator *dirtyBitsIte
 angle::Result ContextWgpu::handleDirtyScissor(DirtyBits::Iterator *dirtyBitsIterator)
 {
     const gl::Framebuffer *framebuffer = mState.getDrawFramebuffer();
-    const gl::Extents &framebufferSize = framebuffer->getExtents();
+    const gl::Extents &framebufferSize = framebuffer->Framebuffer_getExtents();
     const gl::Rectangle framebufferRect(0, 0, framebufferSize.width, framebufferSize.height);
 
     gl::Rectangle clampedScissor = framebufferRect;
@@ -1376,8 +1376,8 @@ angle::Result ContextWgpu::handleDirtyScissor(DirtyBits::Iterator *dirtyBitsIter
     FramebufferWgpu *framebufferWgpu = webgpu::GetImpl(framebuffer);
     if (framebufferWgpu->flipY())
     {
-        clampedScissor.y = framebufferWgpu->getState().getDimensions().height - clampedScissor.y -
-                           clampedScissor.height;
+        clampedScissor.y = framebufferWgpu->getState().FramebufferState_getExtents().height -
+                           clampedScissor.y - clampedScissor.height;
     }
 
     ASSERT(mCurrentGraphicsPipeline);
@@ -1483,8 +1483,9 @@ angle::Result ContextWgpu::handleDirtyDriverUniforms(DirtyBits::Iterator *dirtyB
 
     FramebufferWgpu *drawFramebufferWgpu = webgpu::GetImpl(mState.getDrawFramebuffer());
 
-    newDriverUniforms.renderArea = drawFramebufferWgpu->getState().getDimensions().height << 16 |
-                                   drawFramebufferWgpu->getState().getDimensions().width;
+    newDriverUniforms.renderArea =
+        drawFramebufferWgpu->getState().FramebufferState_getExtents().height << 16 |
+        drawFramebufferWgpu->getState().FramebufferState_getExtents().width;
 
     const float flipX        = 1.0f;
     const float flipY        = drawFramebufferWgpu->flipY() ? -1.0f : 1.0f;

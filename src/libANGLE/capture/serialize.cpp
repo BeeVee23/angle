@@ -241,7 +241,7 @@ Result ReadPixelsFromAttachment(const gl::Context *context,
                                 ScratchBuffer *scratchBuffer,
                                 MemoryBuffer **pixels)
 {
-    gl::Extents extents       = framebufferAttachment.getSize();
+    gl::Extents extents       = framebufferAttachment.FramebufferAttachment_getSize();
     GLenum binding            = framebufferAttachment.getBinding();
     gl::InternalFormat format = *framebufferAttachment.getFormat().info;
     if (IsValidColorAttachmentBinding(binding,
@@ -291,23 +291,29 @@ Result SerializeFramebufferAttachment(const gl::Context *context,
     json->addScalar("ViewIndex", framebufferAttachment.getBaseViewIndex());
     json->addScalar("Samples", framebufferAttachment.getRenderToTextureSamples());
 
+    GLenum prevReadBufferState = GL_NONE;
+
+    if (framebufferAttachment.type() != GL_TEXTURE &&
+        framebufferAttachment.type() != GL_RENDERBUFFER)
+    {
+        GLenum binding = framebufferAttachment.getBinding();
+        if (IsValidColorAttachmentBinding(binding,
+                                          framebuffer->getState().getColorAttachments().size()))
+        {
+            prevReadBufferState = framebuffer->getReadBufferState();
+            framebuffer->setReadBuffer(binding);
+        }
+        ANGLE_TRY(framebuffer->syncState(context, GL_FRAMEBUFFER, gl::Command::Other));
+    }
+
     {
         GroupScope extentsGroup(json, "Extents");
-        SerializeExtents(json, framebufferAttachment.getSize());
+        SerializeExtents(json, framebufferAttachment.FramebufferAttachment_getSize());
     }
 
     if (framebufferAttachment.type() != GL_TEXTURE &&
         framebufferAttachment.type() != GL_RENDERBUFFER)
     {
-        GLenum prevReadBufferState = framebuffer->getReadBufferState();
-        GLenum binding             = framebufferAttachment.getBinding();
-        if (IsValidColorAttachmentBinding(binding,
-                                          framebuffer->getState().getColorAttachments().size()))
-        {
-            framebuffer->setReadBuffer(framebufferAttachment.getBinding());
-            ANGLE_TRY(framebuffer->syncState(context, GL_FRAMEBUFFER, gl::Command::Other));
-        }
-
         if (framebufferAttachment.initState() == gl::InitState::Initialized)
         {
             MemoryBuffer *pixelsPtr = nullptr;
@@ -319,8 +325,11 @@ Result SerializeFramebufferAttachment(const gl::Context *context,
         {
             json->addCString("Data", "Not initialized");
         }
-        // Reset framebuffer state
-        framebuffer->setReadBuffer(prevReadBufferState);
+        if (prevReadBufferState != GL_NONE)
+        {
+            // Reset framebuffer state
+            framebuffer->setReadBuffer(prevReadBufferState);
+        }
     }
     return Result::Continue;
 }
