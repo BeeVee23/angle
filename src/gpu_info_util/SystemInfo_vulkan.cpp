@@ -18,6 +18,7 @@
 #include <string>
 #include <vector>
 
+#include "common/FixedVector.h"
 #include "common/angleutils.h"
 #include "common/debug.h"
 #include "common/platform_helpers.h"
@@ -143,6 +144,65 @@ VersionInfo ParseMoltenVulkanDriverVersion(uint32_t driverVersion)
     return version;
 }
 
+constexpr size_t kMaxVulkanLayers              = 20;
+using VulkanLayerVector                        = angle::FixedVector<const char *, kMaxVulkanLayers>;
+constexpr char kVkKhronosValidationLayerName[] = "VK_LAYER_KHRONOS_validation";
+constexpr char kVkStandardValidationLayerName[] = "VK_LAYER_LUNARG_standard_validation";
+const char *kVkValidationLayerNames[]           = {
+    "VK_LAYER_GOOGLE_threading", "VK_LAYER_LUNARG_parameter_validation",
+    "VK_LAYER_LUNARG_object_tracker", "VK_LAYER_LUNARG_core_validation",
+    "VK_LAYER_GOOGLE_unique_objects"};
+
+bool GetAvailableValidationLayers(const std::vector<VkLayerProperties> &layerProps,
+                                  bool mustHaveLayers,
+                                  VulkanLayerVector *enabledLayerNames)
+{
+
+    ASSERT(enabledLayerNames);
+    for (const auto &layerProp : layerProps)
+    {
+        std::string layerPropLayerName = std::string(layerProp.layerName);
+
+        // Favor unified Khronos layer, but fallback to standard validation
+        if (layerPropLayerName == kVkKhronosValidationLayerName)
+        {
+            enabledLayerNames->push_back(kVkKhronosValidationLayerName);
+            continue;
+        }
+        else if (layerPropLayerName == kVkStandardValidationLayerName)
+        {
+            enabledLayerNames->push_back(kVkStandardValidationLayerName);
+            continue;
+        }
+
+        for (const char *validationLayerName : kVkValidationLayerNames)
+        {
+            if (layerPropLayerName == validationLayerName)
+            {
+                enabledLayerNames->push_back(validationLayerName);
+                break;
+            }
+        }
+    }
+
+    if (enabledLayerNames->size() == 0)
+    {
+        // Generate an error if the layers were explicitly requested, warning otherwise.
+        if (mustHaveLayers)
+        {
+            ERR() << "Vulkan validation layers are missing.";
+        }
+        else
+        {
+            WARN() << "Vulkan validation layers are missing.";
+        }
+
+        return false;
+    }
+
+    return true;
+}
+
 class VulkanLibrary final : NonCopyable
 {
   public:
@@ -240,6 +300,21 @@ class VulkanLibrary final : NonCopyable
             hasPortabilityEnumeration = true;
         }
 
+        // enable VVL
+        // Gather global layer properties.
+        uint32_t instanceLayerCount = 0;
+        {
+            vkEnumerateInstanceLayerProperties(&instanceLayerCount, nullptr);
+        }
+
+        std::vector<VkLayerProperties> instanceLayerProps(instanceLayerCount);
+        if (instanceLayerCount > 0)
+        {
+            vkEnumerateInstanceLayerProperties(&instanceLayerCount, instanceLayerProps.data());
+        }
+        VulkanLayerVector enabledInstanceLayerNames;
+        GetAvailableValidationLayers(instanceLayerProps, true, &enabledInstanceLayerNames);
+
         // Create a Vulkan instance:
         VkApplicationInfo appInfo;
         appInfo.sType              = VK_STRUCTURE_TYPE_APPLICATION_INFO;
@@ -255,8 +330,11 @@ class VulkanLibrary final : NonCopyable
         createInstanceInfo.pNext               = nullptr;
         createInstanceInfo.flags               = 0;
         createInstanceInfo.pApplicationInfo    = &appInfo;
-        createInstanceInfo.enabledLayerCount   = 0;
-        createInstanceInfo.ppEnabledLayerNames = nullptr;
+        createInstanceInfo.enabledLayerCount =
+            static_cast<uint32_t>(enabledInstanceLayerNames.size());
+        createInstanceInfo.ppEnabledLayerNames = enabledInstanceLayerNames.data();
+        // createInstanceInfo.enabledLayerCount   = 0;
+        // createInstanceInfo.ppEnabledLayerNames = nullptr;
         createInstanceInfo.enabledExtensionCount =
             static_cast<uint32_t>(enabledInstanceExtensions.size());
         createInstanceInfo.ppEnabledExtensionNames =
