@@ -18,6 +18,7 @@
 #include <string>
 #include <vector>
 
+#include "common/FixedVector.h"
 #include "common/angleutils.h"
 #include "common/debug.h"
 #include "common/platform_helpers.h"
@@ -143,6 +144,145 @@ VersionInfo ParseMoltenVulkanDriverVersion(uint32_t driverVersion)
     return version;
 }
 
+VKAPI_ATTR VkBool32 VKAPI_CALL
+DebugUtilsMessenger(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
+                    VkDebugUtilsMessageTypeFlagsEXT messageTypes,
+                    const VkDebugUtilsMessengerCallbackDataEXT *callbackData,
+                    void *userData)
+{
+
+    // VUID-VkDebugUtilsMessengerCallbackDataEXT-pMessage-parameter
+    // pMessage must be a null-terminated UTF-8 string
+    ASSERT(callbackData->pMessage != nullptr);
+
+    std::ostringstream log;
+    if (callbackData->pMessageIdName != nullptr)
+    {
+        log << "[ " << callbackData->pMessageIdName << " ] ";
+    }
+    log << callbackData->pMessage << std::endl;
+
+    // Aesthetic value based on length of the function name, line number, etc.
+    constexpr size_t kStartIndent = 28;
+
+    // Output the debug marker hierarchy under which this error has occurred.
+    size_t indent = kStartIndent;
+    if (callbackData->queueLabelCount > 0)
+    {
+        log << std::string(indent++, ' ') << "<Queue Label Hierarchy:>" << std::endl;
+        for (uint32_t i = 0; i < callbackData->queueLabelCount; ++i)
+        {
+            log << std::string(indent++, ' ') << callbackData->pQueueLabels[i].pLabelName
+                << std::endl;
+        }
+    }
+    if (callbackData->cmdBufLabelCount > 0)
+    {
+        log << std::string(indent++, ' ') << "<Command Buffer Label Hierarchy:>" << std::endl;
+        for (uint32_t i = 0; i < callbackData->cmdBufLabelCount; ++i)
+        {
+            log << std::string(indent++, ' ') << callbackData->pCmdBufLabels[i].pLabelName
+                << std::endl;
+        }
+    }
+    // Output the objects involved in this error message.
+    if (callbackData->objectCount > 0)
+    {
+        for (uint32_t i = 0; i < callbackData->objectCount; ++i)
+        {
+            const char *objectName = callbackData->pObjects[i].pObjectName;
+            uint64_t objectHandle  = callbackData->pObjects[i].objectHandle;
+            log << std::string(indent, ' ') << "Object: ";
+            if (objectHandle == 0)
+            {
+                log << "VK_NULL_HANDLE";
+            }
+            else
+            {
+                log << "0x" << std::hex << objectHandle << std::dec;
+            }
+            if (objectName)
+            {
+                log << " [" << objectName << "]";
+            }
+            log << std::endl;
+        }
+    }
+
+    bool isError    = (messageSeverity & VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT) != 0;
+    std::string msg = log.str();
+
+    if (isError)
+    {
+        ERR() << msg;
+    }
+    else
+    {
+        WARN() << msg;
+    }
+
+    return VK_FALSE;
+}
+
+constexpr size_t kMaxVulkanLayers              = 20;
+using VulkanLayerVector                        = angle::FixedVector<const char *, kMaxVulkanLayers>;
+constexpr char kVkKhronosValidationLayerName[] = "VK_LAYER_KHRONOS_validation";
+constexpr char kVkStandardValidationLayerName[] = "VK_LAYER_LUNARG_standard_validation";
+const char *kVkValidationLayerNames[]           = {
+    "VK_LAYER_GOOGLE_threading", "VK_LAYER_LUNARG_parameter_validation",
+    "VK_LAYER_LUNARG_object_tracker", "VK_LAYER_LUNARG_core_validation",
+    "VK_LAYER_GOOGLE_unique_objects"};
+
+bool GetAvailableValidationLayers(const std::vector<VkLayerProperties> &layerProps,
+                                  bool mustHaveLayers,
+                                  VulkanLayerVector *enabledLayerNames)
+{
+
+    ASSERT(enabledLayerNames);
+    for (const auto &layerProp : layerProps)
+    {
+        std::string layerPropLayerName = std::string(layerProp.layerName);
+
+        // Favor unified Khronos layer, but fallback to standard validation
+        if (layerPropLayerName == kVkKhronosValidationLayerName)
+        {
+            enabledLayerNames->push_back(kVkKhronosValidationLayerName);
+            continue;
+        }
+        else if (layerPropLayerName == kVkStandardValidationLayerName)
+        {
+            enabledLayerNames->push_back(kVkStandardValidationLayerName);
+            continue;
+        }
+
+        for (const char *validationLayerName : kVkValidationLayerNames)
+        {
+            if (layerPropLayerName == validationLayerName)
+            {
+                enabledLayerNames->push_back(validationLayerName);
+                break;
+            }
+        }
+    }
+
+    if (enabledLayerNames->size() == 0)
+    {
+        // Generate an error if the layers were explicitly requested, warning otherwise.
+        if (mustHaveLayers)
+        {
+            ERR() << "Vulkan validation layers are missing.";
+        }
+        else
+        {
+            WARN() << "Vulkan validation layers are missing.";
+        }
+
+        return false;
+    }
+
+    return true;
+}
+
 class VulkanLibrary final : NonCopyable
 {
   public:
@@ -150,6 +290,15 @@ class VulkanLibrary final : NonCopyable
 
     ~VulkanLibrary()
     {
+        if (mDebugUtilsMessenger)
+        {
+            auto pfnDestroyDebugUtilsMessengerEXT =
+                getProc<PFN_vkDestroyDebugUtilsMessengerEXT>("vkDestroyDebugUtilsMessengerEXT");
+            if (pfnDestroyDebugUtilsMessengerEXT)
+            {
+                pfnDestroyDebugUtilsMessengerEXT(mInstance, mDebugUtilsMessenger, nullptr);
+            }
+        }
         if (mInstance != VK_NULL_HANDLE)
         {
             auto pfnDestroyInstance = getProc<PFN_vkDestroyInstance>("vkDestroyInstance");
@@ -240,6 +389,30 @@ class VulkanLibrary final : NonCopyable
             hasPortabilityEnumeration = true;
         }
 
+        bool hasDebugMessengerExtension = false;
+        if (ExtensionFound(VK_EXT_DEBUG_UTILS_EXTENSION_NAME, availableInstanceExtensions))
+        {
+            enabledInstanceExtensions.push_back(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
+            hasDebugMessengerExtension = true;
+        }
+
+        // enable VVL
+        // Gather global layer properties.
+        auto pfnEnumerateInstanceLayerProperties =
+            getProc<PFN_vkEnumerateInstanceLayerProperties>("vkEnumerateInstanceLayerProperties");
+        uint32_t instanceLayerCount = 0;
+        {
+            pfnEnumerateInstanceLayerProperties(&instanceLayerCount, nullptr);
+        }
+
+        std::vector<VkLayerProperties> instanceLayerProps(instanceLayerCount);
+        if (instanceLayerCount > 0)
+        {
+            pfnEnumerateInstanceLayerProperties(&instanceLayerCount, instanceLayerProps.data());
+        }
+        VulkanLayerVector enabledInstanceLayerNames;
+        GetAvailableValidationLayers(instanceLayerProps, true, &enabledInstanceLayerNames);
+
         // Create a Vulkan instance:
         VkApplicationInfo appInfo;
         appInfo.sType              = VK_STRUCTURE_TYPE_APPLICATION_INFO;
@@ -255,8 +428,11 @@ class VulkanLibrary final : NonCopyable
         createInstanceInfo.pNext               = nullptr;
         createInstanceInfo.flags               = 0;
         createInstanceInfo.pApplicationInfo    = &appInfo;
-        createInstanceInfo.enabledLayerCount   = 0;
-        createInstanceInfo.ppEnabledLayerNames = nullptr;
+        createInstanceInfo.enabledLayerCount =
+            static_cast<uint32_t>(enabledInstanceLayerNames.size());
+        createInstanceInfo.ppEnabledLayerNames = enabledInstanceLayerNames.data();
+        // createInstanceInfo.enabledLayerCount   = 0;
+        // createInstanceInfo.ppEnabledLayerNames = nullptr;
         createInstanceInfo.enabledExtensionCount =
             static_cast<uint32_t>(enabledInstanceExtensions.size());
         createInstanceInfo.ppEnabledExtensionNames =
@@ -274,6 +450,39 @@ class VulkanLibrary final : NonCopyable
             return VK_NULL_HANDLE;
         }
 
+        // Set up vvl debug message callback
+        if (hasDebugMessengerExtension)
+        {
+            VkDebugUtilsMessengerCreateInfoEXT messengerInfo = {};
+
+            constexpr VkDebugUtilsMessageSeverityFlagsEXT kSeveritiesToLog =
+                VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT |
+                VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT;
+
+            constexpr VkDebugUtilsMessageTypeFlagsEXT kMessagesToLog =
+                VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT |
+                VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT |
+                VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT;
+
+            messengerInfo.sType           = VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT;
+            messengerInfo.messageSeverity = kSeveritiesToLog;
+            messengerInfo.messageType     = kMessagesToLog;
+            messengerInfo.pfnUserCallback = &DebugUtilsMessenger;
+            messengerInfo.pUserData       = nullptr;
+            auto pfnGetInstanceProcAddr =
+                getProc<PFN_vkGetInstanceProcAddr>("vkGetInstanceProcAddr");
+            if (pfnGetInstanceProcAddr != nullptr)
+            {
+                auto pfnCreateDebugUtilsMessengerEXT =
+                    (PFN_vkCreateDebugUtilsMessengerEXT)pfnGetInstanceProcAddr(
+                        mInstance, "vkCreateDebugUtilsMessengerEXT");
+                if (pfnCreateDebugUtilsMessengerEXT != nullptr)
+                {
+                    pfnCreateDebugUtilsMessengerEXT(mInstance, &messengerInfo, nullptr,
+                                                    &mDebugUtilsMessenger);
+                }
+            }
+        }
         return mInstance;
     }
 
@@ -286,6 +495,7 @@ class VulkanLibrary final : NonCopyable
   private:
     void *mLibVulkan     = nullptr;
     VkInstance mInstance = VK_NULL_HANDLE;
+    VkDebugUtilsMessengerEXT mDebugUtilsMessenger = VK_NULL_HANDLE;
 };
 
 ANGLE_FORMAT_PRINTF(1, 2)
