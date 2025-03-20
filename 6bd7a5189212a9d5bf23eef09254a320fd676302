@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c21356_0d5aa469",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T14:02:42Z",
+      "side": 1,
+      "message": "```suggestion\nallowPipelineStatisticsForPrimitivesGeneratedQuery,\n```",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "6bd7a5189212a9d5bf23eef09254a320fd676302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82e301b_e9dc1318",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T14:02:42Z",
+      "side": 1,
+      "message": "```suggestion\nextensions if allowPipelineStatisticsForPrimitivesGeneratedQuery feature\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 61
+      },
+      "revId": "6bd7a5189212a9d5bf23eef09254a320fd676302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96fc9e0_fe4b836d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T14:02:42Z",
+      "side": 1,
+      "message": "LGTM with one typo to fix 😊",
+      "revId": "6bd7a5189212a9d5bf23eef09254a320fd676302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917cee31_d6cebbc8",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T14:02:42Z",
+      "side": 1,
+      "message": "```suggestion\n            \"name\": \"allow_pipeline_statistics_for_primitives_generated_query\",\n```",
+      "revId": "6bd7a5189212a9d5bf23eef09254a320fd676302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
