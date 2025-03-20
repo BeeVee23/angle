@@ -44,7 +44,8 @@ ClearParameters GetClearParameters(const gl::State &state, GLbitfield mask)
     clearParams.stencilWriteMask = state.getDepthStencilState().stencilWritemask;
 
     const auto *framebufferObject      = state.getDrawFramebuffer();
-    const gl::Extents &framebufferSize = framebufferObject->getFirstNonNullAttachment()->getSize();
+    const gl::Extents &framebufferSize =
+        framebufferObject->getFirstNonNullAttachment()->FramebufferAttachment_getSize();
     const gl::Offset &surfaceTextureOffset = framebufferObject->getSurfaceTextureOffset();
     if (state.isScissorTestEnabled())
     {
@@ -206,7 +207,8 @@ angle::Result FramebufferD3D::readPixels(const gl::Context *context,
                                          void *pixels)
 {
     // Clip read area to framebuffer.
-    const gl::Extents fbSize = getState().getReadPixelsAttachment(format)->getSize();
+    const gl::Extents fbSize =
+        getState().getReadPixelsAttachment(format)->FramebufferAttachment_getSize();
     const gl::Rectangle fbRect(0, 0, fbSize.width, fbSize.height);
     gl::Rectangle clippedArea;
     if (!ClipRectangle(area, fbRect, &clippedArea))
