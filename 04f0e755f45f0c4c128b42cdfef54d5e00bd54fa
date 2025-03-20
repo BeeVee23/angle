@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2920e6_b6a90557",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T14:16:45Z",
+      "side": 1,
+      "message": "Minor nit:\n\n```suggestion\nstruct SurfaceImplSwapFeedback\n```\n\nor just `SurfaceSwapFeedback`, the namespace being `rx` makes it clear it\u0027s about impl.\n\n(I wouldn\u0027t normally bother with this nit, but since it\u0027s a pattern we\u0027re going to start proliferating, better come up with a good name right from start 😊)",
+      "revId": "04f0e755f45f0c4c128b42cdfef54d5e00bd54fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be0a0e8_bc7c3f37",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T14:16:45Z",
+      "side": 1,
+      "message": "```suggestion\n    bool swapChainImageChanged \u003d false;\n```",
+      "revId": "04f0e755f45f0c4c128b42cdfef54d5e00bd54fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f83a42_a9c8c0ca",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-20T14:16:45Z",
+      "side": 1,
+      "message": "And then similarly `feedback` as the arg name.",
+      "range": {
+        "startLine": 61,
+        "startChar": 83,
+        "endLine": 61,
+        "endChar": 93
+      },
+      "revId": "04f0e755f45f0c4c128b42cdfef54d5e00bd54fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
