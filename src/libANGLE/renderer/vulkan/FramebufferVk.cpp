@@ -1008,7 +1008,8 @@ angle::Result FramebufferVk::readPixels(const gl::Context *context,
                                         void *pixels)
 {
     // Clip read area to framebuffer.
-    const gl::Extents &fbSize = getState().getReadPixelsAttachment(format)->getSize();
+    const gl::Extents &fbSize =
+        getState().getReadPixelsAttachment(format)->FramebufferAttachment_getSize();
     const gl::Rectangle fbRect(0, 0, fbSize.width, fbSize.height);
     ContextVk *contextVk = vk::GetImpl(context);
 
@@ -2568,7 +2569,7 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
                     newFoveationState = attachment->getFoveationState();
                     ASSERT(newFoveationState != nullptr);
 
-                    foveatedAttachmentSize = attachment->getSize();
+                    foveatedAttachmentSize = attachment->FramebufferAttachment_getSize();
                 }
 
                 // Window system framebuffer only have one color attachment and its property should

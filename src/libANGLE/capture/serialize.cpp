@@ -241,7 +241,7 @@ Result ReadPixelsFromAttachment(const gl::Context *context,
                                 ScratchBuffer *scratchBuffer,
                                 MemoryBuffer **pixels)
 {
-    gl::Extents extents       = framebufferAttachment.getSize();
+    gl::Extents extents       = framebufferAttachment.FramebufferAttachment_getSize();
     GLenum binding            = framebufferAttachment.getBinding();
     gl::InternalFormat format = *framebufferAttachment.getFormat().info;
     if (IsValidColorAttachmentBinding(binding,
@@ -293,7 +293,7 @@ Result SerializeFramebufferAttachment(const gl::Context *context,
 
     {
         GroupScope extentsGroup(json, "Extents");
-        SerializeExtents(json, framebufferAttachment.getSize());
+        SerializeExtents(json, framebufferAttachment.FramebufferAttachment_getSize());
     }
 
     if (framebufferAttachment.type() != GL_TEXTURE &&

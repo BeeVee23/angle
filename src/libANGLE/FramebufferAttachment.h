@@ -120,10 +120,13 @@ class FramebufferAttachment final
     bool isRenderToTexture() const;
     GLsizei getRenderToTextureSamples() const;
 
+    egl::Error ensureSizeResolved(const egl::Display *display, bool markResolved) const;
     // The size of the underlying resource the attachment points to. The 'depth' value will
     // correspond to a 3D texture depth or the layer count of a 2D array texture. For Surfaces and
     // Renderbuffers, it will always be 1.
-    Extents getSize() const;
+    Extents FramebufferAttachment_getSize() const;
+    // For debugging.
+    Extents FramebufferAttachment_getRawSize() const;
     Format getFormat() const;
     GLsizei getSamples() const;
     // This will always return the actual sample count of the attachment even if
@@ -224,8 +227,14 @@ class FramebufferAttachmentObject : public angle::Subject, public angle::Observe
     FramebufferAttachmentObject();
     ~FramebufferAttachmentObject() override;
 
+    // For debugging
+    virtual Extents FramebufferAttachmentObject_getAttachmentRawSize(
+        const ImageIndex &imageIndex) const;
+
+    virtual egl::Error ensureSizeResolved(const egl::Display *display, bool markResolved)  = 0;
     virtual bool isAttachmentSpecified(const ImageIndex &imageIndex) const                 = 0;
-    virtual Extents getAttachmentSize(const ImageIndex &imageIndex) const                  = 0;
+    virtual Extents FramebufferAttachmentObject_getAttachmentSize(
+        const ImageIndex &imageIndex) const                                                = 0;
     virtual Format getAttachmentFormat(GLenum binding, const ImageIndex &imageIndex) const = 0;
     virtual GLsizei getAttachmentSamples(const ImageIndex &imageIndex) const               = 0;
     virtual bool isRenderable(const Context *context,
@@ -268,16 +277,29 @@ inline const ImageIndex &FramebufferAttachment::getTextureImageIndex() const
     return mTarget.textureIndex();
 }
 
+inline egl::Error FramebufferAttachment::ensureSizeResolved(const egl::Display *display,
+                                                            bool markResolved) const
+{
+    ASSERT(mResource);
+    return mResource->ensureSizeResolved(display, markResolved);
+}
+
 inline bool FramebufferAttachment::isSpecified() const
 {
     ASSERT(mResource);
     return mResource->isAttachmentSpecified(mTarget.textureIndex());
 }
 
-inline Extents FramebufferAttachment::getSize() const
+inline Extents FramebufferAttachment::FramebufferAttachment_getSize() const
 {
     ASSERT(mResource);
-    return mResource->getAttachmentSize(mTarget.textureIndex());
+    return mResource->FramebufferAttachmentObject_getAttachmentSize(mTarget.textureIndex());
+}
+
+inline Extents FramebufferAttachment::FramebufferAttachment_getRawSize() const
+{
+    ASSERT(mResource);
+    return mResource->FramebufferAttachmentObject_getAttachmentRawSize(mTarget.textureIndex());
 }
 
 inline Format FramebufferAttachment::getFormat() const
