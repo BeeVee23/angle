@@ -21,6 +21,12 @@ namespace rx
 namespace vk
 {
 
+enum class WhenToResetCommandBuffer
+{
+    Now,
+    Defer,
+};
+
 class PersistentCommandPool final
 {
   public:
@@ -33,14 +39,19 @@ class PersistentCommandPool final
                        uint32_t queueFamilyIndex);
 
     angle::Result allocate(ErrorContext *context, PrimaryCommandBuffer *commandBufferOut);
-    angle::Result collect(ErrorContext *context, PrimaryCommandBuffer &&buffer);
+    angle::Result collect(ErrorContext *context,
+                          PrimaryCommandBuffer &&buffer,
+                          WhenToResetCommandBuffer whenToReset);
 
     bool valid() const { return mCommandPool.valid(); }
 
   private:
     angle::Result allocateCommandBuffer(ErrorContext *context);
 
+    // command buffers that are free and ready to use
     std::deque<PrimaryCommandBuffer> mFreeBuffers;
+    // command buffers that are free but needs reset before use
+    std::deque<PrimaryCommandBuffer> mFreeBuffersNeedReset;
 
     CommandPool mCommandPool;
 
