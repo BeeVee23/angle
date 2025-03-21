@@ -70,6 +70,24 @@
       "parentUuid": "99986aa5_9d8bd7d0",
       "revId": "aed153a06277a9ebea9a1ef4484a8b623b4d433c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ced0a3_dea5124c",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8374,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T02:24:23Z",
+      "side": 1,
+      "message": "Are you saying such a test would pass already? That would be nice, but it\u0027s still an untested scenario and could break in the future. Would you mind adding the test anyway and see what happens?",
+      "parentUuid": "ce5ef37c_8023a5b5",
+      "revId": "aed153a06277a9ebea9a1ef4484a8b623b4d433c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
