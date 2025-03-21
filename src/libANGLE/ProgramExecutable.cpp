@@ -1874,6 +1874,11 @@ void ProgramExecutable::linkSamplerAndImageBindings(GLuint *combinedImageUniform
     ASSERT(mUniforms.empty() || highIter->isAtomicCounter() || highIter->isImage() ||
            highIter->isSampler() || highIter->isInDefaultBlock());
 
+    for (const auto &uni : mUniformNames)
+    {
+        std::cout << "uni = " << uni << std::endl;
+    }
+
     for (; lowIter != mUniforms.rend() && lowIter->isAtomicCounter(); ++lowIter)
     {
         --low;
@@ -1928,6 +1933,8 @@ void ProgramExecutable::linkSamplerAndImageBindings(GLuint *combinedImageUniform
     }
 
     mPod.samplerUniformRange = RangeUI(low, high);
+
+    std::cout << "Sampler uniform range low = " << low << ", high = " << high << std::endl;
 
     // If uniform is a sampler type, insert it into the mSamplerBindings array.
     uint16_t totalCount = 0;

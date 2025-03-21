@@ -17,15 +17,18 @@ namespace rx
 namespace webgpu
 {
 
+// TODO XXX update comment
+
 // Replaces location markers in the WGSL source with actual locations, for
 // `shaderVars` which is a vector of either gl::ProgramInputs or gl::ProgramOutputs, and for
 // `mergedVaryings` which get assigned sequentially increasing locations. There should be at most
 // vertex and fragment shader stages or this function will not assign locations correctly.
 template <typename T>
-std::string WgslAssignLocations(const std::string &shaderSource,
-                                const std::vector<T> shaderVars,
-                                const gl::ProgramMergedVaryings &mergedVaryings,
-                                gl::ShaderType shaderType);
+std::string WgslAssignLocationsAndSamplerBindings(const gl::ProgramExecutable &executable,
+                                                  const std::string &shaderSource,
+                                                  const std::vector<T> shaderVars,
+                                                  const gl::ProgramMergedVaryings &mergedVaryings,
+                                                  gl::ShaderType shaderType);
 
 }  // namespace webgpu
 }  // namespace rx

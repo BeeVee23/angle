@@ -10,6 +10,7 @@
 
 #include "common/PackedEnums.h"
 #include "common/PackedGLEnums_autogen.h"
+#include "compiler/translator/wgsl/OutputUniformBlocks.h"
 #include "libANGLE/Program.h"
 #include "libANGLE/ProgramExecutable.h"
 
@@ -22,11 +23,57 @@ namespace
 {
 const bool kOutputReplacements = false;
 
-std::string WgslReplaceLocationMarkers(const std::string &shaderSource,
-                                       std::map<std::string, int> varNameToLocation)
+void ReplaceFoundMarker(const std::string &shaderSource,
+                        std::string &newSource,
+                        const std::map<std::string, int> &varNameToLocation,
+                        const char *marker,
+                        const char *markerReplacement,
+                        const char *replacementEnd,
+                        size_t nextMarker,
+                        size_t &currPos)
 {
-    const char *marker    = "@location(@@@@@@) ";
     const char *endOfName = " : ";
+
+    // Copy up to the next marker
+    newSource.append(shaderSource, currPos, nextMarker - currPos);
+
+    // Extract name from something like `@location(@@@@@@) NAME : TYPE`.
+    size_t startOfNamePos = nextMarker + strlen(marker);
+    size_t endOfNamePos   = shaderSource.find(endOfName, startOfNamePos, strlen(endOfName));
+    std::string name(shaderSource.c_str() + startOfNamePos, endOfNamePos - startOfNamePos);
+
+    std::cout << "Found name in source: " << name << std::endl;
+
+    // Use the shader variable's name to get the assigned location
+    auto locationIter = varNameToLocation.find(name);
+    if (locationIter == varNameToLocation.end())
+    {
+        ASSERT(false);
+        return;
+    }
+
+    // TODO(anglebug.com/42267100): if the GLSL input is a matrix there should be multiple
+    // WGSL input variables (multiple vectors representing the columns of the matrix).
+    int location = locationIter->second;
+    std::ostringstream locationReplacementStream;
+    locationReplacementStream << markerReplacement << location << replacementEnd << " " << name;
+
+    if (kOutputReplacements)
+    {
+        std::cout << "Replace \"" << marker << name << "\" with \""
+                  << locationReplacementStream.str() << "\"" << std::endl;
+    }
+
+    // Append the new `@location(N) name` and then continue from the ` : type`.
+    newSource.append(locationReplacementStream.str());
+    currPos = endOfNamePos;
+}
+
+std::string WgslReplaceMarkers(const std::string &shaderSource,
+                               const std::map<std::string, int> &varNameToLocation)
+{
+    const char *locationMarker = "@location(@@@@@@) ";
+    const char *bindingMarker  = "@group(1) @binding(@@@@@@) var ";
 
     std::string newSource;
     newSource.reserve(shaderSource.size());
@@ -34,46 +81,24 @@ std::string WgslReplaceLocationMarkers(const std::string &shaderSource,
     size_t currPos = 0;
     while (true)
     {
-        size_t nextMarker = shaderSource.find(marker, currPos, strlen(marker));
-        if (nextMarker == std::string::npos)
+        size_t nextMarker = shaderSource.find(locationMarker, currPos, strlen(locationMarker));
+        if (nextMarker != std::string::npos)
+        {
+            ReplaceFoundMarker(shaderSource, newSource, varNameToLocation, locationMarker,
+                               "@location(", ")", nextMarker, currPos);
+        }
+        else if ((nextMarker = shaderSource.find(bindingMarker, currPos, strlen(bindingMarker))) !=
+                 std::string::npos)
+        {
+
+            ReplaceFoundMarker(shaderSource, newSource, varNameToLocation, bindingMarker,
+                               "@group(1) @binding(", ") var", nextMarker, currPos);
+        }
+        else
         {
             // Copy the rest of the shader and end the loop.
             newSource.append(shaderSource, currPos);
             break;
-        }
-        else
-        {
-            // Copy up to the next marker
-            newSource.append(shaderSource, currPos, nextMarker - currPos);
-
-            // Extract name from something like `@location(@@@@@@) NAME : TYPE`.
-            size_t startOfNamePos = nextMarker + strlen(marker);
-            size_t endOfNamePos   = shaderSource.find(endOfName, startOfNamePos, strlen(endOfName));
-            std::string name(shaderSource.c_str() + startOfNamePos, endOfNamePos - startOfNamePos);
-
-            // Use the shader variable's name to get the assigned location
-            auto locationIter = varNameToLocation.find(name);
-            if (locationIter == varNameToLocation.end())
-            {
-                ASSERT(false);
-                return "";
-            }
-
-            // TODO(anglebug.com/42267100): if the GLSL input is a matrix there should be multiple
-            // WGSL input variables (multiple vectors representing the columns of the matrix).
-            int location = locationIter->second;
-            std::ostringstream locationReplacementStream;
-            locationReplacementStream << "@location(" << location << ") " << name;
-
-            if (kOutputReplacements)
-            {
-                std::cout << "Replace \"" << marker << name << "\" with \""
-                          << locationReplacementStream.str() << "\"" << std::endl;
-            }
-
-            // Append the new `@location(N) name` and then continue from the ` : type`.
-            newSource.append(locationReplacementStream.str());
-            currPos = endOfNamePos;
         }
     }
     return newSource;
@@ -82,10 +107,11 @@ std::string WgslReplaceLocationMarkers(const std::string &shaderSource,
 }  // namespace
 
 template <typename T>
-std::string WgslAssignLocations(const std::string &shaderSource,
-                                const std::vector<T> shaderVars,
-                                const gl::ProgramMergedVaryings &mergedVaryings,
-                                gl::ShaderType shaderType)
+std::string WgslAssignLocationsAndSamplerBindings(const gl::ProgramExecutable &executable,
+                                                  const std::string &shaderSource,
+                                                  const std::vector<T> shaderVars,
+                                                  const gl::ProgramMergedVaryings &mergedVaryings,
+                                                  gl::ShaderType shaderType)
 {
     std::map<std::string, int> varNameToLocation;
     for (const T &shaderVar : shaderVars)
@@ -137,16 +163,61 @@ std::string WgslAssignLocations(const std::string &shaderSource,
         }
     }
 
-    return WgslReplaceLocationMarkers(shaderSource, varNameToLocation);
+    // Retrieve original sampler bindings produced by front end.
+    std::unordered_map<std::string, std::vector<std::pair<uint32_t, uint32_t>>>
+        originalSamplerBindings;
+    const std::vector<gl::SamplerBinding> &samplerBindings = executable.getSamplerBindings();
+    std::unordered_set<std::string> structSamplers         = {};
+
+    std::cout << "samplerBindings.size() = " << samplerBindings.size() << std::endl;
+
+    // TODO XXX
+    // Loop through each entry in `samplerBindings`, which corresponds to a contiguous subset of
+    // `executable.getUniforms()`. Each entry maps the particular sampler uniform to a range of
+    // `executable.getSamplerBoundTextureUnits()`, which is the actual list of texture units bound
+    // to a sampler. If the sampler uniform is not an array, the range will be of length 1.
+    for (uint32_t textureIndex = 0; textureIndex < samplerBindings.size(); ++textureIndex)
+    {
+        const gl::SamplerBinding &samplerBinding = samplerBindings[textureIndex];
+        uint32_t uniformIndex          = executable.getUniformIndexFromSamplerIndex(textureIndex);
+        const std::string &uniformName = executable.getUniformNames()[uniformIndex];
+        const std::string &uniformMappedName = executable.getUniformMappedNames()[uniformIndex];
+        std::string mappedSamplerName        = sh::WGSLGetMappedSamplerName(uniformName);
+
+        std::cout << "uniformName = " << uniformName << std::endl;
+        std::cout << "uniformMappedName = " << uniformMappedName << std::endl;
+        // orignalSamplerBindings[mappedSamplerName] gets appended: (index in
+        // `executable.getSamplerBindings()`, array size of this sampler)
+
+        // TODO XXX why append to a vector--can only edit the same vector twice if multiple sampler
+        // bindings/uniforms map to the same uniform name. Not sure how that happens!!!!
+        ASSERT(originalSamplerBindings[mappedSamplerName].size() == 0);
+
+        // TODO XXX check these casts, possibly delete this
+        originalSamplerBindings[mappedSamplerName].push_back(
+            {textureIndex, static_cast<uint32_t>(samplerBinding.textureUnitsCount)});
+
+        std::cout << "Variable name \""
+                  << (std::string(sh::kAngleSamplerPrefix) + mappedSamplerName)
+                  << "\" to location = " << (textureIndex * 2) << std::endl;
+        varNameToLocation[std::string(sh::kAngleSamplerPrefix) + mappedSamplerName] =
+            textureIndex * 2;
+        varNameToLocation[std::string(sh::kAngleTexturePrefix) + mappedSamplerName] =
+            textureIndex * 2 + 1;
+    }
+
+    return WgslReplaceMarkers(shaderSource, varNameToLocation);
 }
 
-template std::string WgslAssignLocations<gl::ProgramInput>(
+template std::string WgslAssignLocationsAndSamplerBindings<gl::ProgramInput>(
+    const gl::ProgramExecutable &executable,
     const std::string &shaderSource,
     const std::vector<gl::ProgramInput> shaderVars,
     const gl::ProgramMergedVaryings &mergedVaryings,
     gl::ShaderType shaderType);
 
-template std::string WgslAssignLocations<gl::ProgramOutput>(
+template std::string WgslAssignLocationsAndSamplerBindings<gl::ProgramOutput>(
+    const gl::ProgramExecutable &executable,
     const std::string &shaderSource,
     const std::vector<gl::ProgramOutput> shaderVars,
     const gl::ProgramMergedVaryings &mergedVaryings,

@@ -615,6 +615,9 @@ fn wgslMain() -> ANGLE_Output_Annotated
     EXPECT_TRUE(foundInCode(outputString.c_str()));
 }
 
+// TODO XXX see what happens with monomorphize, separate struct, rewrite struct samplers (deleting
+// existing structs with only samplers etc, also test what happens with std140 buffers etc), and
+// also array of array of opaque uniforms.
 TEST_F(WGSLOutputTest, BasicSamplers)
 {
     const std::string &shaderString =

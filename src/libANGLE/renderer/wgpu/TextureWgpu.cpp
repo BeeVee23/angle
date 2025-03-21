@@ -396,6 +396,9 @@ angle::Result TextureWgpu::setSubImageImpl(const gl::Context *context,
         return angle::Result::Continue;
     }
 
+    std::cout << "TextureWgpu::setSubImageImpl(): area.width = " << area.width
+              << ", area.height = " << area.height << ", area.depth = " << area.depth << std::endl;
+
     const gl::InternalFormat &inputInternalFormatInfo = webgpuFormat.getInternalFormatInfo(type);
     gl::Extents glExtents                 = gl::Extents(area.width, area.height, area.depth);
 
@@ -662,7 +665,7 @@ angle::Result TextureWgpu::initSingleLayerRenderTargets(
     for (uint32_t layerIndex = 0; layerIndex < layerCount; ++layerIndex)
     {
         wgpu::TextureView textureView;
-        ANGLE_TRY(mImage->createTextureView(levelIndex, layerIndex, textureView));
+        ANGLE_TRY(mImage->createTextureViewSingleLevel(levelIndex, layerIndex, textureView));
 
         renderTargets[layerIndex].set(mImage, textureView, mImage->toWgpuLevel(levelIndex),
                                       layerIndex, mImage->toWgpuTextureFormat());

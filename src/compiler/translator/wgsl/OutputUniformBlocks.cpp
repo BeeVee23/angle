@@ -6,6 +6,8 @@
 
 #include "compiler/translator/wgsl/OutputUniformBlocks.h"
 
+#include <iostream>
+
 #include "angle_gl.h"
 #include "common/mathutil.h"
 #include "common/utilities.h"

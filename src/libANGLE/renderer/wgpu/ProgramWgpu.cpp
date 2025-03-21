@@ -27,7 +27,7 @@ namespace rx
 {
 namespace
 {
-const bool kOutputFinalSource = false;
+const bool kOutputFinalSource = true;
 
 // Identical to Std140 encoder in all aspects, except it ignores opaque uniform types.
 class WgpuDefaultBlockEncoder : public sh::Std140BlockEncoder
@@ -61,6 +61,8 @@ void InitDefaultUniformBlock(const std::vector<sh::ShaderVariable> &uniforms,
 
     WgpuDefaultBlockEncoder blockEncoder;
     sh::GetActiveUniformBlockInfo(uniforms, "", &blockEncoder, blockLayoutMapOut);
+
+    std::cout << "Found required buffer size " << blockEncoder.getCurrentOffset() << std::endl;
 
     *blockSizeOut = blockEncoder.getCurrentOffset();
     return;
@@ -101,15 +103,17 @@ class CreateWGPUShaderModuleTask : public LinkSubTask
         std::string finalShaderSource;
         if (shaderType == gl::ShaderType::Vertex)
         {
-            finalShaderSource = webgpu::WgslAssignLocations(mCompiledShaderState->translatedSource,
-                                                            mExecutable.getProgramInputs(),
-                                                            mMergedVaryings, shaderType);
+            std::cout << "#### assigning locations vertex 1!!!!!!" << std::endl;
+            finalShaderSource = webgpu::WgslAssignLocationsAndSamplerBindings(
+                mExecutable, mCompiledShaderState->translatedSource, mExecutable.getProgramInputs(),
+                mMergedVaryings, shaderType);
         }
         else if (shaderType == gl::ShaderType::Fragment)
         {
-            finalShaderSource = webgpu::WgslAssignLocations(mCompiledShaderState->translatedSource,
-                                                            mExecutable.getOutputVariables(),
-                                                            mMergedVaryings, shaderType);
+            std::cout << "#### assigning location fragment!!!!" << std::endl;
+            finalShaderSource = webgpu::WgslAssignLocationsAndSamplerBindings(
+                mExecutable, mCompiledShaderState->translatedSource,
+                mExecutable.getOutputVariables(), mMergedVaryings, shaderType);
         }
         else
         {

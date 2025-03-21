@@ -142,9 +142,23 @@ class ImageHelper
                              const rx::PackPixelsParams &packPixelsParams,
                              void *pixels);
 
-    angle::Result createTextureView(gl::LevelIndex targetLevel,
-                                    uint32_t layerIndex,
-                                    wgpu::TextureView &textureViewOut);
+    // TODO XXX maybe not a default parameter, can do a GetDefault() or just actually pass the
+    // correct ViewDimension.
+    angle::Result createTextureViewSingleLevel(
+        gl::LevelIndex targetLevel,
+        uint32_t layerIndex,
+        wgpu::TextureView &textureViewOut,
+        wgpu::TextureViewDimension desiredViewDimension = wgpu::TextureViewDimension::Undefined);
+    angle::Result createFullTextureView(
+        wgpu::TextureView &textureViewOut,
+        wgpu::TextureViewDimension desiredViewDimension = wgpu::TextureViewDimension::Undefined);
+    angle::Result createTextureView(
+        gl::LevelIndex targetLevel,
+        uint32_t levelCount,
+        uint32_t layerIndex,
+        uint32_t arrayLayerCount,
+        wgpu::TextureView &textureViewOut,
+        wgpu::TextureViewDimension desiredViewDimension = wgpu::TextureViewDimension::Undefined);
     LevelIndex toWgpuLevel(gl::LevelIndex levelIndexGl) const;
     gl::LevelIndex toGlLevel(LevelIndex levelIndexWgpu) const;
     bool isTextureLevelInAllocatedImage(gl::LevelIndex textureLevel);
