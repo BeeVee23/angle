@@ -88,6 +88,24 @@
       "parentUuid": "60144b62_b8b5d51e",
       "revId": "fbc3d98fde43d9a003a936c26c44982f563739cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07203e3_c1301f51",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2822,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T16:12:49Z",
+      "side": 1,
+      "message": "Thank you, yes it is IMO, it\u0027s clearer what the intent is.",
+      "parentUuid": "c9e52871_662937e7",
+      "revId": "fbc3d98fde43d9a003a936c26c44982f563739cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
