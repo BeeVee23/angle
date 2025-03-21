@@ -22,6 +22,30 @@
       },
       "revId": "82cbb967974cfd8c69613719ed686527d9fc9911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a956bd_54d58c82",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T21:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "325ec520_e32167db",
+      "range": {
+        "startLine": 403,
+        "startChar": 53,
+        "endLine": 404,
+        "endChar": 22
+      },
+      "revId": "82cbb967974cfd8c69613719ed686527d9fc9911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
