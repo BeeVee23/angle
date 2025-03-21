@@ -167,6 +167,7 @@ CommandBatch &CommandBatch::operator=(CommandBatch &&other)
     std::swap(mSecondaryCommands, other.mSecondaryCommands);
     std::swap(mFence, other.mFence);
     std::swap(mExternalFence, other.mExternalFence);
+    std::swap(mExtraSubmitFence, other.mExtraSubmitFence);
     return *this;
 }
 
@@ -184,6 +185,11 @@ void CommandBatch::destroy(VkDevice device)
         mFence.reset();
     }
     mExternalFence.reset();
+    if (mExtraSubmitFence)
+    {
+        mExtraSubmitFence->detachRecycler();
+        mExtraSubmitFence.reset();
+    }
     // Do not clean other members to catch invalid reuse attempt with ASSERTs.
 }
 
@@ -198,6 +204,7 @@ angle::Result CommandBatch::release(ErrorContext *context)
     mSecondaryCommands.releaseCommandBuffers();
     mFence.reset();
     mExternalFence.reset();
+    mExtraSubmitFence.reset();
     // Do not clean other members to catch invalid reuse attempt with ASSERTs.
     return angle::Result::Continue;
 }
@@ -234,22 +241,32 @@ void CommandBatch::setSecondaryCommands(SecondaryCommandBufferCollector &&second
     mSecondaryCommands = std::move(secondaryCommands);
 }
 
-VkResult CommandBatch::initFence(VkDevice device, FenceRecycler *recycler)
+VkResult CommandBatch::initFence(Renderer *renderer, FenceRecycler *recycler)
 {
-    ASSERT(!hasFence());
+    VkDevice device       = renderer->getDevice();
     auto fence            = SharedFence::MakeShared(device);
     const VkResult result = fence->init(device, recycler);
     if (result == VK_SUCCESS)
     {
         ASSERT(fence->valid());
-        mFence = std::move(fence);
+
+        if (renderer->getFeatures().enableExtraSubmitFence.enabled || mExternalFence)
+        {
+            ASSERT(!mExtraSubmitFence);
+            mExtraSubmitFence = std::move(fence);
+        }
+        else
+        {
+            ASSERT(!mFence);
+            mFence = std::move(fence);
+        }
     }
     return result;
 }
 
-void CommandBatch::setExternalFence(SharedExternalFence &&externalFence)
+void CommandBatch::setExternalFence(Renderer *renderer, SharedExternalFence &&externalFence)
 {
-    ASSERT(!hasFence());
+    ASSERT(!hasFence(renderer));
     mExternalFence = std::move(externalFence);
 }
 
@@ -269,51 +286,63 @@ const SharedExternalFence &CommandBatch::getExternalFence()
     return mExternalFence;
 }
 
-bool CommandBatch::hasFence() const
+bool CommandBatch::hasFence(Renderer *renderer) const
 {
-    ASSERT(!mExternalFence || !mFence);
-    ASSERT(!mFence || mFence->valid());
-    return mFence || mExternalFence;
+    SharedFence fence =
+        renderer->getFeatures().enableExtraSubmitFence.enabled ? mExtraSubmitFence : mFence;
+    ASSERT(!mExternalFence || !fence);
+    ASSERT(!fence || fence->valid());
+    return fence || mExternalFence;
 }
 
-VkFence CommandBatch::getFenceHandle() const
+VkFence CommandBatch::getFenceHandle(Renderer *renderer) const
 {
-    ASSERT(hasFence());
-    return mFence ? mFence->get().getHandle() : mExternalFence->getHandle();
+    ASSERT(hasFence(renderer));
+    SharedFence fence =
+        renderer->getFeatures().enableExtraSubmitFence.enabled ? mExtraSubmitFence : mFence;
+    return fence ? fence->get().getHandle() : mExternalFence->getHandle();
 }
 
-VkResult CommandBatch::getFenceStatus(VkDevice device) const
+VkResult CommandBatch::getFenceStatus(Renderer *renderer) const
 {
-    ASSERT(hasFence());
-    return mFence ? mFence->get().getStatus(device) : mExternalFence->getStatus(device);
+    ASSERT(hasFence(renderer));
+    SharedFence fence =
+        renderer->getFeatures().enableExtraSubmitFence.enabled ? mExtraSubmitFence : mFence;
+    return fence ? fence->get().getStatus(renderer->getDevice())
+                 : mExternalFence->getStatus(renderer->getDevice());
 }
 
-VkResult CommandBatch::waitFence(VkDevice device, uint64_t timeout) const
+VkResult CommandBatch::waitFence(Renderer *renderer, uint64_t timeout) const
 {
-    ASSERT(hasFence());
-    return mFence ? mFence->get().wait(device, timeout) : mExternalFence->wait(device, timeout);
+    ASSERT(hasFence(renderer));
+    SharedFence fence =
+        renderer->getFeatures().enableExtraSubmitFence.enabled ? mExtraSubmitFence : mFence;
+    return fence ? fence->get().wait(renderer->getDevice(), timeout)
+                 : mExternalFence->wait(renderer->getDevice(), timeout);
 }
 
-VkResult CommandBatch::waitFenceUnlocked(VkDevice device,
+VkResult CommandBatch::waitFenceUnlocked(Renderer *renderer,
                                          uint64_t timeout,
                                          std::unique_lock<angle::SimpleMutex> *lock) const
 {
-    ASSERT(hasFence());
+    ASSERT(hasFence(renderer));
     VkResult status;
     // You can only use the local copy of the fence without lock.
     // Do not access "this" after unlock() because object might be deleted from other thread.
-    if (mFence)
+    SharedFence fence =
+        renderer->getFeatures().enableExtraSubmitFence.enabled ? mExtraSubmitFence : mFence;
+    if (fence)
     {
-        const SharedFence localFenceToWaitOn = mFence;
+        const SharedFence localFenceToWaitOn = fence;
         lock->unlock();
-        status = localFenceToWaitOn->get().wait(device, timeout);
+        status = localFenceToWaitOn->get().wait(renderer->getDevice(), timeout);
         lock->lock();
     }
     else
     {
         const SharedExternalFence localFenceToWaitOn = mExternalFence;
         lock->unlock();
-        status = localFenceToWaitOn->wait(device, timeout);
+        status = localFenceToWaitOn->wait(renderer->getDevice(), timeout);
         lock->lock();
     }
     return status;
@@ -679,9 +708,9 @@ void CommandQueue::handleDeviceLost(Renderer *renderer)
     {
         CommandBatch &batch = mInFlightCommands.front();
         // On device loss we need to wait for fence to be signaled before destroying it
-        if (batch.hasFence())
+        if (batch.hasFence(renderer))
         {
-            VkResult status = batch.waitFence(device, renderer->getMaxFenceWaitTimeNs());
+            VkResult status = batch.waitFence(renderer, renderer->getMaxFenceWaitTimeNs());
             // If the wait times out, it is probably not possible to recover from lost device
             ASSERT(status == VK_SUCCESS || status == VK_ERROR_DEVICE_LOST);
         }
@@ -727,7 +756,7 @@ angle::Result CommandQueue::finishResourceUse(ErrorContext *context,
                                               const ResourceUse &use,
                                               uint64_t timeout)
 {
-    VkDevice device = context->getDevice();
+    Renderer *renderer = context->getRenderer();
     {
         std::unique_lock<angle::SimpleMutex> lock(mCmdCompleteMutex);
         while (!mInFlightCommands.empty() && !hasResourceUseFinished(use))
@@ -737,7 +766,7 @@ angle::Result CommandQueue::finishResourceUse(ErrorContext *context,
             if (!finished)
             {
                 ANGLE_VK_TRY(context,
-                             mInFlightCommands.front().waitFenceUnlocked(device, timeout, &lock));
+                             mInFlightCommands.front().waitFenceUnlocked(renderer, timeout, &lock));
             }
         }
         // Check the rest of the commands in case they are also finished.
@@ -790,7 +819,7 @@ angle::Result CommandQueue::waitForResourceUseToFinishWithUserTimeout(ErrorConte
         return angle::Result::Continue;
     }
 
-    VkDevice device      = context->getDevice();
+    Renderer *renderer   = context->getRenderer();
     size_t finishedCount = 0;
     {
         std::unique_lock<angle::SimpleMutex> lock(mCmdCompleteMutex);
@@ -801,7 +830,7 @@ angle::Result CommandQueue::waitForResourceUseToFinishWithUserTimeout(ErrorConte
             ANGLE_TRY(checkOneCommandBatchLocked(context, &finished));
             if (!finished)
             {
-                *result = mInFlightCommands.front().waitFenceUnlocked(device, timeout, &lock);
+                *result = mInFlightCommands.front().waitFenceUnlocked(renderer, timeout, &lock);
                 // Don't trigger an error on timeout.
                 if (*result == VK_TIMEOUT)
                 {
@@ -897,14 +926,11 @@ angle::Result CommandQueue::submitCommands(
             submitInfo.pNext                    = &protectedSubmitInfo;
         }
 
-        if (!externalFence)
+        if (externalFence)
         {
-            ANGLE_VK_TRY(context, batch.initFence(context->getDevice(), &mFenceRecycler));
+            batch.setExternalFence(renderer, std::move(externalFence));
         }
-        else
-        {
-            batch.setExternalFence(std::move(externalFence));
-        }
+        ANGLE_VK_TRY(context, batch.initFence(renderer, &mFenceRecycler));
 
         ++mPerfCounters.vkQueueSubmitCallsTotal;
         ++mPerfCounters.vkQueueSubmitCallsPerFrame;
@@ -927,7 +953,8 @@ angle::Result CommandQueue::queueSubmitOneOff(ErrorContext *context,
     batch.setQueueSerial(submitQueueSerial);
     batch.setProtectionType(protectionType);
 
-    ANGLE_VK_TRY(context, batch.initFence(context->getDevice(), &mFenceRecycler));
+    Renderer *renderer = context->getRenderer();
+    ANGLE_VK_TRY(context, batch.initFence(renderer, &mFenceRecycler));
 
     VkSubmitInfo submitInfo = {};
     submitInfo.sType        = VK_STRUCTURE_TYPE_SUBMIT_INFO;
@@ -1001,12 +1028,21 @@ angle::Result CommandQueue::queueSubmitLocked(ErrorContext *context,
         CommandBatch &batch = commandBatch.get();
 
         VkQueue queue = getQueue(contextPriority);
-        VkFence fence = batch.getFenceHandle();
-        ASSERT(fence != VK_NULL_HANDLE);
-        ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, &submitInfo, fence));
-
         if (batch.getExternalFence())
         {
+            VkFence externalFenceHandle = batch.getExternalFence()->getHandle();
+            ASSERT(externalFenceHandle != VK_NULL_HANDLE);
+            ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, &submitInfo, externalFenceHandle));
+
+            // If enabled, there will be an extra fence submitted after the primary commands.
+            if (renderer->getFeatures().enableExtraSubmitFence.enabled)
+            {
+                VkFence extraSubmitFence     = batch.getFenceHandle(renderer);
+                VkSubmitInfo fenceSubmitInfo = {};
+                fenceSubmitInfo.sType        = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+                ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, &fenceSubmitInfo, extraSubmitFence));
+            }
+
             // exportFd is exporting VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT_KHR type handle which
             // obeys copy semantics. This means that the fence must already be signaled or the work
             // to signal it is in the graphics pipeline at the time we export the fd.
@@ -1014,9 +1050,15 @@ angle::Result CommandQueue::queueSubmitLocked(ErrorContext *context,
             ExternalFence &externalFence       = *batch.getExternalFence();
             VkFenceGetFdInfoKHR fenceGetFdInfo = {};
             fenceGetFdInfo.sType               = VK_STRUCTURE_TYPE_FENCE_GET_FD_INFO_KHR;
-            fenceGetFdInfo.fence               = externalFence.getHandle();
+            fenceGetFdInfo.fence               = externalFenceHandle;
             fenceGetFdInfo.handleType          = VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT_KHR;
             externalFence.exportFd(renderer->getDevice(), fenceGetFdInfo);
+        }
+        else
+        {
+            VkFence fence = batch.getFenceHandle(renderer);
+            ASSERT(fence != VK_NULL_HANDLE);
+            ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, &submitInfo, fence));
         }
     }
 
@@ -1102,11 +1144,12 @@ angle::Result CommandQueue::checkOneCommandBatchLocked(ErrorContext *context, bo
 {
     ASSERT(!mInFlightCommands.empty());
 
+    Renderer *renderer  = context->getRenderer();
     CommandBatch &batch = mInFlightCommands.front();
     *finished           = false;
-    if (batch.hasFence())
+    if (batch.hasFence(renderer))
     {
-        VkResult status = batch.getFenceStatus(context->getDevice());
+        VkResult status = batch.getFenceStatus(renderer);
         if (status == VK_NOT_READY)
         {
             return angle::Result::Continue;
@@ -1127,12 +1170,13 @@ angle::Result CommandQueue::finishOneCommandBatch(ErrorContext *context,
     ASSERT(!mInFlightCommands.empty());
     ASSERT(lock->owns_lock());
 
+    Renderer *renderer  = context->getRenderer();
     CommandBatch &batch = mInFlightCommands.front();
     // Save queue serial since the batch may be destroyed during possible unlocked fence wait.
     const QueueSerial batchSerial = batch.getQueueSerial();
-    if (batch.hasFence())
+    if (batch.hasFence(renderer))
     {
-        VkResult status = batch.waitFenceUnlocked(context->getDevice(), timeout, lock);
+        VkResult status = batch.waitFenceUnlocked(renderer, timeout, lock);
         ANGLE_VK_TRY(context, status);
     }
 
