@@ -34,6 +34,23 @@
       "parentUuid": "59c771bc_be6b2c65",
       "revId": "98d4a537d284d9d12cccc48eb03b0a3149aa34c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8310b745_6a1f6dcf",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-21T19:41:20Z",
+      "side": 0,
+      "message": "Is this notify was previously unnecessary? Or why it is OK to remove it in this CL?",
+      "revId": "98d4a537d284d9d12cccc48eb03b0a3149aa34c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
