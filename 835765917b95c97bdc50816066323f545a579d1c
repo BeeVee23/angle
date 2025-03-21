@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36157158_9bb759bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-03-21T15:36:35Z",
+      "side": 1,
+      "message": "I thought this came up in chat a while ago. What\u0027s the need for exposing this from ANGLE when the Android platform adds it on top of ANGLE?",
+      "revId": "835765917b95c97bdc50816066323f545a579d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
