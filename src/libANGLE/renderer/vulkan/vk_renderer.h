@@ -279,11 +279,6 @@ class Renderer : angle::NonCopyable
     bool hasBufferFormatFeatureBits(angle::FormatID format,
                                     const VkFormatFeatureFlags featureBits) const;
 
-    bool isAsyncCommandBufferResetAndGarbageCleanupEnabled() const
-    {
-        return mFeatures.asyncCommandBufferResetAndGarbageCleanup.enabled;
-    }
-
     ANGLE_INLINE egl::ContextPriority getDriverPriority(egl::ContextPriority priority)
     {
         return mCommandQueue.getDriverPriority(priority);

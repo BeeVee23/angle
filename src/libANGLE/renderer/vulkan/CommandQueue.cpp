@@ -414,7 +414,7 @@ angle::Result CleanUpThread::processTasksImpl(bool *exitThread)
             ANGLE_TRY(mCommandQueue->checkCompletedCommands(this));
 
             // Reset command buffer and clean up garbage
-            if (mRenderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled() &&
+            if (mRenderer->getFeatures().asyncGarbageCleanup.enabled &&
                 mCommandQueue->hasFinishedCommands())
             {
                 ANGLE_TRY(mCommandQueue->releaseFinishedCommands(this));
@@ -444,7 +444,7 @@ void CleanUpThread::destroy(ErrorContext *context)
     }
 
     // Perform any lingering clean up right away.
-    if (mRenderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled())
+    if (mRenderer->getFeatures().asyncGarbageCleanup.enabled)
     {
         (void)mCommandQueue->releaseFinishedCommands(context);
         mRenderer->cleanupGarbage(nullptr);
@@ -1052,7 +1052,7 @@ void CommandQueue::resetPerFramePerfCounters()
 angle::Result CommandQueue::releaseFinishedCommandsAndCleanupGarbage(ErrorContext *context)
 {
     Renderer *renderer = context->getRenderer();
-    if (renderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled())
+    if (renderer->getFeatures().asyncGarbageCleanup.enabled)
     {
         renderer->requestAsyncCommandsAndGarbageCleanup(context);
     }
