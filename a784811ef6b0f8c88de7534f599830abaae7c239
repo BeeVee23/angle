@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a17f392_f0c99e5e",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-21T17:48:33Z",
+      "side": 1,
+      "message": "These lines should use plain language instead of the GL symbols for base/max values because actual semantics are a bit more complex.",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 61
+      },
+      "revId": "a784811ef6b0f8c88de7534f599830abaae7c239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf34e05_ec949206",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-21T17:48:33Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 2618,
+        "startChar": 0,
+        "endLine": 2619,
+        "endChar": 73
+      },
+      "revId": "a784811ef6b0f8c88de7534f599830abaae7c239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f127ca_5378ab3f",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-21T17:48:33Z",
+      "side": 1,
+      "message": "Should be `getEffectiveBaseLevel`",
+      "range": {
+        "startLine": 2622,
+        "startChar": 51,
+        "endLine": 2622,
+        "endChar": 63
+      },
+      "revId": "a784811ef6b0f8c88de7534f599830abaae7c239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87318bf1_3cb16d06",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2624,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-21T17:48:33Z",
+      "side": 1,
+      "message": "Should be `getEffectiveMaxLevel`",
+      "range": {
+        "startLine": 2624,
+        "startChar": 51,
+        "endLine": 2624,
+        "endChar": 62
+      },
+      "revId": "a784811ef6b0f8c88de7534f599830abaae7c239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
