@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882eb628_ca5b158d",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2318,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-21T13:51:00Z",
+      "side": 1,
+      "message": "`pls !\u003d nullptr`",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916380d8_eb24a4e9",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4400,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-21T13:51:00Z",
+      "side": 1,
+      "message": "What would happen in non-WebGL mode? If the PLS extension spec disallows feedback loops in general, validation and tests should match that.",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
