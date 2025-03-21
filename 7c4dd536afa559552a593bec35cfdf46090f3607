@@ -286,6 +286,24 @@
       "parentUuid": "4256e734_0f50fa73",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5ffb3f_634ed459",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-21T15:24:49Z",
+      "side": 1,
+      "message": "\u003e Nothing, just me drowning in work!\n\nSorry to hear this. And thanks!",
+      "parentUuid": "d00a60a9_a8983eac",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
