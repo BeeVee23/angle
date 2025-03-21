@@ -369,6 +369,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c193b82d_56735e1e",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-03-21T19:54:19Z",
+      "side": 1,
+      "message": "Yeah you\u0027re right there may be a chance that it\u0027s not mapped for reads after all. I added the ASSERT here as you suggested.",
+      "parentUuid": "5e24d085_c9d951ea",
+      "range": {
+        "startLine": 266,
+        "startChar": 16,
+        "endLine": 266,
+        "endChar": 73
+      },
+      "revId": "c2b3ea891ac34ef4a836dfca590540d76b0b816c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "539a514d_f772a6a3",
