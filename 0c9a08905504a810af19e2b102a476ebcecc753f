@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72da6eed_869a80dd",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-21T12:34:57Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "0c9a08905504a810af19e2b102a476ebcecc753f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
