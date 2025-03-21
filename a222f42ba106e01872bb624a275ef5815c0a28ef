@@ -211,6 +211,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0c923ea_c9a3687b",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6461,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T17:33:48Z",
+      "side": 1,
+      "message": "CL here to validate textures are within base/max range: https://chromium-review.googlesource.com/c/angle/angle/+/6382273\n\nGeoff: I borrowed some of your mip changes to PLSTestTexture there. Thanks 😊\n\nAfter that CL, it will no longer be valid here to begin pixel local storage with mip levels out of range. So I think the only feedback loop detection we need to do and validate will be if the texture IDs match (since PLS requires the mip level bindings to be in range.)",
+      "parentUuid": "12007504_b9f673e2",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b141fe59_7287fb7d",
         "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
         "patchSetId": 3
@@ -222,6 +240,24 @@
       "writtenOn": "2025-03-21T14:33:36Z",
       "side": 1,
       "message": "Is it worth a quick check on `GL_TEXTURE_2D_ARRAY` as well?",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6245cb2_0f16cb35",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6473,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T17:33:48Z",
+      "side": 1,
+      "message": "Actually nevermind. I think it\u0027s not necessary since array indices don\u0027t play any part in the feedback loop detection.",
+      "parentUuid": "b141fe59_7287fb7d",
       "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
