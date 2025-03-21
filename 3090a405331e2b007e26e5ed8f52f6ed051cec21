@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "340b8573_a2e0561f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T15:34:10Z",
+      "side": 1,
+      "message": "CC Igor who\u0027s touching this code a lot these days.",
+      "revId": "3090a405331e2b007e26e5ed8f52f6ed051cec21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8559137f_dda0c556",
@@ -42,6 +59,40 @@
           ]
         }
       ],
+      "revId": "3090a405331e2b007e26e5ed8f52f6ed051cec21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8f5450_9539a5d4",
+        "filename": "src/libANGLE/Surface.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T15:34:10Z",
+      "side": 1,
+      "message": "nit: unnecessary now!\n\n```suggestion\n    rx::SurfaceSwapFeedback feedback;\n```",
+      "revId": "3090a405331e2b007e26e5ed8f52f6ed051cec21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db540f12_a0ddedf7",
+        "filename": "src/libANGLE/Surface.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T15:34:10Z",
+      "side": 1,
+      "message": "```suggestion\n    rx::SurfaceSwapFeedback feedback;\n```",
       "revId": "3090a405331e2b007e26e5ed8f52f6ed051cec21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
