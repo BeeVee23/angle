@@ -250,6 +250,24 @@
       "parentUuid": "beb52856_893011f6",
       "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4256e734_0f50fa73",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 37
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-21T11:58:29Z",
+      "side": 1,
+      "message": "What is wrong with the `mSizeMutex` now? Can this be resolved? Is there other reasons to delay this CL?",
+      "parentUuid": "60c581fa_9f2bcbbf",
+      "revId": "7c4dd536afa559552a593bec35cfdf46090f3607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
