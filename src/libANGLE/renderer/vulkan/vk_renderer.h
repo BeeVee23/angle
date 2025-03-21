@@ -1133,7 +1133,7 @@ ANGLE_INLINE angle::Result Renderer::checkCompletedCommandsAndCleanup(vk::ErrorC
 
 ANGLE_INLINE angle::Result Renderer::releaseFinishedCommands(vk::ErrorContext *context)
 {
-    return mCommandQueue.releaseFinishedCommands(context);
+    return mCommandQueue.releaseFinishedCommands(context, true);
 }
 }  // namespace vk
 }  // namespace rx

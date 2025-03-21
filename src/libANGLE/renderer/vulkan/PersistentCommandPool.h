@@ -33,7 +33,20 @@ class PersistentCommandPool final
                        uint32_t queueFamilyIndex);
 
     angle::Result allocate(ErrorContext *context, PrimaryCommandBuffer *commandBufferOut);
-    angle::Result collect(ErrorContext *context, PrimaryCommandBuffer &&buffer);
+
+    void collect(ErrorContext *context, PrimaryCommandBuffer &&buffer)
+    {
+        mFreeBuffersNeedReset.emplace_back(std::move(buffer));
+    }
+    angle::Result collectAndReset(ErrorContext *context, PrimaryCommandBuffer &&buffer)
+    {
+        // VK_COMMAND_BUFFER_RESET_RELEASE_RESOURCES_BIT NOT set, The CommandBuffer
+        // can still hold the memory resource
+        ANGLE_VK_TRY(context, buffer.reset());
+
+        mFreeBuffers.emplace_back(std::move(buffer));
+        return angle::Result::Continue;
+    }
 
     bool valid() const { return mCommandPool.valid(); }
 
@@ -41,6 +54,7 @@ class PersistentCommandPool final
     angle::Result allocateCommandBuffer(ErrorContext *context);
 
     std::deque<PrimaryCommandBuffer> mFreeBuffers;
+    std::deque<PrimaryCommandBuffer> mFreeBuffersNeedReset;
 
     CommandPool mCommandPool;
 

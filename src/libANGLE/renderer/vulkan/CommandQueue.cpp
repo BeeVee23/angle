@@ -187,13 +187,13 @@ void CommandBatch::destroy(VkDevice device)
     // Do not clean other members to catch invalid reuse attempt with ASSERTs.
 }
 
-angle::Result CommandBatch::release(ErrorContext *context)
+angle::Result CommandBatch::release(ErrorContext *context, bool immediateReset)
 {
     if (mPrimaryCommands.valid())
     {
         ASSERT(mCommandPoolAccess != nullptr);
-        ANGLE_TRY(mCommandPoolAccess->collectPrimaryCommandBuffer(context, mProtectionType,
-                                                                  &mPrimaryCommands));
+        ANGLE_TRY(mCommandPoolAccess->collectPrimaryCommandBuffer(
+            context, mProtectionType, immediateReset, &mPrimaryCommands));
     }
     mSecondaryCommands.releaseCommandBuffers();
     mFence.reset();
@@ -417,7 +417,7 @@ angle::Result CleanUpThread::processTasksImpl(bool *exitThread)
             if (mRenderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled() &&
                 mCommandQueue->hasFinishedCommands())
             {
-                ANGLE_TRY(mCommandQueue->releaseFinishedCommands(this));
+                ANGLE_TRY(mCommandQueue->releaseFinishedCommands(this, false));
             }
             mRenderer->cleanupGarbage(nullptr);
         }
@@ -446,7 +446,7 @@ void CleanUpThread::destroy(ErrorContext *context)
     // Perform any lingering clean up right away.
     if (mRenderer->isAsyncCommandBufferResetAndGarbageCleanupEnabled())
     {
-        (void)mCommandQueue->releaseFinishedCommands(context);
+        (void)mCommandQueue->releaseFinishedCommands(context, true);
         mRenderer->cleanupGarbage(nullptr);
     }
 
@@ -501,13 +501,21 @@ void CommandPoolAccess::destroyPrimaryCommandBuffer(VkDevice device,
 
 angle::Result CommandPoolAccess::collectPrimaryCommandBuffer(ErrorContext *context,
                                                              const ProtectionType protectionType,
+                                                             bool immediateReset,
                                                              PrimaryCommandBuffer *primaryCommands)
 {
     ASSERT(primaryCommands->valid());
     std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
 
     PersistentCommandPool &commandPool = mPrimaryCommandPoolMap[protectionType];
-    ANGLE_TRY(commandPool.collect(context, std::move(*primaryCommands)));
+    if (immediateReset)
+    {
+        ANGLE_TRY(commandPool.collectAndReset(context, std::move(*primaryCommands)));
+    }
+    else
+    {
+        commandPool.collect(context, std::move(*primaryCommands));
+    }
 
     return angle::Result::Continue;
 }
@@ -991,7 +999,7 @@ angle::Result CommandQueue::queueSubmitLocked(ErrorContext *context,
     if (mNumAllCommands == mFinishedCommandBatches.capacity())
     {
         std::lock_guard<angle::SimpleMutex> lock(mCmdReleaseMutex);
-        ANGLE_TRY(releaseFinishedCommandsLocked(context));
+        ANGLE_TRY(releaseFinishedCommandsLocked(context, true));
     }
     // Assert will succeed since mNumAllCommands is incremented only in this method below.
     ASSERT(mNumAllCommands < mFinishedCommandBatches.capacity());
@@ -1059,7 +1067,7 @@ angle::Result CommandQueue::releaseFinishedCommandsAndCleanupGarbage(ErrorContex
     else
     {
         // Do immediate command buffer reset and garbage cleanup
-        ANGLE_TRY(releaseFinishedCommands(context));
+        ANGLE_TRY(releaseFinishedCommands(context, true));
         renderer->cleanupGarbage(nullptr);
     }
 
@@ -1154,7 +1162,8 @@ void CommandQueue::onCommandBatchFinishedLocked(CommandBatch &&batch)
     moveInFlightBatchToFinishedQueueLocked(std::move(batch));
 }
 
-angle::Result CommandQueue::releaseFinishedCommandsLocked(ErrorContext *context)
+angle::Result CommandQueue::releaseFinishedCommandsLocked(ErrorContext *context,
+                                                          bool immediateReset)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "releaseFinishedCommandsLocked");
 
@@ -1162,7 +1171,7 @@ angle::Result CommandQueue::releaseFinishedCommandsLocked(ErrorContext *context)
     {
         CommandBatch &batch = mFinishedCommandBatches.front();
         ASSERT(batch.getQueueSerial() <= mLastCompletedSerials);
-        ANGLE_TRY(batch.release(context));
+        ANGLE_TRY(batch.release(context, immediateReset));
         popFinishedBatchLocked();
     }
 
