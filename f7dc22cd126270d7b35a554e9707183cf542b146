@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88348071_becaccb4",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-21T20:37:34Z",
+      "side": 1,
+      "message": "Thanks. Done. I have also passed the renderer to the related `CommandBatch` functions.",
+      "parentUuid": "25e78748_e77686aa",
+      "revId": "f7dc22cd126270d7b35a554e9707183cf542b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6df31763_7183e9b2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-21T15:44:23Z",
       "side": 1,
       "message": "No need for an extra function, just do this inside `initFence` automatically?",
+      "revId": "f7dc22cd126270d7b35a554e9707183cf542b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b0b5a9_7c14476d",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-21T20:37:34Z",
+      "side": 1,
+      "message": "In `submitCommands()`, `initFence()` is not called if there is an external fence. However, `initSubmitFenceIfEnabled()` should still be called.",
+      "parentUuid": "6df31763_7183e9b2",
       "revId": "f7dc22cd126270d7b35a554e9707183cf542b146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b2f1cba_939e7794",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-21T20:37:34Z",
+      "side": 1,
+      "message": "Thanks! Updated.\nHowever, there is still `hasSubmitFence()`. Is there a way to merge it with the existing `hasFence()`?",
+      "parentUuid": "63e04c75_57f750c7",
+      "revId": "f7dc22cd126270d7b35a554e9707183cf542b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "826481b5_1782e63b",
         "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
         "patchSetId": 4
@@ -65,6 +119,24 @@
       "writtenOn": "2025-03-21T15:44:23Z",
       "side": 1,
       "message": "The CL description says extra fence is only used when an external fence exists, but it looks like it\u0027s unconditionally used in this case?",
+      "revId": "f7dc22cd126270d7b35a554e9707183cf542b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfac1177_ca13d91e",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-21T20:37:34Z",
+      "side": 1,
+      "message": "If the flag is disabled, this would return the original `mFence`. However, if enabled, it would use the extra fence instead. I have updated the description.",
+      "parentUuid": "826481b5_1782e63b",
       "revId": "f7dc22cd126270d7b35a554e9707183cf542b146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
