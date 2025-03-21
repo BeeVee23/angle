@@ -278,6 +278,24 @@
       "parentUuid": "b141fe59_7287fb7d",
       "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a19a91_bd028387",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6473,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-21T17:52:34Z",
+      "side": 1,
+      "message": "I think it\u0027s worth checking that texture ID checks are performed regardless of the texture type.",
+      "parentUuid": "a6245cb2_0f16cb35",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
