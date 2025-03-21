@@ -399,6 +399,12 @@ Additions to the OpenGL ES Specification, Version 3.0.6
       * INVALID_OPERATION is generated if the draw framebuffer has no
         attachments and no enabled, texture-backed pixel local storage planes.
 
+      * INVALID_OPERATION is generated if, for any enabled pixel local storage
+        backing texture, either of the following are true:
+
+          TEXTURE_BASE_LEVEL > PIXEL_LOCAL_TEXTURE_LEVEL_ANGLE
+          TEXTURE_MAX_LEVEL < PIXEL_LOCAL_TEXTURE_LEVEL_ANGLE
+
       * INVALID_OPERATION is generated if a single texture slice is bound to
         more than one active pixel local storage plane.
 
