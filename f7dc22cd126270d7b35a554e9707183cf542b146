@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e78748_e77686aa",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T15:44:23Z",
+      "side": 1,
+      "message": "Better use a runtime ANGLE feature IMO. Then we can for example add configs to some test suites to test this. If you need to pass the renderer to the CommandBatch functions instead of device, that\u0027s fine.",
+      "revId": "f7dc22cd126270d7b35a554e9707183cf542b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df31763_7183e9b2",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T15:44:23Z",
+      "side": 1,
+      "message": "No need for an extra function, just do this inside `initFence` automatically?",
+      "revId": "f7dc22cd126270d7b35a554e9707183cf542b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e04c75_57f750c7",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T15:44:23Z",
+      "side": 1,
+      "message": "Instead of all these duplicates, you can have the original functions do something like this at the top, and use `fence` like they use `mFence` right now, or something along these lines (like taking `mExternalFence` into account too):\n\n```\n    SharedFence *fence \u003d mExtraSubmitFence ? \u0026mExtraSubmitFence : \u0026mFence;\n```",
+      "revId": "f7dc22cd126270d7b35a554e9707183cf542b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826481b5_1782e63b",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T15:44:23Z",
+      "side": 1,
+      "message": "The CL description says extra fence is only used when an external fence exists, but it looks like it\u0027s unconditionally used in this case?",
+      "revId": "f7dc22cd126270d7b35a554e9707183cf542b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
