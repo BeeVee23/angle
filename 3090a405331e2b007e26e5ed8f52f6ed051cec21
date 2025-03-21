@@ -63,6 +63,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70c46a7_fece18ea",
+        "filename": "src/libANGLE/Framebuffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-21T17:30:33Z",
+      "side": 1,
+      "message": "Because default sysem FB only have one color attachment, so index is always 0. The previous subject/observer is used for all FBs, that is why it has to pass index even though it is not needed.",
+      "parentUuid": "8559137f_dda0c556",
+      "revId": "3090a405331e2b007e26e5ed8f52f6ed051cec21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f8f5450_9539a5d4",
@@ -80,6 +98,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8148bd1b_3230bd98",
+        "filename": "src/libANGLE/Surface.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-21T17:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f8f5450_9539a5d4",
+      "revId": "3090a405331e2b007e26e5ed8f52f6ed051cec21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db540f12_a0ddedf7",
@@ -93,6 +129,24 @@
       "writtenOn": "2025-03-21T15:34:10Z",
       "side": 1,
       "message": "```suggestion\n    rx::SurfaceSwapFeedback feedback;\n```",
+      "revId": "3090a405331e2b007e26e5ed8f52f6ed051cec21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34997f04_58087668",
+        "filename": "src/libANGLE/Surface.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-21T17:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db540f12_a0ddedf7",
       "revId": "3090a405331e2b007e26e5ed8f52f6ed051cec21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
