@@ -102,11 +102,15 @@ class CommandBatch final : angle::NonCopyable
     const PrimaryCommandBuffer &getPrimaryCommands() const;
     const SharedExternalFence &getExternalFence();
 
+    // If the compilation flag for extra submit fence is enabled, the submit fence object in the
+    // batch will be used. Otherwise, it will return the result for the general/external fences.
+    VkResult initSubmitFenceIfEnabled(Renderer *renderer, FenceRecycler *recycler);
     bool hasFence() const;
-    VkFence getFenceHandle() const;
-    VkResult getFenceStatus(VkDevice device) const;
-    VkResult waitFence(VkDevice device, uint64_t timeout) const;
-    VkResult waitFenceUnlocked(VkDevice device,
+    bool hasSubmitFence(Renderer *renderer) const;
+    VkFence getFenceHandle(Renderer *renderer) const;
+    VkResult getFenceStatus(Renderer *renderer) const;
+    VkResult waitFence(Renderer *renderer, uint64_t timeout) const;
+    VkResult waitFenceUnlocked(Renderer *renderer,
                                uint64_t timeout,
                                std::unique_lock<angle::SimpleMutex> *lock) const;
 
@@ -119,6 +123,9 @@ class CommandBatch final : angle::NonCopyable
     SecondaryCommandBufferCollector mSecondaryCommands;
     SharedFence mFence;
     SharedExternalFence mExternalFence;
+
+    // Extra submit fence to be used in case the corresponding compilation flag is enabled.
+    SharedFence mExtraSubmitFence;
 };
 using CommandBatchQueue = angle::FixedQueue<CommandBatch>;
 
