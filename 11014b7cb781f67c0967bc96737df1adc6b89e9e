@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6ec9be_5405cdef",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 2640,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-21T13:44:26Z",
+      "side": 1,
+      "message": "Should say layer index",
+      "range": {
+        "startLine": 2639,
+        "startChar": 0,
+        "endLine": 2640,
+        "endChar": 58
+      },
+      "revId": "11014b7cb781f67c0967bc96737df1adc6b89e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f61c0e2f_d04a8d1e",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5550,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-21T13:44:26Z",
+      "side": 1,
+      "message": "extra word?",
+      "range": {
+        "startLine": 5550,
+        "startChar": 35,
+        "endLine": 5550,
+        "endChar": 40
+      },
+      "revId": "11014b7cb781f67c0967bc96737df1adc6b89e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
