@@ -88,6 +88,24 @@
       "parentUuid": "ce5ef37c_8023a5b5",
       "revId": "aed153a06277a9ebea9a1ef4484a8b623b4d433c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a73b20d_2441e3c3",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8374,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-03-21T02:24:40Z",
+      "side": 1,
+      "message": "sorry, it seems that recreating the image will occur when flush, I will take this consideration soon, thank you.",
+      "parentUuid": "ce5ef37c_8023a5b5",
+      "revId": "aed153a06277a9ebea9a1ef4484a8b623b4d433c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
