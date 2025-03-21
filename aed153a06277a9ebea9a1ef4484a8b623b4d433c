@@ -34,6 +34,24 @@
       "parentUuid": "01e083e9_97183a23",
       "revId": "aed153a06277a9ebea9a1ef4484a8b623b4d433c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99986aa5_9d8bd7d0",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8374,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T02:19:36Z",
+      "side": 1,
+      "message": "I\u0027d expect `glBindImageTexture` to be after the draw. That\u0027s what triggers recreating the image on the next dispatch.",
+      "parentUuid": "8f5c617a_b0804a41",
+      "revId": "aed153a06277a9ebea9a1ef4484a8b623b4d433c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
