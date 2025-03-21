@@ -2612,6 +2612,21 @@ bool ValidateBeginPixelLocalStorageANGLE(const Context *context,
             ASSERT(planeImageIdx.getLayerCount() == 1);
             ASSERT(planeImageIdx.getLevelIndex() >= 0);
 
+            //  INVALID_OPERATION is generated if, for any enabled pixel local storage backing
+            //  texture, either of the following are true:
+            //
+            //     GL_TEXTURE_BASE_LEVEL > PIXEL_LOCAL_TEXTURE_LEVEL_ANGLE
+            //     GL_TEXTURE_MAX_LEVEL < PIXEL_LOCAL_TEXTURE_LEVEL_ANGLE
+            //
+            const Texture *const backingTexture = plane.getBackingTexture(context);
+            if (static_cast<GLint>(backingTexture->getBaseLevel()) >
+                    planeImageIdx.getLevelIndex() ||
+                static_cast<GLint>(backingTexture->getMaxLevel()) < planeImageIdx.getLevelIndex())
+            {
+                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kPLSLevelIndexOutOfRange);
+                return false;
+            }
+
             // INVALID_OPERATION is generated if a single texture slice is bound to more than one
             // active pixel local storage plane.
             for (GLsizei j = i + 1; j < n; ++j)
