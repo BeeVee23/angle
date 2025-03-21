@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28837830_4f2d464f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T14:33:36Z",
+      "side": 1,
+      "message": "This looks awesome! Thank you Geoff!",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24ae457_273f483a",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T14:33:36Z",
+      "side": 1,
+      "message": "For the scope of this CL, I think we could just assert `plane.isActive()` and change the range of the loop below.",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "882eb628_ca5b158d",
@@ -20,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4144d489_930141e8",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T14:33:36Z",
+      "side": 1,
+      "message": "The `isActive` field is kind of obsolete now that we changed the spec to require PLS planes to be tightly packed. Now, it\u0027s just the first N planes that are active:\n\n```\nfor (int i \u003d 0; i \u003c glState.getPixelLocalStorageActivePlanes(); ++i)\n{\n    PixelLocalStoragePlane \u0026plane : pls-\u003egetPlane(i);\n    ...\n}\n```",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "916380d8_eb24a4e9",
         "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
         "patchSetId": 3
@@ -31,6 +82,92 @@
       "writtenOn": "2025-03-21T13:51:00Z",
       "side": 1,
       "message": "What would happen in non-WebGL mode? If the PLS extension spec disallows feedback loops in general, validation and tests should match that.",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959499b9_0d2e6590",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4400,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T14:33:36Z",
+      "side": 1,
+      "message": "Right, the extension was written solely with WebGL in mind, so all the other robust/WebGL-style constraints are just validated directly in `PixelLocalStorageWebGLValidationTest`",
+      "parentUuid": "916380d8_eb24a4e9",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9d86fd_308e071b",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6188,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T14:33:36Z",
+      "side": 1,
+      "message": "We also get to delete this comment!!! 🪓🪓🪓",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92029383_0d00471b",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6446,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T14:33:36Z",
+      "side": 1,
+      "message": "Could we attach a fourth texture that does not become active, and validate that it does not generate a feedback loop error?",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c9e6c8_79c244e5",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6461,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T14:33:36Z",
+      "side": 1,
+      "message": "If I understand the spec correctly, if we rerun the test with the PLS planes attached at level 1, and the `GL_TEXTURE_MAX_LEVEL` at 0, it will not generate an error either right? Could we try both scenarios?",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b141fe59_7287fb7d",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6473,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T14:33:36Z",
+      "side": 1,
+      "message": "Is it worth a quick check on `GL_TEXTURE_2D_ARRAY` as well?",
       "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
