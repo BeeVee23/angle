@@ -157,6 +157,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2a50e87_fdeaab2a",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6461,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-21T14:42:34Z",
+      "side": 1,
+      "message": "Wait, this might have uncovered a bug in the shader image implementation of PLS.\n\nIf we attach a PLS plane outside the range `GL_TEXTURE_BASE_LEVEL..GL_TEXTURE_MAX_LEVEL`, will `imageLoad`/`imageStore` fail? If this is the case, then we probably just need to fail if the texture IDs collide, and not check levels at all. (Then later I can add extra validation to make `glBeginPixelLocalStorageANGLE` fail when a PLS level index is out of range.)\n\n@lexa.knyazev@gmail.com I remember you talking about this before. Is this what you meant?",
+      "parentUuid": "40c9e6c8_79c244e5",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b141fe59_7287fb7d",
         "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
         "patchSetId": 3
