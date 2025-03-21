@@ -52,6 +52,24 @@
       "parentUuid": "8f5c617a_b0804a41",
       "revId": "aed153a06277a9ebea9a1ef4484a8b623b4d433c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5ef37c_8023a5b5",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8374,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-03-21T02:22:27Z",
+      "side": 1,
+      "message": "Hi, if glBindImageTexture is execute behind draw, mImageUsageFlags will not have VK_IMAGE_USAGE_STORAGE_BIT in this patch, because we will check if hasBeenBoundAsImage",
+      "parentUuid": "99986aa5_9d8bd7d0",
+      "revId": "aed153a06277a9ebea9a1ef4484a8b623b4d433c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
