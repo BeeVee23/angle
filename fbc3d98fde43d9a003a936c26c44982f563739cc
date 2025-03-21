@@ -34,6 +34,24 @@
       "parentUuid": "d0cd291c_2f4bd4c5",
       "revId": "fbc3d98fde43d9a003a936c26c44982f563739cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01148dc_4ddf9021",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2822,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T14:45:52Z",
+      "side": 1,
+      "message": "Acknowledged, it\u0027s not a big deal.\n\nThe difference IMO is that ANI is not _expected_ to run more than N times. So a capped loop plus for example returning some failure if the cap is reached makes sense. Looping a million times to do ANI doesn\u0027t make sense, right? `while (true)` makes it look like the ANI attempts can be infinite.\n\nAs to the code snippet you posted, it\u0027s a `while (true)` because there is no good cap for the depth of the access chain; you can have a shader that does `a[0][0][0][0]...[0]` as long as it wants.",
+      "parentUuid": "19198f4d_67b2ee08",
+      "revId": "fbc3d98fde43d9a003a936c26c44982f563739cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
