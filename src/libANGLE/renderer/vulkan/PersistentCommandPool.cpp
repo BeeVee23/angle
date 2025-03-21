@@ -19,7 +19,7 @@ PersistentCommandPool::PersistentCommandPool() {}
 
 PersistentCommandPool::~PersistentCommandPool()
 {
-    ASSERT(!mCommandPool.valid() && mFreeBuffers.empty());
+    ASSERT(!mCommandPool.valid() && mFreeBuffers.empty() && mFreeBuffersNeedReset.empty());
 }
 
 angle::Result PersistentCommandPool::init(ErrorContext *context,
@@ -66,12 +66,25 @@ void PersistentCommandPool::destroy(VkDevice device)
         mFreeBuffers.pop_back();
     }
 
+    while (!mFreeBuffersNeedReset.empty())
+    {
+        mFreeBuffersNeedReset.back().destroy(device, mCommandPool);
+        mFreeBuffersNeedReset.pop_back();
+    }
+
     mCommandPool.destroy(device);
 }
 
 angle::Result PersistentCommandPool::allocate(ErrorContext *context,
                                               PrimaryCommandBuffer *commandBufferOut)
 {
+    while (!mFreeBuffersNeedReset.empty())
+    {
+        mFreeBuffersNeedReset.front().reset();
+        mFreeBuffers.emplace_back(std::move(mFreeBuffersNeedReset.front()));
+        mFreeBuffersNeedReset.pop_front();
+    }
+
     if (mFreeBuffers.empty())
     {
         ANGLE_TRY(allocateCommandBuffer(context));
@@ -86,11 +99,21 @@ angle::Result PersistentCommandPool::allocate(ErrorContext *context,
 
 angle::Result PersistentCommandPool::collect(ErrorContext *context, PrimaryCommandBuffer &&buffer)
 {
-    // VK_COMMAND_BUFFER_RESET_RELEASE_RESOURCES_BIT NOT set, The CommandBuffer
-    // can still hold the memory resource
-    ANGLE_VK_TRY(context, buffer.reset());
-
-    mFreeBuffers.emplace_back(std::move(buffer));
+    // If asyncGarbageCleanup not enabled, this call must come from GL thread, so do reset now.
+    // Otherwise we only reset if asyncCommandBufferReset is enabled, since this collect call could
+    // come from async clean up thread.
+    if (!context->getFeatures().asyncGarbageCleanup.enabled ||
+        context->getFeatures().asyncCommandBufferReset.enabled)
+    {
+        // VK_COMMAND_BUFFER_RESET_RELEASE_RESOURCES_BIT NOT set, The CommandBuffer
+        // can still hold the memory resource
+        ANGLE_VK_TRY(context, buffer.reset());
+        mFreeBuffers.emplace_back(std::move(buffer));
+    }
+    else
+    {
+        mFreeBuffersNeedReset.emplace_back(std::move(buffer));
+    }
     return angle::Result::Continue;
 }
 

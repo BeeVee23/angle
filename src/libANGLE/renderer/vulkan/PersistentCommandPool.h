@@ -40,7 +40,10 @@ class PersistentCommandPool final
   private:
     angle::Result allocateCommandBuffer(ErrorContext *context);
 
+    // command buffers that are free and ready to use
     std::deque<PrimaryCommandBuffer> mFreeBuffers;
+    // command buffers that are free but needs reset before use
+    std::deque<PrimaryCommandBuffer> mFreeBuffersNeedReset;
 
     CommandPool mCommandPool;
 
