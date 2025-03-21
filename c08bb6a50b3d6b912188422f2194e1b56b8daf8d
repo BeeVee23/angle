@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e0bb0a8_f8cabf43",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8389,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T14:19:09Z",
+      "side": 1,
+      "message": "FYI, we have a simpler way to do this:\n\n```suggestion\n    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::yellow);\n```",
+      "range": {
+        "startLine": 8385,
+        "startChar": 0,
+        "endLine": 8389,
+        "endChar": 30
+      },
+      "revId": "c08bb6a50b3d6b912188422f2194e1b56b8daf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf07789_4cbddf9f",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8449,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T14:19:09Z",
+      "side": 1,
+      "message": "Thanks for the test. What I was hoping for was a test with this modification:\n\n```suggestion\n    GLTexture target2;\n    createEGLImageTargetTextureStorage(image, GL_TEXTURE_2D, target2, nullptr);\n\n```\n\nThat means the compute shader writes to texture1, then the results are read through texture2. The current test rewrites to texture2, so we couldn\u0027t tell that the write through texture1 made it to the image or not.",
+      "range": {
+        "startLine": 8428,
+        "startChar": 0,
+        "endLine": 8449,
+        "endChar": 0
+      },
+      "revId": "c08bb6a50b3d6b912188422f2194e1b56b8daf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

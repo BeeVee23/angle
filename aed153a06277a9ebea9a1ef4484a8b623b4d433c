@@ -124,6 +124,24 @@
       "parentUuid": "3a73b20d_2441e3c3",
       "revId": "aed153a06277a9ebea9a1ef4484a8b623b4d433c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0acaf3ae_bd4269ae",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8374,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T14:19:09Z",
+      "side": 1,
+      "message": "Thanks, commented on the test.",
+      "parentUuid": "0ba97523_7afb89f7",
+      "revId": "aed153a06277a9ebea9a1ef4484a8b623b4d433c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
