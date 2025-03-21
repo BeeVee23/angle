@@ -88,6 +88,24 @@
       "parentUuid": "3d3a3954_95fb01df",
       "revId": "d668a13c04712ca4da7d2892cd3fba32cdd30887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf407515_fe2faacb",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 14787,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-21T14:03:41Z",
+      "side": 1,
+      "message": "Ack, I\u0027m going to skip it for swiftshader for now",
+      "parentUuid": "541c0e92_3ad4bfd1",
+      "revId": "d668a13c04712ca4da7d2892cd3fba32cdd30887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
