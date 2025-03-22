@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b37efd_72d204b0",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-22T00:28:05Z",
+      "side": 1,
+      "message": "Updated. `initFence()` now initializes the fence to be used.",
+      "parentUuid": "03b0b5a9_7c14476d",
+      "revId": "f7dc22cd126270d7b35a554e9707183cf542b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63e04c75_57f750c7",
