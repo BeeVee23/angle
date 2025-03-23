@@ -60,6 +60,30 @@
       ],
       "revId": "7bf10a1c295e788b0949989ec1b573328d6678d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69f86a8_9e05fe04",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 50
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-23T01:04:29Z",
+      "side": 1,
+      "message": "\u003e It appears you want to take a snapshot of mWidth/mHeight with the lock.\n\nThe lock is not for that.\n\nIt is to protect individual `mWidth` and `mHeight` writes from one thread and reads from other threads. Doing so on non atomic variables without a mutex is undefined behavior.\n\nThe `mWidth` and `mHeight` members declared in the base `SurfaceVk` class and are used in many places. I did not want to make them atomic just because of this case. Surface resizing is rare and size query is also not expected to be called frequently, so for simplicity I just used a mutex.\n\nOther reason for the mutex is to synchronize assigning `mSizeState` to `SurfaceSizeState::Resolved`. The acquire memory order of the mutex lock will prevent this relaxed atomic assignment to be moved before the lock. So when other thread reads `mSizeState \u003d\u003d SurfaceSizeState::Resolved`, the mutex will be already locked, preventing read old `mWidth` and `mHeight` values. I guess, such race is probably unlikely, but do not see why it should exist either.\n\nIf use atomic variable(s) for width and height instead of the mutex, we need to use acquire/release memory ordering on `mSizeState` to guarantee that we do not read old values after checking that `mSizeState \u003d\u003d SurfaceSizeState::Resolved`.\n\nAlso, there was a bug in the next CL, where `mWidth` and `mHeight` [were accessed without the mutex lock](https://chromium-review.googlesource.com/c/angle/angle/+/6348739/28..29/src/libANGLE/renderer/vulkan/SurfaceVk.cpp#b3261) in the `getUserExtentsImpl()`. In this case, both members are accessed as a snapshot. I do not think that it is necessary in that case (because currently caller only uses one of the dimensions from `getUserExtentsImpl()`), but it is better to be safe for future changes, when we might forget about this race.\n\nIMO, using mutex is simpler than fiddling with atomics and especially with bit operations. Considering that mutex lock is not expected to be taken often.\n\nIn the future change, there is possibility to extend `mSizeMutex` scope starting from `queryAndAdjustSurfaceCaps()` and until ANI result is processed. This is to fix the race ([described here](https://chromium-review.googlesource.com/c/angle/angle/+/6300645/37..51/src/libANGLE/renderer/vulkan/SurfaceVk.cpp#2314)), when other thread might see surface sizes that surface never had from the POV of the current thread.\n\nI know, we still can\u0027t fix the race reading width before resize and height after resize. But this is the EGL API design flaw. IMO, we should not introduce more races because of that.",
+      "parentUuid": "1eb46e1a_0f614069",
+      "range": {
+        "startLine": 2085,
+        "startChar": 8,
+        "endLine": 2087,
+        "endChar": 51
+      },
+      "revId": "7bf10a1c295e788b0949989ec1b573328d6678d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
