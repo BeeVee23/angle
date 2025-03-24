@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698b2500_f3c666e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-24T15:50:00Z",
+      "side": 1,
+      "message": "Could you please find a test suite that result in external fences being used, and add a test config to enable this feature?",
+      "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9779f0f0_84735d10",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-24T15:50:00Z",
+      "side": 1,
+      "message": "nit: No longer a compilation flag!",
+      "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1610cc53_368deeea",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-24T15:50:00Z",
+      "side": 1,
+      "message": "If I\u0027m not mistaken, before this change `mFence` is not set if `mExternalFence` is set, right? In that case, you don\u0027t need `mExtraSubmitFence`, you can just use `mFence` together with `mExternalFence`.\n\nSo the decisions in most places becomes something like \"Prioritize `mExternalFence` if it\u0027s valid and !enableExtraSubmitFence\", or if appropriate \"Prioritze `mFence` if it\u0027s valid\".",
+      "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52b15c0_08a26e62",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-24T15:50:00Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
