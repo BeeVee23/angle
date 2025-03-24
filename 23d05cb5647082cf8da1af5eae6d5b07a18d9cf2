@@ -16,6 +16,24 @@
       "message": "@syoussefi@chromium.org\n\nMy new test failed: https://ci.chromium.org/ui/p/angle/builders/try/linux-test/26528/overview\n\nTest calls resize 2 times. The first resize was OK, the second failed - ignored the window resize. Maybe there is still some race conditions in the `X11Window`.",
       "revId": "23d05cb5647082cf8da1af5eae6d5b07a18d9cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25819fb_8b838b95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-24T15:08:12Z",
+      "side": 1,
+      "message": "The change itself LGTM, but FYI I\u0027ve been waiting to see how the X11 issue plays out. I had asked someone to check if this affects real apps when the window gets hidden or not (to know whether we can live with a corner case bug exposed by your test, or whether this is a blocking issue), so the CL is just waiting for experiments for now.",
+      "parentUuid": "792d8a34_afc4ada0",
+      "revId": "23d05cb5647082cf8da1af5eae6d5b07a18d9cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
