@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c730d3a_df9752ed",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-24T15:32:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be done only if `respecifyImageStorage` is called due to glGenerateMipmap? Otherwise we\u0027re adding all the mips even if the reason for respecify was something else.\n\nLike, say the texture had only level 0 and attached to EGL image, then it\u0027s redefined with `glTexImage2D`. If I\u0027m not mistaken, then we\u0027d add all the mip levels here when recreating the image, but we shouldn\u0027t.\n\nIf you take any of the existing tests that hit this path, you should be able to find one that does the above, and verify with a debugger / printf that before the change only a single level is allocated for the new image and multiple levels after the change.\n\nI\u0027m not sure if there\u0027s a way to actually write a test that would fail if that happens. If you can verify that this is indeed overallocating, we can easily fix it by adding an `enum class RespecifyImageReason` parameter to this function and tell it that the reason is generate mipmaps and only check this in that case.",
+      "revId": "2eafe0cbdb5ac9d72a716e02644c0c4a39e79ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac2a135_166b4c5f",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-24T15:32:52Z",
+      "side": 1,
+      "message": "```suggestion\n    // Respecify the image if it\u0027s changed in usage, not full-mip, or if any of its levels are\n```",
+      "revId": "2eafe0cbdb5ac9d72a716e02644c0c4a39e79ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
