@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14c3167d_cc392f88",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-24T18:21:49Z",
+      "side": 1,
+      "message": "nit: make it more readable by change if statement to positive condition:\nif(batch.getExternalFence()){...} else{...}",
+      "range": {
+        "startLine": 1031,
+        "startChar": 8,
+        "endLine": 1031,
+        "endChar": 37
+      },
+      "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9779f0f0_84735d10",
         "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
         "patchSetId": 10
@@ -48,6 +71,24 @@
       "writtenOn": "2025-03-24T15:50:00Z",
       "side": 1,
       "message": "If I\u0027m not mistaken, before this change `mFence` is not set if `mExternalFence` is set, right? In that case, you don\u0027t need `mExtraSubmitFence`, you can just use `mFence` together with `mExternalFence`.\n\nSo the decisions in most places becomes something like \"Prioritize `mExternalFence` if it\u0027s valid and !enableExtraSubmitFence\", or if appropriate \"Prioritze `mFence` if it\u0027s valid\".",
+      "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45fd672a_6505d63f",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-24T18:21:49Z",
+      "side": 1,
+      "message": "+1. The difefrence here really is to allow mFence and mExternalFence both being valid when flag is true, I think.",
+      "parentUuid": "1610cc53_368deeea",
       "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
