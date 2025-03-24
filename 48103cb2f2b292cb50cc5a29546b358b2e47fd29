@@ -93,6 +93,30 @@
       },
       "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19f75db_8cbfcbc8",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T17:22:51Z",
+      "side": 1,
+      "message": "\u003e And also call `onStateChange(angle::SubjectMessage::SurfaceChanged);` when swapchain is invalidated. \n\nLooks like sending `angle::SubjectMessage::SurfaceChanged` is not enough. It only causes `mState.setDrawFramebufferBindingDirty();`.\n\nHowever, if udate `angle::SubjectMessage::SurfaceChanged` like this:\n```\n// This can be triggered by external changes to the default framebuffer.\nif (message \u003d\u003d angle::SubjectMessage::SurfaceChanged)\n{\n    mDirtyBits.set(DIRTY_BIT_COLOR_BUFFER_CONTENTS_0);\n    onStateChange(angle::SubjectMessage::SurfaceChanged);\n    onStateChange(angle::SubjectMessage::DirtyBitsFlagged);\n    return;\n}\n```\n\nThen sending single `angle::SubjectMessage::SurfaceChanged` is enough. This make unnecessary `context-\u003eonSwapChainImageChanged()` in case of swapchain recreate.\n\nI will test more to see if there are other problems.",
+      "parentUuid": "cb47211d_cb63c323",
+      "range": {
+        "startLine": 2775,
+        "startChar": 52,
+        "endLine": 2775,
+        "endChar": 59
+      },
+      "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
