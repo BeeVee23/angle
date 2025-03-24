@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee86c92_86b02b84",
+        "filename": "src/libANGLE/renderer/d3d/SurfaceD3D.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T15:21:03Z",
+      "side": 1,
+      "message": "It seems that other back-ends do not set this to `false`. Maybe you forget to remove this?",
+      "range": {
+        "startLine": 356,
+        "startChar": 4,
+        "endLine": 356,
+        "endChar": 44
+      },
+      "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c110e44f_2b5dea9b",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T15:21:03Z",
+      "side": 1,
+      "message": "We still need to provide `SurfaceSwapFeedback` and set `swapChainImageChanged \u003d true` even when in shared present mode **at least to acquire** the first image and **to ensure swapchain is valid**.\n\nFor example, `mAcquireOperation.state \u003d\u003d ImageAcquireState::Ready` ASSERT will fail if add scissor into `EGLSingleBufferTest::drawAndSwap()` method of `EGLSingleBufferTest.MutableRenderBuffer` test.\n\nNo problems without the scissor is that `glClear()` causes  `\u0016\u0016\u0016SurfaceVk::onSubjectStateChange()` call: `FramebufferVk::clearImpl()` -\u003e `restageDeferredClearsImpl()` -\u003e `ImageHelper::appendSubresourceUpdate()` -\u003e `\u0016onStateChange(angle::SubjectMessage::SubjectChanged)` -\u003e `\u0016\u0016\u0016SurfaceVk::onSubjectStateChange()` -\u003e `Surface::onSubjectStateChange()` -\u003e `onStateChange(angle::SubjectMessage::ContentsChanged)` -\u003e `Framebuffer::onSubjectStateChange()` -\u003e bellow code:\n```\n// This can be triggered by SubImage calls for Textures.\nif (message \u003d\u003d angle::SubjectMessage::ContentsChanged)\n{\n    mDirtyBits.set(DIRTY_BIT_COLOR_BUFFER_CONTENTS_0 + index);\n    onStateChange(angle::SubjectMessage::DirtyBitsFlagged);\n    return;\n}\n```\n\nThe above will happen each frame that starts with clear, which is a common case. And I think should be also addressed in a separate CL.\n\nAnother place is:\n```\n// If no updates left, release the staging buffers to save memory.\nif (mSubresourceUpdates.empty())\n{\n    ASSERT(mTotalStagedBufferUpdateSize \u003d\u003d 0);\n    onStateChange(angle::SubjectMessage::InitializationComplete);\n}\n```\n\nThe above happens **single** time for each acquired image if only do full transparent black clear (without scissor) and swap. Other times, `\u0016flushStagedUpdates()` early exits because dropping same clear.\n\nHowever, if do full transparent black clear, then draw and swap - then message alternates on each swap for each swapchain image. For example, first 3 swaps - has `\u0016InitializationComplete` message, next 3 swaps - no message (same color), next 3 swaps - again has message. This is strange and looks like a bug somewhere.\n\nMy future CL will update `checkForOutOfDateSwapchain()` so it will no longer call recreate swapcahin, but only invalidate the swapchain. This is done to allow surface size change after swap and before ANI (like native GLES drivers on Android). But even in this CL there is a potential problem of using invalid swapchain in case if `recreateSwapchain()` fails.\n\nFailing swap call will skip\n```\n    if (feedback.swapChainImageChanged)\n    {\n        context-\u003eonSwapChainImageChanged();\n    }\n```\ncheck and `onSwapChainImageChanged()` call.\n\nIMO the above is a big problem. We must always call `context-\u003eonSwapChainImageChanged()` if `deferAcquireNextImage()` was also called.\n\nAlso, my future CL will call `deferAcquireNextImage()` and `invalidateSwapchain()` in case of present failure to be able to possibly recover from the error (I implemented this, because SURFACE_LOST really may happen on Android, which fixed by swapchain recreate).\n\nThe [patchset 6](https://chromium-review.googlesource.com/c/angle/angle/+/6319893/5/src/libANGLE/renderer/vulkan/SurfaceVk.cpp#2715) did not have any of these problems. However, it was \"wrong\" to implement it this way. But despite it was the \"wrong way\", it did not have the copy-paste logic and problems described here, while the \"right way\" approach has multiple problems. This is ironic.\n\nI think that we can fix most problems by replacing `SurfaceSwapFeedback::swapChainImageChanged` with virtual method. `gl::Context` will implement this interface. This way there will be no direct call to the `gl::Context` but through the abstract class. However, we still need to pass `SurfaceSwapFeedback` into `flush()` and `finish()`...",
+      "range": {
+        "startLine": 2775,
+        "startChar": 52,
+        "endLine": 2775,
+        "endChar": 59
+      },
+      "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

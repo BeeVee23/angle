@@ -69,6 +69,24 @@
       "parentUuid": "8310b745_6a1f6dcf",
       "revId": "98d4a537d284d9d12cccc48eb03b0a3149aa34c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bdaa53_ad81fb5a",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T15:21:03Z",
+      "side": 0,
+      "message": "\u003e The defered ANI adds this exact message for every swap, so should have taken care of the needs (i.e, this message is now reduandent).\n\nThanks. I was always thinking this, but did not find the time to investigate.",
+      "parentUuid": "c8732c2f_97d167fa",
+      "revId": "98d4a537d284d9d12cccc48eb03b0a3149aa34c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
