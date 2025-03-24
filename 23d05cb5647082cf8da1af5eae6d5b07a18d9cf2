@@ -34,6 +34,24 @@
       "parentUuid": "792d8a34_afc4ada0",
       "revId": "23d05cb5647082cf8da1af5eae6d5b07a18d9cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896611b2_68527fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T16:05:15Z",
+      "side": 1,
+      "message": "The failure is not related to the invisible window problem. Failed test: `EGLSurfaceTest.ResizeLargeWindow/ES2_OpenGL_NoFixture` - window is visible.\n\nAnd this issue is not new to this CL and previous CLs. It is the tests that are new.",
+      "parentUuid": "d25819fb_8b838b95",
+      "revId": "23d05cb5647082cf8da1af5eae6d5b07a18d9cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
