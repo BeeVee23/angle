@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5be1bd_7acef67d",
+        "filename": "src/libANGLE/renderer/d3d/SurfaceD3D.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T19:03:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "42040ee9_49125de9",
+      "range": {
+        "startLine": 356,
+        "startChar": 4,
+        "endLine": 356,
+        "endChar": 44
+      },
+      "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c110e44f_2b5dea9b",
@@ -229,6 +253,30 @@
       "side": 1,
       "message": "Thanks Igor for detailed investigation. Yes please do prepare a CL and land it.",
       "parentUuid": "112fd311_09e1f9dc",
+      "range": {
+        "startLine": 2775,
+        "startChar": 52,
+        "endLine": 2775,
+        "endChar": 59
+      },
+      "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa6f056_79eac884",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T19:03:17Z",
+      "side": 1,
+      "message": "\u003e Thanks Igor for detailed investigation. Yes please do prepare a CL and land it.\n\nWill try to prepare it tomorrow (already 9PM at my location). Hope without surprises.",
+      "parentUuid": "da79924d_7234b852",
       "range": {
         "startLine": 2775,
         "startChar": 52,
