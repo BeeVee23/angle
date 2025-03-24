@@ -16,6 +16,23 @@
       "message": "Needs a second reviewer",
       "revId": "cc6d4967d6cafb70a38016004280d3c646132db4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e408a0a8_ccd444a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1602492
+      },
+      "writtenOn": "2025-03-24T22:20:47Z",
+      "side": 1,
+      "message": "I don\u0027t seem to have permission to submit this CL, could someone do this on my behalf?  Thanks!",
+      "revId": "cc6d4967d6cafb70a38016004280d3c646132db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
