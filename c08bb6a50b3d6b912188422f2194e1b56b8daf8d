@@ -69,6 +69,30 @@
       },
       "revId": "c08bb6a50b3d6b912188422f2194e1b56b8daf8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a49f45_0c8c0a45",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8449,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-24T14:51:10Z",
+      "side": 1,
+      "message": "Yes, the reason is that `VK_IMAGE_USAGE_STORAGE_BIT` disables framebuffer compression, so we don\u0027t add it by default.\n\nLet\u0027s discuss this in offline.",
+      "parentUuid": "29e501fd_4d62caa3",
+      "range": {
+        "startLine": 8428,
+        "startChar": 0,
+        "endLine": 8449,
+        "endChar": 0
+      },
+      "revId": "c08bb6a50b3d6b912188422f2194e1b56b8daf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
