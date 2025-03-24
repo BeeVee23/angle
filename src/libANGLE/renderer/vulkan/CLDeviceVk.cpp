@@ -6,8 +6,8 @@
 // CLDeviceVk.cpp: Implements the class methods for CLDeviceVk.
 
 #include "libANGLE/renderer/vulkan/CLDeviceVk.h"
+#include "libANGLE/renderer/driver_utils.h"
 #include "libANGLE/renderer/vulkan/clspv_utils.h"
-#include "libANGLE/renderer/vulkan/vk_renderer.h"
 
 #include "libANGLE/renderer/cl_types.h"
 
@@ -112,16 +112,28 @@ CLDeviceVk::CLDeviceVk(const cl::Device &device, vk::Renderer *renderer)
         {cl::DeviceInfo::NativeVectorWidthInt, 1},
         {cl::DeviceInfo::NativeVectorWidthLong, 1},
         {cl::DeviceInfo::NativeVectorWidthFloat, 1},
-        {cl::DeviceInfo::NativeVectorWidthDouble, 1},
-        {cl::DeviceInfo::NativeVectorWidthHalf, 0},
+        {cl::DeviceInfo::NativeVectorWidthDouble,
+         mRenderer->getFeatures().supportsShaderFloat64.enabled
+             ? (IsSamsung(props.vendorID) ? 1 : 0)
+             : 0},
+        {cl::DeviceInfo::NativeVectorWidthHalf,
+         mRenderer->getFeatures().supportsShaderFloat16.enabled
+             ? (IsSamsung(props.vendorID) ? 2 : 0)
+             : 0},
         {cl::DeviceInfo::PartitionMaxSubDevices, 0},
+        {cl::DeviceInfo::PreferredVectorWidthChar, 4},
+        {cl::DeviceInfo::PreferredVectorWidthShort, 8},
         {cl::DeviceInfo::PreferredVectorWidthInt, 1},
         {cl::DeviceInfo::PreferredVectorWidthLong, 1},
-        {cl::DeviceInfo::PreferredVectorWidthChar, 4},
-        {cl::DeviceInfo::PreferredVectorWidthHalf, 0},
-        {cl::DeviceInfo::PreferredVectorWidthShort, 2},
         {cl::DeviceInfo::PreferredVectorWidthFloat, 1},
-        {cl::DeviceInfo::PreferredVectorWidthDouble, 0},
+        {cl::DeviceInfo::PreferredVectorWidthDouble,
+         mRenderer->getFeatures().supportsShaderFloat64.enabled
+             ? (IsSamsung(props.vendorID) ? 1 : 0)
+             : 0},
+        {cl::DeviceInfo::PreferredVectorWidthHalf,
+         mRenderer->getFeatures().supportsShaderFloat16.enabled
+             ? (IsSamsung(props.vendorID) ? 8 : 0)
+             : 0},
         {cl::DeviceInfo::PreferredLocalAtomicAlignment, 0},
         {cl::DeviceInfo::PreferredGlobalAtomicAlignment, 0},
         {cl::DeviceInfo::PreferredPlatformAtomicAlignment, 0},
