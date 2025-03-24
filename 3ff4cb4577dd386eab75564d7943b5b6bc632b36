@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfb528b_5f89c802",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-24T19:35:08Z",
+      "side": 1,
+      "message": "Added the config to `EGLSyncTest`.",
+      "parentUuid": "698b2500_f3c666e1",
+      "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14c3167d_cc392f88",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1769da90_f742ab59",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-24T19:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14c3167d_cc392f88",
+      "range": {
+        "startLine": 1031,
+        "startChar": 8,
+        "endLine": 1031,
+        "endChar": 37
+      },
+      "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9779f0f0_84735d10",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-03-24T15:50:00Z",
       "side": 1,
       "message": "nit: No longer a compilation flag!",
+      "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b6f580_696b2d20",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-24T19:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9779f0f0_84735d10",
       "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -93,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "075bdcbd_810ca683",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-24T19:35:08Z",
+      "side": 1,
+      "message": "True. I have now merged `mExtraSubmitFence` and `mFence`.",
+      "parentUuid": "45fd672a_6505d63f",
+      "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f52b15c0_08a26e62",
@@ -106,6 +184,24 @@
       "writtenOn": "2025-03-24T15:50:00Z",
       "side": 1,
       "message": "ditto",
+      "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada4c20c_b12028c5",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-24T19:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f52b15c0_08a26e62",
       "revId": "3ff4cb4577dd386eab75564d7943b5b6bc632b36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
