@@ -16,6 +16,24 @@
       "message": "Please look at comments in the original CL: https://chromium-review.googlesource.com/c/angle/angle/+/6319893\n\nAnd let\u0027s continue the discussion here.",
       "revId": "04adb15fe01b7c6f35522723da8fe38903cfcf79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1149131_3bcea810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-03-24T16:46:50Z",
+      "side": 1,
+      "message": "Since https://ci.chromium.org/ui/p/angle/builders/try/android-arm64-exp-test/220/overview passed here, I\u0027d like to land this.\nFixes can be done in the reland.\nAlso please trigger android-arm64-exp-test on the reland.",
+      "parentUuid": "f633ab5c_b718c965",
+      "revId": "04adb15fe01b7c6f35522723da8fe38903cfcf79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
