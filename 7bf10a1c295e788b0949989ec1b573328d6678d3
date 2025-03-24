@@ -108,6 +108,30 @@
       },
       "revId": "7bf10a1c295e788b0949989ec1b573328d6678d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfedea7c_1b424192",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 50
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T18:42:29Z",
+      "side": 1,
+      "message": "Thanks. I will try to write somthing.",
+      "parentUuid": "129a9858_f2f8cc34",
+      "range": {
+        "startLine": 2085,
+        "startChar": 8,
+        "endLine": 2087,
+        "endChar": 51
+      },
+      "revId": "7bf10a1c295e788b0949989ec1b573328d6678d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
