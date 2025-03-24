@@ -84,6 +84,30 @@
       },
       "revId": "7bf10a1c295e788b0949989ec1b573328d6678d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "129a9858_f2f8cc34",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 50
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-24T18:01:26Z",
+      "side": 1,
+      "message": "Thanks for explanation. It would be nice some of the explaination here is also exist in the comment to prevent other people ask the same question in future.",
+      "parentUuid": "b69f86a8_9e05fe04",
+      "range": {
+        "startLine": 2085,
+        "startChar": 8,
+        "endLine": 2087,
+        "endChar": 51
+      },
+      "revId": "7bf10a1c295e788b0949989ec1b573328d6678d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
