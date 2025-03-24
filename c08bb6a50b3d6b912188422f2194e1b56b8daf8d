@@ -45,6 +45,30 @@
       },
       "revId": "c08bb6a50b3d6b912188422f2194e1b56b8daf8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e501fd_4d62caa3",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8449,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-03-24T06:06:31Z",
+      "side": 1,
+      "message": "Hi, the test has been uploaded, but as you mentioned before, it will fail.\nPer my debug info, when texture is bound as gles texture image, VK_IMAGE_USAGE_STORAGE_BIT will be added, so the mImageUsageFlags will be different from usaged flag the image created, so angle will create a new vkImage and there will be a copy operation between them, so why don\u0027t we create the image at the beginning with a VK_IMAGE_USAGE_STORAGE_BIT usage flag? Are there any historical reasons or drawbacks, because copying image is also a performance-unfriendly operation and will lose the connection to EGL image.",
+      "parentUuid": "9cf07789_4cbddf9f",
+      "range": {
+        "startLine": 8428,
+        "startChar": 0,
+        "endLine": 8449,
+        "endChar": 0
+      },
+      "revId": "c08bb6a50b3d6b912188422f2194e1b56b8daf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
