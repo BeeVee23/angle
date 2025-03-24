@@ -117,6 +117,30 @@
       },
       "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9691ec8f_415f0f66",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T18:10:12Z",
+      "side": 1,
+      "message": "Found another problem.\n\n```\n    if (feedback.swapChainImageChanged)\n    {\n        context-\u003eonSwapChainImageChanged();\n    }\n```\n\nAbove will be skipped if `contextVk-\u003eonFramebufferBoundary(context);` fails.\n\nImportant part, once `deferAcquireNextImage()` was called, we must also invalidate dirty bits. To ensure this, `swapChainImageChanged` should be replaced with abstract `onSwapChainImageChanged()` method.",
+      "parentUuid": "c19f75db_8cbfcbc8",
+      "range": {
+        "startLine": 2775,
+        "startChar": 52,
+        "endLine": 2775,
+        "endChar": 59
+      },
+      "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
