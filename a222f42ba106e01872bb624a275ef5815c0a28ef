@@ -247,6 +247,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f49d7dea_7d5abc30",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6461,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-24T19:51:50Z",
+      "side": 1,
+      "message": "Ok https://chromium-review.googlesource.com/c/angle/angle/+/6382273 has landed now! Hopefully this is easy to rebase 😊",
+      "parentUuid": "c0c923ea_c9a3687b",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b141fe59_7287fb7d",
         "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
         "patchSetId": 3
