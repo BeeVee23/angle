@@ -70,6 +70,24 @@
       "parentUuid": "896611b2_68527fa5",
       "revId": "23d05cb5647082cf8da1af5eae6d5b07a18d9cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0106e7cd_6ab070df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T17:08:12Z",
+      "side": 1,
+      "message": "It depends on the platform. And I did not tested these tests with the feature disabled. I can only assume based on my current knowledge.\n\nWhat I can say is that enabling `perFrameWindowSizeQuery` can\u0027t make worse.\n\nThe problem is somewhere in the `X11Window`.\n\nWhat happened was:\n- we call `mOSWindow-\u003eresize(kWidths[i], kHeights[i]);`\n- then call `queryAndAdjustSurfaceCaps()` from `prepareSwapchainForAcquireNextImage()` during swap.\n- the `vkGetPhysicalDeviceSurfaceCapabilitiesKHR()` returned **old size** (as it was before the resize).\n- behavior is as if `perFrameWindowSizeQuery` is **disabled**.\n- then there was no present `OUT_OF_DATE`, however it is expected on NVIDIA X11 when Window is visible. So again, looks like window is not yet resized.\n\nSo it is looks like maybe we missing some synchronization in the `X11Window::resize(int width, int height)` or we just need to increase `kResizeWaitDelay` if this will happen often.\n\n\nI want to lend this CL. It is just for you information, that random failures are still possible. However, the reason maybe not the ANGLE but the not perfect test system.",
+      "parentUuid": "ef6a4522_d774b3f3",
+      "revId": "23d05cb5647082cf8da1af5eae6d5b07a18d9cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
