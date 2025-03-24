@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c20b426_7d91303f",
+        "filename": "util/fuchsia/ScenicWindow.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1602492
+      },
+      "writtenOn": "2025-03-24T20:12:41Z",
+      "side": 0,
+      "message": "Sorry missed removing this before sending for review.",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "1166eec4c0b125e9e945196acfc549983ef72b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
