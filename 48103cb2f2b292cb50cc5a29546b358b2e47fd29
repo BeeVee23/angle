@@ -69,6 +69,30 @@
       },
       "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb47211d_cb63c323",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T15:58:03Z",
+      "side": 1,
+      "message": "Current tests just use clear without draw. Suggest to use draw in all tests instead of just clear (unless test is testing staged updates or something).\n\nI also missed this:\n\u003e The FBO dirty bits should already set when createSwapChain is called (which will still send the message to all observers)\n\nI think that we may also fix this if skip `deferAcquireNextImage()` if there is no feedback provided. And also call `onStateChange(angle::SubjectMessage::SurfaceChanged);` when swapchain is invalidated. I will try this and see if this is enough.\n\nAnd what about `vkGetSwapchainStatusKHR()` call. It seems that if we skip `deferAcquireNextImage()` we will never (or rarely) reach this call.",
+      "parentUuid": "fc47a9e6_79a86d59",
+      "range": {
+        "startLine": 2775,
+        "startChar": 52,
+        "endLine": 2775,
+        "endChar": 59
+      },
+      "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
