@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45f3081_d2d43054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T19:06:28Z",
+      "side": 1,
+      "message": "Unresolved to prevent from landing util I prepare another CL that will remove `deferAcquireNextImage()` for the shared present mode:\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6319893/comment/c110e44f_2b5dea9b/",
+      "revId": "8e4579bd8eef40185720f118e93179491d726550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
