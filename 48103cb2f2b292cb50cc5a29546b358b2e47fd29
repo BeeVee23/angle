@@ -141,6 +141,30 @@
       },
       "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112fd311_09e1f9dc",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-24T18:37:49Z",
+      "side": 1,
+      "message": "\u003e And what about `vkGetSwapchainStatusKHR()` call. It seems that if we skip `deferAcquireNextImage()` we will never (or rarely) reach this call.\n\nIt seems that it is impossible to get to the `vkGetSwapchainStatusKHR()` call if skip `deferAcquireNextImage()` when `isSharedPresentMode()` is true.\n\nBut we still need to call `deferAcquireNextImage()` in case of swapchain recreate. Possible in case of `presentOutOfDate`.\n\nSince this CL already skipped `deferAcquireNextImage()` for shared present mode (which also skiped `perFrameWindowSizeQuery` checks) and by CL skips `perFrameWindowSizeQuery` checks, I think I can prepare CL that will skip `deferAcquireNextImage()` for the shared present mode and also remove `vkGetSwapchainStatusKHR()` part. After this, we can reland this CL wxcept with `bool swapChainImageChanged ` replaced with the abstract method (for better error handling).\n\nWhat dou you think, is it OK that I prepare this CL, since I already spend time investigating the code? Or we should keep `vkGetSwapchainStatusKHR()` part?",
+      "parentUuid": "9691ec8f_415f0f66",
+      "range": {
+        "startLine": 2775,
+        "startChar": 52,
+        "endLine": 2775,
+        "endChar": 59
+      },
+      "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
