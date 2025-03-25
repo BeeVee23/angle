@@ -2642,6 +2642,11 @@ void RenderPassCommandBufferHelper::finalizeColorImageLayout(
 
         updateImageLayoutAndBarrier(context, image, VK_IMAGE_ASPECT_COLOR_BIT, imageLayout,
                                     BarrierType::Event);
+
+        if (context->getRenderer()->getFeatures().useVkEventForImageBarrier.enabled)
+        {
+            image->setCurrentRefCountedEvent(context, &mRefCountedEvents);
+        }
     }
 
     if (!isResolveImage)
@@ -2815,6 +2820,11 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayout(Context *con
         updateImageLayoutAndBarrier(context, depthStencilImage, aspectFlags, imageLayout,
                                     barrierType);
     }
+
+    if (context->getRenderer()->getFeatures().useVkEventForImageBarrier.enabled)
+    {
+        depthStencilImage->setCurrentRefCountedEvent(context, &mRefCountedEvents);
+    }
 }
 
 void RenderPassCommandBufferHelper::finalizeDepthStencilResolveImageLayout(Context *context)
@@ -2834,6 +2844,11 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilResolveImageLayout(Conte
 
     updateImageLayoutAndBarrier(context, depthStencilResolveImage, aspectFlags, imageLayout,
                                 BarrierType::Event);
+
+    if (context->getRenderer()->getFeatures().useVkEventForImageBarrier.enabled)
+    {
+        depthStencilResolveImage->setCurrentRefCountedEvent(context, &mRefCountedEvents);
+    }
 
     // The resolve image can never be read-only.
     ASSERT(!depthStencilResolveImage->hasRenderPassUsageFlag(
