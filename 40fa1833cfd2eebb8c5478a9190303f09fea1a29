@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ee422ee_722af282",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-25T19:03:43Z",
+      "side": 1,
+      "message": "Made the condition into `needsOwnedFence`.",
+      "parentUuid": "cc78d337_1df5c732",
+      "range": {
+        "startLine": 901,
+        "startChar": 8,
+        "endLine": 904,
+        "endChar": 9
+      },
+      "revId": "40fa1833cfd2eebb8c5478a9190303f09fea1a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "196e1bfa_a35b36c3",
         "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
         "patchSetId": 13
