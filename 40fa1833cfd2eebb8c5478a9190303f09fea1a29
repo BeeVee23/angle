@@ -69,6 +69,30 @@
       },
       "revId": "40fa1833cfd2eebb8c5478a9190303f09fea1a29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96261af8_59fb4043",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-25T18:28:02Z",
+      "side": 1,
+      "message": "This would change the order of the fences; the external fence would be added to the extra submission.",
+      "parentUuid": "196e1bfa_a35b36c3",
+      "range": {
+        "startLine": 1005,
+        "startChar": 8,
+        "endLine": 1036,
+        "endChar": 9
+      },
+      "revId": "40fa1833cfd2eebb8c5478a9190303f09fea1a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
