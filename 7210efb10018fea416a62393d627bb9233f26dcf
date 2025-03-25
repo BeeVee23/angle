@@ -70,6 +70,24 @@
       "parentUuid": "5bbb8a68_10becab5",
       "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754213e0_fbc69e0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-03-25T23:03:26Z",
+      "side": 1,
+      "message": "So right now we blow away start/end frame if trigger is set:\n```\n    std::string captureTriggerFromEnv \u003d\n        GetEnvironmentVarOrUnCachedAndroidProperty(kTriggerVarName, kAndroidTrigger);\n    if (!captureTriggerFromEnv.empty())\n    {\n        mCaptureTrigger \u003d atoi(captureTriggerFromEnv.c_str());\n\n        // Using capture trigger, initialize frame range variables for MEC\n        resetCaptureStartEndFrames();\n    }\n```\n```\n    void resetCaptureStartEndFrames()\n    {\n        // If the trigger has been populated the frame range variables will be calculated\n        // based on the trigger value, so for now reset them to unreasonable values.\n        mCaptureStartFrame \u003d mCaptureEndFrame \u003d std::numeric_limits\u003cuint32_t\u003e::max();\n        INFO() \u003c\u003c \"Capture trigger detected, resetting capture start/end frame.\";\n    }\n```\nI\u0027m proposing, rather than that, look at the start frame.  If it is `1`, this is an indicator that the user wants to use `trigger` to stop capture.  If it is any other value, we keep the old behavior.\n\nIf we decide later that we want to skip frames at the beginning and capture an unknown number of frames, we can revisit.\n\nAlthough after I type that, I see we default to `mCaptureStartFrame(1)`, so that presents a challenge.  I normally set those to:\n```\nadb shell setprop debug.angle.capture.frame_start \u0027\"\"\u0027\nadb shell setprop debug.angle.capture.frame_end \u0027\"\"\u0027\n```\nSo maybe we require that.  If you want to use the old method, set your start frame to something other than `1`.\n\nI know this is a bit convoluted, so I don\u0027t mind doing this as a follow up.",
+      "parentUuid": "d6a2483b_de137424",
+      "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
