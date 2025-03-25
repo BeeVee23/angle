@@ -52,6 +52,24 @@
       "parentUuid": "2e841872_3a2e8732",
       "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a2483b_de137424",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-03-25T21:56:34Z",
+      "side": 1,
+      "message": "Then how do we know what the user wants when they trigger capture? It can be either:\n1. GL doesn\u0027t look at the starting frame and captures the number of frames specified by the trigger prior to it being set to 0. This is the current/old usage.\n2. GL looks at the starting frame and captures everything up until the point of trigger. Ignores the value of trigger prior to it being set to 0. This is the new usage.\n\nBoth options can\u0027t be specified on the same trigger variable. Or are you saying completely get rid of the old usage?",
+      "parentUuid": "5bbb8a68_10becab5",
+      "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
