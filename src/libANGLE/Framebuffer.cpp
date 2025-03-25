@@ -2179,6 +2179,8 @@ void Framebuffer::onSubjectStateChange(angle::SubjectIndex index, angle::Subject
         // This can be triggered by external changes to the default framebuffer.
         if (message == angle::SubjectMessage::SurfaceChanged)
         {
+            ASSERT(index == 0);
+            mDirtyBits.set(DIRTY_BIT_COLOR_BUFFER_CONTENTS_0);
             onStateChange(angle::SubjectMessage::SurfaceChanged);
             return;
         }

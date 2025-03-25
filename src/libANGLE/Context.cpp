@@ -9217,6 +9217,7 @@ void Context::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMess
                     mState.setReadFramebufferDirty();
                     break;
                 case angle::SubjectMessage::SurfaceChanged:
+                    mState.setReadFramebufferDirty();
                     mState.setReadFramebufferBindingDirty();
                     break;
                 default:
@@ -9233,7 +9234,9 @@ void Context::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMess
                     mStateCache.onDrawFramebufferChange(this);
                     break;
                 case angle::SubjectMessage::SurfaceChanged:
+                    mState.setDrawFramebufferDirty();
                     mState.setDrawFramebufferBindingDirty();
+                    mStateCache.onDrawFramebufferChange(this);
                     break;
                 default:
                     UNREACHABLE();
