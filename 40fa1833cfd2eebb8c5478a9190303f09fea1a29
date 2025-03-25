@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc78d337_1df5c732",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-25T18:20:56Z",
+      "side": 1,
+      "message": "The `else` path always needs the fence. It\u0027s the `if` path that might based on the feature. What\u0027s here seems reasonable (though I would put `!externalFence` as the first condition to make it clearer; it\u0027s the most common path after all), or just give it a name: `const bool needsOwnedFence \u003d ...; if (needsOwnedFence) ...`",
+      "parentUuid": "f52c4a21_b21270a1",
+      "range": {
+        "startLine": 901,
+        "startChar": 8,
+        "endLine": 904,
+        "endChar": 9
+      },
+      "revId": "40fa1833cfd2eebb8c5478a9190303f09fea1a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "196e1bfa_a35b36c3",
         "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
         "patchSetId": 13
