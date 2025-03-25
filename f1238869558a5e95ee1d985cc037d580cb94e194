@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e14fbaf_fe5e9797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-25T23:02:06Z",
+      "side": 1,
+      "message": "It\u0027s exciting to see this extension finally fall into step with GL and integrate smoothly. Thanks for adding this!",
+      "revId": "f1238869558a5e95ee1d985cc037d580cb94e194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39aa99f6_eb28d45f",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5804,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-25T23:02:06Z",
+      "side": 1,
+      "message": "Would it help to add one more of these, e.g., `BeginPixelLocalStorageANGLE_pls_collisions_cube`, to make sure cube map face collisions are properly validated?",
+      "revId": "f1238869558a5e95ee1d985cc037d580cb94e194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

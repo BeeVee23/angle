@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfe63ef_e61217e5",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-03-25T23:02:06Z",
+      "side": 0,
+      "message": "Good catch removing GL_TEXTURE_3D",
+      "revId": "6bb1576c23908ae84eefcdba2c498cccd57d88f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
