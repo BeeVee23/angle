@@ -18,6 +18,75 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db414f8_a746c09a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-25T23:29:49Z",
+      "side": 1,
+      "message": "lgtm with a couple of questions",
+      "revId": "f1238869558a5e95ee1d985cc037d580cb94e194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d629ab50_d42c5006",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2075,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-25T23:29:49Z",
+      "side": 1,
+      "message": "Could you add some comment about how this test swizzles the cube map faces so that people can more easily verify the EXPECT_PIXEL_RECT_EQ lines?",
+      "revId": "f1238869558a5e95ee1d985cc037d580cb94e194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd787c8a_00dd9cfe",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4100,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-03-25T23:29:49Z",
+      "side": 1,
+      "message": "Same request here about documenting what the rendering step does, to make it easier for people to verify the EXPECT_PIXEL_RECT_EQ statements.",
+      "fixSuggestions": [
+        {
+          "fixId": "46b03a85_6158cebd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+              "range": {
+                "startLine": 2075,
+                "startChar": 0,
+                "endLine": 2075,
+                "endChar": 0
+              },
+              "replacement": "            // Render to PLS plane 0, which is a cube map array face.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f1238869558a5e95ee1d985cc037d580cb94e194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39aa99f6_eb28d45f",
