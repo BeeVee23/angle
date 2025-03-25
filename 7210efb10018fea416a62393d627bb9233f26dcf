@@ -88,6 +88,24 @@
       "parentUuid": "d6a2483b_de137424",
       "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc7f034_f8f8c217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-03-25T23:19:40Z",
+      "side": 1,
+      "message": "I definitely think it should still be valid for the user to want to capture starting at the Xth frame and triggering the end of a capture whenever they want (with the new feature). There\u0027s no need to restrict the user by not doing that, even if we revisit this later. More customizability for the end user. So, we should make the new feature just have a new name and keep both triggers separate.\n\nAdditionally, like you said, trying to combine it all into 1 makes it much more convoluted.\n\nIf you still disagree, then a follow up is fine.",
+      "parentUuid": "754213e0_fbc69e0d",
+      "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
