@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ee00db_8daa7f29",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-25T20:01:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1ee422ee_722af282",
+      "range": {
+        "startLine": 901,
+        "startChar": 8,
+        "endLine": 904,
+        "endChar": 9
+      },
+      "revId": "40fa1833cfd2eebb8c5478a9190303f09fea1a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "196e1bfa_a35b36c3",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "This would change the order of the fences; the external fence would be added to the extra submission.",
       "parentUuid": "196e1bfa_a35b36c3",
+      "range": {
+        "startLine": 1005,
+        "startChar": 8,
+        "endLine": 1036,
+        "endChar": 9
+      },
+      "revId": "40fa1833cfd2eebb8c5478a9190303f09fea1a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d310f9_e0dc1540",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-25T20:01:19Z",
+      "side": 1,
+      "message": "True. Yea, probbaly better keep it exact same as before.",
+      "parentUuid": "96261af8_59fb4043",
       "range": {
         "startLine": 1005,
         "startChar": 8,
