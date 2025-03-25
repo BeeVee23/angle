@@ -16,6 +16,24 @@
       "message": "note to self: \n\nwe need to build libclc with a custom action like this and link it; bring back some of the code that was deleted, e.g. clspv_builtin_library action (maybe worth renaming)\nhttps://paste.googleplex.com/6330876663955456",
       "revId": "88834115c76f7b3e7cce84af91e2b688363f7152",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "844ca196_0d9f9b7e",
+        "filename": "third_party/clspv/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339017
+      },
+      "writtenOn": "2025-03-25T10:34:54Z",
+      "side": 1,
+      "message": "This part is outstanding, even in https://crrev.com/c/6299711, the author just checked in the prebuilt version into the repo",
+      "parentUuid": "2ed4e162_b474fe74",
+      "revId": "88834115c76f7b3e7cce84af91e2b688363f7152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
