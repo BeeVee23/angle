@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52c4a21_b21270a1",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-25T18:01:47Z",
+      "side": 1,
+      "message": "This could be moved bellow at line 909\nif(externalFence)\n{\n...\n} \nelse if(renderer-\u003egetFeatures().enableExtraSubmitFence.enabled)\n{...}",
+      "range": {
+        "startLine": 901,
+        "startChar": 8,
+        "endLine": 904,
+        "endChar": 9
+      },
+      "revId": "40fa1833cfd2eebb8c5478a9190303f09fea1a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196e1bfa_a35b36c3",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-25T18:01:47Z",
+      "side": 1,
+      "message": "This could just be 6 lines of diff. Suggest change to\n```\n   VkFence fence \u003d batch.getFenceHandle();\n   ASSERT(fence !\u003d VK_NULL_HANDLE);\n   ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, \u0026submitInfo, fence));\n\n  if (batch.getExternalFence())\n  {\n        // If externalFence is different form fence, do extra submisison to track externalFence\n        if(batch.getExternalFence() !\u003d fence)\n        {\n            VkSubmitInfo fenceSubmitInfo \u003d {};\n            fenceSubmitInfo.sType        \u003d VK_STRUCTURE_TYPE_SUBMIT_INFO;\n           ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, \u0026fenceSubmitInfo, batch.getExternalFence());\n        }\n        ...\n```",
+      "range": {
+        "startLine": 1005,
+        "startChar": 8,
+        "endLine": 1036,
+        "endChar": 9
+      },
+      "revId": "40fa1833cfd2eebb8c5478a9190303f09fea1a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
