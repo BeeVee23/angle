@@ -7721,6 +7721,7 @@ angle::Result ContextVk::updateActiveImages(CommandBufferHelperT *commandBufferH
         {
             commandBufferHelper->imageWrite(this, level, layerStart, layerCount,
                                             image->getAspectFlags(), imageLayout, image);
+            commandBufferHelper->retainImageWithEvent(this, image);
         }
     }
 
