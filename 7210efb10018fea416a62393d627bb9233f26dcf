@@ -16,6 +16,24 @@
       "message": "Alex!  This slipped my radar and we haven\u0027t met for a while.  I think this feature would be useful for GL as well.  Do you want to take a pass at making this work for both, or prefer to land this and we uplevel it?",
       "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e841872_3a2e8732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-03-25T16:24:46Z",
+      "side": 1,
+      "message": "Hey Cody, I\u0027ll take a look at it today or tomorrow and let you know. I should be able to get this working for both -- logic should be the same. If I can\u0027t I\u0027ll let you know.\nOnly thing is that I should probably change it to something other than \"trigger\", because that already exists for GL. Maybe \"end_switch\" or \"capture_activation\"?",
+      "parentUuid": "cae222ef_46c23629",
+      "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
