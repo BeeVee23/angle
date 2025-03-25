@@ -16,6 +16,24 @@
       "message": "Added the 3 reviewers from https://chromium-review.googlesource.com/c/angle/angle/+/6108999, whoever gets to this first, PTAL.",
       "revId": "03a794414ab35430d4187fb11bfc6b911d297e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ad0c70_fb5f78b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-03-25T19:52:21Z",
+      "side": 1,
+      "message": "Thanks Yuly!",
+      "parentUuid": "3dae918d_5ff364d8",
+      "revId": "03a794414ab35430d4187fb11bfc6b911d297e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
