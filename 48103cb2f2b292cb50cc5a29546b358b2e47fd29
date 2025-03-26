@@ -285,6 +285,30 @@
       },
       "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9561f1ee_8826af0e",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-26T09:25:34Z",
+      "side": 1,
+      "message": "New CL: [6387920: Vulkan: Do not defer ANI in shared present mode](ttps://chromium-review.googlesource.com/c/angle/angle/+/6387920)\n\nUnfortunately, not without surprises.",
+      "parentUuid": "9aa6f056_79eac884",
+      "range": {
+        "startLine": 2775,
+        "startChar": 52,
+        "endLine": 2775,
+        "endChar": 59
+      },
+      "revId": "48103cb2f2b292cb50cc5a29546b358b2e47fd29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
