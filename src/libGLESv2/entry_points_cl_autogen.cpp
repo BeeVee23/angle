@@ -2808,6 +2808,37 @@ cl_mem CL_API_CALL clCreateImageWithProperties(cl_context context,
     return object;
 }
 
+// cl_arm_import_memory
+cl_mem CL_API_CALL clImportMemoryARM(cl_context context,
+                                     cl_mem_flags flags,
+                                     const cl_import_properties_arm *properties,
+                                     void *memory,
+                                     size_t size,
+                                     cl_int *errcode_ret)
+{
+    CL_EVENT(ImportMemoryARM,
+             "context = 0x%016" PRIxPTR ", flags = %llu, properties = 0x%016" PRIxPTR
+             ", memory = 0x%016" PRIxPTR ", size = %zu, errcode_ret = 0x%016" PRIxPTR "",
+             (uintptr_t)context, static_cast<unsigned long long>(flags), (uintptr_t)properties,
+             (uintptr_t)memory, size, (uintptr_t)errcode_ret);
+
+    MemFlags flagsPacked = PackParam<MemFlags>(flags);
+
+    ANGLE_CL_VALIDATE_ERRCODE_RET(ImportMemoryARM, context, flagsPacked, properties, memory, size);
+
+    cl::gClErrorTls = CL_SUCCESS;
+    cl_mem object   = ImportMemoryARM(context, flagsPacked, properties, memory, size);
+
+    ASSERT((cl::gClErrorTls == CL_SUCCESS) == (object != nullptr));
+    if (errcode_ret != nullptr)
+    {
+        *errcode_ret = cl::gClErrorTls;
+    }
+    ANGLE_CAPTURE_CL(ImportMemoryARM, true, context, flagsPacked, properties, memory, size,
+                     errcode_ret, object);
+    return object;
+}
+
 // cl_khr_external_memory
 cl_int CL_API_CALL clEnqueueAcquireExternalMemObjectsKHR(cl_command_queue command_queue,
                                                          cl_uint num_mem_objects,

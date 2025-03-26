@@ -4263,6 +4263,59 @@ cl_int ValidateExternalMemObjectsKHR(cl_command_queue command_queue,
     return CL_SUCCESS;
 }
 
+// cl_arm_import_memory
+cl_int ValidateImportMemoryARM(cl_context context,
+                               MemFlags flags,
+                               const cl_import_properties_arm *properties,
+                               const void *memory,
+                               size_t size)
+{
+    // CL_INVALID_CONTEXT if context is not a valid context.
+    if (!Context::IsValid(context))
+    {
+        return CL_INVALID_CONTEXT;
+    }
+    // CL_INVALID_BUFFER_SIZE when size is 0.
+    if (size == 0u)
+    {
+        return CL_INVALID_BUFFER_SIZE;
+    }
+    // CL_INVALID_VALUE if memory is NULL.
+    if (memory == nullptr)
+    {
+        return CL_INVALID_VALUE;
+    }
+    // CL_INVALID_PROPERTY when invalid properties or combination of properties are passed.
+    // dmabuf type can be redirected to cl_khr_external_memory
+    const NameValueProperty *p = reinterpret_cast<const NameValueProperty *>(properties);
+    bool foundImportType       = false;
+    if (p != nullptr)
+    {
+        while (p->name != 0)
+        {
+            if (p->name == CL_IMPORT_TYPE_ARM)
+            {
+                foundImportType = true;
+                if (p->value != CL_IMPORT_TYPE_HOST_ARM && p->value != CL_IMPORT_TYPE_DMA_BUF_ARM &&
+                    p->value != CL_IMPORT_TYPE_ANDROID_HARDWARE_BUFFER_ARM)
+                {
+                    return CL_INVALID_PROPERTY;
+                }
+            }
+            p++;
+        }
+        if (!foundImportType)
+        {
+            return CL_INVALID_PROPERTY;
+        }
+    }
+    // Redirect to ValidateCreateBufferWithProperties as it is implemented on top of
+    // cl_khr_external_memory
+    const cl_mem_properties mem_properties[] = {CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR,
+                                                (cl_mem_properties)memory, 0};
+    return ValidateCreateBufferWithProperties(context, mem_properties, flags, size, nullptr);
+}
+
 cl_int ValidateEnqueueAcquireExternalMemObjectsKHR(cl_command_queue command_queue,
                                                    cl_uint num_mem_objects,
                                                    const cl_mem *mem_objects,
