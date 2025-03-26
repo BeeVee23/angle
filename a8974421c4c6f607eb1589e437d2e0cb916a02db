@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3a91855_1b8a720f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-26T19:39:58Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t that SubjectMessage::SurfaceChanged already doing that? \n\nNo. I also was thinking that it is enough and `SwapchainImageChanged` was an optimization. I test everything by adding logs before making changes. I try to always check any assumtions.\n\n`mState.setDrawFramebufferBindingDirty()` only causes `DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING` in the `ContextVk::syncState()`.\n\nWe also need to set `DIRTY_BIT_COLOR_BUFFER_CONTENTS_0` dirty bit to cause `updateColorAttachment()` in the `FramebufferVk::syncState()`. But for the `FramebufferVk::syncState()` to happen, we need to send `SubjectMessage::DirtyBitsFlagged` in order to invalidate `DIRTY_OBJECT_DRAW_FRAMEBUFFER`. In other words, we need both `SwapchainImageChanged` and `SurfaceChanged` when swapchain is recreated (it is just currently, swapchain always recreated after `SwapchainImageChanged` notification).\n\nAs I understand, the main purpose of `SurfaceChanged` message is to update surface rotation, scissor (and maybe some other properties) because of possible surface size changes.\n\nPlease also read my own messages (resolved and not), they are also part of the review.",
+      "parentUuid": "49d220b2_dda9b25b",
+      "range": {
+        "startLine": 14,
+        "startChar": 54,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "a8974421c4c6f607eb1589e437d2e0cb916a02db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1779d0de_c0f8a7f6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d8dc91b_4200f171",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-26T19:39:58Z",
+      "side": 1,
+      "message": "It may be in another CL. It is a bug fix. Not sure if it is much of an optimization. I included it into this CL, because otherwise the tests fails (see **patchset 2**). If this change is OK, I can move it to the other CL if necessary.\n\nAlternative to this is to send `SurfaceChanged` message again (see **patchset 5**).\n\n\u003e +1\n\nOK, I will prepare separate CL.",
+      "parentUuid": "1779d0de_c0f8a7f6",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "a8974421c4c6f607eb1589e437d2e0cb916a02db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bee5951_ed96c976",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -84,6 +132,30 @@
       "writtenOn": "2025-03-26T19:31:12Z",
       "side": 1,
       "message": "This also sounds like it could be a separate change.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "revId": "a8974421c4c6f607eb1589e437d2e0cb916a02db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb117821_6241be94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-26T19:39:58Z",
+      "side": 1,
+      "message": "I do not agree. This CL skips ANI for shred present mode. It is not only to prevent unnecessary ANI operation but also to prevent surface resize (caused by `perFrameWindowSizeQuery`). This prevents recreate when window size changes.\n\n`VK_SUBOPTIMAL_KHR` is similar. It prevents recreate if rotation does not match. I think I need to add another test that changes rotation.\n\nSo the two changes complimenting each other. Previously, this change was part of [Vulkan: Fix window surface resize and size query](https://chromium-review.googlesource.com/c/angle/angle/+/6300645/61?usp\u003drelated-change) CL, but I moved it here. So this change handles shared present mode surface resizes and ANI, while the follow up fixes rest of the problems.",
+      "parentUuid": "9bee5951_ed96c976",
       "range": {
         "startLine": 25,
         "startChar": 0,
