@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b6cc73_eac5e7ba",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2192,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-26T09:13:38Z",
+      "side": 1,
+      "message": "Can\u0027t also set dirty bits for depth and stencil since they are never set before the syncState. And we can only set bits that are already set during syncState (because they will be ignored and reset after the sync).\n\nThis problem existed before this CL. After swapchain recreate depth and stencil was not updated, so we have old serials in `mCurrentFramebufferDesc`. However, since framebuffer cache is not used for the Window Surface, there is no actual bug (at least I could not find it). I\u0027m not sure if we should fix this problem.\n\nIn this CL `angle::SubjectMessage::SurfaceChanged` simply includes logic from `angle::SubjectMessage::SwapchainImageChanged` with minor optimization (skip dirty bit update if in the middle of sync). If problem must be fixed, it should be done in a separate CL.",
+      "range": {
+        "startLine": 2192,
+        "startChar": 20,
+        "endLine": 2192,
+        "endChar": 70
+      },
+      "revId": "14f37c5563f9945253b3ff40bd69e8ede29c1656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

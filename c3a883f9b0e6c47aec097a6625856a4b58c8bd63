@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "322ff6da_14fd5298",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-26T09:13:38Z",
+      "side": 1,
+      "message": "Fixes [test failures in **patchset 2**](https://chromium-review.googlesource.com/c/angle/angle/+/6387920/2?checksRunsSelected\u003dandroid-arm64-test\u0026tab\u003dchecks). Same effect as in ToT when `onStateChange(angle::SubjectMessage::SurfaceChanged)` was in the `recreateSwapchain()` method.\n\nAlternative solution (instead of adding this notification) is to remove `DIRTY_BIT_READ_FRAMEBUFFER_BINDING` from `prepareForDraw()`. For this need to use `syncDirtyBits()` instead of the `syncAllDirtyBits()` which may be slightly slower (implemented in the **patchset 6**). After this, `syncAllDirtyBits()` and related methods may be removed. Or we can convert `syncAllDirtyBits()` into `syncAllDirtyBitsExcept()` method.\n\nLess optimal alternative, is to add `DIRTY_OBJECT_READ_FRAMEBUFFER` into  and `kDrawDirtyObjectsBase` and `DIRTY_OBJECT_READ_ATTACHMENTS` into `mDrawDirtyObjects` if `isRobustResourceInitEnabled()`. This will cause ANI even if draw into the offscreen framebuffer.",
+      "range": {
+        "startLine": 2046,
+        "startChar": 8,
+        "endLine": 2046,
+        "endChar": 61
+      },
+      "revId": "c3a883f9b0e6c47aec097a6625856a4b58c8bd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
