@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fce7d91_3200dc19",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-26T15:57:11Z",
+      "side": 1,
+      "message": "We restrict vendor checks to feature selection only, otherwise it\u0027s really hard to tell what we\u0027re doing special for each vendor.\n\nIn this case, these aren\u0027t bools though... there are a few things we can do. My suggestion is to add a set of members to `Renderer` with these values, and initialize them based on the feature + vendor check in `Renderer::initFeatures`. You can then query those values from renderer here.\n\nI\u0027d also strongly suggest drafting a simple Vulkan extension to query these stuff from the Vulkan driver, we should not be left to guess these values.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 17
+      },
+      "revId": "977b20c40a9abe2d1a5a62c3ffd850e1352f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
