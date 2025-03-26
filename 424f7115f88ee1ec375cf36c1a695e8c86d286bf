@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this be based on `properties.limits.maxTexelBufferElements`?",
       "revId": "424f7115f88ee1ec375cf36c1a695e8c86d286bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e730b0_c6f4ecce",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-03-26T16:51:46Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "9149550d_7d21aee1",
+      "revId": "424f7115f88ee1ec375cf36c1a695e8c86d286bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
