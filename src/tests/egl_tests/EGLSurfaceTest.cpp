@@ -19,6 +19,7 @@
 #include "util/EGLWindow.h"
 #include "util/OSWindow.h"
 #include "util/Timer.h"
+#include "util/test_utils.h"
 
 #if defined(ANGLE_ENABLE_D3D11)
 #    define INITGUID
@@ -2934,6 +2935,73 @@ TEST_P(EGLAndroidAutoRefreshTest, SwapCPUThrottling)
 
     eglDestroyContext(mDisplay, context);
     context = EGL_NO_CONTEXT;
+}
+
+// Tests that draw draw does not also synchronize read framebuffer binding.
+TEST_P(EGLSurfaceTest, ReadFramebufferBindingSyncState)
+{
+    // This test uses functionality that is only available on Android
+    ANGLE_SKIP_TEST_IF(!IsAndroid());
+
+    const EGLint kPortraitWidth  = 128;
+    const EGLint kPortraitHeight = 256;
+
+    // Set portrait orientation before surface creation.
+    mOSWindow->resize(kPortraitWidth, kPortraitHeight);
+    mOSWindow->setOrientation(kPortraitWidth, kPortraitHeight);
+    angle::Sleep(1000);
+
+    initializeDisplay();
+    initializeSurfaceWithDefaultConfig(true);
+    initializeMainContext();
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext);
+    ASSERT_EGL_SUCCESS();
+
+    // Make sure swapchain is created.
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    // Set landscape orientation after swapchain creation.  Note, this will not change window size.
+    mOSWindow->setOrientation(kPortraitHeight, kPortraitWidth);
+    angle::Sleep(1000);
+
+    // Current swapchain is expected to be invalidated because of the present SUBOPTIMAL result.
+    // This will invalidate draw and read framebuffer bindings context state dirty bits.
+    eglSwapBuffers(mDisplay, mWindowSurface);
+    ASSERT_EGL_SUCCESS();
+
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, 64, 64);
+    ASSERT_GL_NO_ERROR();
+
+    // Bind only draw framebuffer, keeping default read framebuffer.
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_DRAW_FRAMEBUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    // Draw should not sync read framebuffer binding (at least not without read framebuffer object).
+    ANGLE_GL_PROGRAM(drawRed, essl3_shaders::vs::Simple(), essl3_shaders::fs::Red());
+    drawQuad(drawRed.get(), essl3_shaders::PositionAttrib(), 0.8f);
+    ASSERT_GL_NO_ERROR();
+
+    // Clear default framebuffer. This should sync both, read framebuffer object and binding.
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+    glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    // Check the entire surface.
+    EXPECT_PIXEL_RECT_EQ(0, 0, kPortraitWidth, kPortraitHeight, GLColor::red);
+
+    // Revert to the portrait orientation.
+    mOSWindow->setOrientation(kPortraitWidth, kPortraitHeight);
+    angle::Sleep(1000);
 }
 
 void EGLSurfaceTest::runWaitSemaphoreTest(bool useSecondContext)
