@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "631d485f_cc037ca7",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-03-26T14:16:53Z",
+      "side": 1,
+      "message": "I tested the situation you mentioned locally, and the api sequence is as follows:\n```\nglEGLImageTargetTexture2DOES(GL_TEXTURE_2D, image);\nif (mipmap)\n    glGenerateMipmap(GL_TEXTURE_2D);\nglTexImage2D(GL_TEXTURE_2D, 0, ...);\nglDraw*;\n```\n`mipmap\u003dtrue, false` were tested separately. `RespecifyImageStorage` is only called when `glGenerateMipmap` is called. When `glTexImage2D` is called, `respecifyImageStorage` is not called. Therefore, I think it is okay to add a `levelIncomplete` condition.",
+      "parentUuid": "8c730d3a_df9752ed",
+      "revId": "2eafe0cbdb5ac9d72a716e02644c0c4a39e79ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ac2a135_166b4c5f",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-24T15:32:52Z",
       "side": 1,
       "message": "```suggestion\n    // Respecify the image if it\u0027s changed in usage, not full-mip, or if any of its levels are\n```",
+      "revId": "2eafe0cbdb5ac9d72a716e02644c0c4a39e79ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee64429_3668ac3f",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-03-26T14:16:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac2a135_166b4c5f",
       "revId": "2eafe0cbdb5ac9d72a716e02644c0c4a39e79ee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
