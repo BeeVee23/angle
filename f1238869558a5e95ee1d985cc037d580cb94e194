@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54148fbe_525d3647",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2075,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-26T06:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d629ab50_d42c5006",
+      "revId": "f1238869558a5e95ee1d985cc037d580cb94e194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd787c8a_00dd9cfe",
@@ -87,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f66fbd_3d34b521",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4100,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-26T06:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd787c8a_00dd9cfe",
+      "revId": "f1238869558a5e95ee1d985cc037d580cb94e194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39aa99f6_eb28d45f",
@@ -100,6 +136,24 @@
       "writtenOn": "2025-03-25T23:02:06Z",
       "side": 1,
       "message": "Would it help to add one more of these, e.g., `BeginPixelLocalStorageANGLE_pls_collisions_cube`, to make sure cube map face collisions are properly validated?",
+      "revId": "f1238869558a5e95ee1d985cc037d580cb94e194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d96b68_56125ddd",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5804,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-26T06:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39aa99f6_eb28d45f",
       "revId": "f1238869558a5e95ee1d985cc037d580cb94e194",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
