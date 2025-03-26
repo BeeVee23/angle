@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84456869_d77e5884",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1509302
+      },
+      "writtenOn": "2025-03-26T22:27:36Z",
+      "side": 1,
+      "message": "iiuc, angle likely does below back to back calls (XXX is either semaphore or fence):\n- vkGetXXXFdKHR for SYNC_FD export\n- vkDestroyXXX\n\nDestroying a pending vulkan sync object could also lead to device lost. Vulkan has special guarantees of _reset/waited_ payload post SYNC_FD export (and only for SYNC_FD), so that the object can be safely destroyed right away.\n\nFeel free to ignore if not the case. Just my 2 cents ; )",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "1a4e47c2a251ed8f6443ce8bd4a5d7f122451d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
