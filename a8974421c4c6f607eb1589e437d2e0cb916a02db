@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5da546_54c062b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-26T21:55:01Z",
+      "side": 1,
+      "message": "You are correct. Agreed.",
+      "parentUuid": "c3a91855_1b8a720f",
+      "range": {
+        "startLine": 14,
+        "startChar": 54,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "a8974421c4c6f607eb1589e437d2e0cb916a02db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1779d0de_c0f8a7f6",
