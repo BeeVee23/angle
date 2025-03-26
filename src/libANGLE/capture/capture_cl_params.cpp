@@ -4337,6 +4337,51 @@ void CaptureEnqueueReleaseExternalMemObjectsKHR_event(bool isCallValid,
     }
 }
 
+void CaptureImportMemoryARM_properties(bool isCallValid,
+                                       cl_context context,
+                                       MemFlags flagsPacked,
+                                       const cl_import_properties_arm *properties,
+                                       void *memory,
+                                       size_t size,
+                                       cl_int *errcode_ret,
+                                       angle::ParamCapture *paramCapture)
+{
+    if (properties)
+    {
+        CaptureMemory(properties, sizeof(cl_import_properties_arm), paramCapture);
+    }
+}
+
+void CaptureImportMemoryARM_memory(bool isCallValid,
+                                   cl_context context,
+                                   MemFlags flagsPacked,
+                                   const cl_import_properties_arm *properties,
+                                   void *memory,
+                                   size_t size,
+                                   cl_int *errcode_ret,
+                                   angle::ParamCapture *paramCapture)
+{
+    if (memory)
+    {
+        CaptureMemory(memory, sizeof(void *), paramCapture);
+    }
+}
+
+void CaptureImportMemoryARM_errcode_ret(bool isCallValid,
+                                        cl_context context,
+                                        MemFlags flagsPacked,
+                                        const cl_import_properties_arm *properties,
+                                        void *memory,
+                                        size_t size,
+                                        cl_int *errcode_ret,
+                                        angle::ParamCapture *paramCapture)
+{
+    if (errcode_ret)
+    {
+        paramCapture->readBufferSizeBytes = sizeof(cl_int);
+    }
+}
+
 void CaptureIcdGetPlatformIDsKHR_platforms(bool isCallValid,
                                            cl_uint num_entries,
                                            cl_platform_id *platforms,

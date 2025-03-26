@@ -6719,6 +6719,81 @@ CallCapture CaptureCreateImageWithProperties(bool isCallValid,
     return CallCapture(angle::EntryPoint::CLCreateImageWithProperties, std::move(paramBuffer));
 }
 
+// cl_arm_import_memory
+CallCapture CaptureImportMemoryARM(bool isCallValid,
+                                   cl_context context,
+                                   MemFlags flagsPacked,
+                                   const cl_import_properties_arm *properties,
+                                   void *memory,
+                                   size_t size,
+                                   cl_int *errcode_ret,
+                                   cl_mem returnValue)
+{
+    ParamBuffer paramBuffer;
+
+    paramBuffer.addValueParam("context", ParamType::Tcl_context, context);
+    paramBuffer.addValueParam("flagsPacked", ParamType::TMemFlags, flagsPacked);
+
+    if (isCallValid)
+    {
+        ParamCapture propertiesParam("properties",
+                                     ParamType::Tcl_import_properties_armConstPointer);
+        InitParamValue(ParamType::Tcl_import_properties_armConstPointer, properties,
+                       &propertiesParam.value);
+        CaptureImportMemoryARM_properties(isCallValid, context, flagsPacked, properties, memory,
+                                          size, errcode_ret, &propertiesParam);
+        paramBuffer.addParam(std::move(propertiesParam));
+    }
+    else
+    {
+        ParamCapture propertiesParam("properties",
+                                     ParamType::Tcl_import_properties_armConstPointer);
+        InitParamValue(ParamType::Tcl_import_properties_armConstPointer,
+                       static_cast<const cl_import_properties_arm *>(nullptr),
+                       &propertiesParam.value);
+        paramBuffer.addParam(std::move(propertiesParam));
+    }
+
+    if (isCallValid)
+    {
+        ParamCapture memoryParam("memory", ParamType::TvoidPointer);
+        InitParamValue(ParamType::TvoidPointer, memory, &memoryParam.value);
+        CaptureImportMemoryARM_memory(isCallValid, context, flagsPacked, properties, memory, size,
+                                      errcode_ret, &memoryParam);
+        paramBuffer.addParam(std::move(memoryParam));
+    }
+    else
+    {
+        ParamCapture memoryParam("memory", ParamType::TvoidPointer);
+        InitParamValue(ParamType::TvoidPointer, static_cast<void *>(nullptr), &memoryParam.value);
+        paramBuffer.addParam(std::move(memoryParam));
+    }
+
+    paramBuffer.addValueParam("size", ParamType::Tsize_t, size);
+
+    if (isCallValid)
+    {
+        ParamCapture errcode_retParam("errcode_ret", ParamType::Tcl_intPointer);
+        InitParamValue(ParamType::Tcl_intPointer, errcode_ret, &errcode_retParam.value);
+        CaptureImportMemoryARM_errcode_ret(isCallValid, context, flagsPacked, properties, memory,
+                                           size, errcode_ret, &errcode_retParam);
+        paramBuffer.addParam(std::move(errcode_retParam));
+    }
+    else
+    {
+        ParamCapture errcode_retParam("errcode_ret", ParamType::Tcl_intPointer);
+        InitParamValue(ParamType::Tcl_intPointer, static_cast<cl_int *>(nullptr),
+                       &errcode_retParam.value);
+        paramBuffer.addParam(std::move(errcode_retParam));
+    }
+
+    ParamCapture returnValueCapture("returnValue", ParamType::Tcl_mem);
+    InitParamValue(ParamType::Tcl_mem, returnValue, &returnValueCapture.value);
+    paramBuffer.addReturnValue(std::move(returnValueCapture));
+
+    return CallCapture(angle::EntryPoint::CLImportMemoryARM, std::move(paramBuffer));
+}
+
 // cl_khr_external_memory
 CallCapture CaptureEnqueueAcquireExternalMemObjectsKHR(bool isCallValid,
                                                        cl_command_queue command_queue,
