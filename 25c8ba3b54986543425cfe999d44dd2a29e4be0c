@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da421363_8393d298",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4461,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-26T09:13:22Z",
+      "side": 1,
+      "message": "Note, test failure on Intel GPU on Windows in [**patchest 1**](https://chromium-review.googlesource.com/c/angle/angle/+/6396635/1?checksRunsSelected\u003dwin-test\u0026tab\u003dchecks).\nNext patchset will add this test into the `\"angle_end2end_tests_expectations.txt\"`.\n\nSame test failure in the [follow up CL **patchest 6**](https://chromium-review.googlesource.com/c/angle/angle/+/6387920/6?checksRunsSelected\u003dwin-test\u0026tab\u003dchecks) if remove `DIRTY_BIT_READ_FRAMEBUFFER_BINDING` synchronization from `prepareForDraw()`.",
+      "range": {
+        "startLine": 4461,
+        "startChar": 29,
+        "endLine": 4461,
+        "endChar": 59
+      },
+      "revId": "25c8ba3b54986543425cfe999d44dd2a29e4be0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
