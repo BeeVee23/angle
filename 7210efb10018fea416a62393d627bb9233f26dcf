@@ -106,6 +106,24 @@
       "parentUuid": "754213e0_fbc69e0d",
       "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572d4293_21c2852b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-03-26T13:50:59Z",
+      "side": 1,
+      "message": "Okay, slept on it, and having something that works elegantly with start and end frame being whatever you want sounds better to me.\n\n```\nadb shell setprop debug.angle.capture.frame_start 500\nadb shell setprop debug.angle.capture.frame_end 1000000\nadb shell setprop debug.angle.capture.end_trigger 1\n```\nJust like trigger, you set it to one meaning \"I want to use this thing\", then you set it to zero when you want the stop capture.\n\nLet\u0027s workshop names in another doc. :)",
+      "parentUuid": "4dc7f034_f8f8c217",
+      "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
