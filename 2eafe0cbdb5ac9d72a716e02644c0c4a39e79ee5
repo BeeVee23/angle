@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a037a0_0603c56b",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-27T14:18:13Z",
+      "side": 1,
+      "message": "Ah, I think `glTexImage2D` leads to `TextureVk::redefineLevel` so `respecifyImageStorage` isn\u0027t called later. Ok, I\u0027m not sure it\u0027s possible to `respecifyImageStorage` then without mipmap gen here, change LGTM.",
+      "parentUuid": "631d485f_cc037ca7",
+      "revId": "2eafe0cbdb5ac9d72a716e02644c0c4a39e79ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ac2a135_166b4c5f",
