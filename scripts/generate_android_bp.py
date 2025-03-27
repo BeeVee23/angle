@@ -845,7 +845,6 @@ def main():
             'third_party/bazel/LICENSE',
             'third_party/colorama/LICENSE',
             'third_party/proguard/LICENSE',
-            'third_party/turbine/LICENSE',
             'third_party/glslang/LICENSE',
             'third_party/glslang/src/LICENSE.txt',
             'third_party/spirv-headers/LICENSE',
