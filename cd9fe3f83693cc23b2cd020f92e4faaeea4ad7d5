@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a187542_5dd0cdbb",
+        "filename": "src/libANGLE/renderer/d3d/SurfaceD3D.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-27T22:07:56Z",
+      "side": 1,
+      "message": "Not required. Reminding just in case.",
+      "range": {
+        "startLine": 356,
+        "startChar": 4,
+        "endLine": 356,
+        "endChar": 44
+      },
+      "revId": "cd9fe3f83693cc23b2cd020f92e4faaeea4ad7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51eb6070_9ac7c3a9",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-27T22:07:56Z",
+      "side": 1,
+      "message": "Suggest replacing bool with virtual function, so that `mDefaultFramebuffer-\u003eonSwapChainImageChanged()` call is not delayed and always called at the same time with `deferAcquireNextImage()`.\n\nThis is for improved error handling. If something after `deferAcquireNextImage()` fails, `mAcquireOperation.state` will be `ImageAcquireState::Unacquired`, while necessary dirty bits are not set. Repeated EGL/GLES calls will cause ASSERTs and may cause unexpected behavior (including crashes), because already presented image will be used again without acquire. Currently, failure may happen in the `contextVk-\u003eonFramebufferBoundary()` call.\n\nMy position on error handling is that one failure should not cause other errors cascading uncontrollably.",
+      "range": {
+        "startLine": 2810,
+        "startChar": 18,
+        "endLine": 2810,
+        "endChar": 40
+      },
+      "revId": "cd9fe3f83693cc23b2cd020f92e4faaeea4ad7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
