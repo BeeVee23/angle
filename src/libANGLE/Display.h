@@ -401,6 +401,8 @@ class Display final : public LabeledObject,
     Error destroySurfaceImpl(Surface *surface, SurfaceMap *surfaces);
     void destroySyncImpl(SyncID syncId, SyncMap *syncs);
 
+    gl::HandleAllocator mPackedContextIDAllocator;
+
     ContextMap mInvalidContextMap;
     ImageMap mInvalidImageMap;
     StreamSet mInvalidStreamSet;
