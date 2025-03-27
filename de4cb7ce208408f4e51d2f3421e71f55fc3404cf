@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfecb03c_932a24b9",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-03-27T15:51:54Z",
+      "side": 1,
+      "message": "\u003e By the way, we could probably use MSL\u0027s pixel data types to avoid extracting channels manually.\n\nThat doesn\u0027t work if the pixels are unaligned. The current shaders can handle arbitrary offsets. We could use that in future improvement CLs. For now, probably just do CPU conversions on missing formats.",
+      "parentUuid": "f582cfda_e3d633de",
+      "revId": "de4cb7ce208408f4e51d2f3421e71f55fc3404cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46c8b074_1bc819f3",
         "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
         "patchSetId": 6
