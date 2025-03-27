@@ -745,7 +745,7 @@ class FrameCaptureShared final : angle::NonCopyable
     void captureCall(gl::Context *context, CallCapture &&call, bool isCallValid);
     void checkForCaptureTrigger();
     void onEndFrame(gl::Context *context);
-    void onDestroyContext(const gl::Context *context);
+    void onDestroyContext(gl::Context *context);
     bool onEndCLCapture();
     void onMakeCurrent(const gl::Context *context, const egl::Surface *drawSurface);
     bool enabled() const { return mEnabled; }

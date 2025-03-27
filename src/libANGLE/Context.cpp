@@ -1071,6 +1071,9 @@ egl::Error Context::makeCurrent(egl::Display *display,
 
 egl::Error Context::unMakeCurrent(const egl::Display *display)
 {
+    // Dump frame capture if enabled.
+    getShareGroup()->getFrameCaptureShared()->onEndFrame(this);
+
     ANGLE_TRY(angle::ResultToEGL(mImplementation->onUnMakeCurrent(this)));
 
     ANGLE_TRY(unsetDefaultFramebuffer());
