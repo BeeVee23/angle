@@ -184,6 +184,7 @@ delete_after_codegen_paths=(
    "third_party/r8"
    "third_party/rust"
    "third_party/rust-toolchain"
+   "third_party/turbine"
    "third_party/zlib"  # Replaced by Android's zlib
 
    # build/linux is hundreds of megs that aren't needed.
