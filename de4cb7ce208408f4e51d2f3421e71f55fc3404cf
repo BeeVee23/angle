@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33eda038_addeee50",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-03-27T16:35:28Z",
+      "side": 1,
+      "message": "Do you have an existing bug tracker created for the missing formats?",
+      "parentUuid": "a897ce6c_a5d38e1f",
+      "revId": "de4cb7ce208408f4e51d2f3421e71f55fc3404cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46c8b074_1bc819f3",
         "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
         "patchSetId": 6
