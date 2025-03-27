@@ -725,6 +725,10 @@ bool TextureVk::isFastUnpackPossible(const vk::Format &vkFormat,
     //    to emulated depth/stencil.
     // 4. vkCmdCopyBufferToImage requires byte offset to be a multiple of 4.
     // 5. Actual texture format and intended buffer format must match for color formats
+    if (!mImage->valid())
+    {
+        return false;
+    }
     const angle::Format &bufferFormat = vkFormat.getActualBufferFormat(false);
     const bool isCombinedDepthStencil = bufferFormat.hasDepthAndStencilBits();
     const bool isDepthXorStencil = bufferFormat.hasDepthOrStencilBits() && !isCombinedDepthStencil;
@@ -735,7 +739,7 @@ bool TextureVk::isFastUnpackPossible(const vk::Format &vkFormat,
                               (vkFormat.getActualImageFormatID(getRequiredImageAccess()) ==
                                bufferVkFormat.getIntendedFormatID());
 
-    return mImage->valid() && !isCombinedDepthStencil &&
+    return !isCombinedDepthStencil &&
            (vkFormat.getIntendedFormatID() ==
                 vkFormat.getActualImageFormatID(getRequiredImageAccess()) ||
             (isDepthXorStencil && isCompatibleDepth)) &&
@@ -1162,8 +1166,8 @@ angle::Result TextureVk::setSubImageImpl(const gl::Context *context,
         const vk::Format &bufferVkFormat =
             contextVk->getRenderer()->getFormat(formatInfo.sizedInternalFormat);
 
-        if (shouldUpdateBeFlushed(gl::LevelIndex(index.getLevelIndex()),
-                                  vkFormat.getActualImageFormatID(getRequiredImageAccess())) &&
+        if (!(shouldUpdateBeFlushed(gl::LevelIndex(index.getLevelIndex()),
+                                    vkFormat.getActualImageFormatID(getRequiredImageAccess()))) &&
             isFastUnpackPossible(vkFormat, offsetBytes, bufferVkFormat))
         {
             GLuint pixelSize   = formatInfo.pixelBytes;
