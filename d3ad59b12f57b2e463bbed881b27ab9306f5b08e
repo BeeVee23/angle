@@ -70,6 +70,24 @@
       "parentUuid": "a5de38c0_5f32096a",
       "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5885f2f_b4f81be8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-27T10:46:34Z",
+      "side": 1,
+      "message": "Tentatively resolved internally. Mipmap completeness should not affect attachment completeness of the base level.",
+      "parentUuid": "9675ee37_a4e94dc0",
+      "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
