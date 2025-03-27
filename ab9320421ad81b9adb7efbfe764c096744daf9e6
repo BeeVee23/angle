@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af27734_521b90fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-27T16:24:04Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org\n\nI\u0027m sorry, you \"+1\" vote was removed, because I pushed `\"GLSurfaceTest.ReadFramebufferBindingSyncState\"` in a patchset 2. But then, I decided to move this test into the next CL (so patchset 3 is the same as patchset 1).\n\nI moved the test to have it in the CL that caused the problem, so if we decide to revert this change, test will not be reverted and will fail if do not also update the `WindowSurfaceVk` code.",
+      "revId": "ab9320421ad81b9adb7efbfe764c096744daf9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
