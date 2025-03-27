@@ -22,6 +22,46 @@ constexpr angle::SubjectIndex kImplementationSubjectIndex = 0;
 constexpr size_t kInvalidContentsObserverIndex            = std::numeric_limits<size_t>::max();
 }  // anonymous namespace
 
+// VertexArrayBufferBindingMaskAndContext implementation
+VertexArrayBufferBindingMaskAndContext::VertexArrayBufferBindingMaskAndContext() {}
+VertexArrayBufferBindingMaskAndContext::~VertexArrayBufferBindingMaskAndContext()
+{
+    mBufferBindingMask.clear();
+}
+
+void VertexArrayBufferBindingMaskAndContext::add(const gl::Context *context, size_t bindingIndex)
+{
+    GLuint i = context->getPackedContextID().value;
+    if (i < mBufferBindingMask.size())
+    {
+        mBufferBindingMask[i].set(bindingIndex);
+    }
+    else
+    {
+        mBufferBindingMask.resize(i + 1);
+        mBufferBindingMask[i].set(bindingIndex);
+    }
+}
+
+void VertexArrayBufferBindingMaskAndContext::remove(const gl::Context *context, size_t bindingIndex)
+{
+    GLuint i = context->getPackedContextID().value;
+    ASSERT(i < mBufferBindingMask.size());
+    mBufferBindingMask[i].reset(bindingIndex);
+}
+
+VertexArrayBufferBindingMask VertexArrayBufferBindingMaskAndContext::getBufferBindingMask(
+    const gl::Context *context) const
+{
+    GLuint i = context->getPackedContextID().value;
+    if (i < mBufferBindingMask.size())
+    {
+        return mBufferBindingMask[i];
+    }
+    return VertexArrayBufferBindingMask::Zero();
+}
+
+// BufferState implementation
 BufferState::BufferState()
     : mLabel(),
       mUsage(BufferUsage::StaticDraw),
@@ -147,7 +187,7 @@ angle::Result Buffer::setDataWithUsageFlags(const gl::Context *context,
         mState.mSize = 0;
 
         // Notify when storage changes.
-        onStateChange(angle::SubjectMessage::SubjectChanged);
+        onStateChange(context, angle::SubjectMessage::SubjectChanged);
     }
     return result;
 }
@@ -204,7 +244,7 @@ angle::Result Buffer::bufferDataImpl(Context *context,
     }
     else
     {
-        onStateChange(angle::SubjectMessage::SubjectChanged);
+        onStateChange(context, angle::SubjectMessage::SubjectChanged);
     }
 
     return angle::Result::Continue;
@@ -240,7 +280,7 @@ angle::Result Buffer::bufferExternalDataImpl(Context *context,
     mState.mExternal             = GL_TRUE;
 
     // Notify when storage changes.
-    onStateChange(angle::SubjectMessage::SubjectChanged);
+    onStateChange(context, angle::SubjectMessage::SubjectChanged);
 
     return angle::Result::Continue;
 }
@@ -303,7 +343,7 @@ angle::Result Buffer::map(const Context *context, GLenum access)
     mIndexRangeCache.clear();
 
     // Notify when state changes.
-    onStateChange(angle::SubjectMessage::SubjectMapped);
+    onStateChange(context, angle::SubjectMessage::SubjectMapped);
 
     return angle::Result::Continue;
 }
@@ -340,7 +380,7 @@ angle::Result Buffer::mapRange(const Context *context,
     }
 
     // Notify when state changes.
-    onStateChange(angle::SubjectMessage::SubjectMapped);
+    onStateChange(context, angle::SubjectMessage::SubjectMapped);
 
     return angle::Result::Continue;
 }
@@ -362,7 +402,7 @@ angle::Result Buffer::unmap(const Context *context, GLboolean *result)
     mState.mAccessFlags = 0;
 
     // Notify when data changes.
-    onStateChange(angle::SubjectMessage::SubjectUnmapped);
+    onStateChange(context, angle::SubjectMessage::SubjectUnmapped);
 
     return angle::Result::Continue;
 }
@@ -417,7 +457,7 @@ void Buffer::onTFBindingChanged(const Context *context, bool bound, bool indexed
         ASSERT(bound || mState.mTransformFeedbackIndexedBindingCount > 0);
         mState.mTransformFeedbackIndexedBindingCount += bound ? 1 : -1;
 
-        onStateChange(angle::SubjectMessage::BindingChanged);
+        onStateChange(context, angle::SubjectMessage::BindingChanged);
     }
     else
     {
@@ -431,15 +471,6 @@ angle::Result Buffer::getSubData(const gl::Context *context,
                                  void *outData)
 {
     return mImpl->getSubData(context, offset, size, outData);
-}
-
-void Buffer::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
-{
-    // Pass it along!
-    ASSERT(index == kImplementationSubjectIndex);
-    ASSERT(message == angle::SubjectMessage::SubjectChanged ||
-           message == angle::SubjectMessage::InternalMemoryAllocationChanged);
-    onStateChange(message);
 }
 
 size_t Buffer::getContentsObserverIndex(void *observer, uint32_t bufferIndex) const
@@ -503,6 +534,17 @@ bool Buffer::hasContentsObserver(Texture *texture) const
            kInvalidContentsObserverIndex;
 }
 
+void Buffer::onStateChange(const Context *context, angle::SubjectMessage message)
+{
+    // Pass message to other buffer observers such as XFB and Texture
+    angle::Subject::onStateChange(message);
+
+    // Apply the change directly on current context's current vertex array. All other vertex arrays
+    // requires a buffer rebind in order to pick up the change.
+    context->onBufferChanged(message,
+                             mVertexArrayBufferBindingMaskAndContext.getBufferBindingMask(context));
+}
+
 void Buffer::onContentsChange()
 {
     for (const ContentsObserver &contentsObserver : mContentsObservers)
@@ -519,17 +561,26 @@ void Buffer::onContentsChange()
     }
 }
 
+void Buffer::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
+{
+    // Pass it along!
+    ASSERT(index == kImplementationSubjectIndex);
+    ASSERT(message == angle::SubjectMessage::SubjectChanged ||
+           message == angle::SubjectMessage::InternalMemoryAllocationChanged);
+    angle::Subject::onStateChange(message);
+}
+
 void Buffer::applyImplFeedback(const gl::Context *context, const rx::BufferFeedback &feedback)
 {
     // Pass it along to observer of Buffer
     if (feedback.internalMemoryAllocationChanged)
     {
-        onStateChange(angle::SubjectMessage::InternalMemoryAllocationChanged);
+        onStateChange(context, angle::SubjectMessage::InternalMemoryAllocationChanged);
     }
 
     if (feedback.bufferStateChanged)
     {
-        onStateChange(angle::SubjectMessage::SubjectChanged);
+        onStateChange(context, angle::SubjectMessage::SubjectChanged);
     }
 }
 }  // namespace gl
