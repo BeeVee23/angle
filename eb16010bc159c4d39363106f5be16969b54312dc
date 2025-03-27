@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b7d9d0c_af5cb057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-27T13:34:12Z",
+      "side": 1,
+      "message": "Thank you for the contribution, the fix doesn\u0027t look right to me, but surprisingly no test is affected either way 😐\n\nI assume you\u0027ve noticed a failure somewhere that led to this fix, could you please include a few regression tests to expose the bug? We can then look into what\u0027s really going wrong. I\u0027d suggest looking at the various conditions that would lead to `shouldUpdateBeFlushed` being false or true, like the PBO copy being done to an EGL image sibling, done to a fresh texture that has never been used, done to a level outside the range of the image in a mutable texture, etc, and have a variation of the test for each.",
+      "revId": "eb16010bc159c4d39363106f5be16969b54312dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47bb778a_7845311b",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-27T13:34:12Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right, `shouldUpdateBeFlushed` decides whether the update to the image _must_ be done right away, or whether it can be delayed and flushed when necessary.\n\nIn this case, the logic is that if the update must be done, then we use `copyBufferDataToImage` to do that right away.",
+      "revId": "eb16010bc159c4d39363106f5be16969b54312dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
