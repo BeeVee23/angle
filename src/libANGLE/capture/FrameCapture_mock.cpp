@@ -45,7 +45,7 @@ FrameCaptureShared::~FrameCaptureShared() {}
 void FrameCaptureShared::onEndFrame(gl::Context *context) {}
 void FrameCaptureShared::onMakeCurrent(const gl::Context *context, const egl::Surface *drawSurface)
 {}
-void FrameCaptureShared::onDestroyContext(const gl::Context *context) {}
+void FrameCaptureShared::onDestroyContext(gl::Context *context) {}
 void *FrameCaptureShared::maybeGetShadowMemoryPointer(gl::Buffer *buffer,
                                                       GLsizeiptr length,
                                                       GLbitfield access)
