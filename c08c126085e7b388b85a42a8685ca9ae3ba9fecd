@@ -22,6 +22,30 @@
       },
       "revId": "c08c126085e7b388b85a42a8685ca9ae3ba9fecd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c7f8ec_fce70373",
+        "filename": "src/libANGLE/Context.inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-27T16:00:11Z",
+      "side": 1,
+      "message": "Since [Remove DIRTY_BIT_READ_FRAMEBUFFER_BINDING sync during draw](https://chromium-review.googlesource.com/c/angle/angle/+/6396863/1?usp\u003drelated-change) received \"+1\", I\u0027m assuming this can be resolved.",
+      "parentUuid": "68d15dc7_937c5f59",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 80
+      },
+      "revId": "c08c126085e7b388b85a42a8685ca9ae3ba9fecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

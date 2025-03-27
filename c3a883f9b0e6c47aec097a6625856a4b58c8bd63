@@ -22,6 +22,30 @@
       },
       "revId": "c3a883f9b0e6c47aec097a6625856a4b58c8bd63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8aba74_a90a6207",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-27T16:00:11Z",
+      "side": 1,
+      "message": "Since [Remove DIRTY_BIT_READ_FRAMEBUFFER_BINDING sync during draw](https://chromium-review.googlesource.com/c/angle/angle/+/6396863/1?usp\u003drelated-change) received \"+1\", I\u0027m assuming this can be resolved.",
+      "parentUuid": "322ff6da_14fd5298",
+      "range": {
+        "startLine": 2046,
+        "startChar": 8,
+        "endLine": 2046,
+        "endChar": 61
+      },
+      "revId": "c3a883f9b0e6c47aec097a6625856a4b58c8bd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
