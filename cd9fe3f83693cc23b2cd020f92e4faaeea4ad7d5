@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78131b5c_9b5e1f23",
+        "filename": "src/libANGLE/renderer/d3d/SurfaceD3D.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-27T23:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a187542_5dd0cdbb",
+      "range": {
+        "startLine": 356,
+        "startChar": 4,
+        "endLine": 356,
+        "endChar": 44
+      },
+      "revId": "cd9fe3f83693cc23b2cd020f92e4faaeea4ad7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51eb6070_9ac7c3a9",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-27T22:07:56Z",
       "side": 1,
       "message": "Suggest replacing bool with virtual function, so that `mDefaultFramebuffer-\u003eonSwapChainImageChanged()` call is not delayed and always called at the same time with `deferAcquireNextImage()`.\n\nThis is for improved error handling. If something after `deferAcquireNextImage()` fails, `mAcquireOperation.state` will be `ImageAcquireState::Unacquired`, while necessary dirty bits are not set. Repeated EGL/GLES calls will cause ASSERTs and may cause unexpected behavior (including crashes), because already presented image will be used again without acquire. Currently, failure may happen in the `contextVk-\u003eonFramebufferBoundary()` call.\n\nMy position on error handling is that one failure should not cause other errors cascading uncontrollably.",
+      "range": {
+        "startLine": 2810,
+        "startChar": 18,
+        "endLine": 2810,
+        "endChar": 40
+      },
+      "revId": "cd9fe3f83693cc23b2cd020f92e4faaeea4ad7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef47500f_cf5df21c",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-27T23:16:19Z",
+      "side": 1,
+      "message": "Realistically speaking, I dont think this really matters: if ANI failed and EGL/GL API keep get called, what would you expect? Keep calling ANI and keep fail, I don\u0027t know what will follow, likely no better than keep using the presented image.\n \nWe are adding a new mechanism here other than subject/observer, for backend to feed information back to front end. Even though one virtual function won\u0027t kill performance, it would be nice that we do not keep adding more virtual functions, as this usage pattern will be propgated to other code pathes as well. Other code path will also have other issues if using virtual function: the context argument that backend receievs often time is a const pointer, which make it impossible to set dirty bits etc.\n\nMy suggestion is keep it like this, unless it actually affects some real world situation (then we can modify Surface::swap to call ANGLE_TRY() after dirty bits is set).",
+      "parentUuid": "51eb6070_9ac7c3a9",
       "range": {
         "startLine": 2810,
         "startChar": 18,
