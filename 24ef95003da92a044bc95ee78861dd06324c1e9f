@@ -16,6 +16,24 @@
       "message": "Please use `ASSERT_GL_ERROR(GL_INVALID_OPERATION)`.",
       "revId": "24ef95003da92a044bc95ee78861dd06324c1e9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3e272c_b865e95e",
+        "filename": "src/tests/gl_tests/TimerQueriesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-03-27T02:15:04Z",
+      "side": 1,
+      "message": "Many thanks, have modified it.",
+      "parentUuid": "126dbe09_ba7a6bb7",
+      "revId": "24ef95003da92a044bc95ee78861dd06324c1e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
