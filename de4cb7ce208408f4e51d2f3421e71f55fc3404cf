@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f8143f6_9670137b",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-27T15:20:02Z",
+      "side": 1,
+      "message": "Probably broken cases:\n- `R11FG11FB10F`, `RGB10A2`, and `RGB10A2UI` are renderable everywhere but not supported by the shaders.\n- `RGB9E5` is renderable on Apple GPUs but not supported by the shaders.\n- `RGBA8_SRGB` is renderable everywhere but not supported by the shaders. To handle it efficiently, a non-sRGB texture view is likely needed.",
+      "parentUuid": "8d0b5c20_6b3e2531",
+      "revId": "de4cb7ce208408f4e51d2f3421e71f55fc3404cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46c8b074_1bc819f3",
         "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
         "patchSetId": 6
