@@ -16,6 +16,40 @@
       "message": "LGTM",
       "revId": "de4cb7ce208408f4e51d2f3421e71f55fc3404cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0b5c20_6b3e2531",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-27T14:50:40Z",
+      "side": 1,
+      "message": "We need to ensure that all renderable formats are supported by the fragment shader.\n\nThis is likely a pre-existing issue because it seems that some writable formats did not have corresponding compute helpers either.",
+      "revId": "de4cb7ce208408f4e51d2f3421e71f55fc3404cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c8b074_1bc819f3",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 2409,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-27T14:50:40Z",
+      "side": 1,
+      "message": "Is there any particular reason why scissor is needed here? Draw commands should not alter any pixels outside of the viewport area.",
+      "revId": "de4cb7ce208408f4e51d2f3421e71f55fc3404cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
