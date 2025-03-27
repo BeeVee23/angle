@@ -1605,6 +1605,12 @@ b/292285899 PIXEL4ORXL GLES : EGLSurfaceTest.DestroyAndRecreateWhileCurrent/* = 
 384967031 LINUX INTEL OPENGL : ClearTextureEXTTestES31Unrenderable.Clear3D/* = SKIP
 384967031 LINUX INTEL OPENGL : ClearTextureEXTTestES31Renderable.Clear2DArray/* = SKIP
 
+// SSOProgramMultiview failure on NVIDIA and INTEL.
+385038758 LINUX INTEL OPENGL : MultiviewDrawValidationTest.SSOProgramMultiview/* = SKIP
+385038758 LINUX NVIDIA OPENGL : MultiviewDrawValidationTest.SSOProgramMultiview/* = SKIP
+385038758 WIN NVIDIA OPENGL : MultiviewDrawValidationTest.SSOProgramMultiview/* = SKIP
+385038758 WIN NVIDIA D3D11 : MultiviewDrawValidationTest.SSOProgramMultiview/* = SKIP
+
 // MSRTT D3D11 failures
 40644740 D3D11 : MultisampledRenderToTextureES3Test.MultipleLevelsMultisampleMRTDraw2DColor/* = SKIP
 
