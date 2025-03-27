@@ -39,6 +39,21 @@ enum class WebGLBufferType
     OtherData,
 };
 
+class VertexArrayBufferBindingMaskAndContext final
+{
+  public:
+    VertexArrayBufferBindingMaskAndContext();
+    ~VertexArrayBufferBindingMaskAndContext();
+
+    void add(const gl::Context *context, size_t bindingIndex);
+    void remove(const gl::Context *context, size_t bindingIndex);
+    VertexArrayBufferBindingMask getBufferBindingMask(const gl::Context *context) const;
+
+  private:
+    // Track which binding index has a buffer bound
+    std::vector<VertexArrayBufferBindingMask> mBufferBindingMask;
+};
+
 class BufferState final : angle::NonCopyable
 {
   public:
@@ -204,6 +219,15 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
     // angle::ObserverInterface implementation.
     void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
 #endif
+    void addVertexArrayBinding(const gl::Context *context, size_t bindingIndex)
+    {
+        mVertexArrayBufferBindingMaskAndContext.add(context, bindingIndex);
+    }
+    void removeVertexArrayBinding(const gl::Context *context, size_t bindingIndex)
+    {
+        mVertexArrayBufferBindingMaskAndContext.remove(context, bindingIndex);
+    }
+
     void addContentsObserver(VertexArray *vertexArray, uint32_t bufferIndex);
     void removeContentsObserver(VertexArray *vertexArray, uint32_t bufferIndex);
     void addContentsObserver(Texture *texture);
@@ -224,11 +248,12 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
                                          GLsizeiptr size,
                                          GLbitfield flags);
 
+    void onStateChange(const Context *context, angle::SubjectMessage message);
     void onContentsChange();
     size_t getContentsObserverIndex(void *observer, uint32_t bufferIndex) const;
     void removeContentsObserverImpl(void *observer, uint32_t bufferIndex);
 
-    void applyImplFeedback(const rx::BufferFeedback &feedback);
+    void applyImplFeedback(const gl::Context *context, const rx::BufferFeedback &feedback);
     angle::Result setDataWithUsageFlags(const gl::Context *context,
                                         gl::BufferBinding target,
                                         GLeglClientBufferEXT clientBuffer,
@@ -243,6 +268,8 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
 #if defined(ANGLE_ENABLE_D3D11)
     angle::ObserverBinding mImplObserver;
 #endif
+
+    VertexArrayBufferBindingMaskAndContext mVertexArrayBufferBindingMaskAndContext;
 
     angle::FastVector<ContentsObserver, angle::kMaxFixedObservers> mContentsObservers;
     mutable IndexRangeCache mIndexRangeCache;
