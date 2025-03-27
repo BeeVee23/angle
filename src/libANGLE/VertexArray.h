@@ -318,6 +318,8 @@ class VertexArray final : public angle::ObserverInterface,
     AttributesMask getAttributesMask() const { return mState.mEnabledAttributesMask; }
 
     void onBindingChanged(const Context *context, int incr);
+    void onRebind(const Context *context) { onBind(context); }
+
     bool hasTransformFeedbackBindingConflict(const Context *context) const;
 
     angle::Result getIndexRange(const Context *context,
@@ -330,6 +332,14 @@ class VertexArray final : public angle::ObserverInterface,
     void setBufferAccessValidationEnabled(bool enabled)
     {
         mBufferAccessValidationEnabled = enabled;
+    }
+
+    void onBufferChanged(const Context *context, angle::SubjectMessage message)
+    {
+        // mDirtyBits.set(DIRTY_BIT_LOST_OBSERVATION);
+        // onStateChange(angle::SubjectMessage::ContentsChanged);
+        //  For now we treat it like rebind.
+        onBind(context);
     }
 
   private:
@@ -391,8 +401,6 @@ class VertexArray final : public angle::ObserverInterface,
     Optional<DirtyBits> mDirtyBitsGuard;
 
     rx::VertexArrayImpl *mVertexArray;
-
-    std::vector<angle::ObserverBinding> mArrayBufferObserverBindings;
 
     AttributesMask mCachedTransformFeedbackConflictedBindingsMask;
 
