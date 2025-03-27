@@ -332,6 +332,12 @@ class VertexArray final : public angle::ObserverInterface,
         mBufferAccessValidationEnabled = enabled;
     }
 
+    void onBufferChanged(angle::SubjectMessage message)
+    {
+        mDirtyBits.set(DIRTY_BIT_LOST_OBSERVATION);
+        onStateChange(angle::SubjectMessage::ContentsChanged);
+    }
+
   private:
     ~VertexArray() override;
 
@@ -391,8 +397,6 @@ class VertexArray final : public angle::ObserverInterface,
     Optional<DirtyBits> mDirtyBitsGuard;
 
     rx::VertexArrayImpl *mVertexArray;
-
-    std::vector<angle::ObserverBinding> mArrayBufferObserverBindings;
 
     AttributesMask mCachedTransformFeedbackConflictedBindingsMask;
 

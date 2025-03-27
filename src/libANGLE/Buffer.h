@@ -220,6 +220,7 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
                                          GLsizeiptr size,
                                          GLbitfield flags);
 
+    void onStateChange(const Context *context, angle::SubjectMessage message);
     void onContentsChange();
     size_t getContentsObserverIndex(void *observer, uint32_t bufferIndex) const;
     void removeContentsObserverImpl(void *observer, uint32_t bufferIndex);

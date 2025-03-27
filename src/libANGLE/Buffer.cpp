@@ -173,7 +173,7 @@ angle::Result Buffer::bufferDataImpl(Context *context,
         mState.mSize = 0;
 
         // Notify when storage changes.
-        onStateChange(angle::SubjectMessage::SubjectChanged);
+        onStateChange(context, angle::SubjectMessage::SubjectChanged);
 
         return angle::Result::Stop;
     }
@@ -193,7 +193,7 @@ angle::Result Buffer::bufferDataImpl(Context *context,
     }
     else
     {
-        onStateChange(angle::SubjectMessage::SubjectChanged);
+        onStateChange(context, angle::SubjectMessage::SubjectChanged);
     }
 
     return angle::Result::Continue;
@@ -227,7 +227,7 @@ angle::Result Buffer::bufferExternalDataImpl(Context *context,
         mState.mSize = 0;
 
         // Notify when storage changes.
-        onStateChange(angle::SubjectMessage::SubjectChanged);
+        onStateChange(context, angle::SubjectMessage::SubjectChanged);
 
         return angle::Result::Stop;
     }
@@ -240,7 +240,7 @@ angle::Result Buffer::bufferExternalDataImpl(Context *context,
     mState.mExternal             = GL_TRUE;
 
     // Notify when storage changes.
-    onStateChange(angle::SubjectMessage::SubjectChanged);
+    onStateChange(context, angle::SubjectMessage::SubjectChanged);
 
     return angle::Result::Continue;
 }
@@ -297,7 +297,7 @@ angle::Result Buffer::map(const Context *context, GLenum access)
     mIndexRangeCache.clear();
 
     // Notify when state changes.
-    onStateChange(angle::SubjectMessage::SubjectMapped);
+    onStateChange(context, angle::SubjectMessage::SubjectMapped);
 
     return angle::Result::Continue;
 }
@@ -331,7 +331,7 @@ angle::Result Buffer::mapRange(const Context *context,
     }
 
     // Notify when state changes.
-    onStateChange(angle::SubjectMessage::SubjectMapped);
+    onStateChange(context, angle::SubjectMessage::SubjectMapped);
 
     return angle::Result::Continue;
 }
@@ -351,7 +351,7 @@ angle::Result Buffer::unmap(const Context *context, GLboolean *result)
     mState.mAccessFlags = 0;
 
     // Notify when data changes.
-    onStateChange(angle::SubjectMessage::SubjectUnmapped);
+    onStateChange(context, angle::SubjectMessage::SubjectUnmapped);
 
     return angle::Result::Continue;
 }
@@ -406,7 +406,7 @@ void Buffer::onTFBindingChanged(const Context *context, bool bound, bool indexed
         ASSERT(bound || mState.mTransformFeedbackIndexedBindingCount > 0);
         mState.mTransformFeedbackIndexedBindingCount += bound ? 1 : -1;
 
-        onStateChange(angle::SubjectMessage::BindingChanged);
+        onStateChange(context, angle::SubjectMessage::BindingChanged);
     }
     else
     {
@@ -428,7 +428,7 @@ void Buffer::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessa
     ASSERT(index == kImplementationSubjectIndex);
     ASSERT(message == angle::SubjectMessage::SubjectChanged ||
            message == angle::SubjectMessage::InternalMemoryAllocationChanged);
-    onStateChange(message);
+    onStateChange(nullptr, message);
 }
 
 size_t Buffer::getContentsObserverIndex(void *observer, uint32_t bufferIndex) const
@@ -490,6 +490,12 @@ bool Buffer::hasContentsObserver(Texture *texture) const
 {
     return getContentsObserverIndex(texture, ContentsObserver::kBufferTextureIndex) !=
            kInvalidContentsObserverIndex;
+}
+
+void Buffer::onStateChange(const Context *context, angle::SubjectMessage message)
+{
+    angle::Subject::onStateChange(message);
+    context->getState().getVertexArray()->onBufferChanged(message);
 }
 
 void Buffer::onContentsChange()
