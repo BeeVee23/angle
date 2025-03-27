@@ -46,6 +46,30 @@
       },
       "revId": "1a4e47c2a251ed8f6443ce8bd4a5d7f122451d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8ac04b_2855d0a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-27T00:42:38Z",
+      "side": 1,
+      "message": "Thnks Yiwei for the hint. @kaiyili@google.com Better place to check this is in your virtual vulkan driver, before you destroy fence, you check if it is completed or not and crash/assert if it is not.",
+      "parentUuid": "ae4ea7de_7e2bf363",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "1a4e47c2a251ed8f6443ce8bd4a5d7f122451d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
