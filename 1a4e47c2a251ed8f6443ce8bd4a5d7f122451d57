@@ -94,6 +94,30 @@
       },
       "revId": "1a4e47c2a251ed8f6443ce8bd4a5d7f122451d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f2f3f9_26f83c02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-03-27T17:17:09Z",
+      "side": 1,
+      "message": "This CL also won\u0027t make any behavior difference in this regard. But I do think we should beat the dead horse at this point. If you add the assertion in your code and ever hit, then you can add wait for fence before destroy to see if this makes any change or not. If no sgnal is found then we are all good. If there is a signal here, then we can discuss further where it come from and who should change.",
+      "parentUuid": "ed73b98e_0a02718b",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "1a4e47c2a251ed8f6443ce8bd4a5d7f122451d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
