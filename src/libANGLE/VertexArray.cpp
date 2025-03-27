@@ -120,11 +120,6 @@ VertexArray::VertexArray(rx::GLImplFactory *factory,
       mBufferAccessValidationEnabled(false),
       mContentsObservers(this)
 {
-    for (size_t attribIndex = 0; attribIndex < maxAttribBindings; ++attribIndex)
-    {
-        mArrayBufferObserverBindings.emplace_back(this, attribIndex);
-    }
-
     mVertexArray->setContentsObservers(&mContentsObservers);
 }
 
@@ -139,12 +134,6 @@ void VertexArray::onDestroy(const Context *context)
         if (isBound)
         {
             buffer->onNonTFBindingChanged(-1);
-        }
-        else
-        {
-            // un-assigning to avoid assertion, since it was already removed from buffer's observer
-            // list.
-            mArrayBufferObserverBindings[bindingIndex].assignSubject(nullptr);
         }
         // Note: the non-contents observer is unbound in the ObserverBinding destructor.
         buffer->removeContentsObserver(this, static_cast<uint32_t>(bindingIndex));
@@ -205,7 +194,6 @@ bool VertexArray::detachBuffer(const Context *context, BufferID bufferID)
             }
             bufferBinding->removeContentsObserver(this, static_cast<uint32_t>(bindingIndex));
             binding.setBuffer(context, nullptr);
-            mArrayBufferObserverBindings[bindingIndex].reset();
             mState.mBufferBindingMask.reset(bindingIndex);
 
             if (context->getClientVersion() >= ES_3_1 && !mState.isDefault())
@@ -367,14 +355,10 @@ VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(const Context *c
 
     if (boundBuffer != oldBuffer)
     {
-        angle::ObserverBinding *observer = &mArrayBufferObserverBindings[bindingIndex];
-        observer->assignSubject(boundBuffer);
-
         // Several nullptr checks are combined here for optimization purposes.
         if (oldBuffer)
         {
             oldBuffer->onNonTFBindingChanged(-1);
-            oldBuffer->removeObserver(observer);
             oldBuffer->removeContentsObserver(this, static_cast<uint32_t>(bindingIndex));
             oldBuffer->release(context);
             mState.mBufferBindingMask.reset(bindingIndex);
@@ -387,7 +371,6 @@ VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(const Context *c
         {
             boundBuffer->addRef();
             boundBuffer->onNonTFBindingChanged(1);
-            boundBuffer->addObserver(observer);
             if (context->isWebGL())
             {
                 mCachedTransformFeedbackConflictedBindingsMask.set(
@@ -678,7 +661,6 @@ void VertexArray::onBind(const Context *context)
         Buffer *bufferGL             = binding.getBuffer().get();
         ASSERT(bufferGL != nullptr);
 
-        bufferGL->addObserver(&mArrayBufferObserverBindings[bindingIndex]);
         updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[bindingIndex]);
 
         if (mBufferAccessValidationEnabled)
@@ -712,7 +694,6 @@ void VertexArray::onUnbind(const Context *context)
         const VertexBinding &binding = mState.getVertexBindings()[bindingIndex];
         Buffer *bufferGL             = binding.getBuffer().get();
         ASSERT(bufferGL != nullptr);
-        bufferGL->removeObserver(&mArrayBufferObserverBindings[bindingIndex]);
     }
 }
 
@@ -758,7 +739,6 @@ VertexArray::DirtyBitType VertexArray::getDirtyBitFromIndex(bool contentsChanged
     else
     {
         // Note: this currently just gets the top-level dirty bit.
-        ASSERT(index < mArrayBufferObserverBindings.size());
         return static_cast<DirtyBitType>(
             (contentsChanged ? DIRTY_BIT_BUFFER_DATA_0 : DIRTY_BIT_BINDING_0) + index);
     }

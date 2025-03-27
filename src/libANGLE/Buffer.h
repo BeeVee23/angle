@@ -217,11 +217,12 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
                                          GLsizeiptr size,
                                          GLbitfield flags);
 
+    void onStateChange(const Context *context, angle::SubjectMessage message);
     void onContentsChange();
     size_t getContentsObserverIndex(void *observer, uint32_t bufferIndex) const;
     void removeContentsObserverImpl(void *observer, uint32_t bufferIndex);
 
-    void applyImplFeedback(const rx::BufferFeedback &feedback);
+    void applyImplFeedback(const gl::Context *context, const rx::BufferFeedback &feedback);
     angle::Result setDataWithUsageFlags(const gl::Context *context,
                                         gl::BufferBinding target,
                                         GLeglClientBufferEXT clientBuffer,

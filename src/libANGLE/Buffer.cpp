@@ -139,7 +139,7 @@ angle::Result Buffer::setDataWithUsageFlags(const gl::Context *context,
     angle::Result result = mImpl->setDataWithUsageFlags(context, target, clientBuffer, data, size,
                                                         usage, flags, bufferStorage, &feedback);
 
-    applyImplFeedback(feedback);
+    applyImplFeedback(context, feedback);
 
     if (result == angle::Result::Stop)
     {
@@ -148,7 +148,7 @@ angle::Result Buffer::setDataWithUsageFlags(const gl::Context *context,
         mState.mSize = 0;
 
         // Notify when storage changes.
-        onStateChange(angle::SubjectMessage::SubjectChanged);
+        onStateChange(context, angle::SubjectMessage::SubjectChanged);
     }
     return result;
 }
@@ -205,7 +205,7 @@ angle::Result Buffer::bufferDataImpl(Context *context,
     }
     else
     {
-        onStateChange(angle::SubjectMessage::SubjectChanged);
+        onStateChange(context, angle::SubjectMessage::SubjectChanged);
     }
 
     return angle::Result::Continue;
@@ -241,7 +241,7 @@ angle::Result Buffer::bufferExternalDataImpl(Context *context,
     mState.mExternal             = GL_TRUE;
 
     // Notify when storage changes.
-    onStateChange(angle::SubjectMessage::SubjectChanged);
+    onStateChange(context, angle::SubjectMessage::SubjectChanged);
 
     return angle::Result::Continue;
 }
@@ -254,7 +254,7 @@ angle::Result Buffer::bufferSubData(const Context *context,
 {
     rx::BufferFeedback feedback;
     ANGLE_TRY_WITH_FINALLY(mImpl->setSubData(context, target, data, size, offset, &feedback),
-                           applyImplFeedback(feedback));
+                           applyImplFeedback(context, feedback));
 
     mIndexRangeCache.invalidateRange(static_cast<unsigned int>(offset),
                                      static_cast<unsigned int>(size));
@@ -274,7 +274,7 @@ angle::Result Buffer::copyBufferSubData(const Context *context,
     rx::BufferFeedback feedback;
     ANGLE_TRY_WITH_FINALLY(mImpl->copySubData(context, source->getImplementation(), sourceOffset,
                                               destOffset, size, &feedback),
-                           applyImplFeedback(feedback));
+                           applyImplFeedback(context, feedback));
 
     mIndexRangeCache.invalidateRange(static_cast<unsigned int>(destOffset),
                                      static_cast<unsigned int>(size));
@@ -292,7 +292,7 @@ angle::Result Buffer::map(const Context *context, GLenum access)
     rx::BufferFeedback feedback;
     mState.mMapPointer = nullptr;
     ANGLE_TRY_WITH_FINALLY(mImpl->map(context, access, &mState.mMapPointer, &feedback),
-                           applyImplFeedback(feedback));
+                           applyImplFeedback(context, feedback));
 
     ASSERT(access == GL_WRITE_ONLY_OES);
 
@@ -304,7 +304,7 @@ angle::Result Buffer::map(const Context *context, GLenum access)
     mIndexRangeCache.clear();
 
     // Notify when state changes.
-    onStateChange(angle::SubjectMessage::SubjectMapped);
+    onStateChange(context, angle::SubjectMessage::SubjectMapped);
 
     return angle::Result::Continue;
 }
@@ -321,7 +321,7 @@ angle::Result Buffer::mapRange(const Context *context,
     mState.mMapPointer = nullptr;
     ANGLE_TRY_WITH_FINALLY(
         mImpl->mapRange(context, offset, length, access, &mState.mMapPointer, &feedback),
-        applyImplFeedback(feedback));
+        applyImplFeedback(context, feedback));
 
     mState.mMapped      = GL_TRUE;
     mState.mMapOffset   = static_cast<GLint64>(offset);
@@ -341,7 +341,7 @@ angle::Result Buffer::mapRange(const Context *context,
     }
 
     // Notify when state changes.
-    onStateChange(angle::SubjectMessage::SubjectMapped);
+    onStateChange(context, angle::SubjectMessage::SubjectMapped);
 
     return angle::Result::Continue;
 }
@@ -352,7 +352,8 @@ angle::Result Buffer::unmap(const Context *context, GLboolean *result)
 
     rx::BufferFeedback feedback;
     *result = GL_FALSE;
-    ANGLE_TRY_WITH_FINALLY(mImpl->unmap(context, result, &feedback), applyImplFeedback(feedback));
+    ANGLE_TRY_WITH_FINALLY(mImpl->unmap(context, result, &feedback),
+                           applyImplFeedback(context, feedback));
 
     mState.mMapped      = GL_FALSE;
     mState.mMapPointer  = nullptr;
@@ -362,7 +363,7 @@ angle::Result Buffer::unmap(const Context *context, GLboolean *result)
     mState.mAccessFlags = 0;
 
     // Notify when data changes.
-    onStateChange(angle::SubjectMessage::SubjectUnmapped);
+    onStateChange(context, angle::SubjectMessage::SubjectUnmapped);
 
     return angle::Result::Continue;
 }
@@ -417,7 +418,7 @@ void Buffer::onTFBindingChanged(const Context *context, bool bound, bool indexed
         ASSERT(bound || mState.mTransformFeedbackIndexedBindingCount > 0);
         mState.mTransformFeedbackIndexedBindingCount += bound ? 1 : -1;
 
-        onStateChange(angle::SubjectMessage::BindingChanged);
+        onStateChange(context, angle::SubjectMessage::BindingChanged);
     }
     else
     {
@@ -433,18 +434,18 @@ angle::Result Buffer::getSubData(const gl::Context *context,
     return mImpl->getSubData(context, offset, size, outData);
 }
 
-void Buffer::applyImplFeedback(const rx::BufferFeedback &feedback)
+void Buffer::applyImplFeedback(const gl::Context *context, const rx::BufferFeedback &feedback)
 {
     // Pass it along to observer of Buffer
     if (feedback.internalMemoryAllocationChanged)
     {
-        onStateChange(angle::SubjectMessage::InternalMemoryAllocationChanged);
+        onStateChange(context, angle::SubjectMessage::InternalMemoryAllocationChanged);
     }
 
 #if defined(ANGLE_ENABLE_D3D11)
     if (feedback.bufferStateChanged)
     {
-        onStateChange(angle::SubjectMessage::SubjectChanged);
+        onStateChange(context, angle::SubjectMessage::SubjectChanged);
     }
 #endif
 }
@@ -508,6 +509,13 @@ bool Buffer::hasContentsObserver(Texture *texture) const
 {
     return getContentsObserverIndex(texture, ContentsObserver::kBufferTextureIndex) !=
            kInvalidContentsObserverIndex;
+}
+
+void Buffer::onStateChange(const Context *context, angle::SubjectMessage message)
+{
+    // Pass message to other buffer observers
+    angle::Subject::onStateChange(message);
+    context->onBufferChanged(message);
 }
 
 void Buffer::onContentsChange()
