@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb4baa6d_1a934f1e",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-03-27T18:01:55Z",
+      "side": 1,
+      "message": "Added a function to check for shaders support, and fall back to use the CPU copy path for unsupported formats. This CPU path is very rarely hit anw. We only go to shaders path if the source and dst formats are different, OR the row pitch is \u003c min row pitch.\n\nFor `R11FG11FB10F`, `RGB10A2`, `RGB10A2UI`, and `RGB9E5` they only lack src format handling in the shaders. However these src formats are only used when the dst formats are the same. Hence it will go through the blit copying path [1].\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/metal/TextureMtl.mm;drc\u003d7d37d9707b5e44c7bc8e33e7fc12be795bb57108;l\u003d2351",
+      "parentUuid": "33eda038_addeee50",
+      "revId": "de4cb7ce208408f4e51d2f3421e71f55fc3404cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46c8b074_1bc819f3",
@@ -156,6 +174,24 @@
       "writtenOn": "2025-03-27T14:50:40Z",
       "side": 1,
       "message": "Is there any particular reason why scissor is needed here? Draw commands should not alter any pixels outside of the viewport area.",
+      "revId": "de4cb7ce208408f4e51d2f3421e71f55fc3404cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc52818_54f5fabc",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 2409,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-03-27T18:01:55Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "46c8b074_1bc819f3",
       "revId": "de4cb7ce208408f4e51d2f3421e71f55fc3404cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
