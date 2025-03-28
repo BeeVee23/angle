@@ -253,7 +253,6 @@
     /* GL_EXT_texture_sRGB_decode */                                                               \
     /* GL_EXT_texture_shadow_lod */                                                                \
     /* GL_EXT_texture_storage */                                                                   \
-    void texStorage1D(GLenum target, GLsizei levels, GLenum internalformat, GLsizei width);        \
     /* GL_EXT_texture_storage_compression */                                                       \
     void texStorageAttribs2D(GLenum target, GLsizei levels, GLenum internalformat, GLsizei width,  \
                              GLsizei height, const GLint *attrib_list);                            \

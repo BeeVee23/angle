@@ -2060,12 +2060,6 @@ angle::CallCapture CaptureTexBufferRangeEXT(const State &glState,
 // GL_EXT_texture_shadow_lod
 
 // GL_EXT_texture_storage
-angle::CallCapture CaptureTexStorage1DEXT(const State &glState,
-                                          bool isCallValid,
-                                          GLenum target,
-                                          GLsizei levels,
-                                          GLenum internalformat,
-                                          GLsizei width);
 angle::CallCapture CaptureTexStorage2DEXT(const State &glState,
                                           bool isCallValid,
                                           TextureType targetPacked,

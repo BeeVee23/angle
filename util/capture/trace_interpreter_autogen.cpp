@@ -5657,12 +5657,6 @@ CallCapture ParseCallCapture(const Token &nameToken,
             paramTokens, strings);
         return CallCapture(EntryPoint::GLTexParameterxv, std::move(params));
     }
-    if (strcmp(nameToken, "glTexStorage1DEXT") == 0)
-    {
-        ParamBuffer params = ParseParameters<std::remove_pointer<PFNGLTEXSTORAGE1DEXTPROC>::type>(
-            paramTokens, strings);
-        return CallCapture(EntryPoint::GLTexStorage1DEXT, std::move(params));
-    }
     if (strcmp(nameToken, "glTexStorage2D") == 0)
     {
         ParamBuffer params =

@@ -5130,14 +5130,6 @@ void GL_APIENTRY glTexBufferRangeEXT(GLenum target,
 // GL_EXT_texture_shadow_lod
 
 // GL_EXT_texture_storage
-void GL_APIENTRY glTexStorage1DEXT(GLenum target,
-                                   GLsizei levels,
-                                   GLenum internalformat,
-                                   GLsizei width)
-{
-    return GL_TexStorage1DEXT(target, levels, internalformat, width);
-}
-
 void GL_APIENTRY glTexStorage2DEXT(GLenum target,
                                    GLsizei levels,
                                    GLenum internalformat,

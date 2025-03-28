@@ -993,7 +993,6 @@ enum class EntryPoint
     GLTexParameterivRobustANGLE,
     GLTexParameterx,
     GLTexParameterxv,
-    GLTexStorage1DEXT,
     GLTexStorage2D,
     GLTexStorage2DEXT,
     GLTexStorage2DMultisample,

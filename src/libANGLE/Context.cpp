@@ -9021,11 +9021,6 @@ void Context::framebufferFetchBarrier()
     mImplementation->framebufferFetchBarrier();
 }
 
-void Context::texStorage1D(GLenum target, GLsizei levels, GLenum internalformat, GLsizei width)
-{
-    UNIMPLEMENTED();
-}
-
 bool Context::getQueryParameterInfo(GLenum pname, GLenum *type, unsigned int *numParams) const
 {
     return GetQueryParameterInfo(mState, pname, type, numParams);

@@ -3442,10 +3442,6 @@ void ReplayTraceFunctionCall(const CallCapture &call, const TraceFunctionMap &cu
             glTexParameterxv(captures[0].value.GLenumVal, captures[1].value.GLenumVal,
                              captures[2].value.GLfixedConstPointerVal);
             break;
-        case angle::EntryPoint::GLTexStorage1DEXT:
-            glTexStorage1DEXT(captures[0].value.GLenumVal, captures[1].value.GLsizeiVal,
-                              captures[2].value.GLenumVal, captures[3].value.GLsizeiVal);
-            break;
         case angle::EntryPoint::GLTexStorage2D:
             glTexStorage2D(captures[0].value.GLenumVal, captures[1].value.GLsizeiVal,
                            captures[2].value.GLenumVal, captures[3].value.GLsizeiVal,

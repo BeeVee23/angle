@@ -9209,24 +9209,6 @@ CallCapture CaptureTexBufferRangeEXT(const State &glState,
     return CallCapture(angle::EntryPoint::GLTexBufferRangeEXT, std::move(paramBuffer));
 }
 
-CallCapture CaptureTexStorage1DEXT(const State &glState,
-                                   bool isCallValid,
-                                   GLenum target,
-                                   GLsizei levels,
-                                   GLenum internalformat,
-                                   GLsizei width)
-{
-    ParamBuffer paramBuffer;
-
-    paramBuffer.addEnumParam("target", GLESEnum::TextureTarget, ParamType::TGLenum, target);
-    paramBuffer.addValueParam("levels", ParamType::TGLsizei, levels);
-    paramBuffer.addEnumParam("internalformat", GLESEnum::SizedInternalFormat, ParamType::TGLenum,
-                             internalformat);
-    paramBuffer.addValueParam("width", ParamType::TGLsizei, width);
-
-    return CallCapture(angle::EntryPoint::GLTexStorage1DEXT, std::move(paramBuffer));
-}
-
 CallCapture CaptureTexStorage2DEXT(const State &glState,
                                    bool isCallValid,
                                    TextureType targetPacked,

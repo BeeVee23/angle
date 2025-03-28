@@ -746,7 +746,6 @@
 #define glTexParameterIuivEXT l_glTexParameterIuivEXT
 #define glTexBufferEXT l_glTexBufferEXT
 #define glTexBufferRangeEXT l_glTexBufferRangeEXT
-#define glTexStorage1DEXT l_glTexStorage1DEXT
 #define glTexStorage2DEXT l_glTexStorage2DEXT
 #define glTexStorage3DEXT l_glTexStorage3DEXT
 #define glTexStorageAttribs2DEXT l_glTexStorageAttribs2DEXT
@@ -1643,7 +1642,6 @@ ANGLE_UTIL_EXPORT extern PFNGLTEXPARAMETERIIVEXTPROC l_glTexParameterIivEXT;
 ANGLE_UTIL_EXPORT extern PFNGLTEXPARAMETERIUIVEXTPROC l_glTexParameterIuivEXT;
 ANGLE_UTIL_EXPORT extern PFNGLTEXBUFFEREXTPROC l_glTexBufferEXT;
 ANGLE_UTIL_EXPORT extern PFNGLTEXBUFFERRANGEEXTPROC l_glTexBufferRangeEXT;
-ANGLE_UTIL_EXPORT extern PFNGLTEXSTORAGE1DEXTPROC l_glTexStorage1DEXT;
 ANGLE_UTIL_EXPORT extern PFNGLTEXSTORAGE2DEXTPROC l_glTexStorage2DEXT;
 ANGLE_UTIL_EXPORT extern PFNGLTEXSTORAGE3DEXTPROC l_glTexStorage3DEXT;
 ANGLE_UTIL_EXPORT extern PFNGLTEXSTORAGEATTRIBS2DEXTPROC l_glTexStorageAttribs2DEXT;

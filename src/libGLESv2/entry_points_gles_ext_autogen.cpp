@@ -9771,38 +9771,6 @@ void GL_APIENTRY GL_TexBufferRangeEXT(GLenum target,
 // GL_EXT_texture_shadow_lod
 
 // GL_EXT_texture_storage
-void GL_APIENTRY GL_TexStorage1DEXT(GLenum target,
-                                    GLsizei levels,
-                                    GLenum internalformat,
-                                    GLsizei width)
-{
-    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
-    Context *context = GetValidGlobalContext();
-    EVENT(context, GLTexStorage1DEXT,
-          "context = %d, target = %s, levels = %d, internalformat = %s, width = %d", CID(context),
-          GLenumToString(GLESEnum::TextureTarget, target), levels,
-          GLenumToString(GLESEnum::SizedInternalFormat, internalformat), width);
-
-    if (context)
-    {
-        SCOPED_SHARE_CONTEXT_LOCK(context);
-        bool isCallValid = (context->skipValidation() ||
-                            ValidateTexStorage1DEXT(context, angle::EntryPoint::GLTexStorage1DEXT,
-                                                    target, levels, internalformat, width));
-        if (ANGLE_LIKELY(isCallValid))
-        {
-            context->texStorage1D(target, levels, internalformat, width);
-        }
-        ANGLE_CAPTURE_GL(TexStorage1DEXT, isCallValid, context, target, levels, internalformat,
-                         width);
-    }
-    else
-    {
-        GenerateContextLostErrorOnCurrentGlobalContext();
-    }
-    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
-}
-
 void GL_APIENTRY GL_TexStorage2DEXT(GLenum target,
                                     GLsizei levels,
                                     GLenum internalformat,

@@ -907,7 +907,6 @@ const ProcEntry g_procTable[] = {
     {"glTexParameterivRobustANGLE", P(GL_TexParameterivRobustANGLE)},
     {"glTexParameterx", P(GL_TexParameterx)},
     {"glTexParameterxv", P(GL_TexParameterxv)},
-    {"glTexStorage1DEXT", P(GL_TexStorage1DEXT)},
     {"glTexStorage2D", P(GL_TexStorage2D)},
     {"glTexStorage2DEXT", P(GL_TexStorage2DEXT)},
     {"glTexStorage2DMultisample", P(GL_TexStorage2DMultisample)},
