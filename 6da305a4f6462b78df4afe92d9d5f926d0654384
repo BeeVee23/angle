@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84d950b4_a96200b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-28T21:14:33Z",
+      "side": 1,
+      "message": "Thank you Charlie. Was the assert https://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-test/7085/overview  in original CL addressed by https://chromium-review.googlesource.com/c/angle/angle/+/6387920, or they are addressed by the error case handling?\n\nAlso Yuly recommended triggering `android-arm64-exp-test` on the reland: https://chromium-review.googlesource.com/c/angle/angle/+/6387755/comments/f633ab5c_b718c965. Let\u0027s do it if that \u0027s not done yet ^^",
+      "parentUuid": "16a0226d_3d016642",
+      "revId": "6da305a4f6462b78df4afe92d9d5f926d0654384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dabc7e6_c78c5cb3",
         "filename": "src/libANGLE/Surface.cpp",
         "patchSetId": 4
