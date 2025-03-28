@@ -23,6 +23,7 @@
 namespace rx
 {
 class BufferImpl;
+struct BufferFeedback;
 class GLImplFactory;
 }  // namespace rx
 
@@ -95,7 +96,9 @@ ANGLE_INLINE bool operator==(const ContentsObserver &lhs, const ContentsObserver
 
 class Buffer final : public ThreadSafeRefCountObject<BufferID>,
                      public LabeledObject,
+#if defined(ANGLE_ENABLE_D3D11)
                      public angle::ObserverInterface,
+#endif
                      public angle::Subject
 {
   public:
@@ -197,9 +200,10 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
                              GLsizeiptr size,
                              void *outData);
 
+#if defined(ANGLE_ENABLE_D3D11)
     // angle::ObserverInterface implementation.
     void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
-
+#endif
     void addContentsObserver(VertexArray *vertexArray, uint32_t bufferIndex);
     void removeContentsObserver(VertexArray *vertexArray, uint32_t bufferIndex);
     void addContentsObserver(Texture *texture);
@@ -224,9 +228,21 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
     size_t getContentsObserverIndex(void *observer, uint32_t bufferIndex) const;
     void removeContentsObserverImpl(void *observer, uint32_t bufferIndex);
 
+    void applyImplFeedback(const rx::BufferFeedback &feedback);
+    angle::Result setDataWithUsageFlags(const gl::Context *context,
+                                        gl::BufferBinding target,
+                                        GLeglClientBufferEXT clientBuffer,
+                                        const void *data,
+                                        size_t size,
+                                        gl::BufferUsage usage,
+                                        GLbitfield flags,
+                                        gl::BufferStorage bufferStorage);
+
     BufferState mState;
     rx::BufferImpl *mImpl;
+#if defined(ANGLE_ENABLE_D3D11)
     angle::ObserverBinding mImplObserver;
+#endif
 
     angle::FastVector<ContentsObserver, angle::kMaxFixedObservers> mContentsObservers;
     mutable IndexRangeCache mIndexRangeCache;
