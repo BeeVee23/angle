@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a18196db_614d6042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-28T13:47:32Z",
+      "side": 1,
+      "message": "You should be able to actually write a test that fails with your current change. If you look at `TextureVk::updateMustBeFlushed`, we always make sure updates to EGL image siblings are not deferred. Your change inverts that, so if we make sure that condition hits, we could cause a failure.\n\nI suspect this would do it:\n\n* In `ImageTest.cpp`, add another AHB test (create AHB, EGL image, attach to texture)\n* Do a PBO upload to the texture (make sure `shouldUpdateBeFlushed` is true, as well as `isFastUnpackPossible`). Without your change, the upload is immediately done. With your change, it\u0027s deferred.\n* Do `eglCreateSync` + `glFlush` + `eglClientWaitSync`.\n* Read the AHB directly (not through GL)\n\nIf the upload is deferred and the texture is never flushed, then the AHB would never see the update.",
+      "parentUuid": "4068f1a4_0783ad62",
+      "revId": "eb16010bc159c4d39363106f5be16969b54312dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47bb778a_7845311b",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 2
