@@ -23,6 +23,7 @@
 namespace rx
 {
 class BufferImpl;
+struct BufferFeedback;
 class GLImplFactory;
 }  // namespace rx
 
@@ -95,7 +96,6 @@ ANGLE_INLINE bool operator==(const ContentsObserver &lhs, const ContentsObserver
 
 class Buffer final : public ThreadSafeRefCountObject<BufferID>,
                      public LabeledObject,
-                     public angle::ObserverInterface,
                      public angle::Subject
 {
   public:
@@ -197,9 +197,6 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
                              GLsizeiptr size,
                              void *outData);
 
-    // angle::ObserverInterface implementation.
-    void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
-
     void addContentsObserver(VertexArray *vertexArray, uint32_t bufferIndex);
     void removeContentsObserver(VertexArray *vertexArray, uint32_t bufferIndex);
     void addContentsObserver(Texture *texture);
@@ -224,9 +221,18 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
     size_t getContentsObserverIndex(void *observer, uint32_t bufferIndex) const;
     void removeContentsObserverImpl(void *observer, uint32_t bufferIndex);
 
+    void applyImplFeedback(const rx::BufferFeedback &feedback);
+    angle::Result setDataWithUsageFlags(const gl::Context *context,
+                                        gl::BufferBinding target,
+                                        GLeglClientBufferEXT clientBuffer,
+                                        const void *data,
+                                        size_t size,
+                                        gl::BufferUsage usage,
+                                        GLbitfield flags,
+                                        gl::BufferStorage bufferStorage);
+
     BufferState mState;
     rx::BufferImpl *mImpl;
-    angle::ObserverBinding mImplObserver;
 
     angle::FastVector<ContentsObserver, angle::kMaxFixedObservers> mContentsObservers;
     mutable IndexRangeCache mIndexRangeCache;
