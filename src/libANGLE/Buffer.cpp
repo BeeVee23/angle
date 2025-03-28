@@ -20,6 +20,7 @@ namespace
 {
 constexpr angle::SubjectIndex kImplementationSubjectIndex = 0;
 constexpr size_t kInvalidContentsObserverIndex            = std::numeric_limits<size_t>::max();
+#define FINALLY onStateChange(InternalMemoryAllocationChanged)
 }  // anonymous namespace
 
 BufferState::BufferState()
@@ -44,12 +45,8 @@ BufferState::BufferState()
 BufferState::~BufferState() {}
 
 Buffer::Buffer(rx::GLImplFactory *factory, BufferID id)
-    : RefCountObject(factory->generateSerial(), id),
-      mImpl(factory->createBuffer(mState)),
-      mImplObserver(this, kImplementationSubjectIndex)
-{
-    mImplObserver.bind(mImpl);
-}
+    : RefCountObject(factory->generateSerial(), id), mImpl(factory->createBuffer(mState))
+{}
 
 Buffer::~Buffer()
 {
@@ -165,8 +162,9 @@ angle::Result Buffer::bufferDataImpl(Context *context,
         dataForImpl = scratchBuffer->data();
     }
 
+    rx::BufferFeedback feedback;
     if (mImpl->setDataWithUsageFlags(context, target, nullptr, dataForImpl, size, usage, flags,
-                                     bufferStorage) == angle::Result::Stop)
+                                     bufferStorage, &feedback) == angle::Result::Stop)
     {
         // If setData fails, the buffer contents are undefined. Set a zero size to indicate that.
         mIndexRangeCache.clear();
@@ -218,9 +216,10 @@ angle::Result Buffer::bufferExternalDataImpl(Context *context,
         ANGLE_TRY(unmap(context, &dontCare));
     }
 
+    rx::BufferFeedback feedback;
     if (mImpl->setDataWithUsageFlags(context, target, clientBuffer, nullptr, size,
-                                     BufferUsage::InvalidEnum, flags,
-                                     BufferStorage::Immutable) == angle::Result::Stop)
+                                     BufferUsage::InvalidEnum, flags, BufferStorage::Immutable,
+                                     &feedback) == angle::Result::Stop)
     {
         // If setData fails, the buffer contents are undefined. Set a zero size to indicate that.
         mIndexRangeCache.clear();
@@ -251,7 +250,8 @@ angle::Result Buffer::bufferSubData(const Context *context,
                                     GLsizeiptr size,
                                     GLintptr offset)
 {
-    ANGLE_TRY(mImpl->setSubData(context, target, data, size, offset));
+    rx::BufferFeedback feedback;
+    ANGLE_TRY(mImpl->setSubData(context, target, data, size, offset, &feedback));
 
     mIndexRangeCache.invalidateRange(static_cast<unsigned int>(offset),
                                      static_cast<unsigned int>(size));
@@ -268,8 +268,9 @@ angle::Result Buffer::copyBufferSubData(const Context *context,
                                         GLintptr destOffset,
                                         GLsizeiptr size)
 {
-    ANGLE_TRY(
-        mImpl->copySubData(context, source->getImplementation(), sourceOffset, destOffset, size));
+    rx::BufferFeedback feedback;
+    ANGLE_TRY(mImpl->copySubData(context, source->getImplementation(), sourceOffset, destOffset,
+                                 size, &feedback));
 
     mIndexRangeCache.invalidateRange(static_cast<unsigned int>(destOffset),
                                      static_cast<unsigned int>(size));
@@ -284,8 +285,9 @@ angle::Result Buffer::map(const Context *context, GLenum access)
 {
     ASSERT(!mState.mMapped);
 
+    rx::BufferFeedback feedback;
     mState.mMapPointer = nullptr;
-    ANGLE_TRY(mImpl->map(context, access, &mState.mMapPointer));
+    ANGLE_TRY(mImpl->map(context, access, &mState.mMapPointer, &feedback));
 
     ASSERT(access == GL_WRITE_ONLY_OES);
 
@@ -310,8 +312,9 @@ angle::Result Buffer::mapRange(const Context *context,
     ASSERT(!mState.mMapped);
     ASSERT(offset + length <= mState.mSize);
 
+    rx::BufferFeedback feedback;
     mState.mMapPointer = nullptr;
-    ANGLE_TRY(mImpl->mapRange(context, offset, length, access, &mState.mMapPointer));
+    ANGLE_TRY(mImpl->mapRange(context, offset, length, access, &mState.mMapPointer, &feedback));
 
     mState.mMapped      = GL_TRUE;
     mState.mMapOffset   = static_cast<GLint64>(offset);
@@ -340,8 +343,9 @@ angle::Result Buffer::unmap(const Context *context, GLboolean *result)
 {
     ASSERT(mState.mMapped);
 
+    rx::BufferFeedback feedback;
     *result = GL_FALSE;
-    ANGLE_TRY(mImpl->unmap(context, result));
+    ANGLE_TRY(mImpl->unmap(context, result, &feedback));
 
     mState.mMapped      = GL_FALSE;
     mState.mMapPointer  = nullptr;
