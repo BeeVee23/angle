@@ -226,7 +226,6 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
 
     BufferState mState;
     rx::BufferImpl *mImpl;
-    angle::ObserverBinding mImplObserver;
 
     angle::FastVector<ContentsObserver, angle::kMaxFixedObservers> mContentsObservers;
     mutable IndexRangeCache mIndexRangeCache;
