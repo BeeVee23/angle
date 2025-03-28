@@ -259,6 +259,8 @@ IGNORED_INCLUDES = {
     b'contrib/qat/deflate_qat.h',
     # Behind #if defined(TRACY_ENABLE) in third_party/vulkan-validation-layers/src/layers/vulkan/generated/chassis.cpp
     b'profiling/profiling.h',
+    # Waiting for https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/9812
+    b'parallel_hashmap/phmap.h',
 }
 
 IGNORED_INCLUDE_PREFIXES = {
