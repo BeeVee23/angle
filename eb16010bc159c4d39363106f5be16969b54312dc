@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9789561b_7961998f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-28T13:48:33Z",
+      "side": 1,
+      "message": "(Oh, just noticed `ensureImageInitializedIfUpdatesNeedStageOrFlush` at the end of the function; that\u0027ll likely make the data upload happen immediately anyway, so the test won\u0027t fail... still good to have the test though, I doubt that scenario is tested otherwise)",
+      "parentUuid": "a18196db_614d6042",
+      "revId": "eb16010bc159c4d39363106f5be16969b54312dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47bb778a_7845311b",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 2
