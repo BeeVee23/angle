@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b7e65b_f3740839",
+        "filename": "src/libANGLE/Error.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-28T19:21:38Z",
+      "side": 1,
+      "message": "Is it a typo? `FINNALY` --\u003e `FINALLY`.",
+      "revId": "c46ba28df4e04653c9e3e450558d7872de3115e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

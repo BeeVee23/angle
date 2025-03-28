@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e83530b_357e70c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-03-28T19:21:38Z",
+      "side": 1,
+      "message": "Just curious, is patchset 1 the original CL: https://chromium-review.googlesource.com/c/angle/angle/+/6319893? According to https://chromium.googlesource.com/angle/angle/+/HEAD/doc/ContributingCode.md#relanding-a-reverted-cl, it is easier to see what is fixed in the reland, if patchset 1 is the original CL, and patchset 2(and later patches) contains the fix in reland. At this point I think it is too much trouble to change patchset 1 to original CL, is it ok to mention what is fixed in the reland in the CL description?",
+      "revId": "6da305a4f6462b78df4afe92d9d5f926d0654384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
