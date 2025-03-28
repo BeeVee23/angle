@@ -29,6 +29,7 @@
 #include "libANGLE/Context_gles_3_2_autogen.h"
 #include "libANGLE/Context_gles_ext_autogen.h"
 #include "libANGLE/Error.h"
+#include "libANGLE/ErrorStrings.h"
 #include "libANGLE/Framebuffer.h"
 #include "libANGLE/HandleAllocator.h"
 #include "libANGLE/RefCountObject.h"
@@ -686,6 +687,13 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     bool skipValidation() const { return mErrors.skipValidation(); }
     void markContextLost(GraphicsResetStatus status) { mErrors.markContextLost(status); }
     bool isContextLost() const { return mErrors.isContextLost(); }
+
+    // Some commands may need to generate a context lost error but still return a value.
+    // The validation layer does not generate the context lost error in such cases.
+    void contextLostErrorOnBlockingCall(angle::EntryPoint entryPoint) const
+    {
+        mErrors.validationError(entryPoint, GL_CONTEXT_LOST, err::kContextLost);
+    }
 
     ErrorSet *getMutableErrorSetForValidation() const { return &mErrors; }
 
