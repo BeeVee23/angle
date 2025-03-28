@@ -218,6 +218,10 @@ angle::Result GetQueryObjectParameter(const Context *context, Query *query, GLen
             bool available = false;
             if (context->isContextLost())
             {
+                // The error must be generated here instead of the validation layer
+                // because the context must return a value in this case.
+                context->getMutableErrorSetForValidation()->validationError(
+                    angle::EntryPoint::GLGetQueryObjectuiv, GL_CONTEXT_LOST, err::kContextLost);
                 available = true;
             }
             else

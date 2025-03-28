@@ -17,6 +17,7 @@
 #include "libANGLE/Context.h"
 #include "libANGLE/Display.h"
 #include "libANGLE/EGLSync.h"
+#include "libANGLE/ErrorStrings.h"
 #include "libANGLE/Fence.h"
 #include "libANGLE/Framebuffer.h"
 #include "libANGLE/GLES1State.h"
@@ -1375,6 +1376,10 @@ void QueryProgramiv(Context *context, Program *program, GLenum pname, GLint *par
         case GL_COMPLETION_STATUS_KHR:
             if (context->isContextLost())
             {
+                // The error must be generated here instead of the validation layer
+                // because the context must return a value in this case.
+                context->getMutableErrorSetForValidation()->validationError(
+                    angle::EntryPoint::GLGetProgramiv, GL_CONTEXT_LOST, err::kContextLost);
                 *params = GL_TRUE;
             }
             else
@@ -1575,6 +1580,10 @@ void QueryShaderiv(const Context *context, Shader *shader, GLenum pname, GLint *
         case GL_COMPLETION_STATUS_KHR:
             if (context->isContextLost())
             {
+                // The error must be generated here instead of the validation layer
+                // because the context must return a value in this case.
+                context->getMutableErrorSetForValidation()->validationError(
+                    angle::EntryPoint::GLGetShaderiv, GL_CONTEXT_LOST, err::kContextLost);
                 *params = GL_TRUE;
             }
             else
@@ -1849,6 +1858,10 @@ angle::Result QuerySynciv(const Context *context,
         case GL_SYNC_STATUS:
             if (context->isContextLost())
             {
+                // The error must be generated here instead of the validation layer
+                // because the context must return a value in this case.
+                context->getMutableErrorSetForValidation()->validationError(
+                    angle::EntryPoint::GLGetSynciv, GL_CONTEXT_LOST, err::kContextLost);
                 *values = GL_SIGNALED;
             }
             else
