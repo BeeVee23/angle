@@ -16,6 +16,23 @@
       "message": "Just curious, is patchset 1 the original CL: https://chromium-review.googlesource.com/c/angle/angle/+/6319893? According to https://chromium.googlesource.com/angle/angle/+/HEAD/doc/ContributingCode.md#relanding-a-reverted-cl, it is easier to see what is fixed in the reland, if patchset 1 is the original CL, and patchset 2(and later patches) contains the fix in reland. At this point I think it is too much trouble to change patchset 1 to original CL, is it ok to mention what is fixed in the reland in the CL description?",
       "revId": "6da305a4f6462b78df4afe92d9d5f926d0654384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dabc7e6_c78c5cb3",
+        "filename": "src/libANGLE/Surface.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-28T19:33:59Z",
+      "side": 1,
+      "message": "Eek, please use a helper function and have the finally argument be a call to that function. It\u0027ll get inlined anyway.",
+      "revId": "6da305a4f6462b78df4afe92d9d5f926d0654384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
