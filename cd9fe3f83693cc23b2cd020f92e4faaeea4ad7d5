@@ -93,6 +93,30 @@
       },
       "revId": "cd9fe3f83693cc23b2cd020f92e4faaeea4ad7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47eac730_824b8a00",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-03-28T12:46:14Z",
+      "side": 1,
+      "message": "\u003e Realistically speaking, I dont think this really matters: if ANI failed and EGL/GL API keep get called,\n\nNot the ANI failed, but something after `deferAcquireNextImage()` and before `mDefaultFramebuffer-\u003eonSwapChainImageChanged()`.\n\nI have tested what will happen if insert failure. Rendering will be done into the image that was already presented. Then, during swap we will ANI next image, but will not change layout to present - so will present it without layout change. It does not cause crashes (except ASSERTs). However, it still caused new problems, when function may just keep failing in the same place (in `contextVk-\u003eonFramebufferBoundary()`, while ANI/present worked as expected). So if make the code more safe, app may works as expected, except secondary `contextVk-\u003eonFramebufferBoundary()` call - it will be more stable.\n\n\u003e what would you expect?\n\nI expect that one error does not cause more errors.\n\nFor example, before my changes with improving error handling (for example, allowing `mSwapchain` to be invalid and then invalidating the swapchain after error), when I had SURFACE_LOST situations during testing, repeated swapcahin usage was causing DEVICE_LOST. Terminating EGL and initializing display was also failing - so it was not possible to even recover without process restart. However, if just invalidate the swapcahin on SURFACE_LOST and simply recreate it on the next try - then everything was working again. Big difference - full blow out of the app, vs error in a single frame. Even repeated same failure is better, than errors blowing in other places. So because we did not handle SURFACE_LOST - we now could not even reinitialize the EGL display.\n\n\u003e My suggestion is keep it like this, unless it actually affects some real world situation (then we can modify Surface::swap to call ANGLE_TRY() after dirty bits is set).\n\nWe may miss real world problems. Almost each time, when I investigate one problem, other problems just cascading. My position is to avoid problems when we can. I just can\u0027t accept this personally. One error must not cause more errors.\n\nPropose alternative to the virtual function. Use RAII in `SurfaceSwapFeedback` and call `contextVk-\u003eonFramebufferBoundary()` from it\u0027s destructor.",
+      "parentUuid": "ef47500f_cf5df21c",
+      "range": {
+        "startLine": 2810,
+        "startChar": 18,
+        "endLine": 2810,
+        "endChar": 40
+      },
+      "revId": "cd9fe3f83693cc23b2cd020f92e4faaeea4ad7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
