@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09578e87_6245a61f",
+        "filename": "src/libANGLE/Surface.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-28T20:05:27Z",
+      "side": 1,
+      "message": "nit: `finally` on its own doesn\u0027t give any context. You know like if you see `Surface::finally` it doesn\u0027t make any sense.\n\nI was going to suggest a different name, but it looks like you might just as well pass the feedback to `postSwap` and call that directly. Looking at where that\u0027s used, it looks like `postSubBuffer` also needed feedback because it\u0027s a kind of \"swap\" (even though feedback will be unused because only d3d/ supports that).",
+      "range": {
+        "startLine": 331,
+        "startChar": 14,
+        "endLine": 331,
+        "endChar": 21
+      },
+      "revId": "ecd6a1a136a50e2e2b46ae00f62655ccfdf46f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
