@@ -808,11 +808,6 @@ deps = {
     'condition': 'not build_with_chromium',
   },
 
-  'third_party/llvm/src': {
-    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project@1fd8d3fea53e6e4573cdce55bd38ef0a7813a442',
-    'condition': 'not build_with_chromium',
-  },
-
   'third_party/jdk': {
       'packages': [
           {
