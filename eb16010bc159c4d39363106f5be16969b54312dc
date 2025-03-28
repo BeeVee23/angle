@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4068f1a4_0783ad62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-28T13:37:40Z",
+      "side": 1,
+      "message": "I gave the change a try. We have two conditions, `shouldUpdateBeFlushed` and `isFastUnpackPossible`. In the two PBO copies in the new test, those conditions are both false for the first copy and both through for the second copy. So, the first copy (false \u0026\u0026 false) stages the update (inefficient) and the second copy (true \u0026\u0026 true) does vkCmdCopyBufferToImage. I see that leads to a validation error:\n\n```\nvk_renderer.cpp:1001 (DebugUtilsMessenger): [ VUID-VkBufferImageCopy-bufferRowLength-09101 ] vkCmdCopyBufferToImage(): pRegions[0].bufferRowLength (1) must be zero or greater-than-or-equal-to imageExtent.width (3).\nThe Vulkan spec states: bufferRowLength must be 0, or greater than or equal to the width member of imageExtent (https://docs.vulkan.org/spec/latest/chapters/copies.html#VUID-VkBufferImageCopy-bufferRowLength-09101)\n```\n\nYour current \"fix\" that negates the first condition ends up evaluating (!false \u0026\u0026 false) and (!true \u0026\u0026 true) for the two conditions, both of which are false and end up in the deferred copy path. That\u0027s working by accident 😊\n\nSo you\u0027re right, I think what should be fixed is probably `isFastUnpackPossible`, because looks like direct copy was not correct but ANGLE did it anyway.",
+      "parentUuid": "a8258c2f_59bca55c",
+      "revId": "eb16010bc159c4d39363106f5be16969b54312dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47bb778a_7845311b",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 2
