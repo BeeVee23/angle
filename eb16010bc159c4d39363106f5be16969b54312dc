@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8258c2f_59bca55c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-28T09:31:22Z",
+      "side": 1,
+      "message": "The error happens on the end2end test I uploaded in the last patch set. When the pixel storage changes and then use glTexImage3D to redefine the texture, the buffer does not been flushed by vkFlushMappedMemoryRanges and when calling the copyBufferToImage, the srcBuffer it sends to Vulkan is the buffer allocated by glBufferData but not glBufferSubData. May be it needs more condition to limit?",
+      "parentUuid": "3b7d9d0c_af5cb057",
+      "revId": "eb16010bc159c4d39363106f5be16969b54312dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47bb778a_7845311b",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 2
