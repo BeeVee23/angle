@@ -117,6 +117,30 @@
       },
       "revId": "cd9fe3f83693cc23b2cd020f92e4faaeea4ad7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c9794d_30a0f4af",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-28T15:34:38Z",
+      "side": 1,
+      "message": "Do I understand the issue is that when we get back to the front-end, we ignore the dirty bit in case of failure? That\u0027s the only difference right, because before reacted to dirty bit instantly, now it\u0027s deferred?\n\nSince this is a pattern we\u0027re trying to establish for use everywhere, let\u0027s try and get this right. The problem with virtual call is that:\n\n* It\u0027s again less obvious what gets called (same problem as observer pattern today)\n* Slight inefficiency\n\nSo how about we just ... make sure to process dirty bits regardless of error? Basically instead of:\n\n```\n    ANGLE_TRY(mImplementation-\u003eswapWithDamage(context, rects, n_rects, \u0026feedback));\n    if (feedback.swapChainImageChanged)\n```\n\nhave this:\n\n```\n    ANGLE_TRY_WITH_FEEDBACK(Implementation-\u003eswapWithDamage(context, rects, n_rects, \u0026feedback), applyFeedback(feedback));\n```\n\nAnd then have the macro be this:\n\n```\n#define ANGLE_TRY_TEMPLATE(EXPR, FINALLY, FUNC)       \\\n    do                                                \\\n    {                                                 \\\n        auto ANGLE_LOCAL_VAR \u003d EXPR;                  \\\n        FINALLY;                                      \\\n        if (ANGLE_UNLIKELY(IsError(ANGLE_LOCAL_VAR))) \\\n        {                                             \\\n            FUNC(ANGLE_LOCAL_VAR);                    \\\n        }                                             \\\n    } while (0)\n\n#define ANGLE_RETURN(X) return X;\n#define ANGLE_TRY(EXPR) ANGLE_TRY_TEMPLATE(EXPR, (void)0, ANGLE_RETURN)\n#define ANGLE_TRY_WITH_FEEDBACK(EXPR, FINALLY) ANGLE_TRY_TEMPLATE(EXPR, FINALLY, ANGLE_RETURN)\n```",
+      "parentUuid": "47eac730_824b8a00",
+      "range": {
+        "startLine": 2810,
+        "startChar": 18,
+        "endLine": 2810,
+        "endChar": 40
+      },
+      "revId": "cd9fe3f83693cc23b2cd020f92e4faaeea4ad7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
