@@ -16,6 +16,24 @@
       "message": "Could you please add a few tests if there aren\u0027t any already?\n\nI\u0027d have expected similar `if`s in `Context` to no-op the call.",
       "revId": "a0a30981afcfab10645b0da3983a11ca8544b54f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad89b393_5d8571a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-28T18:28:25Z",
+      "side": 1,
+      "message": "One test is `BindUniformLocationTest.UnusedUniformUpdate`.\n\nThe no-op condition is in `ProgramExecutable::shouldIgnoreUniform`.",
+      "parentUuid": "22c5c185_1fcb67dc",
+      "revId": "a0a30981afcfab10645b0da3983a11ca8544b54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
