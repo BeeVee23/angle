@@ -16,6 +16,24 @@
       "message": "Might need https://chromium-review.googlesource.com/c/angle/angle/+/6406216 for this test",
       "revId": "9e05cb4265a3c0a25af02e9e4ba9135c03db32aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0c9405_4a64ca07",
+        "filename": "src/tests/gl_tests/RobustClientMemoryTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-31T14:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b203cf_3f016d6b",
+      "revId": "9e05cb4265a3c0a25af02e9e4ba9135c03db32aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
