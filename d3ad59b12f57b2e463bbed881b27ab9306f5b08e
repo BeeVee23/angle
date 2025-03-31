@@ -106,6 +106,24 @@
       "parentUuid": "f5885f2f_b4f81be8",
       "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c3f847_d0f7b1b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-31T11:39:02Z",
+      "side": 1,
+      "message": "\u003e attachment completeness should ignore mipmap completeness when selected level is base level\n\nYes, exactly this.\n\nIt\u0027s okay to adjust tests and implementations since ANGLE never considered this corner case before.",
+      "parentUuid": "1f54da20_8659a316",
+      "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
