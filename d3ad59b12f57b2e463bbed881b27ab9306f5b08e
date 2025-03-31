@@ -88,6 +88,24 @@
       "parentUuid": "9675ee37_a4e94dc0",
       "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f54da20_8659a316",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-03-31T08:50:06Z",
+      "side": 1,
+      "message": "Do you mean, no matter filter is mipmap or not, attachment completeness should ignore mipmap completeness when selected level is base level? If so, we need to edit both `Texture2DBaseMaxTestES3.Fuzz545ImmutableTexRenderFeedback` and `CheckAttachmentCompleteness`. However, if we add `attachmentMipLevel !\u003d texture-\u003egetBaseLevel()` in the condition of `[levelbase, q]`, the test (for minFilter\u003dGL_NEAREST_MIPMAP_NEAREST, etc.) will crash on `glDraw*` because of `TextureVk.cpp:2750: newBaseLevel \u003c\u003d newMaxLevel`.",
+      "parentUuid": "f5885f2f_b4f81be8",
+      "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
