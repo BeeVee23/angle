@@ -16,6 +16,24 @@
       "message": "You know what would have been nice? If there was a way to say \"this block is unlikely\" in the block itself, instead of adding that to the if condition. Then we could put something in `ANGLE_VALIDATION_ERROR` and cover everything at once!\n\nMaybe there _is_ such a thing?",
       "revId": "da5e58c087abc26b68801fd2a0f0ba7cdb6f9c07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d136a8_ac3f9ac1",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-03-31T14:26:58Z",
+      "side": 1,
+      "message": "I agree but AFAICT both `__builtin_expect` and the c++20 `[[unlikely]]` have to be used on the branches, not as part of the scope. We could maybe express this in a different way, like macro combined with a lambda or something:\n\n```\nVALIDATION_FAIL_IF(count \u003c 0, [] {\n  // this code includes unlikely hint\n});\n```\n\nbut doesn\u0027t look very C++\u0027ey and there\u0027s still the problem of annotating more complex checks that include `\u0026\u0026`, `||` and probably needs captures, so it gets messy.",
+      "parentUuid": "b78db723_3d32cd1c",
+      "revId": "da5e58c087abc26b68801fd2a0f0ba7cdb6f9c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
