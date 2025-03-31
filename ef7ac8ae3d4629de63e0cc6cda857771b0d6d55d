@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf5362f_75883f8a",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-31T19:26:41Z",
+      "side": 1,
+      "message": "Given we only care about `VK_LAYER_KHRONOS_validation`, this can be simplified as\n\n```suggestion\nconstexpr char kVkKhronosValidationLayerName[] \u003d \"VK_LAYER_KHRONOS_validation\";\n\nbool HasKhronosValidationLayer(const std::vector\u003cVkLayerProperties\u003e \u0026layerProps)\n{\n    for (const auto \u0026layerProp : layerProps)\n    {\n        std::string layerPropLayerName \u003d std::string(layerProp.layerName);\n        if (layerPropLayerName \u003d\u003d kVkKhronosValidationLayerName)\n        {\n            return true;\n        }\n    }\n\n    WARN() \u003c\u003c \"Vulkan validation layers are missing.\";\n    return false;\n}\n```",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 1
+      },
+      "revId": "ef7ac8ae3d4629de63e0cc6cda857771b0d6d55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3cb53ad_011bdcf2",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-31T19:26:41Z",
+      "side": 1,
+      "message": "Please init the struct here, and remove all the 0/nullptr sets below\n\n```suggestion\n        VkInstanceCreateInfo createInstanceInfo{};\n```",
+      "revId": "ef7ac8ae3d4629de63e0cc6cda857771b0d6d55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3170c9e_79285173",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-31T19:26:41Z",
+      "side": 1,
+      "message": "Based on the above simplification, this can just be `\u0026kVkKhronosValidationLayerName`",
+      "range": {
+        "startLine": 366,
+        "startChar": 53,
+        "endLine": 366,
+        "endChar": 86
+      },
+      "revId": "ef7ac8ae3d4629de63e0cc6cda857771b0d6d55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef594a2_bf7dcfc8",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-31T19:26:41Z",
+      "side": 1,
+      "message": "```suggestion\n        // Set up vulkan validation layer debug messenger to relay the VVL error to the callback\n```",
+      "revId": "ef7ac8ae3d4629de63e0cc6cda857771b0d6d55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb187c4_e7e8b471",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-31T19:26:41Z",
+      "side": 1,
+      "message": "These stuff shouldn\u0027t fail. My suggestion is to avoid the nested ifs and instead right after the `vkEnumerateInstanceVersion` check, do:\n\n* Load `vkGetInstanceProcAddr`, and early out if it doesn\u0027t exist.\n* Using that (instead of `getProc`, because that\u0027s the proper way), load a number of entry points: `vkCreateInstance`, `vkEnumerateInstanceVersion`, `vkEnumerateInstanceLayerProperties`, `vkEnumerateInstanceLayerProperties`, `vkCreateDebugUtilsMessengerEXT`, `vkDestroyDebugUtilsMessengerEXT`, ... all at once. Any entry point that\u0027s needed later (in helper functions, at destructor time), keep in member variables.\n* If any of the above is critical but missing (i.e. the core ones, not the EXTs), fail right away.\n* Later on, add null checks for create/destroy messenger in `hasDebugMessengerExtension`, if null, pretend the extension is not there.\n* Then you don\u0027t need any if checks here and in the destructor; if the object exists then the entry points must have been non-null. That\u0027s true both for instance and messenger.",
+      "revId": "ef7ac8ae3d4629de63e0cc6cda857771b0d6d55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
