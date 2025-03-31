@@ -16,6 +16,24 @@
       "message": "I\u0027m personally fine landing this, because the users are so restricted, but _technically_ `dataSize` should be taken into account, which is a bigger refactoring.\n\nThat\u0027s why my change was WIP 😊\n\nAnyway, let\u0027s wait for @cnorthrop@google.com to +2 just in case.",
       "revId": "0d3952af0bc336d005f7e2a989005dd99ec57fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0672a4_a687b714",
+        "filename": "src/libANGLE/capture/capture_gles_ext_params.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-03-31T14:28:36Z",
+      "side": 1,
+      "message": "These `Capture*` calls happen _only_ for valid commands that guarantee `dataSize \u003e\u003d imageSize`. The context must not read more than `imageSize` bytes, so capturing the `dataSize` bytes seems redundant for the purpose of capture/replay.",
+      "parentUuid": "ae836fea_453aa6d0",
+      "revId": "0d3952af0bc336d005f7e2a989005dd99ec57fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
