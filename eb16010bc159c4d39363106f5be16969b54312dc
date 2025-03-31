@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46de67df_94053fbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-03-31T07:32:10Z",
+      "side": 1,
+      "message": "Thanks for your help investigating this bug. I will set this patch to work in progress and try to find the missing limit in \"isFastUnpackPossible\". The AHB test you mentioned will be added along with the new fix.",
+      "parentUuid": "9789561b_7961998f",
+      "revId": "eb16010bc159c4d39363106f5be16969b54312dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47bb778a_7845311b",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 2
