@@ -34,6 +34,24 @@
       "parentUuid": "ae836fea_453aa6d0",
       "revId": "0d3952af0bc336d005f7e2a989005dd99ec57fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e533ed3_71d3a483",
+        "filename": "src/libANGLE/capture/capture_gles_ext_params.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-03-31T14:34:41Z",
+      "side": 1,
+      "message": "Oh nice, I didn\u0027t read the spec, I somehow assumed it truncates data to given size (which... come to think of it doesn\u0027t make sense on the data upload path)",
+      "parentUuid": "0f0672a4_a687b714",
+      "revId": "0d3952af0bc336d005f7e2a989005dd99ec57fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
