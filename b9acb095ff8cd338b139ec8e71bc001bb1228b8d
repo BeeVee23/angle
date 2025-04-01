@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd37c912_0a494218",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-01T20:48:54Z",
+      "side": 1,
+      "message": "nit: a little less duplication. I suggest moving `mPfnDestroyInstance`, `mPfnEnumeratePhysicalDevices` etc from below to here too. There\u0027s little point in doing half the work only to fail if the entry point is later missing. You can also initialize `hasDebugMessengerExtension` right away based on the entry points that are loaded here.\n\n```suggestion\n        mPfnCreateInstance \u003d getProc\u003cPFN_vkCreateInstance\u003e(NULL, \"vkCreateInstance\");\n        mPfnEnumerateInstanceVersion \u003d\n            getProc\u003cPFN_vkEnumerateInstanceVersion\u003e(NULL, \"vkEnumerateInstanceVersion\");\n        mPfnEnumerateInstanceLayerProperties \u003d getProc\u003cPFN_vkEnumerateInstanceLayerProperties\u003e(\n            NULL, \"vkEnumerateInstanceLayerProperties\");\n        mPfnEnumerateInstanceExtensionProperties \u003d\n            getProc\u003cPFN_vkEnumerateInstanceExtensionProperties\u003e(\n                NULL, \"vkEnumerateInstanceExtensionProperties\");\n\n        if (!mPfnCreateInstance || !mPfnEnumerateInstanceVersion || !mPfnEnumerateInstanceLayerProperties || !mPfnEnumerateInstanceExtensionProperties)\n        {\n            return VK_NULL_HANDLE;\n        }\n```",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 9
+      },
+      "revId": "b9acb095ff8cd338b139ec8e71bc001bb1228b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ecbefc9_f5ab5c18",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-01T20:48:54Z",
+      "side": 1,
+      "message": "So `mPfnEnumerateInstanceVersion` is allowed to be `nullptr`, Vulkan 1.0 instances don\u0027t have that entry point.",
+      "revId": "b9acb095ff8cd338b139ec8e71bc001bb1228b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
