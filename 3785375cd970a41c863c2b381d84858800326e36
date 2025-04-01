@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7abcb8_03ee81a6",
+        "filename": "gni/angle.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-01T17:01:03Z",
+      "side": 1,
+      "message": "Please enable with chromium at least.",
+      "revId": "3785375cd970a41c863c2b381d84858800326e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7b2cb9_245a0a0c",
+        "filename": "src/libANGLE/trace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-01T17:01:03Z",
+      "side": 1,
+      "message": "I\u0027ve seen `((void)0)` elsewhere, is there a difference?",
+      "revId": "3785375cd970a41c863c2b381d84858800326e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
