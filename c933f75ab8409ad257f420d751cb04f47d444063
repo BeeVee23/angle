@@ -20,6 +20,40 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8089c07e_df918735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-01T00:04:12Z",
+      "side": 1,
+      "message": "lgtm\n\nThank you Quyen for working on this! We\u0027re really lucky that you as architect of the Metal backend are on our team :)",
+      "revId": "c933f75ab8409ad257f420d751cb04f47d444063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e297faf_3ff46196",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 11
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-01T00:04:12Z",
+      "side": 1,
+      "message": "Is the scissor rect also disabled during this draw? I looked through SetupFullscreenQuadDrawCommonStates and didn\u0027t see this happening.\n\nJust trying to think of all user-settable states that might break this draw.",
+      "revId": "c933f75ab8409ad257f420d751cb04f47d444063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dff4f202_314d18ee",
         "filename": "src/tests/gl_tests/TextureUploadFormatTest.cpp",
         "patchSetId": 11
