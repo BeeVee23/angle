@@ -40,6 +40,30 @@
       ],
       "revId": "f836bfbfc689a3b3b730ac5e3c297ab0d6ea911b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a3714f_ea64f7f5",
+        "filename": "src/libANGLE/trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-04-01T16:49:11Z",
+      "side": 1,
+      "message": "This is what format clang-format wants. It didn\u0027t insist on formatting the other ones because I didn\u0027t touch those lines. Fixed the other ones.",
+      "parentUuid": "970c2ca0_37238043",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "f836bfbfc689a3b3b730ac5e3c297ab0d6ea911b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
