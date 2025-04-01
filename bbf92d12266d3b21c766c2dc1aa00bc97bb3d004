@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a5f80ca_05a7c966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3975004
+      },
+      "writtenOn": "2025-04-01T04:16:04Z",
+      "side": 1,
+      "message": "Notifikasi sebelumnya proses",
+      "revId": "bbf92d12266d3b21c766c2dc1aa00bc97bb3d004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
