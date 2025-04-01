@@ -711,7 +711,8 @@ angle::Result TextureVk::setImageImpl(const gl::Context *context,
                            unpackBuffer, pixels, vkFormat);
 }
 
-bool TextureVk::isFastUnpackPossible(const vk::Format &vkFormat,
+bool TextureVk::isFastUnpackPossible(ContextVk *contextVk,
+                                     const vk::Format &vkFormat,
                                      size_t offset,
                                      const vk::Format &bufferVkFormat) const
 {
@@ -725,6 +726,11 @@ bool TextureVk::isFastUnpackPossible(const vk::Format &vkFormat,
     //    to emulated depth/stencil.
     // 4. vkCmdCopyBufferToImage requires byte offset to be a multiple of 4.
     // 5. Actual texture format and intended buffer format must match for color formats
+    // 6. There's no update in unpack buffer.
+    if (!mImage->valid())
+    {
+        return false;
+    }
     const angle::Format &bufferFormat = vkFormat.getActualBufferFormat(false);
     const bool isCombinedDepthStencil = bufferFormat.hasDepthAndStencilBits();
     const bool isDepthXorStencil = bufferFormat.hasDepthOrStencilBits() && !isCombinedDepthStencil;
@@ -734,12 +740,13 @@ bool TextureVk::isFastUnpackPossible(const vk::Format &vkFormat,
     const bool formatsMatch = bufferFormat.hasDepthOrStencilBits() ||
                               (vkFormat.getActualImageFormatID(getRequiredImageAccess()) ==
                                bufferVkFormat.getIntendedFormatID());
+    const bool isDirtyState = contextVk->isUnpackDirty();
 
-    return mImage->valid() && !isCombinedDepthStencil &&
+    return !isCombinedDepthStencil &&
            (vkFormat.getIntendedFormatID() ==
                 vkFormat.getActualImageFormatID(getRequiredImageAccess()) ||
             (isDepthXorStencil && isCompatibleDepth)) &&
-           (offset % imageCopyAlignment) == 0 && formatsMatch;
+           (offset % imageCopyAlignment) == 0 && formatsMatch && !isDirtyState;
 }
 
 bool TextureVk::isMipImageDescDefined(gl::TextureTarget textureTarget, size_t level)
@@ -1162,9 +1169,9 @@ angle::Result TextureVk::setSubImageImpl(const gl::Context *context,
         const vk::Format &bufferVkFormat =
             contextVk->getRenderer()->getFormat(formatInfo.sizedInternalFormat);
 
-        if (shouldUpdateBeFlushed(gl::LevelIndex(index.getLevelIndex()),
-                                  vkFormat.getActualImageFormatID(getRequiredImageAccess())) &&
-            isFastUnpackPossible(vkFormat, offsetBytes, bufferVkFormat))
+        if ((shouldUpdateBeFlushed(gl::LevelIndex(index.getLevelIndex()),
+                                   vkFormat.getActualImageFormatID(getRequiredImageAccess()))) &&
+            isFastUnpackPossible(contextVk, vkFormat, offsetBytes, bufferVkFormat))
         {
             GLuint pixelSize   = formatInfo.pixelBytes;
             GLuint blockWidth  = formatInfo.compressedBlockWidth;
@@ -1205,6 +1212,7 @@ angle::Result TextureVk::setSubImageImpl(const gl::Context *context,
                 applyUpdate, &updateAppliedImmediately));
 
             ANGLE_TRY(unpackBufferVk->unmapImpl(contextVk));
+            contextVk->clearDirtyUnpack();
         }
     }
     else if (pixels)

@@ -583,7 +583,8 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
     angle::Result maybeUpdateBaseMaxLevels(ContextVk *contextVk,
                                            TextureUpdateResult *changeResultOut);
 
-    bool isFastUnpackPossible(const vk::Format &vkFormat,
+    bool isFastUnpackPossible(ContextVk *contextVk,
+                              const vk::Format &vkFormat,
                               size_t offset,
                               const vk::Format &bufferVkFormat) const;
 

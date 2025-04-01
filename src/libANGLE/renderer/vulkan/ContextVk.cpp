@@ -854,6 +854,7 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mHasAnyCommandsPendingSubmission(false),
       mIsInColorFramebufferFetchMode(false),
       mAllowRenderPassToReactivate(true),
+      mDirtyUnpackBuffer(false),
       mTotalBufferToImageCopySize(0),
       mEstimatedPendingImageGarbageSize(0),
       mHasWaitSemaphoresPendingSubmission(false),
@@ -5722,9 +5723,10 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                     static_cast<uint32_t>(glState.getStencilClearValue());
                 break;
             case gl::state::DIRTY_BIT_UNPACK_STATE:
-                // This is a no-op, it's only important to use the right unpack state when we do
-                // setImage or setSubImage in TextureVk, which is plumbed through the frontend
-                // call
+                // It's only important to use the right unpack state when we do setImage or
+                // setSubImage in TextureVk, which is plumbed through the frontend call. Will be
+                // cleared in setSubImageImpl.
+                mDirtyUnpackBuffer = true;
                 break;
             case gl::state::DIRTY_BIT_UNPACK_BUFFER_BINDING:
                 break;
