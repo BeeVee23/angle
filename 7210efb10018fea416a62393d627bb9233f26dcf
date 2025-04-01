@@ -124,6 +124,24 @@
       "parentUuid": "4dc7f034_f8f8c217",
       "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4e6256_3a8e2fc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-04-01T13:27:46Z",
+      "side": 1,
+      "message": "Done. Discussed offline.",
+      "parentUuid": "572d4293_21c2852b",
+      "revId": "7210efb10018fea416a62393d627bb9233f26dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
