@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2748de2a_7c9a927c",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-01T22:23:58Z",
+      "side": 1,
+      "message": "To get the function pointer `vkDestroyInstance` from `vkGetInstanceProcAddr`, we need a valid `VkInstance`. In the table 1 on this page: https://registry.khronos.org/vulkan/specs/latest/man/html/vkGetInstanceProcAddr.html, it says if VkInstance is NULL, only \"global commands\" are allowed as the second parameter: \n\n```\nThe global commands are: vkEnumerateInstanceVersion, vkEnumerateInstanceExtensionProperties, vkEnumerateInstanceLayerProperties, and vkCreateInstance.\n```\n\nTherefore I am moving \"non global commands\" after we create a VkInstance.",
+      "parentUuid": "dd37c912_0a494218",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 9
+      },
+      "revId": "b9acb095ff8cd338b139ec8e71bc001bb1228b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ecbefc9_f5ab5c18",
         "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
         "patchSetId": 14
@@ -37,6 +61,24 @@
       "writtenOn": "2025-04-01T20:48:54Z",
       "side": 1,
       "message": "So `mPfnEnumerateInstanceVersion` is allowed to be `nullptr`, Vulkan 1.0 instances don\u0027t have that entry point.",
+      "revId": "b9acb095ff8cd338b139ec8e71bc001bb1228b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63906b82_fa559f51",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-01T22:23:58Z",
+      "side": 1,
+      "message": "Thank you",
+      "parentUuid": "6ecbefc9_f5ab5c18",
       "revId": "b9acb095ff8cd338b139ec8e71bc001bb1228b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "This still works :) Just use `\u0026kVk...` later when an array is needed.\n\n```suggestion\nconstexpr const char kVkKhronosValidationLayerName[] \u003d \"VK_LAYER_KHRONOS_validation\";\n```",
       "revId": "d6793cc2e43d6db4b652df36c34298f7b0bb8ca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69e21d1_fa8ba9c2",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-01T22:23:58Z",
+      "side": 1,
+      "message": "If I do:\n\n```\nconstexpr const char kVkKhronosValidationLayerName[] \u003d \"VK_LAYER_KHRONOS_validation\";\n\ncreateInstanceInfo.ppEnabledLayerNames \u003d \u0026kVkKhronosValidationLayerName;\n```\n\nI get below compilation error:\n\n```\nerror: incompatible pointer types assigning to \u0027const char *const *\u0027 from \u0027const char (*)[28]\u0027\n```",
+      "parentUuid": "6f63b4a0_a665adb0",
+      "revId": "d6793cc2e43d6db4b652df36c34298f7b0bb8ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
