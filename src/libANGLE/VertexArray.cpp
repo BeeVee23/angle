@@ -192,6 +192,7 @@ bool VertexArray::detachBuffer(const Context *context, BufferID bufferID)
                 if (bufferBinding.get())
                     bufferBinding->onNonTFBindingChanged(-1);
             }
+            bufferBinding->removeVertexArrayBinding(context, bindingIndex);
             bufferBinding->removeContentsObserver(this, static_cast<uint32_t>(bindingIndex));
             binding.setBuffer(context, nullptr);
             mState.mBufferBindingMask.reset(bindingIndex);
@@ -359,6 +360,7 @@ VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(const Context *c
         if (oldBuffer)
         {
             oldBuffer->onNonTFBindingChanged(-1);
+            oldBuffer->removeVertexArrayBinding(context, bindingIndex);
             oldBuffer->removeContentsObserver(this, static_cast<uint32_t>(bindingIndex));
             oldBuffer->release(context);
             mState.mBufferBindingMask.reset(bindingIndex);
@@ -371,6 +373,7 @@ VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(const Context *c
         {
             boundBuffer->addRef();
             boundBuffer->onNonTFBindingChanged(1);
+            boundBuffer->addVertexArrayBinding(context, bindingIndex);
             if (context->isWebGL())
             {
                 mCachedTransformFeedbackConflictedBindingsMask.set(
@@ -661,6 +664,7 @@ void VertexArray::onBind(const Context *context)
         Buffer *bufferGL             = binding.getBuffer().get();
         ASSERT(bufferGL != nullptr);
 
+        bufferGL->addVertexArrayBinding(context, bindingIndex);
         updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[bindingIndex]);
 
         if (mBufferAccessValidationEnabled)
@@ -694,6 +698,7 @@ void VertexArray::onUnbind(const Context *context)
         const VertexBinding &binding = mState.getVertexBindings()[bindingIndex];
         Buffer *bufferGL             = binding.getBuffer().get();
         ASSERT(bufferGL != nullptr);
+        bufferGL->removeVertexArrayBinding(context, bindingIndex);
     }
 }
 

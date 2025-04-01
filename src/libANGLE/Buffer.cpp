@@ -534,7 +534,9 @@ void Buffer::onStateChange(const Context *context, angle::SubjectMessage message
 {
     // Pass message to other buffer observers
     angle::Subject::onStateChange(message);
-    context->onBufferChanged(message);
+
+    context->onBufferChanged(message,
+                             mVertexArrayBufferBindingMaskAndContext.getBufferBindingMask(context));
 }
 
 void Buffer::onContentsChange()

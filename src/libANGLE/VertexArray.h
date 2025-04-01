@@ -334,12 +334,16 @@ class VertexArray final : public angle::ObserverInterface,
         mBufferAccessValidationEnabled = enabled;
     }
 
-    void onBufferChanged(const Context *context, angle::SubjectMessage message)
+    void onBufferChanged(const Context *context,
+                         angle::SubjectMessage message,
+                         VertexArrayBufferBindingMask vertexArrayBufferBindingMask)
     {
-        // mDirtyBits.set(DIRTY_BIT_LOST_OBSERVATION);
-        // onStateChange(angle::SubjectMessage::ContentsChanged);
-        //  For now we treat it like rebind.
-        onBind(context);
+        VertexArrayBufferBindingMask bufferBindingMask =
+            vertexArrayBufferBindingMask & mState.mBufferBindingMask;
+        for (size_t bindingIndex : bufferBindingMask)
+        {
+            onSubjectStateChange(bindingIndex, message);
+        }
     }
 
   private:
