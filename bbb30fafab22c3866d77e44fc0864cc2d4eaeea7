@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1300ea19_b22fc453",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6263,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-04-01T17:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1f193fd_1736e6cf",
+      "revId": "bbb30fafab22c3866d77e44fc0864cc2d4eaeea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "843eafaf_a3112051",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-04-01T17:09:45Z",
       "side": 1,
       "message": "```suggestion\n    uint32_t getNativeVectorWidthDouble() const { return mNativeVectorWidthDouble; }\n    uint32_t getNativeVectorWidthHalf() const { return mNativeVectorWidthHalf; }\n    uint32_t getPreferredVectorWidthDouble() const { return mPreferredVectorWidthDouble; }\n    uint32_t getPreferredVectorWidthHalf() const { return mPreferredVectorWidthHalf; }\n```",
+      "range": {
+        "startLine": 704,
+        "startChar": 0,
+        "endLine": 707,
+        "endChar": 80
+      },
+      "revId": "bbb30fafab22c3866d77e44fc0864cc2d4eaeea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a20e8d7_bd38df23",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-04-01T17:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "843eafaf_a3112051",
       "range": {
         "startLine": 704,
         "startChar": 0,
