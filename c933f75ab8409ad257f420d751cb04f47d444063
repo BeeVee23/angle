@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6a9548ac_ff7508d9",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 11
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-04-01T13:05:40Z",
+      "side": 1,
+      "message": "You are right. It\u0027s possible that this draw could be part of an existing render pass with user-set scissor rect priorly (though rare). I have re-added the explicit `setScissorRect` call to this function to make sure we use the correct settings.\n\nAfter this function returns, all states will have to be re-set.",
+      "parentUuid": "7e297faf_3ff46196",
+      "revId": "c933f75ab8409ad257f420d751cb04f47d444063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dff4f202_314d18ee",
         "filename": "src/tests/gl_tests/TextureUploadFormatTest.cpp",
         "patchSetId": 11
