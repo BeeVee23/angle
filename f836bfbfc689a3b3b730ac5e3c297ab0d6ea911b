@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "970c2ca0_37238043",
+        "filename": "src/libANGLE/trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-04-01T16:45:11Z",
+      "side": 1,
+      "message": "how come these format differently?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad891ef7_9c0a2e93",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/trace.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "#define ANGLE_TRACE_EVENT_BEGIN(CATEGORY, EVENT, ...) void()\n#define ANGLE_TRACE_EVENT_END(CATEGORY, EVENT, ...) void()\n#define ANGLE_TRACE_EVENT_INSTANT(CATEGORY, EVENT, ...) void()\n#define ANGLE_TRACE_EVENT(CATEGORY, EVENT, ...) void()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f836bfbfc689a3b3b730ac5e3c297ab0d6ea911b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
