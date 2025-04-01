@@ -16,6 +16,24 @@
       "message": "Clearer if we don\u0027t rely on cast to check negative values:\n\n```suggestion\n    if (samples \u003c 0 || samples \u003e context-\u003egetCaps().maxSamples)\n```",
       "revId": "4a9e86023b294ea26d6973a45e02b1a45ea8ec2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a2e394_b646216b",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6295,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-01T15:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bee240e_b8c8abc1",
+      "revId": "4a9e86023b294ea26d6973a45e02b1a45ea8ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
