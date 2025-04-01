@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf90312_e0537c6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-01T18:44:01Z",
+      "side": 1,
+      "message": "About the test failure, I don\u0027t have a mac to try and debug, but based on Ken\u0027s claim that parenthesization is missing (like `!a \u003d\u003d b` generated instead of `!(a \u003d\u003d b)`), I suspect the bug is in `EmitMetal.cpp`:\n\n`GenMetalTraverser::visitIfElse` emits `if ({cond})`. If the condition is `!\u003cexpr\u003e`, then `GenMetalTraverser::visitUnary` is used to emit the condition. At some point `IsSymbolicOperator` is involved and a call to `GenMetalTraverser::groupedTraverse` that decides to parenthesize based on `Parenthesize(node)`.\n\nTo debug this, I\u0027d check that `Parenthesize` is returning the correct results for the specific case that\u0027s failing here. If not, it\u0027s a matter of walking through it with a debugger and finding out why not.",
+      "revId": "2fdc8903b731249eb6c5540754942096315c90e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
