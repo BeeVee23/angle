@@ -852,6 +852,10 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     bool isDitherEnabled() { return mState.isDitherEnabled(); }
 
+    bool isUnpackDirty() { return mDirtyUnpackBuffer; }
+
+    void clearDirtyUnpack() { mDirtyUnpackBuffer = false; }
+
     // The following functions try to allocate memory for buffers and images. If they fail due to
     // OOM errors, they will try other options for memory allocation.
     angle::Result initBufferAllocation(vk::BufferHelper *bufferHelper,
@@ -1674,6 +1678,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     // True if current started render pass is allowed to reactivate.
     bool mAllowRenderPassToReactivate;
+
+    // True if there's any update to unpack buffer.
+    bool mDirtyUnpackBuffer;
 
     // The size of copy commands issued between buffers and images. Used to submit the command
     // buffer for the outside render pass.
