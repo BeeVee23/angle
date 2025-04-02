@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce2af4c_1d83e8a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-04-02T17:39:39Z",
+      "side": 1,
+      "message": "may I have a stamping for this? Thanks",
+      "revId": "6d6721f7a75a4c58426c56ff283b7441a6bd28af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
