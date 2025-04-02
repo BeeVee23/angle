@@ -57,6 +57,7 @@ class Buffer11 : public BufferD3D
     angle::Result getBuffer(const gl::Context *context,
                             BufferUsage usage,
                             ID3D11Buffer **bufferOut);
+
     angle::Result getConstantBufferRange(const gl::Context *context,
                                          GLintptr offset,
                                          GLsizeiptr size,
@@ -82,8 +83,8 @@ class Buffer11 : public BufferD3D
                                    DXGI_FORMAT format,
                                    d3d11::UnorderedAccessView **uavOut);
 
-    angle::Result markRawBufferUsage(const gl::Context *context);
-    angle::Result markTypedBufferUsage(const gl::Context *context);
+    angle::Result markRawBufferUsage(const gl::Context *context, BufferFeedback *feedback);
+    angle::Result markTypedBufferUsage(const gl::Context *context, BufferFeedback *feedback);
     bool isMapped() const { return mMappedStorage != nullptr; }
     angle::Result packPixels(const gl::Context *context,
                              const gl::FramebufferAttachment &readAttachment,
@@ -94,8 +95,8 @@ class Buffer11 : public BufferD3D
     size_t getSize() const override;
     bool supportsDirectBinding() const override;
     angle::Result getData(const gl::Context *context, const uint8_t **outData) override;
-    void initializeStaticData(const gl::Context *context) override;
-    void invalidateStaticData(const gl::Context *context) override;
+    void initializeStaticData(const gl::Context *context, BufferFeedback *feedback) override;
+    void invalidateStaticData(const gl::Context *context, BufferFeedback *feedback) override;
 
     // BufferImpl implementation
     angle::Result setData(const gl::Context *context,
@@ -129,7 +130,8 @@ class Buffer11 : public BufferD3D
     angle::Result unmap(const gl::Context *context,
                         GLboolean *result,
                         BufferFeedback *feedback) override;
-    angle::Result markTransformFeedbackUsage(const gl::Context *context) override;
+    angle::Result markTransformFeedbackUsage(const gl::Context *context,
+                                             BufferFeedback *feedback) override;
 
   private:
     class BufferStorage;
@@ -162,7 +164,9 @@ class Buffer11 : public BufferD3D
     };
 
     void markBufferUsage(BufferUsage usage);
-    angle::Result markBufferUsage(const gl::Context *context, BufferUsage usage);
+    angle::Result markBufferUsage(const gl::Context *context,
+                                  BufferUsage usage,
+                                  BufferFeedback *feedback);
     angle::Result garbageCollection(const gl::Context *context, BufferUsage currentUsage);
 
     angle::Result updateBufferStorage(const gl::Context *context,

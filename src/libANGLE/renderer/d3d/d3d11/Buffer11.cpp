@@ -157,7 +157,7 @@ class Buffer11::BufferStorage : angle::NonCopyable
 class Buffer11::NativeStorage : public Buffer11::BufferStorage
 {
   public:
-    NativeStorage(Renderer11 *renderer, BufferUsage usage, const angle::Subject *onStorageChanged);
+    NativeStorage(Renderer11 *renderer, BufferUsage usage);
     ~NativeStorage() override;
 
     bool isCPUAccessible(GLbitfield access) const override;
@@ -190,7 +190,6 @@ class Buffer11::NativeStorage : public Buffer11::BufferStorage
 
   protected:
     d3d11::Buffer mBuffer;
-    const angle::Subject *mOnStorageChanged;
 
   private:
     static void FillBufferDesc(D3D11_BUFFER_DESC *bufferDesc,
@@ -207,9 +206,7 @@ class Buffer11::NativeStorage : public Buffer11::BufferStorage
 class Buffer11::StructuredBufferStorage : public Buffer11::NativeStorage
 {
   public:
-    StructuredBufferStorage(Renderer11 *renderer,
-                            BufferUsage usage,
-                            const angle::Subject *onStorageChanged);
+    StructuredBufferStorage(Renderer11 *renderer, BufferUsage usage);
     ~StructuredBufferStorage() override;
     angle::Result resizeStructuredBuffer(const gl::Context *context,
                                          unsigned int size,
@@ -341,7 +338,7 @@ angle::Result Buffer11::setData(const gl::Context *context,
                                 gl::BufferUsage usage,
                                 BufferFeedback *feedback)
 {
-    updateD3DBufferUsage(context, usage);
+    updateD3DBufferUsage(context, usage, feedback);
     return setSubData(context, target, data, size, 0, feedback);
 }
 
@@ -429,7 +426,7 @@ angle::Result Buffer11::setSubData(const gl::Context *context,
     }
 
     mSize = std::max(mSize, requiredSize);
-    invalidateStaticData(context);
+    invalidateStaticData(context, feedback);
 
     return angle::Result::Continue;
 }
@@ -494,7 +491,7 @@ angle::Result Buffer11::copySubData(const gl::Context *context,
     onStorageUpdate(copyDest);
 
     mSize = std::max<size_t>(mSize, destOffset + size);
-    invalidateStaticData(context);
+    invalidateStaticData(context, feedback);
 
     return angle::Result::Continue;
 }
@@ -542,7 +539,7 @@ angle::Result Buffer11::mapRange(const gl::Context *context,
     {
         // Update the data revision immediately, since the data might be changed at any time
         onStorageUpdate(mMappedStorage);
-        invalidateStaticData(context);
+        invalidateStaticData(context, feedback);
     }
 
     uint8_t *mappedBuffer = nullptr;
@@ -567,9 +564,10 @@ angle::Result Buffer11::unmap(const gl::Context *context,
     return angle::Result::Continue;
 }
 
-angle::Result Buffer11::markTransformFeedbackUsage(const gl::Context *context)
+angle::Result Buffer11::markTransformFeedbackUsage(const gl::Context *context,
+                                                   BufferFeedback *feedback)
 {
-    ANGLE_TRY(markBufferUsage(context, BUFFER_USAGE_VERTEX_OR_TRANSFORM_FEEDBACK));
+    ANGLE_TRY(markBufferUsage(context, BUFFER_USAGE_VERTEX_OR_TRANSFORM_FEEDBACK, feedback));
     return angle::Result::Continue;
 }
 
@@ -631,7 +629,9 @@ void Buffer11::markBufferUsage(BufferUsage usage)
     mIdleness[usage] = 0;
 }
 
-angle::Result Buffer11::markBufferUsage(const gl::Context *context, BufferUsage usage)
+angle::Result Buffer11::markBufferUsage(const gl::Context *context,
+                                        BufferUsage usage,
+                                        BufferFeedback *feedback)
 {
     BufferStorage *bufferStorage = nullptr;
     ANGLE_TRY(getBufferStorage(context, usage, &bufferStorage));
@@ -641,7 +641,7 @@ angle::Result Buffer11::markBufferUsage(const gl::Context *context, BufferUsage 
         onStorageUpdate(bufferStorage);
     }
 
-    invalidateStaticData(context);
+    invalidateStaticData(context, feedback);
     return angle::Result::Continue;
 }
 
@@ -696,15 +696,15 @@ angle::Result Buffer11::getConstantBufferRange(const gl::Context *context,
     return angle::Result::Continue;
 }
 
-angle::Result Buffer11::markRawBufferUsage(const gl::Context *context)
+angle::Result Buffer11::markRawBufferUsage(const gl::Context *context, BufferFeedback *feedback)
 {
-    ANGLE_TRY(markBufferUsage(context, BUFFER_USAGE_RAW_UAV));
+    ANGLE_TRY(markBufferUsage(context, BUFFER_USAGE_RAW_UAV, feedback));
     return angle::Result::Continue;
 }
 
-angle::Result Buffer11::markTypedBufferUsage(const gl::Context *context)
+angle::Result Buffer11::markTypedBufferUsage(const gl::Context *context, BufferFeedback *feedback)
 {
-    ANGLE_TRY(markBufferUsage(context, BUFFER_USAGE_TYPED_UAV));
+    ANGLE_TRY(markBufferUsage(context, BUFFER_USAGE_TYPED_UAV, feedback));
     return angle::Result::Continue;
 }
 
@@ -797,11 +797,11 @@ Buffer11::BufferStorage *Buffer11::allocateStorage(BufferUsage usage)
             return new SystemMemoryStorage(mRenderer);
         case BUFFER_USAGE_INDEX:
         case BUFFER_USAGE_VERTEX_OR_TRANSFORM_FEEDBACK:
-            return new NativeStorage(mRenderer, usage, this);
+            return new NativeStorage(mRenderer, usage);
         case BUFFER_USAGE_STRUCTURED:
-            return new StructuredBufferStorage(mRenderer, usage, nullptr);
+            return new StructuredBufferStorage(mRenderer, usage);
         default:
-            return new NativeStorage(mRenderer, usage, nullptr);
+            return new NativeStorage(mRenderer, usage);
     }
 }
 
@@ -1022,16 +1022,16 @@ bool Buffer11::supportsDirectBinding() const
     return (mUsage == D3DBufferUsage::STATIC);
 }
 
-void Buffer11::initializeStaticData(const gl::Context *context)
+void Buffer11::initializeStaticData(const gl::Context *context, BufferFeedback *feedback)
 {
-    BufferD3D::initializeStaticData(context);
-    onStateChange(context, angle::SubjectMessage::SubjectChanged);
+    BufferD3D::initializeStaticData(context, feedback);
+    feedback->bufferStateChanged = true;
 }
 
-void Buffer11::invalidateStaticData(const gl::Context *context)
+void Buffer11::invalidateStaticData(const gl::Context *context, BufferFeedback *feedback)
 {
-    BufferD3D::invalidateStaticData(context);
-    onStateChange(context, angle::SubjectMessage::SubjectChanged);
+    BufferD3D::invalidateStaticData(context, feedback);
+    feedback->bufferStateChanged = true;
 }
 
 void Buffer11::onCopyStorage(BufferStorage *dest, BufferStorage *source)
@@ -1089,10 +1089,8 @@ angle::Result Buffer11::BufferStorage::setData(const gl::Context *context,
 
 // Buffer11::NativeStorage implementation
 
-Buffer11::NativeStorage::NativeStorage(Renderer11 *renderer,
-                                       BufferUsage usage,
-                                       const angle::Subject *onStorageChanged)
-    : BufferStorage(renderer, usage), mBuffer(), mOnStorageChanged(onStorageChanged)
+Buffer11::NativeStorage::NativeStorage(Renderer11 *renderer, BufferUsage usage)
+    : BufferStorage(renderer, usage), mBuffer()
 {}
 
 Buffer11::NativeStorage::~NativeStorage()
@@ -1231,12 +1229,12 @@ angle::Result Buffer11::NativeStorage::resize(const gl::Context *context,
     clearUAVs();
 
     // Notify that the storage has changed.
-    if (mOnStorageChanged)
+    /*if (mOnStorageChanged)
     {
-        mOnStorageChanged->onStateChange(angle::SubjectMessage::SubjectChanged);
-        context->onBufferChanged(angle::SubjectMessage::SubjectChanged,
-                                 kVertexArrayBufferBindingMaskAllBits);
-    }
+        rx::BufferFeedback feedback;
+        feedback.bufferStateChanged = true;
+        mOnStorageChanged->applyImplFeedback(context, feedback);
+    }*/
 
     return angle::Result::Continue;
 }
@@ -1419,10 +1417,8 @@ void Buffer11::NativeStorage::clearUAVs()
     mBufferRawUAVs.clear();
 }
 
-Buffer11::StructuredBufferStorage::StructuredBufferStorage(Renderer11 *renderer,
-                                                           BufferUsage usage,
-                                                           const angle::Subject *onStorageChanged)
-    : NativeStorage(renderer, usage, onStorageChanged), mStructuredBufferResourceView()
+Buffer11::StructuredBufferStorage::StructuredBufferStorage(Renderer11 *renderer, BufferUsage usage)
+    : NativeStorage(renderer, usage), mStructuredBufferResourceView()
 {}
 
 Buffer11::StructuredBufferStorage::~StructuredBufferStorage()
@@ -1463,12 +1459,12 @@ angle::Result Buffer11::StructuredBufferStorage::resizeStructuredBuffer(
     mStructuredBufferResourceView.reset();
 
     // Notify that the storage has changed.
-    if (mOnStorageChanged)
+    /*if (mOnStorageChanged)
     {
-        mOnStorageChanged->onStateChange(angle::SubjectMessage::SubjectChanged);
-        context->onBufferChanged(angle::SubjectMessage::SubjectChanged,
-                                 kVertexArrayBufferBindingMaskAllBits);
-    }
+        rx::BufferFeedback feedback;
+        feedback.bufferStateChanged = true;
+        mOnStorageChanged->applyImplFeedback(context, feedback);
+    }*/
 
     return angle::Result::Continue;
 }
