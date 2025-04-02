@@ -26,6 +26,8 @@ namespace rx
 
 namespace
 {
+constexpr gl::VertexArrayBufferBindingMask kVertexArrayBufferBindingMaskAllBits =
+    ~gl::VertexArrayBufferBindingMask::Zero();
 
 template <typename T>
 GLuint ReadIndexValueFromIndices(const uint8_t *data, size_t index)
@@ -1023,13 +1025,15 @@ bool Buffer11::supportsDirectBinding() const
 void Buffer11::initializeStaticData(const gl::Context *context)
 {
     BufferD3D::initializeStaticData(context);
-    onStateChange(angle::SubjectMessage::SubjectChanged);
+    context->onBufferChanged(angle::SubjectMessage::SubjectChanged,
+                             kVertexArrayBufferBindingMaskAllBits);
 }
 
 void Buffer11::invalidateStaticData(const gl::Context *context)
 {
     BufferD3D::invalidateStaticData(context);
-    onStateChange(angle::SubjectMessage::SubjectChanged);
+    context->onBufferChanged(angle::SubjectMessage::SubjectChanged,
+                             kVertexArrayBufferBindingMaskAllBits);
 }
 
 void Buffer11::onCopyStorage(BufferStorage *dest, BufferStorage *source)
@@ -1223,7 +1227,8 @@ angle::Result Buffer11::NativeStorage::resize(const gl::Context *context,
     // Notify that the storage has changed.
     if (mOnStorageChanged)
     {
-        mOnStorageChanged->onStateChange(angle::SubjectMessage::SubjectChanged);
+        context->onBufferChanged(angle::SubjectMessage::SubjectChanged,
+                                 kVertexArrayBufferBindingMaskAllBits);
     }
 
     return angle::Result::Continue;
@@ -1453,7 +1458,8 @@ angle::Result Buffer11::StructuredBufferStorage::resizeStructuredBuffer(
     // Notify that the storage has changed.
     if (mOnStorageChanged)
     {
-        mOnStorageChanged->onStateChange(angle::SubjectMessage::SubjectChanged);
+        context->onBufferChanged(angle::SubjectMessage::SubjectChanged,
+                                 kVertexArrayBufferBindingMaskAllBits);
     }
 
     return angle::Result::Continue;
