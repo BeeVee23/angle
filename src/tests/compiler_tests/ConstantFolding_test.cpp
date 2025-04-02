@@ -1622,6 +1622,12 @@ TEST_F(ConstantFoldingExpressionTest, FloatBitsToIntDifferentComponents)
     int outputElements[] = {0, 0x3f800000, 4, 5};
     std::vector<int> result(outputElements, outputElements + 4);
     ASSERT_TRUE(constantVectorFoundInAST(result));
+
+    const std::string &ivec4String2 = "ivec4(floatBitsToInt(vec2(0.0, 1.40129846e-45)), 4, 5)";
+    evaluateIvec4(ivec4String2);
+    int outputElements2[] = {0, 0x00000001, 4, 5};
+    std::vector<int> result2(outputElements2, outputElements2 + 4);
+    ASSERT_TRUE(constantVectorFoundInAST(result2));
 }
 
 TEST_F(ConstantFoldingExpressionTest, FloatBitsToUintDifferentComponents)

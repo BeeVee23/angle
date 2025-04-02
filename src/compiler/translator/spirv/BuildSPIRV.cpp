@@ -2298,6 +2298,11 @@ spirv::Blob SPIRVBuilder::getSpirv()
         spirv::WriteCapability(&result, capability);
     }
 
+    if (mCompileOptions.denormPreserveFp32)
+    {
+        spirv::WriteCapability(&result, spv::CapabilityDenormPreserve);
+    }
+
     // - OpExtension instructions
     writeExtensions(&result);
 
@@ -2439,6 +2444,12 @@ void SPIRVBuilder::writeExecutionModes(spirv::Blob *blob)
     for (spv::ExecutionMode executionMode : mExecutionModes)
     {
         spirv::WriteExecutionMode(blob, entryPointId, executionMode, {});
+    }
+
+    if (mCompileOptions.denormPreserveFp32)
+    {
+        spirv::WriteExecutionMode(blob, entryPointId, spv::ExecutionModeDenormPreserve,
+                                  {spirv::LiteralInteger(32)});
     }
 }
 
