@@ -29,18 +29,15 @@ namespace rx
 struct BufferFeedback
 {
     bool internalMemoryAllocationChanged = false;
-#if defined(ANGLE_ENABLE_D3D11)
-    bool bufferStateChanged = false;
-#endif
 };
 // We use two set of Subject messages. The CONTENTS_CHANGED message is signaled whenever data
 // changes, to trigger re-translation or other events. Some buffers only need to be updated when the
 // underlying driver object changes - this is notified via the STORAGE_CHANGED message.
-class BufferImpl : public angle::Subject
+class BufferImpl : angle::NonCopyable
 {
   public:
     BufferImpl(const gl::BufferState &state) : mState(state) {}
-    virtual ~BufferImpl() override {}
+    virtual ~BufferImpl() {}
     virtual void destroy(const gl::Context *context) {}
 
     virtual angle::Result setDataWithUsageFlags(const gl::Context *context,
