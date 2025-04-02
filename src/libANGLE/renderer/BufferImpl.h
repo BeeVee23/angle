@@ -29,9 +29,6 @@ namespace rx
 struct BufferFeedback
 {
     bool internalMemoryAllocationChanged = false;
-#if defined(ANGLE_ENABLE_D3D11)
-    bool bufferStateChanged = false;
-#endif
 };
 // We use two set of Subject messages. The CONTENTS_CHANGED message is signaled whenever data
 // changes, to trigger re-translation or other events. Some buffers only need to be updated when the
