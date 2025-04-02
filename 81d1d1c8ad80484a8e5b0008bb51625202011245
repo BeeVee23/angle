@@ -16,6 +16,23 @@
       "message": "Geoff, PTAL.",
       "revId": "81d1d1c8ad80484a8e5b0008bb51625202011245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5c459c_75ff7a76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-02T17:46:10Z",
+      "side": 1,
+      "message": "This document included publicly accessible links useful to external contributors.\n\nThe new document seems to be private.",
+      "revId": "81d1d1c8ad80484a8e5b0008bb51625202011245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
