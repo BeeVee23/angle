@@ -33,6 +33,24 @@
       "message": "This document included publicly accessible links useful to external contributors.\n\nThe new document seems to be private.",
       "revId": "81d1d1c8ad80484a8e5b0008bb51625202011245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92c40d9_dcdb6643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-04-02T17:48:16Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the intention.\nWhat public links would you like to keep?\nI can leave them in the file.",
+      "parentUuid": "3d5c459c_75ff7a76",
+      "revId": "81d1d1c8ad80484a8e5b0008bb51625202011245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
