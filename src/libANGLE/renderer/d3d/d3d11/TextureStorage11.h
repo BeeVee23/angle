@@ -955,7 +955,7 @@ class TextureStorage11_2DMultisampleArray final : public TextureStorage11Immutab
     GLboolean mFixedSampleLocations;
 };
 
-class TextureStorage11_Buffer : public TextureStorage11
+class TextureStorage11_Buffer : public TextureStorage11, public angle::ObserverInterface
 {
   public:
     TextureStorage11_Buffer(Renderer11 *renderer,
@@ -985,6 +985,9 @@ class TextureStorage11_Buffer : public TextureStorage11
     angle::Result releaseAssociatedImage(const gl::Context *context,
                                          const gl::ImageIndex &index,
                                          Image11 *incomingImage) override;
+
+    // angle::ObserverInterface implementation.
+    void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
 
   protected:
     angle::Result getSwizzleTexture(const gl::Context *context,
@@ -1016,6 +1019,8 @@ class TextureStorage11_Buffer : public TextureStorage11
     TextureHelper11 mTexture;
     const gl::OffsetBindingPointer<gl::Buffer> &mBuffer;
     GLint64 mDataSize;
+    // Observe change in Buffer11::NativeStorage
+    angle::ObserverBinding mBufferNativeStorageObserverBinding;
 };
 }  // namespace rx
 
