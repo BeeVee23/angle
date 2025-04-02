@@ -189,7 +189,6 @@ class ObserverBinding final : public ObserverBindingBase
   private:
     Subject *mSubject;
 };
-
 }  // namespace angle
 
 #endif  // LIBANGLE_OBSERVER_H_

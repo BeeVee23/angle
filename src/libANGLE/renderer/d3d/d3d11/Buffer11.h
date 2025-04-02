@@ -27,6 +27,7 @@ struct PackPixelsParams;
 class Renderer11;
 struct SourceIndexData;
 struct TranslatedAttribute;
+class TextureStorage11_Buffer;
 
 // The order of this enum governs priority of 'getLatestBufferStorage'.
 enum BufferUsage
@@ -57,6 +58,9 @@ class Buffer11 : public BufferD3D
     angle::Result getBuffer(const gl::Context *context,
                             BufferUsage usage,
                             ID3D11Buffer **bufferOut);
+    angle::Result getBufferWithUAVAndBindObserver(const gl::Context *context,
+                                                  ID3D11Buffer **bufferOut,
+                                                  angle::ObserverBinding *observerBinding);
     angle::Result getConstantBufferRange(const gl::Context *context,
                                          GLintptr offset,
                                          GLsizeiptr size,
