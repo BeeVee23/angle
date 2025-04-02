@@ -63,6 +63,30 @@
       },
       "revId": "4f1cd543b8cff5f11c8dbda66e1cfe00358b4a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c9913c_92a1b6f1",
+        "filename": "src/tests/restricted_traces/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-02T22:18:11Z",
+      "side": 1,
+      "message": "Probably fine, I had just envisioned a case where you set some reasonable range, like `frame_start 1000, frame_end 5000`, and you may or may not decide to stop in the middle with `end_capture`.  No big deal, I think it is fine to ignore end frame if we announce we intend to end it ourselves.\n\nTo clarify further (I didn\u0027t test this) if we set `frame_start 1000` and `end_capture` some time after that, it is expected to work?",
+      "parentUuid": "883b0ac6_8506e9ec",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 70
+      },
+      "revId": "4f1cd543b8cff5f11c8dbda66e1cfe00358b4a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
