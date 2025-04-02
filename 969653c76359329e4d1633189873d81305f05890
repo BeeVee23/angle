@@ -67,6 +67,24 @@
       "message": "I\u0027ll work with Unity to add a regression test for this shortly, but they are quite sure this fixes their shaders so I would like to get it in ASAP.",
       "revId": "969653c76359329e4d1633189873d81305f05890",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f914b80_126a52a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-02T20:33:11Z",
+      "side": 1,
+      "message": "Thanks. It\u0027s not so much about whether this works, as much as making sure it doesn\u0027t regress 😊",
+      "parentUuid": "f6df2815_8b3b25c1",
+      "revId": "969653c76359329e4d1633189873d81305f05890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
