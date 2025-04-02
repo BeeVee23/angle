@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc90fe44_197454c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-02T18:14:53Z",
+      "side": 1,
+      "message": "Going to let Geoff take a look in case the extension being requestable has any implications on Chrome",
+      "revId": "a191ea1c50e68d89d445d42a23ecd081f1cd4efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a3b107_3e288639",
+        "filename": "src/tests/gl_tests/AdvancedBlendTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-02T18:14:53Z",
+      "side": 1,
+      "message": "nit: Disambiguate with the test below that sounds like the same thing should always pass.\n\n```suggestion\nTEST_P(AdvancedBlendTest, AdvancedBlendBarrierKHRFailsIfNotSupported)\n```",
+      "revId": "a191ea1c50e68d89d445d42a23ecd081f1cd4efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
