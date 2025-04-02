@@ -184,6 +184,61 @@ bool IsValidImageFormat(const cl_image_format *imageFormat, const rx::CLExtensio
     return true;
 }
 
+bool ValidateExternalMemHandlesInProperties(const cl_mem_properties *properties,
+                                            const cl_uint name,
+                                            const PropNameValue **ptr)
+{
+    // TODO: vector is overkill, rework using a bitfield (or equivalent)
+    // Jira: GFXSW-57622
+    std::vector<cl_uint> otherExtMemHandleTypesList = {
+        CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_FD_KHR,
+        CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR,
+        CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_WIN32_KHR,
+        CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_WIN32_KMT_KHR,
+        CL_EXTERNAL_MEMORY_HANDLE_D3D11_TEXTURE_KHR,
+        CL_EXTERNAL_MEMORY_HANDLE_D3D11_TEXTURE_KMT_KHR,
+        CL_EXTERNAL_MEMORY_HANDLE_D3D12_HEAP_KHR,
+        CL_EXTERNAL_MEMORY_HANDLE_D3D12_RESOURCE_KHR,
+    };
+
+    for (size_t i = 0u; i < otherExtMemHandleTypesList.size(); ++i)
+    {
+        if (name == otherExtMemHandleTypesList[i])
+        {
+            otherExtMemHandleTypesList.erase(otherExtMemHandleTypesList.begin() + i);
+        }
+    }
+
+    size_t reqPropCount    = 0u;
+    size_t otherPropCount  = 0u;
+    const PropNameValue *p = reinterpret_cast<const PropNameValue *>(properties);
+
+    while (p->name != 0)
+    {
+        if (p->name == static_cast<const intptr_t>(name))
+        {
+            reqPropCount++;
+            if (reqPropCount == 1u)
+            {
+                *ptr =
+                    const_cast<const PropNameValue *>(reinterpret_cast<const PropNameValue *>(p));
+            }
+        }
+        else
+        {
+            for (size_t i = 0u; i < otherExtMemHandleTypesList.size(); ++i)
+            {
+                if (p->name == static_cast<const intptr_t>(otherExtMemHandleTypesList[i]))
+                {
+                    otherPropCount++;
+                }
+            }
+        }
+        p++;
+    }
+    return (reqPropCount == 1u && otherPropCount == 0u);
+}
+
 bool IsImageType(cl::MemObjectType type)
 {
     return (type >= cl::MemObjectType::Image2D && type <= cl::MemObjectType::Image1D_Buffer);

@@ -141,6 +141,41 @@ angle::Result Memory::getInfo(MemInfo name,
     return angle::Result::Continue;
 }
 
+angle::Result Memory::getCLExtMemObjHandleType(
+    cl_external_memory_handle_type_khr &extMemHandleType) const
+{
+    // Ensure that cl_khr_external_memory is supported by platform
+    const rx::CLPlatformImpl::Info &platformInfo =
+        mContext->cast<Context>().getPlatform().getInfo();
+    if (!platformInfo.externalMemoryHandleTypesList.size())
+    {
+        WARN() << "Platform doesn't support cl_khr_external_memeory";
+        ASSERT(false);
+    }
+
+    const cl::PropNameValue *p = reinterpret_cast<const cl::PropNameValue *>(mProperties.data());
+    while (p->name != 0)
+    {
+        switch (p->name)
+        {
+            case CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_FD_KHR:
+            case CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR:
+            case CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_WIN32_KHR:
+            case CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_WIN32_KMT_KHR:
+            case CL_EXTERNAL_MEMORY_HANDLE_D3D11_TEXTURE_KHR:
+            case CL_EXTERNAL_MEMORY_HANDLE_D3D11_TEXTURE_KMT_KHR:
+            case CL_EXTERNAL_MEMORY_HANDLE_D3D12_HEAP_KHR:
+            case CL_EXTERNAL_MEMORY_HANDLE_D3D12_RESOURCE_KHR:
+                extMemHandleType = static_cast<cl_external_memory_handle_type_khr>(p->name);
+                return angle::Result::Continue;
+        }
+
+        p++;
+    }
+
+    ANGLE_CL_RETURN_ERROR(CL_OUT_OF_RESOURCES);
+}
+
 Memory::~Memory()
 {
     std::stack<CallbackData> callbacks;

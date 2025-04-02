@@ -162,18 +162,190 @@ bool ValidateMapFlags(MapFlags flags, const Platform &platform)
     return true;
 }
 
-bool ValidateMemoryProperties(const cl_mem_properties *properties)
+cl_int ValidateMemoryProperties(cl_context context,
+                                MemFlags flags,
+                                const cl_mem_properties *properties,
+                                const void *host_ptr)
 {
-    if (properties != nullptr)
+    // Ensure that cl_khr_external_memory is supported by platform
+    const rx::CLPlatformImpl::Info &platformInfo = context->cast<Context>().getPlatform().getInfo();
+    if (!platformInfo.externalMemoryHandleTypesList.size())
     {
-        // OpenCL 3.0 does not define any optional properties.
-        // This function is reserved for extensions and future use.
-        if (*properties != 0)
+        WARN() << "Platform doesn't support cl_khr_external_memory";
+        return CL_INVALID_PROPERTY;
+    }
+
+    const PropNameValue *pMemoryHandle = nullptr;
+    const PropNameValue *p             = reinterpret_cast<const PropNameValue *>(properties);
+    const PropNameValue *pProperty     = nullptr;
+    bool foundMemoryHandle             = false;
+    bool isDeviceHandleSpecifiedInProp = false;
+    cl_device_id device;
+
+    auto UpdateExtMemHandleTypesList = [](const cl_uint extMemHandleType,
+                                          const rx::CLPlatformImpl::Info &platformInfo,
+                                          std::vector<cl_uint> &extMemHandleTypesList) {
+        for (size_t i = 0u; i < platformInfo.externalMemoryHandleTypesList.size(); ++i)
         {
-            return false;
+            if (platformInfo.externalMemoryHandleTypesList[i] == extMemHandleType)
+            {
+                extMemHandleTypesList.push_back(extMemHandleType);
+                break;
+            }
+        }
+    };
+
+    // Because we cannot enforce the order of properties,
+    // we need to find the location of memory handle
+    std::vector<cl_uint> extMemHandleTypesList = {};
+    UpdateExtMemHandleTypesList(CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_FD_KHR, platformInfo,
+                                extMemHandleTypesList);
+    UpdateExtMemHandleTypesList(CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR, platformInfo,
+                                extMemHandleTypesList);
+    UpdateExtMemHandleTypesList(CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_WIN32_KHR, platformInfo,
+                                extMemHandleTypesList);
+    UpdateExtMemHandleTypesList(CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_WIN32_KMT_KHR, platformInfo,
+                                extMemHandleTypesList);
+    UpdateExtMemHandleTypesList(CL_EXTERNAL_MEMORY_HANDLE_D3D11_TEXTURE_KHR, platformInfo,
+                                extMemHandleTypesList);
+    UpdateExtMemHandleTypesList(CL_EXTERNAL_MEMORY_HANDLE_D3D11_TEXTURE_KMT_KHR, platformInfo,
+                                extMemHandleTypesList);
+    UpdateExtMemHandleTypesList(CL_EXTERNAL_MEMORY_HANDLE_D3D12_HEAP_KHR, platformInfo,
+                                extMemHandleTypesList);
+    UpdateExtMemHandleTypesList(CL_EXTERNAL_MEMORY_HANDLE_D3D12_RESOURCE_KHR, platformInfo,
+                                extMemHandleTypesList);
+
+    for (size_t i = 0u; i < extMemHandleTypesList.size(); ++i)
+    {
+        foundMemoryHandle = ValidateExternalMemHandlesInProperties(
+            properties, extMemHandleTypesList[i], &pProperty);
+        if (foundMemoryHandle)
+        {
+            pMemoryHandle = reinterpret_cast<const PropNameValue *>(pProperty);
+            if (pMemoryHandle == nullptr)
+            {
+                ERR() << "Invalid external memory handle!";
+                return CL_INVALID_PROPERTY;
+            }
         }
     }
-    return true;
+
+    if (!foundMemoryHandle)
+    {
+        WARN() << "Handle name (CL_EXTERNAL_MEMORY_HANDLE_*) cannot be omitted in properties";
+        return CL_INVALID_PROPERTY;
+    }
+
+    // When a buffer or image is created from an external memory handle,
+    // the flags used to specify usage information for the buffer or image must not include
+    // CL_MEM_USE_HOST_PTR, CL_MEM_ALLOC_HOST_PTR, or CL_MEM_COPY_HOST_PTR
+    if (flags.intersects(CL_MEM_USE_HOST_PTR | CL_MEM_ALLOC_HOST_PTR | CL_MEM_COPY_HOST_PTR))
+    {
+        WARN() << "CL_MEM_USE_HOST_PTR, CL_MEM_ALLOC_HOST_PTR, or CL_MEM_COPY_HOST_PTR \
+            is not allowed in flags when properties is defined";
+        return CL_INVALID_VALUE;
+    }
+    // Process all PropNameValue, [name, value] in properties
+    while (p->name != 0)
+    {
+        // In case of memory handle
+        if (p->name == pMemoryHandle->name)
+        {
+            uint32_t fdDmaBuf = *reinterpret_cast<uint32_t *>(p->value);
+
+            // When a buffer or image is created from an external memory handle,
+            // the host_ptr argument must be NULL
+            if (host_ptr != nullptr)
+            {
+                WARN() << "host_ptr should be null for external memory handle";
+                return CL_INVALID_HOST_PTR;
+            }
+
+            // Check whether memory handle (fd) is valid or not. handle starts from 0
+            if (fdDmaBuf < 0)
+            {
+                WARN() << "Invalid handle";
+                return CL_INVALID_PROPERTY;
+            }
+        }
+        else if (p->name == CL_MEM_DEVICE_HANDLE_LIST_KHR)
+        {
+            // In case of device lists
+            device = reinterpret_cast<cl_device_id>(p->value);
+            if (!Device::IsValid(device))
+            {
+                WARN() << "Invalid value of device for CL_DEVICE_HANDLE_LIST_KHR in the property";
+                return CL_INVALID_DEVICE;
+            }
+            else
+            {
+                // we need to ensure that device identified by property
+                // CL_MEM_DEVICE_HANDLE_LIST_KHR must be able to import the requested external
+                // memory object type
+                bool extMemSupport                       = false;
+                const Device &dev                        = device->cast<Device>();
+                const rx::CLDeviceImpl::Info &deviceInfo = dev.getInfo();
+                if (pMemoryHandle == nullptr)
+                {
+                    ERR() << "Invalid external memory handle!";
+                    return CL_INVALID_PROPERTY;
+                }
+                cl_external_memory_handle_type_khr externalMemoryHandleType =
+                    static_cast<cl_external_memory_handle_type_khr>(pMemoryHandle->name);
+                for (size_t i = 0u; i < deviceInfo.externalMemoryHandleTypesList.size(); ++i)
+                {
+                    if (deviceInfo.externalMemoryHandleTypesList[i] == externalMemoryHandleType)
+                    {
+                        extMemSupport = true;
+                        break;
+                    }
+                }
+                if (!extMemSupport)
+                {
+                    WARN() << "device cannot import the requested external memory object type";
+                    return CL_INVALID_DEVICE;
+                }
+            }
+            isDeviceHandleSpecifiedInProp = true;
+        }
+        p++;
+    }
+
+    // if CL_MEM_DEVICE_HANDLE_LIST_KHR is not specified as part of properties,
+    // then we need to ensure that all devices in context support requested
+    // external memory object type
+    if (!isDeviceHandleSpecifiedInProp)
+    {
+        const Context &ctx = context->cast<Context>();
+        std::vector<bool> extMemSupportedPerDevice(ctx.getDevices().size(), false);
+        for (size_t i = 0u; i < ctx.getDevices().size(); ++i)
+        {
+            const DevicePtr &devPtr            = ctx.getDevices()[i];
+            const rx::CLDeviceImpl::Info &info = devPtr->getInfo();
+            cl_external_memory_handle_type_khr externalMemoryHandleType =
+                static_cast<cl_external_memory_handle_type_khr>(pMemoryHandle->name);
+            for (size_t j = 0u; j < info.externalMemoryHandleTypesList.size(); ++j)
+            {
+                if (info.externalMemoryHandleTypesList[j] == externalMemoryHandleType)
+                {
+                    extMemSupportedPerDevice[i] = true;
+                    break;
+                }
+            }
+        }
+
+        for (size_t i = 0u; i < extMemSupportedPerDevice.size(); ++i)
+        {
+            if (!extMemSupportedPerDevice[i])
+            {
+                WARN() << "one or more devices cannot import the requested external memory object "
+                          "type";
+                return CL_INVALID_DEVICE;
+            }
+        }
+    }
+
+    return CL_SUCCESS;
 }
 
 cl_int ValidateCommandQueueAndEventWaitList(cl_command_queue commandQueue,
@@ -559,6 +731,9 @@ cl_int ValidateGetPlatformInfo(cl_platform_id platform,
             break;
     }
 
+    // TODO: we need to validate cl_khr_external_memory enum queries here as well
+    // Jira: GFXSW-57622
+
     return CL_SUCCESS;
 }
 
@@ -695,6 +870,9 @@ cl_int ValidateGetDeviceInfo(cl_device_id device,
             // All remaining possible values for param_name are valid for all versions.
             break;
     }
+
+    // TODO: we need to validate cl_khr_external_memory enum queries here as well
+    // Jira: GFXSW-57622
 
     return CL_SUCCESS;
 }
@@ -3969,9 +4147,9 @@ cl_int ValidateCreateBufferWithProperties(cl_context context,
     // CL_INVALID_PROPERTY if a property name in properties is not a supported property name,
     // if the value specified for a supported property name is not valid,
     // or if the same property name is specified more than once.
-    if (!ValidateMemoryProperties(properties))
+    if ((properties != nullptr) && (properties[0] != 0))
     {
-        return CL_INVALID_PROPERTY;
+        return ValidateMemoryProperties(context, flags, properties, host_ptr);
     }
 
     return CL_SUCCESS;
@@ -3995,12 +4173,114 @@ cl_int ValidateCreateImageWithProperties(cl_context context,
     // CL_INVALID_PROPERTY if a property name in properties is not a supported property name,
     // if the value specified for a supported property name is not valid,
     // or if the same property name is specified more than once.
-    if (!ValidateMemoryProperties(properties))
+    if ((properties != nullptr) && (properties[0] != 0))
     {
-        return CL_INVALID_PROPERTY;
+        return ValidateMemoryProperties(context, flags, properties, host_ptr);
     }
 
     return CL_SUCCESS;
+}
+
+// cl_khr_external_memory
+cl_int ValidateExternalMemObjectsKHR(cl_command_queue command_queue,
+                                     cl_uint num_mem_objects,
+                                     const cl_mem *mem_objects,
+                                     cl_uint num_events_in_wait_list,
+                                     const cl_event *event_wait_list)
+{
+    // CL_INVALID_VALUE if num_mem_objects is zero and mem_objects is not a NULL value,
+    // or if num_mem_objects is greater than 0 and mem_objects is NULL.
+    if ((num_mem_objects == 0u && mem_objects != nullptr) ||
+        (num_mem_objects > 0u && mem_objects == nullptr))
+    {
+        return CL_INVALID_VALUE;
+    }
+
+    for (cl_uint i = 0u; i < num_mem_objects; ++i)
+    {
+        // CL_INVALID_MEM_OBJECT if any of the memory objects
+        // in mem_objects is not a valid memory object.
+        if (!Memory::IsValid(mem_objects[i]))
+        {
+            return CL_INVALID_MEM_OBJECT;
+        }
+    }
+
+    // CL_INVALID_COMMAND_QUEUE if command_queue is not a valid command-queue
+    ANGLE_VALIDATE(ValidateCommandQueueAndEventWaitList(command_queue, false,
+                                                        num_events_in_wait_list, event_wait_list));
+    if (!command_queue->cast<CommandQueue>().getContext().getPlatform().isVersionOrNewer(3u, 0u))
+    {
+        return CL_INVALID_COMMAND_QUEUE;
+    }
+
+    // CL_INVALID_COMMAND_QUEUE if device associated with command_queue is not one of the devices
+    // specified by CL_MEM_DEVICE_HANDLE_LIST_KHR at the time of creating one or more of
+    // mem_objects,
+    const CommandQueue &queue       = command_queue->cast<CommandQueue>();
+    const cl_device_id devFromQueue = const_cast<cl_device_id>(queue.getDevice().getNative());
+    bool isCmdQueueDevAssociatedWithMemObj = false;
+    bool isDevHandleMentionedInProp        = false;
+    for (cl_uint i = 0u; i < num_mem_objects; ++i)
+    {
+        const cl_mem_properties *properties = mem_objects[i]->cast<Memory>().getProperties().data();
+        const PropNameValue *p              = reinterpret_cast<const PropNameValue *>(properties);
+        // Process all PropNameValue, [name, value] in properties
+        while (p->name != 0)
+        {
+            if (p->name == CL_MEM_DEVICE_HANDLE_LIST_KHR)
+            {
+                isDevHandleMentionedInProp = true;
+                cl_device_id devFromProp   = reinterpret_cast<cl_device_id>(p->value);
+                if (devFromProp == devFromQueue)
+                {
+                    isCmdQueueDevAssociatedWithMemObj = true;
+                    break;
+                }
+            }
+            p++;
+        }
+
+        if (isDevHandleMentionedInProp && !isCmdQueueDevAssociatedWithMemObj)
+        {
+            return CL_INVALID_COMMAND_QUEUE;
+        }
+    }
+
+    // CL_INVALID_COMMAND_QUEUE if one or more of mem_objects belong to a context
+    // that does not contain a device associated with command_queue
+    for (cl_uint i = 0u; i < num_mem_objects; ++i)
+    {
+        const Context &ctx = mem_objects[i]->cast<Memory>().getContext();
+        if (!ctx.hasDevice(devFromQueue))
+        {
+            return CL_INVALID_COMMAND_QUEUE;
+        }
+    }
+
+    return CL_SUCCESS;
+}
+
+cl_int ValidateEnqueueAcquireExternalMemObjectsKHR(cl_command_queue command_queue,
+                                                   cl_uint num_mem_objects,
+                                                   const cl_mem *mem_objects,
+                                                   cl_uint num_events_in_wait_list,
+                                                   const cl_event *event_wait_list,
+                                                   const cl_event *event)
+{
+    return ValidateExternalMemObjectsKHR(command_queue, num_mem_objects, mem_objects,
+                                         num_events_in_wait_list, event_wait_list);
+}
+
+cl_int ValidateEnqueueReleaseExternalMemObjectsKHR(cl_command_queue command_queue,
+                                                   cl_uint num_mem_objects,
+                                                   const cl_mem *mem_objects,
+                                                   cl_uint num_events_in_wait_list,
+                                                   const cl_event *event_wait_list,
+                                                   const cl_event *event)
+{
+    return ValidateExternalMemObjectsKHR(command_queue, num_mem_objects, mem_objects,
+                                         num_events_in_wait_list, event_wait_list);
 }
 
 // cl_khr_icd

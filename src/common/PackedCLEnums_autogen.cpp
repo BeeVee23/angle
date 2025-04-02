@@ -443,6 +443,10 @@ DeviceInfo FromCLenum<DeviceInfo>(CLenum from)
             return DeviceInfo::PipeSupport;
         case CL_DEVICE_LATEST_CONFORMANCE_VERSION_PASSED:
             return DeviceInfo::LatestConformanceVersionPassed;
+        case CL_DEVICE_EXTERNAL_MEMORY_IMPORT_HANDLE_TYPES_KHR:
+            return DeviceInfo::ExternalMemoryImportHandleTypes;
+        case CL_DEVICE_EXTERNAL_MEMORY_IMPORT_ASSUME_LINEAR_IMAGES_HANDLE_TYPES_KHR:
+            return DeviceInfo::ExternalMemoryLinearImagesHandleTypes;
         default:
             return DeviceInfo::InvalidEnum;
     }
@@ -670,6 +674,10 @@ CLenum ToCLenum(DeviceInfo from)
             return CL_DEVICE_PIPE_SUPPORT;
         case DeviceInfo::LatestConformanceVersionPassed:
             return CL_DEVICE_LATEST_CONFORMANCE_VERSION_PASSED;
+        case DeviceInfo::ExternalMemoryImportHandleTypes:
+            return CL_DEVICE_EXTERNAL_MEMORY_IMPORT_HANDLE_TYPES_KHR;
+        case DeviceInfo::ExternalMemoryLinearImagesHandleTypes:
+            return CL_DEVICE_EXTERNAL_MEMORY_IMPORT_ASSUME_LINEAR_IMAGES_HANDLE_TYPES_KHR;
         default:
             UNREACHABLE();
             return 0;
@@ -1006,6 +1014,12 @@ std::ostream &operator<<(std::ostream &os, DeviceInfo value)
             break;
         case DeviceInfo::LatestConformanceVersionPassed:
             os << "CL_DEVICE_LATEST_CONFORMANCE_VERSION_PASSED";
+            break;
+        case DeviceInfo::ExternalMemoryImportHandleTypes:
+            os << "CL_DEVICE_EXTERNAL_MEMORY_IMPORT_HANDLE_TYPES_KHR";
+            break;
+        case DeviceInfo::ExternalMemoryLinearImagesHandleTypes:
+            os << "CL_DEVICE_EXTERNAL_MEMORY_IMPORT_ASSUME_LINEAR_IMAGES_HANDLE_TYPES_KHR";
             break;
         default:
             os << "GL_INVALID_ENUM";
@@ -1811,6 +1825,51 @@ std::ostream &operator<<(std::ostream &os, MemObjectType value)
 }
 
 template <>
+MemProperties FromCLenum<MemProperties>(CLenum from)
+{
+    switch (from)
+    {
+        case CL_MEM_DEVICE_HANDLE_LIST_KHR:
+            return MemProperties::ExternalMemoryHandleListStart;
+        case CL_MEM_DEVICE_HANDLE_LIST_END_KHR:
+            return MemProperties::ExternalMemoryHandleListEnd;
+        default:
+            return MemProperties::InvalidEnum;
+    }
+}
+
+CLenum ToCLenum(MemProperties from)
+{
+    switch (from)
+    {
+        case MemProperties::ExternalMemoryHandleListStart:
+            return CL_MEM_DEVICE_HANDLE_LIST_KHR;
+        case MemProperties::ExternalMemoryHandleListEnd:
+            return CL_MEM_DEVICE_HANDLE_LIST_END_KHR;
+        default:
+            UNREACHABLE();
+            return 0;
+    }
+}
+
+std::ostream &operator<<(std::ostream &os, MemProperties value)
+{
+    switch (value)
+    {
+        case MemProperties::ExternalMemoryHandleListStart:
+            os << "CL_MEM_DEVICE_HANDLE_LIST_KHR";
+            break;
+        case MemProperties::ExternalMemoryHandleListEnd:
+            os << "CL_MEM_DEVICE_HANDLE_LIST_END_KHR";
+            break;
+        default:
+            os << "GL_INVALID_ENUM";
+            break;
+    }
+    return os;
+}
+
+template <>
 PipeInfo FromCLenum<PipeInfo>(CLenum from)
 {
     switch (from)
@@ -1885,6 +1944,8 @@ PlatformInfo FromCLenum<PlatformInfo>(CLenum from)
             return PlatformInfo::ExtensionsWithVersion;
         case CL_PLATFORM_ICD_SUFFIX_KHR:
             return PlatformInfo::IcdSuffix;
+        case CL_PLATFORM_EXTERNAL_MEMORY_IMPORT_HANDLE_TYPES_KHR:
+            return PlatformInfo::ExternalMemory;
         default:
             return PlatformInfo::InvalidEnum;
     }
@@ -1912,6 +1973,8 @@ CLenum ToCLenum(PlatformInfo from)
             return CL_PLATFORM_EXTENSIONS_WITH_VERSION;
         case PlatformInfo::IcdSuffix:
             return CL_PLATFORM_ICD_SUFFIX_KHR;
+        case PlatformInfo::ExternalMemory:
+            return CL_PLATFORM_EXTERNAL_MEMORY_IMPORT_HANDLE_TYPES_KHR;
         default:
             UNREACHABLE();
             return 0;
@@ -1948,6 +2011,9 @@ std::ostream &operator<<(std::ostream &os, PlatformInfo value)
             break;
         case PlatformInfo::IcdSuffix:
             os << "CL_PLATFORM_ICD_SUFFIX_KHR";
+            break;
+        case PlatformInfo::ExternalMemory:
+            os << "CL_PLATFORM_EXTERNAL_MEMORY_IMPORT_HANDLE_TYPES_KHR";
             break;
         default:
             os << "GL_INVALID_ENUM";

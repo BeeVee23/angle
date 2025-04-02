@@ -63,6 +63,17 @@ cl::Extents GetExtentFromDescriptor(cl::ImageDescriptor desc);
 
 extern thread_local cl_int gClErrorTls;
 
+// mem property element
+struct PropNameValue
+{
+    intptr_t name;
+    intptr_t value;
+};
+
+bool ValidateExternalMemHandlesInProperties(const cl_mem_properties *properties,
+                                            const cl_uint name,
+                                            const PropNameValue **ptr);
+
 }  // namespace cl
 
 #endif  // LIBANGLE_CL_UTILS_H_

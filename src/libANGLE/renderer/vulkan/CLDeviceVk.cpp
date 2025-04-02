@@ -193,6 +193,14 @@ CLDeviceImpl::Info CLDeviceVk::createInfo(cl::DeviceType type) const
         cl_name_version{.version = CL_MAKE_VERSION(1, 0, 0),
                         .name    = "cl_khr_local_int32_extended_atomics"},
     };
+
+    // Populate other supported extensions
+    info.externalMemoryHandleTypesList = getExternalMemoryHandleTypesList();
+    if (info.externalMemoryHandleTypesList.size() > 0u)
+    {
+        versionedExtensionList.push_back(
+            cl_name_version{.version = CL_MAKE_VERSION(1, 0, 0), .name = "cl_khr_external_memory"});
+    }
     if (info.imageSupport && info.image3D_MaxDepth > 1)
     {
         versionedExtensionList.push_back(
@@ -275,6 +283,18 @@ angle::Result CLDeviceVk::getInfoString(cl::DeviceInfo name, size_t size, char *
     ANGLE_CL_RETURN_ERROR(CL_INVALID_VALUE);
 }
 
+bool CLDeviceVk::supportsExternalMemoryFd() const
+{
+    ASSERT(mRenderer);
+    return mRenderer->getFeatures().supportsExternalMemoryFd.enabled;
+}
+
+bool CLDeviceVk::supportsExternalMemoryDmaBuf() const
+{
+    ASSERT(mRenderer);
+    return mRenderer->getFeatures().supportsExternalMemoryDmaBuf.enabled;
+}
+
 angle::Result CLDeviceVk::createSubDevices(const cl_device_partition_property *properties,
                                            cl_uint numDevices,
                                            CreateFuncs &subDevices,
@@ -311,6 +331,23 @@ cl::WorkgroupSize CLDeviceVk::selectWorkGroupSize(const cl::NDRange &ndrange) co
     } while (keepIncreasing);
 
     return localSize;
+}
+
+// TODO: vector is overkill, rework using a bitfield (or equivalent)
+// Jira: GFXSW-57622
+std::vector<cl_external_memory_handle_type_khr> CLDeviceVk::getExternalMemoryHandleTypesList() const
+{
+    std::vector<cl_external_memory_handle_type_khr> externalMemoryHandleTypesList;
+    if (supportsExternalMemoryFd())
+    {
+        externalMemoryHandleTypesList.push_back(CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_FD_KHR);
+    }
+    if (supportsExternalMemoryDmaBuf())
+    {
+        externalMemoryHandleTypesList.push_back(CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR);
+    }
+
+    return externalMemoryHandleTypesList;
 }
 
 }  // namespace rx

@@ -71,6 +71,9 @@ CLPlatformImpl::Info CLPlatformVk::createInfo() const
         cl_name_version{CL_MAKE_VERSION(1, 0, 0), "cl_khr_icd"},
         cl_name_version{CL_MAKE_VERSION(1, 0, 0), "cl_khr_extended_versioning"}};
 
+    std::vector<cl_external_memory_handle_type_khr> externalMemoryHandleTypesList =
+        getExternalMemoryHandleTypesList();
+
     Info info;
     info.name.assign("ANGLE Vulkan");
     info.profile.assign("FULL_PROFILE");
@@ -79,6 +82,7 @@ CLPlatformImpl::Info CLPlatformVk::createInfo() const
     info.version      = GetVersion();
 
     info.initializeVersionedExtensions(std::move(extList));
+    info.externalMemoryHandleTypesList = externalMemoryHandleTypesList;
     return info;
 }
 
@@ -257,6 +261,33 @@ const char *CLPlatformVk::getWSIExtension()
 #elif
     UNREACHABLE();
 #endif
+}
+
+// TODO: vector is overkill, rework using a bitfield (or equivalent)
+// Jira: GFXSW-57622
+std::vector<cl_external_memory_handle_type_khr> CLPlatformVk::getExternalMemoryHandleTypesList()
+    const
+{
+    ASSERT(mPlatform.getDevices().size() > 0U);
+
+    bool extMemFdSupport = true, extMemDmaBufSupport = true;
+    for (const cl::DevicePtr &platformDevice : mPlatform.getDevices())
+    {
+        extMemFdSupport &= platformDevice->getImpl<CLDeviceVk>().supportsExternalMemoryFd();
+        extMemDmaBufSupport &= platformDevice->getImpl<CLDeviceVk>().supportsExternalMemoryDmaBuf();
+    }
+
+    std::vector<cl_external_memory_handle_type_khr> externalMemoryHandleTypesList;
+    if (extMemFdSupport)
+    {
+        externalMemoryHandleTypesList.push_back(CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_FD_KHR);
+    }
+    if (extMemDmaBufSupport)
+    {
+        externalMemoryHandleTypesList.push_back(CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR);
+    }
+
+    return externalMemoryHandleTypesList;
 }
 
 // vk::GlobalOps

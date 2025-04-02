@@ -151,7 +151,16 @@ angle::Result Device::getInfo(DeviceInfo name,
             ANGLE_TRY(mImpl->getInfoString(name, copySize, valString.data()));
             copyValue = valString.data();
             break;
-
+        case DeviceInfo::ExternalMemoryImportHandleTypes:
+            copyValue = mInfo.externalMemoryHandleTypesList.data();
+            copySize  = mInfo.externalMemoryHandleTypesList.size() *
+                       sizeof(cl_external_memory_handle_type_khr);
+            break;
+        case DeviceInfo::ExternalMemoryLinearImagesHandleTypes:
+            // TODO: we need to revisit the support logic for this
+            // Jira: GFXSW-57622
+            ANGLE_CL_RETURN_ERROR(CL_INVALID_VALUE);
+            break;
         // Handle all cached values
         case DeviceInfo::Type:
             copyValue = &mInfo.type;

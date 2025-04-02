@@ -1449,6 +1449,82 @@ angle::Result CLCommandQueueVk::finish()
     return finishInternal();
 }
 
+angle::Result CLCommandQueueVk::enqueueAcquireExternalMemObjectsKHR(
+    const cl::MemoryPtrs &memObjects,
+    const cl::EventPtrs &waitEvents,
+    CLEventImpl::CreateFunc *eventCreateFunc)
+{
+    std::scoped_lock<std::mutex> sl(mCommandQueueMutex);
+
+    // Sync here before transfer of ownership of memory object to application
+    ANGLE_TRY(processWaitlist(waitEvents));
+    ANGLE_TRY(finishInternal());
+
+    for (size_t i = 0u; i < memObjects.size(); i++)
+    {
+        cl_mem clMemObj   = memObjects[i]->getNative();
+        cl::Memory *clMem = cl::Memory::Cast(*static_cast<const cl_mem *>(&(clMemObj)));
+        ASSERT(clMem);
+
+        // TODO: Do we even need to ASSERT check these specific handle types?
+        // Jira: GFXSW-57622
+        cl_external_memory_handle_type_khr extMemObjHandleType = 0u;
+        ANGLE_TRY(clMem->getCLExtMemObjHandleType(extMemObjHandleType));
+        ASSERT(extMemObjHandleType == CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR ||
+               extMemObjHandleType == CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_FD_KHR);
+
+        // transfer ownership of external memory object from application to Vulkan
+        CLBufferVk &vkMem = clMem->getImpl<CLBufferVk>();
+        ANGLE_TRY(vkMem.acquireExternal());
+    }
+    ANGLE_TRY(createEvent(eventCreateFunc, cl::ExecutionStatus::Complete));
+
+    return angle::Result::Continue;
+}
+
+angle::Result CLCommandQueueVk::enqueueReleaseExternalMemObjectsKHR(
+    const cl::MemoryPtrs &memObjects,
+    const cl::EventPtrs &waitEvents,
+    CLEventImpl::CreateFunc *eventCreateFunc)
+{
+    std::scoped_lock<std::mutex> sl(mCommandQueueMutex);
+    ANGLE_TRY(processWaitlist(waitEvents));
+    ANGLE_TRY(finishInternal());
+    for (size_t i = 0u; i < memObjects.size(); i++)
+    {
+        cl_mem clMemObj   = memObjects[i]->getNative();
+        cl::Memory *clMem = cl::Memory::Cast(*static_cast<const cl_mem *>(&(clMemObj)));
+        ASSERT(clMem);
+
+        // TODO: Do we even need to ASSERT check these specific handle types?
+        // Jira: GFXSW-57622
+        cl_external_memory_handle_type_khr extMemObjHandleType = 0u;
+        ANGLE_TRY(clMem->getCLExtMemObjHandleType(extMemObjHandleType));
+        ASSERT(extMemObjHandleType == CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR ||
+               extMemObjHandleType == CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_FD_KHR);
+
+        VkExternalMemoryHandleTypeFlagBits vkExtMemoryHandleType =
+            (extMemObjHandleType == CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR)
+                ? VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT
+                : VK_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_FD_BIT;
+
+        // transfer ownership of external memory object from Vulkan to back to the application
+        CLBufferVk &vkMem               = clMem->getImpl<CLBufferVk>();
+        VkMemoryGetFdInfoKHR createInfo = {};
+        createInfo.sType                = VK_STRUCTURE_TYPE_MEMORY_GET_FD_INFO_KHR;
+        createInfo.memory               = vkMem.getBuffer().getDeviceMemory();
+        createInfo.handleType           = vkExtMemoryHandleType;
+        int sharedBufferFD              = -1;
+        VkResult result =
+            vkGetMemoryFdKHR(mContext->getRenderer()->getDevice(), &createInfo, &sharedBufferFD);
+        ASSERT(result == VK_SUCCESS);
+        ASSERT(sharedBufferFD >= 0);
+        ANGLE_TRY(vkMem.releaseExternal());
+    }
+    ANGLE_TRY(createEvent(eventCreateFunc, cl::ExecutionStatus::Complete));
+    return angle::Result::Continue;
+}
+
 angle::Result CLCommandQueueVk::syncHostBuffers(HostTransferEntries &hostTransferList)
 {
     if (!hostTransferList.empty())

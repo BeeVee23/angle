@@ -33,7 +33,8 @@ class CLDeviceVk : public CLDeviceImpl
     angle::Result getInfoSizeT(cl::DeviceInfo name, size_t *value) const override;
     angle::Result getInfoStringLength(cl::DeviceInfo name, size_t *value) const override;
     angle::Result getInfoString(cl::DeviceInfo name, size_t size, char *value) const override;
-
+    bool supportsExternalMemoryFd() const;
+    bool supportsExternalMemoryDmaBuf() const;
     angle::Result createSubDevices(const cl_device_partition_property *properties,
                                    cl_uint numDevices,
                                    CreateFuncs &subDevices,
@@ -51,6 +52,7 @@ class CLDeviceVk : public CLDeviceImpl
     angle::HashMap<cl::DeviceInfo, cl_ulong> mInfoULong;
     angle::HashMap<cl::DeviceInfo, size_t> mInfoSizeT;
     angle::HashMap<cl::DeviceInfo, std::string> mInfoString;
+    std::vector<cl_external_memory_handle_type_khr> getExternalMemoryHandleTypesList() const;
 };
 
 }  // namespace rx
