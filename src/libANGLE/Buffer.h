@@ -112,7 +112,6 @@ ANGLE_INLINE bool operator==(const ContentsObserver &lhs, const ContentsObserver
 
 class Buffer final : public ThreadSafeRefCountObject<BufferID>,
                      public LabeledObject,
-                     public angle::ObserverInterface,
                      public angle::Subject
 {
   public:
@@ -214,9 +213,6 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
                              GLsizeiptr size,
                              void *outData);
 
-    // angle::ObserverInterface implementation.
-    void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
-
     void addVertexArrayBinding(const gl::Context *context, size_t bindingIndex)
     {
         mVertexArrayBufferBindingMaskAndContext.add(context, bindingIndex);
@@ -263,10 +259,6 @@ class Buffer final : public ThreadSafeRefCountObject<BufferID>,
 
     BufferState mState;
     rx::BufferImpl *mImpl;
-
-    // TODO: only used by D3D11 backend. Remove once D3D11 usage is removed.
-    // https://issues.angleproject.org/400711938
-    angle::ObserverBinding mImplObserver;
 
     // Current VertexArray's binding index bitmask
     VertexArrayBufferBindingMaskAndContext mVertexArrayBufferBindingMaskAndContext;
