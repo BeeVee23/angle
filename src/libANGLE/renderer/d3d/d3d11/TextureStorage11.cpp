@@ -34,6 +34,8 @@
 
 namespace rx
 {
+constexpr angle::SubjectIndex kBuffer11NativeStorageSubjectIndex = 0;
+
 TextureStorage11::SamplerKey::SamplerKey() : SamplerKey(0, 0, false, false, false) {}
 
 TextureStorage11::SamplerKey::SamplerKey(int baseLevel,
@@ -4367,7 +4369,8 @@ TextureStorage11_Buffer::TextureStorage11_Buffer(Renderer11 *renderer,
                        label),
       mTexture(),
       mBuffer(buffer),
-      mDataSize(GetBoundBufferAvailableSize(buffer))
+      mDataSize(GetBoundBufferAvailableSize(buffer)),
+      mBufferNativeStorageObserverBinding(this, kBuffer11NativeStorageSubjectIndex)
 {
     unsigned int bytesPerPixel =
         static_cast<unsigned int>(d3d11::GetDXGIFormatSizeInfo(mFormatInfo.srvFormat).pixelBytes);
@@ -4385,11 +4388,21 @@ angle::Result TextureStorage11_Buffer::initTexture(const gl::Context *context)
     {
         ID3D11Buffer *buffer = nullptr;
         Buffer11 *buffer11   = GetImplAs<Buffer11>(mBuffer.get());
-        ANGLE_TRY(buffer11->getBuffer(context, rx::BufferUsage::BUFFER_USAGE_TYPED_UAV, &buffer));
+        ANGLE_TRY(buffer11->getBufferWithUAVAndBindObserver(context, &buffer,
+                                                            &mBufferNativeStorageObserverBinding));
         mTexture.set(buffer, mFormatInfo);
         mTexture.get()->AddRef();
     }
     return angle::Result::Continue;
+}
+
+void TextureStorage11_Buffer::onSubjectStateChange(angle::SubjectIndex index,
+                                                   angle::SubjectMessage message)
+{
+    ASSERT(index == kBuffer11NativeStorageSubjectIndex);
+    // Buffer11:NativeStorage has changed. Propagate it to TextureStorage11_Buffer's observer, which
+    // is TextureD3D (via mTexStorageObserverBinding)
+    onStateChange(message);
 }
 
 angle::Result TextureStorage11_Buffer::getResource(const gl::Context *context,
