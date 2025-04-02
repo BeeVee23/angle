@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f54bcc4f_8ece0917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-04-02T02:13:25Z",
+      "side": 1,
+      "message": "After update the unpack buffer, the private state will set a dirty bit DIRTY_BIT_UNPACK_STATE. Previously the state DIRTY_BIT_UNPACK_STATE in context.privateState wasn\u0027t inherited to contextVk while syncing. This time I store the state and check it in the function `isFastUnpackPossible` and clear it after updated the image. Does it look better?",
+      "parentUuid": "46de67df_94053fbd",
+      "revId": "eb16010bc159c4d39363106f5be16969b54312dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47bb778a_7845311b",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 2
