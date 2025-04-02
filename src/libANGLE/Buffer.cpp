@@ -24,6 +24,46 @@ constexpr angle::SubjectIndex kImplementationSubjectIndex = 0;
 constexpr size_t kInvalidContentsObserverIndex            = std::numeric_limits<size_t>::max();
 }  // anonymous namespace
 
+// VertexArrayBufferBindingMaskAndContext implementation
+VertexArrayBufferBindingMaskAndContext::VertexArrayBufferBindingMaskAndContext() {}
+VertexArrayBufferBindingMaskAndContext::~VertexArrayBufferBindingMaskAndContext()
+{
+    mBufferBindingMask.clear();
+}
+
+void VertexArrayBufferBindingMaskAndContext::add(const gl::Context *context, size_t bindingIndex)
+{
+    GLuint i = context->getPackedContextID().value;
+    if (i < mBufferBindingMask.size())
+    {
+        mBufferBindingMask[i].set(bindingIndex);
+    }
+    else
+    {
+        mBufferBindingMask.resize(i + 1);
+        mBufferBindingMask[i].set(bindingIndex);
+    }
+}
+
+void VertexArrayBufferBindingMaskAndContext::remove(const gl::Context *context, size_t bindingIndex)
+{
+    GLuint i = context->getPackedContextID().value;
+    ASSERT(i < mBufferBindingMask.size());
+    mBufferBindingMask[i].reset(bindingIndex);
+}
+
+VertexArrayBufferBindingMask VertexArrayBufferBindingMaskAndContext::getBufferBindingMask(
+    const gl::Context *context) const
+{
+    GLuint i = context->getPackedContextID().value;
+    if (i < mBufferBindingMask.size())
+    {
+        return mBufferBindingMask[i];
+    }
+    return VertexArrayBufferBindingMask::Zero();
+}
+
+// BufferState implementation
 BufferState::BufferState()
     : mLabel(),
       mUsage(BufferUsage::StaticDraw),

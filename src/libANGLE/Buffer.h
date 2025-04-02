@@ -42,55 +42,15 @@ enum class WebGLBufferType
 class VertexArrayBufferBindingMaskAndContext final
 {
   public:
-    VertexArrayBufferBindingMaskAndContext() {}
-    ~VertexArrayBufferBindingMaskAndContext()
-    {
-        mContext.clear();
-        mBufferBindingMask.clear();
-    }
+    VertexArrayBufferBindingMaskAndContext();
+    ~VertexArrayBufferBindingMaskAndContext();
 
-    void add(const gl::Context *context, size_t bindingIndex)
-    {
-        for (size_t i = 0; i < mContext.size(); i++)
-        {
-            if (mContext[i] == context)
-            {
-                mBufferBindingMask[i].set(bindingIndex);
-                return;
-            }
-        }
-        mContext.emplace_back(context);
-        mBufferBindingMask.emplace_back(VertexArrayBufferBindingMask::Zero());
-        mBufferBindingMask.back().set(bindingIndex);
-    }
-    void remove(const gl::Context *context, size_t bindingIndex)
-    {
-        for (size_t i = 0; i < mContext.size(); i++)
-        {
-            if (mContext[i] == context)
-            {
-                mBufferBindingMask[i].reset(bindingIndex);
-                return;
-            }
-        }
-        UNREACHABLE();
-    }
-
-    VertexArrayBufferBindingMask getBufferBindingMask(const gl::Context *context) const
-    {
-        for (size_t i = 0; i < mContext.size(); i++)
-        {
-            if (mContext[i] == context)
-            {
-                return mBufferBindingMask[i];
-            }
-        }
-        return VertexArrayBufferBindingMask::Zero();
-    }
+    void add(const gl::Context *context, size_t bindingIndex);
+    void remove(const gl::Context *context, size_t bindingIndex);
+    VertexArrayBufferBindingMask getBufferBindingMask(const gl::Context *context) const;
 
   private:
     // Track which binding index has a buffer bound
-    std::vector<const gl::Context *> mContext;
     std::vector<VertexArrayBufferBindingMask> mBufferBindingMask;
 };
 
