@@ -18,9 +18,6 @@ namespace gl
 {
 namespace
 {
-#if defined(ANGLE_ENABLE_D3D11)
-constexpr angle::SubjectIndex kImplementationSubjectIndex = 0;
-#endif
 constexpr size_t kInvalidContentsObserverIndex            = std::numeric_limits<size_t>::max();
 }  // anonymous namespace
 
@@ -88,10 +85,6 @@ BufferState::~BufferState() {}
 Buffer::Buffer(rx::GLImplFactory *factory, BufferID id)
     : RefCountObject(factory->generateSerial(), id), mImpl(factory->createBuffer(mState))
 {
-#if defined(ANGLE_ENABLE_D3D11)
-    mImplObserver = angle::ObserverBinding(this, kImplementationSubjectIndex);
-    mImplObserver.bind(mImpl);
-#endif
 }
 
 Buffer::~Buffer()
@@ -477,17 +470,6 @@ angle::Result Buffer::getSubData(const gl::Context *context,
     return mImpl->getSubData(context, offset, size, outData);
 }
 
-#if defined(ANGLE_ENABLE_D3D11)
-void Buffer::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
-{
-    // Pass it along!
-    ASSERT(index == kImplementationSubjectIndex);
-    ASSERT(message == angle::SubjectMessage::SubjectChanged ||
-           message == angle::SubjectMessage::InternalMemoryAllocationChanged);
-    angle::Subject::onStateChange(message);
-}
-#endif
-
 void Buffer::applyImplFeedback(const gl::Context *context, const rx::BufferFeedback &feedback)
 {
     // Pass it along to observer of Buffer
@@ -495,13 +477,6 @@ void Buffer::applyImplFeedback(const gl::Context *context, const rx::BufferFeedb
     {
         onStateChange(context, angle::SubjectMessage::InternalMemoryAllocationChanged);
     }
-
-#if defined(ANGLE_ENABLE_D3D11)
-    if (feedback.bufferStateChanged)
-    {
-        onStateChange(context, angle::SubjectMessage::SubjectChanged);
-    }
-#endif
 }
 
 size_t Buffer::getContentsObserverIndex(void *observer, uint32_t bufferIndex) const
