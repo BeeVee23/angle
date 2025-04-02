@@ -57,6 +57,7 @@ class Buffer11 : public BufferD3D
     angle::Result getBuffer(const gl::Context *context,
                             BufferUsage usage,
                             ID3D11Buffer **bufferOut);
+
     angle::Result getConstantBufferRange(const gl::Context *context,
                                          GLintptr offset,
                                          GLsizeiptr size,
