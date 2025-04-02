@@ -1335,6 +1335,10 @@ void GL_APIENTRY GL_Finish()
     if (context)
     {
         SCOPED_SHARE_CONTEXT_LOCK(context);
+        if (context->getState().getPixelLocalStorageActivePlanes() != 0)
+        {
+            context->endPixelLocalStorageImplicit();
+        }
         bool isCallValid =
             (context->skipValidation() || ValidateFinish(context, angle::EntryPoint::GLFinish));
         if (ANGLE_LIKELY(isCallValid))
@@ -1359,6 +1363,10 @@ void GL_APIENTRY GL_Flush()
     if (context)
     {
         SCOPED_SHARE_CONTEXT_LOCK(context);
+        if (context->getState().getPixelLocalStorageActivePlanes() != 0)
+        {
+            context->endPixelLocalStorageImplicit();
+        }
         bool isCallValid =
             (context->skipValidation() || ValidateFlush(context, angle::EntryPoint::GLFlush));
         if (ANGLE_LIKELY(isCallValid))
