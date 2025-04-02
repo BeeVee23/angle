@@ -16,6 +16,42 @@
       "message": "In this particular case (PPOs), we use the following skip instead of angle_end2end_tests_expectations.txt which is more complex (it has a logical not 😄) than what that file can express.\n\n```suggestion\n{\n    // Only the Vulkan backend supports PPOs\n    ANGLE_SKIP_TEST_IF(!IsVulkan());\n```",
       "revId": "6b08f6fc0972bbebd671547aef4c8a68d8d3edee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c38d84_2549f952",
+        "filename": "src/tests/gl_tests/MultiviewDrawTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-04-02T01:05:54Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d09aa1cd_81eaf1fe",
+      "revId": "6b08f6fc0972bbebd671547aef4c8a68d8d3edee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963aa0c4_ce3f2dc6",
+        "filename": "src/tests/gl_tests/MultiviewDrawTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-04-02T01:05:54Z",
+      "side": 1,
+      "message": "Thanks for your suggestions.",
+      "parentUuid": "d09aa1cd_81eaf1fe",
+      "revId": "6b08f6fc0972bbebd671547aef4c8a68d8d3edee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
