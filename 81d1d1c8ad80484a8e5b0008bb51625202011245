@@ -51,6 +51,24 @@
       "parentUuid": "3d5c459c_75ff7a76",
       "revId": "81d1d1c8ad80484a8e5b0008bb51625202011245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c42d87c_4dd2b14c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-02T18:00:10Z",
+      "side": 1,
+      "message": "All of `https://ci.chromium.org/*` and `https://autoroll.skia.org/*` with brief descriptions.\n\nMaybe they should instead be added to `infra/README.md` or `doc/ContributingCode.md` as wrangling is not relevant for external users.",
+      "parentUuid": "d92c40d9_dcdb6643",
+      "revId": "81d1d1c8ad80484a8e5b0008bb51625202011245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
