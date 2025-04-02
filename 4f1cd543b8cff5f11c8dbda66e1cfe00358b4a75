@@ -87,6 +87,30 @@
       },
       "revId": "4f1cd543b8cff5f11c8dbda66e1cfe00358b4a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51b8069_3209e132",
+        "filename": "src/tests/restricted_traces/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-04-02T22:23:15Z",
+      "side": 1,
+      "message": "Ah ok I see what you\u0027re saying. I can change it to that. I believe all I\u0027d need to do is take out the change at line 517 and edit the docs. Up to you on whether or not I should make the change.\n\nI didn\u0027t try GL but triggering end_capture after any frame_start value will work for CL.",
+      "parentUuid": "12c9913c_92a1b6f1",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 70
+      },
+      "revId": "4f1cd543b8cff5f11c8dbda66e1cfe00358b4a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
