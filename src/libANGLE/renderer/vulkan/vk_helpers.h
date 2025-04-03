@@ -3727,6 +3727,7 @@ class ImageViewHelper final : angle::NonCopyable
                 mWriteColorspace == vk::ImageViewColorspace::Linear);
     }
     angle::FormatID getColorspaceOverrideFormatForWrite(angle::FormatID format) const;
+    angle::FormatID getColorspaceOverrideFormatForRead(angle::FormatID format) const;
     void updateStaticTexelFetch(const ImageHelper &image, bool staticTexelFetchAccess) const
     {
         if (mColorspaceState.hasStaticTexelFetchAccess != staticTexelFetchAccess)

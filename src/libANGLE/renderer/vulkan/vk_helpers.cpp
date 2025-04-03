@@ -13118,6 +13118,23 @@ angle::FormatID ImageViewHelper::getColorspaceOverrideFormatForWrite(angle::Form
     return colorspaceOverrideFormat;
 }
 
+angle::FormatID ImageViewHelper::getColorspaceOverrideFormatForRead(angle::FormatID format) const
+{
+    ASSERT(mReadColorspace != ImageViewColorspace::Invalid);
+
+    angle::FormatID colorspaceOverrideFormat = format;
+    angle::FormatID linearFormat             = ConvertToLinear(format);
+    const bool isSkipDecode                  = mColorspaceState.srgbDecode == gl::SrgbDecode::Skip;
+
+    if (mWriteColorspace == ImageViewColorspace::SRGB && isSkipDecode &&
+        linearFormat != angle::FormatID::NONE)
+    {
+        colorspaceOverrideFormat = linearFormat;
+    }
+
+    return colorspaceOverrideFormat;
+}
+
 void ImageViewHelper::updateColorspace(const ImageHelper &image) const
 {
     const angle::Format &imageFormat        = image.getActualFormat();
