@@ -16,6 +16,24 @@
       "message": "FWIW, you might as well keep this too, there are lots of instances of it, but most of them happen to be either extensions we don\u0027t support or desktop-only, but like if we ever expose `GL_NV_gpu_shader5` we\u0027d have to add stuff to the blocklist that this would have automatically filtered.",
       "revId": "fd722f9a6a40b488a7dd504ce3ba455cb1c7d8e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214722b1_9453dca5",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-03T07:18:15Z",
+      "side": 0,
+      "message": "It does not seem right to depend on a _comment_. It is slightly different in one DSA case and thus one more entry point had to be excluded explicitly.",
+      "parentUuid": "3a9b62db_c9607906",
+      "revId": "fd722f9a6a40b488a7dd504ce3ba455cb1c7d8e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
