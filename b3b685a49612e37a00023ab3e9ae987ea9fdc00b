@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a1d68e_ec50e1b4",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T15:43:04Z",
+      "side": 1,
+      "message": "Could we add a feature like `platformHasPreRotateSurfaces` and initialize it with `IsAndroid()` (for now)? `enablePreRotateSurfaces` can default to that, and then we can also check for that here instead of `IsAndroid()`.\n\nWe\u0027re baking an assumption here that pre-rotate is relevant only to Android, which is not true, it\u0027ll be harder to realize this assumption is in the middle of code here when pre-rotate starts to get used on other platforms.\n\n```suggestion\n                (!context-\u003egetFeatures().platformHasPreRotateSurfaces.enabled || context-\u003egetFeatures().enablePreRotateSurfaces.enabled);\n```",
+      "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
