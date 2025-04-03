@@ -204,7 +204,8 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
     angle::FormatID getColorspaceOverrideFormatForWrite(angle::FormatID format) const
     {
         ASSERT(mImage && mImage->valid() && mImageViews);
-        return mImageViews->getColorspaceOverrideFormatForWrite(format);
+        return mImageViews->getColorspaceOverrideFormatImpl(mImageViews->getColorspaceForWrite(),
+                                                            format);
     }
 
   private:

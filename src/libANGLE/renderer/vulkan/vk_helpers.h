@@ -3711,6 +3711,7 @@ class ImageViewHelper final : angle::NonCopyable
 
     // Helpers for colorspace state
     ImageViewColorspace getColorspaceForRead() const { return mReadColorspace; }
+    ImageViewColorspace getColorspaceForWrite() const { return mWriteColorspace; }
     bool hasColorspaceOverrideForRead(const ImageHelper &image) const
     {
         ASSERT(image.valid());
@@ -3728,7 +3729,8 @@ class ImageViewHelper final : angle::NonCopyable
                (image.getActualFormat().isSRGB &&
                 mWriteColorspace == vk::ImageViewColorspace::Linear);
     }
-    angle::FormatID getColorspaceOverrideFormatForWrite(angle::FormatID format) const;
+    angle::FormatID getColorspaceOverrideFormatImpl(ImageViewColorspace colorspace,
+                                                    angle::FormatID format) const;
     void updateStaticTexelFetch(const ImageHelper &image, bool staticTexelFetchAccess) const
     {
         if (mColorspaceState.hasStaticTexelFetchAccess != staticTexelFetchAccess)
