@@ -88,6 +88,24 @@
       "parentUuid": "9b452450_f9ff83a1",
       "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ec4369_05e733cb",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-03T17:46:09Z",
+      "side": 1,
+      "message": "\u003e Wayland.\n\nInteresting.\n\nHere https://vulkan.gpuinfo.org/listsurfacetransformmodes.php?platform\u003dlinux\nOnly `IDENTITY_BIT_KHR` is listed as supported.\n\nHow I can test this?\n\nAlso method is not implemented:\n```\nbool WaylandWindow::setOrientation(int width, int height)\n{\n    return true;\n}\n```\nIt does not have `UNIMPLEMENTED()` like other implementations and returns `true` instead of `false`. But still...\n\n\u003e I think your comment above is no longer valid?\n\nAlmost everything is valid, except regarding feature name. No need to ignore everything...\n\nIt is about \"We can ignore` VK_SUBOPTIMAL_KHR if platformHasPreRotateSurfaces` is disabled and if `surfaceCaps.currentTransform !\u003d VkSwapchainCreateInfoKHR::preTransform`\"?\n\nIt is still valid. It is alternative to adding `platformHasPreRotateSurfaces` feature.\n\nOnly change. Need to ignore `VK_SURFACE_TRANSFORM_INHERIT_BIT_KHR`. But I do not know if it is possible on real platforms. All support `IDENTITY_BIT_KHR`. And I\u0027m not sure if `currentTransform` may be `VK_SURFACE_TRANSFORM_INHERIT_BIT_KHR`.\n\nSo we may cache something like this at swapchain create time:\n```\nmHasSwapchainTransform \u003d mPreTransform !\u003d VK_SURFACE_TRANSFORM_INHERIT_BIT_KHR \u0026\u0026\n                         mPreTransform !\u003d surfaceCaps.currentTransform;\n```\n\nAnd if it is true, we will ignore `VK_SUBOPTIMAL_KHR`. I think that with this change we can even skip checking `enablePreRotateSurfaces`, since if it is enabled `mHasSwapchainTransform` will be false.\n\nThe only question remains, will other platform return `VK_SUBOPTIMAL_KHR` if `mPreTransform !\u003d surfaceCaps.currentTransform`? If not, then why ignore? Maybe we should not ignore? Because `VK_SUBOPTIMAL_KHR` may happen for some other reasons (except size and rotation).\n\nBTW, we even do not need `VK_SUBOPTIMAL_KHR` to handle rotation. The only use case is to handle something different from size and rotation.\n\nIn case of Android, `VK_SUBOPTIMAL_KHR` is returned only if rotation changes, so we can ignore it. I\u0027m not sure about other platforms. \n\nThat is why this CL is not universal and only affects Android. Again, other platform may not produce `VK_SUBOPTIMAL_KHR` for rotation change, but will produce for some other reasons - so we can\u0027t skip the result.\n\n\u003e If the new `platformHasPreRotateSurfaces` is `IsAndroid()`, none of the logic we have changes if we replace `IsAndroid` by `platformHasPreRotateSurfaces`, right?\n\nI have trouble following: \"none of the logic we have changes\".\n\nBut I thing you meant, that if add `platformHasPreRotateSurfaces` that is set to `IsAndroid()`, the only change in this CL I need to make is to replace `IsAndroid` by `platformHasPreRotateSurfaces`.\n\nThe answer is yes.",
+      "parentUuid": "c74c6883_6128f112",
+      "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
