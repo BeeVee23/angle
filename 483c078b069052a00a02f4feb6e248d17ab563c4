@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30663be3_8dab0e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T14:29:53Z",
+      "side": 1,
+      "message": "Thanks a lot for the fix! I think we can make the test a bit more comprehensive, and it\u0027s good to land!",
+      "revId": "483c078b069052a00a02f4feb6e248d17ab563c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7dab300_26a02024",
+        "filename": "src/libANGLE/Uniform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T14:29:53Z",
+      "side": 1,
+      "message": "Typo\n\n```suggestion\n    uint16_t getBlockOffset() const { return pod.blockOffset; }\n```",
+      "revId": "483c078b069052a00a02f4feb6e248d17ab563c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4737a383_fecd8f5b",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T14:29:53Z",
+      "side": 1,
+      "message": "I\u0027d use a different number for the two array dimensions here. That would make sure ANGLE doesn\u0027t accidentally pick the wrong dimension, which the test won\u0027t catch because they are the same.",
+      "revId": "483c078b069052a00a02f4feb6e248d17ab563c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaeae393_3c6a9d1f",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T14:29:53Z",
+      "side": 1,
+      "message": "For completeness, please create a buffer with some different values for each element, then issue a dispatch call and make sure the shader actually works correctly. Reflection data may be correct, but who knows if something else is wrong elsewhere.",
+      "revId": "483c078b069052a00a02f4feb6e248d17ab563c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
