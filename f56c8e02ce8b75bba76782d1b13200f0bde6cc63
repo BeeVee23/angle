@@ -16,6 +16,24 @@
       "message": "Not worth saying. It\u0027s already illegal to have anything attached at these points anyway, and ClearBuffer just ignores missing attachments already",
       "revId": "f56c8e02ce8b75bba76782d1b13200f0bde6cc63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15912c74_d6446ef7",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-04-03T20:19:12Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "973cf098_4d9f2369",
+      "revId": "f56c8e02ce8b75bba76782d1b13200f0bde6cc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

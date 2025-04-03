@@ -33,6 +33,24 @@
       "message": "Does this look right Alexey?",
       "revId": "0b7ad318fd1556d8a459862240d9a8d9cfe9f510",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c77722_1a337642",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-04-03T20:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ed91871_025e35bc",
+      "revId": "0b7ad318fd1556d8a459862240d9a8d9cfe9f510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
