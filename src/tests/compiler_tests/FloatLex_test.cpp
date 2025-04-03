@@ -214,3 +214,9 @@ TYPED_TEST(FloatLexTest, ExponentBitAboveMinIntAndSmallMantissa)
     ss << "0." << TestFixture::Zeros(32) << "1e-2147483640";
     ASSERT_TRUE(TestFixture::ParsedMatches(ss.str(), 0.0f));
 }
+
+// Ensure the smallest possible float value is preserved
+TYPED_TEST(FloatLexTest, SmallestPossibleDenormFloat)
+{
+    ASSERT_TRUE(TestFixture::ParsedMatches("1.40129846e-45", 1.40129846e-45f));
+}
