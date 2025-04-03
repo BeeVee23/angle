@@ -20770,7 +20770,66 @@ void main()
     EXPECT_NE(0u, shader);
     glDeleteShader(shader);
 }
+
+class GLSLTest_ES31_foo : public GLSLTest
+{};
+
+// Test that floatBitsToInt can handle very small values
+TEST_P(GLSLTest_ES31_foo, FloatBitsToIntSmallValues)
+{
+    // This shader uses the smallest possible 32-bit floating value
+    constexpr char kCS[] =
+        "#version 310 es\n"
+        "layout(local_size_x=1, local_size_y=1, local_size_z=1) in; "
+        "precision highp float;\n"
+        "layout(std140, binding = 1) buffer blockName {\n"
+        "    float floatBits;\n"
+        "    int   intBits;\n"
+        "} bits;\n"
+        "void main()\n"
+        "{\n"
+        "   float smallFloat = 1.40129846e-45;\n"
+        "   bits.floatBits = smallFloat;\n"
+        "   bits.intBits = floatBitsToInt(smallFloat);\n"
+        "}\n";
+
+    ANGLE_GL_COMPUTE_PROGRAM(program, kCS);
+    glUseProgram(program);
+
+    constexpr unsigned int kElementCount = 2;
+    // The array stride are rounded up to the base alignment of a vec4 for std140 layout.
+    constexpr unsigned int kArrayStride = 16;
+    // Create shader storage buffer
+    GLBuffer shaderStorageBuffer;
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, shaderStorageBuffer);
+    glBufferData(GL_SHADER_STORAGE_BUFFER, kElementCount * kArrayStride, nullptr, GL_STATIC_DRAW);
+
+    // Bind shader storage buffer
+    glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 1, shaderStorageBuffer);
+
+    // Dispatch compute
+    glDispatchCompute(1, 1, 1);
+
+    glFinish();
+
+    // Read back shader storage buffer
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, shaderStorageBuffer);
+    void *ptr = glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kElementCount * kArrayStride,
+                                 GL_MAP_READ_BIT);
+    // const GLfloat *floatptr = reinterpret_cast<const GLfloat *>(reinterpret_cast<const GLbyte
+    // *>(ptr)); EXPECT_EQ(1.40129846e-45, *floatptr);
+    const GLint *intptr = reinterpret_cast<const GLint *>(reinterpret_cast<const GLbyte *>(ptr));
+    intptr++;
+    EXPECT_EQ(1, *intptr);
+
+    glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
+
+    EXPECT_GL_NO_ERROR();
+}
 }  // anonymous namespace
+
+ANGLE_INSTANTIATE_TEST_ES31(GLSLTest_ES31_foo);
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(
     GLSLTest,
