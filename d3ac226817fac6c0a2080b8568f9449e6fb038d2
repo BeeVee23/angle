@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826a20c0_750fd862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T19:43:01Z",
+      "side": 1,
+      "message": "Nice, we can ASSERT \"only one error generated\" in the error-counter-based algorithm we discussed offline too!",
+      "revId": "d3ac226817fac6c0a2080b8568f9449e6fb038d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
