@@ -1114,9 +1114,14 @@ angle::Result TextureVk::setSubImageImpl(const gl::Context *context,
 
     bool mustStage = updateMustBeStaged(gl::LevelIndex(index.getLevelIndex()),
                                         vkFormat.getActualImageFormatID(getRequiredImageAccess()));
+    // TODO: Test
+    bool shouldDeferFirstUpdateForUndefined = false;
+    //    bool shouldDeferFirstUpdateForUndefined =
+    //        pixels && mImage->valid() && !mImage->hasStagedUpdatesInAllocatedLevels() &&
+    //        isImmutable() && mImage->getCurrentImageLayout() == vk::ImageLayout::Undefined;
 
     vk::ApplyImageUpdate applyUpdate;
-    if (mustStage)
+    if (mustStage || shouldDeferFirstUpdateForUndefined)
     {
         applyUpdate = vk::ApplyImageUpdate::Defer;
     }
@@ -1209,6 +1214,17 @@ angle::Result TextureVk::setSubImageImpl(const gl::Context *context,
     }
     else if (pixels)
     {
+        // If the image is in the undefined layout, it is expected that the first update will need
+        // it to be in the proper layout for write (e.g., TransferDst). However, if there are
+        // multiple storage images and their updates are flushed immediately, there will be barriers
+        // between the updates that should be able to run independently. Deferring the flush should
+        // allow us to aggregate the pipeline barriers in the beginning of the command buffer.
+        if (shouldDeferFirstUpdateForUndefined)
+        {
+            ANGLE_TRY(mImage->initBarrierForUndefinedLayout(contextVk,
+                                                            gl::LevelIndex(index.getLevelIndex())));
+        }
+
         ANGLE_TRY(mImage->stageSubresourceUpdate(
             contextVk, getNativeImageIndex(index), gl::Extents(area.width, area.height, area.depth),
             gl::Offset(area.x, area.y, area.z), formatInfo, unpack, type, pixels, vkFormat,

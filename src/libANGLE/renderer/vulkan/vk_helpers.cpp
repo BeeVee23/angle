@@ -8072,14 +8072,22 @@ void ImageHelper::recordWriteBarrier(Context *context,
     if (isWriteBarrierNecessary(newLayout, levelStart, levelCount, layerStart, layerCount))
     {
         ASSERT(!mCurrentEvent.valid() || !commands->hasSetEventPendingFlush(mCurrentEvent));
-        VkSemaphore acquireNextImageSemaphore;
-        recordBarrierImpl(context, aspectMask, newLayout, context->getDeviceQueueIndex(),
-                          commands->getRefCountedEventCollector(), &commands->getCommandBuffer(),
-                          &acquireNextImageSemaphore);
-
-        if (acquireNextImageSemaphore != VK_NULL_HANDLE)
+        if (mCurrentLayout == ImageLayout::Undefined)
         {
-            commands->setAcquireNextImageSemaphore(acquireNextImageSemaphore);
+            commands->imageWrite(context, levelStart, layerStart, layerCount, getAspectFlags(),
+                                 newLayout, this);
+        }
+        else
+        {
+            VkSemaphore acquireNextImageSemaphore;
+            recordBarrierImpl(context, aspectMask, newLayout, context->getDeviceQueueIndex(),
+                              commands->getRefCountedEventCollector(),
+                              &commands->getCommandBuffer(), &acquireNextImageSemaphore);
+
+            if (acquireNextImageSemaphore != VK_NULL_HANDLE)
+            {
+                commands->setAcquireNextImageSemaphore(acquireNextImageSemaphore);
+            }
         }
     }
 
@@ -10438,6 +10446,22 @@ angle::Result ImageHelper::flushStagedClearEmulatedChannelsUpdates(ContextVk *co
         }
     }
 
+    return angle::Result::Continue;
+}
+
+angle::Result ImageHelper::initBarrierForUndefinedLayout(ContextVk *contextVk, gl::LevelIndex level)
+{
+    // TODO: Disabled for now
+    ASSERT(false);
+    ASSERT(mCurrentLayout == ImageLayout::Undefined);
+    vk::OutsideRenderPassCommandBufferHelper *commandBuffer = nullptr;
+    ANGLE_TRY(contextVk->getOutsideRenderPassCommandBufferHelper({}, &commandBuffer));
+
+    // TODO: transCoding layout similar to flushStagedUpdatesImpl()?
+    commandBuffer->imageWrite(contextVk, level, kMaxContentDefinedLayerCount, 0, getAspectFlags(),
+                              vk::ImageLayout::TransferDst, this);
+    // Using the pipeline barriers; the event from imageWrite() should be released.
+    mCurrentEvent.release(contextVk);
     return angle::Result::Continue;
 }
 
