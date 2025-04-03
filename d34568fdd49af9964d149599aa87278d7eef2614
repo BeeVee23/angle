@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25acf4e_c5d9d534",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-03T20:48:24Z",
+      "side": 1,
+      "message": "Would you add a note that the reason this change can be made now is that implementations on top of the EXT_shader_pixel_local_storage extension previously prevented this, but are already no longer supported? Or something similar. Thanks.",
+      "revId": "d34568fdd49af9964d149599aa87278d7eef2614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c587de14_df6f8bbf",
@@ -14,6 +31,23 @@
       "writtenOn": "2025-04-03T20:42:10Z",
       "side": 1,
       "message": "I\u0027ve made some pretty substantial changes based on discussions in the WebGL working group meeting. PTAL and let me know if this still looks good!",
+      "revId": "d34568fdd49af9964d149599aa87278d7eef2614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c046976f_479ade8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-03T20:48:24Z",
+      "side": 1,
+      "message": "lgtm again",
       "revId": "d34568fdd49af9964d149599aa87278d7eef2614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
