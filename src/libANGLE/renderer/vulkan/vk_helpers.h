@@ -2471,6 +2471,8 @@ class ImageHelper final : public Resource, public angle::Subject
                                             ContextVk *contextVk,
                                             UniqueSerial imageSiblingSerial);
 
+    angle::Result initBarrierForUndefinedLayout(ContextVk *contextVk, gl::LevelIndex level);
+
     void releaseStagedUpdates(Renderer *renderer);
 
     bool valid() const { return mImage.valid(); }
