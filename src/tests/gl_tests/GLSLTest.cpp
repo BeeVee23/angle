@@ -20770,7 +20770,34 @@ void main()
     EXPECT_NE(0u, shader);
     glDeleteShader(shader);
 }
+
+class GLSLTest_ES3_foo : public GLSLTest
+{};
+
+// Test that floatBitsToInt can handle very small values
+TEST_P(GLSLTest_ES3_foo, FloatBitsToIntSmallValues)
+{
+    // This shader uses the smallest possible 32-bit floating value
+    constexpr char kFS[] =
+        "#version 300 es\n"
+        "precision highp float;\n"
+        "out vec4 out_color;\n"
+        "uniform float u;\n"
+        "void main()\n"
+        "{\n"
+        "   float smallFloat = 1.40129846e-45;\n"
+        "   int bits = floatBitsToInt(smallFloat);\n"
+        "   bool correct = bits == 1;\n"
+        "   out_color = correct ? vec4(0.0, 1.0, 0.0, 1.0) : vec4(1.0, 0.0, 0.0, 1.0);\n"
+        "}\n";
+
+    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+}
 }  // anonymous namespace
+
+ANGLE_INSTANTIATE_TEST_ES3(GLSLTest_ES3_foo);
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(
     GLSLTest,

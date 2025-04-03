@@ -218,6 +218,7 @@ float NumericLexFloat32OutOfRangeToInfinity(const std::string &str)
     {
         return std::numeric_limits<float>::infinity();
     }
+#if false
     // In 32-bit float, min_exponent10 is -37 but min() is
     // 1.1754943E-38. 10^-37 may be the "minimum negative integer such
     // that 10 raised to that power is a normalized float", but being
@@ -230,6 +231,7 @@ float NumericLexFloat32OutOfRangeToInfinity(const std::string &str)
     {
         return 0.0f;
     }
+#endif
     // The exponent is in range, so we need to actually evaluate the float.
     exponent     = static_cast<int>(exponentLong);
     double value = decimalMantissa;
