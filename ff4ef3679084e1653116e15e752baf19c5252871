@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6fcb33_66714fdf",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T15:09:42Z",
+      "side": 1,
+      "message": "Cast should be unnecessary\n\n```suggestion\n                createInstanceInfo.pNext \u003d \u0026debugCreateInfo;\n```",
+      "revId": "ff4ef3679084e1653116e15e752baf19c5252871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d3985e_96c333e0",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T15:09:42Z",
+      "side": 1,
+      "message": "Create info is already populated? You can add an ASSERT that the `sType` is correct.\n\n```suggestion\n            mPfnCreateDebugUtilsMessengerEXT(mInstance, \u0026debugCreateInfo, nullptr,\n                                             \u0026mDebugUtilsMessenger);\n```",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 68
+      },
+      "revId": "ff4ef3679084e1653116e15e752baf19c5252871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

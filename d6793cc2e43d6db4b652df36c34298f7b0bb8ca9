@@ -34,6 +34,24 @@
       "parentUuid": "6f63b4a0_a665adb0",
       "revId": "d6793cc2e43d6db4b652df36c34298f7b0bb8ca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76850ba1_e5500c5c",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T15:09:42Z",
+      "side": 1,
+      "message": "Ugh, C++",
+      "parentUuid": "a69e21d1_fa8ba9c2",
+      "revId": "d6793cc2e43d6db4b652df36c34298f7b0bb8ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
