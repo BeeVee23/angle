@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9250e00_7f5cdeac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-03T01:19:31Z",
+      "side": 1,
+      "message": "lgtm\n\nSince the API is going in this direction of implicit disabling, this seems fine.",
+      "revId": "0b7ad318fd1556d8a459862240d9a8d9cfe9f510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ed91871_025e35bc",
