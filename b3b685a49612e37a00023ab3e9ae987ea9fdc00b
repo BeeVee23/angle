@@ -106,6 +106,24 @@
       "parentUuid": "c74c6883_6128f112",
       "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3396b7f9_34c5890d",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-03T17:52:06Z",
+      "side": 1,
+      "message": "\u003e We\u0027re baking an assumption here that pre-rotate is relevant only to Android, which is not true, it\u0027ll be harder to realize this assumption is in the middle of code here when pre-rotate starts to get used on other platforms.\n\nOther platform will behave as if this change does not exist. This is Android only optimization.\n\nIf other platform will also require this fix, then need to apply. But this may not be all platforms for which we enable `platformHasPreRotateSurfaces`.\n\nAnd I will repeat my question: why test `enablePreRotateSurfaces` on platforms without this support (like on Windows, for example)?\n\nIf we limit testing this feature only on Android, then I can return the assert from patchset 1 back. So when we do enable the `enablePreRotateSurfaces` feature on some other platform, then we revisit this optimization, instead of just blindly assume, that other platform behaves the same as Android (returns `VK_SUBOPTIMAL_KHR` only when rotation changes).",
+      "parentUuid": "74ec4369_05e733cb",
+      "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
