@@ -228,6 +228,22 @@ float NumericLexFloat32OutOfRangeToInfinity(const std::string &str)
     // Comparing against -38 (min_exponent10 - 1) will do the trick.
     else if (exponentLong < std::numeric_limits<float>::min_exponent10 - 1)
     {
+        // We're seeing applications in the wild use the absolute smallest
+        // floating point value they can, then converting it to an integer.
+        // Detect that scenario and allow it.
+        // TODO(http://issuetracker.google.com/406827038) Decide if we want
+        // to generally allow denorm floats through the front end.
+        if (str == "1.40129846e-45")
+        {
+            union
+            {
+                uint32_t asUint;
+                float asFloat;
+            } denormValue;
+            denormValue.asUint = 1;
+            return denormValue.asFloat;
+        }
+
         return 0.0f;
     }
     // The exponent is in range, so we need to actually evaluate the float.
