@@ -16,6 +16,24 @@
       "message": "Could we add a feature like `platformHasPreRotateSurfaces` and initialize it with `IsAndroid()` (for now)? `enablePreRotateSurfaces` can default to that, and then we can also check for that here instead of `IsAndroid()`.\n\nWe\u0027re baking an assumption here that pre-rotate is relevant only to Android, which is not true, it\u0027ll be harder to realize this assumption is in the middle of code here when pre-rotate starts to get used on other platforms.\n\n```suggestion\n                (!context-\u003egetFeatures().platformHasPreRotateSurfaces.enabled || context-\u003egetFeatures().enablePreRotateSurfaces.enabled);\n```",
       "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44446650_820406a8",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-03T16:23:39Z",
+      "side": 1,
+      "message": "I wanted to add an ASSERT (in patchset 1) but it failed, since `platformHasPreRotateSurfaces` is enabled in tests on platforms that does not have pre-rotate. And I think that we must not enable `platformHasPreRotateSurfaces` on platforms that does not have this support, or we need to rename the feature.\n\n\u003e Could we add a feature like `platformHasPreRotateSurfaces` and initialize it with IsAndroid() (for now)? \n\nAnd how to name this feature? `platformRealyRealyHasPreRotateSurfaces`? I\u0027m joking)\n\nAlso there is a complication with this feature. What if on other platform there will be no `VK_SUBOPTIMAL_KHR` if rotation does not match? That is why I added assert in the patchset 1, so in case we really enable `platformHasPreRotateSurfaces` (and not only in tests) we can adjust the logic accordingly to that new platform.\n\n\u003e We\u0027re baking an assumption here that pre-rotate is relevant only to Android, which is not true,\n\nWhere is it relevant now except Android?\n\nI also have the question. Why test `platformHasPreRotateSurfaces` on platforms without this support (like on Windows, for example)?\n\n---\n\nI think I have another idea. We can ignore `VK_SUBOPTIMAL_KHR` if `platformHasPreRotateSurfaces` is disabled and if `surfaceCaps.currentTransform !\u003d VkSwapchainCreateInfoKHR::preTransform` (both cached at swapchain create time, or we can just add boolean). So the logic will assume, that `VK_SUBOPTIMAL_KHR` was caused by transform mismatch. Unfortunately, we can\u0027t tell the difference if `VK_SUBOPTIMAL_KHR` was returned for some other reasons. But I think that this is not critical, since we only disable `platformHasPreRotateSurfaces` for debugging, and it should be enabled if supported.",
+      "parentUuid": "f8a1d68e_ec50e1b4",
+      "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
