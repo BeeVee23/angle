@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13067135_c785f7e0",
+        "filename": "src/compiler/translator/tree_ops/glsl/ScalarizeVecAndMatConstructorArgs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T20:22:58Z",
+      "side": 0,
+      "message": "If you can limit it to GLSL and WGSL, I\u0027d prefer that. This stuff gets built into ANGLE/Vulkan-the-driver for no reason.\n\nAlso, technically now you need to `mv` these files to the parent directory 😊",
+      "revId": "b64aa6d5c5bdf4acf7de56dcb52594027f29a3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

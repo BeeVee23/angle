@@ -16,6 +16,23 @@
       "message": "Will follow up with test suppression removals.",
       "revId": "8dd68b07fca8d6e7dd622763b2335c3ea52db074",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833fd84f_61957379",
+        "filename": "src/compiler/translator/tree_ops/glsl/ScalarizeVecAndMatConstructorArgs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T20:22:58Z",
+      "side": 1,
+      "message": "Most callers don\u0027t need deepCopy here, a little clearer and more efficient if the caller calls deepCopy only when needed.",
+      "revId": "8dd68b07fca8d6e7dd622763b2335c3ea52db074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
