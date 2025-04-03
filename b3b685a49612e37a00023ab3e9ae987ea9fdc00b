@@ -124,6 +124,24 @@
       "parentUuid": "74ec4369_05e733cb",
       "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0cb150f_a87c57e3",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T19:01:29Z",
+      "side": 1,
+      "message": "\u003e How I can test this?\n\u003e Also method is not implemented:\n\nHeh, I didn\u0027t say we properly support it 😊 Hence why the feature flags say IsAndroid() right now.\n\n---\n\nThe truth is I don\u0027t really know the answer to many of your questions, lots of it is new to me too, so this is more of a brainstorm:\n\n\u003e BTW, we even do not need VK_SUBOPTIMAL_KHR to handle rotation. The only use case is to handle something different from size and rotation.\n\nRight, ok it\u0027s a little complicated. The check here is about transform on the knowledge that Android doesn\u0027t return SUBOPTIMAL if size changes. I get your point, another platform may return SUBOPTIMAL on size change too.\n\nIIUC, we can\u0027t really distinguish at this point if SUBOPTIMAL is returned because of rotation change, size change or an unknown third reason without deeply knowing what the platform is, right?\n\nBut also more importantly we can\u0027t distinguish between SUBOPTIMAL returned because of *only* size/transform change or size/transform change + other reason.\n\nSo maybe what we need is a feature that actually rules out the other reason. Like:\n\n```\npresentSubOptimalReturnedOnlyOnTransformChange \u003d IsAndroid;\npresentSubOptimalReturnedOnlyOnSizeOrTransformChange \u003d ...; // might be false for now, until we figure out the other platforms\n```\n\nThen when we get suboptimal, we can do something like this:\n\n```\nif (presentSubOptimalReturnedOnlyOnTransformChange)\n   presentOutOfDate \u003d !shared \u0026\u0026 enablePreRotateSurfaces\n\nif (presentSubOptimalReturnedOnlyOnSizeOrTransformChange)\n   some other thing\n```\n\nMaybe we don\u0027t even need `presentSubOptimalReturnedOnlyOnSizeOrTransformChange`. What do you think?",
+      "parentUuid": "3396b7f9_34c5890d",
+      "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
