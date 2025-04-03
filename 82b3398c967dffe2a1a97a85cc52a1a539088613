@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9824207_a378c3b3",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T15:03:16Z",
+      "side": 1,
+      "message": "Instead of this, the check should be done on the unpack state itself, that\u0027s clearly missing. If you look at `TextureVk::setSubImageImpl`, the unpack state is passed to the function, which is then used in `mImage-\u003ecalculateBufferInfo` to retrieve some information (like `inputRowPitch`, later used to calculate `rowLengthPixels`). It\u0027s that info you\u0027d likely need to pass to this function and check if copy is possible with those configurations.",
+      "revId": "82b3398c967dffe2a1a97a85cc52a1a539088613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c79ce7_7fd7a9bc",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7656,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T15:03:16Z",
+      "side": 1,
+      "message": "You can enhance this test to expose the bug I mentioned in the other comment by making two consecutive calls to `glTexSubImage2D`, each time uploading only half of the image.",
+      "revId": "82b3398c967dffe2a1a97a85cc52a1a539088613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93ad988b_10c1a358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T15:03:16Z",
+      "side": 1,
+      "message": "Thanks, but I don\u0027t believe this is the right fix. What the test is doing now is to say \"skip direct copy if state has changed\", which by itself doesn\u0027t seem correct; the _change_ in state shouldn\u0027t affect whether direct copy is possible. Rather, the content of the state is what determines if copy is possible, right?\n\nI\u0027m sure you can bring back the failure with this change if your test does two consecutive identical calls to `glTexImage3D`; the first one does a deferred copy, resets the flag, and the second *identical* one sees no change in unpack state and tries to do a direct copy. If direct copy is not possible the first time, it should also not be possible the second time, right?\n\nCould you please add such a test too?",
+      "parentUuid": "f54bcc4f_8ece0917",
+      "revId": "eb16010bc159c4d39363106f5be16969b54312dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47bb778a_7845311b",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 2
@@ -139,6 +157,24 @@
       "writtenOn": "2025-03-27T13:34:12Z",
       "side": 1,
       "message": "This doesn\u0027t look right, `shouldUpdateBeFlushed` decides whether the update to the image _must_ be done right away, or whether it can be delayed and flushed when necessary.\n\nIn this case, the logic is that if the update must be done, then we use `copyBufferDataToImage` to do that right away.",
+      "revId": "eb16010bc159c4d39363106f5be16969b54312dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfeadb0_e83856dd",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-03T15:03:16Z",
+      "side": 1,
+      "message": "(No longer applicable)",
+      "parentUuid": "47bb778a_7845311b",
       "revId": "eb16010bc159c4d39363106f5be16969b54312dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
