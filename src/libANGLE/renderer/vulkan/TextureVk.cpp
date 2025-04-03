@@ -2715,10 +2715,17 @@ angle::Result TextureVk::generateMipmap(const gl::Context *context)
     vk::LevelIndex maxLevel  = mImage->toVkLevel(gl::LevelIndex(mState.getMipmapMaxLevel()));
     ASSERT(maxLevel != vk::LevelIndex(0));
 
-    if (getImageViews().hasColorspaceOverrideForWrite(*mImage))
+    const bool isSkipDecode = mState.getSamplerState().getSRGBDecode() == GL_SKIP_DECODE_EXT;
+    const angle::Format &angleFormat = angle::Format::Get(mImage->getActualFormatID());
+    const bool isSRGB                = angleFormat.isSRGB;
+    if (getImageViews().hasColorspaceOverrideForWrite(*mImage) || (isSkipDecode && isSRGB))
     {
         angle::FormatID actualFormatID =
             getImageViews().getColorspaceOverrideFormatForWrite(mImage->getActualFormatID());
+        if (isSkipDecode && isSRGB)
+        {
+            actualFormatID = ConvertToLinear(actualFormatID);
+        }
         return contextVk->getUtils().generateMipmapWithDraw(
             contextVk, mImage, actualFormatID,
             gl::IsMipmapFiltered(mState.getSamplerState().getMinFilter()));
