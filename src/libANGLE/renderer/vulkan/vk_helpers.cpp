@@ -10441,6 +10441,20 @@ angle::Result ImageHelper::flushStagedClearEmulatedChannelsUpdates(ContextVk *co
     return angle::Result::Continue;
 }
 
+angle::Result ImageHelper::initBarrierForUndefinedLayout(ContextVk *contextVk, gl::LevelIndex level)
+{
+    ASSERT(mCurrentLayout == ImageLayout::Undefined);
+    vk::OutsideRenderPassCommandBufferHelper *commandBuffer = nullptr;
+    ANGLE_TRY(contextVk->getOutsideRenderPassCommandBufferHelper({}, &commandBuffer));
+
+    // TODO: transCoding layout similar to flushStagedUpdatesImpl()?
+    commandBuffer->imageWrite(contextVk, level, kMaxContentDefinedLayerCount, 0, getAspectFlags(),
+                              vk::ImageLayout::TransferDst, this);
+    // Using the pipeline barriers; the event from imageWrite() should be released.
+    mCurrentEvent.release(contextVk);
+    return angle::Result::Continue;
+}
+
 angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                                                   gl::LevelIndex levelGLStart,
                                                   gl::LevelIndex levelGLEnd,
