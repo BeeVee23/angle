@@ -22,6 +22,30 @@
       },
       "revId": "622d4d3718365d8dd5f0204a8a4d12ee3d640edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25d05c7_7fa60dc1",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 2447,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-03T15:23:23Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "a55200be_3d3339fa",
+      "range": {
+        "startLine": 2447,
+        "startChar": 17,
+        "endLine": 2447,
+        "endChar": 39
+      },
+      "revId": "622d4d3718365d8dd5f0204a8a4d12ee3d640edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
