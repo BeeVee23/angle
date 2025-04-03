@@ -34,6 +34,24 @@
       "parentUuid": "f8a1d68e_ec50e1b4",
       "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142545ea_caa52711",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-03T16:31:52Z",
+      "side": 1,
+      "message": "\u003e And how to name this feature? platformRealyRealyHasPreRotateSurfaces? I\u0027m joking)\n\nSorry for this. For some reason I was thinking that `platformHasPreRotateSurfaces` is existing feature, and you suggesting to add another feature \"like\" it. I did not checked suggested edit carefully.",
+      "parentUuid": "44446650_820406a8",
+      "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
