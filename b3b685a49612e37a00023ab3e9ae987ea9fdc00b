@@ -214,6 +214,24 @@
       "parentUuid": "218e4c6a_c2a63b30",
       "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c97d25_c8beb45f",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-04T13:40:02Z",
+      "side": 1,
+      "message": "\u003e This may skip SUBOPTIMAL even when it is returned for some third reason, however this is not a problem, because swapchain recreate is worse than suboptimal present\n\nOne thing I was told when working on VK_KHR_surface_maintenance1 is that different monitors may have different preferences (for example w.r.t present modes). I really really don\u0027t know window systems well enough to tell, but imagine if moving a window from one monitor to another results in SUBOPTIMAL and recreating the swapchain fixes that, then recreate is _not_ worse than suboptimal, right? Like imagine if a full-screen window is transferred from a 4k monitor to a 1080p projector, it\u0027s not right to keep the swapchain SUBOPTIMAL.\n\nThe reason I like `presentSubOptimalReturnedOnlyOnGeometryChange` is that we can rule out a third option, because with per-frame query we can already deal with size and transform change. In that case, the _only_ value of SUBOPTIMAL in my opinion is to know whether there\u0027s a third reason that we cannot detect with the per-frame query.\n\nSo if your change makes us ignore that third option, then there\u0027s no point in looking at SUBOPTIMAL at all. That is assuming `enablePreRotateSurfaces` is never disabled, so we always respect pre-rotation.\n\n---\n\n\u003e But you worry. Otherwise, we could just push Android only optimization.\n\nI also want this to be Android only. What I don\u0027t want is `IsAndroid()` being in a random place. I want it to be in `Renderer::initFeatures()`. Because if we start making platform-based decisions all over the place, we can\u0027t have a handle on behavior changes if the platform changes behavior, or a new platform with a similar behavior is added.\n\nBasically all I was asking was a feature so that `IsAndroid()` here becomes `some_feature` and `some_feature` is set to `IsAndroid()`, nothing about any other platform or anything 😊\n\n---\n\n\u003e It looks like \u0016IDENTITY_BIT_KHR is supported on all platforms.\n\nThat seams logical.\n\n---\n\n\u003e So I guess we need to replace it with other feature, like `warmUpPreRotatePipelineVariations`.\n\nThat\u0027s also reasonable (and it starts to sound like `platformHasPreRotateSurfaces` 😊)\n\n\u003e What we should do?\n\nI\u0027d say do 1, except with `presentSubOptimalReturnedOnlyOnTransformChange` or `presentSubOptimalReturnedOnlyOnGeometryChange`... or whatever you want to call it as long as it gets the `IsAndroid()` to `Renderer::initFeatures()`. That is so that if next CL gets reverted the original CL is still maintainable.\n\nThen remove `enablePreRotateSurfaces` (and that other feature) in a follow up.",
+      "parentUuid": "62baa187_2e386807",
+      "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
