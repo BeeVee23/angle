@@ -22,6 +22,30 @@
       },
       "revId": "88a4bc5763be205a860dadf16ce8ebfaeb9d40cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed1e5c2_cd421748",
+        "filename": "infra/specs/angle.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 3857,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-04-04T13:28:56Z",
+      "side": 1,
+      "message": "Ha, you\u0027re right.\nI thought 4 is the default, but looks like the default is not specifying max-processes at all, and we already restrict to 4 on Linux here https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/infra/specs/test_suites.pyl;l\u003d972;drc\u003d44b5f0a59f2a06b1f889e0c64e641d33a3720095",
+      "parentUuid": "c8a4fee6_eeaf4c9d",
+      "range": {
+        "startLine": 3855,
+        "startChar": 0,
+        "endLine": 3857,
+        "endChar": 29
+      },
+      "revId": "88a4bc5763be205a860dadf16ce8ebfaeb9d40cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
