@@ -34,6 +34,24 @@
       "parentUuid": "bde30a0c_9a026473",
       "revId": "f35faba14c155d33580efe7d3afe9ef0c0fc85b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2498d614_ea175636",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-04T17:25:43Z",
+      "side": 1,
+      "message": "Either way works with me.\n\n`preferDriverUniformOverSpecConst` is another one of those features we should probably revisit. It _probably_ should be enabled everywhere pre-rotation is possible, because doubling pipelines doesn\u0027t make sense. At which point it really only effectively serves to disable the uniform check in the compiler for platforms that just don\u0027t have pre-rotation. That is, it\u0027ll probably have to be replaced with something like `platformHasPreRotateSurfaces`. Anyway, side tracking, that\u0027s unrelated to your change.",
+      "parentUuid": "99cdce2f_516a2cba",
+      "revId": "f35faba14c155d33580efe7d3afe9ef0c0fc85b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
