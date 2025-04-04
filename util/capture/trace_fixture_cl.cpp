@@ -74,7 +74,7 @@ void InitializeReplayCL(const char *binaryDataFileName,
                         uint32_t maxCLSamplers,
                         uint32_t maxCLVoidPointer)
 {
-    gBinaryData = gTraceCallbacks->LoadBinaryData(binaryDataFileName);
+    gBinaryData = gTraceCallbacks->LoadBinaryData(gFrameCaptureBinaryData, binaryDataFileName);
     gReadBuffer = new uint8_t[readBufferSize];
 
     clPlatformsMap     = AllocateZeroedValues<cl_platform_id>(maxCLPlatform);

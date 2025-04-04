@@ -15,6 +15,7 @@
 namespace angle
 {
 
+// LUGMAL remove this once CL has been clicked
 std::string GetBinaryDataFilePath(bool compression, const std::string &captureLabel)
 {
     std::stringstream fnameStream;
@@ -26,6 +27,7 @@ std::string GetBinaryDataFilePath(bool compression, const std::string &captureLa
     return fnameStream.str();
 }
 
+// LUGMAL remove this once CL has been clicked
 void SaveBinaryData(bool compression,
                     const std::string &outDir,
                     gl::ContextID contextId,
@@ -133,7 +135,7 @@ void WriteBinaryParamReplay(ReplayWriter &replayWriter,
         // Store in binary file if data are not of type string
         // Round up to 16-byte boundary for cross ABI safety
         const size_t offset = binaryData->append(data.data(), data.size());
-        out << "(" << ParamTypeToString(overrideType) << ")&gBinaryData[" << offset << "]";
+        out << "(" << ParamTypeToString(overrideType) << ")GetBinaryData(" << offset << ")";
     }
 }
 
@@ -469,6 +471,32 @@ void FrameCapture::reset()
     mSetupCalls.clear();
 }
 
+#include <fstream>
+#include <iostream>
+#include <string>
+
+long long getAvailableMemory()
+{
+    long long memAvailable = -1;
+    std::ifstream meminfo("/proc/meminfo");
+    std::string line;
+    while (std::getline(meminfo, line))
+    {
+        if (line.find("MemAvailable:") != std::string::npos)
+        {
+            const std::size_t firstWhiteSpacePos = line.find_first_of(' ');
+            const std::size_t firstNonWhiteSpaceChar =
+                line.find_first_not_of(' ', firstWhiteSpacePos);
+            const std::size_t nextWhiteSpace  = line.find_first_of(' ', firstNonWhiteSpaceChar);
+            const std::size_t numChars        = nextWhiteSpace - firstNonWhiteSpaceChar;
+            const std::string memAvailableStr = line.substr(firstNonWhiteSpaceChar, numChars);
+            memAvailable                      = std::stoll(memAvailableStr);
+            break;
+        }
+    }
+    return memAvailable;
+}
+
 FrameCaptureShared::FrameCaptureShared()
     : mEnabled(true),
       mSerializeStateEnabled(false),
@@ -551,6 +579,7 @@ FrameCaptureShared::FrameCaptureShared()
         GetEnvironmentVarOrUnCachedAndroidProperty(kCompressionVarName, kAndroidCompression);
     if (compressionFromEnv == "0")
     {
+        INFO() << "XXXXX SETTING COMPRESSION TO ***UNCOMPRESSED***";
         mCompression = false;
     }
     std::string serializeStateFromEnv = angle::GetEnvironmentVar(kSerializeStateVarName);
