@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56d2892_9c4c3cd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-04-04T13:04:11Z",
+      "side": 1,
+      "message": "This appears to be crashing in roll to fuchsia https://crrev.com/c/6431747\n```\n15:46:24.181 1122766 Zircon: [00082.061]   #0 gl::LogMessage::~LogMessage()\n15:46:24.181 1122766 Zircon: [00082.061]   #1 angle::VVLDebugUtilsMessenger(VkDebugUtilsMessageSeverityFlagBitsEXT, unsigned int, VkDebugUtilsMessengerCallbackDataEXT const*, void*)\n15:46:24.181 1122766 Zircon: [00082.061]   #2 0x01f49220d751 libvulkan.so(72f31c3d9dbc757c174cf3475ec9d3abc1fbb953)+0x31751\n15:46:24.181 1122766 Zircon: [00082.061]   #3 0x01f492232acd libvulkan.so(72f31c3d9dbc757c174cf3475ec9d3abc1fbb953)+0x56acd\n15:46:24.181 1122766 Zircon: [00082.061]   #4 0x01f492226eb3 libvulkan.so(72f31c3d9dbc757c174cf3475ec9d3abc1fbb953)+0x4aeb3\n15:46:24.181 1122766 Zircon: [00082.061]   #5 vkCreateInstance\n15:46:24.181 1122766 Zircon: [00082.061]   #6 angle::VulkanLibrary::getVulkanInstance()\n```\n\nDouble checking roll up to this CL: https://crrev.com/c/6432404",
+      "revId": "3f028fc158fac948723e8d535463eb80d0a85fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
