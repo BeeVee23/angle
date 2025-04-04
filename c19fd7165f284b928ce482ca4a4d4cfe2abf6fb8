@@ -33,6 +33,132 @@
       "message": "Change is good for review ICYMI",
       "revId": "c19fd7165f284b928ce482ca4a4d4cfe2abf6fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc1bdf64_18cd1419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-04T17:24:42Z",
+      "side": 1,
+      "message": "This looks great, some questions, maybe code clarifications.",
+      "revId": "c19fd7165f284b928ce482ca4a4d4cfe2abf6fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42e8256c_b8b2e45d",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6146,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-04T17:24:42Z",
+      "side": 1,
+      "message": "What\u0027s the significance of this value?  Putting it in a descriptive constant would help.",
+      "range": {
+        "startLine": 6146,
+        "startChar": 47,
+        "endLine": 6146,
+        "endChar": 64
+      },
+      "revId": "c19fd7165f284b928ce482ca4a4d4cfe2abf6fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86683a25_ce38eea0",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6148,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-04T17:24:42Z",
+      "side": 1,
+      "message": "Can you add a comment saying \"Add a new vector to start filling\" or similar?  Wasn\u0027t immediately obvious.",
+      "range": {
+        "startLine": 6148,
+        "startChar": 14,
+        "endLine": 6148,
+        "endChar": 26
+      },
+      "revId": "c19fd7165f284b928ce482ca4a4d4cfe2abf6fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12cadf87_4428f269",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6152,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-04T17:24:42Z",
+      "side": 1,
+      "message": "If I\u0027m reading this right, each vector is larger... actually no I think I get it.  You reset the offset, so each vector is capped at 512MB?",
+      "range": {
+        "startLine": 6152,
+        "startChar": 0,
+        "endLine": 6152,
+        "endChar": 62
+      },
+      "revId": "c19fd7165f284b928ce482ca4a4d4cfe2abf6fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3314d463_9ca26d13",
+        "filename": "src/libANGLE/capture/FrameCapture.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-04T17:24:42Z",
+      "side": 1,
+      "message": "This comment might make more sense in `SaveBinaryData` where the single allocation would happen for gzip.",
+      "range": {
+        "startLine": 748,
+        "startChar": 0,
+        "endLine": 752,
+        "endChar": 18
+      },
+      "revId": "c19fd7165f284b928ce482ca4a4d4cfe2abf6fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa16f9b_b597eee2",
+        "filename": "src/tests/capture_tests/expected/CapturedTest_ActiveTextures_ES3_Vulkan.angledata",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-04T17:24:42Z",
+      "side": 1,
+      "message": "Are there expected diffs in the binary data?",
+      "revId": "c19fd7165f284b928ce482ca4a4d4cfe2abf6fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
