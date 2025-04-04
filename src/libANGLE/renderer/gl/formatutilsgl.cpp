@@ -23,9 +23,7 @@ namespace nativegl
 {
 
 SupportRequirement::SupportRequirement()
-    : version(std::numeric_limits<GLuint>::max(), std::numeric_limits<GLuint>::max()),
-      versionExtensions(),
-      requiredExtensions()
+    : version(gl::Version::kMax), versionExtensions(), requiredExtensions()
 {}
 
 SupportRequirement::SupportRequirement(const SupportRequirement &other) = default;
@@ -115,8 +113,7 @@ static inline SupportRequirement AlwaysSupported()
 static inline SupportRequirement NeverSupported()
 {
     SupportRequirement requirement;
-    requirement.version.major = std::numeric_limits<GLuint>::max();
-    requirement.version.minor = std::numeric_limits<GLuint>::max();
+    requirement.version = gl::Version::kMax;
     return requirement;
 }
 

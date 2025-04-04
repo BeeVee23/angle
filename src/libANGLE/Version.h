@@ -9,26 +9,52 @@
 #ifndef LIBANGLE_VERSION_H_
 #define LIBANGLE_VERSION_H_
 
+#include <cstdint>
+
 namespace gl
 {
 
-struct Version
+struct alignas(uint16_t) Version
 {
-    constexpr Version();
-    constexpr Version(unsigned int major, unsigned int minor);
+    // Avoid conflicts with linux system defines
+#undef major
+#undef minor
 
-    unsigned int major;
-    unsigned int minor;
+    constexpr Version() : minor(0), major(0) {}
+    constexpr Version(uint8_t major_, uint8_t minor_) : minor(minor_), major(major_) {}
+
+    constexpr bool operator==(const Version &other) const { return value() == other.value(); }
+    constexpr bool operator!=(const Version &other) const { return value() != other.value(); }
+    constexpr bool operator>=(const Version &other) const { return value() >= other.value(); }
+    constexpr bool operator<=(const Version &other) const { return value() <= other.value(); }
+    constexpr bool operator<(const Version &other) const { return value() < other.value(); }
+    constexpr bool operator>(const Version &other) const { return value() > other.value(); }
+
+    // Declaring minor before major makes the value() function
+    // return the struct's bytes as-is, as a single value.
+    uint8_t minor;
+    uint8_t major;
+
+    static const Version kMax;
+
+  private:
+    constexpr uint16_t value() const { return (major << 8) | minor; }
 };
+static_assert(sizeof(Version) == 2);
 
-bool operator==(const Version &a, const Version &b);
-bool operator!=(const Version &a, const Version &b);
-bool operator>=(const Version &a, const Version &b);
-bool operator<=(const Version &a, const Version &b);
-bool operator<(const Version &a, const Version &b);
-bool operator>(const Version &a, const Version &b);
+constexpr Version const Version::kMax{255, 255};
+
+static_assert(Version().major == 0 && Version().minor == 0);
+static_assert(Version(4, 6) == Version(4, 6));
+static_assert(Version(1, 0) != Version(1, 1));
+static_assert(Version(1, 0) != Version(2, 0));
+static_assert(Version(2, 0) > Version(1, 0));
+static_assert(Version(3, 1) > Version(3, 0));
+static_assert(Version(3, 0) > Version(1, 1));
+static_assert(Version(2, 0) < Version(3, 0));
+static_assert(Version(3, 1) < Version(3, 2));
+static_assert(Version(1, 1) < Version(2, 0));
+
 }  // namespace gl
-
-#include "Version.inc"
 
 #endif  // LIBANGLE_VERSION_H_
