@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8a4fee6_eeaf4c9d",
+        "filename": "infra/specs/angle.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 3857,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-04-04T12:49:08Z",
+      "side": 1,
+      "message": "This does not look right, duplicate flags",
+      "range": {
+        "startLine": 3855,
+        "startChar": 0,
+        "endLine": 3857,
+        "endChar": 29
+      },
+      "revId": "88a4bc5763be205a860dadf16ce8ebfaeb9d40cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
