@@ -101,11 +101,9 @@ bool IsInterpolationOut(TQualifier qualifier)
 }
 }  // anonymous namespace
 
-float NumericLexFloat32OutOfRangeToInfinity(const std::string &str)
+float NumericLexFloat32(const std::string &str)
 {
     // Parses a decimal string using scientific notation into a floating point number.
-    // Out-of-range values are converted to infinity. Values that are too small to be
-    // represented are converted to zero.
 
     // The mantissa in decimal scientific notation. The magnitude of the mantissa integer does not
     // matter.
@@ -211,41 +209,21 @@ float NumericLexFloat32OutOfRangeToInfinity(const std::string &str)
             }
         }
     }
+
+    // The exponent is in range, so we need to actually evaluate the float.
+    double value = decimalMantissa;
+
     // Do the calculation in 64-bit to avoid overflow.
     long long exponentLong =
         static_cast<long long>(exponent) + static_cast<long long>(exponentOffset);
-    if (exponentLong > std::numeric_limits<float>::max_exponent10)
-    {
-        return std::numeric_limits<float>::infinity();
-    }
-    // In 32-bit float, min_exponent10 is -37 but min() is
-    // 1.1754943E-38. 10^-37 may be the "minimum negative integer such
-    // that 10 raised to that power is a normalized float", but being
-    // constrained to powers of ten it's above min() (which is 2^-126).
-    // Values below min() are flushed to zero near the end of this
-    // function anyway so (AFAICT) this comparison is only done to ensure
-    // that the exponent will not make the pow() call (below) overflow.
-    // Comparing against -38 (min_exponent10 - 1) will do the trick.
-    else if (exponentLong < std::numeric_limits<float>::min_exponent10 - 1)
-    {
-        return 0.0f;
-    }
-    // The exponent is in range, so we need to actually evaluate the float.
-    exponent     = static_cast<int>(exponentLong);
-    double value = decimalMantissa;
 
     // Calculate the exponent offset to normalize the mantissa.
     int normalizationExponentOffset = 1 - mantissaDecimalDigits;
+
     // Apply the exponent.
-    value *= std::pow(10.0, static_cast<double>(exponent + normalizationExponentOffset));
-    if (value > static_cast<double>(std::numeric_limits<float>::max()))
-    {
-        return std::numeric_limits<float>::infinity();
-    }
-    if (static_cast<float>(value) < std::numeric_limits<float>::min())
-    {
-        return 0.0f;
-    }
+    value *= std::pow(10.0, static_cast<double>(exponentLong + normalizationExponentOffset));
+
+    // The below cast will correctly generate denormalized numbers
     return static_cast<float>(value);
 }
 
@@ -256,10 +234,8 @@ bool strtof_clamp(const std::string &str, float *value)
     //   number inside the float range.
     //   2. The decimal mantissa is very large but the exponent is very small, putting the resulting
     //   number inside the float range.
-    //   3. The value is out-of-range and should be evaluated as infinity.
-    //   4. The value is too small and should be evaluated as zero.
     // See ESSL 3.00.6 section 4.1.4 for the relevant specification.
-    *value = NumericLexFloat32OutOfRangeToInfinity(str);
+    *value = NumericLexFloat32(str);
     return !gl::isInf(*value);
 }
 
