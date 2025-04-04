@@ -245,6 +245,53 @@ bool LoadTraceInfoFromJSON(const std::string &traceName,
         }
     }
 
+    if (doc.HasMember("BinaryMetadata"))
+    {
+        const rapidjson::Document::Object &binaryData = doc["BinaryMetadata"].GetObj();
+        if (binaryData.HasMember("Version"))
+        {
+            traceInfoOut->binaryVersion = binaryData["Version"].GetInt();
+        }
+        else
+        {
+            traceInfoOut->binaryVersion = 0;
+        }
+
+        if (binaryData.HasMember("BlockCount"))
+        {
+            traceInfoOut->binaryBlockCount = binaryData["BlockCount"].GetInt();
+        }
+        else
+        {
+            traceInfoOut->binaryBlockCount = 0;
+        }
+
+        if (binaryData.HasMember("BlockSize"))
+        {
+            traceInfoOut->binaryBlockSize = binaryData["BlockSize"].GetInt();
+        }
+        else
+        {
+            traceInfoOut->binaryBlockSize = 0;
+        }
+
+        if (binaryData.HasMember("IndexOffset"))
+        {
+            traceInfoOut->binaryIndexOffset = binaryData["IndexOffset"].GetInt();
+        }
+        else
+        {
+            traceInfoOut->binaryIndexOffset = 0;
+        }
+    }
+    else
+    {
+        traceInfoOut->binaryVersion     = 0;
+        traceInfoOut->binaryBlockCount  = 0;
+        traceInfoOut->binaryBlockSize   = 0;
+        traceInfoOut->binaryIndexOffset = 0;
+    }
+
     const rapidjson::Document::Array &traceFiles = doc["TraceFiles"].GetArray();
     for (const rapidjson::Value &value : traceFiles)
     {
@@ -291,6 +338,7 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
 {
     std::ostringstream pathBuffer;
     pathBuffer << mBinaryDataDir << "/" << fileName;
+
     FILE *fp = fopen(pathBuffer.str().c_str(), "rb");
     if (fp == 0)
     {
@@ -300,6 +348,7 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
     fseek(fp, 0, SEEK_END);
     long size = ftell(fp);
     fseek(fp, 0, SEEK_SET);
+
     if (mTraceInfo.isBinaryDataCompressed)
     {
         if (!strstr(fileName, ".gz"))
@@ -348,4 +397,17 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
     return mBinaryData.data();
 }
 
+FrameCaptureBinaryData *TraceLibrary::ConfigureBinaryDataLoader(const char *fileName)
+{
+    std::ostringstream pathBuffer;
+    pathBuffer << mBinaryDataDir << "/" << fileName;
+
+    FrameCaptureBinaryData *binaryData = new FrameCaptureBinaryData;
+
+    binaryData->configureBinaryDataLoader(mTraceInfo.isBinaryDataCompressed,
+                                          mTraceInfo.binaryBlockCount, mTraceInfo.binaryBlockSize,
+                                          mTraceInfo.binaryIndexOffset, pathBuffer.str());
+
+    return binaryData;
+}
 }  // namespace angle
