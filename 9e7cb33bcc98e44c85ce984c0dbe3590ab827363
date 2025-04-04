@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b595a654_373eaa9b",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3656,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-04T18:47:16Z",
+      "side": 1,
+      "message": "It\u0027s tempting to reuse something in the default format as indicator for failure, but it\u0027ll be cleaner to just separate the returned format and validity.\n\nSo I\u0027d change the signature of the function to be like this:\n\n```\nbool ValidateAndGetTargetFormatInfoForCopyImageSubData(...,\n          const InternalFormat **formatOut)\n```",
+      "revId": "9e7cb33bcc98e44c85ce984c0dbe3590ab827363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
