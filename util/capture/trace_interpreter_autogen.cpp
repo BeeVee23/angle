@@ -6388,6 +6388,11 @@ CallCapture ParseCallCapture(const Token &nameToken,
         ParamBuffer params = ParseParameters<decltype(InitializeReplay4)>(paramTokens, strings);
         return CallCapture("InitializeReplay4", std::move(params));
     }
+    if (strcmp(nameToken, "InitializeReplay5") == 0)
+    {
+        ParamBuffer params = ParseParameters<decltype(InitializeReplay5)>(paramTokens, strings);
+        return CallCapture("InitializeReplay5", std::move(params));
+    }
     if (strcmp(nameToken, "MapBufferOES") == 0)
     {
         ParamBuffer params = ParseParameters<decltype(MapBufferOES)>(paramTokens, strings);
@@ -6738,6 +6743,11 @@ void ReplayCustomFunctionCall(const CallCapture &call, const TraceFunctionMap &c
     if (call.customFunctionName == "InitializeReplay4")
     {
         DispatchCallCapture(InitializeReplay4, captures);
+        return;
+    }
+    if (call.customFunctionName == "InitializeReplay5")
+    {
+        DispatchCallCapture(InitializeReplay5, captures);
         return;
     }
     if (call.customFunctionName == "MapBufferOES")
