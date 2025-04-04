@@ -115,6 +115,7 @@ void UpdateCurrentProgram(GLuint program)
 }
 
 uint8_t *gBinaryData;
+angle::FrameCaptureBinaryData gFrameCaptureBinaryData;
 uint8_t *gReadBuffer;
 uint8_t *gClientArrays[kMaxClientArrays];
 GLuint *gResourceIDBuffer;
@@ -293,7 +294,12 @@ void InitializeReplay(const char *binaryDataFileName,
                       uint32_t maxTransformFeedback,
                       uint32_t maxVertexArray)
 {
+    // LUGMAL need access to FrameCaptureBinaryData in both FrameCaptureShared and TraceLibrary,
+    // maybe use singleton? We could call a single function and return gBinaryData if it's used,
+    // We'd just need to pass gFrameCaptureBinaryData as a parameter, so the new call would be
+    // gBinaryData = gTraceCallbacks->LoadBinaryData(gFrameCaptureBinaryData, binaryDataFileName);
     gBinaryData = gTraceCallbacks->LoadBinaryData(binaryDataFileName);
+    gTraceCallbacks->LoadLargeTraceBinaryData(gFrameCaptureBinaryData, binaryDataFileName);
 
     for (uint8_t *&clientArray : gClientArrays)
     {
@@ -708,6 +714,11 @@ void CreateContext(GLuint contextID)
 void SetCurrentContextID(GLuint id)
 {
     gContextMap2[id] = eglGetCurrentContext();
+}
+
+const uint8_t *GetBinaryData(const size_t offset)
+{
+    return gFrameCaptureBinaryData.getData(offset);
 }
 
 ANGLE_REPLAY_EXPORT PFNEGLCREATEIMAGEPROC r_eglCreateImage;

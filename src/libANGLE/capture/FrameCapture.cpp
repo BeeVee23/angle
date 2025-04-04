@@ -196,7 +196,7 @@ void WriteStringParamReplay(ReplayWriter &replayWriter,
         // Store in binary file if the string is too long.
         // Round up to 16-byte boundary for cross ABI safety.
         const size_t offset = binaryData->append(str.data(), str.size() + 1);
-        out << "(const char *)&gBinaryData[" << offset << "]";
+        out << "(const char *)GetBinaryData(" << offset << ")";
     }
     else if (str.find('\n') != std::string::npos)
     {
@@ -6129,49 +6129,6 @@ void CoherentBufferTracker::removeBuffer(gl::BufferID id)
     mBuffers.erase(id.value);
 }
 
-size_t FrameCaptureBinaryData::append(const void *data, size_t size)
-{
-    if (mData.empty())
-    {
-        mData.resize(1);
-    }
-
-    // Limit blocks of binary data to avoid allocating large vectors.  The following 512MB value
-    // works with Chrome captures, but is otherwise arbitrary.
-    constexpr size_t kMaxDataBlockSize = 512 * 1024 * 1024;
-
-    ASSERT(mTotalSize % kBinaryAlignment == 0);
-    const size_t offset         = mTotalSize;
-    const size_t sizeToIncrease = rx::roundUpPow2(size, kBinaryAlignment);
-
-    ASSERT(mData.back().size() % kBinaryAlignment == 0);
-    size_t offsetInLastElement = mData.back().size();
-    if (offsetInLastElement + sizeToIncrease > kMaxDataBlockSize)
-    {
-        // Add a new data block to append to so that each block is capped at kMaxDataBlockSize
-        // bytes.
-        mData.emplace_back();
-        offsetInLastElement = 0;
-    }
-
-    mData.back().resize(offsetInLastElement + sizeToIncrease);
-    memcpy(mData.back().data() + offsetInLastElement, data, size);
-    if (sizeToIncrease != size)
-    {
-        // Make sure the padding does not include garbage.
-        memset(mData.back().data() + offsetInLastElement + size, 0, sizeToIncrease - size);
-    }
-    mTotalSize += sizeToIncrease;
-
-    return offset;
-}
-
-void FrameCaptureBinaryData::clear()
-{
-    mData.clear();
-    mTotalSize = 0;
-}
-
 void *FrameCaptureShared::maybeGetShadowMemoryPointer(gl::Buffer *buffer,
                                                       GLsizeiptr length,
                                                       GLbitfield access)
@@ -8217,6 +8174,7 @@ void FrameCaptureShared::runMidExecutionCapture(gl::Context *mainContext)
 
 void FrameCaptureShared::onEndFrame(gl::Context *context)
 {
+    INFO() << "XXXXX OnEndFrame called, frame index is " << mFrameIndex;
     if (!enabled() || mFrameIndex > mCaptureEndFrame)
     {
         setCaptureInactive();
@@ -8257,8 +8215,10 @@ void FrameCaptureShared::onEndFrame(gl::Context *context)
     {
         if (mFrameIndex == mCaptureStartFrame - 1)
         {
+            WARN() << "XXXXX BEGINNING CAPTURE, endfrmae is " << mCaptureEndFrame;
             // Update output directory location
             getOutputDirectory();
+            mBinaryData.setBinaryDataBlockSize(kMaxDataBlockSize);
             // Trigger MEC.
             runMidExecutionCapture(context);
         }
@@ -8288,6 +8248,8 @@ void FrameCaptureShared::onEndFrame(gl::Context *context)
     writeMainContextCppReplay(context, frameCapture->getSetupCalls(),
                               frameCapture->getStateResetHelper());
 
+    WARN() << "XXXXX Processing frame #" << mFrameIndex << ".  Binary size is "
+           << mBinaryData.totalSize();
     if (mFrameIndex == mCaptureEndFrame)
     {
         // Write shared MEC after frame sequence so we can eliminate unused assets like programs
@@ -8301,7 +8263,7 @@ void FrameCaptureShared::onEndFrame(gl::Context *context)
         SaveBinaryData(mCompression, mOutDirectory, kSharedContextId, mCaptureLabel, mBinaryData);
         mBinaryData.clear();
         mWroteIndexFile = true;
-        INFO() << "Finished recording graphics API capture";
+        WARN() << "XXXXX Finished recording graphics API capture";
     }
 
     reset();
@@ -8646,6 +8608,7 @@ void FrameCaptureShared::writeJSON(const gl::Context *context)
         json.addScalar("ConfigStencilBits", EGL_DONT_CARE);
     }
     json.addBool("IsBinaryDataCompressed", mCompression);
+    json.addScalar("BinaryDataBlockSize", kMaxDataBlockSize);
     json.addBool("AreClientArraysEnabled", glState.areClientArraysEnabled());
     json.addBool("IsBindGeneratesResourcesEnabled", glState.isBindGeneratesResourceEnabled());
     json.addBool("IsWebGLCompatibilityEnabled", glState.isWebGL());

@@ -245,6 +245,15 @@ bool LoadTraceInfoFromJSON(const std::string &traceName,
         }
     }
 
+    if (meta.HasMember("BinaryDataBlockSize"))
+    {
+        traceInfoOut->binaryDataBlockSize = meta["BinaryDataBlockSize"].GetInt();
+    }
+    else
+    {
+        traceInfoOut->binaryDataBlockSize = 0;
+    }
+
     const rapidjson::Document::Array &traceFiles = doc["TraceFiles"].GetArray();
     for (const rapidjson::Value &value : traceFiles)
     {
@@ -289,6 +298,11 @@ TraceLibrary::TraceLibrary(const std::string &traceName,
 
 uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
 {
+    if (mTraceInfo.binaryDataBlockSize != 0)
+    {
+        // This is a large trace file, gBinaryData is unused
+        return nullptr;
+    }
     std::ostringstream pathBuffer;
     pathBuffer << mBinaryDataDir << "/" << fileName;
     FILE *fp = fopen(pathBuffer.str().c_str(), "rb");
@@ -300,6 +314,7 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
     fseek(fp, 0, SEEK_END);
     long size = ftell(fp);
     fseek(fp, 0, SEEK_SET);
+
     if (mTraceInfo.isBinaryDataCompressed)
     {
         if (!strstr(fileName, ".gz"))
@@ -348,4 +363,22 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
     return mBinaryData.data();
 }
 
+void TraceLibrary::LoadLargeTraceBinaryData(FrameCaptureBinaryData &binaryData,
+                                            const char *fileName)
+{
+    if (mTraceInfo.binaryDataBlockSize == 0)
+    {
+        // This is a large trace file, gLargeTraceBinaryData is unused
+        return;
+    }
+
+    std::ostringstream pathBuffer;
+    pathBuffer << mBinaryDataDir << "/" << fileName;
+
+    binaryData.initializeLoad(pathBuffer.str(), mTraceInfo.isBinaryDataCompressed,
+                              mTraceInfo.binaryDataBlockSize);
+
+    // LUGMAL Temporarily call LoadLargeData from here:
+    binaryData.LoadBlockBinaryData();
+}
 }  // namespace angle
