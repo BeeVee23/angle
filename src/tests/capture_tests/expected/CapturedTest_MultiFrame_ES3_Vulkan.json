@@ -1,7 +1,7 @@
 {
     "TraceMetadata": {
         "AreClientArraysEnabled": true,
-        "CaptureRevision": 24515,
+        "CaptureRevision": 25711,
         "ConfigAlphaBits": 8,
         "ConfigBlueBits": 8,
         "ConfigDepthBits": 24,
@@ -22,10 +22,16 @@
         "IsRobustResourceInitEnabled": false,
         "IsWebGLCompatibilityEnabled": false
     },
+    "BinaryMetadata": {
+        "BlockCount": 0,
+        "BlockSize": 0,
+        "IndexOffset": 0,
+        "Version": 1
+    },
     "TraceFiles": [
         "CapturedTest_MultiFrame_ES3_Vulkan.cpp",
         "CapturedTest_MultiFrame_ES3_Vulkan.h",
-        "CapturedTest_MultiFrame_ES3_Vulkan_001.cpp",
+        "CapturedTest_MultiFrame_ES3_Vulkan_0001.cpp",
         "CapturedTest_MultiFrame_ES3_Vulkan_shared.cpp"
     ],
     "WindowSurfaceContextID": 1
