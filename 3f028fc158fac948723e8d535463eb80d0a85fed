@@ -34,6 +34,24 @@
       "parentUuid": "e56d2892_9c4c3cd5",
       "revId": "3f028fc158fac948723e8d535463eb80d0a85fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087ed0c7_f40b19ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-04T18:15:02Z",
+      "side": 1,
+      "message": "Thank you Roman and Shabi. Let me revert it first to unblock the roll.",
+      "parentUuid": "31cc757d_f1f6b909",
+      "revId": "3f028fc158fac948723e8d535463eb80d0a85fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
