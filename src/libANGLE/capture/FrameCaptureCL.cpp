@@ -480,7 +480,7 @@ void WriteCppReplayForCallCL(const CallCapture &call,
                         }
                         data          = &param.data[i];
                         const size_t offset = binaryData->append(data->data(), data->size());
-                        out << tempStructureType << "&gBinaryData[" << offset << "]";
+                        out << tempStructureType << "GetBinaryData[" << offset << "]";
                     }
                     out << "};\n    ";
                     callOut << tempStructureName << ".data()";
@@ -1633,6 +1633,12 @@ void FrameCaptureShared::captureCLCall(CallCapture &&inCall, bool isCallValid)
 
     if (mFrameIndex <= mCaptureEndFrame)
     {
+        if (mFrameIndex == mCaptureStartFrame - 1)
+        {
+            std::string fileName = GetBinaryDataFilePath(mCompression, mCaptureLabel);
+            mBinaryData.initializeStreamingSave(mCompression, mOutDirectory, fileName,
+                                                kMaxDataBlockSize);
+        }
 
         // Keep track of return values from OpenCL calls
         updateResourceCountsFromCallCaptureCL(inCall);
@@ -1676,8 +1682,7 @@ void FrameCaptureShared::captureCLCall(CallCapture &&inCall, bool isCallValid)
             if (mFrameIndex == mCaptureEndFrame)
             {
                 writeCppReplayIndexFilesCL();
-                SaveBinaryData(mCompression, mOutDirectory, kNoContextId, mCaptureLabel,
-                               mBinaryData);
+                mBinaryData.endStreamingSave();
             }
             reset();
         }
@@ -2023,7 +2028,7 @@ bool FrameCaptureShared::onEndCLCapture()
         mCaptureEndFrame = mFrameIndex;
         writeMainContextCppReplayCL();
         writeCppReplayIndexFilesCL();
-        SaveBinaryData(mCompression, mOutDirectory, kNoContextId, mCaptureLabel, mBinaryData);
+        mBinaryData.endStreamingSave();
         return true;
     }
     return false;
@@ -2160,6 +2165,7 @@ void FrameCaptureShared::writeJSONCL()
     JsonSerializer json;
     json.startGroup("TraceMetadata");
     json.addBool("IsBinaryDataCompressed", mCompression);
+    json.addScalar("BinaryDataBlockSize", kMaxDataBlockSize);
     json.addScalar("CaptureRevision", GetANGLERevision());
     json.addScalar("FrameStart", mCaptureStartFrame);
     json.addScalar("FrameEnd", mFrameIndex);
