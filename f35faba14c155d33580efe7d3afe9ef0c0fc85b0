@@ -16,6 +16,24 @@
       "message": "🎉",
       "revId": "f35faba14c155d33580efe7d3afe9ef0c0fc85b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99cdce2f_516a2cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-04T16:19:28Z",
+      "side": 1,
+      "message": "I made changes in the patchset 3.\n\nI did not like that `warmUpPreRotatePipelineVariations` was ignored when `preferDriverUniformOverSpecConst` enabled.\n\nAlternative is to rename `allowWarmUpPreRotatePipelineVariations`.\n\nWhat is you opinion?",
+      "parentUuid": "bde30a0c_9a026473",
+      "revId": "f35faba14c155d33580efe7d3afe9ef0c0fc85b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
