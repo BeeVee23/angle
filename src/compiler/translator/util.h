@@ -29,7 +29,7 @@ class TIntermDeclaration;
 class TSymbolTable;
 class TIntermTyped;
 
-float NumericLexFloat32OutOfRangeToInfinity(const std::string &str);
+float NumericLexFloat32(const std::string &str);
 
 // strtof_clamp is like strtof but
 //   1. it forces C locale, i.e. forcing '.' as decimal point.
