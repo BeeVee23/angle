@@ -16,6 +16,24 @@
       "message": "Hi @i.nazarov@samsung.com, this VU is getting triggered in `dEQP-EGL.functional.mutable_render_buffer.basic` (see https://ci.chromium.org/ui/p/angle/builders/try/android-arm64-test/25937/overview), looks like we _may_ have a bug with dealing with present semaphores in shared present modes.\n\nI wonder if you could spare a moment looking into it since you\u0027ve been revamping that code a lot recently.",
       "revId": "92cb669b23df5d9a2452a3d145d458d93a987afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a96661_eababb28",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-04T14:46:22Z",
+      "side": 1,
+      "message": "Thanks. Will check.",
+      "parentUuid": "ba93ce0f_f7351949",
+      "revId": "92cb669b23df5d9a2452a3d145d458d93a987afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
