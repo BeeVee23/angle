@@ -13,6 +13,8 @@
 #include <string>
 #include <vector>
 
+#include "common/frame_capture_binary_data.h"
+
 namespace angle
 {
 
@@ -44,6 +46,7 @@ struct TraceInfo
     int configDepthBits;
     int configStencilBits;
     bool isBinaryDataCompressed;
+    uint32_t binaryDataBlockSize;
     bool areClientArraysEnabled;
     bool isBindGeneratesResourcesEnabled;
     bool isWebGLCompatibilityEnabled;
@@ -75,8 +78,7 @@ struct TraceFunctions
 // Trace library (fixture) calls into the test suite.
 struct TraceCallbacks
 {
-    virtual uint8_t *LoadBinaryData(const char *fileName) = 0;
-
+    virtual uint8_t *LoadBinaryData(FrameCaptureBinaryData &binaryData, const char *fileName) = 0;
     virtual ~TraceCallbacks() {}
 };
 
