@@ -63,6 +63,10 @@ Some simple environment variables control frame capture:
        ```
  * `ANGLE_CAPTURE_SERIALIZE_STATE`:
    * Set to `1` to enable GL state serialization. Default is `0`.
+ * `ANGLE_CAPTURE_BINARY_DATA_SIZE=<n>`:
+   * Maximum binary data storage space in bytes. Must be a power of 2. Default is 2GB with a useful range of 512MB-4GB.
+ * `ANGLE_CAPTURE_BLOCK_SIZE=<n>`:
+   * Block size for binary data, in bytes. Must be a power of 2. Default is 256MB, with a useful range of 32-512MB
 
 A good way to test out the capture is to use environment variables in conjunction with the sample
 template. For example:

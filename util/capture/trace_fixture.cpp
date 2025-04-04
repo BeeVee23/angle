@@ -115,6 +115,7 @@ void UpdateCurrentProgram(GLuint program)
 }
 
 uint8_t *gBinaryData;
+angle::FrameCaptureBinaryData gFrameCaptureBinaryData;
 uint8_t *gReadBuffer;
 uint8_t *gClientArrays[kMaxClientArrays];
 GLuint *gResourceIDBuffer;
@@ -293,7 +294,7 @@ void InitializeReplay(const char *binaryDataFileName,
                       uint32_t maxTransformFeedback,
                       uint32_t maxVertexArray)
 {
-    gBinaryData = gTraceCallbacks->LoadBinaryData(binaryDataFileName);
+    gBinaryData = gTraceCallbacks->LoadBinaryData(gFrameCaptureBinaryData, binaryDataFileName);
 
     for (uint8_t *&clientArray : gClientArrays)
     {
@@ -354,6 +355,8 @@ void FinishReplay()
         delete[] gFramebufferMapPerContext[i];
     }
     delete[] gFramebufferMapPerContext;
+
+    gFrameCaptureBinaryData.endStreamingLoad();
 }
 
 void SetValidateSerializedStateCallback(ValidateSerializedStateCallback callback)
@@ -708,6 +711,11 @@ void CreateContext(GLuint contextID)
 void SetCurrentContextID(GLuint id)
 {
     gContextMap2[id] = eglGetCurrentContext();
+}
+
+const uint8_t *GetBinaryData(const size_t offset)
+{
+    return gFrameCaptureBinaryData.getData(offset);
 }
 
 ANGLE_REPLAY_EXPORT PFNEGLCREATEIMAGEPROC r_eglCreateImage;

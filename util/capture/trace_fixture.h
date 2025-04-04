@@ -17,6 +17,7 @@
 #include <stdint.h>
 
 #include "angle_gl.h"
+#include "common/frame_capture_binary_data.h"
 #include "trace_interface.h"
 #include "traces_export.h"
 
@@ -194,6 +195,8 @@ void InitializeReplay(const char *binaryDataFileName,
                       uint32_t maxTexture,
                       uint32_t maxTransformFeedback,
                       uint32_t maxVertexArray);
+
+const uint8_t *GetBinaryData(const size_t offset);
 
 void UpdateClientArrayPointer(int arrayIndex, const void *data, uint64_t size);
 void UpdateClientBufferData(GLuint bufferID, const void *source, GLsizei size);

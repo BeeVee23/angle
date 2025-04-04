@@ -484,6 +484,8 @@ def _SetCaptureProps(env, device_out_dir):
         'ANGLE_CAPTURE_ENABLED': 'debug.angle.capture.enabled',
         'ANGLE_CAPTURE_FRAME_START': 'debug.angle.capture.frame_start',
         'ANGLE_CAPTURE_FRAME_END': 'debug.angle.capture.frame_end',
+        'ANGLE_CAPTURE_BINARY_DATA_SIZE': 'debug.angle.capture.binary_data_size',
+        'ANGLE_CAPTURE_BLOCK_SIZE': 'debug.angle.capture.block_size',
         'ANGLE_CAPTURE_TRIGGER': 'debug.angle.capture.trigger',
         'ANGLE_CAPTURE_END_CAPTURE': 'debug.angle.capture.end_capture',
         'ANGLE_CAPTURE_LABEL': 'debug.angle.capture.label',
