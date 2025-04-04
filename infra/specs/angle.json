@@ -3853,7 +3853,8 @@
         "args": [
           "--gtest_filter=-*Vulkan_SwiftShader*",
           "--max-processes=4",
-          "--no-xvfb"
+          "--no-xvfb",
+          "--max-processes=1"
         ],
         "merge": {
           "script": "//testing/merge_scripts/standard_isolated_script_merge.py"

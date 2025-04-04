@@ -29,6 +29,12 @@
   },
   'angle_end2end_tests': {
     'modifications': {
+      # anglebug.com/408276172 suspecting WebGPU backend flakiness caused by multiprocess
+      'linux-intel': {
+        'args': [
+          '--max-processes=1',
+        ],
+      },
       # anglebug.com/352528974 suspecting OOM caused by multiprocess
       'win10-x64-exp-intel': {
         'args': [
