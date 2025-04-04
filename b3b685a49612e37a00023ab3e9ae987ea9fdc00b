@@ -196,6 +196,24 @@
       "parentUuid": "6ef6bf21_5e0e05ad",
       "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62baa187_2e386807",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-04T11:01:14Z",
+      "side": 1,
+      "message": "Here I removed `enablePreRotateSurfaces` for testing: https://chromium-review.googlesource.com/c/angle/angle/+/6433586\nSeems that all tests are passed.\n\nWhat we should do?\n1. Merge this CL as it was in patchset 3 (only optimize for Android).\n2. Merge it in the current state (with new `presentSubOptimalReturnedOnTransformChange` feature).\n3. (1) + remove `enablePreRotateSurfaces` as follow up\n4. (2) + remove `enablePreRotateSurfaces` as follow up\n5. Remove `enablePreRotateSurfaces` in this CL instead of the `VK_SUBOPTIMAL_KHR` optimization.\n\nIMO, option (3) is better. Most of the code change in this commit is refactoring to improve error handling. The optimization is limited by `presentOutOfDate` calculation, so `presentOutOfDate` removal, will only revert small amount of code. Separate CLs is just in case we need to revert `presentOutOfDate` feature back.\n\nOr if you confident, that removal of `presentOutOfDate` is 100% safe, then let\u0027s go with the option (5): refactoring in this CL + feature removal.",
+      "parentUuid": "218e4c6a_c2a63b30",
+      "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
