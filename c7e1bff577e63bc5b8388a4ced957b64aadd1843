@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec98a3c_d762faea",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-04T23:43:58Z",
+      "side": 1,
+      "message": "Will `Tex[Sub]Image*` on a texture bound as a current framebuffer attachment also end PLS? It\u0027s worth mentioning that explicitly.",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 12
+      },
+      "revId": "c7e1bff577e63bc5b8388a4ced957b64aadd1843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
