@@ -135,6 +135,30 @@
       },
       "revId": "4f1cd543b8cff5f11c8dbda66e1cfe00358b4a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "224a1a37_6bb5fa28",
+        "filename": "src/tests/restricted_traces/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-04-04T17:44:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2023e982_55cf593a",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 70
+      },
+      "revId": "4f1cd543b8cff5f11c8dbda66e1cfe00358b4a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
