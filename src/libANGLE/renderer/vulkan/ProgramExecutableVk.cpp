@@ -1012,7 +1012,7 @@ angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
     // by most applications, but variations can be added here for certain apps that are known to
     // benefit from it.
     *surfaceRotationVariationsOut = {false};
-    if (context->getFeatures().enablePreRotateSurfaces.enabled &&
+    if (context->getFeatures().warmUpPreRotatePipelineVariations.enabled &&
         !context->getFeatures().preferDriverUniformOverSpecConst.enabled)
     {
         surfaceRotationVariationsOut->push_back(true);
