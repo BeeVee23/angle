@@ -1,37 +1,37 @@
 {
     "clGetProgramBuildInfo": {
         "CL_PROGRAM_BUILD_STATUS": 0,
-        "device": "0x5652b4c49440",
-        "program": "0x5652b5054db0"
+        "device": "0x5d85c1acb3d0",
+        "program": "0x5d85c2b31c80"
     }
 },
 {
     "clGetMemObjectInfo": {
         "CL_MEM_SIZE": 512,
-        "memObj": "0x5652b50efdd0"
+        "memObj": "0x5d85c21ae460"
     }
 },
 {
     "clGetMemObjectInfo": {
         "CL_MEM_SIZE": 512,
-        "memObj": "0x5652b50efdd0"
+        "memObj": "0x5d85c21ae460"
     }
 },
 {
     "clGetMemObjectInfo": {
         "CL_MEM_SIZE": 512,
-        "memObj": "0x5652b50efdd0"
+        "memObj": "0x5d85c21ae460"
     }
 },
 {
     "clGetMemObjectInfo": {
         "CL_MEM_SIZE": 512,
-        "memObj": "0x5652b50efdd0"
+        "memObj": "0x5d85c21ae460"
     }
 },
 {
     "clGetMemObjectInfo": {
         "CL_MEM_SIZE": 512,
-        "memObj": "0x5652b50efdd0"
+        "memObj": "0x5d85c21ae460"
     }
 },
