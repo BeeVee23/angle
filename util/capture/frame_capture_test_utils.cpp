@@ -245,6 +245,15 @@ bool LoadTraceInfoFromJSON(const std::string &traceName,
         }
     }
 
+    if (meta.HasMember("BinaryDataBlockSize"))
+    {
+        traceInfoOut->binaryDataBlockSize = meta["BinaryDataBlockSize"].GetInt();
+    }
+    else
+    {
+        traceInfoOut->binaryDataBlockSize = 0;
+    }
+
     const rapidjson::Document::Array &traceFiles = doc["TraceFiles"].GetArray();
     for (const rapidjson::Value &value : traceFiles)
     {
@@ -289,6 +298,11 @@ TraceLibrary::TraceLibrary(const std::string &traceName,
 
 uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
 {
+    if (mTraceInfo.binaryDataBlockSize != 0)
+    {
+        // This is a large trace file, gBinaryData is unused
+        return nullptr;
+    }
     std::ostringstream pathBuffer;
     pathBuffer << mBinaryDataDir << "/" << fileName;
     FILE *fp = fopen(pathBuffer.str().c_str(), "rb");
@@ -300,6 +314,10 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
     fseek(fp, 0, SEEK_END);
     long size = ftell(fp);
     fseek(fp, 0, SEEK_SET);
+    if (mTraceInfo.binaryDataBlockSize)
+    {
+        // WHAT IF IT AINT THERE?
+    }
     if (mTraceInfo.isBinaryDataCompressed)
     {
         if (!strstr(fileName, ".gz"))
@@ -346,6 +364,100 @@ uint8_t *TraceLibrary::LoadBinaryData(const char *fileName)
     fclose(fp);
 
     return mBinaryData.data();
+}
+
+void TraceLibrary::LoadLargeTraceBinaryData(FrameCaptureBinaryData &binaryData,
+                                            const char *fileName)
+{
+    if (mTraceInfo.binaryDataBlockSize == 0)
+    {
+        // This is a large trace file, gLargeTraceBinaryData is unused
+        return;
+    }
+    std::ostringstream pathBuffer;
+    pathBuffer << mBinaryDataDir << "/" << fileName;
+    std::ifstream inputFile(pathBuffer.str(), std::ios::binary);
+    if (!inputFile.is_open())
+    {
+        fprintf(stderr, "Error loading binary data file: %s\n", fileName);
+        exit(1);
+    }
+
+    if (mTraceInfo.isBinaryDataCompressed)
+    {
+        int ret;
+        size_t have;
+        z_stream strm;
+        unsigned char in[kCompressBufferSize];
+        unsigned char out[kCompressBufferSize];
+
+        strm.zalloc   = Z_NULL;
+        strm.zfree    = Z_NULL;
+        strm.opaque   = Z_NULL;
+        strm.avail_in = 0;
+        strm.next_in  = Z_NULL;
+
+        ret = inflateInit2(&strm, MAX_WBITS + kWindowBitsToGetGzipHeader);
+        if (ret != Z_OK)
+        {
+            std::cerr << "Zlib inflateInit2 failed: " << ret << "\n";
+            exit(1);
+        }
+
+        do
+        {
+            // LUGMAL -- change this back to fopen like the rest?
+            inputFile.read(reinterpret_cast<char *>(in), kCompressBufferSize);
+            strm.avail_in = static_cast<uInt>(inputFile.gcount());
+            if (inputFile.fail() && !inputFile.eof())
+            {
+                (void)inflateEnd(&strm);
+                std::cerr << "LoadLargeTraceBinaryData file read failed\n";
+                exit(1);
+            }
+            if (strm.avail_in == 0)
+            {
+                break;
+            }
+            strm.next_in = in;
+
+            do
+            {
+                strm.avail_out = kCompressBufferSize;
+                strm.next_out  = out;
+                ret            = inflate(&strm, Z_NO_FLUSH);
+                assert(ret != Z_STREAM_ERROR);
+                if (ret == Z_NEED_DICT || ret == Z_DATA_ERROR || ret == Z_MEM_ERROR)
+                {
+                    (void)inflateEnd(&strm);
+                    std::cerr << "Zlib inflate failed: " << ret << "\n";
+                    exit(1);
+                }
+
+                have = kCompressBufferSize - strm.avail_out;
+                binaryData.copy(out, have);
+            } while (strm.avail_out == 0);
+        } while (ret != Z_STREAM_END);
+
+        (void)inflateEnd(&strm);
+        inputFile.close();
+    }
+    else
+    {
+        unsigned char buffer[kCompressBufferSize];
+        while (inputFile.read(reinterpret_cast<char *>(buffer), kCompressBufferSize) ||
+               inputFile.gcount() > 0)
+        {
+            binaryData.copy(buffer, inputFile.gcount());
+            if (inputFile.fail() && !inputFile.eof())
+            {
+                inputFile.close();
+                std::cerr << "Error reading uncompressed file.\n";
+                exit(1);
+            }
+        }
+        inputFile.close();
+    }
 }
 
 }  // namespace angle

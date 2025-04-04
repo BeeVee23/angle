@@ -35,41 +35,82 @@ void SaveBinaryData(bool compression,
     std::string binaryDataFileName = GetBinaryDataFilePath(compression, captureLabel);
     std::string dataFilepath       = outDir + binaryDataFileName;
 
-    SaveFileHelper saveData(dataFilepath);
-
     if (compression)
     {
-        // Save compressed data.
-        uLong uncompressedSize       = static_cast<uLong>(binaryData.totalSize());
-        uLong expectedCompressedSize = zlib_internal::GzipExpectedCompressedSize(uncompressedSize);
-
-        // Concat the pieces of binary data for the sake of gzip helper.
-        // Note: Make sure compression on write is disabled with a Chrome capture
-        // (ANGLE_CAPTURE_COMPRESSION=0), since that would require bundling all data in one big
-        // allocation, which may not be allowed by Chrome's allocator.
-        std::vector<uint8_t> uncompressedData;
-        uncompressedData.reserve(uncompressedSize);
-        for (const auto &piece : binaryData.data())
+        FILE *dest = fopen(dataFilepath.c_str(), "wb");
+        if (!dest)
         {
-            uncompressedData.insert(uncompressedData.end(), piece.begin(), piece.end());
+            FATAL() << "Error opening streamed compressed file: " << dataFilepath;
         }
 
-        std::vector<uint8_t> compressedData(expectedCompressedSize, 0);
+        z_stream stream;
+        stream.zalloc = Z_NULL;
+        stream.zfree  = Z_NULL;
+        stream.opaque = Z_NULL;
+        INFO() << "XXXXX calling defalteInit2: ";
+        int ret = deflateInit2(&stream, Z_DEFAULT_COMPRESSION, Z_DEFLATED,
+                               MAX_WBITS + kWindowBitsToGetGzipHeader, kZlibMemoryLevel,
+                               Z_DEFAULT_STRATEGY);
+        INFO() << "XXXXX called defalteInit2: RET was " << ret;
 
-        uLong compressedSize = expectedCompressedSize;
-        int zResult = zlib_internal::GzipCompressHelper(compressedData.data(), &compressedSize,
-                                                        uncompressedData.data(), uncompressedSize,
-                                                        nullptr, nullptr);
-
-        if (zResult != Z_OK)
+        if (ret != Z_OK)
         {
-            FATAL() << "Error compressing binary data: " << zResult;
+            fclose(dest);
+            FATAL() << "Failure initializing Zlib for compression. Zlib, returned " << ret;
         }
 
-        saveData.write(compressedData.data(), compressedSize);
+        unsigned char out[kCompressBufferSize];
+
+        for (const auto &subBuffer : binaryData.data())
+        {
+            const unsigned char *in = subBuffer.data();
+            size_t remaining        = subBuffer.size();
+
+            while (remaining > 0)
+            {
+                size_t chunkToProcess =
+                    std::min(remaining, static_cast<size_t>(kCompressBufferSize));
+                stream.avail_in = static_cast<uInt>(chunkToProcess);
+                stream.next_in  = const_cast<unsigned char *>(in);
+
+                do
+                {
+                    stream.avail_out = kCompressBufferSize;
+                    stream.next_out  = out;
+                    ret              = deflate(&stream, (remaining <= kCompressBufferSize &&
+                                            binaryData.data().back() == subBuffer)
+                                                            ? Z_FINISH
+                                                            : Z_NO_FLUSH);
+                    if (ret == Z_STREAM_ERROR)
+                    {
+                        deflateEnd(&stream);
+                        fclose(dest);
+                        FATAL() << "Error during deflate: Z_STREAM_ERROR";
+                    }
+                    unsigned have = kCompressBufferSize - stream.avail_out;
+                    if (fwrite(out, 1, have, dest) != have || ferror(dest))
+                    {
+                        deflateEnd(&stream);
+                        fclose(dest);
+                        FATAL() << "Error writing compressed data to file.";
+                    }
+                } while (stream.avail_out == 0);
+
+                in += chunkToProcess;
+                remaining -= chunkToProcess;
+            }
+        }
+
+        ret = deflateEnd(&stream);
+        if (ret != Z_OK && ret != Z_STREAM_END)
+        {
+            FATAL() << "Error in deflateEnd while compressing file";
+        }
+        fclose(dest);
     }
     else
     {
+        SaveFileHelper saveData(dataFilepath);
         for (const auto &piece : binaryData.data())
         {
             saveData.write(piece.data(), piece.size());
@@ -133,7 +174,7 @@ void WriteBinaryParamReplay(ReplayWriter &replayWriter,
         // Store in binary file if data are not of type string
         // Round up to 16-byte boundary for cross ABI safety
         const size_t offset = binaryData->append(data.data(), data.size());
-        out << "(" << ParamTypeToString(overrideType) << ")&gBinaryData[" << offset << "]";
+        out << "(" << ParamTypeToString(overrideType) << ")GetBinaryData(" << offset << ")";
     }
 }
 
@@ -469,6 +510,32 @@ void FrameCapture::reset()
     mSetupCalls.clear();
 }
 
+#include <fstream>
+#include <iostream>
+#include <string>
+
+long long getAvailableMemory()
+{
+    long long memAvailable = -1;
+    std::ifstream meminfo("/proc/meminfo");
+    std::string line;
+    while (std::getline(meminfo, line))
+    {
+        if (line.find("MemAvailable:") != std::string::npos)
+        {
+            const std::size_t firstWhiteSpacePos = line.find_first_of(' ');
+            const std::size_t firstNonWhiteSpaceChar =
+                line.find_first_not_of(' ', firstWhiteSpacePos);
+            const std::size_t nextWhiteSpace  = line.find_first_of(' ', firstNonWhiteSpaceChar);
+            const std::size_t numChars        = nextWhiteSpace - firstNonWhiteSpaceChar;
+            const std::string memAvailableStr = line.substr(firstNonWhiteSpaceChar, numChars);
+            memAvailable                      = std::stoll(memAvailableStr);
+            break;
+        }
+    }
+    return memAvailable;
+}
+
 FrameCaptureShared::FrameCaptureShared()
     : mEnabled(true),
       mSerializeStateEnabled(false),
@@ -551,6 +618,7 @@ FrameCaptureShared::FrameCaptureShared()
         GetEnvironmentVarOrUnCachedAndroidProperty(kCompressionVarName, kAndroidCompression);
     if (compressionFromEnv == "0")
     {
+        INFO() << "XXXXX SETTING COMPRESSION TO ***UNCOMPRESSED***";
         mCompression = false;
     }
     std::string serializeStateFromEnv = angle::GetEnvironmentVar(kSerializeStateVarName);

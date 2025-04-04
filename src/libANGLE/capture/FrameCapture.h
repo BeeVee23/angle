@@ -15,6 +15,7 @@
 
 #include "common/PackedEnums.h"
 #include "common/SimpleMutex.h"
+#include "common/frame_capture_binary_data.h"
 #include "common/frame_capture_utils.h"
 #include "common/string_utils.h"
 #include "common/system_utils.h"
@@ -733,25 +734,6 @@ class CoherentBufferTracker final : angle::NonCopyable
     size_t mPageSize;
 
     bool mShadowMemoryEnabled;
-};
-
-class FrameCaptureBinaryData
-{
-  public:
-    const std::vector<std::vector<uint8_t>> &data() const { return mData; }
-    size_t totalSize() const { return mTotalSize; }
-
-    size_t append(const void *data, size_t size);
-    void clear();
-
-  private:
-    // Chrome's allocator disallows creating one allocation that's bigger than 2GB, so the following
-    // is one large buffer that is split in multiple pieces in memory.  This is also more efficient
-    // when capturing large amounts of binary data as it avoids large copies during vector
-    // reallocations.
-    std::vector<std::vector<uint8_t>> mData;
-    // Total size of mData, used to write the offset of data in the captured output.
-    size_t mTotalSize = 0;
 };
 
 // Shared class for any items that need to be tracked by FrameCapture across shared contexts
@@ -1533,7 +1515,6 @@ constexpr char kSourceExtVarName[]      = "ANGLE_CAPTURE_SOURCE_EXT";
 constexpr char kSourceSizeVarName[]     = "ANGLE_CAPTURE_SOURCE_SIZE";
 constexpr char kForceShadowVarName[]    = "ANGLE_CAPTURE_FORCE_SHADOW";
 
-constexpr size_t kBinaryAlignment   = 16;
 constexpr size_t kFunctionSizeLimit = 5000;
 
 // Limit based on MSVC Compiler Error C2026

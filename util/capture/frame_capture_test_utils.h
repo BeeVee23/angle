@@ -19,6 +19,7 @@
 
 #include "common/angleutils.h"
 #include "common/debug.h"
+#include "common/frame_capture_binary_data.h"
 #include "common/frame_capture_utils.h"
 #include "common/system_utils.h"
 #include "trace_interface.h"
@@ -111,6 +112,8 @@ class TraceLibrary : angle::NonCopyable, angle::TraceCallbacks
     }
 
     uint8_t *LoadBinaryData(const char *fileName) override;
+    void LoadLargeTraceBinaryData(FrameCaptureBinaryData &binaryData,
+                                  const char *fileName) override;
 
     std::unique_ptr<Library> mTraceLibrary;
     std::vector<uint8_t> mBinaryData;
