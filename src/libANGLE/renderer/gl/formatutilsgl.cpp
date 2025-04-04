@@ -23,9 +23,7 @@ namespace nativegl
 {
 
 SupportRequirement::SupportRequirement()
-    : version(std::numeric_limits<GLuint>::max(), std::numeric_limits<GLuint>::max()),
-      versionExtensions(),
-      requiredExtensions()
+    : version(gl::Version::kMax), versionExtensions(), requiredExtensions()
 {}
 
 SupportRequirement::SupportRequirement(const SupportRequirement &other) = default;
@@ -46,8 +44,8 @@ static inline SupportRequirement VersionOrExts(GLuint major,
                                                const std::string &versionExt)
 {
     SupportRequirement requirement;
-    requirement.version.major = major;
-    requirement.version.minor = minor;
+    requirement.version.major = static_cast<uint8_t>(major);
+    requirement.version.minor = static_cast<uint8_t>(minor);
     angle::SplitStringAlongWhitespace(versionExt, &requirement.versionExtensions);
     return requirement;
 }
@@ -61,8 +59,8 @@ static inline SupportRequirement ExtAndVersionOrExt(const std::string &requiredE
     SupportRequirement requirement;
     requirement.requiredExtensions.resize(1);
     angle::SplitStringAlongWhitespace(requiredExt, &requirement.requiredExtensions[0]);
-    requirement.version.major = major;
-    requirement.version.minor = minor;
+    requirement.version.major = static_cast<uint8_t>(major);
+    requirement.version.minor = static_cast<uint8_t>(minor);
     angle::SplitStringAlongWhitespace(requiredWithoutVersionExt, &requirement.versionExtensions);
     return requirement;
 }
@@ -71,8 +69,8 @@ static inline SupportRequirement ExtAndVersionOrExt(const std::string &requiredE
 static inline SupportRequirement VersionOnly(GLuint major, GLuint minor)
 {
     SupportRequirement requirement;
-    requirement.version.major = major;
-    requirement.version.minor = minor;
+    requirement.version.major = static_cast<uint8_t>(major);
+    requirement.version.minor = static_cast<uint8_t>(minor);
     return requirement;
 }
 
@@ -115,8 +113,7 @@ static inline SupportRequirement AlwaysSupported()
 static inline SupportRequirement NeverSupported()
 {
     SupportRequirement requirement;
-    requirement.version.major = std::numeric_limits<GLuint>::max();
-    requirement.version.minor = std::numeric_limits<GLuint>::max();
+    requirement.version = gl::Version::kMax;
     return requirement;
 }
 
