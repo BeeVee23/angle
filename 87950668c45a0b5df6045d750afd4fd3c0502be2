@@ -16,6 +16,24 @@
       "message": "Why not suppress the VU instead?",
       "revId": "87950668c45a0b5df6045d750afd4fd3c0502be2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb06aaa_c1088e0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-04-04T14:06:40Z",
+      "side": 1,
+      "message": "Since it requires an actual review 😊\nAlso, I thought with 5 tests skipped we\u0027re loosing less coverage than with a VUID skipped.",
+      "parentUuid": "4358558e_78f3cb36",
+      "revId": "87950668c45a0b5df6045d750afd4fd3c0502be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
