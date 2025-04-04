@@ -160,6 +160,24 @@
       "parentUuid": "e0cb150f_a87c57e3",
       "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef6bf21_5e0e05ad",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-04T02:40:19Z",
+      "side": 1,
+      "message": "`presentSubOptimalReturnedOnTransformChange` does not sound like it excludes third reason though. I prefer `presentSubOptimalReturnedOnlyOnGeometryChange` which does.\n\nAbout other platforms, first of all, yes it\u0027s a future problem, I can\u0027t predict what we\u0027ll face at that time. I wouldn\u0027t worry too much about other platforms right now.\n\nAnd about `enablePreRotateSurfaces` being disabled on a platform with pre-rotation, honestly I don\u0027t even know if that\u0027s something we should cater too. If the platform gives us rotation, why would we not comply with it? That could simply be a feature that\u0027s leftover from a time when the pre-rotation code was not stable or trusted enough.\n\nIf you want to delete `enablePreRotateSurfaces`, I\u0027d be fine with that.\n\n(side note about Wayland, I don\u0027t recall where, but I\u0027ve heard of it supporting non-identity transform, not sure what the status is. Random link says it can: https://github.com/mpv-player/mpv/issues/11379 and some description of its internals saying it has it: https://www.gfxstrand.net/faith/projects/wayland/transforms/. Why you don\u0027t see it though, I don\u0027t know)",
+      "parentUuid": "7ff20d55_db583886",
+      "revId": "b3b685a49612e37a00023ab3e9ae987ea9fdc00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
