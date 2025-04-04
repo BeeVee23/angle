@@ -20739,6 +20739,38 @@ void main()
     EXPECT_NE(0u, shader);
     glDeleteShader(shader);
 }
+
+// http://issuetracker.google.com/406827038: This test mirrors an application's
+// behavior in the wild, expecting the smallest possible float value to convert to one.
+// This is technically a denorm float and we are allowed to convert it to zero, but
+// we're special casing it for now.
+TEST_P(GLSLTest_ES3, DenormFloatsToIntValues)
+{
+    // This shader uses the smallest possible 32-bit floating value
+    constexpr char kFS[] =
+        "#version 300 es\n"
+        "precision highp float;\n"
+        "out vec4 out_color;\n"
+        "uniform float u;\n"
+        "void main()\n"
+        "{\n"
+        "   float smallDenormFloat = 1.40129846e-45;\n"
+        "   int bits1 = floatBitsToInt(smallDenormFloat);\n"
+        "   bool correct1 = bits1 == 1;\n"
+        "\n"
+        "   float largeDenormFloat = 1.1754942107e-38f;\n"
+        "   int bits2 = floatBitsToInt(largeDenormFloat);\n"
+        "   bool correct2 = bits2 == 0x007FFFFF;\n"
+        "\n"
+        "   out_color = (correct1 && correct2) ? vec4(0.0, 1.0, 0.0, 1.0) : vec4(1.0, 0.0, 0.0, "
+        "1.0);\n"
+        "}\n";
+
+    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+}
+
 }  // anonymous namespace
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(
