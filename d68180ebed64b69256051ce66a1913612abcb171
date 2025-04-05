@@ -16,6 +16,24 @@
       "message": "This feels off somehow... validation should be in validation layer!\n\nLike, if validation is disabled, this is now generating an error.\n\nWas there a bug here, or is this intended to be a cleanup?",
       "revId": "d68180ebed64b69256051ce66a1913612abcb171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa70fbd_bf65917c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-05T03:24:10Z",
+      "side": 1,
+      "message": "The validation layer cannot set an error and pass the command (by design). The specs define a special case for these commands (quoted below) that requires setting an error and returning a value. The `GL_KHR_no_error` does not address this case explicitly.\n\nThis CL fixes only the validation layer. If needed, `GL_KHR_no_error` checks could be added to the context as a follow up.\n\n\u003e #### OpenGL ES 3.2, Section 2.3.2:\n\u003e\n\u003e After a graphics reset has occurred on a context, subsequent GL commands on that context (or any context which shares with that context) will generate a `CONTEXT_LOST` error. Such commands will not have side effects (in particular, they will not modify memory passed by pointer for query results), and may not block indefinitely or cause termination of the application. Exceptions to this behavior include:\n\u003e - Any commands which might cause a polling application to block indefinitely will generate a `CONTEXT_LOST` error, but will also return a value indicating completion to the application.",
+      "parentUuid": "e478de0f_9f9d9dfc",
+      "revId": "d68180ebed64b69256051ce66a1913612abcb171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
