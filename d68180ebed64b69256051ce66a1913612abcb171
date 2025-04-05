@@ -34,6 +34,24 @@
       "parentUuid": "e478de0f_9f9d9dfc",
       "revId": "d68180ebed64b69256051ce66a1913612abcb171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27062f3_dbd30431",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-05T03:49:26Z",
+      "side": 1,
+      "message": "\u003e Like, if validation is disabled, this is now generating an error.\n\nThe context re-enables validation in `ErrorSet::setContextLost`.",
+      "parentUuid": "0fa70fbd_bf65917c",
+      "revId": "d68180ebed64b69256051ce66a1913612abcb171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
