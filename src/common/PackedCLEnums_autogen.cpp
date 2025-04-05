@@ -447,6 +447,12 @@ DeviceInfo FromCLenum<DeviceInfo>(CLenum from)
             return DeviceInfo::ExternalMemoryImportHandleTypes;
         case CL_DEVICE_EXTERNAL_MEMORY_IMPORT_ASSUME_LINEAR_IMAGES_HANDLE_TYPES_KHR:
             return DeviceInfo::ExternalMemoryLinearImagesHandleTypes;
+        case CL_DEVICE_INTEGER_DOT_PRODUCT_CAPABILITIES_KHR:
+            return DeviceInfo::IntegerDotProductCapabilities;
+        case CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_8BIT_KHR:
+            return DeviceInfo::IntegerDotProductAccelerationProperties8bit;
+        case CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_4x8BIT_PACKED_KHR:
+            return DeviceInfo::IntegerDotProductAccelerationProperties4x8bitPacked;
         default:
             return DeviceInfo::InvalidEnum;
     }
@@ -678,6 +684,12 @@ CLenum ToCLenum(DeviceInfo from)
             return CL_DEVICE_EXTERNAL_MEMORY_IMPORT_HANDLE_TYPES_KHR;
         case DeviceInfo::ExternalMemoryLinearImagesHandleTypes:
             return CL_DEVICE_EXTERNAL_MEMORY_IMPORT_ASSUME_LINEAR_IMAGES_HANDLE_TYPES_KHR;
+        case DeviceInfo::IntegerDotProductCapabilities:
+            return CL_DEVICE_INTEGER_DOT_PRODUCT_CAPABILITIES_KHR;
+        case DeviceInfo::IntegerDotProductAccelerationProperties8bit:
+            return CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_8BIT_KHR;
+        case DeviceInfo::IntegerDotProductAccelerationProperties4x8bitPacked:
+            return CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_4x8BIT_PACKED_KHR;
         default:
             UNREACHABLE();
             return 0;
@@ -1020,6 +1032,15 @@ std::ostream &operator<<(std::ostream &os, DeviceInfo value)
             break;
         case DeviceInfo::ExternalMemoryLinearImagesHandleTypes:
             os << "CL_DEVICE_EXTERNAL_MEMORY_IMPORT_ASSUME_LINEAR_IMAGES_HANDLE_TYPES_KHR";
+            break;
+        case DeviceInfo::IntegerDotProductCapabilities:
+            os << "CL_DEVICE_INTEGER_DOT_PRODUCT_CAPABILITIES_KHR";
+            break;
+        case DeviceInfo::IntegerDotProductAccelerationProperties8bit:
+            os << "CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_8BIT_KHR";
+            break;
+        case DeviceInfo::IntegerDotProductAccelerationProperties4x8bitPacked:
+            os << "CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_4x8BIT_PACKED_KHR";
             break;
         default:
             os << "GL_INVALID_ENUM";

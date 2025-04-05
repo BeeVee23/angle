@@ -36,6 +36,11 @@ struct CLExtensions
     // TODO: vector is overkill, rework using a bitfield (or equivalent)
     // Jira: GFXSW-57622
     std::vector<cl_external_memory_handle_type_khr> externalMemoryHandleTypesList = {};
+    cl_device_integer_dot_product_capabilities_khr integerDotProductCapabilities;
+    cl_device_integer_dot_product_acceleration_properties_khr
+        integerDotProductAccelerationProperties8Bit;
+    cl_device_integer_dot_product_acceleration_properties_khr
+        integerDotProductAccelerationProperties4x8BitPacked;
 
     // These Khronos extension names must be returned by all devices that support OpenCL 1.1.
     bool khrByteAddressableStore       = false;  // cl_khr_byte_addressable_store
@@ -58,6 +63,7 @@ struct CLExtensions
     bool khrInt64BaseAtomics     = false;  // cl_khr_int64_base_atomics
     bool khrInt64ExtendedAtomics = false;  // cl_khr_int64_extended_atomics
     bool khrExternalMemory       = false;  // cl_khr_external_memory
+    bool khrIntegerDotProduct    = false;  // cl_khr_integer_dot_product
     bool khrPriorityHints        = false;  // cl_khr_priority_hints
 };
 
