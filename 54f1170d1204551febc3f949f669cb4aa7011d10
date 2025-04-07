@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af748658_29d9aa17",
+        "filename": "src/compiler/translator/util.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-07T22:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9be0e46d_f137bb38",
+      "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07551fd7_91e1c1db",
@@ -83,6 +101,24 @@
       "writtenOn": "2025-04-07T13:50:14Z",
       "side": 1,
       "message": "ditto",
+      "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eebed49e_27dae8d9",
+        "filename": "src/compiler/translator/util.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-07T22:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07551fd7_91e1c1db",
       "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
