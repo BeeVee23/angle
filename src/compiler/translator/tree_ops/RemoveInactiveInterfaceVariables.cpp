@@ -61,20 +61,6 @@ RemoveInactiveInterfaceVariablesTraverser::RemoveInactiveInterfaceVariablesTrave
       mRemoveFragmentOutputs(removeFragmentOutputs)
 {}
 
-template <typename Variable>
-bool IsVariableActive(const std::vector<Variable> &mVars, const ImmutableString &name)
-{
-    for (const Variable &var : mVars)
-    {
-        if (name == var.name)
-        {
-            return var.active;
-        }
-    }
-    UNREACHABLE();
-    return true;
-}
-
 bool RemoveInactiveInterfaceVariablesTraverser::visitDeclaration(Visit visit,
                                                                  TIntermDeclaration *node)
 {
