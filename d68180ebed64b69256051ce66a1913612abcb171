@@ -52,6 +52,24 @@
       "parentUuid": "0fa70fbd_bf65917c",
       "revId": "d68180ebed64b69256051ce66a1913612abcb171",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50de0bee_5ffcd766",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-07T02:43:41Z",
+      "side": 1,
+      "message": "\u003e The validation layer cannot set an error and pass the command (by design).\n\nThere is another way to achieve this, like validation layer could do the `if (lost()) { set_value(); also_set_error(); }`, right? Then the validation layer actually fails the command, which should be more appropriate because the command _is_ failing and it\u0027s the job of validation to do that.\n\nI was going to say then the code in Context simply becomes `if (lost()) { set_value(); }` to account for `GL_KHR_no_error`, but that\u0027s not even necessary given your second comment.",
+      "parentUuid": "c27062f3_dbd30431",
+      "revId": "d68180ebed64b69256051ce66a1913612abcb171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
