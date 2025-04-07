@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b255be7d_5448873c",
+        "filename": "src/libANGLE/Uniform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-07T08:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7dab300_26a02024",
+      "revId": "483c078b069052a00a02f4feb6e248d17ab563c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4737a383_fecd8f5b",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e16bf37_3cbed6dd",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-07T08:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4737a383_fecd8f5b",
+      "revId": "483c078b069052a00a02f4feb6e248d17ab563c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaeae393_3c6a9d1f",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-04-03T14:29:53Z",
       "side": 1,
       "message": "For completeness, please create a buffer with some different values for each element, then issue a dispatch call and make sure the shader actually works correctly. Reflection data may be correct, but who knows if something else is wrong elsewhere.",
+      "revId": "483c078b069052a00a02f4feb6e248d17ab563c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f43ebe_436550aa",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-07T08:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaeae393_3c6a9d1f",
       "revId": "483c078b069052a00a02f4feb6e248d17ab563c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
