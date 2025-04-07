@@ -138,6 +138,24 @@
       "parentUuid": "5eff2b91_265e6e1b",
       "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28147391_31b79465",
+        "filename": "src/libANGLE/renderer/vulkan/ShaderVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-07T15:34:51Z",
+      "side": 1,
+      "message": "I\u0027d keep the infinity part be. If the value is too large, I don\u0027t see the usefulness in trying to keep it; it can\u0027t be represented anyway (denorm _can_, so preserving it makes sense).\n\nOnce done, yes I\u0027d rather disable the test on SwiftShader instead if it\u0027s passing on all our old drivers without a VVL error.",
+      "parentUuid": "f7fb5a55_ab2c3265",
+      "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
