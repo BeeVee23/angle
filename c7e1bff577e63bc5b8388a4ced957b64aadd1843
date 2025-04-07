@@ -46,6 +46,30 @@
       },
       "revId": "c7e1bff577e63bc5b8388a4ced957b64aadd1843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b1c09e_103edcbf",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-04-07T17:08:02Z",
+      "side": 1,
+      "message": "It\u0027s currently treated as an error because there was pushback against implicit ends.\n\nBut now that the conditions for an implicit end are better defined as \"anything that would destroy a render pass\", I think I would like to eventually group it in with the implicit disables instead of error conditions.",
+      "parentUuid": "bea8ccb9_4198b76b",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 12
+      },
+      "revId": "c7e1bff577e63bc5b8388a4ced957b64aadd1843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
