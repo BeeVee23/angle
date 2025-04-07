@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c62fd57_2f7a670f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-07T14:45:42Z",
+      "side": 1,
+      "message": "Still figuring out the infra issue, but the non-trace tests passed in this clone over here:\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6437213",
+      "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e753468_83ecda38",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-04-07T13:50:14Z",
       "side": 1,
       "message": "Perhaps infinity check can be unconditional? Doesn\u0027t seem related to preserving _denorm_?",
+      "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be0e46d_f137bb38",
+        "filename": "src/compiler/translator/util.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-07T14:45:42Z",
+      "side": 1,
+      "message": "Seemed cleaner to remove both special handling cases, in case someone wants to send some other bit pattern through. Agree the naming is wrong if I leave it.  I did have an earlier patch set up that just removed the subnormal handling, but it felt like half a solution.",
+      "parentUuid": "5e753468_83ecda38",
       "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +83,24 @@
       "writtenOn": "2025-04-07T13:50:14Z",
       "side": 1,
       "message": "If we make this unconditional, does that fail validation? The feature says (emphasis mine):\n\n\u003e `shaderDenormPreserveFloat32` is a boolean value indicating whether denormals can be preserved in 32-bit floating-point **computations**.\n\n`floatBitsToInt` is not computation as you pointed out, so maybe we don\u0027t really need the feature. It doesn\u0027t look like the feature has wide support yet.",
+      "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eff2b91_265e6e1b",
+        "filename": "src/libANGLE/renderer/vulkan/ShaderVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-07T14:45:42Z",
+      "side": 1,
+      "message": "\u003e If we make this unconditional, does that fail validation? \n\nIt fails on SwiftShader, which doesn\u0027t support the feature.  I haven\u0027t dug into where it falls over.\n\n\u003e floatBitsToInt is not computation as you pointed out, so maybe we don\u0027t really need the feature. \n\nI kind of a agree, but if that were the case, D3D11 should work too.  Maybe \"floating-point computations\" is too nebulous.\n\nI was hoping to tie it to future change in our SPIR-V generator (I don\u0027t plan to enable it with this change).",
+      "parentUuid": "02e12ab6_929c4bf0",
       "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
