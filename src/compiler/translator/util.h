@@ -62,6 +62,20 @@ TType GetShaderVariableBasicType(const sh::ShaderVariable &var);
 
 void DeclareGlobalVariable(TIntermBlock *root, const TVariable *variable);
 
+template <typename Variable>
+bool IsVariableActive(const std::vector<Variable> &vars, const ImmutableString &name)
+{
+    for (const Variable &var : vars)
+    {
+        if (name == var.name)
+        {
+            return var.active;
+        }
+    }
+    UNREACHABLE();
+    return true;
+}
+
 bool IsBuiltinOutputVariable(TQualifier qualifier);
 bool IsBuiltinFragmentInputVariable(TQualifier qualifier);
 bool CanBeInvariantESSL1(TQualifier qualifier);

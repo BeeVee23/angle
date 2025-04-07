@@ -1862,6 +1862,9 @@ bool TCompiler::initializeOutputVariables(TIntermBlock *root)
         root->replaceAllChildren(std::move(reordered));
     }
 
+    const std::vector<ShaderVariable> &outputVariables =
+        mShaderType == GL_FRAGMENT_SHADER ? mOutputVariables : mOutputVaryings;
+
     InitVariableList list;
 
     for (TIntermNode *node : *root->getSequence())
@@ -1886,14 +1889,17 @@ bool TCompiler::initializeOutputVariables(TIntermBlock *root)
         const TQualifier qualifier = symbol->getType().getQualifier();
         if (qualifier != EvqFragmentInOut && IsShaderOut(symbol->getType().getQualifier()))
         {
-            list.push_back(&symbol->variable());
+            // Inactive variables can be removed, don't initialize them.  In WebGL, it's invalid to
+            // include fragment output variables that are inactive but correspond to real
+            // attachments, so this is safe.
+            if (IsVariableActive(outputVariables, symbol->variable().name()))
+            {
+                list.push_back(&symbol->variable());
+            }
         }
     }
 
     // Initialize built-in outputs as well.
-    const std::vector<ShaderVariable> &outputVariables =
-        mShaderType == GL_FRAGMENT_SHADER ? mOutputVariables : mOutputVaryings;
-
     for (const ShaderVariable &var : outputVariables)
     {
         if (var.isFragmentInOut || !var.isBuiltIn())
