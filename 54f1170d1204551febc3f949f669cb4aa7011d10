@@ -120,6 +120,24 @@
       "parentUuid": "02e12ab6_929c4bf0",
       "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7fb5a55_ab2c3265",
+        "filename": "src/libANGLE/renderer/vulkan/ShaderVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-07T14:50:47Z",
+      "side": 1,
+      "message": "Maybe the following:\n - Switch the option name to `preserveDenormAndOutOfRange`\n - Make it unconditional on Vulkan backend\n - Skip the test on SwiftShader and !Vulkan",
+      "parentUuid": "5eff2b91_265e6e1b",
+      "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
