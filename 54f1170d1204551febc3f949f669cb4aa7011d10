@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e753468_83ecda38",
+        "filename": "src/compiler/translator/util.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-07T13:50:14Z",
+      "side": 1,
+      "message": "Perhaps infinity check can be unconditional? Doesn\u0027t seem related to preserving _denorm_?",
+      "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07551fd7_91e1c1db",
+        "filename": "src/compiler/translator/util.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-07T13:50:14Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e12ab6_929c4bf0",
+        "filename": "src/libANGLE/renderer/vulkan/ShaderVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-07T13:50:14Z",
+      "side": 1,
+      "message": "If we make this unconditional, does that fail validation? The feature says (emphasis mine):\n\n\u003e `shaderDenormPreserveFloat32` is a boolean value indicating whether denormals can be preserved in 32-bit floating-point **computations**.\n\n`floatBitsToInt` is not computation as you pointed out, so maybe we don\u0027t really need the feature. It doesn\u0027t look like the feature has wide support yet.",
+      "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
