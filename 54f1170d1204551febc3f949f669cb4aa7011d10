@@ -156,6 +156,24 @@
       "parentUuid": "f7fb5a55_ab2c3265",
       "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cba241c_3c3aa4c6",
+        "filename": "src/libANGLE/renderer/vulkan/ShaderVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-07T16:16:41Z",
+      "side": 1,
+      "message": "\u003e I\u0027d keep the infinity part be. If the value is too large, I don\u0027t see the usefulness in trying to keep it; it can\u0027t be represented anyway (denorm can, so preserving it makes sense).\n\nThat makes sense, you can\u0027t send a bit pattern that matters if it exceed max exponents.\n\nFWIW, the eventual double to float cast at the end does handle infinity, but I\u0027ll add the early detection back in.",
+      "parentUuid": "28147391_31b79465",
+      "revId": "54f1170d1204551febc3f949f669cb4aa7011d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
