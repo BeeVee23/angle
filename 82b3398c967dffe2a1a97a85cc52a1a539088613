@@ -33,6 +33,24 @@
       "message": "You can enhance this test to expose the bug I mentioned in the other comment by making two consecutive calls to `glTexSubImage2D`, each time uploading only half of the image.",
       "revId": "82b3398c967dffe2a1a97a85cc52a1a539088613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c7c39f_51f40840",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7656,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-07T14:43:48Z",
+      "side": 1,
+      "message": "I see the bots still pass, so I gave the change a try locally. The `AHBUpdatedUnpackBuffer` test passes on my Pixel 6 if I disable the `isDirtyState` check. Looks like the test is not hitting the bug you were fixing.",
+      "parentUuid": "00c79ce7_7fd7a9bc",
+      "revId": "82b3398c967dffe2a1a97a85cc52a1a539088613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
