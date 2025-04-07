@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d82af47_a4f7537d",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7380,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-07T15:07:08Z",
+      "side": 1,
+      "message": "If I add this here (and below under the other `glTexImage3D`), I can reproduce the VVL error with your change as predicted.\n\n```\n    glTexSubImage3D(GL_TEXTURE_3D, 0, 0, 0, 0, 3, 2, 3, GL_RED, GL_UNSIGNED_BYTE, nullptr);\n```",
+      "revId": "54839e940d1c99c895b426495913996f0997b87d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef878176_437b9c14",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7380,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-07T15:07:08Z",
+      "side": 1,
+      "message": "```suggestion\n    glTexImage3D(GL_TEXTURE_3D, 0, GL_R8, 3, 2, 3, 0, GL_RED, GL_UNSIGNED_BYTE, nullptr);\n```",
+      "revId": "54839e940d1c99c895b426495913996f0997b87d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa17b51_13b3e5eb",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7394,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-07T15:07:08Z",
+      "side": 1,
+      "message": "```suggestion\n    glTexImage3D(GL_TEXTURE_3D, 0, GL_R8, 3, 2, 3, 0, GL_RED, GL_UNSIGNED_BYTE, nullptr);\n```",
+      "revId": "54839e940d1c99c895b426495913996f0997b87d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
