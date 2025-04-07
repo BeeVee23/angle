@@ -16,6 +16,24 @@
       "message": "What type/severity is this bug? This is not a valid error, if it\u0027s `VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT`, better just remove that flag. Maybe we should also remove `VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT`. I don\u0027t know what `VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT` is, but basically we really only need to care about validation errors.",
       "revId": "bbe8ba26ae91a58256e9c34758468c3259d23112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83144aa4_9b43a527",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-07T18:29:17Z",
+      "side": 1,
+      "message": "The severity is `VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT`, and type is `VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT`. I removed the `VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT` and `VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT` from the `VkDebugUtilsMessengerCreateInfoEXT`. I kept the `VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT`, but don\u0027t assert when the severity type is `VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT`, so that we can inspect the log when the assert doesn\u0027t trigger but things go wrong in `GetSystemInfoVulkanWithICD()`.",
+      "parentUuid": "8087aa36_10a33cc2",
+      "revId": "bbe8ba26ae91a58256e9c34758468c3259d23112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
