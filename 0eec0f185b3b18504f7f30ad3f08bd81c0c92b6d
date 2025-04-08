@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19a2857_0ffa146d",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5481,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-08T15:23:56Z",
+      "side": 1,
+      "message": "nit: please move this to `TextureTest.cpp`. This file is about testing the compiler (and it\u0027s already very large and slow to build).",
+      "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab9ec20_b3a01fa1",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5510,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-08T15:23:56Z",
+      "side": 1,
+      "message": "What is the expected behavior when robustness is enabled? Should we be able to pass the test with robustness? In that case, it sounds like we have to find a way to deal with it even without the null descriptor feature.\n\nWith textures, we use a small black texture (per GL\u0027s requirement) when there is no texture bound. What if we do the same for missing images? We can bind a small placeholder image, use of which would crash without robustness, but _would_ work with robustness and we don\u0027t need the null descriptor feature for it either.",
+      "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
