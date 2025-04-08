@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91980edd_56500e1b",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-04-08T21:15:24Z",
+      "side": 1,
+      "message": "Sorry `desiredViewDimension` is for createFullTextureView(), in which I need to create a texture view that covers all mip levels and matches the sampler type in the GLSL shader/generated WGSL shader. See the createFullTextureView() call in ProgramExecutableWGPU.cpp: https://chromium-review.googlesource.com/c/angle/angle/+/6382272\n\nBut yeah also TextureViews of 2d-array and cube TextureViewDimension require their underlying Texture\u0027s TextureDimension to be 2d.",
+      "parentUuid": "cf7195ee_11c462fa",
+      "range": {
+        "startLine": 412,
+        "startChar": 3,
+        "endLine": 412,
+        "endChar": 70
+      },
+      "revId": "835653d3afd07670c33effb3c36108ccf53ae1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93990e21_13e78b7e",
         "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
         "patchSetId": 1
