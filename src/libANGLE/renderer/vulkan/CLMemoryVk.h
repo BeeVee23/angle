@@ -129,8 +129,6 @@ class CLBufferVk : public CLMemoryVk
 
     bool isCurrentlyInUse() const override;
     size_t getSize() const override { return mMemory.getSize(); }
-    angle::Result acquireExternal();
-    angle::Result releaseExternal();
 
   private:
     angle::Result mapImpl() override;
@@ -138,7 +136,6 @@ class CLBufferVk : public CLMemoryVk
     angle::Result setDataImpl(const uint8_t *data, size_t size, size_t offset);
     angle::Result createWithProperties();
 
-    bool isAcquireExternal = false;
     vk::BufferHelper mBuffer;
     VkBufferCreateInfo mDefaultBufferCreateInfo;
 };

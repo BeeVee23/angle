@@ -6,6 +6,7 @@
 // CLMemoryVk.cpp: Implements the class methods for CLMemoryVk.
 
 #include "libANGLE/renderer/vulkan/CLMemoryVk.h"
+#include "common/log_utils.h"
 #include "libANGLE/renderer/vulkan/CLContextVk.h"
 #include "libANGLE/renderer/vulkan/vk_cl_utils.h"
 #include "libANGLE/renderer/vulkan/vk_renderer.h"
@@ -282,40 +283,6 @@ angle::Result CLBufferVk::create(void *hostPtr)
     return angle::Result::Continue;
 }
 
-angle::Result CLBufferVk::acquireExternal()
-{
-    ASSERT(!isAcquireExternal);
-    int32_t sharedBufferFD = -1;
-    VkExternalMemoryHandleTypeFlagBits vkExtMemoryHandleType;
-    const cl_mem_properties *properties = getFrontendObject().getProperties().data();
-    if (GetExternalMemoryHandleInfo(properties, &vkExtMemoryHandleType, &sharedBufferFD))
-    {
-        VkBufferCreateInfo createInfo  = mDefaultBufferCreateInfo;
-        createInfo.size                = getSize();
-        VkMemoryPropertyFlags memFlags = getVkMemPropertyFlags();
-
-        ANGLE_CL_IMPL_TRY_ERROR(mBuffer.acquireExternal(mContext, memFlags, createInfo,
-                                                        vkExtMemoryHandleType, sharedBufferFD),
-                                CL_OUT_OF_RESOURCES);
-        isAcquireExternal = true;
-    }
-    else
-    {
-        ERR() << "External memory handle not found";
-        ANGLE_CL_RETURN_ERROR(CL_INVALID_VALUE);
-    }
-
-    return angle::Result::Continue;
-}
-
-angle::Result CLBufferVk::releaseExternal()
-{
-    ASSERT(isAcquireExternal);
-
-    isAcquireExternal = false;
-    return angle::Result::Continue;
-}
-
 angle::Result CLBufferVk::createWithProperties()
 {
     ASSERT(!isSubBuffer());
@@ -329,27 +296,20 @@ angle::Result CLBufferVk::createWithProperties()
         createInfo.size                = getSize();
         VkMemoryPropertyFlags memFlags = getVkMemPropertyFlags();
 
+        // VK_KHR_external_memory assumes the ownership of the buffer as part of the import
+        // operation. No such requirement is present with cl_khr_external_memory and
+        // cl_arm_import_memory extension. So we dup the fd for now, and let the application still
+        // hold on to the fd.
         if (IsError(mBuffer.initExternal(mContext, memFlags, createInfo, vkExtMemoryHandleType,
-                                         sharedBufferFD)))
+                                         dup(sharedBufferFD))))
         {
             ANGLE_CL_RETURN_ERROR(CL_OUT_OF_RESOURCES);
         }
-
-        // transfer ownership of external memory object from Vulkan to back to the application
-        VkMemoryGetFdInfoKHR info = {};
-        info.sType                = VK_STRUCTURE_TYPE_MEMORY_GET_FD_INFO_KHR;
-        info.memory               = getBuffer().getDeviceMemory();
-        info.handleType           = vkExtMemoryHandleType;
-        int oldSharedBufferFD     = -1;
-        VkResult result =
-            vkGetMemoryFdKHR(mContext->getRenderer()->getDevice(), &info, &oldSharedBufferFD);
-        ASSERT(result == VK_SUCCESS);
-        ASSERT(oldSharedBufferFD >= 0);
     }
     else
     {
-        ERR() << "External memory handle not found";
-        ASSERT(false);
+        // Don't expect to be here, as validation layer should have caught unsupported uses.
+        UNREACHABLE();
     }
 
     return angle::Result::Continue;
