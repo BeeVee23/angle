@@ -754,7 +754,10 @@ void UpdateImagesWithSharedCacheKey(const gl::ActiveTextureArray<TextureVk *> &a
             // For simplicity, we do not check if uniform is active or duplicate. The worst case is
             // we unnecessarily delete the cache entry when image bound to inactive uniform is
             // destroyed.
-            activeImages[imageUnit]->onNewDescriptorSet(sharedCacheKey);
+            if (activeImages[imageUnit])
+            {
+                activeImages[imageUnit]->onNewDescriptorSet(sharedCacheKey);
+            }
         }
     }
 }
