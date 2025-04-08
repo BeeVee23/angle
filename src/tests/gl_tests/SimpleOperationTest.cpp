@@ -22,7 +22,7 @@ constexpr char kBasicVertexShader[] =
     R"(attribute vec3 position;
 void main()
 {
-    gl_Position = vec4(position, 1);
+    gl_Position = vec4(position, 1.0);
 })";
 
 constexpr char kGreenFragmentShader[] =
@@ -613,6 +613,19 @@ TEST_P(TriangleFanDrawTest, DrawTriangleFanElements)
 
     glClear(GL_COLOR_BUFFER_BIT);
     glDrawElements(GL_TRIANGLE_FAN, static_cast<GLsizei>(indices.size()), GL_UNSIGNED_BYTE, 0);
+
+    EXPECT_GL_NO_ERROR();
+
+    verifyTriangles();
+}
+
+// Triangle fans test with index buffer.
+TEST_P(TriangleFanDrawTest, DrawTriangleFanElementsIndices)
+{
+    static const GLushort indices[] = {0, 1, 2, 3, 4};
+
+    glClear(GL_COLOR_BUFFER_BIT);
+    glDrawElements(GL_TRIANGLE_FAN, 5, GL_UNSIGNED_SHORT, indices);
 
     EXPECT_GL_NO_ERROR();
 
@@ -1663,7 +1676,8 @@ ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(
     TriangleFanDrawTest,
     ES3_METAL().enable(Feature::ForceBufferGPUStorage),
-    ES3_METAL().disable(Feature::HasExplicitMemBarrier).disable(Feature::HasCheapRenderPass));
+    ES3_METAL().disable(Feature::HasExplicitMemBarrier).disable(Feature::HasCheapRenderPass),
+    ES2_WEBGPU());
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31(SimpleOperationTest31);
 

@@ -426,7 +426,6 @@ wgpu::PrimitiveTopology GetPrimitiveTopology(gl::PrimitiveMode mode)
         case gl::PrimitiveMode::TriangleStrip:
             return wgpu::PrimitiveTopology::TriangleStrip;
         case gl::PrimitiveMode::TriangleFan:
-            UNIMPLEMENTED();
             return wgpu::PrimitiveTopology::TriangleList;  // Emulated
         default:
             UNREACHABLE();
