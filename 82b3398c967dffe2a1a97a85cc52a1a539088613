@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5643e277_b34fced5",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-04-08T03:24:25Z",
+      "side": 1,
+      "message": "Yes you\u0027re right. I check the condition more deeply. I suppose the reason why the second time of glTexImage in the test should not call fast copy is that the number of bytes that should be skipped in the next line of the unpack buffer is smaller than the byte corresponding to the width of the texture, which causes some overlap in the copy buffer. The same is true for imageHeight. \n\nSo here I compare the row length of the unpack buffer and the texture area. If the row length is smaller, it means that there\u0027s overlap, the fast unpack should not be possible. So is the image height.",
+      "parentUuid": "c9824207_a378c3b3",
+      "revId": "82b3398c967dffe2a1a97a85cc52a1a539088613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00c79ce7_7fd7a9bc",
         "filename": "src/tests/gl_tests/ImageTest.cpp",
         "patchSetId": 4
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "I see the bots still pass, so I gave the change a try locally. The `AHBUpdatedUnpackBuffer` test passes on my Pixel 6 if I disable the `isDirtyState` check. Looks like the test is not hitting the bug you were fixing.",
       "parentUuid": "00c79ce7_7fd7a9bc",
+      "revId": "82b3398c967dffe2a1a97a85cc52a1a539088613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a187a050_60baaa49",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7656,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-04-08T03:24:25Z",
+      "side": 1,
+      "message": "Sorry for the disturb. I don\u0027t have the env to run these Android test locally , so I upload it to try to run it online.",
+      "parentUuid": "b8c7c39f_51f40840",
       "revId": "82b3398c967dffe2a1a97a85cc52a1a539088613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
