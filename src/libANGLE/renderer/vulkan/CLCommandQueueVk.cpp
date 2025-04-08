@@ -1473,9 +1473,8 @@ angle::Result CLCommandQueueVk::enqueueAcquireExternalMemObjectsKHR(
         ASSERT(extMemObjHandleType == CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR ||
                extMemObjHandleType == CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_FD_KHR);
 
-        // transfer ownership of external memory object from application to Vulkan
-        CLBufferVk &vkMem = clMem->getImpl<CLBufferVk>();
-        ANGLE_TRY(vkMem.acquireExternal());
+        // We have already imported the memory, beyond the error checking we have nothing else to do
+        // for now
     }
     ANGLE_TRY(createEvent(eventCreateFunc, cl::ExecutionStatus::Complete));
 
@@ -1503,23 +1502,8 @@ angle::Result CLCommandQueueVk::enqueueReleaseExternalMemObjectsKHR(
         ASSERT(extMemObjHandleType == CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR ||
                extMemObjHandleType == CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_FD_KHR);
 
-        VkExternalMemoryHandleTypeFlagBits vkExtMemoryHandleType =
-            (extMemObjHandleType == CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR)
-                ? VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT
-                : VK_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_FD_BIT;
-
-        // transfer ownership of external memory object from Vulkan to back to the application
-        CLBufferVk &vkMem               = clMem->getImpl<CLBufferVk>();
-        VkMemoryGetFdInfoKHR createInfo = {};
-        createInfo.sType                = VK_STRUCTURE_TYPE_MEMORY_GET_FD_INFO_KHR;
-        createInfo.memory               = vkMem.getBuffer().getDeviceMemory();
-        createInfo.handleType           = vkExtMemoryHandleType;
-        int sharedBufferFD              = -1;
-        VkResult result =
-            vkGetMemoryFdKHR(mContext->getRenderer()->getDevice(), &createInfo, &sharedBufferFD);
-        ASSERT(result == VK_SUCCESS);
-        ASSERT(sharedBufferFD >= 0);
-        ANGLE_TRY(vkMem.releaseExternal());
+        // At this point, there are no more pending ops on this memory from OpenCL side, nothing
+        // else to do for now.
     }
     ANGLE_TRY(createEvent(eventCreateFunc, cl::ExecutionStatus::Complete));
     return angle::Result::Continue;
