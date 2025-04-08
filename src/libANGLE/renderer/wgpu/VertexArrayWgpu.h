@@ -136,6 +136,17 @@ class VertexArrayWgpu : public VertexArrayImpl
                                         const uint8_t *srcIndexData,
                                         std::vector<BufferCopy> &stagingUploads);
 
+    angle::Result streamIndicesTriangleFan(ContextWgpu *context,
+                                           gl::DrawElementsType sourceDrawElementsTypeOrInvalid,
+                                           gl::DrawElementsType destDrawElementsTypeOrInvalid,
+                                           GLsizei count,
+                                           const uint8_t *srcIndexData,
+                                           uint8_t *stagingData,
+                                           size_t destIndexBufferSize,
+                                           std::optional<gl::IndexRange> indexRange,
+                                           size_t &currentStagingDataPosition,
+                                           std::vector<BufferCopy> &stagingUploads);
+
     angle::Result streamIndicesDefault(ContextWgpu *contextWgpu,
                                        gl::DrawElementsType sourceDrawElementsTypeOrInvalid,
                                        gl::DrawElementsType destDrawElementsTypeOrInvalid,

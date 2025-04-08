@@ -274,7 +274,6 @@ angle::Result ContextWgpu::drawElements(const gl::Context *context,
 {
     uint32_t firstVertex = 0;
     uint32_t indexCount  = static_cast<uint32_t>(count);
-
     ANGLE_TRY(setupDraw(context, mode, 0, count, 1, type, indices, 0, &firstVertex, &indexCount));
     mCommandBuffer.drawIndexed(indexCount, 1, firstVertex, 0, 0);
     return angle::Result::Continue;
@@ -305,11 +304,6 @@ angle::Result ContextWgpu::drawElementsInstanced(const gl::Context *context,
 {
     uint32_t firstVertex = 0;
     uint32_t indexCount  = static_cast<uint32_t>(count);
-    if (mode == gl::PrimitiveMode::TriangleFan)
-    {
-        UNIMPLEMENTED();
-        return angle::Result::Continue;
-    }
 
     ANGLE_TRY(
         setupDraw(context, mode, 0, count, instances, type, indices, 0, &firstVertex, &indexCount));
@@ -327,12 +321,6 @@ angle::Result ContextWgpu::drawElementsInstancedBaseVertex(const gl::Context *co
 {
     uint32_t firstVertex = 0;
     uint32_t indexCount  = static_cast<uint32_t>(count);
-    if (mode == gl::PrimitiveMode::TriangleFan)
-    {
-        UNIMPLEMENTED();
-        return angle::Result::Continue;
-    }
-
     ANGLE_TRY(setupDraw(context, mode, 0, count, instances, type, indices, baseVertex, &firstVertex,
                         &indexCount));
     mCommandBuffer.drawIndexed(indexCount, static_cast<uint32_t>(instances), firstVertex,
@@ -351,11 +339,6 @@ angle::Result ContextWgpu::drawElementsInstancedBaseVertexBaseInstance(const gl:
 {
     uint32_t firstVertex = 0;
     uint32_t indexCount  = static_cast<uint32_t>(count);
-    if (mode == gl::PrimitiveMode::TriangleFan)
-    {
-        UNIMPLEMENTED();
-        return angle::Result::Continue;
-    }
 
     ANGLE_TRY(setupDraw(context, mode, 0, count, instances, type, indices, baseVertex, &firstVertex,
                         &indexCount));
@@ -1046,7 +1029,7 @@ angle::Result ContextWgpu::setupDraw(const gl::Context *context,
                                      uint32_t *indexCountOut)
 {
     gl::DrawElementsType dstDndexTypeOrInvalid = indexTypeOrInvalid;
-    if (mode == gl::PrimitiveMode::LineLoop &&
+    if ((mode == gl::PrimitiveMode::LineLoop || mode == gl::PrimitiveMode::TriangleFan) &&
         dstDndexTypeOrInvalid == gl::DrawElementsType::InvalidEnum)
     {
         if (vertexOrIndexCount >= std::numeric_limits<unsigned short>::max())
