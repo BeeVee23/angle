@@ -22,6 +22,72 @@
       },
       "revId": "ac1b0cce689e5a4538578b0b83206bc41d5f7183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91f1d66_f09bb955",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-04-08T05:06:33Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "680d2a11_e7834daa",
+      "range": {
+        "startLine": 746,
+        "startChar": 0,
+        "endLine": 747,
+        "endChar": 100
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "853f8efd_89a1fa3a",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+              "range": {
+                "startLine": 746,
+                "startChar": 0,
+                "endLine": 747,
+                "endChar": 100
+              },
+              "replacement": "    const bool overlapRow   \u003d rowLengthPixels \u003c static_cast\u003cuint32_t\u003e(area.width);\n    const bool overlapImage \u003d imageHeightPixels \u003c static_cast\u003cuint32_t\u003e(area.height);"
+            }
+          ]
+        }
+      ],
+      "revId": "ac1b0cce689e5a4538578b0b83206bc41d5f7183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2043a799_00b1c39a",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-04-08T05:06:33Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "680d2a11_e7834daa",
+      "range": {
+        "startLine": 746,
+        "startChar": 0,
+        "endLine": 747,
+        "endChar": 100
+      },
+      "revId": "ac1b0cce689e5a4538578b0b83206bc41d5f7183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
