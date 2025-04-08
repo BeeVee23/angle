@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d0ee3d_800ddc95",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-08T04:12:00Z",
+      "side": 1,
+      "message": "👍 Change looks reasonable now 😊",
+      "parentUuid": "5643e277_b34fced5",
+      "revId": "82b3398c967dffe2a1a97a85cc52a1a539088613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00c79ce7_7fd7a9bc",
