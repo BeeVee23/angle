@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19a0380_f17af2a3",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-04-08T21:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93990e21_13e78b7e",
+      "revId": "835653d3afd07670c33effb3c36108ccf53ae1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99a66831_cf5f5685",
@@ -181,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec71699_39a29f0f",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-04-08T21:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99a66831_cf5f5685",
+      "range": {
+        "startLine": 652,
+        "startChar": 12,
+        "endLine": 652,
+        "endChar": 52
+      },
+      "revId": "835653d3afd07670c33effb3c36108ccf53ae1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "141bff4d_c286ed14",
@@ -228,6 +270,30 @@
           ]
         }
       ],
+      "revId": "835653d3afd07670c33effb3c36108ccf53ae1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc6a920_bc96d8b0",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-04-08T21:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "141bff4d_c286ed14",
+      "range": {
+        "startLine": 829,
+        "startChar": 31,
+        "endLine": 831,
+        "endChar": 70
+      },
       "revId": "835653d3afd07670c33effb3c36108ccf53ae1df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
