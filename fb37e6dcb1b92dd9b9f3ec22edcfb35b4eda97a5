@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4869d0_09a93fb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-04-08T12:13:31Z",
+      "side": 1,
+      "message": "nit, for clarity -\n\n```\nVulkan: Add assert to check only clear is staged on swapchain image\n\n... when optimizing for swap after clear\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 67
+      },
+      "revId": "fb37e6dcb1b92dd9b9f3ec22edcfb35b4eda97a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7b442cd2_436fe78c",
