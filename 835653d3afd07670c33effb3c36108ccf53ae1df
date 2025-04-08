@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926fbea0_e5ce6f7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-08T20:54:55Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "835653d3afd07670c33effb3c36108ccf53ae1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7195ee_11c462fa",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-08T20:54:55Z",
+      "side": 1,
+      "message": "This is for 2d arrays as cube maps?",
+      "range": {
+        "startLine": 412,
+        "startChar": 3,
+        "endLine": 412,
+        "endChar": 70
+      },
+      "revId": "835653d3afd07670c33effb3c36108ccf53ae1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93990e21_13e78b7e",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-08T20:54:55Z",
+      "side": 1,
+      "message": "How about a default case with UNIMPLEMENTED + return error?",
+      "fixSuggestions": [
+        {
+          "fixId": "7db8cb12_87aac99b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+              "range": {
+                "startLine": 428,
+                "startChar": 0,
+                "endLine": 428,
+                "endChar": 0
+              },
+              "replacement": "            default:\n                UNIMPLEMENTED();\n                return angle::Result::Stop;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "835653d3afd07670c33effb3c36108ccf53ae1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a66831_cf5f5685",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-08T20:54:55Z",
+      "side": 1,
+      "message": "nit: can you update this function to just return the enums directly?",
+      "range": {
+        "startLine": 652,
+        "startChar": 12,
+        "endLine": 652,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ef054de1_4a2eeb95",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+              "range": {
+                "startLine": 639,
+                "startChar": 0,
+                "endLine": 640,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+              "range": {
+                "startLine": 652,
+                "startChar": 0,
+                "endLine": 654,
+                "endChar": 0
+              },
+              "replacement": "            return wgpu::TextureDimension::e2D;\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+              "range": {
+                "startLine": 656,
+                "startChar": 0,
+                "endLine": 658,
+                "endChar": 0
+              },
+              "replacement": "            return wgpu::TextureDimension::e3D;\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+              "range": {
+                "startLine": 659,
+                "startChar": 0,
+                "endLine": 660,
+                "endChar": 0
+              },
+              "replacement": "            return wgpu::TextureDimension::Undefined;\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+              "range": {
+                "startLine": 661,
+                "startChar": 0,
+                "endLine": 662,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "835653d3afd07670c33effb3c36108ccf53ae1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141bff4d_c286ed14",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-08T20:54:55Z",
+      "side": 1,
+      "message": "Could you wrap this in a new function, GetSamplerCompareFunc?",
+      "range": {
+        "startLine": 829,
+        "startChar": 31,
+        "endLine": 831,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1fb2770b_f661ad5e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+              "range": {
+                "startLine": 694,
+                "startChar": 0,
+                "endLine": 694,
+                "endChar": 0
+              },
+              "replacement": "\nwgpu::CompareFunction GetSamplerCompareFunc(const gl::SamplerState *samplerState)\n{\n    return samplerState-\u003egetCompareMode() \u003d\u003d GL_COMPARE_REF_TO_TEXTURE\n               ? GetCompareFunc(samplerState-\u003egetCompareFunc(), /*testEnabled\u003d*/true)\n               : wgpu::CompareFunction::Undefined;\n}\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+              "range": {
+                "startLine": 829,
+                "startChar": 0,
+                "endLine": 832,
+                "endChar": 0
+              },
+              "replacement": "    samplerDesc.compare      \u003d GetSamplerCompareFunc(samplerState);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "835653d3afd07670c33effb3c36108ccf53ae1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
