@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a633a9_67b1ee2e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3026,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-08T02:18:26Z",
+      "side": 1,
+      "message": "Updates _are_ 😊\n\n```suggestion\n    bool areStagedUpdatesClearOnly();\n```",
+      "revId": "9f850e0a2c356899eed5dab04d628b688e09bd9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
