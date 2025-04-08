@@ -318,12 +318,14 @@ bool ValidateProgramResourceIndex(const Program *programObject,
     }
 }
 
+template <typename ParamType>
 bool ValidateProgramUniformBase(const Context *context,
                                 angle::EntryPoint entryPoint,
                                 GLenum valueType,
                                 ShaderProgramID program,
                                 UniformLocation location,
-                                GLsizei count)
+                                GLsizei count,
+                                const ParamType *value)
 {
     Program *programObject = GetValidProgram(context, entryPoint, program);
     if (programObject == nullptr)
@@ -342,8 +344,30 @@ bool ValidateProgramUniformBase(const Context *context,
     {
         return true;  // no-op
     }
-    return ValidateUniformValue(context, entryPoint, valueType, uniform->getType());
+    return ValidateUniformValue(context, entryPoint, valueType, uniform->getType(), value);
 }
+
+template bool ValidateProgramUniformBase(const Context *,
+                                         angle::EntryPoint,
+                                         GLenum,
+                                         ShaderProgramID,
+                                         UniformLocation,
+                                         GLsizei,
+                                         const GLfloat *);
+template bool ValidateProgramUniformBase(const Context *,
+                                         angle::EntryPoint,
+                                         GLenum,
+                                         ShaderProgramID,
+                                         UniformLocation,
+                                         GLsizei,
+                                         const GLint *);
+template bool ValidateProgramUniformBase(const Context *,
+                                         angle::EntryPoint,
+                                         GLenum,
+                                         ShaderProgramID,
+                                         UniformLocation,
+                                         GLsizei,
+                                         const GLuint *);
 
 bool ValidateProgramUniformMatrixBase(const Context *context,
                                       angle::EntryPoint entryPoint,
@@ -793,7 +817,8 @@ bool ValidateProgramUniform2ivBase(const Context *context,
                                    GLsizei count,
                                    const GLint *value)
 {
-    return ValidateProgramUniformBase(context, entryPoint, GL_INT_VEC2, program, location, count);
+    return ValidateProgramUniformBase(context, entryPoint, GL_INT_VEC2, program, location, count,
+                                      value);
 }
 
 bool ValidateProgramUniform3ivBase(const Context *context,
@@ -803,7 +828,8 @@ bool ValidateProgramUniform3ivBase(const Context *context,
                                    GLsizei count,
                                    const GLint *value)
 {
-    return ValidateProgramUniformBase(context, entryPoint, GL_INT_VEC3, program, location, count);
+    return ValidateProgramUniformBase(context, entryPoint, GL_INT_VEC3, program, location, count,
+                                      value);
 }
 
 bool ValidateProgramUniform4ivBase(const Context *context,
@@ -813,7 +839,8 @@ bool ValidateProgramUniform4ivBase(const Context *context,
                                    GLsizei count,
                                    const GLint *value)
 {
-    return ValidateProgramUniformBase(context, entryPoint, GL_INT_VEC4, program, location, count);
+    return ValidateProgramUniformBase(context, entryPoint, GL_INT_VEC4, program, location, count,
+                                      value);
 }
 
 bool ValidateProgramUniform1uivBase(const Context *context,
@@ -824,7 +851,7 @@ bool ValidateProgramUniform1uivBase(const Context *context,
                                     const GLuint *value)
 {
     return ValidateProgramUniformBase(context, entryPoint, GL_UNSIGNED_INT, program, location,
-                                      count);
+                                      count, value);
 }
 
 bool ValidateProgramUniform2uivBase(const Context *context,
@@ -835,7 +862,7 @@ bool ValidateProgramUniform2uivBase(const Context *context,
                                     const GLuint *value)
 {
     return ValidateProgramUniformBase(context, entryPoint, GL_UNSIGNED_INT_VEC2, program, location,
-                                      count);
+                                      count, value);
 }
 
 bool ValidateProgramUniform3uivBase(const Context *context,
@@ -846,7 +873,7 @@ bool ValidateProgramUniform3uivBase(const Context *context,
                                     const GLuint *value)
 {
     return ValidateProgramUniformBase(context, entryPoint, GL_UNSIGNED_INT_VEC3, program, location,
-                                      count);
+                                      count, value);
 }
 
 bool ValidateProgramUniform4uivBase(const Context *context,
@@ -857,7 +884,7 @@ bool ValidateProgramUniform4uivBase(const Context *context,
                                     const GLuint *value)
 {
     return ValidateProgramUniformBase(context, entryPoint, GL_UNSIGNED_INT_VEC4, program, location,
-                                      count);
+                                      count, value);
 }
 
 bool ValidateProgramUniform1fvBase(const Context *context,
@@ -867,7 +894,8 @@ bool ValidateProgramUniform1fvBase(const Context *context,
                                    GLsizei count,
                                    const GLfloat *value)
 {
-    return ValidateProgramUniformBase(context, entryPoint, GL_FLOAT, program, location, count);
+    return ValidateProgramUniformBase(context, entryPoint, GL_FLOAT, program, location, count,
+                                      value);
 }
 
 bool ValidateProgramUniform2fvBase(const Context *context,
@@ -877,7 +905,8 @@ bool ValidateProgramUniform2fvBase(const Context *context,
                                    GLsizei count,
                                    const GLfloat *value)
 {
-    return ValidateProgramUniformBase(context, entryPoint, GL_FLOAT_VEC2, program, location, count);
+    return ValidateProgramUniformBase(context, entryPoint, GL_FLOAT_VEC2, program, location, count,
+                                      value);
 }
 
 bool ValidateProgramUniform3fvBase(const Context *context,
@@ -887,7 +916,8 @@ bool ValidateProgramUniform3fvBase(const Context *context,
                                    GLsizei count,
                                    const GLfloat *value)
 {
-    return ValidateProgramUniformBase(context, entryPoint, GL_FLOAT_VEC3, program, location, count);
+    return ValidateProgramUniformBase(context, entryPoint, GL_FLOAT_VEC3, program, location, count,
+                                      value);
 }
 
 bool ValidateProgramUniform4fvBase(const Context *context,
@@ -897,7 +927,8 @@ bool ValidateProgramUniform4fvBase(const Context *context,
                                    GLsizei count,
                                    const GLfloat *value)
 {
-    return ValidateProgramUniformBase(context, entryPoint, GL_FLOAT_VEC4, program, location, count);
+    return ValidateProgramUniformBase(context, entryPoint, GL_FLOAT_VEC4, program, location, count,
+                                      value);
 }
 
 bool ValidateProgramUniformMatrix2fvBase(const Context *context,

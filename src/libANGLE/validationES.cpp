@@ -2967,11 +2967,13 @@ bool ValidateUniformMatrixValue(const Context *context,
     return false;
 }
 
+template <typename ParamType>
 bool ValidateUniform(const Context *context,
                      angle::EntryPoint entryPoint,
                      GLenum valueType,
                      UniformLocation location,
-                     GLsizei count)
+                     GLsizei count,
+                     const ParamType *value)
 {
     const LinkedUniform *uniform = nullptr;
     Program *programObject       = context->getActiveLinkedProgram();
@@ -2984,8 +2986,26 @@ bool ValidateUniform(const Context *context,
     {
         return true;  // no-op
     }
-    return ValidateUniformValue(context, entryPoint, valueType, uniform->getType());
+    return ValidateUniformValue(context, entryPoint, valueType, uniform->getType(), value);
 }
+template bool ValidateUniform(const Context *,
+                              angle::EntryPoint,
+                              GLenum,
+                              UniformLocation,
+                              GLsizei,
+                              const GLfloat *);
+template bool ValidateUniform(const Context *,
+                              angle::EntryPoint,
+                              GLenum,
+                              UniformLocation,
+                              GLsizei,
+                              const GLint *);
+template bool ValidateUniform(const Context *,
+                              angle::EntryPoint,
+                              GLenum,
+                              UniformLocation,
+                              GLsizei,
+                              const GLuint *);
 
 bool ValidateUniform1iv(const Context *context,
                         angle::EntryPoint entryPoint,

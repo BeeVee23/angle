@@ -86,11 +86,13 @@ bool ValidateFramebufferTextureMultiviewLevelAndFormat(const Context *context,
     return true;
 }
 
+template <typename ParamType>
 bool ValidateUniformES3(const Context *context,
                         angle::EntryPoint entryPoint,
                         GLenum uniformType,
                         UniformLocation location,
-                        GLint count)
+                        GLint count,
+                        const ParamType *value)
 {
     if (context->getClientMajorVersion() < 3)
     {
@@ -98,8 +100,27 @@ bool ValidateUniformES3(const Context *context,
         return false;
     }
 
-    return ValidateUniform(context, entryPoint, uniformType, location, count);
+    return ValidateUniform(context, entryPoint, uniformType, location, count, value);
 }
+
+template bool ValidateUniformES3(const Context *context,
+                                 angle::EntryPoint entryPoint,
+                                 GLenum uniformType,
+                                 UniformLocation location,
+                                 GLint count,
+                                 const GLfloat *);
+template bool ValidateUniformES3(const Context *,
+                                 angle::EntryPoint,
+                                 GLenum,
+                                 UniformLocation,
+                                 GLint,
+                                 const GLint *);
+template bool ValidateUniformES3(const Context *,
+                                 angle::EntryPoint,
+                                 GLenum,
+                                 UniformLocation,
+                                 GLint,
+                                 const GLuint *);
 
 bool ValidateUniformMatrixES3(const Context *context,
                               angle::EntryPoint entryPoint,
@@ -4084,7 +4105,7 @@ bool ValidateUniform1ui(const Context *context,
                         UniformLocation location,
                         GLuint v0)
 {
-    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT, location, 1);
+    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT, location, 1, &v0);
 }
 
 bool ValidateUniform2ui(const Context *context,
@@ -4093,7 +4114,8 @@ bool ValidateUniform2ui(const Context *context,
                         GLuint v0,
                         GLuint v1)
 {
-    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC2, location, 1);
+    const GLuint value[2] = {v0, v1};
+    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC2, location, 1, value);
 }
 
 bool ValidateUniform3ui(const Context *context,
@@ -4103,7 +4125,8 @@ bool ValidateUniform3ui(const Context *context,
                         GLuint v1,
                         GLuint v2)
 {
-    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC3, location, 1);
+    const GLuint value[3] = {v0, v1, v2};
+    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC3, location, 1, value);
 }
 
 bool ValidateUniform4ui(const Context *context,
@@ -4114,7 +4137,8 @@ bool ValidateUniform4ui(const Context *context,
                         GLuint v2,
                         GLuint v3)
 {
-    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC4, location, 1);
+    const GLuint value[4] = {v0, v1, v2, v3};
+    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC4, location, 1, value);
 }
 
 bool ValidateUniform1uiv(const Context *context,
@@ -4123,7 +4147,7 @@ bool ValidateUniform1uiv(const Context *context,
                          GLsizei count,
                          const GLuint *value)
 {
-    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT, location, count);
+    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT, location, count, value);
 }
 
 bool ValidateUniform2uiv(const Context *context,
@@ -4132,7 +4156,7 @@ bool ValidateUniform2uiv(const Context *context,
                          GLsizei count,
                          const GLuint *value)
 {
-    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC2, location, count);
+    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC2, location, count, value);
 }
 
 bool ValidateUniform3uiv(const Context *context,
@@ -4141,7 +4165,7 @@ bool ValidateUniform3uiv(const Context *context,
                          GLsizei count,
                          const GLuint *value)
 {
-    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC3, location, count);
+    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC3, location, count, value);
 }
 
 bool ValidateUniform4uiv(const Context *context,
@@ -4150,7 +4174,7 @@ bool ValidateUniform4uiv(const Context *context,
                          GLsizei count,
                          const GLuint *value)
 {
-    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC4, location, count);
+    return ValidateUniformES3(context, entryPoint, GL_UNSIGNED_INT_VEC4, location, count, value);
 }
 
 bool ValidateIsQuery(const Context *context, angle::EntryPoint entryPoint, QueryID id)
@@ -4554,6 +4578,11 @@ bool ValidateGetFragDataLocation(const Context *context,
         return false;
     }
 
+    if (name == nullptr)
+    {
+        return false;
+    }
+
     return true;
 }
 
@@ -4714,6 +4743,12 @@ bool ValidateGetActiveUniformBlockName(const Context *context,
     if (uniformBlockIndex.value >= programObject->getExecutable().getUniformBlocks().size())
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kIndexExceedsMaxActiveUniformBlock);
+        return false;
+    }
+
+    if (uniformBlockName == nullptr)
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kUniformBlockNameNull);
         return false;
     }
 

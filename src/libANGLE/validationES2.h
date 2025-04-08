@@ -29,7 +29,7 @@ ANGLE_INLINE bool ValidateUniform1f(const Context *context,
                                     UniformLocation location,
                                     GLfloat x)
 {
-    return ValidateUniform(context, entryPoint, GL_FLOAT, location, 1);
+    return ValidateUniform(context, entryPoint, GL_FLOAT, location, 1, &x);
 }
 
 ANGLE_INLINE bool ValidateUniform1fv(const Context *context,
@@ -38,7 +38,7 @@ ANGLE_INLINE bool ValidateUniform1fv(const Context *context,
                                      GLsizei count,
                                      const GLfloat *v)
 {
-    return ValidateUniform(context, entryPoint, GL_FLOAT, location, count);
+    return ValidateUniform(context, entryPoint, GL_FLOAT, location, count, v);
 }
 
 ANGLE_INLINE bool ValidateUniform1i(const Context *context,
@@ -55,7 +55,8 @@ ANGLE_INLINE bool ValidateUniform2f(const Context *context,
                                     GLfloat x,
                                     GLfloat y)
 {
-    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC2, location, 1);
+    const GLfloat value[2] = {x, y};
+    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC2, location, 1, value);
 }
 
 ANGLE_INLINE bool ValidateUniform2fv(const Context *context,
@@ -64,7 +65,7 @@ ANGLE_INLINE bool ValidateUniform2fv(const Context *context,
                                      GLsizei count,
                                      const GLfloat *v)
 {
-    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC2, location, count);
+    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC2, location, count, v);
 }
 
 ANGLE_INLINE bool ValidateUniform2i(const Context *context,
@@ -73,7 +74,8 @@ ANGLE_INLINE bool ValidateUniform2i(const Context *context,
                                     GLint x,
                                     GLint y)
 {
-    return ValidateUniform(context, entryPoint, GL_INT_VEC2, location, 1);
+    const GLint value[2] = {x, y};
+    return ValidateUniform(context, entryPoint, GL_INT_VEC2, location, 1, value);
 }
 
 ANGLE_INLINE bool ValidateUniform2iv(const Context *context,
@@ -82,7 +84,7 @@ ANGLE_INLINE bool ValidateUniform2iv(const Context *context,
                                      GLsizei count,
                                      const GLint *v)
 {
-    return ValidateUniform(context, entryPoint, GL_INT_VEC2, location, count);
+    return ValidateUniform(context, entryPoint, GL_INT_VEC2, location, count, v);
 }
 
 ANGLE_INLINE bool ValidateUniform3f(const Context *context,
@@ -92,16 +94,17 @@ ANGLE_INLINE bool ValidateUniform3f(const Context *context,
                                     GLfloat y,
                                     GLfloat z)
 {
-    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC3, location, 1);
+    const GLfloat value[3] = {x, y, z};
+    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC3, location, 1, value);
 }
 
 ANGLE_INLINE bool ValidateUniform3fv(const Context *context,
                                      angle::EntryPoint entryPoint,
                                      UniformLocation location,
                                      GLsizei count,
-                                     const GLfloat *v)
+                                     const GLfloat *value)
 {
-    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC3, location, count);
+    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC3, location, count, value);
 }
 
 ANGLE_INLINE bool ValidateUniform3i(const Context *context,
@@ -111,16 +114,17 @@ ANGLE_INLINE bool ValidateUniform3i(const Context *context,
                                     GLint y,
                                     GLint z)
 {
-    return ValidateUniform(context, entryPoint, GL_INT_VEC3, location, 1);
+    const GLint value[3] = {x, y, z};
+    return ValidateUniform(context, entryPoint, GL_INT_VEC3, location, 1, value);
 }
 
 ANGLE_INLINE bool ValidateUniform3iv(const Context *context,
                                      angle::EntryPoint entryPoint,
                                      UniformLocation location,
                                      GLsizei count,
-                                     const GLint *v)
+                                     const GLint *value)
 {
-    return ValidateUniform(context, entryPoint, GL_INT_VEC3, location, count);
+    return ValidateUniform(context, entryPoint, GL_INT_VEC3, location, count, value);
 }
 
 ANGLE_INLINE bool ValidateUniform4f(const Context *context,
@@ -131,7 +135,8 @@ ANGLE_INLINE bool ValidateUniform4f(const Context *context,
                                     GLfloat z,
                                     GLfloat w)
 {
-    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC4, location, 1);
+    const GLfloat value[4] = {x, y, z, w};
+    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC4, location, 1, value);
 }
 
 ANGLE_INLINE bool ValidateUniform4fv(const Context *context,
@@ -140,7 +145,7 @@ ANGLE_INLINE bool ValidateUniform4fv(const Context *context,
                                      GLsizei count,
                                      const GLfloat *v)
 {
-    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC4, location, count);
+    return ValidateUniform(context, entryPoint, GL_FLOAT_VEC4, location, count, v);
 }
 
 ANGLE_INLINE bool ValidateUniform4i(const Context *context,
@@ -151,16 +156,17 @@ ANGLE_INLINE bool ValidateUniform4i(const Context *context,
                                     GLint z,
                                     GLint w)
 {
-    return ValidateUniform(context, entryPoint, GL_INT_VEC4, location, 1);
+    const GLint value[4] = {x, y, z, w};
+    return ValidateUniform(context, entryPoint, GL_INT_VEC4, location, 1, value);
 }
 
 ANGLE_INLINE bool ValidateUniform4iv(const Context *context,
                                      angle::EntryPoint entryPoint,
                                      UniformLocation location,
                                      GLsizei count,
-                                     const GLint *v)
+                                     const GLint *value)
 {
-    return ValidateUniform(context, entryPoint, GL_INT_VEC4, location, count);
+    return ValidateUniform(context, entryPoint, GL_INT_VEC4, location, count, value);
 }
 
 ANGLE_INLINE bool ValidateUniformMatrix2fv(const Context *context,

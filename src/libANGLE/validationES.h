@@ -389,11 +389,19 @@ bool ValidateUniform1ivValue(const Context *context,
                              GLsizei count,
                              const GLint *value);
 
+template <typename ParamType>
 ANGLE_INLINE bool ValidateUniformValue(const Context *context,
                                        angle::EntryPoint entryPoint,
                                        GLenum valueType,
-                                       GLenum uniformType)
+                                       GLenum uniformType,
+                                       const ParamType *value)
 {
+    if (value == nullptr)
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, err::kSamplerUniformValueNULL);
+        return false;
+    }
+
     // Check that the value type is compatible with uniform type.
     // Do the cheaper test first, for a little extra speed.
     if (ANGLE_UNLIKELY(valueType != uniformType) &&
@@ -402,18 +410,37 @@ ANGLE_INLINE bool ValidateUniformValue(const Context *context,
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, err::kUniformSizeMismatch);
         return false;
     }
+
     return true;
 }
+
+template bool ValidateUniformValue(const Context *,
+                                   angle::EntryPoint,
+                                   GLenum,
+                                   GLenum,
+                                   const GLfloat *);
+template bool ValidateUniformValue(const Context *,
+                                   angle::EntryPoint,
+                                   GLenum,
+                                   GLenum,
+                                   const GLint *);
+template bool ValidateUniformValue(const Context *,
+                                   angle::EntryPoint,
+                                   GLenum,
+                                   GLenum,
+                                   const GLuint *);
 
 bool ValidateUniformMatrixValue(const Context *context,
                                 angle::EntryPoint entryPoint,
                                 GLenum valueType,
                                 GLenum uniformType);
+template <typename ParamType>
 bool ValidateUniform(const Context *context,
                      angle::EntryPoint entryPoint,
                      GLenum uniformType,
                      UniformLocation location,
-                     GLsizei count);
+                     GLsizei count,
+                     const ParamType *value);
 bool ValidateUniformMatrix(const Context *context,
                            angle::EntryPoint entryPoint,
                            GLenum matrixType,
