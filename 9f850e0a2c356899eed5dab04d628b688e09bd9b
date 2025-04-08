@@ -16,6 +16,24 @@
       "message": "Updates _are_ 😊\n\n```suggestion\n    bool areStagedUpdatesClearOnly();\n```",
       "revId": "9f850e0a2c356899eed5dab04d628b688e09bd9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2e1699_cfb625ab",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3026,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-08T04:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47a633a9_67b1ee2e",
+      "revId": "9f850e0a2c356899eed5dab04d628b688e09bd9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
