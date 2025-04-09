@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b1d0b7_a4fb5ce4",
+        "filename": "infra/specs/angle.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-09T13:37:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t matter for our tests, but this is likely incorrect.",
+      "range": {
+        "startLine": 628,
+        "startChar": 26,
+        "endLine": 628,
+        "endChar": 42
+      },
+      "revId": "ef310c12dc5b0ede75fb918a009d92de07b23764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
