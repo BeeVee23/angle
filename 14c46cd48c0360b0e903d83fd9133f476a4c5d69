@@ -34,6 +34,24 @@
       "parentUuid": "611ae3b3_f54c857d",
       "revId": "14c46cd48c0360b0e903d83fd9133f476a4c5d69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde62583_8e5b433e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000050
+      },
+      "writtenOn": "2025-04-09T02:02:51Z",
+      "side": 1,
+      "message": "Is it possible to test it? Can we emulate the driver behavior with end2end test? Only some driver will return -1 fd for this case.",
+      "parentUuid": "3f2e7de5_301636de",
+      "revId": "14c46cd48c0360b0e903d83fd9133f476a4c5d69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
