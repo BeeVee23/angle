@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99de5fed_e175ea13",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 4071,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-09T15:52:44Z",
+      "side": 1,
+      "message": "Can you think of other extensions that should be disabled when we\u0027re doing passthrough shaders? The GLES backend works around a bunch of bugs but I don\u0027t think many extensions are fully emulated.",
+      "range": {
+        "startLine": 4069,
+        "startChar": 0,
+        "endLine": 4071,
+        "endChar": 73
+      },
+      "revId": "a2b44c24ef65a5617bed1410e4ccce0084a33b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
