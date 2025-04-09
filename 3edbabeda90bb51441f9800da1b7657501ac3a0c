@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcf8c8b_6a8ef5bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-09T17:58:04Z",
+      "side": 1,
+      "message": "LGTM, though FWIW ANGLE doesn\u0027t support Vulkan 1.0.",
+      "revId": "3edbabeda90bb51441f9800da1b7657501ac3a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
