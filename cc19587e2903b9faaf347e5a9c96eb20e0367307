@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "752eadbc_9d43bcd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3732957
+      },
+      "writtenOn": "2025-04-09T16:33:19Z",
+      "side": 1,
+      "message": "6439508: [arm64] Allow enabling the simulator for arm64 builds. | https://chromium-review.googlesource.com/c/v8/v8/+/6439508",
+      "revId": "cc19587e2903b9faaf347e5a9c96eb20e0367307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
