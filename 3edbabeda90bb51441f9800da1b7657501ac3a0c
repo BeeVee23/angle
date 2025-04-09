@@ -16,6 +16,24 @@
       "message": "LGTM, though FWIW ANGLE doesn\u0027t support Vulkan 1.0.",
       "revId": "3edbabeda90bb51441f9800da1b7657501ac3a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdebe47c_072eeab6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-09T18:09:05Z",
+      "side": 1,
+      "message": "Apparently on an old device used in Chromium CI, we get this error:\n\n```\nE vulkan  : invalid vkGetInstanceProcAddr(VK_NULL_HANDLE, \"vkEnumerateInstanceVersion\") call\n```\n\nWhich causes tests to fail.\n\nHope this change fixes the problem.",
+      "parentUuid": "2dcf8c8b_6a8ef5bd",
+      "revId": "3edbabeda90bb51441f9800da1b7657501ac3a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
