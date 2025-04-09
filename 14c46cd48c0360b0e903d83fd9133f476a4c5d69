@@ -70,6 +70,24 @@
       "parentUuid": "dde62583_8e5b433e",
       "revId": "14c46cd48c0360b0e903d83fd9133f476a4c5d69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "828d61e3_a8f2724d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000050
+      },
+      "writtenOn": "2025-04-09T19:57:07Z",
+      "side": 1,
+      "message": "In that case, I believe the existing tests should convery it.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/egl_tests/EGLSyncTest.cpp;l\u003d347-370?q\u003deglDupNativeFenceFDANDROID\u0026ss\u003dchromium%2Fchromium%2Fsrc:third_party%2Fangle%2Fsrc%2Ftests%2F",
+      "parentUuid": "a5de4e7a_f0e87955",
+      "revId": "14c46cd48c0360b0e903d83fd9133f476a4c5d69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
