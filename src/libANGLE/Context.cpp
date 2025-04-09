@@ -1682,8 +1682,8 @@ void Context::getQueryiv(QueryType target, GLenum pname, GLint *params)
                     params[0] = getCaps().queryCounterBitsTimestamp;
                     break;
                 default:
-                    UNREACHABLE();
-                    params[0] = 0;
+                    /* Query values are stored as 32 bits */
+                    params[0] = 32;
                     break;
             }
             break;
