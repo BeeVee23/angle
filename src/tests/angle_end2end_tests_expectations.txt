@@ -1276,6 +1276,8 @@ b/267953710 GALAXYS22 VULKAN : VulkanPerformanceCounterTest_ES31.ColorMaskedFram
 384799391 GALAXYS22 VULKAN : EGLContextSharingTestNoFixture.EglTerminateMultiThreaded/* = SKIP
 384799391 GALAXYS22 VULKAN : EGLContextSharingTestNoFixture.EglDestoryContextManyTimesSameContext/* = SKIP
 
+// Samsung Galaxy S24 (Xclipse)
+
 // Samsung Galaxy S23 crashes and failures (split from combined A23+S23 list):
 42266622 GALAXYS23 VULKAN : BlitFramebufferTest.BlitStencilScissoredScaled/* = SKIP
 42266622 GALAXYS23 VULKAN : BlitFramebufferTest.MultisampleStencil/* = SKIP
