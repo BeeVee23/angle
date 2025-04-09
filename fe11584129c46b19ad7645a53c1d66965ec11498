@@ -34,6 +34,24 @@
       "parentUuid": "015dcd0b_56fbaa69",
       "revId": "fe11584129c46b19ad7645a53c1d66965ec11498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31021d0_b03c96d6",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-09T14:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c241623a_e167c62e",
+      "revId": "fe11584129c46b19ad7645a53c1d66965ec11498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
