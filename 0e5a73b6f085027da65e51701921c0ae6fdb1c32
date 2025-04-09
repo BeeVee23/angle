@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a645706_e0e9e836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-04-09T08:54:54Z",
+      "side": 1,
+      "message": "Could you help to submit this patch? It seems that the auto-submit does not work. Thanks",
+      "revId": "0e5a73b6f085027da65e51701921c0ae6fdb1c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
