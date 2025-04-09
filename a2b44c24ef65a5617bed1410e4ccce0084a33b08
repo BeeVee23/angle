@@ -22,6 +22,30 @@
       },
       "revId": "a2b44c24ef65a5617bed1410e4ccce0084a33b08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b98616c_54ce6cdb",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 4071,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-09T16:01:40Z",
+      "side": 1,
+      "message": "`GL_EXT_clip_cull_distance` and `GL_NV_shader_noperspective_interpolation` are broken on QCOM without ANGLE workarounds: the former does not allow built-in redeclarations outside of interface blocks and the latter does not compile unless the shader version is at least `310 es`.",
+      "parentUuid": "99de5fed_e175ea13",
+      "range": {
+        "startLine": 4069,
+        "startChar": 0,
+        "endLine": 4071,
+        "endChar": 73
+      },
+      "revId": "a2b44c24ef65a5617bed1410e4ccce0084a33b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
