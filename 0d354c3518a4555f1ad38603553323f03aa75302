@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010e3711_d43cc1c9",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-09T15:40:30Z",
+      "side": 1,
+      "message": "nit: Typical ANGLE style uses pointers for outputs like this. Same nit for the other functions.",
+      "range": {
+        "startLine": 86,
+        "startChar": 29,
+        "endLine": 86,
+        "endChar": 30
+      },
+      "revId": "0d354c3518a4555f1ad38603553323f03aa75302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
