@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "badc163a_92a72ef7",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-10T11:43:51Z",
+      "side": 1,
+      "message": "The `GL_QUERY_COUNTER_BITS_EXT` pname must be rejected when `GL_EXT_disjoint_timer_query` is not supported regardless of the target.",
+      "range": {
+        "startLine": 2597,
+        "startChar": 0,
+        "endLine": 2599,
+        "endChar": 0
+      },
+      "revId": "d407c9ff20234f0547ecc640700c1d2737623198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
