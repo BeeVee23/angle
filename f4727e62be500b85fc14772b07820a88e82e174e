@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55588a2b_7aece580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-10T09:52:52Z",
+      "side": 1,
+      "message": "Failed tests without fix: https://chromium-review.googlesource.com/c/angle/angle/+/6440439/1?tab\u003dchecks",
+      "revId": "f4727e62be500b85fc14772b07820a88e82e174e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
