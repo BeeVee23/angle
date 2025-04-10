@@ -16,6 +16,24 @@
       "message": "Thanks Igor, is there a test that hits this? Do we have a syncval suppression in vk_renderer.cpp that can be removed after this?",
       "revId": "3ed663e4b004ed46e4e882ffcdb438a2c7fb768e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "869052ce_3baab7c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-10T13:02:54Z",
+      "side": 1,
+      "message": "\u003e Thanks Igor, is there a test that hits this?\n\nYes.\n\nFailed test here: https://chromium-review.googlesource.com/c/angle/angle/+/6440439/1?tab\u003dchecks\n\nHowever *currently* it requires swapchain recreate (using window resize). Unfortunately, because of this resize, \"win-trace\" failed in the patchset 3: https://chromium-review.googlesource.com/c/angle/angle/+/6440439/4?checksPatchset\u003d3\u0026tab\u003dchecks\n\nSo I reverted the changes in the test in the patchset 4.\n\nOriginally fail happened here: https://chromium-review.googlesource.com/c/angle/angle/+/6330136?checksPatchset\u003d8\u0026attempt\u003d2\u0026tab\u003dchecks\nThis is after I tried to remove `prepareSwapchainForAcquireNextImage()` from `WindowSurfaceVk::initializeImpl()` (in order to create swapchain lazily).\n\nIt is hard to reproduce VVL error since it is undefined behavior. Even this error was surprising: `VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT` after `VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT`.\n\nAfter I finish with the above, the problem will be reproduced again by the `BufferDataTestES3.DrawWithNotCallingBufferData/ES3_Vulkan_SwiftShader` test.\n\n\u003e Do we have a syncval suppression in vk_renderer.cpp that can be removed after this?\n\nNo. I do not think so.",
+      "parentUuid": "a9923da5_16aee8cf",
+      "revId": "3ed663e4b004ed46e4e882ffcdb438a2c7fb768e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
