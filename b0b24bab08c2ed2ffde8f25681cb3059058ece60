@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc05d31b_1cc8c06f",
+        "filename": "src/libANGLE/ErrorStrings.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-04-10T15:02:24Z",
+      "side": 1,
+      "message": "Nit: typo",
+      "range": {
+        "startLine": 643,
+        "startChar": 79,
+        "endLine": 643,
+        "endChar": 80
+      },
+      "revId": "b0b24bab08c2ed2ffde8f25681cb3059058ece60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc68759b_a8f0e631",
         "filename": "src/libANGLE/validationES.h",
         "patchSetId": 1
@@ -32,6 +55,47 @@
       "side": 1,
       "message": "Thanks for your reply. We added the null pointer checks mainly because in practical usage, customers might not strictly follow the spec, which could lead to a very poor user experience. We\u0027ve encountered similar cases before, so we hope to include such validations to prevent this kind of misuse and improve the robustness of the code.",
       "parentUuid": "dc68759b_a8f0e631",
+      "revId": "b0b24bab08c2ed2ffde8f25681cb3059058ece60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba31ab94_870a94a3",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-04-10T15:02:24Z",
+      "side": 1,
+      "message": "Makes sense but I added a comment in context.",
+      "parentUuid": "4e6081de_0a497164",
+      "revId": "b0b24bab08c2ed2ffde8f25681cb3059058ece60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef039a80_fb59350c",
+        "filename": "src/libANGLE/validationES2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1531247
+      },
+      "writtenOn": "2025-04-10T15:02:24Z",
+      "side": 1,
+      "message": "All of these are unnecessary as you\u0027re only adding a nullptr check to the validation which will never fail?\n\nNote this won\u0027t automatically get optimized away because ValidateUniform is usually a non-inlined function call, so this will be adding (small but) unnecessary overhead to the call.\n\nInstead I suggest adding a small ANGLE_INLINE function that checks the pointer only where it is needed such as `ValidateUniform2fv` below and using ANGLE_UNLIKELY for the failure branch like you can see in other places.\n\nAlso, it wouldn\u0027t always be \"sampler\" as the error message says, would it?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 36
+      },
       "revId": "b0b24bab08c2ed2ffde8f25681cb3059058ece60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
