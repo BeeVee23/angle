@@ -1338,6 +1338,10 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         }
         else
         {
+            if (attrib.pointer == nullptr)
+            {
+                continue;
+            }
             ASSERT(binding.getBuffer().get() == nullptr);
             size_t mergedAttribIdx      = mergedIndexes[attribIndex];
             const AttributeRange &range = mergeRanges[attribIndex];
