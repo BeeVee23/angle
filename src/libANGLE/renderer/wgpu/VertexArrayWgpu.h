@@ -26,8 +26,19 @@ enum class BufferType
 
 enum class IndexDataNeedsStreaming
 {
-    Yes,
-    No,
+    LineLoopStreaming,
+    TriangleFanStreaming,
+    NonEmulatedStreaming,
+    None,
+};
+
+struct BufferCopy
+{
+    uint64_t sourceOffset;
+    webgpu::BufferHelper *src;
+    webgpu::BufferHelper *dest;
+    uint64_t destOffset;
+    uint64_t size;
 };
 
 struct VertexBufferWithOffset
@@ -85,7 +96,6 @@ class VertexArrayWgpu : public VertexArrayImpl
         gl::PrimitiveMode mode,
         gl::DrawElementsType *destDrawElementsTypeOrInvalidOut);
 
-    // Calculates new index count for draw calls that need to be emulated.
     angle::Result calculateAdjustedIndexCount(gl::PrimitiveMode mode,
                                               bool primitiveRestartEnabled,
                                               gl::DrawElementsType destDrawElementsTypeOrInvalid,
@@ -93,15 +103,49 @@ class VertexArrayWgpu : public VertexArrayImpl
                                               const uint8_t *srcIndexData,
                                               GLsizei *adjustedCountOut);
 
-    angle::Result calculateStagingBufferSize(bool srcDestDrawElementsTypeEqual,
+    angle::Result calculateStagingBufferSize(ContextWgpu *contextWgpu,
+                                             bool srcDestDrawElementsTypeEqual,
                                              bool primitiveRestartEnabled,
-                                             ContextWgpu *contextWgpu,
                                              IndexDataNeedsStreaming indexDataNeedsStreaming,
-                                             std::optional<size_t> destIndexDataSize,
+                                             gl::DrawElementsType destDrawElementsTypeOrInvalid,
+                                             GLsizei adjustedCount,
                                              gl::AttributesMask clientAttributesToSync,
                                              GLsizei instanceCount,
                                              std::optional<gl::IndexRange> indexRange,
                                              size_t *stagingBufferSizeOut);
+
+    void calculateDrawElementsType(gl::DrawElementsType sourceDrawElementsTypeOrInvalid,
+                                   GLsizei count,
+                                   gl::DrawElementsType *destDrawElementsTypeOrInvalidOut);
+
+    angle::Result streamIndicesLineLoop();
+    angle::Result streamIndicesTriangleFan();
+    angle::Result streamIndicesDefault();
+
+    angle::Result streamIndicesLineLoop(ContextWgpu *contextWgpu,
+                                        gl::DrawElementsType sourceDrawElementsTypeOrInvalid,
+                                        gl::DrawElementsType destDrawElementsTypeOrInvalid,
+                                        GLsizei count,
+                                        GLsizei adjustedCount,
+                                        const void *indices,
+                                        bool primitiveRestartEnabled,
+                                        uint8_t *stagingData,
+                                        size_t &currentStagingDataPosition,
+                                        size_t destIndexBufferSize,
+                                        std::optional<gl::IndexRange> indexRange,
+                                        const uint8_t *srcIndexData,
+                                        std::vector<BufferCopy> &stagingUploads);
+
+    angle::Result streamIndicesDefault(ContextWgpu *contextWgpu,
+                                       gl::DrawElementsType sourceDrawElementsTypeOrInvalid,
+                                       gl::DrawElementsType destDrawElementsTypeOrInvalid,
+                                       gl::PrimitiveMode mode,
+                                       GLsizei count,
+                                       const void *indices,
+                                       uint8_t *stagingData,
+                                       size_t destIndexBufferSize,
+                                       size_t &currentStagingDataPosition,
+                                       std::vector<BufferCopy> &stagingUploads);
 
     gl::AttribArray<webgpu::PackedVertexAttribute> mCurrentAttribs;
     gl::AttribArray<webgpu::BufferHelper> mStreamingArrayBuffers;
@@ -112,6 +156,7 @@ class VertexArrayWgpu : public VertexArrayImpl
 
     webgpu::BufferHelper mStreamingIndexBuffer;
     webgpu::BufferHelper *mCurrentIndexBuffer = nullptr;
+    webgpu::BufferHelper mStagingBuffer;
 };
 
 }  // namespace rx
