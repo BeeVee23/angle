@@ -1252,6 +1252,10 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
     for (size_t attribIndex : activeStreamedAttribs)
     {
         const gl::VertexAttribute &attrib = attribs[attribIndex];
+        if (attrib.pointer == nullptr)
+        {
+            continue;
+        }
         ASSERT(attrib.enabled);
         const gl::VertexBinding &binding = bindings[attrib.bindingIndex];
 
