@@ -7,6 +7,7 @@
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 
+#include "util/OSWindow.h"
 #include "util/random_utils.h"
 
 #include <stdint.h>
@@ -1069,6 +1070,11 @@ TEST_P(BufferDataTestES3, GLDriverErrorWhenMappingArrayBuffersDuringDraw)
 // when calling bufferData again after drawing without calling bufferData in D3D11.
 TEST_P(BufferDataTestES3, DrawWithNotCallingBufferData)
 {
+    // This is required to reproduce the undefined behavior when using empty vertex buffer in the
+    // Vulkan back-end.
+    eglSwapBuffers(getEGLWindow()->getDisplay(), getEGLWindow()->getSurface());
+    getOSWindow()->resize(100, 100);
+
     ANGLE_GL_PROGRAM(drawRed, essl3_shaders::vs::Simple(), essl3_shaders::fs::Red());
     glUseProgram(drawRed);
 
@@ -1081,6 +1087,8 @@ TEST_P(BufferDataTestES3, DrawWithNotCallingBufferData)
     glBindBuffer(GL_COPY_WRITE_BUFFER, buffer);
     glBufferData(GL_COPY_WRITE_BUFFER, 1, &mem, GL_STREAM_DRAW);
     ASSERT_GL_NO_ERROR();
+
+    getOSWindow()->resize(16, 16);
 }
 
 // Tests a bug where copying buffer data immediately after creation hit a nullptr in D3D11.
