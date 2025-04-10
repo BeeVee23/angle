@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5dc0b7_004c5e10",
+        "filename": "src/libANGLE/renderer/vulkan/SyncVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-10T12:55:23Z",
+      "side": 1,
+      "message": "This can be moved to `SyncWaitFd`. A little comment taken from the CL description would be good too as to when it\u0027s possible to happen.",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 9
+      },
+      "revId": "6aac9212b50be52926f9021b53005ee6f13e4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
