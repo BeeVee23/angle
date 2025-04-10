@@ -22,6 +22,30 @@
       },
       "revId": "6aac9212b50be52926f9021b53005ee6f13e4556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebaac2ad_26e4a5ec",
+        "filename": "src/libANGLE/renderer/vulkan/SyncVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000050
+      },
+      "writtenOn": "2025-04-10T15:26:37Z",
+      "side": 1,
+      "message": "I updated the CL description. \nHowever I feel it is weird to return success with -1 fd from SyncWaitFd() shicne it doesn\u0027t have context about the vkGetFenceFdKHR() returns VK_SUCESS with -1 fd?",
+      "parentUuid": "ce5dc0b7_004c5e10",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 9
+      },
+      "revId": "6aac9212b50be52926f9021b53005ee6f13e4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
