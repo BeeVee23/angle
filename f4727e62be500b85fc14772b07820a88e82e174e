@@ -16,6 +16,24 @@
       "message": "Failed tests without fix: https://chromium-review.googlesource.com/c/angle/angle/+/6440439/1?tab\u003dchecks",
       "revId": "f4727e62be500b85fc14772b07820a88e82e174e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5ba654_0a17aeba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-10T12:22:18Z",
+      "side": 1,
+      "message": "Issue is fixed in the patchset 3: https://chromium-review.googlesource.com/c/angle/angle/+/6440439/4?checksPatchset\u003d3\u0026tab\u003dchecks\n\n\"win-trace\" failed because of the added window resize to the test (to reproduce the undefined behavior). Test is reverted to the original state in the patchset 4.",
+      "parentUuid": "55588a2b_7aece580",
+      "revId": "f4727e62be500b85fc14772b07820a88e82e174e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
