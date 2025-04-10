@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9923da5_16aee8cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-10T12:51:50Z",
+      "side": 1,
+      "message": "Thanks Igor, is there a test that hits this? Do we have a syncval suppression in vk_renderer.cpp that can be removed after this?",
+      "revId": "3ed663e4b004ed46e4e882ffcdb438a2c7fb768e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
