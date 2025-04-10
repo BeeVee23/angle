@@ -16,6 +16,24 @@
       "message": "Thanks for the contribution Xinyu. According to the GL workgroup, passing nullptr where unexpected is undefined behavior: https://gitlab.khronos.org/opengl/API/-/issues/244#note_524764\n\nSo technically ANGLE doesn\u0027t need to validate these. I don\u0027t mind taking the change as long as it doesn\u0027t have a performance impact.\n\n`glUniform*` is very hot call though, @romanl@google.com would you please verify that this change doesn\u0027t hurt it?",
       "revId": "b0b24bab08c2ed2ffde8f25681cb3059058ece60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6081de_0a497164",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-04-10T02:59:37Z",
+      "side": 1,
+      "message": "Thanks for your reply. We added the null pointer checks mainly because in practical usage, customers might not strictly follow the spec, which could lead to a very poor user experience. We\u0027ve encountered similar cases before, so we hope to include such validations to prevent this kind of misuse and improve the robustness of the code.",
+      "parentUuid": "dc68759b_a8f0e631",
+      "revId": "b0b24bab08c2ed2ffde8f25681cb3059058ece60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
