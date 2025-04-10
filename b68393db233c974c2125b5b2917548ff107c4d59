@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1020f6_3c66518b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-10T15:02:17Z",
+      "side": 1,
+      "message": "Surprisingly less complicated than I imagined!",
+      "revId": "b68393db233c974c2125b5b2917548ff107c4d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1152784_7a62aee3",
+        "filename": "include/platform/frontend_features.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-10T15:02:17Z",
+      "side": 1,
+      "message": "This really only works with the GL backend though, isn\u0027t it? Should it go to gl_features.json?",
+      "revId": "b68393db233c974c2125b5b2917548ff107c4d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3d610b_4611b1fc",
+        "filename": "src/libANGLE/Compiler.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-10T15:02:17Z",
+      "side": 1,
+      "message": "It can\u0027t be because",
+      "revId": "b68393db233c974c2125b5b2917548ff107c4d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
