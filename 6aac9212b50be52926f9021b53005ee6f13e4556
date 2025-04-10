@@ -46,6 +46,30 @@
       },
       "revId": "6aac9212b50be52926f9021b53005ee6f13e4556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733a6df8_11b5887c",
+        "filename": "src/libANGLE/renderer/vulkan/SyncVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-10T17:41:34Z",
+      "side": 1,
+      "message": "I don\u0027t find that weird, but it\u0027s fine with me either way, if you keep it like this, please add an `ASSERT` in `SyncWaitFd` that the given fd is valid.",
+      "parentUuid": "ebaac2ad_26e4a5ec",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 9
+      },
+      "revId": "6aac9212b50be52926f9021b53005ee6f13e4556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
