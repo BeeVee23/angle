@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16029ce_f4fc7f14",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-11T02:27:12Z",
+      "side": 1,
+      "message": "I have a slight preference to get vkGetPhysicalDeviceProperties2 here too. Then the caller doesn\u0027t have to call getProc, just getPhysicalDeviceProperties2Func and deal with whether it\u0027s nullptr or not (or just version check like now).\n\nLike, it\u0027s a little cleaner",
+      "revId": "e36801d8a35512e111c493624b38d02d38a79a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
