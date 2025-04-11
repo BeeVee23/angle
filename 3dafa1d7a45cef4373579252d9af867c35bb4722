@@ -16,6 +16,24 @@
       "message": "About 11 traces seem to be incorrectly marked as needing only ES 3.1 although they include the `glDrawElementsBaseVertex` command that requires ES 3.2.",
       "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa0a150_8412d8f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-11T13:45:17Z",
+      "side": 1,
+      "message": "Is this perhaps a side effect of https://chromium-review.googlesource.com/c/angle/angle/+/6446633? That is, the app may have the right entry point but the capture tool used `glDrawElementsBaseVertex` instead? (I don\u0027t really know what the minimized thing is for though, just saw that entry point there too)",
+      "parentUuid": "77ac6df1_2114af48",
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
