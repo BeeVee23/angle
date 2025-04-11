@@ -232,6 +232,7 @@ class StateManagerGL final : angle::NonCopyable
     void setSampleAlphaToCoverageEnabled(bool enabled);
     void setSampleCoverageEnabled(bool enabled);
     void setSampleCoverage(float value, bool invert);
+    void forceSetSampleCoverage();
     void setSampleMaskEnabled(bool enabled);
     void setSampleMaski(GLuint maskNumber, GLbitfield mask);
 
