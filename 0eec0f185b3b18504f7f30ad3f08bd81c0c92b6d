@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b5eb98_0bbf22f8",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5481,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-04-11T11:18:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c19a2857_0ffa146d",
+      "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ab9ec20_b3a01fa1",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-08T15:23:56Z",
       "side": 1,
       "message": "What is the expected behavior when robustness is enabled? Should we be able to pass the test with robustness? In that case, it sounds like we have to find a way to deal with it even without the null descriptor feature.\n\nWith textures, we use a small black texture (per GL\u0027s requirement) when there is no texture bound. What if we do the same for missing images? We can bind a small placeholder image, use of which would crash without robustness, but _would_ work with robustness and we don\u0027t need the null descriptor feature for it either.",
+      "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86b680f_fd2639a7",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5510,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-04-11T11:18:57Z",
+      "side": 1,
+      "message": "\u003e What is the expected behavior when robustness is enabled? Should we be able to \u003e pass the test with robustness?\n\nES 3.2 spec Section 8.23 Texture image loads and stores\n\u003e If the individual texel identified for an image load, store or atomic operation\n\u003e doesn’t exist, the access is treated as invalid. Invalid image loads will return \n\u003e a vector where the value of R, G, and B components is 0 and the value of the A\n\u003e component is undefined. Invalid image stores will have no effect. Invalid image\n\u003e atomics will not update any texture bound to the image unit and will return zero.\n\u003e An access is considered invalid if:\n\nSo I think when the robustness is enabled, the test should pass. Image store has no effect. The program should not crash.\n\n\u003e With textures, we use a small black texture (per GL\u0027s requirement) when there \n\u003e is no texture bound.\n\nThank you for pointing out this. So for images without textures bound, maybe ```getIncompleteTexture``` could be reused. I\u0027ll check this.",
+      "parentUuid": "4ab9ec20_b3a01fa1",
       "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
