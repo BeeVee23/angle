@@ -16,6 +16,24 @@
       "message": "If the surface is actually lost, why is \"swapbuffer failure\" unnecessary? What\u0027s the benefit over generating the error at a later swapchain creation time instead of swapbuffer?",
       "revId": "e9b08e4aa8a4b4c7950a28417c57878160c07054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e08e6e_f64f66d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-11T19:57:22Z",
+      "side": 1,
+      "message": "\u003e If the surface is actually lost, why is \"swapbuffer failure\" unnecessary? \n\nBecause surface *may* be not actually lost. In that case, `VK_ERROR_SURFACE_LOST_KHR` will behave the same as `VK_ERROR_OUT_OF_DATE_KHR`. Present operation will be ignored and the following swapchain recreate will fix the problem.\n\n\u003e What\u0027s the benefit over generating the error at a later swapchain creation time instead of swapbuffer?\n\nIf in the above case we fail the swap buffer call, the application may abort the application, when it could continue function normally after the swapchain recreate - the same way as after the `VK_ERROR_OUT_OF_DATE_KHR`.\n\nBecause we do not know if `VK_ERROR_SURFACE_LOST_KHR` is the actual surface lost or not, to avoid generating unnecessary swap buffers failure we handle it like OUT_OF_DATE in hope that we can recover after swapchain recreate despite what is stated in the Vulkan spec:\n\n\u003e Several WSI functions return VK_ERROR_SURFACE_LOST_KHR if the surface becomes no longer available. After such an error, the surface (and any child swapchain, if one exists) should be destroyed, as there is no way to restore them to a not-lost state.\n\nIf `VK_ERROR_SURFACE_LOST_KHR` was actual surface lost, then following swapchain recreate will also fail. In this case, we only delay the failure. I think it is acceptable trade off compared to generating the error when it may be avoided completely.\n\nOn my practice, I had `VK_ERROR_SURFACE_LOST_KHR` many times on Android. Often, simple swapchain recreate was enough to recover.\n\nIn the current code, `VK_ERROR_SURFACE_LOST_KHR` will be generated on Android if app tries to change buffer format using the `ANativeWindow_setBuffersGeometry()` call in a shared present mode. Format may be changed by accident, if app only wants to change the buffer geometry. Chance of `VK_ERROR_SURFACE_LOST_KHR` is now higher, because we no longer recreate swapchain on Window size changes (same as in native GLES drivers). However, native GLES drivers do not have the problem when changing buffer format, but ANGLE will cause swap buffers to fail (because of `VK_ERROR_SURFACE_LOST_KHR`). But if we tread it like `VK_ERROR_OUT_OF_DATE_KHR`, the only negative effect of such format change will be ignored present call (we can\u0027t do nothing about this), opposed to possible application abort.\n\nIn the future, we may even try recreate swapchain after present fails (even with `VK_ERROR_OUT_OF_DATE_KHR`) and retry the present. This will require preserving the previous swapchain image. Current handling of `VK_ERROR_OUT_OF_DATE_KHR` is not the best one (we loose the frame because present is ignored). This is the other reason we enabled size changes before ANI on all platforms to reduce chance of getting present `VK_ERROR_OUT_OF_DATE_KHR`.",
+      "parentUuid": "bfd12891_e3879563",
+      "revId": "e9b08e4aa8a4b4c7950a28417c57878160c07054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
