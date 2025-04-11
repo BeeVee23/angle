@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "369f1e72_0c671635",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-11T23:08:47Z",
+      "side": 1,
+      "message": "If these error changes are correct, we\u0027ll have to update the trace JSON to contain 3.2.  There are a ... significant number of traces affected by this, going back years.  It seems ANGLE was allowing the calls even though we returned a 3.1 context?  It will take some time to sort them.  Are we certain some of the calls aren\u0027t allowed with extensions?",
+      "parentUuid": "dc223b99_b2a585d7",
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83c97bbd_56008ae6",
         "filename": "scripts/generate_entry_points.py",
         "patchSetId": 4
