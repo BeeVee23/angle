@@ -1603,15 +1603,19 @@ void StateManagerGL::setSampleCoverageEnabled(bool enabled)
     }
 }
 
+void StateManagerGL::forceSetSampleCoverage()
+{
+    mFunctions->sampleCoverage(mSampleCoverageValue, mSampleCoverageInvert);
+    mLocalDirtyBits.set(gl::state::DIRTY_BIT_SAMPLE_COVERAGE);
+}
+
 void StateManagerGL::setSampleCoverage(float value, bool invert)
 {
     if (mSampleCoverageValue != value || mSampleCoverageInvert != invert)
     {
         mSampleCoverageValue  = value;
         mSampleCoverageInvert = invert;
-        mFunctions->sampleCoverage(mSampleCoverageValue, mSampleCoverageInvert);
-
-        mLocalDirtyBits.set(gl::state::DIRTY_BIT_SAMPLE_COVERAGE);
+        forceSetSampleCoverage();
     }
 }
 
@@ -2260,6 +2264,11 @@ angle::Result StateManagerGL::syncState(const gl::Context *context,
                 bindFramebuffer(
                     mHasSeparateFramebufferBindings ? GL_DRAW_FRAMEBUFFER : GL_FRAMEBUFFER,
                     framebufferGL->getFramebufferID());
+
+                if (mFeatures.resetSampleCoverageOnFBOChange.enabled)
+                {
+                    forceSetSampleCoverage();
+                }
 
                 const gl::ProgramExecutable *executable = state.getProgramExecutable();
                 if (executable)
