@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a559dd6_6f0fd25b",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8374,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-11T22:26:59Z",
+      "side": 1,
+      "message": "Should there be a color check for `tex2` here?",
+      "range": {
+        "startLine": 8374,
+        "startChar": 4,
+        "endLine": 8374,
+        "endChar": 25
+      },
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5663ae_15b030ee",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8385,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-11T22:26:59Z",
+      "side": 1,
+      "message": "`EXPECT_PIXEL_RECT_EQ()`? (also the rest)",
+      "range": {
+        "startLine": 8385,
+        "startChar": 4,
+        "endLine": 8385,
+        "endChar": 25
+      },
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9a5195_cdcda178",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8387,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-11T22:26:59Z",
+      "side": 1,
+      "message": "nit: Can they be removed?",
+      "range": {
+        "startLine": 8386,
+        "startChar": 0,
+        "endLine": 8387,
+        "endChar": 36
+      },
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18091b42_e14fd11c",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8415,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-11T22:26:59Z",
+      "side": 1,
+      "message": "Question: Since the base level is set to 1, `glGenerateMipmap()` should ignore level 0 (red) and use level 1 (green) to generate mipmaps. Is this correct?",
+      "range": {
+        "startLine": 8414,
+        "startChar": 85,
+        "endLine": 8415,
+        "endChar": 73
+      },
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
