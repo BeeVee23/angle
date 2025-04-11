@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f52e4d_027f5cf4",
+        "filename": "src/libANGLE/renderer/vulkan/doc/Allocators.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-11T18:10:34Z",
+      "side": 1,
+      "message": "```suggestion\nlatter. Only a pool allocator is implemented.\n```",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "54b97b21aefbf18052608fdeccd7a905165e6c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
