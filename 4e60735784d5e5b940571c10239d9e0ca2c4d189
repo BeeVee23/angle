@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9345b8c_d997523d",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-04-11T15:38:41Z",
+      "side": 1,
+      "message": "suggest doing something like this -\n\n1. use `hasColorspaceOverrideForRead(...)`\n2. implement `getColorspaceOverrideFormatForRead(...)` like how this is done -\u003e `getColorspaceOverrideFormatForWrite(...)`\n3. you can then do -\n```\nconst bool colorspaceOverrideForRead  \u003d hasColorspaceOverrideForRead(...);\nconst bool colorspaceOverrideForWrite \u003d hasColorspaceOverrideForWrite(...);\nif (colorspaceOverrideForRead || colorspaceOverrideForWrite)\n{\n    angle::FormatID actualFormatID \u003d colorspaceOverrideForRead ?\n                                     getColorspaceOverrideFormatForRead(...) :\n                                     getColorspaceOverrideFormatForWrite(...);\n}\n```",
+      "revId": "4e60735784d5e5b940571c10239d9e0ca2c4d189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa839d96_d482a729",
         "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
         "patchSetId": 4
