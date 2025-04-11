@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc223b99_b2a585d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-11T13:54:18Z",
+      "side": 1,
+      "message": "In the last year we\u0027ve started relying on `retrace_restricted_traces.py get_min_reqs` to set the actual required ES level in each trace\u0027s JSON. It likely means no error was thrown when the ES level was dropped.  The script attempts to find the minimum level with actual required extensions.\n\nWe don\u0027t use the minimize flag very often.",
+      "parentUuid": "8fa0a150_8412d8f8",
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83c97bbd_56008ae6",
         "filename": "scripts/generate_entry_points.py",
         "patchSetId": 4
