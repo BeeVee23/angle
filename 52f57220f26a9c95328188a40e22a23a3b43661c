@@ -22,6 +22,30 @@
       },
       "revId": "52f57220f26a9c95328188a40e22a23a3b43661c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36fb612_26e262be",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 2755,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-11T17:16:56Z",
+      "side": 1,
+      "message": "Yea. I\u0027ll do that as a follow up. They currently create ES3 ANGLE contexts so I\u0027d have to increase the ANGLE version they use.",
+      "parentUuid": "dc9b0a21_156209ef",
+      "range": {
+        "startLine": 2754,
+        "startChar": 0,
+        "endLine": 2755,
+        "endChar": 40
+      },
+      "revId": "52f57220f26a9c95328188a40e22a23a3b43661c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
