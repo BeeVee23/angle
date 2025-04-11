@@ -2267,7 +2267,10 @@ angle::Result WindowSurfaceVk::checkSwapchainOutOfDate(vk::ErrorContext *context
 
     // If OUT_OF_DATE is returned, it's ok, we just need to recreate the swapchain before
     // continuing.  We do the same when VK_SUBOPTIMAL_KHR is returned to avoid visual degradation
-    // (except when in shared present mode).
+    // (except when in shared present mode).  Handle SURFACE_LOST_KHR the same way, because on some
+    // platforms (observed on Android) swapchain recreate still succeeds making this error behave
+    // the same as OUT_OF_DATE.  In case of a real surface lost, following swapchain recreate will
+    // also fail, effectively deferring the failure.
     switch (presentResult)
     {
         case VK_SUCCESS:
@@ -2276,6 +2279,7 @@ angle::Result WindowSurfaceVk::checkSwapchainOutOfDate(vk::ErrorContext *context
             presentOutOfDate = !isSharedPresentMode();
             break;
         case VK_ERROR_OUT_OF_DATE_KHR:
+        case VK_ERROR_SURFACE_LOST_KHR:
             presentOutOfDate = true;
             break;
         default:
