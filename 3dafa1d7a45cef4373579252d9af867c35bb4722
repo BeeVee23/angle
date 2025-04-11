@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57eeea09_997da6cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-11T23:28:19Z",
+      "side": 1,
+      "message": "It seems that affected apps invoke `glDrawElementsBaseVertex` without any suffixes. That command is declared _only_ in `GLES3/gl32.h` so the apps have to assume ES 3.2 availability (otherwise they\u0027d use, e.g., `glDrawElementsBaseVertexOES`).\n\nCould it be that some trace data is inaccurate and the apps actually used the `*OES` command?",
+      "parentUuid": "369f1e72_0c671635",
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83c97bbd_56008ae6",
         "filename": "scripts/generate_entry_points.py",
         "patchSetId": 4
@@ -103,6 +121,24 @@
       "writtenOn": "2025-04-11T13:46:06Z",
       "side": 1,
       "message": "Most apps don\u0027t disable validation, maybe we can make this likely?\n\n```suggestion\nif (ANGLE_LIKELY(!isCallValid))\n```",
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4496a14a_f9bd2097",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-11T23:28:19Z",
+      "side": 1,
+      "message": "`ANGLE_LIKELY` currently means 99.99% and that is arguably much stronger than \"most apps\" given that, e.g., Skia disables validation.",
+      "parentUuid": "83c97bbd_56008ae6",
       "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
