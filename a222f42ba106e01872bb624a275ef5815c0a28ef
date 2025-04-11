@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc2acb3_1429d0af",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-11T17:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e24ae457_273f483a",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "882eb628_ca5b158d",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffae1f2c_45d6342a",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2318,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-11T17:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "882eb628_ca5b158d",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4144d489_930141e8",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-03-21T14:33:36Z",
       "side": 1,
       "message": "The `isActive` field is kind of obsolete now that we changed the spec to require PLS planes to be tightly packed. Now, it\u0027s just the first N planes that are active:\n\n```\nfor (int i \u003d 0; i \u003c glState.getPixelLocalStorageActivePlanes(); ++i)\n{\n    PixelLocalStoragePlane \u0026plane : pls-\u003egetPlane(i);\n    ...\n}\n```",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee441fb5_c2d45cee",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-11T17:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4144d489_930141e8",
       "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -142,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67a32e48_a46facfa",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4400,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-11T17:23:28Z",
+      "side": 1,
+      "message": "The feedback loop detection code is only run for WebGL contexts because in non-WebGL it\u0027s just undefined behaviour to have feedback loops. I\u0027m hesitant to add extra validation to non-WebGL draw calls. We could adjust the ANGLE spec to say it\u0027s undefined behaviour and make a callout in the WebGL version that it\u0027s a validation error.",
+      "parentUuid": "0a8e193d_367bd311",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e9d86fd_308e071b",
         "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
         "patchSetId": 3
@@ -153,6 +225,24 @@
       "writtenOn": "2025-03-21T14:33:36Z",
       "side": 1,
       "message": "We also get to delete this comment!!! 🪓🪓🪓",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fda4d77_4f56dc08",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6188,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-11T17:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e9d86fd_308e071b",
       "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -170,6 +260,24 @@
       "writtenOn": "2025-03-21T14:33:36Z",
       "side": 1,
       "message": "Could we attach a fourth texture that does not become active, and validate that it does not generate a feedback loop error?",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ea784d_b8b9916c",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6446,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-11T17:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92029383_0d00471b",
       "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -263,6 +371,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbdc21b_648cce06",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6461,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-11T17:23:28Z",
+      "side": 1,
+      "message": "Got it. Removed the old \"valid\" case.",
+      "parentUuid": "f49d7dea_7d5abc30",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b141fe59_7287fb7d",
@@ -312,6 +438,24 @@
       "side": 1,
       "message": "I think it\u0027s worth checking that texture ID checks are performed regardless of the texture type.",
       "parentUuid": "a6245cb2_0f16cb35",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7eb93b_31a441ac",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6473,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-11T17:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06a19a91_bd028387",
       "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
