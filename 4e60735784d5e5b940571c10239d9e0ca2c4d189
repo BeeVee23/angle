@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa839d96_d482a729",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-11T14:17:14Z",
+      "side": 1,
+      "message": "Please use `angle_end2end_tests_expectations.txt`, and if it\u0027s Nvidia only you can also specify that in that file.",
+      "revId": "4e60735784d5e5b940571c10239d9e0ca2c4d189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
