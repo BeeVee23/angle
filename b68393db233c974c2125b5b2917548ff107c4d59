@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0924e2cc_419734f9",
+        "filename": "include/platform/frontend_features.json",
+        "patchSetId": 17
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-11T15:46:32Z",
+      "side": 1,
+      "message": "The feature needs to be checked in the fronted so unfortunately it has to live in the frontend features.",
+      "parentUuid": "b1152784_7a62aee3",
+      "revId": "b68393db233c974c2125b5b2917548ff107c4d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a3d610b_4611b1fc",
