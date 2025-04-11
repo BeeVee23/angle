@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9b0a21_156209ef",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 2755,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-11T16:04:20Z",
+      "side": 1,
+      "message": "It\u0027s worth checking if this workaround could be done in Skia instead. The noperspective extension is enabled for almost all shaders when it\u0027s available.\n\nSkia currently enables it on QCOM only when generating `320 es` shaders but it should work on `310 es` as well.",
+      "range": {
+        "startLine": 2754,
+        "startChar": 0,
+        "endLine": 2755,
+        "endChar": 40
+      },
+      "revId": "52f57220f26a9c95328188a40e22a23a3b43661c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
