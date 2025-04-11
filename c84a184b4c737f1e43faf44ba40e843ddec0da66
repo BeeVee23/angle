@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da46278_5b228335",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-11T14:05:25Z",
+      "side": 1,
+      "message": "In https://chromium-review.googlesource.com/c/angle/angle/+/5899978, when `StreamVertexData` returns early, the `mCurrentArrayBuffers*` members after the `else` are still set. I\u0027m not sure exactly how we can turn that into a crash, something like use-after-free may be possible.\n\nBut if I understand correctly, the only problem attrib.pointer can cause here is that `startOffset` underflows, right? In that case, how about the change below as an alternative fix?",
+      "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63779b8f_fdd5fa1a",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-11T14:05:25Z",
+      "side": 1,
+      "message": "```suggestion\n            startOffset      \u003d static_cast\u003cuintptr_t\u003e(attrib.pointer);\n            // Note: The startOffset \u003e\u003d range.startAddr check is for robustness against attrib.pointer never being set\n            startOffset      \u003d combined \u0026\u0026 startOffset \u003e\u003d range.startAddr ? startOffset - range.startAddr : 0;\n```",
+      "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
