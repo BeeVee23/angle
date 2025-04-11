@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8cd0c7a_30c07b25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-11T13:53:32Z",
+      "side": 1,
+      "message": "The capture tool is supposed to write all commands verbatim but I haven\u0027t seen the actual trace data.",
+      "parentUuid": "8fa0a150_8412d8f8",
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83c97bbd_56008ae6",
         "filename": "scripts/generate_entry_points.py",
         "patchSetId": 4
