@@ -397,4 +397,47 @@ TEST_P(MultisampleCompatibilityTest, DrawCoverageAndResolve)
     }
 }
 
+// Test that GL_SAMPLE_COVERAGE value has proper effect after frame buffer switch.
+TEST_P(MultisampleCompatibilityTest, SampleCoveragePersistsAfterFrameBufferSwitch)
+{
+    if (!isApplicable())
+    {
+        return;
+    }
+
+    ANGLE_GL_PROGRAM(drawRed, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+
+    GLsizei maxSamples = 0;
+    glGetIntegerv(GL_MAX_SAMPLES, &maxSamples);
+
+    prepareForDraw(maxSamples);
+    glEnable(GL_SAMPLE_COVERAGE);
+
+    // Set any non 1 coverage and draw the quad
+    glSampleCoverage(0.5, false);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.5f);
+
+    // Switch to single sampled FBO and draw with coverage 1.
+    glBindFramebuffer(GL_FRAMEBUFFER, mResolveFBO);
+    glSampleCoverage(1.0, false);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.5f);
+
+    // Switch back to multisampled FBO and draw with coverage 1, verify that coverage was indeed 1.
+    glBindFramebuffer(GL_FRAMEBUFFER, mSampleFBO);
+    glSampleCoverage(1.0, false);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.5f);
+
+    prepareForVerify();
+    GLsizei pixelCount = kWidth * kHeight;
+    std::vector<GLColor> actual(pixelCount, GLColor::black);
+    glReadPixels(0, 0, kWidth, kHeight, GL_RGBA, GL_UNSIGNED_BYTE, actual.data());
+    glDisable(GL_SAMPLE_COVERAGE);
+    cleanup();
+
+    std::vector<GLColor> expected(pixelCount, GLColor::red);
+    EXPECT_EQ(expected, actual);
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(MultisampleCompatibilityTest);
