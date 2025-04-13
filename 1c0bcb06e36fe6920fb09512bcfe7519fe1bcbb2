@@ -16,6 +16,24 @@
       "message": "From what I can see:\n\n* `glGetQueryiv` exists in GLES3.2, but `GL_QUERY_COUNTER_BITS*` doesn\u0027t.\n* `GL_QUERY_COUNTER_BITS_EXT` only exists in `EXT_disjoint_timer_query`\n\nAccording to `EXT_disjoint_timer_query`:\n\n```\n    The error INVALID_ENUM is generated if GetQueryivEXT is called where\n    \u003ctarget\u003e is not TIME_ELAPSED_EXT or TIMESTAMP_EXT.\n```\n\nSeems like this code was already correct.",
       "revId": "1c0bcb06e36fe6920fb09512bcfe7519fe1bcbb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d138ed8d_c2872a9e",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2598,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-13T00:08:32Z",
+      "side": 0,
+      "message": "I\u0027d say it\u0027s slightly underdefined because the extension is written against ES 2.0. The issues section has the following language though:\n\u003e Some of the functionality and requirements described here overlap with the OpenGL ES 3.0 specification. Any overlap for the functions or tokens in this extension were meant to complement each other, but the OpenGL ES 3.0 spec takes precedence. If the implementation supports OpenGL ES 3.0 then it should support both the core non-decorated functions and the EXT decorated functions.\n\nAlso the description of `QUERY_COUNTER_BITS_EXT` seems generic enough to support all targets:\n\u003e If _pname_ is `QUERY_COUNTER_BITS_EXT`, the implementation-dependent number of bits used to hold the query result for _target_ will be placed in _params_.",
+      "parentUuid": "a8101b65_822758a9",
+      "revId": "1c0bcb06e36fe6920fb09512bcfe7519fe1bcbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
