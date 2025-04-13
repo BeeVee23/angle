@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "625a5a93_188e07c2",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-13T09:53:20Z",
+      "side": 1,
+      "message": "The `default` case includes `InvalidEnum` type that should keep causing the `UNREACHABLE()` assertion in debug builds.\n\nPlease update the switch statement to:\n\n```\nswitch (target)\n{\n    case QueryType::AnySamples:\n    case QueryType::AnySamplesConservative:\n    case QueryType::CommandsCompleted:\n        params[0] \u003d 1;\n        break;\n    case QueryType::PrimitivesGenerated:\n        params[0] \u003d 32;\n        break;\n    case QueryType::TimeElapsed:\n        params[0] \u003d getCaps().queryCounterBitsTimeElapsed;\n        break;\n    case QueryType::Timestamp:\n        params[0] \u003d getCaps().queryCounterBitsTimestamp;\n        break;\n    case QueryType::TransformFeedbackPrimitivesWritten:\n        params[0] \u003d 32;\n        break;\n    default:\n        UNREACHABLE();\n        params[0] \u003d 0;\n        break;\n}\n```",
+      "range": {
+        "startLine": 1684,
+        "startChar": 0,
+        "endLine": 1687,
+        "endChar": 26
+      },
+      "revId": "2ba27f6cb9b1e8b0c6627785529d22ee5ff929c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
