@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91854d88_8f9f8a48",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T14:15:22Z",
+      "side": 1,
+      "message": "Ok, how about turning the `else { if (...) continue; ) }` to something like this:\n\n```\nelse if (attrib.pointer \u003d\u003d nullptr)\n{\n    // Apropriate comment\n    vertexDataBuffer \u003d ...\n    startOffset \u003d 0;\n    // other things to zero out\n}\nelse\n{\n```",
+      "parentUuid": "26afbd7a_278193a4",
+      "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63779b8f_fdd5fa1a",
         "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
         "patchSetId": 4
