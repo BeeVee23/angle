@@ -16,6 +16,23 @@
       "message": "Thank you, Joel!\nLooks like this CL is also associated with a bunch of fuzzer-detected issues.",
       "revId": "be208d13dc7f3086c64a160901bbe766a2e0196c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb6e827_78cf31a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-04-14T14:36:31Z",
+      "side": 1,
+      "message": "I created https://chromium-review.googlesource.com/c/angle/angle/+/6448984 to bypass presubmit.",
+      "revId": "be208d13dc7f3086c64a160901bbe766a2e0196c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
