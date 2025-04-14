@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fed46cd_61c429b6",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T14:19:02Z",
+      "side": 1,
+      "message": "Super nit, given the similarity of the two queries. (No strong opinion, take if you agree)\n\n```suggestion\n                case QueryType::PrimitivesGenerated:\n                case QueryType::TransformFeedbackPrimitivesWritten:\n                    params[0] \u003d 32;\n                    break;\n                case QueryType::TimeElapsed:\n                    params[0] \u003d getCaps().queryCounterBitsTimeElapsed;\n                    break;\n                case QueryType::Timestamp:\n                    params[0] \u003d getCaps().queryCounterBitsTimestamp;\n                    break;\n```",
+      "range": {
+        "startLine": 1691,
+        "startChar": 0,
+        "endLine": 1702,
+        "endChar": 26
+      },
+      "revId": "535d280d8833f03919d2e14c0e9656766a7f3541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
