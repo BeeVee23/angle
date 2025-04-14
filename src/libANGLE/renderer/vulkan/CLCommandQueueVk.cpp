@@ -22,6 +22,7 @@
 #include "libANGLE/renderer/vulkan/CLMemoryVk.h"
 #include "libANGLE/renderer/vulkan/CLProgramVk.h"
 #include "libANGLE/renderer/vulkan/CLSamplerVk.h"
+#include "libANGLE/renderer/vulkan/CommandQueue.h"
 #include "libANGLE/renderer/vulkan/cl_types.h"
 #include "libANGLE/renderer/vulkan/clspv_utils.h"
 #include "libANGLE/renderer/vulkan/vk_cache_utils.h"
@@ -2067,12 +2068,17 @@ angle::Result CLCommandQueueVk::processGlobalPushConstants(CLKernelVk &kernelVk,
     return angle::Result::Continue;
 }
 
+// The scope of this call is to flush all the enqueued commands in this queue to the primary command
+// buffer.
 angle::Result CLCommandQueueVk::flushComputePassCommands()
 {
     if (mComputePassCommands->empty())
     {
         return angle::Result::Continue;
     }
+
+    // Before we can flush this queue commands, we should have flushed the external event commands.
+    ASSERT(mExternalEvents.empty());
 
     // Flush any host visible buffers by adding appropriate barriers
     if (mComputePassCommands->getAndResetHasHostVisibleBufferWrite())
@@ -2101,7 +2107,7 @@ angle::Result CLCommandQueueVk::flushComputePassCommands()
     mComputePassCommands->setQueueSerial(
         mQueueSerialIndex, mContext->getRenderer()->generateQueueSerial(mQueueSerialIndex));
 
-    return angle::Result::Continue;
+    return setEventsWithQueueSerialToState(mLastFlushedQueueSerial, cl::ExecutionStatus::Submitted);
 }
 
 angle::Result CLCommandQueueVk::processWaitlist(const cl::EventPtrs &waitEvents)
@@ -2150,7 +2156,7 @@ angle::Result CLCommandQueueVk::submitCommands()
     // and should be moved to garbage list.
     mContext->getRenderer()->cleanupPendingSubmissionGarbage();
 
-    return angle::Result::Continue;
+    return setEventsWithQueueSerialToState(mLastSubmittedQueueSerial, cl::ExecutionStatus::Running);
 }
 
 angle::Result CLCommandQueueVk::preEnqueueOps(cl::EventPtr &event,
@@ -2218,22 +2224,27 @@ angle::Result CLCommandQueueVk::submitEmptyCommand()
 }
 
 angle::Result CLCommandQueueVk::setEventsWithQueueSerialToState(const QueueSerial &queueSerial,
-                                                                cl::ExecutionStatus state)
+                                                                cl::ExecutionStatus executionStatus)
 {
-    ASSERT(state < cl::ExecutionStatus::EnumCount);
+    ASSERT(executionStatus < cl::ExecutionStatus::EnumCount);
 
-    if (mCommandsStateMap.contains(queueSerial))
+    for (const auto &[serial, state] : mCommandsStateMap)
     {
-        for (cl::EventPtr event : mCommandsStateMap[queueSerial].events)
+        if (serial <= queueSerial)
         {
-            CLEventVk *eventVk = &event->getImpl<CLEventVk>();
-            if (!eventVk->isUserEvent())
+            for (cl::EventPtr event : mCommandsStateMap[serial].events)
             {
-                ANGLE_TRY(eventVk->setStatusAndExecuteCallback(cl::ToCLenum(state)));
+                CLEventVk *eventVk   = &event->getImpl<CLEventVk>();
+                cl_int newStatus     = cl::ToCLenum(executionStatus);
+                cl_int currentStatus = CL_QUEUED;
+                ANGLE_TRY(eventVk->getCommandExecutionStatus(currentStatus));
+                if (!eventVk->isUserEvent() && currentStatus > newStatus)
+                {
+                    ANGLE_TRY(eventVk->setStatusAndExecuteCallback(newStatus));
+                }
             }
         }
     }
-
     return angle::Result::Continue;
 }
 
@@ -2304,59 +2315,60 @@ angle::Result CLCommandQueueVk::finishQueueSerial(const QueueSerial queueSerial)
     return finishQueueSerialInternal(queueSerial);
 }
 
+// This is to be called before flushing the currently recorded commands into the vk::renderer
+// primary command buffer. This ensures the dependent commands are recorded first in sequence to
+// ensure correct ordering.
+angle::Result CLCommandQueueVk::processExternalEvents()
+{
+    // If we still have dependant events, handle them now
+    if (!mExternalEvents.empty())
+    {
+        for (const auto &depEvent : mExternalEvents)
+        {
+            if (depEvent->getImpl<CLEventVk>().isUserEvent())
+            {
+                // We just wait here for user to set the event object
+                cl_int status = CL_QUEUED;
+                ANGLE_TRY(depEvent->getImpl<CLEventVk>().waitForUserEventStatus());
+                ANGLE_TRY(depEvent->getImpl<CLEventVk>().getCommandExecutionStatus(status));
+                if (status < 0)
+                {
+                    ERR() << "Invalid dependant user-event (" << depEvent.get()
+                          << ") status encountered!";
+                    ANGLE_TRY(
+                        resetCommandBufferWithError(CL_EXEC_STATUS_ERROR_FOR_EVENTS_IN_WAIT_LIST));
+                }
+            }
+            else
+            {
+                // We have inserted appropriate pipeline barriers, we just need to flush the
+                // dependent queue before we submit the commands here.
+                ANGLE_TRY(depEvent->getCommandQueue()->flush());
+            }
+        }
+        mExternalEvents.clear();
+    }
+
+    return angle::Result::Continue;
+}
+
+// The flushInternal follows the semantics of the clFlush(queue) entrypoint - i.e. commands are
+// submitted to the device. Here we do below for this
+//   - flush all the commands (external to this queue) that this queue is is dependent on to the
+//   vulkan primary command buffer
+//   - flush all the enqueued command in this queue to vulkan primary command buffer
+//   - Trigger a vkQueueSubmit
 angle::Result CLCommandQueueVk::flushInternal()
 {
     if (!mComputePassCommands->empty())
     {
-        // If we still have dependant events, handle them now
-        if (!mExternalEvents.empty())
-        {
-            for (const auto &depEvent : mExternalEvents)
-            {
-                if (depEvent->getImpl<CLEventVk>().isUserEvent())
-                {
-                    // We just wait here for user to set the event object
-                    cl_int status = CL_QUEUED;
-                    ANGLE_TRY(depEvent->getImpl<CLEventVk>().waitForUserEventStatus());
-                    ANGLE_TRY(depEvent->getImpl<CLEventVk>().getCommandExecutionStatus(status));
-                    if (status < 0)
-                    {
-                        ERR() << "Invalid dependant user-event (" << depEvent.get()
-                              << ") status encountered!";
-                        ANGLE_TRY(resetCommandBufferWithError(
-                            CL_EXEC_STATUS_ERROR_FOR_EVENTS_IN_WAIT_LIST));
-                    }
-                }
-                else
-                {
-                    if (depEvent->getCommandQueue()->getPriority() != mCommandQueue.getPriority())
-                    {
-                        // this implicitly means that different Vk Queues are used between the
-                        // dependency event queue and this queue. thus, sync/finish here to ensure
-                        // dependencies.
-                        // TODO: Look into Vk Semaphores here to track GPU-side only
-                        // https://anglebug.com/42267109
-                        ANGLE_TRY(depEvent->getCommandQueue()->finish());
-                    }
-                    else
-                    {
-                        // We have inserted appropriate pipeline barriers, we just need to flush the
-                        // dependent queue before we submit the commands here.
-                        ANGLE_TRY(depEvent->getCommandQueue()->flush());
-                    }
-                }
-            }
-            mExternalEvents.clear();
-        }
-
+        ANGLE_TRY(processExternalEvents());
         ANGLE_TRY(flushComputePassCommands());
-        ANGLE_TRY(setEventsWithQueueSerialToState(mLastFlushedQueueSerial,
-                                                  cl::ExecutionStatus::Submitted));
-
+    }
+    if (hasCommandsPendingSubmission())
+    {
         ANGLE_TRY(submitCommands());
         ASSERT(!hasCommandsPendingSubmission());
-        ANGLE_TRY(setEventsWithQueueSerialToState(mLastSubmittedQueueSerial,
-                                                  cl::ExecutionStatus::Running));
     }
 
     return angle::Result::Continue;
@@ -2370,37 +2382,101 @@ angle::Result CLCommandQueueVk::finishInternal()
     return finishQueueSerialInternal(mLastSubmittedQueueSerial);
 }
 
-// Helper function to insert appropriate memory barriers before accessing the resources in the
-// command buffer.
-angle::Result CLCommandQueueVk::onResourceAccess(const vk::CommandResources &resources)
+angle::Result CLCommandQueueVk::flushCommandsIfNecessary(const vk::CommandResources &resources)
 {
-    // Buffers
+    // Go over the resources list and determine if we have a need to flush the currently recorded
+    // command into renderer primary command buffer.
+    bool needsFlush = false;
     for (const vk::CommandResourceBuffer &readBuffer : resources.getReadBuffers())
     {
         if (mComputePassCommands->usesBufferForWrite(*readBuffer.buffer))
         {
-            // read buffers only need a new command buffer if previously used for write
-            ANGLE_TRY(flushInternal());
+            needsFlush = true;
+            break;
         }
+    }
+    for (const vk::CommandResourceBuffer &bufferAccess : resources.getWriteBuffers())
+    {
+        if (mComputePassCommands->usesBuffer(*bufferAccess.buffer))
+        {
+            needsFlush = true;
+            break;
+        }
+    }
+    for (const vk::CommandResourceImage &imageAccess : resources.getReadImages())
+    {
+        if (mComputePassCommands->usesImage(*imageAccess.image))
+        {
+            needsFlush = true;
+            break;
+        }
+    }
+    for (const vk::CommandResourceImageSubresource &imageAccess : resources.getWriteImages())
+    {
+        if (mComputePassCommands->usesImage(*imageAccess.image.image))
+        {
+            needsFlush = true;
+            break;
+        }
+    }
 
-        mComputePassCommands->bufferRead(mContext, readBuffer.accessType, readBuffer.stage,
-                                         readBuffer.buffer);
+    if (needsFlush)
+    {
+        // If the current commands have any user event dependency, we cannot flush to primary at
+        // this point. In such a case, we manually insert a barrier and defer the flush until the
+        // api callpoint clflush/clWaitForEvents.
+        if (hasUserEventDependency())
+        {
+            ANGLE_TRY(insertBarrier());
+            // and increment the queue serial
+
+            mComputePassCommands->setQueueSerial(
+                mQueueSerialIndex, mContext->getRenderer()->generateQueueSerial(mQueueSerialIndex));
+        }
+        else
+        {
+            ANGLE_TRY(processExternalEvents());
+            ANGLE_TRY(flushComputePassCommands());
+        }
+    }
+
+    return angle::Result::Continue;
+}
+
+// Helper function to insert appropriate memory barriers before accessing the resources in the
+// command buffer.
+angle::Result CLCommandQueueVk::onResourceAccess(const vk::CommandResources &resources)
+{
+    ANGLE_TRY(flushCommandsIfNecessary(resources));
+
+    // Buffers
+    for (const vk::CommandResourceBuffer &bufferAccess : resources.getReadBuffers())
+    {
+        mComputePassCommands->bufferRead(mContext, bufferAccess.accessType, bufferAccess.stage,
+                                         bufferAccess.buffer);
     }
 
     for (const vk::CommandResourceBuffer &writeBuffer : resources.getWriteBuffers())
     {
-        if (mComputePassCommands->usesBuffer(*writeBuffer.buffer))
-        {
-            // write buffers always need a new command buffer
-            ANGLE_TRY(flushInternal());
-        }
-
         mComputePassCommands->bufferWrite(mContext, writeBuffer.accessType, writeBuffer.stage,
                                           writeBuffer.buffer);
         if (writeBuffer.buffer->isHostVisible())
         {
             // currently all are host visible so nothing to do
         }
+    }
+
+    for (const vk::CommandResourceImage &imageAccess : resources.getReadImages())
+    {
+        mComputePassCommands->imageRead(mContext, imageAccess.aspectFlags, imageAccess.imageAccess,
+                                        imageAccess.image);
+    }
+
+    for (const vk::CommandResourceImageSubresource &imageWrite : resources.getWriteImages())
+    {
+        mComputePassCommands->imageWrite(mContext, imageWrite.levelStart, imageWrite.layerStart,
+                                         imageWrite.layerCount, imageWrite.image.aspectFlags,
+                                         imageWrite.image.imageAccess, imageWrite.image.image);
     }
 
     for (const vk::CommandResourceBufferExternalAcquireRelease &bufferAcquireRelease :
