@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a1c9918_7b083a10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-14T22:26:39Z",
+      "side": 1,
+      "message": "We have 56 traces with `glDrawElementsBaseVertexOES` so we aren\u0027t dropping the suffix.\n\nWe have 58 traces with `glDrawElementsBaseVertex`, new and old.\n\nI think there\u0027s a mix of apps using it when they shouldn\u0027t (since ES 3.2 is ubiquitous on Android) and `get_min_reqs` lowering requirements farther than it should since we weren\u0027t throwing an error.\n\nAlexey I\u0027ll try to get you unblocked as soon as I can.",
+      "parentUuid": "57eeea09_997da6cf",
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83c97bbd_56008ae6",
         "filename": "scripts/generate_entry_points.py",
         "patchSetId": 4
