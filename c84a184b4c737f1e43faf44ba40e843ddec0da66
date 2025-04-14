@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1bb1920_395c2913",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-14T06:21:35Z",
+      "side": 1,
+      "message": "Here, copyStartAddr is not nullptr if startVertex is not 0.",
+      "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7da46278_5b228335",
@@ -20,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26afbd7a_278193a4",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-14T06:21:35Z",
+      "side": 1,
+      "message": "Trace crashed in StreamVertexData() during a memcpy operation.\nIf startVertex is not 0, range.copyStartAddr is not nullptr. It is calculated in mergeClientAttribsRange() above.",
+      "parentUuid": "7da46278_5b228335",
+      "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63779b8f_fdd5fa1a",
         "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
         "patchSetId": 4
@@ -31,6 +66,24 @@
       "writtenOn": "2025-04-11T14:05:25Z",
       "side": 1,
       "message": "```suggestion\n            startOffset      \u003d static_cast\u003cuintptr_t\u003e(attrib.pointer);\n            // Note: The startOffset \u003e\u003d range.startAddr check is for robustness against attrib.pointer never being set\n            startOffset      \u003d combined \u0026\u0026 startOffset \u003e\u003d range.startAddr ? startOffset - range.startAddr : 0;\n```",
+      "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777888b0_7694861b",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-14T06:21:35Z",
+      "side": 1,
+      "message": "trace crashed before this.",
+      "parentUuid": "63779b8f_fdd5fa1a",
       "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
