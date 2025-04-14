@@ -52,6 +52,24 @@
       "parentUuid": "89e08e6e_f64f66d7",
       "revId": "e9b08e4aa8a4b4c7950a28417c57878160c07054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e06b87_8c9d84cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-14T14:48:13Z",
+      "side": 1,
+      "message": "The described case with `VK_ERROR_SURFACE_LOST_KHR` which could be `VK_ERROR_OUT_OF_DATE_KHR` may not be the only one. I was having similar `VK_ERROR_SURFACE_LOST_KHR` in the past. However, I do not remember what was causing it. It could be for some other reason. What I want to say is, all instances of `VK_ERROR_SURFACE_LOST_KHR` should be revisit and replaced with `VK_ERROR_OUT_OF_DATE_KHR` if swapchain recreate alone is enough to recover.",
+      "parentUuid": "c2f23f22_f95f6036",
+      "revId": "e9b08e4aa8a4b4c7950a28417c57878160c07054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
