@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cf36be_1f4c53fd",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8374,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T15:56:44Z",
+      "side": 1,
+      "message": "No, the draw call shouldn\u0027t finish. The test was written to exercise \"ghosting\" the texture to avoid an unnecessary barrier. I\u0027ve made the comment above clearer.",
+      "parentUuid": "8a559dd6_6f0fd25b",
+      "range": {
+        "startLine": 8374,
+        "startChar": 4,
+        "endLine": 8374,
+        "endChar": 25
+      },
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a5663ae_15b030ee",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-11T22:26:59Z",
       "side": 1,
       "message": "`EXPECT_PIXEL_RECT_EQ()`? (also the rest)",
+      "range": {
+        "startLine": 8385,
+        "startChar": 4,
+        "endLine": 8385,
+        "endChar": 25
+      },
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2814be12_27f99807",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8385,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T15:56:44Z",
+      "side": 1,
+      "message": "Done, nice, caught a bug with the RGB test using bad input to the textures",
+      "parentUuid": "0a5663ae_15b030ee",
       "range": {
         "startLine": 8385,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad4dcbd_fffff247",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8387,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T15:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a9a5195_cdcda178",
+      "range": {
+        "startLine": 8386,
+        "startChar": 0,
+        "endLine": 8387,
+        "endChar": 36
+      },
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18091b42_e14fd11c",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-11T22:26:59Z",
       "side": 1,
       "message": "Question: Since the base level is set to 1, `glGenerateMipmap()` should ignore level 0 (red) and use level 1 (green) to generate mipmaps. Is this correct?",
+      "range": {
+        "startLine": 8414,
+        "startChar": 85,
+        "endLine": 8415,
+        "endChar": 73
+      },
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca31926f_b8f2e3e2",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8415,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T15:56:44Z",
+      "side": 1,
+      "message": "Yeap!",
+      "parentUuid": "18091b42_e14fd11c",
       "range": {
         "startLine": 8414,
         "startChar": 85,
