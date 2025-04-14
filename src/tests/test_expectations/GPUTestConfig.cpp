@@ -388,6 +388,11 @@ inline bool IsGalaxyS23()
     return IsAndroidDevice("SM-S911U1");
 }
 
+inline bool IsGalaxyS24Xclipse()
+{
+    return IsAndroidDevice("SM-S921B");
+}
+
 inline bool IsGalaxyS24Exynos()
 {
     return IsAndroidDevice("SM-S926B");
@@ -546,6 +551,7 @@ GPUTestConfig::GPUTestConfig(bool isSwiftShader)
     mConditions[kConditionGalaxyA54]        = !isSwiftShader && (IsGalaxyA54());
     mConditions[kConditionGalaxyS22]        = !isSwiftShader && (IsGalaxyS22());
     mConditions[kConditionGalaxyS23]        = !isSwiftShader && (IsGalaxyS23());
+    mConditions[kConditionGalaxyS24Xclipse]  = !isSwiftShader && (IsGalaxyS24Xclipse());
     mConditions[kConditionGalaxyS24Exynos]   = !isSwiftShader && (IsGalaxyS24Exynos());
     mConditions[kConditionGalaxyS24Qualcomm] = !isSwiftShader && (IsGalaxyS24Qualcomm());
     mConditions[kConditionFindX6]           = !isSwiftShader && (IsFindX6());

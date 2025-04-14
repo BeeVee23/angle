@@ -88,6 +88,7 @@ enum Token
     kConfigGalaxyA54,
     kConfigGalaxyS22,
     kConfigGalaxyS23,
+    kConfigGalaxyS24Xclipse,
     kConfigGalaxyS24Exynos,
     kConfigGalaxyS24Qualcomm,
     kConfigFindX6,
@@ -211,6 +212,7 @@ constexpr TokenInfo kTokenData[kNumberOfTokens] = {
     {"galaxya54", GPUTestConfig::kConditionGalaxyA54},
     {"galaxys22", GPUTestConfig::kConditionGalaxyS22},
     {"galaxys23", GPUTestConfig::kConditionGalaxyS23},
+    {"galaxys24xclipse", GPUTestConfig::kConditionGalaxyS24Xclipse},
     {"galaxys24exynos", GPUTestConfig::kConditionGalaxyS24Exynos},
     {"galaxys24qualcomm", GPUTestConfig::kConditionGalaxyS24Qualcomm},
     {"findx6", GPUTestConfig::kConditionFindX6},
@@ -546,6 +548,7 @@ bool GPUTestExpectationsParser::parseLine(const GPUTestConfig *config,
             case kConfigGalaxyA54:
             case kConfigGalaxyS22:
             case kConfigGalaxyS23:
+            case kConfigGalaxyS24Xclipse:
             case kConfigGalaxyS24Exynos:
             case kConfigGalaxyS24Qualcomm:
             case kConfigFindX6:
