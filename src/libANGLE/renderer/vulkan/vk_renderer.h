@@ -436,7 +436,8 @@ class Renderer : angle::NonCopyable
                                            vk::ProtectionTypes protectionTypes,
                                            egl::ContextPriority srcContextPriority,
                                            egl::ContextPriority dstContextPriority,
-                                           SerialIndex index);
+                                           SerialIndex index,
+                                           QueueSerial *queueSerialOut);
 
     void handleDeviceLost();
     angle::Result finishResourceUse(vk::ErrorContext *context, const vk::ResourceUse &use);

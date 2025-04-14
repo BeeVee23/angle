@@ -838,6 +838,12 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     const QueueSerial &getLastSubmittedQueueSerial() const { return mLastSubmittedQueueSerial; }
     const vk::ResourceUse &getSubmittedResourceUse() const { return mSubmittedResourceUse; }
 
+    void setSubmittedResourceUse(const QueueSerial serial)
+    {
+        mLastSubmittedQueueSerial = mLastFlushedQueueSerial = serial;
+        mSubmittedResourceUse.setQueueSerial(mLastSubmittedQueueSerial);
+    }
+
     // Uploading mutable mipmap textures is currently restricted to single-context applications.
     bool isEligibleForMutableTextureFlush() const
     {
