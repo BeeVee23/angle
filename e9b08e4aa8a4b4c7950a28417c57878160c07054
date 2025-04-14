@@ -88,6 +88,24 @@
       "parentUuid": "97e06b87_8c9d84cc",
       "revId": "e9b08e4aa8a4b4c7950a28417c57878160c07054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60f82f0_8956e062",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-14T17:26:51Z",
+      "side": 1,
+      "message": "Updated the code to only treat `VK_ERROR_SURFACE_LOST_KHR` as `VK_ERROR_OUT_OF_DATE_KHR` when in shared present mode.\n\nCan I lend the CL?",
+      "parentUuid": "7173c37a_6405ea61",
+      "revId": "e9b08e4aa8a4b4c7950a28417c57878160c07054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
