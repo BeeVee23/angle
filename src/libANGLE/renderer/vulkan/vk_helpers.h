@@ -1396,6 +1396,8 @@ class CommandBufferHelperCommon : angle::NonCopyable
         mAcquireNextImageSemaphore.setHandle(semaphore);
     }
 
+    bool usesImage(const ImageHelper &image) const;
+
   protected:
     CommandBufferHelperCommon();
     ~CommandBufferHelperCommon();
@@ -1792,7 +1794,6 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
                                 UniqueSerial imageSiblingSerial);
     void fragmentShadingRateImageRead(ImageHelper *image);
 
-    bool usesImage(const ImageHelper &image) const;
     bool startedAndUsesImageWithBarrier(const ImageHelper &image) const;
 
     angle::Result flushToPrimary(Context *context,
@@ -3341,7 +3342,7 @@ class ImageHelper final : public Resource, public angle::Subject
     gl::TexLevelArray<ImageLayerWriteMask> mSubresourcesWrittenSinceBarrier;
 };
 
-ANGLE_INLINE bool RenderPassCommandBufferHelper::usesImage(const ImageHelper &image) const
+ANGLE_INLINE bool CommandBufferHelperCommon::usesImage(const ImageHelper &image) const
 {
     return image.usedByCommandBuffer(mQueueSerial);
 }
