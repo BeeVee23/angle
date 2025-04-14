@@ -6840,7 +6840,8 @@ angle::Result Renderer::submitPriorityDependency(vk::ErrorContext *context,
                                                  vk::ProtectionTypes protectionTypes,
                                                  egl::ContextPriority srcContextPriority,
                                                  egl::ContextPriority dstContextPriority,
-                                                 SerialIndex index)
+                                                 SerialIndex index,
+                                                 QueueSerial *queueSerialOut)
 {
     RendererScoped<vk::ReleasableResource<vk::Semaphore>> semaphore(this);
     ANGLE_VK_TRY(context, semaphore.get().get().init(mDevice));
@@ -6873,6 +6874,7 @@ angle::Result Renderer::submitPriorityDependency(vk::ErrorContext *context,
     semaphore.get().setQueueSerial(queueSerial);
     ANGLE_TRY(queueSubmitWaitSemaphore(context, dstContextPriority, semaphore.get().get(),
                                        VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, queueSerial));
+    *queueSerialOut = queueSerial;
 
     return angle::Result::Continue;
 }
