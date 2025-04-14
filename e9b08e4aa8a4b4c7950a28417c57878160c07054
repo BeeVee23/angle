@@ -70,6 +70,24 @@
       "parentUuid": "c2f23f22_f95f6036",
       "revId": "e9b08e4aa8a4b4c7950a28417c57878160c07054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7173c37a_6405ea61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T15:03:43Z",
+      "side": 1,
+      "message": "I\u0027m being told that \"It is undefined to make any ANativeWindow_ calls by anything other than the producer\", and that `ANativeWindow_setBuffersGeometry` is invalid since the Vulkan swapchain is the owner of the `ANativeWindow`.\n\nSo looks like this scenario was just never intended to be valid. I have never seen `VK_ERROR_SURFACE_LOST_KHR` being an issue, so deferring handling it is likely of very little consequence, but I do have a slight preference to not take this change and let the error surface right away (rather than at a later point). If it _ever_ happens in the wild, it\u0027ll likely be easier to diagnose.",
+      "parentUuid": "97e06b87_8c9d84cc",
+      "revId": "e9b08e4aa8a4b4c7950a28417c57878160c07054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
