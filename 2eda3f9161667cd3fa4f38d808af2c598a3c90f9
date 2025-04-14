@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d418d1d_2f375f11",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 13144,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T14:21:23Z",
+      "side": 1,
+      "message": "Should this be `mReadColorspace`?",
+      "revId": "2eda3f9161667cd3fa4f38d808af2c598a3c90f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
