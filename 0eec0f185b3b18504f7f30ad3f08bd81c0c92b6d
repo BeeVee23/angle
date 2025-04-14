@@ -69,6 +69,24 @@
       "parentUuid": "4ab9ec20_b3a01fa1",
       "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0467447_680d814a",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5510,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T14:30:57Z",
+      "side": 1,
+      "message": "\u003e maybe getIncompleteTexture could be reused\n\nMaybe. I think we need to think about it a little, like based on the quote above, if we bind a placeholder 1x1 image... then writes to the image would actually do something and then reading back doesn\u0027t return 0 anymore, right? So it would strictly not be correct.\n\nCould we start by adding a new test in a new test suite in the same file that sets `setRobustAccess(true)` in the constructor? The test could verify exactly that quote, that reads from the image return 0 and writes don\u0027t have a side effect.\n\nIn particular, I\u0027m wondering if the test would pass with this change or continue failing? If it passes, it would be good to figure out why, but also at least we\u0027d know robustness is fine. If it fails, we\u0027d definitely need to find _some_ way to make it work.",
+      "parentUuid": "d86b680f_fd2639a7",
+      "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
