@@ -183,6 +183,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e6dda2_9023767d",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8390,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T19:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5429d040_8eaac640",
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c79de9df_f91b40f9",
@@ -196,6 +214,24 @@
       "writtenOn": "2025-04-14T18:05:59Z",
       "side": 1,
       "message": "This test doesn\u0027t seem to `RenderToTexture`, it just renders to the default framebuffer?",
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca266c96_5f6173a1",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8392,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T19:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c79de9df_f91b40f9",
       "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
