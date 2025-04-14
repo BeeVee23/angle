@@ -34,6 +34,24 @@
       "parentUuid": "bfd12891_e3879563",
       "revId": "e9b08e4aa8a4b4c7950a28417c57878160c07054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f23f22_f95f6036",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-14T14:34:16Z",
+      "side": 1,
+      "message": "Thanks for the info, it sounds like Android could have avoided `VK_ERROR_SURFACE_LOST_KHR` in that case and returned `VK_ERROR_OUT_OF_DATE_KHR` instead.\n\nLet\u0027s go with this change for now, and I\u0027ll ping the Android folks to fix this.",
+      "parentUuid": "89e08e6e_f64f66d7",
+      "revId": "e9b08e4aa8a4b4c7950a28417c57878160c07054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
