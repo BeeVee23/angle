@@ -144,6 +144,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5429d040_8eaac640",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8390,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-14T18:05:59Z",
+      "side": 1,
+      "message": "If https://chromium-review.googlesource.com/c/angle/angle/+/6447202/comment/18091b42_e14fd11c/ is true, I think it is less confusing to re-write the comment to:\n\n```\n// Test setting a texture base level to 1, overwriting its\u0027 level 0 and then calling glGenerateMipmap(), copying the result of level 1 doesn\u0027t produce level 0\u0027s overwritten content.\n```",
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c79de9df_f91b40f9",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8392,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-14T18:05:59Z",
+      "side": 1,
+      "message": "This test doesn\u0027t seem to `RenderToTexture`, it just renders to the default framebuffer?",
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18091b42_e14fd11c",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 1

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e399139_e6f8a074",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8457,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-14T18:05:59Z",
+      "side": 1,
+      "message": "suggests changing the comment to:\n\n```\nTest glGenerateMipmap followed by sample from level 1 of the texture in a draw call,  then a full update of the base level of the image and sample from level 1 of the texture again.\n```",
+      "revId": "de2bf7bb6476996861b859d6106ae21e21d31aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
