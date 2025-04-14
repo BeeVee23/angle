@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4962dcd3_486518ec",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8385,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-14T18:20:27Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "2814be12_27f99807",
+      "range": {
+        "startLine": 8385,
+        "startChar": 4,
+        "endLine": 8385,
+        "endChar": 25
+      },
+      "revId": "93a86d02a3e9900ca784605dd571c1c7927bf6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a9a5195_cdcda178",

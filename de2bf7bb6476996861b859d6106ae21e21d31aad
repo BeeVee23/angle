@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7603bfe_0c82d774",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8413,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-14T18:20:27Z",
+      "side": 1,
+      "message": "nit: It could be a vector of `GLColorRGB`?",
+      "range": {
+        "startLine": 8407,
+        "startChar": 0,
+        "endLine": 8413,
+        "endChar": 5
+      },
+      "revId": "de2bf7bb6476996861b859d6106ae21e21d31aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e399139_e6f8a074",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 2
