@@ -390,7 +390,7 @@ inline bool IsGalaxyS23()
 
 inline bool IsGalaxyS24Exynos()
 {
-    return IsAndroidDevice("SM-S926B");
+    return IsAndroidDevice("SM-S926B") || IsAndroidDevice("SM-S921B");
 }
 
 inline bool IsGalaxyS24Qualcomm()
