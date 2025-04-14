@@ -430,6 +430,8 @@ class CLCommandQueueVk : public CLCommandQueueImpl
     angle::Result processKernelResources(CLKernelVk &kernelVk);
     // Updates global push constants for a given CL kernel
     angle::Result processGlobalPushConstants(CLKernelVk &kernelVk, const cl::NDRange &ndrange);
+    // Process dependent events that are external to this queue
+    angle::Result processExternalEvents();
 
     angle::Result submitCommands();
     angle::Result finishInternal();
@@ -438,12 +440,16 @@ class CLCommandQueueVk : public CLCommandQueueImpl
     // event status updates etc. This is a blocking call.
     angle::Result finishQueueSerialInternal(const QueueSerial queueSerial);
 
-    angle::Result syncPendingHostTransfers(HostTransferEntries &hostTransferList);
+    // Flush commands recorded in this queue's secondary command buffer to renderer primary command
+    // buffer.
     angle::Result flushComputePassCommands();
+
+    angle::Result syncPendingHostTransfers(HostTransferEntries &hostTransferList);
     angle::Result processWaitlist(const cl::EventPtrs &waitEvents);
     angle::Result preEnqueueOps(cl::EventPtr &event, cl::ExecutionStatus initialStatus);
     angle::Result postEnqueueOps(const cl::EventPtr &event);
 
+    angle::Result flushCommandsIfNecessary(const vk::CommandResources &resources);
     angle::Result onResourceAccess(const vk::CommandResources &resources);
     angle::Result getCommandBuffer(const vk::CommandResources &resources,
                                    vk::OutsideRenderPassCommandBuffer **commandBufferOut)
