@@ -87,6 +87,24 @@
       "parentUuid": "d86b680f_fd2639a7",
       "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0cbe94_18a49c4d",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5510,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-14T18:10:55Z",
+      "side": 1,
+      "message": "The OpenGL WG decided to relax the \"invalid access\" rules regarding shader images and make the behavior undefined rather than strictly no-op on write and `(0, 0, 0, A)` on read.\n\nThis is not covered by the CTS and some implementations, including ANGLE, do not (and likely will not) precisely follow those rules.",
+      "parentUuid": "a0467447_680d814a",
+      "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
