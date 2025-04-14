@@ -2061,6 +2061,13 @@
                 "Externally synchronize all pipeline cache accesses"
             ],
             "issue": "https://anglebug.com/445240187"
+        },
+        {
+            "name": "debug_cl_dump_command_stream",
+            "category": "Features",
+            "description": [
+                "Dump CommandBuffer stream to std out."
+            ]
         }
     ]
 }
