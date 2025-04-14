@@ -2053,6 +2053,13 @@
             "description": [
                 "Force each OpenCL enqueue command to submit and wait for fence."
             ]
+        },
+        {
+            "name": "debug_cl_dump_command_stream",
+            "category": "Features",
+            "description": [
+                "Dump CommandBuffer stream to std out."
+            ]
         }
     ]
 }
