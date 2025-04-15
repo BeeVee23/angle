@@ -527,6 +527,18 @@ angle::Result CommandPoolAccess::flushOutsideRPCommands(
     return (*outsideRPCommands)->flushToPrimary(context, &state);
 }
 
+angle::Result CommandPoolAccess::flushOutsideBarriersOnly(
+    Context *context,
+    ProtectionType protectionType,
+    egl::ContextPriority priority,
+    OutsideRenderPassCommandBufferHelper **outsideRPCommands)
+{
+    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+    ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, protectionType, priority));
+    CommandsState &state = mCommandsStateMap[priority][protectionType];
+    return (*outsideRPCommands)->flushBarriersOnly(context, &state);
+}
+
 angle::Result CommandPoolAccess::flushRenderPassCommands(
     Context *context,
     const ProtectionType &protectionType,

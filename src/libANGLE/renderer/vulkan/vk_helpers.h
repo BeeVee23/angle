@@ -1561,6 +1561,8 @@ class CommandBufferHelperCommon : angle::NonCopyable
         mAcquireNextImageSemaphore.setHandle(semaphore);
     }
 
+    PipelineBarrierArray *getPipelineBarrierArray() { return &mPipelineBarriers; }
+
   protected:
     CommandBufferHelperCommon();
     ~CommandBufferHelperCommon();
@@ -1719,6 +1721,7 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
     RefCountedEventCollector *getRefCountedEventCollector() { return &mRefCountedEventCollector; }
 
     angle::Result flushToPrimary(Context *context, CommandsState *commandsState);
+    angle::Result flushBarriersOnly(Context *context, CommandsState *commandsState);
 
     void setGLMemoryBarrierIssued()
     {
@@ -3174,7 +3177,8 @@ class ImageHelper final : public Resource, public angle::Subject
                      DeviceQueueIndex newDeviceQueueIndex,
                      RefCountedEventCollector *eventCollector,
                      CommandBufferT *commandBuffer,
-                     VkSemaphore *acquireNextImageSemaphoreOut);
+                     VkSemaphore *acquireNextImageSemaphoreOut,
+                     PipelineBarrierArray *pipelineBarrierArray);
 
     template <typename CommandBufferT>
     void recordBarrierImpl(Context *context,
@@ -3183,7 +3187,8 @@ class ImageHelper final : public Resource, public angle::Subject
                            DeviceQueueIndex newDeviceQueueIndex,
                            RefCountedEventCollector *eventCollector,
                            CommandBufferT *commandBuffer,
-                           VkSemaphore *acquireNextImageSemaphoreOut);
+                           VkSemaphore *acquireNextImageSemaphoreOut,
+                           PipelineBarrierArray *pipelineBarrierArray);
 
     void recordBarrierOneOffImpl(Renderer *renderer,
                                  VkImageAspectFlags aspectMask,

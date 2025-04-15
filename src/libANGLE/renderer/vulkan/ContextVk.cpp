@@ -7420,7 +7420,6 @@ angle::Result ContextVk::initImageAllocation(vk::ImageHelper *imageHelper,
     {
         ANGLE_TRY(imageHelper->initializeNonZeroMemory(this, hasProtectedContent, outputFlags,
                                                        outputSize));
-        imageHelper->getImage().getHandle();
     }
 
     return angle::Result::Continue;
@@ -8468,6 +8467,9 @@ angle::Result ContextVk::flushOutsideRenderPassCommands()
 
     if (mOutsideRenderPassCommands->empty())
     {
+        // If there are barriers here, execute them before returning.
+        ANGLE_TRY(mRenderer->flushOutsideBarriersOnly(this, getProtectionType(), mContextPriority,
+                                                      &mOutsideRenderPassCommands));
         return angle::Result::Continue;
     }
     ASSERT(mOutsideRenderPassCommands->getQueueSerial().valid());

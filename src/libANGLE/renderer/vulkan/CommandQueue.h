@@ -224,6 +224,11 @@ class CommandPoolAccess : angle::NonCopyable
                                          ProtectionType protectionType,
                                          egl::ContextPriority priority,
                                          OutsideRenderPassCommandBufferHelper **outsideRPCommands);
+    angle::Result flushOutsideBarriersOnly(
+        Context *context,
+        ProtectionType protectionType,
+        egl::ContextPriority priority,
+        OutsideRenderPassCommandBufferHelper **outsideRPCommands);
     angle::Result flushRenderPassCommands(Context *context,
                                           const ProtectionType &protectionType,
                                           const egl::ContextPriority &priority,
@@ -411,6 +416,15 @@ class CommandQueue : angle::NonCopyable
     {
         return mCommandPoolAccess.flushOutsideRPCommands(context, protectionType, priority,
                                                          outsideRPCommands);
+    }
+    ANGLE_INLINE angle::Result flushOutsideBarriersOnly(
+        Context *context,
+        ProtectionType protectionType,
+        egl::ContextPriority priority,
+        OutsideRenderPassCommandBufferHelper **outsideRPCommands)
+    {
+        return mCommandPoolAccess.flushOutsideBarriersOnly(context, protectionType, priority,
+                                                           outsideRPCommands);
     }
     ANGLE_INLINE angle::Result flushRenderPassCommands(
         Context *context,

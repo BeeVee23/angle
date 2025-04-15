@@ -465,6 +465,11 @@ class Renderer : angle::NonCopyable
         vk::ProtectionType protectionType,
         egl::ContextPriority priority,
         vk::OutsideRenderPassCommandBufferHelper **outsideRPCommands);
+    angle::Result flushOutsideBarriersOnly(
+        vk::Context *context,
+        vk::ProtectionType protectionType,
+        egl::ContextPriority priority,
+        vk::OutsideRenderPassCommandBufferHelper **outsideRPCommands);
 
     VkResult queuePresent(vk::ErrorContext *context,
                           egl::ContextPriority priority,

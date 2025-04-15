@@ -6935,6 +6935,17 @@ angle::Result Renderer::flushOutsideRPCommands(
                                                 outsideRPCommands);
 }
 
+angle::Result Renderer::flushOutsideBarriersOnly(
+    vk::Context *context,
+    vk::ProtectionType protectionType,
+    egl::ContextPriority priority,
+    vk::OutsideRenderPassCommandBufferHelper **outsideRPCommands)
+{
+    ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::flushOutsideBarriersOnly");
+    return mCommandQueue.flushOutsideBarriersOnly(context, protectionType, priority,
+                                                  outsideRPCommands);
+}
+
 VkResult Renderer::queuePresent(vk::ErrorContext *context,
                                 egl::ContextPriority priority,
                                 const VkPresentInfoKHR &presentInfo)
