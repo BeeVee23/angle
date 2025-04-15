@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7e90b73_24f25983",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-15T02:55:06Z",
+      "side": 1,
+      "message": "That depends, is the attribute going to be accessed by the shader? If yes, `emptyBuffer` makes more sense. Either way, as long as it\u0027s not referencing a previously set (and possibly deleted) buffer, it\u0027s fine with me.",
+      "parentUuid": "71826f12_41575a2b",
+      "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63779b8f_fdd5fa1a",
         "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
         "patchSetId": 4
