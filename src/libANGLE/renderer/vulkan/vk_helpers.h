@@ -1018,6 +1018,8 @@ class PipelineBarrierArray final
 
     void addDiagnosticsString(std::ostringstream &out) const;
 
+    bool isEmpty() const { return mBarrierMask.none(); }
+
   private:
     angle::PackedEnumMap<PipelineStage, PipelineBarrier> mBarriers;
     PipelineStagesMask mBarrierMask;
@@ -1563,6 +1565,9 @@ class CommandBufferHelperCommon : angle::NonCopyable
         mAcquireNextImageSemaphore.setHandle(semaphore);
     }
 
+    // TODO: Currently unused. Remove?
+    PipelineBarrierArray *getPipelineBarrierArray() { return &mPipelineBarriers; }
+
   protected:
     CommandBufferHelperCommon();
     ~CommandBufferHelperCommon();
@@ -1672,7 +1677,7 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
 
     OutsideRenderPassCommandBuffer &getCommandBuffer() { return mCommandBuffer; }
 
-    bool empty() const { return mCommandBuffer.empty(); }
+    bool empty() const;
 
     angle::Result attachCommandPool(ErrorContext *context, SecondaryCommandPool *commandPool);
     angle::Result detachCommandPool(ErrorContext *context, SecondaryCommandPool **commandPoolOut);
@@ -1696,6 +1701,7 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
                     uint32_t layerCount,
                     VkImageAspectFlags aspectFlags,
                     ImageLayout imageLayout,
+                    BarrierType barrierType,
                     ImageHelper *image);
 
     // Update image with this command buffer's queueSerial.
@@ -1905,7 +1911,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
         return mCommandBuffers[mCurrentSubpassCommandBufferIndex];
     }
 
-    bool empty() const { return mCommandBuffers[0].empty(); }
+    bool empty() const;
 
     angle::Result attachCommandPool(ErrorContext *context, SecondaryCommandPool *commandPool);
     void detachCommandPool(SecondaryCommandPool **commandPoolOut);
@@ -1929,6 +1935,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
                     uint32_t layerCount,
                     VkImageAspectFlags aspectFlags,
                     ImageLayout imageLayout,
+                    BarrierType barrierType,
                     ImageHelper *image);
 
     void colorImagesDraw(gl::LevelIndex level,
@@ -3167,7 +3174,8 @@ class ImageHelper final : public Resource, public angle::Subject
                      DeviceQueueIndex newDeviceQueueIndex,
                      RefCountedEventCollector *eventCollector,
                      CommandBufferT *commandBuffer,
-                     VkSemaphore *acquireNextImageSemaphoreOut);
+                     VkSemaphore *acquireNextImageSemaphoreOut,
+                     PipelineBarrierArray *pipelineBarrierArray);
 
     template <typename CommandBufferT>
     void recordBarrierImpl(Context *context,
@@ -3176,7 +3184,8 @@ class ImageHelper final : public Resource, public angle::Subject
                            DeviceQueueIndex newDeviceQueueIndex,
                            RefCountedEventCollector *eventCollector,
                            CommandBufferT *commandBuffer,
-                           VkSemaphore *acquireNextImageSemaphoreOut);
+                           VkSemaphore *acquireNextImageSemaphoreOut,
+                           PipelineBarrierArray *pipelineBarrierArray);
 
     void recordBarrierOneOffImpl(Renderer *renderer,
                                  VkImageAspectFlags aspectMask,

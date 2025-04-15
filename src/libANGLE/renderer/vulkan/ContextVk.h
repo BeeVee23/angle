@@ -540,7 +540,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     {
         ASSERT(mRenderPassCommands->started());
         mRenderPassCommands->imageWrite(this, level, layerStart, layerCount, aspectFlags,
-                                        imageLayout, image);
+                                        imageLayout, vk::BarrierType::Event, image);
     }
 
     void onColorDraw(gl::LevelIndex level,
