@@ -16,6 +16,24 @@
       "message": "Thanks Shelly, but I feel like we don\u0027t really need this CL right now. Usually the feature conditions exclude vendors because either the feature is just broken (driver bugs) or proven to degrade performance.\n\nIf experiments are ongoing, then on or off either way doesn\u0027t matter (for the sake of experiment). I\u0027d prefer this stays on as it affects Chrome on Android and Chrome\u0027s Smoothness metrics.",
       "revId": "e389368d4942bc68a4964cd80127e1f6f49e1ad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebce45a_bd920406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3482110
+      },
+      "writtenOn": "2025-04-15T03:40:42Z",
+      "side": 1,
+      "message": "Thanks Shahbaz. I have updated the comments that there is unacceptable performance degradation with graphics pipeline. it\u0027s suggested to disable it until the gap fixed or narrowed down to an acceptable level.",
+      "parentUuid": "4f50d4fd_e910cba2",
+      "revId": "e389368d4942bc68a4964cd80127e1f6f49e1ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
