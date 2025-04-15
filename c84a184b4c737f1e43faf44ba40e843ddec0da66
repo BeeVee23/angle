@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71826f12_41575a2b",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-15T02:53:13Z",
+      "side": 1,
+      "message": "Should them be set to empty buffer like this:\n```\nvk::BufferHelper \u0026emptyBuffer           \u003d contextVk-\u003egetEmptyBuffer();\n            mCurrentArrayBuffers[attribIndex]       \u003d \u0026emptyBuffer;\n            mCurrentArrayBufferSerial[attribIndex]  \u003d emptyBuffer.getBufferSerial();\n            mCurrentArrayBufferHandles[attribIndex] \u003d emptyBuffer.getBuffer().getHandle();\n            mCurrentArrayBufferOffsets[attribIndex] \u003d emptyBuffer.getOffset();\n```\nOr directly set to nullptr and 0?",
+      "parentUuid": "56a48943_6ee911fe",
+      "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63779b8f_fdd5fa1a",
         "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
         "patchSetId": 4
