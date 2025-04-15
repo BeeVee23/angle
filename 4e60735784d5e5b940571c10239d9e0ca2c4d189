@@ -87,6 +87,24 @@
       "parentUuid": "7781b9ba_33554584",
       "revId": "4e60735784d5e5b940571c10239d9e0ca2c4d189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3c3b43_e9da3d65",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-04-15T06:20:54Z",
+      "side": 1,
+      "message": "Thanks for your reminder",
+      "parentUuid": "2b6df8f0_34aeaa95",
+      "revId": "4e60735784d5e5b940571c10239d9e0ca2c4d189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

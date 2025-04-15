@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d252811_11ea3da2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 13142,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-04-15T06:20:54Z",
+      "side": 1,
+      "message": "I rewrote this part of the code using getColorspaceOverrideFormatImpl and changed some related code.",
+      "parentUuid": "fa2f8293_0bf659da",
+      "range": {
+        "startLine": 13142,
+        "startChar": 4,
+        "endLine": 13142,
+        "endChar": 99
+      },
+      "revId": "2eda3f9161667cd3fa4f38d808af2c598a3c90f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d418d1d_2f375f11",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 6
@@ -37,6 +61,24 @@
       "writtenOn": "2025-04-14T14:21:23Z",
       "side": 1,
       "message": "Should this be `mReadColorspace`?",
+      "revId": "2eda3f9161667cd3fa4f38d808af2c598a3c90f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c1593e_5faf3c3b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 13144,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-04-15T06:20:54Z",
+      "side": 1,
+      "message": "Thanks for your reminder",
+      "parentUuid": "3d418d1d_2f375f11",
       "revId": "2eda3f9161667cd3fa4f38d808af2c598a3c90f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
