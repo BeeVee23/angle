@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c322bb3_9b1ed02d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 13142,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-04-15T12:57:44Z",
+      "side": 1,
+      "message": "i should have been clearer, the pattern angle has with such `*Impl` methods is this -\n\n`ImageViewHelper` has a **private** method to handle logic for read and write usecase\n - `getColorspaceOverrideFormatImpl(colorspace, format)`\n\nthen `ImageViewHelper` exposes 2 **public** methods that calls into `getColorspaceOverrideFormatImpl` -\n - `getColorspaceOverrideFormatForRead(format)\n    { getColorspaceOverrideFormatImpl(readColorspace, format); }`\n - `getColorspaceOverrideFormatForWrite(format)\n     { getColorspaceOverrideFormatImpl(readColorspace, format); }`\n\nall other classes dont have visibility into `getColorspaceOverrideFormatImpl` and must only call into `getColorspaceOverrideFormatForRead` or `getColorspaceOverrideFormatForWrite`",
+      "parentUuid": "7d252811_11ea3da2",
+      "range": {
+        "startLine": 13142,
+        "startChar": 4,
+        "endLine": 13142,
+        "endChar": 99
+      },
+      "revId": "2eda3f9161667cd3fa4f38d808af2c598a3c90f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d418d1d_2f375f11",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 6
