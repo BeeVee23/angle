@@ -16,6 +16,24 @@
       "message": "There\u0027s a risk the \"old driver\" versions get mixed up with the new ones, I don\u0027t know what the minor version range is in that case.\n\nCould we instead do something like this?\n\n```\n    // \u003cAppropriate explanation\u003e\n    VersionInfo version \u003d ParseGenericDriverVersion(driverVersion);\n    version.major \u003d 512;\n```\n\nThat would make the version checks more in line with what one would expect from qualcomm (that versions are 512.NNN, like you would see in https://vulkan.gpuinfo.org/).",
       "revId": "9662829655698c0242eb24eafaec047fcfe21757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2edb525_2ae2a6bc",
+        "filename": "src/gpu_info_util/SystemInfo_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-15T21:22:28Z",
+      "side": 0,
+      "message": "I see. I have updated the parsing function to set the major version to 512 instead of changing the feature limits.",
+      "parentUuid": "ebb3bfaa_7533696b",
+      "revId": "9662829655698c0242eb24eafaec047fcfe21757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
