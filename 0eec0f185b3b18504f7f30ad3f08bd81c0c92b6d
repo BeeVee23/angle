@@ -105,6 +105,24 @@
       "parentUuid": "a0467447_680d814a",
       "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f652421_99f6a693",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5510,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-04-15T09:56:51Z",
+      "side": 1,
+      "message": "The test fails:\nhttps://logs.chromium.org/logs/angle/buildbucket/cr-buildbucket/8717533161338998497/+/u/angle_end2end_tests_on_SwiftShader_GPU_on_Linux_on_Ubuntu-22.04/stdout\n\n\n\u003e [ RUN      ] TextureRobustTestES31.WriteOnlyImageNoTextureBound/ES3_1_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary\n../../third_party/SwiftShader/src/Vulkan/VkDescriptorSetLayout.cpp:516:36: runtime error: member call on null pointer of type \u0027vk::ImageView\u0027\n    #0 0x71f839c3aec4 in vk::DescriptorSetLayout::WriteDescriptorSet(vk::Device*, vk::DescriptorSet*, VkDescriptorUpdateTemplateEntry const\u0026, char const*) third_party/SwiftShader/src/Vulkan/VkDescriptorSetLayout.cpp:516:36\n    #1 0x71f839c3da68 in vk::DescriptorSetLayout::WriteDescriptorSet(vk::Device*, VkWriteDescriptorSet const\u0026) third_party/SwiftShader/src/Vulkan/VkDescriptorSetLayout.cpp:649:2\n    #2 0x71f839c42bef in vk::Device::updateDescriptorSets(unsigned int, VkWriteDescriptorSet const*, unsigned int, VkCopyDescriptorSet const*) third_party/SwiftShader/src/Vulkan/VkDevice.cpp:384:3\n    ...\n     #9 0x71f85c273844 in GL_MemoryBarrier src/libGLESv2/entry_points_gles_3_1_autogen.cpp:850:22",
+      "parentUuid": "9d0cbe94_18a49c4d",
+      "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
