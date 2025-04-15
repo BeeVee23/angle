@@ -22,6 +22,30 @@
       },
       "revId": "e33b7138a4a60ef07404fc1211af309d00a37b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa8333e_344f2fa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-15T17:57:39Z",
+      "side": 1,
+      "message": "Yeap, per the Chat thread with ARM!",
+      "parentUuid": "0b3271b9_770c9914",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "e33b7138a4a60ef07404fc1211af309d00a37b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
