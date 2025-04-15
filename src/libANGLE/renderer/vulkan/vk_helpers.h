@@ -1018,6 +1018,8 @@ class PipelineBarrierArray final
 
     void addDiagnosticsString(std::ostringstream &out) const;
 
+    bool isEmpty() const { return mBarrierMask.none(); }
+
   private:
     angle::PackedEnumMap<PipelineStage, PipelineBarrier> mBarriers;
     PipelineStagesMask mBarrierMask;
@@ -1561,6 +1563,8 @@ class CommandBufferHelperCommon : angle::NonCopyable
         mAcquireNextImageSemaphore.setHandle(semaphore);
     }
 
+    PipelineBarrierArray *getPipelineBarrierArray() { return &mPipelineBarriers; }
+
   protected:
     CommandBufferHelperCommon();
     ~CommandBufferHelperCommon();
@@ -1675,7 +1679,7 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
 
     OutsideRenderPassCommandBuffer &getCommandBuffer() { return mCommandBuffer; }
 
-    bool empty() const { return mCommandBuffer.empty(); }
+    bool empty() const;
 
     angle::Result attachCommandPool(ErrorContext *context, SecondaryCommandPool *commandPool);
     angle::Result detachCommandPool(ErrorContext *context, SecondaryCommandPool **commandPoolOut);
@@ -1911,7 +1915,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
         return mCommandBuffers[mCurrentSubpassCommandBufferIndex];
     }
 
-    bool empty() const { return mCommandBuffers[0].empty(); }
+    bool empty() const;
 
     angle::Result attachCommandPool(ErrorContext *context, SecondaryCommandPool *commandPool);
     void detachCommandPool(SecondaryCommandPool **commandPoolOut);
@@ -3174,7 +3178,8 @@ class ImageHelper final : public Resource, public angle::Subject
                      DeviceQueueIndex newDeviceQueueIndex,
                      RefCountedEventCollector *eventCollector,
                      CommandBufferT *commandBuffer,
-                     VkSemaphore *acquireNextImageSemaphoreOut);
+                     VkSemaphore *acquireNextImageSemaphoreOut,
+                     PipelineBarrierArray *pipelineBarrierArray);
 
     template <typename CommandBufferT>
     void recordBarrierImpl(Context *context,
@@ -3183,7 +3188,8 @@ class ImageHelper final : public Resource, public angle::Subject
                            DeviceQueueIndex newDeviceQueueIndex,
                            RefCountedEventCollector *eventCollector,
                            CommandBufferT *commandBuffer,
-                           VkSemaphore *acquireNextImageSemaphoreOut);
+                           VkSemaphore *acquireNextImageSemaphoreOut,
+                           PipelineBarrierArray *pipelineBarrierArray);
 
     void recordBarrierOneOffImpl(Renderer *renderer,
                                  VkImageAspectFlags aspectMask,

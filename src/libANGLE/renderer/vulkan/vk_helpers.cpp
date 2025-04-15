@@ -2190,6 +2190,11 @@ void OutsideRenderPassCommandBufferHelper::collectRefCountedEventsGarbage(
     }
 }
 
+bool OutsideRenderPassCommandBufferHelper::empty() const
+{
+    return mCommandBuffer.empty() && mPipelineBarriers.isEmpty() && mEventBarriers.isEmpty();
+}
+
 angle::Result OutsideRenderPassCommandBufferHelper::flushToPrimary(Context *context,
                                                                    CommandsState *commandsState)
 {
@@ -3269,6 +3274,11 @@ void RenderPassCommandBufferHelper::invalidateRenderPassStencilAttachment(
                                 !dsState.isStencilBackNoOp(framebufferStencilSize));
     mStencilAttachment.invalidate(invalidateArea, isStencilWriteEnabled,
                                   getRenderPassWriteCommandCount());
+}
+
+bool RenderPassCommandBufferHelper::empty() const
+{
+    return mCommandBuffers[0].empty() && mPipelineBarriers.isEmpty() && mEventBarriers.isEmpty();
 }
 
 angle::Result RenderPassCommandBufferHelper::flushToPrimary(Context *context,
@@ -7769,7 +7779,7 @@ void ImageHelper::changeLayoutAndQueue(Context *context,
     // recordBarrierImpl should detect there is queue switch and fall back to pipelineBarrier
     // properly.
     recordBarrierImpl(context, aspectMask, newLayout, newDeviceQueueIndex, nullptr, commandBuffer,
-                      &acquireNextImageSemaphore);
+                      &acquireNextImageSemaphore, nullptr);
     // SwapChain image should not get here.
     ASSERT(acquireNextImageSemaphore == VK_NULL_HANDLE);
 }
@@ -7905,7 +7915,8 @@ void ImageHelper::barrierImpl(Renderer *renderer,
                               DeviceQueueIndex newDeviceQueueIndex,
                               RefCountedEventCollector *eventCollector,
                               CommandBufferT *commandBuffer,
-                              VkSemaphore *acquireNextImageSemaphoreOut)
+                              VkSemaphore *acquireNextImageSemaphoreOut,
+                              PipelineBarrierArray *pipelineBarrierArray)
 {
     // Release the ANI semaphore to caller to add to the command submission.
     ASSERT(acquireNextImageSemaphoreOut != nullptr || !mAcquireNextImageSemaphore.valid());
@@ -7961,6 +7972,7 @@ void ImageHelper::barrierImpl(Renderer *renderer,
         commandBuffer->imageWaitEvent(mCurrentEvent.getEvent().getHandle(), srcStageMask,
                                       dstStageMask, imageMemoryBarrier);
         eventCollector->emplace_back(std::move(mCurrentEvent));
+        resetSubresourcesWrittenSinceBarrier();
     }
     else
     {
@@ -7972,12 +7984,23 @@ void ImageHelper::barrierImpl(Renderer *renderer,
             mCurrentShaderReadStageMask  = 0;
             mLastNonShaderReadOnlyLayout = ImageLayout::Undefined;
         }
-        commandBuffer->imageBarrier(srcStageMask, dstStageMask, imageMemoryBarrier);
+
+        // TODO: It shouldn't conflict with an existing image barrier.
+        if (pipelineBarrierArray && mCurrentLayout == ImageLayout::Undefined &&
+            newLayout != ImageLayout::Undefined)
+        {
+            pipelineBarrierArray->mergeImageBarrier(transitionTo.barrierIndex, srcStageMask,
+                                                    dstStageMask, imageMemoryBarrier);
+        }
+        else
+        {
+            commandBuffer->imageBarrier(srcStageMask, dstStageMask, imageMemoryBarrier);
+            resetSubresourcesWrittenSinceBarrier();
+        }
     }
 
     mCurrentLayout           = newLayout;
     mCurrentDeviceQueueIndex = newDeviceQueueIndex;
-    resetSubresourcesWrittenSinceBarrier();
 }
 
 template <typename CommandBufferT>
@@ -7987,7 +8010,8 @@ void ImageHelper::recordBarrierImpl(Context *context,
                                     DeviceQueueIndex newDeviceQueueIndex,
                                     RefCountedEventCollector *eventCollector,
                                     CommandBufferT *commandBuffer,
-                                    VkSemaphore *acquireNextImageSemaphoreOut)
+                                    VkSemaphore *acquireNextImageSemaphoreOut,
+                                    PipelineBarrierArray *pipelineBarrierArray)
 {
     Renderer *renderer = context->getRenderer();
     // mCurrentEvent must be invalid if useVkEventForImageBarrieris disabled.
@@ -8008,7 +8032,7 @@ void ImageHelper::recordBarrierImpl(Context *context,
     }
 
     barrierImpl(renderer, aspectMask, newLayout, newDeviceQueueIndex, eventCollector, commandBuffer,
-                acquireNextImageSemaphoreOut);
+                acquireNextImageSemaphoreOut, pipelineBarrierArray);
 
     // We must release the event so that new event will be created and added. If we did not add new
     // event, because mCurrentEvent have been released, next barrier will automatically fallback to
@@ -8029,7 +8053,7 @@ void ImageHelper::recordBarrierOneOffImpl(Renderer *renderer,
     ASSERT(mCurrentDeviceQueueIndex != kForeignDeviceQueueIndex);
 
     barrierImpl(renderer, aspectMask, newLayout, newDeviceQueueIndex, nullptr, commandBuffer,
-                acquireNextImageSemaphoreOut);
+                acquireNextImageSemaphoreOut, nullptr);
 }
 
 void ImageHelper::setSubresourcesWrittenSinceBarrier(gl::LevelIndex levelStart,
@@ -8075,7 +8099,7 @@ void ImageHelper::recordWriteBarrier(Context *context,
         VkSemaphore acquireNextImageSemaphore;
         recordBarrierImpl(context, aspectMask, newLayout, context->getDeviceQueueIndex(),
                           commands->getRefCountedEventCollector(), &commands->getCommandBuffer(),
-                          &acquireNextImageSemaphore);
+                          &acquireNextImageSemaphore, commands->getPipelineBarrierArray());
 
         if (acquireNextImageSemaphore != VK_NULL_HANDLE)
         {
@@ -8104,7 +8128,7 @@ void ImageHelper::recordReadSubresourceBarrier(Context *context,
         VkSemaphore acquireNextImageSemaphore;
         recordBarrierImpl(context, aspectMask, newLayout, context->getDeviceQueueIndex(),
                           commands->getRefCountedEventCollector(), &commands->getCommandBuffer(),
-                          &acquireNextImageSemaphore);
+                          &acquireNextImageSemaphore, nullptr);
 
         if (acquireNextImageSemaphore != VK_NULL_HANDLE)
         {
@@ -8130,7 +8154,7 @@ void ImageHelper::recordReadBarrier(Context *context,
     VkSemaphore acquireNextImageSemaphore;
     recordBarrierImpl(context, aspectMask, newLayout, context->getDeviceQueueIndex(),
                       commands->getRefCountedEventCollector(), &commands->getCommandBuffer(),
-                      &acquireNextImageSemaphore);
+                      &acquireNextImageSemaphore, nullptr);
 
     if (acquireNextImageSemaphore != VK_NULL_HANDLE)
     {
