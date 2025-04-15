@@ -1895,9 +1895,6 @@ GLint Texture::getFormatSupportedCompressionRates(const Context *context,
 
 angle::Result Texture::generateMipmap(Context *context)
 {
-    // Release from previous calls to eglBindTexImage, to avoid calling the Impl after
-    ANGLE_TRY(releaseTexImageInternal(context));
-
     // EGL_KHR_gl_image states that images are only orphaned when generating mipmaps if the texture
     // is not mip complete.
     egl::RefCountObjectReleaser<egl::Image> releaseImage;
