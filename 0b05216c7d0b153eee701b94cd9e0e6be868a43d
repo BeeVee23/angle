@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "177b38f0_51d72ed6",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-15T21:07:26Z",
+      "side": 1,
+      "message": "What if the app does:\n\n```\nglTexSubImage2D(red)\ndrawQuad() // expensive draw call\nglTexSubImage2D(blue)\n```\n\nIf we release the image that holds the red color data, isn\u0027t the drawQuad() going to be affected?",
+      "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9cf1229_570e092f",
         "filename": "src/tests/angle_end2end_tests_expectations.txt",
         "patchSetId": 3
@@ -125,6 +142,40 @@
         "endLine": 433,
         "endChar": 5
       },
+      "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c76173_35b832f3",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8729,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-15T21:07:26Z",
+      "side": 1,
+      "message": "Maybe it is easier to read if we split it by 24 / 8? e.g. `0x800000\u0027C0`",
+      "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c238f84_7f754142",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8751,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-15T21:07:26Z",
+      "side": 1,
+      "message": "Do we want to do the expensive draw call first, make sure the texture is being sampled while it is updated, and then draw again to verify the updated data is used in the second draw? It seems for stencil part, we are missing the expensive draw call to make sure it is being sampled while updated.",
       "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
