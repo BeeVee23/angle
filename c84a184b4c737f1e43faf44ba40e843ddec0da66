@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9481610e_f417b7b9",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-15T02:03:50Z",
+      "side": 1,
+      "message": "Do we still need to config vertexDataBuffer (call allocateStreamedVertexBuffer()) for the following mCurrentArrayBuffers...? Otherwise, it will trigger \"ASSERT(vertexDataBuffer !\u003d nullptr);\"",
+      "parentUuid": "91854d88_8f9f8a48",
+      "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63779b8f_fdd5fa1a",
         "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
         "patchSetId": 4
