@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fc5631_571f18b8",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9620,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-15T02:36:22Z",
+      "side": 1,
+      "message": "I put it here so at least run _some_ of the test can run, and we\u0027d know where the point of failure is. The test could still blow up before this with future changes.\n\n(the other test passes)",
+      "parentUuid": "f4ff03f2_498c2e1d",
+      "revId": "1828b34afbabc51b27014f9567c4746206677a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fb3cee8_dc852e56",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-15T00:48:32Z",
       "side": 1,
       "message": "Why not checking the full rectangle region, but only checking up to `kWidth/2` and `kHeight/2`?",
+      "revId": "1828b34afbabc51b27014f9567c4746206677a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45884ed8_d6960987",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8509,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-15T02:36:22Z",
+      "side": 1,
+      "message": "Copy paste error, fixed",
+      "parentUuid": "0fb3cee8_dc852e56",
       "revId": "1828b34afbabc51b27014f9567c4746206677a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
