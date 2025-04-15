@@ -26,6 +26,9 @@ if (angle_has_build) {
     import("//build/config/android/rules.gni")
     import("android/angle_apk.gni")
   }
+  if (is_ios) {
+    import("//build/config/apple/mobile_config.gni")  # For `target_platform`
+  }
 } else {
   using_sanitizer = false
 }
@@ -707,10 +710,12 @@ angle_static_library("angle_gpu_info_util") {
 
   if (is_apple) {
     frameworks = [
-      "IOKit.framework",
       "CoreFoundation.framework",
       "CoreGraphics.framework",
     ]
+    if (is_mac || (is_ios && target_platform != "tvos")) {
+      frameworks += [ "IOKit.framework" ]
+    }
     if (angle_enable_cgl) {
       frameworks += [ "OpenGL.framework" ]
     }
