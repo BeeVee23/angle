@@ -99,15 +99,7 @@ VersionInfo ParseNvidiaVulkanDriverVersion(uint32_t driverVersion)
 
 VersionInfo ParseQualcommVulkanDriverVersion(uint32_t driverVersion)
 {
-    if ((driverVersion & 0x80000000) != 0)
-    {
-        return ParseGenericDriverVersion(driverVersion);
-    }
-
-    // Older drivers with an unknown format, consider them version 0.
-    VersionInfo version = {};
-    version.minor       = driverVersion;
-    return version;
+    return ParseGenericDriverVersion(driverVersion);
 }
 
 VersionInfo ParseSamsungVulkanDriverVersion(uint32_t driverVersion)
