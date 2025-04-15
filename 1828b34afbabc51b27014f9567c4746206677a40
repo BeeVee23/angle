@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ff03f2_498c2e1d",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9620,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-15T00:48:32Z",
+      "side": 1,
+      "message": "Should this line be moved to the beginning of the current test?\n\nDo you also intend to add this at the beginning of `UseSourceTextureAsStorageImage` above?",
+      "revId": "1828b34afbabc51b27014f9567c4746206677a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb3cee8_dc852e56",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8509,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-15T00:48:32Z",
+      "side": 1,
+      "message": "Why not checking the full rectangle region, but only checking up to `kWidth/2` and `kHeight/2`?",
+      "revId": "1828b34afbabc51b27014f9567c4746206677a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
