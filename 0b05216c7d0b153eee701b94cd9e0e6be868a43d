@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c9e13b5_fbb632f6",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-15T16:06:27Z",
+      "side": 1,
+      "message": "I made it trickier in this change; it stages an update to level 7, and then after updating level 0, it verifies that level 7 is intact.\n\nIf their driver implements texture ghosting, the bug would be that they dropped the update to level 7 when ghosting the texture!",
+      "parentUuid": "e9cf1229_570e092f",
+      "range": {
+        "startLine": 138,
+        "startChar": 46,
+        "endLine": 138,
+        "endChar": 81
+      },
+      "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55471333_c34973ac",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-04-15T15:28:11Z",
       "side": 1,
       "message": "Not entirely related to your CL, but this could be constant folded, isn\u0027t necessarily running on the GPU.  Taking the sqrt of an input would fix that.",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 5
+      },
+      "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1341fbb_1b04f122",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-15T16:06:27Z",
+      "side": 1,
+      "message": "Yeah, we use this shader in a few other places already. I thought about the same, maybe a cleanup for another time.\n\nIn this case, there are no consequences actually, the render passes are still open (so the \"is busy\" checks still consider the image busy on GPU) and the contents of the shader didn\u0027t really matter in the end!",
+      "parentUuid": "55471333_c34973ac",
       "range": {
         "startLine": 429,
         "startChar": 0,
