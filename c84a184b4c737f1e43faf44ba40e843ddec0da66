@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88996372_abd6f726",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-15T03:26:54Z",
+      "side": 1,
+      "message": "It will not be accessed by the shader.\nSet them to the initial values from the constructor.",
+      "parentUuid": "c7e90b73_24f25983",
+      "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63779b8f_fdd5fa1a",
@@ -174,6 +192,24 @@
       "side": 1,
       "message": "trace crashed before this.",
       "parentUuid": "63779b8f_fdd5fa1a",
+      "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55e18b4_5f361d52",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-15T03:26:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "777888b0_7694861b",
       "revId": "c84a184b4c737f1e43faf44ba40e843ddec0da66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
