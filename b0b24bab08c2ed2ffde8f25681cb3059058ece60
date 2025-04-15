@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34510857_92a61293",
+        "filename": "src/libANGLE/ErrorStrings.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-04-15T09:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc05d31b_1cc8c06f",
+      "range": {
+        "startLine": 643,
+        "startChar": 79,
+        "endLine": 643,
+        "endChar": 80
+      },
+      "revId": "b0b24bab08c2ed2ffde8f25681cb3059058ece60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc68759b_a8f0e631",
@@ -90,6 +114,30 @@
       "writtenOn": "2025-04-10T15:02:24Z",
       "side": 1,
       "message": "All of these are unnecessary as you\u0027re only adding a nullptr check to the validation which will never fail?\n\nNote this won\u0027t automatically get optimized away because ValidateUniform is usually a non-inlined function call, so this will be adding (small but) unnecessary overhead to the call.\n\nInstead I suggest adding a small ANGLE_INLINE function that checks the pointer only where it is needed such as `ValidateUniform2fv` below and using ANGLE_UNLIKELY for the failure branch like you can see in other places.\n\nAlso, it wouldn\u0027t always be \"sampler\" as the error message says, would it?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "b0b24bab08c2ed2ffde8f25681cb3059058ece60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e571ce_a45b2aba",
+        "filename": "src/libANGLE/validationES2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-04-15T09:44:13Z",
+      "side": 1,
+      "message": "Many thanks! I created a new ANGLE_INLINE function ValidateUniformValuePointer to validate the corresponding uniform value pointer where needed, and marked the failure branch with ANGLE_UNLIKELY.\nAnd for the error string, I changed it to a potentially more appropriate description: kInvalidUniformValuePointer.",
+      "parentUuid": "ef039a80_fb59350c",
       "range": {
         "startLine": 58,
         "startChar": 4,
