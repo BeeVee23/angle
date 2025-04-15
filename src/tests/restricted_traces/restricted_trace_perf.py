@@ -324,7 +324,7 @@ def get_test_time():
             break
 
     if measured_time is None:
-        if '[  PASSED  ]' in result.stdout:
+        if '[  PASSED  ]' in result:
             measured_time = 'missing'
         else:
             measured_time = 'crashed'
@@ -593,6 +593,7 @@ def get_thermal_info():
     out = run_adb_shell_command('dumpsys android.hardware.thermal.IThermal/default')
     result = []
     for line in out.splitlines():
+        logging.debug('Checking line in get_thermal_info: %a', line)
         if 'ThrottlingStatus:' in line:
             name = re.search('Name: ([^ ]*)', line).group(1)
             if ('VIRTUAL-SKIN' in name and
@@ -643,6 +644,8 @@ def sleep_until_temps_below_thermalservice(limit_temp):
         assert 'HAL Ready: true' in lines
         for l in lines[lines.index('Current temperatures from HAL:') + 1:]:
             if 'Temperature{' not in l:
+                break
+            if 'mType=-1' in l:
                 break
             v = re.search(r'mValue=([^,}]+)', l).group(1)
             # Note: on some Pixel devices odd component temps are also reported here
