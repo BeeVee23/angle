@@ -1906,9 +1906,6 @@ GLint Texture::getFormatSupportedCompressionRates(const Context *context,
 
 angle::Result Texture::generateMipmap(Context *context)
 {
-    // Release from previous calls to eglBindTexImage, to avoid calling the Impl after
-    ANGLE_TRY(releaseTexImageInternal(context));
-
     // EGL_KHR_gl_image states that images are only orphaned when generating mipmaps if the texture
     // is not mip complete.
     egl::RefCountObjectReleaser<egl::Image> releaseImage;
@@ -1960,6 +1957,20 @@ angle::Result Texture::generateMipmap(Context *context)
     // to have faces of the same size and format so any faces can be picked.
     mState.setImageDescChain(baseLevel, maxLevel, baseImageInfo.size, baseImageInfo.format,
                              InitState::Initialized);
+
+    // Disconnect the texture from the surface
+    if (mBoundSurface)
+    {
+        egl::Error eglErr = mBoundSurface->releaseTexImageFromTexture(context);
+        // TODO(jmadill): Remove this once refactor is complete. http://anglebug.com/42261727
+        if (eglErr.isError())
+        {
+            context->handleError(GL_INVALID_OPERATION, "Error releasing tex image from texture",
+                                 __FILE__, ANGLE_FUNCTION, __LINE__);
+        }
+
+        mBoundSurface = nullptr;
+    }
 
     signalDirtyStorage(InitState::Initialized);
 
