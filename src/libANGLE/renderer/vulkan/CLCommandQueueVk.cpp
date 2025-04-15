@@ -1524,9 +1524,9 @@ angle::Result CLCommandQueueVk::addMemoryDependencies(cl::Memory *clMem)
     if (cl::IsImageType(clMem->getType()))
     {
         CLImageVk &vkMem = clMem->getImpl<CLImageVk>();
-        mComputePassCommands->imageWrite(mContext, gl::LevelIndex(0), 0, 1,
-                                         vkMem.getImage().getAspectFlags(),
-                                         vk::ImageLayout::ComputeShaderWrite, &vkMem.getImage());
+        mComputePassCommands->imageWrite(
+            mContext, gl::LevelIndex(0), 0, 1, vkMem.getImage().getAspectFlags(),
+            vk::ImageLayout::ComputeShaderWrite, vk::BarrierType::Event, &vkMem.getImage());
     }
     if (needsBarrier)
     {
