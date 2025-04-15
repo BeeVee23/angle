@@ -123,6 +123,24 @@
       "parentUuid": "9d0cbe94_18a49c4d",
       "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4ab800_705f7ecf",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5510,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-15T14:19:49Z",
+      "side": 1,
+      "message": "Good, we can either:\n\n* File a bug and suppress that, land this change and follow up with a fix\n* Or if you\u0027re not in a hurry, implement the fix in the same CL here\n\nAbout the fix, I guess using `nullDescriptor` doesn\u0027t hurt. I know that\u0027s not a common feature now, if that\u0027s not going to be ubiquitous in newer drivers going forward, then we need the incomplete-texture fallback either way (in which case `nullDescriptor` is not actually necessary).",
+      "parentUuid": "2f652421_99f6a693",
+      "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
