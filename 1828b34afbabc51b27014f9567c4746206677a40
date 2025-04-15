@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a94a71d_77e4da4b",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9620,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-15T19:44:07Z",
+      "side": 1,
+      "message": "Understood. Maybe it would be less confusing if we update the title of https://g-issues.angleproject.org/issues/410584007. The title says `ImageTestES31.UseSourceTextureAsStorageImage/ES3_1_Vulkan` fails, but it actually passes.",
+      "parentUuid": "d7fc5631_571f18b8",
+      "revId": "1828b34afbabc51b27014f9567c4746206677a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fb3cee8_dc852e56",
