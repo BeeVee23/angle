@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a10f22_b3ddd249",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4627,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-15T23:14:55Z",
+      "side": 1,
+      "message": "How about this? Relying on VARIANT might give unintended results, like if Qualcomm implements Vulkan SC, this would be just nonsense.\n\n```suggestion\n            strstr \u003c\u003c (512 | VK_API_VERSION_MAJOR(driverVersion))\n                   \u003c\u003c \".\";\n```",
+      "range": {
+        "startLine": 4625,
+        "startChar": 0,
+        "endLine": 4627,
+        "endChar": 26
+      },
+      "revId": "94bccaeeb1eed9d1350191e82012e217260c9225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
