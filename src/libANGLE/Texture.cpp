@@ -131,6 +131,7 @@ TextureState::TextureState(TextureType type)
       mHasBeenBoundAsImage(false),
       mHasBeenBoundAsAttachment(false),
       mHasBeenBoundToMSRTTFramebuffer(false),
+      mHasBeenBoundAsSourceOfEglImage(false),
       mImmutableFormat(false),
       mImmutableLevels(0),
       mUsage(GL_NONE),
@@ -2735,6 +2736,11 @@ void Texture::onBindAsImageTexture()
         mDirtyBits.set(DIRTY_BIT_BOUND_AS_IMAGE);
         mState.mHasBeenBoundAsImage = true;
     }
+}
+
+void Texture::onBindAsEglImageSource()
+{
+    mState.mHasBeenBoundAsSourceOfEglImage = true;
 }
 
 }  // namespace gl
