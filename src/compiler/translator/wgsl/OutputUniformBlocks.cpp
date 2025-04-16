@@ -6,6 +6,9 @@
 
 #include "compiler/translator/wgsl/OutputUniformBlocks.h"
 
+#include <iostream>
+
+#include "GLSLANG/ShaderVars.h"
 #include "angle_gl.h"
 #include "common/mathutil.h"
 #include "common/utilities.h"
@@ -17,6 +20,7 @@
 #include "compiler/translator/InfoSink.h"
 #include "compiler/translator/IntermNode.h"
 #include "compiler/translator/SymbolUniqueId.h"
+#include "compiler/translator/tree_util/DriverUniform.h"
 #include "compiler/translator/tree_util/IntermTraverse.h"
 #include "compiler/translator/util.h"
 #include "compiler/translator/wgsl/Utils.h"
@@ -60,6 +64,10 @@ class FindUniformAddressSpaceStructs : public TIntermTraverser
     // address space) and fills in the `mUniformBlockMetadata` struct appropriately.
     void recordTypesUsedInUniformAddressSpace(const TType *type)
     {
+        TStringStream x;
+        WriteWgslType(x, *type, {});
+        std::cout << "Found types in uniform address space: " << x.str();
+        std::cout << std::endl;
         if (type->isArray())
         {
             TType innerType = *type;
@@ -236,6 +244,7 @@ bool OutputUniformBlocksAndSamplers(TCompiler *compiler, TIntermBlock *root)
     // UBO, like in Vulkan which create a block out of the default uniforms with a traverser:
     // https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/spirv/TranslatorSPIRV.cpp;l=70;drc=451093bbaf7fe812bf67d27d760f3bb64c92830b
     const std::vector<ShaderVariable> &basicUniforms = compiler->getUniforms();
+    const std::vector<InterfaceBlock> &uniformBlocks = compiler->getUniformBlocks();
     TInfoSinkBase &output                            = compiler->getInfoSink().obj;
     GlobalVars globalVars                            = FindGlobalVars(root);
 
@@ -301,6 +310,19 @@ bool OutputUniformBlocksAndSamplers(TCompiler *compiler, TIntermBlock *root)
                << kDefaultUniformBlockVarType << ";\n";
     }
 
+    // Output interface blocks.
+    // TODO XXX output both the driver uniform interface blocks and the other interface blocks.
+    output << "@group(" << kDefaultUniformBlockBindGroup << ") @binding("
+           << kDriverUniformBlockBinding << ") var<uniform> " << kDriverUniformsVarName << " : "
+           << kDriverUniformsBlockName << ";\n";
+    for (const InterfaceBlock &uniformBlock : uniformBlocks)
+    {
+        // Just use the default uniform block group for driver uniforms and other interface blocks.
+        // TODO XXX
+        (void)uniformBlock;
+    }
+
+    // Output split texture/sampler variables.
     for (const auto &globalVarIter : globalVars)
     {
         TIntermDeclaration *declNode = globalVarIter.second;
