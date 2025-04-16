@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba32754d_7a816023",
+        "filename": "src/libANGLE/Caps.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-16T15:32:36Z",
+      "side": 1,
+      "message": "super duper nit: slightly cleaner logic\n\n```suggestion\n        if (clientVersion \u003e\u003d ES_3_1 || (clientVersion \u003d\u003d ES_3_0 \u0026\u0026 !internalFormatInfo.isInt()))\n```",
+      "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a01b9c_2a2da52f",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-16T15:32:36Z",
+      "side": 1,
+      "message": "Not a big deal: it reads a little better to say \"is this GLES1?\" vs \"is this below GLES2?\". What do you think of adding an `isES1()` member to Version to be used in these cases?\n\nFor other case I think it\u0027s fine, it\u0027s just GLES1 because it\u0027s so specially different.",
+      "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74c0425_0f68922b",
+        "filename": "src/libANGLE/Version.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-16T15:32:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it matters in practice either way, but the way I see it:\n\n* Loading uint16_t and then operating on it may force the CPU to promote it to 32-bit... in that case, it may be better to just store this as uint32_t.\n* If uint16_t is somehow better than uint32_t because it\u0027s smaller, why not use uint8_t? The version numbers fit in 4 bits each too.\n\nIOW, both uint8_t and uint32_t make sense to me, uint16_t not so much.\n\n---\n\nEdit: I built this, also with uint32_t and uint8_t, and without looking at assembly, taking the binary size as proxy for how efficient accessing the struct is, I see these sizes for libGLESv2.so:\n\n```\nToT:\nLinux: 9884656\nAndroid: 5352936\n\nuint16_t:\nLinux: 9883536\nAndroid: 5352072\n\nuint32_t:\nLinux: 9884640\nAndroid: 5352248\n\nuint8_t:\nLinux: 9880560\nAndroid: 5352120\n```\n\nLooks like uint16_t is the best choice for ARM64, but uint8_t is the _overall_ best for both ARM64 and x64.",
+      "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11203cb9_b5be4eb5",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2864,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-16T15:32:36Z",
+      "side": 1,
+      "message": "Maybe this while you\u0027re here?\n\n```suggestion\n                                      \"max supported (%d.%d).\",\n```",
+      "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
