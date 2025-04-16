@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43cf9e7_727fabb9",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-16T04:20:18Z",
+      "side": 1,
+      "message": "Tempting indeed, but a perf warning would be out of place; those are guides for the application developer to know when something they did led to something inefficient in ANGLE. In this case, there\u0027s nothing the developer could do in response to make their app better.\n\nI thought about adding a perf counter, but ended up relying on other counters indirectly in the tests; like if the texture is sampled and overwritten multiple times and we manage _not_ to break the render pass, then it means this path was taken successfully.",
+      "parentUuid": "731e3c5c_70b72410",
+      "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "177b38f0_51d72ed6",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-15T21:07:26Z",
       "side": 1,
       "message": "What if the app does:\n\n```\nglTexSubImage2D(red)\ndrawQuad() // expensive draw call\nglTexSubImage2D(blue)\n```\n\nIf we release the image that holds the red color data, isn\u0027t the drawQuad() going to be affected?",
+      "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8dafbc_5d1846a8",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-16T04:20:18Z",
+      "side": 1,
+      "message": "Good job, I appreciate that you\u0027re trying to break this, we need more of this 😊\n\nThat scenario works however, pretty sure one of the tests I added in previous changes cover it. As far as `drawQuad` is concerned, that situation is similar to the following, which also works correctly:\n\n```\nglTexSubImage2D(red)\ndrawQuad() // expensive draw call\nglBindTexture(0)\nglDeleteTextures(texture)\n```\n\nThe reason it works is that when a resource is released, it\u0027s not immediately destroyed. Instead, it\u0027s kept around until the submission in which it was last used finishes on the GPU; only then is the resource garbage collected. So in your example, the second `glTexSubImage2D` \"releases\" the image, which really means it moves it to a list to be garbage collected later.",
+      "parentUuid": "177b38f0_51d72ed6",
       "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -163,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a60aa6_4f70fc03",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8729,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-16T04:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42c76173_35b832f3",
+      "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c238f84_7f754142",
@@ -176,6 +230,24 @@
       "writtenOn": "2025-04-15T21:07:26Z",
       "side": 1,
       "message": "Do we want to do the expensive draw call first, make sure the texture is being sampled while it is updated, and then draw again to verify the updated data is used in the second draw? It seems for stencil part, we are missing the expensive draw call to make sure it is being sampled while updated.",
+      "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b9ffe9_d02c0f28",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8751,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-16T04:20:18Z",
+      "side": 1,
+      "message": "\u003e Do we want to do the expensive draw call first, make sure the texture is being sampled while it is updated, and then draw again to verify the updated data is used in the second draw?\n\nIsn\u0027t that what the test doing? There\u0027s a first expensive draw (line 8739), then update (line 8742), then draw again (line 8744).\n\n\u003e It seems for stencil part, we are missing the expensive draw call to make sure it is being sampled while updated.\n\nThe update happens to both the depth and stencil aspects before the second draw call. Then there are two steps, verify depth and verify stencil. The depth verification is simpler, the stencil one needs a different shader (the stencil draw call is for verification only).\n\nFWIW, I also was hoping to write a test where only one aspect of the depth/stencil image is uploaded (in which case ghosting shouldn\u0027t happen)... but AFAICT you can\u0027t call `glTexSubImage2D` uploading only depth data to a depth/stencil image.",
+      "parentUuid": "9c238f84_7f754142",
       "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
