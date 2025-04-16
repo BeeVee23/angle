@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f64b893_ba75aa91",
+        "filename": "src/libANGLE/Caps.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-16T18:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba32754d_7a816023",
+      "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71452f9e_e184a307",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-04-16T18:07:50Z",
       "side": 1,
       "message": "Could `mClientVersion` be GLES1?",
+      "range": {
+        "startLine": 803,
+        "startChar": 23,
+        "endLine": 803,
+        "endChar": 47
+      },
+      "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f666d2_261c03ff",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-16T18:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71452f9e_e184a307",
       "range": {
         "startLine": 803,
         "startChar": 23,
@@ -117,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6732e2_04ef9edf",
+        "filename": "src/libANGLE/State.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-16T18:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "250417ea_424738da",
+      "range": {
+        "startLine": 234,
+        "startChar": 48,
+        "endLine": 234,
+        "endChar": 75
+      },
+      "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e74c0425_0f68922b",
@@ -183,6 +249,24 @@
       "writtenOn": "2025-04-16T15:32:36Z",
       "side": 1,
       "message": "Maybe this while you\u0027re here?\n\n```suggestion\n                                      \"max supported (%d.%d).\",\n```",
+      "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a8c593_d05fa831",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2864,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-16T18:31:57Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "11203cb9_b5be4eb5",
       "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
