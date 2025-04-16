@@ -922,8 +922,10 @@ class TextureCubeTest : public TexCoordDrawTest
     TextureCubeTest()
         : TexCoordDrawTest(),
           mTexture2D(0),
+          mTexture2D_Unused(0),
           mTextureCube(0),
           mTexture2DUniformLocation(-1),
+          mTexture2D_UnusedUniformLocation(-1),
           mTextureCubeUniformLocation(-1)
     {}
 
@@ -932,10 +934,10 @@ class TextureCubeTest : public TexCoordDrawTest
         return
             R"(precision highp float;
             uniform sampler2D tex2D;
+            uniform sampler2D tex2D_Unused;
             uniform samplerCube texCube;
             uniform int cubeFace;
             varying vec2 texcoord;
-
             void main()
             {
                 gl_FragColor = texture2D(tex2D, texcoord);
@@ -953,7 +955,7 @@ class TextureCubeTest : public TexCoordDrawTest
                 else if (cubeFace == 5)
                     cubecoord = vec3(scaled.xy, -1);
 
-                gl_FragColor += textureCube(texCube, cubecoord);
+                gl_FragColor += textureCube(texCube, cubecoord) + texture2D(tex2D_Unused, texcoord);
             })";
     }
 
@@ -989,8 +991,10 @@ class TextureCubeTest : public TexCoordDrawTest
     }
 
     GLuint mTexture2D;
+    GLuint mTexture2D_Unused;
     GLuint mTextureCube;
     GLint mTexture2DUniformLocation;
+    GLint mTexture2D_UnusedUniformLocation;
     GLint mTextureCubeUniformLocation;
     GLint mTextureCubeFaceUniformLocation;
 };
@@ -2323,15 +2327,15 @@ TEST_P(Texture2DTest, DefineMultipleLevelsWithoutMipmapping)
 // Test drawing with two texture types, to trigger an ANGLE bug in validation
 TEST_P(TextureCubeTest, CubeMapBug)
 {
-    glActiveTexture(GL_TEXTURE0);
+    glActiveTexture(GL_TEXTURE2);
     glBindTexture(GL_TEXTURE_2D, mTexture2D);
-    glActiveTexture(GL_TEXTURE1);
+    glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_CUBE_MAP, mTextureCube);
     EXPECT_GL_ERROR(GL_NO_ERROR);
 
     glUseProgram(mProgram);
-    glUniform1i(mTexture2DUniformLocation, 0);
-    glUniform1i(mTextureCubeUniformLocation, 1);
+    glUniform1i(mTexture2DUniformLocation, 2);
+    glUniform1i(mTextureCubeUniformLocation, 0);
     drawQuad(mProgram, "position", 0.5f);
     EXPECT_GL_NO_ERROR();
 }
