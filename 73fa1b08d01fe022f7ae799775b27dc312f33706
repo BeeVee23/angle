@@ -34,6 +34,24 @@
       "parentUuid": "7b7ac627_3a80414d",
       "revId": "73fa1b08d01fe022f7ae799775b27dc312f33706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795fa2bd_c0f4309e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-04-16T12:09:39Z",
+      "side": 1,
+      "message": "The repo ANGLE syncs from has the fix https://android.googlesource.com/platform/external/libpng/+/893b8113f04d408cc6177c6de19c9889a48faa24, so we can try updating.",
+      "parentUuid": "bd7d3bc5_951098ec",
+      "revId": "73fa1b08d01fe022f7ae799775b27dc312f33706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
