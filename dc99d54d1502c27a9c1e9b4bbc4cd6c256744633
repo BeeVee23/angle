@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "872f61e5_03f90601",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-16T17:53:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bd2590ac_8baaadba",
+      "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e74c0425_0f68922b",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "\u003e Loading `uint16_t` and then operating on it may force the CPU to promote it to 32-bit\n\nIt\u0027s such a common case that all architectures do that natively, e.g., `movzx` on x86, `ldr/ldrh/ldrb` on armv7 and armv8. There should be no measurable difference whether the loaded value has 8, 16, or 32 bits.\n\n\u003e If `uint16_t` is somehow better than `uint32_t` because it\u0027s smaller, why not use `uint8_t`? The version numbers fit in 4 bits each too.\n\nMaking the member `uint8_t` makes the component access a bit worse, i.e., `getMajor` and `getMinor` will do actual masks and shifts; currently they are always bypassed due to alignment.\n\n\u003e I see these sizes for libGLESv2.so\n\nDoes ToT refer to the `main` branch or to this CL? Removal of direct member access had some impact on code size regardless of the layout. FWIW, there should be no difference between this CL and ToT on compare ops as the `main` branch uses two `uint8_t` members, which work almost exactly like a single `uint16_t` member.\n\nI\u0027d prefer to evaluate switching to `uint32_t` or `uint8_t` separately from this CL and particularly after removing `getClientMajorVersion()` so that any potential code difference is attributed correctly.",
       "parentUuid": "e74c0425_0f68922b",
+      "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1193677d_7fbb14c7",
+        "filename": "src/libANGLE/Version.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-16T17:53:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "52b55a80_afb0d256",
       "revId": "dc99d54d1502c27a9c1e9b4bbc4cd6c256744633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
