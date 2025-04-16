@@ -250,6 +250,24 @@
       "parentUuid": "9c238f84_7f754142",
       "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378c186b_2c53190d",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8751,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-16T17:32:54Z",
+      "side": 1,
+      "message": "I see, thank you for the explanations. The reason I was confused, was that when the stencil is verified, we sample from the updated texture while it is not being used by GPU, which is a different pattern from other tests so far.",
+      "parentUuid": "d0b9ffe9_d02c0f28",
+      "revId": "0b05216c7d0b153eee701b94cd9e0e6be868a43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
