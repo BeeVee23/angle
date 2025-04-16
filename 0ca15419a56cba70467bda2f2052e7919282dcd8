@@ -33,6 +33,24 @@
       "message": "An error must be generated when returning false.",
       "revId": "0ca15419a56cba70467bda2f2052e7919282dcd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1fe85f1_f1fee6ee",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4583,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-04-16T06:36:33Z",
+      "side": 1,
+      "message": "Thanks a lot, have added the error of kInvalidFragDataName for this condition.",
+      "parentUuid": "d4c4ff46_7314dee4",
+      "revId": "0ca15419a56cba70467bda2f2052e7919282dcd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
