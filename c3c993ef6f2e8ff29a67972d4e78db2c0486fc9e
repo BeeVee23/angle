@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ec62ea_109b4341",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-16T04:36:34Z",
+      "side": 1,
+      "message": "Value is not in the acceptable range, `0x6AFD` seems to be unused:\n\n```suggestion\n#define GL_R10X6G10X6B10X6A10X6_UNORM_ANGLEX 0x6AFD\n```",
+      "revId": "c3c993ef6f2e8ff29a67972d4e78db2c0486fc9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
