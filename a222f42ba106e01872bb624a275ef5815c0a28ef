@@ -214,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21a324fe_397f0225",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4400,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-04-16T17:42:48Z",
+      "side": 1,
+      "message": "I\u0027m fine either way, but we should probably update the extension spec in this CL as well, if we\u0027re going to leave it undefined.\n\nDo you have opinions Alexey or Ken?",
+      "parentUuid": "67a32e48_a46facfa",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e9d86fd_308e071b",
         "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
         "patchSetId": 3

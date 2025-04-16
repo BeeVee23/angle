@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1171a9e0_07d31a5f",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-04-16T17:42:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what the difference is between `sampler-\u003egetSamplerState()` and `texture-\u003egetSamplerState()`, or why we choose one for the min and the other for the max.\n\nBut since we already validated the min/max effective levels, I think we can trust that this will always fire if there\u0027s a PLS collision, right?",
+      "revId": "21ee9e51819d631ded8c47be8324a320498cb5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9083d7d_08124dd7",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-04-16T17:42:48Z",
+      "side": 1,
+      "message": "Probably worth asserting here that `glState.getPixelLocalStorageActivePlanes() \u003e 0`. This should be the case because `pls` is non-null.",
+      "revId": "21ee9e51819d631ded8c47be8324a320498cb5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
