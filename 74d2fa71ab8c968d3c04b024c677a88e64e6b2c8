@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d54fc86c_27f98988",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-16T18:22:32Z",
+      "side": 1,
+      "message": "Do we need these class members? They don\u0027t seem to be referenced anywhere in the test.",
+      "revId": "74d2fa71ab8c968d3c04b024c677a88e64e6b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ffc4141_42219607",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 1
