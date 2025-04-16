@@ -51,6 +51,24 @@
       "parentUuid": "d4c4ff46_7314dee4",
       "revId": "0ca15419a56cba70467bda2f2052e7919282dcd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2ff16d_be6172ac",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4583,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-16T08:26:18Z",
+      "side": 1,
+      "message": "The message does not match the validation condition. It should be:\n```\nkInvalidFragDataNamePointer \u003d \"Invalid fragment output name pointer.\"\n```",
+      "parentUuid": "f1fe85f1_f1fee6ee",
+      "revId": "0ca15419a56cba70467bda2f2052e7919282dcd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
