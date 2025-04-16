@@ -141,6 +141,24 @@
       "parentUuid": "2f652421_99f6a693",
       "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57590e30_b351a65c",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5510,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-04-16T02:29:08Z",
+      "side": 1,
+      "message": "Thank you. I\u0027ll leave the change here and come back to it later with a fix (get texture for empty image)",
+      "parentUuid": "1f4ab800_705f7ecf",
+      "revId": "0eec0f185b3b18504f7f30ad3f08bd81c0c92b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
