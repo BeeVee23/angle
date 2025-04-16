@@ -16,6 +16,24 @@
       "message": "Is libpng updated and can this be removed again now?",
       "revId": "73fa1b08d01fe022f7ae799775b27dc312f33706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7d3bc5_951098ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-04-16T12:04:38Z",
+      "side": 1,
+      "message": "Seems like the last time we\u0027ve updated libpng was in 2021 https://chromium-review.googlesource.com/c/angle/angle/+/3167752.",
+      "parentUuid": "7b7ac627_3a80414d",
+      "revId": "73fa1b08d01fe022f7ae799775b27dc312f33706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
