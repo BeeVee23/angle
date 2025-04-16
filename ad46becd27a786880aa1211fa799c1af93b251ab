@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b240c98_913c5564",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-04-16T19:37:17Z",
+      "side": 1,
+      "message": "Why not just use the standard ANGLE_TRY template here?",
+      "range": {
+        "startLine": 178,
+        "startChar": 16,
+        "endLine": 178,
+        "endChar": 36
+      },
+      "revId": "ad46becd27a786880aa1211fa799c1af93b251ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72003a38_9d3e4f77",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_wgsl_util.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-04-16T19:37:17Z",
+      "side": 1,
+      "message": "Won\u0027t this always put bindings under the same bind group? Wouldn\u0027t something like `\"@group(N) @binding(\"` where N is formatted to whatever the bind group for that variable name is make more sense?",
+      "range": {
+        "startLine": 96,
+        "startChar": 33,
+        "endLine": 96,
+        "endChar": 42
+      },
+      "revId": "ad46becd27a786880aa1211fa799c1af93b251ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
