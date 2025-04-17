@@ -34,6 +34,121 @@
       "parentUuid": "2a420781_e620830e",
       "revId": "7a675620d64f06ac25dabf1449015fb7d84af89c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9a8d52_05b10ca9",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-17T20:03:24Z",
+      "side": 1,
+      "message": "It seems that it fails on D3D11 due to different output values",
+      "range": {
+        "startLine": 921,
+        "startChar": 34,
+        "endLine": 921,
+        "endChar": 54
+      },
+      "revId": "7a675620d64f06ac25dabf1449015fb7d84af89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8716e7f_f9d9dcaa",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-17T20:03:24Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 976,
+        "startChar": 11,
+        "endLine": 976,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46c2fa81_bb48a644",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+              "range": {
+                "startLine": 976,
+                "startChar": 0,
+                "endLine": 977,
+                "endChar": 0
+              },
+              "replacement": "    GLenum activeVariablesProperty \u003d GL_ACTIVE_VARIABLES;\n"
+            },
+            {
+              "path": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+              "range": {
+                "startLine": 982,
+                "startChar": 0,
+                "endLine": 983,
+                "endChar": 0
+              },
+              "replacement": "    glGetProgramResourceiv(program, GL_ATOMIC_COUNTER_BUFFER, 0, 1, \u0026activeVariablesProperty,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7a675620d64f06ac25dabf1449015fb7d84af89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d84811_829437c0",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-17T20:03:24Z",
+      "side": 1,
+      "message": "nit: nullptr?",
+      "range": {
+        "startLine": 999,
+        "startChar": 71,
+        "endLine": 999,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd5da6e1_9d2f8125",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+              "range": {
+                "startLine": 999,
+                "startChar": 0,
+                "endLine": 1000,
+                "endChar": 0
+              },
+              "replacement": "        glGetActiveUniform(program, uniformsIndices[index], maxLength, nullptr, \u0026size, \u0026type,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7a675620d64f06ac25dabf1449015fb7d84af89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
