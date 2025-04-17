@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa13e545_65bc71de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-17T15:25:37Z",
+      "side": 1,
+      "message": "This is a great side effect.  Thanks Alexey!",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77ac6df1_2114af48",
@@ -246,6 +269,29 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "4496a14a_f9bd2097",
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efadc847_35443bdd",
+        "filename": "src/libANGLE/ErrorStrings.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-17T15:25:37Z",
+      "side": 1,
+      "message": "This is a nice change too, will print out the invalid call.",
+      "range": {
+        "startLine": 121,
+        "startChar": 49,
+        "endLine": 121,
+        "endChar": 52
+      },
       "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
