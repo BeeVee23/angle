@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454dc4ed_8a93f929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-17T00:25:31Z",
+      "side": 1,
+      "message": "`agent_a` seems to be nondeterministic on this device, you\u0027ll need to add a new skip.  The rest of the failures match S22, can skip those too.",
+      "revId": "7230dd728f7b04e6ff33eab5f1f40c52c371027b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
