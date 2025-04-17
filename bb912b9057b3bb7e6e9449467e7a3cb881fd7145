@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f427392_881c467f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-17T12:59:00Z",
+      "side": 1,
+      "message": "In retrospect, it was great that you removed `getClientMinorVersion()` separately, I didn\u0027t have to stop and check if it\u0027s the major version being checked or the minor one in review 😊",
+      "revId": "bb912b9057b3bb7e6e9449467e7a3cb881fd7145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558c4087_3ba8cbe8",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10409,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-17T12:59:00Z",
+      "side": 1,
+      "message": "```suggestion\n    bool isGLES3           \u003d context-\u003egetClientVersion() \u003e\u003d ES_3_0;\n    bool isGLES31          \u003d context-\u003egetClientVersion() \u003e\u003d ES_3_1;\n    bool isGLES32          \u003d context-\u003egetClientVersion() \u003e\u003d ES_3_2;\n```",
+      "range": {
+        "startLine": 10407,
+        "startChar": 0,
+        "endLine": 10409,
+        "endChar": 74
+      },
+      "revId": "bb912b9057b3bb7e6e9449467e7a3cb881fd7145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023a2afb_a883c8d2",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6454,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-17T12:59:00Z",
+      "side": 1,
+      "message": "```suggestion\n            ASSERT(context-\u003egetClientVersion() \u003c ES_3_0;\n            ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kES3Required);\n            break;\n\n        case TextureType::_2DMultisample:\n            ASSERT(context-\u003egetClientVersion() \u003c ES_3_1 \u0026\u0026\n```",
+      "range": {
+        "startLine": 6449,
+        "startChar": 0,
+        "endLine": 6454,
+        "endChar": 65
+      },
+      "revId": "bb912b9057b3bb7e6e9449467e7a3cb881fd7145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb603f54_abcce7a5",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-17T12:59:00Z",
+      "side": 1,
+      "message": "```suggestion\n    bool isGLES11 \u003d context-\u003egetClientVersion() \u003d\u003d ES_1_1;\n    bool isGLES3  \u003d context-\u003egetClientVersion() \u003e\u003d ES_3_0;\n    bool isGLES31 \u003d context-\u003egetClientVersion() \u003e\u003d ES_3_1;\n```",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 65
+      },
+      "revId": "bb912b9057b3bb7e6e9449467e7a3cb881fd7145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
