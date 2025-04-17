@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b46344_ed5ad92b",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 12396,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-17T18:38:12Z",
+      "side": 1,
+      "message": "Does this test case cover the case where this `updateBoundingBox` is non-empty? https://chromium-review.googlesource.com/c/angle/angle/+/6462475/7/src/libANGLE/renderer/vulkan/vk_helpers.cpp#9188",
+      "revId": "61c87dba8b62acab78e68a90347ad4c8654fe995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db50e64e_58bcca78",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 12504,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-17T18:38:12Z",
+      "side": 1,
+      "message": "Maybe it is clearer to add:\n\n```\nEXPECT_PIXEL_COLOR_EQ(0, 0, expect0) \u003c\u003c \"cubeMap face \" \u003c\u003c i \u003c\u003c \" does not match with expect0\" \n```",
+      "revId": "61c87dba8b62acab78e68a90347ad4c8654fe995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
