@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14bea91d_c35ce341",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 10409,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-17T13:13:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558c4087_3ba8cbe8",
+      "range": {
+        "startLine": 10407,
+        "startChar": 0,
+        "endLine": 10409,
+        "endChar": 74
+      },
+      "revId": "bb912b9057b3bb7e6e9449467e7a3cb881fd7145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "023a2afb_a883c8d2",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5a87cd_704b1afd",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6454,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-17T13:13:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "023a2afb_a883c8d2",
+      "range": {
+        "startLine": 6449,
+        "startChar": 0,
+        "endLine": 6454,
+        "endChar": 65
+      },
+      "revId": "bb912b9057b3bb7e6e9449467e7a3cb881fd7145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb603f54_abcce7a5",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-04-17T12:59:00Z",
       "side": 1,
       "message": "```suggestion\n    bool isGLES11 \u003d context-\u003egetClientVersion() \u003d\u003d ES_1_1;\n    bool isGLES3  \u003d context-\u003egetClientVersion() \u003e\u003d ES_3_0;\n    bool isGLES31 \u003d context-\u003egetClientVersion() \u003e\u003d ES_3_1;\n```",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 65
+      },
+      "revId": "bb912b9057b3bb7e6e9449467e7a3cb881fd7145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15cfd386_91afc95a",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-17T13:13:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb603f54_abcce7a5",
       "range": {
         "startLine": 103,
         "startChar": 0,
