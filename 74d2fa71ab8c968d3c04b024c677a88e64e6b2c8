@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa845dd_cbaf86fa",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-17T08:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6d74d72_cabeb428",
+      "revId": "74d2fa71ab8c968d3c04b024c677a88e64e6b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ffc4141_42219607",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-04-16T14:17:11Z",
       "side": 1,
       "message": "Per our code style:\n\n```suggestion\n    GLuint mTexture2DUnused;\n    GLuint mTextureCube;\n    GLint mTexture2DUniformLocation;\n    GLint mTexture2DUnusedUniformLocation;\n```",
+      "range": {
+        "startLine": 994,
+        "startChar": 0,
+        "endLine": 997,
+        "endChar": 43
+      },
+      "revId": "74d2fa71ab8c968d3c04b024c677a88e64e6b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67ea57a_f66d227b",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-17T08:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ffc4141_42219607",
       "range": {
         "startLine": 994,
         "startChar": 0,
@@ -90,6 +132,24 @@
       "side": 1,
       "message": "Sure，I will duplicate this tests.Thanks.",
       "parentUuid": "20e392ca_9e628dc5",
+      "revId": "74d2fa71ab8c968d3c04b024c677a88e64e6b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579c74a2_6e949a50",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-17T08:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65576e03_eaaa1bf5",
       "revId": "74d2fa71ab8c968d3c04b024c677a88e64e6b2c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
