@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2af0a9d1_e38c4cfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-17T14:05:05Z",
+      "side": 1,
+      "message": "Please specify what assert is failed and why.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "1ee573cc68cc374f93c9205830d694c57e684fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b3f0937_d5800400",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-17T14:05:05Z",
+      "side": 1,
+      "message": "Maybe you wanted to write \"create\" or \"initialize\"?",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "1ee573cc68cc374f93c9205830d694c57e684fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abbf1767_d3efd488",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-17T14:05:05Z",
+      "side": 1,
+      "message": "In case we are choosing option (1) (see my other comment).\n\n```suggestion\n    void trackSubmittedQueueSerial(const QueueSerial \u0026queueSerial)\n    {\n        mSubmittedResourceUse.setQueueSerial(queueSerial);\n    }\n```",
+      "range": {
+        "startLine": 841,
+        "startChar": 4,
+        "endLine": 845,
+        "endChar": 5
+      },
+      "revId": "1ee573cc68cc374f93c9205830d694c57e684fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "003f203e_3d96c894",
         "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
         "patchSetId": 3
@@ -38,6 +107,30 @@
       "side": 1,
       "message": "Also, I\u0027m not really sure this is correct; the `index` that is allocated for this serial is temporary, this call would override the index for the context and mess things up.\n\nYou could probably test it with something like this:\n\n* Create a multithreaded test like the ones in `MultithreadingTest.cpp` (similar to for example `UniformBlockBinding`). Make the one thread\u0027s context have higher priority compared to the other.\n* Thread 2 (high priority), do a basic draw, submit, ignore results\n* Thread 1 (low priority), record an expensive draw call (see for example `kCostlyFS` in `TimerQueriesTest.cpp`) that renders to a texture. Submit it\n* Thread 2, destroy high priority context\n* Thread 1, glTexSubImage2D into the image that is being drawn into\n\n@i.nazarov@samsung.com might have a better idea of what the test should exactly look like.\n\nI expect if the `index` gets messed up, then in the last step something would go wrong.",
       "parentUuid": "003f203e_3d96c894",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 57
+      },
+      "revId": "1ee573cc68cc374f93c9205830d694c57e684fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461f48fd_011c0463",
+        "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-17T14:05:05Z",
+      "side": 1,
+      "message": "I do not like having an API like `setSubmittedResourceUse()` either, which modifies `mLastSubmittedQueueSerial` and `mLastFlushedQueueSerial`. I\u0027m somewhat fine with `mSubmittedResourceUse`.\n\n\u003e \u0016I expect if the `index` gets messed up, then in the last step something would go wrong.\n\nI do not think that we need to put effort into thinking about what-ifs. The fact it is not obvious what the consequences would be is enough to avoid having this function, considering that there are safer alternatives to fix this problem.\n\nAlso there is no problem in `Renderer::submitPriorityDependency()` itself.\n\nSubmission of the commands of one context by some one else is happening all the time. Normally, this \"some one\" is some other Context, in which case the submission gets tracked in `ContextVk::mSubmittedResourceUse` of the submitting context. The `ContextVk::mSubmittedResourceUse` is waited before context destruction. And if all submissions are tracked by Contexts (regardless what commands they were submitting), waiting on all these `mSubmittedResourceUse`s will ensure `mInFlightCommands.empty()` in `CommandQueue::destroy()`.\n\nIn case of `Renderer::submitPriorityDependency()` however, temporary `queueSerial` is not tracked by **any Context**, causing `mInFlightCommands.empty()` ASSERT.\n\nSo in order to fix this problem we simply need to do one of these:\n1. track such submission in `ContextVk::mSubmittedResourceUse` of **one of the Context**.\n2. track such submission separately by the `Renderer`.\n3. or simply wait all serials from the `CommandQueue:mLastSubmittedSerials` in a special `CommandQueue::finish()` which should be called in `Renderer::onDestroy()` when device is not lost.\n\nI do not like the option (1), because it looks hacky, because `submitPriorityDependency()` submission is technically is not related to any context. The temporary `queueSerial` is for tracking semaphore.\n\nWhile option (3) will fix the problem, it will also \"fix\" any other similar problems that we are not currently aware of, which may require a different fix. And I think that I already found such problems. If `mCommandQueue.postSubmitCheck()` fails, the `submitQueueSerial` will not be tracked, causing the ASSERT. Also, returning `queueSerialOut` from `submitPriorityDependency()` may also skip updating the `mSubmittedResourceUse` in case of a failure. The `mSubmittedResourceUse` must be updated inside each `Renderer::submitCommands()` (after `CommandQueue::submitCommands()` is returned). But for this change to work need to update `CLCommandQueueVk`, since it does not use `mSubmittedResourceUse`.\n\nSo let\u0027s go with the option (2). We may add `Renderer::mSubmittedResourceUse` and update it after each submission in the `submitPriorityDependency()`. We may also update `Renderer::mSubmittedResourceUse` in `Renderer::queueSubmitOneOff()` to avoid any problems, when `\u0016queueSerialOut` may not be tracked because of a failure after `\u0016mCommandQueue.queueSubmitOneOf()`. Then we call `mCommandQueue.finishResourceUse(mSubmittedResourceUse)` like in the option (3).\n\nAs for the error handling problem, suggest keeping it for a separate CL.",
+      "parentUuid": "7473f04e_969d333d",
       "range": {
         "startLine": 144,
         "startChar": 0,
