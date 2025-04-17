@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6d74d72_cabeb428",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-17T06:21:21Z",
+      "side": 1,
+      "message": "Yes, We can remove the location to simply the code.",
+      "parentUuid": "d54fc86c_27f98988",
+      "revId": "74d2fa71ab8c968d3c04b024c677a88e64e6b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ffc4141_42219607",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 1
@@ -54,6 +72,24 @@
       "writtenOn": "2025-04-16T14:17:11Z",
       "side": 1,
       "message": "Could you please duplicate the test instead, so that the original test still passes (and exercises whatever bug was fixed at the time)?\n\nThen you can skip the new test and land your change.",
+      "revId": "74d2fa71ab8c968d3c04b024c677a88e64e6b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65576e03_eaaa1bf5",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-17T06:21:21Z",
+      "side": 1,
+      "message": "Sure，I will duplicate this tests.Thanks.",
+      "parentUuid": "20e392ca_9e628dc5",
       "revId": "74d2fa71ab8c968d3c04b024c677a88e64e6b2c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
