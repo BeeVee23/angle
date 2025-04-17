@@ -16,6 +16,87 @@
       "message": "Mohan, please +2 again",
       "revId": "73c5d757517782f66f5d41ea337825082542039a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b626d60_0ef1e9aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-04-17T12:32:47Z",
+      "side": 1,
+      "message": "missed some issues with test case validity first time, have added comments",
+      "parentUuid": "d5d7b200_e5efceae",
+      "revId": "73c5d757517782f66f5d41ea337825082542039a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27bf412a_0a8ecd3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-04-17T12:32:47Z",
+      "side": 1,
+      "message": "has a merge conflict, needs a rebase",
+      "revId": "73c5d757517782f66f5d41ea337825082542039a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a21f30c_f366b33c",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-04-17T12:32:47Z",
+      "side": 1,
+      "message": "the values in here are not the sRGB encoded values for the linear color values in the next line, what is the intent here?\n\nfor linear color of `{12, 16, 20}` the corresponding srgb encoded values\nare approximately `{63, 72, 80}`",
+      "range": {
+        "startLine": 283,
+        "startChar": 29,
+        "endLine": 283,
+        "endChar": 38
+      },
+      "revId": "73c5d757517782f66f5d41ea337825082542039a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9fcc61_ebfb0b10",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-04-17T12:32:47Z",
+      "side": 1,
+      "message": "nit - why is this the only one with value in hex? for consistency, move to decimal?",
+      "range": {
+        "startLine": 285,
+        "startChar": 25,
+        "endLine": 285,
+        "endChar": 30
+      },
+      "revId": "73c5d757517782f66f5d41ea337825082542039a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
