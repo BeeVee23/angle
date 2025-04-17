@@ -649,4 +649,25 @@ TEST_P(DrawTextureTest, DrawZeroTexWithDifferentVertexPtrWithoutDisableTexture2D
                          GLColor::blue);
 }
 
+// Test uploading an RGB565 texture and drawing with it.
+TEST_P(DrawTextureTest, DrawTestForGLES1)
+{
+    std::vector<uint8_t> texColors(1024 * 1024 * 8, 0xFF);
+
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 1024, 1024, 0, GL_RGB, GL_UNSIGNED_SHORT_5_6_5,
+                 texColors.data());
+
+    for (uint32_t i = 0; i < 100000; i++)
+    {
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 800, 480, GL_RGB, GL_UNSIGNED_SHORT_5_6_5,
+                        texColors.data());
+        glDrawArrays(GL_TRIANGLES, 0, 6);
+    }
+}
+
 ANGLE_INSTANTIATE_TEST_ES1(DrawTextureTest);
