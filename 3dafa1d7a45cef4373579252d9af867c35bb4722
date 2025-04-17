@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3a48938_15b49734",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-17T04:58:17Z",
+      "side": 1,
+      "message": "When this CL lands, hopefully you can rebase and get a green run:\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6465695",
+      "parentUuid": "0506414b_8ad87f93",
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83c97bbd_56008ae6",
         "filename": "scripts/generate_entry_points.py",
         "patchSetId": 4
