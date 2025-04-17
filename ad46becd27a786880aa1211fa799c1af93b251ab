@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ca54cf_8eac5f46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-04-17T21:14:41Z",
+      "side": 1,
+      "message": "LGTM as my other comment is a nit and don\u0027t want to hold you up when I go OOO",
+      "revId": "ad46becd27a786880aa1211fa799c1af93b251ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b240c98_913c5564",
@@ -61,6 +78,30 @@
       "side": 1,
       "message": "Yeah, I think there are normally a max of 4 groups, so I don\u0027t think we can start adding more. Right now the default uniforms are group 0, and textures/samplers are group 1. I might have to edit this to deal with driver uniforms and UBOs which will probably also go in group 0.",
       "parentUuid": "72003a38_9d3e4f77",
+      "range": {
+        "startLine": 96,
+        "startChar": 33,
+        "endLine": 96,
+        "endChar": 42
+      },
+      "revId": "ad46becd27a786880aa1211fa799c1af93b251ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6491f4cc_4cd71662",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_wgsl_util.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-04-17T21:14:41Z",
+      "side": 1,
+      "message": "Oh gotcha okay so this is the expected default then, that makes sense.",
+      "parentUuid": "c219be62_dc7ec399",
       "range": {
         "startLine": 96,
         "startChar": 33,
