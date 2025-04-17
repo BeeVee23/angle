@@ -180,6 +180,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd4a9b8_44f737e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-17T14:26:30Z",
+      "side": 1,
+      "message": "@cnorthrop@google.com would you please +2 in Geoff\u0027s absence?",
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83c97bbd_56008ae6",
@@ -211,6 +228,24 @@
       "side": 1,
       "message": "`ANGLE_LIKELY` currently means 99.99% and that is arguably much stronger than \"most apps\" given that, e.g., Skia disables validation.",
       "parentUuid": "83c97bbd_56008ae6",
+      "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5beda3d_fe6065ed",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-17T14:26:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4496a14a_f9bd2097",
       "revId": "3dafa1d7a45cef4373579252d9af867c35bb4722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
