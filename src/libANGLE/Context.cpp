@@ -1047,6 +1047,16 @@ egl::Error Context::makeCurrent(egl::Display *display,
         mHasBeenCurrent = true;
     }
 
+    // Special case for application that doesn't use swap, but we know we want to end capture
+    // when it calls eglMakeCurrent(display, null, null, null)
+    if (drawSurface == nullptr && readSurface == nullptr)
+    {
+        if (getShareGroup()->getFrameCaptureShared()->enabled())
+        {
+            getShareGroup()->getFrameCaptureShared()->onEndFrame(this);
+        }
+    }
+
     ANGLE_TRY(unsetDefaultFramebuffer());
 
     getShareGroup()->getFrameCaptureShared()->onMakeCurrent(this, drawSurface);
