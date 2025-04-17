@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e022238c_91e6ff00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-17T18:49:51Z",
+      "side": 1,
+      "message": "You can skip the test you added on Linux by adding the test names to the expectation file: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/angle_end2end_tests_expectations.txt, then the bot will pass so that you can submit this change.",
+      "revId": "e19898a3254a5f54a5ac07b6d0677d539e490cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
