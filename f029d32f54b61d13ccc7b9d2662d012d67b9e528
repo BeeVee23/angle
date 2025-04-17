@@ -16,6 +16,24 @@
       "message": "i believe the new test needs to be skipped on win opengl as well",
       "revId": "f029d32f54b61d13ccc7b9d2662d012d67b9e528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371d8500_74bd95dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-04-17T02:37:38Z",
+      "side": 1,
+      "message": "I added skip on Win in angle_end2end_tests_expectations.txt.",
+      "parentUuid": "1aec2fb2_c648afaf",
+      "revId": "f029d32f54b61d13ccc7b9d2662d012d67b9e528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
