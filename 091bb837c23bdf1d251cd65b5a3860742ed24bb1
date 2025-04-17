@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e826238e_ac00d625",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-17T20:51:52Z",
+      "side": 1,
+      "message": "This makes me nervous vs. checking each independently, but based on the usage, it is okay to check either of them.",
+      "range": {
+        "startLine": 1169,
+        "startChar": 0,
+        "endLine": 1169,
+        "endChar": 41
+      },
+      "revId": "091bb837c23bdf1d251cd65b5a3860742ed24bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

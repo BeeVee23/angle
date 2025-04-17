@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ff5c33_479cc0cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-17T20:51:52Z",
+      "side": 1,
+      "message": "Some questions, but +2 for timezone sensitive work.",
+      "revId": "ff9b2cdca6482f2003d82596aab12d9d447abbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b432156_8022058b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 11092,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-17T20:51:52Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t quite make sense to me, `upcomingUpdateBoundingBox` is empty when it comes through `pruneSupersededUpdatesForLevel`",
+      "range": {
+        "startLine": 11092,
+        "startChar": 35,
+        "endLine": 11092,
+        "endChar": 48
+      },
+      "revId": "ff9b2cdca6482f2003d82596aab12d9d447abbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788208f2_8f563782",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 12532,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-17T20:51:52Z",
+      "side": 1,
+      "message": "This is the update that gets pruned in your CL, right?",
+      "range": {
+        "startLine": 12532,
+        "startChar": 4,
+        "endLine": 12532,
+        "endChar": 19
+      },
+      "revId": "ff9b2cdca6482f2003d82596aab12d9d447abbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
