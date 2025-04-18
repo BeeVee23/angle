@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f2712a_0f43b3f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-18T21:42:56Z",
+      "side": 1,
+      "message": "Is there any bug that can be linked here to have more context when looking at this change later?",
+      "revId": "01db6ae46e93be862988ffe40c30a66e6b7e901d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "137e58b5_347e087f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-18T21:42:56Z",
+      "side": 1,
+      "message": "lgtm+2",
+      "revId": "01db6ae46e93be862988ffe40c30a66e6b7e901d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
