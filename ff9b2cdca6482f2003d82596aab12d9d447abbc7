@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca995dd8_57ac9d84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-18T15:13:38Z",
+      "side": 1,
+      "message": "Resolving questions to unblock auto submission.",
+      "parentUuid": "75ff5c33_479cc0cf",
+      "revId": "ff9b2cdca6482f2003d82596aab12d9d447abbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b432156_8022058b",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f26d984_e8c0394c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 11092,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-18T15:13:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8b432156_8022058b",
+      "range": {
+        "startLine": 11092,
+        "startChar": 35,
+        "endLine": 11092,
+        "endChar": 48
+      },
+      "revId": "ff9b2cdca6482f2003d82596aab12d9d447abbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "788208f2_8f563782",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-04-17T20:51:52Z",
       "side": 1,
       "message": "This is the update that gets pruned in your CL, right?",
+      "range": {
+        "startLine": 12532,
+        "startChar": 4,
+        "endLine": 12532,
+        "endChar": 19
+      },
+      "revId": "ff9b2cdca6482f2003d82596aab12d9d447abbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19c2ff1_48b61a3f",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 12532,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-18T15:13:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "788208f2_8f563782",
       "range": {
         "startLine": 12532,
         "startChar": 4,
