@@ -1608,6 +1608,83 @@ void main()
     EXPECT_PIXEL_RECT_EQ(x, y, width, height, GLColor::red);
 }
 
+// Unit test mirroring KHR-GLES3.clip_distance.coverage
+// Test passes on OpenGL backend, but failed on Vulkan backend
+TEST_P(ClipCullDistanceTest, ClipDistanceValuePass)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName));
+
+    GLint maxClipDistanceValue = 0;
+    glGetIntegerv(GL_MAX_CLIP_DISTANCES_EXT, &maxClipDistanceValue);
+
+    // With below code, the test passes on Vulkan backend
+    // However, according to
+    // https://gerrit.khronos.org/c/vk-gl-cts/+/16778/comments/d0f9cfc8_3fb13bbf, if the ESSL shader
+    // isn't enabling #extension GL_EXT_clip_cull_distance, then we need below
+    // glEnable(GL_CLIP_DISTANCE*) CODE.
+    // If the ESSL shader is enabling #extension GL_EXT_clip_cull_distance, then the compiler should
+    // support gl_ClipDistance in the shader.
+    // for (GLint i = 0; i < maxClipDistanceValue; i++)
+    // {
+    //     glEnable(GL_CLIP_DISTANCE0_EXT + i);
+    // }
+
+    std::string kVS = R"(#version 300 es
+#extension )" + kExtensionName +
+                      R"( : enable
+in vec2 a_position;
+out float gl_ClipDistance[gl_MaxClipDistances];
+
+void main()
+{
+    for(int i = 0; i < gl_MaxClipDistances; i++)
+    {
+        gl_ClipDistance[i] = float(i + 1) / float(gl_MaxClipDistances);
+    }
+    gl_Position = vec4(a_position, 0.0, 1.0);
+})";
+
+    std::string kFS = R"(#version 300 es
+#extension )" + kExtensionName +
+                      R"( : enable
+
+precision highp float;
+
+in float gl_ClipDistance[gl_MaxClipDistances];
+
+out highp vec4 color;
+
+void main()
+{
+    for(int i = 0; i < gl_MaxClipDistances; i++)
+    {
+        if(abs(gl_ClipDistance[i] - float(i + 1) / float(gl_MaxClipDistances)) > 0.0125)
+        {
+            discard;
+        }
+    }
+
+    color = vec4(1.0, 0.0, 0.0, 1.0);
+})";
+    ANGLE_GL_PROGRAM(program, kVS.c_str(), kFS.c_str());
+    glUseProgram(program);
+    ASSERT_GL_NO_ERROR();
+
+    // Clear to white
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    drawQuad(program, "a_position", 0);
+    EXPECT_GL_NO_ERROR();
+
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // for (GLint i = 0; i < maxClipDistanceValue; i++)
+    // {
+    //     glDisable(GL_CLIP_DISTANCE0_EXT + i);
+    // }
+}
+
 // Write to each gl_ClipDistance element
 TEST_P(ClipCullDistanceTest, EachClipDistance)
 {
