@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0585fff9_05ea2a88",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-18T21:59:58Z",
+      "side": 1,
+      "message": "The test was failing on `OpenGL` and `Vulkan` backends. I suggest changing the current entry to:\n\n```\n401546698 LINUX OPENGL : TextureCubeTest.CubeMapBug2/* \u003d SKIP\n401546698 LINUX VULKAN : TextureCubeTest.CubeMapBug2/* \u003d SKIP\n```",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
