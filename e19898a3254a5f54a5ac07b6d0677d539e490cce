@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a08999_9b9ad55c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-18T03:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e022238c_91e6ff00",
+      "revId": "e19898a3254a5f54a5ac07b6d0677d539e490cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c6922e5_b5e88612",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-17T18:53:47Z",
       "side": 1,
       "message": "Maybe it is better to create a new function that returns the new fragment shader code, and use this new fragment shader code only in the test you added. So that the existing tests are not affected by the new fragment shader code.",
+      "revId": "e19898a3254a5f54a5ac07b6d0677d539e490cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a691c873_bb5279ac",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-18T03:24:33Z",
+      "side": 1,
+      "message": "Thanks for your review. This change will not affect the original CubeMapBugs test.",
+      "parentUuid": "8c6922e5_b5e88612",
       "revId": "e19898a3254a5f54a5ac07b6d0677d539e490cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
