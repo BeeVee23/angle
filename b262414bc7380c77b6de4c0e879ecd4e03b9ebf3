@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13fb9384_523b30b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-18T21:17:02Z",
+      "side": 1,
+      "message": "Is there any bug that can be linked to have more context on what motivated this change, when looking back at it later?",
+      "revId": "b262414bc7380c77b6de4c0e879ecd4e03b9ebf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7170099_8bd64acd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-18T21:17:02Z",
+      "side": 1,
+      "message": "lgtm+2\n\nNo need to block your CL on my questions; only curious.",
+      "revId": "b262414bc7380c77b6de4c0e879ecd4e03b9ebf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5ca2c4_7dd4f702",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-18T21:17:02Z",
+      "side": 1,
+      "message": "Could a `#pragma pack(1)` around some of these structs\u0027 declarations eliminate the padding and improve the struct size?",
+      "revId": "b262414bc7380c77b6de4c0e879ecd4e03b9ebf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
