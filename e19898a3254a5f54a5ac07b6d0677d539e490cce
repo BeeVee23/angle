@@ -69,6 +69,24 @@
       "parentUuid": "8c6922e5_b5e88612",
       "revId": "e19898a3254a5f54a5ac07b6d0677d539e490cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706a3387_2c1074f5",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-18T21:52:39Z",
+      "side": 1,
+      "message": "The change in fragment shader code causes an existing test `TextureCubeTest.CubeMapDraw*` to fail: https://ci.chromium.org/ui/p/angle/builders/try/linux-test/27269/test-results. \n\nI would suggest keeping the current `getFragmentShaderSource()` unchanged, and add the new fragment shader code (and create a new glProgram for the new fragment shader code) in the `CubMapBugs2` test itself:\n\n```\nTEST_P(TextureCubeTest, CubeMapBug2)\n{\n    const char *vertexShaderSource   \u003d getVertexShaderSource();\n    const char *fragmentShaderSource \u003d R\"(precision highp float;\n            uniform sampler2D tex2D;\n            uniform sampler2D tex2DUnused;\n            uniform samplerCube texCube;\n            uniform int cubeFace;\n            varying vec2 texcoord;\n            void main()\n            {\n                gl_FragColor \u003d texture2D(tex2D, texcoord);\n\n                vec2 scaled \u003d vec2(1) - vec2(2) * texcoord.xy;\n                vec3 cubecoord \u003d vec3(1, scaled.xy);\n                if (cubeFace \u003d\u003d 1)\n                    cubecoord \u003d vec3(-1, scaled.xy);\n                else if (cubeFace \u003d\u003d 2)\n                    cubecoord \u003d vec3(scaled.x, 1, scaled.y);\n                else if (cubeFace \u003d\u003d 3)\n                    cubecoord \u003d vec3(scaled.x, -1, scaled.y);\n                else if (cubeFace \u003d\u003d 4)\n                    cubecoord \u003d vec3(scaled.xy, 1);\n                else if (cubeFace \u003d\u003d 5)\n                    cubecoord \u003d vec3(scaled.xy, -1);\n\n                gl_FragColor +\u003d textureCube(texCube, cubecoord) + texture2D(tex2DUnused, texcoord);\n            })\";\n    ANGLE_GL_PROGRAM(cubeMapBug2Program, vertexShaderSource, fragmentShaderSource);\n    glActiveTexture(GL_TEXTURE3);\n    glBindTexture(GL_TEXTURE_2D, mTexture2D);\n    glActiveTexture(GL_TEXTURE0);\n    glBindTexture(GL_TEXTURE_CUBE_MAP, mTextureCube);\n    EXPECT_GL_ERROR(GL_NO_ERROR);\n\n    glUseProgram(cubeMapBug2Program);\n    glUniform1i(mTexture2DUniformLocation, 3);\n    glUniform1i(mTextureCubeUniformLocation, 0);\n    drawQuad(mProgram, \"position\", 0.5f);\n    EXPECT_GL_NO_ERROR();\n}\n```",
+      "parentUuid": "a691c873_bb5279ac",
+      "revId": "e19898a3254a5f54a5ac07b6d0677d539e490cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
