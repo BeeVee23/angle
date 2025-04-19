@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cafa4de7_03b19c14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-19T22:21:01Z",
+      "side": 1,
+      "message": "\u003e Any further bitfield\u0027s assignment in call sites won\u0027t touch that padding bytes.\n\nAccording to the standard, exact bit assignment for bitfields is implementation-defined and unused bits are _always_ undefined. Even if ctor uses `memset` to fill the struct memory with zeros, the padding bits may be changed afterwards at any time, e.g., when setting the adjacent bitfields.",
+      "parentUuid": "c9d64b01_28bd4e0a",
+      "revId": "b262414bc7380c77b6de4c0e879ecd4e03b9ebf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b7170099_8bd64acd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
