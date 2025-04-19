@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c99f951_26b1d799",
+        "filename": "src/tests/gl_tests/ClipDistanceTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-19T07:54:55Z",
+      "side": 1,
+      "message": "That upstream CTS comment refers to the ES/non-ES difference since unextended OpenGL ES does not support clip distances; it\u0027s not applicable here.\n\nThe actual issue is as follows: if `GL_CLIP_DISTANCEi` is disabled at API level, should `gl_ClipDistance[i]` be still passed to the subsequent shader stages?\n\nThe spec has the following relevant statements:\n\n\u003e Values written into `gl_ClipDistance` for planes that are not enabled have no effect.\n\n\u003e In the fragment language, `gl_ClipDistance` array contains linearly interpolated values for the vertex values written by a shader to the `gl_ClipDistance` vertex output variable. Only elements in this array that have clipping enabled will have defined values.\n\nSo the CTS has a bug and ANGLE\u0027s behavior is correct here.",
+      "range": {
+        "startLine": 1622,
+        "startChar": 82,
+        "endLine": 1624,
+        "endChar": 40
+      },
+      "revId": "4a94fa58d63f64e952b2aa5e2e36af3950961c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
