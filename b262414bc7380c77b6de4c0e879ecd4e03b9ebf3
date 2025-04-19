@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c9d64b01_28bd4e0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-04-19T09:33:07Z",
+      "side": 1,
+      "message": "Thanks for the review, Ken! I have created a bug tracker for this in http://crbug.com/411845677.\n\nThis is actually inspired by Kimmo\u0027s CL https://chromium-review.googlesource.com/c/angle/angle/+/6355828\nwhich tried to avoid theoretically inconsistent hashing because of hidden padding bytes. That CL had bugs so it was reverted.\n\nTbh, I cannot find a scenario where the padding bytes could cause a bug yet. Since we zeroize the padding in ctor. Any further bitfield\u0027s assignment in call sites won\u0027t touch that padding bytes.\nNevertheless, I\u0027m eliminating the padding in this CL just for extra precaution.",
+      "parentUuid": "13fb9384_523b30b2",
+      "revId": "b262414bc7380c77b6de4c0e879ecd4e03b9ebf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b7170099_8bd64acd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-18T21:17:02Z",
       "side": 1,
       "message": "Could a `#pragma pack(1)` around some of these structs\u0027 declarations eliminate the padding and improve the struct size?",
+      "revId": "b262414bc7380c77b6de4c0e879ecd4e03b9ebf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508313d4_1d47d9c9",
+        "filename": "src/libANGLE/renderer/metal/mtl_state_cache.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-04-19T09:33:07Z",
+      "side": 1,
+      "message": "I think this struct needs at least 28 bits for data hence 4 byte alignment seems fine.",
+      "parentUuid": "8a5ca2c4_7dd4f702",
       "revId": "b262414bc7380c77b6de4c0e879ecd4e03b9ebf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
