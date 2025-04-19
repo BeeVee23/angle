@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cf401842_b4c8472d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-04-19T09:13:31Z",
+      "side": 1,
+      "message": "Done. This is actually based on Kimmo\u0027s CL https://chromium-review.googlesource.com/c/angle/angle/+/6355828 which noticed there was a missing `rasterSampleCount` in comparisons. However, I found that that is not actually a bug:\n- Render pass\u0027 `rasterSampleCount` is actually not used in constructing a render pass encoder. It\u0027s only there for convenience. It could be implicitly deduced by querying the attachments\u0027 sample count. We already compare attachments.\n- Render pipeline\u0027s `rasterSampleCount` was missing in subfield ( `RenderPipelineOutputDesc`)\u0027s operator\u003d\u003d. However, that subfield\u0027s function is actually a dead code (i.e. no caller uses it).\n\nNevertheless, I have created and linked to the padding issue.",
+      "parentUuid": "99f2712a_0f43b3f1",
+      "revId": "01db6ae46e93be862988ffe40c30a66e6b7e901d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "137e58b5_347e087f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
