@@ -92,6 +92,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fb9d7587_37e39ce6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-20T09:11:48Z",
+      "side": 1,
+      "message": "Although compilers do apply masks to avoid touching padding bits, they don\u0027t have to. So the code shall not rely on that behavior.",
+      "parentUuid": "79be7c73_1d43e069",
+      "revId": "b262414bc7380c77b6de4c0e879ecd4e03b9ebf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b7170099_8bd64acd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
