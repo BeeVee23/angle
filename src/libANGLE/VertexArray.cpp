@@ -564,7 +564,8 @@ ANGLE_INLINE void VertexArray::setVertexAttribPointerImpl(const Context *context
                                                           VertexAttribType type,
                                                           bool normalized,
                                                           GLsizei stride,
-                                                          const void *pointer)
+                                                          const void *pointer,
+                                                          bool *isVertexAttribDirtyOut)
 {
     ASSERT(attribIndex < getMaxAttribs());
 
@@ -620,6 +621,11 @@ ANGLE_INLINE void VertexArray::setVertexAttribPointerImpl(const Context *context
 
     mState.mNullPointerClientMemoryAttribsMask.set(attribIndex,
                                                    boundBuffer == nullptr && pointer == nullptr);
+
+    if (isVertexAttribDirtyOut && (attribDirty || dirtyBindingBits.any()))
+    {
+        *isVertexAttribDirtyOut = true;
+    }
 }
 
 void VertexArray::setVertexAttribPointer(const Context *context,
@@ -629,10 +635,11 @@ void VertexArray::setVertexAttribPointer(const Context *context,
                                          VertexAttribType type,
                                          bool normalized,
                                          GLsizei stride,
-                                         const void *pointer)
+                                         const void *pointer,
+                                         bool *isVertexAttribDirtyOut)
 {
     setVertexAttribPointerImpl(context, ComponentType::Float, false, attribIndex, boundBuffer, size,
-                               type, normalized, stride, pointer);
+                               type, normalized, stride, pointer, isVertexAttribDirtyOut);
 }
 
 void VertexArray::setVertexAttribIPointer(const Context *context,
@@ -645,7 +652,7 @@ void VertexArray::setVertexAttribIPointer(const Context *context,
 {
     ComponentType componentType = GetVertexAttributeComponentType(true, type);
     setVertexAttribPointerImpl(context, componentType, true, attribIndex, boundBuffer, size, type,
-                               false, stride, pointer);
+                               false, stride, pointer, nullptr);
 }
 
 angle::Result VertexArray::syncState(const Context *context)
