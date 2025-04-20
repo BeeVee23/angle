@@ -22,6 +22,30 @@
       },
       "revId": "4a94fa58d63f64e952b2aa5e2e36af3950961c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef69cca_745d177d",
+        "filename": "src/tests/gl_tests/ClipDistanceTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-20T22:13:55Z",
+      "side": 1,
+      "message": "I see, thank you Alexey. So this upstream CTS comment https://gerrit.khronos.org/c/vk-gl-cts/+/16778/comments/d0f9cfc8_3fb13bbf is referring to AMD\u0027s compiler not recognizing `gl_ClipDistance` in shader code, when it should recognize given the shader code has `#extension GL_EXT_clip_cull_distance enable`. Also thank you for clarifying with a comment in upstream CL: https://gerrit.khronos.org/c/vk-gl-cts/+/16778/comments/bb1c9209_925e1b90 :)",
+      "parentUuid": "5c99f951_26b1d799",
+      "range": {
+        "startLine": 1622,
+        "startChar": 82,
+        "endLine": 1624,
+        "endChar": 40
+      },
+      "revId": "4a94fa58d63f64e952b2aa5e2e36af3950961c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
