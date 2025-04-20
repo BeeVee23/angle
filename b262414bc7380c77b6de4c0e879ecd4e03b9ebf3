@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "79be7c73_1d43e069",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-04-20T01:52:13Z",
+      "side": 1,
+      "message": "I tested with Xcode and it\u0027s the same. So I don\u0027t think this is a bug at least on Mac.\n\nFurthermore, even if we assume the compiler didn\u0027t apply any bitmasks on assignments, the padding bits would only be non-zero if we assigned the values  bigger than the bitfield\u0027s limit. Example:\n```\nstruct Desc\n{\n int field : 4; // max value is 15\n};\n\nDesc desc;\ndesc.field \u003d 17; // overflow. Padding bits are overwritten?\n\n```\n\nThat scenario (overflow) shouldn\u0027t happen based on the current config. Ofc it\u0027s better if we have a safe bitfields implementations in future. i.e. assertion on overflows.",
+      "parentUuid": "60d99098_3204e369",
+      "revId": "b262414bc7380c77b6de4c0e879ecd4e03b9ebf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b7170099_8bd64acd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
