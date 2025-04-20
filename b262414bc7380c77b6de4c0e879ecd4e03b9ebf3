@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "60d99098_3204e369",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-04-20T01:27:06Z",
+      "side": 1,
+      "message": "When I tested with this example: https://godbolt.org/z/vE75dx35o\nboth clang \u0026 gcc seem to leave the padding bits intact. They apply the correct bitmask to the bitfields\u0027 assignments.",
+      "parentUuid": "cafa4de7_03b19c14",
+      "revId": "b262414bc7380c77b6de4c0e879ecd4e03b9ebf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b7170099_8bd64acd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
