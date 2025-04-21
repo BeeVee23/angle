@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f264811_a27b2593",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-21T20:02:42Z",
+      "side": 1,
+      "message": "I tried adding additional ops in the shader to see the effect. The issue seems to be with some array-of-arrays values, notably where `firstIndex \u003d 1`.\n* Updating `acArrayArray[1][2]` seems to change where `acArrayArray[1][0]` (index 6) should change.\n* Updating `acArrayArray[1][1]` seems to change where `acArrayArray[0][2]` (index 5) should change.\n* Updating `acArrayArray[1][0]` seems to change where `acArrayArray[0][1]` (index 4) should change.\n\nIt seems that it is an offset issue.",
+      "parentUuid": "b93c3645_694d67aa",
+      "range": {
+        "startLine": 921,
+        "startChar": 34,
+        "endLine": 921,
+        "endChar": 54
+      },
+      "revId": "7a675620d64f06ac25dabf1449015fb7d84af89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8716e7f_f9d9dcaa",
         "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
         "patchSetId": 2
