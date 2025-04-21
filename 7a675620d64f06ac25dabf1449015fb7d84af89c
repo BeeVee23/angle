@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b93c3645_694d67aa",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-21T06:44:00Z",
+      "side": 1,
+      "message": "Based on the results, it seems that only the array of array has issues — some slots are written twice, while others remain unchanged. Could it be that the offsets are being calculated incorrectly? I don\u0027t have a D3D11 environment locally, could you help take a look?",
+      "parentUuid": "5c9a8d52_05b10ca9",
+      "range": {
+        "startLine": 921,
+        "startChar": 34,
+        "endLine": 921,
+        "endChar": 54
+      },
+      "revId": "7a675620d64f06ac25dabf1449015fb7d84af89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8716e7f_f9d9dcaa",
         "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
         "patchSetId": 2
@@ -110,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06eb0684_612ca1cc",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-21T06:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8716e7f_f9d9dcaa",
+      "range": {
+        "startLine": 976,
+        "startChar": 11,
+        "endLine": 976,
+        "endChar": 34
+      },
+      "revId": "7a675620d64f06ac25dabf1449015fb7d84af89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3d84811_829437c0",
@@ -147,6 +195,30 @@
           ]
         }
       ],
+      "revId": "7a675620d64f06ac25dabf1449015fb7d84af89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414582bf_7c2bfa4f",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-21T06:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d84811_829437c0",
+      "range": {
+        "startLine": 999,
+        "startChar": 71,
+        "endLine": 999,
+        "endChar": 75
+      },
       "revId": "7a675620d64f06ac25dabf1449015fb7d84af89c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
