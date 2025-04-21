@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b31980a0_5dbae75c",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-21T22:31:32Z",
+      "side": 1,
+      "message": "If the array of arrays has more than 2 rows, the issue can be seen with the new rows as well. For example, with the size of 3x5 (after editing `kAtomicCounterCount` and the query offset from 24 to 32), I see that `[1][0]` writes to index 4, `[1][1]` and `[2][0]` both write to index 5, and `[2][4]` writes to index 9. For this case, it seems that row 0 is mapped to index 3-7 (correct), row 1 is mapped to index 4-8, and row 2 is mapped to index 5-9.",
+      "parentUuid": "6f264811_a27b2593",
+      "range": {
+        "startLine": 921,
+        "startChar": 34,
+        "endLine": 921,
+        "endChar": 54
+      },
+      "revId": "7a675620d64f06ac25dabf1449015fb7d84af89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8716e7f_f9d9dcaa",
         "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
         "patchSetId": 2
