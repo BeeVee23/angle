@@ -34,6 +34,24 @@
       "parentUuid": "feba3290_1c17c40b",
       "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d8eac7_8ad5d630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-04-21T13:55:44Z",
+      "side": 1,
+      "message": "How would the version macro update cause a GL_OPERATION_ERROR on a single test?",
+      "parentUuid": "53abd887_c6919a3c",
+      "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
