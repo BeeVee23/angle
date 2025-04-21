@@ -165,6 +165,7 @@ class ImageHelper
     gl::LevelIndex getLastAllocatedLevel();
     uint32_t getLevelCount() { return mTextureDescriptor.mipLevelCount; }
     wgpu::Extent3D getSize() { return mTextureDescriptor.size; }
+    wgpu::Extent3D getSize(LevelIndex wgpuLevel);
     bool isInitialized() { return mInitialized; }
 
   private:
