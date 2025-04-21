@@ -88,6 +88,24 @@
       "parentUuid": "49984cee_8b650a8c",
       "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd55cc6_ec122f82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-21T17:49:16Z",
+      "side": 1,
+      "message": "I verified that `TextureZeroInitTest.WriteWholeTextureArray*` failure is caused by this change. Maybe we should revert it to unblock the roll.\n\nI am not seeing `GL_INVALID_OPERATION` error in my local test though:\n\n```\n[ RUN      ] TextureZeroInitTest.CopyTextureToBufferNonRenderableUnaligned/OpenGLES_ANGLE__Google__Vulkan_1_3_0__SwiftShader_Device__Subzero___0x0000C0DE____SwiftShader_driver_5_0_0___e_nonzero_clear_resources_on_creation_for_testing_compat\nInfo: Test suppressed: IsANGLESwiftShader()\n../../src/dawn/tests/end2end/TextureZeroInitTests.cpp:1602: Skipped\n```",
+      "parentUuid": "7451a0a7_667701f3",
+      "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
