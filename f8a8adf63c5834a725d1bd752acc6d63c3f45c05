@@ -16,6 +16,24 @@
       "message": "This is likely causing the roll of ANGLE in Dawn to fail: https://dawn-review.googlesource.com/c/dawn/+/237955 https://logs.chromium.org/logs/dawn/buildbucket/cr-buildbucket/8717185111913064129/+/u/Run_the_Dawn_end2end_tests_with_ANGLE_SwiftShader_on_gles_3.1_and_no_extensions/stdout\n\nThough IDK what could cause the extra GL_OPERATION_ERROR in this CL.",
       "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53abd887_c6919a3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-21T13:36:10Z",
+      "side": 1,
+      "message": "I would guess it is the version macro update:\n\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6460682",
+      "parentUuid": "feba3290_1c17c40b",
+      "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
