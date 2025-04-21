@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91d0e13_9ff71af5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-04-21T07:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27bf412a_0a8ecd3c",
+      "revId": "73c5d757517782f66f5d41ea337825082542039a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a21f30c_f366b33c",
@@ -76,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab7271a_d5e9663f",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-04-21T07:06:07Z",
+      "side": 1,
+      "message": "It is not possible to convert linear color to sRGB color directly, because the input is converted in glGenerateMipmap before the corresponding sRGB color is obtained, so linear color and sRGB color are not directly corresponding. srgbColor, linearColor and input are consistent with the values ​​set in our local test, and the results are consistent with expectations.",
+      "parentUuid": "9a21f30c_f366b33c",
+      "range": {
+        "startLine": 283,
+        "startChar": 29,
+        "endLine": 283,
+        "endChar": 38
+      },
+      "revId": "73c5d757517782f66f5d41ea337825082542039a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea9fcc61_ebfb0b10",
@@ -89,6 +131,30 @@
       "writtenOn": "2025-04-17T12:32:47Z",
       "side": 1,
       "message": "nit - why is this the only one with value in hex? for consistency, move to decimal?",
+      "range": {
+        "startLine": 285,
+        "startChar": 25,
+        "endLine": 285,
+        "endChar": 30
+      },
+      "revId": "73c5d757517782f66f5d41ea337825082542039a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68631183_3f026037",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-04-21T07:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea9fcc61_ebfb0b10",
       "range": {
         "startLine": 285,
         "startChar": 25,
