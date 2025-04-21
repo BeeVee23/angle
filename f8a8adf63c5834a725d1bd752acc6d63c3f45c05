@@ -52,6 +52,24 @@
       "parentUuid": "53abd887_c6919a3c",
       "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49984cee_8b650a8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-21T14:29:37Z",
+      "side": 1,
+      "message": "Looking at the Windows results I see this at the top:\n```\nWarning: windows_read_data_files_in_registry: Registry lookup failed to get ICD manifest files.  Possibly missing Vulkan driver?\nWarning: vkCreateInstance: Found no drivers!\nWarning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER\n    at CheckVkSuccessImpl (..\\..\\src\\dawn\\native\\vulkan\\VulkanError.cpp:106)\n```\nhttps://logs.chromium.org/logs/dawn/buildbucket/cr-buildbucket/8717185535492516673/+/u/Run_the_Dawn_end2end_tests_with_ANGLE_SwiftShader_on_gles_3.1_and_no_extensions/stdout\n\nBut looking at a successful run I see it is expected:\n\nhttps://logs.chromium.org/logs/dawn/buildbucket/cr-buildbucket/8716976138927814721/+/u/Run_the_Dawn_end2end_tests_with_ANGLE_SwiftShader_on_gles_3.1_and_no_extensions/stdout",
+      "parentUuid": "55d8eac7_8ad5d630",
+      "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
