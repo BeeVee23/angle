@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda96540_5b6f237f",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-04-21T13:28:43Z",
+      "side": 1,
+      "message": "\u003e linear color and sRGB color are not directly corresponding\n\u003e srgbColor, linearColor and input are consistent\n\nack",
+      "parentUuid": "4ab7271a_d5e9663f",
+      "range": {
+        "startLine": 283,
+        "startChar": 29,
+        "endLine": 283,
+        "endChar": 38
+      },
+      "revId": "73c5d757517782f66f5d41ea337825082542039a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea9fcc61_ebfb0b10",
