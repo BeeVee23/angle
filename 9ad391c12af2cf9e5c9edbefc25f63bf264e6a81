@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62f0a4ad_712930fc",
+        "filename": "src/libANGLE/renderer/Format_table_autogen.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-22T16:07:00Z",
+      "side": 1,
+      "message": "Yes, you can discover that by searching for which script outputs this file 😊\n\n```\n$ git grep Format_table_autogen.cpp\ngen_angle_format_table.py:        outputs \u003d [\u0027Format_table_autogen.cpp\u0027, \u0027FormatID_autogen.h\u0027]\ngen_angle_format_table.py:    with open(\u0027Format_table_autogen.cpp\u0027, \u0027wt\u0027) as out_file:\n```\n\nIn particular, it should be the `get_vertex_attrib_type` function, it tries to guess the format based on the existence of a substring, in this case `R10`, and assumes R10 means R10G10B10A2.\n\nYou\u0027d just need to add another case for `R10X6`.",
+      "parentUuid": "fcf74a90_ea695689",
+      "range": {
+        "startLine": 166,
+        "startChar": 380,
+        "endLine": 166,
+        "endChar": 420
+      },
+      "revId": "9ad391c12af2cf9e5c9edbefc25f63bf264e6a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ee38215_95a61710",
         "filename": "src/libANGLE/renderer/d3d/d3d11/texture_format_data.json",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-22T07:48:54Z",
       "side": 1,
       "message": "Hi @syoussefi@chromium.org, the code here is used to fix some format related bugs in DX tests, the macro seems to be defined in third_party/dawn/third_party/dxheaders/include/directx/dxgiformat.h， it\u0027s hard to add new code(DXGI_FORMAT_R10X6G10X6B10X6A10X6_UNORM) in this patch, do you know how can I make the tests skip such format or any other workaround like the code here?",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 58
+      },
+      "revId": "9ad391c12af2cf9e5c9edbefc25f63bf264e6a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5d0852_5af0a7ef",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/texture_format_data.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-22T16:07:00Z",
+      "side": 1,
+      "message": "Those are d3d formats, we can\u0027t change them.\n\nHow did this change affect d3d? The format is not yet used, is it? Which test exactly?",
+      "parentUuid": "5ee38215_95a61710",
       "range": {
         "startLine": 252,
         "startChar": 0,
