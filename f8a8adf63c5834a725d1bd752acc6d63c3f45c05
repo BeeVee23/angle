@@ -178,6 +178,24 @@
       "parentUuid": "b799ec52_acc7fa21",
       "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e9eae0_da8063f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-22T15:21:56Z",
+      "side": 1,
+      "message": "Also not enough:\n\n```\n$ ./dawn_end2end_tests --use-angle\u003dswiftshader --backend\u003dopengles --gtest_filter\u003dTextureZeroInitTest.WriteWholeTextureArray/*\n...\n[----------] 1 test from TextureZeroInitTest\n[ RUN      ] TextureZeroInitTest.WriteWholeTextureArray/OpenGLES_Quadro_P1000_PCIe_SSE2__e_nonzero_clear_resources_on_creation_for_testing_compat\n[       OK ] TextureZeroInitTest.WriteWholeTextureArray/OpenGLES_Quadro_P1000_PCIe_SSE2__e_nonzero_clear_resources_on_creation_for_testing_compat (97 ms)\n[----------] 1 test from TextureZeroInitTest (97 ms total)\n```",
+      "parentUuid": "1b651241_b9440262",
+      "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
