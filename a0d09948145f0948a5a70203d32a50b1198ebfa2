@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f8bd8e_37d3c200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-22T16:12:47Z",
+      "side": 1,
+      "message": "Sorry @xinyu.fang@arm.com another change just went in that has conflict with this. Could you please rebase?",
+      "revId": "a0d09948145f0948a5a70203d32a50b1198ebfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
