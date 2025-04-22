@@ -34,6 +34,24 @@
       "parentUuid": "0585fff9_05ea2a88",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aebe155e_c3c27cb4",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-22T01:28:47Z",
+      "side": 1,
+      "message": "It seems that the test is failing on multiple backends and platforms. Let\u0027s just skip it for all of them. Sorry for the back and forth.\n\n```\n401546698 : TextureCubeTest.CubeMapBug2/* \u003d SKIP\n```\n\nI do have one question, for `tex2DUnused`, is it not default to use texture unit 0?",
+      "parentUuid": "9d8f5ffe_a99a6bae",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
