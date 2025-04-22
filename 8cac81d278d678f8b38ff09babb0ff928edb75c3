@@ -16,6 +16,40 @@
       "message": "PTAL, reland fixes the dawn test. We _almost_ had the right test for it already 😭",
       "revId": "8cac81d278d678f8b38ff09babb0ff928edb75c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320aa99d_cb16779a",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7264,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-22T17:45:43Z",
+      "side": 1,
+      "message": "Suggest changing the comment to \"but the clear for the layers that were not overwritten by glTexSubImage was incorrectly dropped\".",
+      "revId": "8cac81d278d678f8b38ff09babb0ff928edb75c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4954f055_199cd135",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7270,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-22T17:45:43Z",
+      "side": 1,
+      "message": "Looks like the texture has 4 levels instead of a single level?",
+      "revId": "8cac81d278d678f8b38ff09babb0ff928edb75c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
