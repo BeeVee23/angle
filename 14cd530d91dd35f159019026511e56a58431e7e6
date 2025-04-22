@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76c448a_eb54c2f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557704
+      },
+      "writtenOn": "2025-04-22T21:39:49Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t have time to work further on this at the moment. I\u0027ll try to give it a shot later.",
+      "revId": "14cd530d91dd35f159019026511e56a58431e7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
