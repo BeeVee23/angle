@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "391e3d9e_0daed4eb",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-04-22T00:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b240c98_913c5564",
+      "range": {
+        "startLine": 178,
+        "startChar": 16,
+        "endLine": 178,
+        "endChar": 36
+      },
+      "revId": "ad46becd27a786880aa1211fa799c1af93b251ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72003a38_9d3e4f77",
