@@ -275,6 +275,28 @@
       "depthStencil": "never",
       "mipAutoGen": "10_0"
     },
+    "DXGI_FORMAT_R10X6G10X6B10X6A10X6_TYPELESS":
+    {
+      "texture2D": "10_0",
+      "texture3D": "10_0",
+      "textureCube": "10_0",
+      "shaderSample": "never",
+      "renderTarget": "never",
+      "multisampleRT": "never",
+      "depthStencil": "never",
+      "mipAutoGen": "never"
+    },
+    "DXGI_FORMAT_R10X6G10X6B10X6A10X6_UNORM":
+    {
+      "texture2D": "10_0",
+      "texture3D": "10_0",
+      "textureCube": "10_0",
+      "shaderSample": "10_0",
+      "renderTarget": "10_0",
+      "multisampleRT": "check",
+      "depthStencil": "never",
+      "mipAutoGen": "10_0"
+    },
     "DXGI_FORMAT_R10G10B10A2_UINT":
     {
       "texture2D": "10_0",
