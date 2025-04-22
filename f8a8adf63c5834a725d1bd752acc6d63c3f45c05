@@ -160,6 +160,24 @@
       "parentUuid": "50ea829a_00d478ca",
       "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b651241_b9440262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-04-22T14:27:49Z",
+      "side": 1,
+      "message": "Ah yes, it also requires the `--use-angle\u003dswiftshader` flag. You can add `--backend\u003dopengles` as well if you\u0027d like.",
+      "parentUuid": "b799ec52_acc7fa21",
+      "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
