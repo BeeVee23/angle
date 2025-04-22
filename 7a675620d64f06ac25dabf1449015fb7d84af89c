@@ -133,6 +133,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fe3b0c1_83ec75b0",
+        "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-22T15:56:03Z",
+      "side": 1,
+      "message": "No need to fix d3d/, it\u0027s enough to put these findings in a bug and suppress it.",
+      "parentUuid": "b31980a0_5dbae75c",
+      "range": {
+        "startLine": 921,
+        "startChar": 34,
+        "endLine": 921,
+        "endChar": 54
+      },
+      "revId": "7a675620d64f06ac25dabf1449015fb7d84af89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8716e7f_f9d9dcaa",
         "filename": "src/tests/gl_tests/AtomicCounterBufferTest.cpp",
         "patchSetId": 2
