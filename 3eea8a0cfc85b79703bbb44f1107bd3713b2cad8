@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351ea076_59413abf",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 9188,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-22T19:01:09Z",
+      "side": 1,
+      "message": "It looks like this is the key difference.",
+      "range": {
+        "startLine": 9188,
+        "startChar": 0,
+        "endLine": 9188,
+        "endChar": 76
+      },
+      "revId": "3eea8a0cfc85b79703bbb44f1107bd3713b2cad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37248ae7_72d8008a",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7308,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-22T19:01:09Z",
+      "side": 1,
+      "message": "I know this is cloned from the other test, and I think it is all correct, but not obvious that this case is ever hit.  Almost clearer if you just explicit check the color of some layers, or rename the boundary conditions to `kGreenLayerStart` and `kGreenLayerCount` and assert `kGreenLayerCount` is less that `kTexDepth`.",
+      "range": {
+        "startLine": 7301,
+        "startChar": 0,
+        "endLine": 7308,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f3660841_51f7535e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/TextureTest.cpp",
+              "range": {
+                "startLine": 7293,
+                "startChar": 0,
+                "endLine": 7294,
+                "endChar": 0
+              },
+              "replacement": "    // Now read out all layers\n"
+            },
+            {
+              "path": "src/tests/gl_tests/TextureTest.cpp",
+              "range": {
+                "startLine": 7301,
+                "startChar": 0,
+                "endLine": 7302,
+                "endChar": 0
+              },
+              "replacement": "        if (layer \u003d\u003d 1 || layer \u003d\u003d 2 || layer \u003d\u003d 3)\n"
+            },
+            {
+              "path": "src/tests/gl_tests/TextureTest.cpp",
+              "range": {
+                "startLine": 7307,
+                "startChar": 0,
+                "endLine": 7307,
+                "endChar": 0
+              },
+              "replacement": "            // Layers 0, 4 and 5 should still be red\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3eea8a0cfc85b79703bbb44f1107bd3713b2cad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
