@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ac5b62_4ec858af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-22T01:01:42Z",
+      "side": 1,
+      "message": "lgtm+2 to move this forward, with two small questions.",
+      "revId": "b9119a7970a44a8c34f66920ff280da5d19e9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b041376a_e2ea0e8e",
+        "filename": "src/tests/gl_tests/GetImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-22T01:01:42Z",
+      "side": 1,
+      "message": "Since the check of the `GL_OES_texture_3D` extension is in the caller, I wonder whether it\u0027s worth asserting that it\u0027s available here in case someone else writes a new test calling this entry point, `TestCompressedTexImage3D`.",
+      "revId": "b9119a7970a44a8c34f66920ff280da5d19e9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46ef7f4_b3f501d3",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-22T01:01:42Z",
+      "side": 1,
+      "message": "Without having searched through this source file, are there sufficient extension checks in calling code, and per above, is it worth asserting the availability of the extension?",
+      "revId": "b9119a7970a44a8c34f66920ff280da5d19e9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
