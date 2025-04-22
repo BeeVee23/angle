@@ -52,6 +52,24 @@
       "parentUuid": "9d8f5ffe_a99a6bae",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36dca5b4_b909da0f",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-22T02:27:06Z",
+      "side": 1,
+      "message": "For this case texture unit 0 is for cubemap, so tex2DUnused default to unit 0 seems not make sense. And according to spec 8.2, default texture should be bind to tex2DUnused.\nArm will return (0,0,0,1) for tex2DUnused.",
+      "parentUuid": "aebe155e_c3c27cb4",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
