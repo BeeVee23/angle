@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf74a90_ea695689",
+        "filename": "src/libANGLE/renderer/Format_table_autogen.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-04-22T07:48:54Z",
+      "side": 1,
+      "message": "Hi @syoussefi@chromium.org, it seems incorrect here, do you known what files should be modified make the scripts output the correct string here? thank you.",
+      "range": {
+        "startLine": 166,
+        "startChar": 380,
+        "endLine": 166,
+        "endChar": 420
+      },
+      "revId": "9ad391c12af2cf9e5c9edbefc25f63bf264e6a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee38215_95a61710",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/texture_format_data.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-04-22T07:48:54Z",
+      "side": 1,
+      "message": "Hi @syoussefi@chromium.org, the code here is used to fix some format related bugs in DX tests, the macro seems to be defined in third_party/dawn/third_party/dxheaders/include/directx/dxgiformat.h， it\u0027s hard to add new code(DXGI_FORMAT_R10X6G10X6B10X6A10X6_UNORM) in this patch, do you know how can I make the tests skip such format or any other workaround like the code here?",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 58
+      },
+      "revId": "9ad391c12af2cf9e5c9edbefc25f63bf264e6a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
