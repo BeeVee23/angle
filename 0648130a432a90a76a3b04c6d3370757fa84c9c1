@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba44503e_f69da3b8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6596,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-22T13:31:21Z",
+      "side": 1,
+      "message": "`Renderer::queueSubmitWaitSemaphore()` uses `CommandQueue::queueSubmitOneOff()` directly (not the `Renderer::queueSubmitOneOff()`), so need to also update `mSubmittedResourceUse` like this:\n\n```suggestion\n    ANGLE_TRY(mCommandQueue.queueSubmitOneOff(context, vk::ProtectionType::Unprotected, priority,\n                                              VK_NULL_HANDLE, waitSemaphore.getHandle(),\n                                              waitSemaphoreStageMasks, submitQueueSerial));\n    mSubmittedResourceUse.setQueueSerial(submitQueueSerial);\n    return angle::Result::Continue;\n```\n\nTest is still passing because of the `checkCompletedCommandsLocked()` call in the `CommandQueue::finishResourceUse()`, and that semaphore submission is finished by itself by the time this call is made.",
+      "range": {
+        "startLine": 6594,
+        "startChar": 0,
+        "endLine": 6596,
+        "endChar": 87
+      },
+      "revId": "0648130a432a90a76a3b04c6d3370757fa84c9c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
