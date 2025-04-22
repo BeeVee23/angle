@@ -196,6 +196,24 @@
       "parentUuid": "1b651241_b9440262",
       "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1aa2f41_03cb1693",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-04-22T15:29:41Z",
+      "side": 1,
+      "message": "```\n[cwallez@cwallez1:~/dev/dawn]%./out/Debug/dawn_end2end_tests --use-angle\u003dswiftshader --backend\u003dopengles --gtest_filter\u003dTextureZeroInitTest.WriteWholeTextureArray\\*\nWARN: vk_utils.cpp:343 (GetAvailableValidationLayers): Vulkan validation layers are missing.\nWARN: vk_utils.cpp:343 (GetAvailableValidationLayers): Vulkan validation layers are missing.\nWarning: eglBindAPI failed with EGL_BAD_PARAMETER\n - While trying to discover a BackendType::OpenGL adapter.\n    at CheckEGL (../../src/dawn/native/opengl/UtilsEGL.cpp:98)\n    at Initialize (../../src/dawn/native/opengl/ContextEGL.cpp:100)\n    at Create (../../src/dawn/native/opengl/ContextEGL.cpp:62)\n    at Create (../../src/dawn/native/opengl/PhysicalDeviceGL.cpp:119)\n    at operator() (../../src/dawn/native/opengl/BackendGL.cpp:93)\n\nInfo: Testing configuration\n---------------------\nUseWire: false\nImplicit device synchronization: disabled\nRun suppressed tests: false\nBackendValidation: disabled\nBeginCaptureOnStartup: false\n\nSystem adapters: \n - \"Intel(R) Iris(R) Xe Graphics (TGL GT2)\" - \"Intel open-source Mesa driver: Mesa 24.3.4-3+build1\"\n   type: Integrated GPU, backend: Vulkan, compatibilityMode: false\n   vendorId: 0x8086, deviceId: 0x9A49\n   vendorName: intel, architecture: gen-12lp\n - \"llvmpipe (LLVM 19.1.7, 256 bits)\" - \"llvmpipe: Mesa 24.3.4-3+build1 (LLVM 19.1.7) 0.0.1\"\n   type: CPU, backend: Vulkan, compatibilityMode: false\n   vendorId: 0x10005, deviceId: 0x0000\n   vendorName: mesa, architecture: software\n - \"SwiftShader Device (Subzero)\" - \"SwiftShader driver 5.0.0\"\n   type: CPU, backend: Vulkan, compatibilityMode: false\n   vendorId: 0x1AE0, deviceId: 0xC0DE\n   vendorName: google, architecture: swiftshader\n - \"Null backend\" - \"\"\n   type: CPU, backend: Null, compatibilityMode: false\n   vendorId: 0x0000, deviceId: 0x0000\n - \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)\" - \"OpenGL version OpenGL ES 3.1.0 (ANGLE 2.1.25291 git hash: 4928b7f720d0) [Selected]\"\n   type: CPU, backend: OpenGLES, compatibilityMode: true\n   vendorId: 0x0000, deviceId: 0xC0DE\n\nNote: Google Test filter \u003d TextureZeroInitTest.WriteWholeTextureArray*\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] Running 1 test from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 1 test from TextureZeroInitTest\n[ RUN      ] TextureZeroInitTest.WriteWholeTextureArray/OpenGLES_ANGLE__Google__Vulkan_1_3_0__SwiftShader_Device__Subzero___0x0000C0DE____SwiftShader_driver_5_0_0___e_nonzero_clear_resources_on_creation_for_testing_compat\nINFO: GL performance: LOW: Dropped texture update that is superseded by a more recent one\nINFO: GL performance: LOW: Dropped texture update that is superseded by a more recent one\nINFO: GL performance: LOW: Dropped texture update that is superseded by a more recent one\n[       OK ] TextureZeroInitTest.WriteWholeTextureArray/OpenGLES_ANGLE__Google__Vulkan_1_3_0__SwiftShader_Device__Subzero___0x0000C0DE____SwiftShader_driver_5_0_0___e_nonzero_clear_resources_on_creation_for_testing_compat (52 ms)\n[----------] 1 test from TextureZeroInitTest (52 ms total)\n\n[----------] Global test environment tear-down\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] 1 test from 1 test suite ran. (55 ms total)\n[  PASSED  ] 1 test.\n```\n\nWith these GN args on a Linux system:\n\n```\n[cwallez@cwallez1:~/dev/dawn]%cat out/Debug/args.gn\nis_debug\u003dtrue\ndawn_enable_opengles\u003dtrue\n```\n\nWhat OS are you using?",
+      "parentUuid": "b0e9eae0_da8063f9",
+      "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
