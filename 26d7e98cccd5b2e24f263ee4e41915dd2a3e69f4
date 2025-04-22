@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ab8fae_a7f93951",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-22T19:37:24Z",
+      "side": 1,
+      "message": "The change needs another vote from syoussefi@chromium.org in order to merge.",
+      "revId": "26d7e98cccd5b2e24f263ee4e41915dd2a3e69f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
