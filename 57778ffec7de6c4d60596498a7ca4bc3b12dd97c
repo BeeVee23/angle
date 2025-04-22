@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29eebc0_6adb2fe4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-22T21:17:47Z",
+      "side": 1,
+      "message": "Shouldn\u0027t `DEPS` be also updated?",
+      "revId": "57778ffec7de6c4d60596498a7ca4bc3b12dd97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
