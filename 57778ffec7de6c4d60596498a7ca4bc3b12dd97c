@@ -34,6 +34,24 @@
       "parentUuid": "f29eebc0_6adb2fe4",
       "revId": "57778ffec7de6c4d60596498a7ca4bc3b12dd97c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3c223e_67172e34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-22T21:29:17Z",
+      "side": 1,
+      "message": "It\u0027s a file in the repo\u0027s root that lists all dependencies. I don\u0027t think that readme update alone is enough to use the new version.",
+      "parentUuid": "4e8e84e6_22b9f190",
+      "revId": "57778ffec7de6c4d60596498a7ca4bc3b12dd97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
