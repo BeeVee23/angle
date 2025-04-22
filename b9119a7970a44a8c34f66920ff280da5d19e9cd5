@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa10e63a_c9c1998e",
+        "filename": "src/tests/gl_tests/GetImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-22T04:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b041376a_e2ea0e8e",
+      "revId": "b9119a7970a44a8c34f66920ff280da5d19e9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a46ef7f4_b3f501d3",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-22T01:01:42Z",
       "side": 1,
       "message": "Without having searched through this source file, are there sufficient extension checks in calling code, and per above, is it worth asserting the availability of the extension?",
+      "revId": "b9119a7970a44a8c34f66920ff280da5d19e9cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d818568_90c76ee5",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-22T04:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a46ef7f4_b3f501d3",
       "revId": "b9119a7970a44a8c34f66920ff280da5d19e9cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
