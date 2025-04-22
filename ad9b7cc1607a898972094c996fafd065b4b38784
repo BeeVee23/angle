@@ -70,6 +70,24 @@
       "parentUuid": "aebe155e_c3c27cb4",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d850ed_0914300f",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-22T19:30:40Z",
+      "side": 1,
+      "message": "Thank you. Can you please point me to which part in spec 8.2 \nhttps://registry.khronos.org/OpenGL/specs/es/3.2/es_spec_3.2.pdf specified that \"default texture should be bind to tex2DUnused\"?",
+      "parentUuid": "36dca5b4_b909da0f",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
