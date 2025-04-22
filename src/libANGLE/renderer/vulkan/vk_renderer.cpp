@@ -283,8 +283,6 @@ constexpr const char *kSkippedMessages[] = {
     "VUID-vkCmdDraw-None-09462",
     // https://anglebug.com/394598758
     "VUID-vkBindBufferMemory-size-01037",
-    // https://anglebug.com/408190758
-    "VUID-vkQueueSubmit-pSignalSemaphores-00067",
 };
 
 // Validation messages that should be ignored only when VK_EXT_primitive_topology_list_restart is
@@ -3752,6 +3750,8 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
         vk::AddToPNextChain(&mEnabledFeatures, &mImage2dViewOf3dFeatures);
     }
 
+    WARN() << "mFeatures.supportsSwapchainMaintenance1.enabled: "
+           << mFeatures.supportsSwapchainMaintenance1.enabled;
     if (mFeatures.supportsSwapchainMaintenance1.enabled)
     {
         mEnabledDeviceExtensions.push_back(VK_EXT_SWAPCHAIN_MAINTENANCE_1_EXTENSION_NAME);
