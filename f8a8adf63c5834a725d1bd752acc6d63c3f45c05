@@ -142,6 +142,24 @@
       "parentUuid": "b017f2fe_1c581f1a",
       "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b799ec52_acc7fa21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-22T14:07:57Z",
+      "side": 1,
+      "message": "It didn\u0027t, I already had the second line and the first line seems to be the default. My args are:\n\n```\nis_debug \u003d true\nis_component_build \u003d false\nuse_remoteexec \u003d true\ndawn_use_swiftshader \u003d true\ndawn_enable_d3d12 \u003d false\nis_clang \u003d true\ntarget_cpu \u003d \"x64\"\ndawn_enable_opengles\u003dtrue\nangle_enable_vulkan_validation_layers \u003d true\ndawn_enable_spirv_validation \u003d true\n```\n\nI don\u0027t see ANGLE in the adapter list.",
+      "parentUuid": "50ea829a_00d478ca",
+      "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
