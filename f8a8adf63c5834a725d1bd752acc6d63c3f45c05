@@ -106,6 +106,24 @@
       "parentUuid": "7451a0a7_667701f3",
       "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b017f2fe_1c581f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-22T13:44:19Z",
+      "side": 1,
+      "message": "What gn args do I need to get `TextureZeroInitTest.WriteWholeTextureArray/OpenGLES_ANGLE__Google__Vulkan_1_3_0__SwiftShader_Device__Subzero___0x0000C0DE____SwiftShader_driver_5_0_0___e_nonzero_clear_resources_on_creation_for_testing_compat`? gtest tells me there\u0027s no such test, and running `TextureZeroInitTest.WriteWholeTextureArray*` I only get these:\n\n```\n[----------] 3 tests from TextureZeroInitTest\n[ RUN      ] TextureZeroInitTest.WriteWholeTextureArray/OpenGLES_Quadro_P1000_PCIe_SSE2__e_nonzero_clear_resources_on_creation_for_testing_compat\n[       OK ] TextureZeroInitTest.WriteWholeTextureArray/OpenGLES_Quadro_P1000_PCIe_SSE2__e_nonzero_clear_resources_on_creation_for_testing_compat (94 ms)\n[ RUN      ] TextureZeroInitTest.WriteWholeTextureArray/Vulkan_Quadro_P1000__e_nonzero_clear_resources_on_creation_for_testing\n[       OK ] TextureZeroInitTest.WriteWholeTextureArray/Vulkan_Quadro_P1000__e_nonzero_clear_resources_on_creation_for_testing (157 ms)\n[ RUN      ] TextureZeroInitTest.WriteWholeTextureArray/Vulkan_SwiftShader_Device__Subzero___e_nonzero_clear_resources_on_creation_for_testing\n[       OK ] TextureZeroInitTest.WriteWholeTextureArray/Vulkan_SwiftShader_Device__Subzero___e_nonzero_clear_resources_on_creation_for_testing (28 ms)\n[----------] 3 tests from TextureZeroInitTest (279 ms total)\n```",
+      "parentUuid": "9bd55cc6_ec122f82",
+      "revId": "f8a8adf63c5834a725d1bd752acc6d63c3f45c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
