@@ -88,6 +88,24 @@
       "parentUuid": "36dca5b4_b909da0f",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42a8752_d5ed3df7",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-23T02:52:40Z",
+      "side": 1,
+      "message": "hmm, sorry, it\u0027s 8.1 part.\n8.1 Texture Objects\nTextures in GL are represented by named objects. The name space for texture objects is the unsigned integers, with zero reserved by the GL to represent the default\ntexture object. The default texture object is bound to each of the TEXTURE_2D,\nTEXTURE_3D, TEXTURE_2D_ARRAY, TEXTURE_BUFFER, TEXTURE_CUBE_MAP,\nTEXTURE_CUBE_MAP_ARRAY, TEXTURE_2D_MULTISAMPLE, and TEXTURE_2D_MULTISAMPLE_ARRAY targets during context initialization.",
+      "parentUuid": "53d850ed_0914300f",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
