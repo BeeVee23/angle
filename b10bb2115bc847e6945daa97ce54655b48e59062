@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f933a9d_8b852d8c",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T14:20:13Z",
+      "side": 1,
+      "message": "nit: Please add the explanation from the commit message here too.",
+      "revId": "b10bb2115bc847e6945daa97ce54655b48e59062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0031c510_55848084",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T14:20:13Z",
+      "side": 1,
+      "message": "nit: If you put this in a helper in the anonymous namespace at the top of the file, you can reuse it in TextureState::getEnabledLevelCount",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 5
+      },
+      "revId": "b10bb2115bc847e6945daa97ce54655b48e59062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
