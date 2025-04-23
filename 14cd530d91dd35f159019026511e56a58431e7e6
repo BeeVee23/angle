@@ -16,6 +16,24 @@
       "message": "Sorry, I don\u0027t have time to work further on this at the moment. I\u0027ll try to give it a shot later.",
       "revId": "14cd530d91dd35f159019026511e56a58431e7e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27ef439_9d8c1112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T01:17:39Z",
+      "side": 1,
+      "message": "FYI, you\u0027d need to also update the git submodule to match what\u0027s specified in DEPS. It\u0027s redundant, the current state is WIP of chromium source management people.\n\nI believe that\u0027s the only problem. I haven\u0027t looked at all the traces, but likely it\u0027s all just due to precision errors and new images can be accepted.",
+      "parentUuid": "e76c448a_eb54c2f1",
+      "revId": "14cd530d91dd35f159019026511e56a58431e7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
