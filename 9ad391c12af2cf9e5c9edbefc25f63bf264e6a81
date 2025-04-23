@@ -141,6 +141,30 @@
       },
       "revId": "9ad391c12af2cf9e5c9edbefc25f63bf264e6a81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3294d7e_1ad3c490",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/texture_format_data.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T14:01:06Z",
+      "side": 1,
+      "message": "Oh ok, looking at the stack trace, it\u0027s just the backend capabilities getting initialized, and that loops over every format. So the change here is fine IMO, the new format is not exposed anyway, so the fallback specified doesn\u0027t really matter. You\u0027ve obviously chosen the closest match, so nothing better we can do.",
+      "parentUuid": "b99b248f_69eb6179",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 58
+      },
+      "revId": "9ad391c12af2cf9e5c9edbefc25f63bf264e6a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
