@@ -43,8 +43,10 @@ ProgramExecutableWgpu::~ProgramExecutableWgpu() = default;
 
 void ProgramExecutableWgpu::destroy(const gl::Context *context) {}
 
-angle::Result ProgramExecutableWgpu::updateUniformsAndGetBindGroup(ContextWgpu *contextWgpu,
-                                                                   wgpu::BindGroup *outBindGroup)
+angle::Result ProgramExecutableWgpu::updateUniformsAndGetBindGroup(
+    ContextWgpu *contextWgpu,
+    wgpu::BindGroup *outBindGroup,
+    wgpu::BindGroupEntry *driverUniformBindGroupEntry)
 {
     if (mDefaultUniformBlocksDirty.any())
     {
@@ -99,6 +101,7 @@ angle::Result ProgramExecutableWgpu::updateUniformsAndGetBindGroup(ContextWgpu *
         addBindingToGroupIfNecessary(sh::kDefaultVertexUniformBlockBinding, gl::ShaderType::Vertex);
         addBindingToGroupIfNecessary(sh::kDefaultFragmentUniformBlockBinding,
                                      gl::ShaderType::Fragment);
+        bindings.push_back(*driverUniformBindGroupEntry);
 
         // A bind group contains one or multiple bindings
         wgpu::BindGroupDescriptor bindGroupDesc{};
@@ -465,8 +468,8 @@ void ProgramExecutableWgpu::genBindingLayoutIfNecessary(ContextWgpu *context)
         return;
     }
     // TODO(anglebug.com/42267100): for now, only create a wgpu::PipelineLayout with the default
-    // uniform block and textures/samplers. Will need to be extended for driver uniforms and UBOs.
-    // Also, possibly provide this layout as a compilation hint to createShaderModule().
+    // uniform block, driver uniform block, and textures/samplers. Will need to be extended for
+    // UBOs. Also, possibly provide this layout as a compilation hint to createShaderModule().
 
     std::vector<wgpu::BindGroupLayoutEntry> defaultBindGroupLayoutEntries;
     auto addDefaultBindGroupLayoutEntryIfNecessary =
@@ -490,6 +493,16 @@ void ProgramExecutableWgpu::genBindingLayoutIfNecessary(ContextWgpu *context)
     addDefaultBindGroupLayoutEntryIfNecessary(sh::kDefaultFragmentUniformBlockBinding,
                                               gl::ShaderType::Fragment,
                                               wgpu::ShaderStage::Fragment);
+    // Add an entry for the driver uniforms.
+    wgpu::BindGroupLayoutEntry driverUniformBindGroupEntry;
+    driverUniformBindGroupEntry.visibility =
+        wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment;
+    driverUniformBindGroupEntry.binding               = sh::kDriverUniformBlockBinding;
+    driverUniformBindGroupEntry.buffer.type           = wgpu::BufferBindingType::Uniform;
+    driverUniformBindGroupEntry.buffer.minBindingSize = ContextWgpu::kDriverUniformSize;
+    defaultBindGroupLayoutEntries.push_back(driverUniformBindGroupEntry);
+
+    // TODO(anglebug.com/376553328): now add UBO bindings.
 
     // Create a bind group layout with these entries.
     wgpu::BindGroupLayoutDescriptor defaultBindGroupLayoutDesc{};
