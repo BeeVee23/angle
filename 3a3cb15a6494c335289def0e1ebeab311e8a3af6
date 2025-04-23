@@ -16,6 +16,24 @@
       "message": "Could you please file a bug and attribute this suppression to it with a comment? The comment would look like:\n\n```\n    // Crash in foo bar. http://anglebug.com/NNNNNNNN\n    ANGLE_SKIP_TEST_IF(getClientMajorVersion() \u003c 3);\n```",
       "revId": "3a3cb15a6494c335289def0e1ebeab311e8a3af6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f76474_62797c97",
+        "filename": "src/tests/gl_tests/PbufferTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-04-23T09:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ac44a5_08dec6be",
+      "revId": "3a3cb15a6494c335289def0e1ebeab311e8a3af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
