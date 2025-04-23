@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4990a2dd_3a76cebb",
+        "filename": "src/libANGLE/renderer/Format_table_autogen.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T14:01:24Z",
+      "side": 1,
+      "message": "You\u0027re welcome (marking resolved)",
+      "parentUuid": "8373e2b2_7a8d60eb",
+      "range": {
+        "startLine": 166,
+        "startChar": 380,
+        "endLine": 166,
+        "endChar": 420
+      },
+      "revId": "9ad391c12af2cf9e5c9edbefc25f63bf264e6a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ee38215_95a61710",
