@@ -142,6 +142,24 @@
       "parentUuid": "b7c3f847_d0f7b1b9",
       "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad6b426_5db70ff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-04-23T08:35:49Z",
+      "side": 1,
+      "message": "Hi @lexa.knyazev@gmail.com, is there any update on this issue? Thank you.",
+      "parentUuid": "43fa7b53_7fdc9645",
+      "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
