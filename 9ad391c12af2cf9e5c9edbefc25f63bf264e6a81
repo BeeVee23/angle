@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8373e2b2_7a8d60eb",
+        "filename": "src/libANGLE/renderer/Format_table_autogen.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-04-23T08:23:19Z",
+      "side": 1,
+      "message": "thank you for your guidance",
+      "parentUuid": "62f0a4ad_712930fc",
+      "range": {
+        "startLine": 166,
+        "startChar": 380,
+        "endLine": 166,
+        "endChar": 420
+      },
+      "revId": "9ad391c12af2cf9e5c9edbefc25f63bf264e6a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ee38215_95a61710",
         "filename": "src/libANGLE/renderer/d3d/d3d11/texture_format_data.json",
         "patchSetId": 6
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Those are d3d formats, we can\u0027t change them.\n\nHow did this change affect d3d? The format is not yet used, is it? Which test exactly?",
       "parentUuid": "5ee38215_95a61710",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 58
+      },
+      "revId": "9ad391c12af2cf9e5c9edbefc25f63bf264e6a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99b248f_69eb6179",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/texture_format_data.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-04-23T08:23:19Z",
+      "side": 1,
+      "message": "I don\u0027t know why d3d test will test this format, you can refer to the dry-run results in patchset1, is there any way to skip such format?",
+      "parentUuid": "da5d0852_5af0a7ef",
       "range": {
         "startLine": 252,
         "startChar": 0,
