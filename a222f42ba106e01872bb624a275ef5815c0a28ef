@@ -230,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4d7f4b_3d6a9072",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4400,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-23T18:41:47Z",
+      "side": 1,
+      "message": "Done. I removed the error from the PLS spec but added this case to the list of feedback loops. The WebGL spec references that definition [0] and makes this an error again for WebGL.\n\n[0] https://registry.khronos.org/webgl/specs/latest/1.0/#6.27",
+      "parentUuid": "21a324fe_397f0225",
+      "revId": "a222f42ba106e01872bb624a275ef5815c0a28ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e9d86fd_308e071b",
