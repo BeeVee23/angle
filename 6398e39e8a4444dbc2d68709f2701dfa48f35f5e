@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fb4a5d_ff17cddc",
+        "filename": "src/tests/egl_tests/EGLContextSharingTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-23T12:48:59Z",
+      "side": 1,
+      "message": "As was suggested in the other comment:\n```suggestion\n        EXPECT_EGL_SUCCESS();\n\n        eglMakeCurrent(mDisplay, surface[t], surface[t], ctx[t]);\n        EXPECT_EGL_SUCCESS();\n```\nAlso, you already create (and never use) Pbuffer surfaces.",
+      "revId": "6398e39e8a4444dbc2d68709f2701dfa48f35f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

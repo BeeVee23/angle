@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4904454d_0e230e61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-23T12:48:59Z",
+      "side": 1,
+      "message": "Sorry, I forgot that `ContextVk::initialize()` is called from `Context::initializeDefaultResources()` - first `Context::makeCurrent()` call.\n\nHowever, eglDestroyContext()-\u003emakeCurrent()-\u003einitialize()-\u003eRenderer::submitPriorityDependency() is not the only path to reproduce the issue. I would not asked you to change the message if it  was not confusing to me, who implemented this functionality.\n\nThe fact that `ContextVk::initialize()` happens from `eglDestroyContext()` is not important to reproduce the issue, it is just so happens. I think we can optimize this and skip `Context::initializeDefaultResources()` call if the `Context::makeCurrent()` call is the part of Context destruction (or even skip the `makeCurrent()` altogether). In this case the affiliated test will no longer work.\n\nYou may update the test by adding `eglMakeCurrent()` to the newly created context and still reproduce the assert. However, this does not mean that you should replace \"destroy\" with \"making current\".\n\nI suggest adding `eglMakeCurrent()` to the test to guaranty that `ContextVk::initialize()` is called just in case we optimize ANGLE in the future.\n\nThe correct word here is \"initialize\" instead of \"create\". Because `updateContextsPriority()` happens during `ContextVk` initialization. The fact that it currently may happen during `eglDestroyContext()` is irrelevant for this issue.\n\nI suggested \"initialize\" in my first message:\n\u003e Maybe you wanted to write \"create\" or \"initialize\"?",
+      "parentUuid": "c857eed8_5a586439",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "1ee573cc68cc374f93c9205830d694c57e684fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abbf1767_d3efd488",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
         "patchSetId": 3
