@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b9d3bc2_b4ff2f83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-23T15:35:23Z",
+      "side": 1,
+      "message": "Assert happens in `CommandQueue::destroy()`, and I assumed that \"destroy\" in the previous commit title was referring to it. I think that this message should be more clear:\n\n```suggestion\nFix mInFlightCommands.empty() assert in CommandQueue destroy\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "063faf5644f29127806346803b9b33011f4497b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd2608e_7e8ad499",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-04-23T15:35:23Z",
+      "side": 1,
+      "message": "Suggest to replace \"flush the previous context\" with \"submit previously flushed commands\". Remove \"before make the new context current\", since it is not relevant for the issue and also obvious that initialize must be before make current. And replace \"need correctly update serial after submit\" with the suggested text (or similar).\n```suggestion\nupdateContextsPriority to submit previously flushed commands. This\nsubmission is not tracked by any Context. Add\nRenderer::mSubmittedResourceUse to record submitted queue serials not\nbelonging to any Context to fix the assertion.\n```\n I think, I only now fully understand what was described in the original message. It was describing `eglDestroyContext()` scenario. I was confused, because `updateContextsPriority()` happens not only in this scenario.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "063faf5644f29127806346803b9b33011f4497b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
