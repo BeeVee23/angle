@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b767ad23_5326ee4f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 9188,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T01:52:34Z",
+      "side": 1,
+      "message": "Yeah, index.hasLayer() is false for some reason, the rest of the function already handled getting the base layer out of `offset.z`, so that\u0027s just moved up.",
+      "parentUuid": "351ea076_59413abf",
+      "range": {
+        "startLine": 9188,
+        "startChar": 0,
+        "endLine": 9188,
+        "endChar": 76
+      },
+      "revId": "3eea8a0cfc85b79703bbb44f1107bd3713b2cad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37248ae7_72d8008a",
@@ -81,6 +105,30 @@
           ]
         }
       ],
+      "revId": "3eea8a0cfc85b79703bbb44f1107bd3713b2cad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5411ad93_ca46c7b3",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7308,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T01:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37248ae7_72d8008a",
+      "range": {
+        "startLine": 7301,
+        "startChar": 0,
+        "endLine": 7308,
+        "endChar": 9
+      },
       "revId": "3eea8a0cfc85b79703bbb44f1107bd3713b2cad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
