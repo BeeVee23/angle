@@ -106,6 +106,24 @@
       "parentUuid": "53d850ed_0914300f",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2b6c2a_03e1922a",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-23T22:37:38Z",
+      "side": 1,
+      "message": "Thank you Alex. Isn\u0027t texture image unit also affects which texture the `tex2DUnused` will sample from? Does the default texture use texture unit `GL_TEXTURE0` by default? If a sampler uniform in shader never gets assigned a value through `Uniform1i{v}`, does it default to 0, or is it undefined?\n\nIn Section 7.9 of spec https://registry.khronos.org/OpenGL/specs/es/3.2/es_spec_3.2.pdf:\n\n```\nThe value of a sampler indicates the texture image unit being accessed.\nSampler values must be set by calling Uniform1i{v}.\n```\n\nIt reads to me that we must call `Uniform1i{v}` to set Sampler values in shader. If not, its\u0027 value is undefined.",
+      "parentUuid": "d42a8752_d5ed3df7",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
