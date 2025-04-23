@@ -288,11 +288,49 @@ class ContextWgpu : public ContextImpl
     void invalidateVertexBuffer(size_t slot);
     void invalidateVertexBuffers();
     void invalidateIndexBuffer();
+    void invalidateDriverUniforms();
 
     void ensureCommandEncoderCreated();
     wgpu::CommandEncoder &getCurrentCommandEncoder();
 
   private:
+    // TODO XXX may want to pare this down for WGSL.
+
+    // Must keep this in sync with DriverUniform::createUniformFields in:
+    // src/compiler/translator/tree_util/DriverUniform.cpp
+    // For shader uniforms such as gl_DepthRange and the viewport size.
+    struct DriverUniforms
+    {
+        // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
+        // Vulkan's minStorageBufferOffsetAlignment limit and are used to support unaligned offsets
+        // allowed in GL.
+        // TODO XXX update comments
+        std::array<uint32_t, 2> acbBufferOffsets;
+
+        // .x is near, .y is far
+        std::array<float, 2> depthRange;
+
+        // Used to flip gl_FragCoord.  Packed uvec2
+        uint32_t renderArea;
+
+        // Packed vec4 of snorm8
+        uint32_t flipXY;
+
+        // Only the lower 16 bits used
+        uint32_t dither;
+
+        // Various bits of state:
+        // - Surface rotation
+        // - Advanced blend equation
+        // - Sample count
+        // - Enabled clip planes
+        // - Depth transformation
+        // - layered FBO
+        uint32_t misc;
+    };
+    static_assert(sizeof(DriverUniforms) % (sizeof(uint32_t) * 4) == 0,
+                  "DriverUniforms should be 16 bytes aligned");  // TODO XXX 16 or some constant?
+
     // Dirty bits.
     enum DirtyBitType : size_t
     {
@@ -309,6 +347,7 @@ class ContextWgpu : public ContextImpl
         DIRTY_BIT_VERTEX_BUFFERS,
         DIRTY_BIT_INDEX_BUFFER,
 
+        DIRTY_BIT_DRIVER_UNIFORMS,
         DIRTY_BIT_BIND_GROUPS,
 
         DIRTY_BIT_MAX,
@@ -321,6 +360,9 @@ class ContextWgpu : public ContextImpl
     // that will be used for the draw call must be specified after DIRTY_BIT_RENDER_PASS.
     static_assert(DIRTY_BIT_RENDER_PIPELINE_BINDING > DIRTY_BIT_RENDER_PASS,
                   "Render pass using dirty bit must be handled after the render pass dirty bit");
+
+    static_assert(DIRTY_BIT_BIND_GROUPS > DIRTY_BIT_DRIVER_UNIFORMS,
+                  "Bind group creation must be handled after editing driver uniforms");
 
     using DirtyBits = angle::BitSet<DIRTY_BIT_MAX>;
 
@@ -355,8 +397,11 @@ class ContextWgpu : public ContextImpl
     angle::Result handleDirtyIndexBuffer(gl::DrawElementsType indexType,
                                          DirtyBits::Iterator *dirtyBitsIterator);
     angle::Result handleDirtyBindGroups(DirtyBits::Iterator *dirtyBitsIterator);
+    angle::Result handleDirtyDriverUniforms();
 
     angle::Result handleDirtyRenderPass(DirtyBits::Iterator *dirtyBitsIterator);
+
+    angle::Result createDriverUniformBindGroupEntry(wgpu::BindGroupEntry *outBindGroupEntry);
 
     angle::ImageLoadContext mImageLoadContext;
 
@@ -372,6 +417,8 @@ class ContextWgpu : public ContextImpl
     gl::AttributesMask mCurrentRenderPipelineAllAttributes;
 
     gl::DrawElementsType mCurrentIndexBufferType = gl::DrawElementsType::InvalidEnum;
+
+    DriverUniforms mDriverUniforms;
 };
 
 }  // namespace rx
