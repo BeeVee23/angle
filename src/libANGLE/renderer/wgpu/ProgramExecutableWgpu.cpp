@@ -175,14 +175,10 @@ angle::Result ProgramExecutableWgpu::getSamplerAndTextureBindGroup(ContextWgpu *
                 wgpu::BindGroupEntry textureBindGroupEntry;
                 textureBindGroupEntry.binding = textureSlot;
 
-                angle::Result result = textureWgpu->getImage()->createFullTextureView(
+                ANGLE_TRY(textureWgpu->getImage()->createFullTextureView(
                     textureBindGroupEntry.textureView,
                     /*desiredViewDimension=*/gl_wgpu::GetWgpuTextureViewDimension(
-                        samplerBinding.textureType));
-                if (result != angle::Result::Continue)
-                {
-                    return result;
-                }
+                        samplerBinding.textureType)));
                 bindings.push_back(textureBindGroupEntry);
 
             }  // for array elements
