@@ -32,7 +32,8 @@ class ProgramExecutableWgpu : public ProgramExecutableImpl
     void destroy(const gl::Context *context) override;
 
     angle::Result updateUniformsAndGetBindGroup(ContextWgpu *context,
-                                                wgpu::BindGroup *outBindGroup);
+                                                wgpu::BindGroup *outBindGroup,
+                                                wgpu::BindGroupEntry *driverUniformBindGroupEntry);
     angle::Result getSamplerAndTextureBindGroup(ContextWgpu *contextWgpu,
                                                 wgpu::BindGroup *outBindGroup);
 
