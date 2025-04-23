@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77958d70_56a78fd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-04-23T05:43:24Z",
+      "side": 1,
+      "message": "This issue happens when eglDestroyContext()-\u003emakeCurrent()-\u003einitialize()-\u003eRenderer::submitPriorityDependency(), as affiliated test, so you mean replace \"destroy\" with \"create\" here? which maybe could cause confusion.",
+      "parentUuid": "35831459_a202dbac",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "1ee573cc68cc374f93c9205830d694c57e684fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abbf1767_d3efd488",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
         "patchSetId": 3
