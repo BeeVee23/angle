@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5af05f4_2b2917a2",
+        "filename": "src/libANGLE/Context.inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T19:39:35Z",
+      "side": 1,
+      "message": "Please change the `if` inside `onBind` to `ASSERT(isWebGL())` now that this is done.\n\nActually even better would be to move `onBind` to the header and do `if (isWebGL()) { onBindImpl(); }` so the caller doesn\u0027t have to worry about webgl or not.",
+      "revId": "838602b029a4e01fcf4aa97569d8458ea7bb6df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceccb58b_51c21a22",
+        "filename": "src/libANGLE/RefCountObject.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T19:39:35Z",
+      "side": 1,
+      "message": "I was _sure_ I had a bug about doing exactly this but I can\u0027t find it. The reason I never did this was because the `if` has a cost and I wasn\u0027t sure whether it\u0027s better or not to add it.\n\nThe question here is, how often is this `if` true? If it\u0027s false 99.9% of the time, then adding the if is overhead.\n\nSame question with `ObserverBinding::bind`. I suggest splitting these 2 early returns to their own CL so their effect can be measured.",
+      "revId": "838602b029a4e01fcf4aa97569d8458ea7bb6df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db272565_5dbae2fe",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3209,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T19:39:35Z",
+      "side": 1,
+      "message": "Should this also be conditional to `if (Update...)`?",
+      "revId": "838602b029a4e01fcf4aa97569d8458ea7bb6df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0eaf64e_46f7abfb",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3216,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T19:39:35Z",
+      "side": 1,
+      "message": "This and below look like a bug fix, right? Could you please add tests for them?",
+      "revId": "838602b029a4e01fcf4aa97569d8458ea7bb6df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94133aa3_6306efa5",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-23T19:39:35Z",
+      "side": 1,
+      "message": "Slight redundancy, but maybe the connection is a little clearer this way:\n\n```suggestion\n    if (attribDirty)\n    {\n        setDirtyAttribBit(attribIndex, DIRTY_ATTRIB_POINTER);\n        *isVertexAttribDirtyOut \u003d true;\n    }\n    else if (dirtyBindingBits.any())\n    {\n        setDirtyAttribBit(attribIndex, DIRTY_ATTRIB_POINTER_BUFFER);\n        *isVertexAttribDirtyOut \u003d true;\n    }\n\n    mState.mNullPointerClientMemoryAttribsMask.set(attribIndex,\n                                                   boundBuffer \u003d\u003d nullptr \u0026\u0026 pointer \u003d\u003d nullptr);\n```",
+      "range": {
+        "startLine": 614,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 68
+      },
+      "revId": "838602b029a4e01fcf4aa97569d8458ea7bb6df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
