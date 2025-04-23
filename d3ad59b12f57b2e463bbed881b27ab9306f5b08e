@@ -178,6 +178,24 @@
       "parentUuid": "aad6b426_5db70ff9",
       "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e910b1_cf994821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-23T23:08:19Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromium/src/+/6484231 is in the commit queue suppressing the `conformance2/textures/misc/immutable-tex-render-feedback.html` failure. Note that Firefox and Safari need to pass this test too once it\u0027s been modified for these new rules. Hopefully it won\u0027t be difficult to get everyone to agree to the needed test update.\n\n@ynovikov@chromium.org can you help roll forward Chromium into ANGLE once this suppression CL lands? That will be needed in order for this CL to land.",
+      "parentUuid": "e03e33ed_72b24508",
+      "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
