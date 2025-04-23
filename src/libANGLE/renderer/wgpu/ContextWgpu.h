@@ -26,7 +26,42 @@ namespace rx
 
 class ContextWgpu : public ContextImpl
 {
+  private:
+    // Must keep this in sync with DriverUniform::createUniformFields in:
+    // src/compiler/translator/tree_util/DriverUniform.cpp
+    // For shader uniforms such as gl_DepthRange and the viewport size.
+    //
+    // Note: this struct was originally for Vulkan, but may be able to be pared down for WGSL.
+    struct DriverUniforms
+    {
+        std::array<uint32_t, 2> acbBufferOffsets;
+
+        // .x is near, .y is far
+        std::array<float, 2> depthRange;
+
+        // Used to flip gl_FragCoord.  Packed uvec2
+        uint32_t renderArea;
+
+        // Packed vec4 of snorm8
+        uint32_t flipXY;
+
+        // Only the lower 16 bits used
+        uint32_t dither;
+
+        // Various bits of state:
+        // - Surface rotation
+        // - Advanced blend equation
+        // - Sample count
+        // - Enabled clip planes
+        // - Depth transformation
+        // - layered FBO
+        uint32_t misc;
+    };
+    static_assert(sizeof(DriverUniforms) % (sizeof(uint32_t) * 4) == 0,
+                  "DriverUniforms should be 16 bytes aligned");
+
   public:
+    static constexpr size_t kDriverUniformSize = sizeof(DriverUniforms);
     ContextWgpu(const gl::State &state, gl::ErrorSet *errorSet, DisplayWgpu *display);
     ~ContextWgpu() override;
 
@@ -294,43 +329,6 @@ class ContextWgpu : public ContextImpl
     wgpu::CommandEncoder &getCurrentCommandEncoder();
 
   private:
-    // TODO XXX may want to pare this down for WGSL.
-
-    // Must keep this in sync with DriverUniform::createUniformFields in:
-    // src/compiler/translator/tree_util/DriverUniform.cpp
-    // For shader uniforms such as gl_DepthRange and the viewport size.
-    struct DriverUniforms
-    {
-        // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
-        // Vulkan's minStorageBufferOffsetAlignment limit and are used to support unaligned offsets
-        // allowed in GL.
-        // TODO XXX update comments
-        std::array<uint32_t, 2> acbBufferOffsets;
-
-        // .x is near, .y is far
-        std::array<float, 2> depthRange;
-
-        // Used to flip gl_FragCoord.  Packed uvec2
-        uint32_t renderArea;
-
-        // Packed vec4 of snorm8
-        uint32_t flipXY;
-
-        // Only the lower 16 bits used
-        uint32_t dither;
-
-        // Various bits of state:
-        // - Surface rotation
-        // - Advanced blend equation
-        // - Sample count
-        // - Enabled clip planes
-        // - Depth transformation
-        // - layered FBO
-        uint32_t misc;
-    };
-    static_assert(sizeof(DriverUniforms) % (sizeof(uint32_t) * 4) == 0,
-                  "DriverUniforms should be 16 bytes aligned");  // TODO XXX 16 or some constant?
-
     // Dirty bits.
     enum DirtyBitType : size_t
     {

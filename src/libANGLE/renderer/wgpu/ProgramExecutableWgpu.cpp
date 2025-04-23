@@ -493,15 +493,16 @@ void ProgramExecutableWgpu::genBindingLayoutIfNecessary(ContextWgpu *context)
     addDefaultBindGroupLayoutEntryIfNecessary(sh::kDefaultFragmentUniformBlockBinding,
                                               gl::ShaderType::Fragment,
                                               wgpu::ShaderStage::Fragment);
-    // TODO XXX comment and UBOs
     // Add an entry for the driver uniforms.
     wgpu::BindGroupLayoutEntry driverUniformBindGroupEntry;
     driverUniformBindGroupEntry.visibility =
         wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment;
     driverUniformBindGroupEntry.binding               = sh::kDriverUniformBlockBinding;
     driverUniformBindGroupEntry.buffer.type           = wgpu::BufferBindingType::Uniform;
-    driverUniformBindGroupEntry.buffer.minBindingSize = 32;  // TODO XXX change this obviously.
+    driverUniformBindGroupEntry.buffer.minBindingSize = ContextWgpu::kDriverUniformSize;
     defaultBindGroupLayoutEntries.push_back(driverUniformBindGroupEntry);
+
+    // TODO(anglebug.com/376553328): now add UBO bindings.
 
     // Create a bind group layout with these entries.
     wgpu::BindGroupLayoutDescriptor defaultBindGroupLayoutDesc{};

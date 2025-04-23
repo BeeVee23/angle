@@ -1259,6 +1259,13 @@ angle::Result ContextWgpu::handleDirtyViewport(DirtyBits::Iterator *dirtyBitsIte
         return angle::Result::Continue;
     }
 
+    FramebufferWgpu *drawFramebufferWgpu = webgpu::GetImpl(mState.getDrawFramebuffer());
+    if (drawFramebufferWgpu->flipY())
+    {
+        clampedViewport.y =
+            drawFramebufferWgpu->getState().getDimensions().height - clampedViewport.y1();
+    }
+
     ASSERT(mCurrentGraphicsPipeline);
     mCommandBuffer.setViewport(clampedViewport.x, clampedViewport.y, clampedViewport.width,
                                clampedViewport.height, depthMin, depthMax);
@@ -1292,6 +1299,13 @@ angle::Result ContextWgpu::handleDirtyScissor(DirtyBits::Iterator *dirtyBitsIter
         // Each render pass has a default scissor set equal to the size of the render targets. We
         // can skip setting the scissor.
         return angle::Result::Continue;
+    }
+
+    FramebufferWgpu *framebufferWgpu = webgpu::GetImpl(framebuffer);
+    if (framebufferWgpu->flipY())
+    {
+        clampedScissor.y = framebufferWgpu->getState().getDimensions().height - clampedScissor.y -
+                           clampedScissor.height;
     }
 
     ASSERT(mCurrentGraphicsPipeline);
@@ -1395,7 +1409,7 @@ angle::Result ContextWgpu::handleDirtyDriverUniforms()
                                  drawFramebufferWgpu->getState().getDimensions().width;
 
     const float flipX      = 1.0;
-    const float flipY      = 1.0f;
+    const float flipY      = drawFramebufferWgpu->flipY() ? -1.0f : 1.0f;
     mDriverUniforms.flipXY = gl::PackSnorm4x8(
         flipX, flipY, flipX, mState.getClipOrigin() == gl::ClipOrigin::LowerLeft ? -flipY : flipY);
 
@@ -1443,7 +1457,8 @@ angle::Result ContextWgpu::createDriverUniformBindGroupEntry(
     outBindGroupEntry->offset  = 0;
     outBindGroupEntry->size    = sizeof(DriverUniforms);
 
-    // TODO XXX for now this has to edit the bind groups since we created a new buffer.
+    // TODO(anglebug.com/376553328): for now this has to edit the bind groups since we created a new
+    // buffer.
     mDirtyBits.set(DIRTY_BIT_BIND_GROUPS);
 
     return angle::Result::Continue;
