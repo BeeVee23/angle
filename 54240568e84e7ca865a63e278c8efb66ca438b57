@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "54240568e84e7ca865a63e278c8efb66ca438b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfb93a0_ae0ffb27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-23T17:21:08Z",
+      "side": 1,
+      "message": "One more reviewer to satisfy the CR requirements",
+      "revId": "54240568e84e7ca865a63e278c8efb66ca438b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
