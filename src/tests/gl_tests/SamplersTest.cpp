@@ -6,10 +6,12 @@
 
 // SamplerTest.cpp : Tests for samplers.
 
+#include "gtest/gtest.h"
 #include "test_utils/ANGLETest.h"
 
 #include "test_utils/angle_test_configs.h"
 #include "test_utils/gl_raii.h"
+#include "util/shader_utils.h"
 
 namespace angle
 {
@@ -88,6 +90,155 @@ void main()
     ASSERT_GL_NO_ERROR();
 
     EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
+}
+
+class SampleFromRenderedTextureTest : public ANGLETest<>
+{
+  protected:
+    static constexpr GLsizei kTextureWidth  = 255;
+    static constexpr GLsizei kTextureHeight = 255;
+
+    SampleFromRenderedTextureTest()
+    {
+        setWindowWidth(kTextureWidth);
+        setWindowHeight(kTextureHeight);
+        setConfigRedBits(8);
+        setConfigGreenBits(8);
+        setConfigBlueBits(8);
+        setConfigAlphaBits(8);
+    }
+};
+
+// Renders a gradient to a texture attached to an FBO, then samples from that texture in a second
+// pass, effectively copying the gradient to the default framebuffer. Tests that the gradient
+// remains intact.
+TEST_P(SampleFromRenderedTextureTest, RenderToTextureAndSampleFromIt)
+{
+    // Setup the program.
+    GLProgram program;
+    program.makeRaster(essl1_shaders::vs::Texture2D(), essl1_shaders::fs::Texture2D());
+    ASSERT_NE(0u, program);
+    glUseProgram(program);
+
+    // Create a gradient texture to use as the original source texture.
+    GLuint gradientTex;
+    glGenTextures(1, &gradientTex);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, gradientTex);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+    std::vector<GLubyte> gradientPixels(kTextureWidth * kTextureHeight * 4);
+    for (GLubyte y = 0; y < kTextureHeight; y++)
+    {
+        for (GLubyte x = 0; x < kTextureWidth; x++)
+        {
+            GLubyte *pixel = &gradientPixels[0] + ((y * kTextureWidth + x) * 4);
+
+            // Draw a gradient, red in x direction, green in y direction
+            pixel[0] = x;
+            pixel[1] = y;
+            pixel[2] = 0u;
+            pixel[3] = 255u;
+        }
+    }
+
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kTextureWidth, kTextureHeight, 0, GL_RGBA,
+                 GL_UNSIGNED_BYTE, gradientPixels.data());
+    EXPECT_GL_NO_ERROR();
+
+    // Create a texture to use as the non-default FBO's color attachment.
+    GLuint fboTextureAttachment;
+    glGenTextures(1, &fboTextureAttachment);
+    glBindTexture(GL_TEXTURE_2D, fboTextureAttachment);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kTextureWidth, kTextureHeight, 0, GL_RGBA,
+                 GL_UNSIGNED_BYTE, NULL);
+    EXPECT_GL_NO_ERROR();
+
+    // Create the non-default fbo
+    GLuint fboId;
+    glGenFramebuffers(1, &fboId);
+    glBindFramebuffer(GL_FRAMEBUFFER, fboId);
+    EXPECT_GL_NO_ERROR();
+
+    // Attach the texture to the fbo
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                           fboTextureAttachment, 0);
+    ASSERT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, glCheckFramebufferStatus(GL_FRAMEBUFFER));
+    ASSERT_GL_NO_ERROR();
+
+    GLint texLocation = glGetUniformLocation(program, essl1_shaders::Texture2DUniform());
+    ASSERT_NE(texLocation, -1);
+    ASSERT_GL_NO_ERROR();
+
+    // The source texture used by the fragment shader should be the gradient texture.
+    glBindTexture(GL_TEXTURE_2D, gradientTex);
+    ASSERT_GL_NO_ERROR();
+    glUniform1i(texLocation, 0);
+    ASSERT_GL_NO_ERROR();
+
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+
+    std::vector<GLubyte> pixels(getWindowWidth() * getWindowHeight() * 4);
+    glReadPixels(0, 0, getWindowWidth(), getWindowHeight(), GL_RGBA, GL_UNSIGNED_BYTE,
+                 pixels.data());
+    ASSERT_GL_NO_ERROR();
+
+    // Check the pixels match the gradient.
+    for (int y = 1; y < getWindowHeight(); y++)
+    {
+        for (int x = 1; x < getWindowWidth(); x++)
+        {
+            const GLubyte *prevPixel = pixels.data() + (((y - 1) * getWindowWidth() + (x - 1)) * 4);
+            const GLubyte *curPixel  = pixels.data() + ((y * getWindowWidth() + x) * 4);
+
+            EXPECT_EQ(curPixel[0], prevPixel[0] + 1);
+            EXPECT_EQ(curPixel[1], prevPixel[1] + 1);
+            EXPECT_EQ(curPixel[2], prevPixel[2]);
+            EXPECT_EQ(curPixel[3], prevPixel[3]);
+        }
+    }
+
+    // Now bind the default framebuffer.
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    ASSERT_GL_NO_ERROR();
+
+    // Use the texture attached to the first framebuffer as the source texture for this draw call.
+    glBindTexture(GL_TEXTURE_2D, fboTextureAttachment);
+
+    // Draw
+    drawQuad(program, "a_position", 0.5f);
+
+    // Check the pixels again, but in the default framebuffer.
+    pixels = {};
+    pixels.resize(getWindowWidth() * getWindowHeight() * 4);
+    glReadPixels(0, 0, getWindowWidth(), getWindowHeight(), GL_RGBA, GL_UNSIGNED_BYTE,
+                 pixels.data());
+    ASSERT_GL_NO_ERROR();
+
+    for (int y = 1; y < getWindowHeight(); y++)
+    {
+        for (int x = 1; x < getWindowWidth(); x++)
+        {
+            const GLubyte *prevPixel = &pixels[0] + (((y - 1) * getWindowWidth() + (x - 1)) * 4);
+            const GLubyte *curPixel  = &pixels[0] + ((y * getWindowWidth() + x) * 4);
+
+            EXPECT_EQ(curPixel[0], prevPixel[0] + 1);
+            EXPECT_EQ(curPixel[1], prevPixel[1] + 1);
+            EXPECT_EQ(curPixel[2], prevPixel[2]);
+            EXPECT_EQ(curPixel[3], prevPixel[3]);
+        }
+    }
 }
 
 class SamplersTest : public ANGLETest<>
@@ -248,6 +399,9 @@ void main()
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(BasicSamplersTest);
 ANGLE_INSTANTIATE_TEST_ES2_AND(BasicSamplersTest, ES2_WEBGPU());
+
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(SampleFromRenderedTextureTest);
+ANGLE_INSTANTIATE_TEST_ES2_AND(SampleFromRenderedTextureTest, ES2_WEBGPU());
 
 // Samplers are only supported on ES3.
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(SamplersTest);
