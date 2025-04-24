@@ -142,6 +142,24 @@
       "parentUuid": "5f2b6c2a_03e1922a",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb97949a_e2d0a5fe",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-24T15:22:36Z",
+      "side": 1,
+      "message": "Hmm, your are right if two different types binding to same texture unit 0, error should be generated. But this will cause many Engine game/dmeo not able to rendering right. In our native gles, we will map different type default texture to different texture unit.",
+      "parentUuid": "05bfca7d_7daa86da",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
