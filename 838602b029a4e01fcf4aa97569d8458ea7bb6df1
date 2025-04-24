@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef74dfea_ae43a67d",
+        "filename": "src/libANGLE/Context.inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-24T14:54:39Z",
+      "side": 1,
+      "message": "\u003e that will cause 1 or 2 more callstacks\n\nNo, it\u0027s a common pattern we use. The `if` gets inlined, the expensive part (`*Impl()`) stays out of line",
+      "parentUuid": "de18ae0d_a6e87f73",
+      "revId": "838602b029a4e01fcf4aa97569d8458ea7bb6df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ceccb58b_51c21a22",
         "filename": "src/libANGLE/RefCountObject.h",
         "patchSetId": 4
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "\u003e how often is this if true? If it\u0027s false 99.9% of the time, then adding the if is overhead\n\nvery often during app startup and also during simple driver overhead like workloads where the same buffer is bound over and over again with only change in offset values\n\n\u003e I suggest splitting these 2 early returns to their own CL so their effect can be measured\n\n1. https://chromium-review.googlesource.com/c/angle/angle/+/6484560\n2. https://chromium-review.googlesource.com/c/angle/angle/+/6483915",
       "parentUuid": "ceccb58b_51c21a22",
+      "revId": "838602b029a4e01fcf4aa97569d8458ea7bb6df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7c5d8e_d2cda49d",
+        "filename": "src/libANGLE/RefCountObject.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-24T14:54:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8c99a0aa_e790aa58",
       "revId": "838602b029a4e01fcf4aa97569d8458ea7bb6df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
