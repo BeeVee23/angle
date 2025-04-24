@@ -49,6 +49,8 @@ angle::Result ContextImpl::handleNoopDrawEvent()
     return angle::Result::Continue;
 }
 
+void ContextImpl::handleNoopMultiDrawEvent() {}
+
 void ContextImpl::setMemoryProgramCache(gl::MemoryProgramCache *memoryProgramCache)
 {
     mMemoryProgramCache = memoryProgramCache;
