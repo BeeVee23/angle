@@ -232,6 +232,24 @@
       "parentUuid": "7730ebb8_aab8b7d4",
       "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "593fd862_39e3af47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-04-24T16:46:26Z",
+      "side": 1,
+      "message": "crrev.com/c/6484231 landed as crrev.com/1450875\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6485613 rolled Chromium to crrev.com/1450979, so it should be in.",
+      "parentUuid": "0a56bd75_4cf6b35f",
+      "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
