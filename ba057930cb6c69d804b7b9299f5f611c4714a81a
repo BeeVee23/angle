@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a96cf4_1550d1fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-24T21:53:33Z",
+      "side": 1,
+      "message": "lgtm+2 again\n\nAurora, please tell us if you need us to CQ+2 this patch. Thanks!",
+      "revId": "ba057930cb6c69d804b7b9299f5f611c4714a81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
