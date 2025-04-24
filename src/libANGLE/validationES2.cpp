@@ -2103,7 +2103,7 @@ bool ValidateDebugMessageInsertBase(const Context *context,
                                     GLsizei length,
                                     const GLchar *buf)
 {
-    if (!ValidDebugSeverity(severity))
+    if (!ValidDebugSource(source, true))
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidDebugSource);
         return false;
@@ -2115,9 +2115,9 @@ bool ValidateDebugMessageInsertBase(const Context *context,
         return false;
     }
 
-    if (!ValidDebugSource(source, true))
+    if (!ValidDebugSeverity(severity))
     {
-        ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidDebugSource);
+        ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidDebugSeverity);
         return false;
     }
 
@@ -2127,8 +2127,8 @@ bool ValidateDebugMessageInsertBase(const Context *context,
         return false;
     }
 
-    size_t messageLength = (length < 0) ? strlen(buf) : length;
-    if (messageLength > context->getCaps().maxDebugMessageLength)
+    const size_t messageLength = (length < 0) ? strlen(buf) : length;
+    if (messageLength >= context->getCaps().maxDebugMessageLength)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kExceedsMaxDebugMessageLength);
         return false;

@@ -461,6 +461,88 @@ TEST_P(DebugTestES3, InsertMessageMultiple)
     ASSERT_GL_NO_ERROR();
 }
 
+// Test that a too long message with implicit length fails
+TEST_P(DebugTest, InsertMessageTooLongImplicit)
+{
+    ANGLE_SKIP_TEST_IF(!mDebugExtensionAvailable);
+
+    // Limit includes the null terminator
+    GLint maxLength = 0;
+    glGetIntegerv(GL_MAX_DEBUG_MESSAGE_LENGTH, &maxLength);
+    ASSERT_GE(maxLength, 1);
+
+    const GLenum source   = GL_DEBUG_SOURCE_APPLICATION;
+    const GLenum type     = GL_DEBUG_TYPE_OTHER;
+    const GLenum severity = GL_DEBUG_SEVERITY_NOTIFICATION;
+
+    glDebugMessageInsertKHR(source, type, 1, severity, -1, std::string(maxLength - 1, 'A').c_str());
+    EXPECT_GL_NO_ERROR();
+
+    glDebugMessageInsertKHR(source, type, 1, severity, -1, std::string(maxLength, 'A').c_str());
+    EXPECT_GL_ERROR(GL_INVALID_VALUE);
+
+    glDebugMessageInsertKHR(source, type, 1, severity, -1, std::string(maxLength + 1, 'A').c_str());
+    EXPECT_GL_ERROR(GL_INVALID_VALUE);
+}
+
+// Test that a too long message with explicit length fails
+TEST_P(DebugTest, InsertMessageTooLongExplicit)
+{
+    ANGLE_SKIP_TEST_IF(!mDebugExtensionAvailable);
+
+    // Limit includes the null terminator
+    GLint maxLength = 0;
+    glGetIntegerv(GL_MAX_DEBUG_MESSAGE_LENGTH, &maxLength);
+    ASSERT_GE(maxLength, 1);
+
+    const GLenum source       = GL_DEBUG_SOURCE_APPLICATION;
+    const GLenum type         = GL_DEBUG_TYPE_OTHER;
+    const GLenum severity     = GL_DEBUG_SEVERITY_NOTIFICATION;
+    const std::string message = std::string(maxLength + 1, 'A');
+
+    glDebugMessageInsertKHR(source, type, 1, severity, maxLength - 1, message.c_str());
+    EXPECT_GL_NO_ERROR();
+
+    glDebugMessageInsertKHR(source, type, 1, severity, maxLength, message.c_str());
+    EXPECT_GL_ERROR(GL_INVALID_VALUE);
+
+    glDebugMessageInsertKHR(source, type, 1, severity, maxLength + 1, message.c_str());
+    EXPECT_GL_ERROR(GL_INVALID_VALUE);
+}
+
+// Test that passing a zero length inserts an empty message
+TEST_P(DebugTest, InsertMessageZeroLength)
+{
+    ANGLE_SKIP_TEST_IF(!mDebugExtensionAvailable);
+
+    GLint numMessages = 0;
+    glGetIntegerv(GL_DEBUG_LOGGED_MESSAGES, &numMessages);
+    ASSERT_EQ(0, numMessages);
+
+    const GLenum source   = GL_DEBUG_SOURCE_APPLICATION;
+    const GLenum type     = GL_DEBUG_TYPE_OTHER;
+    const GLuint id       = 1;
+    const GLenum severity = GL_DEBUG_SEVERITY_NOTIFICATION;
+
+    glDebugMessageInsertKHR(source, type, id, severity, 0, "abc");
+    EXPECT_GL_NO_ERROR();
+
+    GLsizei lengthBuf = 0;
+    std::vector<char> messageBuf(4, 0xFF);
+    GLuint ret = glGetDebugMessageLogKHR(1, static_cast<GLsizei>(messageBuf.size()), nullptr,
+                                         nullptr, nullptr, nullptr, &lengthBuf, messageBuf.data());
+    EXPECT_GL_NO_ERROR();
+    EXPECT_EQ(1u, ret);
+    EXPECT_EQ(lengthBuf, 1);
+    EXPECT_EQ('\x00', messageBuf[0]);
+    EXPECT_EQ('\xFF', messageBuf[1]);
+    EXPECT_EQ('\xFF', messageBuf[2]);
+    EXPECT_EQ('\xFF', messageBuf[3]);
+
+    glGetIntegerv(GL_DEBUG_LOGGED_MESSAGES, &numMessages);
+    EXPECT_EQ(0, numMessages);
+}
+
 // Test using a debug callback
 TEST_P(DebugTestES3, DebugCallback)
 {
