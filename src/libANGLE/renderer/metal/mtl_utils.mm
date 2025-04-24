@@ -448,8 +448,9 @@ bool PreferStagedTextureUploads(const gl::Context *context,
         }
     }
 
-    return (texture->hasIOSurface() && features.uploadDataToIosurfacesWithStagingBuffers.enabled) ||
-           features.alwaysPreferStagedTextureUploads.enabled;
+    // Always upload to IOSurface using staging buffer because the command buffer might contain a
+    // wait on a shared event that's needed for IOSurface synchronization.
+    return texture->hasIOSurface() || features.alwaysPreferStagedTextureUploads.enabled;
 }
 
 angle::Result InitializeTextureContents(const gl::Context *context,
@@ -741,6 +742,39 @@ angle::Result ReadTexturePerSliceBytesToBuffer(const gl::Context *context,
     blitEncoder->copyTextureToBuffer(texture, layer, mipLevel, mtlRegion.origin, mtlRegion.size,
                                      dstBuffer, dstOffset, bytesPerRow, 0, MTLBlitOptionNone);
 
+    return angle::Result::Continue;
+}
+
+angle::Result CopyTextureSliceLevelToTempBuffer(const gl::Context *context,
+                                                const mtl::TextureRef &srcTexture,
+                                                const mtl::MipmapNativeLevel &mipNativeLevel,
+                                                uint32_t layerIndex,
+                                                mtl::BufferRef *outBuffer)
+{
+    ASSERT(outBuffer);
+
+    ContextMtl *contextMtl           = mtl::GetImpl(context);
+    auto formatId                    = mtl::Format::MetalToAngleFormatID(srcTexture->pixelFormat());
+    const mtl::Format &metalFormat   = contextMtl->getPixelFormat(formatId);
+    const angle::Format &angleFormat = metalFormat.actualAngleFormat();
+
+    uint32_t width       = srcTexture->width(mipNativeLevel);
+    uint32_t height      = srcTexture->height(mipNativeLevel);
+    uint32_t sizeInBytes = width * height * angleFormat.pixelBytes;
+
+    mtl::BufferRef tempBuffer;
+    ANGLE_TRY(mtl::Buffer::MakeBufferWithStorageMode(
+        contextMtl, mtl::Buffer::getStorageModeForSharedBuffer(contextMtl), sizeInBytes, nullptr,
+        &tempBuffer));
+
+    gl::Rectangle region(0, 0, width, height);
+    uint32_t bytesPerRow = angleFormat.pixelBytes * width;
+    uint32_t destOffset  = 0;
+    ANGLE_TRY(mtl::ReadTexturePerSliceBytesToBuffer(context, srcTexture, bytesPerRow, region,
+                                                    mipNativeLevel, layerIndex, destOffset,
+                                                    tempBuffer));
+
+    *outBuffer = tempBuffer;
     return angle::Result::Continue;
 }
 

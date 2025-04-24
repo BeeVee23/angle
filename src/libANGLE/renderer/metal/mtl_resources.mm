@@ -583,6 +583,10 @@ void Texture::syncContentIfNeeded(ContextMtl *context)
 
 bool Texture::isCPUAccessible() const
 {
+    if (hasIOSurface())
+    {
+        return false;
+    }
 #if TARGET_OS_OSX || TARGET_OS_MACCATALYST
     if (get().storageMode == MTLStorageModeManaged)
     {

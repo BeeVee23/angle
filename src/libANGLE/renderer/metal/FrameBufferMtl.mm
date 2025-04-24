@@ -60,39 +60,6 @@ const gl::InternalFormat &GetReadAttachmentInfo(const gl::Context *context,
     return gl::GetSizedInternalFormatInfo(implFormat);
 }
 
-angle::Result CopyTextureSliceLevelToTempBuffer(const gl::Context *context,
-                                                const mtl::TextureRef &srcTexture,
-                                                const mtl::MipmapNativeLevel &mipNativeLevel,
-                                                uint32_t layerIndex,
-                                                mtl::BufferRef *outBuffer)
-{
-    ASSERT(outBuffer);
-
-    ContextMtl *contextMtl           = mtl::GetImpl(context);
-    auto formatId                    = mtl::Format::MetalToAngleFormatID(srcTexture->pixelFormat());
-    const mtl::Format &metalFormat   = contextMtl->getPixelFormat(formatId);
-    const angle::Format &angleFormat = metalFormat.actualAngleFormat();
-
-    uint32_t width       = srcTexture->width(mipNativeLevel);
-    uint32_t height      = srcTexture->height(mipNativeLevel);
-    uint32_t sizeInBytes = width * height * angleFormat.pixelBytes;
-
-    mtl::BufferRef tempBuffer;
-    ANGLE_TRY(mtl::Buffer::MakeBufferWithStorageMode(
-        contextMtl, mtl::Buffer::getStorageModeForSharedBuffer(contextMtl), sizeInBytes, nullptr,
-        &tempBuffer));
-
-    gl::Rectangle region(0, 0, width, height);
-    uint32_t bytesPerRow = angleFormat.pixelBytes * width;
-    uint32_t destOffset  = 0;
-    ANGLE_TRY(mtl::ReadTexturePerSliceBytesToBuffer(context, srcTexture, bytesPerRow, region,
-                                                    mipNativeLevel, layerIndex, destOffset,
-                                                    tempBuffer));
-
-    *outBuffer = tempBuffer;
-    return angle::Result::Continue;
-}
-
 angle::Result Copy2DTextureSlice0Level0ToTempTexture(const gl::Context *context,
                                                      const mtl::TextureRef &srcTexture,
                                                      mtl::TextureRef *outTexture)
@@ -1607,16 +1574,6 @@ angle::Result FramebufferMtl::readPixelsImpl(const gl::Context *context,
     const mtl::Format &readFormat        = renderTarget->getFormat();
     const angle::Format &readAngleFormat = readFormat.actualAngleFormat();
 
-    if (features.copyIOSurfaceToNonIOSurfaceForReadOptimization.enabled &&
-        texture->hasIOSurface() && texture->mipmapLevels() == 1 &&
-        texture->textureType() == MTLTextureType2D)
-    {
-        // Reading a texture may be slow if it's an IOSurface because metal has to lock/unlock the
-        // surface, whereas copying the texture to non IOSurface texture and then reading from that
-        // may be fast depending on the GPU/driver.
-        ANGLE_TRY(Copy2DTextureSlice0Level0ToTempTexture(context, texture, &texture));
-    }
-
     if (features.copyTextureToBufferForReadOptimization.enabled)
     {
         mtl::BufferRef buffer;
@@ -1641,6 +1598,17 @@ angle::Result FramebufferMtl::readPixelsImpl(const gl::Context *context,
         buffer->unmap(contextMtl);
 
         return result;
+    }
+    else if (texture->hasIOSurface())
+    {
+        // Read IOSurface using the command queue since we might have shared events to synchronize
+        // with. Also, Reading a texture may be slow if it's an IOSurface because metal has to
+        // lock/unlock the surface, whereas copying the texture to non IOSurface texture and then
+        // reading from that may be fast depending on the GPU/driver. Only execute this path if we
+        // haven't already copied to a buffer for the workaround above.
+        ASSERT(texture->textureType() == MTLTextureType2D);
+        ASSERT(texture->mipmapLevels() == 1);
+        ANGLE_TRY(Copy2DTextureSlice0Level0ToTempTexture(context, texture, &texture));
     }
 
     if (texture->isBeingUsedByGPU(contextMtl))

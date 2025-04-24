@@ -2868,8 +2868,7 @@ angle::Result TextureMtl::copySubTextureCPU(const gl::Context *context,
     const int srcImageSize              = srcRowPitch * sourceBox.height;
     const int convRowPitch              = dstAngleFormat.pixelBytes * sourceBox.width;
     const int convImageSize             = convRowPitch * sourceBox.height;
-    angle::MemoryBuffer conversionSrc, conversionDst;
-    ANGLE_CHECK_GL_ALLOC(contextMtl, conversionSrc.resize(srcImageSize));
+    angle::MemoryBuffer conversionMemoryBuffer, conversionDst;
     ANGLE_CHECK_GL_ALLOC(contextMtl, conversionDst.resize(convImageSize));
 
     MTLRegion mtlSrcArea =
@@ -2877,17 +2876,37 @@ angle::Result TextureMtl::copySubTextureCPU(const gl::Context *context,
     MTLRegion mtlDstArea =
         MTLRegionMake2D(destOffset.x, destOffset.y, sourceBox.width, sourceBox.height);
 
-    // Read pixels from source to memory:
-    sourceTexture->getBytes(contextMtl, srcRowPitch, 0, mtlSrcArea, sourceNativeLevel, 0,
-                            conversionSrc.data());
+    mtl::BufferRef conversionGPUBuffer;
+    const uint8_t *conversionData = nullptr;
+    if (sourceTexture->hasIOSurface())
+    {
+        ANGLE_TRY(CopyTextureSliceLevelToTempBuffer(context, sourceTexture, sourceNativeLevel, 0,
+                                                    &conversionGPUBuffer));
+
+        conversionGPUBuffer->syncContent(contextMtl, contextMtl->getBlitCommandEncoder());
+        conversionData = conversionGPUBuffer->mapReadOnly(contextMtl);
+    }
+    else
+    {
+        // Read pixels from source to memory:
+        ANGLE_CHECK_GL_ALLOC(contextMtl, conversionMemoryBuffer.resize(srcImageSize));
+        sourceTexture->getBytes(contextMtl, srcRowPitch, 0, mtlSrcArea, sourceNativeLevel, 0,
+                                conversionMemoryBuffer.data());
+        conversionData = conversionMemoryBuffer.data();
+    }
 
     // Convert to destination format
-    CopyImageCHROMIUM(conversionSrc.data(), srcRowPitch, sourceAngleFormat.pixelBytes, 0,
+    CopyImageCHROMIUM(conversionData, srcRowPitch, sourceAngleFormat.pixelBytes, 0,
                       sourceAngleFormat.pixelReadFunction, conversionDst.data(), convRowPitch,
                       dstAngleFormat.pixelBytes, 0, dstAngleFormat.pixelWriteFunction,
                       internalFormat.format, internalFormat.componentType, sourceBox.width,
                       sourceBox.height, 1, unpackFlipY, unpackPremultiplyAlpha,
                       unpackUnmultiplyAlpha);
+
+    if (conversionGPUBuffer)
+    {
+        conversionGPUBuffer->unmapNoFlush(contextMtl);
+    }
 
     // Upload to texture
     ANGLE_TRY(UploadTextureContents(context, dstAngleFormat, mtlDstArea, mtl::kZeroNativeMipLevel,

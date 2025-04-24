@@ -188,12 +188,6 @@ struct FeaturesMtl : FeatureSetBase
         &members,
     };
 
-    FeatureInfo copyIOSurfaceToNonIOSurfaceForReadOptimization = {
-        "copyIOSurfaceToNonIOSurfaceForReadOptimization",
-        FeatureCategory::MetalWorkarounds,
-        &members,
-    };
-
     FeatureInfo copyTextureToBufferForReadOptimization = {
         "copyTextureToBufferForReadOptimization",
         FeatureCategory::MetalWorkarounds,
@@ -215,12 +209,6 @@ struct FeaturesMtl : FeatureSetBase
     FeatureInfo preemptivelyStartProvokingVertexCommandBuffer = {
         "preemptivelyStartProvokingVertexCommandBuffer",
         FeatureCategory::MetalFeatures,
-        &members,
-    };
-
-    FeatureInfo uploadDataToIosurfacesWithStagingBuffers = {
-        "uploadDataToIosurfacesWithStagingBuffers",
-        FeatureCategory::MetalWorkarounds,
         &members,
     };
 
