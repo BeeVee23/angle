@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d15177_23359520",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3216,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-24T14:56:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b7fe5269_a95dff31",
+      "revId": "838602b029a4e01fcf4aa97569d8458ea7bb6df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94133aa3_6306efa5",
