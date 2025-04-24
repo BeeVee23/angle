@@ -196,6 +196,24 @@
       "parentUuid": "e03e33ed_72b24508",
       "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7730ebb8_aab8b7d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-24T00:08:49Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromium/src/+/6484231 has landed, but Chromium must be rolled forward into ANGLE to pick up the new suppression.",
+      "parentUuid": "22e910b1_cf994821",
+      "revId": "d3ad59b12f57b2e463bbed881b27ab9306f5b08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
