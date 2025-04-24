@@ -16,6 +16,24 @@
       "message": "just came across this - ANGLE is not the right place for this, it is the job of the underlying vulkan driver to handle this yuv -\u003e rgb conversion during `texelFetch`\n\nit feels like angle taking on the work of vulkan, could you provide some context as to why this is being done?",
       "revId": "d3cb9f676b3b09ea51dba617e78c7987184ef84f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c5e9543_9212a0d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-24T02:48:23Z",
+      "side": 1,
+      "message": "Yes and no. The bug is definitely in ANGLE, because it wasn\u0027t using the correct SPIR-V instruction to allow the Vulkan device to do the yuv-\u003ergb conversion.\n\nIn GLSL, `texelFetch` takes a sampler2D; that is an image + sampler. The existence of the sampler is how the driver can do the yuv-\u003ergb conversion.\n\nANGLE translates `texelFetch` as `OpImageFetch`. That SPIR-V instruction takes only an image, not a sampler. It by definition cannot do a yuv-\u003ergb conversion. What this change really does is turn the `OpImageFetch` to `OpImageSampleImplicitLod` which does take a sampler.",
+      "parentUuid": "e9112db3_8aabdee9",
+      "revId": "d3cb9f676b3b09ea51dba617e78c7987184ef84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
