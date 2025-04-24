@@ -141,16 +141,9 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
         {
             case UpdateSource::Texture:
             {
-                dst.mipLevel              = toWgpuLevel(srcUpdate.targetLevel).get();
-                wgpu::Extent3D copyExtent = mTextureDescriptor.size;
-                // https://www.w3.org/TR/webgpu/#abstract-opdef-logical-miplevel-specific-texture-extent
-                copyExtent.width  = std::max(1u, copyExtent.width >> dst.mipLevel);
-                copyExtent.height = std::max(1u, copyExtent.height >> dst.mipLevel);
-                if (mTextureDescriptor.dimension == wgpu::TextureDimension::e3D)
-                {
-                    copyExtent.depthOrArrayLayers =
-                        std::max(1u, copyExtent.depthOrArrayLayers >> dst.mipLevel);
-                }
+                LevelIndex wgpuLevel      = toWgpuLevel(srcUpdate.targetLevel);
+                dst.mipLevel              = wgpuLevel.get();
+                wgpu::Extent3D copyExtent = getLevelSize(wgpuLevel);
                 encoder.CopyBufferToTexture(&srcUpdate.textureData, &dst, &copyExtent);
             }
             break;
@@ -462,6 +455,20 @@ bool ImageHelper::isTextureLevelInAllocatedImage(gl::LevelIndex textureLevel)
     }
     LevelIndex wgpuTextureLevel = toWgpuLevel(textureLevel);
     return wgpuTextureLevel < LevelIndex(mTextureDescriptor.mipLevelCount);
+}
+
+wgpu::Extent3D ImageHelper::getLevelSize(LevelIndex wgpuLevel)
+{
+    wgpu::Extent3D copyExtent = mTextureDescriptor.size;
+    // https://www.w3.org/TR/webgpu/#abstract-opdef-logical-miplevel-specific-texture-extent
+    copyExtent.width  = std::max(1u, copyExtent.width >> wgpuLevel.get());
+    copyExtent.height = std::max(1u, copyExtent.height >> wgpuLevel.get());
+    if (mTextureDescriptor.dimension == wgpu::TextureDimension::e3D)
+    {
+        copyExtent.depthOrArrayLayers =
+            std::max(1u, copyExtent.depthOrArrayLayers >> wgpuLevel.get());
+    }
+    return copyExtent;
 }
 
 void ImageHelper::appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update)
