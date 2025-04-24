@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2288b019_f6e3efd0",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-04-24T10:18:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f933a9d_8b852d8c",
+      "revId": "b10bb2115bc847e6945daa97ce54655b48e59062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0031c510_55848084",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-04-23T14:20:13Z",
       "side": 1,
       "message": "nit: If you put this in a helper in the anonymous namespace at the top of the file, you can reuse it in TextureState::getEnabledLevelCount",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 5
+      },
+      "revId": "b10bb2115bc847e6945daa97ce54655b48e59062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0bb5740_0f8b8f4b",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-04-24T10:18:17Z",
+      "side": 1,
+      "message": "I forgot to remove similar code in `TextureState::getEnabledLevelCount`. The maxLevel has already been updated according to mipmap and filter inside `getMipmapMaxLevel`, because `getMipmapMaxLevel` calls `getEffectiveMaxLevel`.",
+      "parentUuid": "0031c510_55848084",
       "range": {
         "startLine": 180,
         "startChar": 0,
