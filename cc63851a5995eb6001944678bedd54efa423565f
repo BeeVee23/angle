@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171193ec_d439cede",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-24T19:50:40Z",
+      "side": 1,
+      "message": "This should be part of angle_gl.h",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "cc63851a5995eb6001944678bedd54efa423565f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53f04f3_0fd5e1a3",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-24T19:50:40Z",
+      "side": 1,
+      "message": "We have a compile time upper limit on the total bindings (IMPLEMENTATION_MAX_ACTIVE_TEXTURES) so this is a good case for `FixedVector`. It may be a bit too wasteful to stack-allocate ~200 wgpu::BindGroupEntry though, calling `.reserve(mExecutable-\u003egetSamplerBindings().size() * 2)` would definitely help though.\n\nFor future thought: Given that this vector is fixed size per compiled program, we could store it as a member.",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 51
+      },
+      "revId": "cc63851a5995eb6001944678bedd54efa423565f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3518e9_07e1a1e6",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-24T19:50:40Z",
+      "side": 1,
+      "message": "There\u0027s a lot of dependence on ordering and the \"2 bindings per sampler\" logic adds a lot of coupling between this function and getSamplerAndTextureBindGroup. If we have time later, we should probably add small metadata struct per sampler with members like `samplerBinding` and `textureBinding` to make sure it all stays consistent.",
+      "range": {
+        "startLine": 513,
+        "startChar": 46,
+        "endLine": 513,
+        "endChar": 89
+      },
+      "revId": "cc63851a5995eb6001944678bedd54efa423565f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ebb42d_0211782f",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-24T19:50:40Z",
+      "side": 1,
+      "message": "How about using the constants to make sure the ordering is preserved, something like: \n\n```\nwgpu::BindGroupLayout groupLayouts[sh::kMaxBindGroupBindGroup] \u003d {};\ngroupLayouts[sh::kDefaultUniformBlockBindGroup] \u003d mDefaultBindGroupLayout;\ngroupLayouts[sh::kTextureAndSamplerBindGroup] \u003d mSamplersAndTexturesBindGroupLayout;\n```",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 543,
+        "endChar": 92
+      },
+      "revId": "cc63851a5995eb6001944678bedd54efa423565f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
