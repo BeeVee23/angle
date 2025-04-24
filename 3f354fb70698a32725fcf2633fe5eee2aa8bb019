@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee02b3f1_7cee8336",
+        "filename": "src/libANGLE/renderer/wgpu/FramebufferWgpu.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-24T15:52:22Z",
+      "side": 1,
+      "message": "super nit: Less noise at call site, flip is a hidden detail:\n\n```suggestion\n    gl::Rectangle getReadArea(const gl::Context *context,\n```",
+      "revId": "3f354fb70698a32725fcf2633fe5eee2aa8bb019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8ab81d_2ab16f06",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-24T15:52:22Z",
+      "side": 1,
+      "message": "nit: in ANGLE we tend to avoid overloading.\n\n```suggestion\n    wgpu::Extent3D getLevelSize(LevelIndex wgpuLevel);\n```",
+      "revId": "3f354fb70698a32725fcf2633fe5eee2aa8bb019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
