@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b846b549_ec19f915",
+        "filename": "src/libANGLE/Context.inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-04-24T18:43:34Z",
+      "side": 1,
+      "message": "this will require us to include `Context.h` in `Buffer.h`, that feels off. is this fine?",
+      "parentUuid": "ef74dfea_ae43a67d",
+      "revId": "838602b029a4e01fcf4aa97569d8458ea7bb6df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ceccb58b_51c21a22",
         "filename": "src/libANGLE/RefCountObject.h",
         "patchSetId": 4
