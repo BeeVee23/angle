@@ -34,6 +34,29 @@
       "parentUuid": "e9112db3_8aabdee9",
       "revId": "d3cb9f676b3b09ea51dba617e78c7987184ef84f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f502218b_2d9fa78c",
+        "filename": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-04-24T12:09:36Z",
+      "side": 1,
+      "message": "external textures should only have a single level, can we assert `lod` is `0`?",
+      "range": {
+        "startLine": 53,
+        "startChar": 47,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "d3cb9f676b3b09ea51dba617e78c7987184ef84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
