@@ -2795,6 +2795,8 @@ angle::Result WindowSurfaceVk::swapImpl(ContextVk *contextVk,
            (mAcquireOperation.state == ImageAcquireState::Ready &&
             skipAcquireNextSwapchainImageForSharedPresentMode()));
 
+    sleep(3);
+
     return angle::Result::Continue;
 }
 

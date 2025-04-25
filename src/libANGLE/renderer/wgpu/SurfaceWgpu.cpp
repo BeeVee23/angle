@@ -258,12 +258,16 @@ angle::Result WindowSurfaceWgpu::initializeContents(const gl::Context *context,
 egl::Error WindowSurfaceWgpu::attachToFramebuffer(const gl::Context *context,
                                                   gl::Framebuffer *framebuffer)
 {
+    FramebufferWgpu *framebufferWgpu = GetImplAs<FramebufferWgpu>(framebuffer);
+    framebufferWgpu->setFlipY(true);
     return egl::NoError();
 }
 
 egl::Error WindowSurfaceWgpu::detachFromFramebuffer(const gl::Context *context,
                                                     gl::Framebuffer *framebuffer)
 {
+    FramebufferWgpu *framebufferWgpu = GetImplAs<FramebufferWgpu>(framebuffer);
+    framebufferWgpu->setFlipY(false);
     return egl::NoError();
 }
 
@@ -360,6 +364,8 @@ angle::Result WindowSurfaceWgpu::swapImpl(const gl::Context *context)
     }
 
     ANGLE_TRY(updateCurrentTexture(display));
+
+    sleep(3);
 
     return angle::Result::Continue;
 }
