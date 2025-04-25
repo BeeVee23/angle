@@ -847,7 +847,7 @@ void ProgramExecutableVk::save(ContextVk *contextVk,
     // pipelines do.  However, currently ANGLE doesn't sync program pipelines to cache.  ANGLE could
     // potentially use VK_EXT_graphics_pipeline_library to create separate pipelines for
     // pre-rasterization and fragment subsets, but currently those subsets are bundled together.
-    if (!isSeparable)
+    if (!isSeparable && !contextVk->getFeatures().useRendererPipelineCacheForWarmup.enabled)
     {
         angle::MemoryBuffer cacheData;
 
@@ -951,6 +951,7 @@ angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
     ASSERT(renderPassOut);
     ASSERT(context->getFeatures().warmUpPipelineCacheAtLink.enabled);
 
+    // TODO: No longer needed to init? Or should be merged? (mergePipelineCacheToRenderer)
     ANGLE_TRY(ensurePipelineCacheInitialized(context));
 
     *isComputeOut        = false;
@@ -1040,7 +1041,15 @@ angle::Result ProgramExecutableVk::warmUpGraphicsPipelineCache(
 
     // No synchronization necessary since mPipelineCache is internally synchronized.
     vk::PipelineCacheAccess pipelineCache;
-    pipelineCache.init(&mPipelineCache, nullptr);
+
+    if (context->getRenderer()->getFeatures().useRendererPipelineCacheForWarmup.enabled)
+    {
+        ANGLE_TRY(context->getRenderer()->getPipelineCache(context, &pipelineCache));
+    }
+    else
+    {
+        pipelineCache.init(&mPipelineCache, nullptr);
+    }
 
     const vk::GraphicsPipelineDesc *descPtr  = nullptr;
     ProgramTransformOptions transformOptions = {};

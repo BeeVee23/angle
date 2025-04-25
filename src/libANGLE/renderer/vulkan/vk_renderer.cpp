@@ -5895,6 +5895,12 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, preferMonolithicPipelinesOverLibraries,
                             mFeatures.supportsGraphicsPipelineLibrary.enabled && false);
 
+    // To avoid memory bloating due to using pipeline caches per program, the pipeline cache in the
+    // renderer can be used.
+    // TODO: Limit to certain platforms?
+    ANGLE_FEATURE_CONDITION(&mFeatures, useRendererPipelineCacheForWarmup,
+                            mFeatures.warmUpPipelineCacheAtLink.enabled);
+
     // Whether the pipeline caches should merge into the global pipeline cache.  This should only be
     // enabled on platforms if:
     //
@@ -6319,9 +6325,11 @@ angle::Result Renderer::getPipelineCache(vk::ErrorContext *context,
 {
     ANGLE_TRY(ensurePipelineCacheInitialized(context));
 
+    // TODO: Mutex needed for the new flag?
     angle::SimpleMutex *pipelineCacheMutex =
         context->getFeatures().mergeProgramPipelineCachesToGlobalCache.enabled ||
-                context->getFeatures().preferMonolithicPipelinesOverLibraries.enabled
+                context->getFeatures().preferMonolithicPipelinesOverLibraries.enabled ||
+                context->getFeatures().useRendererPipelineCacheForWarmup.enabled
             ? &mPipelineCacheMutex
             : nullptr;
 
