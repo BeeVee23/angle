@@ -160,6 +160,24 @@
       "parentUuid": "05bfca7d_7daa86da",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4cb5267_11f56d52",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-25T07:04:01Z",
+      "side": 1,
+      "message": "\u003e Except for variables declared within a uniform block, all uniform variables are initialized to 0 at link time and may be updated through the API.\n\nI see, thank you Alexey! Then I think for this test case, the `GL_INVALID_OPERATION` error is valid, because:\n\n```\nsampler2D tex2DUnused \u003d\u003d 0\nsamplerCube texCube \u003d\u003d 0\n```\n\nIn the spec https://registry.khronos.org/OpenGL/specs/es/3.2/es_spec_3.2.pdf section 7.9, it says:\n\n```\nIt is not allowed to have variables of different sampler types pointing to\nthe same texture image unit within a program object. \n```\n\n\u003e In our native gles, we will map different type default texture to different texture unit.\n\nThank you Alex :) Do you mean for each texture unit, you have a default texture for each texture type? For example:\n\nTEXTURE0\n-- TEXTURE_2D: default TEXTURE_2D texture\n-- TEXTURE_3D: default TEXTURE_3D texture\n\nTEXTURE1\n-- TEXTURE_2D: default TEXTURE_2D texture\n-- TEXTURE_3D: default TEXTURE_3D texture",
+      "parentUuid": "eb97949a_e2d0a5fe",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
