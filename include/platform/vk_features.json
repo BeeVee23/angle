@@ -193,6 +193,14 @@
             ]
         },
         {
+            "name": "use_renderer_pipeline_cache_for_warmup",
+            "category": "Features",
+            "description": [
+                "For warmup, the renderer's pipeline cache will be used instead of creating one per program."
+            ],
+            "issue": "http://b/411442610"
+        },
+        {
             "name": "supports_YUV_sampler_conversion",
             "category": "Features",
             "description": [

@@ -445,6 +445,7 @@ enum class Feature
     UseNonZeroStencilWriteMaskStaticState,
     UsePrimitiveRestartEnableDynamicState,
     UseRasterizerDiscardEnableDynamicState,
+    UseRendererPipelineCacheForWarmup,
     UseResetCommandBufferBitForSecondaryPools,
     UseShadowBuffersWhenAppropriate,
     UsesNativeBuiltinClKernel,
