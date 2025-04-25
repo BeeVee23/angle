@@ -50,6 +50,24 @@
       "message": "Here is what `led launch` gives me when I change the pool in a job I copied from https://ci.chromium.org/ui/p/angle/builders/try/mac-dbg-compile/24286/overview:\n```\n[I 2025-04-25 13:43:59] Launching the led job as a real build\n[W 2025-04-25 13:43:59] RPC failed permanently: rpc error: code \u003d InvalidArgument desc \u003d bad request: build: pool: luci.chromium.gpu.try not allowed {\"host\":\"cr-buildbucket.appspot.com\", \"method\":\"CreateBuild\", \"service\":\"buildbucket.v2.Builds\"}\n[E 2025-04-25 13:43:59] rpc error: code \u003d InvalidArgument desc \u003d bad request: build: pool: luci.chromium.gpu.try not allowed\n```\n\nCould you please check what permission is needed and add it?",
       "revId": "7819a7e42bc4261f735ab2065269e04a0376812a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91703c9a_03bdcfb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2025-04-25T17:00:22Z",
+      "side": 1,
+      "message": "I believe that is due to `luci.chromium.gpu.try` not being in the list of pools for the shadow bucket. That\u0027s included in this CL, but I don\u0027t think it gets applied before landing.\n\nI could land that separately and confirm that led jobs work if you\u0027d like.",
+      "parentUuid": "7be22b8e_4f7dfeba",
+      "revId": "7819a7e42bc4261f735ab2065269e04a0376812a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
