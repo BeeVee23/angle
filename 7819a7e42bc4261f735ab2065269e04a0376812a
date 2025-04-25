@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "7819a7e42bc4261f735ab2065269e04a0376812a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6c47f0_229459fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-04-25T13:40:41Z",
+      "side": 1,
+      "message": "Have you checked that ANGLE CQ can trigger builds in these pools?\nLet me try a LED job before approving.",
+      "revId": "7819a7e42bc4261f735ab2065269e04a0376812a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
