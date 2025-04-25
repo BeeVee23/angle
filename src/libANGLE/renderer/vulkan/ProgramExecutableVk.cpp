@@ -853,7 +853,7 @@ void ProgramExecutableVk::save(ContextVk *contextVk,
     // pipelines do.  However, currently ANGLE doesn't sync program pipelines to cache.  ANGLE could
     // potentially use VK_EXT_graphics_pipeline_library to create separate pipelines for
     // pre-rasterization and fragment subsets, but currently those subsets are bundled together.
-    if (!isSeparable)
+    if (!isSeparable && !contextVk->getFeatures().useRendererPipelineCacheForWarmup.enabled)
     {
         angle::MemoryBuffer cacheData;
 
@@ -964,6 +964,13 @@ angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
     ASSERT(context->getFeatures().warmUpPipelineCacheAtLink.enabled);
 
     ANGLE_TRY(ensurePipelineCacheInitialized(context));
+    // TODO: "If" needed? Since it seems to avoid the memory bloating even without the merge.
+    // TODO: If the "if" is not needed, remove the change in merge...() too?
+    // if (context->getFeatures().useRendererPipelineCacheForWarmup.enabled)
+    // {
+    //     // Some platform, the renderer's pipeline cache can be used for warmup.
+    //     ANGLE_TRY(context->getRenderer()->mergeIntoPipelineCache(context, mPipelineCache));
+    // }
 
     *isComputeOut        = false;
     const bool isCompute = mExecutable->hasLinkedShaderStage(gl::ShaderType::Compute);
@@ -1072,7 +1079,15 @@ angle::Result ProgramExecutableVk::warmUpGraphicsPipelineCache(
 
     // No synchronization necessary since mPipelineCache is internally synchronized.
     vk::PipelineCacheAccess pipelineCache;
-    pipelineCache.init(&mPipelineCache, nullptr);
+
+    if (!context->getRenderer()->getFeatures().useRendererPipelineCacheForWarmup.enabled)
+    {
+        pipelineCache.init(&mPipelineCache, nullptr);
+    }
+    else
+    {
+        ANGLE_TRY(context->getRenderer()->getPipelineCache(context, &pipelineCache));
+    }
 
     const vk::GraphicsPipelineDesc *descPtr  = nullptr;
     ProgramTransformOptions transformOptions = {};

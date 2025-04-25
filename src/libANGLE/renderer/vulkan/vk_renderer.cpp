@@ -5879,6 +5879,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, preferMonolithicPipelinesOverLibraries,
                             mFeatures.supportsGraphicsPipelineLibrary.enabled && false);
 
+    ANGLE_FEATURE_CONDITION(&mFeatures, useRendererPipelineCacheForWarmup,
+                            mFeatures.warmUpPipelineCacheAtLink.enabled);
+
     // Whether the pipeline caches should merge into the global pipeline cache.  This should only be
     // enabled on platforms if:
     //
@@ -6303,9 +6306,11 @@ angle::Result Renderer::getPipelineCache(vk::ErrorContext *context,
 {
     ANGLE_TRY(ensurePipelineCacheInitialized(context));
 
+    // TODO: Change needed?
     angle::SimpleMutex *pipelineCacheMutex =
         context->getFeatures().mergeProgramPipelineCachesToGlobalCache.enabled ||
-                context->getFeatures().preferMonolithicPipelinesOverLibraries.enabled
+                context->getFeatures().preferMonolithicPipelinesOverLibraries.enabled ||
+                context->getFeatures().useRendererPipelineCacheForWarmup.enabled
             ? &mPipelineCacheMutex
             : nullptr;
 
@@ -6316,8 +6321,9 @@ angle::Result Renderer::getPipelineCache(vk::ErrorContext *context,
 angle::Result Renderer::mergeIntoPipelineCache(vk::ErrorContext *context,
                                                const vk::PipelineCache &pipelineCache)
 {
-    // It is an error to call into this method when the feature is disabled.
-    ASSERT(context->getFeatures().mergeProgramPipelineCachesToGlobalCache.enabled);
+    // It is an error to call into this method when the needed feature is disabled.
+    ASSERT(context->getFeatures().mergeProgramPipelineCachesToGlobalCache.enabled ||
+           context->getFeatures().useRendererPipelineCacheForWarmup.enabled);
 
     vk::PipelineCacheAccess globalCache;
     ANGLE_TRY(getPipelineCache(context, &globalCache));
