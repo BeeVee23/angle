@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a5d001_3e8f4426",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8472,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-25T03:04:06Z",
+      "side": 1,
+      "message": "Any example of how exactly we end up recording a barrier but not actually any commands? Anyway, as a high level comment, I think if the command buffer has barriers, you can just make sure `empty()` returns false, meaning the command buffer gets flushed as usual and we don\u0027t make this a special case.",
+      "revId": "03913852adaa81c129c04de0235527b169f9b702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
