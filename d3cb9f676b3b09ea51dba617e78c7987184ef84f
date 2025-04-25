@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd37df5f_460cff30",
+        "filename": "src/compiler/translator/tree_ops/spirv/ReswizzleYUVOps.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-25T17:49:11Z",
+      "side": 1,
+      "message": "We have this pattern in a lot of places. The nominal size is a `vecN` size, if it\u0027s higher than 4, we\u0027d have lots of errors elsewhere.",
+      "parentUuid": "904687a1_94df4aaf",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 57
+      },
+      "revId": "d3cb9f676b3b09ea51dba617e78c7987184ef84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f502218b_2d9fa78c",
@@ -82,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "635896e5_ac565015",
+        "filename": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-25T17:49:11Z",
+      "side": 1,
+      "message": "If you don\u0027t mind, I\u0027d rather not do that here. As far as this transformation is concerned, it doesn\u0027t matter what `lod` is.\n\nI\u0027m not sure I can even assert that, are we required to issue a compile error if the user specifies anything other than 0 for lod? If not, then lod may very well not be 0 here. And in that case, what is the expected behavior (certainly, we can\u0027t crash on assertion)? Are we supposed to silently clamp to 0? And what is the behavior of `textureSize()` if lod is out of range?\n\nYou\u0027re on to something here, but if there\u0027s anything to be done for OOB lod, I\u0027d rather a follow up deals with it.",
+      "parentUuid": "f502218b_2d9fa78c",
+      "range": {
+        "startLine": 53,
+        "startChar": 47,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "d3cb9f676b3b09ea51dba617e78c7987184ef84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26298d6b_a346d72a",
@@ -95,6 +143,30 @@
       "writtenOn": "2025-04-24T18:41:12Z",
       "side": 1,
       "message": "Question: What does the true/false mean in `visitAggregate()`?",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "d3cb9f676b3b09ea51dba617e78c7987184ef84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab0dab9_d049c194",
+        "filename": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-25T17:49:11Z",
+      "side": 1,
+      "message": "It means don\u0027t visit the children, which I realize now is not actually correct; someone could do a `texelFetch()` call inside the `texelFetch()` call for example to derive the coordinates 😐\n\nYet another nonsense scenario we don\u0027t have to deal with after https://chromium-review.googlesource.com/c/angle/angle/+/5898761\n\nFixed",
+      "parentUuid": "26298d6b_a346d72a",
       "range": {
         "startLine": 77,
         "startChar": 11,
