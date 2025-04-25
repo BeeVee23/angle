@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4217886_4b55c224",
+        "filename": "src/tests/gl_tests/RobustClientMemoryTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-25T17:22:50Z",
+      "side": 1,
+      "message": "Would be good to name this constant before this like `constexpr GLint64 kMinRequiredFoo` (I\u0027m guessing this is some min requirement in the spec)",
+      "revId": "ae9995e881ef96b92253ac5605ebaf39f7077217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
