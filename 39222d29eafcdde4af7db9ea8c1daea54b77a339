@@ -16,6 +16,24 @@
       "message": "In WebKit, we do ReadPixels from default frame buffer that is IOSurface backed.\nI don\u0027t think we should route that through an redundant copy.\n\n        IOSurface because metal has to\n        // lock/unlock the surface, whereas copying the texture to non IOSurface texture and then\n        // reading from that may be fast depending on the GPU/driver\n        \nNo, there obviously cannot be any speedup for omitting lock and unlock the surface via copying the surface to somewhere else and then locking/unlocking that somewhere else for CPU read.",
       "revId": "39222d29eafcdde4af7db9ea8c1daea54b77a339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172b1bec_f186bd77",
+        "filename": "src/libANGLE/renderer/metal/FrameBufferMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-04-25T06:31:00Z",
+      "side": 1,
+      "message": "Could we instead just mark the bound texture needing to complete the previously submitted command buffer?",
+      "parentUuid": "a3a913ac_53a5bd64",
+      "revId": "39222d29eafcdde4af7db9ea8c1daea54b77a339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
