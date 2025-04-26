@@ -33,6 +33,24 @@
       "message": "This is not going to cause trouble for standalone ANGLE, is it?",
       "revId": "8ba45466f1ce358f58b5f375d316914407ceb652",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b60c2e9_a296a715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1172235
+      },
+      "writtenOn": "2025-04-26T02:30:26Z",
+      "side": 1,
+      "message": "I don\u0027t think so. I believe clang-format basically scans upward from each file it\u0027s formatting until it finds a .clang-format-ignore, then stops (separately from the similar process it does to find a .clang-format). So this just prevents it from scanning any parent directories of the ANGLE checkout.\nhttps://clang.llvm.org/docs/ClangFormat.html#clang-format-ignore",
+      "parentUuid": "bb2dee43_8f4d902b",
+      "revId": "8ba45466f1ce358f58b5f375d316914407ceb652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
