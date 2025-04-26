@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78283cf7_39cf7b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-26T01:09:07Z",
+      "side": 1,
+      "message": "Note: this has been re-uploaded with https://chromium-review.googlesource.com/c/angle/angle/+/6492321 applied locally. That fixed the code generator.",
+      "revId": "b19bbe21c705edddb436571febbce8271f842c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
