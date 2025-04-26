@@ -178,6 +178,24 @@
       "parentUuid": "eb97949a_e2d0a5fe",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da403cc8_c59d8b1b",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-26T09:45:48Z",
+      "side": 1,
+      "message": "Each texture target has a range of size max_texture_unit. For example max texture unit is 8, then 0 8 16 is default texture for that type. and we will remap API passed in texture unit to DDK virtual texture unit. Textue unit will binds texture resource. So 0 and 8 are default texture, but they are different texture type. \n   GL_TEXTURE_2D       \u003d\u003e  [0..7]\n   GL_TEXTURE_CUBE     \u003d\u003e  [8..15]\n   GL_TEXTURE_EXTERNAL \u003d\u003e  [16..23]",
+      "parentUuid": "c4cb5267_11f56d52",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
