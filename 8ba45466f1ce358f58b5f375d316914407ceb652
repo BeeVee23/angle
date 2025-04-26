@@ -51,6 +51,24 @@
       "parentUuid": "bb2dee43_8f4d902b",
       "revId": "8ba45466f1ce358f58b5f375d316914407ceb652",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87fef60_b2f8b0d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-26T07:49:29Z",
+      "side": 1,
+      "message": "+1, I think this will be a no-op for standalone ANGLE, but ANGLE-in-Chromium can\u0027t feasibly run code generation right now without this. CQ\u0027ing.",
+      "parentUuid": "0b60c2e9_a296a715",
+      "revId": "8ba45466f1ce358f58b5f375d316914407ceb652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
