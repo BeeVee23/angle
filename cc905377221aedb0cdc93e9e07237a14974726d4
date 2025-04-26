@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6511cf_e17e93e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-26T00:38:50Z",
+      "side": 1,
+      "message": "`scripts/run_code_generation.py` on macOS yielded a huge number of unnecessary code reformatting changes. This was uploaded with `git cl --bypass-hooks` and I\u0027m still syncing on Windows to try running the code generator there.",
+      "revId": "cc905377221aedb0cdc93e9e07237a14974726d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
