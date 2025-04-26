@@ -179,6 +179,135 @@ TEST_P(ProgramInterfaceTestES31, GetResourceName)
     EXPECT_EQ("oColor[", std::string(name));
 }
 
+// Tests queries for array of arrays in tessellation shader.
+TEST_P(ProgramInterfaceTestES31, ArrayofArraysQueries)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_tessellation_shader"));
+
+    const GLchar *TCS = R"(#version 310 es
+#extension GL_EXT_tessellation_shader : require
+layout(vertices = 3) out;
+in float vt[];
+out float tt[][2];
+void main()
+{
+    gl_TessLevelOuter[0] = 3.0;
+    gl_TessLevelOuter[1] = 3.0;
+    gl_TessLevelOuter[2] = 3.0;
+    gl_TessLevelInner[0] = 7.0;
+    gl_out[gl_InvocationID].gl_Position = gl_in[gl_InvocationID].gl_Position;
+    tt[gl_InvocationID][1] = vt[gl_InvocationID];
+})";
+
+    const GLchar *TES = R"(#version 310 es
+#extension GL_EXT_tessellation_shader : require
+layout(triangles, fractional_even_spacing, ccw) in;
+in float tt[][2];
+out float tg[2];
+void main()
+{
+    gl_Position.xyzw = gl_in[0].gl_Position.xyzw * gl_TessCoord.x +
+                       gl_in[1].gl_Position.xyzw * gl_TessCoord.y +
+                       gl_in[2].gl_Position.xyzw * gl_TessCoord.z;
+    tg[1] = tt[0][1];
+})";
+
+#define NELEMS(s) (sizeof(s) / sizeof((s)[0]))
+
+    // Create shader and init program.
+    GLuint programTCS, programTES;
+    programTCS = glCreateShaderProgramv(GL_TESS_CONTROL_SHADER, 1, &TCS);
+    ASSERT_NE(programTCS, 0u);
+    GLint linked = GL_FALSE;
+    glGetProgramiv(programTCS, GL_LINK_STATUS, &linked);
+    ASSERT_GL_TRUE(linked);
+    programTES = glCreateShaderProgramv(GL_TESS_EVALUATION_SHADER, 1, &TES);
+    ASSERT_NE(programTES, 0u);
+    glGetProgramiv(programTES, GL_LINK_STATUS, &linked);
+    ASSERT_GL_TRUE(linked);
+
+    // Program interfaces to query for resources.
+    struct interface_properties
+    {
+        uint32_t program_index;      /* Index into prog_props. */
+        GLenum interface;            /* Program interface.     */
+        const GLchar *resource_name; /* Name of resource.      */
+    } interface_props[] = {{programTCS, GL_PROGRAM_OUTPUT, "tt[0][0]"},
+                           {programTES, GL_PROGRAM_INPUT, "tt[0][0]"}};
+
+    // Table of queries to perform on resource.
+    const GLenum resource_props[] = {GL_NAME_LENGTH, GL_TYPE, GL_ARRAY_SIZE};
+    const uint32_t buffer_size    = 150;
+
+    // Buffer for results of resource queries.
+    GLint resource_props_results[3] = {0};
+
+    // Test: Check each interface by querying for resources.
+    for (uint32_t i = 0; i < NELEMS(interface_props); ++i)
+    {
+        GLint num_active_resources = 0;
+        GLint max_name_length      = 0;
+        GLchar *name_buffer        = NULL;
+        GLsizei name_buffer_size;
+        GLuint program           = interface_props[i].program_index;
+        GLenum program_interface = interface_props[i].interface;
+        bool resource_found      = false;
+
+        // Get the number of active resources for the given interface. Should be bigger than zero.
+        glGetProgramInterfaceiv(program, program_interface, GL_ACTIVE_RESOURCES,
+                                &num_active_resources);
+        EXPECT_GL_NO_ERROR();
+        ASSERT_NE(0, num_active_resources);
+
+        glGetProgramInterfaceiv(program, program_interface, GL_MAX_NAME_LENGTH, &max_name_length);
+        EXPECT_GL_NO_ERROR();
+        ASSERT_NE(0, max_name_length);
+
+        // Allocate a buffer for the names to be stored.
+        name_buffer_size = max_name_length * (GLsizei)sizeof(*name_buffer);
+        name_buffer      = (GLchar *)malloc((size_t)name_buffer_size);
+        ASSERT_NE(name_buffer, nullptr);
+
+        for (GLuint resource_index = 0; resource_index < (GLuint)num_active_resources;
+             ++resource_index)
+        {
+            GLsizei name_length        = 0;
+            GLint query_resource_index = 0;
+
+            glGetProgramResourceName(program, program_interface, resource_index, name_buffer_size,
+                                     &name_length, name_buffer);
+            EXPECT_GL_NO_ERROR();
+            ASSERT_NE(0, name_length);
+
+            // Cross-reference the name back to the resource index.
+            query_resource_index =
+                (GLint)glGetProgramResourceIndex(program, program_interface, name_buffer);
+            EXPECT_GL_NO_ERROR();
+            ASSERT_EQ((GLuint)query_resource_index, resource_index);
+
+            if (strcmp(name_buffer, interface_props[i].resource_name) == 0)
+            {
+                GLsizei length = 0;
+                glGetProgramResourceiv(program, program_interface, resource_index,
+                                       NELEMS(resource_props), resource_props, (GLsizei)buffer_size,
+                                       &length, resource_props_results);
+                EXPECT_GL_NO_ERROR();
+                ASSERT_NE(0, length);
+
+                // Validate queried resource properties.
+                ASSERT_EQ(strlen(interface_props[i].resource_name) + 1,
+                          (GLuint)resource_props_results[0]);
+                ASSERT_EQ(GL_FLOAT, resource_props_results[1]);
+                ASSERT_EQ(2, resource_props_results[2]);
+
+                resource_found = true;
+            }
+        }
+
+        ASSERT_EQ(true, resource_found);
+    }
+}
+
 // Tests glGetProgramResourceLocation.
 TEST_P(ProgramInterfaceTestES31, GetResourceLocation)
 {
