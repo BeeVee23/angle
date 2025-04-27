@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553b5aca_950b9894",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16115,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-27T22:12:43Z",
+      "side": 1,
+      "message": "Question: What would the color be before the fix?",
+      "range": {
+        "startLine": 16115,
+        "startChar": 4,
+        "endLine": 16115,
+        "endChar": 50
+      },
+      "revId": "19479c315e1d9022eaf46437c8e8a95d73bb0a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
