@@ -196,6 +196,24 @@
       "parentUuid": "c4cb5267_11f56d52",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c79cb03_63c4e4ad",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-27T06:43:23Z",
+      "side": 1,
+      "message": "---\u003e the GL_INVALID_OPERATION error is valid\n\nI don\u0027t agree with this conclusion. tex2DUnused  texCube are both bind to texture unit 0, but this is not through glUniform1i{v}. And I think spec 7.9 should not be applied to those default values. glUniform1i is the only way to change sampler binding texture unit. And spec 7.9 is for limit glUniform1i. tex2DUnuse and texCube are able to bind to texture unit 0 by default.",
+      "parentUuid": "da403cc8_c59d8b1b",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
