@@ -214,6 +214,24 @@
       "parentUuid": "da403cc8_c59d8b1b",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9011dc73_12713687",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-28T22:00:35Z",
+      "side": 1,
+      "message": "Thank you Alex. Do you mean that if we declare a sampler2D uniform and a samplerCube uniform in shader program, but never assign them values through `glUniform1i{v}` they don\u0027t violate the spec rule \"It is not allowed to have variables of different sampler types pointing to the same texture image unit within a program object.\", because even their values both are 0, the value 0 is a default value and the spec rule does not apply to default values.\n\nRegarding below 2 statements:\n\n\u003e GL_TEXTURE_2D \u003d\u003e [0..7]\n  GL_TEXTURE_CUBE \u003d\u003e [8..15]\n  GL_TEXTURE_EXTERNAL \u003d\u003e [16..23]\n\n\u003e tex2DUnuse and texCube are able to bind to texture unit 0 by default.\n\nIf I have below test code:\n```\nconst char *vertexShaderSource   \u003d getVertexShaderSource();\nconst char *fragmentShaderSource \u003d R\"(precision highp float;\n        uniform sampler2D tex2DUnused;\n        uniform samplerCube texCubeUnused;\n        varying vec2 texcoord;\n        void main()\n        {\n            vec2 scaled \u003d vec2(1) - vec2(2) * texcoord.xy;\n            vec3 cubecoord \u003d vec3(1, scaled.xy);\n            gl_FragColor +\u003d textureCube(texCubeUnused, cubecoord) + texture2D(tex2DUnused, texcoord);\n        })\";\nANGLE_GL_PROGRAM(testProgram, vertexShaderSource, fragmentShaderSource);\nEXPECT_GL_ERROR(GL_NO_ERROR);\nglUseProgram(testProgram);\ndrawQuad(testProgram, \"position\", 0.5f);\nEXPECT_GL_NO_ERROR();\n```\n\nThere should be no gl errors generated. However, texCubeUnused is bind to texture unit 0 by default, but texture unit 0 is only bind to default texture of GL_TEXTURE_2D type, how can texCubeUnused sample from a GL_TEXTURE_2D type of texture?",
+      "parentUuid": "2c79cb03_63c4e4ad",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
