@@ -105,7 +105,7 @@ def GetGnArgsStr(args, extra_gn_args=[]):
     gn_args = [('angle_with_capture_by_default', 'true'),
                ('angle_enable_vulkan_api_dump_layer', 'false'),
                ('angle_enable_wgpu', 'false')] + extra_gn_args
-    if args.use_reclient:
+    if args.use_remoteexec:
         gn_args.append(('use_remoteexec', 'true'))
     if not args.debug:
         gn_args.append(('is_debug', 'false'))
@@ -822,7 +822,8 @@ if __name__ == '__main__':
         action='store_true',
         help='Whether to keep the temp files and folders. Off by default')
     parser.add_argument(
-        '--use-reclient',
+        '--use-remoteexec',
+        '--use-reclient',  # TODO: crbug.com/401959048 - remove after siso migration.
         default=False,
         action='store_true',
         help='Set use_remoteexec=true in args.gn.')
