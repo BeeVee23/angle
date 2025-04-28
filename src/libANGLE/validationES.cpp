@@ -3664,7 +3664,7 @@ const InternalFormat *GetValidFormatInfoForCopyImageSubData(const Context *conte
     Texture *textureObject = context->getTexture(PackParam<TextureID>(name));
     if (textureObject == nullptr)
     {
-        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kInvalidTextureName);
+        ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidTextureName);
         return nullptr;
     }
 
