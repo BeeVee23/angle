@@ -50,7 +50,7 @@ if PY_UTILS not in sys.path:
 import angle_test_util
 
 PIPE_STDOUT = True
-DEFAULT_OUT_DIR = "out/CaptureReplayTest"  # relative to angle folder
+DEFAULT_OUT_DIR = "out_CaptureReplayTest"  # relative to angle folder
 DEFAULT_FILTER = "*/ES2_Vulkan_SwiftShader"
 DEFAULT_TEST_SUITE = "angle_end2end_tests"
 REPLAY_SAMPLE_FOLDER = "src/tests/capture_replay_tests"  # relative to angle folder
