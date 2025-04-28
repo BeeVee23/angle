@@ -2070,7 +2070,7 @@ bool Program::linkAttributes(const Caps &caps,
     for (ProgramInput &attribute : mState.mExecutable->mProgramInputs)
     {
         // Not set by glBindAttribLocation or by location layout qualifier
-        if (attribute.getLocation() == -1)
+        if (attribute.getLocation() == -1 && !attribute.isBuiltIn())
         {
             int regs           = VariableRegisterCount(attribute.getType());
             int availableIndex = AllocateFirstFreeBits(&usedLocations, regs, maxAttribs);
@@ -2109,7 +2109,7 @@ bool Program::linkAttributes(const Caps &caps,
     for (const ProgramInput &attribute : mState.mExecutable->getProgramInputs())
     {
         ASSERT(attribute.isActive());
-        ASSERT(attribute.getLocation() != -1);
+        ASSERT(attribute.getLocation() != -1 || attribute.isBuiltIn());
         unsigned int regs = static_cast<unsigned int>(VariableRegisterCount(attribute.getType()));
 
         unsigned int location = static_cast<unsigned int>(attribute.getLocation());
