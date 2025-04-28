@@ -404,22 +404,86 @@ constexpr vk::SkippedSyncvalMessage kSkippedSyncvalMessages[] = {
          "load_op = VK_ATTACHMENT_LOAD_OP_LOAD",
      }},
     // http://anglebug.com/42265363
-    // From: TraceTest.genshin_impact
+    // From TraceTest.bullet_echo
+    // From TraceTest.catalyst_black
+    // From TraceTest.diablo_immortal
+    // From TraceTest.blade_and_soul_revolution
+    // From TraceTest.dead_by_daylight
+    // From TraceTest.mu_origin_3
+    // From TraceTest.injustice_2
+    // From TraceTest.limbo
+    // From TraceTest.ni_no_kuni
+    // From TraceTest.poppy_playtime
+    // From TraceTest.real_racing3
+    // From TraceTest.tower_of_fantasy
+    // FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBufferThenClear_ARM
+    // FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBuffer_ARM
+    // FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBufferThenClear_Coherent
+    // FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBuffer_Coherent
+    // FramebufferFetchES31.SwitchWithAndWithoutFramebufferFetchPrograms
+    // FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBufferThenClear_NonCoherent
+    // FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBuffer_NonCoherent
+    // FramebufferFetchES31.MaximumColorAttachments
+    // PixelLocalStorageTest.FragmentReject_depth
+    // MultithreadingTestES3.CreateFramebufferFetchBeforeRenderPass
+    // MultithreadingTestES3.CreateFramebufferFetchMidRenderPass
     {"SYNC-HAZARD-WRITE-AFTER-WRITE",
-     "image layout transition (old_layout: VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, "
-     "new_layout: "
-     "VK_IMAGE_LAYOUT_GENERAL). Access info (usage: SYNC_IMAGE_LAYOUT_TRANSITION, prior_usage: "
-     "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_WRITE, write_barriers:",
-     "",
+     nullptr,
+     nullptr,
      true,
      {
          "message_type = RenderPassLayoutTransitionError",
-         "old_layout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL",
-         "new_layout = VK_IMAGE_LAYOUT_GENERAL",
-         "access = SYNC_IMAGE_LAYOUT_TRANSITION",  // probably not needed, message_type implies this
+         "access = SYNC_IMAGE_LAYOUT_TRANSITION",
          "prior_access = "
          "VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT(VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT)",
+         "command = vkCmdBeginRenderPass",
+         "prior_command = vkCmdEndRenderPass",
+         "old_layout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL",
+         "new_layout = VK_IMAGE_LAYOUT_GENERAL",
      }},
+    // From TraceTest.injustice_2
+    // From FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBufferThenClear_ARM
+    // From FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBufferThenClear_Coherent
+    // From FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBuffer_Coherent
+    // From FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBufferThenClear_NonCoherent
+    // From FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBuffer_NonCoherent
+    // From FramebufferFetchES31.DrawNonFetchDrawFetchInStorageBuffer_ARM
+    {"SYNC-HAZARD-WRITE-AFTER-WRITE",
+     nullptr,
+     nullptr,
+     true,
+     {
+         "message_type = RenderPassLayoutTransitionError",
+         "access = SYNC_IMAGE_LAYOUT_TRANSITION",
+         "prior_access = "
+         "VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT(VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT)",
+         "command = vkCmdBeginRenderPass",
+         "prior_command = vkCmdDrawIndexed",
+         "old_layout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL",
+         "new_layout = VK_IMAGE_LAYOUT_GENERAL",
+     }},
+    // From: MultisampledRenderToTextureTest.DrawMultisampledDifferentSamples
+    // From: MultisampledRenderToTextureTest.DrawNonMultisampledThenMultisampled
+    // From: MultisampledRenderToTextureES3Test.RenderbufferColorAttachments0And3
+    // From:
+    // MultisampledRenderToTextureES3Test.RenderbufferUnresolveColorAndDepthStencilThenTwoColors
+    // From: MultisampledRenderToTextureES3Test.RenderbufferUnresolveColorAndDepthThenTwoColors
+    // From: MultisampledRenderToTextureES3Test.RenderbufferUnresolveColorAndStencilThenTwoColors
+    {"SYNC-HAZARD-WRITE-AFTER-WRITE",
+     nullptr,
+     nullptr,
+     true,
+     {
+         "message_type = RenderPassLayoutTransitionError",
+         "access = SYNC_IMAGE_LAYOUT_TRANSITION",
+         "prior_access = "
+         "VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT(VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT)",
+         "command = vkCmdBeginRenderPass",
+         "prior_command = vkCmdDrawIndexed",
+         "old_layout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL",
+         "new_layout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL",
+     }},
+
     // From: TraceTest.special_forces_group_2 http://anglebug.com/42264123
     {
         "SYNC-HAZARD-WRITE-AFTER-READ",
