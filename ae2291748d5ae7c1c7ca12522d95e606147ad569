@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d58e67f_fe82f43f",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-28T14:25:18Z",
+      "side": 1,
+      "message": "Just to avoid const-propagation making `texCube` and `tex2D` inactive (maybe the nvidia failures are related?):\n\n```suggestion\n                gl_FragColor \u003d whiteSamplerValue + noValue*0.000001 + noValue2*0.000001;\n```",
+      "revId": "ae2291748d5ae7c1c7ca12522d95e606147ad569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53b2588_00f1a1f2",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 12564,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-28T14:25:18Z",
+      "side": 1,
+      "message": "```suggestion\n// Test two samplers (one of type sampler2d and one of type samplerCube),\n```",
+      "revId": "ae2291748d5ae7c1c7ca12522d95e606147ad569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
