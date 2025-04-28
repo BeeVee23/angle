@@ -122,6 +122,24 @@
       "parentUuid": "8f0afce7_75e6f7e3",
       "revId": "7819a7e42bc4261f735ab2065269e04a0376812a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf397568_ad66ec29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-04-28T15:58:42Z",
+      "side": 1,
+      "message": "Looking good with https://chromium-review.googlesource.com/c/chromium/src/+/6490732 here https://ci.chromium.org/ui/p/angle/builders/try.shadow/mac-dbg-compile/2/infra.\nI\u0027ll try landing.\n\nGeoff, FYI if you see failures on Mac.",
+      "parentUuid": "5537b8c4_f13d95e6",
+      "revId": "7819a7e42bc4261f735ab2065269e04a0376812a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
