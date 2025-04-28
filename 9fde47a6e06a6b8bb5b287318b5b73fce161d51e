@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa1223c_c2515612",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-04-28T14:01:09Z",
+      "side": 1,
+      "message": "```suggestion\nBug: b/401959048\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "9fde47a6e06a6b8bb5b287318b5b73fce161d51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1354a1_1b82594f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-04-28T14:01:09Z",
+      "side": 1,
+      "message": "Thanks!\nLet\u0027s see if this passes on the trace bots:\nhttps://ci.chromium.org/ui/p/angle/builders/try/linux-trace/11535/overview\nhttps://ci.chromium.org/ui/p/angle/builders/try/win-trace/12456/overview",
+      "revId": "9fde47a6e06a6b8bb5b287318b5b73fce161d51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
