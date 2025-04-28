@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22997f4c_25c26626",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-28T14:32:15Z",
+      "side": 1,
+      "message": "We chatted about this in person but just so we don\u0027t forget:\n\n`mSamplerBindingsDirty` needs to be set true on a few other cases. Probably at least the dirty bits for progra, active texture and active samplers changing in ContextWgpu.",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "cc63851a5995eb6001944678bedd54efa423565f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c53f04f3_0fd5e1a3",
         "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
         "patchSetId": 7
