@@ -118,6 +118,8 @@ class DisplayWgpu : public DisplayImpl
 
     egl::Error createWgpuDevice();
 
+    DawnProcTable mProcTable;
+
     wgpu::Adapter mAdapter;
     wgpu::Instance mInstance;
     wgpu::Device mDevice;
