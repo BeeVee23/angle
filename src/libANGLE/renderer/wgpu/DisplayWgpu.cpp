@@ -30,6 +30,12 @@ DisplayWgpu::~DisplayWgpu() {}
 
 egl::Error DisplayWgpu::initialize(egl::Display *display)
 {
+    const egl::AttributeMap &attribs = display->getAttributeMap();
+    mProcTable                       = *reinterpret_cast<DawnProcTable *>(
+        attribs.get(EGL_PLATFORM_ANGLE_DAWN_PROC_TABLE_ANGLE,
+                                          reinterpret_cast<EGLAttrib>(&dawn::native::GetProcs())));
+    dawnProcSetProcs(&mProcTable);
+
     ANGLE_TRY(createWgpuDevice());
 
     mQueue = mDevice.GetQueue();
@@ -240,8 +246,6 @@ void DisplayWgpu::generateCaps(egl::Caps *outCaps) const
 
 egl::Error DisplayWgpu::createWgpuDevice()
 {
-    dawnProcSetProcs(&dawn::native::GetProcs());
-
     dawn::native::DawnInstanceDescriptor dawnInstanceDescriptor;
 
     wgpu::InstanceDescriptor instanceDescriptor;
