@@ -242,8 +242,13 @@ b/273271471 WIN INTEL VULKAN : ShaderAlgorithmTest.rgb_to_hsl_vertex_shader/* = 
 
 379758210 LINUX INTEL OPENGL : GLSLTest_ES3.SwizzledToBoolCoercion/* = SKIP
 
+<<<<<<< HEAD
 //Angle has bugs for sampler validation
 401546698 : TextureCubeTest.CubeMapBug2/* = SKIP
+=======
+416145498 LINUX NVIDIA VULKAN : VertexAttributeTestES3.MaxAttribsWithBuiltIn/* = SKIP
+416145498 LINUX INTEL VULKAN : VertexAttributeTestES3.MaxAttribsWithBuiltIn/* = SKIP
+>>>>>>> 802931d4cc (GL_MAX_VERTEX_ATTRIBS should not include the built-in attributes)
 
 // Nvidia
 42264645 NVIDIA OPENGL : GLSLTestLoops.DoWhileContinue/* = SKIP
