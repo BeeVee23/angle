@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a7be10_1f120a49",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-28T14:29:52Z",
+      "side": 0,
+      "message": "glGenerateMipmap is a texture redefinition and is supposed to release the pbuffer from the texture. I couldn\u0027t find any special cases for eglBindTexImage.\n\nIt does look like a bug that the size is cleared before the new size is calculated but I\u0027m not sure how the mipmaps are supposed to be calculated in the backends. Are they supposed to copy mip-0 of the pbuffer to a new mip-complete storage and generate mipmaps with that?\n\nAs is, I\u0027m think this breaks several of the backends. They would re-allocate internal storage and disassociate from the pbuffer but it\u0027s still bound to the texture in the frontend.\n\nFirst we need to figure out what we expect here:\n1) Should the pbuffer still be attached after eglBindTexImage?\n2) What\u0027s the source data for the glGenerateMipmap?",
+      "range": {
+        "startLine": 1901,
+        "startChar": 0,
+        "endLine": 1902,
+        "endChar": 48
+      },
+      "revId": "6f80d0817f91622eb7b347d5e61b971f42384480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
