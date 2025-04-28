@@ -326,6 +326,46 @@ class VertexAttributeTest : public ANGLETest<>
         return CompileProgram(shaderStream.str().c_str(), kFS);
     }
 
+    GLuint compileMultiAttribProgramWithBuildIn(GLint attribCount)
+    {
+        std::stringstream shaderStream;
+        shaderStream << "#version 300 es" << std::endl;
+        shaderStream << "precision highp float;" << std::endl;
+        shaderStream << "in vec4 position;" << std::endl;
+        shaderStream << "out vec4 V_Color;" << std::endl;
+        for (GLint attribIndex = 0; attribIndex < attribCount; ++attribIndex)
+        {
+            shaderStream << "in float a" << attribIndex << ";" << std::endl;
+        }
+        shaderStream << "void main() {" << std::endl
+                     << "  gl_Position = position;" << std::endl
+                     << "  gl_PointSize = 3.0f;" << std::endl
+                     << "  if (gl_InstanceID != 0) {" << std::endl
+                     << "   gl_Position.y = -gl_Position.y;" << std::endl
+                     << "  }" << std::endl
+                     << "  vec3 temp;" << std::endl;
+        for (GLint attribIndex = 0; attribIndex < attribCount; ++attribIndex)
+        {
+            shaderStream << "  temp += vec3(a" << attribIndex << ");" << std::endl;
+        }
+        shaderStream << "  temp += vec3(float(gl_VertexID), float(gl_InstanceID), 0)/10.0f;"
+                     << std::endl;
+        shaderStream << "  V_Color = vec4(temp, 1.0f);" << std::endl;
+        shaderStream << "}" << std::endl;
+
+        constexpr char kFS[] =
+            "#version 300 es\n"
+            "precision highp float;\n"
+            "in vec4 V_Color;\n"
+            "out vec4 FragColor;\n"
+            "void main(void)\n"
+            "{\n"
+            "    FragColor = V_Color;\n"
+            "}\n";
+
+        return CompileProgram(shaderStream.str().c_str(), kFS);
+    }
+
     void setupMultiAttribs(GLuint program, GLint attribCount, GLfloat value)
     {
         glUseProgram(program);
@@ -2576,6 +2616,26 @@ void main() {
     // Verify green was drawn.
     EXPECT_PIXEL_RECT_EQ(0, 0, getWindowWidth(), getWindowHeight(), GLColor::green);
     ASSERT_GL_NO_ERROR();
+}
+
+// Test that built-in attributes are included in the value calculated for MAX_VERTEX_ATTRIBS.
+TEST_P(VertexAttributeTestES3, MaxAttribsWithBuildIn)
+{
+    GLint maxAttribs;
+    glGetIntegerv(GL_MAX_VERTEX_ATTRIBS, &maxAttribs);
+    ASSERT_GL_NO_ERROR();
+
+    // Reserve one attrib for position
+    GLint drawAttribs = maxAttribs - 1;
+
+    GLuint program = compileMultiAttribProgramWithBuildIn(drawAttribs);
+    ASSERT_NE(0u, program);
+
+    setupMultiAttribs(program, drawAttribs, 0.5f / static_cast<float>(drawAttribs));
+    drawQuad(program, "position", 0.5f);
+
+    EXPECT_GL_NO_ERROR();
+    EXPECT_PIXEL_NEAR(0, 0, 153, 128, 128, 255, 1);
 }
 
 class VertexAttributeTestES31 : public VertexAttributeTestES3
