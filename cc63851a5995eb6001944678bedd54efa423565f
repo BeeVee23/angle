@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5860cef4_0691434a",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-04-28T23:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "171193ec_d439cede",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "cc63851a5995eb6001944678bedd54efa423565f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22997f4c_25c26626",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08446601_ccd90d2a",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-04-28T23:47:43Z",
+      "side": 1,
+      "message": "Done. That list seems to match Vulkan: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/ContextVk.cpp;l\u003d6343;drc\u003d73bcf25e4b0c06b1a86422a2fc30023c7b850f33;bpv\u003d1;bpt\u003d1?q\u003dContextVk.c\u0026ss\u003dchromium\n\nMetal has some extra calls to invalidateCurrentTextures() in TextureWgpu.cpp. I think those will be handled by the observer pattern I plan to add soon to TextureWgpu.",
+      "parentUuid": "22997f4c_25c26626",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "cc63851a5995eb6001944678bedd54efa423565f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c53f04f3_0fd5e1a3",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-04-24T19:50:40Z",
       "side": 1,
       "message": "We have a compile time upper limit on the total bindings (IMPLEMENTATION_MAX_ACTIVE_TEXTURES) so this is a good case for `FixedVector`. It may be a bit too wasteful to stack-allocate ~200 wgpu::BindGroupEntry though, calling `.reserve(mExecutable-\u003egetSamplerBindings().size() * 2)` would definitely help though.\n\nFor future thought: Given that this vector is fixed size per compiled program, we could store it as a member.",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 51
+      },
+      "revId": "cc63851a5995eb6001944678bedd54efa423565f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a714404d_81dffd8c",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-04-28T23:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c53f04f3_0fd5e1a3",
       "range": {
         "startLine": 126,
         "startChar": 8,
@@ -106,6 +178,30 @@
       "writtenOn": "2025-04-24T19:50:40Z",
       "side": 1,
       "message": "How about using the constants to make sure the ordering is preserved, something like: \n\n```\nwgpu::BindGroupLayout groupLayouts[sh::kMaxBindGroupBindGroup] \u003d {};\ngroupLayouts[sh::kDefaultUniformBlockBindGroup] \u003d mDefaultBindGroupLayout;\ngroupLayouts[sh::kTextureAndSamplerBindGroup] \u003d mSamplersAndTexturesBindGroupLayout;\n```",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 543,
+        "endChar": 92
+      },
+      "revId": "cc63851a5995eb6001944678bedd54efa423565f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16694c38_4f580889",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-04-28T23:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ebb42d_0211782f",
       "range": {
         "startLine": 540,
         "startChar": 0,
