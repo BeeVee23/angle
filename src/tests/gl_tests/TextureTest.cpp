@@ -16461,6 +16461,64 @@ TEST_P(CopyImageTestES31, MultisampleRenderbufferCopyImageSubData)
     EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::red);
 }
 
+// Test glCopyImageSubDataEXT with GL_EXT_texture_norm16
+TEST_P(CopyImageTestES31, ETCToNorm16)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_copy_image") ||
+                       !IsGLExtensionEnabled("GL_EXT_texture_norm16"));
+
+    const int cWidth = 4, cHeight = 4;
+    // Compressed ETC2: each 4x4 block = 8 bytes
+    // 4x4 image => (4/4)*(4/4) = 1 blocks => 1 * 8 = 8 bytes
+    const int cSize = (cWidth / 4) * (cHeight / 4) * 8;
+
+    // Assume uncompressed target is just a raw memory buffer with same size
+    // To match the compressed size exactly, we simulate the destination as a 1x1 texture with
+    // RGBA16
+    const int width  = cWidth / 4;
+    const int height = cHeight / 4;
+    // RGBA16 = 4 channels * 2 bytes = 8 bytes per pixel
+    // 1x1 pixels = 8 bytes
+    const int size = width * height * 4 * sizeof(uint16_t);
+    // Expect exact match
+    ASSERT_EQ(cSize, size);
+
+    // ETC2 RGB8 compressed block (1 block = 4x4 pixels, 8 bytes)
+    static constexpr uint32_t kEtcRGBData[2] = {0x14050505, 0x00ffff33};
+
+    // Create Compressed Texture
+    GLTexture compressedTex;
+    glBindTexture(GL_TEXTURE_2D, compressedTex);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glCompressedTexImage2D(GL_TEXTURE_2D, 0, GL_COMPRESSED_RGB8_ETC2, cWidth, cHeight, 0,
+                           sizeof(kEtcRGBData), kEtcRGBData);
+    ASSERT_GL_NO_ERROR();
+
+    // Create Uncompressed Texture
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA16_EXT, width, height);
+    ASSERT_GL_NO_ERROR();
+
+    // Copy from compressed to uncompressed
+    glCopyImageSubDataEXT(compressedTex, GL_TEXTURE_2D, 0, 0, 0, 0, tex, GL_TEXTURE_2D, 0, 0, 0, 0,
+                          cWidth, cHeight, 1);
+    ASSERT_GL_NO_ERROR();
+
+    // Read back destination texture memory
+    std::vector<uint8_t> readback(size);
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glGetTexImageANGLE(GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_SHORT, readback.data());
+    ASSERT_GL_NO_ERROR();
+
+    // Raw memory comparison
+    const uint8_t *expected = reinterpret_cast<const uint8_t *>(kEtcRGBData);
+    EXPECT_EQ(memcmp(readback.data(), expected, size), 0);
+}
+
 class TextureChangeStorageUploadTest : public ANGLETest<>
 {
   protected:
