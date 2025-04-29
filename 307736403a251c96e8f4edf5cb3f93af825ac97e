@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4be626_82c99f9e",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-29T21:45:10Z",
+      "side": 1,
+      "message": "Need the same check here to mirror save?",
+      "range": {
+        "startLine": 792,
+        "startChar": 7,
+        "endLine": 792,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "579ed468_1bcae863",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+              "range": {
+                "startLine": 792,
+                "startChar": 0,
+                "endLine": 793,
+                "endChar": 0
+              },
+              "replacement": "    if (!isSeparable \u0026\u0026 !contextVk-\u003egetFeatures().preferGlobalPipelineCache.enabled)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "307736403a251c96e8f4edf5cb3f93af825ac97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99902dbb_ef876fd4",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-29T21:45:10Z",
+      "side": 1,
+      "message": "This only applies the program cache, renderer cache is synchronized.",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 84
+      },
+      "revId": "307736403a251c96e8f4edf5cb3f93af825ac97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
