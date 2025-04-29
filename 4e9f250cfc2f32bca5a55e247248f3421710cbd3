@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9085b5ff_7f632e32",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-04-29T13:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e67fa2f5_5f3617ed",
+      "revId": "4e9f250cfc2f32bca5a55e247248f3421710cbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90432a2e_4534480a",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Already have validate logic when next draw call execute, will report this error.",
       "parentUuid": "90432a2e_4534480a",
+      "revId": "4e9f250cfc2f32bca5a55e247248f3421710cbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "967551fa_21255670",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-04-29T13:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f7ab87b_f13776a9",
       "revId": "4e9f250cfc2f32bca5a55e247248f3421710cbd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
