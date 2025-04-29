@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e3fe49_aa1778a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357502
+      },
+      "writtenOn": "2025-04-29T17:54:08Z",
+      "side": 1,
+      "message": "Please, take a look.",
+      "revId": "dcf1eb05c19ea43e9acaef3be3e2beb260e031d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca646f2_a78a158e",
+        "filename": "src/libANGLE/renderer/gl/StateManagerGL.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1357502
+      },
+      "writtenOn": "2025-04-29T17:54:08Z",
+      "side": 1,
+      "message": "Should we do only if `mSampleCoverageEnabled`?",
+      "revId": "dcf1eb05c19ea43e9acaef3be3e2beb260e031d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
