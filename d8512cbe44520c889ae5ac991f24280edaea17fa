@@ -39,6 +39,30 @@
       },
       "revId": "d8512cbe44520c889ae5ac991f24280edaea17fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb313cf_f2340b55",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4808,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-29T15:33:10Z",
+      "side": 1,
+      "message": "Uh... no I think I should call it too. There are two points in time when multi-draw can be no-oped, for the first case (like, count is 0) this is called, but the second case (what this change is about), it\u0027s not called, good catch.\n\nFixed.",
+      "parentUuid": "86d6584c_d5b9ccf8",
+      "range": {
+        "startLine": 4808,
+        "startChar": 11,
+        "endLine": 4808,
+        "endChar": 34
+      },
+      "revId": "d8512cbe44520c889ae5ac991f24280edaea17fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
