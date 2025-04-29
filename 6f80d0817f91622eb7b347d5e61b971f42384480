@@ -46,6 +46,30 @@
       },
       "revId": "6f80d0817f91622eb7b347d5e61b971f42384480",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1155ed26_d99735a1",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-29T14:10:33Z",
+      "side": 0,
+      "message": "Something doesn\u0027t add up, since mips are being added to the image, the GL texture cannot stay attached to pbuffer, right? IIUC, there are two problems then:\n\n* When calling `glGenerateMipmap`, the `releaseTexImageInternal` call makes us lose the connection to pbuffer, and consequently all data in mip 0.\n* After `glGenerateMipmap`, the connection to pbuffer should be lost and the texture owns the new multi-level image.\n\nRight? Your CL fixes the first part, but not the second. I think what\u0027s left is to call some form of `releaseTexImageInternal` _after_ `mTexture-\u003egenerateMipmap()`.\n\nPlease put this to test as well, you can enhance `BindTexImageAndGenerateMipmap` to render to the pbuffer at the end of the test and make sure that the texture (which should now be disconnected) does not see the result of pbuffer rendering, only the pbuffer does.",
+      "parentUuid": "294140c0_5d21210e",
+      "range": {
+        "startLine": 1901,
+        "startChar": 0,
+        "endLine": 1902,
+        "endChar": 48
+      },
+      "revId": "6f80d0817f91622eb7b347d5e61b971f42384480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
