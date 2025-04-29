@@ -2398,6 +2398,27 @@ TEST_P(TextureCubeTest, CubeMapBug2)
     EXPECT_GL_NO_ERROR();
 }
 
+// Test to verify default texture behavior
+TEST_P(TextureCubeTest, DefaultTexture)
+{
+    const char *vertexShaderSource   = getVertexShaderSource();
+    const char *fragmentShaderSource = R"(precision highp float;
+        uniform sampler2D tex2DUnused;
+        uniform samplerCube texCubeUnused;
+        varying vec2 texcoord;
+        void main()
+        {
+            vec2 scaled = vec2(1) - vec2(2) * texcoord.xy;
+            vec3 cubecoord = vec3(1, scaled.xy);
+            gl_FragColor += textureCube(texCubeUnused, cubecoord) + texture2D(tex2DUnused, texcoord);
+        })";
+    ANGLE_GL_PROGRAM(testProgram, vertexShaderSource, fragmentShaderSource);
+    EXPECT_GL_ERROR(GL_NO_ERROR);
+    glUseProgram(testProgram);
+    drawQuad(testProgram, "position", 0.5f);
+    EXPECT_GL_NO_ERROR();
+}
+
 // Test drawing with two texture types accessed from the same shader and check that the result of
 // drawing is correct.
 TEST_P(TextureCubeTest, CubeMapDraw)
