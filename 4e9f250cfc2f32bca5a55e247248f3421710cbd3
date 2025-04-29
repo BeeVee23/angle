@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e67fa2f5_5f3617ed",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-04-29T13:54:09Z",
+      "side": 1,
+      "message": "It\u0027s not cause link failure, just report error when call glValidateProgram().",
+      "parentUuid": "8a062dd8_bbc664f8",
+      "revId": "4e9f250cfc2f32bca5a55e247248f3421710cbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90432a2e_4534480a",
         "filename": "src/libANGLE/Program.cpp",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-29T13:46:17Z",
       "side": 1,
       "message": "Should this check also happen for draw commands?",
+      "revId": "4e9f250cfc2f32bca5a55e247248f3421710cbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7ab87b_f13776a9",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-04-29T13:54:09Z",
+      "side": 1,
+      "message": "Already have validate logic when next draw call execute, will report this error.",
+      "parentUuid": "90432a2e_4534480a",
       "revId": "4e9f250cfc2f32bca5a55e247248f3421710cbd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
