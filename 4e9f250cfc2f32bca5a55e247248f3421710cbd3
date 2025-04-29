@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19f800c7_c429458d",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-29T14:17:08Z",
+      "side": 1,
+      "message": "The Section 11.1.3.11 lists ten error conditions that must cause program validation failures. Before this CL, this function always returned true for successfully linked programs regardless of those error conditions.\n\nThis CL adds just one new check. Do you intend to implement others in follow-ups?",
+      "parentUuid": "9085b5ff_7f632e32",
+      "revId": "4e9f250cfc2f32bca5a55e247248f3421710cbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90432a2e_4534480a",
         "filename": "src/libANGLE/Program.cpp",
         "patchSetId": 5
