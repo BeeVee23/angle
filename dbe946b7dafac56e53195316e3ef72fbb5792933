@@ -69,6 +69,24 @@
       "message": "@geofflang@chromium.org - PTAL",
       "revId": "dbe946b7dafac56e53195316e3ef72fbb5792933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4349ae5d_027099e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-04-29T17:16:28Z",
+      "side": 1,
+      "message": "@geofflang@chromium.org - friendly ping!",
+      "parentUuid": "f0f8fd0e_c9e0dd6e",
+      "revId": "dbe946b7dafac56e53195316e3ef72fbb5792933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
