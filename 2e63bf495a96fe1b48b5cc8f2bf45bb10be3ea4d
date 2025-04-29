@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2af02b_2ec558e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-29T18:44:09Z",
+      "side": 1,
+      "message": "Excellent clean up, thank you!",
+      "revId": "2e63bf495a96fe1b48b5cc8f2bf45bb10be3ea4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684e0b21_94bfd17e",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-29T18:44:09Z",
+      "side": 1,
+      "message": "IIRC, Roman had found that `ANGLE_LIKELY(x) || ANGLE_LIKELY(y)` produces better assembly compared with `ANGLE_LIKELY(x || y)`. Not a big deal, there are only a few instances. Just thought you might be interested to know.",
+      "revId": "2e63bf495a96fe1b48b5cc8f2bf45bb10be3ea4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
