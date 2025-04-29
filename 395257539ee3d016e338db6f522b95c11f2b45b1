@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4acbf574_4eb29a74",
+        "filename": "src/tests/gl_tests/ProgramInterfaceTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-04-29T01:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e605e70a_6351086d",
+      "revId": "395257539ee3d016e338db6f522b95c11f2b45b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e3ba388_5d9864ec",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-04-28T15:12:15Z",
       "side": 1,
       "message": "Looking at the other tests in this file, you can keep this simpler since we know the names are short (and length is validated):\n\n```suggestion\n        GLchar name[64];\n        GLsizei length;\n```",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 70
+      },
+      "revId": "395257539ee3d016e338db6f522b95c11f2b45b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c3d8b5_dbae677b",
+        "filename": "src/tests/gl_tests/ProgramInterfaceTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-04-29T01:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e3ba388_5d9864ec",
       "range": {
         "startLine": 266,
         "startChar": 0,
