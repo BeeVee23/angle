@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bfc56b_8a83e480",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-29T22:10:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e4be626_82c99f9e",
+      "range": {
+        "startLine": 792,
+        "startChar": 7,
+        "endLine": 792,
+        "endChar": 21
+      },
+      "revId": "307736403a251c96e8f4edf5cb3f93af825ac97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99902dbb_ef876fd4",
@@ -55,6 +79,30 @@
       "writtenOn": "2025-04-29T21:45:10Z",
       "side": 1,
       "message": "This only applies the program cache, renderer cache is synchronized.",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 84
+      },
+      "revId": "307736403a251c96e8f4edf5cb3f93af825ac97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db99d081_fbd2bc9c",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-29T22:10:00Z",
+      "side": 1,
+      "message": "Do you mean that `mPipelineCache` should be used here even with the preference to the global cache?\n\nIs it also the same for `warmUpGraphicsPipelineCache()`?",
+      "parentUuid": "99902dbb_ef876fd4",
       "range": {
         "startLine": 1015,
         "startChar": 0,
