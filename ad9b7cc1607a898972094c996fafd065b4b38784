@@ -232,6 +232,24 @@
       "parentUuid": "2c79cb03_63c4e4ad",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478626eb_4acf69e2",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-04-29T02:05:59Z",
+      "side": 1,
+      "message": "In our native gles, I think texCubeUnused should sample from cubeMap default texture which is unit 8. Spec 8.1 allows each type have default texture. In order to comply with spec 7.9, there  should have some logic to deal with the default texture cases in Angle. You can run your test on other GPUs to verify whether error generated. The sampler not assigned value by glUniform1i is used in some benchmark APP.",
+      "parentUuid": "9011dc73_12713687",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
