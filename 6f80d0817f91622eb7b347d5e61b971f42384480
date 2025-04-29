@@ -22,6 +22,30 @@
       },
       "revId": "6f80d0817f91622eb7b347d5e61b971f42384480",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294140c0_5d21210e",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-04-29T09:18:55Z",
+      "side": 0,
+      "message": "1）Yes, pbuffer is kept attached to the texture.\n2) source data is base level texture, which is mip-0.\nglGenerateMipmap would generate base_level + 1 to max_level texture images and keep\nbase_level texture image unchanged (here it\u0027s mip-0). In ANGLE\u0027s implementation of glGenerateMipmap, it doesn\u0027t copy mip-0 to a new storage. All the image info are stored in mImageDesc. Therefore, to keep mip-0 unchanged, we should not clear mip-0 info in mImageDesc, which means we cannot do releaseTexImageFromSurface. That\u0027s why I want to remove releaseTexImageInternal. This functions calls releaseTexImageFromSurface and clears mip-0 mImageDesc.",
+      "parentUuid": "50a7be10_1f120a49",
+      "range": {
+        "startLine": 1901,
+        "startChar": 0,
+        "endLine": 1902,
+        "endChar": 48
+      },
+      "revId": "6f80d0817f91622eb7b347d5e61b971f42384480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
