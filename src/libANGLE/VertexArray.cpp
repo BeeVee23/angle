@@ -207,23 +207,28 @@ bool VertexArray::detachBuffer(const Context *context, BufferID bufferID)
             binding.setBuffer(context, nullptr);
             mArrayBufferObserverBindings[bindingIndex].reset();
             mState.mBufferBindingMask.reset(bindingIndex);
-
-            if (context->getClientVersion() >= ES_3_1 && !mState.isDefault())
+            if (context->isWebGL())
             {
-                setDirtyBindingBit(bindingIndex, DIRTY_BINDING_BUFFER);
+                mCachedTransformFeedbackConflictedBindingsMask.set(bindingIndex, false);
             }
-            else
+
+            static_assert(MAX_VERTEX_ATTRIB_BINDINGS < 8 * sizeof(uint32_t),
+                          "Not enough bits in bindingIndex");
+            // The redundant uint32_t cast here is required to avoid a warning on MSVC.
+            ASSERT(binding.getBoundAttributesMask() ==
+                       AttributesMask(static_cast<uint32_t>(1 << bindingIndex)) ||
+                   (context->getClientVersion() >= ES_3_1 && !mState.isDefault()));
+            for (size_t boundAttribute : binding.getBoundAttributesMask())
             {
-                static_assert(MAX_VERTEX_ATTRIB_BINDINGS < 8 * sizeof(uint32_t),
-                              "Not enough bits in bindingIndex");
-                // The redundant uint32_t cast here is required to avoid a warning on MSVC.
-                ASSERT(binding.getBoundAttributesMask() ==
-                       AttributesMask(static_cast<uint32_t>(1 << bindingIndex)));
-                setDirtyAttribBit(bindingIndex, DIRTY_ATTRIB_POINTER);
+                mState.mVertexAttributes[boundAttribute].pointer = nullptr;
+                setDirtyAttribBit(boundAttribute, DIRTY_ATTRIB_POINTER);
             }
 
             anyBufferDetached = true;
             mState.mClientMemoryAttribsMask |= binding.getBoundAttributesMask();
+            // Skip updating mState.mNullPointerClientMemoryAttribsMask to avoid generating GL error
+            // and match other GLES driver implementations.  nullptr will be handled later in
+            // |StreamVertexData| in case of a Vulkan backend.
         }
     }
 
