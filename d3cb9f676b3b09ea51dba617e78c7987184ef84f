@@ -175,6 +175,30 @@
       },
       "revId": "d3cb9f676b3b09ea51dba617e78c7987184ef84f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdcc694_f7fa3176",
+        "filename": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-04-29T18:36:58Z",
+      "side": 1,
+      "message": "I see. Thanks.",
+      "parentUuid": "6ab0dab9_d049c194",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "d3cb9f676b3b09ea51dba617e78c7987184ef84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
