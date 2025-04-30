@@ -11,6 +11,7 @@
 
 #include "common/Optional.h"
 #include "common/angleutils.h"
+#include "export.h"
 
 #include <functional>
 #include <string>
@@ -235,7 +236,7 @@ std::string StripFilenameFromPath(const std::string &path);
 
 #if defined(ANGLE_PLATFORM_LINUX) || defined(ANGLE_PLATFORM_WINDOWS)
 // Use C++ thread_local which is about 2x faster than std::this_thread::get_id()
-ANGLE_INLINE ThreadId GetCurrentThreadId()
+ANGLE_INLINE ANGLE_EXPORT ThreadId GetCurrentThreadId()
 {
     thread_local int tls;
     return static_cast<ThreadId>(reinterpret_cast<uintptr_t>(&tls));
