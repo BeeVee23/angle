@@ -10,6 +10,7 @@
 #define COMMON_ANGLEUTILS_H_
 
 #include "common/platform.h"
+#include "export.h"
 
 #if defined(ANGLE_WITH_LSAN)
 #    include <sanitizer/lsan_interface.h>
@@ -281,7 +282,7 @@ inline bool IsMaskFlagSet(T mask, T flag)
     return (mask & flag) == flag;
 }
 
-inline const char *MakeStaticString(const std::string &str)
+ANGLE_EXPORT inline const char *MakeStaticString(const std::string &str)
 {
     // On the heap so that no destructor runs on application exit.
     static std::set<std::string> *strings = new std::set<std::string>;
