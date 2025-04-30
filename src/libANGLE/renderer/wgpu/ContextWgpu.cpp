@@ -1300,6 +1300,13 @@ angle::Result ContextWgpu::handleDirtyViewport(DirtyBits::Iterator *dirtyBitsIte
         return angle::Result::Continue;
     }
 
+    FramebufferWgpu *drawFramebufferWgpu = webgpu::GetImpl(mState.getDrawFramebuffer());
+    if (drawFramebufferWgpu->flipY())
+    {
+        clampedViewport.y =
+            drawFramebufferWgpu->getState().getDimensions().height - clampedViewport.y1();
+    }
+
     ASSERT(mCurrentGraphicsPipeline);
     mCommandBuffer.setViewport(clampedViewport.x, clampedViewport.y, clampedViewport.width,
                                clampedViewport.height, depthMin, depthMax);
@@ -1330,6 +1337,13 @@ angle::Result ContextWgpu::handleDirtyScissor(DirtyBits::Iterator *dirtyBitsIter
         // Each render pass has a default scissor set equal to the size of the render targets. We
         // can skip setting the scissor.
         return angle::Result::Continue;
+    }
+
+    FramebufferWgpu *framebufferWgpu = webgpu::GetImpl(framebuffer);
+    if (framebufferWgpu->flipY())
+    {
+        clampedScissor.y = framebufferWgpu->getState().getDimensions().height - clampedScissor.y -
+                           clampedScissor.height;
     }
 
     ASSERT(mCurrentGraphicsPipeline);
@@ -1436,8 +1450,16 @@ angle::Result ContextWgpu::handleDirtyDriverUniforms(DirtyBits::Iterator *dirtyB
                                  drawFramebufferWgpu->getState().getDimensions().width;
 
     const float flipX      = 1.0;
+<<<<<<< PATCH SET (3a9ee7 WGPU: Flip y for the default framebuffer)
+    const float flipY      = drawFramebufferWgpu->flipY() ? -1.0f : 1.0f;
+    mDriverUniforms.flipXY = gl::PackSnorm4x8(
+||||||| BASE
+    const float flipY      = 1.0f;
+    mDriverUniforms.flipXY = gl::PackSnorm4x8(
+=======
     const float flipY      = 1.0f;
     newDriverUniforms.flipXY = gl::PackSnorm4x8(
+>>>>>>> BASE      (d5d13c WGPU: Ship driver uniforms in the bind groups to the shader)
         flipX, flipY, flipX, mState.getClipOrigin() == gl::ClipOrigin::LowerLeft ? -flipY : flipY);
 
     // gl_ClipDistance
