@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cdf53de_8a27b897",
+        "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-30T23:20:55Z",
+      "side": 1,
+      "message": "I think this line can be removed.",
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
