@@ -109,31 +109,32 @@ TEST_P(ExternalBufferTestES31, BufferSubData)
     AHardwareBuffer *aHardwareBuffer;
     constexpr GLbitfield kFlags = GL_DYNAMIC_STORAGE_BIT_EXT;
     aHardwareBuffer             = createAndroidHardwareBuffer(kBufferSize, initData.data());
-
-    GLBuffer buffer;
-    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
-    glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
-                               eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
-    ASSERT_GL_NO_ERROR();
-
-    std::vector<GLubyte> expectedData(kBufferSize, 0xFF);
-
-    glBufferSubData(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, expectedData.data());
-    glFinish();
-
-    ASSERT_GL_NO_ERROR();
-
-    // Inspect the data written into the buffer using CPU access.
-    uint8_t *data = static_cast<uint8_t *>(lockAndroidHardwareBuffer(aHardwareBuffer));
-
-    for (uint32_t i = 0; i < kBufferSize; ++i)
     {
-        EXPECT_EQ(data[i], 0xFF);
+        GLBuffer buffer;
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+        glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
+                                eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
+        ASSERT_GL_NO_ERROR();
+
+        std::vector<GLubyte> expectedData(kBufferSize, 0xFF);
+
+        glBufferSubData(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, expectedData.data());
+        glFinish();
+
+        ASSERT_GL_NO_ERROR();
+
+        // Inspect the data written into the buffer using CPU access.
+        uint8_t *data = static_cast<uint8_t *>(lockAndroidHardwareBuffer(aHardwareBuffer));
+
+        for (uint32_t i = 0; i < kBufferSize; ++i)
+        {
+            EXPECT_EQ(data[i], 0xFF);
+        }
+
+        unlockAndroidHardwareBuffer(aHardwareBuffer);
+
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
     }
-
-    unlockAndroidHardwareBuffer(aHardwareBuffer);
-
-    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
     // Delete the source AHB
     destroyAndroidHardwareBuffer(aHardwareBuffer);
 }
@@ -150,43 +151,44 @@ TEST_P(ExternalBufferTestES31, SubDataDoesNotCauseOrphaning)
     AHardwareBuffer *aHardwareBuffer;
     constexpr GLbitfield kFlags = GL_DYNAMIC_STORAGE_BIT_EXT;
     aHardwareBuffer             = createAndroidHardwareBuffer(kBufferSize, initData.data());
-
-    // Create externalBuffer
-    GLBuffer externalBuffer;
-    glBindBuffer(GL_SHADER_STORAGE_BUFFER, externalBuffer);
-    glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
-                               eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
-    ASSERT_GL_NO_ERROR();
-
-    // Create a copy read buffer
-    std::vector<GLubyte> copyReadBufferData(kBufferSize, 0xB);
-    GLBuffer copyReadBuffer;
-    glBindBuffer(GL_COPY_READ_BUFFER, copyReadBuffer);
-    glBufferData(GL_COPY_READ_BUFFER, kBufferSize, copyReadBufferData.data(), GL_STATIC_READ);
-    ASSERT_GL_NO_ERROR();
-
-    // Copy from copyReadBuffer to externalBuffer
-    glCopyBufferSubData(GL_COPY_READ_BUFFER, GL_SHADER_STORAGE_BUFFER, 0, 0, kBufferSize);
-    ASSERT_GL_NO_ERROR();
-
-    // Update externalBuffer
-    std::vector<GLubyte> expectedData(kBufferSize, 0xFF);
-    glBufferSubData(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, expectedData.data());
-    glFinish();
-    ASSERT_GL_NO_ERROR();
-
-    // Inspect the data written into the AHB, through externalBuffer, using CPU access.
-    uint8_t *data = static_cast<uint8_t *>(lockAndroidHardwareBuffer(aHardwareBuffer));
-
-    for (uint32_t i = 0; i < kBufferSize; ++i)
     {
-        EXPECT_EQ(data[i], 0xFF);
+        // Create externalBuffer
+        GLBuffer externalBuffer;
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, externalBuffer);
+        glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
+                                   eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
+        ASSERT_GL_NO_ERROR();
+
+        // Create a copy read buffer
+        std::vector<GLubyte> copyReadBufferData(kBufferSize, 0xB);
+        GLBuffer copyReadBuffer;
+        glBindBuffer(GL_COPY_READ_BUFFER, copyReadBuffer);
+        glBufferData(GL_COPY_READ_BUFFER, kBufferSize, copyReadBufferData.data(), GL_STATIC_READ);
+        ASSERT_GL_NO_ERROR();
+
+        // Copy from copyReadBuffer to externalBuffer
+        glCopyBufferSubData(GL_COPY_READ_BUFFER, GL_SHADER_STORAGE_BUFFER, 0, 0, kBufferSize);
+        ASSERT_GL_NO_ERROR();
+
+        // Update externalBuffer
+        std::vector<GLubyte> expectedData(kBufferSize, 0xFF);
+        glBufferSubData(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, expectedData.data());
+        glFinish();
+        ASSERT_GL_NO_ERROR();
+
+        // Inspect the data written into the AHB, through externalBuffer, using CPU access.
+        uint8_t *data = static_cast<uint8_t *>(lockAndroidHardwareBuffer(aHardwareBuffer));
+
+        for (uint32_t i = 0; i < kBufferSize; ++i)
+        {
+            EXPECT_EQ(data[i], 0xFF);
+        }
+
+        unlockAndroidHardwareBuffer(aHardwareBuffer);
+
+        glBindBuffer(GL_COPY_READ_BUFFER, 0);
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
     }
-
-    unlockAndroidHardwareBuffer(aHardwareBuffer);
-
-    glBindBuffer(GL_COPY_READ_BUFFER, 0);
-    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
     // Delete the source AHB
     destroyAndroidHardwareBuffer(aHardwareBuffer);
 }
@@ -214,36 +216,37 @@ TEST_P(ExternalBufferTestES31, DispatchCompute)
     AHardwareBuffer *aHardwareBuffer;
     constexpr GLbitfield kFlags = GL_MAP_READ_BIT;
     aHardwareBuffer             = createAndroidHardwareBuffer(kBufferSize, initData.data());
-
-    GLBuffer buffer;
-    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
-    glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
-                               eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
-
-    ASSERT_GL_NO_ERROR();
-
-    GLProgram program;
-    program.makeCompute(kCS);
-    ASSERT_NE(program, 0U);
-    ASSERT_GL_NO_ERROR();
-
-    glUseProgram(program);
-    glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, buffer);
-    glDispatchCompute(kBufferSize, 1, 1);
-    glFinish();
-    ASSERT_GL_NO_ERROR();
-
-    // Inspect the data written into the buffer using CPU access.
-    uint32_t *data = static_cast<uint32_t *>(lockAndroidHardwareBuffer(aHardwareBuffer));
-
-    for (uint32_t i = 0; i < (kBufferSize / sizeof(uint32_t)); ++i)
     {
-        EXPECT_EQ(data[i], static_cast<uint32_t>(i * 3));
+        GLBuffer buffer;
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+        glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
+                                   eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
+
+        ASSERT_GL_NO_ERROR();
+
+        GLProgram program;
+        program.makeCompute(kCS);
+        ASSERT_NE(program, 0U);
+        ASSERT_GL_NO_ERROR();
+
+        glUseProgram(program);
+        glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, buffer);
+        glDispatchCompute(kBufferSize, 1, 1);
+        glFinish();
+        ASSERT_GL_NO_ERROR();
+
+        // Inspect the data written into the buffer using CPU access.
+        uint32_t *data = static_cast<uint32_t *>(lockAndroidHardwareBuffer(aHardwareBuffer));
+
+        for (uint32_t i = 0; i < (kBufferSize / sizeof(uint32_t)); ++i)
+        {
+            EXPECT_EQ(data[i], static_cast<uint32_t>(i * 3));
+        }
+
+        unlockAndroidHardwareBuffer(aHardwareBuffer);
+
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
     }
-
-    unlockAndroidHardwareBuffer(aHardwareBuffer);
-
-    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
     // Delete the source AHB
     destroyAndroidHardwareBuffer(aHardwareBuffer);
 }
@@ -261,27 +264,28 @@ TEST_P(ExternalBufferTestES31, MapBuffer)
     AHardwareBuffer *aHardwareBuffer;
     constexpr GLbitfield kFlags = (GL_MAP_READ_BIT_EXT | GL_MAP_WRITE_BIT_EXT);
     aHardwareBuffer             = createAndroidHardwareBuffer(kBufferSize, initData.data());
-
-    GLBuffer buffer;
-    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
-    glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
-                               eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
-
-    ASSERT_GL_NO_ERROR();
-
-    // Inspect the data written into the buffer using CPU access.
-    uint8_t *data = static_cast<uint8_t *>(
-        glMapBufferRangeEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, GL_MAP_READ_BIT_EXT));
-    ASSERT_GL_NO_ERROR();
-
-    for (uint32_t i = 0; i < kBufferSize; ++i)
     {
-        EXPECT_EQ(data[i], 0xFF);
+        GLBuffer buffer;
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+        glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
+                                   eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
+
+        ASSERT_GL_NO_ERROR();
+
+        // Inspect the data written into the buffer using CPU access.
+        uint8_t *data = static_cast<uint8_t *>(
+            glMapBufferRangeEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, GL_MAP_READ_BIT_EXT));
+        ASSERT_GL_NO_ERROR();
+
+        for (uint32_t i = 0; i < kBufferSize; ++i)
+        {
+            EXPECT_EQ(data[i], 0xFF);
+        }
+
+        glUnmapBufferOES(GL_SHADER_STORAGE_BUFFER);
+
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
     }
-
-    glUnmapBufferOES(GL_SHADER_STORAGE_BUFFER);
-
-    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
     // Delete the source AHB
     destroyAndroidHardwareBuffer(aHardwareBuffer);
 }
@@ -300,50 +304,51 @@ TEST_P(ExternalBufferTestES31, MapBufferDoesNotCauseOrphaning)
     constexpr GLbitfield kFlags =
         (GL_MAP_READ_BIT_EXT | GL_MAP_WRITE_BIT_EXT | GL_DYNAMIC_STORAGE_BIT_EXT);
     aHardwareBuffer = createAndroidHardwareBuffer(kBufferSize, initData.data());
-
-    GLBuffer buffer;
-    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
-    glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
-                               eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
-    ASSERT_GL_NO_ERROR();
-
-    // Create a copy read buffer
-    std::vector<GLubyte> copyReadBufferData(kBufferSize, 0xB);
-    GLBuffer copyReadBuffer;
-    glBindBuffer(GL_COPY_READ_BUFFER, copyReadBuffer);
-    glBufferData(GL_COPY_READ_BUFFER, kBufferSize, copyReadBufferData.data(), GL_STATIC_READ);
-    ASSERT_GL_NO_ERROR();
-
-    // Copy from copyReadBuffer to externalBuffer
-    glCopyBufferSubData(GL_COPY_READ_BUFFER, GL_SHADER_STORAGE_BUFFER, 0, 0, kBufferSize);
-    ASSERT_GL_NO_ERROR();
-
-    // Inspect the data written into the buffer using map buffer API.
-    constexpr GLbitfield kMapFlags = (GL_MAP_WRITE_BIT_EXT | GL_MAP_INVALIDATE_BUFFER_BIT);
-    uint8_t *mapData               = static_cast<uint8_t *>(
-        glMapBufferRangeEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, kMapFlags));
-    ASSERT_GL_NO_ERROR();
-    EXPECT_NE(mapData, nullptr);
-    glUnmapBufferOES(GL_SHADER_STORAGE_BUFFER);
-
-    // Update externalBuffer
-    std::vector<GLubyte> expectedData(kBufferSize, 0xFF);
-    glBufferSubData(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, expectedData.data());
-    glFinish();
-    ASSERT_GL_NO_ERROR();
-
-    // Inspect the data written into the AHB, through externalBuffer, using CPU access.
-    uint8_t *data = static_cast<uint8_t *>(lockAndroidHardwareBuffer(aHardwareBuffer));
-
-    for (uint32_t i = 0; i < kBufferSize; ++i)
     {
-        EXPECT_EQ(data[i], 0xFF);
+        GLBuffer buffer;
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+        glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
+                                   eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
+        ASSERT_GL_NO_ERROR();
+
+        // Create a copy read buffer
+        std::vector<GLubyte> copyReadBufferData(kBufferSize, 0xB);
+        GLBuffer copyReadBuffer;
+        glBindBuffer(GL_COPY_READ_BUFFER, copyReadBuffer);
+        glBufferData(GL_COPY_READ_BUFFER, kBufferSize, copyReadBufferData.data(), GL_STATIC_READ);
+        ASSERT_GL_NO_ERROR();
+
+        // Copy from copyReadBuffer to externalBuffer
+        glCopyBufferSubData(GL_COPY_READ_BUFFER, GL_SHADER_STORAGE_BUFFER, 0, 0, kBufferSize);
+        ASSERT_GL_NO_ERROR();
+
+        // Inspect the data written into the buffer using map buffer API.
+        constexpr GLbitfield kMapFlags = (GL_MAP_WRITE_BIT_EXT | GL_MAP_INVALIDATE_BUFFER_BIT);
+        uint8_t *mapData               = static_cast<uint8_t *>(
+            glMapBufferRangeEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, kMapFlags));
+        ASSERT_GL_NO_ERROR();
+        EXPECT_NE(mapData, nullptr);
+        glUnmapBufferOES(GL_SHADER_STORAGE_BUFFER);
+
+        // Update externalBuffer
+        std::vector<GLubyte> expectedData(kBufferSize, 0xFF);
+        glBufferSubData(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, expectedData.data());
+        glFinish();
+        ASSERT_GL_NO_ERROR();
+
+        // Inspect the data written into the AHB, through externalBuffer, using CPU access.
+        uint8_t *data = static_cast<uint8_t *>(lockAndroidHardwareBuffer(aHardwareBuffer));
+
+        for (uint32_t i = 0; i < kBufferSize; ++i)
+        {
+            EXPECT_EQ(data[i], 0xFF);
+        }
+
+        unlockAndroidHardwareBuffer(aHardwareBuffer);
+
+        glBindBuffer(GL_COPY_READ_BUFFER, 0);
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
     }
-
-    unlockAndroidHardwareBuffer(aHardwareBuffer);
-
-    glBindBuffer(GL_COPY_READ_BUFFER, 0);
-    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
     // Delete the source AHB
     destroyAndroidHardwareBuffer(aHardwareBuffer);
 }
@@ -363,11 +368,13 @@ TEST_P(ExternalBufferTestES31, BufferDoesNotLeakAHB)
         AHardwareBuffer *aHardwareBuffer;
         constexpr GLbitfield kFlags = GL_DYNAMIC_STORAGE_BIT_EXT;
         aHardwareBuffer             = createAndroidHardwareBuffer(kBufferSize, nullptr);
-        GLBuffer buffer;
-        glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
-        glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
-                                   eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
-        ASSERT_GL_NO_ERROR();
+        {
+            GLBuffer buffer;
+            glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+            glBufferStorageExternalEXT(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize,
+                                       eglGetNativeClientBufferANDROID(aHardwareBuffer), kFlags);
+            ASSERT_GL_NO_ERROR();
+        }
         // Delete the source AHB
         destroyAndroidHardwareBuffer(aHardwareBuffer);
     }
