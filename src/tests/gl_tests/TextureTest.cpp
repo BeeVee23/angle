@@ -435,6 +435,48 @@ void main()
 })";
     }
 
+    const char *getTextureLODBugVertexShaderSource()
+    {
+        return R"(#version 300 es
+layout (location = 0) in vec4 pos;
+
+void main()
+{
+    gl_Position = pos;
+})";
+    }
+
+    const char *getTextureLODBugFragmentShaderSource()
+    {
+        return R"(#version 300 es
+precision highp float;
+precision highp sampler2DShadow;
+
+uniform sampler2DShadow shadowMap;
+uniform int loopCount;
+
+out vec4 fragColor;
+
+void main() {
+
+    float shadowSum = 0.0;
+    int i = 0;
+
+    while (true)
+    {
+        if (i >= loopCount)
+        {
+            break;
+        }
+
+        shadowSum += textureLod(shadowMap, vec3(0.5, 0.5, 0.5), 0.0);
+        ++i;
+    }
+
+    fragColor = vec4(shadowSum, shadowSum, shadowSum, 1.0);
+})";
+    }
+
     void testSetUp() override
     {
         Texture2DTest::testSetUp();
@@ -15919,6 +15961,20 @@ TEST_P(Texture2DTestES3, TexImageFormatMismatch)
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, genericBuffer);
     glBindVertexArray(vertexArray);
     glDrawElementsInstanced(GL_TRIANGLES, 4, GL_UNSIGNED_SHORT, 0, 1);
+}
+
+// Verify that textureLOD with a shadow sampler in a discontinuous
+// loop compiles successfully. Regression test for anglebug.com/406190894 .
+TEST_P(Texture2DTestES3, TextureLODShadowSamplerInDiscontinuousLoop)
+{
+    ANGLE_GL_PROGRAM(program, getTextureLODBugVertexShaderSource(),
+                     getTextureLODBugFragmentShaderSource());
+    EXPECT_TRUE(program.valid());
+    glUseProgram(program);
+    EXPECT_GL_NO_ERROR();
+    // NOTE: this test needs more work. It seems to require full setup
+    // of state to perform a draw with the bound program in order to
+    // trigger the originally reported bug.
 }
 
 // Checks that drawing incomplete zero texture buffer does not crash.
