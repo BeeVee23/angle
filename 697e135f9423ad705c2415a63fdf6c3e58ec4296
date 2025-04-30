@@ -170,6 +170,30 @@
       ],
       "revId": "697e135f9423ad705c2415a63fdf6c3e58ec4296",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290b9551_94646597",
+        "filename": "src/tests/gl_tests/ExternalBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-30T23:10:13Z",
+      "side": 1,
+      "message": "Maybe just call `buffer.reset()` before `destroyAndroidHardwareBuffer()`? `reset()` function essentially calls `glDeleteBuffers()`: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/test_utils/gl_raii.h;l\u003d56;drc\u003d3a3c641c8597f54a4eb6286d816f52b8a649c8bf",
+      "parentUuid": "3973024d_37821570",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 16
+      },
+      "revId": "697e135f9423ad705c2415a63fdf6c3e58ec4296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
