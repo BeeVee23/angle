@@ -64,7 +64,9 @@ double GetCurrentProcessCpuTime();
 uint64_t GetCurrentThreadUniqueId();
 // Fast function to get thread id when performance is critical (may be recycled).
 // On Android 7-8x faster than GetCurrentThreadUniqueId().
-ThreadId GetCurrentThreadId();
+// Static means that each translation unit gets its own copy, so ThreadIds can't
+// be compared across translation units.
+static ThreadId GetCurrentThreadId();
 // Returns id that does not represent a thread.
 ThreadId InvalidThreadId();
 

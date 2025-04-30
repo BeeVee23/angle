@@ -1396,10 +1396,16 @@ config("library_name_config") {
 
 # This config controls export definitions on ANGLE API calls.
 config("angle_static_config") {
+  # On non-windows, clang will warn about hidden-visibility objects that are
+  # defined in headers. Avoid this by ensuring the EXPORT macros are defined.
+  vis_string = ""
+  if (!is_win && is_clang) {
+    vis_string = "__attribute((visibility(\"default\")))"
+  }
   defines = [
-    "ANGLE_EXPORT=",
+    "ANGLE_EXPORT=" + vis_string,
     "ANGLE_STATIC=1",
-    "ANGLE_UTIL_EXPORT=",
+    "ANGLE_UTIL_EXPORT=" + vis_string,
     "EGLAPI=",
     "GL_APICALL=",
     "GL_API=",
