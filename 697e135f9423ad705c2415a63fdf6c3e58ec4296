@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3973024d_37821570",
+        "filename": "src/tests/gl_tests/ExternalBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-04-30T22:08:51Z",
+      "side": 1,
+      "message": "From chat, the issue is RAII holding on to this buffer when `destroyAndroidHardwareBuffer` is called.  I think better to just move away from that, rather than adding scopes.",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "913f9a82_35cbc291",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "        GLuint buffer;\n        glGenBuffers(1, \u0026buffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "        glDeleteBuffers(1, \u0026buffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "        GLuint externalBuffer;\n        glGenBuffers(1, \u0026externalBuffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "        GLuint copyReadBuffer;\n        glGenBuffers(1, \u0026copyReadBuffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "        glDeleteBuffers(1, \u0026copyReadBuffer);\n        glDeleteBuffers(1, \u0026externalBuffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 220,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "        GLuint buffer;\n        glGenBuffers(1, \u0026buffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 249,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "        glDeleteBuffers(1, \u0026buffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "        GLuint buffer;\n        glGenBuffers(1, \u0026buffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 288,
+                "endChar": 0
+              },
+              "replacement": "        glDeleteBuffers(1, \u0026buffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "        GLuint buffer;\n        glGenBuffers(1, \u0026buffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 317,
+                "endChar": 0
+              },
+              "replacement": "        GLuint copyReadBuffer;\n        glGenBuffers(1, \u0026copyReadBuffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 351,
+                "endChar": 0
+              },
+              "replacement": "        glDeleteBuffers(1, \u0026copyReadBuffer);\n        glDeleteBuffers(1, \u0026buffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 372,
+                "startChar": 0,
+                "endLine": 373,
+                "endChar": 0
+              },
+              "replacement": "            GLuint buffer;\n            glGenBuffers(1, \u0026buffer);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/ExternalBufferTest.cpp",
+              "range": {
+                "startLine": 377,
+                "startChar": 0,
+                "endLine": 377,
+                "endChar": 0
+              },
+              "replacement": "            glDeleteBuffers(1, \u0026buffer);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "697e135f9423ad705c2415a63fdf6c3e58ec4296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
