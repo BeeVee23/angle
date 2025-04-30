@@ -121,7 +121,6 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
     }
     wgpu::Device device          = contextWgpu->getDevice();
     wgpu::Queue queue            = contextWgpu->getQueue();
-    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
     wgpu::TexelCopyTextureInfo dst;
     dst.texture = mTexture;
     std::vector<wgpu::RenderPassColorAttachment> colorAttachments;
@@ -144,7 +143,12 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
                 LevelIndex wgpuLevel      = toWgpuLevel(srcUpdate.targetLevel);
                 dst.mipLevel              = wgpuLevel.get();
                 wgpu::Extent3D copyExtent = getLevelSize(wgpuLevel);
-                encoder.CopyBufferToTexture(&srcUpdate.textureData, &dst, &copyExtent);
+
+                ANGLE_TRY(contextWgpu->flush(webgpu::RenderPassClosureReason::CopyBufferToTexture));
+                contextWgpu->ensureCommandEncoderCreated();
+                wgpu::CommandEncoder &commandEncoder = contextWgpu->getCurrentCommandEncoder();
+
+                commandEncoder.CopyBufferToTexture(&srcUpdate.textureData, &dst, &copyExtent);
             }
             break;
 
@@ -196,9 +200,6 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
         frameBuffer->updateDepthStencilAttachment(CreateNewDepthStencilAttachment(
             depthValue, stencilValue, textureView, updateDepth, updateStencil));
     }
-    wgpu::CommandBuffer commandBuffer = encoder.Finish();
-    queue.Submit(1, &commandBuffer);
-    encoder = nullptr;
     currentLevelQueue->clear();
 
     return angle::Result::Continue;
@@ -239,7 +240,6 @@ angle::Result ImageHelper::stageTextureUpload(ContextWgpu *contextWgpu,
         return angle::Result::Continue;
     }
     wgpu::Device device = contextWgpu->getDevice();
-    wgpu::Queue queue   = contextWgpu->getQueue();
     gl::LevelIndex levelGL(index.getLevelIndex());
     BufferHelper bufferHelper;
     wgpu::BufferUsage usage = wgpu::BufferUsage::CopySrc | wgpu::BufferUsage::CopyDst;
@@ -478,6 +478,7 @@ void ImageHelper::appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdat
         mSubresourceQueue.resize(level.get() + 1);
     }
     mSubresourceQueue[level.get()].emplace_back(std::move(update));
+    onStateChange(angle::SubjectMessage::SubjectChanged);
 }
 
 std::vector<SubresourceUpdate> *ImageHelper::getLevelUpdates(gl::LevelIndex level)
