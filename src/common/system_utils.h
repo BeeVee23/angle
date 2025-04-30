@@ -11,6 +11,7 @@
 
 #include "common/Optional.h"
 #include "common/angleutils.h"
+#include "export.h"
 
 #include <functional>
 #include <string>
@@ -64,7 +65,7 @@ double GetCurrentProcessCpuTime();
 uint64_t GetCurrentThreadUniqueId();
 // Fast function to get thread id when performance is critical (may be recycled).
 // On Android 7-8x faster than GetCurrentThreadUniqueId().
-ThreadId GetCurrentThreadId();
+ThreadId ANGLE_EXPORT GetCurrentThreadId();
 // Returns id that does not represent a thread.
 ThreadId InvalidThreadId();
 
