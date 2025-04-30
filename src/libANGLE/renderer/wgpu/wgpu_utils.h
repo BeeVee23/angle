@@ -311,7 +311,7 @@ enum class RenderPassClosureReason
 
 struct ClearValues
 {
-    wgpu::Color clearColor;
+    WGPUColor clearColor;
     uint32_t depthSlice;
     float depthValue;
     uint32_t stencilValue;
@@ -378,20 +378,19 @@ void GenerateCaps(const wgpu::Limits &limitWgpu,
 DisplayWgpu *GetDisplay(const gl::Context *context);
 wgpu::Device GetDevice(const gl::Context *context);
 wgpu::Instance GetInstance(const gl::Context *context);
-wgpu::RenderPassColorAttachment CreateNewClearColorAttachment(wgpu::Color clearValue,
-                                                              uint32_t depthSlice,
-                                                              wgpu::TextureView textureView);
-wgpu::RenderPassDepthStencilAttachment CreateNewDepthStencilAttachment(
-    float depthClearValue,
-    uint32_t stencilClearValue,
-    wgpu::TextureView textureView,
-    bool hasDepthValue   = false,
-    bool hasStencilValue = false);
+WGPURenderPassColorAttachment CreateNewClearColorAttachment(WGPUColor clearValue,
+                                                            uint32_t depthSlice,
+                                                            TextureViewHandle textureView);
+WGPURenderPassDepthStencilAttachment CreateNewDepthStencilAttachment(float depthClearValue,
+                                                                     uint32_t stencilClearValue,
+                                                                     TextureViewHandle textureView,
+                                                                     bool hasDepthValue   = false,
+                                                                     bool hasStencilValue = false);
 
 bool IsWgpuError(wgpu::WaitStatus waitStatus);
 bool IsWgpuError(wgpu::MapAsyncStatus mapAsyncStatus);
 
-bool IsStripPrimitiveTopology(wgpu::PrimitiveTopology topology);
+bool IsStripPrimitiveTopology(WGPUPrimitiveTopology topology);
 
 // Required alignments for buffer sizes and mapping
 constexpr size_t kBufferSizeAlignment         = 4;
@@ -410,30 +409,30 @@ constexpr float kWGPUMaxLod = 32.0;
 
 namespace wgpu_gl
 {
-gl::LevelIndex getLevelIndex(webgpu::LevelIndex levelWgpu, gl::LevelIndex baseLevel);
-gl::Extents getExtents(wgpu::Extent3D wgpuExtent);
+gl::LevelIndex GetLevelIndex(webgpu::LevelIndex levelWgpu, gl::LevelIndex baseLevel);
+gl::Extents GetExtents(WGPUExtent3D wgpuExtent);
 }  // namespace wgpu_gl
 
 namespace gl_wgpu
 {
 webgpu::LevelIndex getLevelIndex(gl::LevelIndex levelGl, gl::LevelIndex baseLevel);
-wgpu::TextureViewDimension GetWgpuTextureViewDimension(gl::TextureType textureType);
-wgpu::TextureDimension GetWgpuTextureDimension(gl::TextureType glTextureType);
-wgpu::Extent3D getExtent3D(const gl::Extents &glExtent);
+WGPUTextureViewDimension GetWgpuTextureViewDimension(gl::TextureType textureType);
+WGPUTextureDimension GetWgpuTextureDimension(gl::TextureType glTextureType);
+WGPUExtent3D GetExtent3D(const gl::Extents &glExtent);
 
-wgpu::PrimitiveTopology GetPrimitiveTopology(gl::PrimitiveMode mode);
+WGPUPrimitiveTopology GetPrimitiveTopology(gl::PrimitiveMode mode);
 
-wgpu::IndexFormat GetIndexFormat(gl::DrawElementsType drawElementsTYpe);
-wgpu::FrontFace GetFrontFace(GLenum frontFace);
-wgpu::CullMode GetCullMode(gl::CullFaceMode mode, bool cullFaceEnabled);
-wgpu::ColorWriteMask GetColorWriteMask(bool r, bool g, bool b, bool a);
+WGPUIndexFormat GetIndexFormat(gl::DrawElementsType drawElementsTYpe);
+WGPUFrontFace GetFrontFace(GLenum frontFace);
+WGPUCullMode GetCullMode(gl::CullFaceMode mode, bool cullFaceEnabled);
+WGPUColorWriteMask GetColorWriteMask(bool r, bool g, bool b, bool a);
 
-wgpu::BlendFactor GetBlendFactor(gl::BlendFactorType blendFactor);
-wgpu::BlendOperation GetBlendEquation(gl::BlendEquationType blendEquation);
+WGPUBlendFactor GetBlendFactor(gl::BlendFactorType blendFactor);
+WGPUBlendOperation GetBlendEquation(gl::BlendEquationType blendEquation);
 
-wgpu::CompareFunction GetCompareFunc(const GLenum glCompareFunc, bool testEnabled);
+WGPUCompareFunction GetCompareFunc(const GLenum glCompareFunc, bool testEnabled);
 wgpu::TextureSampleType GetTextureSampleType(gl::SamplerFormat samplerFormat);
-wgpu::StencilOperation getStencilOp(const GLenum glStencilOp);
+WGPUStencilOperation GetStencilOp(const GLenum glStencilOp);
 wgpu::FilterMode GetFilter(const GLenum filter);
 wgpu::MipmapFilterMode GetSamplerMipmapMode(const GLenum filter);
 wgpu::AddressMode GetSamplerAddressMode(const GLenum wrap);

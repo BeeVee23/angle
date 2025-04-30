@@ -144,7 +144,7 @@ angle::Result ContextWgpu::flush(webgpu::RenderPassClosureReason closureReason)
     return angle::Result::Continue;
 }
 
-void ContextWgpu::setColorAttachmentFormat(size_t colorIndex, wgpu::TextureFormat format)
+void ContextWgpu::setColorAttachmentFormat(size_t colorIndex, WGPUTextureFormat format)
 {
     if (mRenderPipelineDesc.setColorAttachmentFormat(colorIndex, format))
     {
@@ -152,8 +152,7 @@ void ContextWgpu::setColorAttachmentFormat(size_t colorIndex, wgpu::TextureForma
     }
 }
 
-void ContextWgpu::setColorAttachmentFormats(
-    const gl::DrawBuffersArray<wgpu::TextureFormat> &formats)
+void ContextWgpu::setColorAttachmentFormats(const gl::DrawBuffersArray<WGPUTextureFormat> &formats)
 {
     for (size_t i = 0; i < formats.size(); i++)
     {
@@ -161,7 +160,7 @@ void ContextWgpu::setColorAttachmentFormats(
     }
 }
 
-void ContextWgpu::setDepthStencilFormat(wgpu::TextureFormat format)
+void ContextWgpu::setDepthStencilFormat(WGPUTextureFormat format)
 {
     if (mRenderPipelineDesc.setDepthStencilAttachmentFormat(format))
     {
@@ -743,12 +742,12 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                 break;
             case gl::state::DIRTY_BIT_STENCIL_OPS_FRONT:
             {
-                wgpu::StencilOperation failOp =
-                    gl_wgpu::getStencilOp(glState.getDepthStencilState().stencilFail);
-                wgpu::StencilOperation depthFailOp =
-                    gl_wgpu::getStencilOp(glState.getDepthStencilState().stencilPassDepthFail);
-                wgpu::StencilOperation passOp =
-                    gl_wgpu::getStencilOp(glState.getDepthStencilState().stencilPassDepthPass);
+                WGPUStencilOperation failOp =
+                    gl_wgpu::GetStencilOp(glState.getDepthStencilState().stencilFail);
+                WGPUStencilOperation depthFailOp =
+                    gl_wgpu::GetStencilOp(glState.getDepthStencilState().stencilPassDepthFail);
+                WGPUStencilOperation passOp =
+                    gl_wgpu::GetStencilOp(glState.getDepthStencilState().stencilPassDepthPass);
                 if (mRenderPipelineDesc.setStencilFrontOps(failOp, depthFailOp, passOp))
                 {
                     invalidateCurrentRenderPipeline();
@@ -757,12 +756,12 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
             break;
             case gl::state::DIRTY_BIT_STENCIL_OPS_BACK:
             {
-                wgpu::StencilOperation failOp =
-                    gl_wgpu::getStencilOp(glState.getDepthStencilState().stencilBackFail);
-                wgpu::StencilOperation depthFailOp =
-                    gl_wgpu::getStencilOp(glState.getDepthStencilState().stencilBackPassDepthFail);
-                wgpu::StencilOperation passOp =
-                    gl_wgpu::getStencilOp(glState.getDepthStencilState().stencilBackPassDepthPass);
+                WGPUStencilOperation failOp =
+                    gl_wgpu::GetStencilOp(glState.getDepthStencilState().stencilBackFail);
+                WGPUStencilOperation depthFailOp =
+                    gl_wgpu::GetStencilOp(glState.getDepthStencilState().stencilBackPassDepthFail);
+                WGPUStencilOperation passOp =
+                    gl_wgpu::GetStencilOp(glState.getDepthStencilState().stencilBackPassDepthPass);
                 if (mRenderPipelineDesc.setStencilBackOps(failOp, depthFailOp, passOp))
                 {
                     invalidateCurrentRenderPipeline();
@@ -1080,11 +1079,12 @@ void ContextWgpu::handleError(GLenum errorCode,
     mErrors->handleError(errorCode, errorStream.str().c_str(), file, function, line);
 }
 
-angle::Result ContextWgpu::startRenderPass(const wgpu::RenderPassDescriptor &desc)
+angle::Result ContextWgpu::startRenderPass(const WGPURenderPassDescriptor &desc)
 {
     ensureCommandEncoderCreated();
 
-    mCurrentRenderPass = mCurrentCommandEncoder.BeginRenderPass(&desc);
+    mCurrentRenderPass = wgpu::RenderPassEncoder::Acquire(
+        wgpuCommandEncoderBeginRenderPass(mCurrentCommandEncoder.Get(), &desc));
     mDirtyBits |= mNewRenderPassDirtyBits;
 
     return angle::Result::Continue;
@@ -1250,9 +1250,9 @@ angle::Result ContextWgpu::handleDirtyRenderPipelineDesc(DirtyBits::Iterator *di
     ProgramExecutableWgpu *executable = webgpu::GetImpl(mState.getProgramExecutable());
     ASSERT(executable);
 
-    wgpu::RenderPipeline previousPipeline = std::move(mCurrentGraphicsPipeline);
+    webgpu::RenderPipelineHandle previousPipeline = std::move(mCurrentGraphicsPipeline);
     ANGLE_TRY(executable->getRenderPipeline(this, mRenderPipelineDesc, &mCurrentGraphicsPipeline));
-    if (mCurrentGraphicsPipeline.Get() != previousPipeline.Get())
+    if (mCurrentGraphicsPipeline != previousPipeline)
     {
         dirtyBitsIterator->setLaterBit(DIRTY_BIT_RENDER_PIPELINE_BINDING);
     }
