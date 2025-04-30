@@ -1396,6 +1396,11 @@ config("library_name_config") {
 
 # This config controls export definitions on ANGLE API calls.
 config("angle_static_config") {
+  if (!is_win) {
+    # Visibility doesn't matter if we're building statically, and the compiler
+    # may complain if things are hidden.
+    cflags_cc = [ "-fvisibility=default" ]
+  }
   defines = [
     "ANGLE_EXPORT=",
     "ANGLE_STATIC=1",
