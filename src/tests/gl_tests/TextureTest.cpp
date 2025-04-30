@@ -2385,15 +2385,15 @@ TEST_P(TextureCubeTest, CubeMapBug2)
                 gl_FragColor += textureCube(texCube, cubecoord) + texture2D(tex2DUnused, texcoord);
             })";
     ANGLE_GL_PROGRAM(cubeMapBug2Program, vertexShaderSource, fragmentShaderSource);
-    glActiveTexture(GL_TEXTURE3);
-    glBindTexture(GL_TEXTURE_2D, mTexture2D);
     glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, mTexture2D);
+    glActiveTexture(GL_TEXTURE3);
     glBindTexture(GL_TEXTURE_CUBE_MAP, mTextureCube);
     EXPECT_GL_ERROR(GL_NO_ERROR);
 
     glUseProgram(cubeMapBug2Program);
-    glUniform1i(mTexture2DUniformLocation, 3);
-    glUniform1i(mTextureCubeUniformLocation, 0);
+    glUniform1i(glGetUniformLocation(cubeMapBug2Program, "tex2D"), 0);
+    glUniform1i(glGetUniformLocation(cubeMapBug2Program, "texCube"), 3);
     drawQuad(cubeMapBug2Program, "position", 0.5f);
     EXPECT_GL_NO_ERROR();
 }
