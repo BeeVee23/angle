@@ -50,6 +50,24 @@
       "message": "What does this mean, would the users of ANGLE now see this function exported by ANGLE and be able to call it? I don\u0027t believe we should let that happen.",
       "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "161b3784_0188235f",
+        "filename": "src/common/system_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3481761
+      },
+      "writtenOn": "2025-04-30T20:09:37Z",
+      "side": 1,
+      "message": "I think so. The problem is that if it\u0027s not exposed, and multiple copies of the angle component are loaded, the dynamic linker won\u0027t know to dedup the function between the components, so the thread_local variable inside the function will be duplicated, so the same thread will return different IDs depending on which component it\u0027s called from.",
+      "parentUuid": "f9e856ce_ff106410",
+      "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
