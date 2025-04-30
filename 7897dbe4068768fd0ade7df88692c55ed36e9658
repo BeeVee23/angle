@@ -34,6 +34,46 @@
       "parentUuid": "478a1bfd_8921f45f",
       "revId": "7897dbe4068768fd0ade7df88692c55ed36e9658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5fbfa7e_2a64d764",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:16:13Z",
+      "side": 1,
+      "message": "nit: `!x ? false : true` is just `x`:\n\n```suggestion\n                    return context-\u003egetExtensions().textureNorm16EXT;\n```",
+      "range": {
+        "startLine": 3483,
+        "startChar": 0,
+        "endLine": 3487,
+        "endChar": 32
+      },
+      "revId": "7897dbe4068768fd0ade7df88692c55ed36e9658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8142bb_1be07a73",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 16468,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:16:13Z",
+      "side": 1,
+      "message": "Missing check for ETC extension is likely the reason for the failure on the Linux and windows bots.\n\nDo you think you could add a similar test with a different compressed format so that the other GPUs would also run the test? That would be build more confidence that all paths that implement the copy in the backend are correct.",
+      "revId": "7897dbe4068768fd0ade7df88692c55ed36e9658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
