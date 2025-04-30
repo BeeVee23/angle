@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0088f533_2fe12584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-04-30T23:09:26Z",
+      "side": 1,
+      "message": "Geoff, Alexey - would one of you be able to help me flesh out this test so it can actually do a draw? It doesn\u0027t trigger the bug in the D3D11 backend as is - commenting out the earlier bug fix, the test passes.",
+      "revId": "7d8f96756c04de5e231e618d1a896f1b6ff4c9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
