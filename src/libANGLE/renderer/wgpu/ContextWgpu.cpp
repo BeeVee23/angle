@@ -14,6 +14,7 @@
 
 #include "compiler/translator/wgsl/OutputUniformBlocks.h"
 #include "libANGLE/Context.h"
+#include "libANGLE/Error.h"
 #include "libANGLE/renderer/OverlayImpl.h"
 #include "libANGLE/renderer/wgpu/BufferWgpu.h"
 #include "libANGLE/renderer/wgpu/CompilerWgpu.h"
@@ -74,6 +75,7 @@ ContextWgpu::ContextWgpu(const gl::State &state, gl::ErrorSet *errorSet, Display
         DIRTY_BIT_BLEND_CONSTANT,
         DIRTY_BIT_VERTEX_BUFFERS,
         DIRTY_BIT_INDEX_BUFFER,
+        DIRTY_BIT_DRIVER_UNIFORMS,
         DIRTY_BIT_BIND_GROUPS,
     };
 }
@@ -180,6 +182,11 @@ void ContextWgpu::invalidateCurrentTextures()
     ProgramExecutableWgpu *executableWgpu = webgpu::GetImpl(mState.getProgramExecutable());
     executableWgpu->markSamplerBindingsDirty();
     mDirtyBits.set(DIRTY_BIT_BIND_GROUPS);
+}
+
+void ContextWgpu::invalidateDriverUniforms()
+{
+    mDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
 }
 
 void ContextWgpu::ensureCommandEncoderCreated()
@@ -1182,6 +1189,9 @@ angle::Result ContextWgpu::setupDraw(const gl::Context *context,
                         reAddDirtyIndexBufferBit = true;
                     }
                     break;
+                case DIRTY_BIT_DRIVER_UNIFORMS:
+                    ANGLE_TRY(handleDirtyDriverUniforms());
+                    break;
                 case DIRTY_BIT_BIND_GROUPS:
                     ANGLE_TRY(handleDirtyBindGroups(&dirtyBitIter));
                     break;
@@ -1265,6 +1275,10 @@ angle::Result ContextWgpu::handleDirtyViewport(DirtyBits::Iterator *dirtyBitsIte
     ASSERT(mCurrentGraphicsPipeline);
     mCommandBuffer.setViewport(clampedViewport.x, clampedViewport.y, clampedViewport.width,
                                clampedViewport.height, depthMin, depthMax);
+
+    // Driver uniforms include the viewport, which has now changed.
+    invalidateDriverUniforms();
+
     return angle::Result::Continue;
 }
 
@@ -1374,8 +1388,119 @@ angle::Result ContextWgpu::handleDirtyBindGroups(DirtyBits::Iterator *dirtyBitsI
 
     wgpu::BindGroup samplerAndTextureBindGroup;
     ANGLE_TRY(executableWgpu->getSamplerAndTextureBindGroup(this, &samplerAndTextureBindGroup));
-    // TODO(anglebug.com/376553328): need to set up every bind group here.
     mCommandBuffer.setBindGroup(sh::kTextureAndSamplerBindGroup, samplerAndTextureBindGroup);
+
+    wgpu::BindGroup driverUniformBindGroup;
+    ANGLE_TRY(createDriverUniformBindGroup());
+    mCommandBuffer.setBindGroup(sh::kDriverUniformBindGroup, mDriverUniformsBindGroup);
+
+    return angle::Result::Continue;
+}
+
+angle::Result ContextWgpu::handleDirtyDriverUniforms()
+{
+    // TODO(anglebug.com/376553328): for now this has to edit the bind groups since we created a new
+    // buffer.
+    mDriverUniformsBindGroup = nullptr;
+    mDirtyBits.set(DIRTY_BIT_BIND_GROUPS);
+
+    mDriverUniforms.depthRange[0] = mState.getNearPlane();
+    mDriverUniforms.depthRange[1] = mState.getFarPlane();
+
+    FramebufferWgpu *drawFramebufferWgpu = webgpu::GetImpl(mState.getDrawFramebuffer());
+
+    mDriverUniforms.renderArea = drawFramebufferWgpu->getState().getDimensions().height << 16 |
+                                 drawFramebufferWgpu->getState().getDimensions().width;
+
+    const float flipX      = 1.0;
+    const float flipY      = 1.0f;
+    mDriverUniforms.flipXY = gl::PackSnorm4x8(
+        flipX, flipY, flipX, mState.getClipOrigin() == gl::ClipOrigin::LowerLeft ? -flipY : flipY);
+
+    // gl_ClipDistance
+    const uint32_t enabledClipDistances = mState.getEnabledClipDistances().bits();
+    ASSERT((enabledClipDistances & ~sh::vk::kDriverUniformsMiscEnabledClipPlanesMask) == 0);
+
+    // GL_CLIP_DEPTH_MODE_EXT
+    const uint32_t transformDepth = !mState.isClipDepthModeZeroToOne();
+    ASSERT((transformDepth & ~sh::vk::kDriverUniformsMiscTransformDepthMask) == 0);
+
+    // GL_SAMPLE_ALPHA_TO_COVERAGE
+    const uint32_t alphaToCoverage = mState.isSampleAlphaToCoverageEnabled();
+    ASSERT((alphaToCoverage & ~sh::vk::kDriverUniformsMiscAlphaToCoverageMask) == 0);
+
+    mDriverUniforms.misc =
+        (enabledClipDistances << sh::vk::kDriverUniformsMiscEnabledClipPlanesOffset) |
+        (transformDepth << sh::vk::kDriverUniformsMiscTransformDepthOffset) |
+        (alphaToCoverage << sh::vk::kDriverUniformsMiscAlphaToCoverageOffset);
+
+    return angle::Result::Continue;
+}
+
+wgpu::BindGroupLayout ContextWgpu::createDriverUniformBindGroupLayout()
+{
+    if (mDriverUniformsBindGroupLayout)
+    {
+        return mDriverUniformsBindGroupLayout;
+    }
+
+    // Add the driver uniform block to the third bind group.
+    wgpu::BindGroupLayoutEntry driverUniformBindGroupEntry;
+    driverUniformBindGroupEntry.visibility =
+        wgpu::ShaderStage::Vertex | wgpu::ShaderStage::Fragment;
+    driverUniformBindGroupEntry.binding               = sh::kDriverUniformBlockBinding;
+    driverUniformBindGroupEntry.buffer.type           = wgpu::BufferBindingType::Uniform;
+    driverUniformBindGroupEntry.buffer.minBindingSize = kDriverUniformSize;
+
+    // Create a bind group layout with these entries.
+    wgpu::BindGroupLayoutDescriptor driverUniformsBindGroupLayoutDesc{};
+    driverUniformsBindGroupLayoutDesc.entryCount = 1;
+    driverUniformsBindGroupLayoutDesc.entries    = &driverUniformBindGroupEntry;
+    mDriverUniformsBindGroupLayout =
+        getDevice().CreateBindGroupLayout(&driverUniformsBindGroupLayoutDesc);
+
+    return mDriverUniformsBindGroupLayout;
+}
+
+angle::Result ContextWgpu::createDriverUniformBindGroup()
+{
+    if (mDriverUniformsBindGroup)
+    {
+        // If driver uniforms were invalidated, handleDirtyDriverUniforms() would've invalidated the
+        // `mDriverUniformsBindGroup`.
+        return angle::Result::Continue;
+    }
+
+    wgpu::BindGroupEntry bindGroupEntry;
+
+    // TODO(anglebug.com/376553328): this creates an entire new buffer every time a single
+    // driver uniform changes, and the old ones are just garbage collected. This should be
+    // optimized, and the same cached bind group can then be used every time.
+    webgpu::BufferHelper driverUniformBuffer;
+
+    ANGLE_TRY(driverUniformBuffer.initBuffer(
+        getDevice(), sizeof(DriverUniforms),
+        wgpu::BufferUsage::Uniform | wgpu::BufferUsage::CopyDst, webgpu::MapAtCreation::Yes));
+
+    ASSERT(driverUniformBuffer.valid());
+
+    uint8_t *bufferData = driverUniformBuffer.getMapWritePointer(0, sizeof(DriverUniforms));
+    memcpy(bufferData, &mDriverUniforms, sizeof(DriverUniforms));
+
+    ANGLE_TRY(driverUniformBuffer.unmap());
+
+    bindGroupEntry.binding = sh::kDriverUniformBlockBinding;
+    bindGroupEntry.buffer  = driverUniformBuffer.getBuffer();
+    bindGroupEntry.offset  = 0;
+    bindGroupEntry.size    = sizeof(DriverUniforms);
+
+    // A bind group contains one or multiple bindings
+    wgpu::BindGroupDescriptor bindGroupDesc{};
+    bindGroupDesc.layout = mDriverUniformsBindGroupLayout;
+    // There must be as many bindings as declared in the layout!
+    bindGroupDesc.entryCount = 1;
+    bindGroupDesc.entries    = &bindGroupEntry;
+    mDriverUniformsBindGroup = getDevice().CreateBindGroup(&bindGroupDesc);
 
     return angle::Result::Continue;
 }
