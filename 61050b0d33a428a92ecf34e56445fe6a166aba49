@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dfe74e9_9ddd662a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 7938,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:43:38Z",
+      "side": 1,
+      "message": "Feel free to add an ASSERT with a helper inside that goes over the barriers and checks whatever you need.",
+      "revId": "61050b0d33a428a92ecf34e56445fe6a166aba49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87df3052_887ab7e4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 7940,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:43:38Z",
+      "side": 1,
+      "message": "newLayout can never be undefined.",
+      "range": {
+        "startLine": 7940,
+        "startChar": 12,
+        "endLine": 7940,
+        "endChar": 47
+      },
+      "revId": "61050b0d33a428a92ecf34e56445fe6a166aba49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e7445e_d4d2bef4",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2833,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:43:38Z",
+      "side": 1,
+      "message": "You could perhaps put a variation of this in the perf counter tests. I don\u0027t recall if there\u0027s a direct way to count outside render pass command buffers, but at least one way to ensure outside-RP commands aren\u0027t being flushed is to:\n\n* Start a render pass\n* Create 50 textures with an upload to each\n* Make sure render pass is still open.\n\nWe have this limit of 15 outside-RP command buffers before we\u0027re forced to break the render pass (due to some command buffer serial assignment logic).",
+      "revId": "61050b0d33a428a92ecf34e56445fe6a166aba49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
