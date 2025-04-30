@@ -92,6 +92,24 @@
       "parentUuid": "bf8142bb_1be07a73",
       "revId": "7897dbe4068768fd0ade7df88692c55ed36e9658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f74510b_56a17c82",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 16468,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:25:39Z",
+      "side": 1,
+      "message": "Ah, I should have checked the logs first; yes it\u0027s hitting this unimplemented path: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_helpers.cpp;l\u003d8637;drc\u003d6f9f343a2493a4d1778297f2c127a19110a524dc\n\nWe\u0027ve hit this before with ASTC. Ok all good, please just file a bug and suppress.",
+      "parentUuid": "571712c6_d8d5cadb",
+      "revId": "7897dbe4068768fd0ade7df88692c55ed36e9658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
