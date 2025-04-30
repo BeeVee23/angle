@@ -74,6 +74,24 @@
       "message": "Missing check for ETC extension is likely the reason for the failure on the Linux and windows bots.\n\nDo you think you could add a similar test with a different compressed format so that the other GPUs would also run the test? That would be build more confidence that all paths that implement the copy in the backend are correct.",
       "revId": "7897dbe4068768fd0ade7df88692c55ed36e9658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "571712c6_d8d5cadb",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 16468,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-04-30T13:20:58Z",
+      "side": 1,
+      "message": "All ETC formats are core in ES 3.x, ANGLE emulates them when the driver does not have hardware support. Intel Vulkan drivers do support them (and pass the test) so it might be an ANGLE bug.",
+      "parentUuid": "bf8142bb_1be07a73",
+      "revId": "7897dbe4068768fd0ade7df88692c55ed36e9658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
