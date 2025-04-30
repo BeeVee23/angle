@@ -16,6 +16,24 @@
       "message": "No need for `ifdef`, ASSERT already compiles out automatically",
       "revId": "a6588dd5bce051cd783dcace3d05569b9e97c7ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1969c7eb_cb624b15",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-04-30T01:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "578da093_8b5e9727",
+      "revId": "a6588dd5bce051cd783dcace3d05569b9e97c7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
