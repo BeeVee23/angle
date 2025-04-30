@@ -16,6 +16,24 @@
       "message": "Should it be `GL_RGBA16_SNORM_EXT`?",
       "revId": "b359cd5bc42d48f378ff21ba9f4bc3d35cabe6cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0087bbb9_02a96605",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3482,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-30T07:33:51Z",
+      "side": 1,
+      "message": "Yes, you are right. Thank you!",
+      "parentUuid": "113d0456_449f8a8e",
+      "revId": "b359cd5bc42d48f378ff21ba9f4bc3d35cabe6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
