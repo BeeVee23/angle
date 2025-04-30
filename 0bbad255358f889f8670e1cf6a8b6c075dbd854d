@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "959a721a_8295dfe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:58:08Z",
+      "side": 1,
+      "message": "Thank you for the test, I just have styling nits",
+      "revId": "0bbad255358f889f8670e1cf6a8b6c075dbd854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e04503_21facd93",
+        "filename": "src/tests/gl_tests/ProgramInterfaceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:58:08Z",
+      "side": 1,
+      "message": "```suggestion\n    constexpr uint32_t kInterfaceCount \u003d 2;\n```",
+      "revId": "0bbad255358f889f8670e1cf6a8b6c075dbd854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b745e4_505c9d13",
+        "filename": "src/tests/gl_tests/ProgramInterfaceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:58:08Z",
+      "side": 1,
+      "message": "```suggestion\n    struct InterfaceProperties\n    {\n        uint32_t programIndex;\n        GLenum iface;\n        const GLchar *resourceName;\n    };\n    constexpr InterfaceProperties kInterfaceProps[kInterfaceCount] \u003d {{programTCS, GL_PROGRAM_OUTPUT, \"tt[0][0]\"},\n                                                      {programTES, GL_PROGRAM_INPUT, \"tt[0][0]\"}};\n```",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 98
+      },
+      "revId": "0bbad255358f889f8670e1cf6a8b6c075dbd854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dadf83_eba80d21",
+        "filename": "src/tests/gl_tests/ProgramInterfaceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:58:08Z",
+      "side": 1,
+      "message": "```suggestion\n    constexpr GLsizei kPropCount              \u003d 3;\n```",
+      "revId": "0bbad255358f889f8670e1cf6a8b6c075dbd854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee6da3f_39b2c693",
+        "filename": "src/tests/gl_tests/ProgramInterfaceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:58:08Z",
+      "side": 1,
+      "message": "```suggestion\n    constexpr GLenum kResourceProps[kPropCount] \u003d {GL_NAME_LENGTH, GL_TYPE, GL_ARRAY_SIZE};\n```",
+      "revId": "0bbad255358f889f8670e1cf6a8b6c075dbd854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd56cd42_937dbb90",
+        "filename": "src/tests/gl_tests/ProgramInterfaceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:58:08Z",
+      "side": 1,
+      "message": "```suggestion\n    constexpr GLsizei kBufferSize             \u003d 150;\n```",
+      "revId": "0bbad255358f889f8670e1cf6a8b6c075dbd854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb6d546_a86c1ddc",
+        "filename": "src/tests/gl_tests/ProgramInterfaceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:58:08Z",
+      "side": 1,
+      "message": "```suggestion\n                glGetProgramResourceiv(program, programInterface, resourceIndex, kPropCount,\n                                       resourceProps, kBufferSize, \u0026length,\n                                       resourceResults);\n```",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 56
+      },
+      "revId": "0bbad255358f889f8670e1cf6a8b6c075dbd854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe643a5_09e69c70",
+        "filename": "src/tests/gl_tests/ProgramInterfaceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:58:08Z",
+      "side": 1,
+      "message": "```suggestion\n        ASSERT_TRUE(resourceFound);\n```",
+      "revId": "0bbad255358f889f8670e1cf6a8b6c075dbd854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
