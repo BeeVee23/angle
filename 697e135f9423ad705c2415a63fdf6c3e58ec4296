@@ -194,6 +194,30 @@
       },
       "revId": "697e135f9423ad705c2415a63fdf6c3e58ec4296",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611fe691_214bc92c",
+        "filename": "src/tests/gl_tests/ExternalBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2025-04-30T23:37:09Z",
+      "side": 1,
+      "message": "Ohh didn\u0027t realize that we have reset() function as well. I think buffer.reset() is better.",
+      "parentUuid": "290b9551_94646597",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 16
+      },
+      "revId": "697e135f9423ad705c2415a63fdf6c3e58ec4296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
