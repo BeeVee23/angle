@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77702379_9567a4a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:50:47Z",
+      "side": 1,
+      "message": "LGTM with a couple nits + moving the test!",
+      "revId": "dcf1eb05c19ea43e9acaef3be3e2beb260e031d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26046e7c_070e40b1",
+        "filename": "src/libANGLE/renderer/gl/StateManagerGL.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:50:47Z",
+      "side": 1,
+      "message": "nit: I would add the `float value, bool invert` parameters to this and have it assign `mSampleCoverageValue` and `mSampleCoverageInvert` (copying the body of the if from setSampleCoverage)",
+      "revId": "dcf1eb05c19ea43e9acaef3be3e2beb260e031d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cca646f2_a78a158e",
@@ -49,6 +83,24 @@
       "side": 1,
       "message": "That may depend on the specifics of the Adreno bug.",
       "parentUuid": "cca646f2_a78a158e",
+      "revId": "dcf1eb05c19ea43e9acaef3be3e2beb260e031d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8eaf38_8a3ac50d",
+        "filename": "src/libANGLE/renderer/gl/StateManagerGL.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:50:47Z",
+      "side": 1,
+      "message": "Yea sounds like that would depend on the specifics of the bug. I would at least assume that this bug does not show up in the default case where the state has never changed though. What about a `mSampleCoverageEverChanged` and only do the workaround when that\u0027s happened?",
+      "parentUuid": "fd24371c_da226840",
       "revId": "dcf1eb05c19ea43e9acaef3be3e2beb260e031d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
