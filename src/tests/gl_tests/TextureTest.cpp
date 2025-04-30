@@ -2360,8 +2360,8 @@ TEST_P(TextureCubeTest, CubeMapBug2)
 {
     const char *vertexShaderSource   = getVertexShaderSource();
     const char *fragmentShaderSource = R"(precision highp float;
-            uniform sampler2D tex2D;
             uniform sampler2D tex2DUnused;
+            uniform sampler2D tex2D;
             uniform samplerCube texCube;
             uniform int cubeFace;
             varying vec2 texcoord;
@@ -2392,8 +2392,8 @@ TEST_P(TextureCubeTest, CubeMapBug2)
     EXPECT_GL_ERROR(GL_NO_ERROR);
 
     glUseProgram(cubeMapBug2Program);
-    glUniform1i(mTexture2DUniformLocation, 3);
-    glUniform1i(mTextureCubeUniformLocation, 0);
+    glUniform1i(glGetUniformLocation(cubeMapBug2Program, "tex2D"), 3);
+    glUniform1i(glGetUniformLocation(cubeMapBug2Program, "texCube"), 0);
     drawQuad(cubeMapBug2Program, "position", 0.5f);
     EXPECT_GL_NO_ERROR();
 }
