@@ -250,6 +250,24 @@
       "parentUuid": "9011dc73_12713687",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada60cf4_a630a4cc",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-04-30T00:31:39Z",
+      "side": 1,
+      "message": "Thank you. I checked this test https://chromium-review.googlesource.com/c/angle/angle/+/6496294 is failing on all platform / backends.\n\nI also hacked a dEQP test, which replicates https://chromium-review.googlesource.com/c/angle/angle/+/6496294, and ran on ARM (Pixel 8), the test also throws `GL_INVALID_OPERATION`. It makes me think it is fine to have samplers not assigned value by glUniform1i, but having different types of samplers not assigned values by glUniform1i will generate `GL_INVALID_OPERATION`, due to this statement in spec: \"It is not allowed to have variables of different sampler types pointing to\nthe same texture image unit within a program object.\"\n\nI need more time to verify. On your end, we would be appreciate if you can verify that in the trace where this problem was found,\n\n1) There was a non-default texture bind to GL_TEXTURE0, while the shader program has unsigned sampler uniforms.\n\n2) If 1) is true, whether the non-default texture bound to GL_TEXTURE0 is the same type of the unsigned sampler uniforms. \n\nThank you so much.",
+      "parentUuid": "478626eb_4acf69e2",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
