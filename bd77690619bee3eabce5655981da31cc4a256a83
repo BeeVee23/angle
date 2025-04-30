@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa061dbb_f0e85499",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:43:08Z",
+      "side": 1,
+      "message": "It looks like the driver uniforms only include the depth range, how about calling this in the handling of `gl::state::DIRTY_BIT_DEPTH_RANGE` instead?",
+      "range": {
+        "startLine": 1277,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "73765d80_23657675",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+              "range": {
+                "startLine": 612,
+                "startChar": 0,
+                "endLine": 612,
+                "endChar": 0
+              },
+              "replacement": "                // Driver uniforms include the depth range, which has now changed.\n                invalidateDriverUniforms();\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+              "range": {
+                "startLine": 1278,
+                "startChar": 0,
+                "endLine": 1281,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "246927c7_ddcfcb03",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:43:08Z",
+      "side": 1,
+      "message": "This should pass in a `DirtyBits::Iterator *dirtyBitsIterator` like the other `handle...` functions and Use that to trigger set the `DIRTY_BIT_BIND_GROUPS`. The dirty bits iterators copy the bits so `DIRTY_BIT_BIND_GROUPS` wont be picked up in the current iteration.",
+      "range": {
+        "startLine": 1399,
+        "startChar": 27,
+        "endLine": 1399,
+        "endChar": 54
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a397e6d_229f12fc",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:43:08Z",
+      "side": 1,
+      "message": "The driver uniforms struct is small and the cost of making a new buffer, uploading the data and dirtying the bind group is high. How about creating a DriverUniforms on the stack here, initializing it and then memcmp it to mDriverUniforms before setting the dirty bits.\n\nI suggest adding the DriverUniforms webgpu::BufferHelper as a member of Context and have this function:\n - Ensure the buffer has the latest data.\n - Create the mDriverUniformsBindGroup\n - Set DIRTY_BIT_BIND_GROUPS if the data/bind group got updated.\n \n(essentially combining this function with createDriverUniformBindGroup)",
+      "range": {
+        "startLine": 1406,
+        "startChar": 4,
+        "endLine": 1406,
+        "endChar": 19
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b854514_28c4a17f",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:43:08Z",
+      "side": 1,
+      "message": "Covered in another comment but this is invalidated by `gl::state::DIRTY_BIT_DEPTH_RANGE`",
+      "range": {
+        "startLine": 1407,
+        "startChar": 43,
+        "endLine": 1407,
+        "endChar": 54
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71eed405_21a7edc8",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:43:08Z",
+      "side": 1,
+      "message": "The framebuffer size can change as a result of: `gl::state::DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING` or `ContextWgpu::onFramebufferChange` being called.",
+      "range": {
+        "startLine": 1409,
+        "startChar": 0,
+        "endLine": 1412,
+        "endChar": 87
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ee6d55_482ecb18",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:43:08Z",
+      "side": 1,
+      "message": "Invalidates in the `gl::state::EXTENDED_DIRTY_BIT_CLIP_CONTROL` handler.",
+      "range": {
+        "startLine": 1417,
+        "startChar": 36,
+        "endLine": 1417,
+        "endChar": 49
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c45a984_340a4af8",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:43:08Z",
+      "side": 1,
+      "message": "Invalidates in the `gl::state::state::EXTENDED_DIRTY_BIT_CLIP_DISTANCES` handler.",
+      "range": {
+        "startLine": 1420,
+        "startChar": 49,
+        "endLine": 1420,
+        "endChar": 72
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4257ffb8_914dc3fb",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:43:08Z",
+      "side": 1,
+      "message": "`gl::state::EXTENDED_DIRTY_BIT_CLIP_CONTROL` for this one too.",
+      "range": {
+        "startLine": 1424,
+        "startChar": 44,
+        "endLine": 1424,
+        "endChar": 68
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6319a418_a6dc8f6f",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:43:08Z",
+      "side": 1,
+      "message": "Invalidates in the `gl::state::DIRTY_BIT_SAMPLE_ALPHA_TO_COVERAGE_ENABLED` handler",
+      "range": {
+        "startLine": 1428,
+        "startChar": 44,
+        "endLine": 1428,
+        "endChar": 74
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6c816e_16809584",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-04-30T14:43:08Z",
+      "side": 1,
+      "message": "I think there\u0027s no need to do this lazily. It could be created in ContextWgpu::initialize with a getter for it on the context.",
+      "range": {
+        "startLine": 1441,
+        "startChar": 0,
+        "endLine": 1444,
+        "endChar": 5
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
