@@ -16,6 +16,46 @@
       "message": "Thanks!",
       "revId": "f7b227737241d80b2d13498940d3c5b77cf99120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68b1507_a867e07a",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:30:15Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "f7b227737241d80b2d13498940d3c5b77cf99120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a70a741e_af96c917",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5901,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:30:15Z",
+      "side": 1,
+      "message": "Suggest leaving speculation out of the comment\n\n```suggestion\n    // To avoid memory bloating due to using pipeline caches per program, the pipeline cache in the\n    // renderer can be used.\n```",
+      "range": {
+        "startLine": 5898,
+        "startChar": 0,
+        "endLine": 5901,
+        "endChar": 18
+      },
+      "revId": "f7b227737241d80b2d13498940d3c5b77cf99120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
