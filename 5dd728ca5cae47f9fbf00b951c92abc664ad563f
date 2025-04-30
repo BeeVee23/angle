@@ -16,6 +16,24 @@
       "message": "Ah, I don\u0027t have a permission to submit. Can you submit?",
       "revId": "5dd728ca5cae47f9fbf00b951c92abc664ad563f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0599c77_30b5699c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-04-30T01:50:52Z",
+      "side": 1,
+      "message": "Didn\u0027t pass presubmit... Fixed the CL description. Please submit again.",
+      "parentUuid": "7c1399d2_fa57a5d5",
+      "revId": "5dd728ca5cae47f9fbf00b951c92abc664ad563f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
