@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478a1bfd_8921f45f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-04-30T08:46:14Z",
+      "side": 1,
+      "message": "This test only fails on NV GPU. It seems that copying between GL_COMPRESSED_RGB8_ETC2 and GL_RGBA16_EXT images is not supported.",
+      "revId": "7897dbe4068768fd0ade7df88692c55ed36e9658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
