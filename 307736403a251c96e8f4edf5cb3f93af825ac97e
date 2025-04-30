@@ -135,6 +135,30 @@
       },
       "revId": "307736403a251c96e8f4edf5cb3f93af825ac97e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e03c590_b9811caf",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-04-30T13:31:18Z",
+      "side": 1,
+      "message": "And FYI: anglebug.com/394337108",
+      "parentUuid": "9e4364c3_8a960ffc",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 84
+      },
+      "revId": "307736403a251c96e8f4edf5cb3f93af825ac97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
