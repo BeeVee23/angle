@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415e7a00_2c8e7ee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-05-01T21:30:55Z",
+      "side": 1,
+      "message": "CC\u0027ing Charlie also, since he reviewed the initial CL to add the test.",
+      "revId": "cd2eed28fd1c81ab82db1919cccbc53eed8201ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
