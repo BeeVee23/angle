@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a6152d_42cd412b",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:37:41Z",
+      "side": 1,
+      "message": "Fix applied",
+      "parentUuid": "aa061dbb_f0e85499",
+      "range": {
+        "startLine": 1277,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 0
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "246927c7_ddcfcb03",
@@ -65,6 +89,30 @@
       "writtenOn": "2025-04-30T14:43:08Z",
       "side": 1,
       "message": "This should pass in a `DirtyBits::Iterator *dirtyBitsIterator` like the other `handle...` functions and Use that to trigger set the `DIRTY_BIT_BIND_GROUPS`. The dirty bits iterators copy the bits so `DIRTY_BIT_BIND_GROUPS` wont be picked up in the current iteration.",
+      "range": {
+        "startLine": 1399,
+        "startChar": 27,
+        "endLine": 1399,
+        "endChar": 54
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80f3a35_21fd6877",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "246927c7_ddcfcb03",
       "range": {
         "startLine": 1399,
         "startChar": 27,
@@ -98,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce183485_195dea80",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a397e6d_229f12fc",
+      "range": {
+        "startLine": 1406,
+        "startChar": 4,
+        "endLine": 1406,
+        "endChar": 19
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b854514_28c4a17f",
@@ -111,6 +183,30 @@
       "writtenOn": "2025-04-30T14:43:08Z",
       "side": 1,
       "message": "Covered in another comment but this is invalidated by `gl::state::DIRTY_BIT_DEPTH_RANGE`",
+      "range": {
+        "startLine": 1407,
+        "startChar": 43,
+        "endLine": 1407,
+        "endChar": 54
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fec12a2_39418964",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b854514_28c4a17f",
       "range": {
         "startLine": 1407,
         "startChar": 43,
@@ -144,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "660e3519_c60a69d1",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71eed405_21a7edc8",
+      "range": {
+        "startLine": 1409,
+        "startChar": 0,
+        "endLine": 1412,
+        "endChar": 87
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5ee6d55_482ecb18",
@@ -157,6 +277,30 @@
       "writtenOn": "2025-04-30T14:43:08Z",
       "side": 1,
       "message": "Invalidates in the `gl::state::EXTENDED_DIRTY_BIT_CLIP_CONTROL` handler.",
+      "range": {
+        "startLine": 1417,
+        "startChar": 36,
+        "endLine": 1417,
+        "endChar": 49
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3627c085_05eb6285",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5ee6d55_482ecb18",
       "range": {
         "startLine": 1417,
         "startChar": 36,
@@ -190,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d58472be_8dbcd92b",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c45a984_340a4af8",
+      "range": {
+        "startLine": 1420,
+        "startChar": 49,
+        "endLine": 1420,
+        "endChar": 72
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4257ffb8_914dc3fb",
@@ -203,6 +371,30 @@
       "writtenOn": "2025-04-30T14:43:08Z",
       "side": 1,
       "message": "`gl::state::EXTENDED_DIRTY_BIT_CLIP_CONTROL` for this one too.",
+      "range": {
+        "startLine": 1424,
+        "startChar": 44,
+        "endLine": 1424,
+        "endChar": 68
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45acf0c0_8262a230",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4257ffb8_914dc3fb",
       "range": {
         "startLine": 1424,
         "startChar": 44,
@@ -236,6 +428,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f58c76_49f893a0",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6319a418_a6dc8f6f",
+      "range": {
+        "startLine": 1428,
+        "startChar": 44,
+        "endLine": 1428,
+        "endChar": 74
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc6c816e_16809584",
@@ -249,6 +465,30 @@
       "writtenOn": "2025-04-30T14:43:08Z",
       "side": 1,
       "message": "I think there\u0027s no need to do this lazily. It could be created in ContextWgpu::initialize with a getter for it on the context.",
+      "range": {
+        "startLine": 1441,
+        "startChar": 0,
+        "endLine": 1444,
+        "endChar": 5
+      },
+      "revId": "bd77690619bee3eabce5655981da31cc4a256a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61409351_92437c40",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc6c816e_16809584",
       "range": {
         "startLine": 1441,
         "startChar": 0,
