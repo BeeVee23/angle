@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fccdd6a4_25330977",
+        "filename": "src/libANGLE/renderer/wgpu/FramebufferWgpu.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee02b3f1_7cee8336",
+      "revId": "3f354fb70698a32725fcf2633fe5eee2aa8bb019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b8ab81d_2ab16f06",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-24T15:52:22Z",
       "side": 1,
       "message": "nit: in ANGLE we tend to avoid overloading.\n\n```suggestion\n    wgpu::Extent3D getLevelSize(LevelIndex wgpuLevel);\n```",
+      "revId": "3f354fb70698a32725fcf2633fe5eee2aa8bb019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9bde21_e790691f",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-01T23:38:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b8ab81d_2ab16f06",
       "revId": "3f354fb70698a32725fcf2633fe5eee2aa8bb019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
