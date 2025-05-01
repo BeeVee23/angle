@@ -16,6 +16,7 @@
 #include "libANGLE/renderer/DisplayImpl.h"
 #include "libANGLE/renderer/ShareGroupImpl.h"
 #include "libANGLE/renderer/wgpu/wgpu_format_utils.h"
+#include "libANGLE/renderer/wgpu/wgpu_utils.h"
 
 namespace rx
 {
@@ -105,7 +106,10 @@ class DisplayWgpu : public DisplayImpl
     const gl::Limitations &getGLLimitations() const { return mGLLimitations; }
     const ShPixelLocalStorageOptions &getPLSOptions() const { return mPLSOptions; }
 
-    std::map<EGLNativeWindowType, wgpu::Surface> &getSurfaceCache() { return mSurfaceCache; }
+    std::map<EGLNativeWindowType, webgpu::SurfaceHandle> &getSurfaceCache()
+    {
+        return mSurfaceCache;
+    }
 
     const webgpu::Format &getFormat(GLenum internalFormat) const
     {
@@ -139,7 +143,7 @@ class DisplayWgpu : public DisplayImpl
     // after destroying a surface and can fail to create a new swap chain for the same window.
     // ANGLE tests re-create EGL surfaces for the same window each test. As a workaround, cache the
     // wgpu::Surface created for each window for the lifetime of the display.
-    std::map<EGLNativeWindowType, wgpu::Surface> mSurfaceCache;
+    std::map<EGLNativeWindowType, webgpu::SurfaceHandle> mSurfaceCache;
 
     webgpu::FormatTable mFormatTable;
 };
