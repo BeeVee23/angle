@@ -16,6 +16,7 @@
 #include "libANGLE/renderer/DisplayImpl.h"
 #include "libANGLE/renderer/ShareGroupImpl.h"
 #include "libANGLE/renderer/wgpu/wgpu_format_utils.h"
+#include "libANGLE/renderer/wgpu/wgpu_utils.h"
 
 namespace rx
 {
@@ -105,6 +106,14 @@ class DisplayWgpu : public DisplayImpl
     const gl::Limitations &getGLLimitations() const { return mGLLimitations; }
     const ShPixelLocalStorageOptions &getPLSOptions() const { return mPLSOptions; }
 
+<<<<<<< HEAD
+=======
+    std::map<EGLNativeWindowType, webgpu::SurfaceHandle> &getSurfaceCache()
+    {
+        return mSurfaceCache;
+    }
+
+>>>>>>> 7ba3f1999b (WebGPU: Use WebGPU C API for Textures and Framebuffers)
     const webgpu::Format &getFormat(GLenum internalFormat) const
     {
         return mFormatTable[internalFormat];
