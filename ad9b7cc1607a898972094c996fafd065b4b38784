@@ -268,6 +268,24 @@
       "parentUuid": "478626eb_4acf69e2",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8220f4de_0860e316",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-01T01:11:42Z",
+      "side": 1,
+      "message": "There seems to be a minor bug with the test. We are not actually updating the `tex2DUnused` and `texCube` uniforms. I fixed it in https://chromium-review.googlesource.com/c/angle/angle/+/6502892.\n\n\u003e The sampler not assigned value by glUniform1i is used in some benchmark APP.\n\nThis could still work in ANGLE. If you check patchset 2 of this change https://chromium-review.googlesource.com/c/angle/angle/+/6502892/2, when I made the `texCube` pointing at texture unit 3, `tex2D` pointing at texture unit 0, `tex2DUnused` unassigned, the test passed.\n\nI also added 2 more test cases checking the behavior of having mixture of Sampler2D and SamplerCube uniforms that do not have values assigned with `glUniform1i{v}`: https://chromium-review.googlesource.com/c/angle/angle/+/6503855. If you add this gn arg in your `BUILD.gn` file:\n`angle_test_enable_system_egl\u003dtrue`,\nand recompile the code, you should be able to launch the tests on native driver. The 2 tests added in https://chromium-review.googlesource.com/c/angle/angle/+/6503855 both failed on ARM in my test (I used Pixel 8), whereas the test added in this change passed on ARM. It seems that the \"default texture\" not always work on ARM, but only work in some cases. I also checked these 3 tests on some other GPUs, some GPU produce the same result as ARM (2 pass, 1 fail), some produce the same results as ANGLE (3 fail). So there is no consistent behavior across non-ANGLE GPUs, either. If the benchmark app indeed has the same behavior as the test added in this change, is it possible that the app is doing the wrong thing, and some drivers decided to work around the scenario?",
+      "parentUuid": "ada60cf4_a630a4cc",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
