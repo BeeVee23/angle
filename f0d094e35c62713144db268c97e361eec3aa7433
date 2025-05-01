@@ -16,6 +16,24 @@
       "message": "But looks like this is a wrong way to compare versions.",
       "revId": "f0d094e35c62713144db268c97e361eec3aa7433",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732c2fa4_23e8b989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-01T17:02:08Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "74ba6d41_291e5029",
+      "revId": "f0d094e35c62713144db268c97e361eec3aa7433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
