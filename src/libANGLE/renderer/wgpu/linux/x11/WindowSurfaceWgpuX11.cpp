@@ -39,7 +39,7 @@ angle::Result WindowSurfaceWgpuX11::createWgpuSurface(const egl::Display *displa
     x11Desc.window  = window;
 
     WGPUSurfaceDescriptor surfaceDesc = WGPU_SURFACE_DESCRIPTOR_INIT;
-    surfaceDesc.nextInChain = &x11Desc.chain;
+    surfaceDesc.nextInChain           = &x11Desc.chain;
 
     webgpu::SurfaceHandle surface =
         webgpu::SurfaceHandle::Acquire(wgpuInstanceCreateSurface(instance.get(), &surfaceDesc));
