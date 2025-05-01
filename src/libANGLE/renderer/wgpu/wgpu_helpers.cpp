@@ -67,15 +67,15 @@ ImageHelper::~ImageHelper() {}
 
 angle::Result ImageHelper::initImage(angle::FormatID intendedFormatID,
                                      angle::FormatID actualFormatID,
-                                     wgpu::Device &device,
+                                     DeviceHandle device,
                                      gl::LevelIndex firstAllocatedLevel,
-                                     wgpu::TextureDescriptor textureDescriptor)
+                                     WGPUTextureDescriptor textureDescriptor)
 {
     mIntendedFormatID    = intendedFormatID;
     mActualFormatID      = actualFormatID;
     mTextureDescriptor   = textureDescriptor;
     mFirstAllocatedLevel = firstAllocatedLevel;
-    mTexture             = device.CreateTexture(&mTextureDescriptor);
+    mTexture = TextureHandle::Acquire(wgpuDeviceCreateTexture(device.get(), &mTextureDescriptor));
     mInitialized         = true;
 
     return angle::Result::Continue;
@@ -119,13 +119,14 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
     {
         return angle::Result::Continue;
     }
-    wgpu::Device device          = contextWgpu->getDevice();
-    wgpu::Queue queue            = contextWgpu->getQueue();
-    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
-    wgpu::TexelCopyTextureInfo dst;
-    dst.texture = mTexture;
-    std::vector<wgpu::RenderPassColorAttachment> colorAttachments;
-    wgpu::TextureView textureView;
+    DeviceHandle device = contextWgpu->getDevice();
+    QueueHandle queue   = contextWgpu->getQueue();
+    CommandEncoderHandle encoder =
+        CommandEncoderHandle::Acquire(wgpuDeviceCreateCommandEncoder(device.get(), nullptr));
+    WGPUTexelCopyTextureInfo dst;
+    dst.texture = mTexture.get();
+    std::vector<WGPURenderPassColorAttachment> colorAttachments;
+    TextureViewHandle textureView;
     ANGLE_TRY(createTextureViewSingleLevel(levelGL, 0, textureView));
     bool updateDepth      = false;
     bool updateStencil    = false;
@@ -142,16 +143,17 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
             case UpdateSource::Texture:
             {
                 dst.mipLevel              = toWgpuLevel(srcUpdate.targetLevel).get();
-                wgpu::Extent3D copyExtent = mTextureDescriptor.size;
+                WGPUExtent3D copyExtent   = mTextureDescriptor.size;
                 // https://www.w3.org/TR/webgpu/#abstract-opdef-logical-miplevel-specific-texture-extent
                 copyExtent.width  = std::max(1u, copyExtent.width >> dst.mipLevel);
                 copyExtent.height = std::max(1u, copyExtent.height >> dst.mipLevel);
-                if (mTextureDescriptor.dimension == wgpu::TextureDimension::e3D)
+                if (mTextureDescriptor.dimension == WGPUTextureDimension_3D)
                 {
                     copyExtent.depthOrArrayLayers =
                         std::max(1u, copyExtent.depthOrArrayLayers >> dst.mipLevel);
                 }
-                encoder.CopyBufferToTexture(&srcUpdate.textureData, &dst, &copyExtent);
+                wgpuCommandEncoderCopyBufferToTexture(encoder.get(), &srcUpdate.textureData, &dst,
+                                                      &copyExtent);
             }
             break;
 
@@ -203,8 +205,9 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
         frameBuffer->updateDepthStencilAttachment(CreateNewDepthStencilAttachment(
             depthValue, stencilValue, textureView, updateDepth, updateStencil));
     }
-    wgpu::CommandBuffer commandBuffer = encoder.Finish();
-    queue.Submit(1, &commandBuffer);
+    CommandBufferHandle commandBuffer =
+        CommandBufferHandle::Acquire(wgpuCommandEncoderFinish(encoder.get(), nullptr));
+    wgpuQueueSubmit(queue.get(), 1, &commandBuffer.get());
     encoder = nullptr;
     currentLevelQueue->clear();
 
@@ -289,7 +292,8 @@ void ImageHelper::removeStagedUpdates(gl::LevelIndex levelToRemove)
 
 void ImageHelper::resetImage()
 {
-    mTexture.Destroy();
+    wgpuTextureDestroy(mTexture.get());
+    mTexture             = nullptr;
     mTextureDescriptor   = {};
     mInitialized         = false;
     mFirstAllocatedLevel = gl::LevelIndex(0);
@@ -331,9 +335,10 @@ angle::Result ImageHelper::readPixels(rx::ContextWgpu *contextWgpu,
         return angle::Result::Stop;
     }
 
-    wgpu::Device device          = contextWgpu->getDisplay()->getDevice();
-    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
-    wgpu::Queue queue            = contextWgpu->getDisplay()->getQueue();
+    DeviceHandle device = contextWgpu->getDisplay()->getDevice();
+    CommandEncoderHandle encoder =
+        CommandEncoderHandle::Acquire(wgpuDeviceCreateCommandEncoder(device.get(), nullptr));
+    QueueHandle queue = contextWgpu->getDisplay()->getQueue();
 
     const angle::Format &actualFormat = angle::Format::Get(mActualFormatID);
     uint32_t textureBytesPerRow =
@@ -345,28 +350,29 @@ angle::Result ImageHelper::readPixels(rx::ContextWgpu *contextWgpu,
     size_t allocationSize = textureBytesPerRow * area.height;
 
     BufferHelper bufferHelper;
-    ANGLE_TRY(bufferHelper.initBuffer(device, allocationSize,
+    ANGLE_TRY(bufferHelper.initBuffer(device.get(), allocationSize,
                                       wgpu::BufferUsage::MapRead | wgpu::BufferUsage::CopyDst,
                                       MapAtCreation::No));
-    wgpu::TexelCopyBufferInfo copyBuffer;
-    copyBuffer.buffer = bufferHelper.getBuffer();
+    WGPUTexelCopyBufferInfo copyBuffer;
+    copyBuffer.buffer = bufferHelper.getBuffer().Get();
     copyBuffer.layout = textureDataLayout;
 
-    wgpu::TexelCopyTextureInfo copyTexture;
-    wgpu::Origin3D textureOrigin;
+    WGPUTexelCopyTextureInfo copyTexture;
+    WGPUOrigin3D textureOrigin;
     textureOrigin.x      = area.x;
     textureOrigin.y      = area.y;
     copyTexture.origin   = textureOrigin;
-    copyTexture.texture  = mTexture;
+    copyTexture.texture  = mTexture.get();
     copyTexture.mipLevel = toWgpuLevel(mFirstAllocatedLevel).get();
 
-    wgpu::Extent3D copySize;
+    WGPUExtent3D copySize;
     copySize.width  = area.width;
     copySize.height = area.height;
-    encoder.CopyTextureToBuffer(&copyTexture, &copyBuffer, &copySize);
+    wgpuCommandEncoderCopyTextureToBuffer(encoder.get(), &copyTexture, &copyBuffer, &copySize);
 
-    wgpu::CommandBuffer commandBuffer = encoder.Finish();
-    queue.Submit(1, &commandBuffer);
+    CommandBufferHandle commandBuffer =
+        CommandBufferHandle::Acquire(wgpuCommandEncoderFinish(encoder.get(), nullptr));
+    wgpuQueueSubmit(queue.get(), 1, &commandBuffer.get());
     encoder = nullptr;
 
     ANGLE_TRY(bufferHelper.mapImmediate(contextWgpu, wgpu::MapMode::Read, 0, allocationSize));
@@ -378,14 +384,14 @@ angle::Result ImageHelper::readPixels(rx::ContextWgpu *contextWgpu,
 
 angle::Result ImageHelper::createTextureViewSingleLevel(gl::LevelIndex targetLevel,
                                                         uint32_t layerIndex,
-                                                        wgpu::TextureView &textureViewOut)
+                                                        TextureViewHandle &textureViewOut)
 {
     return createTextureView(targetLevel, /*levelCount=*/1, layerIndex, /*arrayLayerCount=*/1,
-                             textureViewOut, wgpu::TextureViewDimension::Undefined);
+                             textureViewOut, WGPUTextureViewDimension_Undefined);
 }
 
-angle::Result ImageHelper::createFullTextureView(wgpu::TextureView &textureViewOut,
-                                                 wgpu::TextureViewDimension desiredViewDimension)
+angle::Result ImageHelper::createFullTextureView(TextureViewHandle &textureViewOut,
+                                                 WGPUTextureViewDimension desiredViewDimension)
 {
     return createTextureView(mFirstAllocatedLevel, mTextureDescriptor.mipLevelCount, 0,
                              mTextureDescriptor.size.depthOrArrayLayers, textureViewOut,
@@ -396,34 +402,34 @@ angle::Result ImageHelper::createTextureView(gl::LevelIndex targetLevel,
                                              uint32_t levelCount,
                                              uint32_t layerIndex,
                                              uint32_t arrayLayerCount,
-                                             wgpu::TextureView &textureViewOut,
-                                             wgpu::TextureViewDimension desiredViewDimension)
+                                             TextureViewHandle &textureViewOut,
+                                             WGPUTextureViewDimension desiredViewDimension)
 {
     if (!isTextureLevelInAllocatedImage(targetLevel))
     {
         return angle::Result::Stop;
     }
-    wgpu::TextureViewDescriptor textureViewDesc;
-    textureViewDesc.aspect          = wgpu::TextureAspect::All;
+    WGPUTextureViewDescriptor textureViewDesc;
+    textureViewDesc.aspect          = WPGUTextureAspect_All;
     textureViewDesc.baseArrayLayer  = layerIndex;
     textureViewDesc.arrayLayerCount = arrayLayerCount;
     textureViewDesc.baseMipLevel    = toWgpuLevel(targetLevel).get();
     textureViewDesc.mipLevelCount   = levelCount;
-    if (desiredViewDimension == wgpu::TextureViewDimension::Undefined)
+    if (desiredViewDimension == WGPUTextureViewDimension_Undefined)
     {
         switch (mTextureDescriptor.dimension)
         {
-            case wgpu::TextureDimension::Undefined:
-                textureViewDesc.dimension = wgpu::TextureViewDimension::Undefined;
+            case WGPUTextureDimension_Undefined:
+                textureViewDesc.dimension = WGPUTextureViewDimension_Undefined;
                 break;
-            case wgpu::TextureDimension::e1D:
-                textureViewDesc.dimension = wgpu::TextureViewDimension::e1D;
+            case WGPUTextureDimension_1D:
+                textureViewDesc.dimension = WGPUTextureViewDimension_1D;
                 break;
-            case wgpu::TextureDimension::e2D:
-                textureViewDesc.dimension = wgpu::TextureViewDimension::e2D;
+            case WGPUTextureDimension_2D:
+                textureViewDesc.dimension = WGPUTextureViewDimension_2D;
                 break;
-            case wgpu::TextureDimension::e3D:
-                textureViewDesc.dimension = wgpu::TextureViewDimension::e3D;
+            case WGPUTextureDimension_3D:
+                textureViewDesc.dimension = WGPUTextureViewDimension_3D;
                 break;
             default:
                 UNIMPLEMENTED();
@@ -435,7 +441,8 @@ angle::Result ImageHelper::createTextureView(gl::LevelIndex targetLevel,
         textureViewDesc.dimension = desiredViewDimension;
     }
     textureViewDesc.format = mTextureDescriptor.format;
-    textureViewOut         = mTexture.CreateView(&textureViewDesc);
+    textureViewOut =
+        TextureViewHandle::Acquire(wgpuTextureCreateView(mTexture.get(), &textureViewDesc));
     return angle::Result::Continue;
 }
 

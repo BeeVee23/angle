@@ -35,15 +35,15 @@ wgpu::Instance GetInstance(const gl::Context *context)
     return display->getInstance();
 }
 
-wgpu::RenderPassColorAttachment CreateNewClearColorAttachment(wgpu::Color clearValue,
-                                                              uint32_t depthSlice,
-                                                              wgpu::TextureView textureView)
+WGPURenderPassColorAttachment CreateNewClearColorAttachment(WGPUColor clearValue,
+                                                            uint32_t depthSlice,
+                                                            TextureViewHandle textureView)
 {
-    wgpu::RenderPassColorAttachment colorAttachment;
-    colorAttachment.view       = textureView;
+    WGPURenderPassColorAttachment colorAttachment;
+    colorAttachment.view       = textureView.get();
     colorAttachment.depthSlice = depthSlice;
-    colorAttachment.loadOp     = wgpu::LoadOp::Clear;
-    colorAttachment.storeOp    = wgpu::StoreOp::Store;
+    colorAttachment.loadOp     = WGPULoadOp_Clear;
+    colorAttachment.storeOp    = WGPUStoreOp_Store;
     colorAttachment.clearValue = clearValue;
 
     return colorAttachment;

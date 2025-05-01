@@ -433,7 +433,7 @@ RenderTargetWgpu *FramebufferWgpu::getReadPixelsRenderTarget() const
 }
 
 void FramebufferWgpu::addNewColorAttachments(
-    std::vector<wgpu::RenderPassColorAttachment> newColorAttachments)
+    std::vector<WGPURenderPassColorAttachment> newColorAttachments)
 {
     mNewColorAttachments.insert(mCurrentColorAttachments.end(), newColorAttachments.begin(),
                                 newColorAttachments.end());

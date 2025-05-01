@@ -311,7 +311,7 @@ enum class RenderPassClosureReason
 
 struct ClearValues
 {
-    wgpu::Color clearColor;
+    WGPUColor clearColor;
     uint32_t depthSlice;
     float depthValue;
     uint32_t stencilValue;
@@ -378,9 +378,9 @@ void GenerateCaps(const wgpu::Limits &limitWgpu,
 DisplayWgpu *GetDisplay(const gl::Context *context);
 wgpu::Device GetDevice(const gl::Context *context);
 wgpu::Instance GetInstance(const gl::Context *context);
-wgpu::RenderPassColorAttachment CreateNewClearColorAttachment(wgpu::Color clearValue,
-                                                              uint32_t depthSlice,
-                                                              wgpu::TextureView textureView);
+WGPURenderPassColorAttachment CreateNewClearColorAttachment(WGPUColor clearValue,
+                                                            uint32_t depthSlice,
+                                                            TextureViewHandle textureView);
 wgpu::RenderPassDepthStencilAttachment CreateNewDepthStencilAttachment(
     float depthClearValue,
     uint32_t stencilClearValue,

@@ -80,7 +80,7 @@ class FramebufferWgpu : public FramebufferImpl
 
     RenderTargetWgpu *getReadPixelsRenderTarget() const;
 
-    void addNewColorAttachments(std::vector<wgpu::RenderPassColorAttachment> newColorAttachments);
+    void addNewColorAttachments(std::vector<WGPURenderPassColorAttachment> newColorAttachments);
 
     void updateDepthStencilAttachment(
         wgpu::RenderPassDepthStencilAttachment newRenderPassDepthStencilAttachment);
@@ -129,13 +129,13 @@ class FramebufferWgpu : public FramebufferImpl
     RenderTargetCache<RenderTargetWgpu> mRenderTargetCache;
     wgpu::RenderPassDescriptor mCurrentRenderPassDesc;
     wgpu::RenderPassDepthStencilAttachment mCurrentDepthStencilAttachment;
-    std::vector<wgpu::RenderPassColorAttachment> mCurrentColorAttachments;
+    std::vector<WGPURenderPassColorAttachment> mCurrentColorAttachments;
     gl::DrawBuffersArray<wgpu::TextureFormat> mCurrentColorAttachmentFormats;
     wgpu::TextureFormat mCurrentDepthStencilFormat = wgpu::TextureFormat::Undefined;
 
     // Secondary vector to track new clears that are added and should be run in a new render pass
     // during flushColorAttachmentUpdates.
-    std::vector<wgpu::RenderPassColorAttachment> mNewColorAttachments;
+    std::vector<WGPURenderPassColorAttachment> mNewColorAttachments;
     wgpu::RenderPassDepthStencilAttachment mNewDepthStencilAttachment;
     bool mAddedNewDepthStencilAttachment = false;
 
