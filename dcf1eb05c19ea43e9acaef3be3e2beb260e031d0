@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f8c854_9e061962",
+        "filename": "src/libANGLE/renderer/gl/StateManagerGL.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 1357502
+      },
+      "writtenOn": "2025-05-01T14:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26046e7c_070e40b1",
+      "revId": "dcf1eb05c19ea43e9acaef3be3e2beb260e031d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cca646f2_a78a158e",
@@ -105,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e57265ac_f085230b",
+        "filename": "src/libANGLE/renderer/gl/StateManagerGL.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1357502
+      },
+      "writtenOn": "2025-05-01T14:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f8eaf38_8a3ac50d",
+      "revId": "dcf1eb05c19ea43e9acaef3be3e2beb260e031d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c763348_2b273d82",
@@ -118,6 +154,24 @@
       "writtenOn": "2025-04-29T18:15:30Z",
       "side": 1,
       "message": "The `MultisampleCompatibilityTest` test suite targets the `EXT_multisample_compatibility` extension that is not used for WebGL.\n\nConsider moving the new test to `StateChangeTestES3` that has several similar test cases, see `StateChangeTestES3.SampleCoverageFramebufferAttachmentSwitch` and `StateChangeTestES3.AlphaToCoverageFramebufferAttachmentSwitch`.",
+      "revId": "dcf1eb05c19ea43e9acaef3be3e2beb260e031d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2439af49_087003cc",
+        "filename": "src/tests/gl_tests/MultisampleCompatibilityTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1357502
+      },
+      "writtenOn": "2025-05-01T14:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c763348_2b273d82",
       "revId": "dcf1eb05c19ea43e9acaef3be3e2beb260e031d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
