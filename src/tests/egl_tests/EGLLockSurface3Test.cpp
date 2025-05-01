@@ -620,7 +620,7 @@ TEST_P(EGLLockSurface3Test, WindowMsaaSurfaceReadTest)
     EGLint winAttribs[] = {EGL_RENDER_BUFFER, EGL_SINGLE_BUFFER, EGL_NONE};
     EGLSurface windowSurface =
         eglCreateWindowSurface(mDisplay, config, osWindow->getNativeWindow(), winAttribs);
-    EXPECT_NE(windowSurface, EGL_NO_SURFACE);
+    ANGLE_SKIP_TEST_IF(windowSurface == EGL_NO_SURFACE);
 
     EGLint ctxAttribs[] = {EGL_CONTEXT_MAJOR_VERSION, mMajorVersion, EGL_NONE};
     EGLContext context  = eglCreateContext(mDisplay, config, nullptr, ctxAttribs);

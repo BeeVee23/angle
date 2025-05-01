@@ -1347,6 +1347,13 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
     }
 
     ANGLE_TRY(GetPresentModes(displayVk, physicalDevice, mSurface, &mPresentModes));
+    if ((mState.attributes.getAsInt(EGL_RENDER_BUFFER, EGL_BACK_BUFFER) == EGL_SINGLE_BUFFER) &&
+        !supportsPresentMode(vk::PresentMode::SharedDemandRefreshKHR))
+    {
+        ERR()
+            << "EGL_SINGLE_BUFFER is not supported (VK_KHR_shared_presentable_image unsupported?)";
+        return angle::Result::Stop;
+    }
 
     // Select appropriate present mode based on vsync parameter. Default to 1 (FIFO), though it
     // will get clamped to the min/max values specified at display creation time.
