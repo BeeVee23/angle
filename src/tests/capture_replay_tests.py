@@ -97,7 +97,7 @@ def winext(name, ext):
     return ("%s.%s" % (name, ext)) if sys.platform == "win32" else name
 
 
-GN_PATH = os.path.join('third_party', 'depot_tools', winext('gn', 'bat'))
+GN_PATH = os.path.join('third_party', 'depot_tools', 'gn.py')
 AUTONINJA_PATH = os.path.join('third_party', 'depot_tools', 'autoninja.py')
 
 
@@ -697,7 +697,9 @@ def main(args):
                 logging.info('Removing %s to switch from Ninja to Siso', build_dir)
                 shutil.rmtree(build_dir)
 
-    subprocess.check_call([GN_PATH, 'gen', '--args=%s' % GetGnArgsStr(args), capture_build_dir])
+    subprocess.check_call(
+        [sys.executable, GN_PATH, 'gen',
+         '--args=%s' % GetGnArgsStr(args), capture_build_dir])
     subprocess.check_call(
         [sys.executable, AUTONINJA_PATH, '-C', capture_build_dir, args.test_suite])
 
