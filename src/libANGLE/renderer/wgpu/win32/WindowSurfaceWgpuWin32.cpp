@@ -21,7 +21,7 @@ WindowSurfaceWgpuWin32::WindowSurfaceWgpuWin32(const egl::SurfaceState &surfaceS
 {}
 
 angle::Result WindowSurfaceWgpuWin32::createWgpuSurface(const egl::Display *display,
-                                                        wgpu::Surface *outSurface)
+                                                        webgpu::SurfaceHandle *outSurface)
 {
     DisplayWgpu *displayWgpu = webgpu::GetImpl(display);
     auto &surfaceCache       = displayWgpu->getSurfaceCache();
@@ -34,16 +34,17 @@ angle::Result WindowSurfaceWgpuWin32::createWgpuSurface(const egl::Display *disp
         return angle::Result::Continue;
     }
 
-    wgpu::Instance instance = displayWgpu->getInstance();
+    webgpu::InstanceHandle instance = displayWgpu->getInstance();
 
-    wgpu::SurfaceDescriptorFromWindowsHWND hwndDesc;
+    WGPUSurfaceSourceWindowsHWND hwndDesc = WGPU_SURFACE_SOURCE_WINDOWS_HWND_INIT;
     hwndDesc.hinstance = GetModuleHandle(nullptr);
     hwndDesc.hwnd      = window;
 
-    wgpu::SurfaceDescriptor surfaceDesc;
-    surfaceDesc.nextInChain = &hwndDesc;
+    WGPUSurfaceDescriptor surfaceDesc = WGPU_SURFACE_DESCRIPTOR_INIT;
+    surfaceDesc.nextInChain           = &hwndDesc.chain;
 
-    wgpu::Surface surface = instance.CreateSurface(&surfaceDesc);
+    webgpu::SurfaceHandle surface =
+        webgpu::SurfaceHandle::Acquire(instance.CreateSurface(&surfaceDesc));
     *outSurface           = surface;
 
     surfaceCache.insert_or_assign(window, surface);
