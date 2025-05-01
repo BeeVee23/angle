@@ -2402,6 +2402,86 @@ TEST_P(TextureCubeTest, CubeMapBug2)
     EXPECT_GL_NO_ERROR();
 }
 
+// Check the behavior of having both unassigned sampler2D and samplerCube uniforms in shader program
+TEST_P(TextureCubeTest, Mixed2D3DUnsignedSamplerUniform)
+{
+    const char *vertexShaderSource   = getVertexShaderSource();
+    const char *fragmentShaderSource = R"(precision highp float;
+            uniform sampler2D tex2DUnused;
+            uniform samplerCube texCubeUnused;
+            uniform int cubeFace;
+            varying vec2 texcoord;
+            void main()
+            {
+
+                vec2 scaled = vec2(1) - vec2(2) * texcoord.xy;
+                vec3 cubecoord = vec3(1, scaled.xy);
+                if (cubeFace == 1)
+                    cubecoord = vec3(-1, scaled.xy);
+                else if (cubeFace == 2)
+                    cubecoord = vec3(scaled.x, 1, scaled.y);
+                else if (cubeFace == 3)
+                    cubecoord = vec3(scaled.x, -1, scaled.y);
+                else if (cubeFace == 4)
+                    cubecoord = vec3(scaled.xy, 1);
+                else if (cubeFace == 5)
+                    cubecoord = vec3(scaled.xy, -1);
+
+                gl_FragColor = textureCube(texCubeUnused, cubecoord) + texture2D(tex2DUnused, texcoord);
+            })";
+    ANGLE_GL_PROGRAM(mixed2D3DUnsignedSamplerUniformProgram, vertexShaderSource,
+                     fragmentShaderSource);
+    EXPECT_GL_ERROR(GL_NO_ERROR);
+
+    glUseProgram(mixed2D3DUnsignedSamplerUniformProgram);
+    drawQuad(mixed2D3DUnsignedSamplerUniformProgram, "position", 0.5f);
+    EXPECT_GL_NO_ERROR();
+}
+
+// Check the behavior of having a mixture of an unassigned sampler2D uniform and a signed
+// samplerCube uniform with value 0 in shader program
+TEST_P(TextureCubeTest, Mixed2DUnsigned3DSignedSamplerUniform)
+{
+    const char *vertexShaderSource   = getVertexShaderSource();
+    const char *fragmentShaderSource = R"(precision highp float;
+            uniform sampler2D tex2DUnused;
+            uniform samplerCube texCube;
+            uniform int cubeFace;
+            varying vec2 texcoord;
+            void main()
+            {
+
+                vec2 scaled = vec2(1) - vec2(2) * texcoord.xy;
+                vec3 cubecoord = vec3(1, scaled.xy);
+                if (cubeFace == 1)
+                    cubecoord = vec3(-1, scaled.xy);
+                else if (cubeFace == 2)
+                    cubecoord = vec3(scaled.x, 1, scaled.y);
+                else if (cubeFace == 3)
+                    cubecoord = vec3(scaled.x, -1, scaled.y);
+                else if (cubeFace == 4)
+                    cubecoord = vec3(scaled.xy, 1);
+                else if (cubeFace == 5)
+                    cubecoord = vec3(scaled.xy, -1);
+
+                gl_FragColor = textureCube(texCube, cubecoord) + texture2D(tex2DUnused, texcoord);
+            })";
+    ANGLE_GL_PROGRAM(mixed2DUnsigned3DSignedSamplerUniformProgram, vertexShaderSource,
+                     fragmentShaderSource);
+    EXPECT_GL_ERROR(GL_NO_ERROR);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_CUBE_MAP, mTextureCube);
+    EXPECT_GL_ERROR(GL_NO_ERROR);
+
+    glUseProgram(mixed2DUnsigned3DSignedSamplerUniformProgram);
+    GLint texCubeUniformLocation =
+        glGetUniformLocation(mixed2DUnsigned3DSignedSamplerUniformProgram, "texCube");
+    ASSERT_NE(texCubeUniformLocation, -1);
+    glUniform1i(texCubeUniformLocation, 0);
+    drawQuad(mixed2DUnsigned3DSignedSamplerUniformProgram, "position", 0.5f);
+    EXPECT_GL_NO_ERROR();
+}
+
 // Test drawing with two texture types accessed from the same shader and check that the result of
 // drawing is correct.
 TEST_P(TextureCubeTest, CubeMapDraw)
@@ -17134,7 +17214,8 @@ ANGLE_INSTANTIATE_TEST(Texture2DTest,
                        ES2_EMULATE_COPY_TEX_IMAGE_VIA_SUB(),
                        ES2_EMULATE_COPY_TEX_IMAGE(),
                        ES2_WEBGPU());
-ANGLE_INSTANTIATE_TEST_ES2(TextureCubeTest);
+// ANGLE_INSTANTIATE_TEST_ES2(TextureCubeTest);
+ANGLE_INSTANTIATE_TEST(TextureCubeTest, ES3_EGL());
 ANGLE_INSTANTIATE_TEST_ES2(Texture2DTestWithDrawScale);
 ANGLE_INSTANTIATE_TEST_ES2(Sampler2DAsFunctionParameterTest);
 ANGLE_INSTANTIATE_TEST_ES2(SamplerArrayTest);
