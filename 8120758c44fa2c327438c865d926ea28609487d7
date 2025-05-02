@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b064e04_12f20d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-02T22:52:58Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "8120758c44fa2c327438c865d926ea28609487d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2d2749_7d8a9898",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-02T22:52:58Z",
+      "side": 1,
+      "message": "Should we add all these cases in a bug and reference that instead? (Same for the rest; one bug per message)",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 64
+      },
+      "revId": "8120758c44fa2c327438c865d926ea28609487d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
