@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d6f2dae_dd36831f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-05-02T17:05:57Z",
+      "side": 1,
+      "message": "Hailin and I worked together on this issue, and the full fix is available here:\n\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6506764\n\n@yuxinhu@google.com and @abdolrashidi@google.com please feel free to add yourself as reviewers if you\u0027re still interested. I\u0027ve pulled in some of your comments, and replied to the others here, but let me know if there\u0027s anything I missed.",
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "088df9c7_dddc67e4",
         "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
         "patchSetId": 1
@@ -125,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2a8940c_57b4005d",
+        "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-05-02T17:05:57Z",
+      "side": 1,
+      "message": "It would be nice to turn this into a guard statement instead, but we still need to destroy all the created resources before skipping the test:\n\n```\n    EXPECT_EGL_TRUE(eglMakeCurrent(mDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));\n    EXPECT_EGL_TRUE(eglDestroySurface(mDisplay, windowSurface));\n    EXPECT_EGL_TRUE(eglDestroyContext(mDisplay, context));\n    \n    osWindow-\u003edestroy();\n    OSWindow::Delete(\u0026osWindow);\n```",
+      "parentUuid": "0d1cc5b5_13dfce6f",
+      "range": {
+        "startLine": 635,
+        "startChar": 4,
+        "endLine": 635,
+        "endChar": 36
+      },
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1cdf53de_8a27b897",
         "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
         "patchSetId": 1
@@ -136,6 +177,24 @@
       "writtenOn": "2025-04-30T23:20:55Z",
       "side": 1,
       "message": "I think this line can be removed.",
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "759fdc06_46df7c48",
+        "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-05-02T17:05:57Z",
+      "side": 1,
+      "message": "I think it\u0027s good to keep it to indicate that the actual work in the test was skipped, rather than giving the false impression that everything was validated and works correctly. Otherwise, if a real app hits something similar, we may end up wasting some time believing everything is actually working correctly based on these test results.",
+      "parentUuid": "1cdf53de_8a27b897",
       "revId": "45c34edac048628d22b3416396d38d5e9f052087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
