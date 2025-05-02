@@ -104,6 +104,24 @@
       "parentUuid": "161b3784_0188235f",
       "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25dc6914_63f8db09",
+        "filename": "src/common/system_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3481761
+      },
+      "writtenOn": "2025-05-02T20:27:22Z",
+      "side": 1,
+      "message": "It seems like I\u0027m able to avoid the export for the other one by moving it into the source file, but this function is marked as ANGLE_INLINE on all of its definitions (at the end of this file). We can\u0027t both inline it and move it out of the header, so I think we need the export annotation to avoid a correctness issue (multiple IDs for one thread).",
+      "parentUuid": "1eef94b9_15b3b01f",
+      "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
