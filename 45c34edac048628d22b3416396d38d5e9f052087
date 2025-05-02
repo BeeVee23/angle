@@ -287,6 +287,24 @@
       "parentUuid": "1cdf53de_8a27b897",
       "revId": "45c34edac048628d22b3416396d38d5e9f052087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4b5119_5000fdb2",
+        "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-02T19:32:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "759fdc06_46df7c48",
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
