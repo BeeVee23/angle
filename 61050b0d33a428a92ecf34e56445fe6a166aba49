@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d04ed34_b98a464d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 7940,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-02T15:41:11Z",
+      "side": 1,
+      "message": "What I observed was that an internal thread of the ARM driver becomes severely slow if the pattern is \"layout transition, upload, layout transition, upload, ...\". Even if layout transitions are UNDEFINED-\u003eX, it looks like it somehow serializes the work.\n\nBundling all the layout transitions greatly speeds up texture uploads (without host-image-copy).",
+      "parentUuid": "cd5abd7d_2cb73f8e",
+      "range": {
+        "startLine": 7939,
+        "startChar": 11,
+        "endLine": 7940,
+        "endChar": 48
+      },
+      "revId": "61050b0d33a428a92ecf34e56445fe6a166aba49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f003282b_222741ac",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 7
