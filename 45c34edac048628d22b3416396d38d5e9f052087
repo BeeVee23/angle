@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7887ff9_3dd16302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-02T18:11:54Z",
+      "side": 1,
+      "message": "Thank you Tim!\n\nI have commented on the new CL.",
+      "parentUuid": "2d6f2dae_dd36831f",
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "088df9c7_dddc67e4",
         "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
         "patchSetId": 1
@@ -94,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ac05d6_bc8cb108",
+        "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-02T18:11:54Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "088df9c7_dddc67e4",
+      "range": {
+        "startLine": 632,
+        "startChar": 65,
+        "endLine": 632,
+        "endChar": 76
+      },
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f3a1b4e_a279a2f0",
@@ -107,6 +149,30 @@
       "writtenOn": "2025-05-02T01:08:21Z",
       "side": 1,
       "message": "nit: Could be initialized to an invalid value (0?)",
+      "range": {
+        "startLine": 633,
+        "startChar": 4,
+        "endLine": 633,
+        "endChar": 37
+      },
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68be4792_3e96ef36",
+        "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-02T18:11:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3a1b4e_a279a2f0",
       "range": {
         "startLine": 633,
         "startChar": 4,
@@ -154,6 +220,30 @@
       "side": 1,
       "message": "It would be nice to turn this into a guard statement instead, but we still need to destroy all the created resources before skipping the test:\n\n```\n    EXPECT_EGL_TRUE(eglMakeCurrent(mDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));\n    EXPECT_EGL_TRUE(eglDestroySurface(mDisplay, windowSurface));\n    EXPECT_EGL_TRUE(eglDestroyContext(mDisplay, context));\n    \n    osWindow-\u003edestroy();\n    OSWindow::Delete(\u0026osWindow);\n```",
       "parentUuid": "0d1cc5b5_13dfce6f",
+      "range": {
+        "startLine": 635,
+        "startChar": 4,
+        "endLine": 635,
+        "endChar": 36
+      },
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711dd51a_cb1749ba",
+        "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-02T18:11:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2a8940c_57b4005d",
       "range": {
         "startLine": 635,
         "startChar": 4,
