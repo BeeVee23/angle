@@ -98,6 +98,30 @@
       },
       "revId": "f7b227737241d80b2d13498940d3c5b77cf99120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac1d3de0_5274fd25",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5901,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-02T19:06:58Z",
+      "side": 1,
+      "message": "Cool! Though there are multiple drivers for AMD, chances are RADV\u0027s behavior is going to be different from the AMD proprietary driver (which I presume is what you\u0027ve tried)\n\nFYI @zzyiwei@chromium.org, in case it matters for ChromeOS, if any perf issues are encountered after this change on AMD devices, we can exclude RADV here.\n\n(Actually, Amirali, I\u0027d suggest doing that already (`\u0026\u0026 !isRADV`) since we haven\u0027t measured the behavior on that driver)",
+      "parentUuid": "e5a403b8_e3fdfb15",
+      "range": {
+        "startLine": 5898,
+        "startChar": 0,
+        "endLine": 5901,
+        "endChar": 18
+      },
+      "revId": "f7b227737241d80b2d13498940d3c5b77cf99120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
