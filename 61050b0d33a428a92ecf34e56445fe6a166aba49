@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72650e6a_9ddae2b4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 7940,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-02T17:32:10Z",
+      "side": 1,
+      "message": "\u003e it looks like it somehow serializes the work.\nThis sounds like a driver bug that we should made ARM aware.\n\nBut anyway, the idea of bundling the barriers is still an improvement.",
+      "parentUuid": "7d04ed34_b98a464d",
+      "range": {
+        "startLine": 7939,
+        "startChar": 11,
+        "endLine": 7940,
+        "endChar": 48
+      },
+      "revId": "61050b0d33a428a92ecf34e56445fe6a166aba49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f003282b_222741ac",
