@@ -3,6 +3,93 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "088df9c7_dddc67e4",
+        "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-02T01:08:21Z",
+      "side": 1,
+      "message": "https://issuetracker.google.com/issues/412446258",
+      "range": {
+        "startLine": 632,
+        "startChar": 65,
+        "endLine": 632,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f5f44433_27c64c24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
+              "range": {
+                "startLine": 632,
+                "startChar": 0,
+                "endLine": 633,
+                "endChar": 0
+              },
+              "replacement": "    // Check if the EGL rendering context support single buffer.\n    // https://issuetracker.google.com/issues/412446258.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3a1b4e_a279a2f0",
+        "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-02T01:08:21Z",
+      "side": 1,
+      "message": "nit: Could be initialized to an invalid value (0?)",
+      "range": {
+        "startLine": 633,
+        "startChar": 4,
+        "endLine": 633,
+        "endChar": 37
+      },
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1cc5b5_13dfce6f",
+        "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-02T01:08:21Z",
+      "side": 1,
+      "message": "Suggestion: If none of the following code should be run for other than `EGL_SINGLE_BUFFER`, it could be skipped instead of the if-statement?",
+      "range": {
+        "startLine": 635,
+        "startChar": 4,
+        "endLine": 635,
+        "endChar": 36
+      },
+      "revId": "45c34edac048628d22b3416396d38d5e9f052087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1cdf53de_8a27b897",
         "filename": "src/tests/egl_tests/EGLLockSurface3Test.cpp",
         "patchSetId": 1
