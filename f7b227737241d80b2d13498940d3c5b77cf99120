@@ -122,6 +122,30 @@
       },
       "revId": "f7b227737241d80b2d13498940d3c5b77cf99120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91107f7_cf78648c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5901,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-02T19:47:20Z",
+      "side": 1,
+      "message": "Thanks! I have uploaded the CL to exclude RADV from using this flag for now: https://chromium-review.googlesource.com/c/angle/angle/+/6509821",
+      "parentUuid": "ac1d3de0_5274fd25",
+      "range": {
+        "startLine": 5898,
+        "startChar": 0,
+        "endLine": 5901,
+        "endChar": 18
+      },
+      "revId": "f7b227737241d80b2d13498940d3c5b77cf99120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
