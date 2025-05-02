@@ -1,0 +1,189 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6f98f9_ec2cfd5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-02T14:03:42Z",
+      "side": 1,
+      "message": "Sorry for the delay.  Just some nits and questions.",
+      "revId": "41bfe587a29b8de14c2c88bf1cf7c213349e2013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "876f0d49_fd6c1385",
+        "filename": "src/compiler/translator/tree_ops/spirv/ReswizzleYUVOps.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-02T14:03:42Z",
+      "side": 1,
+      "message": "It looks like all of the changes in this file are clean up, except this one.",
+      "range": {
+        "startLine": 70,
+        "startChar": 51,
+        "endLine": 70,
+        "endChar": 61
+      },
+      "revId": "41bfe587a29b8de14c2c88bf1cf7c213349e2013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5914c38c_6b7dc807",
+        "filename": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-02T14:03:42Z",
+      "side": 1,
+      "message": "Overwriting the pointer seems uneccessary here.  Is this a common pattern?  Maybe could call the first `textureSizeCallNode` to disambiguate.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 88
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ccec2c84_705d7d56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "    TIntermTyped *textureSizeCallNode \u003d\n        CreateBuiltInFunctionCallNode(\"textureSize\", {sampler, lod}, *mSymbolTable, 300);\n"
+            },
+            {
+              "path": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "        TIntermAggregate::CreateConstructor(*vec2Type, {textureSizeCallNode});\n"
+            },
+            {
+              "path": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "    TIntermTyped *scaledCoords     \u003d TIntermAggregate::CreateConstructor(*vec2Type, {coords});\n    TIntermTyped *offsetCoords     \u003d new TIntermBinary(EOpAdd, scaledCoords, halfPixel);\n    TIntermTyped *normalizedCoords \u003d new TIntermBinary(EOpDiv, offsetCoords, textureSizeCall);\n"
+            },
+            {
+              "path": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "        \"texture\", {sampler-\u003edeepCopy(), normalizedCoords}, *mSymbolTable, 300);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41bfe587a29b8de14c2c88bf1cf7c213349e2013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ed86d5_5b8ae323",
+        "filename": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-02T14:03:42Z",
+      "side": 1,
+      "message": "Can you include a comment explaining the offset need?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32b83b40_893c4384",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "    // The coordinates passed to texelFetch are integer, and the center of the pixel at (x, y) is\n    // at (x + 0.5, y + 0.5).  The coordinates passed to texture() are normalized, so the 0.5 offset\n    // is added before normalizing.\n"
+            },
+            {
+              "path": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "    // The texture() call expects normalized coordinates, and the coordinates passed to texelFetch\n    // are not normalized.\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "41bfe587a29b8de14c2c88bf1cf7c213349e2013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00a0e6c_39030acd",
+        "filename": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-02T14:03:42Z",
+      "side": 1,
+      "message": "Same here, I thought this was a typo at first, reusing the same pointer repeatedly.  I\u0027m okay with it if this is common in the tree ops for chaining together a sequence of calls, but it doesn\u0027t feel like the ANGLE coding way.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 90
+      },
+      "revId": "41bfe587a29b8de14c2c88bf1cf7c213349e2013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
