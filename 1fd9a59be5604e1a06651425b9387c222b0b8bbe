@@ -63,6 +63,30 @@
       },
       "revId": "1fd9a59be5604e1a06651425b9387c222b0b8bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dadaa08c_50c07f73",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-02T23:44:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "32ab9288_a7fa8953",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 16
+      },
+      "revId": "1fd9a59be5604e1a06651425b9387c222b0b8bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
