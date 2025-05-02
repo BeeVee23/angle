@@ -39,6 +39,30 @@
       },
       "revId": "1fd9a59be5604e1a06651425b9387c222b0b8bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ab9288_a7fa8953",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-05-02T18:12:05Z",
+      "side": 1,
+      "message": "That would be a change in behavior, since the front end currently assumes everything already does support it.\n\nI\u0027m not familiar enough with every backend to know if they even need this fully implemented, nor how to do it for each, so this seemed like the best approach until if/when they hit issues also.\n\nPresumably they\u0027re all fine though, since this test isn\u0027t failing anywhere else(?).",
+      "parentUuid": "f922c45e_743c465f",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 16
+      },
+      "revId": "1fd9a59be5604e1a06651425b9387c222b0b8bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
