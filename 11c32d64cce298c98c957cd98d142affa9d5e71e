@@ -16,6 +16,24 @@
       "message": "The robust versions are used by Chromium, and Chromium doesn\u0027t ask for versions \u003e 3.0, right? So, is this function just unused? Should we remove it?",
       "revId": "11c32d64cce298c98c957cd98d142affa9d5e71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e146fb_5a4b4252",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-04T23:20:04Z",
+      "side": 1,
+      "message": "It\u0027s not that simple:\n1. The `GL_ANGLE_robust_client_memory` extension spec contains this function.\n2. Chromium contains command buffer bindings for this function.\n3. The base function does also exist in `GL_EXT_robustness` and `GL_KHR_robustness` extensions, besides ES 3.2. Both of these extensions are almost always enabled.",
+      "parentUuid": "f53811c2_fd2d9aa4",
+      "revId": "11c32d64cce298c98c957cd98d142affa9d5e71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
