@@ -79,21 +79,9 @@ WGPURenderPassDepthStencilAttachment CreateNewDepthStencilAttachment(float depth
     return depthStencilAttachment;
 }
 
-// TOOD(geofflang): Remove after transition to C API
-bool IsWgpuError(wgpu::WaitStatus waitStatus)
-{
-    return waitStatus != wgpu::WaitStatus::Success;
-}
-
 bool IsWgpuError(WGPUWaitStatus waitStatus)
 {
     return waitStatus != WGPUWaitStatus_Success;
-}
-
-// TOOD(geofflang): Remove after transition to C API
-bool IsWgpuError(wgpu::MapAsyncStatus mapAsyncStatus)
-{
-    return mapAsyncStatus != wgpu::MapAsyncStatus::Success;
 }
 
 bool IsWgpuError(WGPUMapAsyncStatus mapAsyncStatus)
