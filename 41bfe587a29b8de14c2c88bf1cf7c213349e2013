@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa06865_c271023a",
+        "filename": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-05T14:02:53Z",
+      "side": 1,
+      "message": "Yes this pattern is pretty common. I opted for adding a comment above each line to show what\u0027s being created, that should make it clearer.",
+      "parentUuid": "5914c38c_6b7dc807",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 88
+      },
+      "revId": "41bfe587a29b8de14c2c88bf1cf7c213349e2013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3ed86d5_5b8ae323",
@@ -163,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "703525f8_4731df9b",
+        "filename": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-05T14:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3ed86d5_5b8ae323",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 53
+      },
+      "revId": "41bfe587a29b8de14c2c88bf1cf7c213349e2013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f00a0e6c_39030acd",
@@ -176,6 +224,30 @@
       "writtenOn": "2025-05-02T14:03:42Z",
       "side": 1,
       "message": "Same here, I thought this was a typo at first, reusing the same pointer repeatedly.  I\u0027m okay with it if this is common in the tree ops for chaining together a sequence of calls, but it doesn\u0027t feel like the ANGLE coding way.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 90
+      },
+      "revId": "41bfe587a29b8de14c2c88bf1cf7c213349e2013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8d753e_f05a1cfe",
+        "filename": "src/compiler/translator/tree_ops/spirv/RewriteSamplerExternalTexelFetch.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-05T14:02:53Z",
+      "side": 1,
+      "message": "Same comment, as above, added comments. `scaledCoords` is the \"final\" name of what\u0027s being calculated, it\u0027s just broken down in multiple steps.",
+      "parentUuid": "f00a0e6c_39030acd",
       "range": {
         "startLine": 70,
         "startChar": 0,
