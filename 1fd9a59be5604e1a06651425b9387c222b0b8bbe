@@ -87,6 +87,30 @@
       },
       "revId": "1fd9a59be5604e1a06651425b9387c222b0b8bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f810db3_5bec52a2",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-05T15:43:29Z",
+      "side": 1,
+      "message": "Pretty sure this should be false by default. The other backends, are they \"not failing\" or \"not running\" the tests? Chrome doesn\u0027t use single-buffer rendering, so the only other backend that might even be attempting to support single-buffer rendering is the GL backend.\n\nSo after setting this to false, you _might_ need to add a basic implementation in the GLES backend too.\n\n---\n\nAs for a test, I found `EGLSingleBufferTest.OnCreateWindowSurface/*` that creates a surface with `EGL_MUTABLE_RENDER_BUFFER_BIT_KHR` and `EGL_SINGLE_BUFFER`, then queries if `EGL_SINGLE_BUFFER` was really supported. Running it locally, the test is skipped because `EGL_MUTABLE_RENDER_BUFFER_BIT_KHR` is not supported.\n\nHowever, if I remove `EGL_MUTABLE_RENDER_BUFFER_BIT_KHR` in that test, it passes but it really shouldn\u0027t have! You can make a variant of that test based on this bug that does this:\n\n* Create the surface without the mutable bit (`chooseConfig(\u0026config, false)` instead of `true` in that test)\n* Do everything else up to `if (actualRenderbuffer \u003d\u003d EGL_SINGLE_BUFFER)` identically\n* If `actualRenderbuffer \u003d\u003d EGL_SINGLE_BUFFER` is true, then you should check that `EGL_KHR_mutable_render_buffer` is supported\n* Unfortunately, if it\u0027s false we can\u0027t check that `EGL_KHR_mutable_render_buffer` isn\u0027t supported; technically the extension could be supported but the surface may still not support this present mode.\n\nThat test would currently fail because the other backends don\u0027t support `EGL_KHR_mutable_render_buffer` yet return `EGL_SINGLE_BUFFER` as the render buffer.",
+      "parentUuid": "dadaa08c_50c07f73",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 16
+      },
+      "revId": "1fd9a59be5604e1a06651425b9387c222b0b8bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
