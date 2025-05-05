@@ -15041,6 +15041,73 @@ void main()
     glDeleteProgram(program);
 }
 
+// Tests compilation for clip and cull distance usage.
+TEST_P(GLSLTest_ES31, CompileClipCullDistance)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_geometry_shader"));
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_clip_cull_distance"));
+
+    constexpr char kGS[] = R"(#version 310 es
+#extension GL_EXT_clip_cull_distance : enable
+#extension GL_EXT_geometry_shader : enable
+
+layout(lines)                        in;
+layout(line_strip, max_vertices = 2) out;
+
+out float gl_ClipDistance[2];
+out float gl_CullDistance[6];
+
+#define ASSIGN_CLIP_DISTANCE(IDX) gl_ClipDistance[IDX] = gl_in[n_vertex_index].gl_ClipDistance[IDX]
+#define ASSIGN_CULL_DISTANCE(IDX) gl_CullDistance[IDX] = gl_in[n_vertex_index].gl_CullDistance[IDX]
+
+// Geometry shader (passthrough) main function
+void main()
+{
+    for (int n_vertex_index = 0;
+             n_vertex_index < gl_in.length();
+             n_vertex_index ++)
+    {
+        gl_Position = gl_in[n_vertex_index].gl_Position;
+
+        ASSIGN_CLIP_DISTANCE(0);
+        ASSIGN_CLIP_DISTANCE(1);
+
+        ASSIGN_CULL_DISTANCE(0);
+        ASSIGN_CULL_DISTANCE(1);
+        ASSIGN_CULL_DISTANCE(2);
+        ASSIGN_CULL_DISTANCE(3);
+        ASSIGN_CULL_DISTANCE(4);
+        ASSIGN_CULL_DISTANCE(5);
+
+        EmitVertex();
+    }
+
+    EndPrimitive();
+})";
+
+    const char *gsArray[1] = {kGS};
+
+    GLuint shader = glCreateShader(GL_GEOMETRY_SHADER);
+
+    glShaderSource(shader, 1, gsArray, nullptr);
+    glCompileShader(shader);
+
+    GLint status = -1;
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &status);
+
+    EXPECT_EQ(status, GL_TRUE);
+    if (status == GL_FALSE)
+    {
+        GLint infoLogLength;
+        glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &infoLogLength);
+        std::string infoLog(infoLogLength, 0);
+        glGetShaderInfoLog(shader, infoLogLength, nullptr, infoLog.data());
+        printf("%s\n", infoLog.c_str());
+    }
+
+    glDeleteShader(shader);
+}
+
 // Negative test using builtins that can only be used when redefining gl_PerVertex
 // but have the builtins in a differently named struct
 TEST_P(GLSLTest_ES31, PerVertexRenamedNegativeTest)
