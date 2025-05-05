@@ -1096,7 +1096,7 @@ angle::Result ContextWgpu::startRenderPass(const WGPURenderPassDescriptor &desc)
 {
     ensureCommandEncoderCreated();
 
-    mCurrentRenderPass = wgpu::RenderPassEncoder::Acquire(
+    mCurrentRenderPass = webgpu::RenderPassEncoderHandle::Acquire(
         wgpuCommandEncoderBeginRenderPass(mCurrentCommandEncoder.get(), &desc));
     mDirtyBits |= mNewRenderPassDirtyBits;
 
