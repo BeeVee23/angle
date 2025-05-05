@@ -111,6 +111,7 @@ void RecyclableFence::destroy(VkDevice device)
     {
         if (mRecycler != nullptr)
         {
+            mFence.reset(device);
             mRecycler->recycle(std::move(mFence));
         }
         else
@@ -122,11 +123,43 @@ void RecyclableFence::destroy(VkDevice device)
     }
 }
 
+// FencePool implementation
+constexpr VkFenceCreateInfo kFenceCreateInfo = {VK_STRUCTURE_TYPE_FENCE_CREATE_INFO, nullptr, 0};
+
+void FencePool::init(VkDevice device)
+{
+    mFences.resize(kFencePoolSize);
+    for (auto &fence : mFences)
+    {
+        fence.init(device, kFenceCreateInfo);
+    }
+}
+
+void FencePool::alloc(VkDevice device, Fence *fenceOut)
+{
+    if (mFences.empty())
+    {
+        init(device);
+    }
+    *fenceOut = std::move(mFences.back());
+    mFences.pop_back();
+}
+
+void FencePool::destroy(VkDevice device)
+{
+    for (auto &fence : mFences)
+    {
+        fence.destroy(device);
+    }
+    mFences.clear();
+}
+
 // FenceRecycler implementation
 void FenceRecycler::destroy(ErrorContext *context)
 {
     std::lock_guard<angle::SimpleMutex> lock(mMutex);
     mRecycler.destroy(context->getDevice());
+    mFencePool.destroy(context->getDevice());
 }
 
 void FenceRecycler::fetch(VkDevice device, Fence *fenceOut)
@@ -136,7 +169,10 @@ void FenceRecycler::fetch(VkDevice device, Fence *fenceOut)
     if (!mRecycler.empty())
     {
         mRecycler.fetch(fenceOut);
-        fenceOut->reset(device);
+    }
+    else
+    {
+        mFencePool.alloc(device, fenceOut);
     }
 }
 

@@ -41,6 +41,20 @@ struct Error
     uint32_t line;
 };
 
+class FencePool final : angle::NonCopyable
+{
+    static constexpr size_t kFencePoolSize = 8u;
+
+  public:
+    FencePool() {}
+    void init(VkDevice device);
+    void alloc(VkDevice device, Fence *fenceOut);
+    void destroy(VkDevice device);
+
+  private:
+    std::vector<Fence> mFences;
+};
+
 class FenceRecycler
 {
   public:
@@ -54,6 +68,7 @@ class FenceRecycler
   private:
     angle::SimpleMutex mMutex;
     Recycler<Fence> mRecycler;
+    FencePool mFencePool;
 };
 
 class RecyclableFence final : angle::NonCopyable
