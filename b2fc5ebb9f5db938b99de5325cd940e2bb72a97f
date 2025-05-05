@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51a3adf_29fe356e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-05-05T15:38:16Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b2fc5ebb9f5db938b99de5325cd940e2bb72a97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea065c14_704d7558",
+        "filename": "src/tests/deqp_support/deqp.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-05-05T15:38:16Z",
+      "side": 1,
+      "message": "Could you make such changes in PS2 in the future, so it would be clear what to review?",
+      "range": {
+        "startLine": 1199,
+        "startChar": 0,
+        "endLine": 1201,
+        "endChar": 0
+      },
+      "revId": "b2fc5ebb9f5db938b99de5325cd940e2bb72a97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
