@@ -980,6 +980,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo enableGfxstreamFenceOptimization = {
+        "enableGfxstreamFenceOptimization",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
     FeatureInfo supportsPipelineProtectedAccess = {
         "supportsPipelineProtectedAccess",
         FeatureCategory::VulkanFeatures,
