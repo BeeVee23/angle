@@ -111,6 +111,7 @@ void RecyclableFence::destroy(VkDevice device)
     {
         if (mRecycler != nullptr)
         {
+            mFence.reset(device);
             mRecycler->recycle(std::move(mFence));
         }
         else
@@ -136,7 +137,6 @@ void FenceRecycler::fetch(VkDevice device, Fence *fenceOut)
     if (!mRecycler.empty())
     {
         mRecycler.fetch(fenceOut);
-        fenceOut->reset(device);
     }
 }
 
@@ -699,7 +699,16 @@ angle::Result CommandQueue::postSubmitCheck(ErrorContext *context)
     Renderer *renderer = context->getRenderer();
 
     // Update mLastCompletedQueueSerial immediately in case any command has been finished.
-    ANGLE_TRY(checkAndCleanupCompletedCommands(context));
+    const bool enableGfxFenceOptimization =
+        renderer->getFeatures().enableGfxstreamFenceOptimization.enabled;
+    if (enableGfxFenceOptimization)
+    {
+        renderer->requestAsyncCommandsAndGarbageCleanup(context);
+    }
+    else
+    {
+        ANGLE_TRY(checkAndCleanupCompletedCommands(context));
+    }
 
     VkDeviceSize suballocationGarbageSize = renderer->getSuballocationGarbageSize();
     while (suballocationGarbageSize > kMaxBufferSuballocationGarbageSize)
