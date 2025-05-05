@@ -78,11 +78,11 @@ struct SubresourceUpdate
 
 wgpu::TextureDimension toWgpuTextureDimension(gl::TextureType glTextureType);
 
-class ImageHelper
+class ImageHelper : public angle::Subject
 {
   public:
     ImageHelper();
-    ~ImageHelper();
+    ~ImageHelper() override;
 
     angle::Result initImage(angle::FormatID intendedFormatID,
                             angle::FormatID actualFormatID,
