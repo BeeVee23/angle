@@ -146,6 +146,7 @@ enum class Feature
     EnableAsyncPipelineCacheCompression,
     EnableCaptureLimits,
     EnableExtraSubmitFence,
+    EnableGfxstreamFenceOptimization,
     EnableInMemoryMtlLibraryCache,
     EnableMergeClientAttribBuffer,
     EnableMultisampledRenderToTexture,
