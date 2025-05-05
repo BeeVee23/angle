@@ -24,6 +24,7 @@ constexpr bool kOutputVmaStatsString = false;
 // When suballocation garbages is more than this, we may wait for GPU to finish and free up some
 // memory for allocation.
 constexpr VkDeviceSize kMaxBufferSuballocationGarbageSize = 64 * 1024 * 1024;
+constexpr VkFenceCreateInfo kFenceCreateInfo = {VK_STRUCTURE_TYPE_FENCE_CREATE_INFO, nullptr, 0};
 
 void InitializeSubmitInfo(VkSubmitInfo *submitInfo,
                           const PrimaryCommandBuffer &commandBuffer,
@@ -79,19 +80,20 @@ RecyclableFence::~RecyclableFence()
     ASSERT(!valid());
 }
 
-VkResult RecyclableFence::init(VkDevice device, FenceRecycler *recycler)
+VkResult RecyclableFence::init(VkDevice device, FenceRecycler *recycler, FencePool *pool)
 {
     ASSERT(!valid());
     ASSERT(mRecycler == nullptr);
 
     // First try to fetch from recycler. If that failed, try to create a new VkFence
     recycler->fetch(device, &mFence);
+    if (!valid() && pool != nullptr)
+    {
+        pool->alloc(device, &mFence);
+    }
     if (!valid())
     {
-        VkFenceCreateInfo fenceCreateInfo = {};
-        fenceCreateInfo.sType             = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO;
-        fenceCreateInfo.flags             = 0;
-        VkResult result                   = mFence.init(device, fenceCreateInfo);
+        VkResult result = mFence.init(device, kFenceCreateInfo);
         if (result != VK_SUCCESS)
         {
             ASSERT(!valid());
@@ -111,6 +113,7 @@ void RecyclableFence::destroy(VkDevice device)
     {
         if (mRecycler != nullptr)
         {
+            mFence.reset(device);
             mRecycler->recycle(std::move(mFence));
         }
         else
@@ -120,6 +123,42 @@ void RecyclableFence::destroy(VkDevice device)
         }
         ASSERT(!valid());
     }
+}
+
+// FencePool implementation
+FencePool::~FencePool()
+{
+    ASSERT(mFences.empty());
+}
+
+void FencePool::init(VkDevice device)
+{
+    mFences.resize(kFencePoolSize);
+    for (auto &fence : mFences)
+    {
+        fence.init(device, kFenceCreateInfo);
+    }
+}
+
+void FencePool::alloc(VkDevice device, Fence *fenceOut)
+{
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
+    if (mFences.empty())
+    {
+        init(device);
+    }
+    *fenceOut = std::move(mFences.back());
+    mFences.pop_back();
+}
+
+void FencePool::destroy(VkDevice device)
+{
+    std::lock_guard<angle::SimpleMutex> lock(mMutex);
+    for (auto &fence : mFences)
+    {
+        fence.destroy(device);
+    }
+    mFences.clear();
 }
 
 // FenceRecycler implementation
@@ -136,7 +175,6 @@ void FenceRecycler::fetch(VkDevice device, Fence *fenceOut)
     if (!mRecycler.empty())
     {
         mRecycler.fetch(fenceOut);
-        fenceOut->reset(device);
     }
 }
 
@@ -234,11 +272,11 @@ void CommandBatch::setSecondaryCommands(SecondaryCommandBufferCollector &&second
     mSecondaryCommands = std::move(secondaryCommands);
 }
 
-VkResult CommandBatch::initFence(VkDevice device, FenceRecycler *recycler)
+VkResult CommandBatch::initFence(VkDevice device, FenceRecycler *recycler, FencePool *pool)
 {
     ASSERT(!hasFence());
     auto fence            = SharedFence::MakeShared(device);
-    const VkResult result = fence->init(device, recycler);
+    const VkResult result = fence->init(device, recycler, pool);
     if (result == VK_SUCCESS)
     {
         ASSERT(fence->valid());
@@ -904,9 +942,10 @@ angle::Result CommandQueue::submitCommands(
         // not need an extra fence after its submission.
         const bool needsOwnedFence =
             renderer->getFeatures().enableExtraSubmitFence.enabled || !externalFence;
+        FencePool *fencePool = getFencePool(context);
         if (needsOwnedFence)
         {
-            ANGLE_VK_TRY(context, batch.initFence(device, &mFenceRecycler));
+            ANGLE_VK_TRY(context, batch.initFence(device, &mFenceRecycler, fencePool));
         }
         if (externalFence)
         {
@@ -918,6 +957,12 @@ angle::Result CommandQueue::submitCommands(
     }
 
     return queueSubmitLocked(context, priority, submitInfo, scopedBatch, submitQueueSerial);
+}
+
+FencePool *CommandQueue::getFencePool(ErrorContext *context)
+{
+    Renderer *renderer = context->getRenderer();
+    return renderer->getFeatures().enableGfxstreamFenceOptimization.enabled ? &mFencePool : nullptr;
 }
 
 angle::Result CommandQueue::queueSubmitOneOff(ErrorContext *context,
@@ -934,7 +979,8 @@ angle::Result CommandQueue::queueSubmitOneOff(ErrorContext *context,
     batch.setQueueSerial(submitQueueSerial);
     batch.setProtectionType(protectionType);
 
-    ANGLE_VK_TRY(context, batch.initFence(context->getDevice(), &mFenceRecycler));
+    FencePool *fencePool = getFencePool(context);
+    ANGLE_VK_TRY(context, batch.initFence(context->getDevice(), &mFenceRecycler, fencePool));
 
     VkSubmitInfo submitInfo = {};
     submitInfo.sType        = VK_STRUCTURE_TYPE_SUBMIT_INFO;
