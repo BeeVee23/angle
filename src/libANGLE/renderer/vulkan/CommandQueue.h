@@ -41,6 +41,22 @@ struct Error
     uint32_t line;
 };
 
+class FencePool final : angle::NonCopyable
+{
+    static constexpr size_t kFencePoolSize = 8u;
+
+  public:
+    FencePool() {}
+    ~FencePool();
+    void alloc(VkDevice device, Fence *fenceOut);
+    void destroy(VkDevice device);
+
+  private:
+    void init(VkDevice device);
+    angle::SimpleMutex mMutex;
+    std::vector<Fence> mFences;
+};
+
 class FenceRecycler
 {
   public:
@@ -62,7 +78,7 @@ class RecyclableFence final : angle::NonCopyable
     RecyclableFence();
     ~RecyclableFence();
 
-    VkResult init(VkDevice device, FenceRecycler *recycler);
+    VkResult init(VkDevice device, FenceRecycler *recycler, FencePool *pool);
     // Returns fence back to the recycler if it is still attached, destroys the fence otherwise.
     // Do NOT call directly when object is controlled by a shared pointer.
     void destroy(VkDevice device);
@@ -95,7 +111,7 @@ class CommandBatch final : angle::NonCopyable
     void setPrimaryCommands(PrimaryCommandBuffer &&primaryCommands,
                             CommandPoolAccess *commandPoolAccess);
     void setSecondaryCommands(SecondaryCommandBufferCollector &&secondaryCommands);
-    VkResult initFence(VkDevice device, FenceRecycler *recycler);
+    VkResult initFence(VkDevice device, FenceRecycler *recycler, FencePool *pool);
     void setExternalFence(SharedExternalFence &&externalFence);
 
     const QueueSerial &getQueueSerial() const;
@@ -469,6 +485,8 @@ class CommandQueue : angle::NonCopyable
                                     DeviceScoped<CommandBatch> &commandBatch,
                                     const QueueSerial &submitQueueSerial);
 
+    FencePool *getFencePool(ErrorContext *context);
+
     void pushInFlightBatchLocked(CommandBatch &&batch);
     void moveInFlightBatchToFinishedQueueLocked(CommandBatch &&batch);
     void popFinishedBatchLocked();
@@ -506,6 +524,7 @@ class CommandQueue : angle::NonCopyable
     DeviceQueueMap mQueueMap;
 
     FenceRecycler mFenceRecycler;
+    FencePool mFencePool;
 
     angle::VulkanPerfCounters mPerfCounters;
 };
