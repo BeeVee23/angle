@@ -6270,6 +6270,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // Force enable sample usage for AHB images for Samsung
     ANGLE_FEATURE_CONDITION(&mFeatures, forceSampleUsageForAhbBackedImages, isSamsung);
+
+    ANGLE_FEATURE_CONDITION(&mFeatures, enableGfxstreamFenceOptimization, true);
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
@@ -6868,6 +6870,13 @@ angle::Result Renderer::submitCommands(
     ASSERT(signalSemaphore == nullptr || signalSemaphore->valid());
     const VkSemaphore signalVkSemaphore =
         signalSemaphore ? signalSemaphore->getHandle() : VK_NULL_HANDLE;
+    Renderer *renderer = context->getRenderer();
+    const bool enableOptimization =
+        renderer->getFeatures().enableGfxstreamFenceOptimization.enabled;
+    if (enableOptimization)
+    {
+        requestAsyncCommandsAndGarbageCleanup(context);
+    }
 
     vk::SharedExternalFence externalFenceCopy;
     if (externalFence != nullptr)
@@ -6879,7 +6888,10 @@ angle::Result Renderer::submitCommands(
         context, protectionType, contextPriority, signalVkSemaphore, std::move(externalFenceCopy),
         std::move(imagesToTransitionToForeign), submitQueueSerial));
 
-    ANGLE_TRY(mCommandQueue.postSubmitCheck(context));
+    if (!enableOptimization)
+    {
+        ANGLE_TRY(mCommandQueue.postSubmitCheck(context));
+    }
 
     return angle::Result::Continue;
 }
