@@ -129,6 +129,11 @@ egl::Error IOSurfaceSurfaceMtl::bindTexImage(const gl::Context *context,
     // Initialize offscreen texture if needed:
     ANGLE_TO_EGL_TRY(ensureColorTextureCreated(context));
 
+    if (mColorTexture)
+    {
+        contextMtl->setSyncDependency(mColorTexture);
+    }
+
     return OffscreenSurfaceMtl::bindTexImage(context, texture, buffer);
 }
 
