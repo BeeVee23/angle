@@ -140,6 +140,24 @@
       "parentUuid": "25dc6914_63f8db09",
       "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80716d63_913ef98a",
+        "filename": "src/common/system_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3481761
+      },
+      "writtenOn": "2025-05-05T15:24:57Z",
+      "side": 1,
+      "message": "That seems fine to me. Will wait for Igor\u0027s input.",
+      "parentUuid": "271825b5_54614285",
+      "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
