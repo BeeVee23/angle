@@ -1281,6 +1281,14 @@
             "issue": "https://issuetracker.google.com/384477641"
         },
         {
+            "name": "enable_gfxstream_fence_optimization",
+            "category": "Features",
+            "description": [
+                "Enable optimization for gfxstream fence."
+            ],
+            "issue": "https://issuetracker.google.com/400480303"
+        },
+        {
             "name": "supports_pipeline_protected_access",
             "category": "Features",
             "description": [
