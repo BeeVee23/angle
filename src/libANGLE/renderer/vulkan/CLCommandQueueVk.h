@@ -395,7 +395,13 @@ class CLCommandQueueVk : public CLCommandQueueImpl
     bool hasUserEventDependency() const;
 
     angle::Result insertBarrier();
-    angle::Result addMemoryDependencies(cl::Memory *clMem);
+    angle::Result addMemoryDependencies(const CLKernelArgument *arg);
+    enum class MemoryHandleAccess
+    {
+        READONLY,
+        WRITEABLE,
+    };
+    angle::Result addMemoryDependencies(cl::Memory *mem, MemoryHandleAccess access);
 
     angle::Result submitEmptyCommand();
 
