@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f789df_32f1f1f1",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-05-06T18:56:44Z",
+      "side": 1,
+      "message": "I guess this can work, since Chromium build would use DEPS version of ANGLE, so chrome_version_code would uniquely identify the version of angle_chromium_apk and angle_agi_chromium_apk below?\nThese are built by android-arm64-official builder.\n@geofflang@chromium.org, do you know if anyone still uses these APKs?",
+      "range": {
+        "startLine": 1745,
+        "startChar": 0,
+        "endLine": 1745,
+        "endChar": 42
+      },
+      "revId": "f8018fdcc34a3bcb0800e27e1395ee180208ccc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
