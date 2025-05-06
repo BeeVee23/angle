@@ -23,6 +23,18 @@ DisplayWgpu *GetDisplay(const gl::Context *context)
     return contextWgpu->getDisplay();
 }
 
+const DawnProcTable *GetProcs(const gl::Context *context)
+{
+    DisplayWgpu *display = GetDisplay(context);
+    return display->getProcs();
+}
+
+const DawnProcTable *GetProcs(const ContextWgpu *context)
+{
+    DisplayWgpu *display = context->getDisplay();
+    return display->getProcs();
+}
+
 webgpu::DeviceHandle GetDevice(const gl::Context *context)
 {
     DisplayWgpu *display = GetDisplay(context);
