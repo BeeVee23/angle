@@ -192,7 +192,9 @@ angle::Result IndexDataManager::prepareIndexData(const gl::Context *context,
 
     if (staticBufferInitialized && !staticBufferUsable)
     {
-        buffer->invalidateStaticData(context);
+        BufferFeedback feedback;
+        buffer->invalidateStaticData(context, &feedback);
+        glBuffer->applyImplFeedback(context, feedback);
         staticBuffer = nullptr;
     }
 

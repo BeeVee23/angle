@@ -149,11 +149,12 @@ class MockGLFactoryD3D : public rx::MockGLFactory
     rx::BufferImpl *createBuffer(const gl::BufferState &state) override
     {
         MockBufferD3D *mockBufferD3D = new MockBufferD3D(mBufferFactory);
+        rx::BufferFeedback feedback;
 
         EXPECT_CALL(*mBufferFactory, createVertexBuffer())
             .WillOnce(Return(nullptr))
             .RetiresOnSaturation();
-        mockBufferD3D->initializeStaticData(nullptr);
+        mockBufferD3D->initializeStaticData(nullptr, &feedback);
 
         return mockBufferD3D;
     }
