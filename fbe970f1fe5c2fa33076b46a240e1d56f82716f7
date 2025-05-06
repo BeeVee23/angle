@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e07995e1_53a02a13",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3670,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-06T13:58:40Z",
+      "side": 1,
+      "message": "There should also be a cube map array case here like this:\n```\ncase GL_TEXTURE_CUBE_MAP_ARRAY:\n    if (context-\u003egetClientVersion() \u003c ES_3_2 \u0026\u0026\n        !context-\u003egetExtensions().textureCubeMapArrayAny())\n```",
+      "revId": "fbe970f1fe5c2fa33076b46a240e1d56f82716f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "969e9c82_47102d07",
         "filename": "src/libANGLE/validationES.cpp",
         "patchSetId": 5
