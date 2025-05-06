@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656bdc08_df1701b3",
+        "filename": "src/libANGLE/queryutils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-06T14:19:46Z",
+      "side": 1,
+      "message": "nit: add a default unreachable case?",
+      "fixSuggestions": [
+        {
+          "fixId": "26cb7485_9371a6bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/queryutils.cpp",
+              "range": {
+                "startLine": 1893,
+                "startChar": 0,
+                "endLine": 1893,
+                "endChar": 0
+              },
+              "replacement": "        default:\n            UNREACHABLE();\n            break;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ff082c7c98e2f9e78a36a3305ec6a2e310d2ad92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
