@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61575a3e_f13bb509",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-06T10:19:01Z",
+      "side": 1,
+      "message": "Please remove the `EXT` suffix here because the patch also applies to the similar `OES` and ES 3.2 commands.",
+      "revId": "fbe970f1fe5c2fa33076b46a240e1d56f82716f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969e9c82_47102d07",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3712,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-06T10:19:01Z",
+      "side": 1,
+      "message": "Please remove `textureType \u003d\u003d TextureType::Buffer ||` from this line because it\u0027s redundant now.",
+      "revId": "fbe970f1fe5c2fa33076b46a240e1d56f82716f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
