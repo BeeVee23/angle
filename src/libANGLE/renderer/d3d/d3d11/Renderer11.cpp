@@ -4428,7 +4428,9 @@ angle::Result Renderer11::markTypedBufferUsage(const gl::Context *context)
         if (imageUnit.texture.get()->getType() == gl::TextureType::Buffer)
         {
             Buffer11 *buffer11 = GetImplAs<Buffer11>(imageUnit.texture.get()->getBuffer().get());
-            ANGLE_TRY(buffer11->markTypedBufferUsage(context));
+            BufferFeedback feedback;
+            ANGLE_TRY(buffer11->markTypedBufferUsage(context, &feedback));
+            imageUnit.texture.get()->getBuffer().get()->applyImplFeedback(context, feedback);
         }
     }
     return angle::Result::Continue;
@@ -4446,7 +4448,9 @@ angle::Result Renderer11::markRawBufferUsage(const gl::Context *context)
         if (shaderStorageBuffer.get() != nullptr)
         {
             Buffer11 *bufferStorage = GetImplAs<Buffer11>(shaderStorageBuffer.get());
-            ANGLE_TRY(bufferStorage->markRawBufferUsage(context));
+            BufferFeedback feedback;
+            ANGLE_TRY(bufferStorage->markRawBufferUsage(context, &feedback));
+            shaderStorageBuffer.get()->applyImplFeedback(context, feedback);
         }
     }
 
@@ -4460,7 +4464,9 @@ angle::Result Renderer11::markRawBufferUsage(const gl::Context *context)
         if (buffer.get() != nullptr)
         {
             Buffer11 *bufferStorage = GetImplAs<Buffer11>(buffer.get());
-            ANGLE_TRY(bufferStorage->markRawBufferUsage(context));
+            BufferFeedback feedback;
+            ANGLE_TRY(bufferStorage->markRawBufferUsage(context, &feedback));
+            buffer.get()->applyImplFeedback(context, feedback);
         }
     }
     return angle::Result::Continue;
@@ -4477,7 +4483,9 @@ angle::Result Renderer11::markTransformFeedbackUsage(const gl::Context *context)
         if (binding.get() != nullptr)
         {
             BufferD3D *bufferD3D = GetImplAs<BufferD3D>(binding.get());
-            ANGLE_TRY(bufferD3D->markTransformFeedbackUsage(context));
+            BufferFeedback feedback;
+            ANGLE_TRY(bufferD3D->markTransformFeedbackUsage(context, &feedback));
+            binding.get()->applyImplFeedback(context, feedback);
         }
     }
 
