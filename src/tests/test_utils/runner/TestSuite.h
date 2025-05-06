@@ -194,7 +194,9 @@ class TestSuite
     void startWatchdog();
     void dumpTestExpectationsErrorMessages();
     int getSlowTestTimeout() const;
+#if 0  // TIMTIM
     void writeOutputFiles(bool interrupted);
+#endif
 
     static TestSuite *mInstance;
 

@@ -22,10 +22,12 @@
 #include <unordered_map>
 
 #include <gtest/gtest.h>
-#include <rapidjson/document.h>
-#include <rapidjson/filewritestream.h>
-#include <rapidjson/istreamwrapper.h>
-#include <rapidjson/prettywriter.h>
+#if 0  // TIMTIM
+#    include <rapidjson/document.h>
+#    include <rapidjson/filewritestream.h>
+#    include <rapidjson/istreamwrapper.h>
+#    include <rapidjson/prettywriter.h>
+#endif
 
 // We directly call into a function to register the parameterized tests. This saves spinning up
 // a subprocess with a new gtest filter.
@@ -47,7 +49,9 @@ constexpr char kIsolatedOutDir[]      = "--isolated-outdir";
 constexpr char kStartedTestString[] = "[ RUN      ] ";
 constexpr char kPassedTestString[]  = "[       OK ] ";
 constexpr char kFailedTestString[]  = "[  FAILED  ] ";
+#if 0  // TIMTIM
 constexpr char kSkippedTestString[] = "[  SKIPPED ] ";
+#endif
 
 constexpr char kArtifactsFakeTestName[] = "TestArtifactsFakeTest";
 
@@ -95,6 +99,7 @@ const char *ResultTypeToString(TestResultType type)
     }
 }
 
+#if 0  // TIMTIM
 TestResultType GetResultTypeFromString(const std::string &str)
 {
     if (str == "CRASH")
@@ -111,12 +116,14 @@ TestResultType GetResultTypeFromString(const std::string &str)
         return TestResultType::Timeout;
     return TestResultType::Unknown;
 }
+#endif
 
 bool IsFailedResult(TestResultType resultType)
 {
     return resultType != TestResultType::Pass && resultType != TestResultType::Skip;
 }
 
+#if 0  // TIMTIM
 js::Value ResultTypeToJSString(TestResultType type, js::Document::AllocatorType *allocator)
 {
     js::Value jsName;
@@ -306,6 +313,7 @@ void WriteHistogramJson(const HistogramWriter &histogramWriter, const std::strin
         printf("Error writing histogram json file.\n");
     }
 }
+#endif
 
 void UpdateCurrentTestResult(const testing::TestResult &resultIn, TestResults *resultsOut)
 {
@@ -421,6 +429,7 @@ std::string GetTestFilter(const std::vector<TestIdentifier> &tests)
     return filterStream.str();
 }
 
+#if 0  // TIMTIM
 bool GetTestArtifactsFromJSON(const js::Value::ConstObject &obj,
                               std::vector<std::string> *testArtifactPathsOut)
 {
@@ -605,6 +614,7 @@ bool GetTestResultsFromJSON(const js::Document &document, TestResults *resultsOu
 
     return true;
 }
+#endif
 
 bool MergeTestResults(TestResults *input, TestResults *output, int flakyRetries)
 {
@@ -964,7 +974,9 @@ class TestSuite::TestEventListener : public testing::EmptyTestEventListener
     {
         std::lock_guard<std::mutex> guard(mTestSuite->mTestResults.currentTestMutex);
         mTestSuite->mTestResults.allDone = true;
+#if 0  // TIMTIM
         mTestSuite->writeOutputFiles(false);
+#endif
     }
 
   private:
@@ -1352,7 +1364,9 @@ void TestSuite::onCrashOrTimeout(TestResultType crashOrTimeout)
         return;
     }
 
+#if 0  // TIMTIM
     writeOutputFiles(true);
+#endif
 }
 
 bool TestSuite::launchChildTestProcess(uint32_t batchId,
@@ -1473,7 +1487,7 @@ bool TestSuite::finishProcess(ProcessInfo *processInfo)
 {
     // Get test results and merge into main list.
     TestResults batchResults;
-
+#if 0  // TIMTIM
     if (!GetTestResultsFromFile(processInfo->resultsFileName.c_str(), &batchResults))
     {
         std::cerr << "Warning: could not find test results file from child process.\n";
@@ -1519,6 +1533,7 @@ bool TestSuite::finishProcess(ProcessInfo *processInfo)
             }
         }
     }
+#endif
 
     if (!MergeTestResults(&batchResults, &mTestResults, mFlakyRetries))
     {
@@ -1806,10 +1821,12 @@ int TestSuite::run()
             "failures (%d).\n",
             mFailureCount, mMaxFailures);
     }
+#if 0  // TIMTIM
     else
     {
         writeOutputFiles(false);
     }
+#endif
 
     totalRunTime.stop();
     printf("Tests completed in %lf seconds\n", totalRunTime.getElapsedWallClockTime());
@@ -1910,6 +1927,7 @@ std::string TestSuite::reserveTestArtifactPath(const std::string &artifactName)
     return pathStream.str();
 }
 
+#if 0  // TIMTIM
 bool GetTestResultsFromFile(const char *fileName, TestResults *resultsOut)
 {
     std::ifstream ifs(fileName);
@@ -1937,6 +1955,7 @@ bool GetTestResultsFromFile(const char *fileName, TestResults *resultsOut)
 
     return true;
 }
+#endif
 
 void TestSuite::dumpTestExpectationsErrorMessages()
 {
@@ -2014,6 +2033,7 @@ int TestSuite::getSlowTestTimeout() const
     return mTestTimeout * kSlowTestTimeoutScale;
 }
 
+#if 0  // TIMTIM
 void TestSuite::writeOutputFiles(bool interrupted)
 {
     if (!mResultsFile.empty())
@@ -2028,6 +2048,7 @@ void TestSuite::writeOutputFiles(bool interrupted)
 
     mMetricWriter.close();
 }
+#endif
 
 const char *TestResultTypeToString(TestResultType type)
 {
