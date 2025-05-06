@@ -63,17 +63,17 @@ struct HostTransferConfig
         : srcRect(cl::Offset{}, cl::Extents{}, 0, 0, 0), dstRect(cl::Offset{}, cl::Extents{}, 0, 0)
     {}
     cl_command_type type{0};
-    size_t size            = 0;
-    size_t offset          = 0;
-    void *dstHostPtr       = nullptr;
+    size_t size      = 0;
+    size_t offset    = 0;
+    void *dstHostPtr = nullptr;
 
     // Source host pointer that can contain data/pattern/etc
     const void *srcHostPtr = nullptr;
 
-    size_t patternSize     = 0;
-    size_t rowPitch        = 0;
-    size_t slicePitch      = 0;
-    size_t elementSize     = 0;
+    size_t patternSize = 0;
+    size_t rowPitch    = 0;
+    size_t slicePitch  = 0;
+    size_t elementSize = 0;
     cl::MemOffsets origin;
     cl::Coordinate region;
     cl::BufferRect srcRect;
@@ -395,7 +395,8 @@ class CLCommandQueueVk : public CLCommandQueueImpl
     bool hasUserEventDependency() const;
 
     angle::Result insertBarrier();
-    angle::Result addMemoryDependencies(cl::Memory *clMem);
+    angle::Result addMemoryDependencies(const CLKernelArgument *arg);
+    angle::Result addMemoryDependencies(cl::Memory *mem, bool isWritable);
 
     angle::Result submitEmptyCommand();
 
