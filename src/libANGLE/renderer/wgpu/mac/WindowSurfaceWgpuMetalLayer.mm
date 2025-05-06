@@ -47,6 +47,8 @@ angle::Result WindowSurfaceWgpuMetalLayer::createWgpuSurface(const egl::Display 
                                                              webgpu::SurfaceHandle *outSurface)
     API_AVAILABLE(macosx(10.11))
 {
+    const DawnProcTable *wgpu = webgpu::GetProcs(context);
+
     CALayer *layer = reinterpret_cast<CALayer *>(getNativeWindow());
 
     mMetalLayer        = [[CAMetalLayer alloc] init];
@@ -70,8 +72,8 @@ angle::Result WindowSurfaceWgpuMetalLayer::createWgpuSurface(const egl::Display 
     DisplayWgpu *displayWgpu = webgpu::GetImpl(display);
     webgpu::InstanceHandle instance = displayWgpu->getInstance();
 
-    webgpu::SurfaceHandle surface =
-        webgpu::SurfaceHandle::Acquire(wgpuInstanceCreateSurface(instance.get(), &surfaceDesc));
+    webgpu::SurfaceHandle surface = webgpu::SurfaceHandle::Acquire(
+        wgpu, wgpu->instanceCreateSurface(instance.get(), &surfaceDesc));
     *outSurface           = surface;
 
     return angle::Result::Continue;
