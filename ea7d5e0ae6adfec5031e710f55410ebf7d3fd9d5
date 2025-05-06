@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4d5e0c_11b79e48",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6255,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-06T23:01:13Z",
+      "side": 1,
+      "message": "This could arguably be used in `Renderer::ensureCapsInitialized` instead, preventing the front end from exposing `mNativeExtensions.textureCompressionAstcHdrKHR`\n\nLMKWYT",
+      "range": {
+        "startLine": 6255,
+        "startChar": 12,
+        "endLine": 6255,
+        "endChar": 31
+      },
+      "revId": "ea7d5e0ae6adfec5031e710f55410ebf7d3fd9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
