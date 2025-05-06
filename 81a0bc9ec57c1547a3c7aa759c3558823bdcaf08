@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a300cf14_4f2b3ebd",
+        "filename": "src/commit_id.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-06T20:56:25Z",
+      "side": 1,
+      "message": "Can we update the comment with the new usage case?\n\n```\ncommit_id.py gen \u003cfile_to_write\u003e \u003cdepfile\u003e\n```",
+      "revId": "81a0bc9ec57c1547a3c7aa759c3558823bdcaf08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
