@@ -470,15 +470,6 @@ angle::Result Buffer::getSubData(const gl::Context *context,
     return mImpl->getSubData(context, offset, size, outData);
 }
 
-void Buffer::applyImplFeedback(const gl::Context *context, const rx::BufferFeedback &feedback)
-{
-    // Pass it along to observer of Buffer
-    if (feedback.internalMemoryAllocationChanged)
-    {
-        onStateChange(context, angle::SubjectMessage::InternalMemoryAllocationChanged);
-    }
-}
-
 size_t Buffer::getContentsObserverIndex(void *observer, uint32_t bufferIndex) const
 {
     ContentsObserver contentsObserver{bufferIndex, observer};
@@ -538,6 +529,20 @@ bool Buffer::hasContentsObserver(Texture *texture) const
 {
     return getContentsObserverIndex(texture, ContentsObserver::kBufferTextureIndex) !=
            kInvalidContentsObserverIndex;
+}
+
+void Buffer::applyImplFeedback(const gl::Context *context, const rx::BufferFeedback &feedback)
+{
+    // Pass it along to observer of Buffer
+    if (feedback.internalMemoryAllocationChanged)
+    {
+        onStateChange(context, angle::SubjectMessage::InternalMemoryAllocationChanged);
+    }
+
+    if (feedback.bufferStateChanged)
+    {
+        onStateChange(context, angle::SubjectMessage::SubjectChanged);
+    }
 }
 
 void Buffer::onStateChange(const Context *context, angle::SubjectMessage message)
