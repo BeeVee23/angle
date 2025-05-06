@@ -117,6 +117,7 @@ bool IsFailedResult(TestResultType resultType)
     return resultType != TestResultType::Pass && resultType != TestResultType::Skip;
 }
 
+#if 0  // TIMTIM
 js::Value ResultTypeToJSString(TestResultType type, js::Document::AllocatorType *allocator)
 {
     js::Value jsName;
@@ -306,6 +307,7 @@ void WriteHistogramJson(const HistogramWriter &histogramWriter, const std::strin
         printf("Error writing histogram json file.\n");
     }
 }
+#endif
 
 void UpdateCurrentTestResult(const testing::TestResult &resultIn, TestResults *resultsOut)
 {
@@ -964,7 +966,9 @@ class TestSuite::TestEventListener : public testing::EmptyTestEventListener
     {
         std::lock_guard<std::mutex> guard(mTestSuite->mTestResults.currentTestMutex);
         mTestSuite->mTestResults.allDone = true;
+#if 0  // TIMTIM
         mTestSuite->writeOutputFiles(false);
+#endif
     }
 
   private:
@@ -1352,7 +1356,9 @@ void TestSuite::onCrashOrTimeout(TestResultType crashOrTimeout)
         return;
     }
 
+#if 0  // TIMTIM
     writeOutputFiles(true);
+#endif
 }
 
 bool TestSuite::launchChildTestProcess(uint32_t batchId,
@@ -1806,10 +1812,12 @@ int TestSuite::run()
             "failures (%d).\n",
             mFailureCount, mMaxFailures);
     }
+#if 0  // TIMTIM
     else
     {
         writeOutputFiles(false);
     }
+#endif
 
     totalRunTime.stop();
     printf("Tests completed in %lf seconds\n", totalRunTime.getElapsedWallClockTime());
@@ -2014,6 +2022,7 @@ int TestSuite::getSlowTestTimeout() const
     return mTestTimeout * kSlowTestTimeoutScale;
 }
 
+#if 0  // TIMTIM
 void TestSuite::writeOutputFiles(bool interrupted)
 {
     if (!mResultsFile.empty())
@@ -2028,6 +2037,7 @@ void TestSuite::writeOutputFiles(bool interrupted)
 
     mMetricWriter.close();
 }
+#endif
 
 const char *TestResultTypeToString(TestResultType type)
 {
