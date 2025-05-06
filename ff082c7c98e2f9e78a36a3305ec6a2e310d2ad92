@@ -34,6 +34,24 @@
       ],
       "revId": "ff082c7c98e2f9e78a36a3305ec6a2e310d2ad92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3576d3_903bba65",
+        "filename": "src/libANGLE/queryutils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-06T14:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "656bdc08_df1701b3",
+      "revId": "ff082c7c98e2f9e78a36a3305ec6a2e310d2ad92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
