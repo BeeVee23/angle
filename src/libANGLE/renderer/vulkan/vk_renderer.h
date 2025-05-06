@@ -1072,6 +1072,8 @@ class Renderer : angle::NonCopyable
 
     // Record submitted queue serials not belongs to any context.
     vk::ResourceUse mSubmittedResourceUse;
+
+    bool canSupportAstcHdr3D() const;
 };
 
 ANGLE_INLINE Serial Renderer::generateQueueSerial(SerialIndex index)

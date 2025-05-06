@@ -361,9 +361,12 @@ void Renderer::ensureCapsInitialized() const
         getFeatures().supportsAstcSliced3d.enabled;
 
     // Enable KHR_texture_compression_astc_hdr
+    // http://anglebug.com/416095435 - Not all hardware can support 3D textures with ASTC HDR,
+    // so we have an additional check along with the feature until ANGLE can emulate it.
     mNativeExtensions.textureCompressionAstcHdrKHR =
         mNativeExtensions.textureCompressionAstcLdrKHR &&
-        getFeatures().supportsTextureCompressionAstcHdr.enabled;
+        getFeatures().supportsTextureCompressionAstcHdr.enabled &&
+        getFeatures().supportsAstcHdr3dTextures.enabled;
 
     // Enable EXT_compressed_ETC1_RGB8_sub_texture
     mNativeExtensions.compressedETC1RGB8SubTextureEXT =
