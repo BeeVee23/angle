@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b1b011_a037fa2f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5274,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-06T20:12:00Z",
+      "side": 1,
+      "message": "Given Imaginations\u0027s similarities with ARM, I highly suspect we want this to just be true by default + blocklist, but I\u0027ll defer to Cody to decide when to turn it on.",
+      "revId": "52612d7da19c33b0458b704533babafe0fb0ed95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
