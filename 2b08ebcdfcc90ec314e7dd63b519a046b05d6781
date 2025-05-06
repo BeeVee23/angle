@@ -16,6 +16,24 @@
       "message": "The spec says GL_INVALID_ENUM if _target_ is not a valid texture target. But it says GL_INVALID_VALUE if:\n\n\u003e either name does not correspond to a alid renderbuffer or texture object according to the corresponding target parameter.\n\nSo GL_INVALID_VALUE here was correct (note that the same is returned for renderbuffers above).\n\nProbably what\u0027s missing is a separate validation above this one that validates `target` based on the rules you quoted.",
       "revId": "2b08ebcdfcc90ec314e7dd63b519a046b05d6781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b936de4_68442fee",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3667,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-05-06T08:28:56Z",
+      "side": 1,
+      "message": "Thank you for pointing out this Shahbaz.\nThe patch has been updated to add a target validation.",
+      "parentUuid": "88b2edc4_8015081f",
+      "revId": "2b08ebcdfcc90ec314e7dd63b519a046b05d6781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
