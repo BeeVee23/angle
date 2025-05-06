@@ -16,6 +16,23 @@
       "message": "No new failures on the trybot",
       "revId": "61643008c4bb6863f146698cfb9734c80b26d19b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fac25c0_51768a29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-05-06T18:28:02Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "61643008c4bb6863f146698cfb9734c80b26d19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
