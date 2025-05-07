@@ -70,6 +70,30 @@
       },
       "revId": "ea7d5e0ae6adfec5031e710f55410ebf7d3fd9d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a333f90_90c88721",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6255,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-07T13:38:41Z",
+      "side": 1,
+      "message": "I agree the logic really belongs in `ensureCapsInitialized`, and your detection looks good to me.\n\nYou\u0027d need to update `AdjustASTCFormatForHDR` though, to not check the feature but rather whether the ext is available. You can probably cache a bool in the renderer directly for that.",
+      "parentUuid": "b6117b68_0f0221e9",
+      "range": {
+        "startLine": 6255,
+        "startChar": 12,
+        "endLine": 6255,
+        "endChar": 31
+      },
+      "revId": "ea7d5e0ae6adfec5031e710f55410ebf7d3fd9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
