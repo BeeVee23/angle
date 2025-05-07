@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9bf5c8_10546b08",
+        "filename": "src/commit_id.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-07T17:37:43Z",
+      "side": 1,
+      "message": "I suggest keep the `commit_id.py gen \u003coutput\u003e` in the comment, as this usage is still present in roll_aosp.sh: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/scripts/roll_aosp.sh;l\u003d118;drc\u003da3d8058e83f2ef78ff6e891a37e0e2c6b402ca1c:\n\n```\nUsage: commit_id.py position               - print commit position\n       commit_id.py gen \u003coutput\u003e           - generate commit.h\n       commit_id.py gen \u003coutput\u003e \u003cdepfile\u003e - generate commit.h, with git dependencies set in \u003cdepfile\u003e\"\"\"\n```",
+      "revId": "2526211cd554bf2310dc5993d79f9d20c2d92378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
