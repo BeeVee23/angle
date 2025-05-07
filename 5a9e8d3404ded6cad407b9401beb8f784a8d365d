@@ -46,6 +46,30 @@
       },
       "revId": "5a9e8d3404ded6cad407b9401beb8f784a8d365d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e446a927_53c46cc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-07T01:30:25Z",
+      "side": 1,
+      "message": "To give more technical context, Siso computes the input tree for Win SDK headers only once, instead of scanning them repetitively. So, if the file name cases aren\u0027t aligned with the ones inside Widows SDK, they aren\u0027t included in the precomputed tree. Since there aren\u0027t many issues, we are fixing them one by one manually like this.",
+      "parentUuid": "8a605fdf_ff65f611",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 72
+      },
+      "revId": "5a9e8d3404ded6cad407b9401beb8f784a8d365d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
