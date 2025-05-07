@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518e4ac0_20716856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-05-07T18:39:40Z",
+      "side": 1,
+      "message": "Super, looking good!\nThank you for taking care of the migration!\n\nShabi, PTAL (as this week\u0027s wrangler).",
+      "revId": "3bc02350ffb2825e89fff1ce8a58c2e59ce23c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
