@@ -370,7 +370,6 @@ angle::Result Buffer11::getData(const gl::Context *context, const uint8_t **outD
     BufferFeedback feedback;
     ANGLE_TRY(
         getBufferStorage(context, BUFFER_USAGE_SYSTEM_MEMORY, &systemMemoryStorage, &feedback));
-    ASSERT(feedback.bufferStateChanged == false);
     ASSERT(systemMemoryStorage->getSize() >= mSize);
 
     *outData = systemMemoryStorage->getSystemCopy()->data();
