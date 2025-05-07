@@ -46,6 +46,30 @@
       },
       "revId": "ea7d5e0ae6adfec5031e710f55410ebf7d3fd9d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6117b68_0f0221e9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6255,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-07T03:02:26Z",
+      "side": 1,
+      "message": "Right, we don\u0027t know ahead of time how the app is going to use the feature.  We can\u0027t expose it without supporting 3D textures.  AFAICT `VK_EXT_texture_compression_astc_hdr` doesn\u0027t require 3D texture formats.",
+      "parentUuid": "386b1bef_c79610fe",
+      "range": {
+        "startLine": 6255,
+        "startChar": 12,
+        "endLine": 6255,
+        "endChar": 31
+      },
+      "revId": "ea7d5e0ae6adfec5031e710f55410ebf7d3fd9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
