@@ -111,6 +111,30 @@
       },
       "revId": "1fd9a59be5604e1a06651425b9387c222b0b8bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60fb89a6_98f47a93",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-05-07T16:41:41Z",
+      "side": 1,
+      "message": "Running the new test `BufferTest.MutableRenderBufferExtRequired` on my gLinux machine against `origin/main` (without this fix):\n\n```\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] Running 2 tests from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 2 tests from EGLSingleBufferTest\n[ RUN      ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES2_Vulkan_NoFixture\n../../src/tests/egl_tests/EGLSurfaceTest.cpp:2033: Failure\nValue of: IsEGLDisplayExtensionEnabled(mDisplay, \"EGL_KHR_mutable_render_buffer\")\n  Actual: false\nExpected: true\n[  FAILED  ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES2_Vulkan_NoFixture, where GetParam() \u003d ES2_Vulkan_NoFixture (162 ms)\n[ RUN      ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES3_Vulkan_NoFixture\n../../src/tests/egl_tests/EGLSurfaceTest.cpp:2033: Failure\nValue of: IsEGLDisplayExtensionEnabled(mDisplay, \"EGL_KHR_mutable_render_buffer\")\n  Actual: false\nExpected: true\n[  FAILED  ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES3_Vulkan_NoFixture, where GetParam() \u003d ES3_Vulkan_NoFixture (139 ms)\n[----------] 2 tests from EGLSingleBufferTest (301 ms total)\n\n[----------] Global test environment tear-down\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] 2 tests from 1 test suite ran. (304 ms total)\n[  PASSED  ] 0 tests.\n[  FAILED  ] 2 tests, listed below:\n[  FAILED  ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES2_Vulkan_NoFixture, where GetParam() \u003d ES2_Vulkan_NoFixture\n[  FAILED  ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES3_Vulkan_NoFixture, where GetParam() \u003d ES3_Vulkan_NoFixture\n```\n\nAnd with my fix:\n```\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] Running 2 tests from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 2 tests from EGLSingleBufferTest\n[ RUN      ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES2_Vulkan_NoFixture\nWARN: SurfaceVk.cpp:1385 (initializeImpl): Shared presentation mode requested, but not supported\nWARN: SurfaceVk.cpp:1385 (initializeImpl): Shared presentation mode requested, but not supported\nSKIP test, no EGL_SINGLE_BUFFER support.\n../../src/tests/egl_tests/EGLSurfaceTest.cpp:2051: Skipped\nTest skipped: skipped.\n[  SKIPPED ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES2_Vulkan_NoFixture (256 ms)\n[ RUN      ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES3_Vulkan_NoFixture\nWARN: SurfaceVk.cpp:1385 (initializeImpl): Shared presentation mode requested, but not supported\nWARN: SurfaceVk.cpp:1385 (initializeImpl): Shared presentation mode requested, but not supported\nSKIP test, no EGL_SINGLE_BUFFER support.\n../../src/tests/egl_tests/EGLSurfaceTest.cpp:2051: Skipped\nTest skipped: skipped.\n[  SKIPPED ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES3_Vulkan_NoFixture (137 ms)\n[----------] 2 tests from EGLSingleBufferTest (394 ms total)\n\n[----------] Global test environment tear-down\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] 2 tests from 1 test suite ran. (396 ms total)\n[  PASSED  ] 0 tests.\n[  SKIPPED ] 2 tests, listed below:\n[  SKIPPED ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES2_Vulkan_NoFixture\n[  SKIPPED ] EGLSingleBufferTest.MutableRenderBufferExtRequired/ES3_Vulkan_NoFixture\n```\n\nI think this is what you\u0027re describing. Let me know if you have a better name for this test too; `EGLSingleBufferTest.MutableRenderBuffer` is already taken, unfortunately.",
+      "parentUuid": "9f810db3_5bec52a2",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 16
+      },
+      "revId": "1fd9a59be5604e1a06651425b9387c222b0b8bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
