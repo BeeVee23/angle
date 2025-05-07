@@ -63,19 +63,23 @@ class Buffer11 : public BufferD3D
                                          GLsizeiptr size,
                                          const d3d11::Buffer **bufferOut,
                                          UINT *firstConstantOut,
-                                         UINT *numConstantsOut);
+                                         UINT *numConstantsOut,
+                                         BufferFeedback *feedback);
     angle::Result getStructuredBufferRangeSRV(const gl::Context *context,
                                               unsigned int offset,
                                               unsigned int size,
                                               unsigned int structureByteStride,
-                                              const d3d11::ShaderResourceView **srvOut);
+                                              const d3d11::ShaderResourceView **srvOut,
+                                              BufferFeedback *feedback);
     angle::Result getSRV(const gl::Context *context,
                          DXGI_FORMAT srvFormat,
-                         const d3d11::ShaderResourceView **srvOut);
+                         const d3d11::ShaderResourceView **srvOut,
+                         BufferFeedback *feedback);
     angle::Result getRawUAVRange(const gl::Context *context,
                                  GLintptr offset,
                                  GLsizeiptr size,
-                                 d3d11::UnorderedAccessView **uavOut);
+                                 d3d11::UnorderedAccessView **uavOut,
+                                 BufferFeedback *feedback);
 
     angle::Result getTypedUAVRange(const gl::Context *context,
                                    GLintptr offset,
@@ -88,7 +92,8 @@ class Buffer11 : public BufferD3D
     bool isMapped() const { return mMappedStorage != nullptr; }
     angle::Result packPixels(const gl::Context *context,
                              const gl::FramebufferAttachment &readAttachment,
-                             const PackPixelsParams &params);
+                             const PackPixelsParams &params,
+                             BufferFeedback *feedback);
     size_t getTotalCPUBufferMemoryBytes() const;
 
     // BufferD3D implementation
@@ -180,7 +185,8 @@ class Buffer11 : public BufferD3D
     template <typename StorageOutT>
     angle::Result getBufferStorage(const gl::Context *context,
                                    BufferUsage usage,
-                                   StorageOutT **storageOut);
+                                   StorageOutT **storageOut,
+                                   BufferFeedback *feedback);
 
     template <typename StorageOutT>
     angle::Result getStagingStorage(const gl::Context *context, StorageOutT **storageOut);
