@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ce14c2_539c6480",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1949,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-07T13:26:30Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be changed, the test would probably never see `EGL_SINGLE_BUFFER` without the mutable bit.\n\n```suggestion\n    ANGLE_SKIP_TEST_IF(!chooseConfig(\u0026config, true));\n```",
+      "revId": "baff821b483f18b1771f8f116a727deeddecb6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
