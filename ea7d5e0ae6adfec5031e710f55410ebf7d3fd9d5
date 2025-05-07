@@ -22,6 +22,30 @@
       },
       "revId": "ea7d5e0ae6adfec5031e710f55410ebf7d3fd9d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386b1bef_c79610fe",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6255,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2025-05-07T01:10:22Z",
+      "side": 1,
+      "message": "If I am reading this correctly, `CanSupportAstcHdr3D()` will return false even if the dEQP test isn\u0027t using any ASTC 3D format. Right? If yes, then should we directly disable this feature for PowerVR as it would always return 0 no matter the test usage.\nOne benefit of checking this is that this won\u0027t have to be update ANGLE if in future we have a significant update in driver/HW and PowerVR starts supporting 3D formats.",
+      "parentUuid": "4d4d5e0c_11b79e48",
+      "range": {
+        "startLine": 6255,
+        "startChar": 12,
+        "endLine": 6255,
+        "endChar": 31
+      },
+      "revId": "ea7d5e0ae6adfec5031e710f55410ebf7d3fd9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
