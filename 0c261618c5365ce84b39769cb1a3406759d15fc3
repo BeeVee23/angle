@@ -22,6 +22,30 @@
       },
       "revId": "0c261618c5365ce84b39769cb1a3406759d15fc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcddc648_3335577c",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-05-08T08:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74c7b6b_08ef5bec",
+      "range": {
+        "startLine": 1961,
+        "startChar": 0,
+        "endLine": 1973,
+        "endChar": 5
+      },
+      "revId": "0c261618c5365ce84b39769cb1a3406759d15fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
