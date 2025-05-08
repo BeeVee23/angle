@@ -1375,7 +1375,8 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
 
     // Single buffer, if supported
     if ((mState.attributes.getAsInt(EGL_RENDER_BUFFER, EGL_BACK_BUFFER) == EGL_SINGLE_BUFFER) &&
-        supportsPresentMode(vk::PresentMode::SharedDemandRefreshKHR))
+        supportsPresentMode(vk::PresentMode::SharedDemandRefreshKHR) &&
+        renderer->getFeatures().supportsSharedPresentableImageExtension.enabled)
     {
         mSwapchainPresentMode = vk::PresentMode::SharedDemandRefreshKHR;
         setDesiredSwapchainPresentMode(vk::PresentMode::SharedDemandRefreshKHR);
