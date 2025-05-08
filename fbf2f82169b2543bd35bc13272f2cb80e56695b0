@@ -16,6 +16,24 @@
       "message": "Checked the Vulkan failures on RenderDoc, the reason is that `temp` is not initialized, this fixed the failures:\n\n```suggestion\n                     \u003c\u003c \"  vec3 temp \u003d vec3(0);\" \u003c\u003c std::endl;\n```",
       "revId": "fbf2f82169b2543bd35bc13272f2cb80e56695b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0b24bd_214daf7f",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-08T06:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a64024_7cd22bb7",
+      "revId": "fbf2f82169b2543bd35bc13272f2cb80e56695b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
