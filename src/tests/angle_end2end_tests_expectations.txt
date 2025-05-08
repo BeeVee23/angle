@@ -1637,6 +1637,7 @@ b/292285899 PIXEL4ORXL GLES : EGLSurfaceTest.DestroyAndRecreateWhileCurrent/* = 
 
 // SPIR-V compilation error
 384593678 VULKAN : SimpleUniformUsageTestES3.CopyOfUniformsWithArrays/* = SKIP
+42266751 WIN INTEL VULKAN : GLSLTest_ES31.PrecisionAdjustmentInTessellationControlShaderWithBarrier/ES3_1_Vulkan_ForceInitShaderVariables = SKIP
 
 // Linux/UHD 630 failures caused by OS/driver upgrade.
 42267119 LINUX INTEL OPENGL : AtomicCounterBufferTest31.AtomicCounterReadCompute/* = SKIP
