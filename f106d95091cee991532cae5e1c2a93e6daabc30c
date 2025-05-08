@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830701c3_5335747e",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16480,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-08T08:35:21Z",
+      "side": 1,
+      "message": "This should be `GL_COMPRESSED_SRGB_S3TC_DXT1_EXT` and `GL_EXT_texture_compression_s3tc_srgb`.",
+      "revId": "f106d95091cee991532cae5e1c2a93e6daabc30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3674f02_56514e91",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16482,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-08T08:35:21Z",
+      "side": 1,
+      "message": "`GL_COMPRESSED_SRGB_ALPHA_S3TC_DXT1_EXT` and `GL_EXT_texture_compression_s3tc_srgb`.",
+      "revId": "f106d95091cee991532cae5e1c2a93e6daabc30c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
