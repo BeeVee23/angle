@@ -1498,12 +1498,21 @@ class SpirvVaryingPrecisionFixer final : angle::NonCopyable
                        spirv::IdResult id,
                        spv::StorageClass storageClass,
                        spirv::Blob *blobOut);
+    void visitTypeArray(spirv::IdResult id);
 
     TransformationState transformVariable(const ShaderInterfaceVariableInfo &info,
                                           spirv::IdResultType typeId,
                                           spirv::IdResult id,
                                           spv::StorageClass storageClass,
                                           spirv::Blob *blobOut);
+    TransformationState transformAccessChain(spirv::IdResultType typeId,
+                                             spirv::IdResult id,
+                                             spirv::IdRef baseId,
+                                             const spirv::IdRefList &indexList,
+                                             spirv::Blob *blobOut);
+    TransformationState transformStore(spirv::IdRef pointerIf,
+                                       spirv::IdRef object,
+                                       spirv::Blob *blobOut);
 
     void modifyEntryPointInterfaceList(EntryPointList entryPointList,
                                        spirv::IdRefList *interfaceList);
@@ -1527,6 +1536,8 @@ class SpirvVaryingPrecisionFixer final : angle::NonCopyable
     std::vector<spirv::IdRef> mTypePointerTypeId;
     std::vector<spirv::IdRef> mFixedVaryingId;
     std::vector<spirv::IdRef> mFixedVaryingTypeId;
+    std::vector<bool> mIsTypeIdArray;
+    std::vector<spirv::IdRef> mAccessChainReplacementId;
 };
 
 void SpirvVaryingPrecisionFixer::init(size_t indexBound)
@@ -1535,6 +1546,8 @@ void SpirvVaryingPrecisionFixer::init(size_t indexBound)
     mTypePointerTypeId.resize(indexBound);
     mFixedVaryingId.resize(indexBound);
     mFixedVaryingTypeId.resize(indexBound);
+    mIsTypeIdArray.resize(indexBound, false);
+    mAccessChainReplacementId.resize(indexBound);
 }
 
 void SpirvVaryingPrecisionFixer::visitTypePointer(spirv::IdResult id,
@@ -1556,6 +1569,11 @@ void SpirvVaryingPrecisionFixer::visitVariable(const ShaderInterfaceVariableInfo
         mFixedVaryingId[id]     = SpirvTransformerBase::GetNewId(blobOut);
         mFixedVaryingTypeId[id] = typeId;
     }
+}
+
+void SpirvVaryingPrecisionFixer::visitTypeArray(spirv::IdResult id)
+{
+    mIsTypeIdArray[id] = true;
 }
 
 TransformationState SpirvVaryingPrecisionFixer::transformVariable(
@@ -1598,6 +1616,12 @@ void SpirvVaryingPrecisionFixer::writeInputPreamble(
             // This is an input varying, need to cast the mediump value that came from
             // the previous stage into a highp value that the code wants to work with.
             ASSERT(mFixedVaryingTypeId[id].valid());
+            ASSERT(mTypePointerTypeId[mFixedVaryingTypeId[id]].valid());
+
+            if (mIsTypeIdArray[mTypePointerTypeId[mFixedVaryingTypeId[id]]])
+            {
+                continue;
+            }
 
             // Build OpLoad instruction to load the mediump value into a temporary
             const spirv::IdRef tempVar(SpirvTransformerBase::GetNewId(blobOut));
@@ -1611,6 +1635,37 @@ void SpirvVaryingPrecisionFixer::writeInputPreamble(
             spirv::WriteStore(blobOut, id, tempVar, nullptr);
         }
     }
+}
+
+TransformationState SpirvVaryingPrecisionFixer::transformAccessChain(
+    spirv::IdResultType typeId,
+    spirv::IdResult id,
+    spirv::IdRef baseId,
+    const spirv::IdRefList &indexList,
+    spirv::Blob *blobOut)
+{
+    if (!isReplaced(baseId))
+    {
+        return TransformationState::Unchanged;
+    }
+    spirv::IdRef newid = SpirvTransformerBase::GetNewId(blobOut);
+    spirv::WriteAccessChain(blobOut, typeId, newid, getReplacementId(baseId), indexList);
+    mAccessChainReplacementId[id] = newid;
+    return TransformationState::Transformed;
+}
+
+TransformationState SpirvVaryingPrecisionFixer::transformStore(spirv::IdRef pointerId,
+                                                               spirv::IdRef object,
+                                                               spirv::Blob *blobOut)
+{
+    if (!mAccessChainReplacementId[pointerId].valid())
+    {
+        return TransformationState::Unchanged;
+    }
+
+    spirv::WriteStore(blobOut, pointerId, object, nullptr);
+    spirv::WriteStore(blobOut, mAccessChainReplacementId[pointerId], object, nullptr);
+    return TransformationState::Transformed;
 }
 
 void SpirvVaryingPrecisionFixer::modifyEntryPointInterfaceList(EntryPointList entryPointList,
@@ -1667,6 +1722,11 @@ void SpirvVaryingPrecisionFixer::writeOutputPrologue(
             info->varyingIsOutput)
         {
             ASSERT(mFixedVaryingTypeId[id].valid());
+            ASSERT(mTypePointerTypeId[mFixedVaryingTypeId[id]].valid());
+            if (mIsTypeIdArray[mTypePointerTypeId[mFixedVaryingTypeId[id]]])
+            {
+                continue;
+            }
 
             // Build OpLoad instruction to load the highp value into a temporary
             const spirv::IdRef tempVar(SpirvTransformerBase::GetNewId(blobOut));
@@ -3478,6 +3538,7 @@ class SpirvTransformer final : public SpirvTransformerBase
     TransformationState transformExtInstImport(const uint32_t *instruction);
     TransformationState transformExtInst(const uint32_t *instruction);
     TransformationState transformLoad(const uint32_t *instruction);
+    TransformationState transformStore(const uint32_t *instruction);
     TransformationState transformDecorate(const uint32_t *instruction);
     TransformationState transformMemberDecorate(const uint32_t *instruction);
     TransformationState transformName(const uint32_t *instruction);
@@ -3660,6 +3721,9 @@ void SpirvTransformer::transformInstruction()
                 break;
             case spv::OpLoad:
                 transformationState = transformLoad(instruction);
+                break;
+            case spv::OpStore:
+                transformationState = transformStore(instruction);
                 break;
             case spv::OpImageRead:
                 transformationState = transformImageRead(instruction);
@@ -3860,6 +3924,11 @@ void SpirvTransformer::visitTypeArray(const uint32_t *instruction)
     if (mOptions.shaderType == gl::ShaderType::Fragment)
     {
         mSecondaryOutputTransformer.visitTypeArray(id, elementType);
+    }
+    if (mOptions.useSpirvVaryingPrecisionFixer &&
+        mOptions.shaderType == gl::ShaderType::TessControl)
+    {
+        mVaryingPrecisionFixer.visitTypeArray(id);
     }
 }
 
@@ -4339,6 +4408,20 @@ TransformationState SpirvTransformer::transformLoad(const uint32_t *instruction)
     return mDepthStencilInputRemover.transformLoad(typeId, id, pointerId, mSpirvBlobOut);
 }
 
+TransformationState SpirvTransformer::transformStore(const uint32_t *instruction)
+{
+    if (!mOptions.useSpirvVaryingPrecisionFixer)
+    {
+        return TransformationState::Unchanged;
+    }
+
+    spirv::IdRef pointerId;
+    spirv::IdRef object;
+    ParseStore(instruction, &pointerId, &object, nullptr);
+
+    return mVaryingPrecisionFixer.transformStore(pointerId, object, mSpirvBlobOut);
+}
+
 TransformationState SpirvTransformer::transformTypeStruct(const uint32_t *instruction)
 {
     spirv::IdResult id;
@@ -4473,6 +4556,13 @@ TransformationState SpirvTransformer::transformAccessChain(const uint32_t *instr
         if (info->activeStages[mOptions.shaderType] && !info->useRelaxedPrecision)
         {
             return TransformationState::Unchanged;
+        }
+        if (mVaryingPrecisionFixer.transformAccessChain(
+                typeId, id, baseId, indexList, mSpirvBlobOut) == TransformationState::Transformed)
+        {
+            mInactiveVaryingRemover.transformAccessChain(typeId, id, baseId, indexList,
+                                                         mSpirvBlobOut);
+            return TransformationState::Transformed;
         }
     }
     else
