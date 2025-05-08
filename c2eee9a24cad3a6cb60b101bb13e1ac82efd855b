@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6ca173_8c7df4cf",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-08T18:41:12Z",
+      "side": 1,
+      "message": "FWIW, fence pool can be a permanent feature, not specific to gfxstream. Then the impact of the feature can be minimal and chances of bugs smaller.",
+      "revId": "c2eee9a24cad3a6cb60b101bb13e1ac82efd855b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
