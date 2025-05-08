@@ -79,6 +79,13 @@ struct ShaderInterfaceVariableXfbInfo
     std::vector<ShaderInterfaceVariableXfbInfo> arrayElements;
 };
 
+enum class PrecisionAdjustmentEnum : uint8_t
+{
+    kUnchanged      = 0b00,
+    kLowerPrecision = 0b01,
+    kUpperPrecision = 0b10,
+};
+
 // Information for each shader interface variable.  Not all fields are relevant to each shader
 // interface variable.  For example opaque uniforms require a set and binding index, while vertex
 // attributes require a location.
@@ -91,7 +98,7 @@ struct ShaderInterfaceVariableInfo
           location(kInvalid),
           component(kInvalid),
           index(kInvalid),
-          useRelaxedPrecision(false),
+          useRelaxedPrecision(PrecisionAdjustmentEnum::kUnchanged),
           varyingIsInput(false),
           varyingIsOutput(false),
           hasTransformFeedback(false),
@@ -121,14 +128,14 @@ struct ShaderInterfaceVariableInfo
     // to support only transferring medium precision data when there's a precision
     // mismatch between the shaders. For example, either the VS casts highp->mediump
     // or the FS casts mediump->highp.
-    uint8_t useRelaxedPrecision : 1;
+    PrecisionAdjustmentEnum useRelaxedPrecision : 2;
     // Indicate if varying is input or output, or both (in case of for example gl_Position in a
     // geometry shader)
     uint8_t varyingIsInput : 1;
     uint8_t varyingIsOutput : 1;
     uint8_t hasTransformFeedback : 1;
     uint8_t isArray : 1;
-    uint8_t padding : 3;
+    uint8_t padding : 2;
 
     // For vertex attributes, this is the number of components / locations.  These are used by the
     // vertex attribute aliasing transformation only.
