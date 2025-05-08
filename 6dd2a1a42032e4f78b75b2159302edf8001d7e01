@@ -46,6 +46,53 @@
       },
       "revId": "6dd2a1a42032e4f78b75b2159302edf8001d7e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531ee2e4_1d9d85eb",
+        "filename": "src/tests/gl_tests/ComputeShaderTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4536,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-08T23:51:28Z",
+      "side": 1,
+      "message": "Sorry, cokmment on the wrong dispatchCOmpute. See the other comment.",
+      "parentUuid": "53b9c3de_c24e1efe",
+      "range": {
+        "startLine": 4536,
+        "startChar": 0,
+        "endLine": 4536,
+        "endChar": 56
+      },
+      "revId": "6dd2a1a42032e4f78b75b2159302edf8001d7e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "055d6fba_a08cdc5f",
+        "filename": "src/tests/gl_tests/ComputeShaderTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4562,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-08T23:51:28Z",
+      "side": 1,
+      "message": "I think test is doing the right thing. There is a vertex read at line 4545 in between two shader writes (line 4537 and line 4563), so the specific optimization at https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_cache_utils.cpp;l\u003d6550;drc\u003d467a8e68f685f9cfa47ee3fbfca20c22f7f6e893;bpv\u003d1;bpt\u003d1 should not kick in. This is a ANGLE bug. I will fix.",
+      "range": {
+        "startLine": 4560,
+        "startChar": 0,
+        "endLine": 4562,
+        "endChar": 56
+      },
+      "revId": "6dd2a1a42032e4f78b75b2159302edf8001d7e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
