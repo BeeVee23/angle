@@ -22,6 +22,30 @@
       },
       "revId": "6dd2a1a42032e4f78b75b2159302edf8001d7e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b9c3de_c24e1efe",
+        "filename": "src/tests/gl_tests/ComputeShaderTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4536,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-08T20:17:22Z",
+      "side": 1,
+      "message": "Before the `glDispatchCompute` call?  Adding it there doesn\u0027t help. Nor does adding a new one right afterwards.\n\nYou would think adding `GL_SHADER_STORAGE_BARRIER_BIT` before the next `glDrawElements` would help since it is reading from the buffer written by the CS.\n\nThe only thing I\u0027ve found that works is adding this call anywhere between the last `glDrawArrays` and the last `glDispatchCompute`:\n```\n    glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT);\n```",
+      "parentUuid": "41152ddf_5e308d0c",
+      "range": {
+        "startLine": 4536,
+        "startChar": 0,
+        "endLine": 4536,
+        "endChar": 56
+      },
+      "revId": "6dd2a1a42032e4f78b75b2159302edf8001d7e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
