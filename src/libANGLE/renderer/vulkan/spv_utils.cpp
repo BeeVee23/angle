@@ -1498,12 +1498,26 @@ class SpirvVaryingPrecisionFixer final : angle::NonCopyable
                        spirv::IdResult id,
                        spv::StorageClass storageClass,
                        spirv::Blob *blobOut);
+    void visitTypeArray(spirv::IdResult id);
 
     TransformationState transformVariable(const ShaderInterfaceVariableInfo &info,
                                           spirv::IdResultType typeId,
                                           spirv::IdResult id,
                                           spv::StorageClass storageClass,
                                           spirv::Blob *blobOut);
+    TransformationState transformAccessChain(spirv::IdResultType typeId,
+                                             spirv::IdResult id,
+                                             spirv::IdRef baseId,
+                                             const spirv::IdRefList &indexList,
+                                             spirv::Blob *blobOut);
+    TransformationState transformStore(spirv::IdRef pointerIf,
+                                       spirv::IdRef object,
+                                       spirv::Blob *blobOut);
+
+    TransformationState transformLoad(spirv::IdResultType typeId,
+                                      spirv::IdResult id,
+                                      spirv::IdRef pointerId,
+                                      spirv::Blob *blobOut);
 
     void modifyEntryPointInterfaceList(EntryPointList entryPointList,
                                        spirv::IdRefList *interfaceList);
@@ -1527,6 +1541,9 @@ class SpirvVaryingPrecisionFixer final : angle::NonCopyable
     std::vector<spirv::IdRef> mTypePointerTypeId;
     std::vector<spirv::IdRef> mFixedVaryingId;
     std::vector<spirv::IdRef> mFixedVaryingTypeId;
+    std::vector<bool> mIsTypeIdArray;
+    std::vector<spirv::IdRef> mAccessChainReplacementId;
+    std::vector<spirv::IdRef> mLoadResultReplacementId;
 };
 
 void SpirvVaryingPrecisionFixer::init(size_t indexBound)
@@ -1535,6 +1552,9 @@ void SpirvVaryingPrecisionFixer::init(size_t indexBound)
     mTypePointerTypeId.resize(indexBound);
     mFixedVaryingId.resize(indexBound);
     mFixedVaryingTypeId.resize(indexBound);
+    mIsTypeIdArray.resize(indexBound, false);
+    mAccessChainReplacementId.resize(indexBound);
+    mLoadResultReplacementId.resize(indexBound);
 }
 
 void SpirvVaryingPrecisionFixer::visitTypePointer(spirv::IdResult id,
@@ -1556,6 +1576,11 @@ void SpirvVaryingPrecisionFixer::visitVariable(const ShaderInterfaceVariableInfo
         mFixedVaryingId[id]     = SpirvTransformerBase::GetNewId(blobOut);
         mFixedVaryingTypeId[id] = typeId;
     }
+}
+
+void SpirvVaryingPrecisionFixer::visitTypeArray(spirv::IdResult id)
+{
+    mIsTypeIdArray[id] = true;
 }
 
 TransformationState SpirvVaryingPrecisionFixer::transformVariable(
@@ -1613,6 +1638,59 @@ void SpirvVaryingPrecisionFixer::writeInputPreamble(
     }
 }
 
+TransformationState SpirvVaryingPrecisionFixer::transformAccessChain(
+    spirv::IdResultType typeId,
+    spirv::IdResult id,
+    spirv::IdRef baseId,
+    const spirv::IdRefList &indexList,
+    spirv::Blob *blobOut)
+{
+    if (!isReplaced(baseId))
+    {
+        return TransformationState::Unchanged;
+    }
+    spirv::IdRef newid = SpirvTransformerBase::GetNewId(blobOut);
+    spirv::WriteAccessChain(blobOut, typeId, newid, getReplacementId(baseId), indexList);
+    mAccessChainReplacementId[id] = newid;
+    return TransformationState::Transformed;
+}
+
+TransformationState SpirvVaryingPrecisionFixer::transformStore(spirv::IdRef pointerId,
+                                                               spirv::IdRef object,
+                                                               spirv::Blob *blobOut)
+{
+    if (!mAccessChainReplacementId[pointerId].valid() && !mLoadResultReplacementId[object].valid())
+    {
+        return TransformationState::Unchanged;
+    }
+
+    spirv::IdRef objectToStore =
+        mLoadResultReplacementId[object].valid() ? mLoadResultReplacementId[object] : object;
+    spirv::WriteStore(blobOut, pointerId, objectToStore, nullptr);
+    if (mAccessChainReplacementId[pointerId].valid())
+    {
+        spirv::WriteStore(blobOut, mAccessChainReplacementId[pointerId], objectToStore, nullptr);
+    }
+    return TransformationState::Transformed;
+}
+
+TransformationState SpirvVaryingPrecisionFixer::transformLoad(spirv::IdResultType typeId,
+                                                              spirv::IdResult id,
+                                                              spirv::IdRef pointerId,
+                                                              spirv::Blob *blobOut)
+{
+    if (!mAccessChainReplacementId[pointerId].valid())
+    {
+        return TransformationState::Unchanged;
+    }
+
+    spirv::IdRef newid = SpirvTransformerBase::GetNewId(blobOut);
+    spirv::WriteLoad(blobOut, typeId, id, pointerId, nullptr);
+    spirv::WriteLoad(blobOut, typeId, newid, mAccessChainReplacementId[pointerId], nullptr);
+    mLoadResultReplacementId[id] = newid;
+    return TransformationState::Transformed;
+}
+
 void SpirvVaryingPrecisionFixer::modifyEntryPointInterfaceList(EntryPointList entryPointList,
                                                                spirv::IdRefList *interfaceList)
 {
@@ -1667,6 +1745,18 @@ void SpirvVaryingPrecisionFixer::writeOutputPrologue(
             info->varyingIsOutput)
         {
             ASSERT(mFixedVaryingTypeId[id].valid());
+            ASSERT(mTypePointerTypeId[mFixedVaryingTypeId[id]].valid());
+            // If the shader type is tessellation control shader and the output varying is array,
+            // do not copy the entire array from the temp global variables to the corrected
+            // varyings. According to spec
+            // https://registry.khronos.org/OpenGL/extensions/EXT/EXT_tessellation_shader.txt,
+            // Each tessellation control shader invocation may only write to per vertex output
+            // variables corresponding to its own output patch vertex.
+            if (shaderType == gl::ShaderType::TessControl &&
+                mIsTypeIdArray[mTypePointerTypeId[mFixedVaryingTypeId[id]]])
+            {
+                continue;
+            }
 
             // Build OpLoad instruction to load the highp value into a temporary
             const spirv::IdRef tempVar(SpirvTransformerBase::GetNewId(blobOut));
@@ -3478,6 +3568,7 @@ class SpirvTransformer final : public SpirvTransformerBase
     TransformationState transformExtInstImport(const uint32_t *instruction);
     TransformationState transformExtInst(const uint32_t *instruction);
     TransformationState transformLoad(const uint32_t *instruction);
+    TransformationState transformStore(const uint32_t *instruction);
     TransformationState transformDecorate(const uint32_t *instruction);
     TransformationState transformMemberDecorate(const uint32_t *instruction);
     TransformationState transformName(const uint32_t *instruction);
@@ -3660,6 +3751,9 @@ void SpirvTransformer::transformInstruction()
                 break;
             case spv::OpLoad:
                 transformationState = transformLoad(instruction);
+                break;
+            case spv::OpStore:
+                transformationState = transformStore(instruction);
                 break;
             case spv::OpImageRead:
                 transformationState = transformImageRead(instruction);
@@ -3860,6 +3954,11 @@ void SpirvTransformer::visitTypeArray(const uint32_t *instruction)
     if (mOptions.shaderType == gl::ShaderType::Fragment)
     {
         mSecondaryOutputTransformer.visitTypeArray(id, elementType);
+    }
+    if (mOptions.useSpirvVaryingPrecisionFixer &&
+        mOptions.shaderType == gl::ShaderType::TessControl)
+    {
+        mVaryingPrecisionFixer.visitTypeArray(id);
     }
 }
 
@@ -4326,17 +4425,47 @@ TransformationState SpirvTransformer::transformExtInst(const uint32_t *instructi
 
 TransformationState SpirvTransformer::transformLoad(const uint32_t *instruction)
 {
-    if (!mOptions.removeDepthStencilInput)
-    {
-        return TransformationState::Unchanged;
-    }
+
+    const bool removeDepthStencilInputInOpLoadInstruction = mOptions.removeDepthStencilInput;
+    const bool transformOpLoadInstructionDueToPrecisionMismatch =
+        mOptions.useSpirvVaryingPrecisionFixer &&
+        mOptions.shaderType == gl::ShaderType::TessControl;
+
+    // Make sure that we are only transforming the OpLoad instruction due to either condition
+    // matches, not both.
+    ASSERT(!(removeDepthStencilInputInOpLoadInstruction &&
+             transformOpLoadInstructionDueToPrecisionMismatch));
 
     spirv::IdResultType typeId;
     spirv::IdResult id;
     spirv::IdRef pointerId;
-    ParseLoad(instruction, &typeId, &id, &pointerId, nullptr);
+    if (removeDepthStencilInputInOpLoadInstruction)
+    {
+        ParseLoad(instruction, &typeId, &id, &pointerId, nullptr);
+        return mDepthStencilInputRemover.transformLoad(typeId, id, pointerId, mSpirvBlobOut);
+    }
 
-    return mDepthStencilInputRemover.transformLoad(typeId, id, pointerId, mSpirvBlobOut);
+    if (transformOpLoadInstructionDueToPrecisionMismatch)
+    {
+        ParseLoad(instruction, &typeId, &id, &pointerId, nullptr);
+        return mVaryingPrecisionFixer.transformLoad(typeId, id, pointerId, mSpirvBlobOut);
+    }
+
+    return TransformationState::Unchanged;
+}
+
+TransformationState SpirvTransformer::transformStore(const uint32_t *instruction)
+{
+    if (mOptions.useSpirvVaryingPrecisionFixer &&
+        mOptions.shaderType == gl::ShaderType::TessControl)
+    {
+        spirv::IdRef pointerId;
+        spirv::IdRef object;
+        ParseStore(instruction, &pointerId, &object, nullptr);
+
+        return mVaryingPrecisionFixer.transformStore(pointerId, object, mSpirvBlobOut);
+    }
+    return TransformationState::Unchanged;
 }
 
 TransformationState SpirvTransformer::transformTypeStruct(const uint32_t *instruction)
@@ -4473,6 +4602,14 @@ TransformationState SpirvTransformer::transformAccessChain(const uint32_t *instr
         if (info->activeStages[mOptions.shaderType] && !info->useRelaxedPrecision)
         {
             return TransformationState::Unchanged;
+        }
+        if (mOptions.shaderType == gl::ShaderType::TessControl &&
+            mVaryingPrecisionFixer.transformAccessChain(
+                typeId, id, baseId, indexList, mSpirvBlobOut) == TransformationState::Transformed)
+        {
+            mInactiveVaryingRemover.transformAccessChain(typeId, id, baseId, indexList,
+                                                         mSpirvBlobOut);
+            return TransformationState::Transformed;
         }
     }
     else
