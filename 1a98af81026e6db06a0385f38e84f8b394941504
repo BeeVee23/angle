@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32d42f7f_0106d7fd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-08T16:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccedef3f_d2dc50ed",
+      "range": {
+        "startLine": 368,
+        "startChar": 8,
+        "endLine": 369,
+        "endChar": 55
+      },
+      "revId": "1a98af81026e6db06a0385f38e84f8b394941504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "444b6068_5e7dbb80",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-05-08T04:27:53Z",
       "side": 1,
       "message": "nit: This can go back to being an anonymous function",
+      "revId": "1a98af81026e6db06a0385f38e84f8b394941504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5016e2_6c2c6ed7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4890,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-08T16:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "444b6068_5e7dbb80",
       "revId": "1a98af81026e6db06a0385f38e84f8b394941504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
