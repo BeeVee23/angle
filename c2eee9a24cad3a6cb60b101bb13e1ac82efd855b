@@ -16,6 +16,24 @@
       "message": "FWIW, fence pool can be a permanent feature, not specific to gfxstream. Then the impact of the feature can be minimal and chances of bugs smaller.",
       "revId": "c2eee9a24cad3a6cb60b101bb13e1ac82efd855b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b139026_47583ef2",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-05-08T18:44:13Z",
+      "side": 1,
+      "message": "if the pooling not benefits for other system. we can move the pooling to gfxstream as suggested by @cclao@google.com",
+      "parentUuid": "ed6ca173_8c7df4cf",
+      "revId": "c2eee9a24cad3a6cb60b101bb13e1ac82efd855b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
