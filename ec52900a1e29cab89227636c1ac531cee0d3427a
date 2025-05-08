@@ -22,6 +22,30 @@
       },
       "revId": "ec52900a1e29cab89227636c1ac531cee0d3427a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f90fcf_51b96bcb",
+        "filename": "src/libANGLE/Buffer.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-08T21:21:42Z",
+      "side": 1,
+      "message": "Right, I was expecting to be very small number of contexts and try to optimize for that. if you expect to be hundreds of contexts and expect only one context using it,a vector\u003cpair\u003cctx, mask\u003e\u003e sounds reasonable to me.",
+      "parentUuid": "e0175202_32f29265",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "ec52900a1e29cab89227636c1ac531cee0d3427a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
