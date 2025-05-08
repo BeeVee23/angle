@@ -1230,8 +1230,9 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
         }
     }
 
-    bool needInitializeOutputVariables =
-        compileOptions.initOutputVariables && mShaderType != GL_COMPUTE_SHADER;
+    bool needInitializeOutputVariables = compileOptions.initOutputVariables &&
+                                         mShaderType != GL_COMPUTE_SHADER &&
+                                         mShaderType != GL_TESS_CONTROL_SHADER;
     needInitializeOutputVariables |=
         compileOptions.initFragmentOutputVariables && mShaderType == GL_FRAGMENT_SHADER;
     if (needInitializeOutputVariables)
