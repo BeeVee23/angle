@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e982cbf6_c4914d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-05-08T07:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f64c409_f839b04e",
+      "revId": "7897dbe4068768fd0ade7df88692c55ed36e9658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5fbfa7e_2a64d764",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-04-30T13:16:13Z",
       "side": 1,
       "message": "nit: `!x ? false : true` is just `x`:\n\n```suggestion\n                    return context-\u003egetExtensions().textureNorm16EXT;\n```",
+      "range": {
+        "startLine": 3483,
+        "startChar": 0,
+        "endLine": 3487,
+        "endChar": 32
+      },
+      "revId": "7897dbe4068768fd0ade7df88692c55ed36e9658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41cedfa2_555f89f8",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-05-08T07:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5fbfa7e_2a64d764",
       "range": {
         "startLine": 3483,
         "startChar": 0,
