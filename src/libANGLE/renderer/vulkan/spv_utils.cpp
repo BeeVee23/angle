@@ -1487,7 +1487,7 @@ TransformationState SpirvInactiveVaryingRemover::transformVariable(spirv::IdResu
 class SpirvVaryingPrecisionFixer final : angle::NonCopyable
 {
   public:
-    SpirvVaryingPrecisionFixer() {}
+    SpirvVaryingPrecisionFixer(const bool isTCS) { mIsTCS = isTCS; }
 
     void init(size_t indexBound);
 
@@ -1498,6 +1498,7 @@ class SpirvVaryingPrecisionFixer final : angle::NonCopyable
                        spirv::IdResult id,
                        spv::StorageClass storageClass,
                        spirv::Blob *blobOut);
+    void visitTypeArray(spirv::IdResult id);
 
     TransformationState transformVariable(const ShaderInterfaceVariableInfo &info,
                                           spirv::IdResultType typeId,
@@ -1524,9 +1525,11 @@ class SpirvVaryingPrecisionFixer final : angle::NonCopyable
     }
 
   private:
+    bool mIsTCS;
     std::vector<spirv::IdRef> mTypePointerTypeId;
     std::vector<spirv::IdRef> mFixedVaryingId;
     std::vector<spirv::IdRef> mFixedVaryingTypeId;
+    std::vector<bool> mIsTypeIdArray;
 };
 
 void SpirvVaryingPrecisionFixer::init(size_t indexBound)
@@ -1535,6 +1538,7 @@ void SpirvVaryingPrecisionFixer::init(size_t indexBound)
     mTypePointerTypeId.resize(indexBound);
     mFixedVaryingId.resize(indexBound);
     mFixedVaryingTypeId.resize(indexBound);
+    mIsTypeIdArray.resize(indexBound, false);
 }
 
 void SpirvVaryingPrecisionFixer::visitTypePointer(spirv::IdResult id,
@@ -1551,10 +1555,19 @@ void SpirvVaryingPrecisionFixer::visitVariable(const ShaderInterfaceVariableInfo
                                                spv::StorageClass storageClass,
                                                spirv::Blob *blobOut)
 {
-    if (info.useRelaxedPrecision && info.activeStages[shaderType] && !mFixedVaryingId[id].valid())
+    if (info.useRelaxedPrecision != PrecisionAdjustmentEnum::kUnchanged &&
+        info.activeStages[shaderType] && !mFixedVaryingId[id].valid())
     {
         mFixedVaryingId[id]     = SpirvTransformerBase::GetNewId(blobOut);
         mFixedVaryingTypeId[id] = typeId;
+    }
+}
+
+void SpirvVaryingPrecisionFixer::visitTypeArray(spirv::IdResult id)
+{
+    if (mIsTCS)
+    {
+        mIsTypeIdArray[id] = true;
     }
 }
 
@@ -1565,7 +1578,7 @@ TransformationState SpirvVaryingPrecisionFixer::transformVariable(
     spv::StorageClass storageClass,
     spirv::Blob *blobOut)
 {
-    if (info.useRelaxedPrecision &&
+    if (info.useRelaxedPrecision != PrecisionAdjustmentEnum::kUnchanged &&
         (storageClass == spv::StorageClassOutput || storageClass == spv::StorageClassInput))
     {
         // Change existing OpVariable to use fixedVaryingId
@@ -1592,8 +1605,8 @@ void SpirvVaryingPrecisionFixer::writeInputPreamble(
     {
         const spirv::IdRef id(idIndex);
         const ShaderInterfaceVariableInfo *info = variableInfoById[id];
-        if (info && info->useRelaxedPrecision && info->activeStages[shaderType] &&
-            info->varyingIsInput)
+        if (info && info->useRelaxedPrecision != PrecisionAdjustmentEnum::kUnchanged &&
+            info->activeStages[shaderType] && info->varyingIsInput)
         {
             // This is an input varying, need to cast the mediump value that came from
             // the previous stage into a highp value that the code wants to work with.
@@ -1663,10 +1676,18 @@ void SpirvVaryingPrecisionFixer::writeOutputPrologue(
     {
         const spirv::IdRef id(idIndex);
         const ShaderInterfaceVariableInfo *info = variableInfoById[id];
-        if (info && info->useRelaxedPrecision && info->activeStages[shaderType] &&
-            info->varyingIsOutput)
+        if (info && info->useRelaxedPrecision != PrecisionAdjustmentEnum::kUnchanged &&
+            info->activeStages[shaderType] && info->varyingIsOutput)
         {
             ASSERT(mFixedVaryingTypeId[id].valid());
+            // b/42266751
+            // If the shader type is tessellation control shader and the output varying is array,
+            // do not copy the entire array from the temp global variables to the corrected
+            // varyings. According to spec
+            // https://registry.khronos.org/OpenGL/extensions/EXT/EXT_tessellation_shader.txt,
+            // Each tessellation control shader invocation may only write to per vertex output
+            // variables corresponding to its own output patch vertex.
+            ASSERT(!(mIsTCS && mIsTypeIdArray[mTypePointerTypeId[mFixedVaryingTypeId[id]]]));
 
             // Build OpLoad instruction to load the highp value into a temporary
             const spirv::IdRef tempVar(SpirvTransformerBase::GetNewId(blobOut));
@@ -3445,6 +3466,7 @@ class SpirvTransformer final : public SpirvTransformerBase
           mOverviewFlags(0),
           mNonSemanticInstructions(isLastPass),
           mPerVertexTrimmer(options, variableInfoMap),
+          mVaryingPrecisionFixer(options.shaderType == gl::ShaderType::TessControl),
           mXfbCodeGenerator(options),
           mPositionTransformer(options),
           mMultisampleTransformer(options)
@@ -3861,6 +3883,10 @@ void SpirvTransformer::visitTypeArray(const uint32_t *instruction)
     {
         mSecondaryOutputTransformer.visitTypeArray(id, elementType);
     }
+    if (mOptions.useSpirvVaryingPrecisionFixer)
+    {
+        mVaryingPrecisionFixer.visitTypeArray(id);
+    }
 }
 
 void SpirvTransformer::visitTypePointer(const uint32_t *instruction)
@@ -4051,7 +4077,8 @@ TransformationState SpirvTransformer::transformDecorate(const uint32_t *instruct
         case spv::DecorationNoPerspective:
         case spv::DecorationCentroid:
         case spv::DecorationSample:
-            if (mOptions.useSpirvVaryingPrecisionFixer && info->useRelaxedPrecision)
+            if (mOptions.useSpirvVaryingPrecisionFixer &&
+                info->useRelaxedPrecision != PrecisionAdjustmentEnum::kUnchanged)
             {
                 // Change the id to replacement variable
                 spirv::WriteDecorate(mSpirvBlobOut, replacementId, decoration, decorationValues);
@@ -4093,9 +4120,10 @@ TransformationState SpirvTransformer::transformDecorate(const uint32_t *instruct
         return TransformationState::Transformed;
     }
 
-    // If any, the replacement variable is always reduced precision so add that decoration to
-    // fixedVaryingId.
-    if (mOptions.useSpirvVaryingPrecisionFixer && info->useRelaxedPrecision)
+    // If we are lowering the precision of original variable, the replacement variable is reduced
+    // precision so add that decoration to fixedVaryingId.
+    if (mOptions.useSpirvVaryingPrecisionFixer &&
+        info->useRelaxedPrecision == PrecisionAdjustmentEnum::kLowerPrecision)
     {
         mVaryingPrecisionFixer.addDecorate(replacementId, mSpirvBlobOut);
     }
@@ -4470,7 +4498,8 @@ TransformationState SpirvTransformer::transformAccessChain(const uint32_t *instr
 
     if (mOptions.useSpirvVaryingPrecisionFixer)
     {
-        if (info->activeStages[mOptions.shaderType] && !info->useRelaxedPrecision)
+        if (info->activeStages[mOptions.shaderType] &&
+            info->useRelaxedPrecision == PrecisionAdjustmentEnum::kUnchanged)
         {
             return TransformationState::Unchanged;
         }
