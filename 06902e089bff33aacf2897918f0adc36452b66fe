@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eac43d1_c4285618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-08T14:25:02Z",
+      "side": 1,
+      "message": "LGTM (you have to submit merges with the direct \"submit\" option)\n\nYou mentioned this wasn\u0027t a clean merge, is there additional testing we should do?",
+      "revId": "06902e089bff33aacf2897918f0adc36452b66fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
