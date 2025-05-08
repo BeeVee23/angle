@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0175202_32f29265",
+        "filename": "src/libANGLE/Buffer.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-08T20:40:18Z",
+      "side": 1,
+      "message": "You could also consider absl::flat_hash_map. I imagine a lot of Android traces have only one context but Chrome can use many (hundreds) of contexts.\n\nSince we expect that most buffers will only be *used* by a single context, a vector\u003cpair\u003cctx, mask\u003e\u003e could also work because you would just check a single element in most cases for add/remove.",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "ec52900a1e29cab89227636c1ac531cee0d3427a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
