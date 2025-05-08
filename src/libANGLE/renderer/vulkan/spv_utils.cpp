@@ -1487,7 +1487,7 @@ TransformationState SpirvInactiveVaryingRemover::transformVariable(spirv::IdResu
 class SpirvVaryingPrecisionFixer final : angle::NonCopyable
 {
   public:
-    SpirvVaryingPrecisionFixer() {}
+    SpirvVaryingPrecisionFixer(const bool isTCS) { mIsTCS = isTCS; }
 
     void init(size_t indexBound);
 
@@ -1498,6 +1498,7 @@ class SpirvVaryingPrecisionFixer final : angle::NonCopyable
                        spirv::IdResult id,
                        spv::StorageClass storageClass,
                        spirv::Blob *blobOut);
+    void visitTypeArray(spirv::IdResult id);
 
     TransformationState transformVariable(const ShaderInterfaceVariableInfo &info,
                                           spirv::IdResultType typeId,
@@ -1524,9 +1525,11 @@ class SpirvVaryingPrecisionFixer final : angle::NonCopyable
     }
 
   private:
+    bool mIsTCS;
     std::vector<spirv::IdRef> mTypePointerTypeId;
     std::vector<spirv::IdRef> mFixedVaryingId;
     std::vector<spirv::IdRef> mFixedVaryingTypeId;
+    std::vector<bool> mIsTypeIdArray;
 };
 
 void SpirvVaryingPrecisionFixer::init(size_t indexBound)
@@ -1535,6 +1538,7 @@ void SpirvVaryingPrecisionFixer::init(size_t indexBound)
     mTypePointerTypeId.resize(indexBound);
     mFixedVaryingId.resize(indexBound);
     mFixedVaryingTypeId.resize(indexBound);
+    mIsTypeIdArray.resize(indexBound, false);
 }
 
 void SpirvVaryingPrecisionFixer::visitTypePointer(spirv::IdResult id,
@@ -1555,6 +1559,14 @@ void SpirvVaryingPrecisionFixer::visitVariable(const ShaderInterfaceVariableInfo
     {
         mFixedVaryingId[id]     = SpirvTransformerBase::GetNewId(blobOut);
         mFixedVaryingTypeId[id] = typeId;
+    }
+}
+
+void SpirvVaryingPrecisionFixer::visitTypeArray(spirv::IdResult id)
+{
+    if (mIsTCS)
+    {
+        mIsTypeIdArray[id] = true;
     }
 }
 
@@ -1667,6 +1679,14 @@ void SpirvVaryingPrecisionFixer::writeOutputPrologue(
             info->varyingIsOutput)
         {
             ASSERT(mFixedVaryingTypeId[id].valid());
+            // b/42266751
+            // If the shader type is tessellation control shader and the output varying is array,
+            // do not copy the entire array from the temp global variables to the corrected
+            // varyings. According to spec
+            // https://registry.khronos.org/OpenGL/extensions/EXT/EXT_tessellation_shader.txt,
+            // Each tessellation control shader invocation may only write to per vertex output
+            // variables corresponding to its own output patch vertex.
+            ASSERT(!(mIsTCS && mIsTypeIdArray[mTypePointerTypeId[mFixedVaryingTypeId[id]]]));
 
             // Build OpLoad instruction to load the highp value into a temporary
             const spirv::IdRef tempVar(SpirvTransformerBase::GetNewId(blobOut));
@@ -3445,6 +3465,7 @@ class SpirvTransformer final : public SpirvTransformerBase
           mOverviewFlags(0),
           mNonSemanticInstructions(isLastPass),
           mPerVertexTrimmer(options, variableInfoMap),
+          mVaryingPrecisionFixer(options.shaderType == gl::ShaderType::TessControl),
           mXfbCodeGenerator(options),
           mPositionTransformer(options),
           mMultisampleTransformer(options)
@@ -3860,6 +3881,10 @@ void SpirvTransformer::visitTypeArray(const uint32_t *instruction)
     if (mOptions.shaderType == gl::ShaderType::Fragment)
     {
         mSecondaryOutputTransformer.visitTypeArray(id, elementType);
+    }
+    if (mOptions.useSpirvVaryingPrecisionFixer)
+    {
+        mVaryingPrecisionFixer.visitTypeArray(id);
     }
 }
 
