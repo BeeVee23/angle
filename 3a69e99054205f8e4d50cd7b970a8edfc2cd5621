@@ -16,6 +16,24 @@
       "message": "nit: `looking t` --\u003e `looking at`",
       "revId": "3a69e99054205f8e4d50cd7b970a8edfc2cd5621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a07170c_ce28221b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-09T17:27:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c641cfc4_25b10285",
+      "revId": "3a69e99054205f8e4d50cd7b970a8edfc2cd5621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
