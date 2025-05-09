@@ -286,6 +286,42 @@
       "parentUuid": "ada60cf4_a630a4cc",
       "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c4b4ba_29dcfec5",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-05-09T10:46:10Z",
+      "side": 1,
+      "message": "Sorry for late replay. In your https://chromium-review.googlesource.com/c/angle/angle/+/6503855  tests, I don\u0027t have met this case ever. But for this case cubmapbug2 its in Fortnite 28. So I am not sure what is the best solution.",
+      "parentUuid": "8220f4de_0860e316",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307be404_34906c75",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3999060
+      },
+      "writtenOn": "2025-05-09T10:46:10Z",
+      "side": 1,
+      "message": "Sorry for late repy, for the",
+      "parentUuid": "8220f4de_0860e316",
+      "revId": "ad9b7cc1607a898972094c996fafd065b4b38784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
