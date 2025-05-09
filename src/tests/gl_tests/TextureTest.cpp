@@ -15995,6 +15995,56 @@ TEST_P(Texture2DTestES3, TexImageFormatMismatch)
     glDrawElementsInstanced(GL_TRIANGLES, 4, GL_UNSIGNED_SHORT, 0, 1);
 }
 
+// Test Format convert:
+// GL_RGBA, GL_UNSIGNED_BYTE -> GL_UNSIGNED_INT_2_10_10_10_REV_EXT
+TEST_P(Texture2DTestES3, TextureDataFormatConvertRGBA8ToRGB10A2)
+{
+    constexpr int kImageSize = 16;
+    std::vector<GLColor> kColor(kImageSize * kImageSize, GLColor::yellow);
+
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kImageSize, kImageSize, 0, GL_RGBA,
+                 GL_UNSIGNED_INT_2_10_10_10_REV_EXT, nullptr);
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, kImageSize, kImageSize, GL_RGBA, GL_UNSIGNED_BYTE,
+                    kColor.data());
+    EXPECT_GL_NO_ERROR();
+
+    // Verify results.
+    draw2DTexturedQuad(0.5f, 1.0f, true);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::yellow, 1);
+    EXPECT_PIXEL_COLOR_NEAR(kImageSize - 1, kImageSize - 1, GLColor::yellow, 1);
+    EXPECT_PIXEL_COLOR_NEAR(kImageSize / 2, kImageSize / 2, GLColor::yellow, 1);
+}
+
+// GL_RGB,  GL_UNSIGNED_SHORT_565 -> GL_UNSIGNED_BYTE
+TEST_P(Texture2DTestES3, TextureDataFormatConvertRGB565ToRGB8)
+{
+    constexpr int kImageSize   = 16;
+    constexpr uint16_t kYellow = 0xFFE0;
+    std::vector<uint16_t> kColor(kImageSize * kImageSize, kYellow);
+
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, kImageSize, kImageSize, 0, GL_RGB, GL_UNSIGNED_BYTE,
+                 nullptr);
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, kImageSize, kImageSize, GL_RGB, GL_UNSIGNED_SHORT_5_6_5,
+                    kColor.data());
+    EXPECT_GL_NO_ERROR();
+
+    // Verify results.
+    draw2DTexturedQuad(0.5f, 1.0f, true);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::yellow, 7);
+    EXPECT_PIXEL_COLOR_NEAR(kImageSize - 1, kImageSize - 1, GLColor::yellow, 7);
+    EXPECT_PIXEL_COLOR_NEAR(kImageSize / 2, kImageSize / 2, GLColor::yellow, 7);
+}
+
 // Checks that drawing incomplete zero texture buffer does not crash.
 TEST_P(TextureBufferTestES31, DrawIncompleteZeroTexture)
 {
