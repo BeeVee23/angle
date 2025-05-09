@@ -22,6 +22,30 @@
       },
       "revId": "16b2bf5e085915ccc59433b7914e4a27c5e4cd1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8821c25_6bd90886",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3978,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-09T14:03:57Z",
+      "side": 0,
+      "message": "Doing so now would reduce test coverage because some cases (not addressed by this CL) rely specifically on the `GL_EXT_base_instance` extension string.",
+      "parentUuid": "06be7ce4_810ac722",
+      "range": {
+        "startLine": 3978,
+        "startChar": 73,
+        "endLine": 3978,
+        "endChar": 90
+      },
+      "revId": "16b2bf5e085915ccc59433b7914e4a27c5e4cd1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
