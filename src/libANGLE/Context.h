@@ -518,8 +518,7 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
             MemoryShaderCache *memoryShaderCache,
             const egl::AttributeMap &attribs,
             const egl::DisplayExtensions &displayExtensions,
-            const egl::ClientExtensions &clientExtensions,
-            ContextID packedContextID);
+            const egl::ClientExtensions &clientExtensions);
 
     // Use for debugging.
     ContextID id() const { return mState.getContextID(); }
@@ -528,9 +527,6 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     egl::Error onDestroy(const egl::Display *display);
     ~Context() override;
-
-    // For quick access to context indexed vector
-    ContextID getPackedContextID() const { return mPackedContextID; }
 
     void setLabel(EGLLabelKHR label) override;
     EGLLabelKHR getLabel() const override;
@@ -927,8 +923,6 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     void onUniformBlockBindingUpdated(GLuint uniformBlockIndex);
 
     void endTilingImplicit();
-
-    ContextID mPackedContextID;
 
     State mState;
     bool mShared;

@@ -1152,9 +1152,6 @@ Error Display::initialize()
         mManagersMutex->addRef();
     }
 
-    // Packed context ID always start with 0
-    mPackedContextIDAllocator.setBaseHandle(0);
-
     mInitialized = true;
 
     return NoError();
@@ -1649,12 +1646,10 @@ Error Display::createContext(const Config *configuration,
         shaderCachePointer = nullptr;
     }
 
-    gl::ContextID packedContextID;
-    packedContextID.value = mPackedContextIDAllocator.allocate();
     gl::Context *context =
         new gl::Context(this, configuration, shareContext, shareTextures, shareSemaphores,
                         sharedContextMutex, programCachePointer, shaderCachePointer, attribs,
-                        mDisplayExtensions, GetClientExtensions(), packedContextID);
+                        mDisplayExtensions, GetClientExtensions());
     Error error = context->initialize();
     if (error.isError())
     {
@@ -1917,7 +1912,6 @@ Error Display::releaseContextImpl(std::unique_ptr<gl::Context> &&context)
     }
 
     ANGLE_TRY(context->onDestroy(this));
-    mPackedContextIDAllocator.release(context->getPackedContextID().value);
 
     return NoError();
 }
