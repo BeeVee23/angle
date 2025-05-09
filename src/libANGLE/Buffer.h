@@ -51,8 +51,9 @@ class VertexArrayBufferBindingMaskAndContext final
     VertexArrayBufferBindingMask getBufferBindingMask(const gl::Context *context) const;
 
   private:
-    // ContextID indexed VertexArrayBufferBindingMask
-    std::vector<VertexArrayBufferBindingMask> mBufferBindingMask;
+    // The expectation is that one buffer will only used in a very small number of shared contexts,
+    // the cost of searching in a vector is negligible.
+    std::vector<std::pair<const gl::Context *, VertexArrayBufferBindingMask>> mBufferBindingMask;
 };
 
 class BufferState final : angle::NonCopyable

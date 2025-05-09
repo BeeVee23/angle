@@ -30,32 +30,43 @@ VertexArrayBufferBindingMaskAndContext::~VertexArrayBufferBindingMaskAndContext(
 
 void VertexArrayBufferBindingMaskAndContext::add(const gl::Context *context, size_t bindingIndex)
 {
-    GLuint i = context->getPackedContextID().value;
-    if (i < mBufferBindingMask.size())
+    for (auto &contextAndMask : mBufferBindingMask)
     {
-        mBufferBindingMask[i].set(bindingIndex);
+        if (contextAndMask.first == context)
+        {
+            contextAndMask.second.set(bindingIndex);
+            return;
+        }
     }
-    else
-    {
-        mBufferBindingMask.resize(i + 1);
-        mBufferBindingMask[i].set(bindingIndex);
-    }
+    mBufferBindingMask.emplace_back(context, bindingIndex);
 }
 
 void VertexArrayBufferBindingMaskAndContext::remove(const gl::Context *context, size_t bindingIndex)
 {
-    GLuint i = context->getPackedContextID().value;
-    ASSERT(i < mBufferBindingMask.size());
-    mBufferBindingMask[i].reset(bindingIndex);
+    for (auto iter = mBufferBindingMask.begin(); iter != mBufferBindingMask.end(); ++iter)
+    {
+        if (iter->first == context)
+        {
+            iter->second.reset(bindingIndex);
+            if (iter->second.none())
+            {
+                mBufferBindingMask.erase(iter);
+            }
+            return;
+        }
+    }
+    UNREACHABLE();
 }
 
 VertexArrayBufferBindingMask VertexArrayBufferBindingMaskAndContext::getBufferBindingMask(
     const gl::Context *context) const
 {
-    GLuint i = context->getPackedContextID().value;
-    if (i < mBufferBindingMask.size())
+    for (auto &contextAndMask : mBufferBindingMask)
     {
-        return mBufferBindingMask[i];
+        if (contextAndMask.first == context)
+        {
+            return contextAndMask.second;
+        }
     }
     return VertexArrayBufferBindingMask::Zero();
 }

@@ -645,10 +645,8 @@ Context::Context(egl::Display *display,
                  MemoryShaderCache *memoryShaderCache,
                  const egl::AttributeMap &attribs,
                  const egl::DisplayExtensions &displayExtensions,
-                 const egl::ClientExtensions &clientExtensions,
-                 ContextID packedContextID)
-    : mPackedContextID(packedContextID),
-      mState(shareContext ? &shareContext->mState : nullptr,
+                 const egl::ClientExtensions &clientExtensions)
+    : mState(shareContext ? &shareContext->mState : nullptr,
              AllocateOrGetShareGroup(display, shareContext),
              shareTextures,
              shareSemaphores,
