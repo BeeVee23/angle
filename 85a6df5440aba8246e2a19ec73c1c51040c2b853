@@ -16,6 +16,29 @@
       "message": "Comment removed by: Gregory Nisbet; Reason: offensive",
       "revId": "85a6df5440aba8246e2a19ec73c1c51040c2b853",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f4de3b_c8b580ad",
+        "filename": "src/tests/gl_tests/ComputeShaderTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4383,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-09T17:23:47Z",
+      "side": 1,
+      "message": "Will be better if you could add a bit more descriptive on what the test actually do:\n\"\nIt uses a compute shader to copy data from images to buffers, and then uses those buffers as vertex input. It then changes the data in the images and repeats the process.\n\"",
+      "range": {
+        "startLine": 4381,
+        "startChar": 2,
+        "endLine": 4383,
+        "endChar": 32
+      },
+      "revId": "85a6df5440aba8246e2a19ec73c1c51040c2b853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
