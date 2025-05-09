@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cda5cc0_331c0a1b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-09T02:39:25Z",
+      "side": 1,
+      "message": "Hopefully clearer:\n\n```suggestion\n    bool isLastAccessShaderWriteOnly() const\n```",
+      "revId": "c5f20abab5339a740097174b7b8ed89b5f26935b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
