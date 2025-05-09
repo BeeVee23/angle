@@ -46,6 +46,30 @@
       },
       "revId": "ec52900a1e29cab89227636c1ac531cee0d3427a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1b4851_d259443e",
+        "filename": "src/libANGLE/Buffer.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-09T13:26:19Z",
+      "side": 1,
+      "message": "Yea each chrome tab can potentially generate a new context so they add up over time.",
+      "parentUuid": "43f90fcf_51b96bcb",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "ec52900a1e29cab89227636c1ac531cee0d3427a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
