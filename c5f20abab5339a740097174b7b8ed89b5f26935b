@@ -16,6 +16,24 @@
       "message": "Hopefully clearer:\n\n```suggestion\n    bool isLastAccessShaderWriteOnly() const\n```",
       "revId": "c5f20abab5339a740097174b7b8ed89b5f26935b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a83ee8_8deaf6b6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-09T17:19:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cda5cc0_331c0a1b",
+      "revId": "c5f20abab5339a740097174b7b8ed89b5f26935b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
