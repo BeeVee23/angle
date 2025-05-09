@@ -16,6 +16,24 @@
       "message": "To suppress the bot failures please add the following line to `src/tests/angle_end2end_tests_expectations.txt`:\n```\n351867710 NVIDIA VULKAN : CopyImageTestES31.CompressedToNorm16/* \u003d SKIP\n```",
       "revId": "378d0ff4e4078809cf6c69746dfaf5d210606317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4037021_b2c8a41e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-05-09T04:40:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215b9682_bf3fa2d8",
+      "revId": "378d0ff4e4078809cf6c69746dfaf5d210606317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
