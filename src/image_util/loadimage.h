@@ -193,6 +193,17 @@ void LoadRGB565ToBGR565(const ImageLoadContext &context,
                         size_t outputRowPitch,
                         size_t outputDepthPitch);
 
+void LoadRGB565ToRGB8(const ImageLoadContext &context,
+                      size_t width,
+                      size_t height,
+                      size_t depth,
+                      const uint8_t *input,
+                      size_t inputRowPitch,
+                      size_t inputDepthPitch,
+                      uint8_t *output,
+                      size_t outputRowPitch,
+                      size_t outputDepthPitch);
+
 void LoadRGB8ToBGRX8(const ImageLoadContext &context,
                      size_t width,
                      size_t height,
@@ -357,6 +368,17 @@ void LoadRGBA8ToRGB5A1(const ImageLoadContext &context,
                        uint8_t *output,
                        size_t outputRowPitch,
                        size_t outputDepthPitch);
+
+void LoadRGBA8ToRGB10A2(const ImageLoadContext &context,
+                        size_t width,
+                        size_t height,
+                        size_t depth,
+                        const uint8_t *input,
+                        size_t inputRowPitch,
+                        size_t inputDepthPitch,
+                        uint8_t *output,
+                        size_t outputRowPitch,
+                        size_t outputDepthPitch);
 
 void LoadRGB10A2ToBGR5A1(const ImageLoadContext &context,
                          size_t width,
