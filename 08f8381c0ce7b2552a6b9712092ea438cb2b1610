@@ -16,6 +16,24 @@
       "message": "@geofflang@chromium.org do you think you could take a look to see what can be done about d3d/ and metal/?",
       "revId": "08f8381c0ce7b2552a6b9712092ea438cb2b1610",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a53c58f_49091476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-09T16:09:44Z",
+      "side": 1,
+      "message": "I don\u0027t have time to debug this too deeply right now but I suspect this change is fairly incompatible with those backends which use regular attributes for the gl builtins. We would have to lower the max attribs by the max simultaneous builtins and that would definitely make a couple backends unable to hit the ES2 minimums.",
+      "parentUuid": "312e3419_98f99fa8",
+      "revId": "08f8381c0ce7b2552a6b9712092ea438cb2b1610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
