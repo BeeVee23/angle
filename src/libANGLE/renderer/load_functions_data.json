@@ -241,7 +241,8 @@
   },
   "GL_RGB10_A2": {
     "R10G10B10A2_UNORM": {
-      "GL_UNSIGNED_INT_2_10_10_10_REV": "LoadToNative<GLuint, 1>"
+      "GL_UNSIGNED_INT_2_10_10_10_REV": "LoadToNative<GLuint, 1>",
+      "GL_UNSIGNED_BYTE": "LoadRGBA8ToRGB10A2"
     }
   },
   "GL_RGB10_EXT": {
@@ -309,7 +310,8 @@
     },
     "R8G8B8_UNORM": {
       "GL_UNSIGNED_BYTE": "LoadToNative<GLbyte, 3>",
-      "GL_UNSIGNED_INT_2_10_10_10_REV": "LoadRGB10A2ToRGB8"
+      "GL_UNSIGNED_INT_2_10_10_10_REV": "LoadRGB10A2ToRGB8",
+      "GL_UNSIGNED_SHORT_5_6_5": "LoadRGB565ToRGB8"
     }
   },
   "GL_LUMINANCE_ALPHA": {
@@ -420,7 +422,7 @@
       "GL_UNSIGNED_INT": "LoadToNative<GLuint, 1>"
     }
   },
-  "GL_BGRX8_ANGLEX" : {
+  "GL_BGRX8_ANGLEX": {
     "B8G8R8X8_UNORM": {
       "GL_UNSIGNED_BYTE": "LoadToNative3To4<GLubyte, 0xFF>"
     },
@@ -428,7 +430,7 @@
       "GL_UNSIGNED_BYTE": "LoadToNative3To4<GLubyte, 0xFF>"
     }
   },
-  "GL_BGRX8_SRGB_ANGLEX" : {
+  "GL_BGRX8_SRGB_ANGLEX": {
     "B8G8R8X8_UNORM_SRGB": {
       "GL_UNSIGNED_BYTE": "LoadToNative3To4<GLubyte, 0xFF>"
     },
@@ -436,7 +438,7 @@
       "GL_UNSIGNED_BYTE": "LoadToNative3To4<GLubyte, 0xFF>"
     }
   },
-  "GL_RGBX8_ANGLE" : {
+  "GL_RGBX8_ANGLE": {
     "R8G8B8X8_UNORM": {
       "GL_UNSIGNED_BYTE": "LoadToNative3To4<GLubyte, 0xFF>"
     },
@@ -444,7 +446,7 @@
       "GL_UNSIGNED_BYTE": "LoadToNative3To4<GLubyte, 0xFF>"
     }
   },
-  "GL_RGBX8_SRGB_ANGLEX" : {
+  "GL_RGBX8_SRGB_ANGLEX": {
     "R8G8B8X8_UNORM_SRGB": {
       "GL_UNSIGNED_BYTE": "LoadToNative3To4<GLubyte, 0xFF>"
     },
@@ -482,115 +484,115 @@
       "GL_UNSIGNED_INT_2_10_10_10_REV": "LoadBGR10A2ToRGB10A2"
     }
   },
-  "GL_BGRA8_SRGB_ANGLEX" : {
-     "B8G8R8A8_UNORM_SRGB": {
+  "GL_BGRA8_SRGB_ANGLEX": {
+    "B8G8R8A8_UNORM_SRGB": {
       "GL_UNSIGNED_BYTE": "LoadToNative<GLubyte, 4>"
-     }
+    }
   },
-  "GL_A1RGB5_ANGLEX" : {
+  "GL_A1RGB5_ANGLEX": {
     "A1R5G5B5_UNORM": {
       "GL_UNSIGNED_BYTE": "LoadRGB5A1ToRGBA8",
       "GL_UNSIGNED_SHORT_1_5_5_5_REV_EXT": "LoadToNative<GLushort, 1>"
     }
   },
-  "GL_R8_SSCALED_ANGLEX" : {
+  "GL_R8_SSCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RG8_SSCALED_ANGLEX" : {
+  "GL_RG8_SSCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RGB8_SSCALED_ANGLEX" : {
+  "GL_RGB8_SSCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RGBA8_SSCALED_ANGLEX" : {
+  "GL_RGBA8_SSCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_R8_USCALED_ANGLEX" : {
+  "GL_R8_USCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RG8_USCALED_ANGLEX" : {
+  "GL_RG8_USCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RGB8_USCALED_ANGLEX" : {
+  "GL_RGB8_USCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RGBA8_USCALED_ANGLEX" : {
+  "GL_RGBA8_USCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_R16_SSCALED_ANGLEX" : {
+  "GL_R16_SSCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RG16_SSCALED_ANGLEX" : {
+  "GL_RG16_SSCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RGB16_SSCALED_ANGLEX" : {
+  "GL_RGB16_SSCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RGBA16_SSCALED_ANGLEX" : {
+  "GL_RGBA16_SSCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_R16_USCALED_ANGLEX" : {
+  "GL_R16_USCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RG16_USCALED_ANGLEX" : {
+  "GL_RG16_USCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RGB16_USCALED_ANGLEX" : {
+  "GL_RGB16_USCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RGBA16_USCALED_ANGLEX" : {
+  "GL_RGBA16_USCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RGB10_A2_SINT_ANGLEX" : {
+  "GL_RGB10_A2_SINT_ANGLEX": {
     "R10G10B10A2_SINT": {
       "GL_UNSIGNED_BYTE": "LoadRGB10A2ToRGBA8",
       "GL_UNSIGNED_INT_2_10_10_10_REV": "LoadToNative<GLuint, 1>"
     }
   },
-  "GL_RGB10_A2_SNORM_ANGLEX" : {
+  "GL_RGB10_A2_SNORM_ANGLEX": {
     "R10G10B10A2_SNORM": {
       "GL_UNSIGNED_BYTE": "LoadRGB10A2ToRGBA8",
       "GL_UNSIGNED_INT_2_10_10_10_REV": "LoadToNative<GLuint, 1>"
     }
   },
-  "GL_RGB10_A2_SSCALED_ANGLEX" : {
+  "GL_RGB10_A2_SSCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
   },
-  "GL_RGB10_A2_USCALED_ANGLEX" : {
+  "GL_RGB10_A2_USCALED_ANGLEX": {
     "NONE": {
       "GL_UNSIGNED_BYTE": "UnreachableLoadFunction"
     }
@@ -767,7 +769,7 @@
     }
   },
   "GL_RGB565": {
-    "R5G6B5_UNORM" : {
+    "R5G6B5_UNORM": {
       "GL_UNSIGNED_BYTE": "LoadRGB8ToBGR565",
       "GL_UNSIGNED_SHORT_5_6_5": "LoadToNative<GLushort, 1>",
       "GL_UNSIGNED_INT_2_10_10_10_REV_EXT": "LoadRGB10A2ToRGB565"
@@ -1395,5 +1397,4 @@
       "GL_UNSIGNED_BYTE": "LoadPalettedToRGBA8<8, 5, 5, 1>"
     }
   }
-
 }

@@ -2878,6 +2878,8 @@ LoadImageFunctionInfo RGB10_A2_to_R10G10B10A2_UNORM(GLenum type)
 {
     switch (type)
     {
+        case GL_UNSIGNED_BYTE:
+            return LoadImageFunctionInfo(LoadRGBA8ToRGB10A2, true);
         case GL_UNSIGNED_INT_2_10_10_10_REV:
             return LoadImageFunctionInfo(LoadToNative<GLuint, 1>, false);
         default:
@@ -3376,6 +3378,8 @@ LoadImageFunctionInfo RGB8_to_R8G8B8_UNORM(GLenum type)
             return LoadImageFunctionInfo(LoadToNative<GLbyte, 3>, false);
         case GL_UNSIGNED_INT_2_10_10_10_REV:
             return LoadImageFunctionInfo(LoadRGB10A2ToRGB8, true);
+        case GL_UNSIGNED_SHORT_5_6_5:
+            return LoadImageFunctionInfo(LoadRGB565ToRGB8, true);
         default:
             UNREACHABLE();
             return LoadImageFunctionInfo(UnreachableLoadFunction, true);

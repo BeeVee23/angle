@@ -516,6 +516,39 @@ void LoadRGB565ToBGR565(const ImageLoadContext &context,
     }
 }
 
+void LoadRGB565ToRGB8(const ImageLoadContext &context,
+                      size_t width,
+                      size_t height,
+                      size_t depth,
+                      const uint8_t *input,
+                      size_t inputRowPitch,
+                      size_t inputDepthPitch,
+                      uint8_t *output,
+                      size_t outputRowPitch,
+                      size_t outputDepthPitch)
+{
+    for (size_t z = 0; z < depth; z++)
+    {
+        for (size_t y = 0; y < height; y++)
+        {
+            const uint16_t *source =
+                priv::OffsetDataPointer<uint16_t>(input, y, z, inputRowPitch, inputDepthPitch);
+            uint8_t *dest =
+                priv::OffsetDataPointer<uint8_t>(output, y, z, outputRowPitch, outputDepthPitch);
+            for (size_t x = 0; x < width; x++)
+            {
+                auto rgb        = source[x];
+                uint16_t r5     = gl::getShiftedData<5, 11>(rgb);
+                uint16_t g6     = gl::getShiftedData<6, 5>(rgb);
+                uint16_t b5     = gl::getShiftedData<5, 0>(rgb);
+                dest[3 * x + 0] = static_cast<uint8_t>(r5 << 3);
+                dest[3 * x + 1] = static_cast<uint8_t>(g6 << 2);
+                dest[3 * x + 2] = static_cast<uint8_t>(b5 << 3);
+            }
+        }
+    }
+}
+
 void LoadRGB8ToBGRX8(const ImageLoadContext &context,
                      size_t width,
                      size_t height,
@@ -1009,6 +1042,38 @@ void LoadRGBA8ToRGB5A1(const ImageLoadContext &context,
                 auto b5        = static_cast<uint16_t>((rgba8 & 0x00FF0000) >> 19);
                 auto a1        = static_cast<uint16_t>((rgba8 & 0xFF000000) >> 31);
                 dest[x]        = (r5 << 11) | (g5 << 6) | (b5 << 1) | a1;
+            }
+        }
+    }
+}
+
+void LoadRGBA8ToRGB10A2(const ImageLoadContext &context,
+                        size_t width,
+                        size_t height,
+                        size_t depth,
+                        const uint8_t *input,
+                        size_t inputRowPitch,
+                        size_t inputDepthPitch,
+                        uint8_t *output,
+                        size_t outputRowPitch,
+                        size_t outputDepthPitch)
+{
+    for (size_t z = 0; z < depth; z++)
+    {
+        for (size_t y = 0; y < height; y++)
+        {
+            const uint32_t *source =
+                priv::OffsetDataPointer<uint32_t>(input, y, z, inputRowPitch, inputDepthPitch);
+            uint32_t *dest =
+                priv::OffsetDataPointer<uint32_t>(output, y, z, outputRowPitch, outputDepthPitch);
+            for (size_t x = 0; x < width; x++)
+            {
+                const uint32_t rgba8 = source[x];
+                const uint32_t r10   = ((rgba8 & 0x000000FF) << 2) & 0x3FF;
+                const uint32_t g10   = ((rgba8 & 0x0000FF00) >> 6) & 0x3FF;
+                const uint32_t b10   = ((rgba8 & 0x00FF0000) >> 14) & 0x3FF;
+                const uint32_t a2    = ((rgba8 & 0xFF000000) >> 30) & 0x3;
+                dest[x]              = a2 << 30 | b10 << 20 | g10 << 10 | r10;
             }
         }
     }
