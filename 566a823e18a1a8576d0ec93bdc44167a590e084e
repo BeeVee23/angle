@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd81616_159f6c08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4048029
+      },
+      "writtenOn": "2025-05-10T11:09:17Z",
+      "side": 1,
+      "message": "elected n khan bn zkz",
+      "revId": "566a823e18a1a8576d0ec93bdc44167a590e084e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
