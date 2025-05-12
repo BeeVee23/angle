@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e0b364_e47debc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-05-12T16:56:42Z",
+      "side": 1,
+      "message": "Thank you for taking care of this, Yuxin!\nGoing to try it.",
+      "revId": "e7a1f56e111d719ff54b2857e4d898410fa0191d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5d982d_2d312fa7",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-05-12T16:56:42Z",
+      "side": 1,
+      "message": "Note to self:\nThese weird prefixes are coming from https://github.com/KhronosGroup/SPIRV-Tools/pull/6135.",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 0
+      },
+      "revId": "e7a1f56e111d719ff54b2857e4d898410fa0191d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
