@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22f7956_c6323787",
+        "filename": "src/libANGLE/renderer/BufferImpl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-12T20:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f685615e_f2daa60b",
+      "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78ddc49d_8d33bfbe",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15b3276_763183de",
+        "filename": "src/libANGLE/renderer/vulkan/BufferVk.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-12T20:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78ddc49d_8d33bfbe",
+      "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75be56d7_0a7090c1",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-05-12T06:47:41Z",
       "side": 1,
       "message": "What if there\u0027s feedback here? Wouldn\u0027t that get lost?\n\nIdeally, another API can be used that doesn\u0027t take `feedback` so it\u0027ll be impossible to provide (and lose) the feedback. If not possible, how about adding ASSERT\u0027s here that there\u0027s no feedback?",
+      "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3594e7_e36c8e00",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 12000,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-12T20:49:17Z",
+      "side": 1,
+      "message": "I am actually not sure what the expectation here. The spec did not really say anything about PBO (regarding propogate buffer changes from PBO to other binding point). It only mentioned transform feedback and rendering. I am adding ASSERT here for now to catch cases that storage gets reallocated due to read pixels.",
+      "parentUuid": "75be56d7_0a7090c1",
       "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
