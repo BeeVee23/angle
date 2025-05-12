@@ -121,6 +121,24 @@
       "message": "Ditto",
       "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d2de08_c87dd36b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 12004,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-12T23:18:23Z",
+      "side": 1,
+      "message": "ASSERT added",
+      "parentUuid": "c6ce13e8_2f9deb62",
+      "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
