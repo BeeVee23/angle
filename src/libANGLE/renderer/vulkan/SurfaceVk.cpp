@@ -1347,6 +1347,30 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
     }
 
     ANGLE_TRY(GetPresentModes(displayVk, physicalDevice, mSurface, &mPresentModes));
+    if (!renderer->getFeatures().supportsSharedPresentableImageExtension.enabled)
+    {
+        int sharedDemandRefreshKHRIndex     = -1;
+        int SharedContinuousRefreshKHRIndex = -1;
+        for (size_t i = 0; i < mPresentModes.size(); i++)
+        {
+            if (mPresentModes[i] == vk::PresentMode::SharedDemandRefreshKHR)
+            {
+                sharedDemandRefreshKHRIndex = i;
+            }
+            else if (mPresentModes[i] == vk::PresentMode::SharedContinuousRefreshKHR)
+            {
+                SharedContinuousRefreshKHRIndex = i;
+            }
+        }
+        if (sharedDemandRefreshKHRIndex >= 0)
+        {
+            mPresentModes.erase(mPresentModes.begin() + sharedDemandRefreshKHRIndex);
+        }
+        if (SharedContinuousRefreshKHRIndex >= 0)
+        {
+            mPresentModes.erase(mPresentModes.begin() + SharedContinuousRefreshKHRIndex);
+        }
+    }
 
     // Select appropriate present mode based on vsync parameter. Default to 1 (FIFO), though it
     // will get clamped to the min/max values specified at display creation time.
