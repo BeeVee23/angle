@@ -2125,6 +2125,37 @@ TEST_P(MipmapTestES3, ResizeBaseMipTo1x1ThenDelete)
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
 }
 
+// Test the calling generateMipmap with norm16 texture would raise error
+TEST_P(MipmapTestES3, textureNorm16GenerateMipmapValidation)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_texture_norm16"));
+
+    std::vector<GLColor> pixels(1, GLColor::black);
+
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_3D, texture);
+    glTexImage3D(GL_TEXTURE_3D, 0, GL_R16_SNORM_EXT, 1, 1, 1, 0, GL_RED, GL_SHORT, pixels.data());
+    EXPECT_GL_NO_ERROR();
+    glGenerateMipmap(GL_TEXTURE_3D);
+    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+
+    glTexImage3D(GL_TEXTURE_3D, 0, GL_RG16_SNORM_EXT, 1, 1, 1, 0, GL_RG, GL_SHORT, pixels.data());
+    EXPECT_GL_NO_ERROR();
+    glGenerateMipmap(GL_TEXTURE_3D);
+    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+
+    glTexImage3D(GL_TEXTURE_3D, 0, GL_RGB16_SNORM_EXT, 1, 1, 1, 0, GL_RGB, GL_SHORT, pixels.data());
+    EXPECT_GL_NO_ERROR();
+    glGenerateMipmap(GL_TEXTURE_3D);
+    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+
+    glTexImage3D(GL_TEXTURE_3D, 0, GL_RGBA16_SNORM_EXT, 1, 1, 1, 0, GL_RGBA, GL_SHORT,
+                 pixels.data());
+    EXPECT_GL_NO_ERROR();
+    glGenerateMipmap(GL_TEXTURE_3D);
+    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+}
+
 // Test the calling generateMipmap with redefining texture and modifying baselevel.
 TEST_P(MipmapTestES3, GenerateMipmapWithRedefineLevelAndTexture)
 {

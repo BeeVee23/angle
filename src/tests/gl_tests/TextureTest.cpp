@@ -17375,6 +17375,26 @@ void main()
     EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor(191, 0, 0, 255), 1);
 }
 
+// Test that BGRA format is recognized as unsized by calling glTexStorage2D
+TEST_P(TextureTestES31, BGRAUnsizedValidation)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_texture_format_BGRA8888"));
+    GLTexture texRGBA;
+
+    glBindTexture(GL_TEXTURE_2D, texRGBA);
+    EXPECT_GL_NO_ERROR();
+
+    glTexStorage2DEXT(GL_TEXTURE_2D, 6, GL_BGRA_EXT, 64, 64);
+
+    EXPECT_GL_ERROR(GL_INVALID_ENUM);
+
+    GLint state = 0;
+    // The immutable flag should have not been set.
+    glGetTexParameteriv(GL_TEXTURE_2D, GL_TEXTURE_IMMUTABLE_FORMAT_EXT, &state);
+
+    ASSERT_EQ(state, GL_FALSE);
+}
+
 // Use this to select which configurations (e.g. which renderer, which GLES major version) these
 // tests should be run against.
 #define ES2_EMULATE_COPY_TEX_IMAGE_VIA_SUB()             \
