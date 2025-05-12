@@ -176,6 +176,24 @@
       "parentUuid": "80716d63_913ef98a",
       "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b09bc2_270b1961",
+        "filename": "src/common/system_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3481761
+      },
+      "writtenOn": "2025-05-12T20:09:11Z",
+      "side": 1,
+      "message": "IIUC, if we move the implementation into the source files, then every file would have its own variables tracking thread ID. This might be fine, if the files are never comparing their thread IDs to each other, but I don\u0027t know if that\u0027s the case.",
+      "parentUuid": "f04c8156_01a590ad",
+      "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
