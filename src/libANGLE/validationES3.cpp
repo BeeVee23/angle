@@ -1457,7 +1457,7 @@ bool ValidateES3TexStorageParametersFormat(const Context *context,
         return false;
     }
 
-    if (!formatInfo.sized)
+    if (!formatInfo.sized || internalformat == GL_BGRA_EXT)
     {
         ANGLE_VALIDATION_ERRORF(GL_INVALID_ENUM, kInvalidInternalFormat, internalformat);
         return false;
