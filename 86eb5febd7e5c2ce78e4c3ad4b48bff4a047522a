@@ -158,6 +158,24 @@
       "parentUuid": "271825b5_54614285",
       "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04c8156_01a590ad",
+        "filename": "src/common/system_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-05-12T15:11:45Z",
+      "side": 1,
+      "message": "`angle_enable_global_mutex_recursion` was added to fix `\"libVkLayer_GLES_RenderDoc.so\"` deadlock: https://chromium-review.googlesource.com/c/angle/angle/+/4401940\n\nWe still use this feature on our devices. So it is not only for testing or on old Androids.\n\n`angle_enable_context_mutex_recursion` was added to prevent Android SurfaceTexture recursion when platform uses `\"EGL_KHR_fence_sync\"` instead of `\"EGL_ANDROID_native_fence_sync\"`: https://chromium-review.googlesource.com/c/angle/angle/+/4733831\n\nOur platform uses `\"EGL_ANDROID_native_fence_sync\"` so we do not use `angle_enable_context_mutex_recursion`.\n\nBecause we are still using `angle_enable_global_mutex_recursion` we would like to avoid regression of using `std::this_thread::get_id()`.\n\nMaybe we can remove `GetCurrentThreadId()` function and instead add duplicate implementations into `\"ContextMutex.cpp\"` and `\"GlobalMutex.cpp\"` anonymous namespaces? As far as I understand, this should fix the unique object duplication problem?\n\nUsing `std::this_thread::get_id()` may slowdown the implementation so it would be slower than just using the `std::recursive_mutex`.",
+      "parentUuid": "80716d63_913ef98a",
+      "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
