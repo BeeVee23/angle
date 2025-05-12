@@ -334,8 +334,7 @@ egl::Error DisplayEGL::initialize(egl::Display *display)
 
     mHasEXTCreateContextRobustness   = mEGL->hasExtension("EGL_EXT_create_context_robustness");
     mHasNVRobustnessVideoMemoryPurge = mEGL->hasExtension("EGL_NV_robustness_video_memory_purge");
-    mSupportsNoConfigContexts        = mEGL->hasExtension("EGL_KHR_no_config_context") ||
-                                mEGL->hasExtension("EGL_KHR_no_config_context");
+    mSupportsNoConfigContexts        = mEGL->hasExtension("EGL_KHR_no_config_context");
     mSupportsSurfaceless = mEGL->hasExtension("EGL_KHR_surfaceless_context");
 
     if (!mSupportsNoConfigContexts)
