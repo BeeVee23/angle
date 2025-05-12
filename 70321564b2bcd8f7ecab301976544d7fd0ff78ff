@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f685615e_f2daa60b",
+        "filename": "src/libANGLE/renderer/BufferImpl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-12T06:47:41Z",
+      "side": 1,
+      "message": "nit: Now would be a good time to establish a pattern of having comments on these to explain what each feedback means, it\u0027ll help when the backend wants to set any of these feedbacks.",
+      "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ddc49d_8d33bfbe",
+        "filename": "src/libANGLE/renderer/vulkan/BufferVk.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-12T06:47:41Z",
+      "side": 1,
+      "message": "The other feedback also doesn\u0027t change right? How about a helper in `BufferFeedback` like `hasFeedback()` and `ASSERT(!hasFeedback())` everywhere?",
+      "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75be56d7_0a7090c1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 12000,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-12T06:47:41Z",
+      "side": 1,
+      "message": "What if there\u0027s feedback here? Wouldn\u0027t that get lost?\n\nIdeally, another API can be used that doesn\u0027t take `feedback` so it\u0027ll be impossible to provide (and lose) the feedback. If not possible, how about adding ASSERT\u0027s here that there\u0027s no feedback?",
+      "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ce13e8_2f9deb62",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 12004,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-12T06:47:41Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
