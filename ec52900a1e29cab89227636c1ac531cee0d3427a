@@ -70,6 +70,30 @@
       },
       "revId": "ec52900a1e29cab89227636c1ac531cee0d3427a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaadf940_7c2bc669",
+        "filename": "src/libANGLE/Buffer.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-12T20:50:27Z",
+      "side": 1,
+      "message": "switched to vector\u003cpair\u003cctx, mask\u003e\u003e",
+      "parentUuid": "2d1b4851_d259443e",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "ec52900a1e29cab89227636c1ac531cee0d3427a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
