@@ -230,6 +230,24 @@
       "parentUuid": "063d7ad0_626336ba",
       "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599d471c_9c1dfc85",
+        "filename": "src/common/system_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3481761
+      },
+      "writtenOn": "2025-05-13T16:59:52Z",
+      "side": 1,
+      "message": "Ok, so if I\u0027m understanding correctly the consensus is that we don\u0027t want to sacrifice performance, but having duplicate implementations is acceptable.\n\nI tried making the implementations directly in the source file, but that is a huge amount of duplicate code and things got out of hand fast, especially since ThreadId is a different type on different OSes.\n\nInstead, I just marked the function `static`, which means that each translation unit will get its own copy. This should be basically equivalent to defining it separately for each source, but without the duplicate code. It sidesteps the accidental duplication problem by deliberately duplicating the function in a well-defined way.",
+      "parentUuid": "aa581f80_7f5f991e",
+      "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
