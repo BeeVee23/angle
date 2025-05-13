@@ -128,9 +128,9 @@ class VertexArrayBufferContentsObservers final : angle::NonCopyable
     void enableForBuffer(Buffer *buffer, uint32_t bufferIndex);
     void disableForBuffer(Buffer *buffer, uint32_t bufferIndex);
     bool any() const { return mBufferObserversBitMask.any(); }
+    gl::AttributesMask getObserversBitMask() const { return mBufferObserversBitMask; }
 
   private:
-    VertexArray *mVertexArray;
     // Bit is set when it is observing the buffer content change
     gl::AttributesMask mBufferObserversBitMask;
 };
@@ -338,15 +338,7 @@ class VertexArray final : public angle::ObserverInterface,
 
     void onBufferChanged(const Context *context,
                          angle::SubjectMessage message,
-                         VertexArrayBufferBindingMask vertexArrayBufferBindingMask)
-    {
-        VertexArrayBufferBindingMask bufferBindingMask =
-            vertexArrayBufferBindingMask & mState.mBufferBindingMask;
-        for (size_t bindingIndex : bufferBindingMask)
-        {
-            onSubjectStateChange(bindingIndex, message);
-        }
-    }
+                         VertexArrayBufferBindingMask vertexArrayBufferBindingMask);
 
   private:
     ~VertexArray() override;

@@ -839,22 +839,40 @@ void VertexArray::onBufferContentsChange(uint32_t bufferIndex)
     setDependentDirtyBit(true, bufferIndex);
 }
 
+void VertexArray::onBufferChanged(const Context *context,
+                                  angle::SubjectMessage message,
+                                  VertexArrayBufferBindingMask vertexArrayBufferBindingMask)
+{
+    if (message == angle::SubjectMessage::ContentsChanged)
+    {
+        VertexArrayBufferBindingMask bufferBindingMask =
+            vertexArrayBufferBindingMask & mContentsObservers.getObserversBitMask();
+        for (size_t bindingIndex : bufferBindingMask)
+        {
+            setDependentDirtyBit(true, bindingIndex);
+        }
+    }
+    else
+    {
+        VertexArrayBufferBindingMask bufferBindingMask =
+            vertexArrayBufferBindingMask & mState.mBufferBindingMask;
+        for (size_t bindingIndex : bufferBindingMask)
+        {
+            onSubjectStateChange(bindingIndex, message);
+        }
+    }
+}
+
 VertexArrayBufferContentsObservers::VertexArrayBufferContentsObservers(VertexArray *vertexArray)
-    : mVertexArray(vertexArray)
 {}
 
 void VertexArrayBufferContentsObservers::enableForBuffer(Buffer *buffer, uint32_t attribIndex)
 {
-    buffer->addContentsObserver(mVertexArray, attribIndex);
     mBufferObserversBitMask.set(attribIndex);
 }
 
 void VertexArrayBufferContentsObservers::disableForBuffer(Buffer *buffer, uint32_t attribIndex)
 {
-    if (mBufferObserversBitMask.test(attribIndex))
-    {
-        buffer->removeContentsObserver(mVertexArray, attribIndex);
-        mBufferObserversBitMask.reset(attribIndex);
-    }
+    mBufferObserversBitMask.reset(attribIndex);
 }
 }  // namespace gl
