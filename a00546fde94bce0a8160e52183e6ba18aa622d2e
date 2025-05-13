@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f22c27_316df88a",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-13T22:13:02Z",
+      "side": 1,
+      "message": "I am not seeing need for this. The reset will occur automatically when CommandBatch is completed.",
+      "range": {
+        "startLine": 702,
+        "startChar": 4,
+        "endLine": 708,
+        "endChar": 8
+      },
+      "revId": "a00546fde94bce0a8160e52183e6ba18aa622d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9c90a4_99bd9cb0",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 6299,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-13T22:13:02Z",
+      "side": 1,
+      "message": "Suggest not add feature flag. I don\u0027t think you need feature flag for this.",
+      "range": {
+        "startLine": 6299,
+        "startChar": 40,
+        "endLine": 6299,
+        "endChar": 72
+      },
+      "revId": "a00546fde94bce0a8160e52183e6ba18aa622d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
