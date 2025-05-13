@@ -45,16 +45,16 @@ class VertexArrayImpl : angle::NonCopyable
 
     const gl::VertexArrayState &getState() const { return mState; }
 
-    void setContentsObservers(gl::VertexArrayBufferContentsObservers *observers)
+    gl::VertexArrayBufferBindingMask getContentObserversBindingMask() const
     {
-        mContentsObservers = observers;
+        return mContentsObserverBindingsMask;
     }
 
     virtual angle::Result onLabelUpdate(const gl::Context *context);
 
   protected:
     const gl::VertexArrayState &mState;
-    gl::VertexArrayBufferContentsObservers *mContentsObservers = nullptr;
+    gl::VertexArrayBufferBindingMask mContentsObserverBindingsMask;
 };
 
 inline angle::Result VertexArrayImpl::syncState(const gl::Context *context,
