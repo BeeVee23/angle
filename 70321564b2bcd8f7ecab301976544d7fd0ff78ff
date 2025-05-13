@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e178f51_f3717666",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 12000,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-13T00:31:02Z",
+      "side": 1,
+      "message": "Could you please try and add a test that tries and breaks the assert? Like:\n\n- Write to the buffer in some way (copy buffer, xfb, whatever you like)\n- Overwrite the buffer completely with glReadPixels\n- Make sure buffer contains read-pixels data\n\nIt doesn\u0027t address the notification propagation, but it should break on ASSERT failure right? If we think propagation is not needed, then we can explicitly mention that feedback must be dropped. But the assumption that there can never be feedback is not correct, right?\n\nIf we can\u0027t figure it out, it might be safer to pass `nullptr` to `mapImpl`, and make sure it doesn\u0027t take the path that reallocates the buffer when feedback doesn\u0027t exist. What do you think?\n\nIf you are worried it may affect performance, another change can add another feedback for glReadPixels that would include a similar bit with the same effect?",
+      "parentUuid": "ec3594e7_e36c8e00",
+      "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6ce13e8_2f9deb62",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 22
