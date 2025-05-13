@@ -212,6 +212,24 @@
       "parentUuid": "d1b09bc2_270b1961",
       "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa581f80_7f5f991e",
+        "filename": "src/common/system_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-05-13T13:41:05Z",
+      "side": 1,
+      "message": "\u003e This might be fine, if the files are never comparing their thread IDs to each other, but I don\u0027t know if that\u0027s the case.\n\nFiles are never comparing thread IDs. `mOwnerThreadId` is a private member in both classes and is not exposed with public methods. So it is safe to have duplicate TLSs.\n\n\u003e So the optimization for `angle_enable_context_mutex_recursion` doesn\u0027t matter, no new Android device should need it.\n\nCorrect, as long as some Android device/emulator does not use `\"EGL_KHR_fence_sync\"`.\n\n\u003e You can make the copy in ContextMutex.cpp just use `std::this_thread::get_id()`. \n\nThis is also fine. I have nothing against this.",
+      "parentUuid": "063d7ad0_626336ba",
+      "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
