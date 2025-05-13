@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0a7b44_ebb7553d",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 16468,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-13T15:53:15Z",
+      "side": 1,
+      "message": "Please add a `GL_ANGLE_get_image` check here because the test relies on `glGetTexImageANGLE`.",
+      "revId": "4e24038ca5516ffa1e9ae7d5e1d242ebecbf7c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d9daff_286da800",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 16549,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-13T15:53:15Z",
+      "side": 1,
+      "message": "Please consider also testing uncompressed to compressed direction.",
+      "revId": "4e24038ca5516ffa1e9ae7d5e1d242ebecbf7c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
