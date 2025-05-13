@@ -6558,14 +6558,14 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
     // If externalImageCreateInfo is provided, use that directly.  Otherwise derive the necessary
     // pNext chain.
     const void *imageCreateInfoPNext = externalImageCreateInfo;
-    VkImageFormatListCreateInfoKHR imageFormatListInfoStorage;
-    ImageListFormats imageListFormatsStorage;
+    // VkImageFormatListCreateInfoKHR imageFormatListInfoStorage;
+    // ImageListFormats imageListFormatsStorage;
 
     if (externalImageCreateInfo == nullptr)
     {
-        imageCreateInfoPNext = DeriveCreateInfoPNext(
+        /*imageCreateInfoPNext = DeriveCreateInfoPNext(
             context, mUsage, actualFormatID, compressionControl, &imageFormatListInfoStorage,
-            &imageListFormatsStorage, &mCreateFlags);
+            &imageListFormatsStorage, &mCreateFlags);*/
     }
     else
     {
