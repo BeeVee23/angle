@@ -117,10 +117,8 @@ VertexArray::VertexArray(rx::GLImplFactory *factory,
     : mId(id),
       mState(this, maxAttribs, maxAttribBindings),
       mVertexArray(factory->createVertexArray(mState)),
-      mBufferAccessValidationEnabled(false),
-      mContentsObservers(this)
+      mBufferAccessValidationEnabled(false)
 {
-    mVertexArray->setContentsObservers(&mContentsObservers);
 }
 
 void VertexArray::onDestroy(const Context *context)
@@ -839,22 +837,27 @@ void VertexArray::onBufferContentsChange(uint32_t bufferIndex)
     setDependentDirtyBit(true, bufferIndex);
 }
 
-VertexArrayBufferContentsObservers::VertexArrayBufferContentsObservers(VertexArray *vertexArray)
-    : mVertexArray(vertexArray)
-{}
-
-void VertexArrayBufferContentsObservers::enableForBuffer(Buffer *buffer, uint32_t attribIndex)
+void VertexArray::onBufferChanged(const Context *context,
+                                  angle::SubjectMessage message,
+                                  VertexArrayBufferBindingMask vertexArrayBufferBindingMask)
 {
-    buffer->addContentsObserver(mVertexArray, attribIndex);
-    mBufferObserversBitMask.set(attribIndex);
-}
-
-void VertexArrayBufferContentsObservers::disableForBuffer(Buffer *buffer, uint32_t attribIndex)
-{
-    if (mBufferObserversBitMask.test(attribIndex))
+    if (message == angle::SubjectMessage::ContentsChanged)
     {
-        buffer->removeContentsObserver(mVertexArray, attribIndex);
-        mBufferObserversBitMask.reset(attribIndex);
+        VertexArrayBufferBindingMask bufferBindingMask =
+            vertexArrayBufferBindingMask & mVertexArray->getContentObserversBindingMask();
+        for (size_t bindingIndex : bufferBindingMask)
+        {
+            setDependentDirtyBit(true, bindingIndex);
+        }
+    }
+    else
+    {
+        VertexArrayBufferBindingMask bufferBindingMask =
+            vertexArrayBufferBindingMask & mState.mBufferBindingMask;
+        for (size_t bindingIndex : bufferBindingMask)
+        {
+            onSubjectStateChange(bindingIndex, message);
+        }
     }
 }
 }  // namespace gl
