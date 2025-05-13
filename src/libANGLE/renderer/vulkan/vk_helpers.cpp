@@ -6563,9 +6563,9 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
 
     if (externalImageCreateInfo == nullptr)
     {
-        imageCreateInfoPNext = DeriveCreateInfoPNext(
+        /*imageCreateInfoPNext = DeriveCreateInfoPNext(
             context, mUsage, actualFormatID, compressionControl, &imageFormatListInfoStorage,
-            &imageListFormatsStorage, &mCreateFlags);
+            &imageListFormatsStorage, &mCreateFlags);*/
     }
     else
     {
