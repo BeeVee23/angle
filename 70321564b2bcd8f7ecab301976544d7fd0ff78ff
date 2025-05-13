@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec9cf227_62ee1fef",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 12000,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-13T17:02:57Z",
+      "side": 1,
+      "message": "Its impossible to write a test trigger assertion. By the time we reach here, we already waited for GPU copy to finish, so all the buffer optimization by re-allocate storage will not apply. I personally think the assertion should be good enough. The bug case you are worried is almost never going to happen: It has to be we somehow end up reallocate storage here, and buffer somehow used in current context in other binding point, and app believe the changes must immediately apply to the other binding point without extra calls, which itself might not a legitimate usage.\n\nMy suggestion is stick to this assertion for now, and wait to see if any bug comes in. Mean time I can also look to see if we can have a special mapImpl function that will ensure absolutely no chance to reallocate storage, which will be a separate CL if needed, since it also helps clean up other internal buffer read code path as well.",
+      "parentUuid": "6e178f51_f3717666",
+      "revId": "70321564b2bcd8f7ecab301976544d7fd0ff78ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6ce13e8_2f9deb62",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 22
