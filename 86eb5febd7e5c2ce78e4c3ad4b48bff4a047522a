@@ -194,6 +194,24 @@
       "parentUuid": "f04c8156_01a590ad",
       "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063d7ad0_626336ba",
+        "filename": "src/common/system_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-13T02:22:44Z",
+      "side": 1,
+      "message": "So the optimization for `angle_enable_context_mutex_recursion` doesn\u0027t matter, no new Android device should need it. You can make the copy in ContextMutex.cpp just use `std::this_thread::get_id()`. Only the one in GlobalMutex.cpp would have two implementations (so there\u0027s only one file with the tls).",
+      "parentUuid": "d1b09bc2_270b1961",
+      "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
