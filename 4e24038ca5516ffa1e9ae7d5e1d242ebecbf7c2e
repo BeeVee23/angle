@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b2e355_e7d4e3dc",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 16468,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-05-14T01:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d0a7b44_ebb7553d",
+      "revId": "4e24038ca5516ffa1e9ae7d5e1d242ebecbf7c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2d9daff_286da800",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-13T15:53:15Z",
       "side": 1,
       "message": "Please consider also testing uncompressed to compressed direction.",
+      "revId": "4e24038ca5516ffa1e9ae7d5e1d242ebecbf7c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb7696d_8d7a5583",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 16549,
+      "author": {
+        "id": 3615769
+      },
+      "writtenOn": "2025-05-14T01:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d9daff_286da800",
       "revId": "4e24038ca5516ffa1e9ae7d5e1d242ebecbf7c2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
