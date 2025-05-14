@@ -16,6 +16,24 @@
       "message": "In the future, please remember to add suppressions to angle_end2end_tests_expectations.txt. In that case, the Rubber Stamper bot can +2 the change and you don\u0027t need a human reviewer either.",
       "revId": "ed4d72789ec1d7a7acfc5b4d6ebcf3d6d49625be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600c86c6_e7d29ec7",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-05-14T15:56:59Z",
+      "side": 1,
+      "message": "Bah, right. I\u0027ve been out of the game too long.\n\nI\u0027ll get this cleaned up and swapped over today, so it (hopefully) sticks in my mind going forward.",
+      "parentUuid": "99bd793b_a85b978a",
+      "revId": "ed4d72789ec1d7a7acfc5b4d6ebcf3d6d49625be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
