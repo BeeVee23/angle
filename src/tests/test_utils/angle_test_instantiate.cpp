@@ -568,7 +568,8 @@ bool IsConfigAllowlisted(const SystemInfo &systemInfo, const PlatformParameters 
         switch (param.driver)
         {
             case GLESDriverType::SystemEGL:
-                return param.getRenderer() == EGL_PLATFORM_ANGLE_TYPE_DEFAULT_ANGLE;
+                return (param.getRenderer() == EGL_PLATFORM_ANGLE_TYPE_DEFAULT_ANGLE ||
+                        param.getRenderer() == EGL_PLATFORM_ANGLE_TYPE_VULKAN_ANGLE);
             case GLESDriverType::SystemWGL:
                 return false;
             case GLESDriverType::ZinkEGL:
@@ -596,7 +597,10 @@ bool IsConfigAllowlisted(const SystemInfo &systemInfo, const PlatformParameters 
 
     if (IsAndroid())
     {
-        ASSERT(param.driver == GLESDriverType::AngleEGL);
+        // ANGLE can be the sytem EGL, which we want to test directly. For example, on some Android
+        // devices.
+        ASSERT((param.driver == GLESDriverType::AngleEGL ||
+                (param.driver == GLESDriverType::SystemEGL)));
 
         // Nexus Android devices don't support backing 3.2 contexts
         if (param.eglParameters.majorVersion == 3 && param.eglParameters.minorVersion == 2)

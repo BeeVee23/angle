@@ -488,7 +488,13 @@ void RegisterContextCompatibilityTests()
         EGL_PLATFORM_ANGLE_TYPE_VULKAN_ANGLE,
     }};
 
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+    LoadEntryPointsWithUtilLoader(angle::GLESDriverType::SystemEGL);
+    // TODO: EGL_EXT_platform_base not supported by Android's EGL.
+    return;
+#else
     LoadEntryPointsWithUtilLoader(angle::GLESDriverType::AngleEGL);
+#endif
 
     if (eglGetPlatformDisplayEXT == nullptr)
     {

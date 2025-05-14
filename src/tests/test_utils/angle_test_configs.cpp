@@ -39,12 +39,18 @@ bool HasFeatureOverride(const std::vector<Feature> &overrides, Feature feature)
 }
 }  // namespace
 
-PlatformParameters::PlatformParameters() : PlatformParameters(2, 0, GLESDriverType::AngleEGL) {}
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+#    define DEFAULT_TEST_EGL GLESDriverType::SystemEGL
+#else
+#    define DEFAULT_TEST_EGL GLESDriverType::AngleEGL
+#endif
+
+PlatformParameters::PlatformParameters() : PlatformParameters(2, 0, DEFAULT_TEST_EGL) {}
 
 PlatformParameters::PlatformParameters(EGLint majorVersion,
                                        EGLint minorVersion,
                                        const EGLPlatformParameters &eglPlatformParameters)
-    : driver(GLESDriverType::AngleEGL),
+    : driver(DEFAULT_TEST_EGL),
       noFixture(false),
       eglParameters(eglPlatformParameters),
       majorVersion(majorVersion),
@@ -175,7 +181,11 @@ std::ostream &operator<<(std::ostream &stream, const PlatformParameters &pp)
             stream << "WGL";
             break;
         case GLESDriverType::SystemEGL:
-            stream << "EGL";
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+            stream << GetRendererName(pp.eglParameters.renderer);
+#else
+            stream << "SystemEGL";
+#endif
             break;
         case GLESDriverType::ZinkEGL:
             stream << "Zink";

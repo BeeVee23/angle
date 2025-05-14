@@ -378,9 +378,28 @@ GLColor32F ReadColor32F(GLint x, GLint y)
 void LoadEntryPointsWithUtilLoader(angle::GLESDriverType driverType)
 {
 #if defined(ANGLE_USE_UTIL_LOADER)
+#    if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+    if (driverType == GLESDriverType::AngleEGL)
+    {
+        WriteDebugMessage("ANGLE EGL testing disabled!");
+        return;
+    }
+#    endif
     PFNEGLGETPROCADDRESSPROC getProcAddress;
-    ANGLETestEnvironment::GetDriverLibrary(driverType)->getAs("eglGetProcAddress", &getProcAddress);
-    ASSERT(nullptr != getProcAddress);
+    Library *driverLibrary = ANGLETestEnvironment::GetDriverLibrary(driverType);
+    if (driverLibrary == nullptr)
+    {
+        WriteDebugMessage("Failed to load library! (driverType = %d)",
+                          static_cast<int>(driverType));
+        return;
+    }
+    driverLibrary->getAs("eglGetProcAddress", &getProcAddress);
+    if (getProcAddress == nullptr)
+    {
+        WriteDebugMessage("getProcAddress is null! (driverType = %d)",
+                          static_cast<int>(driverType));
+        return;
+    }
 
     LoadUtilEGL(getProcAddress);
     LoadUtilGLES(getProcAddress);
@@ -685,6 +704,13 @@ void ANGLETestBase::ANGLETestSetUp()
     if (testExpectation == GPUTestExpectationsParser::kGpuTestSkip)
     {
         GTEST_SKIP() << "Test skipped on this config";
+    }
+#endif
+
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+    if (mCurrentParams->driver == GLESDriverType::AngleEGL)
+    {
+        GTEST_SKIP() << "Test skipped on GLESDriverType::AngleEGL";
     }
 #endif
 
@@ -1674,7 +1700,11 @@ Library *ANGLETestEnvironment::GetDriverLibrary(angle::GLESDriverType driver)
     switch (driver)
     {
         case angle::GLESDriverType::AngleEGL:
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+            return nullptr;
+#else
             return GetAngleEGLLibrary();
+#endif
         case angle::GLESDriverType::AngleVulkanSecondariesEGL:
             return GetAngleVulkanSecondariesEGLLibrary();
         case angle::GLESDriverType::SystemEGL:
@@ -1694,7 +1724,14 @@ Library *ANGLETestEnvironment::GetAngleEGLLibrary()
 #if defined(ANGLE_USE_UTIL_LOADER)
     if (!gAngleEGLLibrary)
     {
-        gAngleEGLLibrary.reset(OpenSharedLibrary(ANGLE_EGL_LIBRARY_NAME, SearchType::ModuleDir));
+        const std::string libName = ANGLE_EGL_LIBRARY_NAME;
+        std::string error;
+        gAngleEGLLibrary.reset(
+            OpenSharedLibraryAndGetError(libName.c_str(), SearchType::ModuleDir, &error));
+        if (!error.empty())
+        {
+            WriteDebugMessage("Error loading '%s' = '%s'", libName.c_str(), error.c_str());
+        }
     }
 #endif  // defined(ANGLE_USE_UTIL_LOADER)
     return gAngleEGLLibrary.get();

@@ -35,8 +35,13 @@ enum class GLESDriverType
 
 inline bool IsANGLE(angle::GLESDriverType driverType)
 {
-    return driverType == angle::GLESDriverType::AngleEGL ||
-           driverType == angle::GLESDriverType::AngleVulkanSecondariesEGL;
+    bool isAngle = driverType == angle::GLESDriverType::AngleEGL ||
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+                   driverType == angle::GLESDriverType::SystemEGL ||
+#endif
+                   driverType == angle::GLESDriverType::AngleVulkanSecondariesEGL;
+
+    return isAngle;
 }
 
 GLESDriverType GetDriverTypeFromString(const char *driverName, GLESDriverType defaultDriverType);

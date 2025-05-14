@@ -119,7 +119,8 @@ struct CombinedPrintToStringParamName
     INSTANTIATE_TEST_SUITE_P(, testName, testing::ValuesIn(::angle::FilterTestParams(valuesin)), \
                              testing::PrintToStringParamName())
 
-#if !defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)
+// Prevent duplicate tests if the system EGL is ANGLE.
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL) || !defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)
 #    define ANGLE_TEST_PLATFORMS_ES1_SYSTEM_EGL
 #    define ANGLE_TEST_PLATFORMS_ES2_SYSTEM_EGL
 #    define ANGLE_TEST_PLATFORMS_ES3_SYSTEM_EGL
