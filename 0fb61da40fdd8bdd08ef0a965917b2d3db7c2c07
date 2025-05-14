@@ -22,6 +22,30 @@
       },
       "revId": "0fb61da40fdd8bdd08ef0a965917b2d3db7c2c07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb405a6_3e55f56c",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 16
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-05-14T17:39:47Z",
+      "side": 1,
+      "message": "keep the flag to avoid merge conflit.",
+      "parentUuid": "cc7065c8_9f00f31a",
+      "range": {
+        "startLine": 1283,
+        "startChar": 8,
+        "endLine": 1290,
+        "endChar": 10
+      },
+      "revId": "0fb61da40fdd8bdd08ef0a965917b2d3db7c2c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
