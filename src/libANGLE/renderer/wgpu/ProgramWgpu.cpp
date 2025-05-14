@@ -49,21 +49,31 @@ class WgpuDefaultBlockEncoder : public sh::Std140BlockEncoder
     }
 };
 
-void InitDefaultUniformBlock(const std::vector<sh::ShaderVariable> &uniforms,
-                             sh::BlockLayoutMap *blockLayoutMapOut,
-                             size_t *blockSizeOut)
+angle::Result InitDefaultUniformBlock(const std::vector<sh::ShaderVariable> &uniforms,
+                                      sh::BlockLayoutMap *blockLayoutMapOut,
+                                      size_t *blockSizeOut)
 {
     if (uniforms.empty())
     {
         *blockSizeOut = 0;
-        return;
+        return angle::Result::Continue;
     }
 
     WgpuDefaultBlockEncoder blockEncoder;
     sh::GetActiveUniformBlockInfo(uniforms, "", &blockEncoder, blockLayoutMapOut);
 
-    *blockSizeOut = blockEncoder.getCurrentOffset();
-    return;
+    // The default uniforms are packed into a struct, and structs in WGPU's uniform address space
+    // are always aligned to 16. I.e. RequiredAlignOf(struct S, uniform) = roundUp(16, AlignOf(S))
+    // and AlignOf(S) is at most 16.
+    angle::CheckedNumeric blockSize =
+        CheckedRoundUp(blockEncoder.getCurrentOffset(), static_cast<size_t>(16));
+    if (!blockSize.IsValid())
+    {
+        return angle::Result::Stop;
+    }
+
+    *blockSizeOut = blockSize.ValueOrDie();
+    return angle::Result::Continue;
 }
 
 class CreateWGPUShaderModuleTask : public LinkSubTask
@@ -244,7 +254,7 @@ class LinkTaskWgpu : public LinkTask
         gl::ShaderMap<size_t> requiredBufferSize;
         requiredBufferSize.fill(0);
 
-        generateUniformLayoutMapping(&layoutMap, &requiredBufferSize);
+        ANGLE_TRY(generateUniformLayoutMapping(&layoutMap, &requiredBufferSize));
         initDefaultUniformLayoutMapping(&layoutMap);
 
         // All uniform initializations are complete, now resize the buffers accordingly and return
@@ -255,8 +265,8 @@ class LinkTaskWgpu : public LinkTask
         return angle::Result::Continue;
     }
 
-    void generateUniformLayoutMapping(gl::ShaderMap<sh::BlockLayoutMap> *layoutMapOut,
-                                      gl::ShaderMap<size_t> *requiredBufferSizeOut)
+    angle::Result generateUniformLayoutMapping(gl::ShaderMap<sh::BlockLayoutMap> *layoutMapOut,
+                                               gl::ShaderMap<size_t> *requiredBufferSizeOut)
     {
         for (const gl::ShaderType shaderType : mExecutable->getLinkedShaderStages())
         {
@@ -266,10 +276,12 @@ class LinkTaskWgpu : public LinkTask
             if (shader)
             {
                 const std::vector<sh::ShaderVariable> &uniforms = shader->uniforms;
-                InitDefaultUniformBlock(uniforms, &(*layoutMapOut)[shaderType],
-                                        &(*requiredBufferSizeOut)[shaderType]);
+                ANGLE_TRY(InitDefaultUniformBlock(uniforms, &(*layoutMapOut)[shaderType],
+                                                  &(*requiredBufferSizeOut)[shaderType]));
             }
         }
+
+        return angle::Result::Continue;
     }
 
     void initDefaultUniformLayoutMapping(gl::ShaderMap<sh::BlockLayoutMap> *layoutMapOut)
