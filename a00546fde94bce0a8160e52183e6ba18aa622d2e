@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d06b7561_6d84360c",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-14T00:28:38Z",
+      "side": 1,
+      "message": "`checkAndCleanupCompletedCommands` also does exact this. See\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/CommandQueue.h;l\u003d390;drc\u003d4a1f2646209c5ecc0aae120e3654feb6d3f393f3;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "74778d3c_f69df17b",
+      "range": {
+        "startLine": 702,
+        "startChar": 4,
+        "endLine": 708,
+        "endChar": 8
+      },
+      "revId": "a00546fde94bce0a8160e52183e6ba18aa622d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd9c90a4_99bd9cb0",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 15
