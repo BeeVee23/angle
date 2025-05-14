@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca425969_08a99858",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-14T19:16:51Z",
+      "side": 1,
+      "message": "Vulkan: Add enableGfxstreamFenceOptimization feature flag\n\nAlso suggest rename enableGfxstreamFenceOptimization to be more descriptive: avoidGetFenceStatusCallFromMainThread",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "c805491a601f892cefff3a906f3db2a6cc63b102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0685415b_4c7de917",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-14T19:16:51Z",
+      "side": 1,
+      "message": "The line width appears incorrect.\n\nAlso the description no longer matches the CL.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "c805491a601f892cefff3a906f3db2a6cc63b102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
