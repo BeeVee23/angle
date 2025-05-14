@@ -248,6 +248,24 @@
       "parentUuid": "aa581f80_7f5f991e",
       "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1713a959_9ff46d16",
+        "filename": "src/common/system_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-14T00:07:51Z",
+      "side": 1,
+      "message": "Hi Devon, I talked offline with Igor and he did some experiments. It looks like the renderdoc issue is resolved and so `angle_enable_global_mutex_recursion` is also not a performance concern.\n\nSo let\u0027s go with deleting the variant of `GetCurrentThreadId` that uses tls.",
+      "parentUuid": "599d471c_9c1dfc85",
+      "revId": "86eb5febd7e5c2ce78e4c3ad4b48bff4a047522a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
