@@ -732,6 +732,35 @@ TEST_P(SRGBTextureTestES3, GenerateMipmapsSolid)
     EXPECT_PIXEL_COLOR_NEAR(0, 0, color, 1);
 }
 
+// GL_RGBA, GL_RGB and GL_SRGB_ALPHA_EXT, GL_SRGB_EXT should be compatible formats and valid
+// combination.
+TEST_P(SRGBTextureTestES3, SRGBFormatCombinationValidation)
+{
+    ANGLE_SKIP_TEST_IF(IsOzone() && IsIntel() && IsOpenGLES());
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_sRGB"));
+
+    GLTexture texSRGB;
+    glBindTexture(GL_TEXTURE_2D, texSRGB);
+
+    GLubyte pixelSRGB[3] = {0};
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB_EXT, 1, 1, 0, GL_RGB, GL_UNSIGNED_BYTE, pixelSRGB);
+    EXPECT_GL_NO_ERROR();
+
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, GL_RGB, GL_UNSIGNED_BYTE, pixelSRGB);
+    EXPECT_GL_NO_ERROR();
+
+    GLTexture texSRGBA;
+    glBindTexture(GL_TEXTURE_2D, texSRGBA);
+
+    GLubyte pixelSRGBA[4] = {0};
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB_ALPHA_EXT, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 pixelSRGBA);
+    EXPECT_GL_NO_ERROR();
+
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixelSRGBA);
+    EXPECT_GL_NO_ERROR();
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(SRGBTextureTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(SRGBTextureTestES3);
