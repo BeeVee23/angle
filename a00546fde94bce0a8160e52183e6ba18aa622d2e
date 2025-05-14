@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1fb7921_860fe4cd",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-05-14T01:25:50Z",
+      "side": 1,
+      "message": "perfetto trace\nhttps://ui.perfetto.dev/#!/?s\u003d0b50faba1dea6ca3783df7af5c3ac96b3166e91d\nit blocked there",
+      "parentUuid": "f126134c_c0cb92c6",
+      "range": {
+        "startLine": 702,
+        "startChar": 4,
+        "endLine": 708,
+        "endChar": 8
+      },
+      "revId": "a00546fde94bce0a8160e52183e6ba18aa622d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd9c90a4_99bd9cb0",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 15
