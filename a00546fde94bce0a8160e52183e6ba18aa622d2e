@@ -216,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2685e30a_99f7585c",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-05-14T17:33:43Z",
+      "side": 1,
+      "message": "offline sync with @cclao, will move this change to downstream. keep the flag. \nat mean time. seeking a fence tracker at gfxstream.",
+      "parentUuid": "8f082dd4_e00b3457",
+      "range": {
+        "startLine": 702,
+        "startChar": 4,
+        "endLine": 708,
+        "endChar": 8
+      },
+      "revId": "a00546fde94bce0a8160e52183e6ba18aa622d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd9c90a4_99bd9cb0",
