@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c50cf3_79fff40c",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 4426,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-14T22:15:28Z",
+      "side": 1,
+      "message": "Suggest organize this function to use positive check\n```\nif(mOptions.removeDepthStencilInput)\n{\n   ....\n   return mDepthStencilInputRemover.transformLoad();\n}\n\nif(mOptions.useSpirvVaryingPrecisionFixer \u0026\u0026 \n   mOptions.shaderType \u003d\u003d gl::ShaderType::TessControl)\n{\n   ...\n   return mVaryingPrecisionFixer.transformLoad();\n}\n\nreturn TransformationState::Unchanged;\n```",
+      "range": {
+        "startLine": 4426,
+        "startChar": 38,
+        "endLine": 4426,
+        "endChar": 51
+      },
+      "revId": "a0232a9b79c12122c831ec47d543075da7a218ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e0350d_e4a458f7",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 4473,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-14T22:15:28Z",
+      "side": 1,
+      "message": "Suggest to be consistently use positive condition check\n```\nif(mOptions.useSpirvVaryingPrecisionFixer \u0026\u0026\n   mOptions.shaderType \u003d\u003d gl::ShaderType::TessControl)\n{\n    ...\n    return mVaryingPrecisionFixer.transformStore(pointerId, object, mSpirvBlobOut);\n}\nreturn TransformationState::Unchanged;\n```",
+      "range": {
+        "startLine": 4463,
+        "startChar": 4,
+        "endLine": 4473,
+        "endChar": 83
+      },
+      "revId": "a0232a9b79c12122c831ec47d543075da7a218ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
