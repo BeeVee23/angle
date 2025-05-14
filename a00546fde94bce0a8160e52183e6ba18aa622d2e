@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f126134c_c0cb92c6",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-14T00:50:45Z",
+      "side": 1,
+      "message": "Right, right after submission, in postSubmitCheck(), we call checkAndCleanupCompletedCommands() which end up calling checkOneCommandBatchLocked, which walks mInFlightCommands and calls vkGetFenceStatus. If its finished, it gets moved to mFinishedCommandBatches. THese operation are generally considered cheap, so we will do it in the rendering thread. Then the clean up request will be made, and in the clean up thread we will walk mFinishedCommandBatches and call RecyclableFence::destroy and do other garbage clean up. All these are already there before your change. I am still not seeing any reason you need to make requestAsyncCommandsAndGarbageCleanup in your CL. The only difference your CL intended to make is when the timing of fence.reset() call. Before your CL, reset call is deferred until fence is reused, after your CL, reset call is made when fence gets into recycler.",
+      "parentUuid": "f1a2ae1b_efcc6047",
+      "range": {
+        "startLine": 702,
+        "startChar": 4,
+        "endLine": 708,
+        "endChar": 8
+      },
+      "revId": "a00546fde94bce0a8160e52183e6ba18aa622d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd9c90a4_99bd9cb0",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 15
