@@ -22,6 +22,30 @@
       },
       "revId": "c170f1969393574c30b81a63a49bdea1cf98155a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55012ad_d5ed5c77",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-05-15T17:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca05500a_8d5c0186",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 40
+      },
+      "revId": "c170f1969393574c30b81a63a49bdea1cf98155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
