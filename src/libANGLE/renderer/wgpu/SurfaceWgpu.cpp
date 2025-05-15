@@ -57,10 +57,14 @@ angle::Result SurfaceWgpu::createDepthStencilAttachment(const egl::Display *disp
     return angle::Result::Continue;
 }
 
-OffscreenSurfaceWgpu::OffscreenSurfaceWgpu(const egl::SurfaceState &surfaceState)
+OffscreenSurfaceWgpu::OffscreenSurfaceWgpu(const egl::SurfaceState &surfaceState,
+                                           EGLenum clientBufferType,
+                                           EGLClientBuffer clientBuffer)
     : SurfaceWgpu(surfaceState),
       mWidth(surfaceState.attributes.getAsInt(EGL_WIDTH, 0)),
-      mHeight(surfaceState.attributes.getAsInt(EGL_HEIGHT, 0))
+      mHeight(surfaceState.attributes.getAsInt(EGL_HEIGHT, 0)),
+      mClientBufferType(clientBufferType),
+      mClientBuffer(clientBuffer)
 {}
 
 OffscreenSurfaceWgpu::~OffscreenSurfaceWgpu() {}
@@ -155,37 +159,46 @@ angle::Result OffscreenSurfaceWgpu::initializeImpl(const egl::Display *display)
     const DawnProcTable *wgpu   = displayWgpu->getProcs();
     webgpu::DeviceHandle device = displayWgpu->getDevice();
 
-    const egl::Config *config = mState.config;
-
-    if (config->renderTargetFormat != GL_NONE)
+    if (mClientBufferType == EGL_WEBGPU_TEXTURE_ANGLE)
     {
-        const webgpu::Format &webgpuFormat = displayWgpu->getFormat(config->renderTargetFormat);
-        WGPUTextureDescriptor desc         = mColorAttachment.texture.createTextureDescriptor(
-            kSurfaceTextureUsage, WGPUTextureDimension_2D,
-            {static_cast<uint32_t>(mWidth), static_cast<uint32_t>(mHeight), 1},
-            webgpuFormat.getActualWgpuTextureFormat(), 1, 1);
-
-        constexpr uint32_t level = 0;
-        constexpr uint32_t layer = 0;
-
-        ANGLE_TRY(mColorAttachment.texture.initImage(wgpu, webgpuFormat.getIntendedFormatID(),
-                                                     webgpuFormat.getActualImageFormatID(), device,
-                                                     gl::LevelIndex(level), desc));
-
-        webgpu::TextureViewHandle view;
-        ANGLE_TRY(mColorAttachment.texture.createTextureViewSingleLevel(gl::LevelIndex(level),
-                                                                        layer, view));
-        mColorAttachment.renderTarget.set(&mColorAttachment.texture, view,
-                                          webgpu::LevelIndex(level), layer,
-                                          mColorAttachment.texture.toWgpuTextureFormat());
+        webgpu::TextureHandle externalTexture =
+            webgpu::TextureHandle::Acquire(wgpu, reinterpret_cast<WGPUTexture>(mClientBuffer));
+        ASSERT(externalTexture != nullptr);
     }
-
-    if (config->depthStencilFormat != GL_NONE)
+    else
     {
-        const webgpu::Format &webgpuFormat = displayWgpu->getFormat(config->depthStencilFormat);
-        ANGLE_TRY(createDepthStencilAttachment(display, static_cast<uint32_t>(mWidth),
-                                               static_cast<uint32_t>(mHeight), webgpuFormat, device,
-                                               &mDepthStencilAttachment));
+        const egl::Config *config = mState.config;
+
+        if (config->renderTargetFormat != GL_NONE)
+        {
+            const webgpu::Format &webgpuFormat = displayWgpu->getFormat(config->renderTargetFormat);
+            WGPUTextureDescriptor desc         = mColorAttachment.texture.createTextureDescriptor(
+                kSurfaceTextureUsage, WGPUTextureDimension_2D,
+                {static_cast<uint32_t>(mWidth), static_cast<uint32_t>(mHeight), 1},
+                webgpuFormat.getActualWgpuTextureFormat(), 1, 1);
+
+            constexpr uint32_t level = 0;
+            constexpr uint32_t layer = 0;
+
+            ANGLE_TRY(mColorAttachment.texture.initImage(wgpu, webgpuFormat.getIntendedFormatID(),
+                                                         webgpuFormat.getActualImageFormatID(),
+                                                         device, gl::LevelIndex(level), desc));
+
+            webgpu::TextureViewHandle view;
+            ANGLE_TRY(mColorAttachment.texture.createTextureViewSingleLevel(gl::LevelIndex(level),
+                                                                            layer, view));
+            mColorAttachment.renderTarget.set(&mColorAttachment.texture, view,
+                                              webgpu::LevelIndex(level), layer,
+                                              mColorAttachment.texture.toWgpuTextureFormat());
+        }
+
+        if (config->depthStencilFormat != GL_NONE)
+        {
+            const webgpu::Format &webgpuFormat = displayWgpu->getFormat(config->depthStencilFormat);
+            ANGLE_TRY(createDepthStencilAttachment(display, static_cast<uint32_t>(mWidth),
+                                                   static_cast<uint32_t>(mHeight), webgpuFormat,
+                                                   device, &mDepthStencilAttachment));
+        }
     }
 
     return angle::Result::Continue;

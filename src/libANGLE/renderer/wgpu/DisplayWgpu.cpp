@@ -176,7 +176,7 @@ SurfaceImpl *DisplayWgpu::createWindowSurface(const egl::SurfaceState &state,
 SurfaceImpl *DisplayWgpu::createPbufferSurface(const egl::SurfaceState &state,
                                                const egl::AttributeMap &attribs)
 {
-    return new OffscreenSurfaceWgpu(state);
+    return new OffscreenSurfaceWgpu(state, EGL_NONE, nullptr);
 }
 
 SurfaceImpl *DisplayWgpu::createPbufferFromClientBuffer(const egl::SurfaceState &state,
@@ -184,8 +184,7 @@ SurfaceImpl *DisplayWgpu::createPbufferFromClientBuffer(const egl::SurfaceState 
                                                         EGLClientBuffer buffer,
                                                         const egl::AttributeMap &attribs)
 {
-    UNIMPLEMENTED();
-    return nullptr;
+    return new OffscreenSurfaceWgpu(state, buftype, buffer);
 }
 
 SurfaceImpl *DisplayWgpu::createPixmapSurface(const egl::SurfaceState &state,
