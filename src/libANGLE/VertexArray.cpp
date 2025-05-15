@@ -29,7 +29,7 @@ bool IsElementArrayBufferSubjectIndex(angle::SubjectIndex subjectIndex)
 VertexArrayState::VertexArrayState(VertexArray *vertexArray,
                                    size_t maxAttribs,
                                    size_t maxAttribBindings)
-    : mId(vertexArray->id()), mElementArrayBuffer(vertexArray, kElementArrayBufferIndex)
+    : mId(vertexArray->id())
 {
     ASSERT(maxAttribs <= maxAttribBindings);
 
@@ -134,7 +134,6 @@ void VertexArray::onDestroy(const Context *context)
             buffer->onNonTFBindingChanged(-1);
         }
         // Note: the non-contents observer is unbound in the ObserverBinding destructor.
-        buffer->removeContentsObserver(this, static_cast<uint32_t>(bindingIndex));
         binding.setBuffer(context, nullptr);
     }
     mState.mBufferBindingMask.reset();
@@ -145,9 +144,8 @@ void VertexArray::onDestroy(const Context *context)
         {
             mState.mElementArrayBuffer->onNonTFBindingChanged(-1);
         }
-        mState.mElementArrayBuffer->removeContentsObserver(this, kElementArrayBufferIndex);
     }
-    mState.mElementArrayBuffer.bind(context, nullptr);
+    mState.mElementArrayBuffer.set(context, nullptr);
 
     mVertexArray->destroy(context);
     SafeDelete(mVertexArray);
@@ -179,49 +177,58 @@ bool VertexArray::detachBuffer(const Context *context, BufferID bufferID)
 {
     bool isBound           = context->isCurrentVertexArray(this);
     bool anyBufferDetached = false;
+
     for (size_t bindingIndex : mState.mBufferBindingMask)
     {
-        VertexBinding &binding                      = mState.mVertexBindings[bindingIndex];
-        const BindingPointer<Buffer> &bufferBinding = binding.getBuffer();
-        if (bufferBinding.id() == bufferID)
+        if (bindingIndex == kElementArrayBufferIndex)
         {
-            if (isBound)
+            if (mState.mElementArrayBuffer.get() && mState.mElementArrayBuffer->id() == bufferID)
             {
-                if (bufferBinding.get())
-                    bufferBinding->onNonTFBindingChanged(-1);
+                if (isBound && mState.mElementArrayBuffer.get())
+                {
+                    mState.mElementArrayBuffer->onNonTFBindingChanged(-1);
+                }
+                mState.mElementArrayBuffer.set(context, nullptr);
+                mState.mBufferBindingMask.reset(kElementArrayBufferIndex);
+                mDirtyBits.set(DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
+                anyBufferDetached = true;
             }
-            bufferBinding->removeVertexArrayBinding(context, bindingIndex);
-            bufferBinding->removeContentsObserver(this, static_cast<uint32_t>(bindingIndex));
-            binding.setBuffer(context, nullptr);
-            mState.mBufferBindingMask.reset(bindingIndex);
-
-            if (context->getClientVersion() >= ES_3_1 && !mState.isDefault())
-            {
-                setDirtyBindingBit(bindingIndex, DIRTY_BINDING_BUFFER);
-            }
-            else
-            {
-                static_assert(MAX_VERTEX_ATTRIB_BINDINGS < 8 * sizeof(uint32_t),
-                              "Not enough bits in bindingIndex");
-                // The redundant uint32_t cast here is required to avoid a warning on MSVC.
-                ASSERT(binding.getBoundAttributesMask() ==
-                       AttributesMask(static_cast<uint32_t>(1 << bindingIndex)));
-                setDirtyAttribBit(bindingIndex, DIRTY_ATTRIB_POINTER);
-            }
-
-            anyBufferDetached = true;
-            mState.mClientMemoryAttribsMask |= binding.getBoundAttributesMask();
         }
-    }
+        else
+        {
+            VertexBinding &binding                      = mState.mVertexBindings[bindingIndex];
+            const BindingPointer<Buffer> &bufferBinding = binding.getBuffer();
+            if (bufferBinding.id() == bufferID)
+            {
+                if (isBound)
+                {
+                    if (bufferBinding.get())
+                    {
+                        bufferBinding->onNonTFBindingChanged(-1);
+                    }
+                }
+                bufferBinding->removeVertexArrayBinding(context, bindingIndex);
+                binding.setBuffer(context, nullptr);
+                mState.mBufferBindingMask.reset(bindingIndex);
 
-    if (mState.mElementArrayBuffer.get() && mState.mElementArrayBuffer->id() == bufferID)
-    {
-        if (isBound && mState.mElementArrayBuffer.get())
-            mState.mElementArrayBuffer->onNonTFBindingChanged(-1);
-        mState.mElementArrayBuffer->removeContentsObserver(this, kElementArrayBufferIndex);
-        mState.mElementArrayBuffer.bind(context, nullptr);
-        mDirtyBits.set(DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
-        anyBufferDetached = true;
+                if (context->getClientVersion() >= ES_3_1 && !mState.isDefault())
+                {
+                    setDirtyBindingBit(bindingIndex, DIRTY_BINDING_BUFFER);
+                }
+                else
+                {
+                    static_assert(MAX_VERTEX_ATTRIB_BINDINGS < 8 * sizeof(uint32_t),
+                                  "Not enough bits in bindingIndex");
+                    // The redundant uint32_t cast here is required to avoid a warning on MSVC.
+                    ASSERT(binding.getBoundAttributesMask() ==
+                           AttributesMask(static_cast<uint32_t>(1 << bindingIndex)));
+                    setDirtyAttribBit(bindingIndex, DIRTY_ATTRIB_POINTER);
+                }
+
+                anyBufferDetached = true;
+                mState.mClientMemoryAttribsMask |= binding.getBoundAttributesMask();
+            }
+        }
     }
 
     return anyBufferDetached;
@@ -359,7 +366,6 @@ ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(con
         {
             oldBuffer->onNonTFBindingChanged(-1);
             oldBuffer->removeVertexArrayBinding(context, bindingIndex);
-            oldBuffer->removeContentsObserver(this, static_cast<uint32_t>(bindingIndex));
             oldBuffer->release(context);
             mState.mBufferBindingMask.reset(bindingIndex);
         }
