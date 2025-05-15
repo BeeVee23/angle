@@ -34,6 +34,24 @@
       "parentUuid": "b57a3a9c_3d12b17b",
       "revId": "9dc8923cea41e6486c0046f707b4207cf932dff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de594b35_af0b0934",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-15T21:04:52Z",
+      "side": 1,
+      "message": "I checked all the places where `ANGLE_EXPORT` is used and compiled in Android, I think this change should not affect Android build, because:\n\n1) `libGLESv2_angle`: the module has LIBANGLE_IMPLEMENTATION and LIBGLESV2_IMPLEMENTATION defined, so this change doesn\u0027t alter symbol visibility of `libGLESv2_angle`: \n\nhttps://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/angle/Android.bp;l\u003d9859;drc\u003da79575f63d52a89ea567b17352b7467e4d4a37b9\n\n2) `libGLESv1_CM_angle`: source file declared under this module `src/libGLESv1_CM/libGLESv1_CM.cpp` does not have `EXPORT_ANGLE` in function declarations: https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/angle/src/libGLESv1_CM/libGLESv1_CM.cpp;l\u003d9?q\u003dlibGLESv1_CM.cpp\n\n3) `libEGL_angle`: source file declared under this module `src/libEGL/libEGL_autogen.cpp.cpp` will use header file `libEGL/egl_loader_autogen.h`: https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/angle/src/libEGL/libEGL_autogen.cpp;l\u003d16;drc\u003d5b343e8fb351c39dab344ba0a4d7836ac2088c92, which doesn\u0027t use `EXPORT_ANGLE`.",
+      "parentUuid": "12e47681_1b85cace",
+      "revId": "9dc8923cea41e6486c0046f707b4207cf932dff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
