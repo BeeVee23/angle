@@ -16,6 +16,24 @@
       "message": "This might need to be squashed with the next roll. @ynovikov@chromium.org FYI.",
       "revId": "d86802b5d2c2a28b6964a373055091f008412bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b1d528_9daf44da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-05-15T16:11:23Z",
+      "side": 1,
+      "message": "No need to squash, since the old variables are still there.\nI\u0027m trying to roll the Chromium CL in https://chromium-review.googlesource.com/c/angle/angle/+/6551736,\nwe can try this again once it lands.",
+      "parentUuid": "12a3f5f8_16af9d3e",
+      "revId": "d86802b5d2c2a28b6964a373055091f008412bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
