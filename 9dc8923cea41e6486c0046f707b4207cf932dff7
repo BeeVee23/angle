@@ -16,6 +16,24 @@
       "message": "@geofflang@chromium.org, could you please verify the export stuff is ok with Chrome?\n\nSame question for @yuxinhu@google.com to make sure it\u0027s ok for Android.",
       "revId": "9dc8923cea41e6486c0046f707b4207cf932dff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e47681_1b85cace",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-15T16:43:48Z",
+      "side": 1,
+      "message": "Our bots cover all the Chrome integration we care about, I think. We can check binary size changes on the next roll.",
+      "parentUuid": "b57a3a9c_3d12b17b",
+      "revId": "9dc8923cea41e6486c0046f707b4207cf932dff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
