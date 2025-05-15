@@ -492,7 +492,13 @@
       "R32G32B32A32_USCALED": {
         "buffer": "R32G32B32A32_FLOAT"
         },
-      "R4G4B4A4_UNORM": {
+      "R5G6B5_UNORM": {
+        "image": "R8G8B8A8_UNORM"
+        },
+     "R4G4B4A4_UNORM": {
+        "image": "R8G8B8A8_UNORM"
+        },
+      "R5G5B5A1_UNORM": {
         "image": "R8G8B8A8_UNORM"
         },
       "R8_SSCALED": {
