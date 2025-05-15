@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3830667_01a78c29",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 4426,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-15T18:26:21Z",
+      "side": 1,
+      "message": "No perf concern, just code consistency. You can use ANGLE_LIKELY/ANGLE_UNLIKELY for the purpose of providing compiler hint on branch prediction.",
+      "parentUuid": "5b47cd27_bcc3f1e7",
+      "range": {
+        "startLine": 4426,
+        "startChar": 38,
+        "endLine": 4426,
+        "endChar": 51
+      },
+      "revId": "a0232a9b79c12122c831ec47d543075da7a218ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36e0350d_e4a458f7",
         "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
         "patchSetId": 13
