@@ -16,6 +16,23 @@
       "message": "syoussefi: Please review this change. Thanks!",
       "revId": "cf128061203740b2998e1f44475f527b93edcade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1acbd03_8ed63277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003325
+      },
+      "writtenOn": "2025-05-15T23:19:24Z",
+      "side": 1,
+      "message": "It appears I don\u0027t have permissions to submit to angle/angle. Can one of you do this on my behalf? Thanks!",
+      "revId": "cf128061203740b2998e1f44475f527b93edcade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
