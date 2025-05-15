@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea4e758_4971c862",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-15T19:53:00Z",
+      "side": 1,
+      "message": "So, why is this called \"packed\"? I thought that referred to structs like https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/wgpu/wgpu_pipeline_state.h;drc\u003d481000fdb0ae63238e041236545c35715fcfb90f;l\u003d34 with no implicit padding and no destructors?",
+      "range": {
+        "startLine": 371,
+        "startChar": 7,
+        "endLine": 371,
+        "endChar": 38
+      },
+      "revId": "2de971ec6690d7b42853df6a20c524233ce4a92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
