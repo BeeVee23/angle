@@ -54,6 +54,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abfde20a_716e310f",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramWgpu.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-15T16:47:04Z",
+      "side": 1,
+      "message": "+1 adding it to the list here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/wgpu/wgpu_utils.h;l\u003d397-400;drc\u003d481000fdb0ae63238e041236545c35715fcfb90f would be great",
+      "parentUuid": "462d2f7e_f7bb0c82",
+      "range": {
+        "startLine": 69,
+        "startChar": 78,
+        "endLine": 69,
+        "endChar": 79
+      },
+      "revId": "10ae6a2d2862b39cc35a3554b28e0e0083a616fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c8c5ae0_a3fa9a1c",
         "filename": "src/libANGLE/renderer/wgpu/ProgramWgpu.cpp",
         "patchSetId": 2
