@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b47cd27_bcc3f1e7",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 4426,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-15T00:59:42Z",
+      "side": 1,
+      "message": "If most of the times `mOptions.removeDepthStencilInput` and `mOptions.useSpirvVaryingPrecisionFixer` are false, instead of returning early, we will execute the entire function, will there be performance concerns?",
+      "parentUuid": "87c50cf3_79fff40c",
+      "range": {
+        "startLine": 4426,
+        "startChar": 38,
+        "endLine": 4426,
+        "endChar": 51
+      },
+      "revId": "a0232a9b79c12122c831ec47d543075da7a218ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36e0350d_e4a458f7",
         "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
         "patchSetId": 13
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-14T22:15:28Z",
       "side": 1,
       "message": "Suggest to be consistently use positive condition check\n```\nif(mOptions.useSpirvVaryingPrecisionFixer \u0026\u0026\n   mOptions.shaderType \u003d\u003d gl::ShaderType::TessControl)\n{\n    ...\n    return mVaryingPrecisionFixer.transformStore(pointerId, object, mSpirvBlobOut);\n}\nreturn TransformationState::Unchanged;\n```",
+      "range": {
+        "startLine": 4463,
+        "startChar": 4,
+        "endLine": 4473,
+        "endChar": 83
+      },
+      "revId": "a0232a9b79c12122c831ec47d543075da7a218ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "500ed14b_597d86d7",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 4473,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-15T00:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36e0350d_e4a458f7",
       "range": {
         "startLine": 4463,
         "startChar": 4,
