@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2317444a_6e955f29",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-05-15T20:01:31Z",
+      "side": 1,
+      "message": "This should be depthReadOnly",
+      "range": {
+        "startLine": 120,
+        "startChar": 61,
+        "endLine": 120,
+        "endChar": 76
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dcbcb5b4_7ade5917",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/wgpu/wgpu_utils.cpp",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "           std::tie(b.view, b.depthLoadOp, b.depthStoreOp, b.depthReadOnly, b.depthClearValue,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2de971ec6690d7b42853df6a20c524233ce4a92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ea4e758_4971c862",
         "filename": "src/libANGLE/renderer/wgpu/wgpu_utils.h",
         "patchSetId": 2
