@@ -111,6 +111,30 @@
       },
       "revId": "2de971ec6690d7b42853df6a20c524233ce4a92e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d81c9e_2191412f",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-15T20:05:24Z",
+      "side": 1,
+      "message": "Packed seems fine 😄",
+      "parentUuid": "b720c98b_41af4922",
+      "range": {
+        "startLine": 371,
+        "startChar": 7,
+        "endLine": 371,
+        "endChar": 38
+      },
+      "revId": "2de971ec6690d7b42853df6a20c524233ce4a92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
