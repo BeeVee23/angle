@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369709f0_83efd852",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-15T19:31:37Z",
+      "side": 1,
+      "message": "Does this buffer stick around because we don\u0027t destruct `defaultUniformBuffer` before we call `wgpuDeviceCreateBindGroup()` with this `bindGroupEntry`, at which point dawn will hold onto the buffer for us because we hold a handle to the bind group?",
+      "range": {
+        "startLine": 90,
+        "startChar": 52,
+        "endLine": 90,
+        "endChar": 90
+      },
+      "revId": "250c86a027eec3a93e208d9fe05d911e63fd5994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
