@@ -16,6 +16,24 @@
       "message": "Let\u0027s hold off this CL for a bit. Neither the extension nor the core specs address mixing sized and unsized sRGB formats. We should resolve that upstream first.",
       "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8082990_e3301152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-15T03:08:23Z",
+      "side": 1,
+      "message": "Thanks for catching this Alexey, I suspect you\u0027ve already created an issue with the WG, would you please put the link here for posterity?",
+      "parentUuid": "da4e1788_5ed2a74d",
+      "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
