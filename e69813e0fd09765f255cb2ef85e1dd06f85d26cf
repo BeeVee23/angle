@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39d1080_7fe71945",
+        "filename": "src/tests/perf_tests/third_party/perf/perf_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-15T06:44:15Z",
+      "side": 1,
+      "message": "FYI, if you add `ANGLE_FORMAT_PRINTF` to `StringPrintf`, then you\u0027ll get an error when the format string is wrong.",
+      "revId": "e69813e0fd09765f255cb2ef85e1dd06f85d26cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
