@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a358b02_e2604b9b",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramWgpu.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-15T19:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abfde20a_716e310f",
+      "range": {
+        "startLine": 69,
+        "startChar": 78,
+        "endLine": 69,
+        "endChar": 79
+      },
+      "revId": "10ae6a2d2862b39cc35a3554b28e0e0083a616fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c8c5ae0_a3fa9a1c",
@@ -89,6 +113,30 @@
       "writtenOn": "2025-05-15T14:22:29Z",
       "side": 1,
       "message": "Can we log an err here too?",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 28
+      },
+      "revId": "10ae6a2d2862b39cc35a3554b28e0e0083a616fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfdc3c6_38e64b42",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramWgpu.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-15T19:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c8c5ae0_a3fa9a1c",
       "range": {
         "startLine": 70,
         "startChar": 9,
