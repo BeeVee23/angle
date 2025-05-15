@@ -76,7 +76,7 @@ function generate_Android_bp_file() {
             "use_custom_libcxx = false"
 
             # rapidJSON is used for ANGLE's frame capture (among other things), which is unnecessary for AOSP builds.
-            "angle_has_rapidjson = false"
+            "angle_has_rapidjson = true"
 
             # TODO(b/279980674): re-enable end2end tests
             "build_angle_end2end_tests_aosp = true"
@@ -165,6 +165,7 @@ copy_to_aosp_paths=(
     "build"
     "third_party/abseil-cpp"
     "third_party/glslang/src"
+    "third_party/rapidjson/src"
     "third_party/spirv-headers/src"
     "third_party/spirv-tools/src"
     "third_party/vulkan-headers/src"
