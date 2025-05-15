@@ -22,6 +22,30 @@
       },
       "revId": "250c86a027eec3a93e208d9fe05d911e63fd5994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "366fb988_2fd49755",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-15T19:33:19Z",
+      "side": 1,
+      "message": "Yup exactly. Once wgpuDeviceCreateBindGroup is called, webgpu will add an internal ref and we don\u0027t need to worry any more.",
+      "parentUuid": "369709f0_83efd852",
+      "range": {
+        "startLine": 90,
+        "startChar": 52,
+        "endLine": 90,
+        "endChar": 90
+      },
+      "revId": "250c86a027eec3a93e208d9fe05d911e63fd5994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
