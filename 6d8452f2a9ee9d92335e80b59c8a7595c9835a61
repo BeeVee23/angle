@@ -16,6 +16,24 @@
       "message": "The new feature flag `enableGfxstreamFenceOptimization` is not actually used here, is that intended?",
       "revId": "6d8452f2a9ee9d92335e80b59c8a7595c9835a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de78ed87_1efc2dcf",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-05-15T00:12:29Z",
+      "side": 1,
+      "message": "yes, it is intended.",
+      "parentUuid": "61c72577_6b31671b",
+      "revId": "6d8452f2a9ee9d92335e80b59c8a7595c9835a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "249ef7d6_09eca209",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-05-15T00:12:29Z",
+      "side": 1,
+      "message": "currently do some change on the gfxstream side. will split the change to two part.\nuse seperate change for flag. if gfxstream side changes works fine. it will not need.",
+      "parentUuid": "ca425969_08a99858",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "c805491a601f892cefff3a906f3db2a6cc63b102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0685415b_4c7de917",
         "filename": "/COMMIT_MSG",
         "patchSetId": 17
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-14T19:16:51Z",
       "side": 1,
       "message": "The line width appears incorrect.\n\nAlso the description no longer matches the CL.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "c805491a601f892cefff3a906f3db2a6cc63b102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c877be3a_4103b219",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1517514
+      },
+      "writtenOn": "2025-05-15T00:12:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0685415b_4c7de917",
       "range": {
         "startLine": 9,
         "startChar": 0,
