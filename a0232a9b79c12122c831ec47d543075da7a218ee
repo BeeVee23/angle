@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0403dc_09a150d7",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 4426,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-15T21:29:16Z",
+      "side": 1,
+      "message": "Acknowledged. If there is a perf regression being reported, I will add the ANGLE_LIKELY \u0026 ANGLE_UNLIKELY.",
+      "parentUuid": "e3830667_01a78c29",
+      "range": {
+        "startLine": 4426,
+        "startChar": 38,
+        "endLine": 4426,
+        "endChar": 51
+      },
+      "revId": "a0232a9b79c12122c831ec47d543075da7a218ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36e0350d_e4a458f7",
