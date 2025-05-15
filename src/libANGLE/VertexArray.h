@@ -33,7 +33,7 @@ namespace gl
 {
 class Buffer;
 
-constexpr uint32_t kElementArrayBufferIndex = MAX_VERTEX_ATTRIBS;
+constexpr uint32_t kElementArrayBufferIndex = MAX_VERTEX_ATTRIB_BINDINGS;
 
 class VertexArrayState final : angle::NonCopyable
 {
@@ -96,7 +96,7 @@ class VertexArrayState final : angle::NonCopyable
     VertexArrayID mId;
     std::string mLabel;
     std::vector<VertexAttribute> mVertexAttributes;
-    SubjectBindingPointer<Buffer> mElementArrayBuffer;
+    BindingPointer<Buffer> mElementArrayBuffer;
     std::vector<VertexBinding> mVertexBindings;
     AttributesMask mEnabledAttributesMask;
     ComponentTypeMask mVertexAttributesTypeMask;
