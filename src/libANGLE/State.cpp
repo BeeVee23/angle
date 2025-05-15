@@ -271,8 +271,7 @@ void State::setGenericBufferBinding<BufferBinding::ElementArray>(const Context *
     Buffer *oldBuffer = mVertexArray->mState.mElementArrayBuffer.get();
     if (oldBuffer)
     {
-        oldBuffer->removeObserver(&mVertexArray->mState.mElementArrayBuffer);
-        oldBuffer->removeContentsObserver(mVertexArray, kElementArrayBufferIndex);
+        oldBuffer->removeVertexArrayBinding(context, kElementArrayBufferIndex);
         if (context->isWebGL())
         {
             oldBuffer->onNonTFBindingChanged(-1);
@@ -282,8 +281,7 @@ void State::setGenericBufferBinding<BufferBinding::ElementArray>(const Context *
     mVertexArray->mState.mElementArrayBuffer.assign(buffer);
     if (buffer)
     {
-        buffer->addObserver(&mVertexArray->mState.mElementArrayBuffer);
-        buffer->addContentsObserver(mVertexArray, kElementArrayBufferIndex);
+        buffer->addVertexArrayBinding(context, kElementArrayBufferIndex);
         if (context->isWebGL())
         {
             buffer->onNonTFBindingChanged(1);

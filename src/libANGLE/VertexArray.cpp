@@ -29,7 +29,7 @@ bool IsElementArrayBufferSubjectIndex(angle::SubjectIndex subjectIndex)
 VertexArrayState::VertexArrayState(VertexArray *vertexArray,
                                    size_t maxAttribs,
                                    size_t maxAttribBindings)
-    : mId(vertexArray->id()), mElementArrayBuffer(vertexArray, kElementArrayBufferIndex)
+    : mId(vertexArray->id())
 {
     ASSERT(maxAttribs <= maxAttribBindings);
 
@@ -147,7 +147,7 @@ void VertexArray::onDestroy(const Context *context)
         }
         mState.mElementArrayBuffer->removeContentsObserver(this, kElementArrayBufferIndex);
     }
-    mState.mElementArrayBuffer.bind(context, nullptr);
+    mState.mElementArrayBuffer.set(context, nullptr);
 
     mVertexArray->destroy(context);
     SafeDelete(mVertexArray);
@@ -219,7 +219,7 @@ bool VertexArray::detachBuffer(const Context *context, BufferID bufferID)
         if (isBound && mState.mElementArrayBuffer.get())
             mState.mElementArrayBuffer->onNonTFBindingChanged(-1);
         mState.mElementArrayBuffer->removeContentsObserver(this, kElementArrayBufferIndex);
-        mState.mElementArrayBuffer.bind(context, nullptr);
+        mState.mElementArrayBuffer.set(context, nullptr);
         mDirtyBits.set(DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
         anyBufferDetached = true;
     }
