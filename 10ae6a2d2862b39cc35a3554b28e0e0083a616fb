@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462d2f7e_f7bb0c82",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramWgpu.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-05-15T14:22:29Z",
+      "side": 1,
+      "message": "do we want to make this a constant var like kUniformStructAlignment or something?",
+      "range": {
+        "startLine": 69,
+        "startChar": 78,
+        "endLine": 69,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e87e240d_573219a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/wgpu/ProgramWgpu.cpp",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "constexpr size_t kUniformStructAlignment \u003d 16;\n"
+            },
+            {
+              "path": "src/libANGLE/renderer/wgpu/ProgramWgpu.cpp",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "        CheckedRoundUp(blockEncoder.getCurrentOffset(), kUniformStructAlignment);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "10ae6a2d2862b39cc35a3554b28e0e0083a616fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8c5ae0_a3fa9a1c",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramWgpu.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-05-15T14:22:29Z",
+      "side": 1,
+      "message": "Can we log an err here too?",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 28
+      },
+      "revId": "10ae6a2d2862b39cc35a3554b28e0e0083a616fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
