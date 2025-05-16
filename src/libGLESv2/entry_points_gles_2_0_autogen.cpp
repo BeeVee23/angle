@@ -1364,14 +1364,14 @@ void GL_APIENTRY GL_DisableVertexAttribArray(GLuint index)
 
     if (ANGLE_LIKELY(context != nullptr))
     {
-        SCOPED_SHARE_CONTEXT_LOCK(context);
         bool isCallValid = context->skipValidation();
         if (!isCallValid)
         {
             if (ANGLE_LIKELY(context->getClientVersion() >= ES_2_0))
             {
                 isCallValid = ValidateDisableVertexAttribArray(
-                    context, angle::EntryPoint::GLDisableVertexAttribArray, index);
+                    context->getPrivateState(), context->getMutableErrorSetForValidation(),
+                    angle::EntryPoint::GLDisableVertexAttribArray, index);
             }
             else
             {
@@ -1380,7 +1380,8 @@ void GL_APIENTRY GL_DisableVertexAttribArray(GLuint index)
         }
         if (ANGLE_LIKELY(isCallValid))
         {
-            context->disableVertexAttribArray(index);
+            ContextPrivateDisableVertexAttribArray(context->getMutablePrivateState(),
+                                                   context->getMutablePrivateStateCache(), index);
         }
         ANGLE_CAPTURE_GL(DisableVertexAttribArray, isCallValid, context, index);
     }
@@ -1485,14 +1486,14 @@ void GL_APIENTRY GL_EnableVertexAttribArray(GLuint index)
 
     if (ANGLE_LIKELY(context != nullptr))
     {
-        SCOPED_SHARE_CONTEXT_LOCK(context);
         bool isCallValid = context->skipValidation();
         if (!isCallValid)
         {
             if (ANGLE_LIKELY(context->getClientVersion() >= ES_2_0))
             {
                 isCallValid = ValidateEnableVertexAttribArray(
-                    context, angle::EntryPoint::GLEnableVertexAttribArray, index);
+                    context->getPrivateState(), context->getMutableErrorSetForValidation(),
+                    angle::EntryPoint::GLEnableVertexAttribArray, index);
             }
             else
             {
@@ -1501,7 +1502,8 @@ void GL_APIENTRY GL_EnableVertexAttribArray(GLuint index)
         }
         if (ANGLE_LIKELY(isCallValid))
         {
-            context->enableVertexAttribArray(index);
+            ContextPrivateEnableVertexAttribArray(context->getMutablePrivateState(),
+                                                  context->getMutablePrivateStateCache(), index);
         }
         ANGLE_CAPTURE_GL(EnableVertexAttribArray, isCallValid, context, index);
     }
