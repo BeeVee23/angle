@@ -16,6 +16,24 @@
       "message": "Is there any way to prevent us from using the global wgpu*() functions on accident?",
       "revId": "a1e3668f718f783a0e61ed8f383db8b4d1ada082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ffbf6b_9b23c3ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-05-16T22:41:31Z",
+      "side": 1,
+      "message": "Oh, haha, next CL description: \"Define WGPU_SKIP_DECLARATIONS so that errors are generated when using\nthe global c or cpp functions.\"\n\nNice!",
+      "parentUuid": "7c25c1d6_ffa5ef62",
+      "revId": "a1e3668f718f783a0e61ed8f383db8b4d1ada082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
