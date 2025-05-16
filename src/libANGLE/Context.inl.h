@@ -442,8 +442,9 @@ ANGLE_INLINE void Context::vertexAttribPointer(GLuint index,
                                                const void *ptr)
 {
     bool vertexAttribDirty = false;
-    mState.setVertexAttribPointer(this, index, mState.getTargetBuffer(BufferBinding::Array), size,
-                                  type, normalized != GL_FALSE, stride, ptr, &vertexAttribDirty);
+    getMutablePrivateState()->setVertexAttribPointer(
+        this, index, mState.getTargetBuffer(BufferBinding::Array), size, type,
+        normalized != GL_FALSE, stride, ptr, &vertexAttribDirty);
     if (vertexAttribDirty)
     {
         mStateCache.onVertexArrayStateChange(this);

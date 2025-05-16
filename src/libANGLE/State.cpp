@@ -389,6 +389,7 @@ PrivateState::PrivateState(const Version &clientVersion,
       mClientArraysEnabled(clientArraysEnabled),
       mRobustResourceInit(robustResourceInit),
       mProgramBinaryCacheEnabled(programBinaryCacheEnabled),
+      mVertexArray(nullptr),
       mDebug(debug)
 {}
 
@@ -2384,7 +2385,6 @@ State::State(const State *shareContextState,
       mReadFramebuffer(nullptr),
       mDrawFramebuffer(nullptr),
       mProgram(nullptr),
-      mVertexArray(nullptr),
       mDisplayTextureShareGroup(shareTextures != nullptr),
       mMaxShaderCompilerThreads(std::numeric_limits<GLuint>::max()),
       mOverlay(overlay),
@@ -2927,7 +2927,7 @@ bool State::removeDrawFramebufferBinding(FramebufferID framebuffer)
     return false;
 }
 
-void State::setVertexArrayBinding(const Context *context, VertexArray *vertexArray)
+void PrivateState::setVertexArrayBinding(const Context *context, VertexArray *vertexArray)
 {
     // We have to call onBindingChanged even if we are rebinding the same vertex array, because
     // underlying buffer may have changed.
@@ -2955,7 +2955,7 @@ void State::setVertexArrayBinding(const Context *context, VertexArray *vertexArr
     }
 }
 
-bool State::removeVertexArrayBinding(const Context *context, VertexArrayID vertexArray)
+bool PrivateState::removeVertexArrayBinding(const Context *context, VertexArrayID vertexArray)
 {
     if (mVertexArray && mVertexArray->id().value == vertexArray.value)
     {
@@ -2969,35 +2969,37 @@ bool State::removeVertexArrayBinding(const Context *context, VertexArrayID verte
     return false;
 }
 
-VertexArrayID State::getVertexArrayId() const
+VertexArrayID PrivateState::getVertexArrayId() const
 {
     ASSERT(mVertexArray != nullptr);
     return mVertexArray->id();
 }
 
-void State::bindVertexBuffer(const Context *context,
-                             GLuint bindingIndex,
-                             Buffer *boundBuffer,
-                             GLintptr offset,
-                             GLsizei stride)
+void PrivateState::bindVertexBuffer(const Context *context,
+                                    GLuint bindingIndex,
+                                    Buffer *boundBuffer,
+                                    GLintptr offset,
+                                    GLsizei stride)
 {
     getVertexArray()->bindVertexBuffer(context, bindingIndex, boundBuffer, offset, stride);
     mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
 }
 
-void State::setVertexAttribFormat(GLuint attribIndex,
-                                  GLint size,
-                                  VertexAttribType type,
-                                  bool normalized,
-                                  bool pureInteger,
-                                  GLuint relativeOffset)
+void PrivateState::setVertexAttribFormat(GLuint attribIndex,
+                                         GLint size,
+                                         VertexAttribType type,
+                                         bool normalized,
+                                         bool pureInteger,
+                                         GLuint relativeOffset)
 {
     getVertexArray()->setVertexAttribFormat(attribIndex, size, type, normalized, pureInteger,
                                             relativeOffset);
     mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
 }
 
-void State::setVertexBindingDivisor(const Context *context, GLuint bindingIndex, GLuint divisor)
+void PrivateState::setVertexBindingDivisor(const Context *context,
+                                           GLuint bindingIndex,
+                                           GLuint divisor)
 {
     getVertexArray()->setVertexBindingDivisor(context, bindingIndex, divisor);
     mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
@@ -3250,7 +3252,8 @@ angle::Result State::detachBuffer(Context *context, const Buffer *buffer)
         context->getStateCache().onActiveTransformFeedbackChange(context);
     }
 
-    if (mVertexArray && mVertexArray->detachBuffer(context, bufferID))
+    if (getMutablePrivateState()->getVertexArray() &&
+        getMutablePrivateState()->getVertexArray()->detachBuffer(context, bufferID))
     {
         mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
         context->getStateCache().onVertexArrayStateChange(context);
@@ -3294,19 +3297,19 @@ angle::Result State::detachBuffer(Context *context, const Buffer *buffer)
     return angle::Result::Continue;
 }
 
-void State::setEnableVertexAttribArray(unsigned int attribNum, bool enabled)
+void PrivateState::setEnableVertexAttribArray(unsigned int attribNum, bool enabled)
 {
     getVertexArray()->enableAttribute(attribNum, enabled);
     mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
 }
 
-void State::setVertexAttribDivisor(const Context *context, GLuint index, GLuint divisor)
+void PrivateState::setVertexAttribDivisor(const Context *context, GLuint index, GLuint divisor)
 {
     getVertexArray()->setVertexAttribDivisor(context, index, divisor);
     mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
 }
 
-const void *State::getVertexAttribPointer(unsigned int attribNum) const
+const void *PrivateState::getVertexAttribPointer(unsigned int attribNum) const
 {
     return getVertexArray()->getVertexAttribute(attribNum).pointer;
 }

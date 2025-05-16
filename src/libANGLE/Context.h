@@ -661,7 +661,7 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     bool isCurrentVertexArray(const VertexArray *va) const
     {
-        return mState.isCurrentVertexArray(va);
+        return getPrivateState().isCurrentVertexArray(va);
     }
 
     ANGLE_INLINE bool isShared() const { return mShared; }
@@ -862,8 +862,9 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
         // at that time.
         if (vertexArrayBufferBindingMask.any())
         {
-            ASSERT(mState.mVertexArray != nullptr);
-            mState.mVertexArray->onBufferChanged(this, message, vertexArrayBufferBindingMask);
+            ASSERT(getPrivateState().hasVertexArray());
+            getPrivateState().getVertexArray()->onBufferChanged(this, message,
+                                                                vertexArrayBufferBindingMask);
         }
     }
 
