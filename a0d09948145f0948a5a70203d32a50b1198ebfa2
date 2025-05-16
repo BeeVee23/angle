@@ -16,6 +16,24 @@
       "message": "Sorry @xinyu.fang@arm.com another change just went in that has conflict with this. Could you please rebase?",
       "revId": "a0d09948145f0948a5a70203d32a50b1198ebfa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31cfceeb_45192cd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-05-16T03:50:33Z",
+      "side": 1,
+      "message": "Hi, thanks for your reminder. I\u0027ve resolved the merge conflict and re-uploaded the patch.",
+      "parentUuid": "05f8bd8e_37d3c200",
+      "revId": "a0d09948145f0948a5a70203d32a50b1198ebfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
