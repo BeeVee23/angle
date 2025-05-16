@@ -391,7 +391,7 @@ bool ValidateVertexAttribFormatCommon(const Context *context,
 
     // [OpenGL ES 3.1] Section 10.3.1 page 243:
     // An INVALID_OPERATION error is generated if the default vertex array object is bound.
-    if (context->getState().getVertexArrayId().value == 0)
+    if (context->getPrivateState().getVertexArrayId().value == 0)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kDefaultVertexArray);
         return false;
@@ -466,7 +466,7 @@ bool ValidateDrawIndirectBase(const Context *context,
 
     // An INVALID_OPERATION error is generated if zero is bound to VERTEX_ARRAY_BINDING,
     // DRAW_INDIRECT_BUFFER or to any enabled vertex array.
-    if (state.getVertexArrayId().value == 0)
+    if (context->getPrivateState().getVertexArrayId().value == 0)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kDefaultVertexArray);
         return false;
@@ -1170,7 +1170,7 @@ bool ValidateBindVertexBuffer(const Context *context,
 
     // [OpenGL ES 3.1] Section 10.3.1 page 244:
     // An INVALID_OPERATION error is generated if the default vertex array object is bound.
-    if (context->getState().getVertexArrayId().value == 0)
+    if (context->getPrivateState().getVertexArrayId().value == 0)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kDefaultVertexArray);
         return false;
@@ -1193,7 +1193,7 @@ bool ValidateVertexBindingDivisor(const Context *context,
 
     // [OpenGL ES 3.1] Section 10.3.1 page 243:
     // An INVALID_OPERATION error is generated if the default vertex array object is bound.
-    if (context->getState().getVertexArrayId().value == 0)
+    if (context->getPrivateState().getVertexArrayId().value == 0)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kDefaultVertexArray);
         return false;
@@ -1240,7 +1240,7 @@ bool ValidateVertexAttribBinding(const Context *context,
 {
     // [OpenGL ES 3.1] Section 10.3.1 page 243:
     // An INVALID_OPERATION error is generated if the default vertex array object is bound.
-    if (context->getState().getVertexArrayId().value == 0)
+    if (context->getPrivateState().getVertexArrayId().value == 0)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kDefaultVertexArray);
         return false;

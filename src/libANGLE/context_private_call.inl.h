@@ -123,6 +123,14 @@ inline void ContextPrivateDisablei(PrivateState *privateState,
     privateStateCache->onCapChange();
 }
 
+void ContextPrivateDisableVertexAttribArray(PrivateState *privateState,
+                                            PrivateStateCache *privateStateCache,
+                                            GLuint index)
+{
+    privateState->setEnableVertexAttribArray(index, false);
+    privateStateCache->onVertexArrayStateChange(this);
+}
+
 inline void ContextPrivateEnable(PrivateState *privateState,
                                  PrivateStateCache *privateStateCache,
                                  GLenum cap)
@@ -138,6 +146,20 @@ inline void ContextPrivateEnablei(PrivateState *privateState,
 {
     privateState->setEnableFeatureIndexed(target, true, index);
     privateStateCache->onCapChange();
+}
+
+void ContextPrivateEnableVertexAttribArray(PrivateState *privateState,
+                                           PrivateStateCache *privateStateCache,
+                                           GLuint index)
+{
+    const VertexArray *vao = getState().getVertexArray();
+    if (vao->getEnabledAttributesMask().test(index))
+    {
+        return;
+    }
+
+    privateState->setEnableVertexAttribArray(index, true);
+    privateStateCache->onVertexArrayStateChange(this);
 }
 
 inline void ContextPrivateActiveTexture(PrivateState *privateState,
