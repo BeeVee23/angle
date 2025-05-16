@@ -7,9 +7,9 @@
 
 #include "libANGLE/cl_utils.h"
 
-#include "common/PackedCLEnums_autogen.h"
 #include "libANGLE/renderer/CLExtensions.h"
 
+#include "common/PackedCLEnums_autogen.h"
 namespace cl
 {
 
