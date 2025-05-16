@@ -1554,7 +1554,7 @@ void Context::bindDrawFramebuffer(FramebufferID framebufferHandle)
 void Context::bindVertexArray(VertexArrayID vertexArrayHandle)
 {
     VertexArray *vertexArray = checkVertexArrayAllocation(vertexArrayHandle);
-    mState.setVertexArrayBinding(this, vertexArray);
+    getMutablePrivateState()->setVertexArrayBinding(this, vertexArray);
     mVertexArrayObserverBinding.bind(vertexArray);
     mStateCache.onVertexArrayBindingChange(this);
 }
@@ -1566,7 +1566,7 @@ void Context::bindVertexBuffer(GLuint bindingIndex,
 {
     Buffer *buffer =
         mState.mBufferManager->checkBufferAllocation(mImplementation.get(), bufferHandle);
-    mState.bindVertexBuffer(this, bindingIndex, buffer, offset, stride);
+    getMutablePrivateState()->bindVertexBuffer(this, bindingIndex, buffer, offset, stride);
     mStateCache.onVertexArrayStateChange(this);
 }
 
@@ -3285,7 +3285,7 @@ void Context::detachVertexArray(VertexArrayID vertexArray)
     // [OpenGL ES 3.0.2] section 2.10 page 43:
     // If a vertex array object that is currently bound is deleted, the binding
     // for that object reverts to zero and the default vertex array becomes current.
-    if (mState.removeVertexArrayBinding(this, vertexArray))
+    if (getMutablePrivateState()->removeVertexArrayBinding(this, vertexArray))
     {
         bindVertexArray({0});
     }
@@ -3319,7 +3319,7 @@ void Context::detachProgramPipeline(ProgramPipelineID pipeline)
 
 void Context::vertexAttribDivisor(GLuint index, GLuint divisor)
 {
-    mState.setVertexAttribDivisor(this, index, divisor);
+    getMutablePrivateState()->setVertexAttribDivisor(this, index, divisor);
     mStateCache.onVertexArrayStateChange(this);
 }
 
@@ -6029,32 +6029,14 @@ void Context::blendBarrier()
     mImplementation->blendBarrier();
 }
 
-void Context::disableVertexAttribArray(GLuint index)
-{
-    mState.setEnableVertexAttribArray(index, false);
-    mStateCache.onVertexArrayStateChange(this);
-}
-
-void Context::enableVertexAttribArray(GLuint index)
-{
-    const VertexArray *vao = getState().getVertexArray();
-    if (vao->getEnabledAttributesMask().test(index))
-    {
-        return;
-    }
-
-    mState.setEnableVertexAttribArray(index, true);
-    mStateCache.onVertexArrayStateChange(this);
-}
-
 void Context::vertexAttribFormat(GLuint attribIndex,
                                  GLint size,
                                  VertexAttribType type,
                                  GLboolean normalized,
                                  GLuint relativeOffset)
 {
-    mState.setVertexAttribFormat(attribIndex, size, type, ConvertToBool(normalized), false,
-                                 relativeOffset);
+    getMutablePrivateState()->setVertexAttribFormat(
+        attribIndex, size, type, ConvertToBool(normalized), false, relativeOffset);
     mStateCache.onVertexArrayFormatChange(this);
 }
 
@@ -6063,19 +6045,20 @@ void Context::vertexAttribIFormat(GLuint attribIndex,
                                   VertexAttribType type,
                                   GLuint relativeOffset)
 {
-    mState.setVertexAttribFormat(attribIndex, size, type, false, true, relativeOffset);
+    getMutablePrivateState()->setVertexAttribFormat(attribIndex, size, type, false, true,
+                                                    relativeOffset);
     mStateCache.onVertexArrayFormatChange(this);
 }
 
 void Context::vertexAttribBinding(GLuint attribIndex, GLuint bindingIndex)
 {
-    mState.setVertexAttribBinding(this, attribIndex, bindingIndex);
+    getMutablePrivateState()->setVertexAttribBinding(this, attribIndex, bindingIndex);
     mStateCache.onVertexArrayStateChange(this);
 }
 
 void Context::vertexBindingDivisor(GLuint bindingIndex, GLuint divisor)
 {
-    mState.setVertexBindingDivisor(this, bindingIndex, divisor);
+    getMutablePrivateState()->setVertexBindingDivisor(this, bindingIndex, divisor);
     mStateCache.onVertexArrayFormatChange(this);
 }
 
@@ -6086,8 +6069,9 @@ void Context::vertexAttribIPointer(GLuint index,
                                    const void *pointer)
 {
     bool vertexAttribDirty = false;
-    mState.setVertexAttribIPointer(this, index, mState.getTargetBuffer(BufferBinding::Array), size,
-                                   type, stride, pointer, &vertexAttribDirty);
+    getMutablePrivateState()->setVertexAttribIPointer(
+        this, index, mState.getTargetBuffer(BufferBinding::Array), size, type, stride, pointer,
+        &vertexAttribDirty);
     if (vertexAttribDirty)
     {
         mStateCache.onVertexArrayStateChange(this);

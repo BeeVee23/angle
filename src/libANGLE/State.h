@@ -604,6 +604,83 @@ class PrivateState : angle::NonCopyable
     void setPerfMonitorActive(bool active) { mIsPerfMonitorActive = active; }
     bool isPerfMonitorActive() const { return mIsPerfMonitorActive; }
 
+    // Vertex array object binding manipulation
+    void setVertexArrayBinding(const Context *context, VertexArray *vertexArray);
+    bool removeVertexArrayBinding(const Context *context, VertexArrayID vertexArray);
+    VertexArrayID getVertexArrayId() const;
+
+    bool hasVertexArray() const { return mVertexArray != nullptr; }
+    VertexArray *getVertexArray() const
+    {
+        ASSERT(mVertexArray != nullptr);
+        return mVertexArray;
+    }
+
+    // Vertex attrib manipulation
+    void setEnableVertexAttribArray(unsigned int attribNum, bool enabled);
+
+    ANGLE_INLINE void setVertexAttribPointer(const Context *context,
+                                             unsigned int attribNum,
+                                             Buffer *boundBuffer,
+                                             GLint size,
+                                             VertexAttribType type,
+                                             bool normalized,
+                                             GLsizei stride,
+                                             const void *pointer,
+                                             bool *isVertexAttribDirtyOut)
+    {
+        ASSERT(isVertexAttribDirtyOut);
+        mVertexArray->setVertexAttribPointer(context, attribNum, boundBuffer, size, type,
+                                             normalized, stride, pointer, isVertexAttribDirtyOut);
+        if (*isVertexAttribDirtyOut)
+        {
+            mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
+        }
+    }
+
+    ANGLE_INLINE void setVertexAttribIPointer(const Context *context,
+                                              unsigned int attribNum,
+                                              Buffer *boundBuffer,
+                                              GLint size,
+                                              VertexAttribType type,
+                                              GLsizei stride,
+                                              const void *pointer,
+                                              bool *isVertexAttribDirtyOut)
+    {
+        ASSERT(isVertexAttribDirtyOut);
+        mVertexArray->setVertexAttribIPointer(context, attribNum, boundBuffer, size, type, stride,
+                                              pointer, isVertexAttribDirtyOut);
+        if (*isVertexAttribDirtyOut)
+        {
+            mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
+        }
+    }
+
+    void setVertexAttribDivisor(const Context *context, GLuint index, GLuint divisor);
+    const void *getVertexAttribPointer(unsigned int attribNum) const;
+
+    void bindVertexBuffer(const Context *context,
+                          GLuint bindingIndex,
+                          Buffer *boundBuffer,
+                          GLintptr offset,
+                          GLsizei stride);
+    void setVertexAttribFormat(GLuint attribIndex,
+                               GLint size,
+                               VertexAttribType type,
+                               bool normalized,
+                               bool pureInteger,
+                               GLuint relativeOffset);
+
+    void setVertexAttribBinding(const Context *context, GLuint attribIndex, GLuint bindingIndex)
+    {
+        mVertexArray->setVertexAttribBinding(context, attribIndex, bindingIndex);
+        mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
+    }
+
+    void setVertexBindingDivisor(const Context *context, GLuint bindingIndex, GLuint divisor);
+
+    bool isCurrentVertexArray(const VertexArray *va) const { return va == mVertexArray; }
+
   private:
     bool hasConstantColor(GLenum sourceRGB, GLenum destRGB) const;
     bool hasConstantAlpha(GLenum sourceRGB, GLenum destRGB) const;
@@ -746,6 +823,8 @@ class PrivateState : angle::NonCopyable
     const bool mRobustResourceInit;
     const bool mProgramBinaryCacheEnabled;
 
+    VertexArray *mVertexArray;
+
     Debug mDebug;
 
     // ANGLE_blob_cache
@@ -867,17 +946,6 @@ class State : angle::NonCopyable
     bool removeReadFramebufferBinding(FramebufferID framebuffer);
     bool removeDrawFramebufferBinding(FramebufferID framebuffer);
 
-    // Vertex array object binding manipulation
-    void setVertexArrayBinding(const Context *context, VertexArray *vertexArray);
-    bool removeVertexArrayBinding(const Context *context, VertexArrayID vertexArray);
-    VertexArrayID getVertexArrayId() const;
-
-    VertexArray *getVertexArray() const
-    {
-        ASSERT(mVertexArray != nullptr);
-        return mVertexArray;
-    }
-
     // If both a Program and a ProgramPipeline are bound, the Program will
     // always override the ProgramPipeline.
     ProgramExecutable *getProgramExecutable() const { return mExecutable.get(); }
@@ -968,7 +1036,7 @@ class State : angle::NonCopyable
         switch (target)
         {
             case BufferBinding::ElementArray:
-                return getVertexArray()->getElementArrayBuffer();
+                return mPrivateState.getVertexArray()->getElementArrayBuffer();
             default:
                 return mBoundBuffers[target].get();
         }
@@ -1012,69 +1080,6 @@ class State : angle::NonCopyable
 
     // Detach a buffer from all bindings
     angle::Result detachBuffer(Context *context, const Buffer *buffer);
-
-    // Vertex attrib manipulation
-    void setEnableVertexAttribArray(unsigned int attribNum, bool enabled);
-
-    ANGLE_INLINE void setVertexAttribPointer(const Context *context,
-                                             unsigned int attribNum,
-                                             Buffer *boundBuffer,
-                                             GLint size,
-                                             VertexAttribType type,
-                                             bool normalized,
-                                             GLsizei stride,
-                                             const void *pointer,
-                                             bool *isVertexAttribDirtyOut)
-    {
-        ASSERT(isVertexAttribDirtyOut);
-        mVertexArray->setVertexAttribPointer(context, attribNum, boundBuffer, size, type,
-                                             normalized, stride, pointer, isVertexAttribDirtyOut);
-        if (*isVertexAttribDirtyOut)
-        {
-            mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
-        }
-    }
-
-    ANGLE_INLINE void setVertexAttribIPointer(const Context *context,
-                                              unsigned int attribNum,
-                                              Buffer *boundBuffer,
-                                              GLint size,
-                                              VertexAttribType type,
-                                              GLsizei stride,
-                                              const void *pointer,
-                                              bool *isVertexAttribDirtyOut)
-    {
-        ASSERT(isVertexAttribDirtyOut);
-        mVertexArray->setVertexAttribIPointer(context, attribNum, boundBuffer, size, type, stride,
-                                              pointer, isVertexAttribDirtyOut);
-        if (*isVertexAttribDirtyOut)
-        {
-            mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
-        }
-    }
-
-    void setVertexAttribDivisor(const Context *context, GLuint index, GLuint divisor);
-    const void *getVertexAttribPointer(unsigned int attribNum) const;
-
-    void bindVertexBuffer(const Context *context,
-                          GLuint bindingIndex,
-                          Buffer *boundBuffer,
-                          GLintptr offset,
-                          GLsizei stride);
-    void setVertexAttribFormat(GLuint attribIndex,
-                               GLint size,
-                               VertexAttribType type,
-                               bool normalized,
-                               bool pureInteger,
-                               GLuint relativeOffset);
-
-    void setVertexAttribBinding(const Context *context, GLuint attribIndex, GLuint bindingIndex)
-    {
-        mVertexArray->setVertexAttribBinding(context, attribIndex, bindingIndex);
-        mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
-    }
-
-    void setVertexBindingDivisor(const Context *context, GLuint bindingIndex, GLuint divisor);
 
     // State query functions
     void getBooleanv(GLenum pname, GLboolean *params) const;
@@ -1175,7 +1180,6 @@ class State : angle::NonCopyable
     {
         return tf == mTransformFeedback.get();
     }
-    bool isCurrentVertexArray(const VertexArray *va) const { return va == mVertexArray; }
 
     // Helpers for setting bound buffers. They should all have the same signature.
     // Not meant to be called externally. Used for local helpers in State.cpp.
@@ -1571,8 +1575,6 @@ class State : angle::NonCopyable
     // The _installed_ executable.  Note that this may be different from the program's (or the
     // program pipeline's) executable, as they may have been unsuccessfully relinked.
     SharedProgramExecutable mExecutable;
-
-    VertexArray *mVertexArray;
 
     TextureBindingMap mSamplerTextures;
 
