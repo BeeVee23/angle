@@ -33,6 +33,24 @@
       "message": "LGTM, but not doing autosubmit since it looks like there are quite a few failures as a result of this.",
       "revId": "9689bb596c647ba10066c6190f94683ed5ac253a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9aa5e9f_c5b66145",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-05-16T17:34:40Z",
+      "side": 1,
+      "message": "Well, submitting is fine, since we can\u0027t target the old OS anyway.",
+      "parentUuid": "9a9d8e02_220cf10b",
+      "revId": "9689bb596c647ba10066c6190f94683ed5ac253a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
