@@ -545,6 +545,9 @@ class GLSLTest_ES31 : public GLSLTest
     void testTessellationTextureBufferAccess(const APIExtensionVersion usedExtension);
 };
 
+class GLSLTest_ES32 : public GLSLTest
+{};
+
 // Tests the "init output variables" ANGLE shader translator option.
 class GLSLTest_ES3_InitShaderVariables : public GLSLTest
 {};
@@ -20840,6 +20843,103 @@ void main() {
 
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::transparentBlack);
 }
+
+// Test that if ANGLE compiler can handle redeclaration of gl_Position
+TEST_P(GLSLTest_ES32, TessPervertexCompile)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_tessellation_shader"));
+
+    const char vertShader[] =
+        "#version 310 es\n"
+        "#extension GL_EXT_tessellation_shader : require\n"
+        "in vec4 position;\n"
+        "out gl_PerVertex\n"
+        "{\n"
+        "   vec4 gl_Position;\n"
+        "};\n"
+        "void main()\n"
+        "{\n"
+        "   gl_Position = position;\n"
+        "}";
+    const char fragShader[] =
+        "#version 310 es\n"
+        "#extension GL_EXT_tessellation_shader : require\n"
+        "precision highp float;\n"
+        "layout(location = 0) out vec4 fragColor;\n"
+        "in vec4 posFsIn;\n"
+        "void main()\n"
+        "{\n"
+        "   fragColor = posFsIn;\n"
+        "}";
+    const char tessCtrlShader[] =
+        "#version 310 es\n"
+        "#extension GL_EXT_tessellation_shader : require\n"
+        "layout(vertices = 4) out;\n"
+        "void main(void)\n"
+        "{\n"
+        "   gl_TessLevelOuter[0] = 3.0;\n"
+        "   gl_TessLevelOuter[1] = 5.0;\n"
+        "   gl_out[gl_InvocationID].gl_Position = gl_in[gl_InvocationID].gl_Position;\n"
+        "}";
+
+    const char tessEvalShader[] =
+        "#version 310 es\n"
+        "#extension GL_EXT_tessellation_shader : require\n"
+        "layout(isolines, point_mode, fractional_odd_spacing, ccw) in;\n"
+        "out vec4 posFsIn;\n"
+        "void main(void)\n"
+        "{\n"
+        "   vec3 a = mix(gl_in[0].gl_Position.xyz, gl_in[1].gl_Position.xyz, gl_TessCoord.x);\n"
+        "   vec3 b = mix(gl_in[3].gl_Position.xyz, gl_in[2].gl_Position.xyz, gl_TessCoord.x);\n"
+        "   vec3 c = mix(a, b, gl_TessCoord.y);\n"
+        "   gl_Position = vec4(c, 1.0);\n"
+        "   posFsIn = vec4(gl_TessCoord.xy, 0.5, 1.0);\n"
+        "}";
+    const GLfloat vertices[] = {
+        -0.9f, -0.9f, 0.5f, 0.9f, -0.9f, 0.5f, 0.9f, 0.9f, 0.5f, -0.9f, 0.9f, 0.5f,
+    };
+
+    GLushort indices[]    = {0, 1, 2, 3};
+    GLColor32F clearColor = {0.0f, 0.0f, 0.0f, 1.0f};
+
+    // Enable face culling
+    glCullFace(GL_BACK);
+    glEnable(GL_CULL_FACE);
+
+    GLuint program = CompileProgramWithTESS(vertShader, tessCtrlShader, tessEvalShader, fragShader);
+    EXPECT_NE(0u, program);
+    glUseProgram(program);
+
+    GLint pos = glGetAttribLocation(program, "position");
+    ASSERT_GL_NO_ERROR();
+
+    GLBuffer vbo, ibo;
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+    glEnableVertexAttribArray(pos);
+    glVertexAttribPointer(pos, 3, GL_FLOAT, GL_FALSE, sizeof(GLfloat) * 3, 0);
+    ASSERT_GL_NO_ERROR();
+
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+
+    glClearColor(clearColor.R, clearColor.G, clearColor.B, clearColor.A);
+    glViewport(0, 0, 16, 16);
+
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    glPatchParameteri(GL_PATCH_VERTICES, 4);
+
+    // Draw
+    glDrawElementsInstanced(GL_PATCHES, 4, GL_UNSIGNED_SHORT, (void *)0, 1);
+    ASSERT_GL_NO_ERROR();
+
+    glDisableVertexAttribArray((GLuint)pos);
+    glDeleteProgram(program);
+    ASSERT_GL_NO_ERROR();
+}
 }  // anonymous namespace
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(
@@ -20888,3 +20988,8 @@ ANGLE_INSTANTIATE_TEST(
     GLSLTest_ES31_InitShaderVariables,
     ES31_VULKAN().enable(Feature::ForceInitShaderVariables),
     ES31_VULKAN().disable(Feature::SupportsSPIRV14).enable(Feature::ForceInitShaderVariables));
+
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(GLSLTest_ES32);
+ANGLE_INSTANTIATE_TEST_ES32_AND(GLSLTest_ES32,
+                                ES32_VULKAN().enable(Feature::ForceInitShaderVariables),
+                                ES32_VULKAN().disable(Feature::SupportsSPIRV14));
