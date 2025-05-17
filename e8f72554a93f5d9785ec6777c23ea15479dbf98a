@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e425c3_5cd755f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-17T01:37:59Z",
+      "side": 1,
+      "message": "Sorry for the delay Yuxin, I\u0027ll get to this review when I\u0027m back. In the meantime, here\u0027s a very useful feedback, lol\n\n```suggestion\nVulkan: Fix SpirV Error in Tessellation Control Shader\n```",
+      "revId": "e8f72554a93f5d9785ec6777c23ea15479dbf98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
