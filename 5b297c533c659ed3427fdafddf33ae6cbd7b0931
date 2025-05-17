@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ca978c_b499b31e",
+        "filename": "src/gpu_info_util/SystemInfo.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-17T01:15:53Z",
+      "side": 1,
+      "message": "Please consider patching mesa to give lavapipe some id, this is going to be a cause of errors later.",
+      "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
