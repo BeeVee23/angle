@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d72bfb1_16ef9aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-17T01:25:08Z",
+      "side": 1,
+      "message": "Alexey, your +1 is lost, would you please approve and land this again?",
+      "revId": "78b0c6b9df24aca3f32cda587bf246e9fc6061bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
