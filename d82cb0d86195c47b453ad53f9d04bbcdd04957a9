@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "805af186_b99ede4f",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4930,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-17T01:32:58Z",
+      "side": 1,
+      "message": "Cast is unnecessary\n\n```suggestion\n        values       \u003d \u0026clampedDepth;\n```",
+      "revId": "d82cb0d86195c47b453ad53f9d04bbcdd04957a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880ee6e8_0e3387ea",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4219,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-17T01:32:58Z",
+      "side": 1,
+      "message": "Could you please test negative values similarly?",
+      "revId": "d82cb0d86195c47b453ad53f9d04bbcdd04957a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
