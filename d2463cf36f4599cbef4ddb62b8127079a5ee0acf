@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4dae01d_2d7ba63d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-17T01:30:21Z",
+      "side": 1,
+      "message": "Could you please add a test for `EGL_EXT_platform_base` then? It\u0027s enough to take any of these tests, skip if ext is not supported, and use the EXT version of the entry points. Ideally, pick one that also shows the EGLint vs EGLAttrib difference.",
+      "revId": "d2463cf36f4599cbef4ddb62b8127079a5ee0acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
