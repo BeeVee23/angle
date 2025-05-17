@@ -34,6 +34,24 @@
       "parentUuid": "b39d1080_7fe71945",
       "revId": "e69813e0fd09765f255cb2ef85e1dd06f85d26cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b878c938_bafb018d",
+        "filename": "src/tests/perf_tests/third_party/perf/perf_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-17T01:22:40Z",
+      "side": 1,
+      "message": "They do! The `(1, 0)` case is special because of the va_list arg, which the compiler cannot verify. As for the rest of the ones you highlighted (they look like they are off by one, right?), remember that member functions in C++ have a hidden `this` parameter that comes first.",
+      "parentUuid": "0b60e08f_856acaee",
+      "revId": "e69813e0fd09765f255cb2ef85e1dd06f85d26cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
