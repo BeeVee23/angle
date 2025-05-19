@@ -87,6 +87,24 @@
       "parentUuid": "61fdcf90_4cb47c73",
       "revId": "d82cb0d86195c47b453ad53f9d04bbcdd04957a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017c81a9_0752146e",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4219,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-05-19T22:59:24Z",
+      "side": 1,
+      "message": "^Basically this if I\u0027m not mistaken. If D\u003d0.0f then the normalized depth will be -1.0f, and although -1.01f is less than that it won\u0027t be drawn. Added a conditional check to handle this case for verifyDepth().",
+      "parentUuid": "cd50b113_7a5041f8",
+      "revId": "d82cb0d86195c47b453ad53f9d04bbcdd04957a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
