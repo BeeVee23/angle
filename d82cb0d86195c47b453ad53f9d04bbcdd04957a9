@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8192db87_9317418b",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4930,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-05-19T04:07:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "805af186_b99ede4f",
+      "revId": "d82cb0d86195c47b453ad53f9d04bbcdd04957a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "880ee6e8_0e3387ea",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-17T01:32:58Z",
       "side": 1,
       "message": "Could you please test negative values similarly?",
+      "revId": "d82cb0d86195c47b453ad53f9d04bbcdd04957a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fdcf90_4cb47c73",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4219,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-05-19T04:07:04Z",
+      "side": 1,
+      "message": "Yes. Added additional boundary tests cases including negative depth in patchset 4.\n\nI\u0027m having some difficulty though with the verifyDepth() helper when the depth value is 0 or clamped to 0; it seems that no pixel color (blue or red) is actually drawn for those cases (based on ad-hoc printf statements I added to the  EXPECT_PIXEL_COLOR_NEAR macro) so those cases fail.\n\nDo you have any thoughts on what the root cause might be?",
+      "parentUuid": "880ee6e8_0e3387ea",
       "revId": "d82cb0d86195c47b453ad53f9d04bbcdd04957a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

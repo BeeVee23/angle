@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e54fac_88df85fd",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4926,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-05-19T04:07:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5c422a0d_714547b9",
+      "range": {
+        "startLine": 4926,
+        "startChar": 30,
+        "endLine": 4926,
+        "endChar": 44
+      },
+      "revId": "dd3802b01a378bd17f5fd7b2b70e64df4e971b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d334fe69_bde2eba7",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-16T05:10:47Z",
       "side": 1,
       "message": "```suggestion\n        clampedDepth \u003d clamp01(values[0]);\n        values       \u003d \u0026clampedDepth;\n```",
+      "range": {
+        "startLine": 4929,
+        "startChar": 22,
+        "endLine": 4929,
+        "endChar": 34
+      },
+      "revId": "dd3802b01a378bd17f5fd7b2b70e64df4e971b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da13645_98850999",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4929,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-05-19T04:07:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d334fe69_bde2eba7",
       "range": {
         "startLine": 4929,
         "startChar": 22,
