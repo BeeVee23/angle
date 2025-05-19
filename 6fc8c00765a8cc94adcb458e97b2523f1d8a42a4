@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17388e0d_bf6748e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-05-19T17:24:58Z",
+      "side": 1,
+      "message": "Output from an Android device where the system EGL doesn\u0027t support `EGL_EXT_platform_base`:\n\n```\n[ RUN      ] EGLDisplayTest.GetPlatformDisplayEXT/ES2_Vulkan_NoFixture\nexternal/angle/src/tests/egl_tests/EGLDisplayTest.cpp:183: Skipped\nTest skipped: !IsEGLClientExtensionEnabled(\"EGL_EXT_platform_base\").\n[  SKIPPED ] EGLDisplayTest.GetPlatformDisplayEXT/ES2_Vulkan_NoFixture (15 ms)\n```\n\nOutput from running `angle_end2end_tests` on an Android device, which brings ANGLE EGL (which does support `EGL_EXT_platform_base`):\n\n```\nCRITICAL:root:********************************************************************************\nCRITICAL:root:Summary\nCRITICAL:root:********************************************************************************\nCRITICAL:root:[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] 2 tests ran.\nCRITICAL:root:[  PASSED  ] 2 tests.\nCRITICAL:root:********************************************************************************\n```",
+      "revId": "6fc8c00765a8cc94adcb458e97b2523f1d8a42a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b004497_ff52c972",
+        "filename": "src/tests/egl_tests/EGLDisplayTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-05-19T17:24:58Z",
+      "side": 1,
+      "message": "Added by `git cl format`.",
+      "revId": "6fc8c00765a8cc94adcb458e97b2523f1d8a42a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
