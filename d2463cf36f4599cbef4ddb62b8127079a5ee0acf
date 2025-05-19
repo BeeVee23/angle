@@ -34,6 +34,24 @@
       "parentUuid": "b4dae01d_2d7ba63d",
       "revId": "d2463cf36f4599cbef4ddb62b8127079a5ee0acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c250287c_b625f7d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-05-19T17:24:35Z",
+      "side": 1,
+      "message": "Done:\n\n[Add test to validate eglGetPlatformDisplayEXT()](https://chromium-review.googlesource.com/c/angle/angle/+/6565328)",
+      "parentUuid": "335b6881_f2a97a56",
+      "revId": "d2463cf36f4599cbef4ddb62b8127079a5ee0acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
