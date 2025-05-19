@@ -69,6 +69,24 @@
       "parentUuid": "880ee6e8_0e3387ea",
       "revId": "d82cb0d86195c47b453ad53f9d04bbcdd04957a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd50b113_7a5041f8",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4219,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-05-19T08:31:18Z",
+      "side": 1,
+      "message": "draw with depth D * 2 - 1 -0.01f, expect it to hit with depth operator \"less\"\ndraw with depth D * 2 - 1 +0.01f, expect it to miss with depth operator \"less\"\n\nIf you pass D\u003d0.0f, then it tries to draw with depth -1.01f and then compare with less. And the value is allowed to be only 0...1?",
+      "parentUuid": "61fdcf90_4cb47c73",
+      "revId": "d82cb0d86195c47b453ad53f9d04bbcdd04957a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
