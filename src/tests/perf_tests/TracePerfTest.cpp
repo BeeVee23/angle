@@ -862,8 +862,7 @@ bool TracePerfTest::loadTestExpectationsFromFileWithConfig(const GPUTestConfig &
 
 void TracePerfTest::initializeConfigParams(GPUTestConfig::API api)
 {
-    // TODO: Many of these config parameters will be overridden by ANGLERenderTest::SetUp().
-
+    // TODO (b/423678565): These config parameters will be overridden by ANGLERenderTest::SetUp().
     ConfigParameters &configParams = getConfigParams();
     configParams.redBits           = mParams->traceInfo.configRedBits;
     configParams.greenBits         = mParams->traceInfo.configGreenBits;
@@ -871,21 +870,15 @@ void TracePerfTest::initializeConfigParams(GPUTestConfig::API api)
     configParams.alphaBits         = mParams->traceInfo.configAlphaBits;
     configParams.depthBits         = mParams->traceInfo.configDepthBits;
     configParams.stencilBits       = mParams->traceInfo.configStencilBits;
-
-    // The native (system) driver does not support ANGLE-specific extensions, so skip enabling them
-    // to prevent EGLWindow::createContext() failing when it detects required extensions are
-    // unavailable. App traces shouldn't be relying on these extensions anyway, since they are not
-    // available when the real app is running on a real device, so these values should always match
-    // the defaults to begin with.
-    if (api != GPUTestConfig::kAPINative)
-    {
-        configParams.webGLCompatibility    = mParams->traceInfo.isWebGLCompatibilityEnabled;
-        configParams.robustResourceInit    = mParams->traceInfo.isRobustResourceInitEnabled;
-        configParams.bindGeneratesResource = mParams->traceInfo.isBindGeneratesResourcesEnabled;
-        configParams.clientArraysEnabled   = mParams->traceInfo.areClientArraysEnabled;
-    }
-
     configParams.colorSpace = mParams->traceInfo.drawSurfaceColorSpace;
+
+    // TODO (b/423680521): App traces shouldn't be relying on these extensions anyway, since they
+    // are not available when the real app is running on a real device, so these values should
+    // always match the defaults to begin with.
+    configParams.webGLCompatibility    = mParams->traceInfo.isWebGLCompatibilityEnabled;
+    configParams.robustResourceInit    = mParams->traceInfo.isRobustResourceInitEnabled;
+    configParams.bindGeneratesResource = mParams->traceInfo.isBindGeneratesResourcesEnabled;
+    configParams.clientArraysEnabled   = mParams->traceInfo.areClientArraysEnabled;
 }
 
 TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
