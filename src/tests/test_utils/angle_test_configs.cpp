@@ -18,6 +18,7 @@ namespace angle
 {
 namespace
 {
+
 void AppendCapitalizedFeature(std::ostream &stream, Feature feature)
 {
     const char *name = GetFeatureName(feature);
@@ -39,12 +40,12 @@ bool HasFeatureOverride(const std::vector<Feature> &overrides, Feature feature)
 }
 }  // namespace
 
-PlatformParameters::PlatformParameters() : PlatformParameters(2, 0, GLESDriverType::AngleEGL) {}
+PlatformParameters::PlatformParameters() : PlatformParameters(2, 0, kDefaultGLESDriver) {}
 
 PlatformParameters::PlatformParameters(EGLint majorVersion,
                                        EGLint minorVersion,
                                        const EGLPlatformParameters &eglPlatformParameters)
-    : driver(GLESDriverType::AngleEGL),
+    : driver(kDefaultGLESDriver),
       noFixture(false),
       eglParameters(eglPlatformParameters),
       majorVersion(majorVersion),
@@ -175,7 +176,14 @@ std::ostream &operator<<(std::ostream &stream, const PlatformParameters &pp)
             stream << "WGL";
             break;
         case GLESDriverType::SystemEGL:
-            stream << "EGL";
+            if (kDefaultGLESDriver == GLESDriverType::SystemEGL)
+            {
+                stream << GetRendererName(pp.eglParameters.renderer);
+            }
+            else
+            {
+                stream << "SystemEGL";
+            }
             break;
         case GLESDriverType::ZinkEGL:
             stream << "Zink";
