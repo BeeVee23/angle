@@ -378,9 +378,30 @@ GLColor32F ReadColor32F(GLint x, GLint y)
 void LoadEntryPointsWithUtilLoader(angle::GLESDriverType driverType)
 {
 #if defined(ANGLE_USE_UTIL_LOADER)
+#    if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+    if (driverType == GLESDriverType::AngleEGL)
+    {
+        WriteDebugMessage("ANGLE EGL testing disabled!");
+        return;
+    }
+#    endif  // ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL
+
+    Library *driverLibrary = ANGLETestEnvironment::GetDriverLibrary(driverType);
+    if (driverLibrary == nullptr)
+    {
+        WriteDebugMessage("Failed to load library! (driverType = %d)",
+                          static_cast<int>(driverType));
+        return;
+    }
+
     PFNEGLGETPROCADDRESSPROC getProcAddress;
-    ANGLETestEnvironment::GetDriverLibrary(driverType)->getAs("eglGetProcAddress", &getProcAddress);
-    ASSERT(nullptr != getProcAddress);
+    driverLibrary->getAs("eglGetProcAddress", &getProcAddress);
+    if (getProcAddress == nullptr)
+    {
+        WriteDebugMessage("getProcAddress is null! (driverType = %d)",
+                          static_cast<int>(driverType));
+        return;
+    }
 
     LoadUtilEGL(getProcAddress);
     LoadUtilGLES(getProcAddress);
@@ -688,6 +709,13 @@ void ANGLETestBase::ANGLETestSetUp()
     }
 #endif
 
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+    if (mCurrentParams->driver == GLESDriverType::AngleEGL)
+    {
+        GTEST_SKIP() << "Test skipped on GLESDriverType::AngleEGL";
+    }
+#endif
+
     if (IsWindows())
     {
         WriteDebugMessage("Entering %s\n", fullTestName.c_str());
@@ -805,6 +833,29 @@ void ANGLETestBase::ANGLETestSetUp()
             FAIL() << "GL Context init failed.";
         }
     }
+
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+    if (!IsEGLClientExtensionEnabled("EGL_ANGLE_feature_control") &&
+        (!mCurrentParams->eglParameters.enabledFeatureOverrides.empty() ||
+         !mCurrentParams->eglParameters.disabledFeatureOverrides.empty()))
+    {
+        std::stringstream enabledFeatureNamesStream;
+        for (Feature feature : mCurrentParams->eglParameters.enabledFeatureOverrides)
+        {
+            enabledFeatureNamesStream << GetFeatureName(feature) << ", ";
+        }
+        std::stringstream disabledFeatureNamesStream;
+        for (Feature feature : mCurrentParams->eglParameters.disabledFeatureOverrides)
+        {
+            disabledFeatureNamesStream << GetFeatureName(feature) << ", ";
+        }
+
+        GTEST_SKIP() << "Test skipped because EGL_ANGLE_feature_control not available: "
+                        "enabledFeatureOverrides = '"
+                     << enabledFeatureNamesStream.str() << "', disabled: '"
+                     << disabledFeatureNamesStream.str() << "'";
+    }
+#endif
 
     if (needSwap)
     {
@@ -1674,7 +1725,11 @@ Library *ANGLETestEnvironment::GetDriverLibrary(angle::GLESDriverType driver)
     switch (driver)
     {
         case angle::GLESDriverType::AngleEGL:
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+            return nullptr;
+#else
             return GetAngleEGLLibrary();
+#endif
         case angle::GLESDriverType::AngleVulkanSecondariesEGL:
             return GetAngleVulkanSecondariesEGLLibrary();
         case angle::GLESDriverType::SystemEGL:
@@ -1694,7 +1749,14 @@ Library *ANGLETestEnvironment::GetAngleEGLLibrary()
 #if defined(ANGLE_USE_UTIL_LOADER)
     if (!gAngleEGLLibrary)
     {
-        gAngleEGLLibrary.reset(OpenSharedLibrary(ANGLE_EGL_LIBRARY_NAME, SearchType::ModuleDir));
+        const std::string libName = ANGLE_EGL_LIBRARY_NAME;
+        std::string error;
+        gAngleEGLLibrary.reset(
+            OpenSharedLibraryAndGetError(libName.c_str(), SearchType::ModuleDir, &error));
+        if (!error.empty())
+        {
+            WriteDebugMessage("Error loading '%s' = '%s'", libName.c_str(), error.c_str());
+        }
     }
 #endif  // defined(ANGLE_USE_UTIL_LOADER)
     return gAngleEGLLibrary.get();

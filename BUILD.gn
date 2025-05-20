@@ -125,8 +125,8 @@ if (angle_build_all) {
   }
 }
 
-if (build_angle_end2end_tests_aosp) {
-  group("angle_end2end_tests_aosp") {
+if (build_angle_end2end_tests_library) {
+  group("angle_end2end_tests_library") {
     testonly = true
     deps = [ "src/tests:angle_end2end_tests" ]
   }
@@ -285,6 +285,13 @@ config("internal_config") {
 
   if (angle_test_enable_system_egl) {
     defines += [ "ANGLE_TEST_ENABLE_SYSTEM_EGL" ]
+  }
+
+  if (angle_test_system_egl_is_angle_egl) {
+    defines += [
+      "ANGLE_TEST_ENABLE_SYSTEM_EGL",
+      "ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL",
+    ]
   }
 
   if (angle_debug_layers_enabled) {
@@ -1607,7 +1614,8 @@ angle_executable("angle_shader_translator") {
   }
 }
 
-if (angle_standalone || build_with_chromium || build_angle_end2end_tests_aosp) {
+if (angle_standalone || build_with_chromium ||
+    build_angle_end2end_tests_library) {
   config("angle_feature_support_config") {
     include_dirs = [
       "include",
