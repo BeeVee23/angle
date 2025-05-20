@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d316e2c3_81b374ba",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T14:11:07Z",
+      "side": 1,
+      "message": "I suggest passing the shader type here and storing the \"isTCS\" flag in the class. The logic of when to apply which transformation can then stay inside the class instead of the caller deciding what to do with TCS.\n\nOtherwise when looking at the class itself the new transformations don\u0027t make sense without the \"isTCS\" context.",
+      "revId": "f046b9214823bf9ba1689965cb7041d02953ce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2413974_f84334b9",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T14:11:07Z",
+      "side": 1,
+      "message": "Please add a comment above this like:\n\n```\n// Transform:\n//\n//     OpStore %varying %value\n//\n// into:\n//\n//     OpStore %...\n//     OpStore %...\n```\n\nWith some explanation of why transform like this.",
+      "range": {
+        "startLine": 1667,
+        "startChar": 0,
+        "endLine": 1673,
+        "endChar": 5
+      },
+      "revId": "f046b9214823bf9ba1689965cb7041d02953ce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "621a55d5_469f562a",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T14:11:07Z",
+      "side": 1,
+      "message": "Same here, it\u0027s not immediately obvious why there are two loads.",
+      "revId": "f046b9214823bf9ba1689965cb7041d02953ce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccab1159_ebefc4e2",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 20399,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T14:11:07Z",
+      "side": 1,
+      "message": "Thank you for adding this test, I was going to ask for it 😊\n\nI suggest making `in0` values a bit more varied (right now they are all 1.0), and more importantly make what\u0027s getting written to `tc_out` out of the range of mediump to make sure data is not lost between the invocations. One way to make sure the compiler doesn\u0027t know the range is definitely too high is to make `in0` values near the top range of mediump, like say 30000, then multiply the `tc_in` value here by say 50. You can later divide the `resultFromOtherInvocation` by whatever you want (such as 1500000) so the test still works as before.\n\nIf the transformation makes the cross-invocation array `mediump`, then the test would fail because the highp values are clamped to mediump.\n\n---\n\nActually this might be a bug with the current transformation. If TCS out is highp but TES in is mediump, do we try to reduce the TCS out to mediump? If we do that, then cross-invocation communication breaks down. Maybe a different approach is needed, such that we never change the precision of TCS output, and instead force the input of TES to match the output of TCS?",
+      "revId": "f046b9214823bf9ba1689965cb7041d02953ce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
