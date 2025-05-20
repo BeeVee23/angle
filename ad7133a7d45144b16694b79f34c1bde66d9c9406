@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddef6aad_890f0aab",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T14:30:19Z",
+      "side": 1,
+      "message": "nit: Future proofing:\n\n```suggestion\n            onBufferContentsChange(bindingIndex);\n```",
+      "revId": "ad7133a7d45144b16694b79f34c1bde66d9c9406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45df1630_d9b41d39",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T14:30:19Z",
+      "side": 1,
+      "message": "A comment / assert about what the `message` here is would be good.",
+      "revId": "ad7133a7d45144b16694b79f34c1bde66d9c9406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
