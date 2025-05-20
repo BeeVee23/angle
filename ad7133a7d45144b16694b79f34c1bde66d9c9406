@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75880362_cc2c7e51",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-20T16:51:03Z",
+      "side": 1,
+      "message": "`VertexArray::onBufferContentsChange` will be removed in later CL, since vertex array will no longer be an observer. And I believe these `setDependentDirtyBit` calls in a for loop could also further optimized in future.",
+      "parentUuid": "ddef6aad_890f0aab",
+      "revId": "ad7133a7d45144b16694b79f34c1bde66d9c9406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45df1630_d9b41d39",
         "filename": "src/libANGLE/VertexArray.cpp",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-20T14:30:19Z",
       "side": 1,
       "message": "A comment / assert about what the `message` here is would be good.",
+      "revId": "ad7133a7d45144b16694b79f34c1bde66d9c9406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f907f19_8268ca1a",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-20T16:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45df1630_d9b41d39",
       "revId": "ad7133a7d45144b16694b79f34c1bde66d9c9406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
