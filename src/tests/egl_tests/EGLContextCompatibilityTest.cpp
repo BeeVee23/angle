@@ -488,7 +488,14 @@ void RegisterContextCompatibilityTests()
         EGL_PLATFORM_ANGLE_TYPE_VULKAN_ANGLE,
     }};
 
-    LoadEntryPointsWithUtilLoader(angle::GLESDriverType::AngleEGL);
+#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)
+    constexpr GLESDriverType kDefaultGLESDriver = GLESDriverType::AngleEGL;
+#endif
+#if !defined(ANGLE_TEST_ENABLE_ANGLE_EGL) && defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)
+    constexpr GLESDriverType kDefaultGLESDriver = GLESDriverType::SystemEGL;
+#endif
+
+    LoadEntryPointsWithUtilLoader(kDefaultGLESDriver);
 
     if (eglGetPlatformDisplay == nullptr)
     {
