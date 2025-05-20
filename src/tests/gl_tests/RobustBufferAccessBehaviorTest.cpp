@@ -45,7 +45,16 @@ class RobustBufferAccessBehaviorTest : public ANGLETest<>
         }
         setWindowVisible(mOSWindow, true);
 
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+        Library *driverLib = ANGLETestEnvironment::GetDriverLibrary(GLESDriverType::SystemEGL);
+#else
         Library *driverLib = ANGLETestEnvironment::GetDriverLibrary(GLESDriverType::AngleEGL);
+#endif
+        if (!driverLib)
+        {
+            std::cout << "Error: Failed to load driver library!";
+            return false;
+        }
 
         const PlatformParameters &params = GetParam();
         mEGLWindow                       = EGLWindow::New(params.majorVersion, params.minorVersion);
