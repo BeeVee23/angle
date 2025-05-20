@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d972682_8944949f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T14:17:14Z",
+      "side": 1,
+      "message": "nag: Prefix reminder for future CLs 😊\n\n```suggestion\nVulkan: Reformat VVL Error Message\n```",
+      "revId": "b4d39a07b317257d31b1fa3cdb2aecd822918ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
