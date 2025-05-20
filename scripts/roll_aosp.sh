@@ -78,10 +78,10 @@ function generate_Android_bp_file() {
             # rapidJSON is used for ANGLE's frame capture (among other things), which is unnecessary for AOSP builds.
             "angle_has_rapidjson = false"
 
-            # TODO(b/279980674): re-enable end2end tests
+            # Test the system EGL, because it is ANGLE.
             "build_angle_end2end_tests_library = true"
+            "angle_test_system_egl_is_angle_egl = true"
             "build_angle_trace_tests = false"
-            "angle_test_enable_system_egl = true"
         )
 
         if [[ "$1" == "--enableApiTrace" ]]; then

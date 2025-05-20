@@ -378,6 +378,14 @@ GLColor32F ReadColor32F(GLint x, GLint y)
 void LoadEntryPointsWithUtilLoader(angle::GLESDriverType driverType)
 {
 #if defined(ANGLE_USE_UTIL_LOADER)
+#    if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+    if (driverType == GLESDriverType::AngleEGL)
+    {
+        WriteDebugMessage("ANGLE EGL testing disabled!");
+        return;
+    }
+#    endif  // ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL
+
     Library *driverLibrary = ANGLETestEnvironment::GetDriverLibrary(driverType);
     if (driverLibrary == nullptr)
     {
@@ -701,6 +709,13 @@ void ANGLETestBase::ANGLETestSetUp()
     }
 #endif
 
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+    if (mCurrentParams->driver == GLESDriverType::AngleEGL)
+    {
+        GTEST_SKIP() << "Test skipped on GLESDriverType::AngleEGL";
+    }
+#endif
+
     if (IsWindows())
     {
         WriteDebugMessage("Entering %s\n", fullTestName.c_str());
@@ -740,6 +755,62 @@ void ANGLETestBase::ANGLETestSetUp()
     if (mFixture->wglWindow)
     {
         FAIL() << "Unsupported driver.";
+    }
+
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+    if (mCurrentParams->driver != GLESDriverType::SystemEGL)
+    {
+        GTEST_SKIP() << "Test skipped for non-SystemEGL driver: mCurrentParams->driver = "
+                     << static_cast<int>(mCurrentParams->driver);
+    }
+#endif  // ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL
+
+    // When testing the system EGL, skip any tests that require unsupported ANGLE extensions.
+    if (mCurrentParams->driver == GLESDriverType::SystemEGL)
+    {
+        if (mFixture->configParams.webGLCompatibility &&
+            !IsEGLClientExtensionEnabled("EGL_ANGLE_create_context_webgl_compatibility"))
+        {
+            GTEST_SKIP()
+                << "Test skipped due to EGL_ANGLE_create_context_webgl_compatibility not available";
+        }
+        if (mFixture->configParams.robustResourceInit &&
+            !IsEGLClientExtensionEnabled("EGL_ANGLE_robust_resource_initialization"))
+        {
+            GTEST_SKIP()
+                << "Test skipped due to EGL_ANGLE_robust_resource_initialization not available";
+        }
+        if (!mFixture->configParams.extensionsEnabled &&
+            !IsEGLClientExtensionEnabled("EGL_ANGLE_create_context_extensions_enabled"))
+        {
+            GTEST_SKIP()
+                << "Test skipped due to EGL_ANGLE_create_context_extensions_enabled not available";
+        }
+        if (!mFixture->configParams.bindGeneratesResource &&
+            !IsEGLClientExtensionEnabled("EGL_CHROMIUM_create_context_bind_generates_resource"))
+        {
+            GTEST_SKIP() << "Test skipped due to "
+                            "EGL_CHROMIUM_create_context_bind_generates_resource not available";
+        }
+        if (!mFixture->configParams.clientArraysEnabled &&
+            !IsEGLClientExtensionEnabled("EGL_ANGLE_create_context_client_arrays"))
+        {
+            GTEST_SKIP()
+                << "Test skipped due to EGL_ANGLE_create_context_client_arrays not available";
+        }
+        if (!mFixture->configParams.contextProgramCacheEnabled &&
+            !IsEGLClientExtensionEnabled("EGL_ANGLE_program_cache_control"))
+        {
+            GTEST_SKIP() << "Test skipped due to EGL_ANGLE_program_cache_control not available";
+        }
+
+        // Overriding ANGLE features requires the extension EGL_ANGLE_feature_control.
+        if ((!mCurrentParams->eglParameters.enabledFeatureOverrides.empty() ||
+             !mCurrentParams->eglParameters.disabledFeatureOverrides.empty()) &&
+            !IsEGLClientExtensionEnabled("EGL_ANGLE_feature_control"))
+        {
+            GTEST_SKIP() << "Test skipped because EGL_ANGLE_feature_control is not available.";
+        }
     }
 
     // Resize the window before creating the context so that the first make current
@@ -1165,8 +1236,7 @@ void ANGLETestBase::drawIndexedQuad(GLuint program,
                                     GLfloat positionAttribZ,
                                     GLfloat positionAttribXYScale)
 {
-    ASSERT(!mFixture || !mFixture->configParams.webGLCompatibility ||
-           !mFixture->configParams.webGLCompatibility);
+    ASSERT(!mFixture || !mFixture->configParams.webGLCompatibility);
     drawIndexedQuad(program, positionAttribName, positionAttribZ, positionAttribXYScale, false);
 }
 
@@ -1686,7 +1756,11 @@ Library *ANGLETestEnvironment::GetDriverLibrary(angle::GLESDriverType driver)
     switch (driver)
     {
         case angle::GLESDriverType::AngleEGL:
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+            return nullptr;
+#else
             return GetAngleEGLLibrary();
+#endif
         case angle::GLESDriverType::AngleVulkanSecondariesEGL:
             return GetAngleVulkanSecondariesEGLLibrary();
         case angle::GLESDriverType::SystemEGL:
