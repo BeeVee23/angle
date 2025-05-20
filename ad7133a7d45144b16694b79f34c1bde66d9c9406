@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1654bc0e_cc76e852",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T16:55:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "75880362_cc2c7e51",
+      "revId": "ad7133a7d45144b16694b79f34c1bde66d9c9406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45df1630_d9b41d39",
