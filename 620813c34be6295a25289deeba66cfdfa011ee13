@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d456466_492c6abc",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T14:51:15Z",
+      "side": 1,
+      "message": "Is this a bug in a previous change perhaps? It could be a split fix to make that clear.",
+      "revId": "620813c34be6295a25289deeba66cfdfa011ee13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4053a650_25d2970e",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T14:51:15Z",
+      "side": 1,
+      "message": "This was removed above, it can be an assert (makes the `else` block above also unnecessary).\n\n```suggestion\n    ASSERT(!bufferBindingMask[kElementArrayBufferIndex]);\n```",
+      "revId": "620813c34be6295a25289deeba66cfdfa011ee13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
