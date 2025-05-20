@@ -16,6 +16,24 @@
       "message": "So, the embedder of ANGLE uses this EGL interface to configure the proc table. When ANGLE is running in the Chrome GPU process, what prevents Chrome renderers from speaking EGL to ANGLE? The command decoders?",
       "revId": "05068847fa5935ca881d026cd64f97cc155d59f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e49c3e59_5daa37b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-20T13:47:19Z",
+      "side": 1,
+      "message": "Yes, the command decoder interface is only a subset of OpenGL functions and some control functions for creating and destroying command buffers. The command buffers are roughly 1:1 with an OpenGL context, the EGL display layer sits above that and is initialized at GPU process startup.",
+      "parentUuid": "9668c083_296227d9",
+      "revId": "05068847fa5935ca881d026cd64f97cc155d59f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
