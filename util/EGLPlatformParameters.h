@@ -33,6 +33,12 @@ enum class GLESDriverType
     ZinkEGL,
 };
 
+#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)
+constexpr GLESDriverType kDefaultGLESDriver = GLESDriverType::AngleEGL;
+#elif defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)
+constexpr GLESDriverType kDefaultGLESDriver = GLESDriverType::SystemEGL;
+#endif
+
 inline bool IsANGLE(angle::GLESDriverType driverType)
 {
     return driverType == angle::GLESDriverType::AngleEGL ||

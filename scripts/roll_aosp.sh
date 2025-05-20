@@ -74,10 +74,13 @@ function generate_Android_bp_file() {
             # Use system lib(std)c++, since the Chromium library breaks std::string
             "use_custom_libcxx = false"
 
-            # TODO(b/279980674): re-enable end2end tests
+            # Disable testing the standalone ANGLE EGL, since it's not present.
+            "angle_test_enable_angle_egl = false"
+            # Enable testing the system EGL, because it is ANGLE when end2end is
+            # running in Android.
+            "angle_test_enable_system_egl = true"
             "build_angle_end2end_tests_library = true"
             "build_angle_trace_tests = false"
-            "angle_test_enable_system_egl = true"
         )
 
         if [[ "$1" == "--enableApiTrace" ]]; then
