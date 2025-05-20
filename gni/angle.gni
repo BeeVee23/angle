@@ -221,7 +221,14 @@ declare_args() {
 }
 
 declare_args() {
+  # Test the system EGL in addition to ANGLE EGL.
   angle_test_enable_system_egl = false
+
+  # The system EGL is ANGLE.
+  # Disables testing any ANGLE libraries packaged with the end2end tests.
+  # Useful when the ANGLE libraries are not included in the end2end tests, and
+  # the system EGL needs to be tested (such as when ANGLE *is* the system EGL).
+  angle_test_system_egl_is_angle_egl = false
 }
 
 # OpenCL is not supported on Windows UWP, because the CL headers include DX9, which is not
