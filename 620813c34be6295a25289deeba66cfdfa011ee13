@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec916841_d6923ddf",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-20T16:50:51Z",
+      "side": 1,
+      "message": "I think so. The net effect is we may unnecessarily notify a vertex array when a buffer changed. So nothing will break, but some extra CPU cycles.",
+      "parentUuid": "3d456466_492c6abc",
+      "revId": "620813c34be6295a25289deeba66cfdfa011ee13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4053a650_25d2970e",
         "filename": "src/libANGLE/VertexArray.cpp",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-20T14:51:15Z",
       "side": 1,
       "message": "This was removed above, it can be an assert (makes the `else` block above also unnecessary).\n\n```suggestion\n    ASSERT(!bufferBindingMask[kElementArrayBufferIndex]);\n```",
+      "revId": "620813c34be6295a25289deeba66cfdfa011ee13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15dff232_128b580d",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-20T16:50:51Z",
+      "side": 1,
+      "message": "Line 199 removes the bit only if bufferID matches mElementArrayBuffer. Otherwise the kElementArrayBufferIndex is still here and we do not want to loop over this bit (otherwise mState.mVertexBindings[bindingIndex] access will crash).",
+      "parentUuid": "4053a650_25d2970e",
       "revId": "620813c34be6295a25289deeba66cfdfa011ee13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
