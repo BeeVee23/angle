@@ -222,4 +222,8 @@ ANGLE_INSTANTIATE_TEST(EGLDisplayTest,
                        WithNoFixture(ES3_VULKAN()));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EGLDisplayTestES3);
-ANGLE_INSTANTIATE_TEST(EGLDisplayTestES3, WithNoFixture(ES3_EGL()));
+ANGLE_INSTANTIATE_TEST(EGLDisplayTestES3,
+                       WithNoFixture(ES3_D3D11()),
+                       WithNoFixture(ES3_METAL()),
+                       WithNoFixture(ES3_OPENGL()),
+                       WithNoFixture(ES3_VULKAN()));
