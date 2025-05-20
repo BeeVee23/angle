@@ -877,6 +877,7 @@ void TracePerfTest::initializeConfigParams(GPUTestConfig::API api)
     // unavailable. App traces shouldn't be relying on these extensions anyway, since they are not
     // available when the real app is running on a real device, so these values should always match
     // the defaults to begin with.
+#if 0  // TIMTIM
     if (api != GPUTestConfig::kAPINative)
     {
         configParams.webGLCompatibility    = mParams->traceInfo.isWebGLCompatibilityEnabled;
@@ -884,6 +885,7 @@ void TracePerfTest::initializeConfigParams(GPUTestConfig::API api)
         configParams.bindGeneratesResource = mParams->traceInfo.isBindGeneratesResourcesEnabled;
         configParams.clientArraysEnabled   = mParams->traceInfo.areClientArraysEnabled;
     }
+#endif
 
     configParams.colorSpace = mParams->traceInfo.drawSurfaceColorSpace;
 }
