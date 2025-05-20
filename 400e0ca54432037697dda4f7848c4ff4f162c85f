@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b792b00_010b5e46",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-05-20T17:30:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0412a254_275ed96d",
+      "revId": "400e0ca54432037697dda4f7848c4ff4f162c85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1240698b_4d6b67d6",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-20T14:37:28Z",
       "side": 1,
       "message": "This might also suffer from precision issues. It might be better to clear to blue instead, and only do the red draw, if the red draw fails, then the blue value remains and obviously means the depth value is near what is expected.",
+      "revId": "400e0ca54432037697dda4f7848c4ff4f162c85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b404af_5294b93b",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-05-20T17:30:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1240698b_4d6b67d6",
       "revId": "400e0ca54432037697dda4f7848c4ff4f162c85f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
