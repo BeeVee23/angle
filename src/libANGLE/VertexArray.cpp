@@ -840,60 +840,13 @@ VertexArray::DirtyBitType VertexArray::getDirtyBitFromIndex(bool contentsChanged
     }
 }
 
-void VertexArray::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
+void VertexArray::setDependentDirtyBits(bool contentsChanged,
+                                        VertexArrayBufferBindingMask bufferBindingMask)
 {
-    switch (message)
-    {
-        case angle::SubjectMessage::SubjectChanged:
-            if (!IsElementArrayBufferSubjectIndex(index))
-            {
-                updateCachedBufferBindingSize(&mState.mVertexBindings[index]);
-            }
-            setDependentDirtyBit(false, index);
-            break;
-
-        case angle::SubjectMessage::BindingChanged:
-            if (!IsElementArrayBufferSubjectIndex(index))
-            {
-                const Buffer *buffer = mState.mVertexBindings[index].getBuffer().get();
-                updateCachedTransformFeedbackBindingValidation(index, buffer);
-            }
-            break;
-
-        case angle::SubjectMessage::SubjectMapped:
-            if (!IsElementArrayBufferSubjectIndex(index))
-            {
-                updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[index]);
-            }
-            onStateChange(angle::SubjectMessage::SubjectMapped);
-            break;
-
-        case angle::SubjectMessage::SubjectUnmapped:
-            setDependentDirtyBit(true, index);
-
-            if (!IsElementArrayBufferSubjectIndex(index))
-            {
-                updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[index]);
-            }
-            onStateChange(angle::SubjectMessage::SubjectUnmapped);
-            break;
-
-        case angle::SubjectMessage::InternalMemoryAllocationChanged:
-            setDependentDirtyBit(false, index);
-            break;
-
-        default:
-            UNREACHABLE();
-            break;
-    }
-}
-
-void VertexArray::setDependentDirtyBit(bool contentsChanged, angle::SubjectIndex index)
-{
-    DirtyBitType dirtyBit = getDirtyBitFromIndex(contentsChanged, index);
-    ASSERT(!mDirtyBitsGuard.valid() || mDirtyBitsGuard.value().test(dirtyBit));
-    mDirtyBits.set(dirtyBit);
-    onStateChange(angle::SubjectMessage::ContentsChanged);
+    DirtyBits dirtyBits(contentsChanged ? (bufferBindingMask.to_ulong() << DIRTY_BIT_BUFFER_DATA_0)
+                                        : (bufferBindingMask.to_ulong() << DIRTY_BIT_BINDING_0));
+    ASSERT(!mDirtyBitsGuard.valid() || (mDirtyBitsGuard.value() & dirtyBits) == dirtyBits);
+    mDirtyBits |= dirtyBits;
 }
 
 bool VertexArray::hasTransformFeedbackBindingConflict(const Context *context) const
@@ -919,11 +872,6 @@ bool VertexArray::hasTransformFeedbackBindingConflict(const Context *context) co
     return false;
 }
 
-void VertexArray::onBufferContentsChange(uint32_t bufferIndex)
-{
-    setDependentDirtyBit(true, bufferIndex);
-}
-
 void VertexArray::onBufferChanged(const Context *context,
                                   angle::SubjectMessage message,
                                   VertexArrayBufferBindingMask vertexArrayBufferBindingMask)
@@ -932,23 +880,67 @@ void VertexArray::onBufferChanged(const Context *context,
     {
         VertexArrayBufferBindingMask bufferBindingMask =
             vertexArrayBufferBindingMask & mVertexArray->getContentObserversBindingMask();
-        for (size_t bindingIndex : bufferBindingMask)
-        {
-            setDependentDirtyBit(true, bindingIndex);
-        }
+        ASSERT(bufferBindingMask.any());
+        setDependentDirtyBits(true, bufferBindingMask);
+        onStateChange(angle::SubjectMessage::ContentsChanged);
     }
     else
     {
-        ASSERT(message == angle::SubjectMessage::SubjectMapped ||
-               message == angle::SubjectMessage::SubjectUnmapped ||
-               message == angle::SubjectMessage::SubjectChanged ||
-               message == angle::SubjectMessage::InternalMemoryAllocationChanged ||
-               message == angle::SubjectMessage::BindingChanged);
         VertexArrayBufferBindingMask bufferBindingMask =
             vertexArrayBufferBindingMask & mState.mBufferBindingMask;
-        for (size_t bindingIndex : bufferBindingMask)
+        ASSERT(bufferBindingMask.any());
+
+        switch (message)
         {
-            onSubjectStateChange(bindingIndex, message);
+            case angle::SubjectMessage::SubjectChanged:
+                setDependentDirtyBits(false, bufferBindingMask);
+                onStateChange(angle::SubjectMessage::ContentsChanged);
+
+                bufferBindingMask.reset(kElementArrayBufferIndex);
+                for (size_t bindingIndex : bufferBindingMask)
+                {
+                    updateCachedBufferBindingSize(&mState.mVertexBindings[bindingIndex]);
+                }
+                break;
+
+            case angle::SubjectMessage::BindingChanged:
+                bufferBindingMask.reset(kElementArrayBufferIndex);
+                for (size_t bindingIndex : bufferBindingMask)
+                {
+                    const Buffer *buffer = mState.mVertexBindings[bindingIndex].getBuffer().get();
+                    updateCachedTransformFeedbackBindingValidation(bindingIndex, buffer);
+                }
+                break;
+
+            case angle::SubjectMessage::SubjectMapped:
+                bufferBindingMask.reset(kElementArrayBufferIndex);
+                for (size_t bindingIndex : bufferBindingMask)
+                {
+                    updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[bindingIndex]);
+                }
+                onStateChange(angle::SubjectMessage::SubjectMapped);
+                break;
+
+            case angle::SubjectMessage::SubjectUnmapped:
+                setDependentDirtyBits(true, bufferBindingMask);
+                onStateChange(angle::SubjectMessage::ContentsChanged);
+
+                bufferBindingMask.reset(kElementArrayBufferIndex);
+                for (size_t bindingIndex : bufferBindingMask)
+                {
+                    updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[bindingIndex]);
+                }
+                onStateChange(angle::SubjectMessage::SubjectUnmapped);
+                break;
+
+            case angle::SubjectMessage::InternalMemoryAllocationChanged:
+                setDependentDirtyBits(false, bufferBindingMask);
+                onStateChange(angle::SubjectMessage::ContentsChanged);
+                break;
+
+            default:
+                UNREACHABLE();
+                break;
         }
     }
 }
