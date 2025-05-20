@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c6e9af_bf2a7d69",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T16:55:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ec916841_d6923ddf",
+      "revId": "620813c34be6295a25289deeba66cfdfa011ee13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4053a650_25d2970e",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Line 199 removes the bit only if bufferID matches mElementArrayBuffer. Otherwise the kElementArrayBufferIndex is still here and we do not want to loop over this bit (otherwise mState.mVertexBindings[bindingIndex] access will crash).",
       "parentUuid": "4053a650_25d2970e",
+      "revId": "620813c34be6295a25289deeba66cfdfa011ee13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4daf3c02_3c93b979",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-20T16:55:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "15dff232_128b580d",
       "revId": "620813c34be6295a25289deeba66cfdfa011ee13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
