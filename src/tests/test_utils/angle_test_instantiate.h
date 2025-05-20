@@ -119,18 +119,19 @@ struct CombinedPrintToStringParamName
     INSTANTIATE_TEST_SUITE_P(, testName, testing::ValuesIn(::angle::FilterTestParams(valuesin)), \
                              testing::PrintToStringParamName())
 
-#if !defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)
-#    define ANGLE_TEST_PLATFORMS_ES1_SYSTEM_EGL
-#    define ANGLE_TEST_PLATFORMS_ES2_SYSTEM_EGL
-#    define ANGLE_TEST_PLATFORMS_ES3_SYSTEM_EGL
-#    define ANGLE_TEST_PLATFORMS_ES31_SYSTEM_EGL
-#    define ANGLE_TEST_PLATFORMS_ES32_SYSTEM_EGL
-#else
+// Prevent duplicate test names when testing both ANGLE and system EGL drivers.
+#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL) && defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)
 #    define ANGLE_TEST_PLATFORMS_ES1_SYSTEM_EGL ES1_EGL(),
 #    define ANGLE_TEST_PLATFORMS_ES2_SYSTEM_EGL ES2_EGL(),
 #    define ANGLE_TEST_PLATFORMS_ES3_SYSTEM_EGL ES3_EGL(),
 #    define ANGLE_TEST_PLATFORMS_ES31_SYSTEM_EGL ES31_EGL(),
 #    define ANGLE_TEST_PLATFORMS_ES32_SYSTEM_EGL ES32_EGL(),
+#else
+#    define ANGLE_TEST_PLATFORMS_ES1_SYSTEM_EGL
+#    define ANGLE_TEST_PLATFORMS_ES2_SYSTEM_EGL
+#    define ANGLE_TEST_PLATFORMS_ES3_SYSTEM_EGL
+#    define ANGLE_TEST_PLATFORMS_ES31_SYSTEM_EGL
+#    define ANGLE_TEST_PLATFORMS_ES32_SYSTEM_EGL
 #endif
 
 #define ANGLE_ALL_TEST_PLATFORMS_ES1                                      \
