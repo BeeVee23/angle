@@ -46,6 +46,30 @@
       },
       "revId": "90697af114cdf030b76ede3341e999e907172b62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3e38dc_becde1de",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-21T21:32:23Z",
+      "side": 0,
+      "message": "The `.gn` file is also checked in to the repo.",
+      "parentUuid": "2852277a_fae6c99f",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "90697af114cdf030b76ede3341e999e907172b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
