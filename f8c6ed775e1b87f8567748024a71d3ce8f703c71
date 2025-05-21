@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f5d944_a254c8a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-05-21T13:23:08Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f8c6ed775e1b87f8567748024a71d3ce8f703c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ecdde8_b09aaacf",
+        "filename": "src/libANGLE/renderer/wgpu/RenderbufferWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-05-21T13:23:08Z",
+      "side": 1,
+      "message": "```suggestion\n        webgpuFormat.getActualWgpuTextureFormat(), /*mipLevelCount*/ 1, samples);\n```",
+      "revId": "f8c6ed775e1b87f8567748024a71d3ce8f703c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d96c9d_76965cf0",
+        "filename": "src/libANGLE/renderer/wgpu/RenderbufferWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-05-21T13:23:08Z",
+      "side": 1,
+      "message": "I assume that\u0027s part of the renderer interface, how do we make sure that mRenderTarget isn\u0027t used after it is changed in a future call to the same method, or after the RBO is destroyed?",
+      "revId": "f8c6ed775e1b87f8567748024a71d3ce8f703c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0063f02_0892cd2c",
+        "filename": "src/libANGLE/renderer/wgpu/RenderbufferWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-05-21T13:23:08Z",
+      "side": 1,
+      "message": "```suggestion\n    // Forward the notification to the parent that the render buffer changed.\n```",
+      "revId": "f8c6ed775e1b87f8567748024a71d3ce8f703c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
