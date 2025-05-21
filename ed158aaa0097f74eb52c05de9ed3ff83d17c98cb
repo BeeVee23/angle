@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb19730_09ca5ad9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-05-21T13:43:35Z",
+      "side": 1,
+      "message": "Very nice! TBH I was a bit confused about the ImageSibling but it looks good.\n\nWith this we should be able to prototype WebGLOnWebGPU Yay!",
+      "revId": "ed158aaa0097f74eb52c05de9ed3ff83d17c98cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7c2897_56d0102f",
+        "filename": "include/EGL/eglext_angle.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-05-21T13:43:35Z",
+      "side": 1,
+      "message": "Can we have documentation for these new extensions?",
+      "revId": "ed158aaa0097f74eb52c05de9ed3ff83d17c98cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81641cba_d30b96f2",
+        "filename": "src/libANGLE/renderer/wgpu/DeviceWgpu.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-05-21T13:43:35Z",
+      "side": 1,
+      "message": "Also we should note the refcounting semantics in the extension doc.",
+      "revId": "ed158aaa0097f74eb52c05de9ed3ff83d17c98cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
