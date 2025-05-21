@@ -89,6 +89,14 @@ function generate_Android_bp_file() {
         fi
 
         gn gen ${GN_OUTPUT_DIRECTORY} --args="${gn_args[*]}"
+        gn_gen_output=$(gn gen ${GN_OUTPUT_DIRECTORY} --args="${gn_args[*]}" 2>&1; )
+        gn_gen_error_codes=("WARNING")
+        for error_code in "${gn_gen_error_codes[@]}"; do
+            if grep -q "$error_code" <<< "$gn_gen_output"; then
+                echo "found '$error_code' in gn gen result, please check the gn args are correct and up-to-date"
+                exit 1
+            fi
+        done
         gn desc ${GN_OUTPUT_DIRECTORY} --format=json "*" > ${GN_OUTPUT_DIRECTORY}/desc.$abi.json
     done
 
