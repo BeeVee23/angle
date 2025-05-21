@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50362be6_a686b99a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-05-21T13:15:08Z",
+      "side": 1,
+      "message": "LGTM, any chance to have tests for the validation?",
+      "revId": "e4954414306a8a967e6652974cce97e65dd8906d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
