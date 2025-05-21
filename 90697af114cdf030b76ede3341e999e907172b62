@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "510b94d4_6e958a08",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-21T21:21:02Z",
+      "side": 0,
+      "message": "It looks like there are other instances of these if you want to get them all at once?\n```\n$ git grep android32_ndk_api_level\n.gn:  android32_ndk_api_level \u003d 29\ngni/angle.gni:        (!angle_64bit_current_cpu \u0026\u0026 android32_ndk_api_level \u003e\u003d 26) ||\nscripts/roll_aosp.sh:            \"android32_ndk_api_level \u003d 26\"\nsrc/tests/BUILD.gn:        _android_api \u003d android32_ndk_api_level\n```",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "90697af114cdf030b76ede3341e999e907172b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
