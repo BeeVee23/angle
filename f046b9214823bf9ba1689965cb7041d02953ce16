@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2588a7_a3a561f3",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-21T01:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d316e2c3_81b374ba",
+      "revId": "f046b9214823bf9ba1689965cb7041d02953ce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2413974_f84334b9",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-20T14:11:07Z",
       "side": 1,
       "message": "Please add a comment above this like:\n\n```\n// Transform:\n//\n//     OpStore %varying %value\n//\n// into:\n//\n//     OpStore %...\n//     OpStore %...\n```\n\nWith some explanation of why transform like this.",
+      "range": {
+        "startLine": 1667,
+        "startChar": 0,
+        "endLine": 1673,
+        "endChar": 5
+      },
+      "revId": "f046b9214823bf9ba1689965cb7041d02953ce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcadd7b2_22538816",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-21T01:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2413974_f84334b9",
       "range": {
         "startLine": 1667,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "100cc1ce_80e9d54c",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-21T01:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "621a55d5_469f562a",
+      "revId": "f046b9214823bf9ba1689965cb7041d02953ce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccab1159_ebefc4e2",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-05-20T14:11:07Z",
       "side": 1,
       "message": "Thank you for adding this test, I was going to ask for it 😊\n\nI suggest making `in0` values a bit more varied (right now they are all 1.0), and more importantly make what\u0027s getting written to `tc_out` out of the range of mediump to make sure data is not lost between the invocations. One way to make sure the compiler doesn\u0027t know the range is definitely too high is to make `in0` values near the top range of mediump, like say 30000, then multiply the `tc_in` value here by say 50. You can later divide the `resultFromOtherInvocation` by whatever you want (such as 1500000) so the test still works as before.\n\nIf the transformation makes the cross-invocation array `mediump`, then the test would fail because the highp values are clamped to mediump.\n\n---\n\nActually this might be a bug with the current transformation. If TCS out is highp but TES in is mediump, do we try to reduce the TCS out to mediump? If we do that, then cross-invocation communication breaks down. Maybe a different approach is needed, such that we never change the precision of TCS output, and instead force the input of TES to match the output of TCS?",
+      "revId": "f046b9214823bf9ba1689965cb7041d02953ce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88e8a7d_69de614e",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 20399,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-21T01:12:21Z",
+      "side": 1,
+      "message": "\u003e I suggest making in0 values a bit more varied (right now they are all 1.0)\n\nI have changed the in0 for each of 3 vertices to be as following:\n\nvertex[0].in0 \u003d 30000.0\n\nvertex[1].in0 \u003d 20000.0\n\nvertex[2].in0 \u003d 10000.0\n\n\u003e and more importantly make what\u0027s getting written to tc_out out of the range of mediump to make sure data is not lost between the invocations. \n\nI did some experiments, and I found a very strange behavior. This is happening even without the feature `varyingsRequireMatchingPrecisionInSpirv`. the `out highp float tc_out[]` can\u0027t be assigned a value bigger than 65522-ish. I haven\u0027t found the exact number, but so far, below tcs code will fail the test if I am checking whether tc_out[2] passed to fragment shader is 30000.0.\n\n```\n// tcs, assuming all tc_in holds the same value of 30000.0\nin highp float tc_in[];\nout highp float tc_out[];\nvoid main()\n{\n    tc_out[gl_InvocationID] \u003d tc_in[gl_InvocationID] * 50.0;\n    barrier();\n    float resultFromOtherInvocation \u003d 0.0;\n    if (gl_InvocationID\u003d\u003d0) {\n        resultFromOtherInvocation \u003d tc_out[1];\n    }\n    if (gl_InvocationID\u003d\u003d1) {\n        resultFromOtherInvocation \u003d tc_out[2];\n    }\n    if (gl_InvocationID\u003d\u003d2) {\n        resultFromOtherInvocation \u003d tc_out[0];\n    }\n    barrier();\n    tc_out[gl_InvocationID] \u003d resultFromOtherInvocation / 50.0;\n    // some other code\n}\n```\n\nThe test not only fail on vulkan backend, but also fail on OpenGLES and EGL backends.\n\nIf I change the `*50` and `/50` to `*2` and `/2`, the test passes. It reads to me that highp float can\u0027t hold value that as big as 30000 * 50. In renderdoc, the input in fragment shader is shown as nan or inf. According to page 71 of https://registry.khronos.org/OpenGL/specs/es/3.1/GLSL_ES_Specification_3.10.withchanges.pdf, highp float should be able to represent value as big as 2^128. So I am very surprised that 30000 * 50 is causing problems on highp float. Maybe there is another bug? For now I changed the test to assign value no larger than 60000.0 to highp float tc_out[].\n\n\u003e If TCS out is highp but TES in is mediump, do we try to reduce the TCS out to mediump? \n\nI see in the transformed SpirV that we just create a replacement TCS output variable and decorate it with RelaxedPrecision. I am not seeing any instructions that trying to truncate the replacement TCS from highp to mediump.",
+      "parentUuid": "ccab1159_ebefc4e2",
       "revId": "f046b9214823bf9ba1689965cb7041d02953ce16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
