@@ -16,6 +16,24 @@
       "message": "I assume that this is tested with dEQP so no new tests need to be added of enabled?",
       "revId": "755ec2a758d26b7036abed1b859d2b987cb9ed9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9a8bd8_d93cffa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-21T15:12:01Z",
+      "side": 1,
+      "message": "Yea a bunch of stuff ended up getting tested now that the renderbuffers started actually allocating storage. I will be doing a pass at the test expectations later to see what else can be enabled.",
+      "parentUuid": "1d454c22_cf1539b1",
+      "revId": "755ec2a758d26b7036abed1b859d2b987cb9ed9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

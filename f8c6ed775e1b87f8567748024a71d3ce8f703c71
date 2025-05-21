@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89fbf7d_02efc89a",
+        "filename": "src/libANGLE/renderer/wgpu/RenderbufferWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-21T15:12:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24ecdde8_b09aaacf",
+      "revId": "f8c6ed775e1b87f8567748024a71d3ce8f703c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6d96c9d_76965cf0",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1409fc08_75d52ae3",
+        "filename": "src/libANGLE/renderer/wgpu/RenderbufferWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-21T15:12:01Z",
+      "side": 1,
+      "message": "Framebuffers are notified when the internal storage changes with the onStateChange call and the observer pattern stuff. Renderbuffer and texture destruction also notifies all framebuffers they are bound to.",
+      "parentUuid": "d6d96c9d_76965cf0",
+      "revId": "f8c6ed775e1b87f8567748024a71d3ce8f703c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0063f02_0892cd2c",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-05-21T13:23:08Z",
       "side": 1,
       "message": "```suggestion\n    // Forward the notification to the parent that the render buffer changed.\n```",
+      "revId": "f8c6ed775e1b87f8567748024a71d3ce8f703c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28fda4ae_5570435c",
+        "filename": "src/libANGLE/renderer/wgpu/RenderbufferWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-05-21T15:12:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0063f02_0892cd2c",
       "revId": "f8c6ed775e1b87f8567748024a71d3ce8f703c71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
