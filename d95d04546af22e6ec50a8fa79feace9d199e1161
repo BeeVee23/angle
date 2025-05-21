@@ -16,6 +16,24 @@
       "message": "Every call to `setDependentDirtyBits()` is now followed by `onStateChange(angle::SubjectMessage::ContentsChanged)`. Can that be moved back into `setDependentDirtyBits()`? Or is the stuff that sometimes happens between the calls needed to be done before `onStateChange` is called?",
       "revId": "d95d04546af22e6ec50a8fa79feace9d199e1161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1deb482_435f69f8",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-21T19:31:08Z",
+      "side": 1,
+      "message": "I was thinking onStateChange is not really part of setDependentDirtyBits. In future we should also remove this VA to context virtual function call as well. For now, I have moved onStateChange back into setDependentDirtyBits",
+      "parentUuid": "c8839079_9f9a0eb9",
+      "revId": "d95d04546af22e6ec50a8fa79feace9d199e1161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
