@@ -70,6 +70,30 @@
       },
       "revId": "90697af114cdf030b76ede3341e999e907172b62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09dfd13_bb25b1f7",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-21T21:40:31Z",
+      "side": 0,
+      "message": "Thank you. I didn\u0027t notice that hidden file.",
+      "parentUuid": "4e3e38dc_becde1de",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "90697af114cdf030b76ede3341e999e907172b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
