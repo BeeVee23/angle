@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0aa2398c_b3c186c3",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-22T22:59:43Z",
+      "side": 1,
+      "message": "\u003e Where we calculate this flag is where we should handle TCS-TES matching differently, at which point the precision fixer just never tries to copy the array in TCS.\n\nI added the fix needed at the place where we calculate the flag value: https://chromium-review.googlesource.com/c/angle/angle/+/6521225/21/src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp#1857. I added assert here to make sure that we don\u0027t try to apply this flag to TCS shader array output.\n\n\u003e There is at least one place to fix after that; that is to add RelaxedPrecision on the temp variable instead of the varying in case the precision is being raised.\n\nLooking at the generated spirv code now, it already adds the RelaxedPrecision on the temp variable: https://screenshot.googleplex.com/8RvkdUjihQ99rS5. Do you mean on top of that, we should remove the RelaxedPrecision decoration of the original varying?",
+      "parentUuid": "06c45377_57cbd184",
+      "range": {
+        "startLine": 1678,
+        "startChar": 26,
+        "endLine": 1678,
+        "endChar": 45
+      },
+      "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8800789_f1606a50",
         "filename": "src/tests/gl_tests/GLSLTest.cpp",
         "patchSetId": 21
