@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea1df27_6a8a204f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-22T08:08:13Z",
+      "side": 1,
+      "message": "Looks like you\u0027ve uncovered a bug in Pixel4\u0027s GLES driver too, please suppress that in angle_end2end_tests_expectations.txt",
+      "revId": "31d8ec17274f9ef54715ee14a0e33200c92512c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5114582c_3d36aca0",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6426,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-22T08:08:13Z",
+      "side": 1,
+      "message": "```suggestion\nangle::Result ContextVk::invalidateCurrentShaderUniformBuffers()\n```",
+      "revId": "31d8ec17274f9ef54715ee14a0e33200c92512c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
