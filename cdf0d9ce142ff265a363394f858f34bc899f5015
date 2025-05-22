@@ -20,6 +20,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cba4364_31aa86a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-05-22T09:18:36Z",
+      "side": 1,
+      "message": "Does RenderbufferMultisampleTest.IntegerInternalformat meet your requirements? If not, can you tell me the steps of the integer format related test?",
+      "parentUuid": "09883867_e38aed60",
+      "revId": "cdf0d9ce142ff265a363394f858f34bc899f5015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbdc3d29_b058f2e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-05-22T09:18:36Z",
+      "side": 1,
+      "message": "RenderbufferMultisampleTest.IntegerInternalformat",
+      "parentUuid": "09883867_e38aed60",
+      "revId": "cdf0d9ce142ff265a363394f858f34bc899f5015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff218593_ef219e0e",
         "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
         "patchSetId": 2
