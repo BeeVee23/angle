@@ -378,9 +378,22 @@ GLColor32F ReadColor32F(GLint x, GLint y)
 void LoadEntryPointsWithUtilLoader(angle::GLESDriverType driverType)
 {
 #if defined(ANGLE_USE_UTIL_LOADER)
+    Library *driverLibrary = ANGLETestEnvironment::GetDriverLibrary(driverType);
+    if (driverLibrary == nullptr)
+    {
+        WriteDebugMessage("Failed to load library! (driverType = %d)",
+                          static_cast<int>(driverType));
+        return;
+    }
+
     PFNEGLGETPROCADDRESSPROC getProcAddress;
-    ANGLETestEnvironment::GetDriverLibrary(driverType)->getAs("eglGetProcAddress", &getProcAddress);
-    ASSERT(nullptr != getProcAddress);
+    driverLibrary->getAs("eglGetProcAddress", &getProcAddress);
+    if (getProcAddress == nullptr)
+    {
+        WriteDebugMessage("getProcAddress is null! (driverType = %d)",
+                          static_cast<int>(driverType));
+        return;
+    }
 
     LoadUtilEGL(getProcAddress);
     LoadUtilGLES(getProcAddress);
@@ -1694,7 +1707,14 @@ Library *ANGLETestEnvironment::GetAngleEGLLibrary()
 #if defined(ANGLE_USE_UTIL_LOADER)
     if (!gAngleEGLLibrary)
     {
-        gAngleEGLLibrary.reset(OpenSharedLibrary(ANGLE_EGL_LIBRARY_NAME, SearchType::ModuleDir));
+        const std::string libName = ANGLE_EGL_LIBRARY_NAME;
+        std::string error;
+        gAngleEGLLibrary.reset(
+            OpenSharedLibraryAndGetError(libName.c_str(), SearchType::ModuleDir, &error));
+        if (!error.empty())
+        {
+            WriteDebugMessage("Error loading '%s' = '%s'", libName.c_str(), error.c_str());
+        }
     }
 #endif  // defined(ANGLE_USE_UTIL_LOADER)
     return gAngleEGLLibrary.get();
