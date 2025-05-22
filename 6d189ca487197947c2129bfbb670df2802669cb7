@@ -73,6 +73,23 @@
       },
       "revId": "6d189ca487197947c2129bfbb670df2802669cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebce31e6_5f38d082",
+        "filename": "src/tests/gl_tests/TimeoutDrawTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-22T14:24:12Z",
+      "side": 1,
+      "message": "Add `GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(TimeoutDrawTest);` above this line to avoid failures on non-Metal platforms.",
+      "revId": "6d189ca487197947c2129bfbb670df2802669cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
