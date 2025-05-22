@@ -819,6 +819,16 @@ void ANGLETestBase::ANGLETestSetUp()
         }
     }
 
+    // Skip any tests that enable/disable ANGLE features if the system EGL does not support the
+    // extension EGL_ANGLE_feature_control.
+    if (mCurrentParams->driver == GLESDriverType::SystemEGL &&
+        (!mCurrentParams->eglParameters.enabledFeatureOverrides.empty() ||
+         !mCurrentParams->eglParameters.disabledFeatureOverrides.empty()) &&
+        !IsEGLClientExtensionEnabled("EGL_ANGLE_feature_control"))
+    {
+        GTEST_SKIP() << "Test skipped because EGL_ANGLE_feature_control is not available.";
+    }
+
     if (needSwap)
     {
         // Swap the buffers so that the default framebuffer picks up the resize
