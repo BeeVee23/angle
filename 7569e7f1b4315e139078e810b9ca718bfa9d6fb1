@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a51873_0487e669",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-22T10:17:05Z",
+      "side": 1,
+      "message": "Please move this to the texture state section and rename to `DIRTY_BIT_ASTC_DECODE_PRECISION`.",
+      "range": {
+        "startLine": 751,
+        "startChar": 8,
+        "endLine": 751,
+        "endChar": 29
+      },
+      "revId": "7569e7f1b4315e139078e810b9ca718bfa9d6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd65259_cc63c9c8",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4211,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-22T10:17:05Z",
+      "side": 1,
+      "message": "Per style guide, variables should start with lower-case letters. Also please rename it to `astcDecodePrecision` everywhere to match the spec.",
+      "range": {
+        "startLine": 4211,
+        "startChar": 11,
+        "endLine": 4211,
+        "endChar": 25
+      },
+      "revId": "7569e7f1b4315e139078e810b9ca718bfa9d6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99bd1522_98bdac62",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9129,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-22T10:17:05Z",
+      "side": 1,
+      "message": "Please add a separate test to check that the selected decode precision is actually used for texture decoding. The simplest test case would be with HDR data and `RGB9_E5`.\n\n1. Check that ASTC HDR and RGB9_E5 extensions are supported.\n2. Upload the following block:\n```\n{ 0xFC, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0xBC, 0x00, 0x40, 0x00, 0xC2, 0x00, 0x44 }\n```\n3. Render it to a half-float color buffer and check that all pixels are `(-1.0, +2.0, -3.0, +4.0)`.\n4. Switch the decode precision to `RGB9_E5`\n5. Render it again and confirm that all pixels are `(0.0, +2.0, 0.0, +4.0)`.\n6. Switch the decode precision back to `RGBA16F`\n7. Render it again and confirm that all pixels are `(-1.0, +2.0, -3.0, +4.0)`.",
+      "revId": "7569e7f1b4315e139078e810b9ca718bfa9d6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
