@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c45377_57cbd184",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-22T22:11:01Z",
+      "side": 1,
+      "message": "So the real culprit is this. Where we calculate this flag is where we should handle TCS-TES matching differently, at which point the precision fixer just never tries to copy the array in TCS.\n\nLooking at the code, that also reveals another small problem. The flag assumes if precision changes, it is always _lowered_. In this case, we should instead fix the TES input by _raising_ its precision, so the flag should be changed into an enum to do nothing, lower precision, or raise precision. There is at least one place to fix after that; that is to add RelaxedPrecision on the temp variable instead of the varying in case the precision is being raised.",
+      "range": {
+        "startLine": 1678,
+        "startChar": 26,
+        "endLine": 1678,
+        "endChar": 45
+      },
+      "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8800789_f1606a50",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 20399,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-22T22:11:01Z",
+      "side": 1,
+      "message": "Suggest making this *50 and skip the test without the feature:\n\n```\nANGLE_SKIP_TEST_IF(!getEGLWindow()-\u003eisFeatureEnabled(Feature::VaryingsRequireMatchingPrecisionInSpirv));\n```\n\nThis should also point out that the precision fixed is not fixing the TES input to match the TCS output 😊",
+      "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
