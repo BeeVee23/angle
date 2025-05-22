@@ -151,6 +151,24 @@
       "parentUuid": "ccab1159_ebefc4e2",
       "revId": "f046b9214823bf9ba1689965cb7041d02953ce16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167a5482_04626b05",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 20399,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-22T21:22:41Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org, I have updated the code to adjust the TES input precision instead.",
+      "parentUuid": "e88e8a7d_69de614e",
+      "revId": "f046b9214823bf9ba1689965cb7041d02953ce16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
