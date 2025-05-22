@@ -176,6 +176,9 @@ class TextureState final : private angle::NonCopyable
     void setGenerateMipmapHint(GLenum hint);
     GLenum getGenerateMipmapHint() const;
 
+    bool setASTCDecodeMode(GLenum ASTCDecodeMode);
+    GLenum getASTCDecodeMode() const;
+
     // Return the enabled mipmap level count.
     GLuint getEnabledLevelCount() const;
 
@@ -293,6 +296,10 @@ class TextureState final : private angle::NonCopyable
 
     // GL_EXT_texture_storage_compression
     GLenum mCompressionFixedRate;
+
+    // GL_EXT_texture_compression_astc_decode_mode
+    // GL_EXT_texture_compression_astc_decode_mode_rgb9e5
+    GLenum mAstcDecodeMode;
 };
 
 bool operator==(const TextureState &a, const TextureState &b);
@@ -367,6 +374,9 @@ class Texture final : public RefCountObject<TextureID>,
 
     void setCompareFunc(const Context *context, GLenum compareFunc);
     GLenum getCompareFunc() const;
+
+    void setASTCDecodeMode(const Context *context, GLenum ASTCDecodeMode);
+    GLenum getASTCDecodeMode() const;
 
     void setSRGBDecode(const Context *context, GLenum sRGBDecode);
     GLenum getSRGBDecode() const;
@@ -737,6 +747,8 @@ class Texture final : public RefCountObject<TextureID>,
         // Misc
         DIRTY_BIT_USAGE,
         DIRTY_BIT_IMPLEMENTATION,
+
+        DIRTY_BIT_ASTC_DECODE,
 
         DIRTY_BIT_COUNT,
     };
