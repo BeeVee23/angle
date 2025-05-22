@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4867b359_b3a3ba27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-22T08:52:00Z",
+      "side": 1,
+      "message": "None of the added type/format combinations are required by the OpenGL ES specs. Where do they come from?",
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10e9aee_51ed34fa",
+        "filename": "src/image_util/loadimage.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-22T08:52:00Z",
+      "side": 1,
+      "message": "Lower bits must not be left empty, i.e., they must be filled with replicated higher bits.\n\nFor example, if the 5-bit value is 31, the corresponding 8-bit value would be 255.",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 546,
+        "endChar": 64
+      },
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2ef132_fc5e6036",
+        "filename": "src/image_util/loadimage.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-22T08:52:00Z",
+      "side": 1,
+      "message": "Same, also half of the masks are redundant here.",
+      "range": {
+        "startLine": 1072,
+        "startChar": 0,
+        "endLine": 1076,
+        "endChar": 78
+      },
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f10b82_7792a473",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16002,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-22T08:52:00Z",
+      "side": 1,
+      "message": "Since the CL adds the new conversions to the frontend, it affects all backends so the tests should not be skipped.",
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "061d5c9c_8ab067cd",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16011,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-22T08:52:00Z",
+      "side": 1,
+      "message": "Since this command uses an _unsized_ internal format, it does not have to allocate `RGB10_A2` - operations are generally undefined here.",
+      "range": {
+        "startLine": 16010,
+        "startChar": 0,
+        "endLine": 16011,
+        "endChar": 62
+      },
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
