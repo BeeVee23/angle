@@ -2886,6 +2886,36 @@ angle::Result ContextVk::handleDirtyComputeShaderResources(DirtyBits::Iterator *
                                           dirtyBitsIterator);
 }
 
+bool ContextVk::updateUniformBufferBlocksOffset(
+    const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding,
+    gl::ProgramUniformBlockMask dirtyBlocks)
+{
+    gl::ProgramExecutable *executable = mState.getProgramExecutable();
+    ASSERT(executable);
+    ASSERT(executable->hasUniformBuffers());
+    ProgramExecutableVk *executableVk = vk::GetImpl(executable);
+    ASSERT(executableVk);
+    if (!executableVk->usesDynamicUniformBufferDescriptors())
+    {
+        return false;
+    }
+
+    for (size_t blockIndex : dirtyBlocks)
+    {
+        mShaderBuffersDescriptorDesc.updateUniformBufferBlockOffset(
+            executableVk->getVariableInfoMap(), executable->getUniformBlocks()[blockIndex],
+            bufferBinding, mShaderBufferWriteDescriptorDescs);
+    }
+
+    executableVk->updateShaderResourcesOffsets(mShaderBufferWriteDescriptorDescs,
+                                               mShaderBuffersDescriptorDesc);
+
+    // Mark descriptor sets dirty
+    mGraphicsDirtyBits.set(DIRTY_BIT_DESCRIPTOR_SETS);
+
+    return true;
+}
+
 template <typename CommandBufferT>
 angle::Result ContextVk::handleDirtyUniformBuffersImpl(CommandBufferT *commandBufferHelper)
 {

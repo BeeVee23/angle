@@ -280,6 +280,14 @@ class ContextImpl : public GLImplFactory
     // AMD_performance_monitor
     virtual const angle::PerfMonitorCounterGroups &getPerfMonitorCounters();
 
+    // Fast path for updates to only the offset of uniform buffers
+    virtual bool updateUniformBufferBlocksOffset(
+        const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding,
+        gl::ProgramUniformBlockMask dirtyBlocks)
+    {
+        return false;
+    }
+
   protected:
     const gl::State &mState;
     gl::MemoryProgramCache *mMemoryProgramCache;

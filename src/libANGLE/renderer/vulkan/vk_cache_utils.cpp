@@ -6691,6 +6691,35 @@ void DescriptorSetDescBuilder::updateAtomicCounters(
     }
 }
 
+void DescriptorSetDescBuilder::updateUniformBufferBlockOffset(
+    const ShaderInterfaceVariableInfoMap &variableInfoMap,
+    const gl::InterfaceBlock &block,
+    const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding,
+    const WriteDescriptorDescs &writeDescriptorDescs)
+{
+    ASSERT(bufferBinding.get() != nullptr);
+    ASSERT(!block.activeShaders().none());
+
+    const gl::ShaderType firstShaderType = block.getFirstActiveShaderType();
+    const ShaderInterfaceVariableInfo &info =
+        variableInfoMap.getVariableById(firstShaderType, block.getId(firstShaderType));
+
+    uint32_t binding       = info.binding;
+    uint32_t arrayElement  = block.pod.isArray ? block.pod.arrayElement : 0;
+    uint32_t infoDescIndex = writeDescriptorDescs[binding].descriptorInfoIndex + arrayElement;
+
+    DescriptorInfoDesc &infoDesc = mDesc.getInfoDesc(infoDescIndex);
+    BufferVk *bufferVk           = vk::GetImpl(bufferBinding.get());
+    BufferHelper &bufferHelper   = bufferVk->getBuffer();
+    ASSERT(infoDesc.samplerOrBufferSerial == bufferHelper.getBlockSerial().getValue());
+    // Reachable only by program executables with dynamic descriptor type
+    ASSERT(infoDesc.imageViewSerialOrOffset == 0);
+
+    VkDeviceSize newOffset = bufferBinding.getOffset() + bufferHelper.getOffset();
+    ASSERT(infoDescIndex < mDynamicOffsets.size());
+    SetBitField(mDynamicOffsets[infoDescIndex], newOffset);
+}
+
 // Explicit instantiation
 template void DescriptorSetDescBuilder::updateOneShaderBuffer<vk::RenderPassCommandBufferHelper>(
     Context *context,
