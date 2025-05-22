@@ -3183,13 +3183,38 @@ angle::Result State::setIndexedBufferBinding(const Context *context,
             setBufferBinding(context, target, buffer);
             break;
         case BufferBinding::Uniform:
+        {
             mBoundUniformBuffersMask.set(index, buffer != nullptr);
-            if (UpdateIndexedBufferBinding(context, &mUniformBuffers[index], buffer, target, offset,
-                                           size))
+            const bool offsetDirty  = buffer && mUniformBuffers[index].getOffset() != offset;
+            const bool sizeDirty    = buffer && mUniformBuffers[index].getSize() != size;
+            const bool bindingDirty = mUniformBuffers[index].get() != buffer;
+            const bool programDirty = (mExecutable == nullptr) ||
+                                      mDirtyBits.test(state::DIRTY_BIT_PROGRAM_BINDING) ||
+                                      mDirtyBits.test(state::DIRTY_BIT_PROGRAM_EXECUTABLE);
+            bool setObjectDirty = programDirty || bindingDirty || sizeDirty;
+            UpdateIndexedBufferBinding(context, &mUniformBuffers[index], buffer, target, offset,
+                                       size);
+            if (!setObjectDirty && offsetDirty)
             {
-                onUniformBufferStateChange(index);
+                // Update was only to the offset, try propagating update to backend via fastpath.
+                ASSERT(mExecutable);
+
+                const bool updateSuccessful =
+                    context->getImplementation()->updateUniformBufferBlocksOffset(
+                        mUniformBuffers[index],
+                        mExecutable->getUniformBufferBlocksMappedToBinding(index));
+
+                // If update via fastpath failed, fallback to marking the object dirty.
+                setObjectDirty = !updateSuccessful;
             }
-            break;
+
+            if (setObjectDirty)
+            {
+                onUniformBufferStateChange(index,
+                                           angle::SubjectMessage::InternalMemoryAllocationChanged);
+            }
+        }
+        break;
         case BufferBinding::AtomicCounter:
             mBoundAtomicCounterBuffersMask.set(index, buffer != nullptr);
             if (UpdateIndexedBufferBinding(context, &mAtomicCounterBuffers[index], buffer, target,
@@ -4151,7 +4176,7 @@ void State::onImageStateChange(const Context *context, size_t unit)
     }
 }
 
-void State::onUniformBufferStateChange(size_t uniformBufferIndex)
+void State::onUniformBufferStateChange(size_t uniformBufferIndex, angle::SubjectMessage message)
 {
     if (mExecutable)
     {
@@ -4159,8 +4184,12 @@ void State::onUniformBufferStateChange(size_t uniformBufferIndex)
         mDirtyUniformBlocks |=
             mExecutable->getUniformBufferBlocksMappedToBinding(uniformBufferIndex);
     }
-    // This could be represented by a different dirty bit. Using the same one keeps it simple.
-    mDirtyBits.set(state::DIRTY_BIT_UNIFORM_BUFFER_BINDINGS);
+
+    if (message == angle::SubjectMessage::InternalMemoryAllocationChanged)
+    {
+        // This could be represented by a different dirty bit. Using the same one keeps it simple.
+        mDirtyBits.set(state::DIRTY_BIT_UNIFORM_BUFFER_BINDINGS);
+    }
 }
 
 void State::onAtomicCounterBufferStateChange(size_t atomicCounterBufferIndex)

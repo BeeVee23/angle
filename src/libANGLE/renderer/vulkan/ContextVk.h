@@ -797,6 +797,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     const angle::PerfMonitorCounterGroups &getPerfMonitorCounters() override;
 
+    bool updateUniformBufferBlocksOffset(const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding,
+                                         gl::ProgramUniformBlockMask dirtyBlocks) override;
+
     void resetPerFramePerfCounters();
 
     // Accumulate cache stats for a specific cache
