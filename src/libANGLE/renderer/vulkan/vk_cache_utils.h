@@ -2069,6 +2069,10 @@ class DescriptorSetDescBuilder final
                               const VkDeviceSize requiredOffsetAlignment,
                               const BufferHelper &emptyBuffer,
                               const WriteDescriptorDescs &writeDescriptorDescs);
+    void updateUniformBufferBlockOffset(const ShaderInterfaceVariableInfoMap &variableInfoMap,
+                                        const gl::InterfaceBlock &block,
+                                        const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding,
+                                        const WriteDescriptorDescs &writeDescriptorDescs);
     angle::Result updateImages(Context *context,
                                const gl::ProgramExecutable &executable,
                                const ShaderInterfaceVariableInfoMap &variableInfoMap,
