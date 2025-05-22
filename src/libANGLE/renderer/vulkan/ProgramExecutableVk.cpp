@@ -1401,6 +1401,9 @@ void ProgramExecutableVk::initializeWriteDescriptorDesc(vk::ErrorContext *contex
         mVariableInfoMap, mExecutable->getAtomicCounterBuffers());
     mShaderResourceWriteDescriptorDescs.updateImages(*mExecutable, mVariableInfoMap);
     mShaderResourceWriteDescriptorDescs.updateDynamicDescriptorsCount();
+    mShaderResourceWriteDescriptorDescs.initializeBufferBlockToDescriptorInfoIndexMap(
+        mVariableInfoMap, mExecutable->getUniformBlocks(), mExecutable->getShaderStorageBlocks(),
+        &mUniformBlockIndexToDescriptorInfoIndex, &mStorageBlockIndexToDescriptorInfoIndex);
 
     // Update mTextureWriteDescriptors
     mTextureWriteDescriptorDescs.reset();

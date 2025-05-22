@@ -248,10 +248,20 @@ class ProgramExecutableVk : public ProgramExecutableImpl
         return mUniformBufferDescriptorType == VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC;
     }
     VkDescriptorType getUniformBufferDescriptorType() const { return mUniformBufferDescriptorType; }
+    uint32_t getUniformBufferBlockDescriptorInfoIndex(size_t blockIndex) const
+    {
+        ASSERT(blockIndex < mUniformBlockIndexToDescriptorInfoIndex.size());
+        return mUniformBlockIndexToDescriptorInfoIndex[blockIndex];
+    }
     bool usesDynamicShaderStorageBufferDescriptors() const { return false; }
     VkDescriptorType getStorageBufferDescriptorType() const
     {
         return VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
+    }
+    uint32_t getStorageBufferBlockDescriptorInfoIndex(size_t blockIndex) const
+    {
+        ASSERT(blockIndex < mStorageBlockIndexToDescriptorInfoIndex.size());
+        return mStorageBlockIndexToDescriptorInfoIndex[blockIndex];
     }
     VkDescriptorType getAtomicCounterBufferDescriptorType() const
     {
@@ -525,8 +535,12 @@ class ProgramExecutableVk : public ProgramExecutableImpl
     vk::PipelineLayoutPtr mPipelineLayout;
     vk::DescriptorSetLayoutPointerArray mDescriptorSetLayouts;
 
-    // A set of dynamic offsets used with vkCmdBindDescriptorSets for the default uniform buffers.
     VkDescriptorType mUniformBufferDescriptorType;
+    // A map of { program uniform block index, descriptorInfoIndex }
+    std::vector<uint32_t> mUniformBlockIndexToDescriptorInfoIndex;
+    // A map of { program storage block index, descriptorInfoIndex }
+    std::vector<uint32_t> mStorageBlockIndexToDescriptorInfoIndex;
+    // A set of dynamic offsets used with vkCmdBindDescriptorSets for the default uniform buffers.
     gl::ShaderVector<uint32_t> mDynamicUniformDescriptorOffsets;
     std::vector<uint32_t> mDynamicShaderResourceDescriptorOffsets;
 

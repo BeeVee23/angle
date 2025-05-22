@@ -2707,6 +2707,12 @@ bool ShouldDumpPipelineCacheGraph(ErrorContext *context)
 {
     return kDumpPipelineCacheGraph && context->getRenderer()->isPipelineCacheGraphDumpEnabled();
 }
+
+bool IsUniformBuffer(const VkDescriptorType descriptorType)
+{
+    return descriptorType == VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER ||
+           descriptorType == VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC;
+}
 }  // anonymous namespace
 
 FramebufferFetchMode GetProgramFramebufferFetchMode(const gl::ProgramExecutable *executable)
@@ -6141,6 +6147,51 @@ void WriteDescriptorDescs::updateDynamicDescriptorsCount()
     }
 }
 
+uint32_t WriteDescriptorDescs::getDescriptorInfoIndexForBufferBlock(
+    const ShaderInterfaceVariableInfoMap &variableInfoMap,
+    const gl::InterfaceBlock &block)
+{
+    if (block.activeShaders().none())
+    {
+        return kInvalidDescriptorInfoIndex;
+    }
+
+    const gl::ShaderType firstShaderType = block.getFirstActiveShaderType();
+    const ShaderInterfaceVariableInfo &info =
+        variableInfoMap.getVariableById(firstShaderType, block.getId(firstShaderType));
+    uint32_t arrayElement = block.pod.isArray ? block.pod.arrayElement : 0;
+
+    return mDescs[info.binding].descriptorInfoIndex + arrayElement;
+}
+
+void WriteDescriptorDescs::initializeBufferBlockToDescriptorInfoIndexMap(
+    const ShaderInterfaceVariableInfoMap &variableInfoMap,
+    const std::vector<gl::InterfaceBlock> &uniformBlocks,
+    const std::vector<gl::InterfaceBlock> &storageBlocks,
+    std::vector<uint32_t> *uniformBlockIndexToDescriptorInfoIndexMapOut,
+    std::vector<uint32_t> *storageBlockIndexToDescriptorInfoIndexMapOut)
+{
+    ASSERT(uniformBlockIndexToDescriptorInfoIndexMapOut);
+    ASSERT(storageBlockIndexToDescriptorInfoIndexMapOut);
+
+    uniformBlockIndexToDescriptorInfoIndexMapOut->resize(uniformBlocks.size());
+    storageBlockIndexToDescriptorInfoIndexMapOut->resize(storageBlocks.size());
+
+    // Initialize map for uniform blocks
+    for (uint32_t blockIndex = 0; blockIndex < uniformBlocks.size(); ++blockIndex)
+    {
+        uniformBlockIndexToDescriptorInfoIndexMapOut->at(blockIndex) =
+            getDescriptorInfoIndexForBufferBlock(variableInfoMap, uniformBlocks[blockIndex]);
+    }
+
+    // Initialize map for storage blocks
+    for (uint32_t blockIndex = 0; blockIndex < storageBlocks.size(); ++blockIndex)
+    {
+        storageBlockIndexToDescriptorInfoIndexMapOut->at(blockIndex) =
+            getDescriptorInfoIndexForBufferBlock(variableInfoMap, storageBlocks[blockIndex]);
+    }
+}
+
 std::ostream &operator<<(std::ostream &os, const WriteDescriptorDescs &desc)
 {
     os << " WriteDescriptorDescs[" << desc.size() << "]:";
@@ -6485,30 +6536,22 @@ template <typename CommandBufferT>
 void DescriptorSetDescBuilder::updateOneShaderBuffer(
     Context *context,
     CommandBufferT *commandBufferHelper,
-    const ShaderInterfaceVariableInfoMap &variableInfoMap,
-    const gl::BufferVector &buffers,
     const gl::InterfaceBlock &block,
-    uint32_t bufferIndex,
+    const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding,
     VkDescriptorType descriptorType,
+    uint32_t infoDescIndex,
     VkDeviceSize maxBoundBufferRange,
     const BufferHelper &emptyBuffer,
     const WriteDescriptorDescs &writeDescriptorDescs,
     const GLbitfield memoryBarrierBits)
 {
-    if (block.activeShaders().none())
+    if (infoDescIndex == kInvalidDescriptorInfoIndex)
     {
         return;
     }
 
-    const gl::ShaderType firstShaderType = block.getFirstActiveShaderType();
-    const ShaderInterfaceVariableInfo &info =
-        variableInfoMap.getVariableById(firstShaderType, block.getId(firstShaderType));
+    ASSERT(infoDescIndex != kInvalidDescriptorInfoIndex && infoDescIndex < mDesc.size());
 
-    uint32_t binding       = info.binding;
-    uint32_t arrayElement  = block.pod.isArray ? block.pod.arrayElement : 0;
-    uint32_t infoDescIndex = writeDescriptorDescs[binding].descriptorInfoIndex + arrayElement;
-
-    const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding = buffers[bufferIndex];
     if (bufferBinding.get() == nullptr)
     {
         setEmptyBuffer(infoDescIndex, descriptorType, emptyBuffer);
@@ -6527,9 +6570,7 @@ void DescriptorSetDescBuilder::updateOneShaderBuffer(
     BufferVk *bufferVk         = vk::GetImpl(bufferBinding.get());
     BufferHelper &bufferHelper = bufferVk->getBuffer();
 
-    const bool isUniformBuffer = descriptorType == VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER ||
-                                 descriptorType == VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC;
-    if (isUniformBuffer)
+    if (IsUniformBuffer(descriptorType))
     {
         commandBufferHelper->bufferRead(context, VK_ACCESS_UNIFORM_READ_BIT, block.activeShaders(),
                                         &bufferHelper);
@@ -6590,21 +6631,20 @@ void DescriptorSetDescBuilder::updateOneShaderBuffer(
 }
 
 template <typename CommandBufferT>
-void DescriptorSetDescBuilder::updateShaderBuffers(
-    Context *context,
-    CommandBufferT *commandBufferHelper,
-    const gl::ProgramExecutable &executable,
-    const ShaderInterfaceVariableInfoMap &variableInfoMap,
-    const gl::BufferVector &buffers,
-    const std::vector<gl::InterfaceBlock> &blocks,
-    VkDescriptorType descriptorType,
-    VkDeviceSize maxBoundBufferRange,
-    const BufferHelper &emptyBuffer,
-    const WriteDescriptorDescs &writeDescriptorDescs,
-    const GLbitfield memoryBarrierBits)
+void DescriptorSetDescBuilder::updateShaderBuffers(Context *context,
+                                                   CommandBufferT *commandBufferHelper,
+                                                   const gl::ProgramExecutable &executable,
+                                                   const gl::BufferVector &buffers,
+                                                   const std::vector<gl::InterfaceBlock> &blocks,
+                                                   VkDescriptorType descriptorType,
+                                                   VkDeviceSize maxBoundBufferRange,
+                                                   const BufferHelper &emptyBuffer,
+                                                   const WriteDescriptorDescs &writeDescriptorDescs,
+                                                   const GLbitfield memoryBarrierBits)
 {
-    const bool isUniformBuffer = descriptorType == VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER ||
-                                 descriptorType == VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC;
+    const ProgramExecutableVk *executableVk = vk::GetImpl(&executable);
+    ASSERT(executableVk);
+    const bool isUniformBuffer = IsUniformBuffer(descriptorType);
 
     // Now that we have the proper array elements counts, initialize the info structures.
     for (uint32_t blockIndex = 0; blockIndex < blocks.size(); ++blockIndex)
@@ -6612,9 +6652,14 @@ void DescriptorSetDescBuilder::updateShaderBuffers(
         const GLuint binding = isUniformBuffer
                                    ? executable.getUniformBlockBinding(blockIndex)
                                    : executable.getShaderStorageBlockBinding(blockIndex);
-        updateOneShaderBuffer(context, commandBufferHelper, variableInfoMap, buffers,
-                              blocks[blockIndex], binding, descriptorType, maxBoundBufferRange,
-                              emptyBuffer, writeDescriptorDescs, memoryBarrierBits);
+
+        uint32_t descriptorInfoIndex =
+            isUniformBuffer ? executableVk->getUniformBufferBlockDescriptorInfoIndex(blockIndex)
+                            : executableVk->getStorageBufferBlockDescriptorInfoIndex(blockIndex);
+
+        updateOneShaderBuffer(context, commandBufferHelper, blocks[blockIndex], buffers[binding],
+                              descriptorType, descriptorInfoIndex, maxBoundBufferRange, emptyBuffer,
+                              writeDescriptorDescs, memoryBarrierBits);
     }
 }
 
@@ -6695,11 +6740,10 @@ void DescriptorSetDescBuilder::updateAtomicCounters(
 template void DescriptorSetDescBuilder::updateOneShaderBuffer<vk::RenderPassCommandBufferHelper>(
     Context *context,
     RenderPassCommandBufferHelper *commandBufferHelper,
-    const ShaderInterfaceVariableInfoMap &variableInfoMap,
-    const gl::BufferVector &buffers,
     const gl::InterfaceBlock &block,
-    uint32_t bufferIndex,
+    const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding,
     VkDescriptorType descriptorType,
+    uint32_t infoDescIndex,
     VkDeviceSize maxBoundBufferRange,
     const BufferHelper &emptyBuffer,
     const WriteDescriptorDescs &writeDescriptorDescs,
@@ -6708,11 +6752,10 @@ template void DescriptorSetDescBuilder::updateOneShaderBuffer<vk::RenderPassComm
 template void DescriptorSetDescBuilder::updateOneShaderBuffer<OutsideRenderPassCommandBufferHelper>(
     Context *context,
     OutsideRenderPassCommandBufferHelper *commandBufferHelper,
-    const ShaderInterfaceVariableInfoMap &variableInfoMap,
-    const gl::BufferVector &buffers,
     const gl::InterfaceBlock &block,
-    uint32_t bufferIndex,
+    const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding,
     VkDescriptorType descriptorType,
+    uint32_t infoDescIndex,
     VkDeviceSize maxBoundBufferRange,
     const BufferHelper &emptyBuffer,
     const WriteDescriptorDescs &writeDescriptorDescs,
@@ -6722,7 +6765,6 @@ template void DescriptorSetDescBuilder::updateShaderBuffers<OutsideRenderPassCom
     Context *context,
     OutsideRenderPassCommandBufferHelper *commandBufferHelper,
     const gl::ProgramExecutable &executable,
-    const ShaderInterfaceVariableInfoMap &variableInfoMap,
     const gl::BufferVector &buffers,
     const std::vector<gl::InterfaceBlock> &blocks,
     VkDescriptorType descriptorType,
@@ -6735,7 +6777,6 @@ template void DescriptorSetDescBuilder::updateShaderBuffers<RenderPassCommandBuf
     Context *context,
     RenderPassCommandBufferHelper *commandBufferHelper,
     const gl::ProgramExecutable &executable,
-    const ShaderInterfaceVariableInfoMap &variableInfoMap,
     const gl::BufferVector &buffers,
     const std::vector<gl::InterfaceBlock> &blocks,
     VkDescriptorType descriptorType,

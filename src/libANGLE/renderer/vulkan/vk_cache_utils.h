@@ -1822,6 +1822,7 @@ struct DescriptorDescHandles
     VkBufferView bufferView;
 };
 
+constexpr uint32_t kInvalidDescriptorInfoIndex = static_cast<uint32_t>(-1);
 class WriteDescriptorDescs
 {
   public:
@@ -1858,6 +1859,13 @@ class WriteDescriptorDescs
 
     void updateDynamicDescriptorsCount();
 
+    void initializeBufferBlockToDescriptorInfoIndexMap(
+        const ShaderInterfaceVariableInfoMap &variableInfoMap,
+        const std::vector<gl::InterfaceBlock> &uniformBlocks,
+        const std::vector<gl::InterfaceBlock> &storageBlocks,
+        std::vector<uint32_t> *uniformBlockIndexToDescriptorInfoIndexMapOut,
+        std::vector<uint32_t> *storageBlockIndexToDescriptorInfoIndexMapOut);
+
     size_t size() const { return mDescs.size(); }
     bool empty() const { return mDescs.size() == 0; }
 
@@ -1885,6 +1893,10 @@ class WriteDescriptorDescs
     void updateWriteDesc(uint32_t bindingIndex,
                          VkDescriptorType descriptorType,
                          uint32_t descriptorCount);
+
+    uint32_t getDescriptorInfoIndexForBufferBlock(
+        const ShaderInterfaceVariableInfoMap &variableInfoMap,
+        const gl::InterfaceBlock &block);
 
     // After a preliminary minimum size, use heap memory.
     angle::FastMap<WriteDescriptorDesc, kFastDescriptorSetDescLimit> mDescs;
@@ -2038,11 +2050,10 @@ class DescriptorSetDescBuilder final
     template <typename CommandBufferT>
     void updateOneShaderBuffer(Context *context,
                                CommandBufferT *commandBufferHelper,
-                               const ShaderInterfaceVariableInfoMap &variableInfoMap,
-                               const gl::BufferVector &buffers,
                                const gl::InterfaceBlock &block,
-                               uint32_t bufferIndex,
+                               const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding,
                                VkDescriptorType descriptorType,
+                               uint32_t descriptorInfoIndex,
                                VkDeviceSize maxBoundBufferRange,
                                const BufferHelper &emptyBuffer,
                                const WriteDescriptorDescs &writeDescriptorDescs,
@@ -2051,7 +2062,6 @@ class DescriptorSetDescBuilder final
     void updateShaderBuffers(Context *context,
                              CommandBufferT *commandBufferHelper,
                              const gl::ProgramExecutable &executable,
-                             const ShaderInterfaceVariableInfoMap &variableInfoMap,
                              const gl::BufferVector &buffers,
                              const std::vector<gl::InterfaceBlock> &blocks,
                              VkDescriptorType descriptorType,
