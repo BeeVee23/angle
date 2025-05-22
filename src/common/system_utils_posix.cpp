@@ -63,14 +63,7 @@ std::string GetModulePath(void *moduleOrSymbol)
 void *OpenPosixLibrary(const std::string &fullPath, int extraFlags, std::string *errorOut)
 {
     void *module = dlopen(fullPath.c_str(), RTLD_NOW | extraFlags);
-    if (module)
-    {
-        if (errorOut)
-        {
-            *errorOut = fullPath;
-        }
-    }
-    else if (errorOut)
+    if (!module && errorOut)
     {
         *errorOut = "dlopen(";
         *errorOut += fullPath;
@@ -160,26 +153,16 @@ std::string GetModuleDirectoryAndGetError(std::string *errorOut)
     // Ensure we return the full path to the module, not the relative path
     if (!IsFullPath(directory))
     {
-        if (errorOut)
-        {
-            *errorOut += "Directory: '";
-            *errorOut += directory;
-            *errorOut += "' is not full path";
-        }
         Optional<std::string> cwd = GetCWD();
         if (cwd.valid())
         {
             directory = ConcatenatePath(cwd.value(), directory);
-            if (errorOut)
-            {
-                *errorOut += ", so it has been modified to: '";
-                *errorOut += directory;
-                *errorOut += "'. ";
-            }
         }
         else if (errorOut)
         {
-            *errorOut += " and getcwd was invalid. ";
+            *errorOut += "Directory: '";
+            *errorOut += directory;
+            *errorOut += "' is not full path and getcwd was invalid.";
         }
     }
     return directory;
