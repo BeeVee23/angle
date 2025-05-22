@@ -146,7 +146,8 @@ TextureState::TextureState(TextureType type)
       mCachedSamplerFormat(SamplerFormat::InvalidEnum),
       mCachedSamplerCompareMode(GL_NONE),
       mCachedSamplerFormatValid(false),
-      mCompressionFixedRate(GL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT)
+      mCompressionFixedRate(GL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT),
+      mAstcDecodeMode(GL_RGBA16F)
 {}
 
 TextureState::~TextureState() {}
@@ -216,6 +217,21 @@ bool TextureState::setBaseLevel(GLuint baseLevel)
         return true;
     }
     return false;
+}
+
+bool TextureState::setASTCDecodeMode(GLenum ASTCDecodeMode)
+{
+    if (mAstcDecodeMode != ASTCDecodeMode)
+    {
+        mAstcDecodeMode = ASTCDecodeMode;
+        return true;
+    }
+    return false;
+}
+
+GLenum TextureState::getASTCDecodeMode() const
+{
+    return mAstcDecodeMode;
 }
 
 bool TextureState::setMaxLevel(GLuint maxLevel)
@@ -1031,6 +1047,19 @@ void Texture::setCompareMode(const Context *context, GLenum compareMode)
 GLenum Texture::getCompareMode() const
 {
     return mState.mSamplerState.getCompareMode();
+}
+
+void Texture::setASTCDecodeMode(const Context *context, GLenum ASTCDecodeMode)
+{
+    if (mState.setASTCDecodeMode(ASTCDecodeMode))
+    {
+        signalDirtyState(DIRTY_BIT_ASTC_DECODE_PRECISION);
+    }
+}
+
+GLenum Texture::getASTCDecodeMode() const
+{
+    return mState.getASTCDecodeMode();
 }
 
 void Texture::setCompareFunc(const Context *context, GLenum compareFunc)
