@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09883867_e38aed60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-22T07:39:33Z",
+      "side": 1,
+      "message": "Could you please add a test for this? Something like an integer format maybe had this bug?",
+      "revId": "cdf0d9ce142ff265a363394f858f34bc899f5015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff218593_ef219e0e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-22T07:39:33Z",
+      "side": 1,
+      "message": "This should include the COLOR or DEPTH_STENCIL attachment bit too.",
+      "revId": "cdf0d9ce142ff265a363394f858f34bc899f5015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79de7d65_edd09496",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-22T07:39:33Z",
+      "side": 1,
+      "message": "nit: please revert this hunk to avoid unnecessary changes in git log/blame.\n\nLooks like something an IDE did and its line-width setting is off-by-one?",
+      "revId": "cdf0d9ce142ff265a363394f858f34bc899f5015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
