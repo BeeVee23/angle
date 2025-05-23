@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa14d812_b260530b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-23T20:51:48Z",
+      "side": 1,
+      "message": "LGTM, one formatting nit.",
+      "revId": "c0c779714d1c4ba724b24f68859a2a492d3ab979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a880625_d3d3f585",
+        "filename": "src/android_system_settings/src/com/android/angle/common/MainFragment.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-23T20:51:48Z",
+      "side": 1,
+      "message": "nit: No tabs",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4796bb60_a19fa32f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/android_system_settings/src/com/android/angle/common/MainFragment.java",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "        super.onViewCreated(view, savedInstanceState);\n"
+            },
+            {
+              "path": "src/android_system_settings/src/com/android/angle/common/MainFragment.java",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "        ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -\u003e {\n          Insets insets \u003d windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());\n          MarginLayoutParams mlp \u003d (MarginLayoutParams) v.getLayoutParams();\n          mlp.topMargin \u003d insets.top;\n          v.setLayoutParams(mlp);\n          return WindowInsetsCompat.CONSUMED;\n        });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c0c779714d1c4ba724b24f68859a2a492d3ab979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
