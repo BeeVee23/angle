@@ -123,12 +123,12 @@ public class MainFragment extends PreferenceFragmentCompat implements OnSharedPr
 
         super.onPause();
     }
-    
+
     @Override
     public void onViewCreated(View view, Bundle savedInstanceState) 
     {
     	super.onViewCreated(view, savedInstanceState);
-    	
+
 	ViewCompat.setOnApplyWindowInsetsListener(view, (v, windowInsets) -> {
 	  Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
 	  MarginLayoutParams mlp = (MarginLayoutParams) v.getLayoutParams();
@@ -137,7 +137,6 @@ public class MainFragment extends PreferenceFragmentCompat implements OnSharedPr
 	  return WindowInsetsCompat.CONSUMED;
 	});
     }
-    
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey)
