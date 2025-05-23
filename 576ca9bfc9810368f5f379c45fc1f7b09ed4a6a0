@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ed17da_44ff378e",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T19:50:50Z",
+      "side": 1,
+      "message": "That\u0027s a lot of tracking for an ASSERT, I suggest getting rid of `mIsTypeIdArray` altogether. Especially since _all_ TCS outputs are arrays 😊\n\n\u003e Since tessellation control shaders produce an arrayed primitive comprising multiple vertices, each per-vertex output variable (or output block, see Interface Blocks below) needs to be declared as an array.\n\n(that\u0027s from the GLSL ES 3.20 spec)\n\n---\n\nThis also means you can remove `mIsTCS` because it\u0027ll only be used here in an ASSERT and `shaderType` is already available.",
+      "revId": "576ca9bfc9810368f5f379c45fc1f7b09ed4a6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ceab7c3_d72f5cb7",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 20426,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T19:50:50Z",
+      "side": 1,
+      "message": "Was this change necessary? Did `tc_out[gl_InvocationID] \u003d resultFromOtherInvocation / (50.0 * 10000.0);` not work?",
+      "range": {
+        "startLine": 20425,
+        "startChar": 0,
+        "endLine": 20426,
+        "endChar": 73
+      },
+      "revId": "576ca9bfc9810368f5f379c45fc1f7b09ed4a6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b1adaf_1e1f957a",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T19:50:50Z",
+      "side": 1,
+      "message": "Oh strange, https://paste.googleplex.com/5168050904760320 showed the input was highp. Glad to know there is no mysterious mystery though, I\u0027ve had enough of that this week, lol",
+      "parentUuid": "8409b23c_61bc5fb4",
+      "range": {
+        "startLine": 1678,
+        "startChar": 26,
+        "endLine": 1678,
+        "endChar": 45
+      },
+      "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8800789_f1606a50",
