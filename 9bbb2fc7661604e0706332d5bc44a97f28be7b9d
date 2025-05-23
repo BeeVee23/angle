@@ -39,6 +39,30 @@
       },
       "revId": "9bbb2fc7661604e0706332d5bc44a97f28be7b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "283f7e03_f5172d2d",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3200,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-23T17:50:06Z",
+      "side": 1,
+      "message": "\u003e what if program itself has been changed?\n\nthat will automatically reprocess all uniform related state, see here -\u003e https://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/libANGLE/renderer/vulkan/ContextVk.cpp;l\u003d5856\n\n\u003e have you checked to see the usage percentage that we have only offset change?\n\nworkloads like driver overhead attach a large uniform buffer and between each draw it just changes the offset and draw again. This optimization avoids \u003e 2,000,000 `ContextVk::syncState` processing during such workloads",
+      "parentUuid": "a3eccbd4_044b9ec2",
+      "range": {
+        "startLine": 3200,
+        "startChar": 0,
+        "endLine": 3200,
+        "endChar": 82
+      },
+      "revId": "9bbb2fc7661604e0706332d5bc44a97f28be7b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
