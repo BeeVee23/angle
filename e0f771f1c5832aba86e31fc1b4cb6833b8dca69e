@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "499d9819_91d1f699",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-23T17:25:33Z",
+      "side": 1,
+      "message": "I see. So I should keep \"RelaxedPrecision\" decoration to the Private Temp Variable, but remove the \"RelaxedPrecision\" decoration from the new Input varying.\n\nIn patchSet 22, I changed `useRelaxedPrecision` to enum, and only add RelaxedPrecision decoration to the new Input varying if the `useRelaxedPrecision` is `PrecisionAdjustmentEnum::kLowerPrecision`: https://chromium-review.googlesource.com/c/angle/angle/+/6521225/22/src/libANGLE/renderer/vulkan/spv_utils.cpp#4134.\n\nHowever the test still fails if I am \"*50\" to the tcs_in[gl_InvocationID] before assigning to tcs_out[gl_InvocationID]: https://chromium-review.googlesource.com/c/angle/angle/+/6521225/22/src/tests/gl_tests/GLSLTest.cpp#20399.\n\nThis is the transformed SPIRV result:\n\nTCS: https://paste.googleplex.com/6012949438922752\n     %54 \u003d OpVariable %65 Output                ; Location 1\nTES: https://paste.googleplex.com/5168050904760320\n     %122 \u003d OpVariable %58 Input                 ; Location 1\nBased on my understanding, neither TCS output and TES input is decorated with \"RelaxedPrecision\", and this is the SPIRV we want. Can you correct me if my understanding is still missed?",
+      "parentUuid": "3fa5fd2f_235df955",
+      "range": {
+        "startLine": 1678,
+        "startChar": 26,
+        "endLine": 1678,
+        "endChar": 45
+      },
+      "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8800789_f1606a50",
         "filename": "src/tests/gl_tests/GLSLTest.cpp",
         "patchSetId": 21
