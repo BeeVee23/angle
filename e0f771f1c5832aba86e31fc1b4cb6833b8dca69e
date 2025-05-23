@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f67b277b_9bf3031a",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T17:40:52Z",
+      "side": 1,
+      "message": "Yes to everything you said except \"can you correct me\", that is a mystery.\n\nSo if you change the test in GLSL to have a `highp` input in TES (i.e. precision fixed is unnecessary), does the test pass everywhere or fail? If it still fails, I don\u0027t have an explanation. If it passes, then somehow the transformed SPIR-V still has a problem we need to find.",
+      "parentUuid": "499d9819_91d1f699",
+      "range": {
+        "startLine": 1678,
+        "startChar": 26,
+        "endLine": 1678,
+        "endChar": 45
+      },
+      "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8800789_f1606a50",
         "filename": "src/tests/gl_tests/GLSLTest.cpp",
         "patchSetId": 21
