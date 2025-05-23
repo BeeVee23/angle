@@ -135,6 +135,30 @@
       },
       "revId": "9bbb2fc7661604e0706332d5bc44a97f28be7b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2450b258_cc4423f4",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3200,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-23T19:37:37Z",
+      "side": 1,
+      "message": "yup, tried all that. the very fact that we end up calling into syncState to process __any__ dirty bit (in our case `DIRTY_BIT_UNIFORM_BUFFER_OFFSET`) contributes to overhead. The only way to avoid that is to not mark any dirty bit, at least on the vulkan backend we have a valid path where dont need to\n\nre: the end2end test failures in the win bots, it looks like the D3D backend sends a `subject changed` message (not `internal allocation changed`) to notify context but expects the `DIRTY_BIT_UNIFORM_BUFFER_BINDINGS` bit to be set because it needs to do some processing in its syncState. looks like an implementation issue in the D3D backend",
+      "parentUuid": "01f77cb9_867e17f6",
+      "range": {
+        "startLine": 3200,
+        "startChar": 0,
+        "endLine": 3200,
+        "endChar": 82
+      },
+      "revId": "9bbb2fc7661604e0706332d5bc44a97f28be7b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
