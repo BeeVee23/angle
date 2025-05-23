@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f7a7ae5_34ba28ab",
+        "filename": "src/tests/egl_tests/EGLFeatureControlTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T22:14:20Z",
+      "side": 1,
+      "message": "This should be a downstream patch. Otherwise if someone renames these upstream they\u0027re forced to also update this list, at which point you won\u0027t notice the breakage when ANGLE rolls downstream.\n\nThis kind of canary only works if upstream is allowed to change things without touching the canary, meaning the canary cannot live upstream.",
+      "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
