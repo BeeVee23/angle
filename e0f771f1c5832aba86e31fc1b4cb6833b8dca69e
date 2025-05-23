@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5b2540_35d1fab0",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-23T21:01:32Z",
+      "side": 1,
+      "message": "There was no issue with the SpirV. I passed the wrong comparison value in the test: https://screenshot.googleplex.com/3p4t4AxpCdqsYKk",
+      "parentUuid": "65b1adaf_1e1f957a",
+      "range": {
+        "startLine": 1678,
+        "startChar": 26,
+        "endLine": 1678,
+        "endChar": 45
+      },
+      "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8800789_f1606a50",
