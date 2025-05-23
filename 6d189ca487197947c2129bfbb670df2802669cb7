@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33d8341_5bcc01a7",
+        "filename": "src/compiler/translator/tree_ops/EnsureLoopForwardProgress.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T18:35:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f06b3a2f_4346e7c1",
+      "revId": "6d189ca487197947c2129bfbb670df2802669cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e210c4e3_9edc4ade",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-05-22T07:53:59Z",
       "side": 1,
       "message": "```suggestion\n                if (value-\u003egetUConst() !\u003d 0)\n```",
+      "revId": "6d189ca487197947c2129bfbb670df2802669cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e698bc_d7978afd",
+        "filename": "src/compiler/translator/tree_ops/EnsureLoopForwardProgress.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T18:35:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e210c4e3_9edc4ade",
       "revId": "6d189ca487197947c2129bfbb670df2802669cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -84,6 +120,24 @@
       "side": 1,
       "message": "Cannot do that with this structure without ifdefing. It\u0027s called from generic code, both tests and Compiler.cpp. I think there\u0027s precedent of other per-platform code being in default. Geoff instructed me to do it like this previously.",
       "parentUuid": "a45edb95_c4b7dab1",
+      "revId": "6d189ca487197947c2129bfbb670df2802669cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb982a54_c41d09b0",
+        "filename": "src/compiler/translator/tree_ops/EnsureLoopForwardProgress.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T18:35:30Z",
+      "side": 1,
+      "message": "It\u0027s a small ifdef, see for example: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/tree_ops/glsl/RewriteRepeatedAssignToSwizzled.h or https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/tree_ops/glsl/apple/RewriteRowMajorMatrices.h\n\nThese transformations have a non-trivial effect on binary size unfortunately. Once you move and add ifdef, by the way, you\u0027d need to make sure the flag that leads to this being called is excluded from the other configs in the fuzzer (see translator_fuzzer.cpp)",
+      "parentUuid": "5502f286_a4ff4761",
       "revId": "6d189ca487197947c2129bfbb670df2802669cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
