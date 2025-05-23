@@ -16,6 +16,24 @@
       "message": "Is there a perf penalty to these, including compile time? Should these be conditional to webgl?\n\nCC Steven, in case you\u0027d like to check if it affects your app.",
       "revId": "4eca7aa0a339f526452ea6f916e23f89fc997517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eba8a37_d3b21798",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-23T18:15:17Z",
+      "side": 1,
+      "message": "There should not be any GPU perf difference as these changes are basically needed only to prevent Clang used by the Metal compiler from \"optimizing\" signed integer expressions by relying on certain C++ semantics. In regular cases, there should be no difference in generated machine code.\n\nGLSL defines both signed and unsigned integer overflow for addition, subtraction, and multiplication so this fix must be always enabled.",
+      "parentUuid": "58ce3c6a_4500bbdd",
+      "revId": "4eca7aa0a339f526452ea6f916e23f89fc997517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
