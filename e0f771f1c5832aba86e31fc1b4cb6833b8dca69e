@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8409b23c_61bc5fb4",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-23T19:17:02Z",
+      "side": 1,
+      "message": "I realized there is a bug in the test 😂 After fixing the test bug, it now passes with feature `varyingsRequireMatchingPrecisionInSpirv` on.",
+      "parentUuid": "f67b277b_9bf3031a",
+      "range": {
+        "startLine": 1678,
+        "startChar": 26,
+        "endLine": 1678,
+        "endChar": 45
+      },
+      "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8800789_f1606a50",
@@ -151,6 +175,24 @@
       "side": 1,
       "message": "I did a local test with RelaxedPrecision decoration removed from the original TES input, the test *50 still fails with VaryingsRequireMatchingPrecisionInSpirv code path.\n\nTCS: https://paste.googleplex.com/5643245146865664 (%54 maps to tc_out, no RelaxedPrecision decoration)\nTES: https://paste.googleplex.com/6535286903013376 (%53 maps to tc_out, no RelaxedPrecision decoration)",
       "parentUuid": "c8800789_f1606a50",
+      "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff5b481_0e1ef8c8",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 20399,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-23T19:17:02Z",
+      "side": 1,
+      "message": "Previous spirv was incorrect.\n\nIn TES  https://paste.googleplex.com/6535286903013376, input is still decorate with RelaxedPrecision.\n```\n%122 \u003d OpVariable %58 Input                 ; Location 1, RelaxedPrecision\n```\n\nWe actually want %53 to keep the RelaxedPrecision decoration, because that represents the actual lowp tc_out used in the shader. \n\nWe want to remove the RelaxedPrecision decoration from %122, because that is the replacement input we create, and we want it to appear as highp, so that the highp values in the previous stage TCS is not accidentally truncated.",
+      "parentUuid": "3ed7266b_102c2138",
       "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
