@@ -378,3 +378,27 @@ ANGLE_INSTANTIATE_TEST(EGLFeatureControlTest,
                        WithNoFixture(ES3_D3D11()),
                        WithNoFixture(ES3_METAL()),
                        WithNoFixture(ES3_OPENGL()));
+
+#define TEST_ANGLE_FEATURE_EXISTS(FeatureName)                                                     \
+    namespace                                                                                      \
+    {                                                                                              \
+    namespace test_angle_feature_exists                                                            \
+    {                                                                                              \
+    template <class T, class = void>                                                               \
+    constexpr bool has_##FeatureName = false;                                                      \
+    /* `void_t<Ts...>` expands to `void` if all `Ts...` are valid types, but if any of them are    \
+     * invalid, substitution fails, which here triggers SFINAE */                                  \
+    template <class T>                                                                             \
+    constexpr bool has_##FeatureName<T, std::void_t<decltype(T::FeatureName)>> = true;             \
+                                                                                                   \
+    static_assert(has_##FeatureName<::angle::Feature>,                                             \
+                  "The " #FeatureName                                                              \
+                  " feature should exist, because it's actively enabled or disabled by the "       \
+                  "downstream. Let the downstream know before removing or renaming the feature."); \
+    }                                                                                              \
+    }
+
+TEST_ANGLE_FEATURE_EXISTS(EmulateDithering);
+TEST_ANGLE_FEATURE_EXISTS(EnablePipelineCacheDataCompression);
+TEST_ANGLE_FEATURE_EXISTS(PreferHostCachedForNonStaticBufferUsage);
+TEST_ANGLE_FEATURE_EXISTS(LimitSampleCountTo2);
