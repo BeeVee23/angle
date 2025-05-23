@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ce3c6a_4500bbdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T17:49:22Z",
+      "side": 1,
+      "message": "Is there a perf penalty to these, including compile time? Should these be conditional to webgl?\n\nCC Steven, in case you\u0027d like to check if it affects your app.",
+      "revId": "4eca7aa0a339f526452ea6f916e23f89fc997517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
