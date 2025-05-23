@@ -16,6 +16,24 @@
       "message": "This should be a downstream patch. Otherwise if someone renames these upstream they\u0027re forced to also update this list, at which point you won\u0027t notice the breakage when ANGLE rolls downstream.\n\nThis kind of canary only works if upstream is allowed to change things without touching the canary, meaning the canary cannot live upstream.",
       "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11014421_57db4d87",
+        "filename": "src/tests/egl_tests/EGLFeatureControlTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1377582
+      },
+      "writtenOn": "2025-05-23T22:42:06Z",
+      "side": 1,
+      "message": "I am not completely against your idea, and am fine to abandon this change. However, I don\u0027t think this change should be in the downstream:\n\n* The key idea of this change is to notify the upstream that the downstream relies on certain changes, so the upstream should change them with cautious. The person making changes to those features in the upstream will be aware of active downstream usage of such feature when they design and implement their changes. If the patch doesn\u0027t exist in the upstream, and a big change that removes some of the features merged in the upstream. The downstream is more likely to be forced to accommodate with such changes. That being said, if we have a better mechanism to improve ANGLE features backward compatibility, especially features actively used by the downstream, the goal is reached.\n\n* The downstream lives on the Android repo, and doesn\u0027t run any ANGLE unit tests at all. This file itself is also not compiled in the downstream.\n\n\u003e at which point you won\u0027t notice the breakage when ANGLE rolls downstream.\n\nThe assumption is that the upstream contributor will notice the comment and contact us. The upstream is allowed to change the test here, as long as they contact the downstream.\n\nIf gerrit supports CC-ing a team if a file changed, that\u0027s good enough.\n\nWDYT?",
+      "parentUuid": "4f7a7ae5_34ba28ab",
+      "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
