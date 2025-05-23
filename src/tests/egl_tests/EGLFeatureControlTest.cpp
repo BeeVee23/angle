@@ -378,3 +378,12 @@ ANGLE_INSTANTIATE_TEST(EGLFeatureControlTest,
                        WithNoFixture(ES3_D3D11()),
                        WithNoFixture(ES3_METAL()),
                        WithNoFixture(ES3_OPENGL()));
+
+// Let the downstream know before those features are removed or renamed, because
+// they are actively enabled or disabled by the downstream.
+[[maybe_unused]] constexpr Feature FeatureExistenceTests[] = {
+    Feature::EmulateDithering,
+    Feature::EnablePipelineCacheDataCompression,
+    Feature::PreferHostCachedForNonStaticBufferUsage,
+    Feature::LimitSampleCountTo2,
+};
