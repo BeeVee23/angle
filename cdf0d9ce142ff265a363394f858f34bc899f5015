@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c06e8e25_4b09cae6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T18:28:48Z",
+      "side": 1,
+      "message": "Looks like it, except the test didn\u0027t fail? Or did it fail, just not on our bots? What I\u0027m interested in is to have a test that fails without your change so we make sure we don\u0027t regress this in the future.",
+      "parentUuid": "cbdc3d29_b058f2e6",
+      "revId": "cdf0d9ce142ff265a363394f858f34bc899f5015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff218593_ef219e0e",
         "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
         "patchSetId": 2
