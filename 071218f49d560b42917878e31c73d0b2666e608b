@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e11325_77b79bfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377582
+      },
+      "writtenOn": "2025-05-23T21:43:30Z",
+      "side": 1,
+      "message": "I have an alternative implementation which has an arguably better compiler error message but uses fancy template metaprogramming based on https://en.wikibooks.org/wiki/More_C++_Idioms/Member_Detector#C++17: https://chromium-review.googlesource.com/c/angle/angle/+/6581363.\n\nThe compiling error message on failure cases are the following for the 2 CLs:\n\n```\nexternal/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp:7387:1: error: static assertion failed due to requirement \u0027has_NonExistingFeature\u003cangle::Feature\u003e\u0027: The NonExistingFeature feature should exist, because it\u0027s actively enabled or disabled by the downstream. Let the downstream know before removing or renaming the feature.\nTEST_ANGLE_FEATURE_EXISTS(NonExistingFeature);\n^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nexternal/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp:7380:5: note: expanded from macro \u0027TEST_ANGLE_FEATURE_EXISTS\u0027\n    static_assert(has_##FeatureName\u003c::angle::Feature\u003e,                                             \\\n    ^             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n```\n\n```\nexternal/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp:7376:14: error: no member named \u0027NonExistingFeature\u0027 in \u0027angle::Feature\u0027\n    Feature::NonExistingFeature,\n    ~~~~~~~~~^\n1 error generated.\n```\n\nI am wondering which we prefer?",
+      "revId": "071218f49d560b42917878e31c73d0b2666e608b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
