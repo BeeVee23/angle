@@ -34,6 +34,24 @@
       "parentUuid": "58ce3c6a_4500bbdd",
       "revId": "4eca7aa0a339f526452ea6f916e23f89fc997517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ab306a_f20a94d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-05-23T18:18:35Z",
+      "side": 1,
+      "message": "Yeah, I agree it shouldn\u0027t have an impact on performance. Seems purely a correctness fix and the compiler will almost certainly inline the helper functions. And for my app I don\u0027t think I have any cases where I deal with overflows, so I\u0027m happy with the change.",
+      "parentUuid": "1eba8a37_d3b21798",
+      "revId": "4eca7aa0a339f526452ea6f916e23f89fc997517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
