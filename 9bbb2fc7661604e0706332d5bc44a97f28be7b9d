@@ -111,6 +111,30 @@
       },
       "revId": "9bbb2fc7661604e0706332d5bc44a97f28be7b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f77cb9_867e17f6",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3200,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-23T18:55:37Z",
+      "side": 1,
+      "message": "Right, this is something comes to my mind: you add DIRTY_BIT_UNIFORM_BUFFER_OFFSET, and you set this bit if only offset changed. Then in all other backend you can convert this bit to DIRTY_BIT_UNIFORM_BUFFER_BINDINGS and it should just work. In vulkan backend, you can add special processing for it that does minimum things. DIRTY_BIT_UNIFORM_BUFFER_OFFSET should be after DIRTY_BIT_UNIFORM_BUFFER_BINDINGS so that DIRTY_BIT_UNIFORM_BUFFER_BINDINGS will clear DIRTY_BIT_UNIFORM_BUFFER_OFFSET to avoid redundant processing.",
+      "parentUuid": "60b7b9e2_cce156d9",
+      "range": {
+        "startLine": 3200,
+        "startChar": 0,
+        "endLine": 3200,
+        "endChar": 82
+      },
+      "revId": "9bbb2fc7661604e0706332d5bc44a97f28be7b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
