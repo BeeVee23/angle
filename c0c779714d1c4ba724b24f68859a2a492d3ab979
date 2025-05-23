@@ -67,6 +67,30 @@
       ],
       "revId": "c0c779714d1c4ba724b24f68859a2a492d3ab979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97a6cc9_3312ad72",
+        "filename": "src/android_system_settings/src/com/android/angle/common/MainFragment.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 3213380
+      },
+      "writtenOn": "2025-05-23T21:01:38Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "0a880625_d3d3f585",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 5
+      },
+      "revId": "c0c779714d1c4ba724b24f68859a2a492d3ab979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
