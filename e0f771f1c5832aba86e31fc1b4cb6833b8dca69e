@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fa5fd2f_235df955",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T12:57:22Z",
+      "side": 1,
+      "message": "That shader is TES right? What you\u0027ve highlighted is not the temp variable, it\u0027s the new varying. On both sides, the `Input` variable has `RelaxedPrecision` applied to it, which means the TES input didn\u0027t become highp in the end.\n\nI think if you change `useRelaxedPrecision` to an enum, it can help clarify what\u0027s going on. Right now, in https://chromium-review.googlesource.com/c/angle/angle/+/6521225/21/src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp#1857, we have TCS output highp and TES input lowp and then we mark TES input as \"use relaxed precision\" which is the opposite of what we want happen to the TES input (that is, \"remove relaxed precision\").",
+      "parentUuid": "0aa2398c_b3c186c3",
+      "range": {
+        "startLine": 1678,
+        "startChar": 26,
+        "endLine": 1678,
+        "endChar": 45
+      },
+      "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8800789_f1606a50",
         "filename": "src/tests/gl_tests/GLSLTest.cpp",
         "patchSetId": 21
