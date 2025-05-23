@@ -378,3 +378,17 @@ ANGLE_INSTANTIATE_TEST(EGLFeatureControlTest,
                        WithNoFixture(ES3_D3D11()),
                        WithNoFixture(ES3_METAL()),
                        WithNoFixture(ES3_OPENGL()));
+
+namespace
+{
+template <class T, class = void>
+constexpr bool has_X = false;
+template <class T>
+// `void_t<Ts...>` expands to `void` if all `Ts...` are valid types, but if
+// any of them are invalid, substitution fails, which here triggers SFINAE
+constexpr bool has_X<T, std::void_t<decltype(&T::X)>> = true;
+
+static_assert(has_X<Feature>,
+              "The X feature should exist, because it's actively enabled or disabled by the "
+              "downstream. Let the downstream know before removing or renaming the feature.");
+}  // namespace
