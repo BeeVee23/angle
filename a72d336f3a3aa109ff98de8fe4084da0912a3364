@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4904217a_02a29411",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T17:46:02Z",
+      "side": 1,
+      "message": "Nit: no need to assign values, they are required to take 0, 1, 2, ... values.\n\n```suggestion\n    kUnchanged,\n    kLowerPrecision,\n    kUpperPrecision,\n```\n\nYou can always use `SetBitField()` to write to `useRelaxedPrecision` which asserts that the values fit in 2 bits.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "revId": "a72d336f3a3aa109ff98de8fe4084da0912a3364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
