@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13745092_68ac4b05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-23T22:09:11Z",
+      "side": 1,
+      "message": "It was a long detour, but we got there 😄 As a side effect, I can 100% rely on you to do SPIR-V transformations from now on",
+      "revId": "2fe73ed5ceb02d1d2748a418efcdc95341c615e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
