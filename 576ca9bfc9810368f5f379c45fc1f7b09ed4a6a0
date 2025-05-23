@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15eae6d_5b6e3a17",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-23T20:39:22Z",
+      "side": 1,
+      "message": "Understood. Thanks for pointing the spec out Shabi 👍",
+      "parentUuid": "e4ed17da_44ff378e",
+      "revId": "576ca9bfc9810368f5f379c45fc1f7b09ed4a6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ceab7c3_d72f5cb7",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-23T19:50:50Z",
       "side": 1,
       "message": "Was this change necessary? Did `tc_out[gl_InvocationID] \u003d resultFromOtherInvocation / (50.0 * 10000.0);` not work?",
+      "range": {
+        "startLine": 20425,
+        "startChar": 0,
+        "endLine": 20426,
+        "endChar": 73
+      },
+      "revId": "576ca9bfc9810368f5f379c45fc1f7b09ed4a6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d05332_03dd8357",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 20426,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-23T20:39:22Z",
+      "side": 1,
+      "message": "`tc_out[gl_InvocationID] \u003d resultFromOtherInvocation / (50.0 * 10000.0);` worked 😊 I changed it so that it matches with the comment. I\u0027ve changed it back and updated the comment.",
+      "parentUuid": "4ceab7c3_d72f5cb7",
       "range": {
         "startLine": 20425,
         "startChar": 0,
