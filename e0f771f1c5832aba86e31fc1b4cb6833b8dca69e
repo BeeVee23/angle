@@ -63,6 +63,24 @@
       "message": "Suggest making this *50 and skip the test without the feature:\n\n```\nANGLE_SKIP_TEST_IF(!getEGLWindow()-\u003eisFeatureEnabled(Feature::VaryingsRequireMatchingPrecisionInSpirv));\n```\n\nThis should also point out that the precision fixed is not fixing the TES input to match the TCS output 😊",
       "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed7266b_102c2138",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 20399,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-23T01:16:29Z",
+      "side": 1,
+      "message": "I did a local test with RelaxedPrecision decoration removed from the original TES input, the test *50 still fails with VaryingsRequireMatchingPrecisionInSpirv code path.\n\nTCS: https://paste.googleplex.com/5643245146865664 (%54 maps to tc_out, no RelaxedPrecision decoration)\nTES: https://paste.googleplex.com/6535286903013376 (%53 maps to tc_out, no RelaxedPrecision decoration)",
+      "parentUuid": "c8800789_f1606a50",
+      "revId": "e0f771f1c5832aba86e31fc1b4cb6833b8dca69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
