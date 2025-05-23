@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d0519b_447a8194",
+        "filename": "src/tests/gl_tests/MipmapTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-23T17:12:29Z",
+      "side": 1,
+      "message": "From the `generateMipmap` spec:\n\u003e No particular filter algorithm is required, though a box filter is recommended.\n\nThe failures are due to some implementation using nearest filtering. So 5, 102, and 200 are valid values here.",
+      "revId": "9a2460eead9bca0c05523a7d4647b8182991851a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
