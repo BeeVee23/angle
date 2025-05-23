@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf02557c_192ea5c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-23T22:18:38Z",
+      "side": 1,
+      "message": "can you post the presubmit link: https://googleplex-android-review.git.corp.google.com/c/platform/external/angle/+/33713920?",
+      "revId": "defc9769bdbfd9c84ea7778cdfd5a43cd5349d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
