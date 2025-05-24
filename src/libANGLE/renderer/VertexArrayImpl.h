@@ -12,6 +12,7 @@
 #include "common/angleutils.h"
 #include "libANGLE/Buffer.h"
 #include "libANGLE/VertexArray.h"
+#include "libANGLE/angletypes.h"
 
 // This is a helper X macro for iterating over all dirty attribs/bindings. Useful for dirty bits.
 static_assert(gl::MAX_VERTEX_ATTRIBS == 16, "Invalid max vertex attribs");
