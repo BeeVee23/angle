@@ -1343,7 +1343,8 @@ void SerializeVertexAttributeVector(JsonSerializer *json,
 }
 
 void SerializeVertexBindingsVector(JsonSerializer *json,
-                                   const std::vector<gl::VertexBinding> &vertexBindings)
+                                   const std::vector<gl::VertexBinding> &vertexBindings,
+                                   const std::vector<gl::BindingPointer<gl::Buffer>> &vertexBuffers)
 {
     for (size_t bindingIndex = 0; bindingIndex < vertexBindings.size(); ++bindingIndex)
     {
@@ -1352,7 +1353,7 @@ void SerializeVertexBindingsVector(JsonSerializer *json,
         json->addScalar("Stride", vertexBinding.getStride());
         json->addScalar("Divisor", vertexBinding.getDivisor());
         json->addScalar("Offset", vertexBinding.getOffset());
-        json->addScalar("BufferID", vertexBinding.getBuffer().id().value);
+        json->addScalar("BufferID", vertexBuffers[bindingIndex].id().value);
         json->addScalar("BoundAttributesMask", vertexBinding.getBoundAttributesMask().to_ulong());
     }
 }
@@ -1370,7 +1371,8 @@ void SerializeVertexArrayState(JsonSerializer *json, const gl::VertexArrayState 
     {
         json->addScalar("ElementArrayBufferID", 0);
     }
-    SerializeVertexBindingsVector(json, vertexArrayState.getVertexBindings());
+    SerializeVertexBindingsVector(json, vertexArrayState.getVertexBindings(),
+                                  vertexArrayState.getBufferBindingPointers());
     json->addScalar("EnabledAttributesMask",
                     vertexArrayState.getEnabledAttributesMask().to_ulong());
     json->addScalar("VertexAttributesTypeMask",
