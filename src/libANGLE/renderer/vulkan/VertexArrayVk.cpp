@@ -768,7 +768,7 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
                 {
                     for (size_t bindingIndex : mState.getBufferBindingMask())
                     {
-                        const gl::Buffer *bufferGL    = bindings[bindingIndex].getBuffer().get();
+                        const gl::Buffer *bufferGL    = mState.getVertexArrayBuffer(bindingIndex);
                         vk::BufferSerial bufferSerial = vk::GetImpl(bufferGL)->getBufferSerial();
                         for (size_t attribIndex : bindings[bindingIndex].getBoundAttributesMask())
                         {
@@ -920,7 +920,7 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
 
         // Init attribute offset to the front-end value
         mCurrentArrayBufferRelativeOffsets[attribIndex] = attrib.relativeOffset;
-        gl::Buffer *bufferGL                            = binding.getBuffer().get();
+        gl::Buffer *bufferGL = mState.getVertexArrayBuffer(attrib.bindingIndex);
         // Emulated and/or client-side attribs will be streamed
         bool isStreamingVertexAttrib =
             (binding.getDivisor() > renderer->getMaxVertexAttribDivisor()) || (bufferGL == nullptr);
@@ -1288,14 +1288,14 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
                 ANGLE_TRY(contextVk->allocateStreamedVertexBuffer(attribIndex, bytesToAllocate,
                                                                   &vertexDataBuffer));
 
-                gl::Buffer *bufferGL = binding.getBuffer().get();
+                gl::Buffer *bufferGL = mState.getVertexArrayBuffer(attrib.bindingIndex);
                 if (bufferGL != nullptr)
                 {
                     // Only do the data copy if src buffer is valid.
                     if (bufferGL->getSize() > 0)
                     {
                         // Map buffer to expand attribs for divisor emulation
-                        BufferVk *bufferVk = vk::GetImpl(binding.getBuffer().get());
+                        BufferVk *bufferVk = vk::GetImpl(bufferGL);
                         void *buffSrc      = nullptr;
                         ANGLE_TRY(bufferVk->mapForReadAccessOnly(contextVk, &buffSrc));
                         src = reinterpret_cast<const uint8_t *>(buffSrc) + binding.getOffset();
@@ -1330,7 +1330,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             }
             else
             {
-                ASSERT(binding.getBuffer().get() == nullptr);
+                ASSERT(mState.getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
                 size_t count           = UnsignedCeilDivide(instanceCount, divisor);
                 size_t bytesToAllocate = count * stride;
 
@@ -1356,7 +1356,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         }
         else
         {
-            ASSERT(binding.getBuffer().get() == nullptr);
+            ASSERT(mState.getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
             size_t mergedAttribIdx      = mergedIndexes[attribIndex];
             const AttributeRange &range = mergeRanges[attribIndex];
             if (attribBufferHelper[mergedAttribIdx] == nullptr)

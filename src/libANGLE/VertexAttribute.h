@@ -39,17 +39,9 @@ class VertexBinding final : angle::NonCopyable
     GLintptr getOffset() const { return mOffset; }
     void setOffset(GLintptr offsetIn) { mOffset = offsetIn; }
 
-    const BindingPointer<Buffer> &getBuffer() const { return mBuffer; }
-
-    ANGLE_INLINE void setBuffer(const gl::Context *context, Buffer *bufferIn)
-    {
-        mBuffer.set(context, bufferIn);
-    }
-
-    // Skips ref counting for better inlined performance.
-    ANGLE_INLINE void assignBuffer(Buffer *bufferIn) { mBuffer.assign(bufferIn); }
-
-    void onContainerBindingChanged(const Context *context, int incr) const;
+    const BufferID getBufferID() const { return mBufferID; }
+    void assignBufferID(BufferID bufferID) { mBufferID = bufferID; }
+    void clearBufferID() { mBufferID.value = 0; }
 
     const AttributesMask &getBoundAttributesMask() const { return mBoundAttributesMask; }
 
@@ -61,8 +53,7 @@ class VertexBinding final : angle::NonCopyable
     GLuint mStride;
     GLuint mDivisor;
     GLintptr mOffset;
-
-    BindingPointer<Buffer> mBuffer;
+    BufferID mBufferID;
 
     // Mapping from this binding to all of the attributes that are using this binding.
     AttributesMask mBoundAttributesMask;
@@ -78,7 +69,7 @@ struct VertexAttribute final : private angle::NonCopyable
     VertexAttribute &operator=(VertexAttribute &&attrib);
 
     // Called from VertexArray.
-    void updateCachedElementLimit(const VertexBinding &binding);
+    void updateCachedElementLimit(const VertexBinding &binding, const Buffer *const buffer);
     GLint64 getCachedElementLimit() const { return mCachedElementLimit; }
 
     bool enabled;  // For glEnable/DisableVertexAttribArray
