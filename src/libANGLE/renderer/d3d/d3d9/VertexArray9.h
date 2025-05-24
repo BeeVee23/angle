@@ -21,7 +21,10 @@ class Renderer9;
 class VertexArray9 : public VertexArrayImpl
 {
   public:
-    VertexArray9(const gl::VertexArrayState &data) : VertexArrayImpl(data) {}
+    VertexArray9(const gl::VertexArrayState &data,
+                 const std::vector<gl::BindingPointer<gl::Buffer>> &vertexArrayBuffers)
+        : VertexArrayImpl(data, vertexArrayBuffers)
+    {}
 
     angle::Result syncState(const gl::Context *context,
                             const gl::VertexArray::DirtyBits &dirtyBits,
