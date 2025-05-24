@@ -1018,9 +1018,11 @@ BufferImpl *ContextWgpu::createBuffer(const gl::BufferState &state)
     return new BufferWgpu(state);
 }
 
-VertexArrayImpl *ContextWgpu::createVertexArray(const gl::VertexArrayState &data)
+VertexArrayImpl *ContextWgpu::createVertexArray(
+    const gl::VertexArrayState &data,
+    const std::vector<gl::BindingPointer<gl::Buffer>> &vertexArrayBuffers)
 {
-    return new VertexArrayWgpu(data);
+    return new VertexArrayWgpu(data, vertexArrayBuffers);
 }
 
 QueryImpl *ContextWgpu::createQuery(gl::QueryType type)
