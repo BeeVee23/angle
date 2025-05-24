@@ -25,8 +25,13 @@ struct VertexArrayStateGL;
 class VertexArrayGL : public VertexArrayImpl
 {
   public:
-    VertexArrayGL(const gl::VertexArrayState &data, GLuint id);
-    VertexArrayGL(const gl::VertexArrayState &data, GLuint id, VertexArrayStateGL *sharedState);
+    VertexArrayGL(const gl::VertexArrayState &data,
+                  GLuint id,
+                  const std::vector<gl::BindingPointer<gl::Buffer>> &vertexArrayBuffers);
+    VertexArrayGL(const gl::VertexArrayState &data,
+                  GLuint id,
+                  const std::vector<gl::BindingPointer<gl::Buffer>> &vertexArrayBuffers,
+                  VertexArrayStateGL *sharedState);
     ~VertexArrayGL() override;
 
     void destroy(const gl::Context *context) override;

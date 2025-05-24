@@ -237,7 +237,9 @@ class ContextMtl : public ContextImpl, public mtl::Context
     BufferImpl *createBuffer(const gl::BufferState &state) override;
 
     // Vertex Array creation
-    VertexArrayImpl *createVertexArray(const gl::VertexArrayState &state) override;
+    VertexArrayImpl *createVertexArray(
+        const gl::VertexArrayState &state,
+        const std::vector<gl::BindingPointer<gl::Buffer>> &vertexArrayBuffers) override;
 
     // Query and Fence creation
     QueryImpl *createQuery(gl::QueryType type) override;

@@ -254,7 +254,9 @@ class ContextWgpu : public ContextImpl
     BufferImpl *createBuffer(const gl::BufferState &state) override;
 
     // Vertex Array creation
-    VertexArrayImpl *createVertexArray(const gl::VertexArrayState &data) override;
+    VertexArrayImpl *createVertexArray(
+        const gl::VertexArrayState &data,
+        const std::vector<gl::BindingPointer<gl::Buffer>> &vertexArrayBuffers) override;
 
     // Query and Fence creation
     QueryImpl *createQuery(gl::QueryType type) override;
