@@ -2142,6 +2142,8 @@ angle::Result StateManager11::syncCurrentValueAttribs(
         currentValueAttrib->currentValueType    = currentValue.Type;
         currentValueAttrib->attribute           = attrib;
         currentValueAttrib->binding             = &vertexBindings[attrib->bindingIndex];
+        currentValueAttrib->bufferBindigPointer =
+            &mVertexArray11->getState().getBufferBindingPointers()[attrib->bindingIndex];
 
         mDirtyVertexBufferRange.extend(static_cast<unsigned int>(attribIndex));
 
@@ -3165,7 +3167,7 @@ angle::Result StateManager11::applyVertexBuffers(const gl::Context *context,
                 BufferFeedback feedback;
                 ANGLE_TRY(bufferStorage->getBuffer(
                     context, BUFFER_USAGE_VERTEX_OR_TRANSFORM_FEEDBACK, &buffer, &feedback));
-                attrib.binding->getBuffer().get()->applyImplFeedback(context, feedback);
+                attrib.bufferBindigPointer->get()->applyImplFeedback(context, feedback);
             }
 
             vertexStride = attrib.stride;
