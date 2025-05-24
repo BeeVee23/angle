@@ -1352,7 +1352,7 @@ void SerializeVertexBindingsVector(JsonSerializer *json,
         json->addScalar("Stride", vertexBinding.getStride());
         json->addScalar("Divisor", vertexBinding.getDivisor());
         json->addScalar("Offset", vertexBinding.getOffset());
-        json->addScalar("BufferID", vertexBinding.getBuffer().id().value);
+        json->addScalar("BufferID", vertexBinding.getBufferID().value);
         json->addScalar("BoundAttributesMask", vertexBinding.getBoundAttributesMask().to_ulong());
     }
 }

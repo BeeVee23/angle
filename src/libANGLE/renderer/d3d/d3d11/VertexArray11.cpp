@@ -271,6 +271,8 @@ angle::Result VertexArray11::updateDirtyAttribs(const gl::Context *context,
         // Record basic attrib info
         translatedAttrib->attribute        = &attribs[dirtyAttribIndex];
         translatedAttrib->binding          = &bindings[translatedAttrib->attribute->bindingIndex];
+        translatedAttrib->bufferBindigPointer =
+            &mState.getBufferBindingPointers()[translatedAttrib->attribute->bindingIndex];
         translatedAttrib->currentValueType = currentValue.Type;
         translatedAttrib->divisor =
             translatedAttrib->binding->getDivisor() * mAppliedNumViewsToDivisor;
@@ -329,6 +331,8 @@ angle::Result VertexArray11::updateDynamicAttribs(const gl::Context *context,
         // Record basic attrib info
         dynamicAttrib->attribute        = &attribs[dynamicAttribIndex];
         dynamicAttrib->binding          = &bindings[dynamicAttrib->attribute->bindingIndex];
+        dynamicAttrib->bufferBindigPointer =
+            &mState.getBufferBindingPointers()[dynamicAttrib->attribute->bindingIndex];
         dynamicAttrib->currentValueType = currentValue.Type;
         dynamicAttrib->divisor = dynamicAttrib->binding->getDivisor() * mAppliedNumViewsToDivisor;
     }
