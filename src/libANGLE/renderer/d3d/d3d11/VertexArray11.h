@@ -21,7 +21,8 @@ class Renderer11;
 class VertexArray11 : public VertexArrayImpl
 {
   public:
-    VertexArray11(const gl::VertexArrayState &data);
+    VertexArray11(const gl::VertexArrayState &data,
+                  const std::vector<gl::BindingPointer<gl::Buffer>> &vertexArrayBuffers);
     ~VertexArray11() override;
     void destroy(const gl::Context *context) override;
 
