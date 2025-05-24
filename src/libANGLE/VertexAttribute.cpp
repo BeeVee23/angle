@@ -10,13 +10,13 @@
 
 namespace gl
 {
-
 // [OpenGL ES 3.1] (November 3, 2016) Section 20 Page 361
 // Table 20.2: Vertex Array Object State
 VertexBinding::VertexBinding() : VertexBinding(0) {}
 
 VertexBinding::VertexBinding(GLuint boundAttribute) : mStride(16u), mDivisor(0), mOffset(0)
 {
+    mBufferID.value = 0;
     mBoundAttributesMask.set(boundAttribute);
 }
 
@@ -25,7 +25,10 @@ VertexBinding::VertexBinding(VertexBinding &&binding)
     *this = std::move(binding);
 }
 
-VertexBinding::~VertexBinding() {}
+VertexBinding::~VertexBinding()
+{
+    ASSERT(mBufferID.value == 0);
+}
 
 VertexBinding &VertexBinding::operator=(VertexBinding &&binding)
 {
@@ -35,15 +38,10 @@ VertexBinding &VertexBinding::operator=(VertexBinding &&binding)
         mDivisor             = binding.mDivisor;
         mOffset              = binding.mOffset;
         mBoundAttributesMask = binding.mBoundAttributesMask;
-        std::swap(binding.mBuffer, mBuffer);
+        mBufferID               = binding.mBufferID;
+        binding.mBufferID.value = 0;
     }
     return *this;
-}
-
-void VertexBinding::onContainerBindingChanged(const Context *context, int incr) const
-{
-    if (mBuffer.get())
-        mBuffer->onNonTFBindingChanged(incr);
 }
 
 VertexAttribute::VertexAttribute(GLuint bindingIndex)
@@ -81,9 +79,9 @@ VertexAttribute &VertexAttribute::operator=(VertexAttribute &&attrib)
     return *this;
 }
 
-void VertexAttribute::updateCachedElementLimit(const VertexBinding &binding)
+void VertexAttribute::updateCachedElementLimit(const VertexBinding &binding,
+                                               const Buffer *const buffer)
 {
-    Buffer *buffer = binding.getBuffer().get();
     if (!buffer)
     {
         mCachedElementLimit = 0;
