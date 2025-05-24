@@ -34,6 +34,24 @@
       "parentUuid": "4f7a7ae5_34ba28ab",
       "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56223239_91085854",
+        "filename": "src/tests/egl_tests/EGLFeatureControlTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-24T02:44:52Z",
+      "side": 1,
+      "message": "Hmm... so what I often see is warning messages get totally ignored, like this example where the comment says \"please keep these expectations last\", and that\u0027s easily missed: https://chromium-review.googlesource.com/c/angle/angle/+/6330036/14/src/tests/angle_end2end_tests_expectations.txt\n\nLike I could be renaming features with a `sed`, not even opening this file. An alternative to this is a change in the core of ANGLE that lives downstream. Like you could add a few lines like `(void)mFeatures.emulateDithering;` somewhere in vk_renderer.cpp to the same effect, right?\n\nIf you want to monitor changes to features, you can also do that FYI, see the WATCHLISTS file for an example of that, you could watch `include/platform` for example.",
+      "parentUuid": "11014421_57db4d87",
+      "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
