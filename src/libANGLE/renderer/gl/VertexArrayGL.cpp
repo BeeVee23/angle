@@ -39,10 +39,10 @@ bool SameVertexAttribFormat(const VertexAttributeGL &a, const VertexAttribute &b
     return a.format == b.format && a.relativeOffset == b.relativeOffset;
 }
 
-bool SameVertexBuffer(const VertexBindingGL &a, const VertexBinding &b)
+bool SameVertexBuffer(const VertexBindingGL &a, const VertexBinding &b, const gl::Buffer *buffer)
 {
     return a.stride == b.getStride() && a.offset == b.getOffset() &&
-           a.buffer == GetNativeBufferID(b.getBuffer().get());
+           a.buffer == GetNativeBufferID(buffer);
 }
 
 bool SameIndexBuffer(const VertexArrayStateGL *a, const gl::Buffer *frontendBuffer)
@@ -490,7 +490,8 @@ angle::Result VertexArrayGL::streamAttributes(
                     sourceStride *
                     originalStreamedVertexCount;  // the real data in the buffer we are streaming
 
-                const gl::Buffer *bindingBufferPointer = binding.getBuffer().get();
+                const gl::Buffer *bindingBufferPointer =
+                    mState.getVertexArrayBuffer(attrib.bindingIndex);
                 if (!bindingBufferPointer)
                 {
                     if (!inputPointer)
@@ -611,8 +612,9 @@ angle::Result VertexArrayGL::recoverForcedStreamingAttributesForDrawArraysInstan
         ASSERT(IsVertexAttribPointerSupported(idx, attrib));
 
         const auto &binding = bindings[attrib.bindingIndex];
-        const auto buffer   = GetImplAs<BufferGL>(binding.getBuffer().get());
-        stateManager->bindBuffer(gl::BufferBinding::Array, buffer->getBufferID());
+        gl::Buffer *buffer       = mState.getVertexArrayBuffer(attrib.bindingIndex);
+        const BufferGL *bufferGL = GetImplAs<BufferGL>(buffer);
+        stateManager->bindBuffer(gl::BufferBinding::Array, bufferGL->getBufferID());
 
         ANGLE_TRY(callVertexAttribPointer(context, static_cast<GLuint>(idx), attrib,
                                           static_cast<GLsizei>(binding.getStride()),
@@ -626,8 +628,8 @@ angle::Result VertexArrayGL::recoverForcedStreamingAttributesForDrawArraysInstan
 
         mNativeState->bindings[idx].stride = binding.getStride();
         mNativeState->bindings[idx].offset = binding.getOffset();
-        mArrayBuffers[idx].set(context, binding.getBuffer().get());
-        mNativeState->bindings[idx].buffer = buffer->getBufferID();
+        mArrayBuffers[idx].set(context, buffer);
+        mNativeState->bindings[idx].buffer = bufferGL->getBufferID();
     }
 
     attributeMask->reset();
@@ -689,8 +691,7 @@ angle::Result VertexArrayGL::updateAttribPointer(const gl::Context *context, siz
     // - Skip the attribute that is disabled and uses a client memory pointer.
     // - Skip the attribute whose buffer is detached by BindVertexBuffer. Since it cannot have a
     //   client memory pointer either, it must be disabled and shouldn't affect the draw.
-    const auto &bindingBuffer = binding.getBuffer();
-    gl::Buffer *arrayBuffer   = bindingBuffer.get();
+    gl::Buffer *arrayBuffer = mState.getVertexArrayBuffer(attribIndex);
     if (arrayBuffer == nullptr && !canUseClientArrays)
     {
         // Mark the applied binding isn't using a buffer by setting its buffer to nullptr so that if
@@ -706,7 +707,7 @@ angle::Result VertexArrayGL::updateAttribPointer(const gl::Context *context, siz
     // update attribPointer in this function.
     if (SameVertexAttribFormat(mNativeState->attributes[attribIndex], attrib) &&
         (mNativeState->attributes[attribIndex].bindingIndex == attrib.bindingIndex) &&
-        SameVertexBuffer(mNativeState->bindings[attribIndex], binding) &&
+        SameVertexBuffer(mNativeState->bindings[attribIndex], binding, arrayBuffer) &&
         (!canUseClientArrays || SameAttribPointer(mNativeState->attributes[attribIndex], attrib)))
     {
         return angle::Result::Continue;
@@ -855,12 +856,12 @@ angle::Result VertexArrayGL::updateBindingBuffer(const gl::Context *context, siz
     ASSERT(supportVertexAttribBinding(context));
 
     const VertexBinding &binding = mState.getVertexBinding(bindingIndex);
-    if (SameVertexBuffer(mNativeState->bindings[bindingIndex], binding))
+    gl::Buffer *arrayBuffer      = mState.getVertexArrayBuffer(bindingIndex);
+    if (SameVertexBuffer(mNativeState->bindings[bindingIndex], binding, arrayBuffer))
     {
         return angle::Result::Continue;
     }
 
-    gl::Buffer *arrayBuffer = binding.getBuffer().get();
     GLuint bufferId         = GetNativeBufferID(arrayBuffer);
 
     const FunctionsGL *functions = GetFunctionsGL(context);
