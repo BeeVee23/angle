@@ -61,6 +61,7 @@ struct TranslatedAttribute
 
     const gl::VertexAttribute *attribute;
     const gl::VertexBinding *binding;
+    const gl::BindingPointer<gl::Buffer> *bufferBindigPointer;
     gl::VertexAttribType currentValueType;
     unsigned int baseOffset;
     bool usesFirstVertexOffset;

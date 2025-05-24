@@ -406,8 +406,8 @@ gl::AttributesMask ContextGL::updateAttributesForBaseInstance(GLuint baseInstanc
                 const char *p             = static_cast<const char *>(attrib.pointer);
                 const size_t sourceStride = gl::ComputeVertexAttributeStride(attrib, binding);
                 const void *newPointer    = p + sourceStride * baseInstance;
-
-                const BufferGL *buffer = GetImplAs<BufferGL>(binding.getBuffer().get());
+                const BufferGL *buffer    = GetImplAs<BufferGL>(
+                    mState.getVertexArray()->getVertexArrayBuffer(attrib.bindingIndex));
                 // We often stream data from scratch buffers when client side data is being used
                 // and that information is in VertexArrayGL.
                 // Assert that the buffer is non-null because this case isn't handled.
@@ -442,9 +442,7 @@ void ContextGL::resetUpdatedAttributes(gl::AttributesMask attribMask)
             mState.getVertexArray()->getVertexAttributes()[attribIndex];
         const gl::VertexBinding &binding =
             (mState.getVertexArray()->getVertexBindings())[attrib.bindingIndex];
-        getStateManager()->bindBuffer(
-            gl::BufferBinding::Array,
-            GetImplAs<BufferGL>(binding.getBuffer().get())->getBufferID());
+        getStateManager()->bindBuffer(gl::BufferBinding::Array, binding.getBufferID().value);
         if (attrib.format->isPureInt())
         {
             functions->vertexAttribIPointer(static_cast<GLuint>(attribIndex),
