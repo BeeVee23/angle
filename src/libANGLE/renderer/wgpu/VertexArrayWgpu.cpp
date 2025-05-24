@@ -22,7 +22,8 @@ namespace
 {
 bool AttributeNeedsStreaming(ContextWgpu *context,
                              const gl::VertexAttribute &attrib,
-                             const gl::VertexBinding &binding)
+                             const gl::VertexBinding &binding,
+                             const gl::Buffer *bufferGl)
 {
     const size_t stride = ComputeVertexAttributeStride(attrib, binding);
     if (stride % 4 != 0)
@@ -42,7 +43,6 @@ bool AttributeNeedsStreaming(ContextWgpu *context,
         return true;
     }
 
-    gl::Buffer *bufferGl = binding.getBuffer().get();
     if (!bufferGl || bufferGl->getSize() == 0)
     {
         return true;
@@ -433,6 +433,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(
     {
         const gl::VertexAttribute &attrib = attribs[attribIndex];
         const gl::VertexBinding &binding  = bindings[attrib.bindingIndex];
+        const gl::Buffer *buffer          = mState.getVertexArrayBuffer(attrib.bindingIndex);
 
         size_t streamedVertexCount = gl::ComputeVertexBindingElementCount(
             binding.getDivisor(), indexRange->vertexCount(), instanceCount);
@@ -449,11 +450,9 @@ angle::Result VertexArrayWgpu::syncClientArrays(
         const uint8_t *inputPointer = static_cast<const uint8_t *>(attrib.pointer);
 
         webgpu::BufferReadback readbackBuffer;
-        if (binding.getBuffer().get())
+        if (buffer)
         {
-            webgpu::BufferHelper &srcBuffer =
-                webgpu::GetImpl(binding.getBuffer().get())->getBuffer();
-
+            webgpu::BufferHelper &srcBuffer = webgpu::GetImpl(buffer)->getBuffer();
             size_t sourceVertexDataSize =
                 sourceStride * (firstIndex + streamedVertexCount - 1) + sourceTypeSize;
 
@@ -513,7 +512,9 @@ angle::Result VertexArrayWgpu::syncDirtyAttrib(ContextWgpu *contextWgpu,
                                                const gl::VertexBinding &binding,
                                                size_t attribIndex)
 {
-    mForcedStreamingAttributes[attribIndex] = AttributeNeedsStreaming(contextWgpu, attrib, binding);
+    gl::Buffer *bufferGl = mState.getVertexArrayBuffer(attrib.bindingIndex);
+    mForcedStreamingAttributes[attribIndex] =
+        AttributeNeedsStreaming(contextWgpu, attrib, binding, bufferGl);
 
     if (attrib.enabled)
     {
@@ -529,7 +530,6 @@ angle::Result VertexArrayWgpu::syncDirtyAttrib(ContextWgpu *contextWgpu,
             SetBitField(mCurrentAttribs[attribIndex].offset, 0);
             SetBitField(mCurrentAttribs[attribIndex].stride, binding.getStride());
 
-            gl::Buffer *bufferGl = binding.getBuffer().get();
             ASSERT(bufferGl);
             BufferWgpu *bufferWgpu                   = webgpu::GetImpl(bufferGl);
             mCurrentArrayBuffers[attribIndex].buffer = &(bufferWgpu->getBuffer());

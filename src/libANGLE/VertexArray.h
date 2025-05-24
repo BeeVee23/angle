@@ -33,18 +33,14 @@ namespace gl
 {
 class Buffer;
 
-class VertexArrayState final : angle::NonCopyable
+class VertexArrayPrivateState : public angle::NonCopyable
 {
   public:
-    VertexArrayState(VertexArray *vertexArray, size_t maxAttribs, size_t maxBindings);
-    ~VertexArrayState();
+    VertexArrayPrivateState(VertexArray *vertexArray, size_t maxAttribs, size_t maxBindings);
+    ~VertexArrayPrivateState();
 
     const std::string &getLabel() const { return mLabel; }
 
-    Buffer *getElementArrayBuffer() const
-    {
-        return mVertexBindings[kElementArrayBufferIndex].getBuffer().get();
-    }
     size_t getMaxAttribs() const { return mVertexAttributes.size(); }
     size_t getMaxBindings() const { return mMaxVertexAttribBindings; }
     const AttributesMask &getEnabledAttributesMask() const { return mEnabledAttributesMask; }
@@ -67,7 +63,10 @@ class VertexArrayState final : angle::NonCopyable
         return mVertexAttributes[attribIndex].bindingIndex;
     }
 
-    void setAttribBinding(const Context *context, size_t attribIndex, GLuint newBindingIndex);
+    void setAttribBindingAndBuffer(const Context *context,
+                                   size_t attribIndex,
+                                   GLuint newBindingIndex,
+                                   const Buffer *newBindingBuffer);
 
     // Extra validation performed on the Vertex Array.
     bool hasEnabledNullPointerClientArray() const;
@@ -90,7 +89,7 @@ class VertexArrayState final : angle::NonCopyable
 
     bool isDefault() const;
 
-  private:
+  protected:
     friend class VertexArray;
     VertexArrayID mId;
     std::string mLabel;
@@ -115,6 +114,50 @@ class VertexArrayState final : angle::NonCopyable
     // attribs.
     AttributesMask mClientMemoryAttribsMask;
     AttributesMask mNullPointerClientMemoryAttribsMask;
+};
+
+class VertexArrayState final : public VertexArrayPrivateState
+{
+  public:
+    VertexArrayState(VertexArray *vertexArray, size_t maxAttribs, size_t maxBindings)
+        : VertexArrayPrivateState(vertexArray, maxAttribs, maxBindings)
+    {
+        for (size_t i = 0; i < maxAttribs; i++)
+        {
+            mVertexArrayBuffers.emplace_back();
+        }
+    }
+
+    ~VertexArrayState() = default;
+
+    const std::vector<BindingPointer<Buffer>> &getBufferBindingPointers() const
+    {
+        return mVertexArrayBuffers;
+    }
+    Buffer *getElementArrayBuffer() const
+    {
+        return mVertexArrayBuffers[kElementArrayBufferIndex].get();
+    }
+    Buffer *getVertexArrayBuffer(size_t bindingIndex) const
+    {
+        ASSERT(bindingIndex != kElementArrayBufferIndex);
+        return mVertexArrayBuffers[bindingIndex].get();
+    }
+    const BufferID getVertexArrayBufferID(size_t bindingIndex) const
+    {
+        ASSERT(bindingIndex != kElementArrayBufferIndex);
+        return mVertexArrayBuffers[bindingIndex].id();
+    }
+    void setAttribBinding(const Context *context, size_t attribIndex, GLuint newBindingIndex)
+    {
+        const Buffer *newBindingBuffer = mVertexArrayBuffers[newBindingIndex].get();
+        VertexArrayPrivateState::setAttribBindingAndBuffer(context, attribIndex, newBindingIndex,
+                                                           newBindingBuffer);
+    }
+
+  private:
+    friend class VertexArray;
+    std::vector<BindingPointer<Buffer>> mVertexArrayBuffers;
 };
 
 class VertexArray final : public LabeledObject, public angle::Subject
@@ -254,6 +297,14 @@ class VertexArray final : public LabeledObject, public angle::Subject
     void setVertexBindingDivisor(const Context *context, size_t bindingIndex, GLuint divisor);
 
     Buffer *getElementArrayBuffer() const { return mState.getElementArrayBuffer(); }
+    Buffer *getVertexArrayBuffer(size_t bindingIndex) const
+    {
+        return mState.mVertexArrayBuffers[bindingIndex].get();
+    }
+    const BufferID getVertexArrayBufferID(size_t bindingIndex) const
+    {
+        return mState.getVertexArrayBufferID(bindingIndex);
+    }
     size_t getMaxAttribs() const { return mState.getMaxAttribs(); }
     size_t getMaxBindings() const { return mState.getMaxBindings(); }
 
@@ -327,13 +378,13 @@ class VertexArray final : public LabeledObject, public angle::Subject
                                VertexArrayBufferBindingMask bufferBindingMask);
 
     // These are used to optimize draw call validation.
-    void updateCachedBufferBindingSize(VertexBinding *binding);
+    void updateCachedBufferBindingSize(VertexBinding *binding, const Buffer *buffer);
     void updateCachedTransformFeedbackBindingValidation(size_t bindingIndex, const Buffer *buffer);
     void updateCachedArrayBuffersMasks(bool isMapped,
                                        bool isImmutable,
                                        bool isPersistent,
                                        const AttributesMask &boundAttributesMask);
-    void updateCachedMappedArrayBuffersBinding(const VertexBinding &binding);
+    void updateCachedMappedArrayBuffersBinding(const VertexBinding &binding, const Buffer *buffer);
     void updateCachedMutableOrNonPersistentArrayBuffers(size_t attribIndex);
 
     void setVertexAttribPointerImpl(const Context *context,
