@@ -33,6 +33,9 @@
 #        define ANGLE_WEBGPU_HAS_WINDOW_SURFACE_TYPE 0
 #        define ANGLE_WEBGPU_WINDOW_SYSTEM angle::NativeWindowSystem::Other
 #    endif
+#elif defined(ANGLE_PLATFORM_IOS)
+#    define ANGLE_WEBGPU_HAS_WINDOW_SURFACE_TYPE 0
+#    define ANGLE_WEBGPU_WINDOW_SYSTEM angle::NativeWindowSystem::Other
 #else
 #    define ANGLE_WEBGPU_HAS_WINDOW_SURFACE_TYPE 1
 #    define ANGLE_WEBGPU_WINDOW_SYSTEM angle::NativeWindowSystem::Other
