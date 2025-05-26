@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05b8b80f_160fd799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-05-26T05:46:13Z",
+      "side": 1,
+      "message": "Although the test can pass without my changes. internalformat.sample_count is determined by the gpu. I\u0027m having trouble finding an internalformat without which my patch will fail. But logically, `internalformat.sample_count` should be the minimum of the two.\n```\ninternalformat.sample_count \u003d min(imageFormatProperties.sampleCounts, physicalDeviceLimits.framebuffer\nColorSampleCounts).\n```",
+      "parentUuid": "c06e8e25_4b09cae6",
+      "revId": "cdf0d9ce142ff265a363394f858f34bc899f5015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff218593_ef219e0e",
         "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
         "patchSetId": 2
@@ -85,6 +103,24 @@
       "writtenOn": "2025-05-22T07:39:33Z",
       "side": 1,
       "message": "This should include the COLOR or DEPTH_STENCIL attachment bit too.",
+      "revId": "cdf0d9ce142ff265a363394f858f34bc899f5015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018204df_6299f231",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-05-26T05:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff218593_ef219e0e",
       "revId": "cdf0d9ce142ff265a363394f858f34bc899f5015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -102,6 +138,24 @@
       "writtenOn": "2025-05-22T07:39:33Z",
       "side": 1,
       "message": "nit: please revert this hunk to avoid unnecessary changes in git log/blame.\n\nLooks like something an IDE did and its line-width setting is off-by-one?",
+      "revId": "cdf0d9ce142ff265a363394f858f34bc899f5015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dad1d70_bb717917",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3733343
+      },
+      "writtenOn": "2025-05-26T05:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79de7d65_edd09496",
       "revId": "cdf0d9ce142ff265a363394f858f34bc899f5015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
