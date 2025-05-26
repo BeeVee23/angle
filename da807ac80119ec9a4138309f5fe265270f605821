@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0181d74d_74c343ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-05-26T09:02:03Z",
+      "side": 1,
+      "message": "Arm native gles driver support those type/format combinations, BTW, Angle also support similar convert e.g. \"LoadR5G6B5ToRGBA8\".",
+      "parentUuid": "4867b359_b3a3ba27",
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e10e9aee_51ed34fa",
         "filename": "src/image_util/loadimage.cpp",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-22T08:52:00Z",
       "side": 1,
       "message": "Lower bits must not be left empty, i.e., they must be filled with replicated higher bits.\n\nFor example, if the 5-bit value is 31, the corresponding 8-bit value would be 255.",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 546,
+        "endChar": 64
+      },
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1b2b6b_41dadac7",
+        "filename": "src/image_util/loadimage.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-05-26T09:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e10e9aee_51ed34fa",
       "range": {
         "startLine": 544,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f158a232_30a7a6b6",
+        "filename": "src/image_util/loadimage.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-05-26T09:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be2ef132_fc5e6036",
+      "range": {
+        "startLine": 1072,
+        "startChar": 0,
+        "endLine": 1076,
+        "endChar": 78
+      },
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f10b82_7792a473",
@@ -83,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3e04bd5_f079f7d1",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16002,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-05-26T09:02:03Z",
+      "side": 1,
+      "message": "Backend Meta/OpenGL seems have some errors, and I cannot reproduce locally, could you help take a look?",
+      "parentUuid": "e5f10b82_7792a473",
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "061d5c9c_8ab067cd",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 3
@@ -94,6 +178,30 @@
       "writtenOn": "2025-05-22T08:52:00Z",
       "side": 1,
       "message": "Since this command uses an _unsized_ internal format, it does not have to allocate `RGB10_A2` - operations are generally undefined here.",
+      "range": {
+        "startLine": 16010,
+        "startChar": 0,
+        "endLine": 16011,
+        "endChar": 62
+      },
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33dd53c_2de76580",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16011,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-05-26T09:02:03Z",
+      "side": 1,
+      "message": "If internal format use RGB10_A2, the next glTexSubImage2D() will return invalid operation here, and seems all GPU platforms can support this combination, can we keep it?",
+      "parentUuid": "061d5c9c_8ab067cd",
       "range": {
         "startLine": 16010,
         "startChar": 0,
