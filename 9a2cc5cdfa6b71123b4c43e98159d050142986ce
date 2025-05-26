@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "117d0321_490e18f7",
+        "filename": "src/compiler/translator/tree_ops/EnsureLoopForwardProgress.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-26T19:28:49Z",
+      "side": 1,
+      "message": "```suggestion\n    UNREACHABLE();\n    return false;\n```",
+      "revId": "9a2cc5cdfa6b71123b4c43e98159d050142986ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
