@@ -128,6 +128,24 @@
       "parentUuid": "99bd1522_98bdac62",
       "revId": "7569e7f1b4315e139078e810b9ca718bfa9d6fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0792ec5e_ea9f7d5a",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9129,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-26T09:25:01Z",
+      "side": 1,
+      "message": "Yes, that was a typo. `RGB9_E5` does not have an alpha channel.",
+      "parentUuid": "61591d78_2674e6b7",
+      "revId": "7569e7f1b4315e139078e810b9ca718bfa9d6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
