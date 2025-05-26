@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf655ad_5e26f9d8",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-26T09:23:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04a51873_0487e669",
+      "range": {
+        "startLine": 751,
+        "startChar": 8,
+        "endLine": 751,
+        "endChar": 29
+      },
+      "revId": "7569e7f1b4315e139078e810b9ca718bfa9d6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acd65259_cc63c9c8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2695c99_20d7c820",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4211,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-26T09:23:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd65259_cc63c9c8",
+      "range": {
+        "startLine": 4211,
+        "startChar": 11,
+        "endLine": 4211,
+        "endChar": 25
+      },
+      "revId": "7569e7f1b4315e139078e810b9ca718bfa9d6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99bd1522_98bdac62",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-05-22T10:17:05Z",
       "side": 1,
       "message": "Please add a separate test to check that the selected decode precision is actually used for texture decoding. The simplest test case would be with HDR data and `RGB9_E5`.\n\n1. Check that ASTC HDR and RGB9_E5 extensions are supported.\n2. Upload the following block:\n```\n{ 0xFC, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0xBC, 0x00, 0x40, 0x00, 0xC2, 0x00, 0x44 }\n```\n3. Render it to a half-float color buffer and check that all pixels are `(-1.0, +2.0, -3.0, +4.0)`.\n4. Switch the decode precision to `RGB9_E5`\n5. Render it again and confirm that all pixels are `(0.0, +2.0, 0.0, +4.0)`.\n6. Switch the decode precision back to `RGBA16F`\n7. Render it again and confirm that all pixels are `(-1.0, +2.0, -3.0, +4.0)`.",
+      "revId": "7569e7f1b4315e139078e810b9ca718bfa9d6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61591d78_2674e6b7",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9129,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-26T09:23:02Z",
+      "side": 1,
+      "message": "Thank you for the detailed process, but in step 5 I get the value (0.0, 2.0, 0.0, 1.0), not (0.0, +2.0, 0.0, +4.0).",
+      "parentUuid": "99bd1522_98bdac62",
       "revId": "7569e7f1b4315e139078e810b9ca718bfa9d6fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
