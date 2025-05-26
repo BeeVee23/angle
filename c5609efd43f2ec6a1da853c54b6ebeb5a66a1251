@@ -16,6 +16,24 @@
       "message": "Hi, if there are no further issues, could you help submit this patch?",
       "revId": "c5609efd43f2ec6a1da853c54b6ebeb5a66a1251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ca4d2b_e6ca6ca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-26T15:46:01Z",
+      "side": 1,
+      "message": "Done, thanks again for the fix",
+      "parentUuid": "a0d7d300_e9a5457d",
+      "revId": "c5609efd43f2ec6a1da853c54b6ebeb5a66a1251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
