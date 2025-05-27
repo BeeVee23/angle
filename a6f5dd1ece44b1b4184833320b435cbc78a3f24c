@@ -52,6 +52,24 @@
       "parentUuid": "11014421_57db4d87",
       "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7a6143_df6c8882",
+        "filename": "src/tests/egl_tests/EGLFeatureControlTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1377582
+      },
+      "writtenOn": "2025-05-27T16:17:30Z",
+      "side": 1,
+      "message": "Sure. Will do both as suggested.\n\nAnother question, is there a way for the upstream to know some specific features are actively used in the downstream, so plans to remove them should take extra consideration, or we still prefer this workflow: if the downstream discovers a breaking change in the upstream due to a feature change, the downstream can always revert the upstream feature change afterwards?",
+      "parentUuid": "56223239_91085854",
+      "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
