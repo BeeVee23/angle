@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478d2747_c1c8bdcc",
+        "filename": "src/compiler/translator/tree_ops/msl/EnsureLoopForwardProgress.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T16:34:40Z",
+      "side": 1,
+      "message": "Maybe add all ES 3.x varying qualifiers too:\n```\nEvqSmoothIn\nEvqFlatIn\nEvqNoPerspectiveIn\nEvqCentroidIn\nEvqSampleIn\nEvqNoPerspectiveCentroidIn\nEvqNoPerspectiveSampleIn\n```\n\nThat said, this helper should probably be moved to some common code later.",
+      "revId": "e47a4e17ce6531eefe609a909a9ce870ac0f286d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bcaf38_54419c57",
+        "filename": "src/compiler/translator/tree_ops/msl/EnsureLoopForwardProgress.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T16:34:40Z",
+      "side": 1,
+      "message": "If the MSL translator ever supports GLSL precision semantics, this logic might need to be updated.",
+      "revId": "e47a4e17ce6531eefe609a909a9ce870ac0f286d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6a347d_27088db5",
+        "filename": "src/libANGLE/renderer/metal/DisplayMtl.mm",
+        "patchSetId": 9
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T16:34:40Z",
+      "side": 1,
+      "message": "super nit: `Loop`",
+      "range": {
+        "startLine": 1324,
+        "startChar": 13,
+        "endLine": 1324,
+        "endChar": 17
+      },
+      "revId": "e47a4e17ce6531eefe609a909a9ce870ac0f286d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3606c88_7e50bf76",
+        "filename": "src/tests/compiler_tests/EnsureLoopForwardProgress_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T16:34:40Z",
+      "side": 1,
+      "message": "Does the new traverser handle nested loops? If so, it would be great to have a test for that.",
+      "revId": "e47a4e17ce6531eefe609a909a9ce870ac0f286d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
