@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "697190b9_060c42fa",
+        "filename": "src/compiler/translator/tree_ops/msl/EnsureLoopForwardProgress.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-05-27T19:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "478d2747_c1c8bdcc",
+      "revId": "e47a4e17ce6531eefe609a909a9ce870ac0f286d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "66bcaf38_54419c57",
         "filename": "src/compiler/translator/tree_ops/msl/EnsureLoopForwardProgress.cpp",
         "patchSetId": 9
@@ -60,6 +78,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d08742bc_22e8508c",
+        "filename": "src/libANGLE/renderer/metal/DisplayMtl.mm",
+        "patchSetId": 9
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-05-27T19:13:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad6a347d_27088db5",
+      "range": {
+        "startLine": 1324,
+        "startChar": 13,
+        "endLine": 1324,
+        "endChar": 17
+      },
+      "revId": "e47a4e17ce6531eefe609a909a9ce870ac0f286d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f3606c88_7e50bf76",
         "filename": "src/tests/compiler_tests/EnsureLoopForwardProgress_test.cpp",
         "patchSetId": 9
@@ -71,6 +113,24 @@
       "writtenOn": "2025-05-27T16:34:40Z",
       "side": 1,
       "message": "Does the new traverser handle nested loops? If so, it would be great to have a test for that.",
+      "revId": "e47a4e17ce6531eefe609a909a9ce870ac0f286d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f777316_be77893f",
+        "filename": "src/tests/compiler_tests/EnsureLoopForwardProgress_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-05-27T19:13:49Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "f3606c88_7e50bf76",
       "revId": "e47a4e17ce6531eefe609a909a9ce870ac0f286d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
