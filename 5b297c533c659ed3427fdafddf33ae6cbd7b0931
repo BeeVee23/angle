@@ -34,6 +34,29 @@
       "parentUuid": "01ca978c_b499b31e",
       "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7954b9_14ba2c88",
+        "filename": "src/libANGLE/renderer/driver_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-05-27T23:27:55Z",
+      "side": 1,
+      "message": "I don\u0027t have the business context. If `0x0` indicates LAVAPIPE, what code to be used for \"unknown\"?  does it mean \"UNKNOWN\" isn\u0027t a real scenario?",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
