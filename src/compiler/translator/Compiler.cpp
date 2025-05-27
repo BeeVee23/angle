@@ -1184,10 +1184,19 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
     }
 
     ASSERT(!mVariablesCollected);
+    if (!sortUniformsByPrecision(root))
+    {
+        return false;
+    }
     CollectVariables(root, &mAttributes, &mOutputVariables, &mUniforms, &mInputVaryings,
                      &mOutputVaryings, &mSharedVariables, &mUniformBlocks, &mShaderStorageBlocks,
                      mResources.HashFunction, &mSymbolTable, mShaderType, mExtensionBehavior,
                      mResources, mTessControlShaderOutputVertices);
+    // // TODO: sort mUniforms here?
+    // std::sort(mUniforms.begin(), mUniforms.end(),
+    //           [](const sh::ShaderVariable &first, const sh::ShaderVariable &second) {
+    //               return first.precision < second.precision;
+    //           });
     collectInterfaceBlocks();
     mVariablesCollected = true;
     if (compileOptions.useUnusedStandardSharedBlocks)
@@ -1758,6 +1767,60 @@ void TCompiler::internalTagUsedFunction(size_t index)
     {
         internalTagUsedFunction(calleeIndex);
     }
+}
+
+bool TCompiler::sortUniformsByPrecision(TIntermBlock *root)
+{
+    // Sort uniforms based on their precisions
+    TIntermSequence *sequence = root->getSequence();
+    TIntermSequence uniformDeclarationSequence;
+    TIntermSequence nonUniformDeclarationSequence;
+
+    for (size_t nodeIndex = 0; nodeIndex < sequence->size(); ++nodeIndex)
+    {
+        TIntermNode *node                   = sequence->at(nodeIndex);
+        TIntermDeclaration *declarationNode = node->getAsDeclarationNode();
+        if (declarationNode != nullptr)
+        {
+            TIntermSymbol *symbolNode = declarationNode->getSequence()->front()->getAsSymbolNode();
+            if (symbolNode != nullptr &&
+                symbolNode->variable().getType().getQualifier() == TQualifier::EvqUniform)
+            {
+                uniformDeclarationSequence.push_back(node);
+            }
+            else
+            {
+                nonUniformDeclarationSequence.push_back(node);
+            }
+        }
+        else
+        {
+            nonUniformDeclarationSequence.push_back(node);
+        }
+    }
+
+    std::sort(uniformDeclarationSequence.begin(), uniformDeclarationSequence.end(),
+              [](TIntermNode *first, TIntermNode *second) {
+                  return first->getAsDeclarationNode()
+                             ->getSequence()
+                             ->front()
+                             ->getAsSymbolNode()
+                             ->variable()
+                             .getType()
+                             .getPrecision() < second->getAsDeclarationNode()
+                                                   ->getSequence()
+                                                   ->front()
+                                                   ->getAsSymbolNode()
+                                                   ->variable()
+                                                   .getType()
+                                                   .getPrecision();
+              });
+
+    uniformDeclarationSequence.insert(uniformDeclarationSequence.end(),
+                                      nonUniformDeclarationSequence.begin(),
+                                      nonUniformDeclarationSequence.end());
+    root->replaceAllChildren(std::move(uniformDeclarationSequence));
+    return validateAST(root);
 }
 
 bool TCompiler::pruneUnusedFunctions(TIntermBlock *root)
