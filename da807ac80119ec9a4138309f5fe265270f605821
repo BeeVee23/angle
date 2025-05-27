@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7fd759b_6d82d5e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T08:30:20Z",
+      "side": 1,
+      "message": "The table 8.3 does not define any conversions because all of its internal formats are unsized.\n\nOn top of this, the table 8.9 explicitly defines that `RGB` format with `UNSIGNED_SHORT_5_6_5` type results in `RGB565` effective internal format, which means that converting such data to `RGB8` is unsupported (because it\u0027s not listed in table 8.2) and therefore the `texSubImage2D` call in `TextureDataFormatConvertRGB565ToRGB8` must fail.\n\nIf that specific conversion is strictly needed for some reason, it should be defined as an extension.",
+      "parentUuid": "83480447_23bcf932",
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e10e9aee_51ed34fa",
         "filename": "src/image_util/loadimage.cpp",
         "patchSetId": 3
