@@ -16,6 +16,24 @@
       "message": "Please add `ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(\"GL_EXT_tessellation_shader\"));` here because tessellation may be unsupported.",
       "revId": "ac8abcb489798224f924f8fc3da36af66835504a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05aca0cc_08227dc5",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20846,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-27T14:36:05Z",
+      "side": 1,
+      "message": "This is an ES32 test, tessellation should always be supported, no?",
+      "parentUuid": "c2cf6827_ed24a751",
+      "revId": "ac8abcb489798224f924f8fc3da36af66835504a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
