@@ -185,6 +185,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19b190d7_17baaa45",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16002,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-05-27T07:11:24Z",
+      "side": 1,
+      "message": "Added line: \"ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(\"GL_EXT_texture_type_2_10_10_10_REV\"))\" the error gone. But still one fail, seems not related.",
+      "parentUuid": "c3e04bd5_f079f7d1",
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "061d5c9c_8ab067cd",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 3
