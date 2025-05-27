@@ -6,9 +6,11 @@
 // InfoLog.h: Defines the gl::InfoLog class to handle the logs generated when
 // compiling/linking shaders so useful error messages can be returned to the caller.
 
+
 #ifndef LIBANGLE_INFOLOG_H_
 #define LIBANGLE_INFOLOG_H_
 
+#include <iostream>
 namespace gl
 {
 
@@ -48,6 +50,7 @@ class InfoLog : angle::NonCopyable
         template <typename T>
         StreamHelper &operator<<(const T &value)
         {
+            std::cout << value << std::endl;
             (*mStream) << value;
             return *this;
         }

@@ -142,7 +142,7 @@ class CreateWGPUShaderModuleTask : public LinkSubTask
         mShaderModule.module = webgpu::ShaderModuleHandle::Acquire(
             mProcTable,
             mProcTable->deviceCreateShaderModule(mDevice.get(), &shaderModuleDescriptor));
-
+/*
         WGPUCompilationInfoCallbackInfo getCompilationInfoCallback =
             WGPU_COMPILATION_INFO_CALLBACK_INFO_INIT;
         getCompilationInfoCallback.mode     = WGPUCallbackMode_WaitAnyOnly;
@@ -190,6 +190,7 @@ class CreateWGPUShaderModuleTask : public LinkSubTask
         {
             mResult = angle::Result::Stop;
         }
+        */
     }
 
   private:

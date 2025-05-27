@@ -305,11 +305,7 @@ class NoOpErrorScope : public angle::NonCopyable
     }
 };
 
-#if defined(ANGLE_ENABLE_ASSERTS)
-using DebugErrorScope = ErrorScope;
-#else
 using DebugErrorScope = NoOpErrorScope;
-#endif
 
 enum class RenderPassClosureReason
 {
