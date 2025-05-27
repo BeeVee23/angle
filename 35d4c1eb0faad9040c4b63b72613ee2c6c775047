@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66617874_cb63403c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-27T17:45:39Z",
+      "side": 1,
+      "message": "Test provided by Xinyu here: https://chromium-review.googlesource.com/c/angle/angle/+/6555407",
+      "revId": "35d4c1eb0faad9040c4b63b72613ee2c6c775047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
