@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f727b5_d108be2a",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T10:08:22Z",
+      "side": 1,
+      "message": "Same.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 1
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "628cb486_49721c2e",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T10:08:22Z",
+      "side": 1,
+      "message": "Same.",
+      "range": {
+        "startLine": 1052,
+        "startChar": 0,
+        "endLine": 1063,
+        "endChar": 1
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4afac0b0_906e1998",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T10:08:22Z",
+      "side": 1,
+      "message": "Should be:\n```c\n    bool getASTCDecodePrecision(GLenum astcDecodePrecision);\n    GLenum getASTCDecodePrecision() const;\n```",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d59344_af4ce29a",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T10:08:22Z",
+      "side": 1,
+      "message": "`mAstcDecodePrecision`",
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346efb8a_b86800cb",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T10:08:22Z",
+      "side": 1,
+      "message": "Same.",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 37
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a309b9fb_6c5e1a22",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 7251,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T10:08:22Z",
+      "side": 1,
+      "message": "nit: should start with `astc...` per style guide.",
+      "range": {
+        "startLine": 7251,
+        "startChar": 33,
+        "endLine": 7251,
+        "endChar": 50
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03966081_bd8bc212",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 7257,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T10:08:22Z",
+      "side": 1,
+      "message": "nit: Remove the variable and call the function here.",
+      "range": {
+        "startLine": 7257,
+        "startChar": 39,
+        "endLine": 7257,
+        "endChar": 53
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
