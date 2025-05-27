@@ -70,6 +70,24 @@
       "parentUuid": "56223239_91085854",
       "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6102417_c56105da",
+        "filename": "src/tests/egl_tests/EGLFeatureControlTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-27T16:56:22Z",
+      "side": 1,
+      "message": "There\u0027s no mechanism for that, nothing in `git` at least. I can think of a few different things we could do, but they\u0027d all eventually involve either manual or automatic emails to the downstream team... at that point the WATCHLISTS file does the same thing.\n\nIdeally, based on emails you get out of the watchlist you could comment on the CL before it lands.",
+      "parentUuid": "6a7a6143_df6c8882",
+      "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
