@@ -360,6 +360,30 @@
       },
       "revId": "da807ac80119ec9a4138309f5fe265270f605821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6f5354_92e87485",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16011,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T14:21:39Z",
+      "side": 1,
+      "message": "The same logic as in https://chromium-review.googlesource.com/c/angle/angle/+/6572196/comments/4867b359_b3a3ba27 applies here.\n\nThe first command creates a texture with `RGB10_A2` effective internal format while the second command tries to update it with `RGBA8` data. Since such a conversion is not required by the table 8.2, it does not have to be supported.",
+      "parentUuid": "8a4ae796_67a2bb66",
+      "range": {
+        "startLine": 16010,
+        "startChar": 0,
+        "endLine": 16011,
+        "endChar": 62
+      },
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
