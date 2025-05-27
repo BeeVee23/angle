@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef0d9605_622b5258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-05-27T09:02:55Z",
+      "side": 1,
+      "message": "Do you mean below code is not legitimate?\n\nglTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, kImageSize, kImageSize, 0, GL_RGB, GL_UNSIGNED_BYTE, nullptr);\n\nglTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, kImageSize, kImageSize, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, kColor.data());\n\nIf no conversion, such code will fail. It\u0027s also consistent with https://docs.gl/es3/glTexImage2D",
+      "parentUuid": "b7fd759b_6d82d5e9",
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e10e9aee_51ed34fa",
         "filename": "src/image_util/loadimage.cpp",
         "patchSetId": 3
