@@ -1215,6 +1215,143 @@ void main() {
     glDeleteProgram(program);
 }
 
+// Test that having a combination of different float type uniforms with different precisions work
+// properly with uniform sort
+TEST_P(SimpleUniformUsageTestES3, PackUniformFP16Test)
+{
+    constexpr char kFragShader[] = R"(#version 300 es
+precision mediump float;
+uniform float floatUniform;
+uniform highp float highpFloatUniform;
+uniform mat4 mat4Uniform;
+uniform highp mat4 highpMat4Uniform;
+uniform vec4 vec4Uniform;
+uniform highp vec4 highpVec4Uniform;
+uniform mat3x2 mat32Uniform;
+uniform highp mat3x2 highpMat32Uniform;
+uniform mat2x3 mat23Uniform;
+uniform highp mat2x3 highpMat23Uniform;
+struct Structs{
+    float floatInStructs;
+};
+uniform Structs structUniform;
+
+out vec4 fragColor;
+
+bool equals(float f1, float f2)
+{
+  float epsilon = 0.00001;
+  return abs(f1-f2) <= epsilon;
+}
+
+void main() {
+
+  bool uniformValueSet = true;
+
+  uniformValueSet = uniformValueSet && equals(floatUniform, 1.0);
+
+  uniformValueSet = uniformValueSet && equals(highpFloatUniform, 1.0);
+
+  vec4 verifyMat4Uniform = mat4Uniform * vec4(1.0, 1.0, 1.0, 1.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat4Uniform.x, 4.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat4Uniform.y, 4.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat4Uniform.z, 4.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat4Uniform.w, 4.0);
+
+  vec4 verifyHighpMat4Uniform = highpMat4Uniform * vec4(1.0, 1.0, 1.0, 1.0);
+  uniformValueSet = uniformValueSet && equals(verifyHighpMat4Uniform.x, 4.0);
+  uniformValueSet = uniformValueSet && equals(verifyHighpMat4Uniform.y, 4.0);
+  uniformValueSet = uniformValueSet && equals(verifyHighpMat4Uniform.z, 4.0);
+  uniformValueSet = uniformValueSet && equals(verifyHighpMat4Uniform.w, 4.0);
+
+  uniformValueSet = uniformValueSet && equals(vec4Uniform.x, 1.0);
+  uniformValueSet = uniformValueSet && equals(vec4Uniform.y, 1.0);
+  uniformValueSet = uniformValueSet && equals(vec4Uniform.z, 1.0);
+  uniformValueSet = uniformValueSet && equals(vec4Uniform.w, 1.0);
+
+  uniformValueSet = uniformValueSet && equals(highpVec4Uniform.x, 1.0);
+  uniformValueSet = uniformValueSet && equals(highpVec4Uniform.y, 1.0);
+  uniformValueSet = uniformValueSet && equals(highpVec4Uniform.z, 1.0);
+  uniformValueSet = uniformValueSet && equals(highpVec4Uniform.w, 1.0);
+
+  vec2 verifyMat3x2Uniform = mat32Uniform * vec3(1.0, 1.0, 1.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat3x2Uniform.x, 3.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat3x2Uniform.y, 3.0);
+
+  vec2 verifyMat3x2HighpUniform = highpMat32Uniform * vec3(1.0, 1.0, 1.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat3x2HighpUniform.x, 3.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat3x2HighpUniform.y, 3.0);
+
+  vec3 verifyMat2x3Uniform = mat23Uniform * vec2(1.0, 1.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat2x3Uniform.x, 2.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat2x3Uniform.y, 2.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat2x3Uniform.z, 2.0);
+
+  vec3 verifyMat2x3HighpUniform = highpMat23Uniform * vec2(1.0, 1.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat2x3HighpUniform.x, 2.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat2x3HighpUniform.y, 2.0);
+  uniformValueSet = uniformValueSet && equals(verifyMat2x3HighpUniform.z, 2.0);
+
+  uniformValueSet = uniformValueSet && equals(structUniform.floatInStructs, 1.0);
+
+  fragColor = vec4(uniformValueSet ? 1.0 : 0.0, 0.0, 0.0, 1.0);
+})";
+
+    GLuint program = CompileProgram(essl3_shaders::vs::Simple(), kFragShader);
+    ASSERT_NE(program, 0u);
+    glUseProgram(program);
+
+    GLint floatUniformLocation = glGetUniformLocation(program, "floatUniform");
+    ASSERT_NE(floatUniformLocation, -1);
+    GLint highpFloatUniformLocation = glGetUniformLocation(program, "highpFloatUniform");
+    ASSERT_NE(highpFloatUniformLocation, -1);
+    GLint mat4UniformLocation = glGetUniformLocation(program, "mat4Uniform");
+    ASSERT_NE(mat4UniformLocation, -1);
+    GLint highpMat4UniformLocation = glGetUniformLocation(program, "highpMat4Uniform");
+    ASSERT_NE(highpMat4UniformLocation, -1);
+    GLint vec4UniformLocation = glGetUniformLocation(program, "vec4Uniform");
+    ASSERT_NE(vec4UniformLocation, -1);
+    GLint highpVec4UniformLocation = glGetUniformLocation(program, "highpVec4Uniform");
+    ASSERT_NE(highpVec4UniformLocation, -1);
+    GLint mat32UniformLocation = glGetUniformLocation(program, "mat32Uniform");
+    ASSERT_NE(mat32UniformLocation, -1);
+    GLint highpMat32UniformLocation = glGetUniformLocation(program, "highpMat32Uniform");
+    ASSERT_NE(highpMat32UniformLocation, -1);
+    GLint mat23UniformLocation = glGetUniformLocation(program, "mat23Uniform");
+    ASSERT_NE(mat23UniformLocation, -1);
+    GLint highpMat23UniformLocation = glGetUniformLocation(program, "highpMat23Uniform");
+    ASSERT_NE(highpMat23UniformLocation, -1);
+    GLint structUniformLocation = glGetUniformLocation(program, "structUniform.floatInStructs");
+    ASSERT_NE(structUniformLocation, -1);
+
+    GLfloat floatUniformValue    = 1.0;
+    GLfloat mat4UniformValue[16] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+                                    1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
+    GLfloat vec4UniformValue[4]  = {1.0, 1.0, 1.0, 1.0};
+    GLfloat mat32UniformValue[6] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
+    GLfloat mat23UniformValue[6] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
+    glUniform1f(floatUniformLocation, floatUniformValue);
+    glUniform1f(highpFloatUniformLocation, floatUniformValue);
+    glUniformMatrix4fv(mat4UniformLocation, 1, GL_FALSE, mat4UniformValue);
+    glUniformMatrix4fv(highpMat4UniformLocation, 1, GL_FALSE, mat4UniformValue);
+    glUniform4fv(vec4UniformLocation, 1, vec4UniformValue);
+    glUniform4fv(highpVec4UniformLocation, 1, vec4UniformValue);
+    glUniformMatrix3x2fv(mat32UniformLocation, 1, GL_FALSE, mat32UniformValue);
+    glUniformMatrix3x2fv(highpMat32UniformLocation, 1, GL_FALSE, mat32UniformValue);
+    glUniformMatrix2x3fv(mat23UniformLocation, 1, GL_FALSE, mat23UniformValue);
+    glUniformMatrix2x3fv(highpMat23UniformLocation, 1, GL_FALSE, mat23UniformValue);
+    glUniform1f(structUniformLocation, floatUniformValue);
+
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    glDeleteProgram(program);
+}
+
 class UniformTest : public ANGLETest<>
 {
   protected:
