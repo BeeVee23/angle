@@ -1188,6 +1188,11 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
                      &mOutputVaryings, &mSharedVariables, &mUniformBlocks, &mShaderStorageBlocks,
                      mResources.HashFunction, &mSymbolTable, mShaderType, mExtensionBehavior,
                      mResources, mTessControlShaderOutputVertices);
+    // TODO: sort mUniforms here?
+    std::sort(mUniforms.begin(), mUniforms.end(),
+              [](const sh::ShaderVariable &first, const sh::ShaderVariable &second) {
+                  return first.precision < second.precision;
+              });
     collectInterfaceBlocks();
     mVariablesCollected = true;
     if (compileOptions.useUnusedStandardSharedBlocks)

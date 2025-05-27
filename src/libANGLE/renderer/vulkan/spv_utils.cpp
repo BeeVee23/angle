@@ -5596,6 +5596,10 @@ void SpvGetShaderSpirvCode(const gl::ProgramState &programState,
     {
         const gl::SharedCompiledShaderState &glShader = programState.getAttachedShader(shaderType);
         (*spirvBlobsOut)[shaderType] = glShader ? &glShader->compiledBinary : nullptr;
+        if ((*spirvBlobsOut)[shaderType] != nullptr)
+        {
+            spirv::Print(*(*spirvBlobsOut)[shaderType]);
+        }
     }
 }
 
@@ -5661,6 +5665,8 @@ angle::Result SpvTransformSpirvCode(const SpvTransformOptions &options,
     {
         ASSERT(spirv::Validate(*spirvBlobOut));
     }
+
+    // spirv::Print(*spirvBlobOut);
 
     return angle::Result::Continue;
 }
