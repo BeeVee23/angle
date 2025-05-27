@@ -207,6 +207,7 @@ angle_translator_sources = [
   "src/compiler/translator/tree_ops/glsl/RegenerateStructNames.h",
   "src/compiler/translator/tree_ops/glsl/RewriteRepeatedAssignToSwizzled.h",
   "src/compiler/translator/tree_ops/glsl/UseInterfaceBlockFields.h",
+  "src/compiler/translator/tree_ops/glsl/WrapCallsInTernary.h",
   "src/compiler/translator/tree_ops/glsl/apple/AddAndTrueToLoopCondition.h",
   "src/compiler/translator/tree_ops/glsl/apple/RewriteDoWhile.h",
   "src/compiler/translator/tree_ops/glsl/apple/RewriteRowMajorMatrices.h",
@@ -275,6 +276,7 @@ angle_translator_glsl_sources = [
   "src/compiler/translator/tree_ops/glsl/RegenerateStructNames.cpp",
   "src/compiler/translator/tree_ops/glsl/RewriteRepeatedAssignToSwizzled.cpp",
   "src/compiler/translator/tree_ops/glsl/UseInterfaceBlockFields.cpp",
+  "src/compiler/translator/tree_ops/glsl/WrapCallsInTernary.cpp",
 ]
 angle_translator_glsl_apple_sources = [
   "src/compiler/translator/tree_ops/glsl/apple/AddAndTrueToLoopCondition.cpp",

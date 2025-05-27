@@ -282,6 +282,11 @@ std::shared_ptr<ShaderTranslateTask> ShaderGL::compile(const gl::Context *contex
         options->explicitFragmentLocations = true;
     }
 
+    if (features.wrapFunctionCallsInTernary.enabled)
+    {
+        options->wrapFunctionCallsInTernary = true;
+    }
+
     if (contextGL->getNativeExtensions().shaderPixelLocalStorageANGLE)
     {
         options->pls = contextGL->getNativePixelLocalStorageOptions();

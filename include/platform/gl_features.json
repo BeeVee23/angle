@@ -699,6 +699,14 @@
             "issue": "http://anglebug.com/42266610"
         },
         {
+            "name": "wrap_function_calls_in_ternary",
+            "category": "Workarounds",
+            "description": [
+                "Some drivers have bugs with unconditional function calls."
+            ],
+            "issue": "http://crbug.com/393408586"
+        },
+        {
             "name": "supports_fragment_shader_interlock_NV",
             "category": "Features",
             "description": [

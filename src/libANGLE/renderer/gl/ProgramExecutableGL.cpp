@@ -24,6 +24,7 @@ ProgramExecutableGL::ProgramExecutableGL(const gl::ProgramExecutable *executable
       mClipDistanceEnabledUniformLocation(-1),
       mClipOriginUniformLocation(-1),
       mMultiviewBaseViewLayerIndexUniformLocation(-1),
+      mTrueUniformLocation(-1),
       mProgramID(0),
       mFunctions(nullptr),
       mStateManager(nullptr)
@@ -41,6 +42,7 @@ void ProgramExecutableGL::reset()
     mClipDistanceEnabledUniformLocation         = -1;
     mClipOriginUniformLocation                  = -1;
     mMultiviewBaseViewLayerIndexUniformLocation = -1;
+    mTrueUniformLocation                        = -1;
 }
 
 void ProgramExecutableGL::postLink(const FunctionsGL *functions,
@@ -108,6 +110,8 @@ void ProgramExecutableGL::postLink(const FunctionsGL *functions,
             functions->getUniformLocation(programID, "multiviewBaseViewLayerIndex");
         ASSERT(mMultiviewBaseViewLayerIndexUniformLocation != -1);
     }
+
+    mTrueUniformLocation = functions->getUniformLocation(programID, "trueUniform");
 }
 
 void ProgramExecutableGL::updateEnabledClipDistances(uint8_t enabledClipDistancesPacked) const
@@ -138,6 +142,17 @@ void ProgramExecutableGL::updateEmulatedClipOrigin(gl::ClipOrigin origin) const
         mStateManager->useProgram(mProgramID);
         mFunctions->uniform1f(mClipOriginUniformLocation, originValue);
     }
+}
+
+void ProgramExecutableGL::setTrueUniform() const
+{
+    if (mTrueUniformLocation == -1)
+    {
+        // Skip if no workaround needs this uniform
+        return;
+    }
+
+    mFunctions->programUniform1i(mProgramID, mTrueUniformLocation, 1);
 }
 
 void ProgramExecutableGL::enableLayeredRenderingPath(int baseViewIndex) const

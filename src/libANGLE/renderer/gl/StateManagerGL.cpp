@@ -2390,6 +2390,8 @@ angle::Result StateManagerGL::syncState(const gl::Context *context,
                     {
                         updateEmulatedClipOriginUniform(executable, state.getClipOrigin());
                     }
+
+                    GetImplAs<ProgramExecutableGL>(executable)->setTrueUniform();
                 }
 
                 if (!executable || !executable->hasLinkedShaderStage(gl::ShaderType::Compute))

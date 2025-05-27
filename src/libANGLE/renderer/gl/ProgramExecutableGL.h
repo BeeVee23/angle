@@ -86,6 +86,7 @@ class ProgramExecutableGL : public ProgramExecutableImpl
     void updateEnabledClipDistances(uint8_t enabledClipDistancesPacked) const;
 
     void updateEmulatedClipOrigin(gl::ClipOrigin origin) const;
+    void setTrueUniform() const;
 
     void enableLayeredRenderingPath(int baseViewIndex) const;
 
@@ -118,6 +119,7 @@ class ProgramExecutableGL : public ProgramExecutableImpl
     GLint mClipOriginUniformLocation;
 
     GLint mMultiviewBaseViewLayerIndexUniformLocation;
+    GLint mTrueUniformLocation;
 
     // Indiciates which uniform blocks have had their bindings changed since last sync.  These
     // changes are a result of calls to glUniformBlockBinding, and only the GL backend needs to

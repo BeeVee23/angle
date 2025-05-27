@@ -2717,6 +2717,10 @@ void InitializeFeatures(const FunctionsGL *functions, angle::FeaturesGL *feature
         features, disableBlendEquationAdvanced,
         (isIntel && IsWindows()) || IsAdreno4xx(functions) || IsAdreno5xx(functions) || isMali);
 
+    // Driver bug in corner cases with function calls.
+    // http://crbug.com/393408586
+    ANGLE_FEATURE_CONDITION(features, wrapFunctionCallsInTernary, IsPowerVR(vendor));
+
     // Adreno drivers cache some internal values based on glSampleCoverage and
     // number of samples in currently bound FBO and require to reset sample
     // coverage each time FBO changes.

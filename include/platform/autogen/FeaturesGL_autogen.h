@@ -542,6 +542,12 @@ struct FeaturesGL : FeatureSetBase
         &members,
     };
 
+    FeatureInfo wrapFunctionCallsInTernary = {
+        "wrapFunctionCallsInTernary",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
     FeatureInfo supportsFragmentShaderInterlockNV = {
         "supportsFragmentShaderInterlockNV",
         FeatureCategory::OpenGLFeatures,
