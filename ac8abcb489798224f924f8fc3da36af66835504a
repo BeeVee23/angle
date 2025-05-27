@@ -34,6 +34,24 @@
       "parentUuid": "c2cf6827_ed24a751",
       "revId": "ac8abcb489798224f924f8fc3da36af66835504a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2e0241_ca078980",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20846,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T17:09:53Z",
+      "side": 1,
+      "message": "As a core feature yes but the extension string may be not exposed - the shader uses the `310 es` version with the extension macro.\n\nSo this either should be an ES 3.1 test with the extension check, or an ES 3.2 test with `320 es` shader version.",
+      "parentUuid": "05aca0cc_08227dc5",
+      "revId": "ac8abcb489798224f924f8fc3da36af66835504a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
