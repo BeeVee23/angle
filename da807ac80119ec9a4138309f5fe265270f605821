@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "431280be_49deaf67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T07:29:35Z",
+      "side": 1,
+      "message": "The table requires upload support for RGB8 client data to RGB565 host internal format. That\u0027s the opposite direction than the one added by this CL.",
+      "parentUuid": "87a45eaf_e7decf7b",
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e10e9aee_51ed34fa",
         "filename": "src/image_util/loadimage.cpp",
         "patchSetId": 3
