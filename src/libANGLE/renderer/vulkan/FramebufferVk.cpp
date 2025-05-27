@@ -3689,21 +3689,10 @@ angle::Result FramebufferVk::startNewRenderPass(ContextVk *contextVk,
                 }
             }
 
-            if (unresolveDepth || unresolveStencil)
-            {
-                if (unresolveDepth)
-                {
-                    mRenderPassDesc.packDepthUnresolveAttachment();
-                }
-                if (unresolveStencil)
-                {
-                    mRenderPassDesc.packStencilUnresolveAttachment();
-                }
-            }
-            else
-            {
-                mRenderPassDesc.removeDepthStencilUnresolveAttachment();
-            }
+            (unresolveDepth) ? mRenderPassDesc.packDepthUnresolveAttachment()
+                             : mRenderPassDesc.removeDepthUnresolveAttachment();
+            (unresolveStencil) ? mRenderPassDesc.packStencilUnresolveAttachment()
+                               : mRenderPassDesc.removeStencilUnresolveAttachment();
         }
 
         renderPassAttachmentOps.setOps(depthStencilAttachmentIndex, depthLoadOp, depthStoreOp);
