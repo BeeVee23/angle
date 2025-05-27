@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6801165_a657654e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-27T10:54:35Z",
+      "side": 1,
+      "message": "The first command says:\n```\ninternalformat: GL_RGB\nformat: GL_RGB\ntype: GL_UNSIGNED_BYTE\n```\n\nIt uses an _unsized_ internal format that originates from the legacy OpenGL ES 2.0 specification and basically means: \"upload 8-bit RGB data into an RGB texture without any conversions\".\n\nThis is further clarified in OpenGL ES 3.2 (and also in ES 3.0/3.1). The table 8.9 contains the following line:\n```\n|        |               | Effective |\n| Format |     Type      | Internal  |\n|        |               | Format    |\n|--------|---------------|-----------|\n|  RGB   | UNSIGNED_BYTE |   RGB8    |\n```\nAnd the section 8.5 has the following statements:\n\u003e The effective internal format is used by the GL for purposes such as texture completeness or type checks for **CopyTex\\*** and **TexSubImage\\*** commands. In these cases, the GL is required to operate as if the effective internal format was used as the _internalformat_ when specifying the texture data.\n\nThis means that the first command creates a texture with `RGB8` internal format.\n\n---\n\nThen the second command tries to update the `RGB8` texture with\n```\nformat: GL_RGB\ntype: GL_UNSIGNED_SHORT_5_6_5\n```\ndata.\n\n\nThe description of **TexSubImage\\*** says:\n\u003e The same constraints and errors apply to the **TexSubImage** commands’ argument _format_ and the _internalformat_ of the texture image being respecified as apply to the _format_ and _internalformat_ arguments of its **TexImage** counterparts.\n\nThis means that data supplied with **TexSubImage\\*** must be compatible with the internal format of the texture. Since the effective internal format is `RGB8`, the second call would be certainly valid if the following hypothetical call was valid:\n```\nglTexImage2D(GL_TEXTURE_2D, 0,\n             GL_RGB8,                   // internalformat\n             kImageSize, kImageSize, 0,\n             GL_RGB,                    // format\n             GL_UNSIGNED_SHORT_5_6_5,   // type\n             nullptr);\n```\nHowever, this call does not have to be valid because the table 8.2 does not have the corresponding combination.\n\nThe spec also says:\n\u003e It is implementation-dependent whether the internal format used for error checking is the `internalformat` given when the texture was created, or the effective internal format of the texture. If it is the former, then texels will be converted to the effective internal format on upload.\n\nThis statement technically allows _optional_ RGB565-to-RGB8 conversions but ONLY for **TexSubImage** uploads. Given the complexity of these conditions, it would be much better to define an explicit extension for such conversions because they are not required by the spec.",
+      "parentUuid": "ef0d9605_622b5258",
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e10e9aee_51ed34fa",
         "filename": "src/image_util/loadimage.cpp",
         "patchSetId": 3
