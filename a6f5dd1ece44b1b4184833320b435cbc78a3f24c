@@ -124,6 +124,24 @@
       "parentUuid": "621d571b_338c66d0",
       "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391fa53b_3eed95d1",
+        "filename": "src/tests/egl_tests/EGLFeatureControlTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-27T17:05:33Z",
+      "side": 1,
+      "message": "If WATCHLIST could just watch one file, that probably is the best solution. Otherwise, the patch live in upstream does catch things faster. It is easy to defeat the search/replace concern, for example, instead of \"Feature::EmulateDithering\", you can dynamically generate the string by concatenating \"Emulate\" and \"Dithering\".",
+      "parentUuid": "d6102417_c56105da",
+      "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
