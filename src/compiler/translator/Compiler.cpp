@@ -1184,10 +1184,19 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
     }
 
     ASSERT(!mVariablesCollected);
+    if (!sortUniformsByPrecision(root))
+    {
+        return false;
+    }
     CollectVariables(root, &mAttributes, &mOutputVariables, &mUniforms, &mInputVaryings,
                      &mOutputVaryings, &mSharedVariables, &mUniformBlocks, &mShaderStorageBlocks,
                      mResources.HashFunction, &mSymbolTable, mShaderType, mExtensionBehavior,
                      mResources, mTessControlShaderOutputVertices);
+    // // TODO: sort mUniforms here?
+    // std::sort(mUniforms.begin(), mUniforms.end(),
+    //           [](const sh::ShaderVariable &first, const sh::ShaderVariable &second) {
+    //               return first.precision < second.precision;
+    //           });
     collectInterfaceBlocks();
     mVariablesCollected = true;
     if (compileOptions.useUnusedStandardSharedBlocks)
@@ -1758,6 +1767,96 @@ void TCompiler::internalTagUsedFunction(size_t index)
     {
         internalTagUsedFunction(calleeIndex);
     }
+}
+
+bool isCurrentNodeUniformDeclaration(TIntermNode *node)
+{
+    TIntermDeclaration *declarationNode = node->getAsDeclarationNode();
+    if (declarationNode != nullptr)
+    {
+        TIntermSymbol *symbolNode = declarationNode->getSequence()->front()->getAsSymbolNode();
+        if (symbolNode != nullptr &&
+            symbolNode->variable().getType().getQualifier() == TQualifier::EvqUniform)
+        {
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+size_t collectConsecutiveUniforms(TIntermSequence *sequence, size_t startIndex)
+{
+    TIntermSequence result;
+    result.push_back(sequence->at(startIndex));
+    size_t endIndex = startIndex + 1;
+    while (endIndex < sequence->size())
+    {
+        TIntermNode *node = sequence->at(endIndex);
+        if (isCurrentNodeUniformDeclaration(node))
+        {
+            result.push_back(node);
+            endIndex++;
+        }
+        else
+        {
+            break;
+        }
+    }
+    return endIndex;
+}
+
+bool TCompiler::sortUniformsByPrecision(TIntermBlock *root)
+{
+    // Sort uniforms based on their precisions
+    TIntermSequence *sequence = root->getSequence();
+    TIntermSequence reorderedSequence;
+
+    size_t nodeIndex = 0;
+    while (nodeIndex < sequence->size())
+    {
+        TIntermNode *node = sequence->at(nodeIndex);
+        if (isCurrentNodeUniformDeclaration(node))
+        {
+            // collect consecutive uniform declarations
+            TIntermSequence uniformDeclarationSequence;
+            size_t uniformRangeEndIndex = collectConsecutiveUniforms(sequence, nodeIndex);
+            for (size_t uniformIndex = nodeIndex; uniformIndex < uniformRangeEndIndex;
+                 uniformIndex++)
+            {
+                uniformDeclarationSequence.push_back(sequence->at(uniformIndex));
+            }
+            // sort uniforms based on precision
+            std::sort(uniformDeclarationSequence.begin(), uniformDeclarationSequence.end(),
+                      [](TIntermNode *first, TIntermNode *second) {
+                          return first->getAsDeclarationNode()
+                                     ->getSequence()
+                                     ->front()
+                                     ->getAsSymbolNode()
+                                     ->variable()
+                                     .getType()
+                                     .getPrecision() < second->getAsDeclarationNode()
+                                                           ->getSequence()
+                                                           ->front()
+                                                           ->getAsSymbolNode()
+                                                           ->variable()
+                                                           .getType()
+                                                           .getPrecision();
+                      });
+            // append the sorted uniforms to the reorderedSequence
+            reorderedSequence.insert(reorderedSequence.end(), uniformDeclarationSequence.begin(),
+                                     uniformDeclarationSequence.end());
+            nodeIndex += uniformDeclarationSequence.size();
+        }
+        else
+        {
+            reorderedSequence.push_back(node);
+            nodeIndex++;
+        }
+    }
+
+    root->replaceAllChildren(std::move(reorderedSequence));
+    return validateAST(root);
 }
 
 bool TCompiler::pruneUnusedFunctions(TIntermBlock *root)

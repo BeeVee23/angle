@@ -1215,6 +1215,72 @@ void main() {
     glDeleteProgram(program);
 }
 
+// Test that we can store uniforms in less space for uniforms declared with mediump or lower.
+TEST_P(SimpleUniformUsageTestES3, PackUniformFP16Test)
+{
+    constexpr char kFragShader[] = R"(#version 300 es
+precision mediump float;
+uniform vec4 pc0_m[1];
+uniform highp vec4 pc0_h[5];
+uniform vec4 pc1_m[5];
+uniform highp vec4 pc1_h[8];
+uniform vec4 pc2_m[5];
+uniform highp vec4 pc2_h[5];
+
+out vec4 fragColor;
+void main() {
+  float component1 = pc0_m[0].x;
+  float component2 = pc0_h[0].x;
+  float component3 = pc1_m[0].x;
+  float component4 = pc1_h[0].x;
+  float component5 = pc2_m[0].x;
+  float component6 = pc2_h[0].x;
+
+
+  fragColor = vec4(component1+component2, component3+component4, component5+component6, 1.0);
+})";
+
+    GLuint program = CompileProgram(essl3_shaders::vs::Simple(), kFragShader);
+    ASSERT_NE(program, 0u);
+    glUseProgram(program);
+
+    GLint uniformPC0Mediump0Location = glGetUniformLocation(program, "pc0_m[0]");
+    ASSERT_NE(uniformPC0Mediump0Location, -1);
+    GLint uniformPC0Highp0Location = glGetUniformLocation(program, "pc0_h[0]");
+    ASSERT_NE(uniformPC0Highp0Location, -1);
+    GLint uniformPC1Mediump0Location = glGetUniformLocation(program, "pc1_m[0]");
+    ASSERT_NE(uniformPC1Mediump0Location, -1);
+    GLint uniformPC1Highp0Location = glGetUniformLocation(program, "pc1_h[0]");
+    ASSERT_NE(uniformPC1Highp0Location, -1);
+    GLint uniformPC2Mediump0Location = glGetUniformLocation(program, "pc2_m[0]");
+    ASSERT_NE(uniformPC2Mediump0Location, -1);
+    GLint uniformPC2Highp0Location = glGetUniformLocation(program, "pc2_h[0]");
+    ASSERT_NE(uniformPC2Highp0Location, -1);
+
+    GLfloat uniformPC0Mediump0[4] = {0.5, 0.0, 0.0, 0.5};
+    GLfloat uniformPC0Highp0[4]   = {0.5, 0.0, 0.0, 0.5};
+    GLfloat uniformPC1Mediump0[4] = {0.5, 0.0, 0.0, 0.0};
+    GLfloat uniformPC1Highp0[4]   = {0.5, 0.0, 0.0, 0.0};
+    GLfloat uniformPC2Mediump0[4] = {0.5, 0.0, 0.0, 0.0};
+    GLfloat uniformPC2Highp0[4]   = {0.5, 0.0, 0.0, 0.0};
+
+    glUniform4fv(uniformPC0Mediump0Location, 1, uniformPC0Mediump0);
+    glUniform4fv(uniformPC0Highp0Location, 1, uniformPC0Highp0);
+    glUniform4fv(uniformPC1Mediump0Location, 1, uniformPC1Mediump0);
+    glUniform4fv(uniformPC1Highp0Location, 1, uniformPC1Highp0);
+    glUniform4fv(uniformPC2Mediump0Location, 1, uniformPC2Mediump0);
+    glUniform4fv(uniformPC2Highp0Location, 1, uniformPC2Highp0);
+
+    glClearColor(1.0, 0.0, 0.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+
+    glDeleteProgram(program);
+}
+
 class UniformTest : public ANGLETest<>
 {
   protected:
