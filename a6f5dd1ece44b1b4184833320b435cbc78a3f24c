@@ -88,6 +88,24 @@
       "parentUuid": "6a7a6143_df6c8882",
       "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "621d571b_338c66d0",
+        "filename": "src/tests/egl_tests/EGLFeatureControlTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1377582
+      },
+      "writtenOn": "2025-05-27T16:59:27Z",
+      "side": 1,
+      "message": "I think this is more of a question of governance. I am wondering if it is bad if a change breaks the downstream later, and the downstream asks for a revert in the upstream. If we are Ok with such reverting, I think we are good to not document anything in the upstream that some features need special care.",
+      "parentUuid": "d6102417_c56105da",
+      "revId": "a6f5dd1ece44b1b4184833320b435cbc78a3f24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
