@@ -186,6 +186,122 @@ void DumpFuzzerCase(char const *const *shaderStrings,
     fclose(f);
 }
 #endif  // defined(ANGLE_FUZZER_CORPUS_OUTPUT_DIR)
+
+// Helper function to check if the TIntermNode is a uniform type declaration
+bool isCurrentNodeUniformDeclaration(TIntermNode *node)
+{
+    TIntermDeclaration *declarationNode = node->getAsDeclarationNode();
+    if (declarationNode != nullptr)
+    {
+        TIntermSymbol *symbolNode = declarationNode->getSequence()->front()->getAsSymbolNode();
+        if (symbolNode != nullptr &&
+            symbolNode->variable().getType().getQualifier() == TQualifier::EvqUniform)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Helper function to get the range of consecutive uniform type declarations with the
+// TintermSequence. The range starts at startIndex.
+gl::RangeUI collectConsecutiveUniformsIndexRange(const TIntermSequence *sequence,
+                                                 const size_t startIndex)
+{
+    size_t endIndex = startIndex + 1;
+    while (endIndex < sequence->size())
+    {
+        TIntermNode *node = sequence->at(endIndex);
+        if (isCurrentNodeUniformDeclaration(node))
+        {
+            endIndex++;
+        }
+        else
+        {
+            break;
+        }
+    }
+    return gl::RangeUI(static_cast<unsigned int>(startIndex),
+                       static_cast<unsigned int>(endIndex - 1));
+}
+
+struct UniformSortComparator
+{
+    bool operator()(TIntermNode *first, TIntermNode *second)
+    {
+        const TType &firstType = first->getAsDeclarationNode()
+                                     ->getSequence()
+                                     ->front()
+                                     ->getAsSymbolNode()
+                                     ->variable()
+                                     .getType();
+        const TType &secondType = second->getAsDeclarationNode()
+                                      ->getSequence()
+                                      ->front()
+                                      ->getAsSymbolNode()
+                                      ->variable()
+                                      .getType();
+        // First, sort by precision: move the mediump and lowp uniforms to the front.
+        if (firstType.getPrecision() == TPrecision::EbpHigh &&
+            secondType.getPrecision() != TPrecision::EbpHigh)
+        {
+            return false;
+        }
+        // We don't sort highp uniforms. If the item at the back is highp, we don't need further
+        // sort.
+        if (secondType.getPrecision() == TPrecision::EbpHigh)
+        {
+            return true;
+        }
+        // If both uniforms are mediump or lowp, we further sort them based on a list of criteria
+        ASSERT(firstType.getPrecision() != TPrecision::EbpHigh &&
+               secondType.getPrecision() != TPrecision::EbpHigh);
+        // Second, sort by arrayness. Non-array element goes in front
+        if (firstType.isArray() != secondType.isArray())
+        {
+            return !firstType.isArray();
+        }
+        // Third, sort by whether the uniform is a struct. non-structs goes in front
+        if (firstType.getStruct() != nullptr && secondType.getStruct() == nullptr)
+        {
+            return false;
+        }
+        // If both are struct, place the one that has specifier in the front
+        if (firstType.getStruct() != nullptr && secondType.getStruct() != nullptr)
+        {
+            return firstType.isStructSpecifier();
+        }
+        // Fourth, Matrix goes to back
+        if (firstType.isMatrix() != secondType.isMatrix())
+        {
+            return !firstType.isMatrix();
+        }
+        // if both are matrix, sort by matrix size
+        if (firstType.isMatrix() == secondType.isMatrix() && firstType.isMatrix())
+        {
+            if (firstType.getCols() != secondType.getCols())
+            {
+                return firstType.getCols() < secondType.getCols();
+            }
+            else
+            {
+                return firstType.getRows() < secondType.getRows();
+            }
+        }
+        // Fifth Vector goes to back
+        if (firstType.isVector() != secondType.isVector())
+        {
+            return !firstType.isVector();
+        }
+        // if both are vectors, sort by vector size
+        if (firstType.isVector() == secondType.isVector() && firstType.isVector())
+        {
+            return firstType.getNominalSize() < secondType.getNominalSize();
+        }
+        return true;
+    }
+};
+
 }  // anonymous namespace
 
 bool IsGLSL130OrNewer(ShShaderOutput output)
@@ -1184,6 +1300,10 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
     }
 
     ASSERT(!mVariablesCollected);
+    if (!sortUniforms(root))
+    {
+        return false;
+    }
     CollectVariables(root, &mAttributes, &mOutputVariables, &mUniforms, &mInputVaryings,
                      &mOutputVaryings, &mSharedVariables, &mUniformBlocks, &mShaderStorageBlocks,
                      mResources.HashFunction, &mSymbolTable, mShaderType, mExtensionBehavior,
@@ -1758,6 +1878,46 @@ void TCompiler::internalTagUsedFunction(size_t index)
     {
         internalTagUsedFunction(calleeIndex);
     }
+}
+
+bool TCompiler::sortUniforms(TIntermBlock *root)
+{
+    // Sort uniforms based on their precisions
+    TIntermSequence *sequence = root->getSequence();
+    TIntermSequence reorderedSequence;
+
+    size_t nodeIndex = 0;
+    while (nodeIndex < sequence->size())
+    {
+        TIntermNode *node = sequence->at(nodeIndex);
+        if (isCurrentNodeUniformDeclaration(node))
+        {
+            // collect consecutive uniform declarations
+            TIntermSequence uniformDeclarationSequence;
+            const gl::RangeUI uniformIndexRange =
+                collectConsecutiveUniformsIndexRange(sequence, nodeIndex);
+            for (size_t uniformIndex = uniformIndexRange.low();
+                 uniformIndex <= uniformIndexRange.high(); uniformIndex++)
+            {
+                uniformDeclarationSequence.push_back(sequence->at(uniformIndex));
+            }
+            // sort uniforms
+            std::stable_sort(uniformDeclarationSequence.begin(), uniformDeclarationSequence.end(),
+                             UniformSortComparator());
+            // append the sorted uniforms to the reorderedSequence
+            reorderedSequence.insert(reorderedSequence.end(), uniformDeclarationSequence.begin(),
+                                     uniformDeclarationSequence.end());
+            nodeIndex = uniformIndexRange.high() + 1;
+        }
+        else
+        {
+            reorderedSequence.push_back(node);
+            nodeIndex++;
+        }
+    }
+
+    root->replaceAllChildren(std::move(reorderedSequence));
+    return validateAST(root);
 }
 
 bool TCompiler::pruneUnusedFunctions(TIntermBlock *root)
