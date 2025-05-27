@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87a45eaf_e7decf7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-05-27T03:08:50Z",
+      "side": 1,
+      "message": "GL_RGB,  GL_UNSIGNED_SHORT_565 -\u003e GL_UNSIGNED_BYTE, this convert is required by GLES spec3.2 table 8.3.",
+      "parentUuid": "0181d74d_74c343ec",
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e10e9aee_51ed34fa",
         "filename": "src/image_util/loadimage.cpp",
         "patchSetId": 3
@@ -202,6 +220,30 @@
       "side": 1,
       "message": "If internal format use RGB10_A2, the next glTexSubImage2D() will return invalid operation here, and seems all GPU platforms can support this combination, can we keep it?",
       "parentUuid": "061d5c9c_8ab067cd",
+      "range": {
+        "startLine": 16010,
+        "startChar": 0,
+        "endLine": 16011,
+        "endChar": 62
+      },
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4ae796_67a2bb66",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 16011,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-05-27T03:08:50Z",
+      "side": 1,
+      "message": "According to https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_type_2_10_10_10_REV.txt,   need support  \"RGBA      RGBA      UNSIGNED_INT_2_10_10_10_REV_EXT\".",
+      "parentUuid": "a33dd53c_2de76580",
       "range": {
         "startLine": 16010,
         "startChar": 0,
