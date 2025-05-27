@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8397758a_ac9737db",
+        "filename": "src/gpu_info_util/SystemInfo.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-05-27T23:38:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure I\u0027m familiar with the business context.  Requesting help from Cody.",
+      "parentUuid": "8f28a336_26f519f6",
+      "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf7954b9_14ba2c88",
