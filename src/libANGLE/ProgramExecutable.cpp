@@ -1945,6 +1945,12 @@ void ProgramExecutable::linkSamplerAndImageBindings(GLuint *combinedImageUniform
 
     // Whatever is left constitutes the default uniforms.
     mPod.defaultUniformRange = RangeUI(0, low);
+    // // TODO sort the default uniforms by precision here??
+    // // Incorrect. Sorting it here doesn't change the spirv
+    // std::sort(mUniforms.begin(), mUniforms.begin() + low,
+    //             [](const LinkedUniform &first, const LinkedUniform &second) {
+    //                 return first.pod.precision < second.pod.precision;
+    //             });
 }
 
 bool ProgramExecutable::linkAtomicCounterBuffers(const Caps &caps)
