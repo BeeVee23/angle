@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83480447_23bcf932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-05-27T07:46:17Z",
+      "side": 1,
+      "message": "The table have lines:\n\nFormat  Type                  Bytes  InternalFormat\nRGB     UNSIGNED_BYTE           3       RGB\nRGB     UNSIGNED_SHORT_5_6_5    2       RGB\n\nSo we should support both side convention.",
+      "parentUuid": "431280be_49deaf67",
+      "revId": "da807ac80119ec9a4138309f5fe265270f605821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e10e9aee_51ed34fa",
         "filename": "src/image_util/loadimage.cpp",
         "patchSetId": 3
