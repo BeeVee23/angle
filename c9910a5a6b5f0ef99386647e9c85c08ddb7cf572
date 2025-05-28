@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bffe305_f865a460",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-28T17:21:20Z",
+      "side": 1,
+      "message": "It was a bug missed in previous refactor, only gets hit in an error case (rarely).",
+      "parentUuid": "e7089c2c_d1ed6bb8",
+      "revId": "c9910a5a6b5f0ef99386647e9c85c08ddb7cf572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "757c06ba_8cdf1945",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-15T20:04:05Z",
       "side": 1,
       "message": "can we add a comment here stating why we are skipping `mType\u003d-1`, or clarifying what does `mType\u003d-1` mean?",
+      "revId": "c9910a5a6b5f0ef99386647e9c85c08ddb7cf572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c263691_05bf41df",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-28T17:21:20Z",
+      "side": 1,
+      "message": "It means Unknown source:\n```\npublic static final int TYPE_UNKNOWN \u003d TemperatureType.UNKNOWN;\n```\nhttps://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/core/java/android/os/Temperature.java;l\u003d95\n\nIt doesn\u0027t seem to be happening today, maybe it was an early bug on the device I\u0027m testing.  I had to skip it because the value was high and wouldn\u0027t drop, causing the script to wait forever.  Dropping for now since there are many unknown sources.",
+      "parentUuid": "757c06ba_8cdf1945",
       "revId": "c9910a5a6b5f0ef99386647e9c85c08ddb7cf572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
