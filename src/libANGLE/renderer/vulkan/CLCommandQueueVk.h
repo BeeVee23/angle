@@ -15,6 +15,7 @@
 #include "common/PackedCLEnums_autogen.h"
 #include "common/hash_containers.h"
 
+#include "libANGLE/CLBuffer.h"
 #include "libANGLE/renderer/vulkan/CLContextVk.h"
 #include "libANGLE/renderer/vulkan/CLEventVk.h"
 #include "libANGLE/renderer/vulkan/CLKernelVk.h"
@@ -56,32 +57,105 @@ class CLCommandQueueVk;
 
 namespace
 {
-
-struct HostTransferConfig
+template <typename T>
+class HostTransferConfig
 {
-    HostTransferConfig()
-        : srcRect(cl::Offset{}, cl::Extents{}, 0, 0, 0), dstRect(cl::Offset{}, cl::Extents{}, 0, 0)
-    {}
+  public:
+    // HostTransferConfig is only relevant for certain commands that has host ptr involved, its
+    // state is only setup for those cases.
+    HostTransferConfig(cl_command_type type, size_t size, size_t offset, T *ptr)
+        : type(type),
+          size(size),
+          offset(offset),
+          hostPtr(ptr),
+          bufferRect(cl::Offset{}, cl::Extents{}, 0, 0, 0),
+          hostRect(cl::Offset{}, cl::Extents{}, 0, 0, 0)
+    {
+        ASSERT(type == CL_COMMAND_READ_BUFFER || type == CL_COMMAND_WRITE_BUFFER);
+    }
+    HostTransferConfig(cl_command_type type,
+                       size_t size,
+                       T *ptr,
+                       cl::BufferRect bufferRect,
+                       cl::BufferRect hostRect)
+        : type(type), size(size), hostPtr(ptr), bufferRect(bufferRect), hostRect(hostRect)
+    {
+        ASSERT(type == CL_COMMAND_READ_BUFFER_RECT || type == CL_COMMAND_WRITE_BUFFER_RECT);
+    }
+    HostTransferConfig(cl_command_type type,
+                       size_t size,
+                       size_t offset,
+                       T *pattern,
+                       size_t patternSize)
+        : type(type),
+          size(size),
+          offset(offset),
+          hostPtr(pattern),
+          patternSize(patternSize),
+          bufferRect(cl::Offset{}, cl::Extents{}, 0, 0, 0),
+          hostRect(cl::Offset{}, cl::Extents{}, 0, 0, 0)
+    {
+        ASSERT(type == CL_COMMAND_FILL_BUFFER);
+    }
+    HostTransferConfig(cl_command_type type,
+                       size_t size,
+                       void *ptr,
+                       size_t rowPitch,
+                       size_t slicePitch,
+                       size_t elementSize,
+                       cl::MemOffsets origin,
+                       cl::Coordinate region)
+        : type(type),
+          size(size),
+          hostPtr(ptr),
+          rowPitch(rowPitch),
+          slicePitch(slicePitch),
+          elementSize(elementSize),
+          origin(origin),
+          region(region),
+          bufferRect(cl::Offset{}, cl::Extents{}, 0, 0, 0),
+          hostRect(cl::Offset{}, cl::Extents{}, 0, 0, 0)
+    {
+        ASSERT(type == CL_COMMAND_READ_IMAGE);
+    }
+
+    cl_command_type getType() const { return type; }
+    size_t getSize() const { return size; }
+    size_t getOffset() const { return offset; }
+    T *getHostPtr() const { return hostPtr; }
+    size_t getPatternSize() const { return patternSize; }
+    size_t getRowPitch() const { return rowPitch; }
+    size_t getSlicePitch() const { return slicePitch; }
+    size_t getElementSize() const { return elementSize; }
+    const cl::MemOffsets &getMemOffsets() const { return origin; }
+    const cl::Coordinate &getRegion() const { return region; }
+    const cl::BufferRect &getBufferRect() const { return bufferRect; }
+    const cl::BufferRect &getHostRect() const { return hostRect; }
+
+  private:
     cl_command_type type{0};
     size_t size            = 0;
     size_t offset          = 0;
-    void *dstHostPtr       = nullptr;
 
-    // Source host pointer that can contain data/pattern/etc
-    const void *srcHostPtr = nullptr;
+    T *hostPtr = nullptr;
 
     size_t patternSize     = 0;
     size_t rowPitch        = 0;
     size_t slicePitch      = 0;
     size_t elementSize     = 0;
-    cl::MemOffsets origin;
-    cl::Coordinate region;
-    cl::BufferRect srcRect;
-    cl::BufferRect dstRect;
+    cl::MemOffsets origin  = cl::kMemOffsetsZero;
+    cl::Coordinate region  = cl::kCoordinateZero;
+    cl::BufferRect bufferRect;
+    cl::BufferRect hostRect;
 };
+
+// We use HostTransferConfig for enqueing a staged op for read/write operations to/from host
+// pointers. As such we set up two instances one as const void and other as void.
+using HostWriteTransferConfig = HostTransferConfig<const void>;
+using HostReadTransferConfig  = HostTransferConfig<void>;
 struct HostTransferEntry
 {
-    HostTransferConfig transferConfig;
+    std::variant<HostReadTransferConfig, HostWriteTransferConfig> transferConfig;
     cl::MemoryPtr transferBufferHandle;
 };
 using HostTransferEntries = std::vector<HostTransferEntry>;
@@ -426,8 +500,10 @@ class CLCommandQueueVk : public CLCommandQueueImpl
     const angle::HashMap<uint32_t, ClspvPrintfInfo> *mPrintfInfos;
 
     // Host buffer transferring routines
-    angle::Result addToHostTransferList(CLBufferVk *srcBuffer, HostTransferConfig transferEntry);
-    angle::Result addToHostTransferList(CLImageVk *srcImage, HostTransferConfig transferEntry);
+    template <class T>
+    angle::Result addToHostTransferList(CLBufferVk *srcBuffer, HostTransferConfig<T> transferEntry);
+    template <class T>
+    angle::Result addToHostTransferList(CLImageVk *srcImage, HostTransferConfig<T> transferEntry);
 
     DispatchWorkThread mFinishHandler;
 };
