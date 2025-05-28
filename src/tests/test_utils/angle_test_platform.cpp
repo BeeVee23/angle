@@ -97,6 +97,15 @@ bool IsRelease()
 
 bool EnsureGLExtensionEnabled(const std::string &extName)
 {
+    // Nothing to do if the extension is already enabled.
+    if (IsGLExtensionEnabled(extName))
+    {
+        return true;
+    }
+
+    // Otherwise, try to enable it by interacting with ANGLE directly. This will not work when
+    // testing EGL libraries that don't expose ANGLE extensions. Further, these extensions should
+    // actually be toggled using ANGLE features.
     if (IsGLExtensionEnabled("GL_ANGLE_request_extension") && IsGLExtensionRequestable(extName))
     {
         glRequestExtensionANGLE(extName.c_str());
