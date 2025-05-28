@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2abccabc_7b6f3740",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-28T03:23:48Z",
+      "side": 1,
+      "message": "There was an issue with external developers (or Googlers with non corp machine). Their remote execution was disabled unexpectedly. Do Angle external developers use RBE?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "26186e0781369975e0bd0533e9b30632ed2516f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "75c2e268_5e3cc177",
