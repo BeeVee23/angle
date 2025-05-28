@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fee2b14_27608652",
+        "filename": "src/libANGLE/renderer/driver_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1584784
+      },
+      "writtenOn": "2025-05-28T13:53:08Z",
+      "side": 1,
+      "message": "32-bit deviceID value from Vulkan doesn\u0027t have to be globally unique and should always be used together with a vendorID to identify the device.\n\nI think the code here can be updated to always combine them into a single 64bit value, and replace calls like `return IsQualcomm(vendorId) \u0026\u0026 deviceId \u003d\u003d ANDROID_DEVICE_ID_GALAXYA23;` with something like `GetUniqueDeviceID(vendorId, deviceId) \u003d\u003d ANDROID_DEVICE_ID_QC_GALAXYA23`, where `ANDROID_DEVICE_ID_QC_GALAXYA23 \u003d GetUniqueDeviceID(VENDOR_ID_QUALCOMM, 0x6010901)`. Then `0x0` can be used for unknown devices. Noticed that for QC devices, it may need 2 IDs for DXGI vendor cases on Windows. \n\nDon\u0027t know if `AndroidDeviceID` is used in any APIs or externally, but if you\u0027re happy with such a change I can add it into this CL or upload a new one. @cnorthrop@google.com, would that be better or should I just add 0xFFFFFFFF?",
+      "parentUuid": "cf7954b9_14ba2c88",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfd967ca_f968a9c7",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 6
@@ -142,6 +166,30 @@
           ]
         }
       ],
+      "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e9fdb6_4f6accbb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 4962,
+      "author": {
+        "id": 1584784
+      },
+      "writtenOn": "2025-05-28T13:53:08Z",
+      "side": 1,
+      "message": "Sure, just wanted to be explicit on the cases where the driver type is used to modify testing related behavior, to make things easier to read.",
+      "parentUuid": "bfd967ca_f968a9c7",
+      "range": {
+        "startLine": 4962,
+        "startChar": 15,
+        "endLine": 4962,
+        "endChar": 30
+      },
       "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
