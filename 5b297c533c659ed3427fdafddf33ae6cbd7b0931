@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2fba61d_012aab68",
+        "filename": "src/libANGLE/renderer/driver_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-28T19:35:16Z",
+      "side": 1,
+      "message": "I\u0027d say let\u0027s keep the exist call flow since it is easy to read and we\u0027re used to it.  I don\u0027t have strong feelings on `ANDROID_DEVICE_ID_UNKNOWN`.  For all I know `0xFFFFFFFF` is a legit deviceID too!  I think you can land this as is.",
+      "parentUuid": "4fee2b14_27608652",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfd967ca_f968a9c7",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 6
