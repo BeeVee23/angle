@@ -196,6 +196,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "41c18107_c29baa0d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 4962,
+      "author": {
+        "id": 1584784
+      },
+      "writtenOn": "2025-05-28T13:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32e9fdb6_4f6accbb",
+      "range": {
+        "startLine": 4962,
+        "startChar": 15,
+        "endLine": 4962,
+        "endChar": 30
+      },
+      "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1261c0e5_4ca7bb7e",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 6
