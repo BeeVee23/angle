@@ -16,6 +16,29 @@
       "message": "Test passes now after my fix landed :)",
       "revId": "7e67b2ca0ddda606fa93bdb7738ef7597db2958e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b17d0da_0f919bb8",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 20848,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-05-28T13:59:50Z",
+      "side": 1,
+      "message": "Since the test can now run on ES 3.1 + ext, please change this to `GLSLTest_ES31` and replace `glPatchParameteri` with `glPatchParameteriEXT`.\n\nAfter such a change, the `GLSLTest_ES32` class won\u0027t be needed.",
+      "range": {
+        "startLine": 20848,
+        "startChar": 7,
+        "endLine": 20848,
+        "endChar": 20
+      },
+      "revId": "7e67b2ca0ddda606fa93bdb7738ef7597db2958e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
