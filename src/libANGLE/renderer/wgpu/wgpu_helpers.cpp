@@ -8,6 +8,8 @@
 
 #include <algorithm>
 
+#include "common/PackedGLEnums_autogen.h"
+#include "dawn/dawn_proc_table.h"
 #include "libANGLE/formatutils.h"
 #include "libANGLE/renderer/wgpu/ContextWgpu.h"
 #include "libANGLE/renderer/wgpu/DisplayWgpu.h"
@@ -149,6 +151,13 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
                 dst.mipLevel            = wgpuLevel.get();
                 WGPUExtent3D copyExtent = getLevelSize(wgpuLevel);
 
+                // TODO(anglebug.com/389145696): copyExtent just always copies to the whole level?
+                // What about smaller regions?
+                dst.origin = WGPUOrigin3D{0, 0, srcUpdate.layerIndex};
+                // Updating multiple layers at once not currently supported.
+                ASSERT(srcUpdate.layerCount == 1);
+                copyExtent.depthOrArrayLayers = srcUpdate.layerCount;
+
                 ANGLE_TRY(contextWgpu->flush(webgpu::RenderPassClosureReason::CopyBufferToTexture));
                 contextWgpu->ensureCommandEncoderCreated();
                 CommandEncoderHandle encoder = contextWgpu->getCurrentCommandEncoder();
@@ -265,9 +274,13 @@ angle::Result ImageHelper::stageTextureUpload(ContextWgpu *contextWgpu,
     WGPUTexelCopyBufferLayout textureDataLayout = WGPU_TEXEL_COPY_BUFFER_LAYOUT_INIT;
     textureDataLayout.bytesPerRow             = outputRowPitch;
     textureDataLayout.rowsPerImage            = outputDepthPitch;
+
+    GLint layerIndex = index.hasLayer() ? index.getLayerIndex() : 0;
+
     appendSubresourceUpdate(
-        levelGL, SubresourceUpdate(UpdateSource::Texture, levelGL, bufferHelper.getBuffer(),
-                                   textureDataLayout));
+        levelGL,
+        SubresourceUpdate(UpdateSource::Texture, levelGL, layerIndex, index.getLayerCount(),
+                          bufferHelper.getBuffer(), textureDataLayout));
     return angle::Result::Continue;
 }
 
@@ -278,6 +291,28 @@ void ImageHelper::stageClear(gl::LevelIndex targetLevel,
 {
     appendSubresourceUpdate(targetLevel, SubresourceUpdate(UpdateSource::Clear, targetLevel,
                                                            clearValues, hasDepth, hasStencil));
+}
+
+void ImageHelper::removeSingleSubresourceStagedUpdates(gl::LevelIndex levelToRemove,
+                                                       uint32_t layerIndex,
+                                                       uint32_t layerCount)
+{
+    std::vector<SubresourceUpdate> *updatesToClear = getLevelUpdates(levelToRemove);
+    if (!updatesToClear || updatesToClear->size() == 0)
+    {
+        return;
+    }
+
+    for (ssize_t index = updatesToClear->size() - 1; index >= 0; index--)
+    {
+        // TODO Vulkan only clears the subresource update if it exactly matches the layer range,
+        // is that really correct? Why aren't partial matches cleared?
+        if ((*updatesToClear)[index].layerIndex == layerIndex &&
+            (*updatesToClear)[index].layerCount == layerCount)
+        {
+            updatesToClear->erase(updatesToClear->begin() + index);
+        }
+    }
 }
 
 void ImageHelper::removeStagedUpdates(gl::LevelIndex levelToRemove)
