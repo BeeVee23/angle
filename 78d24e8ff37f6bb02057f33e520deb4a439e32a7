@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "78d24e8ff37f6bb02057f33e520deb4a439e32a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a8ffab_459b3f96",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 6717,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-28T19:52:27Z",
+      "side": 1,
+      "message": "I think you still need bufferRead call here, just like https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_cache_utils.cpp;l\u003d6534;drc\u003d04f1f437aaefbd3bb4e0cdb5911c1ea1e3eb3557;bpv\u003d1;bpt\u003d1.\n```\n        commandBufferHelper-\u003ebufferRead(context, VK_ACCESS_UNIFORM_READ_BIT, block.activeShaders(),\n                                        \u0026bufferHelper);\n```\nMaybe we missing a test, or My understanding missing something:\n Between these two draw calls:\n```\n    glBindBufferRange(GL_UNIFORM_BUFFER, 0, mUniformBuffer, 0, vec4Size);\n    drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);\n\n    glBindBufferRange(GL_UNIFORM_BUFFER, 0, mUniformBuffer, stride, vec4Size);\n    drawQuad(mProgram, essl3_shaders::PositionAttrib(), 0.5f);\n```\nInsert a glCopyBuffer or glBufferSubData, something that will write to buffer using GPU (so that a barrier will be required), but not result in InternalMemoryAllocationChanged message. I think either the message maybe missing or  message is generated but nothing is changed and you get down the fast path and did not call bufferRead, so a barrier is missing.",
+      "range": {
+        "startLine": 6717,
+        "startChar": 0,
+        "endLine": 6717,
+        "endChar": 57
+      },
+      "revId": "78d24e8ff37f6bb02057f33e520deb4a439e32a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
