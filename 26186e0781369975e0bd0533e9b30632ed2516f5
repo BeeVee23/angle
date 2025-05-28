@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c437e640_1484574c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-05-28T04:30:20Z",
+      "side": 1,
+      "message": "Ok, no issue with Angle, then.",
+      "parentUuid": "2b227fad_70bb5a2e",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "26186e0781369975e0bd0533e9b30632ed2516f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "75c2e268_5e3cc177",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
