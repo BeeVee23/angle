@@ -122,12 +122,28 @@ bool IsEGLDisplayExtensionEnabled(EGLDisplay display, const std::string &extName
 
 bool IsGLExtensionEnabled(const std::string &extName)
 {
-    return CheckExtensionExists(reinterpret_cast<const char *>(glGetString(GL_EXTENSIONS)),
-                                extName);
+    // ANGLETestBase::ANGLETestSetUp() may indicate the test should be skipped and return before
+    // initializing the context and calling eglMakeCurrent(). The test itself doesn't know
+    // ANGLETestSetUp() didn't complete and the context was not initialized, and may still
+    // check/enable an extension before returning.
+    const GLubyte *allExtensions = glGetString(GL_EXTENSIONS);
+    if (allExtensions == nullptr)
+    {
+        return false;
+    }
+    return CheckExtensionExists(reinterpret_cast<const char *>(allExtensions), extName);
 }
 
 bool IsGLExtensionRequestable(const std::string &extName)
 {
-    return CheckExtensionExists(
-        reinterpret_cast<const char *>(glGetString(GL_REQUESTABLE_EXTENSIONS_ANGLE)), extName);
+    // ANGLETestBase::ANGLETestSetUp() may indicate the test should be skipped and return before
+    // initializing the context and calling eglMakeCurrent(). The test itself doesn't know
+    // ANGLETestSetUp() didn't complete and the context was not initialized, and may still
+    // check/enable an extension before returning.
+    const GLubyte *allExtensions = glGetString(GL_REQUESTABLE_EXTENSIONS_ANGLE);
+    if (allExtensions == nullptr)
+    {
+        return false;
+    }
+    return CheckExtensionExists(reinterpret_cast<const char *>(allExtensions), extName);
 }
