@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5369800c_6b656e5e",
+        "filename": "src/gpu_info_util/SystemInfo.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-28T02:13:55Z",
+      "side": 0,
+      "message": "This is apparently unused.",
+      "range": {
+        "startLine": 145,
+        "startChar": 5,
+        "endLine": 145,
+        "endChar": 18
+      },
+      "revId": "ad18dc93681b2a0ad36056a68448f3e889c1cf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d453ab46_92ee3374",
+        "filename": "src/libANGLE/renderer/driver_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-28T02:13:55Z",
+      "side": 0,
+      "message": "Let\u0027s make this 0xFFFFFFFF at the end of the list, I suppose.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "ad18dc93681b2a0ad36056a68448f3e889c1cf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

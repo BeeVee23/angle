@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "027639fc_d70f2466",
+        "filename": "src/gpu_info_util/SystemInfo.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-28T02:13:55Z",
+      "side": 1,
+      "message": "Errr... really?  0x0 is the deviceID?  That\u0027s really easy to stumble into.  It does look accurate though, so no need to hold up the CL.",
+      "parentUuid": "8397758a_ac9737db",
+      "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf7954b9_14ba2c88",
@@ -72,6 +90,80 @@
         "startChar": 36,
         "endLine": 55,
         "endChar": 39
+      },
+      "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd967ca_f968a9c7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 4962,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-28T02:13:55Z",
+      "side": 1,
+      "message": "Can we stick with just `isSoftwareRenderer`?  We have lots of test drivers.  These are just uniquely sofware only.",
+      "range": {
+        "startLine": 4962,
+        "startChar": 15,
+        "endLine": 4962,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f7a938e8_005dfb81",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+              "range": {
+                "startLine": 4962,
+                "startChar": 0,
+                "endLine": 4963,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+              "range": {
+                "startLine": 5519,
+                "startChar": 0,
+                "endLine": 5520,
+                "endChar": 0
+              },
+              "replacement": "            (isSoftwareRenderer ||\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1261c0e5_4ca7bb7e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6243,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-05-28T02:13:55Z",
+      "side": 1,
+      "message": "Interesting that we\u0027re punishing software renderers here, we should revisit this at some point.  Their performance matters.",
+      "range": {
+        "startLine": 6243,
+        "startChar": 69,
+        "endLine": 6243,
+        "endChar": 90
       },
       "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
