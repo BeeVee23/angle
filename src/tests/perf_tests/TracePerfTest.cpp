@@ -136,6 +136,7 @@ class TracePerfTest : public ANGLERenderTest
 
     bool loadTestExpectationsFromFileWithConfig(const GPUTestConfig &config,
                                                 const std::string &fileName);
+    void initializeConfigParams(GPUTestConfig::API api);
 
   private:
     struct QueryInfo
@@ -859,6 +860,31 @@ bool TracePerfTest::loadTestExpectationsFromFileWithConfig(const GPUTestConfig &
     return true;
 }
 
+void TracePerfTest::initializeConfigParams(GPUTestConfig::API api)
+{
+    // TODO: Many of these config parameters will be overridden by ANGLERenderTest::SetUp().
+
+    mConfigParams.redBits     = mParams->traceInfo.configRedBits;
+    mConfigParams.greenBits   = mParams->traceInfo.configGreenBits;
+    mConfigParams.blueBits    = mParams->traceInfo.configBlueBits;
+    mConfigParams.alphaBits   = mParams->traceInfo.configAlphaBits;
+    mConfigParams.depthBits   = mParams->traceInfo.configDepthBits;
+    mConfigParams.stencilBits = mParams->traceInfo.configStencilBits;
+
+    // The native (system) driver does not support ANGLE-specific extensions, so skip enabling them
+    // to prevent EGLWindow::createContext() failing when it detects required extensions are
+    // unavailable.
+    if (api != GPUTestConfig::kAPINative)
+    {
+        mConfigParams.webGLCompatibility    = mParams->traceInfo.isWebGLCompatibilityEnabled;
+        mConfigParams.robustResourceInit    = mParams->traceInfo.isRobustResourceInitEnabled;
+        mConfigParams.bindGeneratesResource = mParams->traceInfo.isBindGeneratesResourcesEnabled;
+        mConfigParams.clientArraysEnabled   = mParams->traceInfo.areClientArraysEnabled;
+    }
+
+    mConfigParams.colorSpace = mParams->traceInfo.drawSurfaceColorSpace;
+}
+
 TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
     : ANGLERenderTest("TracePerf", *params.get(), "ms"),
       mParams(std::move(params)),
@@ -902,6 +928,8 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
         failTest("Failed to load trace json.");
         return;
     }
+
+    initializeConfigParams(api);
 
     for (std::string extension : mParams->traceInfo.requiredExtensions)
     {

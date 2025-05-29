@@ -67,6 +67,10 @@ TEST_P(ClientArraysTest, QueryValidation)
 TEST_P(ClientArraysTest, ForbidsClientSideArrayBuffer)
 {
     const auto &vertices = GetQuadVertices();
+    GLuint vao;
+    glGenVertexArrays(1, &vao);
+    glBindVertexArray(vao);
+    // VAOs are disabled by default, so no need to call glDisableVertexAttribArray().
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 4, vertices.data());
     ASSERT_GL_ERROR(GL_INVALID_OPERATION);
 }
