@@ -193,6 +193,8 @@ TEST_P(FramebufferMultiviewTest, DefaultState)
 // the OVR_multiview2 tokens results in an INVALID_ENUM error.
 TEST_P(FramebufferMultiviewTest, NegativeFramebufferStateQueries)
 {
+    ANGLE_SKIP_TEST_IF(IsGLExtensionEnabled("GL_OVR_multiview2"));
+
     GLFramebuffer fbo;
     glBindFramebuffer(GL_FRAMEBUFFER, fbo);
 
