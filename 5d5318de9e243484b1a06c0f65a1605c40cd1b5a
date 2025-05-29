@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7d0e90_235ae417",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2066,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-29T17:54:41Z",
+      "side": 1,
+      "message": "cant do this, `vk::SharedPtr` doesn\u0027t provide the required operator override -\n```\n../../src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp(2066,52): error: invalid operands to binary expression (\u0027rx::vk::SharedPtr\u003crx::vk::DescriptorSetHelper\u003e\u0027 and \u0027std::nullptr_t\u0027)\n 2066 |         ASSERT(mDescriptorSets[descriptorSetIndex] !\u003d nullptr);\n```\n\ntweaked a bit and added the assert",
+      "parentUuid": "416f45ed_affea1df",
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8211610d_9f11b0d3",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b183403e_c09e3175",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-29T17:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8211610d_9f11b0d3",
+      "range": {
+        "startLine": 2071,
+        "startChar": 0,
+        "endLine": 2073,
+        "endChar": 52
+      },
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c1b1775_e5205cf8",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-05-29T17:45:24Z",
       "side": 1,
       "message": "used in PS1 but no longer need this, will remove",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "137ee604_e494e8a3",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-29T17:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c1b1775_e5205cf8",
       "range": {
         "startLine": 72,
         "startChar": 0,
@@ -141,6 +207,30 @@
       "writtenOn": "2025-05-29T17:45:24Z",
       "side": 1,
       "message": "used in PS1 but no longer need this, will remove",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d297d249_795b5aa6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-29T17:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6ba415_4bfa6920",
       "range": {
         "startLine": 53,
         "startChar": 4,
