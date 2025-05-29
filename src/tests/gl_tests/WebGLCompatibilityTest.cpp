@@ -65,6 +65,8 @@ class WebGLCompatibilityTest : public ANGLETest<>
         setConfigBlueBits(8);
         setConfigAlphaBits(8);
         setWebGLCompatibilityEnabled(true);
+        // The default value of CLIENT_ARRAYS_ANGLE is EGL_TRUE.
+        setExtensionsEnabled(false);
     }
 
     template <typename T>
