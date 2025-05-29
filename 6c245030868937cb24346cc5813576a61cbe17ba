@@ -22,6 +22,30 @@
       },
       "revId": "6c245030868937cb24346cc5813576a61cbe17ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef03d7f_37f7f31a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-29T05:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce2fc114_7e776d1d",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 642,
+        "endChar": 55
+      },
+      "revId": "6c245030868937cb24346cc5813576a61cbe17ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
