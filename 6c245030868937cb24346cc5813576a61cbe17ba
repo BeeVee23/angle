@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2fc114_7e776d1d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-29T03:34:56Z",
+      "side": 1,
+      "message": "Feature check is accidentally dropped:\n\n```suggestion\n    mNativeExtensions.textureCompressionAstcDecodeModeEXT \u003d\n        mNativeExtensions.textureCompressionAstcLdrKHR \u0026\u0026 getFeatures().supportsAstcDecodeMode.enabled;\n    mNativeExtensions.textureCompressionAstcDecodeModeRgb9e5EXT \u003d\n        mNativeExtensions.textureCompressionAstcLdrKHR \u0026\u0026 getFeatures().supportsAstcDecodeModeRgb9e5.enabled;\n```",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 642,
+        "endChar": 55
+      },
+      "revId": "6c245030868937cb24346cc5813576a61cbe17ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
