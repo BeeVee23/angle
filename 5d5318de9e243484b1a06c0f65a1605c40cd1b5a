@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c1b1775_e5205cf8",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-29T17:45:24Z",
+      "side": 1,
+      "message": "used in PS1 but no longer need this, will remove",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d7bd44e_01596a13",
         "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
         "patchSetId": 3
@@ -76,6 +99,53 @@
         "startChar": 8,
         "endLine": 526,
         "endChar": 26
+      },
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7f6f59_1a36937f",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-29T17:45:24Z",
+      "side": 1,
+      "message": "there are many other instances of where `DescriptorSetArray` is used like desc. layout, desc. pool and maybe OpenCL usecases as well. Not sure how many of those usecases would derive value from this bitset\n\nif you think there is enough value for all those usecases, can we do that encapsulation as a follow up change?",
+      "parentUuid": "1d7bd44e_01596a13",
+      "range": {
+        "startLine": 526,
+        "startChar": 8,
+        "endLine": 526,
+        "endChar": 26
+      },
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6ba415_4bfa6920",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-29T17:45:24Z",
+      "side": 1,
+      "message": "used in PS1 but no longer need this, will remove",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 19
       },
       "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
