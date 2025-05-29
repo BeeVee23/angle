@@ -10779,6 +10779,197 @@ TEST_P(StateChangeTestES3, SampleCoverageFramebufferSwitch)
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
 }
 
+namespace
+{
+#define NO_FLUSH 0
+#define FLUSH_AFTER_FIRST_DRAW 0b1
+#define FLUSH_AFTER_SECOND_DRAW 0b10
+
+// should_flush = 0 => no flush .
+//              = 1 => flush only after first triangle draw.
+//              = 2 => flush only after second triangle draw.
+//              = 3 => flush after both triangle draws
+void RenderFullscreenQuadWithTwoTriangles(GLint positionAttribLoc,
+                                          GLint colorAttribLoc,
+                                          const angle::GLColor &color,
+                                          int should_flush)
+{
+    // Vertex data for two triangles:
+    // Triangle 1: v0, v1 (bottom left), v2
+    // Triangle 2: v3 (=v0), v4 (=v2), v5 (top right)
+    std::vector<GLfloat> vertexPositionsVec4 = {
+        -1.0f, 1.0f, 0.0f, 1.0f, -1.0f, -1.0f, 0.0f, 1.0f, 1.0f, -1.0f, 0.0f, 1.0f,
+        -1.0f, 1.0f, 0.0f, 1.0f, 1.0f,  -1.0f, 0.0f, 1.0f, 1.0f, 1.0f,  0.0f, 1.0f,
+    };
+
+    angle::Vector4 normalizedColor = color.toNormalizedVector();
+    std::vector<GLfloat> vertexColors;
+    vertexColors.reserve(6 * 4);  // r, g, b, a for 6 vertices
+    for (int i = 0; i < 6; ++i)
+    {
+        vertexColors.push_back(normalizedColor.x());
+        vertexColors.push_back(normalizedColor.y());
+        vertexColors.push_back(normalizedColor.z());
+        vertexColors.push_back(normalizedColor.w());
+    }
+
+    // Create and bind buffer for vertex data.
+    GLBuffer posGLBuffer;
+    glBindBuffer(GL_ARRAY_BUFFER, posGLBuffer);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat) * vertexPositionsVec4.size(),
+                 vertexPositionsVec4.data(), GL_STATIC_DRAW);
+    ASSERT_GL_NO_ERROR();
+
+    glVertexAttribPointer(positionAttribLoc, 4, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glEnableVertexAttribArray(positionAttribLoc);
+    ASSERT_GL_NO_ERROR();
+
+    // Create and bind buffer for color data.
+    GLBuffer colGLBuffer;
+    glBindBuffer(GL_ARRAY_BUFFER, colGLBuffer);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat) * vertexColors.size(), vertexColors.data(),
+                 GL_STATIC_DRAW);
+    ASSERT_GL_NO_ERROR();
+
+    glVertexAttribPointer(colorAttribLoc, 4, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glEnableVertexAttribArray(colorAttribLoc);
+    ASSERT_GL_NO_ERROR();
+
+    // Draw the first triangle (vertices 0, 1, 2)
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    if (should_flush & FLUSH_AFTER_FIRST_DRAW)
+    {
+        glFlush();  // This line will force the test to fail on old Pixel devices.
+    }
+    ASSERT_GL_NO_ERROR();
+
+    // Draw the second triangle (vertices 3, 4, 5)
+    glDrawArrays(GL_TRIANGLES, 3, 3);
+    if (should_flush & FLUSH_AFTER_SECOND_DRAW)
+    {
+        glFlush();
+    }
+    ASSERT_GL_NO_ERROR();
+
+    // Disable attributes and unbind VBO after drawing
+    glDisableVertexAttribArray(positionAttribLoc);
+    glDisableVertexAttribArray(colorAttribLoc);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+}
+}  // anonymous namespace
+
+// Test drawing operations are performed consistently when sample coverage is enabled.
+TEST_P(StateChangeTestES3, SampleCoverageMaskConstancy)
+{
+    // Keep GL_SAMPLE_COVERAGE enabled
+    glEnable(GL_SAMPLE_COVERAGE);
+    ASSERT_GL_NO_ERROR();
+
+    // Shader source
+    constexpr char vs[] = R"(#version 300 es
+        in highp vec4 a_position;
+        in mediump vec4 a_color;
+        out mediump vec4 v_color;
+        void main()
+        {
+            gl_Position = a_position;
+            v_color = a_color;
+        })";
+
+    constexpr char fs[] = R"(#version 300 es
+        in mediump vec4 v_color;
+        layout(location = 0) out mediump vec4 o_color;
+        void main()
+        {
+            o_color = v_color;
+        })";
+
+    // Compile and link shader program
+    ANGLE_GL_PROGRAM(program, vs, fs);
+    glUseProgram(program);  // Activate the program
+    ASSERT_GL_NO_ERROR();
+
+    // Get attribute locations
+    GLint positionAttribLoc = glGetAttribLocation(program, "a_position");
+    GLint colorAttribLoc    = glGetAttribLocation(program, "a_color");
+    ASSERT_NE(-1, positionAttribLoc);
+    ASSERT_NE(-1, colorAttribLoc);
+
+    // FBO dimensions
+    constexpr GLint kFBOWidth  = 128;
+    constexpr GLint kFBOHeight = 128;
+
+    // Setup multisampled FBO (fboMS)
+    GLFramebuffer fboMS;
+    glBindFramebuffer(GL_FRAMEBUFFER, fboMS);
+
+    GLRenderbuffer rboMS;
+    glBindRenderbuffer(GL_RENDERBUFFER, rboMS);
+    glRenderbufferStorageMultisample(GL_RENDERBUFFER, 4, GL_RGBA8, kFBOWidth, kFBOHeight);
+    ASSERT_GL_NO_ERROR();
+
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, rboMS);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    // Setup resolve FBO (fboResolve) - single-sampled
+    GLFramebuffer fboResolve;
+    glBindFramebuffer(GL_FRAMEBUFFER, fboResolve);
+
+    GLRenderbuffer rboResolve;
+    glBindRenderbuffer(GL_RENDERBUFFER, rboResolve);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, kFBOWidth, kFBOHeight);
+    ASSERT_GL_NO_ERROR();
+
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, rboResolve);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    // --- Start drawing operations into fboMS ---
+    glBindFramebuffer(GL_FRAMEBUFFER, fboMS);
+    glViewport(0, 0, kFBOWidth, kFBOHeight);
+
+    // Clear fboMS to black.
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    // Set 0.5 coverage
+    glSampleCoverage(0.5f, GL_FALSE);
+    ASSERT_GL_NO_ERROR();
+
+    // Draw a green quad that covers the entire color buffer using two triangle draws
+    RenderFullscreenQuadWithTwoTriangles(positionAttribLoc, colorAttribLoc, GLColor::green,
+                                         FLUSH_AFTER_FIRST_DRAW);
+    ASSERT_GL_NO_ERROR();
+
+    // Draw a red quad with the same coordinates and sample coverage, also using two triangle draws
+    // and 0.5 coverage.
+    RenderFullscreenQuadWithTwoTriangles(positionAttribLoc, colorAttribLoc, GLColor::red, NO_FLUSH);
+    ASSERT_GL_NO_ERROR();
+
+    // --- End drawing operations into fboMS ---
+
+    // Resolve fboMS to fboResolve
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, fboMS);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fboResolve);
+
+    // Clear fboResolve to black
+    glClear(GL_COLOR_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    glBlitFramebuffer(0, 0, kFBOWidth, kFBOHeight,  // src rect from fboMS
+                      0, 0, kFBOWidth, kFBOHeight,  // dst rect to fboResolve
+                      GL_COLOR_BUFFER_BIT, GL_NEAREST);
+    ASSERT_GL_NO_ERROR();
+
+    // Check if the final output in fboResolve is all dark red (127, 0, 0, 255)
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, fboResolve);
+    EXPECT_PIXEL_RECT_EQ(0, 0, kFBOWidth, kFBOHeight, (GLColor{127, 0, 0, 255}));
+
+    // Cleanup
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glViewport(0, 0, getWindowWidth(), getWindowHeight());  // Restore viewport
+}
+
 // Test that switching FBO attachments affects alpha-to-coverage
 TEST_P(StateChangeTestES3, AlphaToCoverageFramebufferAttachmentSwitch)
 {
