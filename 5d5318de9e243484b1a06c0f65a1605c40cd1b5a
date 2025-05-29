@@ -194,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c75936_50668574",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-29T17:58:03Z",
+      "side": 1,
+      "message": "I will trust your judgement here, if you think other usages willalso benefit form this, better move the bits to DescriptorSetArray. Otherwise this is fine.",
+      "parentUuid": "ec7f6f59_1a36937f",
+      "range": {
+        "startLine": 526,
+        "startChar": 8,
+        "endLine": 526,
+        "endChar": 26
+      },
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb6ba415_4bfa6920",
