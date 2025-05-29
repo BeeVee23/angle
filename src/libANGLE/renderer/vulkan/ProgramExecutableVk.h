@@ -69,6 +69,15 @@ union ProgramTransformOptions final
 static_assert(sizeof(ProgramTransformOptions) == 1, "Size check failed");
 static_assert(static_cast<int>(SurfaceRotation::EnumCount) <= 8, "Size check failed");
 
+struct AllGlesDescriptorSetTypes
+{
+    angle::EnumIterator<DescriptorSetIndex> begin() const { return DescriptorSetIndex::Internal; }
+    angle::EnumIterator<DescriptorSetIndex> end() const
+    {
+        return DescriptorSetIndex::GlesEnumCount;
+    }
+};
+
 class ProgramInfo final : angle::NonCopyable
 {
   public:
@@ -513,6 +522,7 @@ class ProgramExecutableVk : public ProgramExecutableImpl
     void initializeWriteDescriptorDesc(vk::ErrorContext *context);
 
     // Descriptor sets and pools for shader resources for this program.
+    angle::PackedEnumBitSet<DescriptorSetIndex, uint8_t> mValidDescriptorSetIndices;
     vk::DescriptorSetArray<vk::DescriptorSetPointer> mDescriptorSets;
     vk::DescriptorSetArray<vk::DynamicDescriptorPoolPointer> mDynamicDescriptorPools;
     vk::BufferSerial mCurrentDefaultUniformBufferSerial;
