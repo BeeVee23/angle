@@ -56,6 +56,29 @@
       },
       "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7bd44e_01596a13",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-29T17:20:45Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it better to encapsulate mValidDescriptorSetIndices into DescriptorSetArray?",
+      "range": {
+        "startLine": 526,
+        "startChar": 8,
+        "endLine": 526,
+        "endChar": 26
+      },
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
