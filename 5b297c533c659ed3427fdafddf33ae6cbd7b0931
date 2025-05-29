@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f78dd8f_4d66738b",
+        "filename": "src/libANGLE/renderer/driver_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1584784
+      },
+      "writtenOn": "2025-05-29T12:36:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2fba61d_012aab68",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "5b297c533c659ed3427fdafddf33ae6cbd7b0931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfd967ca_f968a9c7",
