@@ -238,6 +238,10 @@ class ANGLERenderTest : public ANGLEPerfTest
     void startTest() override;
     void finishTest() override;
 
+    // 'protected' rather than 'private', so tests (e.g., TracePerfTest,
+    // ProgramPipelineObjectBenchmark) can set these values.
+    ConfigParameters mConfigParams;
+
   private:
     void SetUp() override;
     void TearDown() override;
@@ -260,7 +264,6 @@ class ANGLERenderTest : public ANGLEPerfTest
     };
     std::vector<IntegerPrerequisite> mIntegerPrerequisites;
     angle::PlatformMethods mPlatformMethods;
-    ConfigParameters mConfigParams;
     bool mSwapEnabled;
 
     struct TimestampSample

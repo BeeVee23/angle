@@ -742,6 +742,13 @@ void ANGLETestBase::ANGLETestSetUp()
         FAIL() << "Unsupported driver.";
     }
 
+    // The default value of EGL_CONTEXT_CLIENT_ARRAYS_ENABLED_ANGLE is EGL_FALSE.
+    // WebGPU tests require the extension to be enabled.
+    if (api == GPUTestConfig::API::kAPIWgpu)
+    {
+        setClientArraysEnabled(true);
+    }
+
     // Resize the window before creating the context so that the first make current
     // sets the viewport and scissor box to the right size.
     bool needSwap = false;
@@ -1165,8 +1172,8 @@ void ANGLETestBase::drawIndexedQuad(GLuint program,
                                     GLfloat positionAttribZ,
                                     GLfloat positionAttribXYScale)
 {
-    ASSERT(!mFixture || !mFixture->configParams.webGLCompatibility.valid() ||
-           !mFixture->configParams.webGLCompatibility.value());
+    ASSERT(!mFixture || !mFixture->configParams.webGLCompatibility ||
+           !mFixture->configParams.webGLCompatibility);
     drawIndexedQuad(program, positionAttribName, positionAttribZ, positionAttribXYScale, false);
 }
 

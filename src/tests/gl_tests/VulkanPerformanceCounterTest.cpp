@@ -142,6 +142,9 @@ class VulkanPerformanceCounterTest : public ANGLETest<>
         setConfigAlphaBits(8);
         setConfigDepthBits(24);
         setConfigStencilBits(8);
+
+        // The default value of EGL_CONTEXT_CLIENT_ARRAYS_ENABLED_ANGLE is EGL_FALSE.
+        setClientArraysEnabled(true);
     }
 
     static constexpr GLsizei kOpsTestSize = 16;
