@@ -223,8 +223,18 @@ angle::Result FramebufferWgpu::readPixels(const gl::Context *context,
         params.reverseRowOrder = !params.reverseRowOrder;
     }
 
+    // TODO also pass in miplevel
+    // TODO put in function?
+    RenderTargetWgpu *readRT = getReadPixelsRenderTarget();
+    // TODO: does this ever hit if we are in readPixels?
+    if (!readRT)
+    {
+        readRT = mRenderTargetCache.getDepthStencil();
+    }
+    uint32_t layer = readRT->getLayer();
+
     webgpu::ImageHelper *sourceImageHelper = getReadPixelsRenderTarget()->getImage();
-    ANGLE_TRY(sourceImageHelper->readPixels(contextWgpu, flippedArea, params,
+    ANGLE_TRY(sourceImageHelper->readPixels(contextWgpu, flippedArea, params, layer,
                                             static_cast<uint8_t *>(pixels) + outputSkipBytes));
 
     return angle::Result::Continue;
