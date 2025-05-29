@@ -32,6 +32,8 @@ namespace
 class VulkanFramebufferTest : public ANGLETest<>
 {
   protected:
+    VulkanFramebufferTest() { setClientArraysEnabled(true); }
+
     gl::Context *hackContext() const
     {
         egl::Display *display   = static_cast<egl::Display *>(getEGLWindow()->getDisplay());
