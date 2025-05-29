@@ -218,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "595c2028_4f0747ed",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-29T18:02:33Z",
+      "side": 1,
+      "message": "\u003e if you think other usages willalso benefit form this\n\ni dont see the value right now, a simple example - `mDynamicDescriptorPools` is also a `DescriptorSetArray` but all indices are unconditionally initialized\n\ngoing to leave it with `ProgramExecutableVk` for now and will re-evaluate as necessary",
+      "parentUuid": "69c75936_50668574",
+      "range": {
+        "startLine": 526,
+        "startChar": 8,
+        "endLine": 526,
+        "endChar": 26
+      },
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb6ba415_4bfa6920",
