@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416f45ed_affea1df",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2066,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-29T16:24:04Z",
+      "side": 1,
+      "message": "```suggestion\n        ASSERT(mDescriptorSets[descriptorSetIndex] !\u003d nullptr);\n        VkDescriptorSet descSet \u003d mDescriptorSets[descriptorSetIndex]-\u003egetDescriptorSet();\n```",
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8211610d_9f11b0d3",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-29T16:24:04Z",
+      "side": 1,
+      "message": "Super nit, now that this is a switch:\n\n```suggestion\n            case DescriptorSetIndex::UniformsAndXfb:\n                // Default uniforms are encompassed in a block per shader stage, and they are\n                // assigned through dynamic uniform buffers (requiring dynamic offsets).\n```",
+      "range": {
+        "startLine": 2071,
+        "startChar": 0,
+        "endLine": 2073,
+        "endChar": 52
+      },
+      "revId": "5d5318de9e243484b1a06c0f65a1605c40cd1b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

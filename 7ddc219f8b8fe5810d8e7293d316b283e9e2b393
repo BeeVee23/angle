@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "588bfa57_a4a9d3b2",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-29T16:24:04Z",
+      "side": 0,
+      "message": "I can\u0027t find the history of what driver bug this was, but I added it in 2019, might have been Nexus 5X or something. Good riddance!",
+      "revId": "7ddc219f8b8fe5810d8e7293d316b283e9e2b393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
