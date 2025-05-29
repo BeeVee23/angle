@@ -149,7 +149,7 @@ bool IsGLExtensionRequestable(const std::string &extName)
     // initializing the context and calling eglMakeCurrent(). The test itself doesn't know
     // ANGLETestSetUp() didn't complete and the context was not initialized, and may still
     // check/enable an extension before returning.
-    const GLubyte *allExtensions = glGetString(GL_EXTENSIONS);
+    const GLubyte *allExtensions = glGetString(GL_REQUESTABLE_EXTENSIONS_ANGLE);
     if (!allExtensions)
     {
         return false;

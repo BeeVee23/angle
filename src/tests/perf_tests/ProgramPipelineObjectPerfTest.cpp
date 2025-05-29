@@ -74,7 +74,10 @@ class ProgramPipelineObjectBenchmark
 
 ProgramPipelineObjectBenchmark::ProgramPipelineObjectBenchmark()
     : ANGLERenderTest("ProgramPipelineObject", GetParam())
-{}
+{
+    // The default value of EGL_CONTEXT_CLIENT_ARRAYS_ENABLED_ANGLE is EGL_FALSE.
+    mConfigParams.clientArraysEnabled = true;
+}
 
 void ProgramPipelineObjectBenchmark::initializeBenchmark()
 {
