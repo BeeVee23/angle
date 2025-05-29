@@ -24,6 +24,7 @@ class CopyTextureTest : public ANGLETest<>
         setConfigGreenBits(8);
         setConfigBlueBits(8);
         setConfigAlphaBits(8);
+        setExtensionsEnabled(true);
     }
 
     void testSetUp() override
