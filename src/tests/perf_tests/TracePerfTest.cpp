@@ -136,6 +136,7 @@ class TracePerfTest : public ANGLERenderTest
 
     bool loadTestExpectationsFromFileWithConfig(const GPUTestConfig &config,
                                                 const std::string &fileName);
+    void initializeConfigParams();
 
   private:
     struct QueryInfo
@@ -859,6 +860,25 @@ bool TracePerfTest::loadTestExpectationsFromFileWithConfig(const GPUTestConfig &
     return true;
 }
 
+void TracePerfTest::initializeConfigParams()
+{
+    // TODO: Many of these config parameters will be overridden by ANGLERenderTest::SetUp().
+
+    mConfigParams.redBits     = mParams->traceInfo.configRedBits;
+    mConfigParams.greenBits   = mParams->traceInfo.configGreenBits;
+    mConfigParams.blueBits    = mParams->traceInfo.configBlueBits;
+    mConfigParams.alphaBits   = mParams->traceInfo.configAlphaBits;
+    mConfigParams.depthBits   = mParams->traceInfo.configDepthBits;
+    mConfigParams.stencilBits = mParams->traceInfo.configStencilBits;
+
+    mConfigParams.webGLCompatibility    = mParams->traceInfo.isWebGLCompatibilityEnabled;
+    mConfigParams.robustResourceInit    = mParams->traceInfo.isRobustResourceInitEnabled;
+    mConfigParams.bindGeneratesResource = mParams->traceInfo.isBindGeneratesResourcesEnabled;
+    mConfigParams.clientArraysEnabled   = mParams->traceInfo.areClientArraysEnabled;
+
+    mConfigParams.colorSpace = mParams->traceInfo.drawSurfaceColorSpace;
+}
+
 TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
     : ANGLERenderTest("TracePerf", *params.get(), "ms"),
       mParams(std::move(params)),
@@ -902,6 +922,8 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
         failTest("Failed to load trace json.");
         return;
     }
+
+    initializeConfigParams();
 
     for (std::string extension : mParams->traceInfo.requiredExtensions)
     {

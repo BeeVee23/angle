@@ -25,7 +25,7 @@ namespace
 class VulkanDescriptorSetTest : public ANGLETest<>
 {
   protected:
-    VulkanDescriptorSetTest() {}
+    VulkanDescriptorSetTest() { setClientArraysEnabled(true); }
 
     void testSetUp() override
     {

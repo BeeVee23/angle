@@ -28,7 +28,7 @@ namespace
 class VulkanUniformUpdatesTest : public ANGLETest<>
 {
   protected:
-    VulkanUniformUpdatesTest() : mLastContext(nullptr) {}
+    VulkanUniformUpdatesTest() : mLastContext(nullptr) { setClientArraysEnabled(true); }
 
     virtual void testSetUp() override
     {
