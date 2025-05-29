@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d7533c_5eb454ee",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-29T02:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36f727b5_d108be2a",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 1
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "628cb486_49721c2e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-27T10:08:22Z",
       "side": 1,
       "message": "Same.",
+      "range": {
+        "startLine": 1052,
+        "startChar": 0,
+        "endLine": 1063,
+        "endChar": 1
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "112fda6f_8cd9d2bd",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-29T02:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628cb486_49721c2e",
       "range": {
         "startLine": 1052,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f407745e_3c6e7233",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-29T02:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4afac0b0_906e1998",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96d59344_af4ce29a",
@@ -83,6 +155,24 @@
       "writtenOn": "2025-05-27T10:08:22Z",
       "side": 1,
       "message": "`mAstcDecodePrecision`",
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb05936e_6c55f7bd",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-29T02:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96d59344_af4ce29a",
       "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe94ed2_46e509f2",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-29T02:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "346efb8a_b86800cb",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 37
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8dcca03_dcaa6e08",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-05-27T21:05:40Z",
       "side": 1,
       "message": "Might as well avoid refreshing the views twice if multiple bits of state changes at the same time. The `if` below (for `DIRTY_BIT_SRGB_OVERRIDE`) should have done the same...\n\n```suggestion\n    if (localBits.test(gl::Texture::DIRTY_BIT_SWIZZLE_RED) ||\n        localBits.test(gl::Texture::DIRTY_BIT_SWIZZLE_GREEN) ||\n        localBits.test(gl::Texture::DIRTY_BIT_SWIZZLE_BLUE) ||\n        localBits.test(gl::Texture::DIRTY_BIT_SWIZZLE_ALPHA) ||\n        localBits.test(gl::Texture::DIRTY_BIT_ASTC_DECODE_PRECISION))\n    {\n        ANGLE_TRY(refreshImageViews(contextVk));\n    }\n```",
+      "range": {
+        "startLine": 3747,
+        "startChar": 0,
+        "endLine": 3758,
+        "endChar": 5
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec31532_140ba4d9",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3758,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-29T02:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8dcca03_dcaa6e08",
       "range": {
         "startLine": 3747,
         "startChar": 0,
@@ -168,6 +306,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dea5c9a_9b3db0f3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-29T02:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b41c2e30_1c510726",
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a309b9fb_6c5e1a22",
@@ -181,6 +337,30 @@
       "writtenOn": "2025-05-27T10:08:22Z",
       "side": 1,
       "message": "nit: should start with `astc...` per style guide.",
+      "range": {
+        "startLine": 7251,
+        "startChar": 33,
+        "endLine": 7251,
+        "endChar": 50
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aca368e_64e5f141",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 7251,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-29T02:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a309b9fb_6c5e1a22",
       "range": {
         "startLine": 7251,
         "startChar": 33,
@@ -214,6 +394,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc4a6c9_ab82f608",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 7257,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-29T02:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03966081_bd8bc212",
+      "range": {
+        "startLine": 7257,
+        "startChar": 39,
+        "endLine": 7257,
+        "endChar": 53
+      },
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "762d655d_b0d9dc6e",
@@ -227,6 +431,24 @@
       "writtenOn": "2025-05-27T21:05:40Z",
       "side": 1,
       "message": "Please update this comment as well for bookkeeping.",
+      "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2294ba_79ab17c6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2797,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-05-29T02:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762d655d_b0d9dc6e",
       "revId": "6d7982acf6ece19232ceca1be249e7605980810b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
