@@ -50,6 +50,7 @@ enum class DescriptorSetIndex : uint32_t
     UniformsAndXfb = Internal,  // Uniforms set index
     Texture        = 1,         // Textures set index
     ShaderResource = 2,         // Other shader resources set index
+    GlesEnumCount  = 3,         // Count of Gles Enum
 
     // CL specific naming for set indices
     LiteralSampler  = 0,
