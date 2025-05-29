@@ -596,10 +596,8 @@ ANGLE_INLINE bool ValidateVertexAttribPointer(const Context *context,
     // An INVALID_OPERATION error is generated when a non-zero vertex array object
     // is bound, zero is bound to the ARRAY_BUFFER buffer object binding point,
     // and the pointer argument is not NULL.
-    bool nullBufferAllowed = context->getState().areClientArraysEnabled() &&
-                             context->getState().getVertexArray()->id().value == 0;
-    if (!nullBufferAllowed && context->getState().getTargetBuffer(BufferBinding::Array) == 0 &&
-        ptr != nullptr)
+    if ((context->getState().getVertexArray()->id().value != 0) &&
+        context->getState().getTargetBuffer(BufferBinding::Array) == nullptr && ptr != nullptr)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, err::kClientDataInVertexArray);
         return false;
