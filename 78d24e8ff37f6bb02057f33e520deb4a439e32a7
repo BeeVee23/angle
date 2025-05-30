@@ -111,6 +111,30 @@
       },
       "revId": "78d24e8ff37f6bb02057f33e520deb4a439e32a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ed66f0_69337b19",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 6717,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-05-30T16:20:35Z",
+      "side": 1,
+      "message": "\u003e in handleDirtyUniformBuffersImpl about 50% is from updateOneShaderBuffer\n\nSure, but main difference between your new `updateUniformBufferBlockOffset` and `updateOneShaderBuffer` is  `bufferRead`, which I think you can\u0027t leave out.\n\n\u003e changing just the offset of a uniform buffer wont even result in needing to perform a syncState call and that is the only way we can improve overhead\n\nThis CL does not change this behavior, right? What I am seeing in this CL is you added a fast path for offset only change inside ContextVk::syncState (referring to `case gl::state::DIRTY_BIT_UNIFORM_BUFFER_BINDINGS`). That is a valid and good optimization. My suggestion is that just to achieve this optimization, you could simply detect that offset only change inside `handleDirtyUniformBuffersImpl`/ `updateOneShaderBuffer` and avoid all the hassles in the front end.",
+      "parentUuid": "1792bad3_75872f98",
+      "range": {
+        "startLine": 6717,
+        "startChar": 0,
+        "endLine": 6717,
+        "endChar": 57
+      },
+      "revId": "78d24e8ff37f6bb02057f33e520deb4a439e32a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
