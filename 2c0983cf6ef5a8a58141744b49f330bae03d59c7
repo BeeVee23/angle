@@ -103,6 +103,29 @@
       },
       "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff04caa_6d436b0f",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-30T20:34:36Z",
+      "side": 1,
+      "message": "You can sort them a little better so they can be fitted more nicely. Something like this (untested, a helper function would be good):\n\n```suggestion\n                          const TType \u0026firstType \u003d first-\u003egetAsDeclarationNode()\n                                     -\u003egetSequence()\n                                     -\u003efront()\n                                     -\u003egetAsSymbolNode()\n                                     -\u003evariable()\n                                     .getType();\n                          const TType \u0026secondType \u003d second-\u003egetAsDeclarationNode()\n                                     -\u003egetSequence()\n                                     -\u003efront()\n                                     -\u003egetAsSymbolNode()\n                                     -\u003evariable()\n                                     .getType();\n                                     \n                           // Move lowp/mediump uniforms to the front\n                           // No need to sort highp uniforms\n                           if (!IsRelaxedPrecision(firstType) \u0026\u0026 IsRelaxedPrecision(secondType)) return false;\n                           if (!IsRelaxedPrecision(secondType)) return true;\n                           \n                           ASSERT(IsRelaxedPrecision(firstType) \u0026\u0026 IsRelaxedPrecision(secondType));\n                           // TODO: Sort by arrayness (non-arrays first)\n                           // TODO: Sort by struct vs not (non-structs first)\n                           // TODO: Sort by matrix vs vector vs float type\n                           // TODO: Sort by matrix size or vector size\n```",
+      "range": {
+        "startLine": 1827,
+        "startChar": 0,
+        "endLine": 1839,
+        "endChar": 75
+      },
+      "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
