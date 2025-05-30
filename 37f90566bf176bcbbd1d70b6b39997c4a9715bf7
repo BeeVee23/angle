@@ -33,6 +33,24 @@
       "message": "@syoussefi@chromium.org please help me merge the code. thanks",
       "revId": "37f90566bf176bcbbd1d70b6b39997c4a9715bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84122a7_90eaebfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-05-30T13:45:36Z",
+      "side": 1,
+      "message": "Done. For future reference, if you set AutoSubmit+1, the last person to Code-Review+2 will automatically trigger Commit-Queue+2 (assuming no remaining open comments, bots pass etc).",
+      "parentUuid": "f05ac117_582c2263",
+      "revId": "37f90566bf176bcbbd1d70b6b39997c4a9715bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
