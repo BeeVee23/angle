@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542e66e1_24490ffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-30T18:36:49Z",
+      "side": 1,
+      "message": "There are 2 negative images generated but they look like noise: https://angle-gold.skia.org/search?issue\u003d6594255\u0026crs\u003dgerrit\u0026patchsets\u003d6\u0026corpus\u003dangle.",
+      "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
