@@ -481,6 +481,7 @@ ProgramState::ProgramState(rx::GLImplFactory *factory)
     : mLabel(),
       mAttachedShaders{},
       mTransformFeedbackBufferMode(GL_INTERLEAVED_ATTRIBS),
+      mBinaryRetrieveableHintUnLinked(false),
       mBinaryRetrieveableHint(false),
       mSeparable(false),
       mExecutable(new ProgramExecutable(factory, &mInfoLog))
@@ -983,6 +984,9 @@ angle::Result Program::link(const Context *context, angle::JobResultExpectancy r
                 double delta = platform->currentTime(platform) - startTime;
                 int us       = static_cast<int>(delta * 1000'000.0);
                 ANGLE_HISTOGRAM_COUNTS("GPU.ANGLE.ProgramCache.ProgramCacheHitTimeUS", us);
+
+                mState.mBinaryRetrieveableHint = mState.mBinaryRetrieveableHintUnLinked;
+
                 return angle::Result::Continue;
             }
             case egl::CacheGetResult::Rejected:
@@ -1024,6 +1028,8 @@ angle::Result Program::link(const Context *context, angle::JobResultExpectancy r
     mLinkingState                    = std::move(linkingState);
     mLinkingState->linkingFromBinary = false;
     mLinkingState->linkEvent = std::make_unique<MainLinkLoadEvent>(mainLinkTask, mainLinkEvent);
+
+    mState.mBinaryRetrieveableHint = mState.mBinaryRetrieveableHintUnLinked;
 
     return angle::Result::Continue;
 }
@@ -1453,6 +1459,8 @@ angle::Result Program::loadBinary(const Context *context,
 
     *resultOut = egl::CacheGetResult::Success;
 
+    mState.mBinaryRetrieveableHint = mState.mBinaryRetrieveableHintUnLinked;
+
     return angle::Result::Continue;
 }
 
@@ -1545,7 +1553,7 @@ void Program::setBinaryRetrievableHint(bool retrievable)
     ASSERT(!mLinkingState);
     // TODO(jmadill) : replace with dirty bits
     mProgram->setBinaryRetrievableHint(retrievable);
-    mState.mBinaryRetrieveableHint = retrievable;
+    mState.mBinaryRetrieveableHintUnLinked = retrievable;
 }
 
 bool Program::getBinaryRetrievableHint() const
