@@ -30,14 +30,15 @@ namespace rx
 namespace
 {
 
-void CheckCreateEvent(cl_event nativeEvent, CLEventImpl::CreateFunc *createFunc)
+angle::Result CreateEventBackend(cl_event nativeEvent, cl::EventPtr &event)
 {
-    if (createFunc != nullptr)
+    if (event != nullptr)
     {
-        *createFunc = [nativeEvent](const cl::Event &event) {
+        ANGLE_TRY(event->initBackend([nativeEvent](const cl::Event &event) {
             return CLEventImpl::Ptr(new CLEventCL(event, nativeEvent));
-        };
+        }));
     }
+    return angle::Result::Continue;
 }
 
 }  // namespace
@@ -81,7 +82,7 @@ angle::Result CLCommandQueueCL::enqueueReadBuffer(const cl::Buffer &buffer,
                                                   size_t size,
                                                   void *ptr,
                                                   const cl::EventPtrs &waitEvents,
-                                                  CLEventImpl::CreateFunc *eventCreateFunc)
+                                                  cl::EventPtr &event)
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
@@ -89,14 +90,13 @@ angle::Result CLCommandQueueCL::enqueueReadBuffer(const cl::Buffer &buffer,
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     ANGLE_CL_TRY(mNative->getDispatch().clEnqueueReadBuffer(mNative, nativeBuffer, block, offset,
                                                             size, ptr, numEvents, nativeEventsPtr,
                                                             nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueWriteBuffer(const cl::Buffer &buffer,
@@ -105,7 +105,7 @@ angle::Result CLCommandQueueCL::enqueueWriteBuffer(const cl::Buffer &buffer,
                                                    size_t size,
                                                    const void *ptr,
                                                    const cl::EventPtrs &waitEvents,
-                                                   CLEventImpl::CreateFunc *eventCreateFunc)
+                                                   cl::EventPtr &event)
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
@@ -113,14 +113,13 @@ angle::Result CLCommandQueueCL::enqueueWriteBuffer(const cl::Buffer &buffer,
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     ANGLE_CL_TRY(mNative->getDispatch().clEnqueueWriteBuffer(mNative, nativeBuffer, block, offset,
                                                              size, ptr, numEvents, nativeEventsPtr,
                                                              nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueReadBufferRect(const cl::Buffer &buffer,
@@ -134,7 +133,7 @@ angle::Result CLCommandQueueCL::enqueueReadBufferRect(const cl::Buffer &buffer,
                                                       size_t hostSlicePitch,
                                                       void *ptr,
                                                       const cl::EventPtrs &waitEvents,
-                                                      CLEventImpl::CreateFunc *eventCreateFunc)
+                                                      cl::EventPtr &event)
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
@@ -142,7 +141,7 @@ angle::Result CLCommandQueueCL::enqueueReadBufferRect(const cl::Buffer &buffer,
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
     size_t bufferOriginArray[3]              = {bufferOrigin.x, bufferOrigin.y, bufferOrigin.z};
     size_t hostOriginArray[3]                = {hostOrigin.x, hostOrigin.y, hostOrigin.z};
     size_t regionArray[3]                    = {region.x, region.y, region.z};
@@ -152,8 +151,7 @@ angle::Result CLCommandQueueCL::enqueueReadBufferRect(const cl::Buffer &buffer,
         bufferRowPitch, bufferSlicePitch, hostRowPitch, hostSlicePitch, ptr, numEvents,
         nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueWriteBufferRect(const cl::Buffer &buffer,
@@ -167,7 +165,7 @@ angle::Result CLCommandQueueCL::enqueueWriteBufferRect(const cl::Buffer &buffer,
                                                        size_t hostSlicePitch,
                                                        const void *ptr,
                                                        const cl::EventPtrs &waitEvents,
-                                                       CLEventImpl::CreateFunc *eventCreateFunc)
+                                                       cl::EventPtr &event)
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
@@ -175,7 +173,7 @@ angle::Result CLCommandQueueCL::enqueueWriteBufferRect(const cl::Buffer &buffer,
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
     size_t bufferOriginArray[3]              = {bufferOrigin.x, bufferOrigin.y, bufferOrigin.z};
     size_t hostOriginArray[3]                = {hostOrigin.x, hostOrigin.y, hostOrigin.z};
     size_t regionArray[3]                    = {region.x, region.y, region.z};
@@ -185,8 +183,7 @@ angle::Result CLCommandQueueCL::enqueueWriteBufferRect(const cl::Buffer &buffer,
         bufferRowPitch, bufferSlicePitch, hostRowPitch, hostSlicePitch, ptr, numEvents,
         nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueCopyBuffer(const cl::Buffer &srcBuffer,
@@ -195,7 +192,7 @@ angle::Result CLCommandQueueCL::enqueueCopyBuffer(const cl::Buffer &srcBuffer,
                                                   size_t dstOffset,
                                                   size_t size,
                                                   const cl::EventPtrs &waitEvents,
-                                                  CLEventImpl::CreateFunc *eventCreateFunc)
+                                                  cl::EventPtr &event)
 {
     const cl_mem nativeSrc                   = srcBuffer.getImpl<CLMemoryCL>().getNative();
     const cl_mem nativeDst                   = dstBuffer.getImpl<CLMemoryCL>().getNative();
@@ -203,14 +200,13 @@ angle::Result CLCommandQueueCL::enqueueCopyBuffer(const cl::Buffer &srcBuffer,
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     ANGLE_CL_TRY(mNative->getDispatch().clEnqueueCopyBuffer(mNative, nativeSrc, nativeDst,
                                                             srcOffset, dstOffset, size, numEvents,
                                                             nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueCopyBufferRect(const cl::Buffer &srcBuffer,
@@ -223,7 +219,7 @@ angle::Result CLCommandQueueCL::enqueueCopyBufferRect(const cl::Buffer &srcBuffe
                                                       size_t dstRowPitch,
                                                       size_t dstSlicePitch,
                                                       const cl::EventPtrs &waitEvents,
-                                                      CLEventImpl::CreateFunc *eventCreateFunc)
+                                                      cl::EventPtr &event)
 {
     const cl_mem nativeSrc                   = srcBuffer.getImpl<CLMemoryCL>().getNative();
     const cl_mem nativeDst                   = dstBuffer.getImpl<CLMemoryCL>().getNative();
@@ -231,7 +227,7 @@ angle::Result CLCommandQueueCL::enqueueCopyBufferRect(const cl::Buffer &srcBuffe
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
     size_t srcOriginArray[3]                 = {srcOrigin.x, srcOrigin.y, srcOrigin.z};
     size_t dstOriginArray[3]                 = {dstOrigin.x, dstOrigin.y, dstOrigin.z};
     size_t regionArray[3]                    = {region.x, region.y, region.z};
@@ -240,8 +236,7 @@ angle::Result CLCommandQueueCL::enqueueCopyBufferRect(const cl::Buffer &srcBuffe
         mNative, nativeSrc, nativeDst, srcOriginArray, dstOriginArray, regionArray, srcRowPitch,
         srcSlicePitch, dstRowPitch, dstSlicePitch, numEvents, nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueFillBuffer(const cl::Buffer &buffer,
@@ -250,21 +245,20 @@ angle::Result CLCommandQueueCL::enqueueFillBuffer(const cl::Buffer &buffer,
                                                   size_t offset,
                                                   size_t size,
                                                   const cl::EventPtrs &waitEvents,
-                                                  CLEventImpl::CreateFunc *eventCreateFunc)
+                                                  cl::EventPtr &event)
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
     const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     ANGLE_CL_TRY(mNative->getDispatch().clEnqueueFillBuffer(mNative, nativeBuffer, pattern,
                                                             patternSize, offset, size, numEvents,
                                                             nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueMapBuffer(const cl::Buffer &buffer,
@@ -273,7 +267,7 @@ angle::Result CLCommandQueueCL::enqueueMapBuffer(const cl::Buffer &buffer,
                                                  size_t offset,
                                                  size_t size,
                                                  const cl::EventPtrs &waitEvents,
-                                                 CLEventImpl::CreateFunc *eventCreateFunc,
+                                                 cl::EventPtr &event,
                                                  void *&mapPtr)
 {
     const cl_mem nativeBuffer                = buffer.getImpl<CLMemoryCL>().getNative();
@@ -282,7 +276,7 @@ angle::Result CLCommandQueueCL::enqueueMapBuffer(const cl::Buffer &buffer,
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     cl_int errorCode = CL_SUCCESS;
     mapPtr = mNative->getDispatch().clEnqueueMapBuffer(mNative, nativeBuffer, block, mapFlags.get(),
@@ -290,8 +284,7 @@ angle::Result CLCommandQueueCL::enqueueMapBuffer(const cl::Buffer &buffer,
                                                        nativeEventPtr, &errorCode);
     ANGLE_CL_TRY(errorCode);
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueReadImage(const cl::Image &image,
@@ -302,7 +295,7 @@ angle::Result CLCommandQueueCL::enqueueReadImage(const cl::Image &image,
                                                  size_t slicePitch,
                                                  void *ptr,
                                                  const cl::EventPtrs &waitEvents,
-                                                 CLEventImpl::CreateFunc *eventCreateFunc)
+                                                 cl::EventPtr &event)
 {
     const cl_mem nativeImage                 = image.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
@@ -310,7 +303,7 @@ angle::Result CLCommandQueueCL::enqueueReadImage(const cl::Image &image,
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
     size_t originArray[3]                    = {origin.x, origin.y, origin.z};
     size_t regionArray[3]                    = {region.x, region.y, region.z};
 
@@ -318,8 +311,7 @@ angle::Result CLCommandQueueCL::enqueueReadImage(const cl::Image &image,
         mNative, nativeImage, block, originArray, regionArray, rowPitch, slicePitch, ptr, numEvents,
         nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueWriteImage(const cl::Image &image,
@@ -330,7 +322,7 @@ angle::Result CLCommandQueueCL::enqueueWriteImage(const cl::Image &image,
                                                   size_t inputSlicePitch,
                                                   const void *ptr,
                                                   const cl::EventPtrs &waitEvents,
-                                                  CLEventImpl::CreateFunc *eventCreateFunc)
+                                                  cl::EventPtr &event)
 {
     const cl_mem nativeImage                 = image.getImpl<CLMemoryCL>().getNative();
     const cl_bool block                      = blocking ? CL_TRUE : CL_FALSE;
@@ -338,7 +330,7 @@ angle::Result CLCommandQueueCL::enqueueWriteImage(const cl::Image &image,
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
     size_t originArray[3]                    = {origin.x, origin.y, origin.z};
     size_t regionArray[3]                    = {region.x, region.y, region.z};
 
@@ -346,8 +338,7 @@ angle::Result CLCommandQueueCL::enqueueWriteImage(const cl::Image &image,
         mNative, nativeImage, block, originArray, regionArray, inputRowPitch, inputSlicePitch, ptr,
         numEvents, nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueCopyImage(const cl::Image &srcImage,
@@ -356,7 +347,7 @@ angle::Result CLCommandQueueCL::enqueueCopyImage(const cl::Image &srcImage,
                                                  const cl::MemOffsets &dstOrigin,
                                                  const cl::Coordinate &region,
                                                  const cl::EventPtrs &waitEvents,
-                                                 CLEventImpl::CreateFunc *eventCreateFunc)
+                                                 cl::EventPtr &event)
 {
     const cl_mem nativeSrc                   = srcImage.getImpl<CLMemoryCL>().getNative();
     const cl_mem nativeDst                   = dstImage.getImpl<CLMemoryCL>().getNative();
@@ -364,7 +355,7 @@ angle::Result CLCommandQueueCL::enqueueCopyImage(const cl::Image &srcImage,
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
     size_t srcOriginArray[3]                 = {srcOrigin.x, srcOrigin.y, srcOrigin.z};
     size_t dstOriginArray[3]                 = {dstOrigin.x, dstOrigin.y, dstOrigin.z};
     size_t regionArray[3]                    = {region.x, region.y, region.z};
@@ -373,8 +364,7 @@ angle::Result CLCommandQueueCL::enqueueCopyImage(const cl::Image &srcImage,
         mNative, nativeSrc, nativeDst, srcOriginArray, dstOriginArray, regionArray, numEvents,
         nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueFillImage(const cl::Image &image,
@@ -382,14 +372,14 @@ angle::Result CLCommandQueueCL::enqueueFillImage(const cl::Image &image,
                                                  const cl::MemOffsets &origin,
                                                  const cl::Coordinate &region,
                                                  const cl::EventPtrs &waitEvents,
-                                                 CLEventImpl::CreateFunc *eventCreateFunc)
+                                                 cl::EventPtr &event)
 {
     const cl_mem nativeImage                 = image.getImpl<CLMemoryCL>().getNative();
     const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
     size_t originArray[3]                    = {origin.x, origin.y, origin.z};
     size_t regionArray[3]                    = {region.x, region.y, region.z};
 
@@ -397,8 +387,7 @@ angle::Result CLCommandQueueCL::enqueueFillImage(const cl::Image &image,
                                                            originArray, regionArray, numEvents,
                                                            nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueCopyImageToBuffer(const cl::Image &srcImage,
@@ -407,7 +396,7 @@ angle::Result CLCommandQueueCL::enqueueCopyImageToBuffer(const cl::Image &srcIma
                                                          const cl::Coordinate &region,
                                                          size_t dstOffset,
                                                          const cl::EventPtrs &waitEvents,
-                                                         CLEventImpl::CreateFunc *eventCreateFunc)
+                                                         cl::EventPtr &event)
 {
     const cl_mem nativeSrc                   = srcImage.getImpl<CLMemoryCL>().getNative();
     const cl_mem nativeDst                   = dstBuffer.getImpl<CLMemoryCL>().getNative();
@@ -415,7 +404,7 @@ angle::Result CLCommandQueueCL::enqueueCopyImageToBuffer(const cl::Image &srcIma
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
     size_t srcOriginArray[3]                 = {srcOrigin.x, srcOrigin.y, srcOrigin.z};
     size_t regionArray[3]                    = {region.x, region.y, region.z};
 
@@ -423,8 +412,7 @@ angle::Result CLCommandQueueCL::enqueueCopyImageToBuffer(const cl::Image &srcIma
         mNative, nativeSrc, nativeDst, srcOriginArray, regionArray, dstOffset, numEvents,
         nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueCopyBufferToImage(const cl::Buffer &srcBuffer,
@@ -433,7 +421,7 @@ angle::Result CLCommandQueueCL::enqueueCopyBufferToImage(const cl::Buffer &srcBu
                                                          const cl::MemOffsets &dstOrigin,
                                                          const cl::Coordinate &region,
                                                          const cl::EventPtrs &waitEvents,
-                                                         CLEventImpl::CreateFunc *eventCreateFunc)
+                                                         cl::EventPtr &event)
 {
     const cl_mem nativeSrc                   = srcBuffer.getImpl<CLMemoryCL>().getNative();
     const cl_mem nativeDst                   = dstImage.getImpl<CLMemoryCL>().getNative();
@@ -441,7 +429,7 @@ angle::Result CLCommandQueueCL::enqueueCopyBufferToImage(const cl::Buffer &srcBu
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
     size_t dstOriginArray[3]                 = {dstOrigin.x, dstOrigin.y, dstOrigin.z};
     size_t regionArray[3]                    = {region.x, region.y, region.z};
 
@@ -449,8 +437,7 @@ angle::Result CLCommandQueueCL::enqueueCopyBufferToImage(const cl::Buffer &srcBu
         mNative, nativeSrc, nativeDst, srcOffset, dstOriginArray, regionArray, numEvents,
         nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueMapImage(const cl::Image &image,
@@ -461,7 +448,7 @@ angle::Result CLCommandQueueCL::enqueueMapImage(const cl::Image &image,
                                                 size_t *imageRowPitch,
                                                 size_t *imageSlicePitch,
                                                 const cl::EventPtrs &waitEvents,
-                                                CLEventImpl::CreateFunc *eventCreateFunc,
+                                                cl::EventPtr &event,
                                                 void *&mapPtr)
 {
     const cl_mem nativeImage                 = image.getImpl<CLMemoryCL>().getNative();
@@ -470,14 +457,14 @@ angle::Result CLCommandQueueCL::enqueueMapImage(const cl::Image &image,
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
     size_t originArray[3]                    = {origin.x, origin.y, origin.z};
     size_t regionArray[3]                    = {region.x, region.y, region.z};
 
     cl_int errorCode = CL_SUCCESS;
     mapPtr           = mNative->getDispatch().clEnqueueMapImage(
-        mNative, nativeImage, block, mapFlags.get(), originArray, regionArray, imageRowPitch,
-        imageSlicePitch, numEvents, nativeEventsPtr, nativeEventPtr, &errorCode);
+                  mNative, nativeImage, block, mapFlags.get(), originArray, regionArray, imageRowPitch,
+                  imageSlicePitch, numEvents, nativeEventsPtr, nativeEventPtr, &errorCode);
     ANGLE_CL_TRY(errorCode);
 
     // TODO(jplate) Remove workaround after bug is fixed http://anglebug.com/42264597
@@ -488,33 +475,31 @@ angle::Result CLCommandQueueCL::enqueueMapImage(const cl::Image &image,
         *imageSlicePitch = 0u;
     }
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueUnmapMemObject(const cl::Memory &memory,
                                                       void *mappedPtr,
                                                       const cl::EventPtrs &waitEvents,
-                                                      CLEventImpl::CreateFunc *eventCreateFunc)
+                                                      cl::EventPtr &event)
 {
     const cl_mem nativeMemory                = memory.getImpl<CLMemoryCL>().getNative();
     const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     ANGLE_CL_TRY(mNative->getDispatch().clEnqueueUnmapMemObject(
         mNative, nativeMemory, mappedPtr, numEvents, nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueMigrateMemObjects(const cl::MemoryPtrs &memObjects,
                                                          cl::MemMigrationFlags flags,
                                                          const cl::EventPtrs &waitEvents,
-                                                         CLEventImpl::CreateFunc *eventCreateFunc)
+                                                         cl::EventPtr &event)
 {
     std::vector<cl_mem> nativeMemories;
     nativeMemories.reserve(memObjects.size());
@@ -527,27 +512,26 @@ angle::Result CLCommandQueueCL::enqueueMigrateMemObjects(const cl::MemoryPtrs &m
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     ANGLE_CL_TRY(mNative->getDispatch().clEnqueueMigrateMemObjects(
         mNative, numMemories, nativeMemories.data(), flags.get(), numEvents, nativeEventsPtr,
         nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueNDRangeKernel(const cl::Kernel &kernel,
                                                      const cl::NDRange &ndrange,
                                                      const cl::EventPtrs &waitEvents,
-                                                     CLEventImpl::CreateFunc *eventCreateFunc)
+                                                     cl::EventPtr &event)
 {
     const cl_kernel nativeKernel             = kernel.getImpl<CLKernelCL>().getNative();
     const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
     std::array<size_t, 3> globalWorkOffset{ndrange.globalWorkOffset[0], ndrange.globalWorkOffset[1],
                                            ndrange.globalWorkOffset[2]};
     std::array<size_t, 3> globalWorkSize{ndrange.globalWorkSize[0], ndrange.globalWorkSize[1],
@@ -559,26 +543,24 @@ angle::Result CLCommandQueueCL::enqueueNDRangeKernel(const cl::Kernel &kernel,
         mNative, nativeKernel, ndrange.workDimensions, globalWorkOffset.data(),
         globalWorkSize.data(), localWorkSize.data(), numEvents, nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueTask(const cl::Kernel &kernel,
                                             const cl::EventPtrs &waitEvents,
-                                            CLEventImpl::CreateFunc *eventCreateFunc)
+                                            cl::EventPtr &event)
 {
     const cl_kernel nativeKernel             = kernel.getImpl<CLKernelCL>().getNative();
     const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     ANGLE_CL_TRY(mNative->getDispatch().clEnqueueTask(mNative, nativeKernel, numEvents,
                                                       nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueNativeKernel(cl::UserFunc userFunc,
@@ -587,7 +569,7 @@ angle::Result CLCommandQueueCL::enqueueNativeKernel(cl::UserFunc userFunc,
                                                     const cl::BufferPtrs &buffers,
                                                     const std::vector<size_t> &bufferPtrOffsets,
                                                     const cl::EventPtrs &waitEvents,
-                                                    CLEventImpl::CreateFunc *eventCreateFunc)
+                                                    cl::EventPtr &event)
 {
     std::vector<unsigned char> funcArgs;
     std::vector<const void *> locs;
@@ -627,42 +609,37 @@ angle::Result CLCommandQueueCL::enqueueNativeKernel(cl::UserFunc userFunc,
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     ANGLE_CL_TRY(mNative->getDispatch().clEnqueueNativeKernel(
         mNative, userFunc, args, cbArgs, numBuffers, nativeBuffersPtr, locsPtr, numEvents,
         nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueMarkerWithWaitList(const cl::EventPtrs &waitEvents,
-                                                          CLEventImpl::CreateFunc *eventCreateFunc)
+                                                          cl::EventPtr &event)
 {
     const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     ANGLE_CL_TRY(mNative->getDispatch().clEnqueueMarkerWithWaitList(
         mNative, numEvents, nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
-angle::Result CLCommandQueueCL::enqueueMarker(CLEventImpl::CreateFunc &eventCreateFunc)
+angle::Result CLCommandQueueCL::enqueueMarker(cl::EventPtr &event)
 {
     cl_event nativeEvent = nullptr;
 
     ANGLE_CL_TRY(mNative->getDispatch().clEnqueueMarker(mNative, &nativeEvent));
 
-    eventCreateFunc = [nativeEvent](const cl::Event &event) {
-        return CLEventImpl::Ptr(new CLEventCL(event, nativeEvent));
-    };
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueWaitForEvents(const cl::EventPtrs &events)
@@ -676,19 +653,18 @@ angle::Result CLCommandQueueCL::enqueueWaitForEvents(const cl::EventPtrs &events
 }
 
 angle::Result CLCommandQueueCL::enqueueBarrierWithWaitList(const cl::EventPtrs &waitEvents,
-                                                           CLEventImpl::CreateFunc *eventCreateFunc)
+                                                           cl::EventPtr &event)
 {
     const std::vector<cl_event> nativeEvents = CLEventCL::Cast(waitEvents);
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     ANGLE_CL_TRY(mNative->getDispatch().clEnqueueBarrierWithWaitList(
         mNative, numEvents, nativeEventsPtr, nativeEventPtr));
 
-    CheckCreateEvent(nativeEvent, eventCreateFunc);
-    return angle::Result::Continue;
+    return CreateEventBackend(nativeEvent, event);
 }
 
 angle::Result CLCommandQueueCL::enqueueBarrier()
@@ -712,7 +688,7 @@ angle::Result CLCommandQueueCL::finish()
 angle::Result CLCommandQueueCL::enqueueAcquireExternalMemObjectsKHR(
     const cl::MemoryPtrs &memObjects,
     const cl::EventPtrs &waitEvents,
-    CLEventImpl::CreateFunc *eventCreateFunc)
+    cl::EventPtr &event)
 {
     std::vector<cl_mem> nativeMemories;
     nativeMemories.reserve(memObjects.size());
@@ -725,7 +701,7 @@ angle::Result CLCommandQueueCL::enqueueAcquireExternalMemObjectsKHR(
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     clEnqueueAcquireExternalMemObjectsKHR_fn clEnqueueAcquireExternalMemObjectsKHR =
         reinterpret_cast<clEnqueueAcquireExternalMemObjectsKHR_fn>(
@@ -737,7 +713,7 @@ angle::Result CLCommandQueueCL::enqueueAcquireExternalMemObjectsKHR(
         ANGLE_CL_TRY(clEnqueueAcquireExternalMemObjectsKHR(mNative, numMemories,
                                                            nativeMemories.data(), numEvents,
                                                            nativeEventsPtr, nativeEventPtr));
-        CheckCreateEvent(nativeEvent, eventCreateFunc);
+        ANGLE_TRY(CreateEventBackend(nativeEvent, event));
     }
     return angle::Result::Continue;
 }
@@ -745,7 +721,7 @@ angle::Result CLCommandQueueCL::enqueueAcquireExternalMemObjectsKHR(
 angle::Result CLCommandQueueCL::enqueueReleaseExternalMemObjectsKHR(
     const cl::MemoryPtrs &memObjects,
     const cl::EventPtrs &waitEvents,
-    CLEventImpl::CreateFunc *eventCreateFunc)
+    cl::EventPtr &event)
 {
     std::vector<cl_mem> nativeMemories;
     nativeMemories.reserve(memObjects.size());
@@ -758,7 +734,7 @@ angle::Result CLCommandQueueCL::enqueueReleaseExternalMemObjectsKHR(
     const cl_uint numEvents                  = static_cast<cl_uint>(nativeEvents.size());
     const cl_event *const nativeEventsPtr    = nativeEvents.empty() ? nullptr : nativeEvents.data();
     cl_event nativeEvent                     = nullptr;
-    cl_event *const nativeEventPtr           = eventCreateFunc != nullptr ? &nativeEvent : nullptr;
+    cl_event *const nativeEventPtr           = event != nullptr ? &nativeEvent : nullptr;
 
     clEnqueueReleaseExternalMemObjectsKHR_fn clEnqueueReleaseExternalMemObjectsKHR =
         reinterpret_cast<clEnqueueReleaseExternalMemObjectsKHR_fn>(
@@ -770,7 +746,7 @@ angle::Result CLCommandQueueCL::enqueueReleaseExternalMemObjectsKHR(
         ANGLE_CL_TRY(clEnqueueReleaseExternalMemObjectsKHR(mNative, numMemories,
                                                            nativeMemories.data(), numEvents,
                                                            nativeEventsPtr, nativeEventPtr));
-        CheckCreateEvent(nativeEvent, eventCreateFunc);
+        ANGLE_TRY(CreateEventBackend(nativeEvent, event));
     }
     return angle::Result::Continue;
 }
