@@ -16,6 +16,93 @@
       "message": "There are 2 negative images generated but they look like noise: https://angle-gold.skia.org/search?issue\u003d6594255\u0026crs\u003dgerrit\u0026patchsets\u003d6\u0026corpus\u003dangle.",
       "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b077f2d8_5dd1ff3a",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-30T19:02:15Z",
+      "side": 1,
+      "message": "Move to anonymous namespace?",
+      "range": {
+        "startLine": 1767,
+        "startChar": 5,
+        "endLine": 1767,
+        "endChar": 36
+      },
+      "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e8ca60_ba6ce6a3",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-30T19:02:15Z",
+      "side": 1,
+      "message": "Extra?",
+      "range": {
+        "startLine": 1778,
+        "startChar": 8,
+        "endLine": 1778,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ed71dfc2_774b9ccd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/compiler/translator/Compiler.cpp",
+              "range": {
+                "startLine": 1778,
+                "startChar": 0,
+                "endLine": 1779,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff5888b_9e7ea1a1",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-05-30T19:02:15Z",
+      "side": 1,
+      "message": "Move to anonymous namespace?",
+      "range": {
+        "startLine": 1783,
+        "startChar": 12,
+        "endLine": 1783,
+        "endChar": 48
+      },
+      "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
