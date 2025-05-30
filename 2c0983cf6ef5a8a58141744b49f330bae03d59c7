@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaaf140e_d7b32418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-30T22:28:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "542e66e1_24490ffb",
+      "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b077f2d8_5dd1ff3a",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-30T19:02:15Z",
       "side": 1,
       "message": "Move to anonymous namespace?",
+      "range": {
+        "startLine": 1767,
+        "startChar": 5,
+        "endLine": 1767,
+        "endChar": 36
+      },
+      "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee6d000_9d772ee8",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-30T22:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b077f2d8_5dd1ff3a",
       "range": {
         "startLine": 1767,
         "startChar": 5,
@@ -82,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "025bb7fa_e14eca4c",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-30T22:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8e8ca60_ba6ce6a3",
+      "range": {
+        "startLine": 1778,
+        "startChar": 8,
+        "endLine": 1778,
+        "endChar": 21
+      },
+      "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ff5888b_9e7ea1a1",
@@ -95,6 +161,30 @@
       "writtenOn": "2025-05-30T19:02:15Z",
       "side": 1,
       "message": "Move to anonymous namespace?",
+      "range": {
+        "startLine": 1783,
+        "startChar": 12,
+        "endLine": 1783,
+        "endChar": 48
+      },
+      "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae386b0_7b1d5dfb",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-05-30T22:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff5888b_9e7ea1a1",
       "range": {
         "startLine": 1783,
         "startChar": 12,
