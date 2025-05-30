@@ -290,6 +290,9 @@ class ProgramState final : angle::NonCopyable
     std::vector<std::string> mTransformFeedbackVaryingNames;
     GLenum mTransformFeedbackBufferMode;
 
+    // Set GL_PROGRAM_BINARY_RETRIEVABLE_HINT value but has not been in effect
+    // by calling glLinkProgram and glProgramBinary.
+    bool mBinaryRetrieveableHintUnLinked;
     bool mBinaryRetrieveableHint;
     bool mSeparable;
 
