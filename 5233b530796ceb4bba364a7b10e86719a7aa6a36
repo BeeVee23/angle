@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d93119e_f933b999",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-31T01:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b82e68e_5020778e",
+      "range": {
+        "startLine": 1404,
+        "startChar": 4,
+        "endLine": 1406,
+        "endChar": 84
+      },
+      "revId": "5233b530796ceb4bba364a7b10e86719a7aa6a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "790e1618_7e1373a2",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-30T23:17:31Z",
       "side": 1,
       "message": "Most of the array space is going to be wasted. why not just use std::vector as well?",
+      "range": {
+        "startLine": 540,
+        "startChar": 8,
+        "endLine": 540,
+        "endChar": 32
+      },
+      "revId": "5233b530796ceb4bba364a7b10e86719a7aa6a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "411d815b_55227ca9",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-05-31T01:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "790e1618_7e1373a2",
       "range": {
         "startLine": 540,
         "startChar": 8,
