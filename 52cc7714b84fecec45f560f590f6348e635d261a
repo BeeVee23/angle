@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a64536_9fa39148",
+        "filename": "src/libANGLE/Program.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-02T15:55:13Z",
+      "side": 1,
+      "message": "A bit of ANGLE architecture:\n\n`glLinkProgram` takes some _input_ and produces some _output_. The _input_ to `glLinkProgram` is the stuff in `ProgramState`. The _output_ of `glLinkProgram` is the stuff in `ProgramExecutable`.\n\n- When GL says some setting doesn\u0027t do anything until link, it means it belongs in `ProgramState`.\n- When GL says some query returns linked info, it means the query should look at `ProgramExecutable`.\n\nIn the problem you\u0027ve described here, it sounds like we need two instances of `mBinaryRetrieveableHint`; one is the link input, belonging here, and one is the link output, belonging in `ProgramExecutable`. When link happens, we need to copy `ProgramState::mBinaryRetrieveableHint` into `ProgramExecutable::mBinaryRetrieveableHint` (much like you\u0027re doing with \"UnLinked\" right now). Then `glProgramParameteri(GL_PROGRAM_BINARY_RETRIEVABLE_HINT)` would read from `ProgramExecutable::mBinaryRetrieveableHint` which fixes the bug.\n\nWe have a few other things we copy in this way, like `mSeparable` or `mTransformFeedbackBufferMode`; see `Program::setupExecutableForLink` for when that happens.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 33
+      },
+      "revId": "52cc7714b84fecec45f560f590f6348e635d261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
