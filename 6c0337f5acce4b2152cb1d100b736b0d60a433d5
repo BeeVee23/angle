@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54efac4_4585c0a3",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-02T16:00:45Z",
+      "side": 1,
+      "message": "The check here is what should have failed instead, could you please take a look at what `vkFormat` and `bufferVkFormat` are in this test?",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 69
+      },
+      "revId": "6c0337f5acce4b2152cb1d100b736b0d60a433d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
