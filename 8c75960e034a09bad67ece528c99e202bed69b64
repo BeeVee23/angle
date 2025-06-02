@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21bc65c9_2a838b49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-06-02T23:48:19Z",
+      "side": 1,
+      "message": "As Amirali pointed out, reverting locally and uploading here won\u0027t link the original change. I will do the revert on Gerrit UI next time.",
+      "revId": "8c75960e034a09bad67ece528c99e202bed69b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
