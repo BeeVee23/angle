@@ -46,6 +46,30 @@
       },
       "revId": "6c0337f5acce4b2152cb1d100b736b0d60a433d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b2019f_0c9b9b88",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-03T02:37:38Z",
+      "side": 1,
+      "message": "Hmm... I thought `bufferVkFormat` already takes \"type\" into account, but it looks like it doesn\u0027t. Ok I think your change makes sense, though I\u0027m a little worried we might not have accounted for format differences elsewhere in that function :-S",
+      "parentUuid": "bc053846_1727364f",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 69
+      },
+      "revId": "6c0337f5acce4b2152cb1d100b736b0d60a433d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
