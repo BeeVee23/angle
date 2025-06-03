@@ -16,6 +16,24 @@
       "message": "Thank you Yuly for the change.\n\nIs this change supposed to address https://g-issues.skia.org/issues/421427688#comment2? The manual roll still fails to create CL: https://screenshot.googleplex.com/BfYkDEJaBAnue58",
       "revId": "bb518ce1f0e145f0d07c136713230700256e174e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ea0765_0aec9160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-03T03:05:27Z",
+      "side": 1,
+      "message": "The manual roll was able to create the CL: https://chromium-review.googlesource.com/c/angle/angle/+/6614161. It just took a while.",
+      "parentUuid": "406c6e4e_4d822436",
+      "revId": "bb518ce1f0e145f0d07c136713230700256e174e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
