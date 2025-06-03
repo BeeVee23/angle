@@ -139,6 +139,24 @@
       "parentUuid": "1c2cc3b1_65d3fceb",
       "revId": "26186e0781369975e0bd0533e9b30632ed2516f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7520e02c_b92b565a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-03T23:37:08Z",
+      "side": 1,
+      "message": "\u003e they will keep building locally without issues?\n\nYes, builds without remote execution will work.",
+      "parentUuid": "beaa8d8d_766dc3dd",
+      "revId": "26186e0781369975e0bd0533e9b30632ed2516f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
