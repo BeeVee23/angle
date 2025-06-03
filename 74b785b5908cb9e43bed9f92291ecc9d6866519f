@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe71ff7_82352a5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-06-03T21:55:01Z",
+      "side": 1,
+      "message": "Would you please be able to let me know if Angle could have a fix for the issue?\nThis is for \"https://partnerissuetracker.corp.google.com/issues/420576661\" . Thank you.",
+      "revId": "74b785b5908cb9e43bed9f92291ecc9d6866519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
