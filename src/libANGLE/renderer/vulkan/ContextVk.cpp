@@ -5873,9 +5873,11 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 iter.resetLaterBit(gl::state::DIRTY_BIT_UNIFORM_BUFFER_BINDINGS);
                 ANGLE_TRY(invalidateProgramExecutableHelper(context));
 
+                // Handle sample shading state transitions for graphics programs
                 const bool programEnablesSampleShading =
                     programExecutable->enablesPerSampleShading();
                 if ((mSampleShadingEnabled || programEnablesSampleShading) &&
+                    programExecutable->hasLinkedGraphicsShader() &&
                     getFeatures().explicitlyEnablePerSampleShading.enabled)
                 {
                     static_assert(gl::state::DIRTY_BIT_SAMPLE_SHADING >
