@@ -216,6 +216,30 @@
       },
       "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "392608af_4b411744",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-03T21:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ff04caa_6d436b0f",
+      "range": {
+        "startLine": 1827,
+        "startChar": 0,
+        "endLine": 1839,
+        "endChar": 75
+      },
+      "revId": "2c0983cf6ef5a8a58141744b49f330bae03d59c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
