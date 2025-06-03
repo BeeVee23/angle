@@ -104,6 +104,23 @@
       "message": "Ah, need Yuly\u0027s review too.",
       "revId": "26186e0781369975e0bd0533e9b30632ed2516f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2cc3b1_65d3fceb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-06-03T13:02:06Z",
+      "side": 1,
+      "message": "So, how does this affect external devs, they will keep building locally without issues?\nI think we do have Googlers using non-corp machines for ANGLE development. Not sure how they were building before.",
+      "revId": "26186e0781369975e0bd0533e9b30632ed2516f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
