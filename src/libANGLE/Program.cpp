@@ -983,6 +983,9 @@ angle::Result Program::link(const Context *context, angle::JobResultExpectancy r
                 double delta = platform->currentTime(platform) - startTime;
                 int us       = static_cast<int>(delta * 1000'000.0);
                 ANGLE_HISTOGRAM_COUNTS("GPU.ANGLE.ProgramCache.ProgramCacheHitTimeUS", us);
+
+                mState.mExecutable->mBinaryRetrieveableHint = mState.mBinaryRetrieveableHint;
+
                 return angle::Result::Continue;
             }
             case egl::CacheGetResult::Rejected:
@@ -1024,6 +1027,8 @@ angle::Result Program::link(const Context *context, angle::JobResultExpectancy r
     mLinkingState                    = std::move(linkingState);
     mLinkingState->linkingFromBinary = false;
     mLinkingState->linkEvent = std::make_unique<MainLinkLoadEvent>(mainLinkTask, mainLinkEvent);
+
+    mState.mExecutable->mBinaryRetrieveableHint = mState.mBinaryRetrieveableHint;
 
     return angle::Result::Continue;
 }
@@ -1453,6 +1458,8 @@ angle::Result Program::loadBinary(const Context *context,
 
     *resultOut = egl::CacheGetResult::Success;
 
+    mState.mExecutable->mBinaryRetrieveableHint = mState.mBinaryRetrieveableHint;
+
     return angle::Result::Continue;
 }
 
@@ -1462,7 +1469,7 @@ angle::Result Program::getBinary(Context *context,
                                  GLsizei bufSize,
                                  GLsizei *length)
 {
-    if (!mState.mBinaryRetrieveableHint)
+    if (!mState.mExecutable->mBinaryRetrieveableHint)
     {
         ANGLE_PERF_WARNING(
             context->getState().getDebug(), GL_DEBUG_SEVERITY_LOW,
@@ -1551,7 +1558,7 @@ void Program::setBinaryRetrievableHint(bool retrievable)
 bool Program::getBinaryRetrievableHint() const
 {
     ASSERT(!mLinkingState);
-    return mState.mBinaryRetrieveableHint;
+    return mState.mExecutable->mBinaryRetrieveableHint;
 }
 
 int Program::getInfoLogLength() const
@@ -2364,7 +2371,7 @@ void Program::cacheProgramBinaryIfNotAlready(const Context *context)
 {
     // If program caching is disabled, we already consider the binary cached.
     ASSERT(!context->getFrontendFeatures().disableProgramCaching.enabled || mIsBinaryCached);
-    if (!mLinked || mIsBinaryCached || mState.mBinaryRetrieveableHint)
+    if (!mLinked || mIsBinaryCached || mState.mExecutable->mBinaryRetrieveableHint)
     {
         // Program caching is disabled, the program is yet to be linked, it's already cached, or the
         // application has specified that it prefers to cache the program binary itself.
