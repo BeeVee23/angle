@@ -22,6 +22,30 @@
       },
       "revId": "6c0337f5acce4b2152cb1d100b736b0d60a433d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc053846_1727364f",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-06-03T02:28:59Z",
+      "side": 1,
+      "message": "They are both R11G11B10_FLOAT. They both come from `renderer-\u003egetFormat(formatInfo.sizedInternalFormat)` if the image is not compressed. I think this check is to guarantee there\u0027s no conversion between gles format and vulkan format, but in this case, there\u0027s no conversion between gles and vulkan since vulkan has a corresponding VK_FORMAT_B10G11R11_UFLOAT_PACK32.",
+      "parentUuid": "d54efac4_4585c0a3",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 69
+      },
+      "revId": "6c0337f5acce4b2152cb1d100b736b0d60a433d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
