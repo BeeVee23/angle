@@ -68,6 +68,24 @@
       "parentUuid": "29e99245_971b6bae",
       "revId": "4f86f435093e05f050c5f13890104c8239aa7533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34220c2d_ee78b11e",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-04T14:08:31Z",
+      "side": 1,
+      "message": "It does make sense that compute doesn\u0027t sync framebuffer, but then it should _not_ be calling `getSamples()` either. That would be a bug to fix.",
+      "parentUuid": "7676ae3b_f430b5d3",
+      "revId": "4f86f435093e05f050c5f13890104c8239aa7533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
