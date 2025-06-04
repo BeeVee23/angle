@@ -475,6 +475,79 @@ std::ostream &operator<<(std::ostream &os, ClipOrigin value)
 }
 
 template <>
+CombinerOps FromGLenum<CombinerOps>(GLenum from)
+{
+    switch (from)
+    {
+        case GL_NONE:
+            return CombinerOps::Undefined;
+        case GL_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_EXT:
+            return CombinerOps::Keep;
+        case GL_FRAGMENT_SHADING_RATE_COMBINER_OP_REPLACE_EXT:
+            return CombinerOps::Replace;
+        case GL_FRAGMENT_SHADING_RATE_COMBINER_OP_MIN_EXT:
+            return CombinerOps::Min;
+        case GL_FRAGMENT_SHADING_RATE_COMBINER_OP_MAX_EXT:
+            return CombinerOps::Max;
+        case GL_FRAGMENT_SHADING_RATE_COMBINER_OP_MUL_EXT:
+            return CombinerOps::Mul;
+        default:
+            return CombinerOps::InvalidEnum;
+    }
+}
+
+GLenum ToGLenum(CombinerOps from)
+{
+    switch (from)
+    {
+        case CombinerOps::Undefined:
+            return GL_NONE;
+        case CombinerOps::Keep:
+            return GL_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_EXT;
+        case CombinerOps::Replace:
+            return GL_FRAGMENT_SHADING_RATE_COMBINER_OP_REPLACE_EXT;
+        case CombinerOps::Min:
+            return GL_FRAGMENT_SHADING_RATE_COMBINER_OP_MIN_EXT;
+        case CombinerOps::Max:
+            return GL_FRAGMENT_SHADING_RATE_COMBINER_OP_MAX_EXT;
+        case CombinerOps::Mul:
+            return GL_FRAGMENT_SHADING_RATE_COMBINER_OP_MUL_EXT;
+        default:
+            UNREACHABLE();
+            return 0;
+    }
+}
+
+std::ostream &operator<<(std::ostream &os, CombinerOps value)
+{
+    switch (value)
+    {
+        case CombinerOps::Undefined:
+            os << "GL_NONE";
+            break;
+        case CombinerOps::Keep:
+            os << "GL_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_EXT";
+            break;
+        case CombinerOps::Replace:
+            os << "GL_FRAGMENT_SHADING_RATE_COMBINER_OP_REPLACE_EXT";
+            break;
+        case CombinerOps::Min:
+            os << "GL_FRAGMENT_SHADING_RATE_COMBINER_OP_MIN_EXT";
+            break;
+        case CombinerOps::Max:
+            os << "GL_FRAGMENT_SHADING_RATE_COMBINER_OP_MAX_EXT";
+            break;
+        case CombinerOps::Mul:
+            os << "GL_FRAGMENT_SHADING_RATE_COMBINER_OP_MUL_EXT";
+            break;
+        default:
+            os << "GL_INVALID_ENUM";
+            break;
+    }
+    return os;
+}
+
+template <>
 CullFaceMode FromGLenum<CullFaceMode>(GLenum from)
 {
     switch (from)
@@ -1645,17 +1718,23 @@ ShadingRate FromGLenum<ShadingRate>(GLenum from)
     {
         case GL_NONE:
             return ShadingRate::Undefined;
-        case GL_SHADING_RATE_1X1_PIXELS_QCOM:
+        case GL_SHADING_RATE_1X1_PIXELS_EXT:
             return ShadingRate::_1x1;
-        case GL_SHADING_RATE_1X2_PIXELS_QCOM:
+        case GL_SHADING_RATE_1X2_PIXELS_EXT:
             return ShadingRate::_1x2;
-        case GL_SHADING_RATE_2X1_PIXELS_QCOM:
+        case GL_SHADING_RATE_1X4_PIXELS_EXT:
+            return ShadingRate::_1x4;
+        case GL_SHADING_RATE_2X1_PIXELS_EXT:
             return ShadingRate::_2x1;
-        case GL_SHADING_RATE_2X2_PIXELS_QCOM:
+        case GL_SHADING_RATE_2X2_PIXELS_EXT:
             return ShadingRate::_2x2;
-        case GL_SHADING_RATE_4X2_PIXELS_QCOM:
+        case GL_SHADING_RATE_2X4_PIXELS_EXT:
+            return ShadingRate::_2x4;
+        case GL_SHADING_RATE_4X1_PIXELS_EXT:
+            return ShadingRate::_4x1;
+        case GL_SHADING_RATE_4X2_PIXELS_EXT:
             return ShadingRate::_4x2;
-        case GL_SHADING_RATE_4X4_PIXELS_QCOM:
+        case GL_SHADING_RATE_4X4_PIXELS_EXT:
             return ShadingRate::_4x4;
         default:
             return ShadingRate::InvalidEnum;
@@ -1669,17 +1748,23 @@ GLenum ToGLenum(ShadingRate from)
         case ShadingRate::Undefined:
             return GL_NONE;
         case ShadingRate::_1x1:
-            return GL_SHADING_RATE_1X1_PIXELS_QCOM;
+            return GL_SHADING_RATE_1X1_PIXELS_EXT;
         case ShadingRate::_1x2:
-            return GL_SHADING_RATE_1X2_PIXELS_QCOM;
+            return GL_SHADING_RATE_1X2_PIXELS_EXT;
+        case ShadingRate::_1x4:
+            return GL_SHADING_RATE_1X4_PIXELS_EXT;
         case ShadingRate::_2x1:
-            return GL_SHADING_RATE_2X1_PIXELS_QCOM;
+            return GL_SHADING_RATE_2X1_PIXELS_EXT;
         case ShadingRate::_2x2:
-            return GL_SHADING_RATE_2X2_PIXELS_QCOM;
+            return GL_SHADING_RATE_2X2_PIXELS_EXT;
+        case ShadingRate::_2x4:
+            return GL_SHADING_RATE_2X4_PIXELS_EXT;
+        case ShadingRate::_4x1:
+            return GL_SHADING_RATE_4X1_PIXELS_EXT;
         case ShadingRate::_4x2:
-            return GL_SHADING_RATE_4X2_PIXELS_QCOM;
+            return GL_SHADING_RATE_4X2_PIXELS_EXT;
         case ShadingRate::_4x4:
-            return GL_SHADING_RATE_4X4_PIXELS_QCOM;
+            return GL_SHADING_RATE_4X4_PIXELS_EXT;
         default:
             UNREACHABLE();
             return 0;
@@ -1694,22 +1779,31 @@ std::ostream &operator<<(std::ostream &os, ShadingRate value)
             os << "GL_NONE";
             break;
         case ShadingRate::_1x1:
-            os << "GL_SHADING_RATE_1X1_PIXELS_QCOM";
+            os << "GL_SHADING_RATE_1X1_PIXELS_EXT";
             break;
         case ShadingRate::_1x2:
-            os << "GL_SHADING_RATE_1X2_PIXELS_QCOM";
+            os << "GL_SHADING_RATE_1X2_PIXELS_EXT";
+            break;
+        case ShadingRate::_1x4:
+            os << "GL_SHADING_RATE_1X4_PIXELS_EXT";
             break;
         case ShadingRate::_2x1:
-            os << "GL_SHADING_RATE_2X1_PIXELS_QCOM";
+            os << "GL_SHADING_RATE_2X1_PIXELS_EXT";
             break;
         case ShadingRate::_2x2:
-            os << "GL_SHADING_RATE_2X2_PIXELS_QCOM";
+            os << "GL_SHADING_RATE_2X2_PIXELS_EXT";
+            break;
+        case ShadingRate::_2x4:
+            os << "GL_SHADING_RATE_2X4_PIXELS_EXT";
+            break;
+        case ShadingRate::_4x1:
+            os << "GL_SHADING_RATE_4X1_PIXELS_EXT";
             break;
         case ShadingRate::_4x2:
-            os << "GL_SHADING_RATE_4X2_PIXELS_QCOM";
+            os << "GL_SHADING_RATE_4X2_PIXELS_EXT";
             break;
         case ShadingRate::_4x4:
-            os << "GL_SHADING_RATE_4X4_PIXELS_QCOM";
+            os << "GL_SHADING_RATE_4X4_PIXELS_EXT";
             break;
         default:
             os << "GL_INVALID_ENUM";
