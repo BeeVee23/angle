@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "4f86f435093e05f050c5f13890104c8239aa7533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b1d4dab_33796420",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-04T03:08:28Z",
+      "side": 1,
+      "message": "Nit: constructor of optional already resets",
+      "revId": "4f86f435093e05f050c5f13890104c8239aa7533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e99245_971b6bae",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-04T03:08:28Z",
+      "side": 1,
+      "message": "Looks like this is really always set when `getSamples` is called, no? In that case, you could initialize it with -1, remove `optional`, and let `getSamples`\u0027s assertion tell us if that assumption is false.\n\nBasically if `getSamples()` can be called before syncState for any reason, then this change is already wrong because if the FBO syncs once then changes attachments to a different number of samples, `getSamples()` is returning a stale value.",
+      "revId": "4f86f435093e05f050c5f13890104c8239aa7533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
