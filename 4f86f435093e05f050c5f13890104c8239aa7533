@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93eb8781_8eb82da9",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-04T15:01:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b1d4dab_33796420",
+      "revId": "4f86f435093e05f050c5f13890104c8239aa7533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e99245_971b6bae",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "It does make sense that compute doesn\u0027t sync framebuffer, but then it should _not_ be calling `getSamples()` either. That would be a bug to fix.",
       "parentUuid": "7676ae3b_f430b5d3",
+      "revId": "4f86f435093e05f050c5f13890104c8239aa7533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ee4a48_eb84da96",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-04T15:01:58Z",
+      "side": 1,
+      "message": "\u003e That would be a bug to fix\n\ni have some leads but that will be handled in a follow up change",
+      "parentUuid": "34220c2d_ee78b11e",
       "revId": "4f86f435093e05f050c5f13890104c8239aa7533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
