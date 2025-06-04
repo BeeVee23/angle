@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384d05fb_2be07eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4124428
+      },
+      "writtenOn": "2025-06-04T05:30:04Z",
+      "side": 1,
+      "message": "1813891526Get an email when there\u0027s a new version of Windows Template Library (WTL)",
+      "revId": "4c964bc78971be719167c9108dfba4f6e7f949ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
