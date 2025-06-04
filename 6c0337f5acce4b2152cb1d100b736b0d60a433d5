@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97b1c9f_ab991792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2025-06-04T02:06:07Z",
+      "side": 1,
+      "message": "Hi, LUCI seems to fail on webGPU, which has nothing to do with my patch.But it prevents the audo-submission. Could you help to submit it manually? Thanks.",
+      "revId": "6c0337f5acce4b2152cb1d100b736b0d60a433d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d54efac4_4585c0a3",
