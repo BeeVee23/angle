@@ -51,6 +51,24 @@
       "parentUuid": "5c03edcf_314819ab",
       "revId": "3f664c29b63f446b9632fc84e85e1c145bf9c8f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350de4cc_8fcd09be",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T20:03:03Z",
+      "side": 1,
+      "message": "Yes the optimization makes sense.\n\n`mShaderResourceWriteDescriptorDescs.updateShaderBuffers` is called in `ProgramExecutableVk::initializeWriteDescriptorDesc` which is _practically_ the same thing as done once after link, right? (ycbcr shenanigans aside)\n\n\u003e i dont see how meaningful it would be to move this map into WriteDescriptorDescs class especially because it is the program executable that has the \"knowledge\" about uniform block index.\n\nI\u0027m not really sure anymore what\u0027s going on with the descriptor set code anymore, lol, it\u0027s been refactored too many times since I touched it. `WriteDescriptorDescs` is the mapping of program resources to descriptor set bindings basically right? In that sense, it seems reasonable to me for it to, well, have the mapping of program resources to descriptor set bindings ;)\n\nIf I\u0027m being too out of touch with this code and I\u0027m not making sense, feel free to ignore me (though I would ask to clarify in the code what \"descriptor info index\" is).\n\n\u003e if we are fine having 2 unused member vars for most shader resource types\n\nTwo empty vectors in `WriteDescriptorDescs` shouldn\u0027t be a big deal",
+      "parentUuid": "40e03d7f_c7e3431c",
+      "revId": "3f664c29b63f446b9632fc84e85e1c145bf9c8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
