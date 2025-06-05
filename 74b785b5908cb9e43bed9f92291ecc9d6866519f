@@ -16,6 +16,80 @@
       "message": "Would you please be able to let me know if Angle could have a fix for the issue?\nThis is for \"https://partnerissuetracker.corp.google.com/issues/420576661\" . Thank you.",
       "revId": "74b785b5908cb9e43bed9f92291ecc9d6866519f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f358e8a2_1d63cca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T18:31:38Z",
+      "side": 1,
+      "message": "Thanks a lot for the contribution, it\u0027s appreciated. Charlie will be back in a week or two, I\u0027ve reviewed the change instead.",
+      "revId": "74b785b5908cb9e43bed9f92291ecc9d6866519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a317dd10_fa49963d",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3695,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T18:31:38Z",
+      "side": 1,
+      "message": "Since these don\u0027t have values, this would look more like ANGLE\u0027s code style:\n\n```suggestion\n            if (unresolveDepth)\n            {\n                mRenderPassDesc.packDepthUnresolveAttachment();\n            }\n            else\n            {\n                mRenderPassDesc.removeDepthUnresolveAttachment();\n            }\n            if (unresolveStencil)\n            {\n                mRenderPassDesc.packStencilUnresolveAttachment();\n            }\n            else\n            {\n                mRenderPassDesc.removeStencilUnresolveAttachment();\n            }\n```",
+      "range": {
+        "startLine": 3691,
+        "startChar": 0,
+        "endLine": 3695,
+        "endChar": 84
+      },
+      "revId": "74b785b5908cb9e43bed9f92291ecc9d6866519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b47d424_426b670b",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5178,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T18:31:38Z",
+      "side": 1,
+      "message": "Is there anything meaningful in terms of correctness to verify as well? Like the colors at intermediate steps should be fine (you can use multiple textures to store all of them), or the depth/stencil value at the end?",
+      "revId": "74b785b5908cb9e43bed9f92291ecc9d6866519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07982998_b33aa6b2",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5178,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T18:31:38Z",
+      "side": 1,
+      "message": "Also, please add verifications after every render pass break so we\u0027re not just looking at the aggregate counters but every pass\u0027s counters.",
+      "revId": "74b785b5908cb9e43bed9f92291ecc9d6866519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
