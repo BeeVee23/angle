@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d66449_56150fef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T18:58:39Z",
+      "side": 1,
+      "message": "I can\u0027t for the life of me wrap my ahead what\u0027s going on with the observers, especially with d3d since I can\u0027t run the tests locally.\n\n@geofflang@chromium.org this assert can come very handy with robust init issues (I\u0027m not looking forward to debugging something like the one fixed in https://chromium-review.googlesource.com/c/angle/angle/+/6621059 again :/). If can take a moment to understand what\u0027s going on with d3d I\u0027d appreciate it",
+      "revId": "b7ce23c16a3639105c0eb8604a5f5fd2b88e9ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
