@@ -5761,10 +5761,14 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // Some unacceptable performance degradation has been observed on ARM GPU based device
     // when graphics pipeline is enabled, therefore it's recommended to disable it until
     // the problematic area gets addressed and fixed. http://anglebug.com/404581992
+#if 1  // TIMTIM
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsGraphicsPipelineLibrary,
                             mGraphicsPipelineLibraryFeatures.graphicsPipelineLibrary == VK_TRUE &&
                                 (!isNvidia || driverVersion >= angle::VersionTriple(531, 0, 0)) &&
                                 !isRADV && !isARM);
+#else
+    ANGLE_FEATURE_CONDITION(&mFeatures, supportsGraphicsPipelineLibrary, false);
+#endif
 
     // When VK_EXT_graphics_pipeline_library is not used:
     //
@@ -5790,11 +5794,16 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // When VK_EXT_graphics_pipeline_library is used, warm up is always enabled as the chances of
     // blobs being reused is very high.
     const bool libraryBlobsAreReusedByMonolithicPipelines = !isARM && !isPowerVR;
+#if 1  // TIMTIM
     ANGLE_FEATURE_CONDITION(
         &mFeatures, warmUpPipelineCacheAtLink,
         mFeatures.supportsGraphicsPipelineLibrary.enabled ||
             (libraryBlobsAreReusedByMonolithicPipelines && !isQualcommProprietary &&
-             !(IsLinux() && isIntel) && !(IsChromeOS() && isSwiftShader)));
+             !(IsLinux() && isIntel) && !(IsChromeOS() && isSwiftShader)) &&
+                !isRADV);
+#else
+    ANGLE_FEATURE_CONDITION(&mFeatures, warmUpPipelineCacheAtLink, false);
+#endif
 
     // On SwiftShader, no data is retrieved from the pipeline cache, so there is no reason to
     // serialize it or put it in the blob cache.
