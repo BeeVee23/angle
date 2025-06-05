@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d16cc18_1375c9d1",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T19:46:32Z",
+      "side": 1,
+      "message": "I think you\u0027d want something like this, so if first is struct and second is non-struct, then they get reordered:\n\n```suggestion\n        if ((firstType.getStruct() \u003d\u003d nullptr) !\u003d (secondType.getStruct() \u003d\u003d nullptr))\n        {\n            return firstType.getStruct() \u003d\u003d nullptr;\n        }\n```",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 9
+      },
+      "revId": "f45a206fb07b92838ab3c0681481b942fea60537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3296cb06_0e79d311",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T19:46:32Z",
+      "side": 1,
+      "message": "This sorts consecutive uniforms, but other things are easy to get in between. How about a pass that instead separates the nodes in three vectors, then stitch the vectors together? The three vectors would be: \"All standalone struct declarations\", which would be placed first, \"All uniforms\", \"Everything else\". Then we can sort all uniforms together.",
+      "revId": "f45a206fb07b92838ab3c0681481b942fea60537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31d42dfb_2c28eb20",
         "filename": "src/tests/gl_tests/UniformTest.cpp",
         "patchSetId": 14
