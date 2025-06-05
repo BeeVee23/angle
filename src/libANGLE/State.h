@@ -1659,9 +1659,16 @@ ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
     mDirtyObjects |= mPrivateState.getDirtyObjects();
     mPrivateState.clearDirtyObjects();
 
+    WARN() << "State::syncDirtyObjects(" << (int)command << ") mask:" << std::hex << bitset.to_ulong() << " mDirtyObjects:" << mDirtyObjects.to_ulong();
     ASSERT(isRobustResourceInitEnabled() ||
            (!mDirtyObjects.test(state::DIRTY_OBJECT_DRAW_ATTACHMENTS) &&
             !mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
+    ASSERT(!isRobustResourceInitEnabled() ||
+           !(bitset.test(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER) &&
+            !bitset.test(state::DIRTY_OBJECT_DRAW_ATTACHMENTS)));
+    ASSERT(!isRobustResourceInitEnabled() ||
+           !(bitset.test(state::DIRTY_OBJECT_READ_FRAMEBUFFER) &&
+            !bitset.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
 
     const state::DirtyObjects &dirtyObjects = mDirtyObjects & bitset;
 
@@ -1669,6 +1676,8 @@ ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
     {
         ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
     }
+
+    WARN() << "  After sync: dirty bits processed:" << std::hex << dirtyObjects.to_ulong() << " mDirtyObjects:" << mDirtyObjects.to_ulong();
 
     mDirtyObjects &= ~dirtyObjects;
 
