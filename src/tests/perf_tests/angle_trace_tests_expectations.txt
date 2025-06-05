@@ -57,7 +57,6 @@ b/415852525 GALAXYS24EXYNOS : black_beacon = SKIP
 42264164 LINUX AMD NATIVE : bus_simulator_indonesia = SKIP
 42264363 LINUX AMD NATIVE : professional_baseball_spirits = SKIP
 42264358 LINUX AMD NATIVE : real_gangster_crime = SKIP
-342545097 LINUX AMD VULKAN : antutu_refinery = SKIP
 42264158 WIN AMD VULKAN : happy_color = SKIP
 1187752 WIN AMD VULKAN : plants_vs_zombies_2 = SKIP
 
