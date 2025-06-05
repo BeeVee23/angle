@@ -16,6 +16,24 @@
       "message": "nit: A little more explanation as to why more checks can\u0027t be done would be nice",
       "revId": "4037d933ce815961cb7335f889d23afeb36a7a5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c00cee_a0ea8ac7",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-05T18:44:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce6b88e_25cbc958",
+      "revId": "4037d933ce815961cb7335f889d23afeb36a7a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
