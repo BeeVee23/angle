@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "314250b5_ca8017f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T18:01:16Z",
+      "side": 1,
+      "message": "FYI, are you aware of this effort? https://chromium-review.googlesource.com/c/angle/angle/+/6164683\n\nIt\u0027s not abandoned, but the author has little time to pursue it. It might be helpful for you if you\u0027d like to pick it up.",
+      "revId": "f6015b9c5ecda0ee8927eff7261df1528affb373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "863f0061_187ef1bb",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-06-02T15:19:43Z",
       "side": 1,
       "message": "Weston defaults to supporting this.\nWe could change this check to \u003e\u003d 1  - to ensure there are formats",
+      "revId": "f6015b9c5ecda0ee8927eff7261df1528affb373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "296d0dcd_c56dcb2a",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DisplayVkLinux.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T18:01:16Z",
+      "side": 1,
+      "message": "I\u0027m inclined to say it\u0027s fine until we hit a case where it\u0027s not",
+      "parentUuid": "863f0061_187ef1bb",
       "revId": "f6015b9c5ecda0ee8927eff7261df1528affb373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
