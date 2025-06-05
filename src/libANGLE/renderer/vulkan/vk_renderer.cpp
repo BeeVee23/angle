@@ -5764,7 +5764,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsGraphicsPipelineLibrary,
                             mGraphicsPipelineLibraryFeatures.graphicsPipelineLibrary == VK_TRUE &&
                                 (!isNvidia || driverVersion >= angle::VersionTriple(531, 0, 0)) &&
-                                !isRADV && !isARM);
+                                !isRADV && !isARM && !(IsAndroid() && isIntel));
 
     // When VK_EXT_graphics_pipeline_library is not used:
     //
@@ -5794,7 +5794,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
         &mFeatures, warmUpPipelineCacheAtLink,
         mFeatures.supportsGraphicsPipelineLibrary.enabled ||
             (libraryBlobsAreReusedByMonolithicPipelines && !isQualcommProprietary &&
-             !(IsLinux() && isIntel) && !(IsChromeOS() && isSwiftShader)));
+             !((IsLinux() || IsAndroid()) && isIntel) && !(IsChromeOS() && isSwiftShader)));
 
     // On SwiftShader, no data is retrieved from the pipeline cache, so there is no reason to
     // serialize it or put it in the blob cache.
