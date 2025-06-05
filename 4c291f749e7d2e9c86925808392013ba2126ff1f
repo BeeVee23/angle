@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934c1626_5675e924",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T18:15:46Z",
+      "side": 1,
+      "message": "nit: I\u0027d add a new function `Program::syncExecutableOnSuccessfulLink()` so this logic is contained there with a comment, and call that instead in the three places that is necessary.",
+      "revId": "4c291f749e7d2e9c86925808392013ba2126ff1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
