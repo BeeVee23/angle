@@ -1948,10 +1948,11 @@ const gl::ColorGeneric AdjustBorderColor(const angle::ColorGeneric &borderColorG
         if (stencilMode)
         {
             // Stencil component
-            adjustedBorderColor.colorUI.red = gl::clampForBitCount<unsigned int>(
+            unsigned int usedComponent = gl::clampForBitCount<unsigned int>(
                 adjustedBorderColor.colorUI.red, format.stencilBits);
+            adjustedBorderColor.colorUI.red   = usedComponent;
+            adjustedBorderColor.colorUI.green = usedComponent;
             // Unused components need to be reset because some backends simulate integer samplers
-            adjustedBorderColor.colorUI.green = 0u;
             adjustedBorderColor.colorUI.blue  = 0u;
             adjustedBorderColor.colorUI.alpha = 1u;
         }
