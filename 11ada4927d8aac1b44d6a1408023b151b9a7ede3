@@ -16,6 +16,24 @@
       "message": "this gtest_filter is sufficient to repro the issue -\n```\n--gtest_filter\u003ddEQP-GLES31.functional.shaders.multisample_interpolation.interpolate_at_sample.at_sample_id.singlesample_rbo:dEQP-GLES31.functional.shaders.opaque_type_indexing.sampler.const_literal.compute.isamplercube\n```",
       "revId": "11ada4927d8aac1b44d6a1408023b151b9a7ede3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30248e10_efede847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-05T00:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09790c5d_99f65e6c",
+      "revId": "11ada4927d8aac1b44d6a1408023b151b9a7ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
