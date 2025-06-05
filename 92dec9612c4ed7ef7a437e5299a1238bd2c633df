@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0443de17_efafd708",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-05T20:23:00Z",
+      "side": 1,
+      "message": "This change breaks the build with the following GN args:\n\n```\nangle_assert_always_on \u003d false\n```",
+      "revId": "92dec9612c4ed7ef7a437e5299a1238bd2c633df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
