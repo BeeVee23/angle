@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "0e80bcc531333a98bf64308c627f2437d2490c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c13ccd1_2e7ee102",
+        "filename": "src/tests/gl_tests/ShaderMultisampleInterpolation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-05T21:25:38Z",
+      "side": 1,
+      "message": "i have confirmed it, locally, that without the `if-check` added here -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6619019/10/src/libANGLE/renderer/vulkan/ContextVk.cpp#5877 we end up asserting in `FramebufferVk::getSamples`",
+      "revId": "0e80bcc531333a98bf64308c627f2437d2490c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
