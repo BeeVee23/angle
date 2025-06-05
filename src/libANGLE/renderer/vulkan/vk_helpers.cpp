@@ -4369,11 +4369,12 @@ bool DescriptorPoolHelper::allocateVkDescriptorSet(ErrorContext *context,
         VkResult result = mDescriptorPool.allocateDescriptorSets(context->getDevice(), allocInfo,
                                                                  descriptorSetOut);
         ++context->getPerfCounters().descriptorSetAllocations;
-        // If fail, it means our own accounting has a bug.
-        ASSERT(result == VK_SUCCESS);
-        mFreeDescriptorSets--;
-        mValidDescriptorSets++;
-        return true;
+
+        if (result == VK_SUCCESS) {
+            mFreeDescriptorSets--;
+            mValidDescriptorSets++;
+            return true;
+        }
     }
 
     return false;
