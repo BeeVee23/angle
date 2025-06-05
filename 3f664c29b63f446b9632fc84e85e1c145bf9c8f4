@@ -16,6 +16,23 @@
       "message": "shabi - anything else from you?",
       "revId": "3f664c29b63f446b9632fc84e85e1c145bf9c8f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c03edcf_314819ab",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T18:10:06Z",
+      "side": 1,
+      "message": "I\u0027ve been staring at this little CL for ~5 minutes now and I still can\u0027t figure out what \"descriptor info\" is. I think it\u0027s fair to say this is in the wrong place, like the internals of descriptor management thingy is leaked into the program executable.\n\nMaybe with a little bit of shuffling this change can become a lot clearer. `mShaderResourceWriteDescriptorDescs` is the one calculating this, and it\u0027s already a member of this class... why not move these maps to `mShaderResourceWriteDescriptorDescs`, make `mShaderResourceWriteDescriptorDescs.updateShaderBuffers()` automatically calculate the maps, and you probably don\u0027t need to touch ProgramExecutableVk at all.",
+      "revId": "3f664c29b63f446b9632fc84e85e1c145bf9c8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
