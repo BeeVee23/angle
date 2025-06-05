@@ -390,7 +390,7 @@ b/224537784 SWIFTSHADER : dEQP-GLES31.functional.debug.error_groups.case_9 = SKI
 
 // NVIDIA on LINUX bot is missing VkPhysicalDeviceCustomBorderColorFeaturesEXT.customBorderColors
 // and VkPhysicalDeviceCustomBorderColorFeaturesEXT.customBorderColorWithoutFormat
-b/224537784 LINUX NVIDIA VULKAN : dEQP-GLES31.functional.texture.border_clamp.* = SKIP
+// b/224537784 LINUX NVIDIA VULKAN : dEQP-GLES31.functional.texture.border_clamp.* = SKIP
 
 b/224537784 LINUX NVIDIA VULKAN : dEQP-GLES31.functional.android_extension_pack.shaders.es32.extension_macros.android_extension_pack_es31a = FAIL
 
