@@ -1653,6 +1653,17 @@ ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
     }
 
     mDirtyObjects &= ~dirtyObjects;
+
+    // We should never end up with the ATTACHMENTS bit set but not the FRAMEBUFFER.  When processing
+    // the ATTACHMENTS bits, the attachments may be cleared which means the framebuffer is modified
+    // and needs to be sync'ed at the same time.  The observer messages cannot be relied upon to set
+    // the FRAMEBUFFER bits during processing of the ATTACHMENTS bits because |dirtyObjects| is
+    // cached before the bits are processed.
+    ASSERT(!mDirtyObjects.test(state::DIRTY_OBJECT_DRAW_ATTACHMENTS) ||
+           mDirtyObjects.test(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER));
+    ASSERT(!mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS) ||
+           mDirtyObjects.test(state::DIRTY_OBJECT_READ_FRAMEBUFFER));
+
     return angle::Result::Continue;
 }
 
