@@ -5794,7 +5794,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
         &mFeatures, warmUpPipelineCacheAtLink,
         mFeatures.supportsGraphicsPipelineLibrary.enabled ||
             (libraryBlobsAreReusedByMonolithicPipelines && !isQualcommProprietary &&
-             !(IsLinux() && isIntel) && !(IsChromeOS() && isSwiftShader)));
+             !(IsLinux() && isIntel) && !(IsChromeOS() && isSwiftShader)) &&
+                !isRADV);
 
     // On SwiftShader, no data is retrieved from the pipeline cache, so there is no reason to
     // serialize it or put it in the blob cache.
