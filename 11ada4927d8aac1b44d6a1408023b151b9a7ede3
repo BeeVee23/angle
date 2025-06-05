@@ -34,6 +34,24 @@
       "parentUuid": "09790c5d_99f65e6c",
       "revId": "11ada4927d8aac1b44d6a1408023b151b9a7ede3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9593c6_cd8f7b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-05T19:50:50Z",
+      "side": 1,
+      "message": "If you could please write an end2end test that triggers the sample_shading_graphics-\u003ecompute and compute-\u003esample_shading_graphics transitions, I\u0027d appreciate it. It was lucky that those two tests ended up running consecutively, but there\u0027s no guarantee that would always happen.",
+      "parentUuid": "30248e10_efede847",
+      "revId": "11ada4927d8aac1b44d6a1408023b151b9a7ede3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
