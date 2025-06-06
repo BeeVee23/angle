@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2c66da_b8b512cd",
+        "filename": "src/common/packed_gl_enums.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-06-06T06:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc77d89f_fbbe0815",
+      "revId": "0c2f196be2d329008f86db9dab199789dfd2bce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fffcd071_3c953003",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9234de_300cdbaf",
+        "filename": "src/common/packed_gl_enums.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-06-06T06:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fffcd071_3c953003",
+      "revId": "0c2f196be2d329008f86db9dab199789dfd2bce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "093fe2c5_223117b0",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-06-04T22:13:02Z",
       "side": 1,
       "message": "nit: Use singular `CombinerOp`",
+      "range": {
+        "startLine": 323,
+        "startChar": 5,
+        "endLine": 323,
+        "endChar": 16
+      },
+      "revId": "0c2f196be2d329008f86db9dab199789dfd2bce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de6bb51_5318a7b5",
+        "filename": "src/common/packed_gl_enums.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-06-06T06:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "093fe2c5_223117b0",
       "range": {
         "startLine": 323,
         "startChar": 5,
