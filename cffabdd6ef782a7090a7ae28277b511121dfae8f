@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03554d0_c0390d65",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-06T02:34:06Z",
+      "side": 1,
+      "message": "This comment is worrisome, could you please take a look to see what it\u0027s talking about and whether setting green now causes a problem?\n\nSince this is a Vulkan thing, should the Vulkan backend be the one replicating the value instead of the common code?",
+      "revId": "cffabdd6ef782a7090a7ae28277b511121dfae8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
