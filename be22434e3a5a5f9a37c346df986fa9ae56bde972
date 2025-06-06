@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b410638f_effd2e27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-06T18:39:28Z",
+      "side": 1,
+      "message": "Sorry how does this happen again? If the ANGLE extension is not supported then `IsGLExtensionEnabled(\"GL_ANGLE_request_extension\")`, is false, right? Then the code would do `if (false \u0026\u0026 ...) {...}` before `IsGLExtensionEnabled(extName);` which is no different from the new code?",
+      "revId": "be22434e3a5a5f9a37c346df986fa9ae56bde972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
