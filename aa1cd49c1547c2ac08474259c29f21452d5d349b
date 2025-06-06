@@ -16,6 +16,24 @@
       "message": "Any data on how much each of the two features are costing separately? Warmup I\u0027d understand is a cost, but if GPL is making things so slow, you\u0027d want to get ANV to fix that.",
       "revId": "aa1cd49c1547c2ac08474259c29f21452d5d349b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08753ca8_95fc3b60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-06T17:47:33Z",
+      "side": 1,
+      "message": "\u003e Any data on how much each of the two features are costing separately?\n\nI\u0027ve added the results for each of the combinations to the bug:\n\nhttps://b.corp.google.com/issues/407541449#comment9\n\n\u003e Warmup I\u0027d understand is a cost, but if GPL is making things so slow, you\u0027d want to get ANV to fix that.\n\n@renatopereyra@google.com pointed out a couple Mesa bugs that may be related:\n\n* https://gitlab.freedesktop.org/mesa/mesa/-/issues/9288\n* https://gitlab.freedesktop.org/mesa/mesa/-/issues/11282\n\nI\u0027m not sure if it\u0027s relevant but both of those bugs are comparing ANV to RADV, even though I\u0027m seeing similar improvements disabling these features on RADV as well (https://crrev.com/c/6625077).",
+      "parentUuid": "2004b03a_a53d0afa",
+      "revId": "aa1cd49c1547c2ac08474259c29f21452d5d349b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
