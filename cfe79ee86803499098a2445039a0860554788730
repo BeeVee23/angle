@@ -16,6 +16,29 @@
       "message": "Alexey if you wouldn\u0027t mind reviewing, this looks right up your alley :)",
       "revId": "cfe79ee86803499098a2445039a0860554788730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81438527_b53035ea",
+        "filename": "src/tests/gl_tests/DrawBuffersTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-06T11:51:00Z",
+      "side": 1,
+      "message": "nit: Use `EGL_NO_SURFACE`.",
+      "range": {
+        "startLine": 630,
+        "startChar": 28,
+        "endLine": 630,
+        "endChar": 44
+      },
+      "revId": "cfe79ee86803499098a2445039a0860554788730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
