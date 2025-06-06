@@ -105,10 +105,18 @@ class EGLSyncControlTest : public testing::Test
         mOSWindow->initialize("EGLSyncControlTest", 64, 64);
         mOSWindow->setVisible(true);
 
+        EGLenum eglPlatform = EGL_PLATFORM_ANGLE_ANGLE;
+
+#if defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)
+        if (angle::IsAndroid())
+        {
+            eglPlatform = EGL_PLATFORM_ANDROID_KHR;
+        }
+#endif
+
         // Create an EGLDisplay using the EGLDevice
-        mDisplay = eglGetPlatformDisplay(EGL_PLATFORM_ANGLE_ANGLE,
-                                         reinterpret_cast<void *>(mOSWindow->getNativeDisplay()),
-                                         displayAttribs);
+        mDisplay = eglGetPlatformDisplay(
+            eglPlatform, reinterpret_cast<void *>(mOSWindow->getNativeDisplay()), displayAttribs);
         ASSERT_TRUE(mDisplay != EGL_NO_DISPLAY);
 
         EGLint majorVersion, minorVersion;
