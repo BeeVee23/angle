@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10354fcf_823102c7",
+        "filename": "src/tests/gl_tests/ShaderMultisampleInterpolation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-06T16:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4037b632_c84b68b1",
+      "revId": "0e80bcc531333a98bf64308c627f2437d2490c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a02d75b3_d70419ff",
@@ -82,6 +100,24 @@
       "writtenOn": "2025-06-06T15:48:50Z",
       "side": 1,
       "message": "Thanks, since this is so easy now, let\u0027s add one more:\n\n```suggestion\n}\n\n// Test simple draw -\u003e dispatch -\u003e per-sample shading draw\nTEST_P(SampleMultisampleInterpolationTest31, SimpleDrawThenComputeThenSampleShading)\n{\n    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(\"GL_OES_sample_variables\"));\n    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(\"GL_OES_shader_multisample_interpolation\"));\n\n    // Draw without sample shading\n    simpleDraw(false);\n\n    // Dispatch with compute shader\n    dispatch();\n\n    // Draw with sample shading\n    basicPerSampleShading({4}, true);\n}\n```",
+      "revId": "0e80bcc531333a98bf64308c627f2437d2490c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97a959e_d7135d57",
+        "filename": "src/tests/gl_tests/ShaderMultisampleInterpolation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-06T16:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02d75b3_d70419ff",
       "revId": "0e80bcc531333a98bf64308c627f2437d2490c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
