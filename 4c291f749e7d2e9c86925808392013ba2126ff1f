@@ -16,6 +16,24 @@
       "message": "nit: I\u0027d add a new function `Program::syncExecutableOnSuccessfulLink()` so this logic is contained there with a comment, and call that instead in the three places that is necessary.",
       "revId": "4c291f749e7d2e9c86925808392013ba2126ff1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd61740_504afb0b",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-06-06T10:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "934c1626_5675e924",
+      "revId": "4c291f749e7d2e9c86925808392013ba2126ff1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
