@@ -18,6 +18,7 @@
 #include "angle_test_configs.h"
 #include "angle_test_platform.h"
 #include "common/angleutils.h"
+#include "common/platform_helpers.h"
 #include "common/system_utils.h"
 #include "common/vector_utils.h"
 #include "platform/PlatformMethods.h"
@@ -415,6 +416,18 @@ class ANGLETestBase : public ::testing::Test
     bool enableDebugLayers() const
     {
         return mCurrentParams->eglParameters.debugLayersEnabled != EGL_FALSE;
+    }
+
+    EGLenum getEglPlatform() const
+    {
+        if (isDriverSystemEgl() && angle::IsAndroid())
+        {
+            return EGL_PLATFORM_ANDROID_KHR;
+        }
+        else
+        {
+            return EGL_PLATFORM_ANGLE_ANGLE;
+        }
     }
 
     void *operator new(size_t size);
