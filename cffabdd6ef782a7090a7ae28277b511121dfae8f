@@ -16,6 +16,24 @@
       "message": "This comment is worrisome, could you please take a look to see what it\u0027s talking about and whether setting green now causes a problem?\n\nSince this is a Vulkan thing, should the Vulkan backend be the one replicating the value instead of the common code?",
       "revId": "cffabdd6ef782a7090a7ae28277b511121dfae8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae87a11_c1a42bae",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-06T11:02:32Z",
+      "side": 1,
+      "message": "It would be good to know which, if any, Vulkan drivers sample the border color from the second component and enable the duplication only for them.\n\nThe potential issue here is that a driver could sample from both channels and thus the duplication would yield invalid results (as likely happens with D3D11 backend).",
+      "parentUuid": "d03554d0_c0390d65",
+      "revId": "cffabdd6ef782a7090a7ae28277b511121dfae8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
