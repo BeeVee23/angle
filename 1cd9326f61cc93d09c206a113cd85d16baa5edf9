@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14695c7_9ca98e55",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 10088,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-06T10:24:18Z",
+      "side": 1,
+      "message": "This command requires either OpenGL ES 3.1 or `GL_ANGLE_stencil_texturing`.",
+      "revId": "1cd9326f61cc93d09c206a113cd85d16baa5edf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
