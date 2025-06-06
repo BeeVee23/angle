@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea1e417_78184d53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-06T17:16:08Z",
+      "side": 1,
+      "message": "I haven\u0027t, since this is just on my gLinux workstation.\n\nIs there something in particular you have in mind to try out?",
+      "parentUuid": "e1c6f955_bad4e212",
+      "revId": "e019fc837b26d8a88656a9ec05e4107a482bb1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eb3a1608_7cad43bc",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-06T14:28:24Z",
       "side": 1,
       "message": "The failure mode was \"Desired resource size is greater than max texture size.\" on Mesa 23.2.1.\nIs it actually passing now?\nI find it suspicious since this feature was always disabled on Linux Intel https://chromium-review.googlesource.com/c/angle/angle/+/3671977/48/src/libANGLE/renderer/vulkan/RendererVk.cpp#3609 but the failure reproes there.",
+      "revId": "e019fc837b26d8a88656a9ec05e4107a482bb1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94181151_fa3a3ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-06T17:16:08Z",
+      "side": 1,
+      "message": "CQ is happy.\n\nIs there something else to try?",
+      "parentUuid": "eb3a1608_7cad43bc",
       "revId": "e019fc837b26d8a88656a9ec05e4107a482bb1d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
