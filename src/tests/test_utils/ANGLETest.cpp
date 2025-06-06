@@ -633,12 +633,12 @@ ANGLETestBase::~ANGLETestBase()
         glDeleteProgram(m2DArrayTexturedQuadProgram);
     }
 
-    if (!mSetUpCalled)
+    if (!mSetUpCalled && !IsSkipped())
     {
         GTEST_NONFATAL_FAILURE_("SetUp not called.");
     }
 
-    if (!mTearDownCalled)
+    if (!mTearDownCalled && !IsSkipped())
     {
         GTEST_NONFATAL_FAILURE_("TearDown not called.");
     }
@@ -727,6 +727,22 @@ void ANGLETestBase::ANGLETestSetUp()
     if (mFixture->wglWindow)
     {
         FAIL() << "Unsupported driver.";
+    }
+
+    // When testing the system EGL, skip any tests that require EGL_ANGLE_feature_control, if it's
+    // unsupported. For example, the Android platform doesn't expose ANGLE-specific extensions, even
+    // if the underlying EGL driver *is* ANGLE.
+    // Only do this for the system EGL, since we want it to be obvious if ANGLE itself stops
+    // exposing EGL_ANGLE_feature_control.
+    if (mCurrentParams->driver == GLESDriverType::SystemEGL)
+    {
+        // Overriding ANGLE features requires the extension EGL_ANGLE_feature_control.
+        if ((!mCurrentParams->eglParameters.enabledFeatureOverrides.empty() ||
+             !mCurrentParams->eglParameters.disabledFeatureOverrides.empty()) &&
+            !IsEGLClientExtensionEnabled("EGL_ANGLE_feature_control"))
+        {
+            GTEST_SKIP() << "Test skipped because EGL_ANGLE_feature_control is not available.";
+        }
     }
 
     // Resize the window before creating the context so that the first make current
@@ -1536,26 +1552,60 @@ void ANGLETestBase::setNoErrorEnabled(bool enabled)
 void ANGLETestBase::setWebGLCompatibilityEnabled(bool webglCompatibility)
 {
     mFixture->configParams.webGLCompatibility = webglCompatibility;
+
+    if (mFixture->configParams.webGLCompatibility &&
+        !IsEGLClientExtensionEnabled("EGL_ANGLE_create_context_webgl_compatibility"))
+    {
+        GTEST_SKIP()
+            << "Test skipped due to EGL_ANGLE_create_context_webgl_compatibility not available";
+    }
 }
 
 void ANGLETestBase::setExtensionsEnabled(bool extensionsEnabled)
 {
     mFixture->configParams.extensionsEnabled = extensionsEnabled;
+
+    if (!mFixture->configParams.extensionsEnabled &&
+        !IsEGLClientExtensionEnabled("EGL_ANGLE_create_context_extensions_enabled"))
+    {
+        GTEST_SKIP()
+            << "Test skipped due to EGL_ANGLE_create_context_extensions_enabled not available";
+    }
 }
 
 void ANGLETestBase::setRobustAccess(bool enabled)
 {
     mFixture->configParams.robustAccess = enabled;
+
+    if (mFixture->configParams.robustResourceInit &&
+        !IsEGLClientExtensionEnabled("EGL_ANGLE_robust_resource_initialization"))
+    {
+        GTEST_SKIP()
+            << "Test skipped due to EGL_ANGLE_robust_resource_initialization not available";
+    }
 }
 
 void ANGLETestBase::setBindGeneratesResource(bool bindGeneratesResource)
 {
     mFixture->configParams.bindGeneratesResource = bindGeneratesResource;
+
+    if (!mFixture->configParams.bindGeneratesResource &&
+        !IsEGLClientExtensionEnabled("EGL_CHROMIUM_create_context_bind_generates_resource"))
+    {
+        GTEST_SKIP() << "Test skipped due to "
+                        "EGL_CHROMIUM_create_context_bind_generates_resource not available";
+    }
 }
 
 void ANGLETestBase::setClientArraysEnabled(bool enabled)
 {
     mFixture->configParams.clientArraysEnabled = enabled;
+
+    if (!mFixture->configParams.clientArraysEnabled &&
+        !IsEGLClientExtensionEnabled("EGL_ANGLE_create_context_client_arrays"))
+    {
+        GTEST_SKIP() << "Test skipped due to EGL_ANGLE_create_context_client_arrays not available";
+    }
 }
 
 void ANGLETestBase::setRobustResourceInit(bool enabled)
@@ -1571,6 +1621,12 @@ void ANGLETestBase::setMutableRenderBuffer(bool enabled)
 void ANGLETestBase::setContextProgramCacheEnabled(bool enabled)
 {
     mFixture->configParams.contextProgramCacheEnabled = enabled;
+
+    if (!mFixture->configParams.contextProgramCacheEnabled &&
+        !IsEGLClientExtensionEnabled("EGL_ANGLE_program_cache_control"))
+    {
+        GTEST_SKIP() << "Test skipped due to EGL_ANGLE_program_cache_control not available";
+    }
 }
 
 void ANGLETestBase::setContextResetStrategy(EGLenum resetStrategy)
