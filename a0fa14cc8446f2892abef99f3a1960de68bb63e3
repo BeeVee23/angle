@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456ace0f_185277aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-06T18:46:55Z",
+      "side": 1,
+      "message": "This sounds like a bigger problem, are you saying the body of `TEST_P(...)` gets called even if the setup function fails? Maybe we are skipping wrong? I know `ANGLE_SKIP_TEST_IF` just `return`s so calling it from helpers is not effective. In the perf tests, we have `skipTest()` for example to deal with this problem.\n\nWhat test repros this issue?",
+      "revId": "a0fa14cc8446f2892abef99f3a1960de68bb63e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ecd1d3_1f82ad6c",
+        "filename": "src/tests/test_utils/angle_test_platform.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-06T18:46:55Z",
+      "side": 1,
+      "message": "nit: Explicit cast to bool\n\n```suggestion\n    if (allExtensions \u003d\u003d nullptr)\n```",
+      "revId": "a0fa14cc8446f2892abef99f3a1960de68bb63e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25cd335a_c1ae7439",
+        "filename": "src/tests/test_utils/angle_test_platform.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-06T18:46:55Z",
+      "side": 1,
+      "message": "nit: Explicit cast to bool\n\n```suggestion\n    if (allExtensions \u003d\u003d nullptr)\n```",
+      "revId": "a0fa14cc8446f2892abef99f3a1960de68bb63e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
