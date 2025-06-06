@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2004b03a_a53d0afa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-06T02:27:29Z",
+      "side": 1,
+      "message": "Any data on how much each of the two features are costing separately? Warmup I\u0027d understand is a cost, but if GPL is making things so slow, you\u0027d want to get ANV to fix that.",
+      "revId": "aa1cd49c1547c2ac08474259c29f21452d5d349b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
