@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "173f7076_e987eb1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-06-06T19:49:30Z",
+      "side": 1,
+      "message": "The failure is a fence sync timeout on Swiftshader. This change is not related.\n\n[ RUN      ] EGLSyncTest.GlobalFenceSync/ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_NoSupportsGraphicsPipelineLibrary\n../../src/tests/egl_tests/EGLSyncTest.cpp:725: Failure\nExpected equality of these values:\n  0x30F6\n    Which is: 12534\n  l_eglClientWaitSyncKHR(display, sync1, 0, kTimeout)\n    Which is: 12533\n[  FAILED  ] EGLSyncTest.GlobalFenceSync/ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_NoSupportsGraphicsPipelineLibrary, where GetParam() \u003d ES2_Vulkan_SwiftShader_EnableParallelCompileAndLink_NoSupportsGraphicsPipelineLibrary (2426 ms)",
+      "revId": "f6015b9c5ecda0ee8927eff7261df1528affb373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "863f0061_187ef1bb",
