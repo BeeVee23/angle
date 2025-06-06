@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0774bdb_f946149e",
+        "filename": "src/tests/gl_tests/FramebufferMultiviewTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-06T19:04:15Z",
+      "side": 1,
+      "message": "The OES symbol comes from an OES extension, right?\n\n```suggestion\n    // GL_TEXTURE_2D_MULTISAMPLE_ARRAY_OES is valid when OES_texture_storage_multisample_2d_array or GL_ANGLE_multiview_multisample is enabled.\n    ANGLE_SKIP_TEST_IF(IsGLExtensionEnabled(\"OES_texture_storage_multisample_2d_array\") || IsGLExtensionEnabled(\"GL_ANGLE_multiview_multisample\"));\n```",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 79
+      },
+      "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc9ab66_c8dde34b",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-06T19:04:15Z",
+      "side": 1,
+      "message": "Please remove or associate with a bug (like http://anglebug.com/NNNNN or less ideally, b/NNNNN if private)",
+      "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f1702a_bfd376e1",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-06T19:04:15Z",
+      "side": 1,
+      "message": "Is the problem then that traceInfo has these bits set incorrectly? Do we have traces where these bits are set?\n\nIf not (so this code is speculative), I\u0027m not really sure it\u0027s actually correct. It doesn\u0027t make sense to run a _true_ webgl or robust init trace on native, because the trace is just not going to behave as expected. @cnorthrop@google.com",
+      "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
