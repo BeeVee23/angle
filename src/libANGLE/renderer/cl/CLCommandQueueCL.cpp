@@ -464,8 +464,8 @@ angle::Result CLCommandQueueCL::enqueueMapImage(const cl::Image &image,
 
     cl_int errorCode = CL_SUCCESS;
     mapPtr           = mNative->getDispatch().clEnqueueMapImage(
-                  mNative, nativeImage, block, mapFlags.get(), originArray, regionArray, imageRowPitch,
-                  imageSlicePitch, numEvents, nativeEventsPtr, nativeEventPtr, &errorCode);
+        mNative, nativeImage, block, mapFlags.get(), originArray, regionArray, imageRowPitch,
+        imageSlicePitch, numEvents, nativeEventsPtr, nativeEventPtr, &errorCode);
     ANGLE_CL_TRY(errorCode);
 
     // TODO(jplate) Remove workaround after bug is fixed http://anglebug.com/42264597
