@@ -176,7 +176,7 @@ class EGLContextCompatibilityTest : public ANGLETestBase, public testing::Test
         ASSERT_TRUE(eglGetPlatformDisplay != nullptr);
 
         EGLAttrib dispattrs[] = {EGL_PLATFORM_ANGLE_TYPE_ANGLE, mRenderer, EGL_NONE};
-        mDisplay              = eglGetPlatformDisplay(EGL_PLATFORM_ANGLE_ANGLE,
+        mDisplay              = eglGetPlatformDisplay(getEglPlatform(),
                                                       reinterpret_cast<void *>(EGL_DEFAULT_DISPLAY), dispattrs);
         ASSERT_TRUE(mDisplay != EGL_NO_DISPLAY);
 
@@ -478,6 +478,11 @@ void RegisterContextCompatibilityTests()
         std::cerr << "EGLContextCompatibilityTest: skipped on Linux\n";
         return;
     }
+
+#if defined(ANGLE_TEST_SYSTEM_EGL_IS_ANGLE_EGL)
+    std::cerr << "EGLContextCompatibilityTest: skipped when testing system EGL\n";
+    return;
+#endif
 
     std::vector<EGLint> renderers = {{
         EGL_PLATFORM_ANGLE_TYPE_D3D9_ANGLE,
