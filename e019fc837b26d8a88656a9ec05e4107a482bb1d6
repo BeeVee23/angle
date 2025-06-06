@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd24e97f_a0c3ccfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-06T18:18:28Z",
+      "side": 1,
+      "message": "Hmmm I don\u0027t know, play some GLES games with ANGLE preloaded as libGLESv2.so?\n\nLike, looking at the report, the wall time is barely affected; and CPU time is increased (of course because we build pipelines), but in a long running game (not a short benchmark), the upfront cpu cost of the warm up would pay off with reduced draw-time hitching, or at least that\u0027s the expectation. So I don\u0027t think we have enough evidence to make a decision about warmup being good or bad here.\n\nActually even the increased cpu time is surprising, if we don\u0027t warm the pipeline cache by creating a pipeline, the pipeline needs to be created at draw time anyway with a similar cost. The only ways I can imagine the warm up costing so much more is:\n\n* The app is creating lots of programs, but not actually using them\n* The draw time\u0027s pipeline does not hit the cache, meaning the warmup\u0027s pipeline guessed the static state wrong\n\nDo you get warnings out of ANGLE (like through KHR_debug) about the draw-time vs warmup-time state mismatch?",
+      "parentUuid": "9ea1e417_78184d53",
+      "revId": "e019fc837b26d8a88656a9ec05e4107a482bb1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eb3a1608_7cad43bc",
