@@ -34,6 +34,24 @@
       "parentUuid": "d03554d0_c0390d65",
       "revId": "cffabdd6ef782a7090a7ae28277b511121dfae8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77b1fa8_30c496e8",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-07T01:54:17Z",
+      "side": 1,
+      "message": "I agree. It seems that D3D11 uses both components. This has now been moved into the Vulkan backend.\n\nIn addition, a feature flag has been added to determine which component should be used.",
+      "parentUuid": "9ae87a11_c1a42bae",
+      "revId": "cffabdd6ef782a7090a7ae28277b511121dfae8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
