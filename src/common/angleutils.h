@@ -400,6 +400,7 @@ inline bool IsLittleEndian()
 #define GL_X2_RGB10_SSCALED_ANGLEX 0x6AF6
 #define GL_X2_RGB10_UNORM_ANGLEX 0x6AF7
 #define GL_X2_RGB10_SNORM_ANGLEX 0x6AF8
+#define GL_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16_ANGLEX 0x6AFE
 
 #define ANGLE_CHECK_GL_ALLOC(context, result) \
     ANGLE_CHECK(context, result, "Failed to allocate host memory.", GL_OUT_OF_MEMORY)
