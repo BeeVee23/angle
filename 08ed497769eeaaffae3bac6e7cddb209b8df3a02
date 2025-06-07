@@ -16,6 +16,24 @@
       "message": "There are no semantic differences between the EXT and OES versions of this extension. Why did the trace tests fail with EXT but pass with OES?",
       "revId": "08ed497769eeaaffae3bac6e7cddb209b8df3a02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7166e1b9_556d6b8d",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10054,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-07T07:27:46Z",
+      "side": 1,
+      "message": "It\u0027s probably because the relevant `Capture*EXT_params` functions are not yet implemented.",
+      "parentUuid": "62527914_b7d712a3",
+      "revId": "08ed497769eeaaffae3bac6e7cddb209b8df3a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
