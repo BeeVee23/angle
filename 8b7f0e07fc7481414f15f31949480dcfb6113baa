@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a44b49f_0fb33b76",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-07T06:58:52Z",
+      "side": 1,
+      "message": "Please put this format in a separate section with its own comment.",
+      "revId": "8b7f0e07fc7481414f15f31949480dcfb6113baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
