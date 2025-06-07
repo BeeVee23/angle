@@ -16,6 +16,24 @@
       "message": "Please put this format in a separate section with its own comment.",
       "revId": "8b7f0e07fc7481414f15f31949480dcfb6113baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf552e5_8f52b0aa",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1608128
+      },
+      "writtenOn": "2025-06-07T07:10:07Z",
+      "side": 1,
+      "message": "I realized that this is no longer required. `gl_enum_utils_autogen.cpp` already contains the macro `GL_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16_ANGLE`.\nRemoving this.",
+      "parentUuid": "8a44b49f_0fb33b76",
+      "revId": "8b7f0e07fc7481414f15f31949480dcfb6113baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
