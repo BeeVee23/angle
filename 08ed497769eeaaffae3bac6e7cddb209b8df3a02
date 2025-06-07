@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62527914_b7d712a3",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10054,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-07T07:12:57Z",
+      "side": 1,
+      "message": "There are no semantic differences between the EXT and OES versions of this extension. Why did the trace tests fail with EXT but pass with OES?",
+      "revId": "08ed497769eeaaffae3bac6e7cddb209b8df3a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
