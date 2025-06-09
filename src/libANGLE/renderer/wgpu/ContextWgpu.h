@@ -322,6 +322,8 @@ class ContextWgpu : public ContextImpl
     void setDepthStencilFormat(WGPUTextureFormat format);
     void setVertexAttribute(size_t attribIndex, webgpu::PackedVertexAttribute newAttrib);
 
+    void invalidateDefaultAttribute(size_t slot);
+    void invalidateDefaultAttributes(const gl::AttributesMask &dirtyMask);
     void invalidateVertexBuffer(size_t slot);
     void invalidateVertexBuffers();
     void invalidateIndexBuffer();
@@ -352,6 +354,7 @@ class ContextWgpu : public ContextImpl
         DIRTY_BIT_SCISSOR,
         DIRTY_BIT_BLEND_CONSTANT,
 
+        DIRTY_BIT_DEFAULT_ATTRIBUTES,
         DIRTY_BIT_VERTEX_BUFFERS,
         DIRTY_BIT_INDEX_BUFFER,
 
@@ -376,6 +379,7 @@ class ContextWgpu : public ContextImpl
 
     DirtyBits mDirtyBits;
     gl::AttributesMask mDirtyVertexBuffers;
+    gl::AttributesMask mDirtyDefaultAttribs;
 
     DirtyBits mNewRenderPassDirtyBits;
 
@@ -400,6 +404,8 @@ class ContextWgpu : public ContextImpl
     angle::Result handleDirtyViewport(DirtyBits::Iterator *dirtyBitsIterator);
     angle::Result handleDirtyScissor(DirtyBits::Iterator *dirtyBitsIterator);
     angle::Result handleDirtyBlendConstant(DirtyBits::Iterator *dirtyBitsIterator);
+    angle::Result handleDirtyDefaultAttributes(const gl::AttributesMask &attribs,
+                                               DirtyBits::Iterator *dirtyBitsIterator);
     angle::Result handleDirtyVertexBuffers(const gl::AttributesMask &slots,
                                            DirtyBits::Iterator *dirtyBitsIterator);
     angle::Result handleDirtyIndexBuffer(gl::DrawElementsType indexType,

@@ -65,6 +65,9 @@ class VertexArrayWgpu : public VertexArrayImpl
                                    const void **adjustedIndicesPtr,
                                    uint32_t *indexCountOut);
 
+    angle::Result syncDefaultAttribData(ContextWgpu *contextWgpu,
+                                        const gl::AttributesMask &dirtyAttribMask);
+
   private:
     angle::Result syncDirtyAttrib(ContextWgpu *contextWgpu,
                                   const gl::VertexAttribute &attrib,
