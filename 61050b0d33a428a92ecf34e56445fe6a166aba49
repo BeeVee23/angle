@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84953358_8a223b51",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 7938,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-09T23:01:40Z",
+      "side": 1,
+      "message": "Moved the change to `recordWriteBarrier()`",
+      "parentUuid": "1dfe74e9_9ddd662a",
+      "revId": "61050b0d33a428a92ecf34e56445fe6a166aba49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87df3052_887ab7e4",
@@ -112,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95275bd_10b3863a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 7940,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-09T23:01:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "87df3052_887ab7e4",
+      "range": {
+        "startLine": 7940,
+        "startChar": 12,
+        "endLine": 7940,
+        "endChar": 47
+      },
+      "revId": "61050b0d33a428a92ecf34e56445fe6a166aba49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f003282b_222741ac",
@@ -125,6 +167,30 @@
       "writtenOn": "2025-05-01T19:45:58Z",
       "side": 1,
       "message": "There is a function exist already that does the barrier aggregation (updateImageLayoutAndBarrier). Maybe try something like this:\n```\nImageHelper::recordWriteBarrier()\n{\n    if (isWriteBarrierNecessary())\n    {        \n        if(usedByCommandBuffer(commands-\u003egetQueueSerial())\n        {\n             recordBarrierImpl();\n        }\n        else\n        {\n           // First use in the command buffer. Aggregate the barrier\n           imageWriteImpl();\n           setQueueSerial(mQueueSerial);           \n        }           \n```",
+      "range": {
+        "startLine": 7942,
+        "startChar": 12,
+        "endLine": 7948,
+        "endChar": 51
+      },
+      "revId": "61050b0d33a428a92ecf34e56445fe6a166aba49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0894b4f0_7e8136b7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 7948,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-09T23:01:40Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "f003282b_222741ac",
       "range": {
         "startLine": 7942,
         "startChar": 12,
