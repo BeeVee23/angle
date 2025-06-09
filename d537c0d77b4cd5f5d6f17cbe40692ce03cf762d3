@@ -52,6 +52,24 @@
       "parentUuid": "559d2ffa_e66fd73e",
       "revId": "d537c0d77b4cd5f5d6f17cbe40692ce03cf762d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9c6cda_c28b0661",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-09T19:32:00Z",
+      "side": 1,
+      "message": "With `/*GLES`, it passes the ES31 tests. However, it does not find the ES32 test to run.\nWith `/*EGL`, it passes ES31 (`EXT`) and `ES32`. (Skips `OES` due to lack of extension)",
+      "parentUuid": "3ee3e7f3_e1b4e1e0",
+      "revId": "d537c0d77b4cd5f5d6f17cbe40692ce03cf762d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
