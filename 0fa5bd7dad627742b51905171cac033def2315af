@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c84799_7abc22f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-06-09T12:14:28Z",
+      "side": 1,
+      "message": "LGTM, trusting Alexey and Shabi\u0027s more detailed reviews. High level looks good.",
+      "revId": "0fa5bd7dad627742b51905171cac033def2315af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
