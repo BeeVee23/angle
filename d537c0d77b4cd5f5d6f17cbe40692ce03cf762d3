@@ -34,6 +34,24 @@
       "parentUuid": "6335d748_b7ee0396",
       "revId": "d537c0d77b4cd5f5d6f17cbe40692ce03cf762d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee3e7f3_e1b4e1e0",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-09T18:46:38Z",
+      "side": 1,
+      "message": "Thanks, that explains Vulkan failures. Does Pixel4 fail with GLES?",
+      "parentUuid": "559d2ffa_e66fd73e",
+      "revId": "d537c0d77b4cd5f5d6f17cbe40692ce03cf762d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
