@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35b8ae53_3c1fd0f0",
+        "filename": "src/tests/gl_tests/FramebufferMultiviewTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-09T21:14:20Z",
+      "side": 1,
+      "message": "That could be, but ANGLE gates the use on `multiviewMultisampleANGLE`:\n\n```\nbool ValidateFramebufferTextureMultiviewOVR(const Context *context,\n                                            angle::EntryPoint entryPoint,\n                                            GLenum target,\n                                            GLenum attachment,\n                                            TextureID texture,\n                                            GLint level,\n                                            GLint baseViewIndex,\n                                            GLsizei numViews)\n{\n...\n        switch (tex-\u003egetType())\n        {\n            case TextureType::_2DArray:\n            case TextureType::_2DMultisampleArray:\n            {\n                if (tex-\u003egetType() \u003d\u003d TextureType::_2DMultisampleArray)\n                {\n                    if (!context-\u003egetExtensions().multiviewMultisampleANGLE)\n                    {\n                        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidTextureType);\n                        return false;\n                    }\n                }\n```\n\n`multiviewMultisampleANGLE` -\u003e `GL_ANGLE_multiview_multisample`:\n\n```\nlibANGLE/gles_extensions_autogen.cpp\n258:        map[\"GL_ANGLE_multiview_multisample\"] \u003d enableableExtension(\u0026Extensions::multiviewMultisampleANGLE);\n```\n\nIs this an ANGLE bug, and should it have a `!context-\u003egetExtensions().textureStorageMultisample2dArrayOES` check also?\n\nOr only check `textureStorageMultisample2dArrayOES`?",
+      "parentUuid": "b0774bdb_f946149e",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 79
+      },
+      "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecc9ab66_c8dde34b",
         "filename": "src/tests/perf_tests/TracePerfTest.cpp",
         "patchSetId": 16
@@ -37,6 +61,24 @@
       "writtenOn": "2025-06-06T19:04:15Z",
       "side": 1,
       "message": "Please remove or associate with a bug (like http://anglebug.com/NNNNN or less ideally, b/NNNNN if private)",
+      "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ea3c35_ee8b00ec",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-09T21:14:20Z",
+      "side": 1,
+      "message": "Done: b/423678565",
+      "parentUuid": "ecc9ab66_c8dde34b",
       "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,24 @@
       "writtenOn": "2025-06-06T19:04:15Z",
       "side": 1,
       "message": "Is the problem then that traceInfo has these bits set incorrectly? Do we have traces where these bits are set?\n\nIf not (so this code is speculative), I\u0027m not really sure it\u0027s actually correct. It doesn\u0027t make sense to run a _true_ webgl or robust init trace on native, because the trace is just not going to behave as expected. @cnorthrop@google.com",
+      "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82481d33_5860e593",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-09T21:14:20Z",
+      "side": 1,
+      "message": "\u003e Is the problem then that traceInfo has these bits set incorrectly? Do we have traces where these bits are set?\n\nSearching through all the `.json` files:\n\n* `isWebGLCompatibilityEnabled`: Everything is `false`.\n* `isRobustResourceInitEnabled`: Everything is `false`.\n* `isBindGeneratesResourcesEnabled`: Everything is `true`.\n* `areClientArraysEnabled`: Everything is `true`.\n\nEvery trace\u0027s values match the defaults.\n\nAt a high level, the issue is that we\u0027re loading all these values with `LoadTraceInfoFromJSON()` and then never actually using them for anything. I\u0027ve \"fixed\" the issue here by at least using them now, but, as pointed out above, none of the traces are actually setting them to non-default values, so it\u0027s still basically pointless busywork.\n\nI\u0027ve included the `kAPINative` check here so we don\u0027t skip any traces if they are set to non-default values, but your argument about correctness is valid too. Removing the check will work also, we\u0027ll just end up skipping the test if any necessary extensions are required in the future.\n\nMaybe the answer is to remove all of these from `TraceInfo`, though I don\u0027t know why these specific extensions were added here to begin with.\n\nI\u0027ll open a separate bug to track what we want to do here. As you point out, anything that\u0027s using these extensions can\u0027t run against native anyway, so maybe we want to skip those traces instead if we do decide to keep these values.",
+      "parentUuid": "75f1702a_bfd376e1",
       "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
