@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb6ed48_7cce277c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-06-09T23:21:38Z",
+      "side": 1,
+      "message": "Patchset #5 is updated, could you please have a look at the new patchset? Thank you.",
+      "revId": "3a2f3a132693c7f6a19509d83918615def3a6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
