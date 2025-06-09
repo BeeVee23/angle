@@ -69,6 +69,24 @@
       "parentUuid": "40e03d7f_c7e3431c",
       "revId": "3f664c29b63f446b9632fc84e85e1c145bf9c8f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb56b091_4624d100",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-09T20:18:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "350de4cc_8fcd09be",
+      "revId": "3f664c29b63f446b9632fc84e85e1c145bf9c8f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
