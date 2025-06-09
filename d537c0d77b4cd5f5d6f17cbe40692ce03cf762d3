@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6335d748_b7ee0396",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-09T18:11:07Z",
+      "side": 1,
+      "message": "How could the ES 3.2 variant fail but the EXT/OES variants pass? There should be no backend difference (at least with Vulkan).",
+      "revId": "d537c0d77b4cd5f5d6f17cbe40692ce03cf762d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
