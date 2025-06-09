@@ -319,6 +319,7 @@ size_t RenderPipelineDesc::hash() const
 angle::Result RenderPipelineDesc::createPipeline(ContextWgpu *context,
                                                  const PipelineLayoutHandle &pipelineLayout,
                                                  const gl::ShaderMap<ShaderModuleHandle> &shaders,
+                                                 const gl::AttributesMask &attribMask,
                                                  RenderPipelineHandle *pipelineOut) const
 {
     const DawnProcTable *wgpu = webgpu::GetProcs(context);
@@ -352,8 +353,14 @@ angle::Result RenderPipelineDesc::createPipeline(ContextWgpu *context,
     gl::AttribArray<WGPUVertexBufferLayout> vertexBuffers;
     gl::AttribArray<WGPUVertexAttribute> vertexAttribs;
 
-    for (PackedVertexAttribute packedAttrib : mVertexAttributes)
+    for (size_t attribIdx = 0; attribIdx < ArraySize(mVertexAttributes); attribIdx++)
     {
+        if (!attribMask[attribIdx])
+        {
+            continue;
+        }
+
+        const PackedVertexAttribute &packedAttrib = mVertexAttributes[attribIdx];
         if (!packedAttrib.enabled)
         {
             continue;
@@ -492,6 +499,7 @@ angle::Result PipelineCache::getRenderPipeline(ContextWgpu *context,
                                                const RenderPipelineDesc &desc,
                                                const PipelineLayoutHandle &pipelineLayout,
                                                const gl::ShaderMap<ShaderModuleHandle> &shaders,
+                                               const gl::AttributesMask &attribMask,
                                                RenderPipelineHandle *pipelineOut)
 {
     auto iter = mRenderPipelines.find(desc);
@@ -501,7 +509,7 @@ angle::Result PipelineCache::getRenderPipeline(ContextWgpu *context,
         return angle::Result::Continue;
     }
 
-    ANGLE_TRY(desc.createPipeline(context, pipelineLayout, shaders, pipelineOut));
+    ANGLE_TRY(desc.createPipeline(context, pipelineLayout, shaders, attribMask, pipelineOut));
     mRenderPipelines.insert(std::make_pair(desc, *pipelineOut));
 
     return angle::Result::Continue;
