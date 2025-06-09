@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66ebc6e6_8ba78977",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-09T23:22:13Z",
+      "side": 1,
+      "message": "I\u0027ve uploaded a CL with the `Test::IsSkipped()` check also:\n\n[MultiviewRenderTest: Return if test should be skipped](https://chromium-review.googlesource.com/c/angle/angle/+/6631023)",
+      "parentUuid": "c7eeb1d7_ec6fff06",
+      "revId": "a0fa14cc8446f2892abef99f3a1960de68bb63e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83ecd1d3_1f82ad6c",
         "filename": "src/tests/test_utils/angle_test_platform.cpp",
         "patchSetId": 6
