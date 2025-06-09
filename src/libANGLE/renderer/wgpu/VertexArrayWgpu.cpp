@@ -105,6 +105,8 @@ CopyIndexFunction GetCopyIndexFunction(gl::DrawElementsType sourceType,
     return copyFunction;
 }
 
+constexpr size_t kDefaultValueSize = sizeof(gl::VertexAttribCurrentValueData::Values);
+
 }  // namespace
 
 VertexArrayWgpu::VertexArrayWgpu(const gl::VertexArrayState &data) : VertexArrayImpl(data)
@@ -508,6 +510,49 @@ angle::Result VertexArrayWgpu::syncClientArrays(
     return angle::Result::Continue;
 }
 
+angle::Result VertexArrayWgpu::syncDefaultAttribData(ContextWgpu *contextWgpu,
+                                                     const gl::AttributesMask &dirtyAttribMask)
+{
+    const DawnProcTable *wgpu = webgpu::GetProcs(contextWgpu);
+
+    gl::AttributesMask dirtyDisabledAttribs = ~mState.getEnabledAttributesMask() & dirtyAttribMask;
+    for (size_t attribIndex : dirtyDisabledAttribs)
+    {
+        webgpu::BufferHelper &buffer = mStreamingArrayBuffers[attribIndex];
+        const gl::VertexAttribCurrentValueData &defaultValue =
+            contextWgpu->getState().getVertexAttribCurrentValues()[attribIndex];
+
+        ANGLE_TRY(buffer.initBuffer(wgpu, contextWgpu->getDevice(), kDefaultValueSize,
+                                    WGPUBufferUsage_Vertex, webgpu::MapAtCreation::Yes));
+        uint8_t *ptr = buffer.getMapWritePointer(0, kDefaultValueSize);
+        memcpy(ptr, &defaultValue.Values, kDefaultValueSize);
+        ANGLE_TRY(buffer.unmap());
+
+        SetBitField(mCurrentAttribs[attribIndex].enabled, true);
+        SetBitField(mCurrentAttribs[attribIndex].offset, 0);
+        SetBitField(mCurrentAttribs[attribIndex].stride, 0);
+        mCurrentArrayBuffers[attribIndex].buffer = &mStreamingArrayBuffers[attribIndex];
+        mCurrentArrayBuffers[attribIndex].offset = 0;
+
+        contextWgpu->setVertexAttribute(attribIndex, mCurrentAttribs[attribIndex]);
+        contextWgpu->invalidateVertexBuffer(attribIndex);
+    }
+
+    return angle::Result::Continue;
+}
+
+angle::Result VertexArrayWgpu::syncAttributesToContext(
+    ContextWgpu *contextWgpu,
+    const gl::AttributesMask &activeAttributesMask) const
+{
+    for (size_t attribIndex : activeAttributesMask)
+    {
+        contextWgpu->setVertexAttribute(attribIndex, mCurrentAttribs[attribIndex]);
+    }
+
+    return angle::Result::Continue;
+}
+
 angle::Result VertexArrayWgpu::syncDirtyAttrib(ContextWgpu *contextWgpu,
                                                const gl::VertexAttribute &attrib,
                                                const gl::VertexBinding &binding,
@@ -546,7 +591,11 @@ angle::Result VertexArrayWgpu::syncDirtyAttrib(ContextWgpu *contextWgpu,
     }
     else
     {
-        memset(&mCurrentAttribs[attribIndex], 0, sizeof(webgpu::PackedVertexAttribute));
+        contextWgpu->invalidateDefaultAttribute(attribIndex);
+
+        // These will be populated by syncDefaultAttribData later.
+        SetBitField(mCurrentAttribs[attribIndex].offset, 0);
+        SetBitField(mCurrentAttribs[attribIndex].stride, 0);
         mCurrentArrayBuffers[attribIndex].buffer = nullptr;
         mCurrentArrayBuffers[attribIndex].offset = 0;
     }

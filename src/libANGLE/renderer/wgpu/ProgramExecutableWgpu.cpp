@@ -475,7 +475,9 @@ angle::Result ProgramExecutableWgpu::getRenderPipeline(ContextWgpu *context,
 
     genBindingLayoutIfNecessary(context);
 
-    return mPipelineCache.getRenderPipeline(context, desc, mPipelineLayout, shaders, pipelineOut);
+    return mPipelineCache.getRenderPipeline(context, desc, mPipelineLayout, shaders,
+                                            mExecutable->getActiveAttribLocationsMask(),
+                                            pipelineOut);
 }
 
 void ProgramExecutableWgpu::genBindingLayoutIfNecessary(ContextWgpu *context)

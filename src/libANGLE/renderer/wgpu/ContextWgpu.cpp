@@ -186,6 +186,21 @@ void ContextWgpu::setVertexAttribute(size_t attribIndex, webgpu::PackedVertexAtt
     }
 }
 
+void ContextWgpu::invalidateDefaultAttribute(size_t slot)
+{
+    mDirtyBits.set(DIRTY_BIT_DEFAULT_ATTRIBUTES);
+    mDirtyDefaultAttribs.set(slot);
+}
+
+void ContextWgpu::invalidateDefaultAttributes(const gl::AttributesMask &dirtyMask)
+{
+    if (dirtyMask.any())
+    {
+        mDirtyDefaultAttribs |= dirtyMask;
+        mDirtyBits.set(DIRTY_BIT_DEFAULT_ATTRIBUTES);
+    }
+}
+
 void ContextWgpu::invalidateVertexBuffer(size_t slot)
 {
     if (mCurrentRenderPipelineAllAttributes[slot])
@@ -843,6 +858,9 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
             case gl::state::DIRTY_BIT_RENDERBUFFER_BINDING:
                 break;
             case gl::state::DIRTY_BIT_VERTEX_ARRAY_BINDING:
+                invalidateIndexBuffer();
+                invalidateVertexBuffers();
+                invalidateDefaultAttributes(context->getStateCache().getActiveDefaultAttribsMask());
                 invalidateCurrentRenderPipeline();
                 break;
             case gl::state::DIRTY_BIT_DRAW_INDIRECT_BUFFER_BINDING:
@@ -852,6 +870,7 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
             case gl::state::DIRTY_BIT_PROGRAM_BINDING:
             case gl::state::DIRTY_BIT_PROGRAM_EXECUTABLE:
                 invalidateCurrentRenderPipeline();
+                invalidateDefaultAttributes(context->getStateCache().getActiveDefaultAttribsMask());
                 iter.setLaterBit(gl::state::DIRTY_BIT_TEXTURE_BINDINGS);
                 break;
             case gl::state::DIRTY_BIT_SAMPLER_BINDINGS:
@@ -880,6 +899,7 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
             case gl::state::DIRTY_BIT_FRAMEBUFFER_SRGB_WRITE_CONTROL_MODE:
                 break;
             case gl::state::DIRTY_BIT_CURRENT_VALUES:
+                invalidateDefaultAttributes(glState.getAndResetDirtyCurrentValues());
                 break;
             case gl::state::DIRTY_BIT_PROVOKING_VERTEX:
                 break;
@@ -1234,6 +1254,11 @@ angle::Result ContextWgpu::setupDraw(const gl::Context *context,
                     ANGLE_TRY(handleDirtyBlendConstant(&dirtyBitIter));
                     break;
 
+                case DIRTY_BIT_DEFAULT_ATTRIBUTES:
+                    ANGLE_TRY(handleDirtyDefaultAttributes(mDirtyDefaultAttribs, &dirtyBitIter));
+                    mDirtyDefaultAttribs.reset();
+                    break;
+
                 case DIRTY_BIT_VERTEX_BUFFERS:
                     ANGLE_TRY(handleDirtyVertexBuffers(mDirtyVertexBuffers, &dirtyBitIter));
                     mDirtyVertexBuffers.reset();
@@ -1280,6 +1305,11 @@ angle::Result ContextWgpu::handleDirtyRenderPipelineDesc(DirtyBits::Iterator *di
     ASSERT(mState.getProgramExecutable() != nullptr);
     ProgramExecutableWgpu *executable = webgpu::GetImpl(mState.getProgramExecutable());
     ASSERT(executable);
+
+    // Force the vertex array to update the attributes in the render pipeline desc
+    const VertexArrayWgpu *vertexArrayWgpu = webgpu::GetImpl(mState.getVertexArray());
+    ANGLE_TRY(vertexArrayWgpu->syncAttributesToContext(
+        this, executable->getExecutable()->getActiveAttribLocationsMask()));
 
     webgpu::RenderPipelineHandle previousPipeline = std::move(mCurrentGraphicsPipeline);
     ANGLE_TRY(executable->getRenderPipeline(this, mRenderPipelineDesc, &mCurrentGraphicsPipeline));
@@ -1413,20 +1443,27 @@ angle::Result ContextWgpu::handleDirtyRenderPass(DirtyBits::Iterator *dirtyBitsI
     return angle::Result::Continue;
 }
 
+angle::Result ContextWgpu::handleDirtyDefaultAttributes(const gl::AttributesMask &attribs,
+                                                        DirtyBits::Iterator *dirtyBitsIterator)
+{
+    ASSERT(mDirtyDefaultAttribs.any());
+
+    gl::AttributesMask attribsMask   = attribs & mState.getProgramExecutable()->getAttributesMask();
+    VertexArrayWgpu *vertexArrayWgpu = webgpu::GetImpl(mState.getVertexArray());
+    ANGLE_TRY(vertexArrayWgpu->syncDefaultAttribData(this, attribsMask));
+
+    return angle::Result::Continue;
+}
+
 angle::Result ContextWgpu::handleDirtyVertexBuffers(const gl::AttributesMask &slots,
                                                     DirtyBits::Iterator *dirtyBitsIterator)
 {
     VertexArrayWgpu *vertexArrayWgpu = GetImplAs<VertexArrayWgpu>(mState.getVertexArray());
-    for (size_t slot : slots)
+    gl::AttributesMask attribsMask   = slots & mState.getProgramExecutable()->getAttributesMask();
+    for (size_t slot : attribsMask)
     {
         const VertexBufferWithOffset &buffer = vertexArrayWgpu->getVertexBuffer(slot);
-        if (!buffer.buffer)
-        {
-            // Missing default attribute support
-            ASSERT(!mState.getVertexArray()->getVertexAttribute(slot).enabled);
-            UNIMPLEMENTED();
-            continue;
-        }
+        ASSERT(buffer.buffer);
         if (buffer.buffer->getMappedState())
         {
             ANGLE_TRY(buffer.buffer->unmap());
