@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1a0a20_152470f4",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-09T22:58:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d16cc18_1375c9d1",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 9
+      },
+      "revId": "f45a206fb07b92838ab3c0681481b942fea60537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3296cb06_0e79d311",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab17c80c_09f713eb",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-09T22:58:14Z",
+      "side": 1,
+      "message": "This should work. I need to update a few compiler test code expected output string to use the new orders, too.",
+      "parentUuid": "3296cb06_0e79d311",
+      "revId": "f45a206fb07b92838ab3c0681481b942fea60537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31d42dfb_2c28eb20",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-06-05T19:40:44Z",
       "side": 1,
       "message": "I *highly* recommend using different values for each component of every uniform you\u0027re setting here. When time comes to pack the data differently, you\u0027d appreciate how well it would catch any bug. (Right now, mixing up uniforms and their components isn\u0027t noticeable since they all have the same value).",
+      "range": {
+        "startLine": 1328,
+        "startChar": 0,
+        "endLine": 1332,
+        "endChar": 66
+      },
+      "revId": "f45a206fb07b92838ab3c0681481b942fea60537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bccead9_0a75d449",
+        "filename": "src/tests/gl_tests/UniformTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-09T22:58:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31d42dfb_2c28eb20",
       "range": {
         "startLine": 1328,
         "startChar": 0,
