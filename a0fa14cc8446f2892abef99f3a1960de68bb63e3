@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7eeb1d7_ec6fff06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-09T16:57:26Z",
+      "side": 1,
+      "message": "\u003e This sounds like a bigger problem, are you saying the body of `TEST_P(...)` gets called even if the setup function fails?\n\nNo, it\u0027s in the test class itself, before any tests (`TEST_P()`) run. Specifically, any call to `EnsureGLExtensionEnabled()` during a test class\u0027s constructor or `testSetUp()`.\n\n\u003e What test repros this issue?\n\n`MultiviewRenderDualViewTest` is a good example of this case.\n\n[`third_party/angle/src/tests/gl_tests/MultiviewDrawTest.cpp`](https://source.corp.google.com/h/chromium/chromium/src/+/main:third_party/angle/src/tests/gl_tests/MultiviewDrawTest.cpp)\n\n```\nclass MultiviewRenderDualViewTest : public MultiviewRenderTest\n{\n  protected:\n    MultiviewRenderDualViewTest() : mProgram(0u) {}\n\n    void testSetUp() override\n    {\n        if (!requestMultiviewExtension(isMultisampled()))\n        {\n            return;\n        }\n```\n\n```\n    // Requests the OVR_multiview(2) extension and returns true if the operation succeeds.\n    bool requestMultiviewExtension(bool requireMultiviewMultisample)\n    {\n        if (!EnsureGLExtensionEnabled(extensionName()))\n        {\n            std::cout \u003c\u003c \"Test skipped due to missing \" \u003c\u003c extensionName() \u003c\u003c \".\" \u003c\u003c std::endl;\n            return false;\n        }\n```\n\nThe test itself is \"skipped\" beforehand though, way back in `ANGLETestBase::ANGLETestSetUp()`:\n\n```\nCRITICAL:root:../../src/tests/test_utils/ANGLETest.cpp:769: Skipped\nCRITICAL:root:Test skipped due to EGL_ANGLE_create_context_webgl_compatibility not available\n```\n\n`MultiviewRenderDualViewTest` is a bit of a special case, since it overrides `SetUp()`:\n\n```\nclass MultiviewRenderTest : public MultiviewFramebufferTestBase\n{\n...\n  private:\n    void SetUp() override\n    {\n        MultiviewFramebufferTestBase::FramebufferTestSetUp();\n        testSetUp();\n    }\n```\n\nDigging around a bit more though, it looks like `IsSkipped` is available:\n\n[`third_party/googletest/src/docs/reference/testing.md`](https://source.corp.google.com/h/chromium/chromium/src/+/main:third_party/googletest/src/docs/reference/testing.md;drc\u003de88cb95b92acbdce9b058dd894a68e1281b38495;l\u003d622)\n\nAdding the following also fixes the crash:\n\n```\nclass MultiviewRenderDualViewTest : public MultiviewRenderTest\n{\n...\n    void testSetUp() override\n    {\n        if (Test::IsSkipped())\n        {\n            return;\n        }\n        if (!requestMultiviewExtension(isMultisampled()))\n        {\n            return;\n        }\n```\n\nAll that being said, I think we want both fixes:\n\n1. Check for `nullptr` returned by `glGetString()` to prevent crashing.\n2. Update all test classes that override `Test::SetUp()` and call `ANGLETestBase::ANGLETestSetUp()` directly to add a `Test::IsSkipped()` check before doing anything else.\n\nI\u0027ll go ahead and upload a separate CL with the `Test::IsSkipped()` checks.\n\n----\n\nHere is the `ndk-stack` output of a repro.\n\n```\n(BuildId: 52673eea2a76b0cbe10df5055ebf27678774e3f9)\n unsigned long std::__Cr::__constexpr_strlen\u003cchar\u003e(char const*)\n ./../../third_party/libc++/src/include/__string/constexpr_c_functions.h:63:10\n std::__Cr::char_traits\u003cchar\u003e::length(char const*)\n ./../../third_party/libc++/src/include/__string/char_traits.h:130:12\n std::__Cr::basic_string\u003cchar, std::__Cr::char_traits\u003cchar\u003e, std::__Cr::allocator\u003cchar\u003e\u003e::append(char const*)\n ./../../third_party/libc++/src/include/string:3100:22\n std::__Cr::basic_string\u003cchar, std::__Cr::char_traits\u003cchar\u003e, std::__Cr::allocator\u003cchar\u003e\u003e std::__Cr::operator+\u003cchar, std::__Cr::char_traits\u003cchar\u003e, std::__Cr::allocator\u003cchar\u003e\u003e(std::__Cr::basic_string\u003cchar, std::__Cr::char_traits\u003cchar\u003e, std::__Cr::allocator\u003cchar\u003e\u003e\u0026\u0026, char const*)\n ./../../third_party/libc++/src/include/string:3812:26\n angle::CheckExtensionExists(char const*, std::__Cr::basic_string\u003cchar, std::__Cr::char_traits\u003cchar\u003e, std::__Cr::allocator\u003cchar\u003e\u003e const\u0026)\n ./../../util/util_gl.h:36:59\n(BuildId: 52673eea2a76b0cbe10df5055ebf27678774e3f9)\n IsGLExtensionEnabled(std::__Cr::basic_string\u003cchar, std::__Cr::char_traits\u003cchar\u003e, std::__Cr::allocator\u003cchar\u003e\u003e const\u0026)\n ./../../src/tests/test_utils/angle_test_platform.cpp:136:12\n EnsureGLExtensionEnabled(std::__Cr::basic_string\u003cchar, std::__Cr::char_traits\u003cchar\u003e, std::__Cr::allocator\u003cchar\u003e\u003e const\u0026)\n ./../../src/tests/test_utils/angle_test_platform.cpp:100:9\n(BuildId: 52673eea2a76b0cbe10df5055ebf27678774e3f9)\n MultiviewFramebufferTestBase::requestMultiviewExtension(bool)\n ./../../src/tests/gl_tests/MultiviewDrawTest.cpp:194:14\n(BuildId: 52673eea2a76b0cbe10df5055ebf27678774e3f9)\n MultiviewRenderDualViewTest::testSetUp()\n ./../../src/tests/gl_tests/MultiviewDrawTest.cpp:373:14\n(BuildId: 52673eea2a76b0cbe10df5055ebf27678774e3f9)\n void testing::internal::HandleExceptionsInMethodIfSupported\u003ctesting::Test, void\u003e(testing::Test*, void (testing::Test::*)(), char const*)\n ./../../third_party/googletest/src/googletest/src/gtest.cc:0:0\n testing::Test::Run()\n ./../../third_party/googletest/src/googletest/src/gtest.cc:2701:3\n```",
+      "parentUuid": "456ace0f_185277aa",
+      "revId": "a0fa14cc8446f2892abef99f3a1960de68bb63e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83ecd1d3_1f82ad6c",
         "filename": "src/tests/test_utils/angle_test_platform.cpp",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-06T18:46:55Z",
       "side": 1,
       "message": "nit: Explicit cast to bool\n\n```suggestion\n    if (allExtensions \u003d\u003d nullptr)\n```",
+      "revId": "a0fa14cc8446f2892abef99f3a1960de68bb63e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9abe5e_fd5c1a17",
+        "filename": "src/tests/test_utils/angle_test_platform.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-09T16:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83ecd1d3_1f82ad6c",
       "revId": "a0fa14cc8446f2892abef99f3a1960de68bb63e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2025-06-06T18:46:55Z",
       "side": 1,
       "message": "nit: Explicit cast to bool\n\n```suggestion\n    if (allExtensions \u003d\u003d nullptr)\n```",
+      "revId": "a0fa14cc8446f2892abef99f3a1960de68bb63e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4513971c_95d798d9",
+        "filename": "src/tests/test_utils/angle_test_platform.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-09T16:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25cd335a_c1ae7439",
       "revId": "a0fa14cc8446f2892abef99f3a1960de68bb63e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
