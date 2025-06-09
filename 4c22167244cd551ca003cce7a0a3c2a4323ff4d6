@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b08c960_8a47a2b8",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-06-09T08:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218b3932_dee8a823",
+      "revId": "4c22167244cd551ca003cce7a0a3c2a4323ff4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f63bd72_d2669a66",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-06T13:10:04Z",
       "side": 1,
       "message": "About the above comment, there\u0027s another potential issue. What happens in this scenario?\n\n* Hint is set to A\n* glLinkProgram is called; it\u0027s done in parallel with KHR_parallel_shader_compile\n* Before link is done, hint is changed to B\n* glUseProgram is called, which waits for link to finish, calling `resolveLinkImpl`\n* Hint is queried\n\nIn the end, should the hint query return A or B? I suspect it needs to return A, which means just moving this function to `resolveLinkImpl` will also be incorrect. If I\u0027m right and the query has to return A and not B, then we need to stash the hint in `mLinkingState` here and retrieve it in `resolveLinkImpl` (at which point the helper is not going to be useful either because the three places hint is copied look different from each other). It\u0027s a very niche case honestly, feel free to add a test for it or not.",
+      "revId": "4c22167244cd551ca003cce7a0a3c2a4323ff4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795d0174_14db1a2f",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-06-09T08:48:50Z",
+      "side": 1,
+      "message": "I would prefer to B.\nHINT is a kind of state that should have only one value for setting and one value in effect inside the driver. If an application uses KHR_parallel_shader_compile, it should be app\u0027s responsibility to maintain multi-thread synchronization. That means, the driver shouldn\u0027t care whether the current `mState.mBinaryRetrieveableHint` is A or B when calling `syncExecutableOnSuccessfulLink()`.",
+      "parentUuid": "3f63bd72_d2669a66",
       "revId": "4c22167244cd551ca003cce7a0a3c2a4323ff4d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
