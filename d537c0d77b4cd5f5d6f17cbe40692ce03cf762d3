@@ -16,6 +16,24 @@
       "message": "How could the ES 3.2 variant fail but the EXT/OES variants pass? There should be no backend difference (at least with Vulkan).",
       "revId": "d537c0d77b4cd5f5d6f17cbe40692ce03cf762d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559d2ffa_e66fd73e",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-09T18:25:15Z",
+      "side": 1,
+      "message": "For Pixel4, the ES 3.1 tests skip due to lack of the GL extension. For ES 3.2, the flag `exposeES32ForTesting` allows a 3.2 context to be created (otherwise, it would fail at context creation). However, it still lacks the extension `VK_EXT_custom_border_color`. When run with debug mode, it hits the following assertion:\n```\n! Assert failed in init (../../src/libANGLE/renderer/vulkan/vk_cache_utils.cpp:5818): (contextVk-\u003egetFeatures().supportsCustomBorderColor.enabled)\n```\n\nI believe there is a similar reason for the other case.",
+      "parentUuid": "6335d748_b7ee0396",
+      "revId": "d537c0d77b4cd5f5d6f17cbe40692ce03cf762d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
