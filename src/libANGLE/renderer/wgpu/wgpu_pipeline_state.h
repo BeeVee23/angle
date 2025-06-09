@@ -170,6 +170,7 @@ class RenderPipelineDesc final
     angle::Result createPipeline(ContextWgpu *context,
                                  const PipelineLayoutHandle &pipelineLayout,
                                  const gl::ShaderMap<ShaderModuleHandle> &shaders,
+                                 const gl::AttributesMask &attribMask,
                                  RenderPipelineHandle *pipelineOut) const;
 
   private:
@@ -216,6 +217,7 @@ class PipelineCache final
                                     const RenderPipelineDesc &desc,
                                     const PipelineLayoutHandle &pipelineLayout,
                                     const gl::ShaderMap<ShaderModuleHandle> &shaders,
+                                    const gl::AttributesMask &attribMask,
                                     RenderPipelineHandle *pipelineOut);
 
   private:
