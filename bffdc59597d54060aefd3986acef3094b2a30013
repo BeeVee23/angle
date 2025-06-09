@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2405e30_7d4acd78",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-09T13:50:49Z",
+      "side": 1,
+      "message": "Given `getSamples()` is a little expensive, how about making this conditional to MSRTT? Like `... \u0026\u0026 (!isMSRTT || rp.samples() \u003d\u003d getSamples())`",
+      "revId": "bffdc59597d54060aefd3986acef3094b2a30013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6cce28_ac097b5b",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-09T13:50:49Z",
+      "side": 1,
+      "message": "nit: As a follow up, it would be nice to have the calculated sample count hashed, it doesn\u0027t look very cheap.",
+      "range": {
+        "startLine": 2657,
+        "startChar": 86,
+        "endLine": 2657,
+        "endChar": 98
+      },
+      "revId": "bffdc59597d54060aefd3986acef3094b2a30013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
