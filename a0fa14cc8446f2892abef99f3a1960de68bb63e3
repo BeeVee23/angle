@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "007b3535_7ad5d578",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-10T19:44:35Z",
+      "side": 1,
+      "message": "It\u0027s not a big deal for sure, I\u0027d like to keep things as is so the crash signals that we didn\u0027t correctly early-out / skip the test, and we go fic that. Trying to muddle through a broken set up just a bit longer... I feel like that makes debugging harder.",
+      "parentUuid": "8ac88539_8d9d47c8",
+      "revId": "a0fa14cc8446f2892abef99f3a1960de68bb63e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83ecd1d3_1f82ad6c",
         "filename": "src/tests/test_utils/angle_test_platform.cpp",
         "patchSetId": 6
