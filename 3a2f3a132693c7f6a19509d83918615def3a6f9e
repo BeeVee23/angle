@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa6178c_b4555854",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-10T19:06:19Z",
+      "side": 1,
+      "message": "```suggestion\nBug: angleproject:42266019\n```",
+      "revId": "3a2f3a132693c7f6a19509d83918615def3a6f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4eb6ed48_7cce277c",
