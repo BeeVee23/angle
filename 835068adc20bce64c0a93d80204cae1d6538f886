@@ -16,6 +16,24 @@
       "message": "This is another interesting case, I\u0027m not sure what the behavior should be. If the application sets the hint and links the program, the cached executable has the hint on.\n\nLater on another run if the application sets the hint to false and links the program, it hits the cache and the program executable is loaded, it will still have the hint on.\n\nNow in the second run if the app queries the hint, should it be off or on? Right now, it would be on. If it has to return off, then the sync that was here in PS4 should be restored.",
       "revId": "835068adc20bce64c0a93d80204cae1d6538f886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da66bf9f_96778014",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-06-10T02:12:26Z",
+      "side": 1,
+      "message": "If you say on the second run the application sets hint to false and links the program, the cache would be replaced by false at the time of calling `resolveLinkImpl`. Based on the implementation of PS4, calling `glProgramParameteri` would trigger `resolveLinkImpl` because the app called link before. So the hint is false. If there is no query, I believe somewhere else would trigger `resolveLinkImpl` to finish linking. Otherwise, we should reconsider the whole logic.",
+      "parentUuid": "dd58b178_d17e9629",
+      "revId": "835068adc20bce64c0a93d80204cae1d6538f886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
