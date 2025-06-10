@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf25f123_2eb08e70",
+        "filename": "src/tests/gl_tests/FramebufferMultiviewTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-10T18:20:22Z",
+      "side": 1,
+      "message": "OES_texture_storage_multisample_2d_array was released in 2019, OVR_multiview[2] in 2018. I think the lack of interaction is probably just an oversight. CC @lexa.knyazev@gmail.com who\u0027s usually good at chasing these things down.\n\nIn the meantime, I guess you can put the skip back, and just add the comment that the interaction with `OES_texture_storage_multisample_2d_array` is not well defined.",
+      "parentUuid": "35b8ae53_3c1fd0f0",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 79
+      },
+      "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecc9ab66_c8dde34b",
         "filename": "src/tests/perf_tests/TracePerfTest.cpp",
         "patchSetId": 16
@@ -114,6 +138,24 @@
       "side": 1,
       "message": "\u003e Is the problem then that traceInfo has these bits set incorrectly? Do we have traces where these bits are set?\n\nSearching through all the `.json` files:\n\n* `isWebGLCompatibilityEnabled`: Everything is `false`.\n* `isRobustResourceInitEnabled`: Everything is `false`.\n* `isBindGeneratesResourcesEnabled`: Everything is `true`.\n* `areClientArraysEnabled`: Everything is `true`.\n\nEvery trace\u0027s values match the defaults.\n\nAt a high level, the issue is that we\u0027re loading all these values with `LoadTraceInfoFromJSON()` and then never actually using them for anything. I\u0027ve \"fixed\" the issue here by at least using them now, but, as pointed out above, none of the traces are actually setting them to non-default values, so it\u0027s still basically pointless busywork.\n\nI\u0027ve included the `kAPINative` check here so we don\u0027t skip any traces if they are set to non-default values, but your argument about correctness is valid too. Removing the check will work also, we\u0027ll just end up skipping the test if any necessary extensions are required in the future.\n\nMaybe the answer is to remove all of these from `TraceInfo`, though I don\u0027t know why these specific extensions were added here to begin with.\n\nI\u0027ll open a separate bug to track what we want to do here. As you point out, anything that\u0027s using these extensions can\u0027t run against native anyway, so maybe we want to skip those traces instead if we do decide to keep these values.",
       "parentUuid": "75f1702a_bfd376e1",
+      "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca9d010_a256c972",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-10T18:20:22Z",
+      "side": 1,
+      "message": "Acknowledged, if you\u0027re willing to wait a week, Cody is more qualified to judge all these.",
+      "parentUuid": "82481d33_5860e593",
       "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
