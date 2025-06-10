@@ -33,6 +33,29 @@
       "message": "Is this maybe a little safer? If QC changes their implementation to read from .red, we won\u0027t start receiving bug reports.\n\n```suggestion\n                customColor.green \u003d customColor.red;\n```",
       "revId": "ef18db928a062bc67637a6677b67df0e805f1454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8606b5ba_3f7c9ead",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 5207,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-10T18:51:04Z",
+      "side": 1,
+      "message": "Should probably be `isQualcommProprietary` unless Mesa has the same issue.",
+      "range": {
+        "startLine": 5207,
+        "startChar": 75,
+        "endLine": 5207,
+        "endChar": 85
+      },
+      "revId": "ef18db928a062bc67637a6677b67df0e805f1454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
