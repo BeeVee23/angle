@@ -89,6 +89,7 @@
           'linux_amd_rx_5500_xt',
         ],
         'test_suites': {
+          'isolated_scripts': 'isolated_scripts_group_common',
         },
       },
       'linux-exp-intel': {
