@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "81739171_0316fe20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-10T15:23:56Z",
+      "side": 1,
+      "message": "I\u0027ll have to play around with this another day when I have more time, since this is quite a bit lower priority than my other work right now.\n\nIn the meantime, I\u0027m going to drop this to WIP.",
+      "parentUuid": "fd24e97f_a0c3ccfd",
+      "revId": "e019fc837b26d8a88656a9ec05e4107a482bb1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eb3a1608_7cad43bc",
@@ -121,6 +139,24 @@
       "side": 1,
       "message": "Crashed here https://chromium-swarm.appspot.com/task?id\u003d7172edd68bd81310.\n```\nvk_icdGetPhysicalDeviceProcAddr at ??:?\nvvl::dispatch::Device::CreateComputePipelines(VkDevice_T*, VkPipelineCache_T*, unsigned int, VkComputePipelineCreateInfo const*, VkAllocationCallbacks const*, VkPipeline_T**) at dispatch_object_manual.cpp:2225\nvulkan_layer_chassis::CreateComputePipelines(VkDevice_T*, VkPipelineCache_T*, unsigned int, VkComputePipelineCreateInfo const*, VkAllocationCallbacks const*, VkPipeline_T**) at chassis_manual.cpp:588\nrx::vk::PipelineCacheAccess::createComputePipeline(rx::vk::ErrorContext*, VkComputePipelineCreateInfo const\u0026, rx::vk::Pipeline*) at vk_wrapper.h:1926\nrx::ComputePipelineCache::createPipeline(rx::vk::ErrorContext*, rx::vk::PipelineCacheAccess*, rx::vk::PipelineLayout const\u0026, rx::vk::ComputePipelineOptions\u0026, rx::PipelineSource, char const*, rx::vk::ShaderModule const\u0026, VkSpecializationInfo*, rx::vk::ComputePipelineDesc const\u0026, rx::vk::PipelineHelper**) at vk_cache_utils.cpp:8142\nrx::ComputePipelineCache::getOrCreatePipeline(rx::vk::ErrorContext*, rx::vk::PipelineCacheAccess*, rx::vk::PipelineLayout const\u0026, rx::vk::ComputePipelineOptions\u0026, rx::PipelineSource, rx::vk::PipelineHelper**, char const*, VkSpecializationInfo*, angle::PackedEnumMap\u003cgl::ShaderType, rx::vk::SharedPtr\u003crx::vk::ShaderModule, rx::vk::RefCounted\u003crx::vk::ShaderModule\u003e \u003e, 6ul\u003e const\u0026) at vk_cache_utils.cpp:8063\nrx::vk::ShaderProgramHelper::getOrCreateComputePipeline(rx::vk::ErrorContext*, rx::ComputePipelineCache*, rx::vk::PipelineCacheAccess*, rx::vk::PipelineLayout const\u0026, rx::vk::ComputePipelineOptions, rx::PipelineSource, rx::vk::PipelineHelper**, char const*, VkSpecializationInfo*) const at vk_helpers.cpp:13426\nrx::ProgramExecutableVk::getOrCreateComputePipeline(rx::vk::ErrorContext*, rx::vk::PipelineCacheAccess*, rx::PipelineSource, rx::vk::PipelineRobustness, rx::vk::PipelineProtectedAccess, rx::vk::PipelineHelper**) at ProgramExecutableVk.cpp:1688\nrx::ContextVk::handleDirtyComputePipelineDesc(angle::BitSetT\u003c42ul, unsigned long, unsigned long\u003e::Iterator*) at Error.h:133\nrx::ContextVk::setupDispatch(gl::Context const*) at Error.h:133\nrx::ContextVk::dispatchCompute(gl::Context const*, unsigned int, unsigned int, unsigned int) at ContextVk.cpp:6758\ngl::Context::dispatchCompute(unsigned int, unsigned int, unsigned int) at Context.h:358\nGL_DispatchCompute at ??:?\nReplayContext1Frame1() at antutu_refinery_context1_001.cpp:2513\n```",
       "parentUuid": "7187216f_0b05bf7e",
+      "revId": "e019fc837b26d8a88656a9ec05e4107a482bb1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8b04d6_16d5f303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-10T15:23:56Z",
+      "side": 1,
+      "message": "Ah, ok, thanks for kicking that off.\n\nHow did you force the AMD GPU config with linux-test?\n\nRegardless, based on this result and Shabi\u0027s comments, I\u0027m going to move this to WIP since it\u0027ll likely need more work than I have time to give it right now.",
+      "parentUuid": "7a4c4dd8_155374da",
       "revId": "e019fc837b26d8a88656a9ec05e4107a482bb1d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
