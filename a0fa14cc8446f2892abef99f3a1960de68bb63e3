@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c890d88b_83e2558b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-10T19:08:48Z",
+      "side": 1,
+      "message": "That CL is more reasonable, thanks! This can be abandoned then?",
+      "parentUuid": "66ebc6e6_8ba78977",
+      "revId": "a0fa14cc8446f2892abef99f3a1960de68bb63e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83ecd1d3_1f82ad6c",
         "filename": "src/tests/test_utils/angle_test_platform.cpp",
         "patchSetId": 6
