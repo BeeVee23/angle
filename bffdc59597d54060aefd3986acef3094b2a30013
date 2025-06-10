@@ -39,6 +39,24 @@
       },
       "revId": "bffdc59597d54060aefd3986acef3094b2a30013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a58208_70025200",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-06-10T03:10:00Z",
+      "side": 1,
+      "message": "`getSamples()` returns `mRasterizationSamples` immediately. Is that still expensive? Please correct me if I\u0027m wrong. Such cache was merged by Mohan last week.",
+      "parentUuid": "e2405e30_7d4acd78",
+      "revId": "bffdc59597d54060aefd3986acef3094b2a30013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
