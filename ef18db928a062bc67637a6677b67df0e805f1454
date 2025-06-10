@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87734a4_a350ccfc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 5830,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-10T18:26:41Z",
+      "side": 1,
+      "message": "`customBorderColorInfo.format` is never set, so this is always true, right?",
+      "revId": "ef18db928a062bc67637a6677b67df0e805f1454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f85525_5946ca77",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 5832,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-10T18:26:41Z",
+      "side": 1,
+      "message": "Is this maybe a little safer? If QC changes their implementation to read from .red, we won\u0027t start receiving bug reports.\n\n```suggestion\n                customColor.green \u003d customColor.red;\n```",
+      "revId": "ef18db928a062bc67637a6677b67df0e805f1454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
