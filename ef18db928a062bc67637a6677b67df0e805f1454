@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7738e808_e75812c1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 5830,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-10T19:42:10Z",
+      "side": 1,
+      "message": "True. I have added a comment above instead.",
+      "parentUuid": "e87734a4_a350ccfc",
+      "revId": "ef18db928a062bc67637a6677b67df0e805f1454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21f85525_5946ca77",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14128ba_bbaa45cd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 5832,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-10T19:42:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f85525_5946ca77",
+      "revId": "ef18db928a062bc67637a6677b67df0e805f1454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8606b5ba_3f7c9ead",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-06-10T18:51:04Z",
       "side": 1,
       "message": "Should probably be `isQualcommProprietary` unless Mesa has the same issue.",
+      "range": {
+        "startLine": 5207,
+        "startChar": 75,
+        "endLine": 5207,
+        "endChar": 85
+      },
+      "revId": "ef18db928a062bc67637a6677b67df0e805f1454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f4439c_48918e12",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 5207,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-10T19:42:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8606b5ba_3f7c9ead",
       "range": {
         "startLine": 5207,
         "startChar": 75,
