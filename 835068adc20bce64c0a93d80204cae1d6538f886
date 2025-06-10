@@ -34,6 +34,24 @@
       "parentUuid": "dd58b178_d17e9629",
       "revId": "835068adc20bce64c0a93d80204cae1d6538f886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c715df1d_7ec4a2a6",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-10T19:15:54Z",
+      "side": 1,
+      "message": "So when the cache is hit (this path), `resolveLinkImpl` doesn\u0027t get called, right? Because `mLinkingState` is not set yet.\n\nNo need to reconsider the whole thing, honestly if this _really_ matters, we would just need to put the hint as part of the program\u0027s cache key, that\u0027s all that\u0027s needed.\n\nGiven the ambiguity of the spec and how unlikely this is to be an issue for anyone, I\u0027m inclined to just take your change as is. Is that ok with you?",
+      "parentUuid": "da66bf9f_96778014",
+      "revId": "835068adc20bce64c0a93d80204cae1d6538f886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
