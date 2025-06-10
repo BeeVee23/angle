@@ -150,6 +150,42 @@
       "parentUuid": "07982998_b33aa6b2",
       "revId": "74b785b5908cb9e43bed9f92291ecc9d6866519f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53fee610_a4d87a36",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5178,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-10T19:05:48Z",
+      "side": 1,
+      "message": "Looks good, thanks!",
+      "parentUuid": "5f7cab4c_50819ee7",
+      "revId": "74b785b5908cb9e43bed9f92291ecc9d6866519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af2ed93_9d1e8589",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 5178,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-10T19:05:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "83bc39bb_df295e4c",
+      "revId": "74b785b5908cb9e43bed9f92291ecc9d6866519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
