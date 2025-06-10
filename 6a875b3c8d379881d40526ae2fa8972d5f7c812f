@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11862440_f199f1cc",
+        "filename": "src/tests/gl_tests/FramebufferMultiviewTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-10T20:17:52Z",
+      "side": 1,
+      "message": "Done\n\nI\u0027ve added back the skip and added Alexey\u0027s comment to help describe `ANGLE_multiview_multisample` better.",
+      "parentUuid": "8625d0fe_d02d8782",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 79
+      },
+      "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecc9ab66_c8dde34b",
