@@ -52,6 +52,23 @@
       "parentUuid": "08753ca8_95fc3b60",
       "revId": "aa1cd49c1547c2ac08474259c29f21452d5d349b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd58027f_dc888ae9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-10T20:21:57Z",
+      "side": 1,
+      "message": "Moving Renato up to reviewer so he can give a go/no-go based on his performance results.\n\nETA: Thursday/Friday this week.",
+      "revId": "aa1cd49c1547c2ac08474259c29f21452d5d349b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
