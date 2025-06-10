@@ -87,6 +87,24 @@
       "parentUuid": "eb3a1608_7cad43bc",
       "revId": "e019fc837b26d8a88656a9ec05e4107a482bb1d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7187216f_0b05bf7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-06-10T13:41:20Z",
+      "side": 1,
+      "message": "We currently don\u0027t run tests on Linux AMD, so I\u0027ve triggered them here https://ci.chromium.org/ui/p/angle/builders/try/linux-test/28363/overview.",
+      "parentUuid": "94181151_fa3a3ed0",
+      "revId": "e019fc837b26d8a88656a9ec05e4107a482bb1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
