@@ -39,6 +39,30 @@
       },
       "revId": "459652fcc5cd33df12f482c74cf786c3c3ee0af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08ae60b_11d5b370",
+        "filename": "src/tests/compiler_tests/WGSLOutput_test.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-10T20:03:38Z",
+      "side": 1,
+      "message": "It\u0027s the output of the WGSL compiler, not in control of what\u0027s going on in this change.\n\nIt\u0027s probably placeholder for something the compiler doesn\u0027t output yet.",
+      "parentUuid": "def7fe7c_83b2954b",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "459652fcc5cd33df12f482c74cf786c3c3ee0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
