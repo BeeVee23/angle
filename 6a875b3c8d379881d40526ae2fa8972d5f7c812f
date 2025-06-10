@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8625d0fe_d02d8782",
+        "filename": "src/tests/gl_tests/FramebufferMultiviewTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-10T19:09:18Z",
+      "side": 1,
+      "message": "The `ANGLE_multiview_multisample` extension depends on both `OVR_multiview` and `OES_texture_storage_multisample_2d_array`. Its only function is allowing multisample 2D array textures to be used with multiview framebuffers.",
+      "parentUuid": "bf25f123_2eb08e70",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 79
+      },
+      "revId": "6a875b3c8d379881d40526ae2fa8972d5f7c812f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecc9ab66_c8dde34b",
         "filename": "src/tests/perf_tests/TracePerfTest.cpp",
         "patchSetId": 16
