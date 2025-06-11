@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446c9c78_806e91c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-11T19:37:13Z",
+      "side": 1,
+      "message": "Looks like you need to skip the test for Pixel4, you can do that in `angle_end2end_tests_expectations.txt`. I suspect the driver is too old and missing some extension and forces us to take a slower path.\n\nJust in case this has something to do with qualcomm, I\u0027ve added some more bots to see if they fail or not. If they do, we\u0027d need to look into why the counters are unexpected instead of skipping the test.",
+      "revId": "87a2642f958cb52134a89cfca7253223d67190ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
