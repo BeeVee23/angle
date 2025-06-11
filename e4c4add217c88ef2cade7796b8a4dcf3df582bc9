@@ -22,6 +22,30 @@
       },
       "revId": "e4c4add217c88ef2cade7796b8a4dcf3df582bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8903fb8a_f9a8f57f",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-11T22:38:51Z",
+      "side": 1,
+      "message": "yup, looks like it due to a bad value being passed into `offset` parameter. should be good now",
+      "parentUuid": "d663aa0e_d95ad7d3",
+      "range": {
+        "startLine": 425,
+        "startChar": 4,
+        "endLine": 426,
+        "endChar": 48
+      },
+      "revId": "e4c4add217c88ef2cade7796b8a4dcf3df582bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
