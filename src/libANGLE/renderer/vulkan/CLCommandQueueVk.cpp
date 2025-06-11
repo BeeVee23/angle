@@ -613,54 +613,32 @@ angle::Result CLCommandQueueVk::copyImageToFromBuffer(CLImageVk &imageVk,
                                                       VkBufferImageCopy copyRegion,
                                                       ImageBufferCopyDirection direction)
 {
-    vk::Renderer *renderer = mContext->getRenderer();
-
-    vk::CommandResources resources;
-    vk::OutsideRenderPassCommandBuffer *commandBuffer;
-    VkImageAspectFlags aspectFlags = imageVk.getImage().getAspectFlags();
+    CLBufferVk *stagingBuffer = nullptr;
     if (direction == ImageBufferCopyDirection::ToBuffer)
     {
-        resources.onImageTransferRead(aspectFlags, &imageVk.getImage());
-        resources.onBufferTransferWrite(&buffer.getBuffer());
-    }
-    else
-    {
-        resources.onImageTransferWrite(gl::LevelIndex(0), 1, 0,
-                                       static_cast<uint32_t>(imageVk.getArraySize()), aspectFlags,
-                                       &imageVk.getImage());
-        resources.onBufferTransferRead(&buffer.getBuffer());
-    }
-    ANGLE_TRY(getCommandBuffer(resources, &commandBuffer));
+        ANGLE_TRY(imageVk.getOrCreateStagingBuffer(&stagingBuffer));
+        ASSERT(stagingBuffer);
 
-    if (imageVk.isWritable())
-    {
-        // We need an execution barrier if image can be written to by kernel
-        ANGLE_TRY(insertBarrier());
-    }
-
-    VkMemoryBarrier memBarrier = {};
-    memBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-    memBarrier.srcAccessMask   = VK_ACCESS_MEMORY_WRITE_BIT;
-    memBarrier.dstAccessMask   = VK_ACCESS_MEMORY_READ_BIT;
-    if (direction == ImageBufferCopyDirection::ToBuffer)
-    {
-        commandBuffer->copyImageToBuffer(
-            imageVk.getImage().getImage(), imageVk.getImage().getCurrentLayout(renderer),
+        ANGLE_TRY(
+            addMemoryDependencies(&imageVk.getFrontendObject(), MemoryHandleAccess::ReadOnly));
+        ANGLE_TRY(addMemoryDependencies(&stagingBuffer->getFrontendObject(),
+                                        MemoryHandleAccess::Writeable));
+        mComputePassCommands->getCommandBuffer().copyImageToBuffer(
+            imageVk.getImage().getImage(), VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
             buffer.getBuffer().getBuffer().getHandle(), 1, &copyRegion);
-
-        mComputePassCommands->getCommandBuffer().pipelineBarrier(
-            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_HOST_BIT, 0, 1, &memBarrier, 0,
-            nullptr, 0, nullptr);
     }
     else
     {
-        commandBuffer->copyBufferToImage(
-            buffer.getBuffer().getBuffer().getHandle(), imageVk.getImage().getImage(),
-            imageVk.getImage().getCurrentLayout(renderer), 1, &copyRegion);
+        ANGLE_TRY(imageVk.getOrCreateStagingBuffer(&stagingBuffer));
+        ASSERT(stagingBuffer);
 
-        mComputePassCommands->getCommandBuffer().pipelineBarrier(
-            VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1, &memBarrier,
-            0, nullptr, 0, nullptr);
+        ANGLE_TRY(
+            addMemoryDependencies(&imageVk.getFrontendObject(), MemoryHandleAccess::Writeable));
+        ANGLE_TRY(addMemoryDependencies(&stagingBuffer->getFrontendObject(),
+                                        MemoryHandleAccess::ReadOnly));
+        mComputePassCommands->getCommandBuffer().copyBufferToImage(
+            buffer.getBuffer().getBuffer().getHandle(), imageVk.getImage().getImage(),
+            VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copyRegion);
     }
 
     return angle::Result::Continue;
@@ -704,29 +682,14 @@ angle::Result CLCommandQueueVk::addToHostTransferList(CLBufferVk *srcBuffer,
     // Release initialization reference, lifetime controlled by RefPointer.
     transferBufferHandle->release();
 
-    // We need an execution barrier if buffer can be written to by kernel
-    if (!mComputePassCommands->getCommandBuffer().empty() && srcBuffer->isWritable())
-    {
-        // TODO(aannestrand): Look into combining these kernel execution barriers
-        // http://anglebug.com/377545840
-        VkMemoryBarrier memoryBarrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr,
-                                         VK_ACCESS_SHADER_WRITE_BIT,
-                                         VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
-        mComputePassCommands->getCommandBuffer().pipelineBarrier(
-            VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1,
-            &memoryBarrier, 0, nullptr, 0, nullptr);
-    }
-
-    // Enqueue blit/transfer cmd
-    VkPipelineStageFlags srcStageMask  = {};
-    VkPipelineStageFlags dstStageMask  = {};
-    VkMemoryBarrier memBarrier         = {};
-    memBarrier.sType                   = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
     CLBufferVk &transferBufferHandleVk = transferBufferHandle->getImpl<CLBufferVk>();
     switch (transferConfig.getType())
     {
         case CL_COMMAND_WRITE_BUFFER:
         {
+            ANGLE_TRY(addMemoryDependencies(&srcBuffer->getFrontendObject(),
+                                            MemoryHandleAccess::Writeable));
+
             VkBufferCopy copyRegion = {0, transferConfig.getOffset(), transferConfig.getSize()};
             copyRegion.srcOffset += transferBufferHandleVk.getOffset();
             copyRegion.dstOffset += srcBuffer->getOffset();
@@ -734,14 +697,13 @@ angle::Result CLCommandQueueVk::addToHostTransferList(CLBufferVk *srcBuffer,
                 transferBufferHandleVk.getBuffer().getBuffer(), srcBuffer->getBuffer().getBuffer(),
                 1, &copyRegion);
 
-            srcStageMask             = VK_PIPELINE_STAGE_TRANSFER_BIT;
-            dstStageMask             = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
-            memBarrier.srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
-            memBarrier.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;
             break;
         }
         case CL_COMMAND_WRITE_BUFFER_RECT:
         {
+            ANGLE_TRY(addMemoryDependencies(&srcBuffer->getFrontendObject(),
+                                            MemoryHandleAccess::Writeable));
+
             for (VkBufferCopy &copyRegion : cl_vk::CalculateRectCopyRegions(
                      transferConfig.getHostRect(), transferConfig.getBufferRect()))
             {
@@ -751,16 +713,13 @@ angle::Result CLCommandQueueVk::addToHostTransferList(CLBufferVk *srcBuffer,
                     transferBufferHandleVk.getBuffer().getBuffer(),
                     srcBuffer->getBuffer().getBuffer(), 1, &copyRegion);
             }
-
-            // Config transfer barrier
-            srcStageMask             = VK_PIPELINE_STAGE_TRANSFER_BIT;
-            dstStageMask             = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
-            memBarrier.srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
-            memBarrier.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;
             break;
         }
         case CL_COMMAND_READ_BUFFER:
         {
+            ANGLE_TRY(addMemoryDependencies(&srcBuffer->getFrontendObject(),
+                                            MemoryHandleAccess::ReadOnly));
+
             VkBufferCopy copyRegion = {transferConfig.getOffset(), 0, transferConfig.getSize()};
             copyRegion.srcOffset += srcBuffer->getOffset();
             copyRegion.dstOffset += transferBufferHandleVk.getOffset();
@@ -768,14 +727,13 @@ angle::Result CLCommandQueueVk::addToHostTransferList(CLBufferVk *srcBuffer,
                 srcBuffer->getBuffer().getBuffer(), transferBufferHandleVk.getBuffer().getBuffer(),
                 1, &copyRegion);
 
-            srcStageMask             = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
-            dstStageMask             = VK_PIPELINE_STAGE_HOST_BIT;
-            memBarrier.srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
-            memBarrier.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;
             break;
         }
         case CL_COMMAND_READ_BUFFER_RECT:
         {
+            ANGLE_TRY(addMemoryDependencies(&srcBuffer->getFrontendObject(),
+                                            MemoryHandleAccess::ReadOnly));
+
             for (VkBufferCopy &copyRegion : cl_vk::CalculateRectCopyRegions(
                      transferConfig.getBufferRect(), transferConfig.getHostRect()))
             {
@@ -786,11 +744,6 @@ angle::Result CLCommandQueueVk::addToHostTransferList(CLBufferVk *srcBuffer,
                     transferBufferHandleVk.getBuffer().getBuffer(), 1, &copyRegion);
             }
 
-            // Config transfer barrier
-            srcStageMask             = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
-            dstStageMask             = VK_PIPELINE_STAGE_HOST_BIT;
-            memBarrier.srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
-            memBarrier.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;
             break;
         }
         case CL_COMMAND_FILL_BUFFER:
@@ -800,6 +753,8 @@ angle::Result CLCommandQueueVk::addToHostTransferList(CLBufferVk *srcBuffer,
             ANGLE_TRY(transferBufferHandleVk.fillWithPattern(transferConfig.getHostPtr(),
                                                              transferConfig.getPatternSize(), 0,
                                                              transferConfig.getSize()));
+            ANGLE_TRY(addMemoryDependencies(&srcBuffer->getFrontendObject(),
+                                            MemoryHandleAccess::Writeable));
             VkBufferCopy copyRegion = {
                 transferBufferHandleVk.getOffset(),  // source is the staging buffer
                 transferConfig.getOffset() + srcBuffer->getOffset(), transferConfig.getSize()};
@@ -807,22 +762,12 @@ angle::Result CLCommandQueueVk::addToHostTransferList(CLBufferVk *srcBuffer,
                 transferBufferHandleVk.getBuffer().getBuffer(), srcBuffer->getBuffer().getBuffer(),
                 1, &copyRegion);
 
-            // Config transfer barrier
-            srcStageMask             = VK_PIPELINE_STAGE_TRANSFER_BIT;
-            dstStageMask             = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
-            memBarrier.srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
-            memBarrier.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;
             break;
         }
         default:
             UNIMPLEMENTED();
             break;
     }
-
-    // TODO(aannestrand): Look into combining these transfer barriers
-    // http://anglebug.com/377545840
-    mComputePassCommands->getCommandBuffer().pipelineBarrier(srcStageMask, dstStageMask, 0, 1,
-                                                             &memBarrier, 0, nullptr, 0, nullptr);
 
     return angle::Result::Continue;
 }
@@ -990,15 +935,6 @@ angle::Result CLCommandQueueVk::enqueueCopyImage(const cl::Image &srcImage,
     auto srcImageVk = &srcImage.getImpl<CLImageVk>();
     auto dstImageVk = &dstImage.getImpl<CLImageVk>();
 
-    vk::CommandResources resources;
-    vk::OutsideRenderPassCommandBuffer *commandBuffer;
-    VkImageAspectFlags dstAspectFlags = srcImageVk->getImage().getAspectFlags();
-    VkImageAspectFlags srcAspectFlags = dstImageVk->getImage().getAspectFlags();
-    resources.onImageTransferWrite(gl::LevelIndex(0), 1, 0, 1, dstAspectFlags,
-                                   &dstImageVk->getImage());
-    resources.onImageTransferRead(srcAspectFlags, &srcImageVk->getImage());
-    ANGLE_TRY(getCommandBuffer(resources, &commandBuffer));
-
     VkImageCopy copyRegion    = {};
     copyRegion.extent         = cl_vk::GetExtent(srcImageVk->getExtentForCopy(region));
     copyRegion.srcOffset      = cl_vk::GetOffset(srcImageVk->getOffsetForCopy(srcOrigin));
@@ -1007,17 +943,13 @@ angle::Result CLCommandQueueVk::enqueueCopyImage(const cl::Image &srcImage,
         srcOrigin, region, dstImageVk->getType(), ImageCopyWith::Image);
     copyRegion.dstSubresource = dstImageVk->getSubresourceLayersForCopy(
         dstOrigin, region, srcImageVk->getType(), ImageCopyWith::Image);
-    if (srcImageVk->isWritable() || dstImageVk->isWritable())
-    {
-        // We need an execution barrier if buffer can be written to by kernel
-        ANGLE_TRY(insertBarrier());
-    }
 
-    vk::Renderer *renderer = mContext->getRenderer();
-    commandBuffer->copyImage(srcImageVk->getImage().getImage(),
-                             srcImageVk->getImage().getCurrentLayout(renderer),
-                             dstImageVk->getImage().getImage(),
-                             dstImageVk->getImage().getCurrentLayout(renderer), 1, &copyRegion);
+    ANGLE_TRY(addMemoryDependencies(&srcImage, MemoryHandleAccess::ReadOnly));
+    ANGLE_TRY(addMemoryDependencies(&dstImage, MemoryHandleAccess::Writeable));
+
+    mComputePassCommands->getCommandBuffer().copyImage(
+        srcImageVk->getImage().getImage(), VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+        dstImageVk->getImage().getImage(), VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copyRegion);
 
     return postEnqueueOps(event);
 }
@@ -1129,11 +1061,10 @@ angle::Result CLCommandQueueVk::enqueueMapImage(const cl::Image &image,
         (origin.x * elementSize) + (origin.y * rowPitch) + (origin.z * extent.height * rowPitch);
     size_t size = (region.width * region.height * region.depth * elementSize);
 
-    mComputePassCommands->imageRead(mContext, imageVk->getImage().getAspectFlags(),
-                                    vk::ImageAccess::TransferSrc, &imageVk->getImage());
-
+    ANGLE_TRY(addMemoryDependencies(&image, MemoryHandleAccess::ReadOnly));
     CLBufferVk *stagingBuffer = nullptr;
     ANGLE_TRY(imageVk->getOrCreateStagingBuffer(&stagingBuffer));
+    ASSERT(stagingBuffer);
 
     VkBufferImageCopy copyRegion =
         CalculateBufferImageCopyRegion(0, 0, 0, cl::kOffsetZero, extent, imageVk);
@@ -1550,10 +1481,20 @@ angle::Result CLCommandQueueVk::addMemoryDependencies(const CLKernelArgument *ar
     }
 }
 
+angle::Result CLCommandQueueVk::addMemoryDependencies(const cl::Memory *clMem,
+                                                      MemoryHandleAccess access)
+{
+    // We need as we take an usage count on memory and std::vector can't store const objects
+    return addMemoryDependencies(const_cast<cl::Memory *>(clMem), access);
+}
+
 angle::Result CLCommandQueueVk::addMemoryDependencies(cl::Memory *clMem, MemoryHandleAccess access)
 {
-    bool isWritable       = access == MemoryHandleAccess::Writeable;
     cl::Memory *parentMem = clMem->getParent().get();
+    if (parentMem != nullptr)
+    {
+        ANGLE_TRY(addMemoryDependencies(parentMem, access));
+    }
 
     // Take an usage count
     mCommandsStateMap[mComputePassCommands->getQueueSerial()].memories.emplace_back(clMem);
@@ -1563,14 +1504,16 @@ angle::Result CLCommandQueueVk::addMemoryDependencies(cl::Memory *clMem, MemoryH
     // A barrier is needed in the following cases
     //  - Presence of a pending write, irrespective of the current usage
     //  - A write usage with a pending read
-    if (mWriteDependencyTracker.contains(clMem) || mWriteDependencyTracker.contains(parentMem) ||
+    if (mWriteDependencyTracker.contains(clMem) ||
         mWriteDependencyTracker.size() == kMaxDependencyTrackerSize)
     {
         needsBarrier = true;
     }
-    else if (isWritable && (mReadDependencyTracker.contains(clMem) ||
-                            mReadDependencyTracker.contains(parentMem) ||
-                            mReadDependencyTracker.size() == kMaxDependencyTrackerSize))
+
+    bool isWritable = access == MemoryHandleAccess::Writeable;
+    if (isWritable && !needsBarrier &&
+        (mReadDependencyTracker.contains(clMem) ||
+         mReadDependencyTracker.size() == kMaxDependencyTrackerSize))
     {
         needsBarrier = true;
     }
@@ -1586,27 +1529,21 @@ angle::Result CLCommandQueueVk::addMemoryDependencies(cl::Memory *clMem, MemoryH
     if (isWritable)
     {
         mWriteDependencyTracker.insert(clMem);
-        if (parentMem)
-        {
-            mWriteDependencyTracker.insert(parentMem);
-        }
     }
     else
     {
         mReadDependencyTracker.insert(clMem);
-        if (parentMem)
-        {
-            mReadDependencyTracker.insert(parentMem);
-        }
     }
 
     // Insert a layout transition for images
     if (cl::IsImageType(clMem->getType()))
     {
         CLImageVk &vkMem = clMem->getImpl<CLImageVk>();
+        vk::ImageAccess newImageAccess =
+            isWritable ? vk::ImageAccess::TransferDst : vk::ImageAccess::TransferSrc;
         mComputePassCommands->imageWrite(mContext, gl::LevelIndex(0), 0, 1,
-                                         vkMem.getImage().getAspectFlags(),
-                                         vk::ImageAccess::ComputeShaderWrite, &vkMem.getImage());
+                                         vkMem.getImage().getAspectFlags(), newImageAccess,
+                                         &vkMem.getImage());
     }
     if (needsBarrier)
     {
