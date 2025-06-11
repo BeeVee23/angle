@@ -15828,6 +15828,48 @@ void main() {
     EXPECT_NE(compileResult, 0);
 }
 
+// Test that separable program works.
+TEST_P(GLSLTest_ES31, SeparableProgramTest)
+{
+    constexpr char kVS[] =
+        "#version 300 es\n"
+        "in float in_val;\n"
+        "out float out_val;\n"
+        "void main()\n"
+        "{\n"
+        "    gl_Position = vec4(in_val);\n"
+        "}\n";
+
+    constexpr char kFS[] =
+        "#version 300 es\n"
+        "precision highp float;\n"
+        "out vec4 fragColor;\n"
+        "void main()\n"
+        "{\n"
+        "    fragColor = vec4(1.0);\n"
+        "}\n";
+
+    GLuint vs      = CompileShader(GL_VERTEX_SHADER, kVS);
+    GLuint fs      = CompileShader(GL_FRAGMENT_SHADER, kFS);
+    GLuint program = glCreateProgram();
+    glAttachShader(program, vs);
+    glAttachShader(program, fs);
+
+    glProgramParameteri(program, GL_PROGRAM_SEPARABLE, GL_TRUE);
+    glLinkProgram(program);
+    EXPECT_GL_NO_ERROR();
+    glUseProgram(program);
+    EXPECT_GL_NO_ERROR();
+
+    glDetachShader(program, vs);
+    glDetachShader(program, fs);
+    glDeleteShader(vs);
+    glDeleteShader(fs);
+    glDeleteProgram(program);
+
+    ASSERT_GL_NO_ERROR();
+}
+
 // Regression test based on fuzzer issue resulting in an AST validation failure.  Struct definition
 // was not found in the tree.  Tests that struct declaration in function return value is visible to
 // instantiations later on.
