@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae20ae02_b91413ec",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-11T19:21:24Z",
+      "side": 1,
+      "message": "I have a question about what the expected behavior should be. I understand based on the test that right now we fail to link the program because of mismatching interface, right? Is that check even correct (even beside the fact that ANGLE could make the mismatch work)?\n\nLike, what if I have a separable program that has VS and FS, then I use it with a PPO that takes VS and FS from that program, but takes GS from another program and inserts it in the middle. Then obviously VS output and GS input should match, as well as GS output and FS input. But the VS and FS interfaces would basically be completely unrelated, right?\n\nOr maybe there\u0027s a rule stopping that from happening?",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a02128d_5cf96511",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15832,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-11T19:21:24Z",
+      "side": 1,
+      "message": "```suggestion\n// Test that separable program with multiple shaders with mismatching shader interface works.\nTEST_P(GLSLTest_ES31, SeparableProgramWithMismatchingShaderInterface)\n```",
+      "range": {
+        "startLine": 15831,
+        "startChar": 0,
+        "endLine": 15832,
+        "endChar": 43
+      },
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b9da14a_96b17565",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15833,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-11T19:21:24Z",
+      "side": 1,
+      "message": "Need to skip on non-vulkan, they don\u0027t support PPOs.\n\n```suggestion\n{\n    ANGLE_SKIP_TEST_IF(!IsVulkan());\n```",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed978d8_185fac4d",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15862,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-11T19:21:24Z",
+      "side": 1,
+      "message": "For completeness, please attach this program to a PPO that uses it for both VS and FS, then use drawQuadPPO() and verify results",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09f045c_cf50b0f5",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15868,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-11T19:21:24Z",
+      "side": 1,
+      "message": "Note: If you use GLShader and GLProgram, you don\u0027t need to manually clean these up. See the `GeometryShaderTest.RecompileSeparableVSWithVaryings` test as a random example of how to do this.",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
