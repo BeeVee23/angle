@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1dff32b_56056a7d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 13365,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-11T16:00:39Z",
+      "side": 1,
+      "message": "Since the false bit of the ternary is `|0`, it might be simpler to just use `if`s:\n\n```suggestion\n        if ((bufferFormatFeatureBits \u0026 VK_FORMAT_FEATURE_UNIFORM_TEXEL_BUFFER_BIT) !\u003d 0)\n        {\n            viewUsage |\u003d VK_BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR;\n        }\n        if ((bufferFormatFeatureBits \u0026 VK_FORMAT_FEATURE_STORAGE_TEXEL_BUFFER_BIT) !\u003d 0)\n        {\n            viewUsage |\u003d VK_BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT_KHR;\n        }\n```",
+      "range": {
+        "startLine": 13359,
+        "startChar": 1,
+        "endLine": 13365,
+        "endChar": 0
+      },
+      "revId": "c30e42b40d890bd196156b2f6f3b4618a54fda42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
