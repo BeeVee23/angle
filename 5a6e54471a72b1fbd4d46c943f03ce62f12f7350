@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ccf0ed_bfc8f28d",
+        "filename": "src/tests/test_utils/ANGLETest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-11T16:32:56Z",
+      "side": 1,
+      "message": "If any test uses any of these extensions, it should include the skip itself. Most importantly to make it clear the test depends on the extension. Is it too much if I asked you to add the skips to the tests themselves?",
+      "revId": "5a6e54471a72b1fbd4d46c943f03ce62f12f7350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
