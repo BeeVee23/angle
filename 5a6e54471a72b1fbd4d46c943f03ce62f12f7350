@@ -16,6 +16,24 @@
       "message": "If any test uses any of these extensions, it should include the skip itself. Most importantly to make it clear the test depends on the extension. Is it too much if I asked you to add the skips to the tests themselves?",
       "revId": "5a6e54471a72b1fbd4d46c943f03ce62f12f7350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53997ed0_b132ab53",
+        "filename": "src/tests/test_utils/ANGLETest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-11T17:08:26Z",
+      "side": 1,
+      "message": "One of the benefits of the various `set` functions (`setWebGLCompatibilityEnabled()`) is they abstract away the extension requirements. Adding a check for the associated extension into every test that calls one of these functions would be a lot of copy/pasted code throughout every test.\n\nWhat about this version which moves the check into the `set` functions?\n\nhttps://crrev.com/c/6634221\n\n----\n\nRegardless of what we do, I think we should keep the `EGL_ANGLE_feature_control` check here due to how tests are instantiated. \n\n```\nANGLE_INSTANTIATE_TEST(DrawBuffersTest,\n                       ANGLE_ALL_TEST_PLATFORMS_ES2,\n                       ANGLE_ALL_TEST_PLATFORMS_ES3,\n                       ES2_METAL().enable(Feature::LimitMaxDrawBuffersForTesting),\n                       ES2_VULKAN()\n                           .disable(Feature::SupportsTransformFeedbackExtension)\n                           .disable(Feature::EmulateTransformFeedback));\n```\n\nOtherwise, any test class that\u0027s instantiated with `.enable()`/`.disable()` will need to override `testSetUp()` with the same copy/pasted check we have here. My quick checking says this is a lot of work, and I\u0027d push back pretty hard against copy/pasting the same lines a few hundred times:\n\n```\nangle/src/tests $ rg \"\\.enable\" | grep Feature:: | wc -l\n302\nangle/src/tests $ rg \"\\.disable\" | grep Feature:: | wc -l\n132\n```",
+      "parentUuid": "72ccf0ed_bfc8f28d",
+      "revId": "5a6e54471a72b1fbd4d46c943f03ce62f12f7350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
