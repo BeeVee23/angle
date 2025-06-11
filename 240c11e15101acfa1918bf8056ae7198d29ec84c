@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fd5746_d8310dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-11T17:43:36Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "240c11e15101acfa1918bf8056ae7198d29ec84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d8f45ad_ec06bac5",
@@ -14,6 +31,65 @@
       "writtenOn": "2025-06-11T16:17:20Z",
       "side": 1,
       "message": "The distinction between TCS and TES really matters for separable programs, right? Otherwise if one is missing link would fail.\n\nSo if you really want to exercise the distinction between the validation of GL_TESS_CONTROL_OUTPUT_VERTICES_EXT and the other ones below, please add two more tests, one that creates a separable TCS-only program and queries these 5 enums, another with a separable TES-only program.",
+      "revId": "240c11e15101acfa1918bf8056ae7198d29ec84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97146d94_38219fc2",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6120,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-11T17:43:36Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "9d8f45ad_ec06bac5",
+      "revId": "240c11e15101acfa1918bf8056ae7198d29ec84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd23095_6f21f838",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7334,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-11T17:43:36Z",
+      "side": 1,
+      "message": "nit: More description? e.g., `ValidateGetProgramivNoTessellationShader`?",
+      "range": {
+        "startLine": 7333,
+        "startChar": 0,
+        "endLine": 7334,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5e5ffb34_c9eba5d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/GLSLTest.cpp",
+              "range": {
+                "startLine": 7333,
+                "startChar": 0,
+                "endLine": 7335,
+                "endChar": 0
+              },
+              "replacement": "// Test that GetProgramiv with tessellation parameters generates an INVALID_OPERATION error when\n// there is no tessellation shader.\nTEST_P(GLSLTest_ES31, ValidateGetProgramivNoTessellationShader)\n"
+            }
+          ]
+        }
+      ],
       "revId": "240c11e15101acfa1918bf8056ae7198d29ec84c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
