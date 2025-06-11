@@ -469,6 +469,7 @@ class CLCommandQueueVk : public CLCommandQueueImpl
         Writeable,
     };
     angle::Result addMemoryDependencies(cl::Memory *mem, MemoryHandleAccess access);
+    angle::Result addMemoryDependencies(const cl::Memory *mem, MemoryHandleAccess access);
 
     angle::Result submitEmptyCommand();
 
