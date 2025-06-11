@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6db6bc3_cfdfe7ce",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 13370,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-11T18:13:51Z",
+      "side": 1,
+      "message": "We have an AddToPNextChain helper for this.",
+      "revId": "a4810bebea6bedd8c69737a76f60f176fdf38423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
