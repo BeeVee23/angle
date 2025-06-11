@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8f45ad_ec06bac5",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6120,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-11T16:17:20Z",
+      "side": 1,
+      "message": "The distinction between TCS and TES really matters for separable programs, right? Otherwise if one is missing link would fail.\n\nSo if you really want to exercise the distinction between the validation of GL_TESS_CONTROL_OUTPUT_VERTICES_EXT and the other ones below, please add two more tests, one that creates a separable TCS-only program and queries these 5 enums, another with a separable TES-only program.",
+      "revId": "240c11e15101acfa1918bf8056ae7198d29ec84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
