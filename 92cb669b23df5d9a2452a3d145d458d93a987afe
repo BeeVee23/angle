@@ -34,6 +34,24 @@
       "parentUuid": "ba93ce0f_f7351949",
       "revId": "92cb669b23df5d9a2452a3d145d458d93a987afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be437574_df9cca64",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-06-11T11:35:06Z",
+      "side": 1,
+      "message": "We have created a VVL issue: https://github.com/KhronosGroup/Vulkan-ValidationLayers/issues/10201\n\nAlso note this comment: https://github.com/KhronosGroup/Vulkan-ValidationLayers/issues/5781#issuecomment-2958741819\n\nI will resolve this comment, once VVL fix will be in the ANGLE repo and we remove skipping of `\"VUID-vkQueueSubmit-pSignalSemaphores-00067\"`.",
+      "parentUuid": "70a96661_eababb28",
+      "revId": "92cb669b23df5d9a2452a3d145d458d93a987afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
