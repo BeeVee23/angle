@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02f9bad6_6e32927b",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-12T13:09:31Z",
+      "side": 1,
+      "message": "Ok so we should just delete the interface matching check from link when separable, right?",
+      "parentUuid": "a3db4ce0_cf988687",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a02128d_5cf96511",
         "filename": "src/tests/gl_tests/GLSLTest.cpp",
         "patchSetId": 1
@@ -184,6 +202,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "b09f045c_cf50b0f5",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b7ae5ed_846ec4b6",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15868,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-12T13:09:31Z",
+      "side": 1,
+      "message": "FYI this is missing clean up now, because `GLuint` is used for `vs`, `fs`, and `pipeline` instead of `GLShader` and `GLPipeline` (ANGLE\u0027s RAII types)",
+      "parentUuid": "267fbb1d_4839bb6b",
       "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
