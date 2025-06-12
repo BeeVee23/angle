@@ -52,6 +52,24 @@
       "parentUuid": "53997ed0_b132ab53",
       "revId": "5a6e54471a72b1fbd4d46c943f03ce62f12f7350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e931c990_cde2ae55",
+        "filename": "src/tests/test_utils/ANGLETest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-12T18:58:38Z",
+      "side": 1,
+      "message": "Unfortunately, after a bit more testing, that version doesn\u0027t actually work.\n\nThe issue is the order of operations. The tests all make the various `set` calls in their constructors, which is before the display is initialized by `ANGLETestBase::ANGLETestSetUp()`. This means we can only call `IsEGLClientExtensionEnabled()`:\n\n```\nbool IsEGLClientExtensionEnabled(const std::string \u0026extName)\n{\n    return CheckExtensionExists(eglQueryString(EGL_NO_DISPLAY, EGL_EXTENSIONS), extName);\n}\n```\n\nHowever, that list of extensions is not the full list that the display supports, and (more importantly) doesn\u0027t include the extensions we\u0027re interested in.\n\n\u003e If dpy is EGL_NO_DISPLAY, then the EGL_EXTENSIONS string describes the\nset of supported client extensions. If dpy is a valid, initialized display, then the\nEGL_EXTENSIONS string describes the set of display extensions supported by that\ndisplay. The set of supported client extensions is disjoint from the set of extensions supported by any given display (see section 2.8).\n\nThis actually exposed a bug in this CL. Each of the calls to `IsEGLClientExtensionEnabled()` here needs to actually be `IsEGLDisplayExtensionEnabled()` and moved to after `initializeDisplay()` so we have a display initialized in order to get an accurate list of supported EGL extensions.\n\nBack to the original comment:\n\n\u003e If any test uses any of these extensions, it should include the skip itself. Most importantly to make it clear the test depends on the extension. Is it too much if I asked you to add the skips to the tests themselves?\n\nThis isn\u0027t possible with the current design. We\u0027d need to either:\n\n1. Remove the ability to call the `set` functions in test class constructors, and instead force them to only be called during `setUp()` so the display is initialized.\n2. Move display initialization to the `ANGLETestBase()` constructor, so the display is initialized when the test class constructors are executed, so the list of extensions is available.\n\nPersonally, I don\u0027t really like either choice and would prefer to keep this work here in `ANGLETestBase::ANGLETestSetUp()`.\n\nTo help clean up `ANGLETestSetUp()`, I\u0027ve moved the checks into `checkUnsupportedExtensions()` and refactored things a bit so `ANGLETestBase` has access to `Test::IsSkipped()`. The one that still needs to stay separate is \"EGL_ANGLE_feature_control\", since it needs to be checked before `initializeDisplay()`, since that will fail otherwise. Also, we can\u0027t call `GTEST_SKIP()` in `initializeDisplay()` without further refactors, since any function that calls `GTEST_SKIP()` must return `void`.\n\nLet me know what you think, and if this approach is still acceptable whether you\u0027d like the refactor split out into a preceding CL as well.",
+      "parentUuid": "0792631c_f3008b83",
+      "revId": "5a6e54471a72b1fbd4d46c943f03ce62f12f7350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
