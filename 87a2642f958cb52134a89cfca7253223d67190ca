@@ -34,6 +34,24 @@
       "parentUuid": "446c9c78_806e91c8",
       "revId": "87a2642f958cb52134a89cfca7253223d67190ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee92a49_69f1ba9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-12T01:46:59Z",
+      "side": 1,
+      "message": "Thanks. FWIW, the change also fails on newer Mali drivers on Pixel 6, but differently from Pixel 4: https://ci.chromium.org/ui/p/angle/builders/try/android-arm64-exp-test/227/overview\n\nBut we can follow up about suppressing the test there. Most likely, the test needs to adapt to some ANGLE features. Not asking you to do that though, thanks for all the work you\u0027ve already done",
+      "parentUuid": "2bc9ebc3_397b010d",
+      "revId": "87a2642f958cb52134a89cfca7253223d67190ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
