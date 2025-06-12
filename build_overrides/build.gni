@@ -62,3 +62,7 @@ if (is_win) {
 } else {
   enable_safe_libcxx = false
 }
+
+# With the same perf considerations as `enable_safe_libcxx`, we do not
+# accept Chromium's default-enabled state for `-fsanitize=array-bounds`.
+enable_fsanitize_array_bounds = false
