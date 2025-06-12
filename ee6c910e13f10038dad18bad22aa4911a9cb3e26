@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3db4ce0_cf988687",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-12T06:03:07Z",
+      "side": 1,
+      "message": "\u003e now we fail to link the program because of mismatching interface, right? Is that check even correct (even beside the fact that ANGLE could make the mismatch work)?\n\nYes. By modifying the shader a bit to make the interface match, the test can pass. I think the check is correct except from that ANGLE could make mismatch work.\n\n\n\u003e I have a question about what the expected behavior should be.\n\nIt\u0027s hard to say because the spec is not very clear about the cases when multiple shaders are attached to the same program and the shaders\u0027 interfaces do not match. So this end2end test is a discussion whether angle will stay like this or it will make changes.\n\n\u003e But the VS and FS interfaces would basically be completely unrelated, right?\n\nIn your example, the separable program containing VS and FS cannot be linked successfully if their interfaces do not match in current angle implementation. But if angle make this mismatch works, then as long as the vs output matches gs input, and gs output matches fs input (they should match because they are in different programs and spec is clear that in this multiple programs case, shaders\u0027 interfaces must match), and then yes, vs output and fs input is basically unrelated (my understanding:))",
+      "parentUuid": "ae20ae02_b91413ec",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a02128d_5cf96511",
         "filename": "src/tests/gl_tests/GLSLTest.cpp",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-11T19:21:24Z",
       "side": 1,
       "message": "```suggestion\n// Test that separable program with multiple shaders with mismatching shader interface works.\nTEST_P(GLSLTest_ES31, SeparableProgramWithMismatchingShaderInterface)\n```",
+      "range": {
+        "startLine": 15831,
+        "startChar": 0,
+        "endLine": 15832,
+        "endChar": 43
+      },
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df147b7_be44197d",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15832,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-12T06:03:07Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3a02128d_5cf96511",
       "range": {
         "startLine": 15831,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d62e85a_cdf6dd24",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15833,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-12T06:03:07Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8b9da14a_96b17565",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ed978d8_185fac4d",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dceb4268_22a37675",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15862,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-12T06:03:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ed978d8_185fac4d",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b09f045c_cf50b0f5",
@@ -88,6 +166,24 @@
       "writtenOn": "2025-06-11T19:21:24Z",
       "side": 1,
       "message": "Note: If you use GLShader and GLProgram, you don\u0027t need to manually clean these up. See the `GeometryShaderTest.RecompileSeparableVSWithVaryings` test as a random example of how to do this.",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267fbb1d_4839bb6b",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15868,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-12T06:03:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09f045c_cf50b0f5",
       "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
