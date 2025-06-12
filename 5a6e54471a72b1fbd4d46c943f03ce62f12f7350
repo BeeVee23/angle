@@ -70,6 +70,24 @@
       "parentUuid": "0792631c_f3008b83",
       "revId": "5a6e54471a72b1fbd4d46c943f03ce62f12f7350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5295aa_93fe65d8",
+        "filename": "src/tests/test_utils/ANGLETest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-12T19:41:44Z",
+      "side": 1,
+      "message": "Ok I resign, what you have now is as reasonable as it gets :)",
+      "parentUuid": "e931c990_cde2ae55",
+      "revId": "5a6e54471a72b1fbd4d46c943f03ce62f12f7350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
