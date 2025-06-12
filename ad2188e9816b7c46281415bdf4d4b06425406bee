@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdfed443_af027f4a",
+        "filename": "src/libANGLE/renderer/wgpu/RenderTargetWgpu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-06-12T20:11:26Z",
+      "side": 1,
+      "message": "So looking through this I think there might be a semi-unrelated bug here, actually.\n\n`mLevelIndex` should usually map to the base level of the underlying texture, I believe, and it\u0027s set along with the texture when `set()` is called. However, nothing ever updates the `mLevelIndex` if the texture is updated, which could happen within `TextureWgpu::redefineLevel`, and I believe other places. \n\nI think it might be safer to actually have `getGlLevel()` and `getLevelIndex` call into the underlying `mImage-\u003egetFirstAllocatedLevel()`, and convert that to a `webgpu::LevelIndex` for `getLevelIndex()`. \n\nAlso it might make more sense to rename `getLevelIndex()` to `getWgpuLevel()` to match `getGlLevel()`.\n\nI think any relevant tests that might touch this all use textures with a base mip level of 0 so this wasn\u0027t caught earlier.",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "ad2188e9816b7c46281415bdf4d4b06425406bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
