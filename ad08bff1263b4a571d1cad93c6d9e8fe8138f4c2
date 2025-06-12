@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a9d242_16f25e7f",
+        "filename": "src/tests/gl_tests/RobustBufferAccessBehaviorTest.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-12T20:52:28Z",
+      "side": 1,
+      "message": "We can actually take this a bit further and remove any `#defines` by adding `ANGLETestBase::getDriverType()`.",
+      "parentUuid": "a5b595a6_e12a6cfe",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "ad08bff1263b4a571d1cad93c6d9e8fe8138f4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16811466_8a8ec8fb",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd3dc5f_078093dc",
+        "filename": "src/tests/test_utils/angle_test_configs.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-12T20:52:28Z",
+      "side": 1,
+      "message": "I like it. Done.",
+      "parentUuid": "16811466_8a8ec8fb",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "ad08bff1263b4a571d1cad93c6d9e8fe8138f4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "647605e7_a0eaea16",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-12T20:18:20Z",
       "side": 1,
       "message": "`DEFAULT_TEST_EGL \u003d\u003d GLESDriverType::SystemEGL`?",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 47
+      },
+      "revId": "ad08bff1263b4a571d1cad93c6d9e8fe8138f4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56e1710_9a489672",
+        "filename": "src/tests/test_utils/angle_test_configs.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-12T20:52:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "647605e7_a0eaea16",
       "range": {
         "startLine": 184,
         "startChar": 4,
