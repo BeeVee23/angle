@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db634c6_e62d26bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-12T13:11:41Z",
+      "side": 1,
+      "message": "Excellent, thanks!",
+      "revId": "a0c225a6ad866171ef278f62916b90d7526735da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45be488c_9b0cae7f",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7413,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-12T13:11:41Z",
+      "side": 1,
+      "message": "nit: Same comment as other CL about missing clean up",
+      "revId": "a0c225a6ad866171ef278f62916b90d7526735da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
