@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "184a28b5_993b5855",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6120,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-12T10:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97146d94_38219fc2",
+      "revId": "240c11e15101acfa1918bf8056ae7198d29ec84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bd23095_6f21f838",
@@ -90,6 +108,30 @@
           ]
         }
       ],
+      "revId": "240c11e15101acfa1918bf8056ae7198d29ec84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900577bc_83c0c4d5",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7334,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-12T10:37:32Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "1bd23095_6f21f838",
+      "range": {
+        "startLine": 7333,
+        "startChar": 0,
+        "endLine": 7334,
+        "endChar": 39
+      },
       "revId": "240c11e15101acfa1918bf8056ae7198d29ec84c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
