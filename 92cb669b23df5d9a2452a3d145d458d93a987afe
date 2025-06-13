@@ -70,6 +70,24 @@
       "parentUuid": "be437574_df9cca64",
       "revId": "92cb669b23df5d9a2452a3d145d458d93a987afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc39f844_8e6a6d40",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-06-13T10:17:42Z",
+      "side": 1,
+      "message": "VVL fix now in the repo.\nANGLE CL to remove skipping of `\"VUID-vkQueueSubmit-pSignalSemaphores-00067\"`:\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6641915",
+      "parentUuid": "0169df46_4c3d1b7a",
+      "revId": "92cb669b23df5d9a2452a3d145d458d93a987afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
