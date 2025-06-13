@@ -222,6 +222,24 @@
       "parentUuid": "267fbb1d_4839bb6b",
       "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b937ce_0eceb8a4",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15868,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-13T04:43:46Z",
+      "side": 1,
+      "message": "Thank you. I get your point now.",
+      "parentUuid": "5b7ae5ed_846ec4b6",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
