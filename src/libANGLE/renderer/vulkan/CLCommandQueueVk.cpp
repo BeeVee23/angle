@@ -379,9 +379,9 @@ angle::Result CLCommandQueueVk::enqueueWriteBuffer(const cl::Buffer &buffer,
 
 angle::Result CLCommandQueueVk::enqueueReadBufferRect(const cl::Buffer &buffer,
                                                       bool blocking,
-                                                      const cl::MemOffsets &bufferOrigin,
-                                                      const cl::MemOffsets &hostOrigin,
-                                                      const cl::Coordinate &region,
+                                                      const cl::Offset &bufferOrigin,
+                                                      const cl::Offset &hostOrigin,
+                                                      const cl::Extents &region,
                                                       size_t bufferRowPitch,
                                                       size_t bufferSlicePitch,
                                                       size_t hostRowPitch,
@@ -397,13 +397,8 @@ angle::Result CLCommandQueueVk::enqueueReadBufferRect(const cl::Buffer &buffer,
     ANGLE_TRY(processWaitlist(waitEvents));
 
     auto bufferVk = &buffer.getImpl<CLBufferVk>();
-    cl::BufferRect bufferRect{cl::Offset{bufferOrigin.x, bufferOrigin.y, bufferOrigin.z},
-                              cl::Extents{region.x, region.y, region.z}, bufferRowPitch,
-                              bufferSlicePitch, 1};
-
-    cl::BufferRect ptrRect{cl::Offset{hostOrigin.x, hostOrigin.y, hostOrigin.z},
-                           cl::Extents{region.x, region.y, region.z}, hostRowPitch, hostSlicePitch,
-                           1};
+    cl::BufferRect bufferRect{bufferOrigin, region, bufferRowPitch, bufferSlicePitch, 1};
+    cl::BufferRect ptrRect{hostOrigin, region, hostRowPitch, hostSlicePitch, 1};
 
     if (blocking)
     {
@@ -425,9 +420,9 @@ angle::Result CLCommandQueueVk::enqueueReadBufferRect(const cl::Buffer &buffer,
 
 angle::Result CLCommandQueueVk::enqueueWriteBufferRect(const cl::Buffer &buffer,
                                                        bool blocking,
-                                                       const cl::MemOffsets &bufferOrigin,
-                                                       const cl::MemOffsets &hostOrigin,
-                                                       const cl::Coordinate &region,
+                                                       const cl::Offset &bufferOrigin,
+                                                       const cl::Offset &hostOrigin,
+                                                       const cl::Extents &region,
                                                        size_t bufferRowPitch,
                                                        size_t bufferSlicePitch,
                                                        size_t hostRowPitch,
@@ -443,13 +438,8 @@ angle::Result CLCommandQueueVk::enqueueWriteBufferRect(const cl::Buffer &buffer,
     ANGLE_TRY(processWaitlist(waitEvents));
 
     auto bufferVk = &buffer.getImpl<CLBufferVk>();
-    cl::BufferRect bufferRect{cl::Offset{bufferOrigin.x, bufferOrigin.y, bufferOrigin.z},
-                              cl::Extents{region.x, region.y, region.z}, bufferRowPitch,
-                              bufferSlicePitch, 1};
-
-    cl::BufferRect ptrRect{cl::Offset{hostOrigin.x, hostOrigin.y, hostOrigin.z},
-                           cl::Extents{region.x, region.y, region.z}, hostRowPitch, hostSlicePitch,
-                           1};
+    cl::BufferRect bufferRect{bufferOrigin, region, bufferRowPitch, bufferSlicePitch, 1};
+    cl::BufferRect ptrRect{hostOrigin, region, hostRowPitch, hostSlicePitch, 1};
 
     if (blocking)
     {
@@ -521,9 +511,9 @@ angle::Result CLCommandQueueVk::enqueueCopyBuffer(const cl::Buffer &srcBuffer,
 
 angle::Result CLCommandQueueVk::enqueueCopyBufferRect(const cl::Buffer &srcBuffer,
                                                       const cl::Buffer &dstBuffer,
-                                                      const cl::MemOffsets &srcOrigin,
-                                                      const cl::MemOffsets &dstOrigin,
-                                                      const cl::Coordinate &region,
+                                                      const cl::Offset &srcOrigin,
+                                                      const cl::Offset &dstOrigin,
+                                                      const cl::Extents &region,
                                                       size_t srcRowPitch,
                                                       size_t srcSlicePitch,
                                                       size_t dstRowPitch,
@@ -537,13 +527,9 @@ angle::Result CLCommandQueueVk::enqueueCopyBufferRect(const cl::Buffer &srcBuffe
     ANGLE_TRY(processWaitlist(waitEvents));
     ANGLE_TRY(finishInternal());
 
-    cl::BufferRect srcRect{cl::Offset{srcOrigin.x, srcOrigin.y, srcOrigin.z},
-                           cl::Extents{region.x, region.y, region.z}, srcRowPitch, srcSlicePitch,
-                           1};
+    cl::BufferRect srcRect{srcOrigin, region, srcRowPitch, srcSlicePitch, 1};
 
-    cl::BufferRect dstRect{cl::Offset{dstOrigin.x, dstOrigin.y, dstOrigin.z},
-                           cl::Extents{region.x, region.y, region.z}, dstRowPitch, dstSlicePitch,
-                           1};
+    cl::BufferRect dstRect{dstOrigin, region, dstRowPitch, dstSlicePitch, 1};
 
     auto srcBufferVk = &srcBuffer.getImpl<CLBufferVk>();
     auto dstBufferVk = &dstBuffer.getImpl<CLBufferVk>();
@@ -627,8 +613,8 @@ angle::Result CLCommandQueueVk::enqueueMapBuffer(const cl::Buffer &buffer,
 
 angle::Result CLCommandQueueVk::copyImageToFromBuffer(CLImageVk &imageVk,
                                                       vk::BufferHelper &buffer,
-                                                      const cl::MemOffsets &origin,
-                                                      const cl::Coordinate &region,
+                                                      const cl::Offset &origin,
+                                                      const cl::Extents &region,
                                                       size_t bufferOffset,
                                                       ImageBufferCopyDirection direction)
 {
@@ -655,8 +641,8 @@ angle::Result CLCommandQueueVk::copyImageToFromBuffer(CLImageVk &imageVk,
     copyRegion.bufferOffset      = bufferOffset;
     copyRegion.bufferRowLength   = 0;
     copyRegion.bufferImageHeight = 0;
-    copyRegion.imageExtent       = cl_vk::GetExtent(imageVk.getExtentForCopy(region));
-    copyRegion.imageOffset       = cl_vk::GetOffset(imageVk.getOffsetForCopy(origin));
+    copyRegion.imageExtent       = cl_vk::GetExtent(region);
+    copyRegion.imageOffset       = cl_vk::GetOffset(origin);
     copyRegion.imageSubresource  = imageVk.getSubresourceLayersForCopy(
         origin, region, imageVk.getType(), ImageCopyWith::Buffer);
     if (imageVk.isWritable())
@@ -879,7 +865,7 @@ angle::Result CLCommandQueueVk::addToHostTransferList(CLImageVk *srcImage,
     // Enqueue blit
     CLBufferVk &transferBufferHandleVk = transferBufferHandle->getImpl<CLBufferVk>();
     ANGLE_TRY(copyImageToFromBuffer(*srcImage, transferBufferHandleVk.getBuffer(),
-                                    transferConfig.getMemOffsets(), transferConfig.getRegion(), 0,
+                                    transferConfig.getOrigin(), transferConfig.getRegion(), 0,
                                     ImageBufferCopyDirection::ToBuffer));
 
     return angle::Result::Continue;
@@ -887,8 +873,8 @@ angle::Result CLCommandQueueVk::addToHostTransferList(CLImageVk *srcImage,
 
 angle::Result CLCommandQueueVk::enqueueReadImage(const cl::Image &image,
                                                  bool blocking,
-                                                 const cl::MemOffsets &origin,
-                                                 const cl::Coordinate &region,
+                                                 const cl::Offset &origin,
+                                                 const cl::Extents &region,
                                                  size_t rowPitch,
                                                  size_t slicePitch,
                                                  void *ptr,
@@ -903,7 +889,7 @@ angle::Result CLCommandQueueVk::enqueueReadImage(const cl::Image &image,
     ANGLE_TRY(processWaitlist(waitEvents));
 
     CLImageVk &imageVk = image.getImpl<CLImageVk>();
-    size_t size        = (region.x * region.y * region.z * imageVk.getElementSize());
+    size_t size        = (region.width * region.height * region.depth * imageVk.getElementSize());
 
     if (blocking)
     {
@@ -937,8 +923,8 @@ angle::Result CLCommandQueueVk::enqueueReadImage(const cl::Image &image,
 
 angle::Result CLCommandQueueVk::enqueueWriteImage(const cl::Image &image,
                                                   bool blocking,
-                                                  const cl::MemOffsets &origin,
-                                                  const cl::Coordinate &region,
+                                                  const cl::Offset &origin,
+                                                  const cl::Extents &region,
                                                   size_t inputRowPitch,
                                                   size_t inputSlicePitch,
                                                   const void *ptr,
@@ -952,7 +938,7 @@ angle::Result CLCommandQueueVk::enqueueWriteImage(const cl::Image &image,
     ANGLE_TRY(processWaitlist(waitEvents));
 
     CLImageVk &imageVk = image.getImpl<CLImageVk>();
-    size_t size        = (region.x * region.y * region.z * imageVk.getElementSize());
+    size_t size        = (region.width * region.height * region.depth * imageVk.getElementSize());
 
     if (inputRowPitch == 0 && inputSlicePitch == 0)
     {
@@ -982,9 +968,9 @@ angle::Result CLCommandQueueVk::enqueueWriteImage(const cl::Image &image,
 
 angle::Result CLCommandQueueVk::enqueueCopyImage(const cl::Image &srcImage,
                                                  const cl::Image &dstImage,
-                                                 const cl::MemOffsets &srcOrigin,
-                                                 const cl::MemOffsets &dstOrigin,
-                                                 const cl::Coordinate &region,
+                                                 const cl::Offset &srcOrigin,
+                                                 const cl::Offset &dstOrigin,
+                                                 const cl::Extents &region,
                                                  const cl::EventPtrs &waitEvents,
                                                  cl::EventPtr &event)
 {
@@ -1032,8 +1018,8 @@ angle::Result CLCommandQueueVk::enqueueCopyImage(const cl::Image &srcImage,
 
 angle::Result CLCommandQueueVk::enqueueFillImage(const cl::Image &image,
                                                  const void *fillColor,
-                                                 const cl::MemOffsets &origin,
-                                                 const cl::Coordinate &region,
+                                                 const cl::Offset &origin,
+                                                 const cl::Extents &region,
                                                  const cl::EventPtrs &waitEvents,
                                                  cl::EventPtr &event)
 {
@@ -1050,13 +1036,13 @@ angle::Result CLCommandQueueVk::enqueueFillImage(const cl::Image &image,
 
     vk::BufferHelper *stagingBuffer = nullptr;
     ANGLE_TRY(imageVk.getOrCreateStagingBuffer(&stagingBuffer));
-    ANGLE_TRY(copyImageToFromBuffer(imageVk, *stagingBuffer, cl::kMemOffsetsZero,
+    ANGLE_TRY(copyImageToFromBuffer(imageVk, *stagingBuffer, cl::kOffsetZero,
                                     {extent.width, extent.height, extent.depth}, 0,
                                     ImageBufferCopyDirection::ToBuffer));
     ANGLE_TRY(finishInternal());
 
     ANGLE_TRY(imageVk.fillImageWithColor(origin, region, &packedColor));
-    ANGLE_TRY(copyImageToFromBuffer(imageVk, *stagingBuffer, cl::kMemOffsetsZero,
+    ANGLE_TRY(copyImageToFromBuffer(imageVk, *stagingBuffer, cl::kOffsetZero,
                                     {extent.width, extent.height, extent.depth}, 0,
                                     ImageBufferCopyDirection::ToImage));
 
@@ -1067,8 +1053,8 @@ angle::Result CLCommandQueueVk::enqueueFillImage(const cl::Image &image,
 
 angle::Result CLCommandQueueVk::enqueueCopyImageToBuffer(const cl::Image &srcImage,
                                                          const cl::Buffer &dstBuffer,
-                                                         const cl::MemOffsets &srcOrigin,
-                                                         const cl::Coordinate &region,
+                                                         const cl::Offset &srcOrigin,
+                                                         const cl::Extents &region,
                                                          size_t dstOffset,
                                                          const cl::EventPtrs &waitEvents,
                                                          cl::EventPtr &event)
@@ -1091,8 +1077,8 @@ angle::Result CLCommandQueueVk::enqueueCopyImageToBuffer(const cl::Image &srcIma
 angle::Result CLCommandQueueVk::enqueueCopyBufferToImage(const cl::Buffer &srcBuffer,
                                                          const cl::Image &dstImage,
                                                          size_t srcOffset,
-                                                         const cl::MemOffsets &dstOrigin,
-                                                         const cl::Coordinate &region,
+                                                         const cl::Offset &dstOrigin,
+                                                         const cl::Extents &region,
                                                          const cl::EventPtrs &waitEvents,
                                                          cl::EventPtr &event)
 {
@@ -1114,8 +1100,8 @@ angle::Result CLCommandQueueVk::enqueueCopyBufferToImage(const cl::Buffer &srcBu
 angle::Result CLCommandQueueVk::enqueueMapImage(const cl::Image &image,
                                                 bool blocking,
                                                 cl::MapFlags mapFlags,
-                                                const cl::MemOffsets &origin,
-                                                const cl::Coordinate &region,
+                                                const cl::Offset &origin,
+                                                const cl::Extents &region,
                                                 size_t *imageRowPitch,
                                                 size_t *imageSlicePitch,
                                                 const cl::EventPtrs &waitEvents,
@@ -1133,14 +1119,14 @@ angle::Result CLCommandQueueVk::enqueueMapImage(const cl::Image &image,
     size_t rowPitch    = imageVk->getRowPitch();
     size_t offset =
         (origin.x * elementSize) + (origin.y * rowPitch) + (origin.z * extent.height * rowPitch);
-    size_t size = (region.x * region.y * region.z * elementSize);
+    size_t size = (region.width * region.height * region.depth * elementSize);
 
     mComputePassCommands->imageRead(mContext, imageVk->getImage().getAspectFlags(),
                                     vk::ImageAccess::TransferSrc, &imageVk->getImage());
 
     vk::BufferHelper *stagingBuffer = nullptr;
     ANGLE_TRY(imageVk->getOrCreateStagingBuffer(&stagingBuffer));
-    ANGLE_TRY(copyImageToFromBuffer(*imageVk, *stagingBuffer, cl::kMemOffsetsZero,
+    ANGLE_TRY(copyImageToFromBuffer(*imageVk, *stagingBuffer, cl::kOffsetZero,
                                     {extent.width, extent.height, extent.depth}, 0,
                                     ImageBufferCopyDirection::ToBuffer));
     if (blocking)
@@ -1223,8 +1209,7 @@ angle::Result CLCommandQueueVk::enqueueUnmapMemObject(const cl::Memory &memory,
         cl::Extents extent              = imageVk.getImageExtent();
         vk::BufferHelper *stagingBuffer = nullptr;
         ANGLE_TRY(imageVk.getOrCreateStagingBuffer(&stagingBuffer));
-        ANGLE_TRY(copyImageToFromBuffer(imageVk, *stagingBuffer, cl::kMemOffsetsZero,
-                                        {extent.width, extent.height, extent.depth}, 0,
+        ANGLE_TRY(copyImageToFromBuffer(imageVk, *stagingBuffer, cl::kOffsetZero, extent, 0,
                                         ImageBufferCopyDirection::ToImage));
         ANGLE_TRY(finishInternal());
     }
