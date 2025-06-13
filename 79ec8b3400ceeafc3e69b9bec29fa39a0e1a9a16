@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad4fe0fc_8df656d8",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3762,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-13T22:08:54Z",
+      "side": 1,
+      "message": "Source and destination image offsets and dimensions should be aligned to block boundaries for compressed formats. That validation seems incomplete.",
+      "revId": "79ec8b3400ceeafc3e69b9bec29fa39a0e1a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d853718a_cc7dc8b3",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3807,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-13T22:08:54Z",
+      "side": 1,
+      "message": "This would fail for ASTC 3D blocks.",
+      "revId": "79ec8b3400ceeafc3e69b9bec29fa39a0e1a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
