@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "7b8bace4e246e8ab946c07aba21aee3b55288d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbaebe59_2b7cccda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-13T02:18:54Z",
+      "side": 1,
+      "message": "Sorry Tim, I promise I\u0027m not trying to annoy you. Could we chat about what the problem you\u0027re trying to solve really is?\n\nIn principle, what library is the system EGL is not a _build_ property, it\u0027s a runtime property. So that\u0027s kind of a red flag that a build flag is not the right solution to your problem. And in principle, the tests can run on the system EGL, it shouldn\u0027t matter what the system EGL is, no?\n\nLike maybe the build flags you need are more generic, like \"test only system EGL\" is a reasonable flag, so is \"system EGL\u0027s .so name \u003d foo\".",
+      "revId": "7b8bace4e246e8ab946c07aba21aee3b55288d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
