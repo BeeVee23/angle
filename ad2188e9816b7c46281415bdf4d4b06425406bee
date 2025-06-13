@@ -22,6 +22,30 @@
       },
       "revId": "ad2188e9816b7c46281415bdf4d4b06425406bee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c3565a_dbf811a3",
+        "filename": "src/libANGLE/renderer/wgpu/RenderTargetWgpu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-06-13T00:02:13Z",
+      "side": 1,
+      "message": "It looks like Vulkan deals with this by deleting all the rendertargets whenever the underlying levels are redefined. E.g. https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/TextureVk.cpp;drc\u003d46e0a7fb3fd7c4951efd982ae2caf138e20d2a95;l\u003d2544 ends up at https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/TextureVk.cpp;drc\u003d46e0a7fb3fd7c4951efd982ae2caf138e20d2a95;l\u003d4314",
+      "parentUuid": "cdfed443_af027f4a",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "ad2188e9816b7c46281415bdf4d4b06425406bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
