@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4578d9a5_de68f8d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-13T03:21:14Z",
+      "side": 1,
+      "message": "Look Good To Me with Shabi\u0027s comment https://chromium-review.googlesource.com/c/angle/angle/+/6636452/comment/b09f045c_cf50b0f5/ addressed.",
+      "revId": "cf394960d3dacd0e016441b24a4576dc2be2a024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
