@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2e6fa8_6f7c1c7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-13T19:31:48Z",
+      "side": 1,
+      "message": "Drive-by +1",
+      "revId": "67086862ad692e069f49e79113362e4eabb68f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d731029_30253035",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3814,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-13T19:31:48Z",
+      "side": 1,
+      "message": "Super nit: Different vars for different purposes (and rename the above to `srcFillsEntireMip`):\n\n```suggestion\n    bool dstFillsEntireMip            \u003d false;\n```",
+      "revId": "67086862ad692e069f49e79113362e4eabb68f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
