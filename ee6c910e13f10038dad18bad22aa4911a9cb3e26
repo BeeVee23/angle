@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81501ce8_5fd1b7e9",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-13T07:09:07Z",
+      "side": 1,
+      "message": "Function ```LinkValidateShaderInterfaceMatching``` is called by two functions:\n```Program::linkVaryings``` which is called during glLinkProgram\n```ProgramPipeline::linkVaryings``` which is called during pipeline validation. For example, glBeginTransformFeedback, or glDraw*.\nES 3.2 Spec Section 11.1.3.11 Validation\n\u003e It is not always possible to determine at link time if a program object can execute\nsuccessfully, given that LinkProgram can not know the state of the remainder of\nthe pipeline. Therefore validation is done when the first rendering command which\ntriggers shader invocations is issued, to determine if the set of active program objects can be executed.\n...\nSeparable program objects may have validation failures that cannot be detected\nwithout the complete program pipeline. Mismatched interfaces, improper usage\nof program objects together, and the same state-dependent failures can result in\nvalidation errors for such program objects...\n\nSo my rough idea is to call different function for ```Program::linkVaryings``` and ```ProgramPipeline::linkVaryings```. For program pipeline, it is good to keep the check. But for program linking, the check can be deleted.",
+      "parentUuid": "02f9bad6_6e32927b",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a02128d_5cf96511",
         "filename": "src/tests/gl_tests/GLSLTest.cpp",
         "patchSetId": 1
