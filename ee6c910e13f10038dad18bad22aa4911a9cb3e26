@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b413ac_bf10b1e7",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-13T14:11:24Z",
+      "side": 1,
+      "message": "Anyway, let me resolve and land this, the fix could be a follow up.",
+      "parentUuid": "371671f8_8848479d",
+      "revId": "ee6c910e13f10038dad18bad22aa4911a9cb3e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a02128d_5cf96511",
