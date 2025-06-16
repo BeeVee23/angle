@@ -120,12 +120,37 @@ struct BufferRect
         return ((mRowPitch * (mOrigin.y + row)) + (mOrigin.x * mElementSize)) +  // row offset
                (mSlicePitch * (mOrigin.z + slice));                              // slice offset
     }
+    // Calculates the offset of the starting position of the rectangle
+    size_t getBufferOffset() const { return getRowOffset(0, 0); }
 
     size_t getRowPitch() const { return mRowPitch; }
     size_t getSlicePitch() const { return mSlicePitch; }
+
     // Given the offset, row pitch, slice pitch, this returns the size of the buffer in which this
     // rect sits.
-    size_t getRectSize() const { return getRowOffset(mSize.depth, mSize.height); }
+    //
+    //            row_pitch
+    // +------------------------------+
+    // |   origin                     |
+    // |      +---------------+       |
+    // |      |               |height |
+    // |      |               |       |
+    // |      |   width       |       |
+    // +------+---------------+-------+
+    //   - size of the buffer is
+    //      - initial offset to start of rect
+    //      - + size of the rectangle
+    //      - - (extra regions for the last slice and row)
+    size_t getRectSize() const
+    {
+        size_t strideHeightPadding = (mSlicePitch / mRowPitch) - mSize.height;
+        size_t strideRowPadding    = mRowPitch - (mSize.width * mElementSize);
+
+        return getBufferOffset()                    // initial offset to the start of rect
+               + (mSlicePitch * mSize.depth)        // size of the rectangle
+               - (strideHeightPadding * mRowPitch)  // extraneous region for the last slice
+               - (strideRowPadding);                // extraneous region for the last row
+    }
     const Extents &getExtents() const { return mSize; }
     Offset mOrigin;
     Extents mSize;
