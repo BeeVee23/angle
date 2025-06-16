@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "195476b6_edecb369",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3762,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-16T04:13:24Z",
+      "side": 1,
+      "message": "If I understand it correctly, the alignment check is done in ValidateCompressedRegion at line 3811 below.",
+      "parentUuid": "ad4fe0fc_8df656d8",
+      "revId": "79ec8b3400ceeafc3e69b9bec29fa39a0e1a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d853718a_cc7dc8b3",
         "filename": "src/libANGLE/validationES.cpp",
         "patchSetId": 8
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-13T22:08:54Z",
       "side": 1,
       "message": "This would fail for ASTC 3D blocks.",
+      "revId": "79ec8b3400ceeafc3e69b9bec29fa39a0e1a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96773446_1dea9e29",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3807,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-16T04:13:24Z",
+      "side": 1,
+      "message": "I see. I don\u0027t see any tests failed on this assert. From https://developer.arm.com/documentation/102162/0430/Using-ASTC-with-graphics-APIs it seems there are ASTC 3D blocks:\n\n```\nASTC supports sliced 3D textures, where each 2D slice is compressed independently, as well as volumetric 3D, which compresses the whole image using a volumetric block footprint such as the 4x4x4 block size.\n```\n\nI will make the change in a follow-up CL.",
+      "parentUuid": "d853718a_cc7dc8b3",
       "revId": "79ec8b3400ceeafc3e69b9bec29fa39a0e1a9a16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
