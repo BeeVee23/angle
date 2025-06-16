@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94cdeb9_895a4fd7",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3762,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-16T18:28:07Z",
+      "side": 1,
+      "message": "I see. Thank you Alexey. I uploaded a follow-up change at https://chromium-review.googlesource.com/c/angle/angle/+/6648198.",
+      "parentUuid": "606827e4_d3a7be08",
+      "revId": "79ec8b3400ceeafc3e69b9bec29fa39a0e1a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d853718a_cc7dc8b3",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "As of now, only native OpenGL ES drivers support ASTC 3D. Vulkan support is expected but there\u0027s no ETA.",
       "parentUuid": "96773446_1dea9e29",
+      "revId": "79ec8b3400ceeafc3e69b9bec29fa39a0e1a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "458a6a1b_d2731c0a",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3807,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-16T18:28:07Z",
+      "side": 1,
+      "message": "I see. I added back the depth alignment check in the follow-up CL https://chromium-review.googlesource.com/c/angle/angle/+/6648198 for correctness, even we don\u0027t expect vulkan backend to support compressedBlockDepth \u003e 1 at the moment.",
+      "parentUuid": "92013841_8d70262f",
       "revId": "79ec8b3400ceeafc3e69b9bec29fa39a0e1a9a16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
