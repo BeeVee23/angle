@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "d081c0c90c2e476391242e3c59d8753bc6412e6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01cf2cfc_e0cc2189",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-16T15:41:12Z",
+      "side": 1,
+      "message": "I\u0027ll wait for Charlie\u0027s more thorough review and rely on that.",
+      "revId": "d081c0c90c2e476391242e3c59d8753bc6412e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88950f07_6572e009",
+        "filename": "src/libANGLE/angletypes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-16T15:41:12Z",
+      "side": 1,
+      "message": "nit:\n\n```suggestion\nenum class BufferDirtyType\n{\n    Binding,\n    Offset,\n    Size,\n\n    InvalidEnum,\n    EnumCount \u003d InvalidEnum,\n};\nusing BufferDirtyTypeBitMask \u003d angle::PackedEnumBitSet\u003cBufferDirtyType\u003e;\n```",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 67
+      },
+      "revId": "d081c0c90c2e476391242e3c59d8753bc6412e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
