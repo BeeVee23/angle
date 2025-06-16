@@ -33,6 +33,24 @@
       "message": "Sorry Tim, I promise I\u0027m not trying to annoy you. Could we chat about what the problem you\u0027re trying to solve really is?\n\nIn principle, what library is the system EGL is not a _build_ property, it\u0027s a runtime property. So that\u0027s kind of a red flag that a build flag is not the right solution to your problem. And in principle, the tests can run on the system EGL, it shouldn\u0027t matter what the system EGL is, no?\n\nLike maybe the build flags you need are more generic, like \"test only system EGL\" is a reasonable flag, so is \"system EGL\u0027s .so name \u003d foo\".",
       "revId": "7b8bace4e246e8ab946c07aba21aee3b55288d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5eefe5_f551069b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-16T23:23:50Z",
+      "side": 1,
+      "message": "After chatting with Shabi, there were two requests:\n\n1. Convert `angle_test_system_egl_is_angle_egl` to `angle_test_enable_angle_egl`. This allows toggling the ANGLE EGL testing the same way as system EGL testing (`angle_test_enable_system_egl`), so it can be turned off if we want to test only the system EGL, in which case the system EGL becomes the default.\n2. In `angle_test_instantiate.h`, when ANGLE EGL testing is disabled and the system EGL testing is enabled, redefine the variable argument test-instantiation macros to remove the variable arguments which are used to toggle ANGLE features. The intent is to reduce the number of test configs that need to be filtered at run-time.\n\nFor example:\n\n`src/tests/test_utils/angle_test_instantiate.h`\n```\n#define ANGLE_INSTANTIATE_TEST_ES2_AND(testName, ...)                                          \\\n    const PlatformParameters testName##params[] \u003d {ANGLE_ALL_TEST_PLATFORMS_ES2, __VA_ARGS__}; \\\n    INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),           \\\n                             testing::PrintToStringParamName())\n```\n\n`src/tests/gl_tests/CopyTexImageTest.cpp`\n```\nANGLE_INSTANTIATE_TEST_ES2_AND(\n    CopyTexImageTest,\n    ES2_D3D11_PRESENT_PATH_FAST(),\n    ES3_VULKAN(),\n    ES2_OPENGL().enable(Feature::EmulateCopyTexImage2D),\n    ES2_OPENGLES().enable(Feature::EmulateCopyTexImage2D),\n    ES2_OPENGL().enable(Feature::EmulateCopyTexImage2DFromRenderbuffers),\n    ES2_OPENGLES().enable(Feature::EmulateCopyTexImage2DFromRenderbuffers));\n```\n\nThis CL has been updated with the changes for (1) implemented.\n\nThe changes for (2) will be in a separate CL. We may not want that change though, since we can see in the example above that the variable arguments is not only for feature toggling, since `ES3_VULKAN()` is included as well.",
+      "parentUuid": "fbaebe59_2b7cccda",
+      "revId": "7b8bace4e246e8ab946c07aba21aee3b55288d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
