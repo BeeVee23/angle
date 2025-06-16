@@ -108,6 +108,7 @@ class PosixProcess : public Process
     PosixProcess(const std::vector<const char *> &commandLineArgs,
                  ProcessOutputCapture captureOutput)
     {
+#if !defined(ANGLE_PLATFORM_APPLETV)
         if (commandLineArgs.empty())
         {
             return;
@@ -213,6 +214,7 @@ class PosixProcess : public Process
         // Parent continues execution.
         mStdoutPipe.closeEndPoint(1);
         mStderrPipe.closeEndPoint(1);
+#endif
     }
 
     ~PosixProcess() override {}
