@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a605c0db_61c88058",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3826,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-16T22:11:00Z",
+      "side": 1,
+      "message": "nit: could move this tweak inside the function to avoid duplication.",
+      "range": {
+        "startLine": 3822,
+        "startChar": 0,
+        "endLine": 3826,
+        "endChar": 5
+      },
+      "revId": "c5015195f619e1d3f55d39247e58acc38f5d20b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144a9488_375ce1ca",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3843,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-16T22:11:00Z",
+      "side": 1,
+      "message": "Please confirm that validation is correct when these dimensions are modified on L3809-3810 (maybe add a new test).",
+      "range": {
+        "startLine": 3843,
+        "startChar": 68,
+        "endLine": 3843,
+        "endChar": 87
+      },
+      "revId": "c5015195f619e1d3f55d39247e58acc38f5d20b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
