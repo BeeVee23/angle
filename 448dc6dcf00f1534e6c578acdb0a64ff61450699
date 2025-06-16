@@ -16,6 +16,24 @@
       "message": "A renderbuffer cannot have a compressed format so this function is not applicable in such a case.\n\nWhat\u0027s the issue with cubemaps?",
       "revId": "448dc6dcf00f1534e6c578acdb0a64ff61450699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ffa688_314684ad",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3327,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-16T21:56:22Z",
+      "side": 1,
+      "message": "The problem seems to be: in order to get texture extents, we need a valid `gl::TextureTarget`, otherwise this ASSERT fails: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/Texture.cpp;l\u003d1208;drc\u003def29d42e08b3065fcec842516591a8f4045ca9a9.\n\nBut for `GL_TEXTURE_CUBE_MAP`, we can\u0027t get a valid `gl::TextureTarget`, because the `gl::PackParam\u003cgl::TextureTarget\u003e(GL_TEXTURE_CUBE_MAP);` returned is `TextureTarget::InvalidEnum`: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/common/PackedGLEnums_autogen.cpp;l\u003d2303;drc\u003d9a436772c2304689676328ff6ebd2eb5323ef492.\n\nGiven that in this spec: https://registry.khronos.org/OpenGL-Refpages/es3/html/glCopyImageSubData.xhtml, it says:\n\n```\nAll texture targets are accepted, with the exception of GL_TEXTURE_BUFFER and the cubemap face selectors.\n```\n\nI\u0027ve changed the Texture target enum passed to this function from `GL_TEXTURE_CUBE_MAP` to `GL_TEXTURE_CUBE_MAP_POSITIVE_X` so that we can call getExtents() successfully. The same technique is used in `ValidateCopyImageSubDataTargetRegion`: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/validationES.cpp;l\u003d3280;drc\u003d79ec8b3400ceeafc3e69b9bec29fa39a0e1a9a16.",
+      "parentUuid": "e6dea5f7_774baf27",
+      "revId": "448dc6dcf00f1534e6c578acdb0a64ff61450699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
