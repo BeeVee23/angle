@@ -46,6 +46,30 @@
       },
       "revId": "ad2188e9816b7c46281415bdf4d4b06425406bee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7401b2_6913b667",
+        "filename": "src/libANGLE/renderer/wgpu/RenderTargetWgpu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-06-16T16:54:11Z",
+      "side": 1,
+      "message": "Oh, that should work for us too, could you file a bug and stick a TODO in `TextureWgpu::redefineLevel` to delete the rendertargets? I don\u0027t think it makes sense to implement that for this specific CL but we should track it.",
+      "parentUuid": "f8c3565a_dbf811a3",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "ad2188e9816b7c46281415bdf4d4b06425406bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
