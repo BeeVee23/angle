@@ -70,6 +70,30 @@
       },
       "revId": "ad2188e9816b7c46281415bdf4d4b06425406bee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0230471_abbe6025",
+        "filename": "src/libANGLE/renderer/wgpu/RenderTargetWgpu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-06-16T23:07:46Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "5c7401b2_6913b667",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "ad2188e9816b7c46281415bdf4d4b06425406bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
