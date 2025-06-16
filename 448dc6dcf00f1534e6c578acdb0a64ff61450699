@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6dea5f7_774baf27",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3327,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-16T18:42:55Z",
+      "side": 1,
+      "message": "A renderbuffer cannot have a compressed format so this function is not applicable in such a case.\n\nWhat\u0027s the issue with cubemaps?",
+      "revId": "448dc6dcf00f1534e6c578acdb0a64ff61450699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
