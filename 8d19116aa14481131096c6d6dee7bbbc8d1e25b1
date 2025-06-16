@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba59e82_2cbfda20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-06-16T17:43:50Z",
+      "side": 1,
+      "message": "Hi, regarding this end-to-end test, it was originally created to capture the SPIR-V of the vertex shader in order to analyze whether ANGLE would basically throw away the redeclared gl_Position in such scenarios. However, even if this issue occurs, the test doesn\u0027t fail, since ANGLE seems to not produce an error in this case. Therefore, I feel that this test might not be suitable for merging as it currently stands.\nIf we do want to merge it, is there a way to modify it so that it would properly fail when the issue occurs? \nCould you please provide some suggestions? Many thanks!",
+      "revId": "8d19116aa14481131096c6d6dee7bbbc8d1e25b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
