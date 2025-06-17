@@ -128,6 +128,30 @@
       },
       "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f68cc6_4e65db8d",
+        "filename": "src/tests/test_utils/angle_test_instantiate.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-17T17:49:04Z",
+      "side": 1,
+      "message": "Ok see, this is all very confusing. It can be as simple as:\n\n* ANGLE_EGL \u003d\u003d GLESDriverType::AngleEGL \u003d\u003d ESx_VULKAN() \u003d\u003d ANGLE built with the tests\n* SYSTEM_EGL \u003d\u003d GLESDriverType::SystemEGL \u003d\u003d ESx_EGL() \u003d\u003d Whatever the system driver is (ANGLE or not)\n\nWe don\u0027t go and make ES3_VULKAN() actually use the system EGL, that\u0027s the source of all the trouble. Instead, we remove ES3_VULKAN() (because we don\u0027t want to test with ANGLE built with the tests), and use ES3_EGL() (because we want to test with system EGL). It should not matter one bit that the system EGL is ANGLE.",
+      "parentUuid": "7b7a3e5a_5d45e6a9",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 81
+      },
+      "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
