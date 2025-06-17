@@ -16,6 +16,23 @@
       "message": "shabi - https://chromium-review.googlesource.com/c/angle/angle/+/6335305 introduced a bug on our platform",
       "revId": "190b33986a634dfdd91fbd43831def65bad01371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe2eba7_7e0ced2f",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4048,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-17T15:14:19Z",
+      "side": 1,
+      "message": "Hmm... it\u0027s not very obvious why that change broke it and how this fixes it. The usage flag is supposed to be added by `prepareForGenerateMipmap()` in `respecifyImageStorageIfNecessary()`. Did that change somehow make `respecifyImageStorageIfNecessary()` not get called or something?\n\nAnyway, a test is needed which would also hopefully make things clearer. We should have bots that set `allowGenerateMipmapWithCompute` to true.",
+      "revId": "190b33986a634dfdd91fbd43831def65bad01371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
