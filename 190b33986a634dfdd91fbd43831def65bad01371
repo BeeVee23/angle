@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89903389_dc8e079c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-17T12:12:47Z",
+      "side": 1,
+      "message": "shabi - https://chromium-review.googlesource.com/c/angle/angle/+/6335305 introduced a bug on our platform",
+      "revId": "190b33986a634dfdd91fbd43831def65bad01371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
