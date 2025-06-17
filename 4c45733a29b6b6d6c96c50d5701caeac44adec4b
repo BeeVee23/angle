@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ad7810_074c0319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-17T23:00:37Z",
+      "side": 1,
+      "message": "I\u0027m not entirely convinced we want this change, since it will disable existing testing, like in `CopyTexImageTest.cpp`.\n\n```\nANGLE_INSTANTIATE_TEST_ES2_AND(\n    CopyTexImageTest,\n    ES2_D3D11_PRESENT_PATH_FAST(),\n    ES3_VULKAN(),\n    ES2_OPENGL().enable(Feature::EmulateCopyTexImage2D),\n    ES2_OPENGLES().enable(Feature::EmulateCopyTexImage2D),\n    ES2_OPENGL().enable(Feature::EmulateCopyTexImage2DFromRenderbuffers),\n    ES2_OPENGLES().enable(Feature::EmulateCopyTexImage2DFromRenderbuffers));\n```\n\nWith this change, there\u0027s no way for someone to know their test will not run against the system EGL if they add something like `ES3_VULKAN()` in the future. Nor is there any way for us to know we\u0027ve converted everything, aside from code inspection.\n\nOf course, this isn\u0027t the \"correct\" way to enable testing for a specific backend to begin with. Rather, they should have enabled ES3 testing for all backends, and then skipped on everything but Vulkan within the test itself. There\u0027s nothing enforcing this convention though, either compile-time or run-time.",
+      "revId": "4c45733a29b6b6d6c96c50d5701caeac44adec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
