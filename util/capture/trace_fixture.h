@@ -8,7 +8,7 @@
 //
 
 #ifndef ANGLE_TRACE_FIXTURE_H_
-#define ANGLE_TRACE_FIXTURE_H_
+#define ANGLE_TRACE_FIXTURE_H_ 2
 
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
