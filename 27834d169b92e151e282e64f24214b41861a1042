@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a4875f_f885bc95",
+        "filename": "src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-06-17T17:01:19Z",
+      "side": 1,
+      "message": "There are a bunch of cases in Display.cpp which change behaviour based on `EGL_PLATFORM_SURFACELESS_MESA`, do we need to do the same for `EGL_PLATFORM_GBM_KHR`?",
+      "range": {
+        "startLine": 420,
+        "startChar": 13,
+        "endLine": 420,
+        "endChar": 42
+      },
+      "revId": "27834d169b92e151e282e64f24214b41861a1042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d4bb25_1cb32286",
+        "filename": "src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-06-17T17:01:19Z",
+      "side": 1,
+      "message": "Extension check? As far as I can tell we enable this based on a build flag so we should make sure the EGL driver actually supports it.",
+      "range": {
+        "startLine": 425,
+        "startChar": 12,
+        "endLine": 425,
+        "endChar": 18
+      },
+      "revId": "27834d169b92e151e282e64f24214b41861a1042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
