@@ -9266,6 +9266,66 @@ TEST_P(ImageTestES3, ResolveForeignDraw)
     useAHBByGLThenForeignThenGLHelper(first, second);
 }
 
+// Tests that uploading to a foreign image until the outside RP command buffer is submitted does not
+// break the render pass.
+TEST_P(ImageTest, UploadForeignUntilSubmitDoesNotBreakRenderPass)
+{
+    // TODO: Based on SubmittingOutsideCommandBufferDoesNotBreakRenderPass.
+    GLTexture color;
+    constexpr size_t kMaxBufferToImageCopySize = 64 * 1024 * 1024;
+    constexpr uint64_t kNumSubmits             = 2;
+
+    ANGLE_GL_PROGRAM(drawTexture, essl1_shaders::vs::Texture2D(), essl1_shaders::fs::Texture2D());
+    glUseProgram(drawTexture);
+    GLint texLocation = glGetUniformLocation(drawTexture, essl1_shaders::Texture2DUniform());
+    ASSERT_NE(-1, texLocation);
+    glUniform1i(texLocation, 0);
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    auto first = [&](const GLTexture &texture, uint32_t width, uint32_t height) {
+        glBindTexture(GL_TEXTURE_2D, color);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     nullptr);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, color, 0);
+        ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+        glBindTexture(GL_TEXTURE_2D, texture);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+        std::vector<GLColor> data(width * height, GLColor::blue);
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE,
+                        data.data());
+
+        drawQuad(drawTexture, essl1_shaders::PositionAttrib(), 0.5f);
+    };
+    auto second = [&](const GLTexture &texture, uint32_t width, uint32_t height) {
+        glBindTexture(GL_TEXTURE_2D, texture);
+        std::vector<GLColor> kInitialData(width * height, GLColor::green);
+
+        size_t maxLoadCount = kMaxBufferToImageCopySize / (width * height * 4) * kNumSubmits + 1;
+        for (size_t loadCount = 0; loadCount < maxLoadCount; loadCount++)
+        {
+            glBindTexture(GL_TEXTURE_2D, texture);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                         kInitialData.data());
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+
+            drawQuad(drawTexture, essl1_shaders::PositionAttrib(), 0.5f);
+            ASSERT_GL_NO_ERROR();
+        }
+
+        EXPECT_PIXEL_RECT_EQ(0, 0, width / 2, height / 2, GLColor::green);
+    };
+
+    useAHBByGLThenForeignThenGLHelper(first, second);
+}
+
 // Test upload, use in foreign, then draw
 TEST_P(ImageTest, UploadForeignDraw)
 {

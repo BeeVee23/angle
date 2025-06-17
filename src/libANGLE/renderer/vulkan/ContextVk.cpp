@@ -3719,6 +3719,7 @@ angle::Result ContextVk::onCopyUpdate(VkDeviceSize size, bool *commandBufferWasF
     // If the copy size exceeds the specified threshold, submit the outside command buffer.
     if (mTotalBufferToImageCopySize >= kMaxBufferToImageCopySize)
     {
+        WARN() << "Flush outside render pass command buffer...";
         ANGLE_TRY(flushAndSubmitOutsideRenderPassCommands());
         *commandBufferWasFlushedOut = true;
     }
