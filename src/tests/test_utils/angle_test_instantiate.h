@@ -238,10 +238,14 @@ struct CombinedPrintToStringParamName
     INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
                              testing::PrintToStringParamName())
 
-#define ANGLE_INSTANTIATE_TEST_ES2_AND(testName, ...)                                          \
-    const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES2, __VA_ARGS__}; \
-    INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),           \
-                             testing::PrintToStringParamName())
+#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)
+#    define ANGLE_INSTANTIATE_TEST_ES2_AND(testName, ...)                                          \
+        const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES2, __VA_ARGS__}; \
+        INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),           \
+                                 testing::PrintToStringParamName())
+#else
+#    define ANGLE_INSTANTIATE_TEST_ES2_AND(testName, ...) ANGLE_INSTANTIATE_TEST_ES2(testName)
+#endif
 
 // Instantiate the test once for each GLES3 platform
 #define ANGLE_INSTANTIATE_TEST_ES3(testName)                                         \
@@ -249,10 +253,14 @@ struct CombinedPrintToStringParamName
     INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
                              testing::PrintToStringParamName())
 
-#define ANGLE_INSTANTIATE_TEST_ES3_AND(testName, ...)                                          \
-    const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES3, __VA_ARGS__}; \
-    INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),           \
-                             testing::PrintToStringParamName())
+#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)
+#    define ANGLE_INSTANTIATE_TEST_ES3_AND(testName, ...)                                          \
+        const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES3, __VA_ARGS__}; \
+        INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),           \
+                                 testing::PrintToStringParamName())
+#else
+#    define ANGLE_INSTANTIATE_TEST_ES3_AND(testName, ...) ANGLE_INSTANTIATE_TEST_ES3(testName)
+#endif
 
 // Instantiate the test once for each GLES31 platform
 #define ANGLE_INSTANTIATE_TEST_ES31(testName)                                        \
@@ -260,10 +268,15 @@ struct CombinedPrintToStringParamName
     INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
                              testing::PrintToStringParamName())
 
-#define ANGLE_INSTANTIATE_TEST_ES31_AND(testName, ...)                                          \
-    const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES31, __VA_ARGS__}; \
-    INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),            \
-                             testing::PrintToStringParamName())
+#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)
+#    define ANGLE_INSTANTIATE_TEST_ES31_AND(testName, ...)                               \
+        const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES31,    \
+                                                       __VA_ARGS__};                     \
+        INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
+                                 testing::PrintToStringParamName())
+#else
+#    define ANGLE_INSTANTIATE_TEST_ES31_AND(testName, ...) ANGLE_INSTANTIATE_TEST_ES31(testName)
+#endif
 
 // Instantiate the test once for each GLES32 platform
 #define ANGLE_INSTANTIATE_TEST_ES32(testName)                                        \
@@ -271,10 +284,15 @@ struct CombinedPrintToStringParamName
     INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
                              testing::PrintToStringParamName())
 
-#define ANGLE_INSTANTIATE_TEST_ES32_AND(testName, ...)                                          \
-    const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES32, __VA_ARGS__}; \
-    INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),            \
-                             testing::PrintToStringParamName())
+#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)
+#    define ANGLE_INSTANTIATE_TEST_ES32_AND(testName, ...)                               \
+        const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES32,    \
+                                                       __VA_ARGS__};                     \
+        INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
+                                 testing::PrintToStringParamName())
+#else
+#    define ANGLE_INSTANTIATE_TEST_ES32_AND(testName, ...) ANGLE_INSTANTIATE_TEST_ES32(testName)
+#endif
 
 // Multiple ES Version macros
 #define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(testName)                                 \
@@ -283,11 +301,16 @@ struct CombinedPrintToStringParamName
     INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
                              testing::PrintToStringParamName())
 
-#define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(testName, ...)                                  \
-    const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES2,               \
-                                                   ANGLE_ALL_TEST_PLATFORMS_ES3, __VA_ARGS__}; \
-    INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),           \
-                             testing::PrintToStringParamName())
+#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)
+#    define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(testName, ...)                                  \
+        const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES2,               \
+                                                       ANGLE_ALL_TEST_PLATFORMS_ES3, __VA_ARGS__}; \
+        INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),           \
+                                 testing::PrintToStringParamName())
+#else
+#    define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(testName, ...) \
+        ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(testName)
+#endif
 
 #define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31(testName)                        \
     const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES2,     \
@@ -296,12 +319,17 @@ struct CombinedPrintToStringParamName
     INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
                              testing::PrintToStringParamName())
 
-#define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND(testName, ...)                          \
-    const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES2,                \
-                                                   ANGLE_ALL_TEST_PLATFORMS_ES3,                \
-                                                   ANGLE_ALL_TEST_PLATFORMS_ES31, __VA_ARGS__}; \
-    INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),            \
-                             testing::PrintToStringParamName())
+#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)
+#    define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND(testName, ...)               \
+        const PlatformParameters testName##params[] = {                                  \
+            ANGLE_ALL_TEST_PLATFORMS_ES2, ANGLE_ALL_TEST_PLATFORMS_ES3,                  \
+            ANGLE_ALL_TEST_PLATFORMS_ES31, __VA_ARGS__};                                 \
+        INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
+                                 testing::PrintToStringParamName())
+#else
+#    define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND(testName, ...) \
+        ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31(testName)
+#endif
 
 #define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_ES32(testName, ...)                        \
     const PlatformParameters testName##params[] = {                                                \
@@ -317,12 +345,17 @@ struct CombinedPrintToStringParamName
     INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),               \
                              testing::PrintToStringParamName())
 
-#define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_NULL_AND(testName, ...)                    \
-    const PlatformParameters testName##params[] = {                                                \
-        ANGLE_ALL_TEST_PLATFORMS_ES2, ANGLE_ALL_TEST_PLATFORMS_ES3, ANGLE_ALL_TEST_PLATFORMS_ES31, \
-        ANGLE_ALL_TEST_PLATFORMS_NULL, __VA_ARGS__};                                               \
-    INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),               \
-                             testing::PrintToStringParamName())
+#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)
+#    define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_NULL_AND(testName, ...)      \
+        const PlatformParameters testName##params[] = {                                  \
+            ANGLE_ALL_TEST_PLATFORMS_ES2, ANGLE_ALL_TEST_PLATFORMS_ES3,                  \
+            ANGLE_ALL_TEST_PLATFORMS_ES31, ANGLE_ALL_TEST_PLATFORMS_NULL, __VA_ARGS__};  \
+        INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
+                                 testing::PrintToStringParamName())
+#else
+#    define ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_NULL_AND(testName, ...) \
+        ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_NULL(testName)
+#endif
 
 #define ANGLE_INSTANTIATE_TEST_ES3_AND_ES31(testName)                                \
     const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES3,     \
@@ -330,11 +363,16 @@ struct CombinedPrintToStringParamName
     INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
                              testing::PrintToStringParamName())
 
-#define ANGLE_INSTANTIATE_TEST_ES3_AND_ES31_AND(testName, ...)                                  \
-    const PlatformParameters testName##params[] = {ANGLE_ALL_TEST_PLATFORMS_ES3,                \
-                                                   ANGLE_ALL_TEST_PLATFORMS_ES31, __VA_ARGS__}; \
-    INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),            \
-                             testing::PrintToStringParamName())
+#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)
+#    define ANGLE_INSTANTIATE_TEST_ES3_AND_ES31_AND(testName, ...)                       \
+        const PlatformParameters testName##params[] = {                                  \
+            ANGLE_ALL_TEST_PLATFORMS_ES3, ANGLE_ALL_TEST_PLATFORMS_ES31, __VA_ARGS__};   \
+        INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName), \
+                                 testing::PrintToStringParamName())
+#else
+#    define ANGLE_INSTANTIATE_TEST_ES3_AND_ES31_AND(testName, ...) \
+        ANGLE_INSTANTIATE_TEST_ES3_AND_ES31(testName)
+#endif
 
 // Instantiate the test for a combination of N parameters and the
 // enumeration of platforms in the extra args, similar to
