@@ -33,6 +33,24 @@
       "message": "Hmm... it\u0027s not very obvious why that change broke it and how this fixes it. The usage flag is supposed to be added by `prepareForGenerateMipmap()` in `respecifyImageStorageIfNecessary()`. Did that change somehow make `respecifyImageStorageIfNecessary()` not get called or something?\n\nAnyway, a test is needed which would also hopefully make things clearer. We should have bots that set `allowGenerateMipmapWithCompute` to true.",
       "revId": "190b33986a634dfdd91fbd43831def65bad01371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a0e831_b4dd5752",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4048,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-17T15:40:05Z",
+      "side": 1,
+      "message": "\u003e The usage flag is supposed to be added by prepareForGenerateMipmap() in respecifyImageStorageIfNecessary(). Did that change somehow make respecifyImageStorageIfNecessary() not get called or something?\n\nthat code path wont help when orphaning, `prepareForGenerateMipmap` is called before `releaseImage` and the subsequent init of new image. So any changes `prepareForGenerateMipmap` makes to `mImageUsageFlags` will get overwritten\n\n\u003e a test is needed which would also hopefully make things clearer\n\nthe already present test `ImageTestES3.SourceAHBTargetTexture2DGenerateMipmap*` is what started failing on our platform",
+      "parentUuid": "fbe2eba7_7e0ced2f",
+      "revId": "190b33986a634dfdd91fbd43831def65bad01371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
