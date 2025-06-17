@@ -152,6 +152,30 @@
       },
       "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3152bbda_e24e0cd2",
+        "filename": "src/tests/test_utils/angle_test_instantiate.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-17T22:54:42Z",
+      "side": 1,
+      "message": "Here are the CLs with the macro changes:\n\n1. [tests: Support disabling ANGLE EGL test instantiation](https://chromium-review.googlesource.com/c/angle/angle/+/6650713)\n2. [tests: Disable test instantiation _AND() without ANGLE EGL](https://chromium-review.googlesource.com/c/angle/angle/+/6650714)\n\nIt\u0027s pretty dense/ugly macro stuff, so I split them out from here to try and minimize the amount of change per CL. I also further split out the `_AND()` changes so we can discuss if they\u0027re entirely necessary, without blocking the other changes.\n\nPTAL and let me know what you think.",
+      "parentUuid": "c3f68cc6_4e65db8d",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 81
+      },
+      "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
