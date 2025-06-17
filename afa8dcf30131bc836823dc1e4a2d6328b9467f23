@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12ad17e1_98173a9e",
+        "filename": "gni/angle.gni",
+        "patchSetId": 18
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-17T17:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9345684_0de81786",
+      "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfafb693_1dd95f02",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7dc9d95_dd89865b",
+        "filename": "src/tests/test_utils/angle_test_configs.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-17T17:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfafb693_1dd95f02",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef895591_7e78810a",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-06-17T15:46:24Z",
       "side": 1,
       "message": "Should be this? I don\u0027t really understand the comment; if ANGLE_EGL tests are disabled, this also disables the SYSTEM_EGL tests so nothing\u0027s left?\n\n```suggestion\n#if defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)\n```",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 81
+      },
+      "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7a3e5a_5d45e6a9",
+        "filename": "src/tests/test_utils/angle_test_instantiate.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-17T17:32:20Z",
+      "side": 1,
+      "message": "\u003e Should be this?\n\nNo, we want both checks here.\n\n\u003e if ANGLE_EGL tests are disabled, this also disables the SYSTEM_EGL tests so nothing\u0027s left?\n\nThis is where the misunderstanding is.\n\nIf both `ANGLE_EGL` and `SYSTEM_EGL` are enabled, then ANGLE is the default driver (`kDefaultGLESDriver \u003d GLESDriverType::AngleEGL`) and we need these macros redefined to the corresponding `ESx_EGL()` versions to add the tests to run against the system EGL also (`GLESDriverType::SystemEGL`).\n\nIf `ANGLE_EGL` is disabled and `SYSTEM_EGL` is enabled, then the system EGL is the default driver (`kDefaultGLESDriver \u003d GLESDriverType::SystemEGL`), meaning all the tests are already instantiated to run against `SystemEGL`. We don\u0027t want the tests instantiated here again with `SystemEGL`. Otherwise, every test is run twice: \n1. with the default `PlatformParameters(kDefaultGLESDriver)`\n2. with `PlatformParameters(GLESDriverType::SystemEGL)` [due to `ESx_EGL()` macros]",
+      "parentUuid": "ef895591_7e78810a",
       "range": {
         "startLine": 122,
         "startChar": 0,

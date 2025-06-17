@@ -69,6 +69,24 @@
       "parentUuid": "af5eefe5_f551069b",
       "revId": "7b8bace4e246e8ab946c07aba21aee3b55288d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962d2378_776a6ee5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-17T17:32:20Z",
+      "side": 1,
+      "message": "\u003e I\u0027m ok with the change in (2) being a different CL (or maybe the same CL if that\u0027s the cause for duplicate test names?), but I\u0027d insist we would want it.\n\nThis is unrelated to duplicate test names.\n\nBeyond reducing the \"SKIPPED\" lines in the output, what problem is this attempting to solve and why is it considered necessary? Why do we want to prevent every system EGL from running tests using `EGL_ANGLE_feature_control`, even if it supports it?\n\n\u003e That particular example with `ES3_VULKAN()` is an oddball, if ES3 matters, it should have been `TEST_ES2_AND_ES3_AND` not just for Vulkan.\n\nI agree it\u0027s a bit odd, but it means this request requires an audit/cleanup of all the calls to the `_AND()` macros first, so we don\u0027t disable existing tests. Further, we don\u0027t have any way to detect it or prevent it from happening in the future, so someone could just as easily add a new one somewhere else after the audit and we\u0027d have no way of knowing.\n\nAs I mentioned in our chat, it also prevents any system EGL (outside of Android) from using `EGL_ANGLE_feature_control` if it\u0027s available. Using that extension wasn\u0027t an issue when the `SYSTEM_EGL` option was added initially, so presumably that testing is possible/desirable - I can\u0027t say for sure though. However, I don\u0027t know why we\u0027d want to disable that as an option entirely or why `EGL_ANGLE_feature_control` is the only extension we want to do that for. Why not disable the other ANGLE extensions at compile-time also (`EGL_ANGLE_create_context_webgl_compatibility`, `EGL_ANGLE_create_context_extensions_enabled`, etc.)?.\n\nThe runtime checking we have now (https://crrev.com/c/6622112) handles all of this without any issues already, by correctly skipping the tests requiring extensions the display does not support. My opinion is removing the \"SKIPPED\" lines from the output due to not supporting `EGL_ANGLE_feature_control` is a nice to have, but the risks outweigh the benefits.",
+      "parentUuid": "845f8142_c4a9d86a",
+      "revId": "7b8bace4e246e8ab946c07aba21aee3b55288d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
