@@ -1520,6 +1520,7 @@ void Context::finalizeForeignImage(ImageHelper *image)
 
 void Context::finalizeAllForeignImages()
 {
+    WARN() << "Finalize foreign layouts";
     mImagesToTransitionToForeign.reserve(mImagesToTransitionToForeign.size() +
                                          mForeignImagesInUse.size());
     while (!mForeignImagesInUse.empty())

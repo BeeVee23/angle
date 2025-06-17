@@ -3675,6 +3675,8 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
                                                    mLastFlushedQueueSerial));
 
     finalizeAllForeignImages();
+    WARN() << "Submission type: "
+           << (submission == Submit::AllCommands ? "Submit::AllCommands" : "Submit::OutsideOnly");
     ANGLE_TRY(mRenderer->submitCommands(
         this, getProtectionType(), mContextPriority, signalSemaphore, externalFence,
         std::move(mImagesToTransitionToForeign), mLastFlushedQueueSerial));
@@ -3719,6 +3721,7 @@ angle::Result ContextVk::onCopyUpdate(VkDeviceSize size, bool *commandBufferWasF
     // If the copy size exceeds the specified threshold, submit the outside command buffer.
     if (mTotalBufferToImageCopySize >= kMaxBufferToImageCopySize)
     {
+        WARN() << "Flush outside render pass command buffer...";
         ANGLE_TRY(flushAndSubmitOutsideRenderPassCommands());
         *commandBufferWasFlushedOut = true;
     }
