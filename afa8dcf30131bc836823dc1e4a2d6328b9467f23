@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9345684_0de81786",
+        "filename": "gni/angle.gni",
+        "patchSetId": 18
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-17T15:46:24Z",
+      "side": 1,
+      "message": "Super nit, this doesn\u0027t imply ANGLE EGL is tested too.\n\n```suggestion\n  # Test the system EGL.\n```",
+      "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfafb693_1dd95f02",
+        "filename": "src/tests/test_utils/angle_test_configs.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-17T15:46:24Z",
+      "side": 1,
+      "message": "Please put this in a header in some function so `EGLContextCompatibilityTest.cpp` doesn\u0027t duplicate it.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef895591_7e78810a",
+        "filename": "src/tests/test_utils/angle_test_instantiate.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-17T15:46:24Z",
+      "side": 1,
+      "message": "Should be this? I don\u0027t really understand the comment; if ANGLE_EGL tests are disabled, this also disables the SYSTEM_EGL tests so nothing\u0027s left?\n\n```suggestion\n#if defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)\n```",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 81
+      },
+      "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -51,6 +51,24 @@
       "parentUuid": "fbaebe59_2b7cccda",
       "revId": "7b8bace4e246e8ab946c07aba21aee3b55288d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845f8142_c4a9d86a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-17T15:46:24Z",
+      "side": 1,
+      "message": "I\u0027m ok with the change in (2) being a different CL (or maybe the same CL if that\u0027s the cause for duplicate test names?), but I\u0027d insist we _would_ want it. \n\nThat particular example with `ES3_VULKAN()` is an oddball, if ES3 matters, it should have been `TEST_ES2_AND_ES3_AND` not just for Vulkan.\n\nAnyway, it shouldn\u0027t be a particularly complicated change:\n\n```\n// This chooses if System EGL tests are included:\n#if defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)\n#    define ANGLE_TEST_PLATFORMS_ES2_SYSTEM_EGL ES2_EGL(),\n#else\n#    define ANGLE_TEST_PLATFORMS_ES2_SYSTEM_EGL\n#endif\n\n// This chooses if ANGLE EGL tests are included:\n#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)\n#    define ANGLE_TEST_PLATFORMS_ES2_ANGLE_EGL \\\n        ES2_D3D9(), ES2_D3D11(), ES2_OPENGL(), ES2_OPENGLES(), ES2_VULKAN(), ES2_VULKAN_SWIFTSHADER(), \\\n        ES2_METAL(),                                                                               \\\n        ES2_VULKAN()                                                                               \\\n            .enable(Feature::EnableParallelCompileAndLink)                                         \\\n            .enable(Feature::VaryingsRequireMatchingPrecisionInSpirv),                             \\\n        ES2_VULKAN_SWIFTSHADER()                                                                   \\\n            .enable(Feature::EnableParallelCompileAndLink)                                         \\\n            .disable(Feature::SupportsGraphicsPipelineLibrary)\n#else\n#    define ANGLE_TEST_PLATFORMS_ES2_ANGLE_EGL\n#endif\n\n// This puts them together:\n#define ANGLE_ALL_TEST_PLATFORMS_ES2                                                               \\\n    ANGLE_TEST_PLATFORMS_ES2_SYSTEM_EGL                                                            \\\n    ANGLE_TEST_PLATFORMS_ES2_ANGLE_EGL\n\n// This tests on the combination above\n#define ANGLE_INSTANTIATE_TEST_ES2(testName)                                          \\\n    const PlatformParameters testName##params[] \u003d {ANGLE_ALL_TEST_PLATFORMS_ES2}; \\\n    INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),           \\\n                             testing::PrintToStringParamName())\n\n\n// This includes the additional ANGLE configs or not:\n#if defined(ANGLE_TEST_ENABLE_ANGLE_EGL)\n#define ANGLE_INSTANTIATE_TEST_ES2_AND(testName, ...)                                          \\\n    const PlatformParameters testName##params[] \u003d {ANGLE_ALL_TEST_PLATFORMS_ES2, __VA_ARGS__}; \\\n    INSTANTIATE_TEST_SUITE_P(, testName, ANGLE_INSTANTIATE_TEST_PLATFORMS(testName),           \\\n                             testing::PrintToStringParamName())\n#else\n#define ANGLE_INSTANTIATE_TEST_ES2_AND(testName, ...)                                          \\\n    ANGLE_INSTANTIATE_TEST_ES2(testName)\n#endif\n```",
+      "parentUuid": "af5eefe5_f551069b",
+      "revId": "7b8bace4e246e8ab946c07aba21aee3b55288d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
