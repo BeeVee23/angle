@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "269c3381_3f1470d5",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T22:16:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "369a4a78_8b2f7d00",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 79
+      },
+      "revId": "1a83ac804ff805890a8d5954ef44c149dd67cfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "892b073d_d287543f",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-18T17:22:01Z",
       "side": 1,
       "message": "This isn\u0027t true for all systems.  Maybe just:\n```\n# Allow testing using Android\u0027s EGL loader\n```",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "1a83ac804ff805890a8d5954ef44c149dd67cfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79df7a3_adb3e72c",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T22:16:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "892b073d_d287543f",
       "range": {
         "startLine": 79,
         "startChar": 12,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe221c17_a95a6a40",
+        "filename": "src/tests/egl_tests/EGLContextCompatibilityTest.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T22:16:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure how this got re-introduced in PS22 after it was removed in PS21, but it was moved to `util/EGLPlatformParameters.h`.",
+      "parentUuid": "4d7dd6a9_aa02bac5",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 6
+      },
+      "revId": "1a83ac804ff805890a8d5954ef44c149dd67cfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efee4e58_b5b4c398",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-06-18T17:22:01Z",
       "side": 1,
       "message": "Was this just broken before, or false assumptions?  I know I\u0027ve had to tweak code in here periodically.",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 80
+      },
+      "revId": "1a83ac804ff805890a8d5954ef44c149dd67cfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb578eba_a9a710ec",
+        "filename": "src/tests/test_utils/ANGLETest.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T22:16:12Z",
+      "side": 1,
+      "message": "It would just segfault if it failed to load the library and it wasn\u0027t very clear why, especially in Android.\n\nThis is more of a QoL improvement than a fix, since we still can\u0027t run any tests or anything if the library failed to load. It does allow us to exit cleanly with a log about why we didn\u0027t run, though, which can be helpful when adding support for testing new libraries.",
+      "parentUuid": "efee4e58_b5b4c398",
       "range": {
         "startLine": 381,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43c9e23_a2250ad5",
+        "filename": "src/tests/test_utils/angle_test_configs.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T22:16:12Z",
+      "side": 1,
+      "message": "Same as the other comment. It was moved, but somehow got dropped. Fixed.",
+      "parentUuid": "844c22f8_a6e0f706",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "1a83ac804ff805890a8d5954ef44c149dd67cfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39ef32b7_54baa72a",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9e7ba3_16784811",
+        "filename": "src/tests/test_utils/angle_test_configs.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T22:16:12Z",
+      "side": 1,
+      "message": "This has been updated to always call `GetRendererName()` here, since we now only test `SystemEGL` with the full suite, necessitating the renderer is part of the test name.\n\nResolving, since it\u0027s N/A now.",
+      "parentUuid": "39ef32b7_54baa72a",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 64
+      },
+      "revId": "1a83ac804ff805890a8d5954ef44c149dd67cfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54e54670_6913799b",
@@ -169,6 +313,30 @@
       "writtenOn": "2025-06-18T17:22:01Z",
       "side": 1,
       "message": "This reads like we have to enable testing and bundling of ANGLE EGL libs to test the system EGL.  Should it be `OR`?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 81
+      },
+      "revId": "1a83ac804ff805890a8d5954ef44c149dd67cfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d8aac4_30c3db20",
+        "filename": "src/tests/test_utils/angle_test_instantiate.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T22:16:12Z",
+      "side": 1,
+      "message": "This works in combination with the `kDefaultGLESDriver` value to instantiate the correct tests based on which driver is the current default.\n\nHowever, this is also removed now after chatting with Shabi and changing things to fully support either ANGLE EGL testing or system EGL testing, but not both simultaneously. Resolving, since it\u0027s now N/A.",
+      "parentUuid": "54e54670_6913799b",
       "range": {
         "startLine": 123,
         "startChar": 0,
