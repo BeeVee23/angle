@@ -16,6 +16,80 @@
       "message": "shabi - anything else form you?",
       "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98b798b_ce309730",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T14:16:28Z",
+      "side": 1,
+      "message": "If binding is changed, I think size/offset should also be considered changed. (Logically, even if that doesn\u0027t change the current behavior)\n\nWhen buffer changes, this should also be slightly faster (no unnecessary offset/size checks):\n\n```suggestion\n            if (mUniformBuffers[index].get() !\u003d buffer)\n            {\n                dirtyTypeMask.set();\n            }\n            else\n            {\n                dirtyTypeMask.set(BufferDirtyType::Offset,\n                                  buffer \u0026\u0026 mUniformBuffers[index].getOffset() !\u003d offset);\n                dirtyTypeMask.set(BufferDirtyType::Size,\n                                  buffer \u0026\u0026 mUniformBuffers[index].getSize() !\u003d size);\n            }\n```",
+      "range": {
+        "startLine": 3198,
+        "startChar": 0,
+        "endLine": 3202,
+        "endChar": 82
+      },
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf1e462_313b95e9",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 4193,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T14:16:28Z",
+      "side": 1,
+      "message": "Could you please add an ASSERT about what the message could be? The observer pattern makes it hard to reason about how we can get here, that ASSERT at least indicates we\u0027ve considered all the messages and decided they don\u0027t need to set a dirty bit.",
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63296ee1_41691263",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 5946,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T14:16:28Z",
+      "side": 1,
+      "message": "We should be able to include Size too, in case the only change is offset+size and not the binding. The condition would become `(currentDirtyTypeMask \u0026 ~kOnlyOffsetSizeDirtyMask) \u003d\u003d 0`.",
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37ac5dc_913ceed5",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 5951,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T14:16:28Z",
+      "side": 1,
+      "message": "You might want to do this only if the executable has nothing but UBOs. Because otherwise we process this and then also all the shader resources and I\u0027m not really sure what happens then.\n\nCould you please add the following tests, all similar to `BufferBindingRangeChangeAfterSubData`?\n\n* Have the shader use (coherent/incoherent) framebuffer fetch, update only UBO offset in second draw\n* Have the shader use storage buffers, update UBO offset but also change the SSBO in second draw\n* Have the shader use storage images, update UBO offset but also change the storage image in second draw\n* Have the shader use two UBOs, change the offset of one only but change the buffer bound to the other UBO in second draw",
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
