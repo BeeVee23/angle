@@ -138,4 +138,4 @@ TEST_P(PalettedTextureTest, PalettedTextureSampling)
     }
 }
 
-ANGLE_INSTANTIATE_TEST_ES1(PalettedTextureTest);
+ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(PalettedTextureTest);
