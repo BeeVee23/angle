@@ -50,6 +50,23 @@
       "message": "Add yuxinhu@ to reviewers as well.",
       "revId": "3c38fd777db243b02e33cb63f1107b3611df89ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f2516f_cabc72d9",
+        "filename": "util/posix/test_utils_posix.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-18T17:39:14Z",
+      "side": 1,
+      "message": "@gyuyoung@igalia.com, you might need to add some nullptr check at places where this function `LaunchProcess` is called.\n\nFor example:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/test_utils/runner/TestSuite.cpp;l\u003d1441;drc\u003d6b12aa08faf21efc74ac0d0a036eed90f8a3fc50\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/util/test_utils_unittest.cpp;l\u003d128;drc\u003d6b12aa08faf21efc74ac0d0a036eed90f8a3fc50.\n\n@ynovikov@google.com, it seems the bot mode will call this function: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/test_utils/runner/TestSuite.cpp;l\u003d1713;drc\u003d6b12aa08faf21efc74ac0d0a036eed90f8a3fc50. Given this change only affects `ANGLE_PLATFORM_APPLETV`, and we don\u0027t have this device on bot, I think we should be fine. Can you let us know if this will cause any problems?",
+      "revId": "3c38fd777db243b02e33cb63f1107b3611df89ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
