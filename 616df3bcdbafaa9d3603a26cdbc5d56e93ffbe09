@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c54e56a_b00e759a",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-18T21:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a98b798b_ce309730",
+      "range": {
+        "startLine": 3198,
+        "startChar": 0,
+        "endLine": 3202,
+        "endChar": 82
+      },
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddf1e462_313b95e9",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5afa15_862cc1cb",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 4193,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-18T21:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddf1e462_313b95e9",
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63296ee1_41691263",
@@ -71,6 +113,24 @@
       "writtenOn": "2025-06-18T14:16:28Z",
       "side": 1,
       "message": "We should be able to include Size too, in case the only change is offset+size and not the binding. The condition would become `(currentDirtyTypeMask \u0026 ~kOnlyOffsetSizeDirtyMask) \u003d\u003d 0`.",
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34023c8_3a1dffc6",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 5946,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-18T21:29:01Z",
+      "side": 1,
+      "message": "i\u0027d like to defer handling `size` changes to a follow up change, mainly because i want to take a look at `gl::GetBoundBufferAvailableSize(...)` and optimize it.\n\nI am also unaware of a usecase where the size is changed across drawcalls",
+      "parentUuid": "63296ee1_41691263",
       "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +166,24 @@
       "side": 1,
       "message": "I guess another test should use atomic buffers instead of SSBO but would be very similar.",
       "parentUuid": "f37ac5dc_913ceed5",
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d660119_f93a0b9d",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 5951,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-18T21:29:01Z",
+      "side": 1,
+      "message": "\u003e You might want to do this only if the executable has nothing but UBOs. Because otherwise we process this and then also all the shader resources\n\nnot sure i understand, when `DIRTY_BIT_UNIFORM_BUFFER_BINDINGS` is set we check for buffer dirty bit type and update the descriptor sets. We dont process any other shader resource like atomic buffer or storage buffer unless `DIRTY_BIT_SHADER_STORAGE_BUFFER_BINDING` or `DIRTY_BIT_ATOMIC_COUNTER_BUFFER_BINDING` were set. Could you elaborate a bit more about your concern?\n\n\u003e Have the shader use ... framebuffer fetch ... use storage buffers ... storage images\n\nare all of these just to have tests or because you think the optimization may interfere with how these usecases are handled?\n\n\u003e Have the shader use two UBOs, change the offset of one only but change the buffer bound to the other UBO in second draw\n\nthe reason i do this `mUniformBufferBlocksDirtyTypeMask |\u003d dirtyTypeMask;` is so we accumulate dirty state for all active uniform buffers. So if a shader uses multiple uniform buffers if the binding changes for even 1 of them then we will fallback to the expensive call to `invalidateCurrentShaderUniformBuffers`",
+      "parentUuid": "06345d78_f0ece02c",
       "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
