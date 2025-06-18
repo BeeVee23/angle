@@ -16,6 +16,29 @@
       "message": "Given that we return early at line 7225 above:\n\n```\n    if (mSharedCacheKeys.size() \u003e\u003d kMaxSharedCacheKeyTracked)\n    {\n        return;\n    }\n```\n\nCan we ever reach this line?",
       "revId": "cd728603b6b212d73ce74c73f140966d9965c1a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7df403_cc9f943f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T15:23:27Z",
+      "side": 1,
+      "message": "Small naming nit, they kind of don\u0027t tell what the functions really do. How about this?\n\n```suggestion\n    bool addKeyToEmptySlot(const SharedCacheKeyT \u0026key);\n    bool releaseUnusedKeysAndReplaceWithKey(const SharedCacheKeyT \u0026key);\n    void addKeyToNewSlot(const SharedCacheKeyT \u0026key);\n```",
+      "range": {
+        "startLine": 2334,
+        "startChar": 0,
+        "endLine": 2336,
+        "endChar": 57
+      },
+      "revId": "cd728603b6b212d73ce74c73f140966d9965c1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
