@@ -16,6 +16,23 @@
       "message": "@lexa.knyazev@gmail.com, @syoussefi@chromium.org, can you please let me know if there are more concerns with this change? Thank you.",
       "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac06a47_b6bb3bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T15:13:11Z",
+      "side": 1,
+      "message": "I\u0027m good as long as Alexey is happy",
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
