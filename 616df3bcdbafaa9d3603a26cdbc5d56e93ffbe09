@@ -90,6 +90,24 @@
       "message": "You might want to do this only if the executable has nothing but UBOs. Because otherwise we process this and then also all the shader resources and I\u0027m not really sure what happens then.\n\nCould you please add the following tests, all similar to `BufferBindingRangeChangeAfterSubData`?\n\n* Have the shader use (coherent/incoherent) framebuffer fetch, update only UBO offset in second draw\n* Have the shader use storage buffers, update UBO offset but also change the SSBO in second draw\n* Have the shader use storage images, update UBO offset but also change the storage image in second draw\n* Have the shader use two UBOs, change the offset of one only but change the buffer bound to the other UBO in second draw",
       "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06345d78_f0ece02c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 5951,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T14:18:18Z",
+      "side": 1,
+      "message": "I guess another test should use atomic buffers instead of SSBO but would be very similar.",
+      "parentUuid": "f37ac5dc_913ceed5",
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
