@@ -70,6 +70,30 @@
       },
       "revId": "6beee983d48761697bc4a115dfc0a59d4b003f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e930bacf_fda37e00",
+        "filename": "src/tests/test_utils/angle_test_instantiate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T15:50:20Z",
+      "side": 1,
+      "message": "Ah, yup, here\u0027s an actually bad one:\n\n`src/tests/gl_tests/BlendFuncExtendedTest.cpp`\n\n```\nANGLE_INSTANTIATE_TEST_ES3_AND_ES31(EXTBlendFuncExtendedTestES3);\n```\n\n```\nconst PlatformParameters EXTBlendFuncExtendedTestES3params[] \u003d {ES3_EGL(), , ES31_EGL(),};\n\nstatic ::testing::internal::ParamGenerator\u003cEXTBlendFuncExtendedTestES3::ParamType\u003e\ngtest_EXTBlendFuncExtendedTestES3_EvalGenerator_()\n{\n    return testing::ValuesIn(::angle::FilterTestParams(EXTBlendFuncExtendedTestES3params,\n                                                       ArraySize(\n                                                           EXTBlendFuncExtendedTestES3params)));\n}\n\nstatic ::std::string gtest_EXTBlendFuncExtendedTestES3_EvalGenerateName_(\n    const ::testing::TestParamInfo\u003cEXTBlendFuncExtendedTestES3::ParamType\u003e \u0026info)\n{\n    if (::testing::internal::AlwaysFalse())\n    {\n        ::testing::internal::TestNotEmpty(testing::PrintToStringParamName());\n        auto t \u003d std::make_tuple(\n            testing::ValuesIn(::angle::FilterTestParams(EXTBlendFuncExtendedTestES3params,\n                                                        ArraySize(\n                                                            EXTBlendFuncExtendedTestES3params))),\n            testing::PrintToStringParamName());\n        static_assert(std::tuple_size\u003cdecltype(t)\u003e::value \u003c\u003d 2, \"Too Many Args!\");\n    }\n    return ((testing::PrintToStringParamName()))(info);\n}\n\nstatic int gtest_EXTBlendFuncExtendedTestES3_dummy_ __attribute__ ((unused)) \u003d\n    ::testing::UnitTest::GetInstance()-\u003eparameterized_test_registry().GetTestSuitePatternHolder\u003c\n        EXTBlendFuncExtendedTestES3\u003e(\"EXTBlendFuncExtendedTestES3\",\n                                     ::testing::internal::CodeLocation(\n                                         \"BlendFuncExtendedTest. cpp\",\n                                         1087))-\u003eAddTestSuiteInstantiation(\n        \"\", \u0026gtest_EXTBlendFuncExtendedTestES3_EvalGenerator_,\n        \u0026gtest_EXTBlendFuncExtendedTestES3_EvalGenerateName_, \"BlendFuncExtendedTest. cpp\", 108\n```",
+      "parentUuid": "547f2916_35104500",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 59
+      },
+      "revId": "6beee983d48761697bc4a115dfc0a59d4b003f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
