@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34797c3_afd0006b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-18T00:40:14Z",
+      "side": 1,
+      "message": "Is it actually helping on later ARM GPU (like pixel 7/8)?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 40
+      },
+      "revId": "0c54ce877ad581717dd62a24e06bd5a7dcafb1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3fa943_caf1f812",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 8085,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-18T00:40:14Z",
+      "side": 1,
+      "message": "Curious why you need this? Is it because imageWrite can\u0027t handle these cases?",
+      "range": {
+        "startLine": 8085,
+        "startChar": 34,
+        "endLine": 8085,
+        "endChar": 88
+      },
+      "revId": "0c54ce877ad581717dd62a24e06bd5a7dcafb1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610e3fa2_f52c0162",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 8103,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-18T00:40:14Z",
+      "side": 1,
+      "message": "Why you can\u0027t use Event here? I expect most of usage case will be here, this will effectively turn off most VkEvent usage, I think.",
+      "range": {
+        "startLine": 8103,
+        "startChar": 33,
+        "endLine": 8103,
+        "endChar": 54
+      },
+      "revId": "0c54ce877ad581717dd62a24e06bd5a7dcafb1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
