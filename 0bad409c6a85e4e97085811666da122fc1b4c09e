@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0876ae08_05ff21a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T15:43:02Z",
+      "side": 1,
+      "message": "It doesn\u0027t need to be Android. I\u0027ve been trying (and debugging) it with my gLinux workstation also.\n\n```\nangle_test_enable_angle_egl \u003d false\nangle_test_enable_system_egl \u003d true\n```\n\n```\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] Running 2 tests from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 2 tests from MemorySizeTest\n[ RUN      ] MemorySizeTest.BasicUsageTexture/ES2_SystemEGL\n../../src/tests/gl_tests/MemorySizeTest.cpp:39: Skipped\nTest skipped: !EnsureGLExtensionEnabled(\"GL_ANGLE_memory_size\").\n[  SKIPPED ] MemorySizeTest.BasicUsageTexture/ES2_SystemEGL (163 ms)\n[ RUN      ] MemorySizeTest.BasicUsageTexture/ES3_SystemEGL\n../../src/tests/gl_tests/MemorySizeTest.cpp:39: Skipped\nTest skipped: !EnsureGLExtensionEnabled(\"GL_ANGLE_memory_size\").\n[  SKIPPED ] MemorySizeTest.BasicUsageTexture/ES3_SystemEGL (123 ms)\n[----------] 2 tests from MemorySizeTest (286 ms total)\n\n[----------] Global test environment tear-down\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] 2 tests from 1 test suite ran. (328 ms total)\n[  PASSED  ] 0 tests.\n[  SKIPPED ] 2 tests, listed below:\n[  SKIPPED ] MemorySizeTest.BasicUsageTexture/ES2_SystemEGL\n[  SKIPPED ] MemorySizeTest.BasicUsageTexture/ES3_SystemEGL\n```",
+      "parentUuid": "b82a6c38_a16dec36",
+      "revId": "0bad409c6a85e4e97085811666da122fc1b4c09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33ec9fba_6ac068a8",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86b3c3e2_e077beab",
+        "filename": "src/tests/test_utils/angle_test_configs.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T15:43:02Z",
+      "side": 1,
+      "message": "It\u0027s removed with the next CL:\n\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6653599/1/src/tests/test_utils/angle_test_configs.cpp\n\nI kept it here for completeness, so this CL on its own is still \"correct\".",
+      "parentUuid": "33ec9fba_6ac068a8",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 13
+      },
+      "revId": "0bad409c6a85e4e97085811666da122fc1b4c09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69e8fa03_3fa5c08d",
         "filename": "util/EGLPlatformParameters.h",
         "patchSetId": 20
@@ -54,6 +96,30 @@
       "writtenOn": "2025-06-18T14:36:09Z",
       "side": 1,
       "message": "nit\n\n```suggestion\n#elif defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)\n```",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 82
+      },
+      "revId": "0bad409c6a85e4e97085811666da122fc1b4c09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d892df_29e9e3d8",
+        "filename": "util/EGLPlatformParameters.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T15:43:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69e8fa03_3fa5c08d",
       "range": {
         "startLine": 38,
         "startChar": 0,
