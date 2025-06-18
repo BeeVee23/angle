@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7668da_57af0027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-18T00:15:23Z",
+      "side": 1,
+      "message": "@lexa.knyazev@gmail.com, @syoussefi@chromium.org, can you please let me know if there are more concerns with this change? Thank you.",
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
