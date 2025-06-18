@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d1910bf_ef928eaa",
+        "filename": "src/tests/test_utils/angle_test_configs.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T15:43:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "86b3c3e2_e077beab",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 13
+      },
+      "revId": "0bad409c6a85e4e97085811666da122fc1b4c09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69e8fa03_3fa5c08d",

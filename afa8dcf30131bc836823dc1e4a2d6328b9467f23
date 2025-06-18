@@ -176,6 +176,30 @@
       },
       "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb787bd0_6bf2d93c",
+        "filename": "src/tests/test_utils/angle_test_instantiate.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T15:43:46Z",
+      "side": 1,
+      "message": "LGTM!",
+      "parentUuid": "3152bbda_e24e0cd2",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 81
+      },
+      "revId": "afa8dcf30131bc836823dc1e4a2d6328b9467f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
