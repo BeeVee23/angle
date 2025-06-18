@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4da94a_a041692b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-06-18T16:11:30Z",
+      "side": 1,
+      "message": "Seeing long compile time (~40 minutes just for aquarium) here as well:\nhttps://ci.chromium.org/ui/p/angle/builders/try/android-arm-compile/25182/overview\nhttps://ci.chromium.org/ui/p/angle/builders/try/android-arm-dbg-compile/25182/overview",
+      "revId": "d036ac2b450507041e3c4d4bb7b1285c79bb15f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
