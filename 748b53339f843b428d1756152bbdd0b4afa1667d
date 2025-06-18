@@ -16,6 +16,24 @@
       "message": "(whoops)",
       "revId": "748b53339f843b428d1756152bbdd0b4afa1667d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a157479_474090c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-06-18T17:10:30Z",
+      "side": 1,
+      "message": "This is the second or third bug with leaking these resources, not your fault!",
+      "parentUuid": "1b9a9510_d2a43330",
+      "revId": "748b53339f843b428d1756152bbdd0b4afa1667d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
