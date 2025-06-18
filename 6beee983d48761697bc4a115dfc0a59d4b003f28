@@ -46,6 +46,30 @@
       },
       "revId": "6beee983d48761697bc4a115dfc0a59d4b003f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547f2916_35104500",
+        "filename": "src/tests/test_utils/angle_test_instantiate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T15:42:51Z",
+      "side": 1,
+      "message": "Ok, I think the example you posted is actually fine. The problem really is in ANGLE_INSTANTIATE_TEST_ES2_AND_ES3 which ends up with `ANGLE_ALL_TEST_PLATFORMS_ES2,ANGLE_ALL_TEST_PLATFORMS_ES3` and a double comma.\n\nNo big deal, the commas can be fixed especially after you land all three CLs. I can take a stab at it after the fact.",
+      "parentUuid": "cf0f32f6_117dbddb",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 59
+      },
+      "revId": "6beee983d48761697bc4a115dfc0a59d4b003f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
