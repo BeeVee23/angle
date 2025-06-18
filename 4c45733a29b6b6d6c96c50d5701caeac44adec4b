@@ -34,6 +34,24 @@
       "parentUuid": "52ad7810_074c0319",
       "revId": "4c45733a29b6b6d6c96c50d5701caeac44adec4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2842154_e6cb714e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-18T15:47:15Z",
+      "side": 1,
+      "message": "\u003e That\u0027s because GL allows the driver to return a higher (compatible) version than what the application requested. \n\nYup.\n\nI actually have a fix for a bug in ANGLE\u0027s test setup code due to this:\n\n[EGLWindow: Query the Context version after creation](https://chromium-review.googlesource.com/c/angle/angle/+/6653853)\n\nWithout this, ANGLE assumes the returned version matches the requested version, and then tests changing their behavior based on the version fail.\n\n[`third_party/angle/src/tests/gl_tests/BlendFuncExtendedTest.cpp`](https://source.corp.google.com/h/chromium/chromium/src/+/main:third_party/angle/src/tests/gl_tests/BlendFuncExtendedTest.cpp;drc\u003daa94da0253a24f0f0cbdb7c1266c6da8e59a0629;l\u003d226)\n\n```\n    void testSetUp() override\n    {\n        EXTBlendFuncExtendedDrawTest::testSetUp();\n        if (getClientMajorVersion() \u003e 3 ||\n            (getClientMajorVersion() \u003d\u003d 3 \u0026\u0026 getClientMinorVersion() \u003e\u003d 1))\n        {\n            mIsES31OrNewer \u003d true;\n        }\n    }\n\n    virtual void checkOutputIndexQuery(const char *name, GLint expectedIndex)\n    {\n        GLint index \u003d glGetFragDataIndexEXT(mProgram, name);\n        EXPECT_EQ(expectedIndex, index);\n        if (mIsES31OrNewer)\n        {\n            index \u003d glGetProgramResourceLocationIndexEXT(mProgram, GL_PROGRAM_OUTPUT, name);\n            EXPECT_EQ(expectedIndex, index);\n        }\n        else\n        {\n            glGetProgramResourceLocationIndexEXT(mProgram, GL_PROGRAM_OUTPUT, name);\n            EXPECT_GL_ERROR(GL_INVALID_OPERATION);\n      \n```",
+      "parentUuid": "ba54fbd7_731b6a06",
+      "revId": "4c45733a29b6b6d6c96c50d5701caeac44adec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
