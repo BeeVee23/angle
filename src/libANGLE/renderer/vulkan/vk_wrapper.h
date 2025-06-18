@@ -22,6 +22,70 @@ enum class DescriptorSetIndex : uint32_t;
 
 namespace vk
 {
+// Hack: Synchronization Experiment.  Pessimize access masks.
+inline void vkCmdPipelineBarrierHACK(
+    VkCommandBuffer                             commandBuffer,
+    VkPipelineStageFlags                        srcStageMask,
+    VkPipelineStageFlags                        dstStageMask,
+    VkDependencyFlags                           dependencyFlags,
+    uint32_t                                    memoryBarrierCount,
+    const VkMemoryBarrier*                      pMemoryBarriers,
+    uint32_t                                    bufferMemoryBarrierCount,
+    const VkBufferMemoryBarrier*                pBufferMemoryBarriers,
+    uint32_t                                    imageMemoryBarrierCount,
+    const VkImageMemoryBarrier*                 pImageMemoryBarriers)
+{
+    const VkAccessFlags srcBitsToAdd = (srcStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT : 0;
+    const VkAccessFlags dstBitsToAdd = (dstStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT : 0;
+
+    for (uint32_t i = 0; i < memoryBarrierCount; ++i)
+    {
+        ((VkMemoryBarrier *)pMemoryBarriers)[i].srcAccessMask |= srcBitsToAdd;
+        ((VkMemoryBarrier *)pMemoryBarriers)[i].dstAccessMask |= dstBitsToAdd;
+    }
+    for (uint32_t i = 0; i < imageMemoryBarrierCount; ++i)
+    {
+        ((VkImageMemoryBarrier *)pImageMemoryBarriers)[i].srcAccessMask |= srcBitsToAdd;
+        ((VkImageMemoryBarrier *)pImageMemoryBarriers)[i].dstAccessMask |= dstBitsToAdd;
+    }
+    vkCmdPipelineBarrier(commandBuffer, srcStageMask, dstStageMask, dependencyFlags,
+            memoryBarrierCount, pMemoryBarriers, bufferMemoryBarrierCount, pBufferMemoryBarriers,
+            imageMemoryBarrierCount, pImageMemoryBarriers);
+}
+#define vkCmdPipelineBarrier vkCmdPipelineBarrierHACK
+
+inline void vkCmdWaitEventsHACK(
+    VkCommandBuffer                             commandBuffer,
+    uint32_t                                    eventCount,
+    const VkEvent*                              pEvents,
+    VkPipelineStageFlags                        srcStageMask,
+    VkPipelineStageFlags                        dstStageMask,
+    uint32_t                                    memoryBarrierCount,
+    const VkMemoryBarrier*                      pMemoryBarriers,
+    uint32_t                                    bufferMemoryBarrierCount,
+    const VkBufferMemoryBarrier*                pBufferMemoryBarriers,
+    uint32_t                                    imageMemoryBarrierCount,
+    const VkImageMemoryBarrier*                 pImageMemoryBarriers)
+{
+    const VkAccessFlags srcBitsToAdd = (srcStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT : 0;
+    const VkAccessFlags dstBitsToAdd = (dstStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT : 0;
+
+    for (uint32_t i = 0; i < memoryBarrierCount; ++i)
+    {
+        ((VkMemoryBarrier *)pMemoryBarriers)[i].srcAccessMask |= srcBitsToAdd;
+        ((VkMemoryBarrier *)pMemoryBarriers)[i].dstAccessMask |= dstBitsToAdd;
+    }
+    for (uint32_t i = 0; i < imageMemoryBarrierCount; ++i)
+    {
+        ((VkImageMemoryBarrier *)pImageMemoryBarriers)[i].srcAccessMask |= srcBitsToAdd;
+        ((VkImageMemoryBarrier *)pImageMemoryBarriers)[i].dstAccessMask |= dstBitsToAdd;
+    }
+    vkCmdWaitEvents(commandBuffer, eventCount, pEvents, srcStageMask, dstStageMask,
+        memoryBarrierCount, pMemoryBarriers, bufferMemoryBarrierCount, pBufferMemoryBarriers,
+        imageMemoryBarrierCount, pImageMemoryBarriers);
+}
+#define vkCmdWaitEvents vkCmdWaitEventsHACK
+
 // Helper macros that apply to all the wrapped object types.
 // Unimplemented handle types:
 // Instance
