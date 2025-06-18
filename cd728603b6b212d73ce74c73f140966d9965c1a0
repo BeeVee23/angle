@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb86340_2891f320",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7239,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-18T01:48:27Z",
+      "side": 1,
+      "message": "Given that we return early at line 7225 above:\n\n```\n    if (mSharedCacheKeys.size() \u003e\u003d kMaxSharedCacheKeyTracked)\n    {\n        return;\n    }\n```\n\nCan we ever reach this line?",
+      "revId": "cd728603b6b212d73ce74c73f140966d9965c1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
