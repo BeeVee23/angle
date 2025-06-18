@@ -45,6 +45,30 @@
       },
       "revId": "27834d169b92e151e282e64f24214b41861a1042",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e590a44_2277471a",
+        "filename": "src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1379689
+      },
+      "writtenOn": "2025-06-18T18:50:25Z",
+      "side": 1,
+      "message": "Drive-by: probably needs `hasExtension(\"EGL_KHR_platform_gbm\")` or `hasExtension(\"EGL_MESA_platform_gbm\")`, although `EGL_PLATFORM_GBM_KHR\u003d\u003dEGL_PLATFORM_GBM_MESA`, they\u0027re in different extensions.",
+      "parentUuid": "48d4bb25_1cb32286",
+      "range": {
+        "startLine": 425,
+        "startChar": 12,
+        "endLine": 425,
+        "endChar": 18
+      },
+      "revId": "27834d169b92e151e282e64f24214b41861a1042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
