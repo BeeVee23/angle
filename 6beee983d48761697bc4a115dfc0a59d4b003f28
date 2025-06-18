@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e19e7d2d_adce5170",
+        "filename": "src/tests/test_utils/angle_test_instantiate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T14:26:02Z",
+      "side": 1,
+      "message": "This doesn\u0027t work?\n\n```suggestion\n#if defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)\n#    define ANGLE_TEST_PLATFORMS_ES1_SYSTEM_EGL ES1_EGL(),\n#    define ANGLE_TEST_PLATFORMS_ES2_SYSTEM_EGL ES2_EGL(),\n#    define ANGLE_TEST_PLATFORMS_ES3_SYSTEM_EGL ES3_EGL(),\n#    define ANGLE_TEST_PLATFORMS_ES31_SYSTEM_EGL ES31_EGL(),\n#    define ANGLE_TEST_PLATFORMS_ES32_SYSTEM_EGL ES32_EGL(),\n```\n\nIf `ANGLE_TEST_ENABLE_ANGLE_EGL` is disabled, then we end up with:\n\n```\nconst PlatformParameters testName##params[] \u003d {ESx_EGL(),};\n```\n\nand the extra `,` is allowed!",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 59
+      },
+      "revId": "6beee983d48761697bc4a115dfc0a59d4b003f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
