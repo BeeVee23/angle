@@ -16,6 +16,24 @@
       "message": "I\u0027m not entirely convinced we want this change, since it will disable existing testing, like in `CopyTexImageTest.cpp`.\n\n```\nANGLE_INSTANTIATE_TEST_ES2_AND(\n    CopyTexImageTest,\n    ES2_D3D11_PRESENT_PATH_FAST(),\n    ES3_VULKAN(),\n    ES2_OPENGL().enable(Feature::EmulateCopyTexImage2D),\n    ES2_OPENGLES().enable(Feature::EmulateCopyTexImage2D),\n    ES2_OPENGL().enable(Feature::EmulateCopyTexImage2DFromRenderbuffers),\n    ES2_OPENGLES().enable(Feature::EmulateCopyTexImage2DFromRenderbuffers));\n```\n\nWith this change, there\u0027s no way for someone to know their test will not run against the system EGL if they add something like `ES3_VULKAN()` in the future. Nor is there any way for us to know we\u0027ve converted everything, aside from code inspection.\n\nOf course, this isn\u0027t the \"correct\" way to enable testing for a specific backend to begin with. Rather, they should have enabled ES3 testing for all backends, and then skipped on everything but Vulkan within the test itself. There\u0027s nothing enforcing this convention though, either compile-time or run-time.",
       "revId": "4c45733a29b6b6d6c96c50d5701caeac44adec4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba54fbd7_731b6a06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T14:46:06Z",
+      "side": 1,
+      "message": "I\u0027m not worried about this at all. FYI, we\u0027re actually doing redundant testing with ES2_AND_ES3 instantiations with the system driver. If the system driver supports ES3.2, then ES2_EGL(), ES3_EGL(), ES31_EGL() and ES32_EGL() _all_ behave the same and test on ES3.2.\n\nThat\u0027s because GL allows the driver to return a higher (compatible) version than what the application requested. The reason ES2_VULKAN() and ES3_VULKAN() are different in our tests is because of the EGL_ANGLE_create_context_backwards_compatible extension. Here\u0027s how we force ANGLE to pretend it only supports ES2 when ES2_VULKAN() is given: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/util/EGLWindow.cpp;l\u003d628;drc\u003d0d441edac50df04c502a436456949abdfb3cc144\n\nWhen ANGLE is the system driver, we never need to actually force the context version to stay low, so again the ES2 and ES3 configs are actually one and the same and there is no testing gap in your example.",
+      "parentUuid": "52ad7810_074c0319",
+      "revId": "4c45733a29b6b6d6c96c50d5701caeac44adec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
