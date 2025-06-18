@@ -51,6 +51,24 @@
       "parentUuid": "fbe2eba7_7e0ced2f",
       "revId": "190b33986a634dfdd91fbd43831def65bad01371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e92a7b_6631d2bb",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4048,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-18T13:35:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "68a0e831_b4dd5752",
+      "revId": "190b33986a634dfdd91fbd43831def65bad01371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
