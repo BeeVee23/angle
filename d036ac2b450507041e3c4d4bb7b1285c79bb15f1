@@ -33,6 +33,24 @@
       "message": "I suggest we add a small allow-list of traces which we build/run on asan. That bot is already very slow and we can probably improve our CQ time a lot by only building ~10 traces there.",
       "revId": "d036ac2b450507041e3c4d4bb7b1285c79bb15f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7b327c_175cf7c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-06-19T20:33:03Z",
+      "side": 1,
+      "message": "Yes, Cody did that with https://chromium-review.googlesource.com/c/angle/angle/+/6652311.\nProblem is these are slow on Android 32-bit ARM and Debug as well, Cody is looking into fixing that with compiler flags.",
+      "parentUuid": "06d41dc5_f27bf0da",
+      "revId": "d036ac2b450507041e3c4d4bb7b1285c79bb15f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
