@@ -222,6 +222,24 @@
       "parentUuid": "2d660119_f93a0b9d",
       "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05021ee0_9b9078ab",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 5951,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-19T16:36:19Z",
+      "side": 1,
+      "message": "\u003e If UBOs only change offset, but other resources also change, then we process an offset change once, then redo the whole descriptor set\n\nhow about i move `DIRTY_BIT_UNIFORM_BUFFER_BINDINGS` after `DIRTY_BIT_SHADER_STORAGE_BUFFER_BINDING` and `DIRTY_BIT_ATOMIC_COUNTER_BUFFER_BINDING` so uniform is processed later, this way i can reset uniform dirty bit when either storage or atomic counter dirty bit is set?\n\n\u003e It\u0027s a regression test to make sure we don\u0027t break your correct code\n\nok, will add this test",
+      "parentUuid": "4e0007c1_e53095b4",
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
