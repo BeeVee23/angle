@@ -1147,6 +1147,12 @@ angle::Result ContextWgpu::endRenderPass(webgpu::RenderPassClosureReason closure
         const char *reasonText = kRenderPassClosureReason[closureReason];
         ASSERT(reasonText);
 
+        for (ProgramExecutableWgpu *program : mUnfinalizedPrograms)
+        {
+            ANGLE_TRY(program->finalizeUniformBuffers(this));
+        }
+        mUnfinalizedPrograms.clear();
+
         if (mCommandBuffer.hasCommands())
         {
             ANGLE_WGPU_SCOPED_DEBUG_TRY(this,
@@ -1495,15 +1501,22 @@ angle::Result ContextWgpu::handleDirtyBindGroups(DirtyBits::Iterator *dirtyBitsI
 {
     ProgramExecutableWgpu *executableWgpu = webgpu::GetImpl(mState.getProgramExecutable());
     webgpu::BindGroupHandle defaultUniformBindGroup;
-    ANGLE_TRY(executableWgpu->updateUniformsAndGetBindGroup(this, &defaultUniformBindGroup));
-    mCommandBuffer.setBindGroup(sh::kDefaultUniformBlockBindGroup, defaultUniformBindGroup);
+    webgpu::DynamicOffsets defaultUniformDynamicOffsets;
+    ANGLE_TRY(executableWgpu->updateUniformsAndGetBindGroup(this, &defaultUniformBindGroup,
+                                                            &defaultUniformDynamicOffsets));
+    mCommandBuffer.setBindGroup(sh::kDefaultUniformBlockBindGroup, defaultUniformBindGroup,
+                                defaultUniformDynamicOffsets);
 
     webgpu::BindGroupHandle samplerAndTextureBindGroup;
     ANGLE_TRY(executableWgpu->getSamplerAndTextureBindGroup(this, &samplerAndTextureBindGroup));
-    mCommandBuffer.setBindGroup(sh::kTextureAndSamplerBindGroup, samplerAndTextureBindGroup);
+    mCommandBuffer.setBindGroup(sh::kTextureAndSamplerBindGroup, samplerAndTextureBindGroup,
+                                webgpu::DynamicOffsets());
 
     // Creating the driver uniform bind group is handled by handleDirtyDriverUniforms().
-    mCommandBuffer.setBindGroup(sh::kDriverUniformBindGroup, mDriverUniformsBindGroup);
+    mCommandBuffer.setBindGroup(sh::kDriverUniformBindGroup, mDriverUniformsBindGroup,
+                                webgpu::DynamicOffsets());
+
+    mUnfinalizedPrograms.insert(executableWgpu);
 
     return angle::Result::Continue;
 }

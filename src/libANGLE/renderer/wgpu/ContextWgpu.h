@@ -422,6 +422,7 @@ class ContextWgpu : public ContextImpl
     webgpu::CommandEncoderHandle mCurrentCommandEncoder;
     webgpu::RenderPassEncoderHandle mCurrentRenderPass;
 
+    std::set<ProgramExecutableWgpu *> mUnfinalizedPrograms;
     webgpu::CommandBuffer mCommandBuffer;
 
     webgpu::RenderPipelineDesc mRenderPipelineDesc;
