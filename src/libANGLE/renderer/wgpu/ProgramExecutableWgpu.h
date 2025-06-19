@@ -12,7 +12,9 @@
 #include "libANGLE/ProgramExecutable.h"
 #include "libANGLE/renderer/ProgramExecutableImpl.h"
 #include "libANGLE/renderer/renderer_utils.h"
+#include "libANGLE/renderer/wgpu/wgpu_helpers.h"
 #include "libANGLE/renderer/wgpu/wgpu_pipeline_state.h"
+#include "libANGLE/renderer/wgpu/wgpu_utils.h"
 
 #include <webgpu/webgpu.h>
 
@@ -32,7 +34,8 @@ class ProgramExecutableWgpu : public ProgramExecutableImpl
     void destroy(const gl::Context *context) override;
 
     angle::Result updateUniformsAndGetBindGroup(ContextWgpu *context,
-                                                webgpu::BindGroupHandle *outBindGroup);
+                                                webgpu::BindGroupHandle *outBindGroup,
+                                                webgpu::DynamicOffsets *outDynamicOffsets);
     angle::Result getSamplerAndTextureBindGroup(ContextWgpu *contextWgpu,
                                                 webgpu::BindGroupHandle *outBindGroup);
 
@@ -45,6 +48,7 @@ class ProgramExecutableWgpu : public ProgramExecutableImpl
 
     void markDefaultUniformsDirty();
     bool checkDirtyUniforms() { return mDefaultUniformBlocksDirty.any(); }
+    angle::Result finalizeUniformBuffers(ContextWgpu *context);
     void markSamplerBindingsDirty() { mSamplerBindingsDirty = true; }
     bool hasDirtySamplerBindings() { return mSamplerBindingsDirty; }
 
@@ -126,6 +130,8 @@ class ProgramExecutableWgpu : public ProgramExecutableImpl
     // Holds the binding group layout for the default bind group.
     webgpu::BindGroupLayoutHandle mDefaultBindGroupLayout;
     // Holds the most recent BindGroup. Note there may be others in the command buffer.
+    webgpu::BufferHelper mCurrentDefaultUniformBuffer;
+    uint32_t mCurrentDefaultUniformBufferOffset = 0;
     webgpu::BindGroupHandle mDefaultBindGroup;
 
     // Holds layout info for basic GL uniforms, which needs to be laid out in a buffer for WGSL
