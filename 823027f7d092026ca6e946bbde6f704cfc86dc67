@@ -16,6 +16,23 @@
       "message": "`ImageTest.Source3DTargetRenderbuffer/ES2_WebGPU` failure must be unrelated since this CL doesn\u0027t change the code that is compiled until Dawn rolls. Looks like those tests are flaky on other CLs too.",
       "revId": "823027f7d092026ca6e946bbde6f704cfc86dc67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ecf895_b92df8c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-06-19T15:14:37Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "823027f7d092026ca6e946bbde6f704cfc86dc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
