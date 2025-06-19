@@ -70,11 +70,16 @@ void CommandBuffer::drawIndexed(uint32_t indexCount,
     drawIndexedCommand->firstInstance      = firstInstance;
 }
 
-void CommandBuffer::setBindGroup(uint32_t groupIndex, BindGroupHandle bindGroup)
+void CommandBuffer::setBindGroup(uint32_t groupIndex,
+                                 BindGroupHandle bindGroup,
+                                 const DynamicOffsets &dynamicOffsets)
 {
     SetBindGroupCommand *setBindGroupCommand = initCommand<CommandID::SetBindGroup>();
     setBindGroupCommand->groupIndex          = groupIndex;
     setBindGroupCommand->bindGroup = GetReferencedObject(mState.referencedBindGroups, bindGroup);
+    setBindGroupCommand->dynamicOffsetCount = static_cast<uint32_t>(dynamicOffsets.size());
+    std::copy(dynamicOffsets.begin(), dynamicOffsets.end(),
+              std::begin(setBindGroupCommand->dynamicOffsets));
 }
 
 void CommandBuffer::setBlendConstant(float r, float g, float b, float a)
@@ -206,9 +211,10 @@ void CommandBuffer::recordCommands(const DawnProcTable *wgpu, RenderPassEncoderH
                 {
                     const SetBindGroupCommand &setBindGroupCommand =
                         GetCommandAndIterate<CommandID::SetBindGroup>(&currentCommand);
-                    wgpu->renderPassEncoderSetBindGroup(encoder.get(),
-                                                        setBindGroupCommand.groupIndex,
-                                                        setBindGroupCommand.bindGroup, 0, nullptr);
+                    wgpu->renderPassEncoderSetBindGroup(
+                        encoder.get(), setBindGroupCommand.groupIndex,
+                        setBindGroupCommand.bindGroup, setBindGroupCommand.dynamicOffsetCount,
+                        setBindGroupCommand.dynamicOffsets);
                     break;
                 }
 
