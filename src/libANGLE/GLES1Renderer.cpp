@@ -145,10 +145,15 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,
         }
     }
 
+    // Check if zero texture is currently bound to draw, then do not try to update the vertex
+    // attribute array in case of zero texture.
+    const bool isNonZeroTextureBound = !context->isZeroTextureBound(TextureType::_2D) ||
+                                       !context->isZeroTextureBound(TextureType::CubeMap);
+
     // If texture has been disabled on the active sampler, texture coordinate data should not be
     // used. However, according to the spec, a rasterized fragment is passed on unaltered to the
     // next stage.
-    if (gles1State->isDirty(GLES1State::DIRTY_GLES1_TEXTURE_UNIT_ENABLE))
+    if (gles1State->isDirty(GLES1State::DIRTY_GLES1_TEXTURE_UNIT_ENABLE) && isNonZeroTextureBound)
     {
         unsigned int clientActiveTexture = gles1State->getClientTextureUnit();
         bool isTextureEnabled =
