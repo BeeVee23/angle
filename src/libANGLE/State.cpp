@@ -2604,6 +2604,13 @@ ANGLE_INLINE void State::setActiveTextureDirty(size_t textureIndex, Texture *tex
         return;
     }
 
+    // State::setActiveTextureDirty is a common code path for all GLES versions
+    // including GLES1, make sure to set GLES1 dirty bit when necessary.
+    if (isGLES1())
+    {
+        getMutableGLES1State()->setTextureEnabled(getActiveSampler(), TextureType::_2D, true);
+    }
+
     if (texture->hasAnyDirtyBit())
     {
         setTextureDirty(textureIndex);
