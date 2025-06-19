@@ -622,7 +622,7 @@ angle::Result CLCommandQueueVk::enqueueMapBuffer(const cl::Buffer &buffer,
 }
 
 angle::Result CLCommandQueueVk::copyImageToFromBuffer(CLImageVk &imageVk,
-                                                      vk::BufferHelper &buffer,
+                                                      CLBufferVk &buffer,
                                                       VkBufferImageCopy copyRegion,
                                                       ImageBufferCopyDirection direction)
 {
@@ -634,14 +634,14 @@ angle::Result CLCommandQueueVk::copyImageToFromBuffer(CLImageVk &imageVk,
     if (direction == ImageBufferCopyDirection::ToBuffer)
     {
         resources.onImageTransferRead(aspectFlags, &imageVk.getImage());
-        resources.onBufferTransferWrite(&buffer);
+        resources.onBufferTransferWrite(&buffer.getBuffer());
     }
     else
     {
         resources.onImageTransferWrite(gl::LevelIndex(0), 1, 0,
                                        static_cast<uint32_t>(imageVk.getArraySize()), aspectFlags,
                                        &imageVk.getImage());
-        resources.onBufferTransferRead(&buffer);
+        resources.onBufferTransferRead(&buffer.getBuffer());
     }
     ANGLE_TRY(getCommandBuffer(resources, &commandBuffer));
 
@@ -657,9 +657,9 @@ angle::Result CLCommandQueueVk::copyImageToFromBuffer(CLImageVk &imageVk,
     memBarrier.dstAccessMask   = VK_ACCESS_MEMORY_READ_BIT;
     if (direction == ImageBufferCopyDirection::ToBuffer)
     {
-        commandBuffer->copyImageToBuffer(imageVk.getImage().getImage(),
-                                         imageVk.getImage().getCurrentLayout(renderer),
-                                         buffer.getBuffer().getHandle(), 1, &copyRegion);
+        commandBuffer->copyImageToBuffer(
+            imageVk.getImage().getImage(), imageVk.getImage().getCurrentLayout(renderer),
+            buffer.getBuffer().getBuffer().getHandle(), 1, &copyRegion);
 
         mComputePassCommands->getCommandBuffer().pipelineBarrier(
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_HOST_BIT, 0, 1, &memBarrier, 0,
@@ -668,7 +668,7 @@ angle::Result CLCommandQueueVk::copyImageToFromBuffer(CLImageVk &imageVk,
     else
     {
         commandBuffer->copyBufferToImage(
-            buffer.getBuffer().getHandle(), imageVk.getImage().getImage(),
+            buffer.getBuffer().getBuffer().getHandle(), imageVk.getImage().getImage(),
             imageVk.getImage().getCurrentLayout(renderer), 1, &copyRegion);
 
         mComputePassCommands->getCommandBuffer().pipelineBarrier(
@@ -896,8 +896,7 @@ angle::Result CLCommandQueueVk::addToHostTransferList(CLImageVk *srcImage,
     VkBufferImageCopy copyRegion = CalculateBufferImageCopyRegion(
         0, (uint32_t)transferConfig.getRowPitch(), (uint32_t)transferConfig.getSlicePitch(),
         transferConfig.getOrigin(), transferConfig.getRegion(), srcImage);
-    ANGLE_TRY(copyImageToFromBuffer(*srcImage, transferBufferHandleVk.getBuffer(), copyRegion,
-                                    direction));
+    ANGLE_TRY(copyImageToFromBuffer(*srcImage, transferBufferHandleVk, copyRegion, direction));
 
     return angle::Result::Continue;
 }
@@ -1060,8 +1059,8 @@ angle::Result CLCommandQueueVk::enqueueFillImage(const cl::Image &image,
 
     imageVk.packPixels(fillColor, &packedColor);
 
-    vk::BufferHelper *stagingBuffer = nullptr;
-    ANGLE_TRY(imageVk.getOrCreateStagingBuffer(&stagingBuffer));
+    CLBufferVk *stagingBuffer = imageVk.getOrCreateStagingBuffer();
+    ANGLE_CL_IMPL_TRY_ERROR(stagingBuffer != nullptr, CL_OUT_OF_HOST_MEMORY);
 
     VkBufferImageCopy copyRegion =
         CalculateBufferImageCopyRegion(0, 0, 0, cl::kOffsetZero, extent, &imageVk);
@@ -1097,7 +1096,7 @@ angle::Result CLCommandQueueVk::enqueueCopyImageToBuffer(const cl::Image &srcIma
     CLBufferVk &dstBufferVk = dstBuffer.getImpl<CLBufferVk>();
     VkBufferImageCopy copyRegion =
         CalculateBufferImageCopyRegion(dstOffset, 0, 0, srcOrigin, region, &srcImageVk);
-    ANGLE_TRY(copyImageToFromBuffer(srcImageVk, dstBufferVk.getBuffer(), copyRegion,
+    ANGLE_TRY(copyImageToFromBuffer(srcImageVk, dstBufferVk, copyRegion,
                                     ImageBufferCopyDirection::ToBuffer));
 
     ANGLE_TRY(postEnqueueOps(event));
@@ -1122,7 +1121,7 @@ angle::Result CLCommandQueueVk::enqueueCopyBufferToImage(const cl::Buffer &srcBu
     CLImageVk &dstImageVk   = dstImage.getImpl<CLImageVk>();
     VkBufferImageCopy copyRegion =
         CalculateBufferImageCopyRegion(srcOffset, 0, 0, dstOrigin, region, &dstImageVk);
-    ANGLE_TRY(copyImageToFromBuffer(dstImageVk, srcBufferVk.getBuffer(), copyRegion,
+    ANGLE_TRY(copyImageToFromBuffer(dstImageVk, srcBufferVk, copyRegion,
                                     ImageBufferCopyDirection::ToImage));
 
     ANGLE_TRY(postEnqueueOps(event));
@@ -1157,8 +1156,8 @@ angle::Result CLCommandQueueVk::enqueueMapImage(const cl::Image &image,
     mComputePassCommands->imageRead(mContext, imageVk->getImage().getAspectFlags(),
                                     vk::ImageAccess::TransferSrc, &imageVk->getImage());
 
-    vk::BufferHelper *stagingBuffer = nullptr;
-    ANGLE_TRY(imageVk->getOrCreateStagingBuffer(&stagingBuffer));
+    CLBufferVk *stagingBuffer = imageVk->getOrCreateStagingBuffer();
+    ANGLE_CL_IMPL_TRY_ERROR(stagingBuffer != nullptr, CL_OUT_OF_HOST_MEMORY);
 
     VkBufferImageCopy copyRegion =
         CalculateBufferImageCopyRegion(0, 0, 0, cl::kOffsetZero, extent, imageVk);
@@ -1242,9 +1241,9 @@ angle::Result CLCommandQueueVk::enqueueUnmapMemObject(const cl::Memory &memory,
             uint8_t *mapPointer = static_cast<uint8_t *>(memory.getHostPtr());
             ANGLE_TRY(imageVk.copyStagingFrom(mapPointer, 0, imageVk.getSize()));
         }
-        cl::Extents extent              = imageVk.getImageExtent();
-        vk::BufferHelper *stagingBuffer = nullptr;
-        ANGLE_TRY(imageVk.getOrCreateStagingBuffer(&stagingBuffer));
+        cl::Extents extent        = imageVk.getImageExtent();
+        CLBufferVk *stagingBuffer = imageVk.getOrCreateStagingBuffer();
+        ANGLE_CL_IMPL_TRY_ERROR(stagingBuffer != nullptr, CL_OUT_OF_HOST_MEMORY);
 
         VkBufferImageCopy copyRegion =
             CalculateBufferImageCopyRegion(0, 0, 0, cl::kOffsetZero, extent, &imageVk);

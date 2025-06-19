@@ -12,6 +12,7 @@
 
 #include "common/log_utils.h"
 
+#include <cstddef>
 #include "libANGLE/renderer/vulkan/CLContextVk.h"
 #include "libANGLE/renderer/vulkan/CLMemoryVk.h"
 #include "libANGLE/renderer/vulkan/vk_cl_utils.h"
@@ -612,26 +613,15 @@ VkImageType CLImageVk::getVkImageType(const cl::ImageDescriptor &desc)
     return imageType;
 }
 
-angle::Result CLImageVk::getOrCreateStagingBuffer(vk::BufferHelper **stagingBufferOut)
+CLBufferVk *CLImageVk::getOrCreateStagingBuffer()
 {
-    if (!mStagingBuffer.valid())
+    if (!cl::Buffer::IsValid(mStagingBuffer))
     {
-        const VkBufferCreateInfo createInfo = {VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,
-                                               nullptr,
-                                               0,
-                                               getSize(),
-                                               getVkUsageFlags(),
-                                               VK_SHARING_MODE_EXCLUSIVE,
-                                               0,
-                                               nullptr};
-        if (IsError(mStagingBuffer.init(mContext, createInfo, getVkMemPropertyFlags())))
-        {
-            ANGLE_CL_RETURN_ERROR(CL_OUT_OF_RESOURCES);
-        }
+        mStagingBuffer = cl::Buffer::Cast(mContext->getFrontendObject().createBuffer(
+            nullptr, cl::MemFlags(CL_MEM_READ_WRITE), getSize(), nullptr));
+        ASSERT(cl::Buffer::IsValid(mStagingBuffer));
     }
-    *stagingBufferOut = &mStagingBuffer;
-
-    return angle::Result::Continue;
+    return &mStagingBuffer->getImpl<CLBufferVk>();
 }
 
 angle::Result CLImageVk::copyStagingFrom(void *ptr, size_t offset, size_t size)
@@ -704,6 +694,7 @@ CLImageVk::CLImageVk(const cl::Image &image)
     : CLMemoryVk(image),
       mExtent(cl::GetExtentFromDescriptor(image.getDescriptor())),
       mAngleFormat(CLImageFormatToAngleFormat(image.getFormat())),
+      mStagingBuffer(nullptr),
       mImageViewType(cl_vk::GetImageViewType(image.getDescriptor().type))
 {
     if (image.getParent())
@@ -726,9 +717,9 @@ CLImageVk::~CLImageVk()
 
     mImage.destroy(mRenderer);
     mImageView.destroy(mContext->getDevice());
-    if (mStagingBuffer.valid())
+    if (cl::Memory::IsValid(mStagingBuffer) && mStagingBuffer->release())
     {
-        mStagingBuffer.destroy(mRenderer);
+        delete mStagingBuffer;
     }
 }
 
@@ -791,9 +782,8 @@ angle::Result CLImageVk::create(void *hostPtr)
             ImageCopyWith::Buffer);
 
         // copy over the hostptr bits here to image in a one-off copy cmd
-        vk::BufferHelper *stagingBuffer = nullptr;
-        ANGLE_TRY(getOrCreateStagingBuffer(&stagingBuffer));
-        ANGLE_CL_IMPL_TRY_ERROR(mImage.copyToBufferOneOff(mContext, stagingBuffer, copyRegion),
+        ANGLE_CL_IMPL_TRY_ERROR(mImage.copyToBufferOneOff(
+                                    mContext, &getOrCreateStagingBuffer()->getBuffer(), copyRegion),
                                 CL_OUT_OF_RESOURCES);
     }
 
@@ -1096,9 +1086,9 @@ angle::Result CLImageVk::mapBufferHelper(uint8_t *&ptrOut)
         {
             return mapParentBufferHelper(ptrOut);
         }
-        vk::BufferHelper *stagingBuffer = nullptr;
-        ANGLE_TRY(getOrCreateStagingBuffer(&stagingBuffer));
-        ANGLE_TRY(stagingBuffer->map(mContext, &mMappedMemory));
+
+        CLBufferVk *stagingBuffer = getOrCreateStagingBuffer();
+        ANGLE_TRY(stagingBuffer->mapBufferHelper(mMappedMemory));
     }
     ASSERT(mMappedMemory);
     ptrOut = mMappedMemory;
@@ -1133,8 +1123,10 @@ void CLImageVk::unmapBufferHelper()
         getParent<CLImageVk>()->unmapBufferHelper();
         return;
     }
-    ASSERT(mStagingBuffer.valid());
-    mStagingBuffer.unmap(mContext->getRenderer());
+    ASSERT(cl::Buffer::IsValid(mStagingBuffer));
+    CLBufferVk *stagingBuffer = getOrCreateStagingBuffer();
+    stagingBuffer->unmapBufferHelper();
+
     mMappedMemory = nullptr;
 }
 

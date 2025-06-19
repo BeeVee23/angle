@@ -455,7 +455,7 @@ class CLCommandQueueVk : public CLCommandQueueImpl
 
     angle::Result processPrintfBuffer();
     angle::Result copyImageToFromBuffer(CLImageVk &imageVk,
-                                        vk::BufferHelper &buffer,
+                                        CLBufferVk &buffer,
                                         VkBufferImageCopy copyRegion,
                                         ImageBufferCopyDirection writeToBuffer);
 
