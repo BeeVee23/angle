@@ -35,8 +35,8 @@ inline void vkCmdPipelineBarrierHACK(
     uint32_t                                    imageMemoryBarrierCount,
     const VkImageMemoryBarrier*                 pImageMemoryBarriers)
 {
-    const VkAccessFlags srcBitsToAdd = (srcStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT : 0;
-    const VkAccessFlags dstBitsToAdd = (dstStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT : 0;
+    const VkAccessFlags srcBitsToAdd = (srcStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? 0x8000'0000 : 0;
+    const VkAccessFlags dstBitsToAdd = (dstStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? 0x8000'0000 : 0;
 
     for (uint32_t i = 0; i < memoryBarrierCount; ++i)
     {
@@ -67,8 +67,8 @@ inline void vkCmdWaitEventsHACK(
     uint32_t                                    imageMemoryBarrierCount,
     const VkImageMemoryBarrier*                 pImageMemoryBarriers)
 {
-    const VkAccessFlags srcBitsToAdd = (srcStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT : 0;
-    const VkAccessFlags dstBitsToAdd = (dstStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT : 0;
+    const VkAccessFlags srcBitsToAdd = (srcStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? 0x8000'0000 : 0;
+    const VkAccessFlags dstBitsToAdd = (dstStageMask & ~VK_PIPELINE_STAGE_HOST_BIT) != 0 ? 0x8000'0000 : 0;
 
     for (uint32_t i = 0; i < memoryBarrierCount; ++i)
     {
