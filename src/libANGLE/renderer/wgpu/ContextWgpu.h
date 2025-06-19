@@ -24,6 +24,11 @@
 namespace rx
 {
 
+namespace webgpu
+{
+class BufferHelper;
+}
+
 class ContextWgpu : public ContextImpl
 {
   private:
@@ -418,6 +423,7 @@ class ContextWgpu : public ContextImpl
     webgpu::CommandEncoderHandle mCurrentCommandEncoder;
     webgpu::RenderPassEncoderHandle mCurrentRenderPass;
 
+    std::set<std::shared_ptr<webgpu::BufferHelper>> mBuffersToUnmapBeforeSubmit;
     webgpu::CommandBuffer mCommandBuffer;
 
     webgpu::RenderPipelineDesc mRenderPipelineDesc;

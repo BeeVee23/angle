@@ -93,6 +93,7 @@ ContextWgpu::~ContextWgpu() {}
 void ContextWgpu::onDestroy(const gl::Context *context)
 {
     mImageLoadContext = {};
+    mBuffersToUnmapBeforeSubmit.clear();
 }
 
 angle::Result ContextWgpu::initialize(const angle::ImageLoadContext &imageLoadContext)
@@ -153,6 +154,15 @@ angle::Result ContextWgpu::flush(webgpu::RenderPassClosureReason closureReason)
         webgpu::CommandBufferHandle commandBuffer = webgpu::CommandBufferHandle::Acquire(
             wgpu, wgpu->commandEncoderFinish(mCurrentCommandEncoder.get(), nullptr));
         mCurrentCommandEncoder            = nullptr;
+
+        for (auto buffer : mBuffersToUnmapBeforeSubmit)
+        {
+            if (buffer->getMappedState())
+            {
+                ANGLE_TRY(buffer->unmap());
+            }
+        }
+        mBuffersToUnmapBeforeSubmit.clear();
 
         wgpu->queueSubmit(getQueue().get(), 1, &commandBuffer.get());
     }
@@ -1474,15 +1484,26 @@ angle::Result ContextWgpu::handleDirtyBindGroups(DirtyBits::Iterator *dirtyBitsI
 {
     ProgramExecutableWgpu *executableWgpu = webgpu::GetImpl(mState.getProgramExecutable());
     webgpu::BindGroupHandle defaultUniformBindGroup;
-    ANGLE_TRY(executableWgpu->updateUniformsAndGetBindGroup(this, &defaultUniformBindGroup));
-    mCommandBuffer.setBindGroup(sh::kDefaultUniformBlockBindGroup, defaultUniformBindGroup);
+    webgpu::DynamicOffsets defaultUniformDynamicOffsets;
+    std::shared_ptr<webgpu::BufferHelper> uniformBuffer;
+    ANGLE_TRY(executableWgpu->updateUniformsAndGetBindGroup(
+        this, &defaultUniformBindGroup, &defaultUniformDynamicOffsets, &uniformBuffer));
+    mCommandBuffer.setBindGroup(sh::kDefaultUniformBlockBindGroup, defaultUniformBindGroup,
+                                defaultUniformDynamicOffsets);
+
+    if (uniformBuffer)
+    {
+        mBuffersToUnmapBeforeSubmit.insert(uniformBuffer);
+    }
 
     webgpu::BindGroupHandle samplerAndTextureBindGroup;
     ANGLE_TRY(executableWgpu->getSamplerAndTextureBindGroup(this, &samplerAndTextureBindGroup));
-    mCommandBuffer.setBindGroup(sh::kTextureAndSamplerBindGroup, samplerAndTextureBindGroup);
+    mCommandBuffer.setBindGroup(sh::kTextureAndSamplerBindGroup, samplerAndTextureBindGroup,
+                                webgpu::DynamicOffsets());
 
     // Creating the driver uniform bind group is handled by handleDirtyDriverUniforms().
-    mCommandBuffer.setBindGroup(sh::kDriverUniformBindGroup, mDriverUniformsBindGroup);
+    mCommandBuffer.setBindGroup(sh::kDriverUniformBindGroup, mDriverUniformsBindGroup,
+                                webgpu::DynamicOffsets());
 
     return angle::Result::Continue;
 }
