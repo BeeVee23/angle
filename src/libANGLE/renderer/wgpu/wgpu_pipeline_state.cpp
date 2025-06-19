@@ -55,6 +55,9 @@ RenderPipelineDesc::RenderPipelineDesc()
 {
     (void)mPad0;
     memset(this, 0, sizeof(RenderPipelineDesc));
+
+    // Match GL's default state in case these states are never changed in GL.
+    mDepthStencilState.depthWriteEnabled = true;
 }
 
 RenderPipelineDesc::~RenderPipelineDesc() = default;
@@ -212,6 +215,16 @@ bool RenderPipelineDesc::setDepthStencilAttachmentFormat(WGPUTextureFormat forma
     }
 
     SetBitField(mDepthStencilState.format, format);
+    return true;
+}
+
+bool RenderPipelineDesc::setDepthWriteEnabled(bool depthWrite)
+{
+    if (mDepthStencilState.depthWriteEnabled != depthWrite)
+    {
+        return false;
+    }
+    SetBitField(mDepthStencilState.depthWriteEnabled, depthWrite);
     return true;
 }
 
