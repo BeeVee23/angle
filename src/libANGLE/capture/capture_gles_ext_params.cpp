@@ -405,80 +405,80 @@ void CaptureDrawRangeElementsBaseVertexOES_indices(const State &glState,
     UNIMPLEMENTED();
 }
 
-void CaptureMultiDrawArraysANGLE_firsts(const State &glState,
-                                        bool isCallValid,
-                                        PrimitiveMode modePacked,
-                                        const GLint *firsts,
-                                        const GLsizei *counts,
-                                        GLsizei drawcount,
-                                        ParamCapture *paramCapture)
+void CaptureMultiDrawArraysANGLE_first(const State &glState,
+                                       bool isCallValid,
+                                       PrimitiveMode modePacked,
+                                       const GLint *first,
+                                       const GLsizei *count,
+                                       GLsizei drawcount,
+                                       ParamCapture *paramCapture)
 {
-    UNIMPLEMENTED();
+    CaptureArray(first, drawcount, paramCapture);
 }
 
-void CaptureMultiDrawArraysANGLE_counts(const State &glState,
-                                        bool isCallValid,
-                                        PrimitiveMode modePacked,
-                                        const GLint *firsts,
-                                        const GLsizei *counts,
-                                        GLsizei drawcount,
-                                        ParamCapture *paramCapture)
+void CaptureMultiDrawArraysANGLE_count(const State &glState,
+                                       bool isCallValid,
+                                       PrimitiveMode modePacked,
+                                       const GLint *first,
+                                       const GLsizei *count,
+                                       GLsizei drawcount,
+                                       ParamCapture *paramCapture)
 {
-    UNIMPLEMENTED();
+    CaptureArray(count, drawcount, paramCapture);
 }
 
-void CaptureMultiDrawArraysInstancedANGLE_firsts(const State &glState,
-                                                 bool isCallValid,
-                                                 PrimitiveMode modePacked,
-                                                 const GLint *firsts,
-                                                 const GLsizei *counts,
-                                                 const GLsizei *instanceCounts,
-                                                 GLsizei drawcount,
-                                                 ParamCapture *paramCapture)
+void CaptureMultiDrawArraysInstancedANGLE_first(const State &glState,
+                                                bool isCallValid,
+                                                PrimitiveMode modePacked,
+                                                const GLint *first,
+                                                const GLsizei *count,
+                                                const GLsizei *instancecount,
+                                                GLsizei drawcount,
+                                                ParamCapture *paramCapture)
 {
-    UNIMPLEMENTED();
+    CaptureArray(first, drawcount, paramCapture);
 }
 
-void CaptureMultiDrawArraysInstancedANGLE_counts(const State &glState,
-                                                 bool isCallValid,
-                                                 PrimitiveMode modePacked,
-                                                 const GLint *firsts,
-                                                 const GLsizei *counts,
-                                                 const GLsizei *instanceCounts,
-                                                 GLsizei drawcount,
-                                                 ParamCapture *paramCapture)
+void CaptureMultiDrawArraysInstancedANGLE_count(const State &glState,
+                                                bool isCallValid,
+                                                PrimitiveMode modePacked,
+                                                const GLint *first,
+                                                const GLsizei *count,
+                                                const GLsizei *instancecount,
+                                                GLsizei drawcount,
+                                                ParamCapture *paramCapture)
 {
-    UNIMPLEMENTED();
+    CaptureArray(count, drawcount, paramCapture);
 }
 
-void CaptureMultiDrawArraysInstancedANGLE_instanceCounts(const State &glState,
-                                                         bool isCallValid,
-                                                         PrimitiveMode modePacked,
-                                                         const GLint *firsts,
-                                                         const GLsizei *counts,
-                                                         const GLsizei *instanceCounts,
-                                                         GLsizei drawcount,
-                                                         ParamCapture *paramCapture)
+void CaptureMultiDrawArraysInstancedANGLE_instancecount(const State &glState,
+                                                        bool isCallValid,
+                                                        PrimitiveMode modePacked,
+                                                        const GLint *first,
+                                                        const GLsizei *count,
+                                                        const GLsizei *instancecount,
+                                                        GLsizei drawcount,
+                                                        ParamCapture *paramCapture)
 {
-    UNIMPLEMENTED();
+    CaptureArray(instancecount, drawcount, paramCapture);
 }
 
-void CaptureMultiDrawElementsANGLE_counts(const State &glState,
-                                          bool isCallValid,
-                                          PrimitiveMode modePacked,
-                                          const GLsizei *counts,
-                                          DrawElementsType typePacked,
-                                          const GLvoid *const *indices,
-                                          GLsizei drawcount,
-                                          ParamCapture *paramCapture)
+void CaptureMultiDrawElementsANGLE_count(const State &glState,
+                                         bool isCallValid,
+                                         PrimitiveMode modePacked,
+                                         const GLsizei *count,
+                                         DrawElementsType typePacked,
+                                         const GLvoid *const *indices,
+                                         GLsizei drawcount,
+                                         ParamCapture *paramCapture)
 {
-    CaptureArray(counts, drawcount, paramCapture);
+    CaptureArray(count, drawcount, paramCapture);
 }
 
 void CaptureMultiDrawElementsANGLE_indices(const State &glState,
                                            bool isCallValid,
                                            PrimitiveMode modePacked,
-                                           const GLsizei *counts,
+                                           const GLsizei *count,
                                            DrawElementsType typePacked,
                                            const GLvoid *const *indices,
                                            GLsizei drawcount,
@@ -487,43 +487,43 @@ void CaptureMultiDrawElementsANGLE_indices(const State &glState,
     CaptureArray(indices, drawcount, paramCapture);
 }
 
-void CaptureMultiDrawElementsInstancedANGLE_counts(const State &glState,
-                                                   bool isCallValid,
-                                                   PrimitiveMode modePacked,
-                                                   const GLsizei *counts,
-                                                   DrawElementsType typePacked,
-                                                   const GLvoid *const *indices,
-                                                   const GLsizei *instanceCounts,
-                                                   GLsizei drawcount,
-                                                   ParamCapture *paramCapture)
+void CaptureMultiDrawElementsInstancedANGLE_count(const State &glState,
+                                                  bool isCallValid,
+                                                  PrimitiveMode modePacked,
+                                                  const GLsizei *count,
+                                                  DrawElementsType typePacked,
+                                                  const GLvoid *const *indices,
+                                                  const GLsizei *instancecount,
+                                                  GLsizei drawcount,
+                                                  ParamCapture *paramCapture)
 {
-    UNIMPLEMENTED();
+    CaptureArray(count, drawcount, paramCapture);
 }
 
 void CaptureMultiDrawElementsInstancedANGLE_indices(const State &glState,
                                                     bool isCallValid,
                                                     PrimitiveMode modePacked,
-                                                    const GLsizei *counts,
+                                                    const GLsizei *count,
                                                     DrawElementsType typePacked,
                                                     const GLvoid *const *indices,
-                                                    const GLsizei *instanceCounts,
+                                                    const GLsizei *instancecount,
                                                     GLsizei drawcount,
                                                     ParamCapture *paramCapture)
 {
-    UNIMPLEMENTED();
+    CaptureArray(indices, drawcount, paramCapture);
 }
 
-void CaptureMultiDrawElementsInstancedANGLE_instanceCounts(const State &glState,
-                                                           bool isCallValid,
-                                                           PrimitiveMode modePacked,
-                                                           const GLsizei *counts,
-                                                           DrawElementsType typePacked,
-                                                           const GLvoid *const *indices,
-                                                           const GLsizei *instanceCounts,
-                                                           GLsizei drawcount,
-                                                           ParamCapture *paramCapture)
+void CaptureMultiDrawElementsInstancedANGLE_instancecount(const State &glState,
+                                                          bool isCallValid,
+                                                          PrimitiveMode modePacked,
+                                                          const GLsizei *count,
+                                                          DrawElementsType typePacked,
+                                                          const GLvoid *const *indices,
+                                                          const GLsizei *instancecount,
+                                                          GLsizei drawcount,
+                                                          ParamCapture *paramCapture)
 {
-    UNIMPLEMENTED();
+    CaptureArray(instancecount, drawcount, paramCapture);
 }
 
 void CaptureRequestExtensionANGLE_name(const State &glState,

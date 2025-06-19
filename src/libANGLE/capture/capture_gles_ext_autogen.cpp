@@ -1320,8 +1320,8 @@ CallCapture CaptureImportMemoryZirconHandleANGLE(const State &glState,
 CallCapture CaptureMultiDrawArraysANGLE(const State &glState,
                                         bool isCallValid,
                                         PrimitiveMode modePacked,
-                                        const GLint *firsts,
-                                        const GLsizei *counts,
+                                        const GLint *first,
+                                        const GLsizei *count,
                                         GLsizei drawcount)
 {
     ParamBuffer paramBuffer;
@@ -1330,34 +1330,34 @@ CallCapture CaptureMultiDrawArraysANGLE(const State &glState,
 
     if (isCallValid)
     {
-        ParamCapture firstsParam("firsts", ParamType::TGLintConstPointer);
-        InitParamValue(ParamType::TGLintConstPointer, firsts, &firstsParam.value);
-        CaptureMultiDrawArraysANGLE_firsts(glState, isCallValid, modePacked, firsts, counts,
-                                           drawcount, &firstsParam);
-        paramBuffer.addParam(std::move(firstsParam));
+        ParamCapture firstParam("first", ParamType::TGLintConstPointer);
+        InitParamValue(ParamType::TGLintConstPointer, first, &firstParam.value);
+        CaptureMultiDrawArraysANGLE_first(glState, isCallValid, modePacked, first, count, drawcount,
+                                          &firstParam);
+        paramBuffer.addParam(std::move(firstParam));
     }
     else
     {
-        ParamCapture firstsParam("firsts", ParamType::TGLintConstPointer);
+        ParamCapture firstParam("first", ParamType::TGLintConstPointer);
         InitParamValue(ParamType::TGLintConstPointer, static_cast<const GLint *>(nullptr),
-                       &firstsParam.value);
-        paramBuffer.addParam(std::move(firstsParam));
+                       &firstParam.value);
+        paramBuffer.addParam(std::move(firstParam));
     }
 
     if (isCallValid)
     {
-        ParamCapture countsParam("counts", ParamType::TGLsizeiConstPointer);
-        InitParamValue(ParamType::TGLsizeiConstPointer, counts, &countsParam.value);
-        CaptureMultiDrawArraysANGLE_counts(glState, isCallValid, modePacked, firsts, counts,
-                                           drawcount, &countsParam);
-        paramBuffer.addParam(std::move(countsParam));
+        ParamCapture countParam("count", ParamType::TGLsizeiConstPointer);
+        InitParamValue(ParamType::TGLsizeiConstPointer, count, &countParam.value);
+        CaptureMultiDrawArraysANGLE_count(glState, isCallValid, modePacked, first, count, drawcount,
+                                          &countParam);
+        paramBuffer.addParam(std::move(countParam));
     }
     else
     {
-        ParamCapture countsParam("counts", ParamType::TGLsizeiConstPointer);
+        ParamCapture countParam("count", ParamType::TGLsizeiConstPointer);
         InitParamValue(ParamType::TGLsizeiConstPointer, static_cast<const GLsizei *>(nullptr),
-                       &countsParam.value);
-        paramBuffer.addParam(std::move(countsParam));
+                       &countParam.value);
+        paramBuffer.addParam(std::move(countParam));
     }
 
     paramBuffer.addValueParam("drawcount", ParamType::TGLsizei, drawcount);
@@ -1368,9 +1368,9 @@ CallCapture CaptureMultiDrawArraysANGLE(const State &glState,
 CallCapture CaptureMultiDrawArraysInstancedANGLE(const State &glState,
                                                  bool isCallValid,
                                                  PrimitiveMode modePacked,
-                                                 const GLint *firsts,
-                                                 const GLsizei *counts,
-                                                 const GLsizei *instanceCounts,
+                                                 const GLint *first,
+                                                 const GLsizei *count,
+                                                 const GLsizei *instancecount,
                                                  GLsizei drawcount)
 {
     ParamBuffer paramBuffer;
@@ -1379,53 +1379,51 @@ CallCapture CaptureMultiDrawArraysInstancedANGLE(const State &glState,
 
     if (isCallValid)
     {
-        ParamCapture firstsParam("firsts", ParamType::TGLintConstPointer);
-        InitParamValue(ParamType::TGLintConstPointer, firsts, &firstsParam.value);
-        CaptureMultiDrawArraysInstancedANGLE_firsts(glState, isCallValid, modePacked, firsts,
-                                                    counts, instanceCounts, drawcount,
-                                                    &firstsParam);
-        paramBuffer.addParam(std::move(firstsParam));
+        ParamCapture firstParam("first", ParamType::TGLintConstPointer);
+        InitParamValue(ParamType::TGLintConstPointer, first, &firstParam.value);
+        CaptureMultiDrawArraysInstancedANGLE_first(glState, isCallValid, modePacked, first, count,
+                                                   instancecount, drawcount, &firstParam);
+        paramBuffer.addParam(std::move(firstParam));
     }
     else
     {
-        ParamCapture firstsParam("firsts", ParamType::TGLintConstPointer);
+        ParamCapture firstParam("first", ParamType::TGLintConstPointer);
         InitParamValue(ParamType::TGLintConstPointer, static_cast<const GLint *>(nullptr),
-                       &firstsParam.value);
-        paramBuffer.addParam(std::move(firstsParam));
+                       &firstParam.value);
+        paramBuffer.addParam(std::move(firstParam));
     }
 
     if (isCallValid)
     {
-        ParamCapture countsParam("counts", ParamType::TGLsizeiConstPointer);
-        InitParamValue(ParamType::TGLsizeiConstPointer, counts, &countsParam.value);
-        CaptureMultiDrawArraysInstancedANGLE_counts(glState, isCallValid, modePacked, firsts,
-                                                    counts, instanceCounts, drawcount,
-                                                    &countsParam);
-        paramBuffer.addParam(std::move(countsParam));
+        ParamCapture countParam("count", ParamType::TGLsizeiConstPointer);
+        InitParamValue(ParamType::TGLsizeiConstPointer, count, &countParam.value);
+        CaptureMultiDrawArraysInstancedANGLE_count(glState, isCallValid, modePacked, first, count,
+                                                   instancecount, drawcount, &countParam);
+        paramBuffer.addParam(std::move(countParam));
     }
     else
     {
-        ParamCapture countsParam("counts", ParamType::TGLsizeiConstPointer);
+        ParamCapture countParam("count", ParamType::TGLsizeiConstPointer);
         InitParamValue(ParamType::TGLsizeiConstPointer, static_cast<const GLsizei *>(nullptr),
-                       &countsParam.value);
-        paramBuffer.addParam(std::move(countsParam));
+                       &countParam.value);
+        paramBuffer.addParam(std::move(countParam));
     }
 
     if (isCallValid)
     {
-        ParamCapture instanceCountsParam("instanceCounts", ParamType::TGLsizeiConstPointer);
-        InitParamValue(ParamType::TGLsizeiConstPointer, instanceCounts, &instanceCountsParam.value);
-        CaptureMultiDrawArraysInstancedANGLE_instanceCounts(glState, isCallValid, modePacked,
-                                                            firsts, counts, instanceCounts,
-                                                            drawcount, &instanceCountsParam);
-        paramBuffer.addParam(std::move(instanceCountsParam));
+        ParamCapture instancecountParam("instancecount", ParamType::TGLsizeiConstPointer);
+        InitParamValue(ParamType::TGLsizeiConstPointer, instancecount, &instancecountParam.value);
+        CaptureMultiDrawArraysInstancedANGLE_instancecount(glState, isCallValid, modePacked, first,
+                                                           count, instancecount, drawcount,
+                                                           &instancecountParam);
+        paramBuffer.addParam(std::move(instancecountParam));
     }
     else
     {
-        ParamCapture instanceCountsParam("instanceCounts", ParamType::TGLsizeiConstPointer);
+        ParamCapture instancecountParam("instancecount", ParamType::TGLsizeiConstPointer);
         InitParamValue(ParamType::TGLsizeiConstPointer, static_cast<const GLsizei *>(nullptr),
-                       &instanceCountsParam.value);
-        paramBuffer.addParam(std::move(instanceCountsParam));
+                       &instancecountParam.value);
+        paramBuffer.addParam(std::move(instancecountParam));
     }
 
     paramBuffer.addValueParam("drawcount", ParamType::TGLsizei, drawcount);
@@ -1436,7 +1434,7 @@ CallCapture CaptureMultiDrawArraysInstancedANGLE(const State &glState,
 CallCapture CaptureMultiDrawElementsANGLE(const State &glState,
                                           bool isCallValid,
                                           PrimitiveMode modePacked,
-                                          const GLsizei *counts,
+                                          const GLsizei *count,
                                           DrawElementsType typePacked,
                                           const void *const *indices,
                                           GLsizei drawcount)
@@ -1447,18 +1445,18 @@ CallCapture CaptureMultiDrawElementsANGLE(const State &glState,
 
     if (isCallValid)
     {
-        ParamCapture countsParam("counts", ParamType::TGLsizeiConstPointer);
-        InitParamValue(ParamType::TGLsizeiConstPointer, counts, &countsParam.value);
-        CaptureMultiDrawElementsANGLE_counts(glState, isCallValid, modePacked, counts, typePacked,
-                                             indices, drawcount, &countsParam);
-        paramBuffer.addParam(std::move(countsParam));
+        ParamCapture countParam("count", ParamType::TGLsizeiConstPointer);
+        InitParamValue(ParamType::TGLsizeiConstPointer, count, &countParam.value);
+        CaptureMultiDrawElementsANGLE_count(glState, isCallValid, modePacked, count, typePacked,
+                                            indices, drawcount, &countParam);
+        paramBuffer.addParam(std::move(countParam));
     }
     else
     {
-        ParamCapture countsParam("counts", ParamType::TGLsizeiConstPointer);
+        ParamCapture countParam("count", ParamType::TGLsizeiConstPointer);
         InitParamValue(ParamType::TGLsizeiConstPointer, static_cast<const GLsizei *>(nullptr),
-                       &countsParam.value);
-        paramBuffer.addParam(std::move(countsParam));
+                       &countParam.value);
+        paramBuffer.addParam(std::move(countParam));
     }
 
     paramBuffer.addValueParam("typePacked", ParamType::TDrawElementsType, typePacked);
@@ -1467,7 +1465,7 @@ CallCapture CaptureMultiDrawElementsANGLE(const State &glState,
     {
         ParamCapture indicesParam("indices", ParamType::TvoidConstPointerPointer);
         InitParamValue(ParamType::TvoidConstPointerPointer, indices, &indicesParam.value);
-        CaptureMultiDrawElementsANGLE_indices(glState, isCallValid, modePacked, counts, typePacked,
+        CaptureMultiDrawElementsANGLE_indices(glState, isCallValid, modePacked, count, typePacked,
                                               indices, drawcount, &indicesParam);
         paramBuffer.addParam(std::move(indicesParam));
     }
@@ -1487,10 +1485,10 @@ CallCapture CaptureMultiDrawElementsANGLE(const State &glState,
 CallCapture CaptureMultiDrawElementsInstancedANGLE(const State &glState,
                                                    bool isCallValid,
                                                    PrimitiveMode modePacked,
-                                                   const GLsizei *counts,
+                                                   const GLsizei *count,
                                                    DrawElementsType typePacked,
                                                    const void *const *indices,
-                                                   const GLsizei *instanceCounts,
+                                                   const GLsizei *instancecount,
                                                    GLsizei drawcount)
 {
     ParamBuffer paramBuffer;
@@ -1499,19 +1497,19 @@ CallCapture CaptureMultiDrawElementsInstancedANGLE(const State &glState,
 
     if (isCallValid)
     {
-        ParamCapture countsParam("counts", ParamType::TGLsizeiConstPointer);
-        InitParamValue(ParamType::TGLsizeiConstPointer, counts, &countsParam.value);
-        CaptureMultiDrawElementsInstancedANGLE_counts(glState, isCallValid, modePacked, counts,
-                                                      typePacked, indices, instanceCounts,
-                                                      drawcount, &countsParam);
-        paramBuffer.addParam(std::move(countsParam));
+        ParamCapture countParam("count", ParamType::TGLsizeiConstPointer);
+        InitParamValue(ParamType::TGLsizeiConstPointer, count, &countParam.value);
+        CaptureMultiDrawElementsInstancedANGLE_count(glState, isCallValid, modePacked, count,
+                                                     typePacked, indices, instancecount, drawcount,
+                                                     &countParam);
+        paramBuffer.addParam(std::move(countParam));
     }
     else
     {
-        ParamCapture countsParam("counts", ParamType::TGLsizeiConstPointer);
+        ParamCapture countParam("count", ParamType::TGLsizeiConstPointer);
         InitParamValue(ParamType::TGLsizeiConstPointer, static_cast<const GLsizei *>(nullptr),
-                       &countsParam.value);
-        paramBuffer.addParam(std::move(countsParam));
+                       &countParam.value);
+        paramBuffer.addParam(std::move(countParam));
     }
 
     paramBuffer.addValueParam("typePacked", ParamType::TDrawElementsType, typePacked);
@@ -1520,8 +1518,8 @@ CallCapture CaptureMultiDrawElementsInstancedANGLE(const State &glState,
     {
         ParamCapture indicesParam("indices", ParamType::TvoidConstPointerPointer);
         InitParamValue(ParamType::TvoidConstPointerPointer, indices, &indicesParam.value);
-        CaptureMultiDrawElementsInstancedANGLE_indices(glState, isCallValid, modePacked, counts,
-                                                       typePacked, indices, instanceCounts,
+        CaptureMultiDrawElementsInstancedANGLE_indices(glState, isCallValid, modePacked, count,
+                                                       typePacked, indices, instancecount,
                                                        drawcount, &indicesParam);
         paramBuffer.addParam(std::move(indicesParam));
     }
@@ -1535,19 +1533,19 @@ CallCapture CaptureMultiDrawElementsInstancedANGLE(const State &glState,
 
     if (isCallValid)
     {
-        ParamCapture instanceCountsParam("instanceCounts", ParamType::TGLsizeiConstPointer);
-        InitParamValue(ParamType::TGLsizeiConstPointer, instanceCounts, &instanceCountsParam.value);
-        CaptureMultiDrawElementsInstancedANGLE_instanceCounts(
-            glState, isCallValid, modePacked, counts, typePacked, indices, instanceCounts,
-            drawcount, &instanceCountsParam);
-        paramBuffer.addParam(std::move(instanceCountsParam));
+        ParamCapture instancecountParam("instancecount", ParamType::TGLsizeiConstPointer);
+        InitParamValue(ParamType::TGLsizeiConstPointer, instancecount, &instancecountParam.value);
+        CaptureMultiDrawElementsInstancedANGLE_instancecount(
+            glState, isCallValid, modePacked, count, typePacked, indices, instancecount, drawcount,
+            &instancecountParam);
+        paramBuffer.addParam(std::move(instancecountParam));
     }
     else
     {
-        ParamCapture instanceCountsParam("instanceCounts", ParamType::TGLsizeiConstPointer);
+        ParamCapture instancecountParam("instancecount", ParamType::TGLsizeiConstPointer);
         InitParamValue(ParamType::TGLsizeiConstPointer, static_cast<const GLsizei *>(nullptr),
-                       &instanceCountsParam.value);
-        paramBuffer.addParam(std::move(instanceCountsParam));
+                       &instancecountParam.value);
+        paramBuffer.addParam(std::move(instancecountParam));
     }
 
     paramBuffer.addValueParam("drawcount", ParamType::TGLsizei, drawcount);

@@ -5913,8 +5913,8 @@ bool ValidateMaxShaderCompilerThreadsKHR(const Context *context,
 bool ValidateMultiDrawArraysANGLE(const Context *context,
                                   angle::EntryPoint entryPoint,
                                   PrimitiveMode mode,
-                                  const GLint *firsts,
-                                  const GLsizei *counts,
+                                  const GLint *first,
+                                  const GLsizei *count,
                                   GLsizei drawcount)
 {
     if (drawcount < 0)
@@ -5922,11 +5922,16 @@ bool ValidateMultiDrawArraysANGLE(const Context *context,
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kNegativeDrawcount);
         return false;
     }
+
+    // TODO(427915242): validate <mode> before the loop.
     for (GLsizei drawID = 0; drawID < drawcount; ++drawID)
     {
-        if (!ValidateDrawArrays(context, entryPoint, mode, firsts[drawID], counts[drawID]))
+        if (ANGLE_LIKELY(count[drawID] > 0))
         {
-            return false;
+            if (!ValidateDrawArrays(context, entryPoint, mode, first[drawID], count[drawID]))
+            {
+                return false;
+            }
         }
     }
     return true;
@@ -5935,7 +5940,7 @@ bool ValidateMultiDrawArraysANGLE(const Context *context,
 bool ValidateMultiDrawElementsANGLE(const Context *context,
                                     angle::EntryPoint entryPoint,
                                     PrimitiveMode mode,
-                                    const GLsizei *counts,
+                                    const GLsizei *count,
                                     DrawElementsType type,
                                     const GLvoid *const *indices,
                                     GLsizei drawcount)
@@ -5945,11 +5950,17 @@ bool ValidateMultiDrawElementsANGLE(const Context *context,
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kNegativeDrawcount);
         return false;
     }
+
+    // TODO(427915242): validate <mode> and <type> before the loop.
     for (GLsizei drawID = 0; drawID < drawcount; ++drawID)
     {
-        if (!ValidateDrawElements(context, entryPoint, mode, counts[drawID], type, indices[drawID]))
+        if (ANGLE_LIKELY(count[drawID] > 0))
         {
-            return false;
+            if (!ValidateDrawElements(context, entryPoint, mode, count[drawID], type,
+                                      indices[drawID]))
+            {
+                return false;
+            }
         }
     }
     return true;

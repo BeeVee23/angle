@@ -3582,9 +3582,9 @@ bool ValidateDrawElementsInstanced(const Context *context,
 bool ValidateMultiDrawArraysInstancedANGLE(const Context *context,
                                            angle::EntryPoint entryPoint,
                                            PrimitiveMode mode,
-                                           const GLint *firsts,
-                                           const GLsizei *counts,
-                                           const GLsizei *instanceCounts,
+                                           const GLint *first,
+                                           const GLsizei *count,
+                                           const GLsizei *instancecount,
                                            GLsizei drawcount)
 {
     if (context->getClientVersion() < ES_3_0)
@@ -3604,12 +3604,17 @@ bool ValidateMultiDrawArraysInstancedANGLE(const Context *context,
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kNegativeDrawcount);
         return false;
     }
+
+    // TODO(427915242): Validate <mode> before the loop
     for (GLsizei drawID = 0; drawID < drawcount; ++drawID)
     {
-        if (!ValidateDrawArraysInstancedBase(context, entryPoint, mode, firsts[drawID],
-                                             counts[drawID], instanceCounts[drawID], 0))
+        if (ANGLE_LIKELY(count[drawID] > 0 && instancecount[drawID] > 0))
         {
-            return false;
+            if (!ValidateDrawArraysInstancedBase(context, entryPoint, mode, first[drawID],
+                                                 count[drawID], instancecount[drawID], 0))
+            {
+                return false;
+            }
         }
     }
     return true;
@@ -3618,10 +3623,10 @@ bool ValidateMultiDrawArraysInstancedANGLE(const Context *context,
 bool ValidateMultiDrawElementsInstancedANGLE(const Context *context,
                                              angle::EntryPoint entryPoint,
                                              PrimitiveMode mode,
-                                             const GLsizei *counts,
+                                             const GLsizei *count,
                                              DrawElementsType type,
                                              const GLvoid *const *indices,
-                                             const GLsizei *instanceCounts,
+                                             const GLsizei *instancecount,
                                              GLsizei drawcount)
 {
     if (context->getClientVersion() < ES_3_0)
@@ -3641,12 +3646,17 @@ bool ValidateMultiDrawElementsInstancedANGLE(const Context *context,
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kNegativeDrawcount);
         return false;
     }
+
+    // TODO(427915242): Validate <mode> and <type> before the loop
     for (GLsizei drawID = 0; drawID < drawcount; ++drawID)
     {
-        if (!ValidateDrawElementsInstancedBase(context, entryPoint, mode, counts[drawID], type,
-                                               indices[drawID], instanceCounts[drawID], 0))
+        if (ANGLE_LIKELY(count[drawID] > 0 && instancecount[drawID] > 0))
         {
-            return false;
+            if (!ValidateDrawElementsInstancedBase(context, entryPoint, mode, count[drawID], type,
+                                                   indices[drawID], instancecount[drawID], 0))
+            {
+                return false;
+            }
         }
     }
     return true;

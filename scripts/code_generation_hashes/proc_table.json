@@ -4,7 +4,7 @@
   "scripts/gen_proc_table.py":
     "23ebf460dda78d2c21625e0d41d3cb97",
   "scripts/gl_angle_ext.xml":
-    "da4ecccdd77635f1b0e9d4664f856706",
+    "5bca66b08d52e1b97434af5b9c366b02",
   "scripts/registry_xml.py":
     "15b29345de1215203addd0a2a7af530e",
   "src/libGLESv2/egl_stubs_getprocaddress_autogen.cpp":

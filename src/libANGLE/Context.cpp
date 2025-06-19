@@ -6716,8 +6716,8 @@ void Context::memoryBarrierByRegion(GLbitfield barriers)
 }
 
 void Context::multiDrawArrays(PrimitiveMode mode,
-                              const GLint *firsts,
-                              const GLsizei *counts,
+                              const GLint *first,
+                              const GLsizei *count,
                               GLsizei drawcount)
 {
     if (noopMultiDraw(drawcount))
@@ -6727,13 +6727,13 @@ void Context::multiDrawArrays(PrimitiveMode mode,
     }
 
     ANGLE_CONTEXT_TRY(prepareForDraw(mode));
-    ANGLE_CONTEXT_TRY(mImplementation->multiDrawArrays(this, mode, firsts, counts, drawcount));
+    ANGLE_CONTEXT_TRY(mImplementation->multiDrawArrays(this, mode, first, count, drawcount));
 }
 
 void Context::multiDrawArraysInstanced(PrimitiveMode mode,
-                                       const GLint *firsts,
-                                       const GLsizei *counts,
-                                       const GLsizei *instanceCounts,
+                                       const GLint *first,
+                                       const GLsizei *count,
+                                       const GLsizei *instancecount,
                                        GLsizei drawcount)
 {
     if (noopMultiDraw(drawcount))
@@ -6743,8 +6743,8 @@ void Context::multiDrawArraysInstanced(PrimitiveMode mode,
     }
 
     ANGLE_CONTEXT_TRY(prepareForDraw(mode));
-    ANGLE_CONTEXT_TRY(mImplementation->multiDrawArraysInstanced(this, mode, firsts, counts,
-                                                                instanceCounts, drawcount));
+    ANGLE_CONTEXT_TRY(mImplementation->multiDrawArraysInstanced(this, mode, first, count,
+                                                                instancecount, drawcount));
 }
 
 void Context::multiDrawArraysIndirect(PrimitiveMode mode,
@@ -6765,7 +6765,7 @@ void Context::multiDrawArraysIndirect(PrimitiveMode mode,
 }
 
 void Context::multiDrawElements(PrimitiveMode mode,
-                                const GLsizei *counts,
+                                const GLsizei *count,
                                 DrawElementsType type,
                                 const GLvoid *const *indices,
                                 GLsizei drawcount)
@@ -6778,14 +6778,14 @@ void Context::multiDrawElements(PrimitiveMode mode,
 
     ANGLE_CONTEXT_TRY(prepareForDraw(mode));
     ANGLE_CONTEXT_TRY(
-        mImplementation->multiDrawElements(this, mode, counts, type, indices, drawcount));
+        mImplementation->multiDrawElements(this, mode, count, type, indices, drawcount));
 }
 
 void Context::multiDrawElementsInstanced(PrimitiveMode mode,
-                                         const GLsizei *counts,
+                                         const GLsizei *count,
                                          DrawElementsType type,
                                          const GLvoid *const *indices,
-                                         const GLsizei *instanceCounts,
+                                         const GLsizei *instancecount,
                                          GLsizei drawcount)
 {
     if (noopMultiDraw(drawcount))
@@ -6795,8 +6795,8 @@ void Context::multiDrawElementsInstanced(PrimitiveMode mode,
     }
 
     ANGLE_CONTEXT_TRY(prepareForDraw(mode));
-    ANGLE_CONTEXT_TRY(mImplementation->multiDrawElementsInstanced(this, mode, counts, type, indices,
-                                                                  instanceCounts, drawcount));
+    ANGLE_CONTEXT_TRY(mImplementation->multiDrawElementsInstanced(this, mode, count, type, indices,
+                                                                  instancecount, drawcount));
 }
 
 void Context::multiDrawElementsIndirect(PrimitiveMode mode,

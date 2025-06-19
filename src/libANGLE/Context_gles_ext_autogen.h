@@ -451,17 +451,17 @@
                                   HandleType handleTypePacked, GLuint handle);                     \
     /* GL_ANGLE_memory_size */                                                                     \
     /* GL_ANGLE_multi_draw */                                                                      \
-    void multiDrawArrays(PrimitiveMode modePacked, const GLint *firsts, const GLsizei *counts,     \
+    void multiDrawArrays(PrimitiveMode modePacked, const GLint *first, const GLsizei *count,       \
                          GLsizei drawcount);                                                       \
-    void multiDrawArraysInstanced(PrimitiveMode modePacked, const GLint *firsts,                   \
-                                  const GLsizei *counts, const GLsizei *instanceCounts,            \
+    void multiDrawArraysInstanced(PrimitiveMode modePacked, const GLint *first,                    \
+                                  const GLsizei *count, const GLsizei *instancecount,              \
                                   GLsizei drawcount);                                              \
-    void multiDrawElements(PrimitiveMode modePacked, const GLsizei *counts,                        \
+    void multiDrawElements(PrimitiveMode modePacked, const GLsizei *count,                         \
                            DrawElementsType typePacked, const void *const *indices,                \
                            GLsizei drawcount);                                                     \
-    void multiDrawElementsInstanced(PrimitiveMode modePacked, const GLsizei *counts,               \
+    void multiDrawElementsInstanced(PrimitiveMode modePacked, const GLsizei *count,                \
                                     DrawElementsType typePacked, const void *const *indices,       \
-                                    const GLsizei *instanceCounts, GLsizei drawcount);             \
+                                    const GLsizei *instancecount, GLsizei drawcount);              \
     /* GL_ANGLE_multiview_multisample */                                                           \
     /* GL_ANGLE_polygon_mode */                                                                    \
     /* GL_ANGLE_program_binary */                                                                  \

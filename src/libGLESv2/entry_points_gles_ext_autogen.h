@@ -248,24 +248,24 @@ ANGLE_EXPORT void GL_APIENTRY GL_ImportMemoryZirconHandleANGLE(GLuint memory,
 
 // GL_ANGLE_multi_draw
 ANGLE_EXPORT void GL_APIENTRY GL_MultiDrawArraysANGLE(GLenum mode,
-                                                      const GLint *firsts,
-                                                      const GLsizei *counts,
+                                                      const GLint *first,
+                                                      const GLsizei *count,
                                                       GLsizei drawcount);
 ANGLE_EXPORT void GL_APIENTRY GL_MultiDrawArraysInstancedANGLE(GLenum mode,
-                                                               const GLint *firsts,
-                                                               const GLsizei *counts,
-                                                               const GLsizei *instanceCounts,
+                                                               const GLint *first,
+                                                               const GLsizei *count,
+                                                               const GLsizei *instancecount,
                                                                GLsizei drawcount);
 ANGLE_EXPORT void GL_APIENTRY GL_MultiDrawElementsANGLE(GLenum mode,
-                                                        const GLsizei *counts,
+                                                        const GLsizei *count,
                                                         GLenum type,
                                                         const void *const *indices,
                                                         GLsizei drawcount);
 ANGLE_EXPORT void GL_APIENTRY GL_MultiDrawElementsInstancedANGLE(GLenum mode,
-                                                                 const GLsizei *counts,
+                                                                 const GLsizei *count,
                                                                  GLenum type,
                                                                  const void *const *indices,
-                                                                 const GLsizei *instanceCounts,
+                                                                 const GLsizei *instancecount,
                                                                  GLsizei drawcount);
 
 // GL_ANGLE_pack_reverse_row_order

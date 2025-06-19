@@ -3077,40 +3077,39 @@ void GL_APIENTRY glImportMemoryZirconHandleANGLE(GLuint memory,
 
 // GL_ANGLE_multi_draw
 void GL_APIENTRY glMultiDrawArraysANGLE(GLenum mode,
-                                        const GLint *firsts,
-                                        const GLsizei *counts,
+                                        const GLint *first,
+                                        const GLsizei *count,
                                         GLsizei drawcount)
 {
-    return GL_MultiDrawArraysANGLE(mode, firsts, counts, drawcount);
+    return GL_MultiDrawArraysANGLE(mode, first, count, drawcount);
 }
 
 void GL_APIENTRY glMultiDrawArraysInstancedANGLE(GLenum mode,
-                                                 const GLint *firsts,
-                                                 const GLsizei *counts,
-                                                 const GLsizei *instanceCounts,
+                                                 const GLint *first,
+                                                 const GLsizei *count,
+                                                 const GLsizei *instancecount,
                                                  GLsizei drawcount)
 {
-    return GL_MultiDrawArraysInstancedANGLE(mode, firsts, counts, instanceCounts, drawcount);
+    return GL_MultiDrawArraysInstancedANGLE(mode, first, count, instancecount, drawcount);
 }
 
 void GL_APIENTRY glMultiDrawElementsANGLE(GLenum mode,
-                                          const GLsizei *counts,
+                                          const GLsizei *count,
                                           GLenum type,
                                           const void *const *indices,
                                           GLsizei drawcount)
 {
-    return GL_MultiDrawElementsANGLE(mode, counts, type, indices, drawcount);
+    return GL_MultiDrawElementsANGLE(mode, count, type, indices, drawcount);
 }
 
 void GL_APIENTRY glMultiDrawElementsInstancedANGLE(GLenum mode,
-                                                   const GLsizei *counts,
+                                                   const GLsizei *count,
                                                    GLenum type,
                                                    const void *const *indices,
-                                                   const GLsizei *instanceCounts,
+                                                   const GLsizei *instancecount,
                                                    GLsizei drawcount)
 {
-    return GL_MultiDrawElementsInstancedANGLE(mode, counts, type, indices, instanceCounts,
-                                              drawcount);
+    return GL_MultiDrawElementsInstancedANGLE(mode, count, type, indices, instancecount, drawcount);
 }
 
 // GL_ANGLE_pack_reverse_row_order

@@ -24,8 +24,8 @@ Status
 
 Version
 
-    Last Modified Date: October 24, 2018
-    Author Revision: 1
+    Last Modified Date: June 19, 2025
+    Author Revision: 4
 
 Number
 
@@ -36,11 +36,11 @@ Dependencies
     OpenGL ES 2.0 is required.
 
     This extension is written against the OpenGL ES 2.0 specification,
-    the OpenGL ES 3.0 specification, and the OpenGL ES Shading Language 3.0
-    specification.
+    the OpenGL ES 3.0 specification, the OpenGL ES Shading Language 1.00
+    specification, and the OpenGL ES Shading Language 3.00 specification.
 
-    The presence of the GL_ANGLE_instanced_arrays or GL_EXT_instanced_arrays 
-    extensions affects the definition of this extension.
+    OpenGL ES 3.0, ANGLE_instanced_arrays, EXT_instanced_arrays, and
+    EXT_draw_instanced, affect the definition of this extension.
 
 Overview
 
@@ -65,27 +65,27 @@ IP Status
 New Procedures and Functions
 
     void MultiDrawArraysANGLE(enum mode,
-                              const int *firsts,
-                              const sizei *counts,
+                              const int *first,
+                              const sizei *count,
                               sizei drawcount);
 
     void MultiDrawElementsANGLE(enum mode,
-                                const sizei *counts,
+                                const sizei *count,
                                 enum type,
                                 const void *const *indices,
                                 sizei drawcount);
 
     void MultiDrawArraysInstancedANGLE(enum mode,
-                                       const int *firsts,
-                                       const sizei *counts,
-                                       const sizei *instanceCounts,
+                                       const int *first,
+                                       const sizei *count,
+                                       const sizei *instancecount,
                                        sizei drawcount);
 
     void MultiDrawElementsInstancedANGLE(enum mode,
-                                         const sizei *counts,
+                                         const sizei *count,
                                          enum type,
                                          const void *const *indices,
-                                         const sizei *instanceCounts,
+                                         const sizei *instancecount,
                                          sizei drawcount);
 
 New Tokens
@@ -98,41 +98,49 @@ Additions to Chapter 2 of the OpenGL ES 2.0 Specification
 
     The command
 
-    void MultiDrawArraysANGLE(
-        enum mode,
-        const int *firsts,
-        const sizei *counts,
-        sizei drawcount)
+        void MultiDrawArraysANGLE(
+            enum mode,
+            const int *first,
+            const sizei *count,
+            sizei drawcount)
 
     Behaves identically to DrawArrays except that a list of arrays is
-    specified instead. The number of lists is specified in the drawcount
+    specified instead. The number of lists is specified in the <drawcount>
     parameter. It has the same effect as:
 
-      for(i=0; i<drawcount; i++) {
-        if (*(counts+i)>0) DrawArrays(mode, *(firsts+i), *(counts+i));
-      }
+        if (mode or drawcount is invalid)
+            generate appropriate error
+        else {
+            for (i = 0; i < drawcount; i++) {
+                if (count[i] > 0)
+                    DrawArrays(mode, first[i], count[i]);
+            }
+        }
 
     The index of the draw (<i> in the above pseudo-code) may be read by
     a vertex shader as <gl_DrawID>.
 
     The command
 
-    void MultiDrawElementsANGLE(
-        enum mode,
-        const sizei *counts,
-        enum type,
-        const void *const *indices,
-        sizei drawcount)
+        void MultiDrawElementsANGLE(
+            enum mode,
+            const sizei *count,
+            enum type,
+            const void *const *indices,
+            sizei drawcount)
 
     Behaves identically to DrawElements except that a list of arrays is
-    specified instead. The number of lists is specified in the drawcount
+    specified instead. The number of lists is specified in the <drawcount>
     parameter. It has the same effect as:
 
-      for(i=0; i<drawcount; i++) {
-          if (*(counts+i)>0) {
-              DrawElements(mode, *(counts+i), type, *(indices+i));
-          }
-      }
+        if (mode, type, or drawcount is invalid)
+            generate appropriate error
+        else {
+            for (i = 0; i < drawcount; i++) {
+                if (count[i] > 0)
+                    DrawElements(mode, count[i], type, indices[i]);
+            }
+        }
 
     The index of the draw (<i> in the above pseudo-code) may be read by
     a vertex shader as <gl_DrawID>.
@@ -143,48 +151,65 @@ Additions to Chapter 2 of the OpenGL ES 3.0 Specification
 
     The command
 
-    void MultiDrawArraysInstancedANGLE(
-        enum mode,
-        const int *firsts,
-        const sizei *counts,
-        const sizei *instanceCounts,
-        sizei drawcount)
+        void MultiDrawArraysInstancedANGLE(
+            enum mode,
+            const int *first,
+            const sizei *count,
+            const sizei *instancecount,
+            sizei drawcount)
 
     Behaves identically to DrawArraysInstanced except that a list of arrays is
-    specified instead. The number of lists is specified in the drawcount
+    specified instead. The number of lists is specified in the <drawcount>
     parameter. It has the same effect as:
 
-      for(i=0; i<drawcount; i++) {
-        if (*(counts+i)>0) DrawArraysInstanced(mode, *(firsts+i), *(counts+i),
-              *(instanceCounts+1));
-      }
+        if (mode or drawcount is invalid)
+            generate appropriate error
+        else {
+            for (i = 0; i < drawcount; i++) {
+                if (count[i] > 0 && instancecount[i] > 0)
+                    DrawArraysInstanced(mode, first[i], count[i],
+                                        instancecount[i]);
+            }
+        }
 
     The index of the draw (<i> in the above pseudo-code) may be read by
     a vertex shader as <gl_DrawID>.
 
     The command
 
-    void MultiDrawElementsInstancedANGLE(
-        enum mode,
-        sizei *counts,
-        enum type,
-        const void *const *indices,
-        const sizei *instanceCounts,
-        sizei drawcount)
+        void MultiDrawElementsInstancedANGLE(
+            enum mode,
+            sizei *count,
+            enum type,
+            const void *const *indices,
+            const sizei *instancecount,
+            sizei drawcount)
 
     Behaves identically to DrawElementsInstanced except that a list of arrays is
-    specified instead. The number of lists is specified in the drawcount
+    specified instead. The number of lists is specified in the <drawcount>
     parameter. It has the same effect as:
 
-      for(i=0; i<drawcount; i++) {
-          if (*(counts+i)>0) {
-              DrawElementsInstanced(mode, *(counts+i), type,
-                                    *(indices+i), *(instanceCounts+1));
-          }
-      }
+        if (mode, type, or drawcount is invalid)
+            generate appropriate error
+        else {
+            for(i = 0; i < drawcount; i++) {
+                if (count[i] > 0 && instancecount[i] > 0)
+                    DrawElementsInstanced(mode, count[i], type, indices[i],
+                                          instancecount[i]);
+                }
+        }
 
     The index of the draw (<i> in the above pseudo-code) may be read by
     a vertex shader as <gl_DrawID>.
+
+Additions to Section 3.8.2 of the OpenGL ES 2.0 Specification and
+Section 2.12.9.5 of the OpenGL ES 3.0 Specification (Shader Inputs)
+
+    <gl_DrawID> holds the integer draw number of the current draw being
+    processed by the shader invocation. It is dynamically uniform. In MultiDraw*
+    variants, this is the zero-based index of the draw within the list of draws
+    processed by the command. In non-MultiDraw* commands, the value of gl_DrawID
+    is always zero.
 
 Errors
 
@@ -197,39 +222,53 @@ Errors
     and DrawElementsInstanced, respectively, for any draw <i> where an error
     is generated. If any call would produce an error, no drawing is performed.
 
-Modifications to the OpenGL ES Shading Language Specification, Version 3.00
+Modifications to the OpenGL ES Shading Language Specifications 1.00 and 3.00
 
     Including the following line in a shader can be used to control the
     language featured described in this extension:
 
-      #extension GL_ANGLE_multi_draw : <behavior>
+        #extension GL_ANGLE_multi_draw : <behavior>
 
     where <behavior> is as specified in section 3.5.
 
     A new preprocessor #define is added to the OpenGL ES Shading Language:
 
-      #define GL_ANGLE_multi_draw 1
+        #define GL_ANGLE_multi_draw 1
 
-Dependencies on GL_ANGLE_instanced_arrays
+Additions to Section 7.1 of the OpenGL ES Shading Language 1.00 Specification
+and Section 7.1 of the OpenGL ES Shading Language 3.00 Specification
 
-    If GL_ANGLE_instanced_arrays or GL_EXT_instanced_arrays is enabled, 
-    append the lanuage in "Additions to Chapter 2 of the OpenGL ES 3.0
-    Specification, Section 2.9.3 Drawing Commands" to the language in 
-    "Additions to Chapter 2 of the OpenGL ES 2.0 Specification, Section 
+    Add the following definitions to the list of built-in variable definitions:
+
+        highp int gl_DrawID; // read-only
+
+    Add the following paragraph at the end of the section:
+
+        The variable <gl_DrawID> is a vertex shader input variable that holds
+        the integer index of the drawing command to which the current vertex
+        belongs. If the vertex is not invoked by a Multi* form of a draw
+        command, then the value of <gl_DrawID> is zero.
+
+Dependencies on instanced rendering support
+
+    If the context is OpenGL ES 2.0 and any instanced rendering extension is
+    enabled, append the language in "Additions to Chapter 2 of the OpenGL ES 3.0
+    Specification, Section 2.9.3 Drawing Commands" to the language in
+    "Additions to Chapter 2 of the OpenGL ES 2.0 Specification, Section
     2.8 Vertex Arrays".
 
-    If GL_ANGLE_instanced_arrays or GL_EXT_instanced_arrays is not enabled
-    and the context is less than a OpenGL ES 3.0 context, the error 
-    INVALID_OPERATION is generated by any call to the functions 
+    If instanced rendering is not supported, remove all references to
     MultiDrawArraysInstancedANGLE and MultiDrawElementsInstancedANGLE.
 
 Issues
+
     None
 
 Revision History
 
     Rev.    Date    Author            Changes
-    ----  --------  ----------------  --------------------------------------------
+    ----  --------  ----------------  ------------------------------------------
     1     10/24/18   Austin Eng       First revision.
     2     10/25/18   Austin Eng       Add instanced variants.
     3     06/21/22   Alexey Knyazev   Fixed typos and type usage.
+    4     06/19/25   Alexey Knyazev   Aligned with upstream specs.

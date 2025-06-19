@@ -1940,17 +1940,17 @@ void GL_APIENTRY GL_ImportMemoryZirconHandleANGLE(GLuint memory,
 
 // GL_ANGLE_multi_draw
 void GL_APIENTRY GL_MultiDrawArraysANGLE(GLenum mode,
-                                         const GLint *firsts,
-                                         const GLsizei *counts,
+                                         const GLint *first,
+                                         const GLsizei *count,
                                          GLsizei drawcount)
 {
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     EVENT(context, GLMultiDrawArraysANGLE,
-          "context = %d, mode = %s, firsts = 0x%016" PRIxPTR ", counts = 0x%016" PRIxPTR
+          "context = %d, mode = %s, first = 0x%016" PRIxPTR ", count = 0x%016" PRIxPTR
           ", drawcount = %d",
-          CID(context), GLenumToString(GLESEnum::PrimitiveType, mode), (uintptr_t)firsts,
-          (uintptr_t)counts, drawcount);
+          CID(context), GLenumToString(GLESEnum::PrimitiveType, mode), (uintptr_t)first,
+          (uintptr_t)count, drawcount);
 
     if (ANGLE_LIKELY(context != nullptr))
     {
@@ -1966,7 +1966,7 @@ void GL_APIENTRY GL_MultiDrawArraysANGLE(GLenum mode,
 #endif
                 isCallValid =
                     ValidateMultiDrawArraysANGLE(context, angle::EntryPoint::GLMultiDrawArraysANGLE,
-                                                 modePacked, firsts, counts, drawcount);
+                                                 modePacked, first, count, drawcount);
 #if defined(ANGLE_ENABLE_ASSERTS)
                 ASSERT(context->getPushedErrorCount() - errorCount == (isCallValid ? 0 : 1));
 #endif
@@ -1978,9 +1978,9 @@ void GL_APIENTRY GL_MultiDrawArraysANGLE(GLenum mode,
         }
         if (ANGLE_LIKELY(isCallValid))
         {
-            context->multiDrawArrays(modePacked, firsts, counts, drawcount);
+            context->multiDrawArrays(modePacked, first, count, drawcount);
         }
-        ANGLE_CAPTURE_GL(MultiDrawArraysANGLE, isCallValid, context, modePacked, firsts, counts,
+        ANGLE_CAPTURE_GL(MultiDrawArraysANGLE, isCallValid, context, modePacked, first, count,
                          drawcount);
     }
     else
@@ -1991,18 +1991,18 @@ void GL_APIENTRY GL_MultiDrawArraysANGLE(GLenum mode,
 }
 
 void GL_APIENTRY GL_MultiDrawArraysInstancedANGLE(GLenum mode,
-                                                  const GLint *firsts,
-                                                  const GLsizei *counts,
-                                                  const GLsizei *instanceCounts,
+                                                  const GLint *first,
+                                                  const GLsizei *count,
+                                                  const GLsizei *instancecount,
                                                   GLsizei drawcount)
 {
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     EVENT(context, GLMultiDrawArraysInstancedANGLE,
-          "context = %d, mode = %s, firsts = 0x%016" PRIxPTR ", counts = 0x%016" PRIxPTR
-          ", instanceCounts = 0x%016" PRIxPTR ", drawcount = %d",
-          CID(context), GLenumToString(GLESEnum::PrimitiveType, mode), (uintptr_t)firsts,
-          (uintptr_t)counts, (uintptr_t)instanceCounts, drawcount);
+          "context = %d, mode = %s, first = 0x%016" PRIxPTR ", count = 0x%016" PRIxPTR
+          ", instancecount = 0x%016" PRIxPTR ", drawcount = %d",
+          CID(context), GLenumToString(GLESEnum::PrimitiveType, mode), (uintptr_t)first,
+          (uintptr_t)count, (uintptr_t)instancecount, drawcount);
 
     if (ANGLE_LIKELY(context != nullptr))
     {
@@ -2017,8 +2017,8 @@ void GL_APIENTRY GL_MultiDrawArraysInstancedANGLE(GLenum mode,
                 const uint32_t errorCount = context->getPushedErrorCount();
 #endif
                 isCallValid = ValidateMultiDrawArraysInstancedANGLE(
-                    context, angle::EntryPoint::GLMultiDrawArraysInstancedANGLE, modePacked, firsts,
-                    counts, instanceCounts, drawcount);
+                    context, angle::EntryPoint::GLMultiDrawArraysInstancedANGLE, modePacked, first,
+                    count, instancecount, drawcount);
 #if defined(ANGLE_ENABLE_ASSERTS)
                 ASSERT(context->getPushedErrorCount() - errorCount == (isCallValid ? 0 : 1));
 #endif
@@ -2031,11 +2031,10 @@ void GL_APIENTRY GL_MultiDrawArraysInstancedANGLE(GLenum mode,
         }
         if (ANGLE_LIKELY(isCallValid))
         {
-            context->multiDrawArraysInstanced(modePacked, firsts, counts, instanceCounts,
-                                              drawcount);
+            context->multiDrawArraysInstanced(modePacked, first, count, instancecount, drawcount);
         }
-        ANGLE_CAPTURE_GL(MultiDrawArraysInstancedANGLE, isCallValid, context, modePacked, firsts,
-                         counts, instanceCounts, drawcount);
+        ANGLE_CAPTURE_GL(MultiDrawArraysInstancedANGLE, isCallValid, context, modePacked, first,
+                         count, instancecount, drawcount);
     }
     else
     {
@@ -2046,7 +2045,7 @@ void GL_APIENTRY GL_MultiDrawArraysInstancedANGLE(GLenum mode,
 }
 
 void GL_APIENTRY GL_MultiDrawElementsANGLE(GLenum mode,
-                                           const GLsizei *counts,
+                                           const GLsizei *count,
                                            GLenum type,
                                            const void *const *indices,
                                            GLsizei drawcount)
@@ -2054,9 +2053,9 @@ void GL_APIENTRY GL_MultiDrawElementsANGLE(GLenum mode,
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     EVENT(context, GLMultiDrawElementsANGLE,
-          "context = %d, mode = %s, counts = 0x%016" PRIxPTR ", type = %s, indices = 0x%016" PRIxPTR
+          "context = %d, mode = %s, count = 0x%016" PRIxPTR ", type = %s, indices = 0x%016" PRIxPTR
           ", drawcount = %d",
-          CID(context), GLenumToString(GLESEnum::PrimitiveType, mode), (uintptr_t)counts,
+          CID(context), GLenumToString(GLESEnum::PrimitiveType, mode), (uintptr_t)count,
           GLenumToString(GLESEnum::DrawElementsType, type), (uintptr_t)indices, drawcount);
 
     if (ANGLE_LIKELY(context != nullptr))
@@ -2073,7 +2072,7 @@ void GL_APIENTRY GL_MultiDrawElementsANGLE(GLenum mode,
                 const uint32_t errorCount = context->getPushedErrorCount();
 #endif
                 isCallValid = ValidateMultiDrawElementsANGLE(
-                    context, angle::EntryPoint::GLMultiDrawElementsANGLE, modePacked, counts,
+                    context, angle::EntryPoint::GLMultiDrawElementsANGLE, modePacked, count,
                     typePacked, indices, drawcount);
 #if defined(ANGLE_ENABLE_ASSERTS)
                 ASSERT(context->getPushedErrorCount() - errorCount == (isCallValid ? 0 : 1));
@@ -2086,9 +2085,9 @@ void GL_APIENTRY GL_MultiDrawElementsANGLE(GLenum mode,
         }
         if (ANGLE_LIKELY(isCallValid))
         {
-            context->multiDrawElements(modePacked, counts, typePacked, indices, drawcount);
+            context->multiDrawElements(modePacked, count, typePacked, indices, drawcount);
         }
-        ANGLE_CAPTURE_GL(MultiDrawElementsANGLE, isCallValid, context, modePacked, counts,
+        ANGLE_CAPTURE_GL(MultiDrawElementsANGLE, isCallValid, context, modePacked, count,
                          typePacked, indices, drawcount);
     }
     else
@@ -2099,20 +2098,20 @@ void GL_APIENTRY GL_MultiDrawElementsANGLE(GLenum mode,
 }
 
 void GL_APIENTRY GL_MultiDrawElementsInstancedANGLE(GLenum mode,
-                                                    const GLsizei *counts,
+                                                    const GLsizei *count,
                                                     GLenum type,
                                                     const void *const *indices,
-                                                    const GLsizei *instanceCounts,
+                                                    const GLsizei *instancecount,
                                                     GLsizei drawcount)
 {
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     EVENT(context, GLMultiDrawElementsInstancedANGLE,
-          "context = %d, mode = %s, counts = 0x%016" PRIxPTR ", type = %s, indices = 0x%016" PRIxPTR
-          ", instanceCounts = 0x%016" PRIxPTR ", drawcount = %d",
-          CID(context), GLenumToString(GLESEnum::PrimitiveType, mode), (uintptr_t)counts,
+          "context = %d, mode = %s, count = 0x%016" PRIxPTR ", type = %s, indices = 0x%016" PRIxPTR
+          ", instancecount = 0x%016" PRIxPTR ", drawcount = %d",
+          CID(context), GLenumToString(GLESEnum::PrimitiveType, mode), (uintptr_t)count,
           GLenumToString(GLESEnum::DrawElementsType, type), (uintptr_t)indices,
-          (uintptr_t)instanceCounts, drawcount);
+          (uintptr_t)instancecount, drawcount);
 
     if (ANGLE_LIKELY(context != nullptr))
     {
@@ -2129,7 +2128,7 @@ void GL_APIENTRY GL_MultiDrawElementsInstancedANGLE(GLenum mode,
 #endif
                 isCallValid = ValidateMultiDrawElementsInstancedANGLE(
                     context, angle::EntryPoint::GLMultiDrawElementsInstancedANGLE, modePacked,
-                    counts, typePacked, indices, instanceCounts, drawcount);
+                    count, typePacked, indices, instancecount, drawcount);
 #if defined(ANGLE_ENABLE_ASSERTS)
                 ASSERT(context->getPushedErrorCount() - errorCount == (isCallValid ? 0 : 1));
 #endif
@@ -2142,11 +2141,11 @@ void GL_APIENTRY GL_MultiDrawElementsInstancedANGLE(GLenum mode,
         }
         if (ANGLE_LIKELY(isCallValid))
         {
-            context->multiDrawElementsInstanced(modePacked, counts, typePacked, indices,
-                                                instanceCounts, drawcount);
+            context->multiDrawElementsInstanced(modePacked, count, typePacked, indices,
+                                                instancecount, drawcount);
         }
-        ANGLE_CAPTURE_GL(MultiDrawElementsInstancedANGLE, isCallValid, context, modePacked, counts,
-                         typePacked, indices, instanceCounts, drawcount);
+        ANGLE_CAPTURE_GL(MultiDrawElementsInstancedANGLE, isCallValid, context, modePacked, count,
+                         typePacked, indices, instancecount, drawcount);
     }
     else
     {

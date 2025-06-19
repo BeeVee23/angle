@@ -634,6 +634,63 @@ TEST_P(MultiDrawTest, Validation)
     }
 }
 
+// Test that skipped commands do not generate errors even if array values are invalid
+TEST_P(MultiDrawTest, NoopValidation)
+{
+    ANGLE_SKIP_TEST_IF(!requestMultiDrawExtension());
+
+    {
+        const GLint first[]{-1, -1, -1};
+        const GLvoid *const indices[]{nullptr, nullptr, nullptr};
+
+        const GLsizei count[]{-1, 0, 1};
+
+        // Two first commands are no-ops.
+        glMultiDrawArraysANGLE(GL_TRIANGLES, first, count, 2);
+        EXPECT_GL_NO_ERROR();
+
+        // The third command is invalid.
+        glMultiDrawArraysANGLE(GL_TRIANGLES, first, count, 3);
+        EXPECT_GL_ERROR(GL_INVALID_VALUE);
+
+        // Two first commands are no-ops.
+        glMultiDrawElementsANGLE(GL_TRIANGLES, count, GL_UNSIGNED_SHORT, indices, 2);
+        EXPECT_GL_NO_ERROR();
+
+        // The third command is invalid.
+        glMultiDrawElementsANGLE(GL_TRIANGLES, count, GL_UNSIGNED_SHORT, indices, 3);
+        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    }
+
+    if (IsInstancedTest())
+    {
+        const GLint first[]{-1, -1, -1, -1, -1, -1, -1, -1, -1};
+        const GLvoid *const indices[]{nullptr, nullptr, nullptr, nullptr, nullptr,
+                                      nullptr, nullptr, nullptr, nullptr};
+
+        const GLsizei count[]{-1, 0, 1, -1, 0, 1, -1, 0, 1};
+        const GLsizei instancecount[]{-1, -1, -1, 0, 0, 0, 1, 1, 1};
+
+        // Eight first commands are no-ops.
+        glMultiDrawArraysInstancedANGLE(GL_TRIANGLES, first, count, instancecount, 8);
+        EXPECT_GL_NO_ERROR();
+
+        // The ninth command is invalid.
+        glMultiDrawArraysInstancedANGLE(GL_TRIANGLES, first, count, instancecount, 9);
+        EXPECT_GL_ERROR(GL_INVALID_VALUE);
+
+        // Eight first commands are no-ops.
+        glMultiDrawElementsInstancedANGLE(GL_TRIANGLES, count, GL_UNSIGNED_SHORT, indices,
+                                          instancecount, 8);
+        EXPECT_GL_NO_ERROR();
+
+        // The ninth command is invalid.
+        glMultiDrawElementsInstancedANGLE(GL_TRIANGLES, count, GL_UNSIGNED_SHORT, indices,
+                                          instancecount, 9);
+        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    }
+}
+
 // Tests basic functionality of glMultiDrawArraysANGLE
 TEST_P(MultiDrawTest, MultiDrawArrays)
 {
