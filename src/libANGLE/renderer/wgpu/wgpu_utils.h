@@ -481,6 +481,12 @@ constexpr size_t kUniformStructAlignment = 16;
 constexpr float kWGPUMinLod = 0.0;
 constexpr float kWGPUMaxLod = 32.0;
 
+// maxDynamicUniformBuffersPerPipelineLayout, required to be at least 8. If more are needed, needs
+// to be queried from the device.
+constexpr size_t kMaxDynammicUniformBuffers = 8;
+
+using DynamicOffsets = angle::FixedVector<uint32_t, kMaxDynammicUniformBuffers>;
+
 }  // namespace webgpu
 
 namespace wgpu_gl

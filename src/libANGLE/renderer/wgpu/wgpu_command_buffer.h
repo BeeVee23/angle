@@ -133,6 +133,8 @@ struct SetBindGroupCommand
         WGPUBindGroup bindGroup;
         uint64_t pad1;  // Pad to 64 bits on 32-bit systems
     };
+    size_t dynamicOffsetCount;
+    uint32_t dynamicOffsets[kMaxDynammicUniformBuffers];
 };
 
 struct SetBlendConstantCommand
@@ -246,7 +248,9 @@ class CommandBuffer
                      uint32_t firstIndex,
                      int32_t baseVertex,
                      uint32_t firstInstance);
-    void setBindGroup(uint32_t groupIndex, BindGroupHandle bindGroup);
+    void setBindGroup(uint32_t groupIndex,
+                      BindGroupHandle bindGroup,
+                      const DynamicOffsets &dynamicOffsets);
     void setBlendConstant(float r, float g, float b, float a);
     void setPipeline(RenderPipelineHandle pipeline);
     void setScissorRect(uint32_t x, uint32_t y, uint32_t width, uint32_t height);
