@@ -339,6 +339,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d189460_468b495c",
+        "filename": "src/tests/gl_tests/CopyCompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-20T21:19:08Z",
+      "side": 1,
+      "message": "Thanks for catching it!",
+      "parentUuid": "f0e01842_32f49a45",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 563,
+        "endChar": 5
+      },
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43f427e3_30c8f765",
@@ -388,6 +412,24 @@
       "side": 1,
       "message": "The texture has only one level.",
       "parentUuid": "98755bb2_c7a19920",
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a53cc9_e2187ca5",
+        "filename": "src/tests/gl_tests/CopyCompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-20T21:19:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73bfbafc_c73fb754",
       "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
