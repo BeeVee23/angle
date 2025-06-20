@@ -843,6 +843,12 @@ class ProgramExecutable final : public angle::Subject
                             GLenum nativeType,
                             int components) const;
 
+    void getPackedVec4Uniform(const Context *context,
+                              GLfloat *dataOut,
+                              UniformLocation location,
+                              GLenum nativeType,
+                              int components) const;
+
     template <typename UniformT,
               GLint UniformSize,
               void (rx::ProgramExecutableImpl::*SetUniformFunc)(GLint, GLsizei, const UniformT *)>

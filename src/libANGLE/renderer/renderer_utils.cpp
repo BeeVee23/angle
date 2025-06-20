@@ -1173,7 +1173,8 @@ void SetUniform(const gl::ProgramExecutable *executable,
 
     ASSERT(!linkedUniform.isSampler());
 
-    if (ANGLE_LIKELY(linkedUniform.getType() == entryPointType))
+    if (ANGLE_LIKELY(linkedUniform.getType() == entryPointType) ||
+        linkedUniform.pod.flagBits.isPackedVec4)
     {
         for (const gl::ShaderType shaderType : executable->getLinkedShaderStages())
         {
@@ -1186,7 +1187,15 @@ void SetUniform(const gl::ProgramExecutable *executable,
                 continue;
             }
 
-            const GLint componentCount = linkedUniform.getElementComponents();
+            GLint componentCount = linkedUniform.getElementComponents();
+
+            if (linkedUniform.pod.flagBits.isPackedVec4)
+            {
+                INFO() << "Yuxin Debug this uniform is a vec4 uniform packed in uvec2 uniform";
+                ASSERT(entryPointType == GL_UNSIGNED_INT_VEC2 &&
+                       linkedUniform.getType() == GL_FLOAT_VEC4);
+                componentCount = 2;
+            }
             UpdateBufferWithLayout(count, locationInfo.arrayIndex, componentCount, v, layoutInfo,
                                    &uniformBlock.uniformData);
             defaultUniformBlocksDirty->set(shaderType);
