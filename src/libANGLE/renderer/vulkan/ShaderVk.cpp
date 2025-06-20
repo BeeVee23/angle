@@ -141,6 +141,8 @@ std::shared_ptr<ShaderTranslateTask> ShaderVk::compile(const gl::Context *contex
 
     options->removeInactiveVariables = true;
 
+    options->packLowAndMediumPrecisionVec4Uniform = true;
+
     // The Vulkan backend needs no post-processing of the translated shader.
     return std::shared_ptr<ShaderTranslateTask>(new ShaderTranslateTask);
 }
