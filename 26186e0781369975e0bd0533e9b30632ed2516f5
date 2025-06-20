@@ -157,6 +157,41 @@
       "parentUuid": "beaa8d8d_766dc3dd",
       "revId": "26186e0781369975e0bd0533e9b30632ed2516f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa74f73_6e5a347a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-20T00:38:09Z",
+      "side": 1,
+      "message": "This CL is ready to go.\n\n@ynovikov@chromium.org\nAre you fine to submit this CL? If you want to announce it to Angle devs, you can refer the following PSAs.\n- External: https://groups.google.com/a/chromium.org/g/chromium-dev/c/v-WOvWUtOpg\n- Internal: http://g/chromium-dev-internal/NvRCyIGhztI/dUFb6ZFCAgAJ",
+      "revId": "26186e0781369975e0bd0533e9b30632ed2516f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759d2e00_32c06164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-20T00:38:09Z",
+      "side": 1,
+      "message": "\u003e we do have Googlers using non-corp machines for ANGLE development.\n\nIt now supports Googlers using no-corp machines.",
+      "parentUuid": "7520e02c_b92b565a",
+      "revId": "26186e0781369975e0bd0533e9b30632ed2516f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
