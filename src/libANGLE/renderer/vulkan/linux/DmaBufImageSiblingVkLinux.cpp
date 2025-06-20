@@ -326,7 +326,6 @@ angle::Result GetAllocateInfo(const egl::AttributeMap &attribs,
 DmaBufImageSiblingVkLinux::DmaBufImageSiblingVkLinux(const egl::AttributeMap &attribs)
     : mAttribs(attribs),
       mFormat(GL_NONE),
-      mVkFormats(),
       mRenderable(false),
       mTextureable(false),
       mYUV(false),
@@ -341,8 +340,6 @@ DmaBufImageSiblingVkLinux::DmaBufImageSiblingVkLinux(const egl::AttributeMap &at
 
     int fourCCFormat = mAttribs.getAsInt(EGL_LINUX_DRM_FOURCC_EXT);
     mFormat          = gl::Format(angle::DrmFourCCFormatToGLInternalFormat(fourCCFormat, &mYUV));
-    mVkFormats       = angle::DrmFourCCFormatToVkFormats(fourCCFormat);
-
     mHasProtectedContent = mAttribs.getAsInt(EGL_PROTECTED_CONTENT_EXT, false);
 }
 
@@ -398,16 +395,17 @@ bool FindSupportedFlagsForFormat(vk::Renderer *renderer,
 }
 
 angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
-                                                        const angle::Format &format,
-                                                        VkFormat vulkanFormat,
                                                         MutableFormat mutableFormat,
                                                         InitResult *initResultOut)
 {
     *initResultOut         = InitResult::Success;
     vk::Renderer *renderer = displayVk->getRenderer();
 
-    const angle::FormatID intendedFormatID    = vk::GetFormatIDFromVkFormat(vulkanFormat);
-    const angle::FormatID actualImageFormatID = vk::GetFormatIDFromVkFormat(vulkanFormat);
+    const vk::Format &vkFormat             = renderer->getFormat(mFormat.info->sizedInternalFormat);
+    const VkFormat vulkanFormat            = vkFormat.getActualRenderableImageVkFormat(renderer);
+    const angle::Format &actualImageFormat = vkFormat.getActualRenderableImageFormat();
+    const angle::FormatID intendedFormatID = vkFormat.getIntendedFormatID();
+    const angle::FormatID actualImageFormatID = vkFormat.getActualRenderableImageFormatID();
 
     const uint32_t planeCount = GetPlaneCount(mAttribs);
 
@@ -434,7 +432,7 @@ angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
     }
 
     VkImageUsageFlags usageFlags =
-        GetUsageFlags(renderer, format, modifierProperties, &mTextureable, &mRenderable);
+        GetUsageFlags(renderer, actualImageFormat, modifierProperties, &mTextureable, &mRenderable);
 
     VkImageCreateFlags createFlags =
         vk::kVkImageCreateFlagsNone | (hasProtectedContent() ? VK_IMAGE_CREATE_PROTECTED_BIT : 0);
@@ -576,31 +574,20 @@ angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
 
 angle::Result DmaBufImageSiblingVkLinux::initImpl(DisplayVk *displayVk)
 {
-    vk::Renderer *renderer = displayVk->getRenderer();
-
-    const vk::Format &vkFormat  = renderer->getFormat(mFormat.info->sizedInternalFormat);
-    const angle::Format &format = vkFormat.getActualImageFormat(rx::vk::ImageAccess::SampleOnly);
-
     InitResult initResult;
 
-    for (VkFormat vkFmt : mVkFormats)
+    // Try all formats with mutable format bit first
+    ANGLE_TRY(initWithFormat(displayVk, MutableFormat::Allowed, &initResult));
+    if (initResult == InitResult::Success)
     {
-        // Try all formats with mutable format bit first
-        ANGLE_TRY(initWithFormat(displayVk, format, vkFmt, MutableFormat::Allowed, &initResult));
-        if (initResult == InitResult::Success)
-        {
-            return angle::Result::Continue;
-        }
+        return angle::Result::Continue;
     }
 
-    for (VkFormat vkFmt : mVkFormats)
+    // Then try without mutable format bit
+    ANGLE_TRY(initWithFormat(displayVk, MutableFormat::NotAllowed, &initResult));
+    if (initResult == InitResult::Success)
     {
-        // Then try without mutable format bit
-        ANGLE_TRY(initWithFormat(displayVk, format, vkFmt, MutableFormat::NotAllowed, &initResult));
-        if (initResult == InitResult::Success)
-        {
-            return angle::Result::Continue;
-        }
+        return angle::Result::Continue;
     }
 
     // Failed to find any suitable format
