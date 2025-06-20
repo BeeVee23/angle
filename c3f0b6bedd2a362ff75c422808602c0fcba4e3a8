@@ -33,6 +33,160 @@
       "message": "I\u0027m good as long as Alexey is happy",
       "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9abf0c_c8cd7ac4",
+        "filename": "src/tests/gl_tests/CopyCompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-20T17:50:46Z",
+      "side": 1,
+      "message": "This comment refers to a wrong texture name.",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 24
+      },
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62b25e9_043a7f24",
+        "filename": "src/tests/gl_tests/CopyCompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-20T17:50:46Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 436,
+        "endChar": 29
+      },
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03bcf9d_75165325",
+        "filename": "src/tests/gl_tests/CopyCompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-20T17:50:46Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 54
+      },
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f67d6a6_d0babdf8",
+        "filename": "src/tests/gl_tests/CopyCompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-20T17:50:46Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f413d92_ff3146ad",
+        "filename": "src/tests/gl_tests/CopyCompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-20T17:50:46Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45178c56_cd622a4b",
+        "filename": "src/tests/gl_tests/CopyCompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-20T17:50:46Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cca6d97_062e2d59",
+        "filename": "src/tests/gl_tests/CopyCompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-20T17:50:46Z",
+      "side": 1,
+      "message": "The extension check is not needed as the test targets ES 3.2 and uses the core entry point. That said, changing this and similar tests to require ES 3.1 + the extension would provide better coverage.",
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f427e3_30c8f765",
+        "filename": "src/tests/gl_tests/CopyCompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-20T17:50:46Z",
+      "side": 1,
+      "message": "This comment refers to a wrong texture name and the number of levels.",
+      "revId": "c3f0b6bedd2a362ff75c422808602c0fcba4e3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
