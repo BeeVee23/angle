@@ -2949,7 +2949,7 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
     SwapchainImage &image = mSwapchainImages[mCurrentSwapchainImageIndex];
 
     const VkSemaphore acquireImageSemaphore =
-        mAcquireOperation.unlockedAcquireResult.acquireSemaphore;
+        IsWayland() ? nullptr : mAcquireOperation.unlockedAcquireResult.acquireSemaphore;
 
     // Let Image keep the ani semaphore so that it can add to the semaphore wait list if it is
     // being used. Image's barrier code will move the semaphore into CommandBufferHelper object
