@@ -2462,7 +2462,15 @@ void ProgramExecutable::getActiveUniform(GLuint index,
     }
     if (type)
     {
-        *type = uniform.getType();
+        if (uniform.isPackedVec4Uniform())
+        {
+            ASSERT(uniform.getType() == GL_UNSIGNED_INT_VEC2);
+            *type = GL_FLOAT_VEC4;
+        }
+        else
+        {
+            *type = uniform.getType();
+        }
     }
 }
 
@@ -2847,6 +2855,12 @@ void ProgramExecutable::getUniformfv(const Context *context,
     {
         mImplementation->getUniformfv(context, location.value, v);
     }
+    else if (uniform.pod.flagBits.isPackedVec4)
+    {
+        ASSERT(nativeType == GL_UNSIGNED_INT && VariableComponentCount(uniform.getType()) == 2);
+        getPackedVec4Uniform(context, v, location, nativeType,
+                             VariableComponentCount(uniform.getType()));
+    }
     else
     {
         getUniformInternal(context, v, location, nativeType,
@@ -3168,6 +3182,19 @@ void ProgramExecutable::getUniformInternal(const Context *context,
             UNREACHABLE();
             break;
     }
+}
+
+void ProgramExecutable::getPackedVec4Uniform(const Context *context,
+                                             GLfloat *dataOut,
+                                             UniformLocation location,
+                                             GLenum nativeType,
+                                             int components) const
+{
+    ASSERT(nativeType == GL_UNSIGNED_INT);
+    GLuint tempValue[2] = {0};
+    mImplementation->getUniformuiv(context, location.value, tempValue);
+    gl::unpackHalf2x16(tempValue[0], &dataOut[0], &dataOut[1]);
+    gl::unpackHalf2x16(tempValue[1], &dataOut[2], &dataOut[3]);
 }
 
 void ProgramExecutable::setDrawIDUniform(GLint drawid)

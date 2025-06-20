@@ -2922,7 +2922,8 @@ bool ValidateUniform(const Context *context,
     {
         return true;  // no-op
     }
-    return ValidateUniformValue(context, entryPoint, valueType, uniform->getType());
+    return ValidateUniformValue(context, entryPoint, valueType, uniform->getType(),
+                                uniform->isPackedVec4Uniform());
 }
 
 bool ValidateUniform1iv(const Context *context,
