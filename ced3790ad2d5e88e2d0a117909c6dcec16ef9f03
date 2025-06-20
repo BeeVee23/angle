@@ -33,6 +33,24 @@
       "message": "Is it important that the format is renderable? Previously in `DmaBufImageSiblingVkLinux::initImpl`, the format was SampleOnly.",
       "revId": "ced3790ad2d5e88e2d0a117909c6dcec16ef9f03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5844addc_bb5a0ef1",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-06-20T22:50:46Z",
+      "side": 1,
+      "message": "Good question. At this point in time can we know the intent of use? Have to check useFlags below",
+      "parentUuid": "2351c93b_178a5be8",
+      "revId": "ced3790ad2d5e88e2d0a117909c6dcec16ef9f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
