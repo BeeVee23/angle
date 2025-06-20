@@ -2181,6 +2181,45 @@ TEST_P(UniformTestES31, UnusedUniformArraysConflictingLocation)
     EXPECT_EQ(0u, mProgram);
 }
 
+// A test to help develop packLowPrecisionUniform AST Transformation
+TEST_P(UniformTestES31, UniformPrecision)
+{
+    constexpr char kFragShader[] = R"(#version 310 es
+precision mediump float;
+uniform vec4 lowPrecisionUniform;
+uniform highp vec4 highPrecisionUniform;
+
+out vec4 fragColor;
+
+void main()
+{
+  float red = lowPrecisionUniform.x;
+  float green = highPrecisionUniform.x;
+  fragColor = vec4(red, green, 0.0, 1.0);
+}
+)";
+
+    GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFragShader);
+    ASSERT_NE(program, 0u);
+    glUseProgram(program);
+
+    GLfloat lowPrecisionVec4UniformValue[4]  = {1.0, 2.0, 3.0, 4.0};
+    GLfloat highPrecisionVec4UniformValue[4] = {131072.0, 131073.0, 131074.0, 131075.0};
+    GLint lowPrecisionVec4UniformLocation    = glGetUniformLocation(program, "lowPrecisionUniform");
+    ASSERT_NE(lowPrecisionVec4UniformLocation, -1);
+    GLint highpPrecisionVec4UniformLocation = glGetUniformLocation(program, "highPrecisionUniform");
+    ASSERT_NE(highpPrecisionVec4UniformLocation, -1);
+    glUniform4fv(lowPrecisionVec4UniformLocation, 1, lowPrecisionVec4UniformValue);
+    glUniform4fv(highpPrecisionVec4UniformLocation, 1, highPrecisionVec4UniformValue);
+
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    glDeleteProgram(program);
+}
+
 // Test that having a combination of different float type uniforms with different precisions work
 // properly with uniform sort
 TEST_P(UniformTestES31, PackUniformFP16Test)

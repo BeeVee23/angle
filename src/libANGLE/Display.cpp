@@ -1399,7 +1399,6 @@ Error Display::createWindowSurface(const Config *configuration,
                                              mFrontendFeatures.forceRobustResourceInit.enabled),
                            this);
     ANGLE_TRY(surface->initialize(this));
-
     ASSERT(outSurface != nullptr);
     *outSurface = surface.release();
     mState.surfaceMap.insert(std::pair((*outSurface)->id().value, *outSurface));
