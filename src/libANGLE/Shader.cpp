@@ -664,6 +664,7 @@ void Shader::compile(const Context *context, angle::JobResultExpectancy resultEx
     ShCompileOptions options = {};
     options.objectCode       = true;
     options.emulateGLDrawID  = true;
+    options.intermediateTree = true;
 
     // Add default options to WebGL shaders to prevent unexpected behavior during
     // compilation.

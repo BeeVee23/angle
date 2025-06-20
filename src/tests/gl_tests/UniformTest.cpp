@@ -2181,6 +2181,70 @@ TEST_P(UniformTestES31, UnusedUniformArraysConflictingLocation)
     EXPECT_EQ(0u, mProgram);
 }
 
+// A test to help develop packLowPrecisionUniform AST Transformation
+TEST_P(UniformTestES31, UniformPrecision)
+{
+    constexpr char kFragShader[] = R"(#version 310 es
+layout(std140, binding=0) buffer debugBlock {
+    uvec4 data[];
+};
+precision mediump float;
+uniform vec4 lowPrecisionUniform;
+uniform highp vec4 highPrecisionUniform;
+
+out vec4 fragColor;
+
+void main()
+{
+  data[0] = floatBitsToUint(lowPrecisionUniform);
+  data[1] = floatBitsToUint(highPrecisionUniform);
+  fragColor = vec4(1.0, 0.0, 0.0, 1.0);
+}
+)";
+
+    GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFragShader);
+    ASSERT_NE(program, 0u);
+    glUseProgram(program);
+
+    GLfloat lowPrecisionVec4UniformValue[4]  = {1.0, 2.0, 3.0, 4.0};
+    GLfloat highPrecisionVec4UniformValue[4] = {131072.0, 131073.0, 131074.0, 131075.0};
+    GLint lowPrecisionVec4UniformLocation    = glGetUniformLocation(program, "lowPrecisionUniform");
+    ASSERT_NE(lowPrecisionVec4UniformLocation, -1);
+    GLint highpPrecisionVec4UniformLocation = glGetUniformLocation(program, "highPrecisionUniform");
+    ASSERT_NE(highpPrecisionVec4UniformLocation, -1);
+    glUniform4fv(lowPrecisionVec4UniformLocation, 1, lowPrecisionVec4UniformValue);
+    glUniform4fv(highpPrecisionVec4UniformLocation, 1, highPrecisionVec4UniformValue);
+
+    constexpr GLint kBufferSize = 2 * 4 * sizeof(GLuint);
+    GLBuffer buffer;
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+    glBufferData(GL_SHADER_STORAGE_BUFFER, kBufferSize, nullptr, GL_STATIC_DRAW);
+    glBindBufferRange(GL_SHADER_STORAGE_BUFFER, 0, buffer, 0, kBufferSize);
+
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    void *ptr = glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, GL_MAP_READ_BIT);
+    ASSERT_GL_NO_ERROR();
+    ASSERT(ptr);
+    float *data = static_cast<float *>(ptr);
+    ASSERT_EQ(data[0], 1);
+    ASSERT_EQ(data[1], 2);
+    ASSERT_EQ(data[2], 3);
+    ASSERT_EQ(data[3], 4);
+    ASSERT_EQ(data[4], 131072);
+    ASSERT_EQ(data[5], 131073);
+    ASSERT_EQ(data[6], 131074);
+    ASSERT_EQ(data[7], 131075);
+
+    glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
+
+    glDeleteProgram(program);
+}
+
 // Test that having a combination of different float type uniforms with different precisions work
 // properly with uniform sort
 TEST_P(UniformTestES31, PackUniformFP16Test)
