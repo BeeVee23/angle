@@ -1173,7 +1173,19 @@ void SetUniform(const gl::ProgramExecutable *executable,
 
     ASSERT(!linkedUniform.isSampler());
 
-    if (ANGLE_LIKELY(linkedUniform.getType() == entryPointType))
+    GLenum uniformType   = linkedUniform.getType();
+    GLint componentCount = linkedUniform.getElementComponents();
+    if (linkedUniform.isPackedVec4Uniform())
+    {
+        // called from ProgramExecutableVk::setUniform4fv()
+        ASSERT(entryPointType == GL_UNSIGNED_INT_VEC2);
+        ASSERT(uniformType == GL_FLOAT_VEC4);
+        uniformType = GL_UNSIGNED_INT_VEC2;
+        ASSERT(componentCount == 4);
+        componentCount = 2;
+    }
+
+    if (ANGLE_LIKELY(uniformType == entryPointType))
     {
         for (const gl::ShaderType shaderType : executable->getLinkedShaderStages())
         {
@@ -1186,7 +1198,6 @@ void SetUniform(const gl::ProgramExecutable *executable,
                 continue;
             }
 
-            const GLint componentCount = linkedUniform.getElementComponents();
             UpdateBufferWithLayout(count, locationInfo.arrayIndex, componentCount, v, layoutInfo,
                                    &uniformBlock.uniformData);
             defaultUniformBlocksDirty->set(shaderType);
@@ -1284,21 +1295,31 @@ void GetUniform(const gl::ProgramExecutable *executable,
     const BufferAndLayout &uniformBlock   = *(*defaultUniformBlocks)[shaderType];
     const sh::BlockMemberInfo &layoutInfo = uniformBlock.uniformLayout[location];
 
-    ASSERT(linkedUniform.getUniformTypeInfo().componentType == entryPointType ||
-           linkedUniform.getUniformTypeInfo().componentType ==
-               gl::VariableBoolVectorType(entryPointType));
+    GLenum uniformComponentType = linkedUniform.getUniformTypeInfo().componentType;
+    GLenum uniformType          = linkedUniform.getType();
+    GLint uniformElementCount   = linkedUniform.getElementComponents();
+    if (linkedUniform.isPackedVec4Uniform())
+    {
+        ASSERT(uniformComponentType == GL_FLOAT);
+        uniformComponentType = GL_UNSIGNED_INT;
+        ASSERT(uniformType == GL_FLOAT_VEC4);
+        uniformType = GL_UNSIGNED_INT_VEC2;
+        ASSERT(uniformElementCount == 4);
+        uniformElementCount = 2;
+    }
+    ASSERT(uniformComponentType == entryPointType ||
+           uniformComponentType == gl::VariableBoolVectorType(entryPointType));
 
-    if (gl::IsMatrixType(linkedUniform.getType()))
+    if (gl::IsMatrixType(uniformType))
     {
         const uint8_t *ptrToElement = uniformBlock.uniformData.data() + layoutInfo.offset +
                                       (locationInfo.arrayIndex * layoutInfo.arrayStride);
-        GetMatrixUniform(linkedUniform.getType(), v, reinterpret_cast<const T *>(ptrToElement),
-                         false);
+        GetMatrixUniform(uniformType, v, reinterpret_cast<const T *>(ptrToElement), false);
     }
     else
     {
-        ReadFromBufferWithLayout(linkedUniform.getElementComponents(), locationInfo.arrayIndex, v,
-                                 layoutInfo, &uniformBlock.uniformData);
+        ReadFromBufferWithLayout(uniformElementCount, locationInfo.arrayIndex, v, layoutInfo,
+                                 &uniformBlock.uniformData);
     }
 }
 
