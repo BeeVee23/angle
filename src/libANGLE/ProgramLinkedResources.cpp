@@ -485,6 +485,7 @@ class FlattenUniformVisitor : public sh::VariableNameVisitor
             linkedUniform.id                  = variable.id;
             linkedUniform.imageUnitFormat     = variable.imageUnitFormat;
             linkedUniform.isFragmentInOut     = variable.isFragmentInOut;
+            linkedUniform.isPackedVec4Uniform = variable.isPackedVec4Uniform;
             if (variable.hasParentArrayIndex())
             {
                 linkedUniform.setParentArrayIndex(variable.parentArrayIndex());
@@ -1959,10 +1960,17 @@ LinkMismatchError LinkValidateProgramVariables(const sh::ShaderVariable &variabl
                                                bool treatVariable2AsNonArray,
                                                std::string *mismatchedStructOrBlockMemberName)
 {
-    if (variable1.type != variable2.type)
+    if (variable1.type != variable2.type && !variable1.isPackedVec4Uniform &&
+        !variable2.isPackedVec4Uniform)
     {
         return LinkMismatchError::TYPE_MISMATCH;
     }
+
+    ASSERT(variable1.type == variable2.type ||
+           (variable1.isPackedVec4Uniform && variable1.type == GL_UNSIGNED_INT_VEC2 &&
+            !variable2.isPackedVec4Uniform && variable2.type == GL_FLOAT_VEC4) ||
+           (!variable1.isPackedVec4Uniform && variable1.type == GL_FLOAT_VEC4 &&
+            variable2.isPackedVec4Uniform && variable2.type == GL_UNSIGNED_INT_VEC2));
 
     bool variable1IsArray = variable1.isArray();
     bool variable2IsArray = variable2.isArray();
