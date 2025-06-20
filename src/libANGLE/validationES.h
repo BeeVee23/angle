@@ -277,13 +277,19 @@ bool ValidateUniform1ivValue(const Context *context,
 ANGLE_INLINE bool ValidateUniformValue(const Context *context,
                                        angle::EntryPoint entryPoint,
                                        GLenum valueType,
-                                       GLenum uniformType)
+                                       GLenum uniformType,
+                                       const bool isPackedVec4Uniform = false)
 {
     // Check that the value type is compatible with uniform type.
     // Do the cheaper test first, for a little extra speed.
     if (ANGLE_UNLIKELY(valueType != uniformType) &&
         ANGLE_UNLIKELY(VariableBoolVectorType(valueType) != uniformType))
     {
+        if (isPackedVec4Uniform && uniformType == GL_UNSIGNED_INT_VEC2 &&
+            valueType == GL_FLOAT_VEC4)
+        {
+            return true;
+        }
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, err::kUniformSizeMismatch);
         return false;
     }
