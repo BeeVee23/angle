@@ -2105,6 +2105,11 @@ GLint GetUniformResourceProperty(const Program *program, GLuint index, const GLe
     switch (resourceProp)
     {
         case GL_TYPE:
+            if (uniform.pod.flagBits.isPackedVec4)
+            {
+                ASSERT(uniform.getType() == GL_UNSIGNED_INT_VEC2);
+                return GL_FLOAT_VEC4;
+            }
             return clampCast<GLint>(uniform.getType());
 
         case GL_ARRAY_SIZE:
