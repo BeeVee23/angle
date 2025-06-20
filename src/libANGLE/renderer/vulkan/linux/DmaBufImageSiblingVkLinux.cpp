@@ -162,8 +162,7 @@ VkImageUsageFlags GetUsageFlags(vk::Renderer *renderer,
     const bool isDepthStencilFormat = format.hasDepthOrStencilBits();
 
     // Check what format features are exposed for this modifier.
-    constexpr uint32_t kTextureableRequiredBits =
-        VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
+    constexpr uint32_t kTextureableRequiredBits     = VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT;
     constexpr uint32_t kColorRenderableRequiredBits = VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT;
     constexpr uint32_t kDepthStencilRenderableRequiredBits =
         VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT;
