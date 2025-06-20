@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9adc174b_e476e68d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-20T21:55:46Z",
+      "side": 1,
+      "message": "Could you please add an explanation why the logic in https://chromium-review.googlesource.com/c/angle/angle/+/3516018 is not necessary? That change made it sound like you can\u0027t tell which format to use, so we have to try a couple of them.\n\nIn particular, in that change XRGB8888 could become either UNORM or SRGB, but in this change only one of them is checked.",
+      "revId": "ced3790ad2d5e88e2d0a117909c6dcec16ef9f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2351c93b_178a5be8",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-20T21:55:46Z",
+      "side": 1,
+      "message": "Is it important that the format is renderable? Previously in `DmaBufImageSiblingVkLinux::initImpl`, the format was SampleOnly.",
+      "revId": "ced3790ad2d5e88e2d0a117909c6dcec16ef9f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
