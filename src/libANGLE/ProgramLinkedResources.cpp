@@ -32,6 +32,19 @@ UsedUniform *FindUniform(std::vector<UsedUniform> &list, const std::string &name
     return nullptr;
 }
 
+void RemoveExistingUniform(std::vector<UsedUniform> &list, const std::string &name)
+{
+    for (auto it = list.begin(); it != list.end(); ++it)
+    {
+        if (it->name == name)
+        {
+            list.erase(it);
+            return;
+        }
+    }
+    UNIMPLEMENTED();
+}
+
 template <typename VarT>
 void SetActive(std::vector<VarT> *list,
                const std::string &name,
@@ -418,6 +431,7 @@ class FlattenUniformVisitor : public sh::VariableNameVisitor
         bool isImage                          = IsImageType(variable.type);
         bool isAtomicCounter                  = IsAtomicCounterType(variable.type);
         bool isFragmentInOut                  = variable.isFragmentInOut;
+        bool isPackedVec4Uniform              = variable.isPackedVec4Uniform;
         std::vector<UsedUniform> *uniformList = mUniforms;
         if (isSampler)
         {
@@ -448,6 +462,11 @@ class FlattenUniformVisitor : public sh::VariableNameVisitor
         }
 
         UsedUniform *existingUniform = FindUniform(*uniformList, fullNameWithArrayIndex);
+        if (existingUniform && isPackedVec4Uniform)
+        {
+            existingUniform = nullptr;
+            RemoveExistingUniform(*uniformList, fullNameWithArrayIndex);
+        }
         if (existingUniform)
         {
             if (getBinding() != -1)
@@ -485,6 +504,7 @@ class FlattenUniformVisitor : public sh::VariableNameVisitor
             linkedUniform.id                  = variable.id;
             linkedUniform.imageUnitFormat     = variable.imageUnitFormat;
             linkedUniform.isFragmentInOut     = variable.isFragmentInOut;
+            linkedUniform.isPackedVec4Uniform = variable.isPackedVec4Uniform;
             if (variable.hasParentArrayIndex())
             {
                 linkedUniform.setParentArrayIndex(variable.parentArrayIndex());
