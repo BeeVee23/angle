@@ -873,6 +873,9 @@ void CollectVariablesTraverser::setCommonVariableProperties(const TType &type,
             HashName(interfaceBlock->name(), mHashFunction, nullptr).data();
         variableOut->isShaderIOBlock = true;
     }
+
+    ASSERT(!type.isPackedVec4() || (type.isPackedVec4() && type.getQualifier() == EvqUniform));
+    variableOut->isPackedVec4Uniform = type.isPackedVec4();
 }
 
 ShaderVariable CollectVariablesTraverser::recordAttribute(const TIntermSymbol &variable) const

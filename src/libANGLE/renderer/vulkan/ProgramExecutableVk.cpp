@@ -2292,8 +2292,20 @@ void ProgramExecutableVk::setUniform3fv(GLint location, GLsizei count, const GLf
 
 void ProgramExecutableVk::setUniform4fv(GLint location, GLsizei count, const GLfloat *v)
 {
-    SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
-               &mDefaultUniformBlocksDirty);
+    const gl::VariableLocation &locationInfo = mExecutable->getUniformLocations()[location];
+    const gl::LinkedUniform &linkedUniform   = mExecutable->getUniforms()[locationInfo.index];
+    if (linkedUniform.pod.flagBits.isPackedVec4)
+    {
+        INFO() << "Yuxin Debug this uniform is a vec4 uniform packed in uvec2 uniform";
+        GLuint packedv[2] = {gl::packHalf2x16(v[0], v[1]), gl::packHalf2x16(v[2], v[3])};
+        SetUniform(mExecutable, location, count, packedv, GL_UNSIGNED_INT_VEC2,
+                   &mDefaultUniformBlocks, &mDefaultUniformBlocksDirty);
+    }
+    else
+    {
+        SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
+                   &mDefaultUniformBlocksDirty);
+    }
 }
 
 void ProgramExecutableVk::setUniform1iv(GLint location, GLsizei count, const GLint *v)
