@@ -166,7 +166,8 @@ struct LinkedUniform
                 uint8_t isArray : 1;
                 uint8_t blockIsRowMajorMatrix : 1;
                 uint8_t isBlock : 1;
-                uint8_t padding : 3;
+                uint8_t isPackedVec4 : 1;
+                uint8_t padding : 2;
             } flagBits;
             uint8_t flagBitsAsUByte;
         };

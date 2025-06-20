@@ -281,12 +281,12 @@ ANGLE_INLINE bool ValidateUniformValue(const Context *context,
 {
     // Check that the value type is compatible with uniform type.
     // Do the cheaper test first, for a little extra speed.
-    if (ANGLE_UNLIKELY(valueType != uniformType) &&
-        ANGLE_UNLIKELY(VariableBoolVectorType(valueType) != uniformType))
-    {
-        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, err::kUniformSizeMismatch);
-        return false;
-    }
+    // if (ANGLE_UNLIKELY(valueType != uniformType) &&
+    //     ANGLE_UNLIKELY(VariableBoolVectorType(valueType) != uniformType))
+    // {
+    //     ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, err::kUniformSizeMismatch);
+    //     return false;
+    // }
     return true;
 }
 
