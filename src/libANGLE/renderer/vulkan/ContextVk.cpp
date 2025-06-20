@@ -180,6 +180,10 @@ constexpr gl::ShaderMap<vk::ImageLayout> kShaderWriteImageLayouts = {
 constexpr VkBufferUsageFlags kVertexBufferUsage = VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
 constexpr size_t kDynamicVertexDataSize         = 16 * 1024;
 
+// For the applications which execute several draws but not explicitly flush commands
+// Set the threshold to flush renderpass commands and end renderpasses.
+constexpr uint32_t kMaxRenderpassesCountToFlush = 1000;
+
 bool CanMultiDrawIndirectUseCmd(ContextVk *contextVk,
                                 VertexArrayVk *vertexArray,
                                 gl::PrimitiveMode mode,
@@ -8059,6 +8063,16 @@ angle::Result ContextVk::beginNewRenderPass(
     generateRenderPassCommandsQueueSerial(&renderPassQueueSerial);
 
     mPerfCounters.renderPasses++;
+    mPerfCounters.renderPassesSinceFlush++;
+
+    const bool needToFlushRPCmds =
+        mPerfCounters.renderPassesSinceFlush > kMaxRenderpassesCountToFlush;
+    if (needToFlushRPCmds)
+    {
+        ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, RenderPassClosureReason::GLFlush));
+        mPerfCounters.renderPassesSinceFlush = 0;
+    }
+
     ANGLE_TRY(mRenderPassCommands->beginRenderPass(
         this, std::move(framebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
         colorAttachmentCount, depthStencilAttachmentIndex, clearValues, renderPassQueueSerial,
@@ -9225,6 +9239,7 @@ ANGLE_INLINE void ContextVk::generateRenderPassCommandsQueueSerial(QueueSerial *
 void ContextVk::resetPerFramePerfCounters()
 {
     mPerfCounters.renderPasses                           = 0;
+    mPerfCounters.renderPassesSinceFlush                 = 0;
     mPerfCounters.writeDescriptorSets                    = 0;
     mPerfCounters.flushedOutsideRenderPassCommandBuffers = 0;
     mPerfCounters.resolveImageCommands                   = 0;

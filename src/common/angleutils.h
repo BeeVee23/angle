@@ -101,6 +101,7 @@ struct PerfMonitorTriplet
     FN(vkQueueSubmitCallsPerFrame)                 \
     FN(commandQueueWaitSemaphoresTotal)            \
     FN(renderPasses)                               \
+    FN(renderPassesSinceFlush)                     \
     FN(writeDescriptorSets)                        \
     FN(flushedOutsideRenderPassCommandBuffers)     \
     FN(swapchainCreate)                            \
