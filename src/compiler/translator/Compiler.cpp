@@ -40,6 +40,7 @@
 #include "compiler/translator/tree_ops/ForcePrecisionQualifier.h"
 #include "compiler/translator/tree_ops/InitializeVariables.h"
 #include "compiler/translator/tree_ops/MonomorphizeUnsupportedFunctions.h"
+#include "compiler/translator/tree_ops/PackLowPrecisionUniform.h"
 #include "compiler/translator/tree_ops/PruneEmptyCases.h"
 #include "compiler/translator/tree_ops/PruneInfiniteLoops.h"
 #include "compiler/translator/tree_ops/PruneNoOps.h"
@@ -1304,9 +1305,22 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
     CollectVariables(root, &mAttributes, &mOutputVariables, &mUniforms, &mInputVaryings,
                      &mOutputVaryings, &mSharedVariables, &mUniformBlocks, &mShaderStorageBlocks,
                      mResources.HashFunction, &mSymbolTable, mShaderType, mExtensionBehavior,
-                     mResources, mTessControlShaderOutputVertices);
+                     mResources, mTessControlShaderOutputVertices,
+                     compileOptions.packLowAndMediumPrecisionVec4Uniform);
+
+    if (compileOptions.packLowAndMediumPrecisionVec4Uniform &&
+        !PackLowPrecisionUniform(*this, *root))
+    {
+        return false;
+    }
+
+    // TInfoSinkBase treeInfo;
+    // OutputTree(root, treeInfo);
+    // INFO() << "Yuxin Debug treeInfo: " << treeInfo.c_str();
+
     collectInterfaceBlocks();
     mVariablesCollected = true;
+
     if (compileOptions.useUnusedStandardSharedBlocks)
     {
         if (!useAllMembersInUnusedStandardAndSharedBlocks(root))
