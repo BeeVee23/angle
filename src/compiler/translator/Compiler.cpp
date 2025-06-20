@@ -40,6 +40,7 @@
 #include "compiler/translator/tree_ops/ForcePrecisionQualifier.h"
 #include "compiler/translator/tree_ops/InitializeVariables.h"
 #include "compiler/translator/tree_ops/MonomorphizeUnsupportedFunctions.h"
+#include "compiler/translator/tree_ops/PackLowPrecisionUniform.h"
 #include "compiler/translator/tree_ops/PruneEmptyCases.h"
 #include "compiler/translator/tree_ops/PruneInfiniteLoops.h"
 #include "compiler/translator/tree_ops/PruneNoOps.h"
@@ -1304,9 +1305,29 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
     CollectVariables(root, &mAttributes, &mOutputVariables, &mUniforms, &mInputVaryings,
                      &mOutputVaryings, &mSharedVariables, &mUniformBlocks, &mShaderStorageBlocks,
                      mResources.HashFunction, &mSymbolTable, mShaderType, mExtensionBehavior,
-                     mResources, mTessControlShaderOutputVertices);
+                     mResources, mTessControlShaderOutputVertices,
+                     compileOptions.packLowAndMediumPrecisionVec4Uniform);
+
+    auto start = std::chrono::high_resolution_clock::now();
+    if (compileOptions.packLowAndMediumPrecisionVec4Uniform &&
+        !PackLowPrecisionUniform(*this, *root))
+    {
+        return false;
+    }
+    auto end = std::chrono::high_resolution_clock::now();
+    INFO() << "YUXIN Debug time takes to transform shader code: " << end - start;
+    // if (!PackLowPrecisionUniform(*this, *root, &mSymbolTable))
+    // {
+    //     return false;
+    // }
+
+    // TInfoSinkBase treeInfo;
+    // OutputTree(root, treeInfo);
+    // INFO() << "Yuxin Debug treeInfo: " << treeInfo.c_str();
+
     collectInterfaceBlocks();
     mVariablesCollected = true;
+
     if (compileOptions.useUnusedStandardSharedBlocks)
     {
         if (!useAllMembersInUnusedStandardAndSharedBlocks(root))
@@ -1518,10 +1539,13 @@ bool TCompiler::compile(const char *const shaderStrings[],
         if (compileOptions.objectCode)
         {
             PerformanceDiagnostics perfDiagnostics(&mDiagnostics);
+            auto start = std::chrono::high_resolution_clock::now();
             if (!translate(root, compileOptions, &perfDiagnostics))
             {
                 return false;
             }
+            auto end = std::chrono::high_resolution_clock::now();
+            INFO() << "YUXIN Debug time takes to translate shader code: " << end - start;
         }
 
         if (mShaderType == GL_VERTEX_SHADER)
