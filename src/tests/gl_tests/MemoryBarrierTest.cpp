@@ -29,6 +29,7 @@
 // Additionally, SHADER_IMAGE_ACCESS_BARRIER_BIT and SHADER_STORAGE_BARRIER_BIT bits are used to
 // define a memory barrier for shader writes after other accesses.
 
+#include <cmath>
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 #include "util/random_utils.h"
@@ -179,7 +180,8 @@ class MemoryBarrierTestBase
     void noopOp(NoopOp op);
 
     template <typename T>
-    void verifyBufferContents(const std::array<T, 4> &expected);
+    void verifyBufferContents(const ShaderWritePipeline &writePipeline,
+                              const std::array<T, 4> &expected);
 
     void verifyImageContents(GLuint texture, const std::array<float, 4> &expected);
 
@@ -658,17 +660,30 @@ void MemoryBarrierTestBase::noopOp(NoopOp op)
 }
 
 template <typename T>
-void MemoryBarrierTestBase::verifyBufferContents(const std::array<T, 4> &expected)
+void MemoryBarrierTestBase::verifyBufferContents(const ShaderWritePipeline &writePipeline,
+                                                 const std::array<T, 4> &expected)
 {
     glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
     T *bufferContents = static_cast<T *>(
         glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, sizeof(expected), GL_MAP_READ_BIT));
     EXPECT_GL_NO_ERROR();
 
-    EXPECT_EQ(bufferContents[0], expected[0]);
-    EXPECT_EQ(bufferContents[1], expected[1]);
-    EXPECT_EQ(bufferContents[2], expected[2]);
-    EXPECT_EQ(bufferContents[3], expected[3]);
+    if (writePipeline == ShaderWritePipeline::Compute)
+    {
+        EXPECT_EQ(bufferContents[0], expected[0]);
+        EXPECT_EQ(bufferContents[1], expected[1]);
+        EXPECT_EQ(bufferContents[2], expected[2]);
+        EXPECT_EQ(bufferContents[3], expected[3]);
+    }
+
+    if (writePipeline == ShaderWritePipeline::Graphics)
+    {
+        EXPECT_NEAR(bufferContents[0], expected[0], expected[0] * std::pow(2.0, -10.0));
+        EXPECT_NEAR(bufferContents[1], expected[1], expected[1] * std::pow(2.0, -10.0));
+        EXPECT_NEAR(bufferContents[2], expected[2], expected[2] * std::pow(2.0, -10.0));
+        EXPECT_NEAR(bufferContents[3], expected[3], expected[3] * std::pow(2.0, -10.0));
+    }
+
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
 }
 
@@ -696,7 +711,7 @@ void MemoryBarrierTestBase::verifyFramebufferAndBufferContents(ShaderWritePipeli
     EXPECT_PIXEL_COLOR_EQ(0, 0, kExpected);
 
     // Verify the contents of the buffer
-    verifyBufferContents(expected);
+    verifyBufferContents(writePipeline, expected);
 }
 
 void MemoryBarrierTestBase::verifyFramebufferAndImageContents(ShaderWritePipeline writePipeline,
@@ -712,7 +727,7 @@ void MemoryBarrierTestBase::verifyFramebufferAndImageContents(ShaderWritePipelin
     if (writeResource == WriteResource::ImageBuffer)
     {
         // Verify the contents of the buffer
-        verifyBufferContents(expected);
+        verifyBufferContents(writePipeline, expected);
     }
     else
     {
@@ -823,7 +838,7 @@ void MemoryBarrierTestBase::vertexAttribArrayBitBufferWriteThenVertexRead(
     EXPECT_PIXEL_COLOR_EQ(0, 0, kExpected);
 
     // Verify the contents of the buffer
-    verifyBufferContents(kWriteData);
+    verifyBufferContents(writePipeline, kWriteData);
 }
 
 void MemoryBarrierTestBase::vertexAttribArrayBitVertexReadThenBufferWrite(
@@ -1453,7 +1468,7 @@ void MemoryBarrierTestBase::pixelBufferBitBufferWriteThenUnpack(ShaderWritePipel
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
 
     // Verify the contents of the buffer
-    verifyBufferContents(kWriteData);
+    verifyBufferContents(writePipeline, kWriteData);
 }
 
 void MemoryBarrierTestBase::pixelBufferBitPackThenBufferWrite(ShaderWritePipeline writePipeline,
@@ -1625,7 +1640,7 @@ void MemoryBarrierTestBase::bufferUpdateBitBufferWriteThenCopy(ShaderWritePipeli
 
     // Verify the src buffer is unaffected
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, srcBuffer);
-    verifyBufferContents(kSrcInitData);
+    verifyBufferContents(writePipeline, kSrcInitData);
 }
 
 void MemoryBarrierTestBase::bufferUpdateBitCopyThenBufferWrite(ShaderWritePipeline writePipeline,
@@ -1688,7 +1703,7 @@ void MemoryBarrierTestBase::bufferUpdateBitCopyThenBufferWrite(ShaderWritePipeli
 
     // Verify the src buffer is unaffected
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, srcBuffer);
-    verifyBufferContents(kSrcInitData);
+    verifyBufferContents(writePipeline, kSrcInitData);
 }
 
 void MemoryBarrierTestBase::createXfbVerifyProgram(GLuint buffer, GLProgram *programOut)
@@ -2737,7 +2752,7 @@ void MemoryBarrierTestBase::framebufferBitImageWriteThenReadPixels(
         kPBOInitData[2],
         kPBOInitData[3],
     };
-    verifyBufferContents(kExpectedData);
+    verifyBufferContents(writePipeline, kExpectedData);
 }
 
 void MemoryBarrierTestBase::framebufferBitImageWriteThenCopy(ShaderWritePipeline writePipeline,
@@ -3008,7 +3023,7 @@ void MemoryBarrierTestBase::framebufferBitReadPixelsThenImageWrite(
         kPBOInitData[2],
         kPBOInitData[3],
     };
-    verifyBufferContents(kExpectedData);
+    verifyBufferContents(writePipeline, kExpectedData);
 }
 
 void MemoryBarrierTestBase::framebufferBitCopyThenImageWrite(ShaderWritePipeline writePipeline,

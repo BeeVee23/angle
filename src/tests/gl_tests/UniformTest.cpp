@@ -150,7 +150,11 @@ void main() {
     std::vector<GLfloat> floats(4, 0);
     glGetUniformfv(program, uniformLocation, floats.data());
     ASSERT_GL_NO_ERROR();
-    ASSERT_EQ(floats, expected);
+    // Mediump float precision is relative: 2^-10
+    EXPECT_NEAR(floats[0], expected[0], std::abs(floats[0]) * std::pow(2.0, -10.0));
+    EXPECT_NEAR(floats[1], expected[1], std::abs(floats[1]) * std::pow(2.0, -10.0));
+    EXPECT_NEAR(floats[2], expected[2], std::abs(floats[2]) * std::pow(2.0, -10.0));
+    EXPECT_NEAR(floats[3], expected[3], std::abs(floats[3]) * std::pow(2.0, -10.0));
 }
 
 // Test that we can get and set a 2x2 float Matrix uniform successfully.
@@ -2179,6 +2183,60 @@ TEST_P(UniformTestES31, UnusedUniformArraysConflictingLocation)
 
     mProgram = CompileProgram(kVS, kFS);
     EXPECT_EQ(0u, mProgram);
+}
+
+// A test to help develop packLowPrecisionUniform AST Transformation
+TEST_P(UniformTestES31, UniformPrecision)
+{
+    constexpr char kFragShader[] = R"(#version 310 es
+layout(std140, binding=0) buffer debugBlock {
+    uvec4 data[];
+};
+precision mediump float;
+uniform vec4 lowPrecisionUniform;
+
+out vec4 fragColor;
+
+void main()
+{
+  data[0] = floatBitsToUint(lowPrecisionUniform);
+  fragColor = vec4(1.0, 0.0, 0.0, 1.0);
+}
+)";
+
+    GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFragShader);
+    ASSERT_NE(program, 0u);
+    glUseProgram(program);
+
+    GLfloat lowPrecisionVec4UniformValue[4] = {1.0, 2.0, 3.0, 4.0};
+    GLint lowPrecisionVec4UniformLocation   = glGetUniformLocation(program, "lowPrecisionUniform");
+    ASSERT_NE(lowPrecisionVec4UniformLocation, -1);
+    glUniform4fv(lowPrecisionVec4UniformLocation, 1, lowPrecisionVec4UniformValue);
+
+    constexpr GLint kBufferSize = 4 * sizeof(GLuint);
+    GLBuffer buffer;
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+    glBufferData(GL_SHADER_STORAGE_BUFFER, kBufferSize, nullptr, GL_STATIC_DRAW);
+    glBindBufferRange(GL_SHADER_STORAGE_BUFFER, 0, buffer, 0, kBufferSize);
+
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    void *ptr = glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, GL_MAP_READ_BIT);
+    ASSERT_GL_NO_ERROR();
+    ASSERT(ptr);
+    float *data = static_cast<float *>(ptr);
+    ASSERT_EQ(data[0], 1);
+    ASSERT_EQ(data[1], 2);
+    ASSERT_EQ(data[2], 3);
+    ASSERT_EQ(data[3], 4);
+
+    glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
+
+    glDeleteProgram(program);
 }
 
 // Test that having a combination of different float type uniforms with different precisions work
