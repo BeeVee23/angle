@@ -176,6 +176,8 @@ struct ShaderVariable
     // instance name or not.
     bool isSameNameAtLinkTime(const ShaderVariable &other) const;
 
+    bool isPackedVec4UniformVariable() const { return isPackedVec4Uniform; }
+
     // NOTE: When adding new members, the following functions also need to be updated:
     // gl::WriteShaderVar(BinaryOutputStream *stream, const sh::ShaderVariable &var)
     // gl::LoadShaderVar(BinaryInputStream *stream, sh::ShaderVariable *var)
@@ -244,6 +246,8 @@ struct ShaderVariable
     // SPIR-V id of the variable.  This value is only set for variables that the SPIR-V transformer
     // needs to know about, i.e. active variables, excluding non-zero array elements etc.
     uint32_t id;
+
+    bool isPackedVec4Uniform;
 
   protected:
     bool isSameVariableAtLinkTime(const ShaderVariable &other,
