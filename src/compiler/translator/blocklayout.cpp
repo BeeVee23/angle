@@ -632,8 +632,13 @@ void BlockEncoderVisitor::visitNamedVariable(const ShaderVariable &variable,
     {
         innermostArraySize.push_back(variable.getNestedArraySize(0));
     }
-    BlockMemberInfo variableInfo =
-        mEncoder->encodeType(variable.type, innermostArraySize, isRowMajor);
+    GLenum varType = variable.type;
+    if (variable.isPackedVec4Uniform)
+    {
+        ASSERT(variable.type == GL_FLOAT_VEC4);
+        varType = GL_UNSIGNED_INT_VEC2;
+    }
+    BlockMemberInfo variableInfo = mEncoder->encodeType(varType, innermostArraySize, isRowMajor);
     if (!mIsTopLevelArrayStrideReady)
     {
         ASSERT(mTopLevelArrayStride);
