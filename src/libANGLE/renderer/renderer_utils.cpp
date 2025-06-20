@@ -1187,6 +1187,16 @@ void SetUniform(const gl::ProgramExecutable *executable,
             }
 
             const GLint componentCount = linkedUniform.getElementComponents();
+            // // If it is lowp vec4 or mediump vec4, pack to uvec2 before updating the buffer
+            // if ((linkedUniform.pod.precision == GL_MEDIUM_FLOAT || linkedUniform.pod.precision ==
+            // GL_LOW_FLOAT) && linkedUniform.getElementSize() == 4)
+            // {
+            //
+            // }
+            if (linkedUniform.pod.flagBits.isPackedVec4)
+            {
+                INFO() << "Yuxin Debug this uniform is a vec4 uniform packed in uvec2 uniform";
+            }
             UpdateBufferWithLayout(count, locationInfo.arrayIndex, componentCount, v, layoutInfo,
                                    &uniformBlock.uniformData);
             defaultUniformBlocksDirty->set(shaderType);

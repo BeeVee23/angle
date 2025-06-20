@@ -185,7 +185,8 @@ TType::TType(const TPublicType &p)
       mStructure(nullptr),
       mIsStructSpecifier(false),
       mInterfaceBlockFieldIndex(0),
-      mMangledName(nullptr)
+      mMangledName(nullptr),
+      mIsPackedVec4(false)
 {
     ASSERT(primarySize <= 4);
     ASSERT(secondarySize <= 4);
@@ -239,6 +240,7 @@ TType &TType::operator=(const TType &t)
     mIsStructSpecifier        = t.mIsStructSpecifier;
     mInterfaceBlockFieldIndex = t.mInterfaceBlockFieldIndex;
     mMangledName              = t.mMangledName;
+    mIsPackedVec4             = t.mIsPackedVec4;
 
     if (t.mArraySizesStorage)
     {
@@ -789,6 +791,11 @@ void TType::createSamplerSymbols(const ImmutableString &namePrefix,
     {
         (*outputSymbolsToAPINames)[variable] = apiNamePrefix;
     }
+}
+
+void TType::setIsPackedVec4(const bool isPackedVec4)
+{
+    mIsPackedVec4 = isPackedVec4;
 }
 
 TFieldListCollection::TFieldListCollection(const TFieldList *fields)
