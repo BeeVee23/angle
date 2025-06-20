@@ -1975,6 +1975,14 @@
                 "VkDevice supports the VK_KHR_maintenance9 extension"
             ],
             "issue": "https://anglebug.com/429339330"
+        },
+        {
+            "name": "pack_lowp_and_mediump_vec4_uniforms",
+            "category": "Features",
+            "description": [
+                "transform lowp and mediump vec4 uniforms into uvec2 uniforms"
+            ],
+            "issue": "http://anglebug.com/405795981"
         }
     ]
 }

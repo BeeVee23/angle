@@ -150,7 +150,11 @@ void main() {
     std::vector<GLfloat> floats(4, 0);
     glGetUniformfv(program, uniformLocation, floats.data());
     ASSERT_GL_NO_ERROR();
-    ASSERT_EQ(floats, expected);
+    // Mediump float precision is relative: 2^-10
+    EXPECT_NEAR(floats[0], expected[0], std::abs(floats[0]) * std::pow(2.0, -10.0));
+    EXPECT_NEAR(floats[1], expected[1], std::abs(floats[1]) * std::pow(2.0, -10.0));
+    EXPECT_NEAR(floats[2], expected[2], std::abs(floats[2]) * std::pow(2.0, -10.0));
+    EXPECT_NEAR(floats[3], expected[3], std::abs(floats[3]) * std::pow(2.0, -10.0));
 }
 
 // Test that we can get and set a 2x2 float Matrix uniform successfully.
@@ -2181,6 +2185,139 @@ TEST_P(UniformTestES31, UnusedUniformArraysConflictingLocation)
     EXPECT_EQ(0u, mProgram);
 }
 
+// Test that with packLowpAndMediumpVec4Uniforms feature turned on, the shader code has correctly
+// transformed mediump vec4 uniform into highp uint2 uniform, and uniform data is correctly passed
+// to GPU and read by shader code.
+TEST_P(UniformTestES31, TestPackLowpAndMediumpVec4UniformsFeature)
+{
+    constexpr char kFragShader[] = R"(#version 310 es
+layout(std140, binding=0) buffer debugBlock {
+    uvec4 data[];
+};
+precision mediump float;
+uniform vec4 lowPrecisionVec4Uniform;
+highp uniform vec4 highPrecisionVec4Uniform;
+
+out vec4 fragColor;
+
+void main()
+{
+  data[0] = floatBitsToUint(lowPrecisionVec4Uniform);
+  data[1] = floatBitsToUint(highPrecisionVec4Uniform);
+  fragColor = vec4(1.0, 0.0, 0.0, 1.0);
+}
+)";
+
+    GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFragShader);
+    ASSERT_NE(program, 0u);
+    glUseProgram(program);
+
+    GLfloat lowPrecisionVec4UniformValue[4] = {1.0, 2.0, 3.0, 4.0};
+    GLint lowPrecisionVec4UniformLocation =
+        glGetUniformLocation(program, "lowPrecisionVec4Uniform");
+    ASSERT_NE(lowPrecisionVec4UniformLocation, -1);
+    glUniform4fv(lowPrecisionVec4UniformLocation, 1, lowPrecisionVec4UniformValue);
+
+    GLfloat highPrecisionVec4UniformValue[4] = {131072.0, 131073.0, 131074.0, 131075.0};
+    GLint highPrecisionVec4UniformLocation =
+        glGetUniformLocation(program, "highPrecisionVec4Uniform");
+    ASSERT_NE(highPrecisionVec4UniformLocation, -1);
+    glUniform4fv(highPrecisionVec4UniformLocation, 1, highPrecisionVec4UniformValue);
+
+    constexpr GLint kBufferSize = 8 * sizeof(GLuint);
+    GLBuffer buffer;
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+    glBufferData(GL_SHADER_STORAGE_BUFFER, kBufferSize, nullptr, GL_STATIC_DRAW);
+    glBindBufferRange(GL_SHADER_STORAGE_BUFFER, 0, buffer, 0, kBufferSize);
+
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    void *ptr = glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, GL_MAP_READ_BIT);
+    ASSERT_GL_NO_ERROR();
+    ASSERT(ptr);
+    float *data = static_cast<float *>(ptr);
+    ASSERT_EQ(data[0], 1);
+    ASSERT_EQ(data[1], 2);
+    ASSERT_EQ(data[2], 3);
+    ASSERT_EQ(data[3], 4);
+    ASSERT_EQ(data[4], 131072);
+    ASSERT_EQ(data[5], 131073);
+    ASSERT_EQ(data[6], 131074);
+    ASSERT_EQ(data[7], 131075);
+
+    glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
+
+    glDeleteProgram(program);
+}
+
+// Test that with packLowpAndMediumpVec4Uniforms feature turned on, when different shader stages
+// declaring the same uniform with different precisions, the lower precision uniform is being added
+// to the final link results, as the lower precision uniform will be transformed.
+TEST_P(UniformTestES31, TestPackLowpAndMediumpVec4UniformsFeatureWithUniformPrecisionMismatch)
+{
+    constexpr char kVertexShader[] = R"(#version 310 es
+// unused uniform that has the same name as the mediump uniform in fragment shader
+uniform vec4 lowPrecisionUniform;
+in vec4 a_position;
+void main()
+{
+    gl_Position = a_position;
+})";
+    constexpr char kFragShader[]   = R"(#version 310 es
+layout(std140, binding=0) buffer debugBlock {
+    uvec4 data[];
+};
+precision mediump float;
+uniform vec4 lowPrecisionUniform;
+
+out vec4 fragColor;
+
+void main()
+{
+  data[0] = floatBitsToUint(lowPrecisionUniform);
+  fragColor = vec4(1.0, 0.0, 0.0, 1.0);
+}
+)";
+
+    GLuint program = CompileProgram(kVertexShader, kFragShader);
+    ASSERT_NE(program, 0u);
+    glUseProgram(program);
+
+    GLfloat lowPrecisionVec4UniformValue[4] = {1.0, 2.0, 3.0, 4.0};
+    GLint lowPrecisionVec4UniformLocation   = glGetUniformLocation(program, "lowPrecisionUniform");
+    ASSERT_NE(lowPrecisionVec4UniformLocation, -1);
+    glUniform4fv(lowPrecisionVec4UniformLocation, 1, lowPrecisionVec4UniformValue);
+
+    constexpr GLint kBufferSize = 4 * sizeof(GLuint);
+    GLBuffer buffer;
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+    glBufferData(GL_SHADER_STORAGE_BUFFER, kBufferSize, nullptr, GL_STATIC_DRAW);
+    glBindBufferRange(GL_SHADER_STORAGE_BUFFER, 0, buffer, 0, kBufferSize);
+
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    void *ptr = glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, GL_MAP_READ_BIT);
+    ASSERT_GL_NO_ERROR();
+    ASSERT(ptr);
+    float *data = static_cast<float *>(ptr);
+    ASSERT_EQ(data[0], 1);
+    ASSERT_EQ(data[1], 2);
+    ASSERT_EQ(data[2], 3);
+    ASSERT_EQ(data[3], 4);
+
+    glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
+
+    glDeleteProgram(program);
+}
+
 // Test that having a combination of different float type uniforms with different precisions work
 // properly with uniform sort
 TEST_P(UniformTestES31, PackUniformFP16Test)
@@ -2681,6 +2818,7 @@ ANGLE_INSTANTIATE_TEST_ES3(UniformTestES3);
 ANGLE_INSTANTIATE_TEST_ES3_AND(SimpleUniformUsageTestES3, ES3_WEBGPU());
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(UniformTestES31);
-ANGLE_INSTANTIATE_TEST_ES31(UniformTestES31);
+ANGLE_INSTANTIATE_TEST_ES31_AND(UniformTestES31,
+                                ES31_VULKAN().enable(Feature::PackLowpAndMediumpVec4Uniforms));
 
 }  // namespace
