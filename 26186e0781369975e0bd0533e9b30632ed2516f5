@@ -192,6 +192,24 @@
       "parentUuid": "7520e02c_b92b565a",
       "revId": "26186e0781369975e0bd0533e9b30632ed2516f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79bae07_243e0125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-06-20T16:03:37Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll submit on Monday to minimize disruptions.",
+      "parentUuid": "6fa74f73_6e5a347a",
+      "revId": "26186e0781369975e0bd0533e9b30632ed2516f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
