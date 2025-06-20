@@ -258,6 +258,24 @@
       "parentUuid": "05021ee0_9b9078ab",
       "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e724a761_bdd33487",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 5951,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-20T16:06:04Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t know, maybe in another change you could experiment with it. Like I said on chat, if you move UBOs to their own descriptor set, the order of these bits don\u0027t matter, right?\n\nAck, i have created a dedicated bug to track topics that came up during review -\u003e https://issues.angleproject.org/issues/426412564\n\n\u003e my concern is to make sure there are tests to catch potential interaction bugs now and in the future\n\nok, will write up the tests requested",
+      "parentUuid": "7cc79423_a817e590",
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
