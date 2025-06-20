@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb687468_1c1da8ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-20T17:44:47Z",
+      "side": 1,
+      "message": "Thanks a lot for the tests and fix!",
+      "revId": "ae77df915e338e9c31372e78d09860f286e1dc59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ebfa20_af1b92fc",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9320,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-20T17:44:47Z",
+      "side": 1,
+      "message": "Comment is out of date.\n\n```suggestion\n    // Upload data to and draw with a temp texture. In the Vulkan backend, the data may get\n    // flushed without closing the render pass.\n    // The draw will be limited to one pixel via glScissor().\n```",
+      "revId": "ae77df915e338e9c31372e78d09860f286e1dc59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
