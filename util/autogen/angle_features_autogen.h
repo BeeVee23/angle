@@ -233,6 +233,7 @@ enum class Feature
     MutableMipmapTextureUpload,
     OverrideSurfaceFormatRGB8ToRGBA8,
     PackLastRowSeparatelyForPaddingInclusion,
+    PackLowpAndMediumpVec4Uniforms,
     PackOverlappingRowsSeparatelyPackBuffer,
     PadBuffersToMaxVertexAttribStride,
     PassHighpToPackUnormSnormBuiltins,
