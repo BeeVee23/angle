@@ -103,6 +103,24 @@
       "parentUuid": "daa45451_785bfc13",
       "revId": "3c38fd777db243b02e33cb63f1107b3611df89ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f13f7b6_cd2f4d04",
+        "filename": "util/posix/test_utils_posix.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-06-21T01:09:32Z",
+      "side": 1,
+      "message": "Thank you for confirming it. Fixed them. Then, I resolved this thread.",
+      "parentUuid": "682509a9_415c7829",
+      "revId": "3c38fd777db243b02e33cb63f1107b3611df89ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
