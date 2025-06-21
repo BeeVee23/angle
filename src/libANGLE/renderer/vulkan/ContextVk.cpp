@@ -180,6 +180,11 @@ constexpr gl::ShaderMap<vk::ImageLayout> kShaderWriteImageLayouts = {
 constexpr VkBufferUsageFlags kVertexBufferUsage = VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
 constexpr size_t kDynamicVertexDataSize         = 16 * 1024;
 
+// Limit the number of in-flight render passes to 1000 and also limit in-flight resource usage to
+// 50MB. In case of render pass which will uses more than these limits.
+constexpr uint32_t kMaxRenderPassesPerCommandBuffer = 1000;
+constexpr size_t kMaxPrimitiveDataSizeInBytes       = 50 * 1024 * 1024;
+
 bool CanMultiDrawIndirectUseCmd(ContextVk *contextVk,
                                 VertexArrayVk *vertexArray,
                                 gl::PrimitiveMode mode,
@@ -857,6 +862,7 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mAllowRenderPassToReactivate(true),
       mTotalBufferToImageCopySize(0),
       mEstimatedPendingImageGarbageSize(0),
+      mAccumulatedPrimitiveDataSizeSinceFlushInBytes(0),
       mHasWaitSemaphoresPendingSubmission(false),
       mGpuClockSync{std::numeric_limits<double>::max(), std::numeric_limits<double>::max()},
       mGpuEventTimestampOrigin(0),
@@ -1670,6 +1676,10 @@ angle::Result ContextVk::setupIndexedDraw(const gl::Context *context,
             mGraphicsDirtyBits.set(DIRTY_BIT_INDEX_BUFFER);
             mLastIndexBufferOffset = indices;
         }
+
+        size_t primitiveDataSizeInByte = static_cast<size_t>(elementArrayBuffer->getSize()) -
+                                         reinterpret_cast<uintptr_t>(indices);
+        mAccumulatedPrimitiveDataSizeSinceFlushInBytes += primitiveDataSizeInByte;
 
         // When you draw with LineLoop mode or GL_UNSIGNED_BYTE type, we may allocate its own
         // element buffer and modify mCurrentElementArrayBuffer. When we switch out of that draw
@@ -3702,6 +3712,12 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
 
     mTotalBufferToImageCopySize       = 0;
     mEstimatedPendingImageGarbageSize = 0;
+    mAccumulatedPrimitiveDataSizeSinceFlushInBytes = 0;
+
+    if (submission == Submit::AllCommands)
+    {
+        mPerfCounters.renderPassesSinceFlush = 0;
+    }
 
     // If we have destroyed a lot of memory, also prune to ensure memory gets freed as soon as
     // possible. For example we may end here when game launches and uploads a lot of textures before
@@ -8063,6 +8079,7 @@ angle::Result ContextVk::beginNewRenderPass(
     generateRenderPassCommandsQueueSerial(&renderPassQueueSerial);
 
     mPerfCounters.renderPasses++;
+    mPerfCounters.renderPassesSinceFlush++;
     ANGLE_TRY(mRenderPassCommands->beginRenderPass(
         this, std::move(framebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
         colorAttachmentCount, depthStencilAttachmentIndex, clearValues, renderPassQueueSerial,
@@ -8270,6 +8287,19 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
                                         : RenderPassClosureReason::AlreadySpecifiedElsewhere;
         ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, flushImplReason));
     }
+
+    const bool needToFlushInFlightCommands =
+        (mAccumulatedPrimitiveDataSizeSinceFlushInBytes > kMaxPrimitiveDataSizeInBytes) ||
+        (mPerfCounters.renderPassesSinceFlush > kMaxRenderPassesPerCommandBuffer);
+    if (needToFlushInFlightCommands)
+    {
+        WARN() << "The accumulated data size from drawElements is "
+               << mAccumulatedPrimitiveDataSizeSinceFlushInBytes / 1024.0 / 1024.0 << " MB, "
+               << "The total number of in-flight renderpasses is "
+               << mPerfCounters.renderPassesSinceFlush;
+        ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, reason));
+    }
+
     return angle::Result::Continue;
 }
 
