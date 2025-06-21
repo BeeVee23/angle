@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5861eeda_39b4e57b",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-21T01:12:11Z",
+      "side": 1,
+      "message": "This is fine in principle, though I\u0027m not sure we actually handle the case where the format is not filterable correctly.\n\nI wish we had some tests for dmabufs :(",
+      "revId": "552464204cb14a24fb5486811f8990e60eec3985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
