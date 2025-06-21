@@ -85,6 +85,24 @@
       "parentUuid": "19f2516f_cabc72d9",
       "revId": "3c38fd777db243b02e33cb63f1107b3611df89ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "682509a9_415c7829",
+        "filename": "util/posix/test_utils_posix.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-21T00:41:07Z",
+      "side": 1,
+      "message": "Thank you @gyuyoung@igalia.com. Those two places should be the only places that need the nullptr check.",
+      "parentUuid": "daa45451_785bfc13",
+      "revId": "3c38fd777db243b02e33cb63f1107b3611df89ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
