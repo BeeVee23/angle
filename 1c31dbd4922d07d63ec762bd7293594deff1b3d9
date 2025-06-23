@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5c9c02_ea68cfaf",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-23T16:35:12Z",
+      "side": 1,
+      "message": "```suggestion\n        // There is no reason to defer clears for these commands, as they need to read from the\n        // image right away.\n```",
+      "revId": "1c31dbd4922d07d63ec762bd7293594deff1b3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0475e17e_2610ace8",
+        "filename": "src/tests/gl_tests/TextureMultisampleTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-23T16:35:12Z",
+      "side": 1,
+      "message": "nit: Out of context, this is a bit odd; the reader may not realize this is caught by an assertion.\n\nMy suggestion is to duplicate (and simplify) this test and make one targeted for this bug. You can check only one sample (instead of a loop) and explain a little more why the clear is there.",
+      "revId": "1c31dbd4922d07d63ec762bd7293594deff1b3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
