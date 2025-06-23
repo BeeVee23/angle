@@ -330,6 +330,24 @@
       "parentUuid": "6d86e7c4_36cef25d",
       "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8217ae3_758e65f3",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 5951,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-23T14:23:50Z",
+      "side": 1,
+      "message": "Talked offline, Mohan to follow up with more tests. Thanks!",
+      "parentUuid": "2bff77e8_a1d818ee",
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
