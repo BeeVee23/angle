@@ -831,6 +831,8 @@ void ProgramExecutable::reset()
 
     mActiveImagesMask.reset();
 
+    mActiveUniformBlocks.reset();
+
     mUniformBlockIndexToBufferBinding = {};
 
     mProgramInputs.clear();
@@ -2942,6 +2944,10 @@ void ProgramExecutable::remapUniformBlockBinding(UniformBlockIndex uniformBlockI
     // Set new binding
     mUniformBlockIndexToBufferBinding[uniformBlockIndex.value] = uniformBlockBinding;
     mUniformBufferBindingToUniformBlocks[uniformBlockBinding].set(uniformBlockIndex.value);
+
+    // Mark block as active
+    mActiveUniformBlocks.set(uniformBlockIndex.value,
+                             mUniformBlocks[uniformBlockIndex.value].activeShaderCount() > 0);
 }
 
 void ProgramExecutable::setUniformValuesFromBindingQualifiers()
