@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48133079_c6a5bf01",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-23T15:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78f59ff_5fc453a6",
+      "range": {
+        "startLine": 1341,
+        "startChar": 0,
+        "endLine": 1343,
+        "endChar": 64
+      },
+      "revId": "94cb624fb5b90d02ff031934dcc8285f94ffa953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c30e114_bb1e8dec",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-23T14:23:50Z",
       "side": 1,
       "message": "Same\n\n```suggestion\n    glBindBufferRange(GL_UNIFORM_BUFFER, 0, ubo0, alignment, kVec4Size);\n    glBindBufferRange(GL_UNIFORM_BUFFER, 1, uboB, 0, kVec4Size);\n```",
+      "range": {
+        "startLine": 1348,
+        "startChar": 0,
+        "endLine": 1350,
+        "endChar": 64
+      },
+      "revId": "94cb624fb5b90d02ff031934dcc8285f94ffa953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f93df32_3d83c443",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-23T15:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c30e114_bb1e8dec",
       "range": {
         "startLine": 1348,
         "startChar": 0,
