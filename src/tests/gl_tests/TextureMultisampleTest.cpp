@@ -458,10 +458,13 @@ TEST_P(TextureMultisampleTest, CheckSamplePositions)
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D_MULTISAMPLE,
                                texture, 0);
         EXPECT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, glCheckFramebufferStatus(GL_FRAMEBUFFER));
+        // Stage clear operation (Vulkan backend).
+        glClear(GL_COLOR_BUFFER_BIT);
         ASSERT_GL_NO_ERROR();
 
         for (int sampleIndex = 0; sampleIndex < sampleCount; sampleIndex++)
         {
+            // Framebuffer sync will flush staged clear.  There must not be any deferred clears.
             getMultisamplefv(GL_SAMPLE_POSITION, sampleIndex, samplePosition);
             EXPECT_EQ(samplePosition[0], kSamplePositions[indexKey][2 * sampleIndex]);
             EXPECT_EQ(samplePosition[1], kSamplePositions[indexKey][2 * sampleIndex + 1]);
