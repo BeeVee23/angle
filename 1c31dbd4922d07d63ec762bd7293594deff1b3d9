@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b7292ae_3e65d549",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-06-23T16:59:54Z",
+      "side": 1,
+      "message": "`glGetMultisamplefv()` command is not reading.\n\nMy original intention was exactly as described in the comment - do not defer if command does not handle deferred clears. Why each command does not handle deferred clears are questions for each command.\n\nThe `Command::Other` command is currently only used in `SerializeFramebufferAttachment()`. But in the future it may be used in other places which will not read the attachment. I wanted that we always do not defer clears in case of `Command::Other` to avoid similar bugs. Not deferring clears is safer than deferring and not handling.\n\nAlso I think we can optimize `CopyImage` and `ReadPixels` to defer clears for attachments that will not be read. For this we need to add `restageDeferredClears()` to these operations. This is only an idea. Not sure if it is easy to implement, or if there is any benefit implementing it.",
+      "parentUuid": "7f5c9c02_ea68cfaf",
+      "revId": "1c31dbd4922d07d63ec762bd7293594deff1b3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0475e17e_2610ace8",
         "filename": "src/tests/gl_tests/TextureMultisampleTest.cpp",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-23T16:35:12Z",
       "side": 1,
       "message": "nit: Out of context, this is a bit odd; the reader may not realize this is caught by an assertion.\n\nMy suggestion is to duplicate (and simplify) this test and make one targeted for this bug. You can check only one sample (instead of a loop) and explain a little more why the clear is there.",
+      "revId": "1c31dbd4922d07d63ec762bd7293594deff1b3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4213c7b6_2c9fd860",
+        "filename": "src/tests/gl_tests/TextureMultisampleTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-06-23T16:59:54Z",
+      "side": 1,
+      "message": "I have updated this test because I could not come up with the name for the new test... Can you suggest a name for the test?\n\nCan you clarify \"and make *one targeted* for this bug\"?",
+      "parentUuid": "0475e17e_2610ace8",
       "revId": "1c31dbd4922d07d63ec762bd7293594deff1b3d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
