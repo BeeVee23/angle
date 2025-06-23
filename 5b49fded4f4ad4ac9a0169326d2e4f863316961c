@@ -1,0 +1,745 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c079d2_305edf83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Mark, here\u0027s the feedback so far.  This only covers the capture portion we covered together.",
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8a569b_aa9770fe",
+        "filename": "doc/CaptureAndReplay.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Let\u0027s call this `ANGLE_MAX_CAPTURE_BINARY_DATA_SIZE`\n\nActually, what does setting this value do?\n\nFrom review: These should almost never be twiddled unless you are testing.  Most of the time defaults will be used.  We\u0027ll document as such.\n\nFollow up:  From comment below, maybe `ANGLE_MAX_RESIDENT_BINARY_SIZE`.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797ba5c8_d45cc194",
+        "filename": "doc/CaptureAndReplay.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Also need to update the Android documentation in `src/tests/restricted_traces/README.md`\n\nWe also want to add a note about disabling compression for speed if the hitching during capture is a problem.",
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842e0ab1_7a88ddb9",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bde6b44_6c8af9e0",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Why isn\u0027t this just `mBlockCount`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89cfa95a_414b8994",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Not clear why `mSavedBlocks` being zero matters?\n\nFrom review: This means, have we entered the swapping mode.  Let\u0027s introduce something like `inSwapMode()` that performs the check.",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f806dca_7a712c26",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "from review: maybe just increment `mBlockCount`",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 75
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea1f345e_2495dcc8",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "From review: Let\u0027s move away from the 16K and make the last value in either a file offset, or a small struct with basics, like the offset and version.  We want to avoid limiting the number of entries that can be in the trace.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 64
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ab3fd4_200e966c",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "From review: Let\u0027s not recompute the CRC and update the helper script instead.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 30
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "575c2723_57ed6c0b",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Possibly return the size of everything written so we can stick that in JSON and use it to look up the details, rather than putting the block size in JSON.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 55
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b142310b_01f9321a",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Rename to make it clear \"This is our starting offset, before writing anything\".  Maybe `startingOffset`.",
+      "range": {
+        "startLine": 194,
+        "startChar": 11,
+        "endLine": 194,
+        "endChar": 17
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de769942_cb2d6325",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "comment or move to \"new block\" helper to make it clear that\u0027s what this chunk of code is doing.",
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30853e39_e1e916b9",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "newBlockId",
+      "range": {
+        "startLine": 199,
+        "startChar": 15,
+        "endLine": 199,
+        "endChar": 22
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048cabe5_bc4a9a8e",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Same here, are we `inSwapMode`?",
+      "range": {
+        "startLine": 200,
+        "startChar": 11,
+        "endLine": 200,
+        "endChar": 30
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfd929a_161cf554",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "I think we should just rename this to `mFinalBlockIndex` to reinforce we always use the last one.",
+      "range": {
+        "startLine": 202,
+        "startChar": 26,
+        "endLine": 202,
+        "endChar": 51
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9971997_0c07b361",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Rather than true or false throughout the code, let\u0027s create a new `enum class` that spells out the requested behavior.",
+      "range": {
+        "startLine": 204,
+        "startChar": 35,
+        "endLine": 204,
+        "endChar": 40
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed65beb2_e44410f5",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Why is this being set to zero?\n\nEdit: Its because we are transitioning to post-store world, where there is only one block, `0`.  TODO, see if there\u0027s a better way to track this.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 46
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e001027_084b906b",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Let\u0027s abort with complaint if mMaxResidentBlocks is not \u003e 1.  Sometimes we do have to run without asserts for capture speed.",
+      "range": {
+        "startLine": 261,
+        "startChar": 4,
+        "endLine": 261,
+        "endChar": 35
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438f561a_e21f092d",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "This max can go away if we ensure mMaxResidentBlocks \u003e 1",
+      "range": {
+        "startLine": 262,
+        "startChar": 32,
+        "endLine": 262,
+        "endChar": 71
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abcf2866_de1f95a1",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Rename to `storeBlock` since it is used whether we\u0027re swapping or not.",
+      "range": {
+        "startLine": 267,
+        "startChar": 29,
+        "endLine": 267,
+        "endChar": 47
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b15163d_f002439d",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "From review: Maybe we can resize all entries, if it is a no-op most of the time.  Basically we\u0027d like to get rid of this extra bit of code, if there\u0027s a clean way to do it.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 22
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d805626_0685bffb",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "From review: Go ahead and inline.",
+      "range": {
+        "startLine": 286,
+        "startChar": 8,
+        "endLine": 286,
+        "endChar": 27
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23efdf6d_8ee1a2f4",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "comment: This is the `compressedDataSize` about to be written.",
+      "range": {
+        "startLine": 313,
+        "startChar": 25,
+        "endLine": 313,
+        "endChar": 29
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f640037_78657cf1",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "The code is difficult to grok, but is pulled directly from zlib example code.  We\u0027ll add a few comments, but generally link to https://zlib.net/zlib_how.html to explain this loop.",
+      "range": {
+        "startLine": 315,
+        "startChar": 30,
+        "endLine": 315,
+        "endChar": 39
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62643bb1_27ea1ee3",
+        "filename": "src/common/frame_capture_binary_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "I think we can drop `Max` from these.  The block size doesn\u0027t change, it is just the block size.",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae377f21_57eb77ec",
+        "filename": "src/common/frame_capture_binary_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Comment: This was largest recommended value recommended by zlib",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 62
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadab619_c6adda17",
+        "filename": "src/common/frame_capture_binary_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Load and Store make later code easier to read.",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87734a7_e0f03930",
+        "filename": "src/common/frame_capture_binary_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "nit: address or addr",
+      "range": {
+        "startLine": 67,
+        "startChar": 40,
+        "endLine": 67,
+        "endChar": 44
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a099005_d2b76a4a",
+        "filename": "src/common/frame_capture_binary_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Maybe `getSize`?  It goes into the header, I believe.",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2db93b_2d2b6f97",
+        "filename": "src/common/frame_capture_binary_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Edit: Maybe we should call it `mMaxResidentBinarySize`?",
+      "range": {
+        "startLine": 127,
+        "startChar": 44,
+        "endLine": 127,
+        "endChar": 69
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ef359f_58fcc4e8",
+        "filename": "src/common/frame_capture_binary_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Since data block size is fixed, maybe just `*DataBlockSize`?",
+      "range": {
+        "startLine": 128,
+        "startChar": 11,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26bed45_dafb0ae5",
+        "filename": "src/common/frame_capture_binary_data.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "There are a few places in the file that assume there will only ever be two modes.  Can we update them to be switches and blow up in a third is added?",
+      "range": {
+        "startLine": 158,
+        "startChar": 32,
+        "endLine": 158,
+        "endChar": 75
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72095a54_c99baf3e",
+        "filename": "util/capture/frame_capture_test_utils.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-23T23:16:42Z",
+      "side": 1,
+      "message": "Rather than an early return, let\u0027s think about a more elegant way to do this.  We can discuss when we review runtime behavior.",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 23
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
