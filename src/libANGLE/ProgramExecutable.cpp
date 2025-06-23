@@ -2924,6 +2924,7 @@ void ProgramExecutable::initInterfaceBlockBindings()
         ASSERT(uniformBlock.pod.inShaderBinding >= 0);
         remapUniformBlockBinding({static_cast<uint32_t>(blockIndex)},
                                  uniformBlock.pod.inShaderBinding);
+        mActiveUniformBlocks.set(blockIndex, uniformBlock.activeShaderCount() > 0);
 
         // This is called on program link/binary, which means the executable has changed.  There is
         // no need to send any additional notifications to the contexts (where the program may be

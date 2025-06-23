@@ -4191,7 +4191,8 @@ void State::onUniformBufferStateChange(size_t uniformBufferIndex, angle::Subject
     {
         // When a buffer at a given binding changes, set all blocks mapped to it dirty.
         mDirtyUniformBlocks |=
-            mExecutable->getUniformBufferBlocksMappedToBinding(uniformBufferIndex);
+            mExecutable->getUniformBufferBlocksMappedToBinding(uniformBufferIndex) &
+            mExecutable->getActiveUniformBlocks();
 
         if (message == angle::SubjectMessage::InternalMemoryAllocationChanged)
         {

@@ -322,6 +322,8 @@ class ProgramExecutable final : public angle::Subject
         return mActiveSamplerTypes;
     }
 
+    const ProgramUniformBlockMask &getActiveUniformBlocks() const { return mActiveUniformBlocks; }
+
     void setActive(size_t textureUnit,
                    const SamplerBinding &samplerBinding,
                    const gl::LinkedUniform &samplerUniform);
@@ -936,6 +938,9 @@ class ProgramExecutable final : public angle::Subject
     // Cached mask of active images.
     ActiveTextureMask mActiveImagesMask;
     ActiveTextureArray<ShaderBitSet> mActiveImageShaderBits;
+
+    // Cached mask of active uniform blocks
+    ProgramUniformBlockMask mActiveUniformBlocks;
 
     // Names and mapped names of output variables that are arrays include [0] in the end, similarly
     // to uniforms.
