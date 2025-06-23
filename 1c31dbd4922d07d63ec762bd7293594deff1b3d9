@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fde5b2db_d2c35932",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-23T18:34:58Z",
+      "side": 1,
+      "message": "It was a small nit, my point was it\u0027s not the command \"expects\" deferred clears, we are choosing to either defer the clears now or flush them right away, the comment should be about the commands not \"needing\" deferred clears.\n\nMinor nit like I said.\n\nAbout optimizing the other commands, deferred clears has been giving me grief non-stop and to this day (like with your change) continues to generate bugs. I\u0027d rather not make more special cases for deferred clears unless proven useful to some app.",
+      "parentUuid": "5b7292ae_3e65d549",
+      "revId": "1c31dbd4922d07d63ec762bd7293594deff1b3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0475e17e_2610ace8",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I have updated this test because I could not come up with the name for the new test... Can you suggest a name for the test?\n\nCan you clarify \"and make *one targeted* for this bug\"?",
       "parentUuid": "0475e17e_2610ace8",
+      "revId": "1c31dbd4922d07d63ec762bd7293594deff1b3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8687b00f_adef51cd",
+        "filename": "src/tests/gl_tests/TextureMultisampleTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-23T18:34:58Z",
+      "side": 1,
+      "message": "`TEST_P(TextureMultisampleTest, GetMultisamplefvAfterClear)`\n\nI mean the test would be specifically about this bug. The description could say:\n\n```\n// Regression test for a bug in the Vulkan backend where a staged clear was not applied if\n// glGetMultisamplefv is called.\n```\n\nYou can even make the test fail beyond just an assertion:\n\n* Call glClear\n* Call glGetMultisamplefv\n* Attach another framebuffer to the same texture\n* Read back the texture from the second framebuffer and verify cleared\n  -\u003e if clear is deferred and kept in the first FBO, it is not visible to the second FBO and won\u0027t be done",
+      "parentUuid": "4213c7b6_2c9fd860",
       "revId": "1c31dbd4922d07d63ec762bd7293594deff1b3d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
