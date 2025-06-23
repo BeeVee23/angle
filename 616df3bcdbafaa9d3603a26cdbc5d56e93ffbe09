@@ -312,6 +312,24 @@
       "parentUuid": "dd4ff5f7_03f909d6",
       "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bff77e8_a1d818ee",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 5951,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-23T03:10:14Z",
+      "side": 1,
+      "message": "No, you can use storage images and buffers in the fragment shader too for example :)",
+      "parentUuid": "6d86e7c4_36cef25d",
+      "revId": "616df3bcdbafaa9d3603a26cdbc5d56e93ffbe09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
