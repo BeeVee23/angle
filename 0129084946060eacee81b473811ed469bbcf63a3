@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7ff99f_822cb577",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-23T20:56:57Z",
+      "side": 1,
+      "message": "This marks the texture enabled, I suspect this is not correct. What if we get here while texturing is disabled (with `glDisable(GL_TEXTURE_2D)`)?\n\nYou can probably write a test for it, like bind a texture to 2D, disabling texturing, then update the texture and draw which should not be textured. If I\u0027m not mistaken, this change makes the draw textured.",
+      "revId": "0129084946060eacee81b473811ed469bbcf63a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
