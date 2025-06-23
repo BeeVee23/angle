@@ -6530,11 +6530,6 @@ void DescriptorSetDescBuilder::updateOneShaderBuffer(
 {
     uint32_t infoDescIndex =
         writeDescriptorDescs.getDescriptorDescIndexForBufferBlockIndex(descriptorType, blockIndex);
-    if (infoDescIndex == kInvalidDescriptorDescIndex)
-    {
-        return;
-    }
-
     ASSERT(infoDescIndex != kInvalidDescriptorDescIndex && infoDescIndex < mDesc.size());
 
     if (bufferBinding.get() == nullptr)
