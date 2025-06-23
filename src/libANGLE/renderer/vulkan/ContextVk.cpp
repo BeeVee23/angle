@@ -2896,7 +2896,8 @@ void ContextVk::updateUniformBufferBlocksOffset()
     ASSERT(executableVk);
     ASSERT(executableVk->usesDynamicUniformBufferDescriptors());
 
-    gl::ProgramUniformBlockMask dirtyBlocks = mState.getAndResetDirtyUniformBlocks();
+    gl::ProgramUniformBlockMask dirtyBlocks =
+        mState.getAndResetDirtyUniformBlocks() & executable->getActiveUniformBlocks();
     for (size_t blockIndex : dirtyBlocks)
     {
         const GLuint binding = executable->getUniformBlockBinding(blockIndex);
