@@ -160,6 +160,27 @@ TEST_P(ContextLostTestES32, BasicUsage)
     }
 }
 
+// Use GL_CHROMIUM_lose_context to lose a context and verify using glGetQueryObject* functions
+TEST_P(ContextLostTestES32, QueryObject)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_CHROMIUM_lose_context"));
+    ANGLE_SKIP_TEST_IF(!IsEGLClientExtensionEnabled("EGL_EXT_create_context_robustness"));
+
+    glLoseContextCHROMIUM(GL_GUILTY_CONTEXT_RESET, GL_INNOCENT_CONTEXT_RESET);
+    EXPECT_GL_NO_ERROR();
+    EXPECT_GLENUM_EQ(glGetGraphicsResetStatus(), GL_GUILTY_CONTEXT_RESET);
+
+    GLint int_res;
+    GLuint uint_res;
+    glGetQueryObjectuiv(0, GL_QUERY_RESULT_AVAILABLE, &uint_res);
+    EXPECT_GL_ERROR(GL_CONTEXT_LOST);
+    EXPECT_GLENUM_EQ(uint_res, GL_TRUE);
+
+    glGetQueryObjectivEXT(0, GL_QUERY_RESULT_AVAILABLE, &int_res);
+    EXPECT_GL_ERROR(GL_CONTEXT_LOST);
+    EXPECT_GLENUM_EQ(int_res, GL_TRUE);
+}
+
 class ContextLostSkipValidationTest : public ANGLETest<>
 {
   protected:
