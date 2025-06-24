@@ -142,6 +142,30 @@
       },
       "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9e6573_06b9f9e6",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-24T23:44:48Z",
+      "side": 1,
+      "message": "\u003e Since the tests were compiled with a different version of ANGLE than the system drivers on the device, the tests always fail. \n\nI am not sure if I understand this part. When the test runs and `sh::GetShaderBinary()` is called in the testSetUp(): https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/gl_tests/ShaderBinaryTest.cpp;l\u003d58;drc\u003d16841d6256da06de381fee62da7117b2a6f0ee6d, is it not using the ANGLE in System?",
+      "parentUuid": "e54142c8_d7a98f58",
+      "range": {
+        "startLine": 95,
+        "startChar": 75,
+        "endLine": 95,
+        "endChar": 91
+      },
+      "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
