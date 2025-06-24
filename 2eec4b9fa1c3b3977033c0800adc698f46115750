@@ -33,6 +33,24 @@
       "message": "Thanks!\nI am the right person to review this.\nLooks good, but I don\u0027t think we need the condition.\nIf we would want to keep the config in some cases (e.g. if we see ANGLE-\u003eChromium rolls failing because of related issues, and would like to test it on ANGLE CQ), we can always add a condition later.",
       "revId": "2eec4b9fa1c3b3977033c0800adc698f46115750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1364056e_a033ffbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-06-24T16:36:39Z",
+      "side": 1,
+      "message": "Ah, I just found another thread about disabling the check not just in standalone ANGLE, but also in Chromium.\nIn this case, the condition does make sense.\nBut, I think we should return to something like https://chromium-review.googlesource.com/c/chromium/src/+/6640888 and disable it for ANGLE in Chromium before https://chromium-review.googlesource.com/c/chromium/src/+/6600050 lands and rolls into ANGLE.\nOtherwise, Perf bots will find a regression and maybe even try to revert it.",
+      "parentUuid": "972fb3c8_e12c4b77",
+      "revId": "2eec4b9fa1c3b3977033c0800adc698f46115750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
