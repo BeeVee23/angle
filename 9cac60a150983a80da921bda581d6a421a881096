@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99fc824b_d7a7d1bc",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-24T18:41:00Z",
+      "side": 1,
+      "message": "What will happen if this is handled like gl::Command::Invalidate? With this CL, you potentially lost an optimization if someone calls GetMultisample before draw.",
+      "range": {
+        "startLine": 2635,
+        "startChar": 0,
+        "endLine": 2635,
+        "endChar": 99
+      },
+      "revId": "9cac60a150983a80da921bda581d6a421a881096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
