@@ -22,6 +22,29 @@
       },
       "revId": "9cac60a150983a80da921bda581d6a421a881096",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79cbf028_78916ac9",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2642,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-24T18:44:26Z",
+      "side": 1,
+      "message": "Looks this is sued when glGetFramebufferStatus get called, which is quite common. Setting deferred to false will also lost optimization as well. I suggest we keep deferred here.",
+      "range": {
+        "startLine": 2642,
+        "startChar": 17,
+        "endLine": 2642,
+        "endChar": 31
+      },
+      "revId": "9cac60a150983a80da921bda581d6a421a881096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
