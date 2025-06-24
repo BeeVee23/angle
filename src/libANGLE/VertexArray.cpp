@@ -17,11 +17,19 @@
 
 namespace gl
 {
+namespace
+{
+bool IsElementArrayBufferSubjectIndex(angle::SubjectIndex subjectIndex)
+{
+    return (subjectIndex == kElementArrayBufferIndex);
+}
+}  // namespace
+
 // VertexArrayState implementation.
 VertexArrayState::VertexArrayState(VertexArray *vertexArray,
                                    size_t maxAttribs,
                                    size_t maxAttribBindings)
-    : mId(vertexArray->id())
+    : mId(vertexArray->id()), mElementArrayBuffer(vertexArray, kElementArrayBufferIndex)
 {
     ASSERT(maxAttribs <= maxAttribBindings);
 
@@ -125,7 +133,8 @@ void VertexArray::onDestroy(const Context *context)
             buffer->onNonTFBindingChanged(-1);
             buffer->removeVertexArrayBinding(context, kElementArrayBufferIndex);
         }
-        mState.mElementArrayBuffer.set(context, nullptr);
+        mState.mElementArrayBuffer->removeContentsObserver(this, kElementArrayBufferIndex);
+        mState.mElementArrayBuffer.bind(context, nullptr);
         mState.mBufferBindingMask.reset(kElementArrayBufferIndex);
     }
     else
@@ -187,7 +196,8 @@ bool VertexArray::detachBuffer(const Context *context, BufferID bufferID)
                 mState.mElementArrayBuffer->onNonTFBindingChanged(-1);
             }
             mState.mElementArrayBuffer->removeVertexArrayBinding(context, kElementArrayBufferIndex);
-            mState.mElementArrayBuffer.set(context, nullptr);
+            mState.mElementArrayBuffer->removeContentsObserver(this, kElementArrayBufferIndex);
+            mState.mElementArrayBuffer.bind(context, nullptr);
             mState.mBufferBindingMask.reset(kElementArrayBufferIndex);
             mDirtyBits.set(DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
             anyBufferDetached = true;
@@ -250,6 +260,14 @@ const VertexBinding &VertexArray::getVertexBinding(size_t bindingIndex) const
 {
     ASSERT(bindingIndex < getMaxBindings());
     return mState.mVertexBindings[bindingIndex];
+}
+
+size_t VertexArray::GetVertexIndexFromDirtyBit(size_t dirtyBit)
+{
+    static_assert(MAX_VERTEX_ATTRIBS == MAX_VERTEX_ATTRIB_BINDINGS,
+                  "The stride of vertex attributes should equal to that of vertex bindings.");
+    ASSERT(dirtyBit > DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
+    return (dirtyBit - DIRTY_BIT_ATTRIB_0) % MAX_VERTEX_ATTRIBS;
 }
 
 ANGLE_INLINE void VertexArray::setDirtyAttribBit(size_t attribIndex,
@@ -332,37 +350,7 @@ ANGLE_INLINE void VertexArray::updateCachedTransformFeedbackBindingValidation(si
     mCachedTransformFeedbackConflictedBindingsMask.set(bindingIndex, hasConflict);
 }
 
-void VertexArray::bindElementBuffer(const Context *context, Buffer *boundBuffer)
-{
-    Buffer *oldBuffer = mState.mElementArrayBuffer.get();
-
-    if (oldBuffer)
-    {
-        oldBuffer->removeVertexArrayBinding(context, kElementArrayBufferIndex);
-        if (context->isWebGL())
-        {
-            oldBuffer->onNonTFBindingChanged(-1);
-        }
-        oldBuffer->release(context);
-        mState.mBufferBindingMask.reset(kElementArrayBufferIndex);
-    }
-
-    mState.mElementArrayBuffer.assign(boundBuffer);
-
-    if (boundBuffer)
-    {
-        boundBuffer->addVertexArrayBinding(context, kElementArrayBufferIndex);
-        if (context->isWebGL())
-        {
-            boundBuffer->onNonTFBindingChanged(1);
-        }
-        boundBuffer->addRef();
-        mState.mBufferBindingMask.set(kElementArrayBufferIndex);
-    }
-
-    mDirtyBits.set(VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
-    mIndexRangeInlineCache = {};
-}
+void VertexArray::bindElementBuffer(const Context *context, Buffer *boundBuffer) {}
 
 ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(const Context *context,
                                                                              size_t bindingIndex,
@@ -678,13 +666,37 @@ void VertexArray::setVertexAttribIPointer(const Context *context,
 
 angle::Result VertexArray::syncState(const Context *context)
 {
+    // Ensure that if subject/observer sets dirty bit, the new code path also set the dirty bit.
+    if (mDirtyBitsSetWithObserver.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER))
+    {
+        if (!mDirtyBits.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER))
+        {
+            WARN() << "DIRTY_BIT_ELEMENT_ARRAY_BUFFER was set by observer path but not on new path";
+        }
+        ASSERT(mDirtyBits.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER));
+    }
+    if (mDirtyBitsSetWithObserver.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA))
+    {
+        if (!mDirtyBits.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA))
+        {
+            WARN() << "DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA was set by observer path but not on new "
+                      "path";
+        }
+        ASSERT(mDirtyBits.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA));
+    }
+
     if (mDirtyBits.any())
     {
+        /*WARN() << "VertexArray::syncState vertexArray:" << this
+               << " elementBuffer:" << mState.getElementArrayBuffer() << " dirty:[ "
+               << mDirtyBits.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER) << " : "
+               << mDirtyBits.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA) << " ]";*/
         mDirtyBitsGuard = mDirtyBits;
         ANGLE_TRY(
             mVertexArray->syncState(context, mDirtyBits, &mDirtyAttribBits, &mDirtyBindingBits));
         mDirtyBits.reset();
         mDirtyBitsGuard.reset();
+        mDirtyBitsSetWithObserver.reset();
 
         // The dirty bits should be reset in the back-end. To simplify ASSERTs only check attrib 0.
         ASSERT(mDirtyAttribBits[0].none());
@@ -697,6 +709,9 @@ angle::Result VertexArray::syncState(const Context *context)
 // This becomes current vertex array on the context
 void VertexArray::onBind(const Context *context)
 {
+    /*WARN() << "VertexArray::onBind context:" << context << " vertexArray:" << this
+           << " elementBuffer:" << mState.mElementArrayBuffer.get();*/
+
     VertexArrayBufferBindingMask bufferBindingMask = mState.mBufferBindingMask;
 
     if (bufferBindingMask[kElementArrayBufferIndex])
@@ -750,6 +765,9 @@ void VertexArray::onBind(const Context *context)
 // This becomes non-current vertex array on the context
 void VertexArray::onUnbind(const Context *context)
 {
+    /*WARN() << "VertexArray::onUnbind context:" << context << " vertexArray:" << this
+           << " elementBuffer:" << mState.mElementArrayBuffer.get();*/
+
     VertexArrayBufferBindingMask bufferBindingMask = mState.mBufferBindingMask;
     if (bufferBindingMask[kElementArrayBufferIndex])
     {
@@ -813,6 +831,23 @@ void VertexArray::onBindingChanged(const Context *context, int incr)
     }
 }
 
+VertexArray::DirtyBitType VertexArray::getDirtyBitFromIndex(bool contentsChanged,
+                                                            angle::SubjectIndex index) const
+{
+    if (IsElementArrayBufferSubjectIndex(index))
+    {
+        mIndexRangeInlineCache = {};
+        return contentsChanged ? DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA
+                               : DIRTY_BIT_ELEMENT_ARRAY_BUFFER;
+    }
+    else
+    {
+        // Note: this currently just gets the top-level dirty bit.
+        return static_cast<DirtyBitType>(
+            (contentsChanged ? DIRTY_BIT_BUFFER_DATA_0 : DIRTY_BIT_BINDING_0) + index);
+    }
+}
+
 void VertexArray::setDependentDirtyBits(bool contentsChanged,
                                         VertexArrayBufferBindingMask bufferBindingMask)
 {
@@ -827,6 +862,61 @@ void VertexArray::setDependentDirtyBits(bool contentsChanged,
     }
 
     onStateChange(angle::SubjectMessage::ContentsChanged);
+}
+
+void VertexArray::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
+{
+    switch (message)
+    {
+        case angle::SubjectMessage::SubjectChanged:
+            if (!IsElementArrayBufferSubjectIndex(index))
+            {
+                updateCachedBufferBindingSize(&mState.mVertexBindings[index]);
+            }
+            setDependentDirtyBit(false, index);
+            break;
+
+        case angle::SubjectMessage::BindingChanged:
+            if (!IsElementArrayBufferSubjectIndex(index))
+            {
+                const Buffer *buffer = mState.mVertexBindings[index].getBuffer().get();
+                updateCachedTransformFeedbackBindingValidation(index, buffer);
+            }
+            break;
+
+        case angle::SubjectMessage::SubjectMapped:
+            if (!IsElementArrayBufferSubjectIndex(index))
+            {
+                updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[index]);
+            }
+            onStateChange(angle::SubjectMessage::SubjectMapped);
+            break;
+
+        case angle::SubjectMessage::SubjectUnmapped:
+            setDependentDirtyBit(true, index);
+
+            if (!IsElementArrayBufferSubjectIndex(index))
+            {
+                updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[index]);
+            }
+            onStateChange(angle::SubjectMessage::SubjectUnmapped);
+            break;
+
+        case angle::SubjectMessage::InternalMemoryAllocationChanged:
+            setDependentDirtyBit(false, index);
+            break;
+
+        default:
+            UNREACHABLE();
+            break;
+    }
+}
+
+void VertexArray::setDependentDirtyBit(bool contentsChanged, angle::SubjectIndex index)
+{
+    DirtyBitType dirtyBit = getDirtyBitFromIndex(contentsChanged, index);
+    ASSERT(!mDirtyBitsGuard.valid() || mDirtyBitsGuard.value().test(dirtyBit));
+    mDirtyBitsSetWithObserver.set(dirtyBit);
 }
 
 bool VertexArray::hasTransformFeedbackBindingConflict(const Context *context) const
@@ -850,6 +940,11 @@ bool VertexArray::hasTransformFeedbackBindingConflict(const Context *context) co
     }
 
     return false;
+}
+
+void VertexArray::onBufferContentsChange(uint32_t bufferIndex)
+{
+    setDependentDirtyBit(true, bufferIndex);
 }
 
 void VertexArray::onBufferChanged(const Context *context,
@@ -926,6 +1021,16 @@ void VertexArray::onBufferChanged(const Context *context,
         default:
             UNREACHABLE();
             break;
+    }
+
+    // Ensure that if subject/observer sets dirty bit, the new code path also set the dirty bit.
+    if (mDirtyBitsSetWithObserver.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER))
+    {
+        ASSERT(mDirtyBits.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER));
+    }
+    if (mDirtyBitsSetWithObserver.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA))
+    {
+        ASSERT(mDirtyBits.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA));
     }
 }
 }  // namespace gl
