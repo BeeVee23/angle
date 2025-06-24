@@ -139,6 +139,29 @@ TEST_P(ContextLostTest, ParallelCompileReadyQuery)
     EXPECT_GLENUM_EQ(linkStatus, 0xBADF00D);
 }
 
+// Use GL_CHROMIUM_lose_context to lose a context and verify using glGetQueryObject* functions
+TEST_P(ContextLostTestES, QueryObject)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_CHROMIUM_lose_context"));
+    ANGLE_SKIP_TEST_IF(!IsEGLClientExtensionEnabled("EGL_EXT_create_context_robustness"));
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_robustness"));
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_disjoint_timer_query"));
+
+    glLoseContextCHROMIUM(GL_GUILTY_CONTEXT_RESET, GL_INNOCENT_CONTEXT_RESET);
+    EXPECT_GL_NO_ERROR();
+    EXPECT_GLENUM_EQ(glGetGraphicsResetStatusEXT(), GL_GUILTY_CONTEXT_RESET);
+
+    GLint int_res;
+    GLuint uint_res;
+    glGetQueryObjectuiv(0, GL_QUERY_RESULT_AVAILABLE, &uint_res);
+    EXPECT_GL_ERROR(GL_CONTEXT_LOST);
+    EXPECT_GLENUM_EQ(uint_res, GL_TRUE);
+
+    glGetQueryObjectivEXT(0, GL_QUERY_RESULT_AVAILABLE, &int_res);
+    EXPECT_GL_ERROR(GL_CONTEXT_LOST);
+    EXPECT_GLENUM_EQ(int_res, GL_TRUE);
+}
+
 class ContextLostTestES32 : public ContextLostTest
 {};
 
