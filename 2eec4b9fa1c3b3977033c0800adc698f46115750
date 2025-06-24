@@ -51,6 +51,23 @@
       "parentUuid": "972fb3c8_e12c4b77",
       "revId": "2eec4b9fa1c3b3977033c0800adc698f46115750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01a4cfc_b1b38664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-06-24T17:39:31Z",
+      "side": 1,
+      "message": "Or maybe we should proceed like this:\n1. Land sanitize_c_array_bounds first as a no-op\n2. Roll into ANGLE and land this CL\n3. Disable it in Chromium\u0027s build_overrides\n4. Land sanitize_c_array_bounds implementation",
+      "revId": "2eec4b9fa1c3b3977033c0800adc698f46115750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
