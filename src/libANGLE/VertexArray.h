@@ -94,7 +94,7 @@ class VertexArrayState final : angle::NonCopyable
     VertexArrayID mId;
     std::string mLabel;
     std::vector<VertexAttribute> mVertexAttributes;
-    BindingPointer<Buffer> mElementArrayBuffer;
+    SubjectBindingPointer<Buffer> mElementArrayBuffer;
     std::vector<VertexBinding> mVertexBindings;
     AttributesMask mEnabledAttributesMask;
     ComponentTypeMask mVertexAttributesTypeMask;
@@ -386,6 +386,7 @@ class VertexArray final : public angle::ObserverInterface,
     DirtyAttribBitsArray mDirtyAttribBits;
     DirtyBindingBitsArray mDirtyBindingBits;
     Optional<DirtyBits> mDirtyBitsGuard;
+    DirtyBits mDirtyBitsSetWithObserver;
 
     rx::VertexArrayImpl *mVertexArray;
 
