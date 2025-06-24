@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "734085ed_46083c18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-24T17:31:55Z",
+      "side": 1,
+      "message": "@zzyiwei@google.com\n\nAdding Yiwei, since he pointed me to `GL_EXT_YUV_target`.\n\n`AHardwareBuffer_allocate()` is failing with this format without the extension. This is what the tests see without this change:\n\n```\n[ RUN      ] ImageTest.SourceAHBTarget2DExternalCycleThroughYuvSourcesNoData/ES2_Vulkan\nINFO: Feature overrides: exposeNonConformantExtensionsAndVersions enabled, \n\n../../src/tests/gl_tests/ImageTest.cpp:1007: Failure\nExpected equality of these values:\n  0\n  AHardwareBuffer_allocate(\u0026aHardwareBufferDescription, \u0026aHardwareBuffer)\n    Which is: -2147483648\n../../src/tests/gl_tests/ImageTest.cpp:1042: Failure\nExpected: (aHardwareBuffer) !\u003d (nullptr), actual: NULL vs (nullptr)\n../../src/tests/gl_tests/ImageTest.cpp:1007: Failure\nExpected equality of these values:\n  0\n  AHardwareBuffer_allocate(\u0026aHardwareBufferDescription, \u0026aHardwareBuffer)\n    Which is: -2147483648\n../../src/tests/gl_tests/ImageTest.cpp:1042: Failure\nExpected: (aHardwareBuffer) !\u003d (nullptr), actual: NULL vs (nullptr)\n../../src/tests/gl_tests/ImageTest.cpp:1007: Failure\nExpected equality of these values:\n  0\n  AHardwareBuffer_allocate(\u0026aHardwareBufferDescription, \u0026aHardwareBuffer)\n    Which is: -2147483648\n../../src/tests/gl_tests/ImageTest.cpp:1042: Failure\nExpected: (aHardwareBuffer) !\u003d (nullptr), actual: NULL vs (nullptr)\nINFO: GL error: HIGH: glEGLImageTargetTexture2DOES: EGL image is not valid.\nINFO: GL performance: LOW: GraphicsPipelineDesc used for warm up differs from the one used by draw.\n../../src/tests/gl_tests/ImageTest.cpp:3644: Failure\nExpected equality of these values:\n  static_cast\u003cGLenum\u003e(0)\n    Which is: 0\n  l_glGetError()\n    Which is: 1281\nINFO: GL performance: LOW: Clear effectively discarding previous draw call results. Suggest earlier Clear followed by masked color or depth/stencil draw calls instead, or glInvalidateFramebuffer to discard data instead\n[  FAILED  ] ImageTest.SourceAHBTarget2DExternalCycleThroughYuvSourcesNoData/ES2_Vulkan, where GetParam() \u003d ES2_Vulkan (44 ms)\n```\n\n`ImageTest.cpp:1042`:\n\n```\n    void createEGLImageAndroidHardwareBufferSource(size_t width,\n                                                   size_t height,\n                                                   size_t depth,\n                                                   int androidPixelFormat,\n                                                   uint32_t usage,\n                                                   const EGLint *attribs,\n                                                   const std::vector\u003cAHBPlaneData\u003e \u0026data,\n                                                   AHardwareBuffer **outSourceAHB,\n                                                   EGLImageKHR *outSourceImage)\n    {\n        // Set Android Memory\n        AHardwareBuffer *aHardwareBuffer \u003d\n            createAndroidHardwareBuffer(width, height, depth, androidPixelFormat, usage, data);\n        ASSERT_NE(aHardwareBuffer, nullptr);\n```\n\nIs there something else we should be looking at here?",
+      "parentUuid": "9fbf0700_10ab9e4f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "44d331c21367fd380138fa509d732e34d1a53f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f4aac56c_343a732f",
