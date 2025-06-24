@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f7f9b7_4d10bd07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-24T18:08:47Z",
+      "side": 1,
+      "message": "Ah, my mistake, looks like it was actually @justonli@google.com:\n\nhttps://chat.google.com/room/AAAAKHPL5T8/zj0rZeF2pVA/zj0rZeF2pVA?cls\u003d10\n\n\u003e I would think these test should check for `GL_EXT_yuv_target` as a dependency which requires `VK_ANDROID_external_format_resolve`\n\n\u003e Urh...the kDefaultAHBUsage should only include kAHBUsageGPUSampledImage without kAHBUsageGPUFramebuffer when it comes to YUV sampling. Or at least for these tests, only use kAHBUsageGPUSampledImage.\n\nDoes this affect the `AHardwareBuffer_allocate()` calls? Or would we expect that to only fix some of the tests?",
+      "parentUuid": "55a6cc4a_8c1dff13",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "44d331c21367fd380138fa509d732e34d1a53f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f4aac56c_343a732f",
