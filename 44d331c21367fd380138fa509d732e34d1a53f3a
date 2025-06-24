@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7ae86c_aa355d31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1460807
+      },
+      "writtenOn": "2025-06-24T17:45:04Z",
+      "side": 1,
+      "message": "Urh...the `kDefaultAHBUsage` should only include `kAHBUsageGPUSampledImage` without `kAHBUsageGPUFramebuffer` when it comes to YUV sampling. Or at least for these tests, only use `kAHBUsageGPUSampledImage`.",
+      "parentUuid": "4799a49a_7e150533",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "44d331c21367fd380138fa509d732e34d1a53f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f4aac56c_343a732f",
