@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0acb90_1da1cf94",
+        "filename": "src/tests/gl_tests/ContextLostTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-24T14:28:57Z",
+      "side": 1,
+      "message": "Please retarget the test to ES 3.0 and use `glGetGraphicsResetStatusEXT` from `GL_EXT_robustness`.",
+      "revId": "634a56c2d4d7ebaf3a2542e6469320954064dd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e105653_49b94f2d",
+        "filename": "src/tests/gl_tests/ContextLostTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-24T14:28:57Z",
+      "side": 1,
+      "message": "Please wrap this part with `GL_EXT_disjoint_timer_query` check.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 39
+      },
+      "revId": "634a56c2d4d7ebaf3a2542e6469320954064dd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
