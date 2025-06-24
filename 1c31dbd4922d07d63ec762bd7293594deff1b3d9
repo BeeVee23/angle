@@ -141,6 +141,24 @@
       "parentUuid": "8687b00f_adef51cd",
       "revId": "1c31dbd4922d07d63ec762bd7293594deff1b3d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0dbd95_a80fa1fa",
+        "filename": "src/tests/gl_tests/TextureMultisampleTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-06-24T15:06:18Z",
+      "side": 1,
+      "message": "\u003e Read back the texture from the second framebuffer and verify cleared\n\nThis did not work, since `glReadPixels()` is not supported for non-default multi sampled framebuffer. I have used `multisampleTextureFragmentShader()` instead.\n\nI also added `EGLSurfaceTest.GetMultisamplefvAfterClear` to check `glReadPixels()` problem.",
+      "parentUuid": "c8089c1d_6ef0f9a1",
+      "revId": "1c31dbd4922d07d63ec762bd7293594deff1b3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
