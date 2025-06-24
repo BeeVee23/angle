@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9091c46_57fba440",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T16:48:31Z",
+      "side": 1,
+      "message": "Can you provide a little more info?  Where is the version being compiled into the test?  I don\u0027t think we want to skip these tests on all system drivers.",
+      "range": {
+        "startLine": 95,
+        "startChar": 75,
+        "endLine": 95,
+        "endChar": 91
+      },
+      "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
