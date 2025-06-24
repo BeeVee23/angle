@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "671fd393_f33a5d31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-24T18:47:23Z",
+      "side": 1,
+      "message": "If remove the kAHBUsageGPUFramebuffer bit does not fix the bug, I suggest you add another check specifically for AL and skip the test based on the fact(?) that AL does not support YUV AHB.",
+      "parentUuid": "b2f7f9b7_4d10bd07",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "44d331c21367fd380138fa509d732e34d1a53f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f4aac56c_343a732f",
