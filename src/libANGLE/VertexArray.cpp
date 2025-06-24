@@ -29,7 +29,7 @@ bool IsElementArrayBufferSubjectIndex(angle::SubjectIndex subjectIndex)
 VertexArrayState::VertexArrayState(VertexArray *vertexArray,
                                    size_t maxAttribs,
                                    size_t maxAttribBindings)
-    : mId(vertexArray->id())
+    : mId(vertexArray->id()), mElementArrayBuffer(vertexArray, kElementArrayBufferIndex)
 {
     ASSERT(maxAttribs <= maxAttribBindings);
 
@@ -133,7 +133,7 @@ void VertexArray::onDestroy(const Context *context)
             buffer->onNonTFBindingChanged(-1);
             buffer->removeVertexArrayBinding(context, kElementArrayBufferIndex);
         }
-        mState.mElementArrayBuffer.set(context, nullptr);
+        mState.mElementArrayBuffer.bind(context, nullptr);
         mState.mBufferBindingMask.reset(kElementArrayBufferIndex);
     }
     else
@@ -195,7 +195,7 @@ bool VertexArray::detachBuffer(const Context *context, BufferID bufferID)
                 mState.mElementArrayBuffer->onNonTFBindingChanged(-1);
             }
             mState.mElementArrayBuffer->removeVertexArrayBinding(context, kElementArrayBufferIndex);
-            mState.mElementArrayBuffer.set(context, nullptr);
+            mState.mElementArrayBuffer.bind(context, nullptr);
             mState.mBufferBindingMask.reset(kElementArrayBufferIndex);
             mDirtyBits.set(DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
             anyBufferDetached = true;
@@ -352,37 +352,7 @@ ANGLE_INLINE void VertexArray::updateCachedTransformFeedbackBindingValidation(si
     mCachedTransformFeedbackConflictedBindingsMask.set(bindingIndex, hasConflict);
 }
 
-void VertexArray::bindElementBuffer(const Context *context, Buffer *boundBuffer)
-{
-    Buffer *oldBuffer = mState.mElementArrayBuffer.get();
-
-    if (oldBuffer)
-    {
-        oldBuffer->removeVertexArrayBinding(context, kElementArrayBufferIndex);
-        if (context->isWebGL())
-        {
-            oldBuffer->onNonTFBindingChanged(-1);
-        }
-        oldBuffer->release(context);
-        mState.mBufferBindingMask.reset(kElementArrayBufferIndex);
-    }
-
-    mState.mElementArrayBuffer.assign(boundBuffer);
-
-    if (boundBuffer)
-    {
-        boundBuffer->addVertexArrayBinding(context, kElementArrayBufferIndex);
-        if (context->isWebGL())
-        {
-            boundBuffer->onNonTFBindingChanged(1);
-        }
-        boundBuffer->addRef();
-        mState.mBufferBindingMask.set(kElementArrayBufferIndex);
-    }
-
-    mDirtyBits.set(VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
-    mIndexRangeInlineCache = {};
-}
+void VertexArray::bindElementBuffer(const Context *context, Buffer *boundBuffer) {}
 
 ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(const Context *context,
                                                                              size_t bindingIndex,
@@ -696,6 +666,10 @@ angle::Result VertexArray::syncState(const Context *context)
 {
     if (mDirtyBits.any())
     {
+        WARN() << "VertexArray::syncState vertexArray:" << this
+               << " elementBuffer:" << mState.getElementArrayBuffer() << " dirty:[ "
+               << mDirtyBits.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER) << " : "
+               << mDirtyBits.test(DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA) << " ]";
         mDirtyBitsGuard = mDirtyBits;
         ANGLE_TRY(
             mVertexArray->syncState(context, mDirtyBits, &mDirtyAttribBits, &mDirtyBindingBits));
@@ -713,6 +687,9 @@ angle::Result VertexArray::syncState(const Context *context)
 // This becomes current vertex array on the context
 void VertexArray::onBind(const Context *context)
 {
+    WARN() << "VertexArray::onBind context:" << context << " vertexArray:" << this
+           << " elementBuffer:" << mState.mElementArrayBuffer.get();
+
     VertexArrayBufferBindingMask bufferBindingMask = mState.mBufferBindingMask;
 
     if (bufferBindingMask[kElementArrayBufferIndex])
@@ -762,6 +739,9 @@ void VertexArray::onBind(const Context *context)
 // This becomes non-current vertex array on the context
 void VertexArray::onUnbind(const Context *context)
 {
+    WARN() << "VertexArray::onUnbind context:" << context << " vertexArray:" << this
+           << " elementBuffer:" << mState.mElementArrayBuffer.get();
+
     VertexArrayBufferBindingMask bufferBindingMask = mState.mBufferBindingMask;
     if (bufferBindingMask[kElementArrayBufferIndex])
     {
@@ -844,6 +824,13 @@ VertexArray::DirtyBitType VertexArray::getDirtyBitFromIndex(bool contentsChanged
 
 void VertexArray::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
 {
+    if (IsElementArrayBufferSubjectIndex(index))
+    {
+        WARN() << "VertexArray:onSubjectStateChange" << " VertexArray:" << this
+               << "  message:" << ToUnderlying(message)
+               << " elementBuffer:" << mState.mElementArrayBuffer.get();
+    }
+
     switch (message)
     {
         case angle::SubjectMessage::SubjectChanged:
