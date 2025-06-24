@@ -70,6 +70,30 @@
       },
       "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28398f67_f6f94d6a",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-24T23:05:12Z",
+      "side": 1,
+      "message": "\u003e can we dynamically detect that there is a version mismatch and skip the tests?\n\nNo, because it\u0027s not possible to get the system EGL\u0027s shader compiler version (`ANGLE_PROGRAM_VERSION`).",
+      "parentUuid": "53b23591_35ee5a64",
+      "range": {
+        "startLine": 95,
+        "startChar": 75,
+        "endLine": 95,
+        "endChar": 91
+      },
+      "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
