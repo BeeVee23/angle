@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ddacd0_b91b00c1",
+        "filename": "src/tests/egl_tests/EGLContextCompatibilityTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-24T23:40:40Z",
+      "side": 1,
+      "message": "`getEglPlatform()`?",
+      "range": {
+        "startLine": 516,
+        "startChar": 12,
+        "endLine": 516,
+        "endChar": 23
+      },
+      "revId": "3d44b60973cbcf5c58764da4c68b9535ca9be3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e075f698_f5a2dc59",
+        "filename": "src/tests/egl_tests/EGLSyncControlTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-24T23:40:40Z",
+      "side": 1,
+      "message": "`getEglPlatform()`?",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "3d44b60973cbcf5c58764da4c68b9535ca9be3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
