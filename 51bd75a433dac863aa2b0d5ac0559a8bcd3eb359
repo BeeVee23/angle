@@ -46,6 +46,30 @@
       },
       "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b23591_35ee5a64",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T22:50:55Z",
+      "side": 1,
+      "message": "Alright, I see the problem now, the tests pull in the shader compiler during the build, locking its version in place.  The target ANGLE might have a different version.\n\nRather than just skip testing system drivers (because they can match, we have partners that ensure they do), can we dynamically detect that there is a version mismatch and skip the tests?",
+      "parentUuid": "4aafdae0_dddff780",
+      "range": {
+        "startLine": 95,
+        "startChar": 75,
+        "endLine": 95,
+        "endChar": 91
+      },
+      "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
