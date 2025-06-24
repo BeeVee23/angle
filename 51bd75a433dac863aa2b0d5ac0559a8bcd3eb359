@@ -22,6 +22,30 @@
       },
       "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aafdae0_dddff780",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-24T17:19:20Z",
+      "side": 1,
+      "message": "\u003e Where is the version being compiled into the test?\n\nANGLE includes the version of ANGLE into the shader binaries themselves, and this value is checked as part of `glShaderBinary()`:\n\nhttps://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:external/angle/src/libANGLE/validationES2.cpp;drc\u003d7855312ae10d30b92bd1b2829a30f2500dd90811;l\u003d4988\n\n```\n    // Check ANGLE version used to generate binary matches the current version.\n    BinaryInputStream stream(binary, length);\n    std::vector\u003cuint8_t\u003e versionString(angle::GetANGLEShaderProgramVersionHashSize(), 0);\n    stream.readBytes(versionString.data(), versionString.size());\n    if (memcmp(versionString.data(), angle::GetANGLEShaderProgramVersion(), versionString.size()) !\u003d\n        0)\n    {\n        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kInvalidShaderBinary);\n        return false;\n    }\n```\n\nThe end2end tests require their own version of the shader compiler to get access to the binary blob, since it\u0027s not possible to get just the compiled shader binaries from a GLES driver.\n\nSince the tests were compiled with a different version of ANGLE than the system drivers on the device, the tests always fail. We don\u0027t see this with the packaged ANGLE EGL, because they are always built and run together.",
+      "parentUuid": "e9091c46_57fba440",
+      "range": {
+        "startLine": 95,
+        "startChar": 75,
+        "endLine": 95,
+        "endChar": 91
+      },
+      "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
