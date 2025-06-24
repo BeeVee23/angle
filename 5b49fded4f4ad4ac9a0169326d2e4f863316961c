@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac5e04d_b60292a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Feedback from going through the Load path.",
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b8a569b_aa9770fe",
@@ -129,6 +146,167 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbea1d61_a319ff83",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Comment about how load swap block has different numbering scheme that store, we don\u0027t make it zero, we keep it at the end to preserve earlier blocks.",
+      "range": {
+        "startLine": 49,
+        "startChar": 19,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2dfc077_b1b8046d",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Might be clearer as `prepareLoadBlock` and `prepareStoreBlock`",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 69,
+        "endChar": 58
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e505bfb5_e55a4127",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "This only happens in store",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 41
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca2ede9_337cd740",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Comment: Due to the min above, this can only ever be less than or equal to the swap block\n\nThis would be clearer in a helper like `isSwapBlock`",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 56
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c454c2f2_3e1bfc1d",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Will this ever be invalid?  If not, let\u0027s blow up if they are (somwewhere).",
+      "range": {
+        "startLine": 84,
+        "startChar": 16,
+        "endLine": 84,
+        "endChar": 65
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceee3e11_32a0a109",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Move to ASSERT",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 80
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de1e90a_2aaf847f",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Comment: Since this is the swap block, we aren\u0027t actually freeing any memory. But we need a way to indicate whether a transient block is loaded.  This way each logical block knows whether it is resident, and where.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 99
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f806dca_7a712c26",
         "filename": "src/common/frame_capture_binary_data.cpp",
         "patchSetId": 9
@@ -214,6 +392,144 @@
         "startChar": 0,
         "endLine": 127,
         "endChar": 55
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c06c6e1_bc440d4e",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "The header contains the size of entries, this is what we\u0027re skipping here.  This will change.",
+      "range": {
+        "startLine": 145,
+        "startChar": 78,
+        "endLine": 145,
+        "endChar": 92
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c256803a_c4ed0075",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Comment: `// Read in a ReplayBlockDescription struct`",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 85
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b76d99_250a81be",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "// Move to the next info block",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 156,
+        "endChar": 16
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c81ed2_d9364e6b",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "From review: Simplify condition",
+      "range": {
+        "startLine": 157,
+        "startChar": 17,
+        "endLine": 157,
+        "endChar": 80
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53efc7d2_14366ff5",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "From review: This assumes we resize the last block, which we believe we\u0027ll stick with.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 69
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54005d3_a74dc5f4",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Rather than emplace, create a local struct, assign the fields, and add it.",
+      "range": {
+        "startLine": 172,
+        "startChar": 37,
+        "endLine": 172,
+        "endChar": 49
       },
       "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -376,6 +692,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "684fbed6_e0d42343",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Comment about how this is the common fast path",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 5
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b0767b_98e39623",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "This gets calls in streamingLoadBlock, we can make this unconditional and remove it from the function.",
+      "range": {
+        "startLine": 234,
+        "startChar": 8,
+        "endLine": 234,
+        "endChar": 26
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e001027_084b906b",
         "filename": "src/common/frame_capture_binary_data.cpp",
         "patchSetId": 9
@@ -530,6 +892,190 @@
         "startChar": 30,
         "endLine": 315,
         "endChar": 39
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3267a3c0_591f18c3",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Same comment here",
+      "range": {
+        "startLine": 347,
+        "startChar": 32,
+        "endLine": 347,
+        "endChar": 51
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eadf5da_17ab2c07",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "If we remove `updateGetDataCache` from here, call it once at the end of this function.",
+      "range": {
+        "startLine": 357,
+        "startChar": 8,
+        "endLine": 357,
+        "endChar": 26
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf58ca5_8034852f",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Can we split this to `mCurrentWriteBlockOffset` and `mCurrentReadBlockOffset`?  Write doesn\u0027t really make sense when loading.",
+      "range": {
+        "startLine": 364,
+        "startChar": 4,
+        "endLine": 364,
+        "endChar": 28
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350e3d59_d70a9b29",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Redundant, already clearedin prepareBlock.",
+      "range": {
+        "startLine": 364,
+        "startChar": 35,
+        "endLine": 364,
+        "endChar": 39
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13663ef9_d3cd96ab",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Need a more descriptive name for this variable.",
+      "range": {
+        "startLine": 401,
+        "startChar": 16,
+        "endLine": 401,
+        "endChar": 20
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0383a0_a942d040",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Most of the time, these will be equal, but the last block will likely be smaller.",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 46
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa8238c_9a9ab1f9",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "`// Track that this is now loaded`",
+      "range": {
+        "startLine": 412,
+        "startChar": 38,
+        "endLine": 412,
+        "endChar": 53
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48f1af9_abf3669b",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "`// Update our cache for fastest lookup`",
+      "range": {
+        "startLine": 413,
+        "startChar": 4,
+        "endLine": 413,
+        "endChar": 22
       },
       "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -714,6 +1260,29 @@
         "startChar": 32,
         "endLine": 158,
         "endChar": 75
+      },
+      "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea364d4_436701ef",
+        "filename": "src/libANGLE/capture/FrameCaptureCommon.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-24T21:32:25Z",
+      "side": 1,
+      "message": "Remove, debug only.",
+      "range": {
+        "startLine": 425,
+        "startChar": 10,
+        "endLine": 425,
+        "endChar": 28
       },
       "revId": "5b49fded4f4ad4ac9a0169326d2e4f863316961c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
