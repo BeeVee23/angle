@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbf0700_10ab9e4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-24T17:16:04Z",
+      "side": 1,
+      "message": "Is it true? You can create a AHB with the above format and sample it with immutable YUV to RGB sampler, that should work without GL_EXT_YUV_target support. You only need yuv_target extension if you are rendering to it or sample in yuv color space.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "44d331c21367fd380138fa509d732e34d1a53f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f4aac56c_343a732f",
