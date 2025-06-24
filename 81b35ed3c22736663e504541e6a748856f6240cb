@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6349498_ced4b43b",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-06-24T11:52:52Z",
+      "side": 1,
+      "message": "When the test binds zero textures, `isTextureEnabled` is set to false. \nand if `isTextureEnabled` is false, we will have `setEnableVertexAttribArray(..., false)` which will behave like `disableVertexAttribArray()`.\n\nStill I might be wrong, but what I am trying to do here is, not to come inside if() when binding zero texture.",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
