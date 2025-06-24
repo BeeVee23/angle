@@ -1131,6 +1131,7 @@ void Context11::handleResult(HRESULT hr,
     {
         HRESULT removalReason = mRenderer->getDevice()->GetDeviceRemovedReason();
         errorStream << " (removal reason: " << gl::FmtHR(removalReason) << ")";
+        d3d11::RecordDeviceLostError(removalReason);
         mRenderer->notifyDeviceLost();
     }
 
