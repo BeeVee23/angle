@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58359bb5_b0c369fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2025-06-24T10:50:22Z",
+      "side": 1,
+      "message": "Yuly, this is my first go with anything under ANGLE, and since Shahbaz summoned you on that other Chromium CL, I\u0027m adding you kind of randomly - but feel free to punt it if somebody else should look at it.\n\n# Basic due diligence\n\n* All Android (arm64 perf config) targets build with this change (and the Chromium `//build/config` bind-mounted underneath). I kept them bind-mounted to trick the GN presubmit.\n\n* This coverage doesn\u0027t appear total - under `exe.unstripped`, there is a cumulative \\~200kB difference between vanilla ANGLE and ANGLE with this CL applied.",
+      "revId": "2eec4b9fa1c3b3977033c0800adc698f46115750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
