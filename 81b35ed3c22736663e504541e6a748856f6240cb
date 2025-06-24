@@ -22,6 +22,30 @@
       },
       "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720b3301_47b247d4",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-24T20:03:18Z",
+      "side": 1,
+      "message": "This can lead to ASAN errors in some tests (e.g., `DrawTextureTest.DrawWithTexCoordPtrDataAndDisabledTexture2D/*`), since, although `GL_TEXTURE_2D` is disabled, it would not disable the texcoord pointer anymore, leading to memory access error.\n\nBinding to 0 would use `context-\u003emZeroTextures[target]` as the texture. Therefore, instead of `isTextureEnabled` for this if-statement, we would check if the texture is not coming from the corresponding zero texture pointer.",
+      "parentUuid": "f6349498_ced4b43b",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
