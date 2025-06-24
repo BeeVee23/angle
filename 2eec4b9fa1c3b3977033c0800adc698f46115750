@@ -16,6 +16,23 @@
       "message": "Yuly, this is my first go with anything under ANGLE, and since Shahbaz summoned you on that other Chromium CL, I\u0027m adding you kind of randomly - but feel free to punt it if somebody else should look at it.\n\n# Basic due diligence\n\n* All Android (arm64 perf config) targets build with this change (and the Chromium `//build/config` bind-mounted underneath). I kept them bind-mounted to trick the GN presubmit.\n\n* This coverage doesn\u0027t appear total - under `exe.unstripped`, there is a cumulative \\~200kB difference between vanilla ANGLE and ANGLE with this CL applied.",
       "revId": "2eec4b9fa1c3b3977033c0800adc698f46115750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "972fb3c8_e12c4b77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-06-24T15:51:12Z",
+      "side": 1,
+      "message": "Thanks!\nI am the right person to review this.\nLooks good, but I don\u0027t think we need the condition.\nIf we would want to keep the config in some cases (e.g. if we see ANGLE-\u003eChromium rolls failing because of related issues, and would like to test it on ANGLE CQ), we can always add a condition later.",
+      "revId": "2eec4b9fa1c3b3977033c0800adc698f46115750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
