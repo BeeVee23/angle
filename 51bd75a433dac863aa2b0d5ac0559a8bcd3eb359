@@ -118,6 +118,30 @@
       },
       "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40752813_54fd9a65",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-24T23:19:02Z",
+      "side": 1,
+      "message": "Ok, let me know if you have any ideas. ANGLE returns `GL_INVALID_VALUE` for a version mismatch. These are the values the spec defines `glShaderBinary()` can return, so `INVALID_VALUE` can mean a few different things:\n\n\u003e An INVALID_VALUE error is generated if count or length is negative.\n\n\u003e An INVALID_ENUM error is generated if binaryformat is not a supported\nformat returned in SHADER_BINARY_FORMATS.\n\n\u003e An INVALID_VALUE error is generated if the data pointed to by binary\ndoes not match the specified binaryformat.\n\n\u003e An INVALID_VALUE error is generated if any of the handles in shaders is\nnot the name of either a program or shader object.\n\n\u003e An INVALID_OPERATION error is generated if any of the handles in\nshaders is the name of a program object.\n\n\u003e An INVALID_OPERATION error is generated if more than one of the han-\ndles in shaders refers to the same type of shader object.\n\n\u003e Additional errors corresponding to specific binary formats may be gener-\nated as specified by the extensions defining those formats.",
+      "parentUuid": "e54142c8_d7a98f58",
+      "range": {
+        "startLine": 95,
+        "startChar": 75,
+        "endLine": 95,
+        "endChar": 91
+      },
+      "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
