@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307454a0_3c747011",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/renderer11_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1130144
+      },
+      "writtenOn": "2025-06-24T20:07:00Z",
+      "side": 1,
+      "message": "Similar comment to the Dawn code review, please use a sparse, Hresult, histogram and merge the Chromium CL which adds the histogram first before the ANGLE one.  \n\nDawn Review: [Add histogram for DirectX device removal](https://dawn-review.googlesource.com/c/dawn/+/246314)",
+      "range": {
+        "startLine": 2628,
+        "startChar": 9,
+        "endLine": 2628,
+        "endChar": 33
+      },
+      "revId": "7687d89a2f11f91d71a2ed2bbf809cbd0db5cb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a9bddb_6e8750b1",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/renderer11_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2667,
+      "author": {
+        "id": 1130144
+      },
+      "writtenOn": "2025-06-24T20:07:00Z",
+      "side": 1,
+      "message": "```suggestion\n    ANGLE_HISTOGRAM_ENUMERATION(\"GPU.ANGLE.D3DDeviceRemoved\", value, kErrorMaxEnumValue);\n```",
+      "range": {
+        "startLine": 2667,
+        "startChar": 43,
+        "endLine": 2667,
+        "endChar": 61
+      },
+      "revId": "7687d89a2f11f91d71a2ed2bbf809cbd0db5cb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
