@@ -324,9 +324,23 @@ bool TransformFeedback::buffersBoundForOtherUseInWebGL() const
     return false;
 }
 
+<<<<<<< HEAD   (ce13a00a2b049a1ef5e0e70a3d333ce70838ef7b Roll vulkan-deps from 12e843b4aad1 to a2dfb2276ea5 (5 revisi)
 rx::TransformFeedbackImpl *TransformFeedback::getImplementation() const
 {
     return mImplementation;
+||||||| BASE
+=======
+bool TransformFeedback::isBufferBound(BufferID bufferID) const
+{
+    for (const auto &buffer : mState.mIndexedBuffers)
+    {
+        if (buffer.id() == bufferID)
+        {
+            return true;
+        }
+    }
+    return false;
+>>>>>>> CHANGE (2f8193ecfe1ed464374ae56235cfdc112343f9c3 Validate buffers bound for transform feedback are not modifi)
 }
 
 void TransformFeedback::onBindingChanged(const Context *context, bool bound)
