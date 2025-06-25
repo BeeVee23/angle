@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77926ac5_e8d328b3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 6537,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-25T21:22:50Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "ed90a5e3_ce00ba7d",
+      "range": {
+        "startLine": 6533,
+        "startChar": 0,
+        "endLine": 6537,
+        "endChar": 0
+      },
+      "revId": "0a47f441faebb6286116e0503c4152719e9047ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6045a01_3b6fb294",
@@ -85,6 +109,30 @@
       "side": 0,
       "message": "already part of the assert in the next line",
       "parentUuid": "c6045a01_3b6fb294",
+      "range": {
+        "startLine": 6726,
+        "startChar": 0,
+        "endLine": 6726,
+        "endChar": 53
+      },
+      "revId": "0a47f441faebb6286116e0503c4152719e9047ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff19f97_ee3797a3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 6726,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-25T21:22:50Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "60c78115_bdb96411",
       "range": {
         "startLine": 6726,
         "startChar": 0,
