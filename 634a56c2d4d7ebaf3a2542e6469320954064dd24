@@ -81,6 +81,30 @@
       },
       "revId": "634a56c2d4d7ebaf3a2542e6469320954064dd24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a8e403_28249aa4",
+        "filename": "src/tests/gl_tests/ContextLostTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-25T11:28:56Z",
+      "side": 1,
+      "message": "Please wrap only this block with the timer query extension check instead of skipping the test entirely.",
+      "parentUuid": "9685e150_cc5924aa",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 39
+      },
+      "revId": "634a56c2d4d7ebaf3a2542e6469320954064dd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
