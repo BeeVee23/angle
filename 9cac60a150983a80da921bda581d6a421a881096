@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33445768_a6dba534",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-25T17:59:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "664f2e39_e26801f0",
+      "range": {
+        "startLine": 2635,
+        "startChar": 0,
+        "endLine": 2635,
+        "endChar": 99
+      },
+      "revId": "9cac60a150983a80da921bda581d6a421a881096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79cbf028_78916ac9",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "This only happens if `FramebufferImpl::shouldSyncStateBeforeCheckStatus()` is true, which is false on Vulkan. Even if it was true on Vulkan, we can\u0027t simply defer clears without handling them in the same command - this will be a bug.\n\nAdditionally `Framebuffer::syncState()` call from `Framebuffer::checkStatusImpl()` is using `GL_FRAMEBUFFER`, which is not `GL_DRAW_FRAMEBUFFER`, so we would never defer clears in this case.\n\nCurrently, only place where `Command::Other` is used  in `Framebuffer::syncState()` is in `SerializeFramebufferAttachment()`. And in this particular case clears must not be deferred because of the following `ReadPixelsFromAttachment()` call.\n\nIn cases when clears should be deferred we must not use `Command::Other` but add new enumeration.\n\nThis CL only changes how `glGetMultisamplefv` command is handled. For all other commands it is just a refactoring.",
       "parentUuid": "79cbf028_78916ac9",
+      "range": {
+        "startLine": 2642,
+        "startChar": 17,
+        "endLine": 2642,
+        "endChar": 31
+      },
+      "revId": "9cac60a150983a80da921bda581d6a421a881096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4124c02_bf38ff59",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2642,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-25T17:59:17Z",
+      "side": 1,
+      "message": "\u003e This only happens if FramebufferImpl::shouldSyncStateBeforeCheckStatus() is true, which is false on Vulkan. \n\nI see.",
+      "parentUuid": "40774478_42b8125d",
       "range": {
         "startLine": 2642,
         "startChar": 17,
