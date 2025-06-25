@@ -16,6 +16,24 @@
       "message": "Looks like a flake, let\u0027s try again.",
       "revId": "56d05631b6c89a0a7af94cf7c455ee982895f12a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e78791b1_137a04c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-25T19:30:08Z",
+      "side": 1,
+      "message": "Thank you Yuly :)",
+      "parentUuid": "e3e24c88_9995b1f8",
+      "revId": "56d05631b6c89a0a7af94cf7c455ee982895f12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
