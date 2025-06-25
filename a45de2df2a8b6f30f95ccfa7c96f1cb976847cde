@@ -39,6 +39,29 @@
       },
       "revId": "a45de2df2a8b6f30f95ccfa7c96f1cb976847cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a089d853_19947fdb",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-25T23:42:43Z",
+      "side": 1,
+      "message": "nit: Can be `const`?",
+      "range": {
+        "startLine": 591,
+        "startChar": 4,
+        "endLine": 591,
+        "endChar": 53
+      },
+      "revId": "a45de2df2a8b6f30f95ccfa7c96f1cb976847cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
