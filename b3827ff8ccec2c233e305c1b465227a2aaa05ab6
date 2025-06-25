@@ -33,6 +33,24 @@
       "message": "LGTM, do the tests mostly run against the system EGL?",
       "revId": "b3827ff8ccec2c233e305c1b465227a2aaa05ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f059ce40_838c9092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-25T16:19:22Z",
+      "side": 1,
+      "message": "The numbers on one device I\u0027m testing are:\n\nPass: 5499\nFail: 186\nAll Tests: 20183\n\nThe majority of tests are being skipped because `EGL_ANGLE_feature_control` is not supported by the System (Android) EGL, which is expected.\n\nPing me in chat and I can give some more details if you\u0027re interested.",
+      "parentUuid": "4baf954e_37698c2c",
+      "revId": "b3827ff8ccec2c233e305c1b465227a2aaa05ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
