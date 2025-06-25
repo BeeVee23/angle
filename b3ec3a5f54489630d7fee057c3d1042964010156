@@ -16,6 +16,24 @@
       "message": "This gets and resets the dirty uniforms, but then doesn\u0027t process them all. Could that be a problem?\n\nYou could add a test like this:\n\n* Make program A read from UBOs 0, 1 and 2\n* Make program B read from UBOs 0 and 2\n* Draw with A once (everything is flushed)\n* Bind program B\n* Update offsets of UBO 1 and 2\n* Draw with B again (only processes UBO 2 because of the `\u0026` here, but resets dirtiness of UBO 1)\n* Bind program A and draw again\n\nIf there is a dirtiness tracking bug, the last draw won\u0027t see the offset update of UBO 1. I suspect the program change already reprocesses everything, but worth having an explicit test for.",
       "revId": "b3ec3a5f54489630d7fee057c3d1042964010156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e684d7d_d3ed5594",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2900,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-25T23:41:00Z",
+      "side": 1,
+      "message": "i went through this while working on the change and it boiled down to this -\n\n1. the set of active buffer block indices in a program is a constant\n2. changes to state of inactive buffers need not be processed by the backend since they wont affect current drawcall (the front end would have recorded the updates though)\n3. a change in program will invalidate everything and hence will force backend to start from clean slate\n\nthis was convincing enough\n\n\u003e but worth having an explicit test for\n\nadded to list of todos in the tracking bug",
+      "parentUuid": "05811f8c_32f39107",
+      "revId": "b3ec3a5f54489630d7fee057c3d1042964010156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
