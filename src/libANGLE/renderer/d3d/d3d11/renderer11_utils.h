@@ -205,8 +205,6 @@ inline bool isDeviceLostError(HRESULT errorCode)
     }
 }
 
-void RecordDeviceLostError(HRESULT result);
-
 template <ResourceType ResourceT>
 class LazyResource : angle::NonCopyable
 {

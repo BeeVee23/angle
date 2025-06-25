@@ -2623,50 +2623,6 @@ void InitConstantBufferDesc(D3D11_BUFFER_DESC *constantBufferDescription, size_t
     constantBufferDescription->StructureByteStride = 0;
 }
 
-void RecordDeviceLostError(HRESULT result)
-{
-    enum HistogramDeviceLostValue
-    {
-        kOK = 0,
-        kErrorDeviceHung,
-        kErrorDeviceRemoved,
-        kErrorDeviceReset,
-        kErrorDriverInternalError,
-        kErrorInvalidCall,
-        kErrorOther,
-        kErrorMaxEnumValue
-    };
-
-    // The possible return values of GetDeviceRemovedReason are here:
-    // https://learn.microsoft.com/en-us/windows/win32/api/d3d11/nf-d3d11-id3d11device-getdeviceremovedreason
-    HistogramDeviceLostValue value = kOK;
-    switch (result)
-    {
-        case S_OK:
-            value = kOK;
-            break;
-        case DXGI_ERROR_DEVICE_HUNG:
-            value = kErrorDeviceHung;
-            break;
-        case DXGI_ERROR_DEVICE_REMOVED:
-            value = kErrorDeviceRemoved;
-            break;
-        case DXGI_ERROR_DEVICE_RESET:
-            value = kErrorDeviceReset;
-            break;
-        case DXGI_ERROR_DRIVER_INTERNAL_ERROR:
-            value = kErrorDriverInternalError;
-            break;
-        case DXGI_ERROR_INVALID_CALL:
-            value = kErrorInvalidCall;
-            break;
-        default:
-            value = kErrorOther;
-    }
-
-    ANGLE_HISTOGRAM_ENUMERATION("GPU.ANGLE.D3DDeviceLostError", value, kErrorMaxEnumValue);
-}
-
 }  // namespace d3d11
 
 // TextureHelper11 implementation.

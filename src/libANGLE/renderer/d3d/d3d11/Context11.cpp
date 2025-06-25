@@ -1131,7 +1131,8 @@ void Context11::handleResult(HRESULT hr,
     {
         HRESULT removalReason = mRenderer->getDevice()->GetDeviceRemovedReason();
         errorStream << " (removal reason: " << gl::FmtHR(removalReason) << ")";
-        d3d11::RecordDeviceLostError(removalReason);
+        ANGLE_HISTOGRAM_SPARSE_SLOWLY("GPU.ANGLE.D3DDeviceLostError",
+                                      static_cast<int>(removalReason));
         mRenderer->notifyDeviceLost();
     }
 
