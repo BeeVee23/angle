@@ -70,6 +70,30 @@
       },
       "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88ae3f6_caaa910c",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-25T18:54:27Z",
+      "side": 1,
+      "message": "Thank you for the update!\nIt seems that the ASAN error can still occur. The reason is that, in the failing tests, while the 2D texture target is not bound to zero, the cubemap texture target is still bound to zero, which can still prevent the texcoord pointer from updating and lead to the issue.\n\nI believe this can be resolved by flipping the logic a bit: If there is a non-zero-texture bound, then enter the if-statement, e.g.:\n```\nconst bool isNonZeroTextureBound \u003d !context-\u003eisZeroTextureBound(TextureType::_2D) ||\n                                   !context-\u003eisZeroTextureBound(TextureType::CubeMap);\nif (gles1State-\u003eisDirty(GLES1State::DIRTY_GLES1_TEXTURE_UNIT_ENABLE) \u0026\u0026 isNonZeroTextureBound)\n{...}\n```",
+      "parentUuid": "7e5381a0_9aabe95c",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
