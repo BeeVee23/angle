@@ -16,6 +16,24 @@
       "message": "It\u0027s weird. The submit button says this CL is still insufficient to be submitted even though it meets the submit requirements. Do you know how to submit this CL?",
       "revId": "8e624e8814968725a5157338abe41ad47bc4e41b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36feab6_8dcba277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-06-25T16:57:13Z",
+      "side": 1,
+      "message": "Maybe you are lacking the permission to submit the CL. I have clicked the \"submit\" button. We should be good to go :)",
+      "parentUuid": "9d85cce8_9efcc959",
+      "revId": "8e624e8814968725a5157338abe41ad47bc4e41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
