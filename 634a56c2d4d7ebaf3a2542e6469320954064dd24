@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6133cbdf_25ec3edb",
+        "filename": "src/tests/gl_tests/ContextLostTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-25T01:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a0acb90_1da1cf94",
+      "revId": "634a56c2d4d7ebaf3a2542e6469320954064dd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e105653_49b94f2d",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-24T14:28:57Z",
       "side": 1,
       "message": "Please wrap this part with `GL_EXT_disjoint_timer_query` check.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 39
+      },
+      "revId": "634a56c2d4d7ebaf3a2542e6469320954064dd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9685e150_cc5924aa",
+        "filename": "src/tests/gl_tests/ContextLostTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-25T01:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e105653_49b94f2d",
       "range": {
         "startLine": 179,
         "startChar": 0,
