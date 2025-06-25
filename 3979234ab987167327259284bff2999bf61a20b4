@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fdae0f_c74fa8da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-25T18:32:26Z",
+      "side": 1,
+      "message": "PTAL - charlie i think shabi is out, feel free to add another reviewer who is available",
+      "revId": "3979234ab987167327259284bff2999bf61a20b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
