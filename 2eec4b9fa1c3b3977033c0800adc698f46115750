@@ -86,6 +86,24 @@
       "parentUuid": "d01a4cfc_b1b38664",
       "revId": "2eec4b9fa1c3b3977033c0800adc698f46115750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e98851_c5984bc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-06-25T18:45:08Z",
+      "side": 1,
+      "message": "I thought in \"Chromium graphics benchmarks\" thread the decision was that this needs to be disabled in Chromium\u0027s ANGLE as well, so you\u0027d want to have angle_sanitize_array_bounds \u003d false in https://source.chromium.org/chromium/chromium/src/+/main:build_overrides/angle.gni, no?",
+      "parentUuid": "d44def47_313352af",
+      "revId": "2eec4b9fa1c3b3977033c0800adc698f46115750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
