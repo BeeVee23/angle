@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca7b0bf_7acf1ce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549737
+      },
+      "writtenOn": "2025-06-25T07:40:30Z",
+      "side": 1,
+      "message": "Turns out `git commit -m` will generate a new Change-Id. Better use `git commit --amend` instead so it won\u0027t change the Change-Id.",
+      "parentUuid": "1deda60c_51f92aa0",
+      "revId": "7687d89a2f11f91d71a2ed2bbf809cbd0db5cb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "307454a0_3c747011",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09818ff_14997558",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/renderer11_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1549737
+      },
+      "writtenOn": "2025-06-25T07:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "307454a0_3c747011",
+      "range": {
+        "startLine": 2628,
+        "startChar": 9,
+        "endLine": 2628,
+        "endChar": 33
+      },
+      "revId": "7687d89a2f11f91d71a2ed2bbf809cbd0db5cb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40a9bddb_6e8750b1",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-06-24T20:07:00Z",
       "side": 1,
       "message": "```suggestion\n    ANGLE_HISTOGRAM_ENUMERATION(\"GPU.ANGLE.D3DDeviceRemoved\", value, kErrorMaxEnumValue);\n```",
+      "range": {
+        "startLine": 2667,
+        "startChar": 43,
+        "endLine": 2667,
+        "endChar": 61
+      },
+      "revId": "7687d89a2f11f91d71a2ed2bbf809cbd0db5cb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f32a1c4_e833b2a1",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/renderer11_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2667,
+      "author": {
+        "id": 1549737
+      },
+      "writtenOn": "2025-06-25T07:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40a9bddb_6e8750b1",
       "range": {
         "startLine": 2667,
         "startChar": 43,
