@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04e3cd3_f59bfbb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-25T23:09:16Z",
+      "side": 1,
+      "message": "LGTM with Alexey\u0027s comment addressed. Alexey, please +2 once you\u0027re happy",
+      "revId": "9c5cd01a69aeaac458f07544c701726e4812549f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
