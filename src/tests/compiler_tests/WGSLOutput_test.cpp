@@ -202,6 +202,59 @@ fn wgslMain() -> ANGLE_Output_Annotated
     EXPECT_TRUE(foundInCode(outputString.c_str()));
 }
 
+TEST_F(WGSLOutputTest, MultiElementSwizzle)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+        precision highp float;
+
+        in vec3 inVec;
+        out vec4 outColor;
+
+        void main()
+        {
+          outColor = vec4(0.0, 0.0, 0.0, 0.0);
+          outColor.xy += 0.25;
+          (outColor.xy + 0.25, outColor.yz) += 0.25;
+
+          outColor.zx = vec2(1.0, 1.0);
+
+          outColor.zx = inVec.xz;
+
+          outColor.xy *= mat2(1.0, 0.0, 0.0, 1.0);
+        })";
+    const std::string &outputString =
+        R"(
+
+fn _umain()
+{
+  var _ufoo : _uFoo;
+  ((_ufoo)._ux) = (2.0f);
+  ((_ufoo)._uy) = (2.0f);
+  ((_ufoo)._umultiArray) = (array<array<vec3<f32>, 3>, 2>(array<vec3<f32>, 3>(vec3<f32>(1.0f, 2.0f, 3.0f), vec3<f32>(1.0f, 2.0f, 3.0f), vec3<f32>(1.0f, 2.0f, 3.0f)), array<vec3<f32>, 3>(vec3<f32>(4.0f, 5.0f, 6.0f), vec3<f32>(4.0f, 5.0f, 6.0f), vec3<f32>(4.0f, 5.0f, 6.0f))));
+  var _uarrIndex : i32 = (1i);
+  var _uf : f32 = (((((_ufoo)._umultiArray)[0i])[1i]).x);
+  var _uf2 : f32 = (((((_ufoo)._umultiArray)[0i])[clamp((_uarrIndex), 0, 2)]).x);
+  (ANGLE_output_global.gl_FragDepth_) = ((_uf) + (_uf2));
+  _udoFoo(_ureturnFoo(_ufoo), _ureturnFloat(3.0f));
+  _utakeArgs(vec2<f32>(1.0f, 2.0f), (_ufoo)._ux);
+  _ureturnFloat((_udoFoo(_ufoo, 16.0f)).x);
+  (ANGLE_output_global.outColor) = (vec4<f32>(0.0f, 0.0f, 0.0f, 0.0f));
+}
+@fragment
+fn wgslMain() -> ANGLE_Output_Annotated
+{
+  _umain();
+  var ANGLE_output_annotated : ANGLE_Output_Annotated;
+  ANGLE_output_annotated.outColor = ANGLE_output_global.outColor;
+  ANGLE_output_annotated.gl_FragDepth_ = ANGLE_output_global.gl_FragDepth_;
+  return ANGLE_output_annotated;
+}
+)";
+    compile(shaderString);
+    EXPECT_TRUE(foundInCode(outputString.c_str()));
+}
+
 TEST_F(WGSLOutputTest, ControlFlow)
 {
     const std::string &shaderString =

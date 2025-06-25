@@ -31,6 +31,7 @@
 #include "compiler/translator/tree_ops/RewriteStructSamplers.h"
 #include "compiler/translator/tree_ops/SeparateDeclarations.h"
 #include "compiler/translator/tree_ops/SeparateStructFromUniformDeclarations.h"
+#include "compiler/translator/tree_ops/wgsl/RewriteMultielementSwizzleAssignment.h"
 #include "compiler/translator/tree_util/BuiltIn_autogen.h"
 #include "compiler/translator/tree_util/DriverUniform.h"
 #include "compiler/translator/tree_util/FindMain.h"
@@ -46,8 +47,8 @@ namespace sh
 namespace
 {
 
-constexpr bool kOutputTreeBeforeTranslation = false;
-constexpr bool kOutputTranslatedShader      = false;
+constexpr bool kOutputTreeBeforeTranslation = true;
+constexpr bool kOutputTranslatedShader      = true;
 
 struct VarDecl
 {
@@ -2457,6 +2458,11 @@ TranslatorWGSL::TranslatorWGSL(sh::GLenum type, ShShaderSpec spec, ShShaderOutpu
 bool TranslatorWGSL::preTranslateTreeModifications(TIntermBlock *root,
                                                    const TVariable **defaultUniformBlockOut)
 {
+    if (!RewriteMultielementSwizzleAssignment(this, root))
+    {
+        return false;
+    }
+
     int aggregateTypesUsedForUniforms = 0;
     for (const auto &uniform : getUniforms())
     {

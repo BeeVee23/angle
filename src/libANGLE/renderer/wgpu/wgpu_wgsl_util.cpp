@@ -61,6 +61,7 @@ void ReplaceFoundMarker(const std::string &shaderSource,
 
     // TODO(anglebug.com/42267100): if the GLSL input is a matrix there should be multiple
     // WGSL input variables (multiple vectors representing the columns of the matrix).
+    // Use ReplaceArrayOfMatrixVarying.cpp to transform the matrices.
     int location = locationIter->second;
     std::ostringstream locationReplacementStream;
     locationReplacementStream << markerReplacement << location << replacementEnd << " " << name;
