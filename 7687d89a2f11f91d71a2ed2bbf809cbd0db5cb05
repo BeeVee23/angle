@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aef6b2e_f2f2e158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-06-25T14:00:39Z",
+      "side": 1,
+      "message": "Yea, each commit will generate a new gerrit change by default in ANGLE and Dawn. These projects have \"no squash\" by default, Chromium has \"squash\" by default.\n\nPass `--squash` or `--no-squash` to `git cl upload` to change the behaviour.",
+      "parentUuid": "eca7b0bf_7acf1ce9",
+      "revId": "7687d89a2f11f91d71a2ed2bbf809cbd0db5cb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "307454a0_3c747011",
