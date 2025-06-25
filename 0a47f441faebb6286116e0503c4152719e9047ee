@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24dd79f_5281e02c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 6537,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-25T21:19:48Z",
+      "side": 0,
+      "message": "Shouldn\u0027t this turn into ASSERT(infoDescIndex !\u003d kInvalidDescriptorDescIndex) instead of delete?",
+      "range": {
+        "startLine": 6533,
+        "startChar": 0,
+        "endLine": 6537,
+        "endChar": 0
+      },
+      "revId": "0a47f441faebb6286116e0503c4152719e9047ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6045a01_3b6fb294",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 6726,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-25T21:19:48Z",
+      "side": 0,
+      "message": "Shouldn\u0027t this turn into `ASSERT(infoDescIndex !\u003d kInvalidDescriptorDescIndex)` instead of delete?",
+      "range": {
+        "startLine": 6726,
+        "startChar": 0,
+        "endLine": 6726,
+        "endChar": 53
+      },
+      "revId": "0a47f441faebb6286116e0503c4152719e9047ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
