@@ -4198,6 +4198,141 @@ TEST_P(EGLSurfaceTest, ResizeInvisibleWindow)
         EXPECT_EQ(drawSizeCheckRect(mWindowSurface, width, height), 0);
     }
 }
+
+// Tests that making context current after window surface resize sets correct viewport size.
+TEST_P(EGLSurfaceTest, ResizeBeforeMakeCurrent)
+{
+    // http://anglebug.com/42263074
+    ANGLE_SKIP_TEST_IF(IsLinux() && IsARM());
+
+    constexpr size_t kSizeCount = 2;
+    constexpr std::array<int, kSizeCount> kWidths{64, 199};
+    constexpr std::array<int, kSizeCount> kHeights{64, 499};
+
+    // Necessary for some platforms (NVIDIA on Linux) if there is no per-frame window size query.
+    setWindowVisible(mOSWindow, true);
+
+    initializeDisplay();
+    initializeSurfaceWithDefaultConfig(true);
+    initializeMainContext();
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    // Resize before make current.
+    mOSWindow->resize(kWidths[1], kHeights[1]);
+
+    eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext);
+    ASSERT_EGL_SUCCESS();
+
+    EGLint width  = 0;
+    EGLint height = 0;
+
+    // Some platforms may resize the surface, while others may wait until swap.
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    if (width == kWidths[1])
+    {
+        EXPECT_EQ(height, kHeights[1]);
+    }
+    else
+    {
+        EXPECT_EQ(width, kWidths[0]);
+        EXPECT_EQ(height, kHeights[0]);
+    }
+
+    // Viewport should match the reported surface size.
+    struct
+    {
+        GLint x, y, width, height;
+    } viewport;
+    glGetIntegerv(GL_VIEWPORT, &viewport.x);
+    EXPECT_EQ(viewport.x, 0);
+    EXPECT_EQ(viewport.y, 0);
+    EXPECT_EQ(viewport.width, width);
+    EXPECT_EQ(viewport.height, height);
+
+    // Draw after the size query.
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_GL_NO_ERROR();
+
+    // Draw should cover the entire viewport.
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, height - 1, GLColor::blue);
+
+    // Actual buffer size must match the reported size.
+    EXPECT_EQ(drawSizeCheckRect(mWindowSurface, width, height), 0);
+}
+
+// Tests that making context current after window surface resize sets correct viewport size, while
+// delaying size query after the draw.
+TEST_P(EGLSurfaceTest, ResizeBeforeMakeCurrentPostSizeQuery)
+{
+    // http://anglebug.com/42263074
+    ANGLE_SKIP_TEST_IF(IsLinux() && IsARM());
+
+    constexpr size_t kSizeCount = 2;
+    constexpr std::array<int, kSizeCount> kWidths{64, 199};
+    constexpr std::array<int, kSizeCount> kHeights{64, 499};
+
+    // Necessary for some platforms (NVIDIA on Linux) if there is no per-frame window size query.
+    setWindowVisible(mOSWindow, true);
+
+    initializeDisplay();
+    initializeSurfaceWithDefaultConfig(true);
+    initializeMainContext();
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    // Resize before make current.
+    mOSWindow->resize(kWidths[1], kHeights[1]);
+
+    eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext);
+    ASSERT_EGL_SUCCESS();
+
+    // Draw before the size query to acquire the back buffer image.
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_GL_NO_ERROR();
+
+    EGLint width  = 0;
+    EGLint height = 0;
+
+    // Some platforms may resize the surface, while others may wait until swap.
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+    ASSERT_EGL_SUCCESS();
+    if (width == kWidths[1])
+    {
+        EXPECT_EQ(height, kHeights[1]);
+    }
+    else
+    {
+        EXPECT_EQ(width, kWidths[0]);
+        EXPECT_EQ(height, kHeights[0]);
+    }
+
+    // Viewport should match the reported surface size.
+    struct
+    {
+        GLint x, y, width, height;
+    } viewport;
+    glGetIntegerv(GL_VIEWPORT, &viewport.x);
+    EXPECT_EQ(viewport.x, 0);
+    EXPECT_EQ(viewport.y, 0);
+    EXPECT_EQ(viewport.width, width);
+    EXPECT_EQ(viewport.height, height);
+
+    // Draw should cover the entire viewport.
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(width - 1, height - 1, GLColor::blue);
+
+    // Actual buffer size must match the reported size.
+    EXPECT_EQ(drawSizeCheckRect(mWindowSurface, width, height), 0);
+}
 }  // anonymous namespace
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EGLSingleBufferTest);

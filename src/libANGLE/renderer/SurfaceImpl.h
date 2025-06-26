@@ -79,6 +79,7 @@ class SurfaceImpl : public FramebufferAttachmentObjectImpl
     virtual void setFixedWidth(EGLint width);
     virtual void setFixedHeight(EGLint height);
 
+    virtual egl::Error ensureSizeResolved(const egl::Display *display);
     // width and height can change with client window resizing
     virtual EGLint getWidth() const  = 0;
     virtual EGLint getHeight() const = 0;

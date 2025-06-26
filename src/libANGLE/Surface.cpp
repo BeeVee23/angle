@@ -617,6 +617,11 @@ Error Surface::releaseTexImageFromTexture(const gl::Context *context)
     return releaseRef(context->getDisplay());
 }
 
+egl::Error Surface::ensureSizeResolved(const egl::Display *display)
+{
+    return mImplementation->ensureSizeResolved(display);
+}
+
 bool Surface::isAttachmentSpecified(const gl::ImageIndex & /*imageIndex*/) const
 {
     // Surface is always specified even if it has 0 sizes.
