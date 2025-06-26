@@ -1685,9 +1685,10 @@ ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
     for (size_t dirtyObject : dirtyObjects)
     {
         ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+        mDirtyObjects.reset(dirtyObject);
     }
 
-    mDirtyObjects &= ~dirtyObjects;
+    ASSERT((mDirtyObjects & dirtyObjects).none());
 
     return angle::Result::Continue;
 }
