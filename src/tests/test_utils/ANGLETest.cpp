@@ -47,6 +47,7 @@ const GLColor GLColor::transparentBlack = GLColor(0u, 0u, 0u, 0u);
 const GLColor GLColor::white            = GLColor(255u, 255u, 255u, 255u);
 const GLColor GLColor::yellow           = GLColor(255u, 255u, 0, 255u);
 const GLColor GLColor::magenta          = GLColor(255u, 0u, 255u, 255u);
+const GLColor GLColor::purple           = GLColor(200u, 64u, 255u, 255u);
 
 namespace
 {

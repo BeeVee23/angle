@@ -159,6 +159,7 @@ struct GLColor
     static const GLColor white;
     static const GLColor yellow;
     static const GLColor magenta;
+    static const GLColor purple;
 };
 
 template <typename T>
