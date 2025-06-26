@@ -16,6 +16,29 @@
       "message": "PTAL - trivial change",
       "revId": "d59cd0aad0637e60f6e36dfefdd4abfc68209097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cfd049c_d8ea3881",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4506,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-26T15:53:32Z",
+      "side": 1,
+      "message": "the previous value of `7` lies outside the allowed values of a narrow range data space and the test would thus be relying on implementation defined behavior. Always use narrow range compatible values instead",
+      "range": {
+        "startLine": 4506,
+        "startChar": 25,
+        "endLine": 4506,
+        "endChar": 27
+      },
+      "revId": "d59cd0aad0637e60f6e36dfefdd4abfc68209097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
