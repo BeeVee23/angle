@@ -3132,6 +3132,18 @@ void WindowSurfaceVk::setSizeState(SurfaceSizeState sizeState)
     SetSizeState(&mSizeState, sizeState);
 }
 
+EGLint WindowSurfaceVk::getWidth() const
+{
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    return mWidth;
+}
+
+EGLint WindowSurfaceVk::getHeight() const
+{
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    return mHeight;
+}
+
 egl::Error WindowSurfaceVk::getUserWidth(const egl::Display *display, EGLint *value) const
 {
     if (getSizeState() == SurfaceSizeState::Resolved)
