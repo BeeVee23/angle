@@ -328,7 +328,7 @@ class EGLSurfaceTest : public ANGLETest<>
 
     void drawQuadThenTearDown();
 
-    int drawSizeCheckRect(EGLSurface surface, GLsizei width, GLsizei height);
+    int drawSizeCheckRect(EGLSurface surface, GLsizei checkRectWidth, GLsizei checkRectHeight);
 
     EGLDisplay mDisplay;
     EGLSurface mWindowSurface;
@@ -3790,14 +3790,14 @@ TEST_P(EGLSurfaceTest, GetMultisamplefvAfterClear)
 }
 
 int EGLSurfaceTest::drawSizeCheckRect(EGLSurface surface,
-                                      GLsizei surfaceWidth,
-                                      GLsizei surfaceHeight)
+                                      GLsizei checkRectWidth,
+                                      GLsizei checkRectHeight)
 {
     glDisable(GL_SCISSOR_TEST);
     glClearColor(0.0f, 1.0f, 0.0f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
     glEnable(GL_SCISSOR_TEST);
-    glScissor(1, 1, surfaceWidth - 2, surfaceHeight - 2);
+    glScissor(1, 1, checkRectWidth - 2, checkRectHeight - 2);
     glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
     EXPECT_GL_NO_ERROR();
@@ -3809,13 +3809,13 @@ int EGLSurfaceTest::drawSizeCheckRect(EGLSurface surface,
 
     // Pixels are listed in a scanning order (left->right, bottom->top).
     surfaceColors[0] = angle::ReadColor(0, 0);
-    surfaceColors[1] = angle::ReadColor(surfaceWidth - 1, 0);
+    surfaceColors[1] = angle::ReadColor(checkRectWidth - 1, 0);
     surfaceColors[2] = angle::ReadColor(1, 1);
-    surfaceColors[3] = angle::ReadColor(surfaceWidth - 2, 1);
-    surfaceColors[4] = angle::ReadColor(1, surfaceHeight - 2);
-    surfaceColors[5] = angle::ReadColor(surfaceWidth - 2, surfaceHeight - 2);
-    surfaceColors[6] = angle::ReadColor(0, surfaceHeight - 1);
-    surfaceColors[7] = angle::ReadColor(surfaceWidth - 1, surfaceHeight - 1);
+    surfaceColors[3] = angle::ReadColor(checkRectWidth - 2, 1);
+    surfaceColors[4] = angle::ReadColor(1, checkRectHeight - 2);
+    surfaceColors[5] = angle::ReadColor(checkRectWidth - 2, checkRectHeight - 2);
+    surfaceColors[6] = angle::ReadColor(0, checkRectHeight - 1);
+    surfaceColors[7] = angle::ReadColor(checkRectWidth - 1, checkRectHeight - 1);
     EXPECT_GL_NO_ERROR();
 
     EXPECT_EQ(surfaceColors[0], referenceColors[0]);
@@ -3834,16 +3834,16 @@ int EGLSurfaceTest::drawSizeCheckRect(EGLSurface surface,
     }
 
     // Surface size must not change after the draw.
-    EGLint height = 0;
-    EGLint width  = 0;
-    eglQuerySurface(mDisplay, surface, EGL_WIDTH, &width);
-    eglQuerySurface(mDisplay, surface, EGL_HEIGHT, &height);
+    EGLint surfaceWidth  = 0;
+    EGLint surfaceHeight = 0;
+    eglQuerySurface(mDisplay, surface, EGL_WIDTH, &surfaceWidth);
+    eglQuerySurface(mDisplay, surface, EGL_HEIGHT, &surfaceHeight);
     EXPECT_EGL_SUCCESS();
-    EXPECT_EQ(width, surfaceWidth);
-    EXPECT_EQ(height, surfaceHeight);
+    EXPECT_EQ(surfaceWidth, checkRectWidth);
+    EXPECT_EQ(surfaceHeight, checkRectHeight);
 
-    result += (width != surfaceWidth) ? 10 : 0;
-    result += (height != surfaceHeight) ? 10 : 0;
+    result += (surfaceWidth != checkRectWidth) ? 10 : 0;
+    result += (surfaceHeight != checkRectHeight) ? 10 : 0;
 
     return result;
 }
@@ -3878,18 +3878,18 @@ TEST_P(EGLSurfaceTest, ResizeAfterSwap)
         eglSwapBuffers(mDisplay, mWindowSurface);
         ASSERT_EGL_SUCCESS();
 
-        EGLint height = 0;
-        EGLint width  = 0;
+        EGLint surfaceWidth  = 0;
+        EGLint surfaceHeight = 0;
 
         // Surface must have window size after swap.
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &surfaceWidth);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &surfaceHeight);
         ASSERT_EGL_SUCCESS();
-        EXPECT_EQ(width, kWidths[i]);
-        EXPECT_EQ(height, kHeights[i]);
+        EXPECT_EQ(surfaceWidth, kWidths[i]);
+        EXPECT_EQ(surfaceHeight, kHeights[i]);
 
         // Actual buffer size must match the reported size.
-        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, width, height), 0);
+        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, surfaceWidth, surfaceHeight), 0);
     }
 }
 
@@ -3954,25 +3954,25 @@ TEST_P(EGLSurfaceTest, ResizeBeforeDraw)
         // Resize after create/swap (before draw).
         mOSWindow->resize(kWidths[i], kHeights[i]);
 
-        EGLint height = 0;
-        EGLint width  = 0;
+        EGLint surfaceWidth  = 0;
+        EGLint surfaceHeight = 0;
 
         // Some platforms may resize the surface before draw, while others may wait until swap.
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &surfaceWidth);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &surfaceHeight);
         ASSERT_EGL_SUCCESS();
-        if (width == kWidths[i])
+        if (surfaceWidth == kWidths[i])
         {
-            EXPECT_EQ(height, kHeights[i]);
+            EXPECT_EQ(surfaceHeight, kHeights[i]);
         }
         else
         {
-            EXPECT_EQ(width, kWidths[i - 1]);
-            EXPECT_EQ(height, kHeights[i - 1]);
+            EXPECT_EQ(surfaceWidth, kWidths[i - 1]);
+            EXPECT_EQ(surfaceHeight, kHeights[i - 1]);
         }
 
         // Actual buffer size must match the reported size.
-        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, width, height), 0);
+        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, surfaceWidth, surfaceHeight), 0);
 
         // Start a new frame.
         eglSwapBuffers(mDisplay, mWindowSurface);
@@ -4014,25 +4014,25 @@ TEST_P(EGLSurfaceTest, ResizeBeforeDrawPostSizeQuery)
         glClear(GL_COLOR_BUFFER_BIT);
         EXPECT_GL_NO_ERROR();
 
-        EGLint height = 0;
-        EGLint width  = 0;
+        EGLint surfaceWidth  = 0;
+        EGLint surfaceHeight = 0;
 
         // Some platforms may resize the surface, while others may wait until swap.
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &surfaceWidth);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &surfaceHeight);
         ASSERT_EGL_SUCCESS();
-        if (width == kWidths[i])
+        if (surfaceWidth == kWidths[i])
         {
-            EXPECT_EQ(height, kHeights[i]);
+            EXPECT_EQ(surfaceHeight, kHeights[i]);
         }
         else
         {
-            EXPECT_EQ(width, kWidths[i - 1]);
-            EXPECT_EQ(height, kHeights[i - 1]);
+            EXPECT_EQ(surfaceWidth, kWidths[i - 1]);
+            EXPECT_EQ(surfaceHeight, kHeights[i - 1]);
         }
 
         // Actual buffer size must match the reported size.
-        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, width, height), 0);
+        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, surfaceWidth, surfaceHeight), 0);
 
         // Start a new frame.
         eglSwapBuffers(mDisplay, mWindowSurface);
@@ -4072,25 +4072,25 @@ TEST_P(EGLSurfaceTest, ResizeAfterDraw)
         // Resize after draw (before swap).
         mOSWindow->resize(kWidths[i], kHeights[i]);
 
-        EGLint height = 0;
-        EGLint width  = 0;
+        EGLint surfaceWidth  = 0;
+        EGLint surfaceHeight = 0;
 
         // Some platforms may resize the surface after draw, while others may wait until swap.
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &surfaceWidth);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &surfaceHeight);
         ASSERT_EGL_SUCCESS();
-        if (width == kWidths[i])
+        if (surfaceWidth == kWidths[i])
         {
-            EXPECT_EQ(height, kHeights[i]);
+            EXPECT_EQ(surfaceHeight, kHeights[i]);
         }
         else
         {
-            EXPECT_EQ(width, kWidths[i - 1]);
-            EXPECT_EQ(height, kHeights[i - 1]);
+            EXPECT_EQ(surfaceWidth, kWidths[i - 1]);
+            EXPECT_EQ(surfaceHeight, kHeights[i - 1]);
         }
 
         // Actual buffer size must match the reported size.
-        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, width, height), 0);
+        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, surfaceWidth, surfaceHeight), 0);
 
         // Start a new frame.
         eglSwapBuffers(mDisplay, mWindowSurface);
@@ -4135,18 +4135,18 @@ TEST_P(EGLSurfaceTest, ResizeLargeWindow)
         glClear(GL_COLOR_BUFFER_BIT);
         EXPECT_GL_NO_ERROR();
 
-        EGLint height = 0;
-        EGLint width  = 0;
+        EGLint surfaceWidth  = 0;
+        EGLint surfaceHeight = 0;
 
         // Surface must have window size after swap and draw.
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &surfaceWidth);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &surfaceHeight);
         ASSERT_EGL_SUCCESS();
-        EXPECT_EQ(width, kWidths[i]);
-        EXPECT_EQ(height, kHeights[i]);
+        EXPECT_EQ(surfaceWidth, kWidths[i]);
+        EXPECT_EQ(surfaceHeight, kHeights[i]);
 
         // Actual buffer size must match the reported size.
-        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, width, height), 0);
+        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, surfaceWidth, surfaceHeight), 0);
     }
 }
 
@@ -4186,17 +4186,152 @@ TEST_P(EGLSurfaceTest, ResizeInvisibleWindow)
         glClear(GL_COLOR_BUFFER_BIT);
         EXPECT_GL_NO_ERROR();
 
-        EGLint height = 0;
-        EGLint width  = 0;
+        EGLint surfaceHeight = 0;
+        EGLint surfaceWidth  = 0;
 
         // Query surface size but skip the check since size may not change when window is invisible.
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &width);
-        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &height);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &surfaceWidth);
+        eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &surfaceHeight);
         ASSERT_EGL_SUCCESS();
 
         // Actual buffer size must match the reported size.
-        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, width, height), 0);
+        EXPECT_EQ(drawSizeCheckRect(mWindowSurface, surfaceWidth, surfaceHeight), 0);
     }
+}
+
+// Tests that making context current after window surface resize sets correct viewport size.
+TEST_P(EGLSurfaceTest, ResizeBeforeMakeCurrent)
+{
+    // http://anglebug.com/42263074
+    ANGLE_SKIP_TEST_IF(IsLinux() && IsARM());
+
+    constexpr size_t kSizeCount = 2;
+    constexpr std::array<int, kSizeCount> kWidths{64, 199};
+    constexpr std::array<int, kSizeCount> kHeights{64, 499};
+
+    // Necessary for some platforms (NVIDIA on Linux) if there is no per-frame window size query.
+    setWindowVisible(mOSWindow, true);
+
+    initializeDisplay();
+    initializeSurfaceWithDefaultConfig(true);
+    initializeMainContext();
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    // Resize before make current.
+    mOSWindow->resize(kWidths[1], kHeights[1]);
+
+    eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext);
+    ASSERT_EGL_SUCCESS();
+
+    EGLint surfaceWidth  = 0;
+    EGLint surfaceHeight = 0;
+
+    // Some platforms may resize the surface, while others may wait until swap.
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &surfaceWidth);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &surfaceHeight);
+    ASSERT_EGL_SUCCESS();
+    if (surfaceWidth == kWidths[1])
+    {
+        EXPECT_EQ(surfaceHeight, kHeights[1]);
+    }
+    else
+    {
+        EXPECT_EQ(surfaceWidth, kWidths[0]);
+        EXPECT_EQ(surfaceHeight, kHeights[0]);
+    }
+
+    // Viewport should match the reported surface size.
+    struct
+    {
+        GLint x, y, width, height;
+    } vp;
+    glGetIntegerv(GL_VIEWPORT, &vp.x);
+    EXPECT_EQ(vp.x, 0);
+    EXPECT_EQ(vp.y, 0);
+    EXPECT_EQ(vp.width, surfaceWidth);
+    EXPECT_EQ(vp.height, surfaceHeight);
+
+    // Draw after the size query.
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_GL_NO_ERROR();
+
+    // Draw should cover the entire viewport.
+    EXPECT_PIXEL_COLOR_EQ(vp.x, vp.y, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(vp.x + vp.width - 1, vp.y, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(vp.x, vp.y + vp.height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(vp.x + vp.width - 1, vp.y + vp.height - 1, GLColor::blue);
+
+    // Actual buffer size must match the reported size.
+    EXPECT_EQ(drawSizeCheckRect(mWindowSurface, surfaceWidth, surfaceHeight), 0);
+}
+
+// Tests that making context current after window surface resize sets correct viewport size, while
+// delaying size query after the draw.
+TEST_P(EGLSurfaceTest, ResizeBeforeMakeCurrentPostSizeQuery)
+{
+    // http://anglebug.com/42263074
+    ANGLE_SKIP_TEST_IF(IsLinux() && IsARM());
+
+    constexpr size_t kSizeCount = 2;
+    constexpr std::array<int, kSizeCount> kWidths{64, 199};
+    constexpr std::array<int, kSizeCount> kHeights{64, 499};
+
+    // Necessary for some platforms (NVIDIA on Linux) if there is no per-frame window size query.
+    setWindowVisible(mOSWindow, true);
+
+    initializeDisplay();
+    initializeSurfaceWithDefaultConfig(true);
+    initializeMainContext();
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    // Resize before make current.
+    mOSWindow->resize(kWidths[1], kHeights[1]);
+
+    eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext);
+    ASSERT_EGL_SUCCESS();
+
+    // Draw before the size query to acquire the back buffer image.
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_GL_NO_ERROR();
+
+    EGLint surfaceWidth  = 0;
+    EGLint surfaceHeight = 0;
+
+    // Some platforms may resize the surface, while others may wait until swap.
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_WIDTH, &surfaceWidth);
+    eglQuerySurface(mDisplay, mWindowSurface, EGL_HEIGHT, &surfaceHeight);
+    ASSERT_EGL_SUCCESS();
+    if (surfaceWidth == kWidths[1])
+    {
+        EXPECT_EQ(surfaceHeight, kHeights[1]);
+    }
+    else
+    {
+        EXPECT_EQ(surfaceWidth, kWidths[0]);
+        EXPECT_EQ(surfaceHeight, kHeights[0]);
+    }
+
+    // Viewport should match the reported surface size.
+    struct
+    {
+        GLint x, y, width, height;
+    } vp;
+    glGetIntegerv(GL_VIEWPORT, &vp.x);
+    EXPECT_EQ(vp.x, 0);
+    EXPECT_EQ(vp.y, 0);
+    EXPECT_EQ(vp.width, surfaceWidth);
+    EXPECT_EQ(vp.height, surfaceHeight);
+
+    // Draw should cover the entire viewport.
+    EXPECT_PIXEL_COLOR_EQ(vp.x, vp.y, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(vp.x + vp.width - 1, vp.y, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(vp.x, vp.y + vp.height - 1, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(vp.x + vp.width - 1, vp.y + vp.height - 1, GLColor::blue);
+
+    // Actual buffer size must match the reported size.
+    EXPECT_EQ(drawSizeCheckRect(mWindowSurface, surfaceWidth, surfaceHeight), 0);
 }
 }  // anonymous namespace
 
