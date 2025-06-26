@@ -3132,6 +3132,32 @@ void WindowSurfaceVk::setSizeState(SurfaceSizeState sizeState)
     SetSizeState(&mSizeState, sizeState);
 }
 
+egl::Error WindowSurfaceVk::ensureSizeResolved(const egl::Display *display)
+{
+    if (getSizeState() == SurfaceSizeState::Resolved)
+    {
+        return egl::NoError();
+    }
+    ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
+
+    const angle::Result result = doDeferredAcquireNextImage(vk::GetImpl(display));
+    ASSERT(mSizeState == SurfaceSizeState::Resolved || result != angle::Result::Continue);
+
+    return angle::ToEGL(result, EGL_BAD_SURFACE);
+}
+
+EGLint WindowSurfaceVk::getWidth() const
+{
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    return mWidth;
+}
+
+EGLint WindowSurfaceVk::getHeight() const
+{
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    return mHeight;
+}
+
 egl::Error WindowSurfaceVk::getUserWidth(const egl::Display *display, EGLint *value) const
 {
     if (getSizeState() == SurfaceSizeState::Resolved)
@@ -3148,7 +3174,9 @@ egl::Error WindowSurfaceVk::getUserWidth(const egl::Display *display, EGLint *va
     {
         // The EGL spec states that value is not written if there is an error
         *value = static_cast<EGLint>(extent.width);
+        return egl::NoError();
     }
+
     return angle::ToEGL(result, EGL_BAD_SURFACE);
 }
 
@@ -3168,7 +3196,35 @@ egl::Error WindowSurfaceVk::getUserHeight(const egl::Display *display, EGLint *v
     {
         // The EGL spec states that value is not written if there is an error
         *value = static_cast<EGLint>(extent.height);
+        return egl::NoError();
     }
+
+    return angle::ToEGL(result, EGL_BAD_SURFACE);
+}
+
+egl::Error WindowSurfaceVk::getUserSize(const egl::Display *display,
+                                        EGLint *width,
+                                        EGLint *height) const
+{
+    if (getSizeState() == SurfaceSizeState::Resolved)
+    {
+        std::lock_guard<angle::SimpleMutex> lock(mSizeMutex);
+        // Surface size is resolved; use current size.
+        *width  = getWidth();
+        *height = getHeight();
+        return egl::NoError();
+    }
+
+    VkExtent2D extent;
+    angle::Result result = getUserExtentsImpl(vk::GetImpl(display), &extent);
+    if (result == angle::Result::Continue)
+    {
+        // This is not an EGL API; just keep it consistent with the above methods.
+        *width  = static_cast<EGLint>(extent.width);
+        *height = static_cast<EGLint>(extent.height);
+        return egl::NoError();
+    }
+
     return angle::ToEGL(result, EGL_BAD_SURFACE);
 }
 
