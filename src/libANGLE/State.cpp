@@ -4230,4 +4230,305 @@ void State::initializeForCapture(const Context *context)
     initialize(mutableContext);
 }
 
+angle::Result State::syncDirtyObjects(const Context *context,
+                                      const state::DirtyObjects &bitset,
+                                      Command command)
+{
+    // Accumulate any dirty objects that might have been set due to context-private state changes.
+    mDirtyObjects |= mPrivateState.getDirtyObjects();
+    mPrivateState.clearDirtyObjects();
+
+    ASSERT(isRobustResourceInitEnabled() ||
+           (!mDirtyObjects.test(state::DIRTY_OBJECT_DRAW_ATTACHMENTS) &&
+            !mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
+
+    class DirtyObjectSyncInvalidateInfo
+    {
+      public:
+        DirtyObjectSyncInvalidateInfo &add(state::DirtyObjectType dirtyObject,
+                                           uint32_t flags,
+                                           const char *comment = nullptr)
+        {
+            mEntries.emplace_back(Entry{dirtyObject, flags, comment});
+            return *this;
+        }
+
+        void process(state::DirtyObjectType dirtyObject,
+                     const state::DirtyObjects &dirtyObjects,
+                     const state::DirtyObjects &bitset,
+                     state::DirtyObjects *stateDirtyObjects,
+                     state::DirtyObjects *willRemainDirty,
+                     bool *anyProcessedOut,
+                     bool *anyUnprocessedOut) const
+        {
+            const state::DirtyObjects unsynced = (*stateDirtyObjects & bitset);
+            if (unsynced.any())
+            {
+                WARN() << "*stateDirtyObjects: " << stateDirtyObjects->bits()
+                       << "; bitset: " << bitset.bits() << "; dirtyObjects: " << dirtyObjects.bits()
+                       << "; dirtyObject: " << dirtyObject << "; unsynced: " << unsynced.bits()
+                       << "; re-invalidated: " << (unsynced & dirtyObjects).bits()
+                       << "; new: " << (unsynced & ~dirtyObjects).bits();
+            }
+            for (const Entry &entry : mEntries)
+            {
+                if (!unsynced.test(entry.dirtyObject))
+                {
+                    continue;
+                }
+                if (dirtyObjects.test(entry.dirtyObject))
+                {
+                    ASSERT((entry.flags & 1) != 0);
+                    WARN() << "sync " << ToString(dirtyObject) << " -> invalidate "
+                           << ToString(entry.dirtyObject) << " -> reset ("
+                           << (entry.dirtyObject < dirtyObject
+                                   ? "EARLIER"
+                                   : (entry.dirtyObject > dirtyObject ? "later" : "same"))
+                           << " bit)";
+                    // Reset bit to emulate ToT behavior when mDirtyObjects were reset post loop.
+                    stateDirtyObjects->reset(entry.dirtyObject);
+                }
+                else
+                {
+                    ASSERT((entry.flags & 2) != 0);
+                    ASSERT(entry.dirtyObject != dirtyObject);
+                    WARN() << "sync " << ToString(dirtyObject) << " -> invalidate "
+                           << ToString(entry.dirtyObject) << " -> will remain DIRTY ("
+                           << (entry.dirtyObject < dirtyObject ? "EARLIER" : "later") << " bit)";
+                    // Also reset the bit to avoid handling it again.
+                    stateDirtyObjects->reset(entry.dirtyObject);
+                    // Remember this bit to invalidate it after the loop (as it would be in ToT).
+                    willRemainDirty->set(entry.dirtyObject);
+                }
+                *anyProcessedOut = true;
+            }
+            // Reset any unprocessed bits...
+            const state::DirtyObjects unprocessed = (*stateDirtyObjects & bitset);
+            if (unprocessed.any())
+            {
+                *stateDirtyObjects &= ~unprocessed;
+                *willRemainDirty |= (unprocessed & ~dirtyObjects);
+                *anyUnprocessedOut = true;
+            }
+            ASSERT((*stateDirtyObjects & bitset).none());
+        }
+
+      private:
+        static const char *ToString(state::DirtyObjectType dirtyObject)
+        {
+            switch (dirtyObject)
+            {
+                case state::DIRTY_OBJECT_ACTIVE_TEXTURES:
+                    return "DIRTY_OBJECT_ACTIVE_TEXTURES";
+                case state::DIRTY_OBJECT_TEXTURES_INIT:
+                    return "DIRTY_OBJECT_TEXTURES_INIT";
+                case state::DIRTY_OBJECT_IMAGES_INIT:
+                    return "DIRTY_OBJECT_IMAGES_INIT";
+                case state::DIRTY_OBJECT_READ_ATTACHMENTS:
+                    return "DIRTY_OBJECT_READ_ATTACHMENTS";
+                case state::DIRTY_OBJECT_DRAW_ATTACHMENTS:
+                    return "DIRTY_OBJECT_DRAW_ATTACHMENTS";
+                case state::DIRTY_OBJECT_READ_FRAMEBUFFER:
+                    return "DIRTY_OBJECT_READ_FRAMEBUFFER";
+                case state::DIRTY_OBJECT_DRAW_FRAMEBUFFER:
+                    return "DIRTY_OBJECT_DRAW_FRAMEBUFFER";
+                case state::DIRTY_OBJECT_VERTEX_ARRAY:
+                    return "DIRTY_OBJECT_VERTEX_ARRAY";
+                case state::DIRTY_OBJECT_TEXTURES:
+                    return "DIRTY_OBJECT_TEXTURES";
+                case state::DIRTY_OBJECT_IMAGES:
+                    return "DIRTY_OBJECT_IMAGES";
+                case state::DIRTY_OBJECT_SAMPLERS:
+                    return "DIRTY_OBJECT_SAMPLERS";
+                case state::DIRTY_OBJECT_PROGRAM_PIPELINE_OBJECT:
+                    return "DIRTY_OBJECT_PROGRAM_PIPELINE_OBJECT";
+                default:
+                    return "<UNKNOWN>";
+            }
+        }
+
+        struct Entry
+        {
+            state::DirtyObjectType dirtyObject;
+            uint32_t flags;
+            const char *comment;
+        };
+
+        std::vector<Entry> mEntries;
+    };
+
+    DirtyObjectSyncInvalidateInfo invalidateInfoMap[state::DIRTY_OBJECT_MAX];
+
+    invalidateInfoMap[state::DIRTY_OBJECT_ACTIVE_TEXTURES]  // 0
+        .add(state::DIRTY_OBJECT_ACTIVE_TEXTURES, 1);
+
+    invalidateInfoMap[state::DIRTY_OBJECT_TEXTURES_INIT]  // 1
+        .add(state::DIRTY_OBJECT_ACTIVE_TEXTURES, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [257, 259]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [257, 259]\n"
+             "win-trace   GLES 3.0: [259, 339]\n"
+             "linux-trace GLES 3.0: [259, 339]\n")
+        .add(state::DIRTY_OBJECT_TEXTURES_INIT, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [259]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [259]\n"
+             "win-trace   GLES 3.0: [259, 339]\n"
+             "linux-trace GLES 3.0: [259, 339]\n")
+        .add(state::DIRTY_OBJECT_DRAW_ATTACHMENTS, 1,
+             "win-trace   GLES 3.0: [339]\n"
+             "linux-trace GLES 3.0: [339]\n")
+        .add(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1,
+             "win-trace   GLES 3.0: [339]\n"
+             "linux-trace GLES 3.0: [339]\n")
+        .add(state::DIRTY_OBJECT_TEXTURES, 3,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [257, 259]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [257, 259]\n"
+             "win-trace   GLES 3.0: [259, 339]\n"
+             "linux-trace GLES 3.0: [259, 339]\n");
+
+    invalidateInfoMap[state::DIRTY_OBJECT_IMAGES_INIT]  // 2
+        .add(state::DIRTY_OBJECT_IMAGES_INIT, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [516]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [516]\n")
+        .add(state::DIRTY_OBJECT_IMAGES, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [512, 516]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [512, 516]\n");
+
+    invalidateInfoMap[state::DIRTY_OBJECT_READ_ATTACHMENTS]  // 3
+        .add(state::DIRTY_OBJECT_READ_ATTACHMENTS, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [40]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [40]\n"
+             "win-trace   GLES 3.0: [120]\n"
+             "linux-trace GLES 3.0: [120]\n")
+        .add(state::DIRTY_OBJECT_DRAW_ATTACHMENTS, 1,
+             "win-trace   GLES 3.0: [120]\n"
+             "linux-trace GLES 3.0: [120]\n")
+        .add(state::DIRTY_OBJECT_READ_FRAMEBUFFER, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [40]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [40]\n"
+             "win-trace   GLES 3.0: [120]\n"
+             "linux-trace GLES 3.0: [120]\n")
+        .add(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1,
+             "win-trace   GLES 3.0: [120]\n"
+             "linux-trace GLES 3.0: [120]\n");
+
+    invalidateInfoMap[state::DIRTY_OBJECT_DRAW_ATTACHMENTS]  // 4
+        .add(state::DIRTY_OBJECT_DRAW_ATTACHMENTS, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [80]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [80]\n")
+        .add(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [80]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [80]\n");
+
+    invalidateInfoMap[state::DIRTY_OBJECT_READ_FRAMEBUFFER]  // 5
+        .add(state::DIRTY_OBJECT_READ_ATTACHMENTS, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [40]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [40]\n")
+        .add(state::DIRTY_OBJECT_READ_FRAMEBUFFER, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [32, 40, 96!]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [32, 40, 96!]\n")
+        .add(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [96!]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [96!]\n");
+
+    invalidateInfoMap[state::DIRTY_OBJECT_DRAW_FRAMEBUFFER]  // 6
+        .add(state::DIRTY_OBJECT_ACTIVE_TEXTURES, 3,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [65!, 321]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [65!, 321]\n"
+             "win-trace   GLES 3.0: [339]\n"
+             "linux-trace GLES 3.0: [339]\n")
+        .add(state::DIRTY_OBJECT_TEXTURES_INIT, 2,
+             "win-trace   GLES 3.0: [339]\n"
+             "linux-trace GLES 3.0: [339]\n")
+        .add(state::DIRTY_OBJECT_READ_ATTACHMENTS, 1,
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [!120]\n")
+        .add(state::DIRTY_OBJECT_DRAW_ATTACHMENTS, 3,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [80      ]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [80, !120]\n"
+             "win-trace   GLES 3.0: [339]\n"
+             "linux-trace GLES 3.0: [339]\n")
+        .add(state::DIRTY_OBJECT_READ_FRAMEBUFFER, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [96]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [96, !120]\n")
+        .add(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045:"
+             "    [64, 65!, 80, 96,       321, 576]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10:"
+             "    [64, 65!, 80, 96, !120, 321, 576]\n"
+             "angle_deqp_gles31_vulkan_tests on NVIDIA GPU on Windows-10-19045: [576]\n"
+             "win-trace   GLES 3.0: [339]\n"
+             "linux-trace GLES 3.0: [339]\n")
+        .add(state::DIRTY_OBJECT_TEXTURES, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [321]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [321]\n"
+             "win-trace   GLES 3.0: [339]\n"
+             "linux-trace GLES 3.0: [339]\n")
+        .add(state::DIRTY_OBJECT_IMAGES, 3,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [576]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [576]\n"
+             "angle_deqp_gles31_vulkan_tests on NVIDIA GPU on Windows-10-19045: [576]\n");
+
+    invalidateInfoMap[state::DIRTY_OBJECT_TEXTURES]  // 8
+        .add(state::DIRTY_OBJECT_ACTIVE_TEXTURES, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [257, 769!]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [257, 769]\n"
+             "win-trace   GLES 2.0: [259]\n"
+             "linux-trace GLES 2.0: [259]\n"
+             "win-trace   GLES 3.1: [775]\n"
+             "linux-trace GLES 3.1: [775]\n")
+        .add(state::DIRTY_OBJECT_TEXTURES_INIT, 3,
+             "win-trace   GLES 2.0: [259]\n"
+             "linux-trace GLES 2.0: [259]\n"
+             "win-trace   GLES 3.1: [775]\n"
+             "linux-trace GLES 3.1: [775]\n")
+        .add(state::DIRTY_OBJECT_IMAGES_INIT, 1,
+             "win-trace   GLES 3.1: [775]\n"
+             "linux-trace GLES 3.1: [775]\n")
+        .add(state::DIRTY_OBJECT_TEXTURES, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [257, 769!]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [257, 769]\n"
+             "win-trace   GLES 2.0: [259]\n"
+             "linux-trace GLES 2.0: [259]\n"
+             "win-trace   GLES 3.1: [775]\n"
+             "linux-trace GLES 3.1: [775]\n")
+        .add(state::DIRTY_OBJECT_IMAGES, 3,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [769!]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [769]\n"
+             "win-trace   GLES 3.1: [775]\n"
+             "linux-trace GLES 3.1: [775]\n");
+
+    invalidateInfoMap[state::DIRTY_OBJECT_IMAGES]  // 9
+        .add(state::DIRTY_OBJECT_IMAGES_INIT, 3,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [512     ]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [512, 516]\n"
+             "win-trace   GLES 3.1: [516]\n"
+             "linux-trace GLES 3.1: [516]\n")
+        .add(state::DIRTY_OBJECT_IMAGES, 1,
+             "angle_end2end_tests on NVIDIA GPU on Windows-10-19045: [512     ]\n"
+             "angle_end2end_tests on Intel  GPU on Windows-10      : [512, 516]\n"
+             "win-trace   GLES 3.1: [516]\n"
+             "linux-trace GLES 3.1: [516]\n");
+
+    const state::DirtyObjects &dirtyObjects = mDirtyObjects & bitset;
+    mDirtyObjects &= ~dirtyObjects;
+
+    state::DirtyObjects willRemainDirty;
+    bool anyProcessed   = false;
+    bool anyUnprocessed = false;
+
+    for (size_t dirtyObject : dirtyObjects)
+    {
+        ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+        invalidateInfoMap[dirtyObject].process(static_cast<state::DirtyObjectType>(dirtyObject),
+                                               dirtyObjects, bitset, &mDirtyObjects,
+                                               &willRemainDirty, &anyProcessed, &anyUnprocessed);
+    }
+
+    ASSERT(!anyUnprocessed);
+    // ASSERT(!anyProcessed);
+
+    mDirtyObjects |= willRemainDirty;
+
+    return angle::Result::Continue;
+}
+
 }  // namespace gl
