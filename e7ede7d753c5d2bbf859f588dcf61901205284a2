@@ -22,6 +22,30 @@
       },
       "revId": "e7ede7d753c5d2bbf859f588dcf61901205284a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86850ce1_c53ecbea",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-26T19:06:27Z",
+      "side": 0,
+      "message": "red and black in yuv will have non-zero values in all 3 channels\n\nif you were referring to the resulting rgb channels, let me see if i can add in a magenta color as well and use that in some of the tests",
+      "parentUuid": "38cd9889_9ab70ca3",
+      "range": {
+        "startLine": 4346,
+        "startChar": 0,
+        "endLine": 4346,
+        "endChar": 42
+      },
+      "revId": "e7ede7d753c5d2bbf859f588dcf61901205284a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
