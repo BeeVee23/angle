@@ -94,6 +94,30 @@
       },
       "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4e364e_620c400f",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-06-26T08:03:32Z",
+      "side": 1,
+      "message": "I think I\u0027ve got your point and what made the failing tests. Thank you for explaining. \nSo, the thing is when the use case does not bind any texture, Angle binds the default texture (which is zero texture) first at initializeDefaultResources(). Therefore `isZeroTextureBound()` will always return true if any texture is not bound yet, because the texture target will have zero texture only by default.\n\nFirstly, I pushed the change as you suggested.\n\nOn second thought, we would want to know if the zero texture would be bound on the currently enabled target texture. If so, we could make this like -\n```\n@@ -92,6 +92,7 @@ angle::Result GLES1Renderer::prepareForDraw(PrimitiveMode mode,\n     GLES1ShaderState::BoolTexArray \u0026tex2DEnables   \u003d mShaderState.tex2DEnables;\n     GLES1ShaderState::BoolTexArray \u0026texCubeEnables \u003d mShaderState.texCubeEnables;\n     GLES1ShaderState::UintTexArray \u0026tex2DFormats   \u003d mShaderState.tex2DFormats;\n+    bool needToUpdateVertexAttribArray             \u003d true;\n\n    for (int i \u003d 0; i \u003c kTexUnitCount; i++)\n    {\n      ...\n\n        if (tex2DEnables[i] \u0026\u0026 curr2DTexture \u0026\u0026 IsMipmapFiltered(curr2DTexture-\u003egetMinFilter()))\n        {\n            tex2DEnables[i] \u003d curr2DTexture-\u003eisMipmapComplete();\n        }\n        if (texCubeEnables[i] \u0026\u0026 currCubeTexture \u0026\u0026\n            IsMipmapFiltered(currCubeTexture-\u003egetMinFilter()))\n        {\n            texCubeEnables[i] \u003d curr2DTexture-\u003eisMipmapComplete();\n        }\n+        // Check if currently enabled target texture to draw is zero texture, then do not try to\n+        // update the vertex attribute array in case of zero texture.\n+        if (tex2DEnables[i])\n+        {\n+            needToUpdateVertexAttribArray \u003d !context-\u003eisZeroTextureBound(TextureType::_2D);\n+        }\n+        else\n+        {\n+            needToUpdateVertexAttribArray \u003d !context-\u003eisZeroTextureBound(TextureType::CubeMap);\n+        }\n+    }\n```\nSo we might not need to care about the disabled texture target. Either way I guess we would not see the test failing. I would like to ask your advice.",
+      "parentUuid": "e88ae3f6_caaa910c",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

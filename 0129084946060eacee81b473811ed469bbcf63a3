@@ -34,6 +34,24 @@
       "parentUuid": "6c7ff99f_822cb577",
       "revId": "0129084946060eacee81b473811ed469bbcf63a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22013600_df292bd7",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-06-26T08:03:32Z",
+      "side": 1,
+      "message": "I think we could resolve this comment. Please let me know if I would need to do more.",
+      "parentUuid": "b59f8e06_b744159a",
+      "revId": "0129084946060eacee81b473811ed469bbcf63a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
