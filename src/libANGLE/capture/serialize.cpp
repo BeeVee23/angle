@@ -291,6 +291,13 @@ Result SerializeFramebufferAttachment(const gl::Context *context,
     json->addScalar("ViewIndex", framebufferAttachment.getBaseViewIndex());
     json->addScalar("Samples", framebufferAttachment.getRenderToTextureSamples());
 
+    // Need to resolve the size before getting it bellow.
+    if (!framebufferAttachment.ensureSizeResolved(context))
+    {
+        ERR() << "Error resolving framebuffer attachment size";
+        return Result::Stop;
+    }
+
     {
         GroupScope extentsGroup(json, "Extents");
         SerializeExtents(json, framebufferAttachment.getSize());
