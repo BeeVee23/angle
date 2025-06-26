@@ -569,6 +569,20 @@ egl::Error Surface::getUserHeight(const egl::Display *display, EGLint *value) co
     }
 }
 
+egl::Error Surface::getUserSize(const egl::Display *display, EGLint *width, EGLint *height) const
+{
+    if (mFixedSize)
+    {
+        *width  = static_cast<EGLint>(mFixedWidth);
+        *height = static_cast<EGLint>(mFixedHeight);
+        return NoError();
+    }
+    else
+    {
+        return mImplementation->getUserSize(display, width, height);
+    }
+}
+
 Error Surface::bindTexImage(gl::Context *context, gl::Texture *texture, EGLint buffer)
 {
     ASSERT(!mTexture);
@@ -615,6 +629,11 @@ Error Surface::releaseTexImageFromTexture(const gl::Context *context)
     ASSERT(mTexture);
     mTexture = nullptr;
     return releaseRef(context->getDisplay());
+}
+
+egl::Error Surface::ensureSizeResolved(const egl::Display *display)
+{
+    return mImplementation->ensureSizeResolved(display);
 }
 
 bool Surface::isAttachmentSpecified(const gl::ImageIndex & /*imageIndex*/) const
