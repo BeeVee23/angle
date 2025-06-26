@@ -105,6 +105,30 @@
       },
       "revId": "634a56c2d4d7ebaf3a2542e6469320954064dd24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5ddd87_ee6d3ab1",
+        "filename": "src/tests/gl_tests/ContextLostTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-26T02:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a8e403_28249aa4",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 39
+      },
+      "revId": "634a56c2d4d7ebaf3a2542e6469320954064dd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
