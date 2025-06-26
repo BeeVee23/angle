@@ -4253,4 +4253,161 @@ void State::initializeForCapture(const Context *context)
     initialize(mutableContext);
 }
 
+angle::Result State::syncDirtyObjects(const Context *context,
+                                      const state::DirtyObjects &bitset,
+                                      Command command)
+{
+    // Accumulate any dirty objects that might have been set due to context-private state changes.
+    mDirtyObjects |= mPrivateState.getDirtyObjects();
+    mPrivateState.clearDirtyObjects();
+
+    ASSERT(isRobustResourceInitEnabled() ||
+           (!mDirtyObjects.test(state::DIRTY_OBJECT_DRAW_ATTACHMENTS) &&
+            !mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
+
+    class DirtyObjectSyncInvalidateInfo
+    {
+      public:
+        DirtyObjectSyncInvalidateInfo &add(state::DirtyObjectType dirtyObject,
+                                           uint32_t flags,
+                                           const char *comment = nullptr)
+        {
+            mEntries.emplace_back(Entry{dirtyObject, flags, comment});
+            return *this;
+        }
+
+        void process(state::DirtyObjectType dirtyObject,
+                     const state::DirtyObjects &dirtyObjects,
+                     const state::DirtyObjects &bitset,
+                     state::DirtyObjects *stateDirtyObjects,
+                     state::DirtyObjects *willRemainDirty) const
+        {
+            const state::DirtyObjects unsynced = (*stateDirtyObjects & bitset);
+            if (unsynced.any())
+            {
+                WARN() << "dirtyObject: " << dirtyObject
+                       << "; *stateDirtyObjects: " << stateDirtyObjects->bits()
+                       << "; dirtyObjects: " << dirtyObjects.bits() << "; bitset: " << bitset.bits()
+                       << "; left unsynced: " << unsynced.bits()
+                       << "; new bits: " << (unsynced & ~dirtyObjects).bits()
+                       << "; re-invalidated: " << (unsynced & dirtyObjects).bits();
+            }
+            for (const Entry &entry : mEntries)
+            {
+                if (!unsynced.test(entry.dirtyObject))
+                {
+                    continue;
+                }
+                if (dirtyObjects.test(entry.dirtyObject))
+                {
+                    ASSERT((entry.flags & 1) != 0);
+                    WARN() << "sync " << ToString(dirtyObject) << " -> invalidate "
+                           << ToString(entry.dirtyObject) << " -> reset ("
+                           << (entry.dirtyObject < dirtyObject
+                                   ? "EARLIER"
+                                   : (entry.dirtyObject > dirtyObject ? "later" : "same"))
+                           << " bit)";
+                }
+                else
+                {
+                    ASSERT((entry.flags & 2) != 0);
+                    ASSERT(entry.dirtyObject != dirtyObject);
+                    WARN() << "sync " << ToString(dirtyObject) << " -> invalidate "
+                           << ToString(entry.dirtyObject) << " -> will remain DIRTY ("
+                           << (entry.dirtyObject < dirtyObject ? "EARLIER" : "later") << " bit)";
+                    willRemainDirty->set(entry.dirtyObject);
+                }
+                ASSERT((entry.flags & 4) == 0);
+                stateDirtyObjects->reset(entry.dirtyObject);
+            }
+            ASSERT((*stateDirtyObjects & bitset).none());
+        }
+
+      private:
+        static const char *ToString(state::DirtyObjectType dirtyObject)
+        {
+            switch (dirtyObject)
+            {
+                case state::DIRTY_OBJECT_ACTIVE_TEXTURES:
+                    return "DIRTY_OBJECT_ACTIVE_TEXTURES";
+                case state::DIRTY_OBJECT_TEXTURES_INIT:
+                    return "DIRTY_OBJECT_TEXTURES_INIT";
+                case state::DIRTY_OBJECT_IMAGES_INIT:
+                    return "DIRTY_OBJECT_IMAGES_INIT";
+                case state::DIRTY_OBJECT_READ_ATTACHMENTS:
+                    return "DIRTY_OBJECT_READ_ATTACHMENTS";
+                case state::DIRTY_OBJECT_DRAW_ATTACHMENTS:
+                    return "DIRTY_OBJECT_DRAW_ATTACHMENTS";
+                case state::DIRTY_OBJECT_READ_FRAMEBUFFER:
+                    return "DIRTY_OBJECT_READ_FRAMEBUFFER";
+                case state::DIRTY_OBJECT_DRAW_FRAMEBUFFER:
+                    return "DIRTY_OBJECT_DRAW_FRAMEBUFFER";
+                case state::DIRTY_OBJECT_VERTEX_ARRAY:
+                    return "DIRTY_OBJECT_VERTEX_ARRAY";
+                case state::DIRTY_OBJECT_TEXTURES:
+                    return "DIRTY_OBJECT_TEXTURES";
+                case state::DIRTY_OBJECT_IMAGES:
+                    return "DIRTY_OBJECT_IMAGES";
+                case state::DIRTY_OBJECT_SAMPLERS:
+                    return "DIRTY_OBJECT_SAMPLERS";
+                case state::DIRTY_OBJECT_PROGRAM_PIPELINE_OBJECT:
+                    return "DIRTY_OBJECT_PROGRAM_PIPELINE_OBJECT";
+                default:
+                    return "<UNKNOWN>";
+            }
+        }
+
+        struct Entry
+        {
+            state::DirtyObjectType dirtyObject;
+            uint32_t flags;
+            const char *comment;
+        };
+
+        std::vector<Entry> mEntries;
+    };
+
+    DirtyObjectSyncInvalidateInfo invalidateInfoMap[state::DIRTY_OBJECT_MAX];
+
+    invalidateInfoMap[state::DIRTY_OBJECT_ACTIVE_TEXTURES].add(state::DIRTY_OBJECT_ACTIVE_TEXTURES,
+                                                               1);
+
+    invalidateInfoMap[state::DIRTY_OBJECT_TEXTURES_INIT].add(state::DIRTY_OBJECT_TEXTURES_INIT, 1);
+
+    invalidateInfoMap[state::DIRTY_OBJECT_IMAGES_INIT].add(state::DIRTY_OBJECT_IMAGES_INIT, 1);
+
+    invalidateInfoMap[state::DIRTY_OBJECT_READ_ATTACHMENTS].add(
+        state::DIRTY_OBJECT_READ_ATTACHMENTS, 1);
+
+    invalidateInfoMap[state::DIRTY_OBJECT_DRAW_ATTACHMENTS].add(
+        state::DIRTY_OBJECT_DRAW_ATTACHMENTS, 1);
+
+    invalidateInfoMap[state::DIRTY_OBJECT_READ_FRAMEBUFFER].add(
+        state::DIRTY_OBJECT_READ_FRAMEBUFFER, 1);
+
+    invalidateInfoMap[state::DIRTY_OBJECT_DRAW_FRAMEBUFFER].add(
+        state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1);
+
+    invalidateInfoMap[state::DIRTY_OBJECT_TEXTURES].add(state::DIRTY_OBJECT_TEXTURES, 1);
+
+    invalidateInfoMap[state::DIRTY_OBJECT_IMAGES].add(state::DIRTY_OBJECT_IMAGES, 1);
+
+    const state::DirtyObjects &dirtyObjects = mDirtyObjects & bitset;
+    mDirtyObjects &= ~dirtyObjects;
+
+    state::DirtyObjects willRemainDirty;
+
+    for (size_t dirtyObject : dirtyObjects)
+    {
+        ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+        invalidateInfoMap[dirtyObject].process(static_cast<state::DirtyObjectType>(dirtyObject),
+                                               dirtyObjects, bitset, &mDirtyObjects,
+                                               &willRemainDirty);
+    }
+
+    mDirtyObjects |= willRemainDirty;
+
+    return angle::Result::Continue;
+}
+
 }  // namespace gl
