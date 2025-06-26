@@ -2697,6 +2697,18 @@ TEST_P(MultisampledRenderToTextureES3Test, RenderbufferDrawThenBlitDepthStencil)
     EXPECT_PIXEL_COLOR_EQ(kSize - 1, 0, GLColor::red);
     EXPECT_PIXEL_COLOR_EQ(0, kSize - 1, GLColor::red);
     EXPECT_PIXEL_COLOR_EQ(kSize - 1, kSize - 1, GLColor::red);
+
+    // glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fboMS);
+
+    // // Draw green
+    // glUniform4f(colorUniformLocation, 0.0f, 1.0f, 0.0f, 1.0f);
+    // glEnable(GL_SCISSOR_TEST);
+    // glScissor(0, 0, kSize / 2, kSize / 2);
+    // drawQuad(drawColor, essl1_shaders::PositionAttrib(), 0.0f);
+    // ASSERT_GL_NO_ERROR();
+
+    // EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+    // EXPECT_PIXEL_COLOR_EQ(kSize - 1, kSize - 1, GLColor::red);
 }
 
 // Draw, then blit depth/stencil with renderbuffers, without a color attachment. Note that this test
