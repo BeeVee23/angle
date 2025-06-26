@@ -1681,13 +1681,29 @@ ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
             !mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
 
     const state::DirtyObjects &dirtyObjects = mDirtyObjects & bitset;
+    mDirtyObjects &= ~dirtyObjects;
 
     for (size_t dirtyObject : dirtyObjects)
     {
         ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+        mDirtyObjects.reset(dirtyObject);
+        if (dirtyObject == state::DIRTY_OBJECT_TEXTURES &&
+            dirtyObjects.test(state::DIRTY_OBJECT_ACTIVE_TEXTURES))
+        {
+            mDirtyObjects.reset(state::DIRTY_OBJECT_ACTIVE_TEXTURES);
+        }
+        if ((mDirtyObjects & bitset).any())
+        {
+            auto left = (mDirtyObjects & bitset);
+            WARN() << "dirtyObject: " << dirtyObject << "; mDirtyObjects: " << mDirtyObjects.bits()
+                   << "; dirtyObjects: " << dirtyObjects.bits() << "; bitset: " << bitset.bits()
+                   << "; left unsynced: " << left.bits()
+                   << "; new bits: " << (left & ~dirtyObjects).bits()
+                   << "; re-invalidated: " << (left & dirtyObjects).bits();
+        }
     }
 
-    mDirtyObjects &= ~dirtyObjects;
+    ASSERT((mDirtyObjects & bitset).none());
 
     return angle::Result::Continue;
 }
