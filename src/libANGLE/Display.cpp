@@ -2389,6 +2389,8 @@ void Display::initializeFrontendFeatures()
     // Reject shaders with undefined behavior.  In the compiler, this only applies to WebGL.
     ANGLE_FEATURE_CONDITION(&mFrontendFeatures, rejectWebglShadersWithUndefinedBehavior, true);
 
+    ANGLE_FEATURE_CONDITION(&mFrontendFeatures, forceRobustResourceInit, true);
+
     mImplementation->initializeFrontendFeatures(&mFrontendFeatures);
 }
 
