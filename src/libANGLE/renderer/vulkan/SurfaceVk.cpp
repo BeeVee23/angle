@@ -1411,9 +1411,6 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
         }
     }
 
-    ANGLE_TRY(prepareSwapchainForAcquireNextImage(displayVk));
-    ASSERT(mSwapchain != VK_NULL_HANDLE);
-
     // Create the semaphores that will be used for vkAcquireNextImageKHR.
     for (vk::Semaphore &semaphore : mAcquireOperation.unlockedAcquireData.acquireImageSemaphores)
     {
@@ -1423,6 +1420,10 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
     // Keep the image acquire deferred.  |mColorRenderTarget| will not be accessed until update in
     // the |acquireNextSwapchainImage| call.
     ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
+
+    // Defer swapchain creation until acquire next swapchain image.
+    ASSERT(mSwapchain == VK_NULL_HANDLE);
+    ASSERT(mSizeState == SurfaceSizeState::InvalidSwapchain);
 
     *anyMatchesOut = true;
     return angle::Result::Continue;
@@ -3130,6 +3131,18 @@ SurfaceSizeState WindowSurfaceVk::getSizeState() const
 void WindowSurfaceVk::setSizeState(SurfaceSizeState sizeState)
 {
     SetSizeState(&mSizeState, sizeState);
+}
+
+EGLint WindowSurfaceVk::getWidth() const
+{
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    return mWidth;
+}
+
+EGLint WindowSurfaceVk::getHeight() const
+{
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    return mHeight;
 }
 
 egl::Error WindowSurfaceVk::getUserWidth(const egl::Display *display, EGLint *value) const
