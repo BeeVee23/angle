@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db4142d_67c09e1c",
+        "filename": "src/tests/egl_tests/EGLContextCompatibilityTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-26T22:39:59Z",
+      "side": 1,
+      "message": "I see, yeah, we could change to using the ifdef instead. Done.",
+      "parentUuid": "811cc2c4_e789a60c",
+      "range": {
+        "startLine": 516,
+        "startChar": 12,
+        "endLine": 516,
+        "endChar": 23
+      },
+      "revId": "3d44b60973cbcf5c58764da4c68b9535ca9be3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e075f698_f5a2dc59",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "`getEglPlatform()` is only available for objects/classes that inherit `TestBase` because it relies on `ANGLETestBase::mCurrentParams-\u003edriver`, which this does not.\n\nThis class only inherits `Test` and builds up everything else itself.",
       "parentUuid": "e075f698_f5a2dc59",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "3d44b60973cbcf5c58764da4c68b9535ca9be3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0175fe05_832c929e",
+        "filename": "src/tests/egl_tests/EGLSyncControlTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-26T22:39:59Z",
+      "side": 1,
+      "message": "Done with the new `GetEglPlatform()`.",
+      "parentUuid": "b62cae67_04252cfe",
       "range": {
         "startLine": 119,
         "startChar": 12,
