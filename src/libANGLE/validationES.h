@@ -36,10 +36,12 @@ struct LinkedUniform;
 class Program;
 class Shader;
 
-#define ANGLE_VALIDATION_ERROR(errorCode, message) \
-    context->getMutableErrorSetForValidation()->validationError(entryPoint, errorCode, message)
-#define ANGLE_VALIDATION_ERRORF(errorCode, ...) \
-    context->getMutableErrorSetForValidation()->validationErrorF(entryPoint, errorCode, __VA_ARGS__)
+#define ANGLE_VALIDATION_ERROR(errorCode, message)                                   \
+    ANGLE_UNLIKELY_PATH context->getMutableErrorSetForValidation()->validationError( \
+        entryPoint, errorCode, message)
+#define ANGLE_VALIDATION_ERRORF(errorCode, ...)                                       \
+    ANGLE_UNLIKELY_PATH context->getMutableErrorSetForValidation()->validationErrorF( \
+        entryPoint, errorCode, __VA_ARGS__)
 
 void SetRobustLengthParam(const GLsizei *length, GLsizei value);
 bool ValidTextureTarget(const Context *context, TextureType type);

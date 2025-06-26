@@ -108,8 +108,8 @@
 #    include <stddef.h>
 #endif
 
-// Macro for hinting that an expression is likely to be true/false.
-#if !defined(ANGLE_LIKELY) || !defined(ANGLE_UNLIKELY)
+// Macro for hinting that an expression or block is likely to be true/false.
+#if !defined(ANGLE_LIKELY)
 #    if defined(__GNUC__) || defined(__clang__)
 #        define ANGLE_LIKELY(x) __builtin_expect_with_probability(!!(x), 1, 0.9999)
 #        define ANGLE_UNLIKELY(x) __builtin_expect_with_probability(!!(x), 0, 0.9999)
@@ -117,7 +117,14 @@
 #        define ANGLE_LIKELY(x) (x)
 #        define ANGLE_UNLIKELY(x) (x)
 #    endif  // defined(__GNUC__) || defined(__clang__)
-#endif      // !defined(ANGLE_LIKELY) || !defined(ANGLE_UNLIKELY)
+#    if defined(__clang__) || (defined(__cplusplus) && __cplusplus >= 202002L)
+#        define ANGLE_LIKELY_PATH [[likely]]
+#        define ANGLE_UNLIKELY_PATH [[unlikely]]
+#    else
+#        define ANGLE_LIKELY_PATH
+#        define ANGLE_UNLIKELY_PATH
+#    endif  // defined(__clang__) || (defined(__cplusplus) && __cplusplus > 202002L)
+#endif      // !defined(ANGLE_LIKELY)
 
 #ifdef ANGLE_PLATFORM_APPLE
 #    include <AvailabilityMacros.h>
