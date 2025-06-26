@@ -7679,6 +7679,15 @@ bool ValidateReadPixelsBase(const Context *context,
         return true;
     };
 
+    if (std::string(context->getRendererString()).find("Vulkan") != std::string::npos)
+    {
+        if (IsError(readFramebuffer->syncState(context, GL_READ_FRAMEBUFFER, Command::ReadPixels)))
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInternalError);
+            return false;
+        }
+    }
+
     GLsizei writtenColumns = 0;
     if (!getClippedExtent(x, width, readBuffer->getSize().width, &writtenColumns))
     {
