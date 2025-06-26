@@ -277,7 +277,7 @@ void Trace(LogSeverity severity, const char *message)
                 apple_log_type = OS_LOG_TYPE_INFO;
                 break;
             case LOG_WARN:
-                apple_log_type = OS_LOG_TYPE_DEFAULT;
+                apple_log_type = OS_LOG_TYPE_ERROR;
                 break;
             case LOG_ERR:
                 apple_log_type = OS_LOG_TYPE_ERROR;
