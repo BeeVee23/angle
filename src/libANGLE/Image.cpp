@@ -129,6 +129,11 @@ void ImageSibling::setSourceEGLImageInitState(gl::InitState initState) const
     mTargetOf->setInitState(initState);
 }
 
+egl::Error ImageSibling::ensureSizeResolved(const egl::Display *display)
+{
+    return egl::NoError();
+}
+
 bool ImageSibling::isAttachmentSpecified(const gl::ImageIndex &imageIndex) const
 {
     return !getAttachmentSize(imageIndex).empty();
