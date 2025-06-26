@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cd9889_9ab70ca3",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-06-26T18:36:19Z",
+      "side": 0,
+      "message": "Are we losing test coverage here by switching to only test red or black instead of all channels have non-zero and different value?",
+      "range": {
+        "startLine": 4346,
+        "startChar": 0,
+        "endLine": 4346,
+        "endChar": 42
+      },
+      "revId": "e7ede7d753c5d2bbf859f588dcf61901205284a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
