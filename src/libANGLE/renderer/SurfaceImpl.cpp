@@ -140,6 +140,15 @@ egl::Error SurfaceImpl::getUserHeight(const egl::Display *display, EGLint *value
     return egl::NoError();
 }
 
+egl::Error SurfaceImpl::getUserSize(const egl::Display *display,
+                                    EGLint *width,
+                                    EGLint *height) const
+{
+    *width  = getWidth();
+    *height = getHeight();
+    return egl::NoError();
+}
+
 EGLint SurfaceImpl::isPostSubBufferSupported() const
 {
     UNREACHABLE();
