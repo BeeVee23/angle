@@ -33,6 +33,24 @@
       "message": "nit: I\u0027d avoid this, purple is not immediately obvious what RGB values it corresponds to. Lots of test use non-obvious colors, just specify the color in them directly.",
       "revId": "49c511891e7cd09c9fb86795fd94153525e99744",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9856067_4b694192",
+        "filename": "src/tests/test_utils/ANGLETest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-26T22:56:59Z",
+      "side": 1,
+      "message": "a simple `git grep GLColor::purple` will get you the colors\n\nim fine either way but curious why this is an issue",
+      "parentUuid": "9451b5a0_741f8acf",
+      "revId": "49c511891e7cd09c9fb86795fd94153525e99744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
