@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "811cc2c4_e789a60c",
+        "filename": "src/tests/egl_tests/EGLContextCompatibilityTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-26T21:28:54Z",
+      "side": 1,
+      "message": "Do you even need the `TestBase` version?  The define should ensure you\u0027re getting the right answer.  Maybe make the helper global and use it everywhere?\n```\nEGLenum GetEglPlatform()\n{\n    EGLenum eglPlatform \u003d EGL_PLATFORM_ANGLE_ANGLE;\n\n#if defined(ANGLE_TEST_ENABLE_SYSTEM_EGL)\n    if (angle::IsAndroid())\n    {\n        eglPlatform \u003d EGL_PLATFORM_ANDROID_KHR;\n    }\n#endif\n    return eglPlatform;\n}\n```",
+      "parentUuid": "3efd0214_9ad5f841",
+      "range": {
+        "startLine": 516,
+        "startChar": 12,
+        "endLine": 516,
+        "endChar": 23
+      },
+      "revId": "3d44b60973cbcf5c58764da4c68b9535ca9be3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e075f698_f5a2dc59",
