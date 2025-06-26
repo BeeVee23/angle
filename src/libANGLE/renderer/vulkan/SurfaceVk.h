@@ -305,9 +305,13 @@ class WindowSurfaceVk : public SurfaceVk
     egl::Error getMscRate(EGLint *numerator, EGLint *denominator) override;
     void setSwapInterval(const egl::Display *display, EGLint interval) override;
 
+    EGLint getWidth() const final;
+    EGLint getHeight() const final;
+
     // Sizes that Surface will have after render target is first accessed (e.g. after draw).
     egl::Error getUserWidth(const egl::Display *display, EGLint *value) const final;
     egl::Error getUserHeight(const egl::Display *display, EGLint *value) const final;
+    egl::Error getUserSize(const egl::Display *display, EGLint *width, EGLint *height) const final;
 
     EGLint isPostSubBufferSupported() const override;
     EGLint getSwapBehavior() const override;

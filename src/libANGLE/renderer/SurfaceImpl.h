@@ -85,6 +85,9 @@ class SurfaceImpl : public FramebufferAttachmentObjectImpl
     // Sizes that Surface will have after render target is first accessed (e.g. after draw).
     virtual egl::Error getUserWidth(const egl::Display *display, EGLint *value) const;
     virtual egl::Error getUserHeight(const egl::Display *display, EGLint *value) const;
+    virtual egl::Error getUserSize(const egl::Display *display,
+                                   EGLint *width,
+                                   EGLint *height) const;
 
     virtual EGLint isPostSubBufferSupported() const;
     virtual EGLint getSwapBehavior() const = 0;
