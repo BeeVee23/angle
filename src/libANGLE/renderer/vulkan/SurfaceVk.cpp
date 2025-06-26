@@ -3132,6 +3132,32 @@ void WindowSurfaceVk::setSizeState(SurfaceSizeState sizeState)
     SetSizeState(&mSizeState, sizeState);
 }
 
+egl::Error WindowSurfaceVk::ensureSizeResolved(const egl::Display *display)
+{
+    if (getSizeState() == SurfaceSizeState::Resolved)
+    {
+        return egl::NoError();
+    }
+    ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
+
+    const angle::Result result = doDeferredAcquireNextImage(vk::GetImpl(display));
+    ASSERT(mSizeState == SurfaceSizeState::Resolved || result != angle::Result::Continue);
+
+    return angle::ToEGL(result, EGL_BAD_SURFACE);
+}
+
+EGLint WindowSurfaceVk::getWidth() const
+{
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    return mWidth;
+}
+
+EGLint WindowSurfaceVk::getHeight() const
+{
+    ASSERT(mSizeState == SurfaceSizeState::Resolved);
+    return mHeight;
+}
+
 egl::Error WindowSurfaceVk::getUserWidth(const egl::Display *display, EGLint *value) const
 {
     if (getSizeState() == SurfaceSizeState::Resolved)
