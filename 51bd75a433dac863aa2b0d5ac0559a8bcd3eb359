@@ -166,6 +166,30 @@
       },
       "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa8d7ec_070b1a03",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-26T21:35:41Z",
+      "side": 1,
+      "message": "Right, there\u0027s no way to get the binary back from the system ANGLE.  It is using a shader compiler linked directly into the test.  The chances of them being the same version are quite small.\n\nI hate to reduce coverage, but this test is literally designed to be run against the packaged libraries.\n\nI\u0027m okay with this change.  The partners I\u0027ve talked to that do ensure they built the exact same version won\u0027t be using this test harness.",
+      "parentUuid": "9c9e6573_06b9f9e6",
+      "range": {
+        "startLine": 95,
+        "startChar": 75,
+        "endLine": 95,
+        "endChar": 91
+      },
+      "revId": "51bd75a433dac863aa2b0d5ac0559a8bcd3eb359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
