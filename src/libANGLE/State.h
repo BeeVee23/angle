@@ -1681,13 +1681,98 @@ ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
             !mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
 
     const state::DirtyObjects &dirtyObjects = mDirtyObjects & bitset;
+    mDirtyObjects &= ~dirtyObjects;
+
+    state::DirtyObjects mayRemainDirty;
 
     for (size_t dirtyObject : dirtyObjects)
     {
         ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+        // Assume it is OK that dirty object may invalidate itself during sync.
+        mDirtyObjects.reset(dirtyObject);
+        // Invalidation of other objects is unexpected.
+        const state::DirtyObjects left = (mDirtyObjects & bitset);
+        if (left.any())
+        {
+            WARN() << "dirtyObject: " << dirtyObject << "; mDirtyObjects: " << mDirtyObjects.bits()
+                   << "; dirtyObjects: " << dirtyObjects.bits() << "; bitset: " << bitset.bits()
+                   << "; left unsynced: " << left.bits()
+                   << "; new bits: " << (left & ~dirtyObjects).bits()
+                   << "; re-invalidated: " << (left & dirtyObjects).bits();
+        }
+        switch (dirtyObject)
+        {
+            case state::DIRTY_OBJECT_IMAGES_INIT:
+                if (left.test(state::DIRTY_OBJECT_IMAGES))
+                {
+                    WARN() << "special log: sync DIRTY_OBJECT_IMAGES_INIT "
+                           << "-> invalidate DIRTY_OBJECT_IMAGES";
+                    if (dirtyObjects.test(state::DIRTY_OBJECT_IMAGES))
+                    {
+                        WARN() << "special log: reset DIRTY_OBJECT_IMAGES";
+                        mDirtyObjects.reset(state::DIRTY_OBJECT_IMAGES);
+                    }
+                    else
+                    {
+                        ASSERT(0);
+                    }
+                }
+                break;
+            case state::DIRTY_OBJECT_TEXTURES:
+                // Syncing texture may invalidate active textures.
+                if (left.test(state::DIRTY_OBJECT_ACTIVE_TEXTURES))
+                {
+                    WARN() << "special log: sync DIRTY_OBJECT_TEXTURES "
+                           << "-> invalidate DIRTY_OBJECT_ACTIVE_TEXTURES";
+                    // Reset the bit if it's in |dirtyObjects| to emulate ToT behavior.
+                    if (dirtyObjects.test(state::DIRTY_OBJECT_ACTIVE_TEXTURES))
+                    {
+                        WARN() << "special log: reset DIRTY_OBJECT_ACTIVE_TEXTURES";
+                        mDirtyObjects.reset(state::DIRTY_OBJECT_ACTIVE_TEXTURES);
+                    }
+                    else
+                    {
+                        ASSERT(0);
+                    }
+                }
+                if (left.test(state::DIRTY_OBJECT_IMAGES))
+                {
+                    WARN() << "special log: sync DIRTY_OBJECT_TEXTURES "
+                           << "-> invalidate DIRTY_OBJECT_IMAGES";
+                    if (dirtyObjects.test(state::DIRTY_OBJECT_IMAGES))
+                    {
+                        ASSERT(0);
+                    }
+                    else
+                    {
+                        // In ToT this object would remain dirty after the sync.
+                        WARN() << "special log: DIRTY_OBJECT_IMAGES may remain dirty";
+                        mayRemainDirty.set(state::DIRTY_OBJECT_IMAGES);
+                    }
+                }
+                break;
+            case state::DIRTY_OBJECT_IMAGES:
+                if (left.test(state::DIRTY_OBJECT_IMAGES_INIT))
+                {
+                    WARN() << "special log: sync DIRTY_OBJECT_IMAGES "
+                           << "-> invalidate DIRTY_OBJECT_IMAGES_INIT";
+                    if (dirtyObjects.test(state::DIRTY_OBJECT_IMAGES_INIT))
+                    {
+                        WARN() << "special log: reset DIRTY_OBJECT_IMAGES_INIT";
+                        mDirtyObjects.reset(state::DIRTY_OBJECT_IMAGES_INIT);
+                    }
+                    else
+                    {
+                        ASSERT(0);
+                    }
+                }
+                break;
+            default:
+                break;
+        }
     }
 
-    mDirtyObjects &= ~dirtyObjects;
+    ASSERT((mDirtyObjects & bitset & ~mayRemainDirty).none());
 
     return angle::Result::Continue;
 }
