@@ -4162,9 +4162,21 @@ angle::Result TextureVk::initImage(ContextVk *contextVk,
         }
     }
 
+    const void *externalImageCreateInfo = nullptr;
+    VkImageFormatListCreateInfoKHR imageFormatListInfoStorage;
+    vk::ImageHelper::ImageListFormats imageListFormatsStorage;
+    if (mImageCreateFlags & VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT)
+    {
+        VkImageCreateFlags createFlagsOut = mImageCreateFlags;
+        externalImageCreateInfo           = vk::ImageHelper::DeriveCreateInfoPNext(
+            contextVk, mImageUsageFlags, actualImageFormatID, compressionInfo,
+            &imageFormatListInfoStorage, &imageListFormatsStorage, &createFlagsOut);
+        ASSERT(createFlagsOut == mImageCreateFlags);
+    }
+
     ANGLE_TRY(mImage->initExternal(
         contextVk, mState.getType(), vkExtent, intendedImageFormatID, actualImageFormatID, samples,
-        mImageUsageFlags, mImageCreateFlags, vk::ImageLayout::Undefined, nullptr,
+        mImageUsageFlags, mImageCreateFlags, vk::ImageLayout::Undefined, externalImageCreateInfo,
         gl::LevelIndex(firstLevel), levelCount, layerCount,
         contextVk->isRobustResourceInitEnabled(), mState.hasProtectedContent(),
         vk::ImageHelper::deriveConversionDesc(contextVk, actualImageFormatID,

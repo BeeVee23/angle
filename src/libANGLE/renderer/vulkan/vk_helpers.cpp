@@ -6557,17 +6557,7 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
 
     // If externalImageCreateInfo is provided, use that directly.  Otherwise derive the necessary
     // pNext chain.
-    const void *imageCreateInfoPNext = externalImageCreateInfo;
-    VkImageFormatListCreateInfoKHR imageFormatListInfoStorage;
-    ImageListFormats imageListFormatsStorage;
-
-    if (externalImageCreateInfo == nullptr)
-    {
-        imageCreateInfoPNext = DeriveCreateInfoPNext(
-            context, mUsage, actualFormatID, compressionControl, &imageFormatListInfoStorage,
-            &imageListFormatsStorage, &mCreateFlags);
-    }
-    else
+    if (externalImageCreateInfo != nullptr)
     {
         // Derive the tiling for external images.
         deriveExternalImageTiling(externalImageCreateInfo);
@@ -6606,7 +6596,7 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
 
     VkImageCreateInfo imageInfo = {};
     imageInfo.sType             = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
-    imageInfo.pNext             = imageCreateInfoPNext;
+    imageInfo.pNext             = externalImageCreateInfo;
     imageInfo.flags             = mCreateFlags;
     imageInfo.imageType         = mImageType;
     imageInfo.format            = actualVkFormat;
