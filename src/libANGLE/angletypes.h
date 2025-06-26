@@ -121,6 +121,15 @@ enum CommandBlitBuffer
     CommandBlitBufferDepthStencil = CommandBlitBufferDepth | CommandBlitBufferStencil,
 };
 
+constexpr Command BlitMaskToCommand(GLbitfield mask)
+{
+    return static_cast<Command>(
+        static_cast<uint32_t>(Command::Blit) +
+        (((mask & GL_COLOR_BUFFER_BIT) != 0 ? CommandBlitBufferColor : 0) |
+         ((mask & GL_DEPTH_BUFFER_BIT) != 0 ? CommandBlitBufferDepth : 0) |
+         ((mask & GL_STENCIL_BUFFER_BIT) != 0 ? CommandBlitBufferStencil : 0)));
+}
+
 enum class InitState
 {
     MayNeedInit,

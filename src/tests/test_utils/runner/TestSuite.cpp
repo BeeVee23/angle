@@ -71,7 +71,7 @@ constexpr int kSlowTestTimeoutScale  = 3;
 constexpr int kDefaultBatchSize      = 256;
 constexpr double kIdleMessageTimeout = 15.0;
 constexpr int kDefaultMaxProcesses   = 16;
-constexpr int kDefaultMaxFailures    = 100;
+constexpr int kDefaultMaxFailures    = 1000000;
 
 const char *ResultTypeToString(TestResultType type)
 {
@@ -1310,7 +1310,7 @@ bool TestSuite::parseSingleArg(int *argc, char **argv, int argIndex)
            ParseIntArg(kTestTimeoutArg, argc, argv, argIndex, &mTestTimeout) ||
            ParseIntArg("--batch-timeout", argc, argv, argIndex, &mBatchTimeout) ||
            ParseIntArg("--flaky-retries", argc, argv, argIndex, &mFlakyRetries) ||
-           ParseIntArg("--max-failures", argc, argv, argIndex, &mMaxFailures) ||
+           //    ParseIntArg("--max-failures", argc, argv, argIndex, &mMaxFailures) ||
            // Other test functions consume the batch ID, so keep it in the list.
            ParseIntArgWithHandling(kBatchId, argc, argv, argIndex, &mBatchId,
                                    ArgHandling::Preserve) ||
