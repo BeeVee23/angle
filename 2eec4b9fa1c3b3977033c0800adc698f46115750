@@ -104,6 +104,24 @@
       "parentUuid": "d44def47_313352af",
       "revId": "2eec4b9fa1c3b3977033c0800adc698f46115750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535c5a62_90548191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2025-06-26T03:11:28Z",
+      "side": 1,
+      "message": "Ah, yes, with you :) we\u0027re on the same page, then. This CL will now go to sleep while we land the other CL.",
+      "parentUuid": "97e98851_c5984bc5",
+      "revId": "2eec4b9fa1c3b3977033c0800adc698f46115750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
