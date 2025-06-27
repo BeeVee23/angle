@@ -118,6 +118,30 @@
       },
       "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959196d0_94fb2752",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-27T00:44:00Z",
+      "side": 1,
+      "message": "Thank you for the update!\n\nAlthough the ASAN issue has been resolved, unfortunately another test has started failing. I shall check it out further.\n\n\u003e On second thought, we would want to know if the zero texture would be bound on the currently enabled target texture.\n\nDo you mean checking the enable for `clientActiveTexture`?\n\n\u003e Therefore `isZeroTextureBound()` will always return true if any texture is not bound yet, because the texture target will have zero texture only by default.\n\nDo you mean a case where the default texture itself is defined and used for drawing?",
+      "parentUuid": "0c4e364e_620c400f",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
