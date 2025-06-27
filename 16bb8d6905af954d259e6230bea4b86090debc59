@@ -16,6 +16,23 @@
       "message": "@zhuangxu@microsoft.com, the change looks good to me.",
       "revId": "16bb8d6905af954d259e6230bea4b86090debc59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa6e488e_b34147cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549737
+      },
+      "writtenOn": "2025-06-27T01:27:04Z",
+      "side": 1,
+      "message": "@geofflang@chromium.org I don\u0027t have permission to run CQ and commit, can you help to submmit? Thanks!",
+      "revId": "16bb8d6905af954d259e6230bea4b86090debc59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
