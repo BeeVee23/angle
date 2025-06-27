@@ -142,6 +142,30 @@
       },
       "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4941ea_988acdae",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-27T23:47:19Z",
+      "side": 1,
+      "message": "It seems that the failing test is using `GLint` numbers for binding textures directly and defining them, including 0. It also uses and updates `GL_TEXTURE_2D` for 4 textures for drawing (via `glActiveTexture()` and `glClientActiveTexture()`) with the use of `glColor4f()` and `glTexEnvf()` using `GL_COMBINE` for each texture before draw.\n\nJust before the failure:\n* `GL_TEXTURE_2D` is enabled for `GL_TEXTURE0` to `GL_TEXTURE2`, but disabled for `GL_TEXTURE3`.\n* Draw call\n* `GL_TEXTURE_2D` is also enabled for `GL_TEXTURE3`.\n* With `GL_TEXTURE3` active, `GL_TEXTURE_2D` is bound to 0.\n* Draw call.\n\nIn the last draw call, since the client active texture is bound to 0, `isNonZeroTextureBound` becomes `false`, and updating vertex attrib array is skipped. This leads to color mismatch and error.\n\n---\n\nPerhaps in case `isNonZeroTextureBound \u003d true`, we should also make sure that this texture is not defined/used?",
+      "parentUuid": "959196d0_94fb2752",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
