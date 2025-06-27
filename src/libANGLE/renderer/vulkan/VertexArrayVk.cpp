@@ -783,6 +783,7 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
                         }
                     }
                 }
+                iter.setLaterBit(gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
                 break;
             }
 

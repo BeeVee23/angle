@@ -97,6 +97,7 @@ angle::Result VertexArray11::syncState(const gl::Context *context,
                 iter.setLaterBits(
                     gl::VertexArray::DirtyBits(mState.getBufferBindingMask().to_ulong()
                                                << gl::VertexArray::DIRTY_BIT_BINDING_0));
+                iter.setLaterBit(gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
                 break;
             }
 
