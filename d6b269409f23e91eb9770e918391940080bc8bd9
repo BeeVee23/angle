@@ -103,6 +103,24 @@
       "parentUuid": "ed4f0826_2a9d4847",
       "revId": "d6b269409f23e91eb9770e918391940080bc8bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484b7ea5_fb3be16b",
+        "filename": "src/tests/gl_tests/ContextLostTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-27T18:44:35Z",
+      "side": 1,
+      "message": "Slight correction. The result of `IsGLExtensionEnabled` needs to be cached at the beginning of the test, before calling `glLoseContextCHROMIUM`.\n\nThe `IsGLExtensionEnabled` helper uses `glGetString`, which does not work after the context is lost.",
+      "parentUuid": "7151bc89_5c26729b",
+      "revId": "d6b269409f23e91eb9770e918391940080bc8bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
