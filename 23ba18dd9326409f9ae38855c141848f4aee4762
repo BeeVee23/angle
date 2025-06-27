@@ -16,6 +16,23 @@
       "message": "Thanks, though I need one more +1 as I’m not an angle committer.",
       "revId": "23ba18dd9326409f9ae38855c141848f4aee4762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1f5ac1_2173fc62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000023
+      },
+      "writtenOn": "2025-06-27T03:17:36Z",
+      "side": 1,
+      "message": "A linux bot failed; can you CQ again? Thanks.",
+      "revId": "23ba18dd9326409f9ae38855c141848f4aee4762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
