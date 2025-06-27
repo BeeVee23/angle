@@ -16,6 +16,57 @@
       "message": "PTAL @lexa.knyazev@gmail.com",
       "revId": "d6b269409f23e91eb9770e918391940080bc8bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e5fcfd_2f3261f6",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-27T15:00:12Z",
+      "side": 1,
+      "message": "This block should call `contextLostErrorOnBlockingCall` to set the context lost error, see the similar case below.",
+      "revId": "d6b269409f23e91eb9770e918391940080bc8bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03da315_c4a8880c",
+        "filename": "src/tests/gl_tests/ContextLostTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-27T15:00:12Z",
+      "side": 1,
+      "message": "The test is always skipped on CQ because of this line.",
+      "revId": "d6b269409f23e91eb9770e918391940080bc8bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4f0826_2a9d4847",
+        "filename": "src/tests/gl_tests/ContextLostTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-06-27T15:00:12Z",
+      "side": 1,
+      "message": "This command requires ES 3.0 but the test (as currently written) also targets ES 2.0.",
+      "revId": "d6b269409f23e91eb9770e918391940080bc8bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
