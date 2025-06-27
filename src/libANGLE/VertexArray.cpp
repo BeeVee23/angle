@@ -756,6 +756,10 @@ void VertexArray::onBind(const Context *context)
     }
 
     mDirtyBits.set(DIRTY_BIT_LOST_OBSERVATION);
+    // Always dirty element buffer since we lost buffer observation while unbind
+    mDirtyBits.set(DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
+    mDirtyBits.set(DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA);
+
     onStateChange(angle::SubjectMessage::ContentsChanged);
 }
 
@@ -898,6 +902,22 @@ void VertexArray::setDependentDirtyBit(bool contentsChanged, angle::SubjectIndex
     onStateChange(angle::SubjectMessage::ContentsChanged);
 }
 
+void VertexArray::setDependentDirtyBits(bool contentsChanged,
+                                        VertexArrayBufferBindingMask bufferBindingMask)
+{
+    DirtyBits dirtyBits(contentsChanged ? (bufferBindingMask.to_ullong() << DIRTY_BIT_BUFFER_DATA_0)
+                                        : (bufferBindingMask.to_ullong() << DIRTY_BIT_BINDING_0));
+    ASSERT(!mDirtyBitsGuard.valid() || (mDirtyBitsGuard.value() & dirtyBits) == dirtyBits);
+    mDirtyBits |= dirtyBits;
+
+    if (bufferBindingMask.test(kElementArrayBufferIndex))
+    {
+        mIndexRangeInlineCache = {};
+    }
+
+    onStateChange(angle::SubjectMessage::ContentsChanged);
+}
+
 bool VertexArray::hasTransformFeedbackBindingConflict(const Context *context) const
 {
     // Fast check first.
@@ -930,28 +950,76 @@ void VertexArray::onBufferChanged(const Context *context,
                                   angle::SubjectMessage message,
                                   VertexArrayBufferBindingMask vertexArrayBufferBindingMask)
 {
-    if (message == angle::SubjectMessage::ContentsChanged)
+    VertexArrayBufferBindingMask bufferBindingMask =
+        vertexArrayBufferBindingMask & mState.mBufferBindingMask;
+    ASSERT(bufferBindingMask.any());
+
+    switch (message)
     {
-        VertexArrayBufferBindingMask bufferBindingMask =
-            vertexArrayBufferBindingMask & mVertexArray->getContentObserversBindingMask();
-        for (size_t bindingIndex : bufferBindingMask)
+        case angle::SubjectMessage::SubjectChanged:
+            if (mBufferAccessValidationEnabled)
+            {
+                VertexArrayBufferBindingMask VertexBufferBindingMask = bufferBindingMask;
+                VertexBufferBindingMask.reset(kElementArrayBufferIndex);
+                for (size_t bindingIndex : VertexBufferBindingMask)
+                {
+                    updateCachedBufferBindingSize(&mState.mVertexBindings[bindingIndex]);
+                }
+            }
+            // This has to be called after updateCachedBufferBindingSize due to
+            // mCachedElementLimit dependency
+            setDependentDirtyBits(false, bufferBindingMask);
+            break;
+
+        case angle::SubjectMessage::BindingChanged:
+            bufferBindingMask.reset(kElementArrayBufferIndex);
+            for (size_t bindingIndex : bufferBindingMask)
+            {
+                const Buffer *buffer = mState.mVertexBindings[bindingIndex].getBuffer().get();
+                updateCachedTransformFeedbackBindingValidation(bindingIndex, buffer);
+            }
+            break;
+
+        case angle::SubjectMessage::SubjectMapped:
+            bufferBindingMask.reset(kElementArrayBufferIndex);
+            for (size_t bindingIndex : bufferBindingMask)
+            {
+                updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[bindingIndex]);
+            }
+            onStateChange(angle::SubjectMessage::SubjectMapped);
+            break;
+
+        case angle::SubjectMessage::SubjectUnmapped:
         {
-            setDependentDirtyBit(true, bindingIndex);
+            VertexArrayBufferBindingMask VertexBufferBindingMask = bufferBindingMask;
+            VertexBufferBindingMask.reset(kElementArrayBufferIndex);
+            for (size_t bindingIndex : VertexBufferBindingMask)
+            {
+                updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[bindingIndex]);
+            }
+            setDependentDirtyBits(true, bufferBindingMask);
+            onStateChange(angle::SubjectMessage::SubjectUnmapped);
         }
-    }
-    else
-    {
-        ASSERT(message == angle::SubjectMessage::SubjectMapped ||
-               message == angle::SubjectMessage::SubjectUnmapped ||
-               message == angle::SubjectMessage::SubjectChanged ||
-               message == angle::SubjectMessage::InternalMemoryAllocationChanged ||
-               message == angle::SubjectMessage::BindingChanged);
-        VertexArrayBufferBindingMask bufferBindingMask =
-            vertexArrayBufferBindingMask & mState.mBufferBindingMask;
-        for (size_t bindingIndex : bufferBindingMask)
+        break;
+
+        case angle::SubjectMessage::InternalMemoryAllocationChanged:
+            setDependentDirtyBits(false, bufferBindingMask);
+            break;
+
+        case angle::SubjectMessage::ContentsChanged:
         {
-            onSubjectStateChange(bindingIndex, message);
+            VertexArrayBufferBindingMask bufferContentObserverBindingMask =
+                vertexArrayBufferBindingMask & mVertexArray->getContentObserversBindingMask();
+            if (bufferContentObserverBindingMask.any())
+            {
+                setDependentDirtyBits(true, bufferBindingMask);
+            }
         }
+        break;
+
+        default:
+            UNREACHABLE();
+            break;
     }
 }
 }  // namespace gl

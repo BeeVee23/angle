@@ -760,9 +760,9 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
                     // We may have lost buffer content change when it became non-current. In that
                     // case we always assume buffer has changed. If compressVertexData.enabled is
                     // true, it also depends on buffer usage which may have changed.
-                    iter.setLaterBits(
-                        gl::VertexArray::DirtyBits(mState.getBufferBindingMask().to_ulong()
-                                                   << gl::VertexArray::DIRTY_BIT_BINDING_0));
+                    uint64_t bits = mState.getBufferBindingMask().to_ullong()
+                                    << gl::VertexArray::DIRTY_BIT_BINDING_0;
+                    iter.setLaterBits(gl::VertexArray::DirtyBits(bits));
                 }
                 else
                 {
@@ -783,6 +783,7 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
                         }
                     }
                 }
+                iter.setLaterBit(gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER);
                 break;
             }
 
