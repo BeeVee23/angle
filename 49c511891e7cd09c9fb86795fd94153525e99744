@@ -51,6 +51,24 @@
       "parentUuid": "9451b5a0_741f8acf",
       "revId": "49c511891e7cd09c9fb86795fd94153525e99744",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ffdc5e2_3f45d2c0",
+        "filename": "src/tests/test_utils/ANGLETest.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-06-27T01:06:53Z",
+      "side": 1,
+      "message": "The existing ones are the obvious combinations of 255 and 0 in different channels and they are the common rgb / cmyk colors. If we start adding every color here it won\u0027t be helpful if you have to look up what color purple/etc actually is.",
+      "parentUuid": "a9856067_4b694192",
+      "revId": "49c511891e7cd09c9fb86795fd94153525e99744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
