@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5102301_e94bc53c",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-29T22:32:17Z",
+      "side": 1,
+      "message": "won\u0027t this cause all `ShaderBinaryTest` to be disabled on samsung platforms that already use ANGLE as the system driver? As in, we will end up skipping these tests on all our CI, right?",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
