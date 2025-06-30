@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1754fbb1_027211dd",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-30T09:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33e5fcfd_2f3261f6",
+      "revId": "d6b269409f23e91eb9770e918391940080bc8bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b03da315_c4a8880c",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "This seems to be an issue with many tests of this suite. For now, consider just removing this line, the `GL_EXT_robustness` check, and the `glGetGraphicsResetStatusEXT` call.",
       "parentUuid": "b03da315_c4a8880c",
+      "revId": "d6b269409f23e91eb9770e918391940080bc8bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf5d3d7_b81c163d",
+        "filename": "src/tests/gl_tests/ContextLostTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-30T09:45:39Z",
+      "side": 1,
+      "message": "Done\nThank you for your reminder. I noticed the result now: https://logs.chromium.org/logs/angle/buildbucket/cr-buildbucket/8711036800143520129/+/u/angle_end2end_tests_on_Android_device_Pixel_6/stdout\n```\n 03:01:31.041   59.706s _RunTestsOnDevice(17241FDF6000KT)  [----------] 1 test from ContextLostTest\nINFO:root:[ RUN      ] ContextLostTest.QueryObject/ES2_Vulkan\nI 03:01:31.041   59.706s _RunTestsOnDevice(17241FDF6000KT)  [ RUN      ] ContextLostTest.QueryObject/ES2_Vulkan\nINFO:root:../../src/tests/gl_tests/ContextLostTest.cpp:146: Skipped\nI 03:01:31.041   59.706s _RunTestsOnDevice(17241FDF6000KT)  ../../src/tests/gl_tests/ContextLostTest.cpp:146: Skipped\nINFO:root:Test skipped: !IsEGLClientExtensionEnabled(\"EGL_EXT_create_context_robustness\").\nI 03:01:31.041   59.706s _RunTestsOnDevice(17241FDF6000KT)  Test skipped: !IsEGLClientExtensionEnabled(\"EGL_EXT_create_context_robustness\").\nINFO:root:[  SKIPPED ] ContextLostTest.QueryObject/ES2_Vulkan (12 ms)\nI 03:01:31.041   59.706s _RunTestsOnDevice(17241FDF6000KT)  [  SKIPPED ] ContextLostTest.QueryObject/ES2_Vulkan (12 ms)\n```\n\nYes, some other tests are also skipped.",
+      "parentUuid": "34ca39c0_48ca7a43",
       "revId": "d6b269409f23e91eb9770e918391940080bc8bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "Slight correction. The result of `IsGLExtensionEnabled` needs to be cached at the beginning of the test, before calling `glLoseContextCHROMIUM`.\n\nThe `IsGLExtensionEnabled` helper uses `glGetString`, which does not work after the context is lost.",
       "parentUuid": "7151bc89_5c26729b",
+      "revId": "d6b269409f23e91eb9770e918391940080bc8bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5763b91_d964f35a",
+        "filename": "src/tests/gl_tests/ContextLostTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-06-30T09:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484b7ea5_fb3be16b",
       "revId": "d6b269409f23e91eb9770e918391940080bc8bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
