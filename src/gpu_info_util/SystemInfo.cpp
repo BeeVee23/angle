@@ -59,6 +59,8 @@ std::string VendorName(VendorID vendor)
             return "Apple";
         case kVendorID_Microsoft:
             return "Microsoft";
+        case kVendorID_Samsung:
+            return "Samsung";
         default:
             return "Unknown (" + std::to_string(vendor) + ")";
     }

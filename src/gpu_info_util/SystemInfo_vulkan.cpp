@@ -632,7 +632,7 @@ bool GetSystemInfoVulkanWithICD(SystemInfo *info, vk::ICD preferredICD)
                     ParseQualcommVulkanDriverVersion(properties.driverVersion);
                 break;
             case kVendorID_Samsung:
-                gpu.driverVendor                = "Samsung";
+                gpu.driverVendor = "Samsung Electronics Co., Ltd.";
                 gpu.detailedDriverVersion =
                     ParseSamsungVulkanDriverVersion(properties.driverVersion);
                 break;
