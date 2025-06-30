@@ -4413,6 +4413,11 @@ angle::Result ContextVk::multiDrawArraysIndirectHelper(const gl::Context *contex
         ASSERT(drawcount <= 1);
 
         ASSERT(indirectBuffer);
+
+        // Reset the index buffer offset
+        mGraphicsDirtyBits.set(DIRTY_BIT_INDEX_BUFFER);
+        mCurrentIndexBufferOffset = 0;
+
         vk::BufferHelper *dstIndirectBuf = nullptr;
 
         ANGLE_TRY(setupLineLoopIndirectDraw(context, mode, currentIndirectBuf,
