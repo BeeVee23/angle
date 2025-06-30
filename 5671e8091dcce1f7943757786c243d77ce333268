@@ -46,6 +46,30 @@
       },
       "revId": "5671e8091dcce1f7943757786c243d77ce333268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5b5e85_48e452c3",
+        "filename": "util/util_gl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-06-30T18:59:53Z",
+      "side": 1,
+      "message": "I see. So it probably shouldn\u0027t cause an issue.\nBut my suggestion is let\u0027s add them anyway, just in case :)",
+      "parentUuid": "75b9fedd_fa345e79",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "5671e8091dcce1f7943757786c243d77ce333268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
