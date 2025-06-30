@@ -16,6 +16,24 @@
       "message": "Note that this fails to roll into Dawn, seems like they still support macOS 11 https://dawn-review.googlesource.com/c/dawn/+/249695.",
       "revId": "d28c6adf936bb811b5eb992919a0df88624eed3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9141ab3_936c9ee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000023
+      },
+      "writtenOn": "2025-06-30T18:37:08Z",
+      "side": 1,
+      "message": "I think Dawn intends to require 12, but I guess they don’t yet. I have to leave this to the Dawn folks.",
+      "parentUuid": "7f7d7216_0b74d71c",
+      "revId": "d28c6adf936bb811b5eb992919a0df88624eed3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
