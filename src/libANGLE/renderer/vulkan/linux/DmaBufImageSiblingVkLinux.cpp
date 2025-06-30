@@ -88,8 +88,21 @@ uint64_t GetModifier(const egl::AttributeMap &attribs, EGLenum lo, EGLenum hi)
 
     ASSERT(attribs.contains(hi));
 
-    uint64_t modifier = attribs.getAsInt(hi);
-    modifier          = modifier << 32 | attribs.getAsInt(lo);
+    uint64_t modifierHi = attribs.getAsInt(hi);
+    uint64_t modifierLo = attribs.getAsInt(lo);
+
+    // hi stored in upper 32bit, lo in lower 32bit
+    uint64_t modifier = (modifierHi << 32) | (modifierLo & 0xffffffff);
+
+    // In this case, it should be handled to select effective modifier.
+    // Before adding a logic that selects effective modifier of driver,
+    // we'll stick to use DRM_FORMAT_MOD_LINEAR.
+    // Spec: "if the modifier is explicitly declared to be DRM_FORMAT_MOD_INVALID,
+    // the effective format modifier is implementation-defined."
+    if (modifier == DRM_FORMAT_MOD_INVALID)
+    {
+        modifier = DRM_FORMAT_MOD_LINEAR;
+    }
 
     return modifier;
 }
