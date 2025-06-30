@@ -70,6 +70,30 @@
       },
       "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be76cd6_1bc6e857",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-30T16:17:59Z",
+      "side": 1,
+      "message": "\u003e\u003e If you were using the */ES3_EGL version\n\u003e\n\u003e we dont run non-Vulkan backends\n\nJust to clarify, `*/ES3_EGL` doesn\u0027t specify vulkan/non-vulkan, just to use \"the system EGL\", which could be backed by anything. One of the benefits of http://crrev/c/6580876 is removing this ambiguity.\n\n\u003e so our CI builds the end2end APK and also installs the built angle libs to the system partition but i think i misunderstood this condition - `if (isDriverSystemEgl())`. it is not checking if there is a system EGL which is angle but it is checking if the end2end test suite is instantiated with system EGL as the angle libs, right?\n\nAlmost. `isDriverSystemEgl()` is just checking if the tests were directed to test the `SystemEGL` driver, but that system `libEGL.so` could be anything (ANGLE, NVidia, AMD, etc.), on any OS (Android, Linux, etc.). There is no requirement or check that the system EGL being tested is ANGLE.\n\nWhen `angle_test_enable_system_egl \u003d true`, the ANGLE test infra will load the system `libEGL.so`, rather than the APK-packaged ANGLE EGL (`libEGL_angle.so`). On Android, it will be the platform `libEGL.so`, which itself calls into `libEGL_angle.so` (when ANGLE is the default driver).\n\n\u003e and by default end2end APK is built such that the instantiation is with `AngleEGL` such that the tests are run with the libs packaged in the APK itself, right?\n\nCorrect.\n\n----\n\nAt a high level, the goal is to run ANGLE\u0027s end2end tests within Android\u0027s CI against the ANGLE libraries (behind the Android platform EGL) to verify things are all behaving correctly. Additionally, this gives us the ability to run these tests on internal devices running ToT Android builds to catch regressions earlier.\n\nHopefully this is helpful for you guys also, since it allows for testing the ANGLE drivers that real users are actually using, rather than what\u0027s brought along with that version of the test (but may not actually be shipping).\n\nThis should all be working on the ANGLE side now. Meaning, you can add `angle_test_enable_system_egl \u003d true` to your GN args and then run `angle_end2end_tests` as normal to test the ANGLE on the system, rather than what\u0027s packaged in the APK.\n\nHOWEVER, that doesn\u0027t mean the tests will all pass. The end2end tests used to be able to make a lot of assumptions about the capabilities/extensions/etc. that the driver supported. Those assumptions are no longer true when testing the system EGL, especially on Android where the platform EGL doesn\u0027t expose ANGLE-specific extensions. This specific CL is a good example (the shader compiler versions are no longer guaranteed to match), but here are some more examples of fixes that are still in flight to help address these assumptions:\n\n* [tests: Add GetEglPlatform()](https://chromium-review.googlesource.com/c/angle/angle/+/6634554)\n* [EGLWindow: Query the Context version after creation](https://chromium-review.googlesource.com/c/angle/angle/+/6653853)\n\nThe Android CI side of things is still WIP, since we can\u0027t reuse any of the gtest scripting, but I am actively working on it.\n\nHopefully this helps clarify things a bit, but let me or Cody know if you have any other questions.",
+      "parentUuid": "2972903b_a56db066",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
