@@ -22,6 +22,30 @@
       },
       "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb452525_e8a0b02d",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-06-30T13:32:19Z",
+      "side": 1,
+      "message": "We don\u0027t test system EGL in upstream CI, only against the packaged library, the ANGLE inside the test APK.  That will continue to work since the test and ANGLE are compiled at the same time.  It was my understanding this is how you are testing.\n\nIf you were using the `*/ES3_EGL` version of the tests downstream, which use Android\u0027s EGL loader instead of ANGLE\u0027s, those went away with http://crrev/c/6580876, replaced with a switch that *always* uses the platform EGL loader, no more mixing and matching.\n\nFor system EGL testing, the tests are almost always going to be compiled separately from ANGLE, and there\u0027s no way via the API to know we can skip this test.\n\nOpen to ideas if you want to make sure this works, but it might involve checksumming the ANGLE library, or expanding the extension to allow reading by the binary.",
+      "parentUuid": "f5102301_e94bc53c",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
