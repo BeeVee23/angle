@@ -70,6 +70,30 @@
       },
       "revId": "5671e8091dcce1f7943757786c243d77ce333268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bfe949_6b9ac70a",
+        "filename": "util/util_gl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-30T20:31:34Z",
+      "side": 1,
+      "message": "The static_cast is signalled as redundant, since `EGLint` is typedef\u0027ed to an `int32_t`:\n\nhttps://drive.google.com/file/d/1FVZgRnhN2TKPMhvjNzImmezdgnNcu0L9/view?usp\u003dsharing\n\nBased on that, I think it\u0027s better to leave this as-is.",
+      "parentUuid": "7f5b5e85_48e452c3",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "5671e8091dcce1f7943757786c243d77ce333268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
