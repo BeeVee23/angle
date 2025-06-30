@@ -373,6 +373,7 @@ inline constexpr const char *kInvalidQueryTarget = "Invalid query target.";
 inline constexpr const char *kInvalidQueryType = "Invalid query type.";
 inline constexpr const char *kInvalidRange = "Invalid range.";
 inline constexpr const char *kInvalidReadBuffer = "Invalid read buffer.";
+inline constexpr const char *kInvalidReadPixelOfProtectedFramebuffer  = "Unable to read pixels from protected frame buffer.";
 inline constexpr const char *kInvalidRenderbufferInternalFormat = "Invalid renderbuffer internalformat.";
 inline constexpr const char *kInvalidRenderbufferName = "name is not a valid renderbuffer.";
 inline constexpr const char *kInvalidRenderbufferTarget = "Invalid renderbuffer target.";

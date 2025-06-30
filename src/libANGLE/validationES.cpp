@@ -7618,6 +7618,12 @@ bool ValidateReadPixelsBase(const Context *context,
         return false;
     }
 
+    if (readBuffer->getResource() && readBuffer->getResource()->hasProtectedContent())
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidReadPixelOfProtectedFramebuffer);
+        return false;
+    }
+
     GLenum currentFormat = GL_NONE;
     GLenum currentType   = GL_NONE;
 
