@@ -22,6 +22,30 @@
       },
       "revId": "5671e8091dcce1f7943757786c243d77ce333268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b9fedd_fa345e79",
+        "filename": "util/util_gl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-06-30T18:49:23Z",
+      "side": 1,
+      "message": "I would expect the compiler to generate a warning if that was required, but I can add the cast if you think that\u0027s better.",
+      "parentUuid": "9cf8adac_6c33f32e",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "5671e8091dcce1f7943757786c243d77ce333268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
