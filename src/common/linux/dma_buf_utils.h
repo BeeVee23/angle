@@ -40,6 +40,10 @@
 #define DRM_FORMAT_P010 FOURCC('P', '0', '1', '0')
 #define DRM_FORMAT_ABGR16161616F FOURCC('A', 'B', '4', 'H')
 
+#define DRM_FORMAT_RESERVED ((1ULL << 56) - 1)
+#define DRM_FORMAT_MOD_INVALID (DRM_FORMAT_RESERVED)
+#define DRM_FORMAT_MOD_LINEAR (0)
+
 namespace angle
 {
 GLenum DrmFourCCFormatToGLInternalFormat(int format, bool *isYUV);
