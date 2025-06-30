@@ -46,6 +46,30 @@
       },
       "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2972903b_a56db066",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-06-30T15:43:00Z",
+      "side": 1,
+      "message": "\u003e If you were using the */ES3_EGL version\n\nwe dont run non-Vulkan backends\n\n\u003e For system EGL testing, the tests are almost always going to be compiled separately from ANGLE, and there\u0027s no way via the API to know we can skip this test\n\nso our CI builds the end2end APK and also installs the built angle libs to the system partition but i think i misunderstood this condition - `if (isDriverSystemEgl())`. it is not checking if there is a system EGL which is angle but it is checking if the end2end test suite is instantiated with system EGL as the angle libs, right?\n\nand by default end2end APK is built such that the instantiation is with `AngleEGL` such that the tests are run with the libs packaged in the APK itself, right?",
+      "parentUuid": "fb452525_e8a0b02d",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
