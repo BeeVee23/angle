@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b201af5_273339dd",
+        "filename": "src/libANGLE/renderer/gl/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-06-30T17:02:54Z",
+      "side": 1,
+      "message": "Fails to roll into Skia here:\nhttps://skia-review.googlesource.com/c/skia/+/1013097\nhttps://ci.chromium.org/raw/build/logs.chromium.org/skia/71c918f3bf0af811/+/annotations\nLooks like needs to be protected by `defined` or by `angle_has_build`.",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "dcc715eeade05f28752771c7d1d706e1d0b331af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
