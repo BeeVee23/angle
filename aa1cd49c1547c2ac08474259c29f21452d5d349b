@@ -104,6 +104,24 @@
       "parentUuid": "dab8171a_306743c8",
       "revId": "aa1cd49c1547c2ac08474259c29f21452d5d349b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10af4902_345a5bfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-07-01T17:15:59Z",
+      "side": 1,
+      "message": "Sounds good. I\u0027ll move this to WIP.\n\nI\u0027m guessing we\u0027ll probably want this as a per-app override also, if we do take some version of it. It does seem to point out that the ANV compiler could use some work though, which appears to be a known issue based on the Mesa bugs.\n\nThanks for running the CL and getting numbers.",
+      "parentUuid": "4d9e1de8_3bb8533b",
+      "revId": "aa1cd49c1547c2ac08474259c29f21452d5d349b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
