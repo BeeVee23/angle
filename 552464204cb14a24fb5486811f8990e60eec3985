@@ -33,6 +33,24 @@
       "message": "This is fine in principle, though I\u0027m not sure we actually handle the case where the format is not filterable correctly.\n\nI wish we had some tests for dmabufs :(",
       "revId": "552464204cb14a24fb5486811f8990e60eec3985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661aee42_aac195f3",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-07-01T23:28:08Z",
+      "side": 1,
+      "message": "Original jira only says: \"Customer reported eglCreateImageKHR() failure while using video application.\"  Which is probably gstreamer. We had to enable NV12 during this to get it to work. Only tests I have are from Weston-simple-dmabuf-egl",
+      "parentUuid": "5861eeda_39b4e57b",
+      "revId": "552464204cb14a24fb5486811f8990e60eec3985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
