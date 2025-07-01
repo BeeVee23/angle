@@ -118,6 +118,30 @@
       },
       "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48524e3_35d0edfc",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-07-01T17:13:56Z",
+      "side": 1,
+      "message": "\u003e the trace test suite has something like \"native\" that will let it know to run the trace with native / system libs instead of the ones packaged with the APK, why cant the same be done for end2end so we have consistency?\n\nYou\u0027re referring to using `--use-gl\u003dnative`. Unfortunately, `angle_end2end_tests` doesn\u0027t support that argument:\n\n```\n~/code/angle (279980674_fixGetError) $ autoninja -C out/LinuxDebug/ angle_end2end_tests \u0026\u0026 ./out/LinuxDebug/angle_end2end_tests --gtest_filter\u003dMatrixLoadTest.PushPop/* --use-gl\u003dnative\nninja: Entering directory `out/LinuxDebug/\u0027\n 4.79s init credentials\nreapi instance: projects/rbe-chrome-untrusted/instances/default_instance\nbuild finished\nlocal:12 remote:217 cache:1 fallback:0 retry:0 skip:2917\nreapi: ops: 675(err:224) / r:223(err:0) 2.56MiB / w:436(err:0) 194.01KiB\nfs: ops: 8696(err:1317) / r:1053(err:0) 788.28MiB / w:9(err:0) 1.75MiB\n21.03s Build Succeeded: 230 steps - 10.94/s\n--use-gl isn\u0027t supported by end2end tests - use *_EGL configs instead (angle_test_enable_system_egl\u003dtrue)\n```\n\nThis does point out that I need to update the help message there though, since the `*_EGL` configs don\u0027t exist anymore:\n\n\u003e [end2end: Remove reference to *_EGL configs from help message](https://chromium-review.googlesource.com/c/angle/angle/+/6696787)\n\nI\u0027m not sure how big of a change migrating to the run-time `--use-gl\u003dnative` instead of build-time GN arg `angle_test_enable_system_egl \u003d true` would be. There are a few places where the current driver is unavailable, so we rely on `#ifdef`\u0027s instead to make the decision. It\u0027s all code, so anything is possible, but `ANGLE_TEST_ENABLE_SYSTEM_EGL` already existed and everything was already setup to support it, so I went with the path of least resistance.",
+      "parentUuid": "4a7b2593_c6b0fb9f",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
