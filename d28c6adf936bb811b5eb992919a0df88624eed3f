@@ -34,6 +34,24 @@
       "parentUuid": "7f7d7216_0b74d71c",
       "revId": "d28c6adf936bb811b5eb992919a0df88624eed3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1942de_04fe5201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-07-01T12:16:46Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve notified them as well, and they\u0027ll drop macOS 11 support at some point.",
+      "parentUuid": "a9141ab3_936c9ee2",
+      "revId": "d28c6adf936bb811b5eb992919a0df88624eed3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
