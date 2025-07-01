@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ce642d_9e487f23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-07-01T13:43:25Z",
+      "side": 1,
+      "message": "PTAL, do you require tests for this change (in addition to indirect coverage from Dawn)? If you do, where would similar tests live? I\u0027m not sure that is makes sense to duplicate the sRGB decode ones to work on arrays of samplers.",
+      "revId": "967ed50fe0d53e91adb0bef791254f51400d14fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
