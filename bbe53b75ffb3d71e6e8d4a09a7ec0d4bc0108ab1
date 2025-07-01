@@ -94,6 +94,30 @@
       },
       "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7b2593_c6b0fb9f",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-01T12:58:03Z",
+      "side": 1,
+      "message": "thanks for the detailed info @timvp@google.com -\n\u003e There is no requirement or check that the system EGL being tested is ANGLE\n\nah, ack\n\n\u003e Those assumptions are no longer true ... platform EGL doesn\u0027t expose ANGLE-specific extensions\n\nyup, makes sense\n\n\u003e you can add angle_test_enable_system_egl \u003d true to your GN args and then run angle_end2end_tests as normal to test the ANGLE on the system\n\nthe trace test suite has something like \"native\" that will let it know to run the trace with native / system libs instead of the ones packaged with the APK, why cant the same be done for end2end so we have consistency?",
+      "parentUuid": "1be76cd6_1bc6e857",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
