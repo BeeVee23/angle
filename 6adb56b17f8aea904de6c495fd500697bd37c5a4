@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0402bdd_f2242416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-07-01T14:58:16Z",
+      "side": 1,
+      "message": "It looks like paletted textures are core in ES 1.1, but require `OES_compressed_paletted_texture` for all other versions.  There\u0027s no mention of `paletted` in ES 3.2.",
+      "revId": "6adb56b17f8aea904de6c495fd500697bd37c5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
