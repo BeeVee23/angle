@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab05202_fc9ec960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-01T20:07:08Z",
+      "side": 1,
+      "message": "The regression is root caused and fixed. PTAL (PS1 is the reland with no change, PS6 contain the fix). The real root cause is that when VertexArray is rebind without element buffer change, mIndexRangeInlineCache needs to be reset since it\u0027s data may have been modified while unbound. And then on top of this, the dirty bit manipulation may also suffering from unsigned long being 32 bit on windows platform. Both are fixed now and a test added.",
+      "revId": "bf5f28af62049955859555995738d01ec27b5ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
