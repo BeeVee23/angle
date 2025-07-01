@@ -741,7 +741,7 @@ void VertexArray::onBind(const Context *context)
 
     mDirtyBits.set(DIRTY_BIT_LOST_OBSERVATION);
     // Always reset mIndexRangeInlineCache since we lost buffer observation while unbind
-    mIndexRangeInlineCache = {};
+    // mIndexRangeInlineCache = {};
 
     onStateChange(angle::SubjectMessage::ContentsChanged);
 }
