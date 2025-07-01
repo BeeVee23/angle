@@ -166,7 +166,11 @@ class BitSetT final
     constexpr BitSetT &flip();
     constexpr BitSetT &flip(ParamT pos);
 
-    constexpr unsigned long to_ulong() const { return static_cast<unsigned long>(mBits); }
+    constexpr unsigned long to_ulong() const
+    {
+        static_assert(N <= sizeof(unsigned long) * 8);
+        return static_cast<unsigned long>(mBits);
+    }
     constexpr BitsT bits() const { return mBits; }
 
     Iterator begin() const { return Iterator(*this); }
