@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f85fde_84e3a8a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-01T16:39:22Z",
+      "side": 1,
+      "message": "Style nit:\n\n```suggestion\nTranslator: Handle arrays of samplers in FlagSamplersWithTexelFetch\n```",
+      "revId": "ced7b83f5746faca687f3bf3af3b252b7b8daef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd96015_51acbfba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-01T16:39:22Z",
+      "side": 1,
+      "message": "Thanks for the fix! Would you please add a test similar to the ones added originally for this traverser that exercises this? See https://chromium-review.googlesource.com/c/angle/angle/+/2359481/15/src/tests/gl_tests/SRGBTextureTest.cpp",
+      "revId": "ced7b83f5746faca687f3bf3af3b252b7b8daef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdd9575_eecfe825",
+        "filename": "src/compiler/translator/tree_ops/spirv/FlagSamplersWithTexelFetch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-01T16:39:22Z",
+      "side": 1,
+      "message": "Another style nit (no assignment in `if`):\n\n```suggestion\n        TIntermNode *samplerNode \u003d node-\u003egetSequence()-\u003eat(0);\n        TIntermBinary *asBinary \u003d samplerNode-\u003egetAsBinaryNode();\n\n        // Handle cases where the argument comes from an array of samplers.\n        if (asBinary !\u003d nullptr)\n        {\n            ASSERT(asBinary-\u003egetOp() \u003d\u003d TOperator::EOpIndexDirect);\n            samplerNode \u003d asBinary-\u003egetLeft();\n        }\n```",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "ced7b83f5746faca687f3bf3af3b252b7b8daef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
