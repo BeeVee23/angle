@@ -16,6 +16,46 @@
       "message": "It looks like paletted textures are core in ES 1.1, but require `OES_compressed_paletted_texture` for all other versions.  There\u0027s no mention of `paletted` in ES 3.2.",
       "revId": "6adb56b17f8aea904de6c495fd500697bd37c5a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aefbf66d_38c4506a",
+        "filename": "src/libANGLE/formatutils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-01T15:13:29Z",
+      "side": 1,
+      "message": "This is incorrect (and it also was incorrect before). Paletted formats require `GL_OES_compressed_paletted_texture`.",
+      "range": {
+        "startLine": 1299,
+        "startChar": 77,
+        "endLine": 1299,
+        "endChar": 92
+      },
+      "revId": "6adb56b17f8aea904de6c495fd500697bd37c5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceeac872_1f20d252",
+        "filename": "src/tests/gl_tests/PalettedTextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-01T15:13:29Z",
+      "side": 1,
+      "message": "This test cannot run on ES 2.0+ because it relies on commands that exist only in ES 1.0.",
+      "revId": "6adb56b17f8aea904de6c495fd500697bd37c5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
