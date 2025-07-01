@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4700ac83_150bcc3c",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 152
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-01T00:36:28Z",
+      "side": 1,
+      "message": "Ref.",
+      "range": {
+        "startLine": 759,
+        "startChar": 4,
+        "endLine": 760,
+        "endChar": 56
+      },
+      "revId": "5d07cd4ab5e9753fbf3d9c2a721016822a84ddf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
