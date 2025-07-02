@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e23014_127bf8ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-02T18:28:34Z",
+      "side": 1,
+      "message": "Needs +2 on this CL again due to changes in bitset_utils.h dropped all votes.",
+      "revId": "3f9cfeb9f66fc71570a0192bf677bbf60b3ed08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
