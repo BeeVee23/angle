@@ -142,6 +142,30 @@
       },
       "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a7f809_6cda4216",
+        "filename": "src/tests/gl_tests/ShaderBinaryTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-02T15:46:55Z",
+      "side": 1,
+      "message": "\u003e so I went with the path of least resistance\n\nmakes sense, thanks tim\n\ngoing to resolve this comment but really hope angle unifies these divergent paths and provides a consistent way for users to choose which libs to run against",
+      "parentUuid": "c48524e3_35d0edfc",
+      "range": {
+        "startLine": 100,
+        "startChar": 19,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "bbe53b75ffb3d71e6e8d4a09a7ec0d4bc0108ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
