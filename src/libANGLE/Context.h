@@ -200,6 +200,8 @@ class PrivateStateCache final : angle::NonCopyable
     bool isCachedBasicDrawStatesErrorValid() const { return mIsCachedBasicDrawStatesErrorValid; }
     void setCachedBasicDrawStatesErrorValid() const { mIsCachedBasicDrawStatesErrorValid = true; }
 
+    void onVertexArrayStateChange(const PrivateState &privateState);
+
   private:
     // StateCache::mCachedBasicDrawStatesError* may be invalidated through numerous calls (see the
     // comment on getBasicDrawStatesErrorString), some of which may originate from other contexts
