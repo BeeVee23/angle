@@ -3014,6 +3014,20 @@ bool ValidateCompressedTexSubImage2D(const Context *context,
                                      GLsizei imageSize,
                                      const void *data)
 {
+    const InternalFormat &formatInfo = GetSizedInternalFormatInfo(format);
+    GLuint blockSize                 = 0;
+    if (!formatInfo.computeCompressedImageSize(Extents(width, height, 1), &blockSize))
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kIntegerOverflow);
+        return false;
+    }
+
+    if (imageSize < 0 || static_cast<GLuint>(imageSize) != blockSize)
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kInvalidCompressedImageSize);
+        return false;
+    }
+
     if (context->getClientVersion() < ES_3_0)
     {
         if (!ValidateES2TexImageParameters(context, entryPoint, target, level, GL_NONE, true, true,
@@ -3031,20 +3045,6 @@ bool ValidateCompressedTexSubImage2D(const Context *context,
         {
             return false;
         }
-    }
-
-    const InternalFormat &formatInfo = GetSizedInternalFormatInfo(format);
-    GLuint blockSize                 = 0;
-    if (!formatInfo.computeCompressedImageSize(Extents(width, height, 1), &blockSize))
-    {
-        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kIntegerOverflow);
-        return false;
-    }
-
-    if (imageSize < 0 || static_cast<GLuint>(imageSize) != blockSize)
-    {
-        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kInvalidCompressedImageSize);
-        return false;
     }
 
     return true;
