@@ -165,6 +165,30 @@
       },
       "revId": "a97066932c8f6c2bb0103ac3c354b7a80e65ddd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6587dbc_b2a46bb2",
+        "filename": "src/libANGLE/capture/serialize.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-02T21:18:48Z",
+      "side": 1,
+      "message": "No test will break, just the compilation will fail since I added the static_assert in the BitSet::to_ulong to ensure the number of bits is less than sizeof (unsigned long).\n\nFeel free to delete this TexturesIncompatibleWithSamplers serialization in the follow up CL, if you also believe it is not needed.",
+      "parentUuid": "e146d970_4a1a3dd3",
+      "range": {
+        "startLine": 613,
+        "startChar": 20,
+        "endLine": 613,
+        "endChar": 54
+      },
+      "revId": "a97066932c8f6c2bb0103ac3c354b7a80e65ddd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
