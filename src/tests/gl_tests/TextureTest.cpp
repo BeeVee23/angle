@@ -8095,6 +8095,39 @@ TEST_P(Texture2DTestES3, TextureRGBXImplicitAlpha1)
     EXPECT_PIXEL_ALPHA_EQ(0, 0, 255);
 }
 
+// Ensure we can use RGBX8 as an internal format with TexImage2D using a client pointer
+TEST_P(Texture2DTestES3, TextureRGBXUploadPointer)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_ANGLE_rgbx_internal_format"));
+
+    // Use a suitably large texture such that row pitch matters
+    const size_t kWidth  = 1024;
+    const size_t kHeight = 1024;
+
+    // Upload data to an RGBX texture
+    const GLColorRGB kColor(0, 255, 0);
+    std::vector<GLColorRGB> data(kWidth * kHeight, kColor);
+
+    // Ensure we aren't using a PBO
+    glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
+
+    // Populate a texture with green, but use RGBX8 for internal
+    GLTexture texture2D;
+    glBindTexture(GL_TEXTURE_2D, texture2D);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBX8_ANGLE, kWidth, kHeight, 0, GL_RGB, GL_UNSIGNED_BYTE,
+                 data.data());
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glActiveTexture(GL_TEXTURE0);
+    EXPECT_GL_NO_ERROR();
+
+    drawQuad(mProgram, "position", 0.5f);
+    ASSERT_GL_NO_ERROR();
+
+    // Ensure we got green in the middle of the framebuffer
+    EXPECT_PIXEL_EQ(getWindowWidth() / 2, getWindowHeight() / 2, 0, 255, 0, 255);
+}
+
 // Test that data upload to RGBX works.
 TEST_P(Texture2DTestES3, TextureRGBXUpload)
 {
