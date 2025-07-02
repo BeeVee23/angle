@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "829cf3ee_84d61275",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-02T20:05:06Z",
+      "side": 1,
+      "message": "BitSet::to_ulong is also removed now.",
+      "parentUuid": "59a410c1_6a19d217",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 90
+      },
+      "revId": "a97066932c8f6c2bb0103ac3c354b7a80e65ddd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd5ec0e3_5e00467b",
         "filename": "src/libANGLE/capture/serialize.cpp",
         "patchSetId": 3
