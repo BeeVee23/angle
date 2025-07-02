@@ -1506,4 +1506,27 @@ inline void ContextPrivateTranslatex(PrivateState *privateState,
     ContextPrivateTranslatef(privateState, privateStateCache, ConvertFixedToFloat(x),
                              ConvertFixedToFloat(y), ConvertFixedToFloat(z));
 }
+
+void ContextPrivateDisableVertexAttribArray(PrivateState *privateState,
+                                            PrivateStateCache *privateStateCache,
+                                            GLuint index)
+{
+    mState.setEnableVertexAttribArray(index, false);
+    privateStateCache->onVertexArrayStateChange(*privateState);
+}
+
+void ContextPrivateEnableVertexAttribArray(PrivateState *privateState,
+                                           PrivateStateCache *privateStateCache,
+                                           GLuint index)
+{
+    const VertexArray *vao = getState().getVertexArray();
+    if (vao->getEnabledAttributesMask().test(index))
+    {
+        return;
+    }
+
+    mState.setEnableVertexAttribArray(index, true);
+    privateStateCache->onVertexArrayStateChange(*privateState);
+}
+
 }  // namespace gl
