@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc59cf79_eee5f060",
+        "filename": "util/util_gl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-07-02T19:55:03Z",
+      "side": 1,
+      "message": "This bot says an include is needed for this, could you please fix?\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/linux-modules-compile-fyi-rel/40071/overview",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "4e0537cee7007b808c05da9ecae02483ecf43f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
