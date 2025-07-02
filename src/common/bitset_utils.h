@@ -171,11 +171,6 @@ class BitSetT final
         static_assert(N <= sizeof(unsigned long) * 8);
         return static_cast<unsigned long>(mBits);
     }
-    constexpr unsigned long long to_ullong() const
-    {
-        static_assert(N <= sizeof(unsigned long long) * 8);
-        return static_cast<unsigned long long>(mBits);
-    }
     constexpr BitsT bits() const { return mBits; }
 
     Iterator begin() const { return Iterator(*this); }
