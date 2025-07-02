@@ -4662,6 +4662,8 @@ void Context::updateCaps()
 
         textureCaps->insert(sizedInternalFormat, formatCaps);
     }
+    std::sort(caps->compressedTextureFormats.begin(), caps->compressedTextureFormats.end(),
+              std::greater<GLenum>());
 
     // If program binary is disabled, blank out the memory cache pointer.
     if (!mSupportedExtensions.getProgramBinaryOES)
