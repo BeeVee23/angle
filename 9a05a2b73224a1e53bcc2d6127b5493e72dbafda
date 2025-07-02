@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19888436_598be76e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-02T22:40:59Z",
+      "side": 0,
+      "message": "remove this from the header file",
+      "range": {
+        "startLine": 2807,
+        "startChar": 4,
+        "endLine": 2807,
+        "endChar": 38
+      },
+      "revId": "9a05a2b73224a1e53bcc2d6127b5493e72dbafda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0110c4ed_4634576b",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2812,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-02T22:40:59Z",
+      "side": 0,
+      "message": "remove this from the header file",
+      "range": {
+        "startLine": 2812,
+        "startChar": 4,
+        "endLine": 2812,
+        "endChar": 32
+      },
+      "revId": "9a05a2b73224a1e53bcc2d6127b5493e72dbafda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
