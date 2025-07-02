@@ -34,6 +34,25 @@ class PalettedTextureTest : public ANGLETest<>
     }
 };
 
+struct TestImage
+{
+    GLColor palette[16];
+    uint8_t texels[2];  // 2x2, each texel is 4-bit
+};
+
+const TestImage testImage = {
+    {
+        GLColor::cyan,
+        GLColor::yellow,
+        GLColor::magenta,
+        GLColor::red,
+    },
+    {
+        0x01,
+        0x23,
+    },
+};
+
 // Check that paletted formats are reported as supported.
 TEST_P(PalettedTextureTest, PalettedFormatsAreSupported)
 {
@@ -79,24 +98,7 @@ TEST_P(PalettedTextureTest, PalettedTextureSampling)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
-    struct TestImage
-    {
-        GLColor palette[16];
-        uint8_t texels[2];  // 2x2, each texel is 4-bit
-    };
 
-    TestImage testImage = {
-        {
-            GLColor::cyan,
-            GLColor::yellow,
-            GLColor::magenta,
-            GLColor::red,
-        },
-        {
-            0x01,
-            0x23,
-        },
-    };
     glCompressedTexImage2D(GL_TEXTURE_2D, 0, GL_PALETTE4_RGBA8_OES, 2, 2, 0, sizeof testImage,
                            &testImage);
     EXPECT_GL_NO_ERROR();
@@ -135,6 +137,35 @@ TEST_P(PalettedTextureTest, PalettedTextureSampling)
         EXPECT_PIXEL_COLOR_NEAR(24, 24, testImage.palette[3], 0);
 
         swapBuffers();
+    }
+}
+
+// Check that validation for paletted formats is correct.
+TEST_P(PalettedTextureTest, PalettedFormatsNegativeValidation)
+{
+    ANGLE_SKIP_TEST_IF(!IsVulkan());
+    glEnable(GL_TEXTURE_2D);
+
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glCompressedTexImage2D(GL_TEXTURE_2D, 0, GL_PALETTE4_RGBA8_OES, 2, 2, 0, sizeof testImage,
+                           &testImage);
+    EXPECT_GL_NO_ERROR();
+
+    // Generate GL_INVALID_OPERATION, paletted formats cannot be used for glCompressedTexSubImage2D
+    glCompressedTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, GL_PALETTE4_RGBA8_OES, 0, nullptr);
+    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+
+    std::vector<GLint> compressedFormats;
+    GLint numFormats;
+    glGetIntegerv(GL_NUM_COMPRESSED_TEXTURE_FORMATS, &numFormats);
+    if (numFormats > 0)
+    {
+        compressedFormats.resize(numFormats);
+        glGetIntegerv(GL_COMPRESSED_TEXTURE_FORMATS, &compressedFormats[0]);
+        // Make sure paletted textures aren't placed first in GL_COMPRESSED_TEXTURE_FORMATS
+        glCompressedTexImage2D(GL_TEXTURE_2D, 0, compressedFormats[0], 0, 0, 0, 0, 0);
+        EXPECT_GL_NO_ERROR();
     }
 }
 

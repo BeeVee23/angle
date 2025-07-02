@@ -2065,8 +2065,14 @@ void Context::getIntegervImpl(GLenum pname, GLint *params) const
         }
         break;
         case GL_COMPRESSED_TEXTURE_FORMATS:
-            std::copy(mState.getCaps().compressedTextureFormats.begin(),
-                      mState.getCaps().compressedTextureFormats.end(), params);
+        {
+            std::vector<GLenum> sortedCompressedTextureFormats =
+                mState.getCaps().compressedTextureFormats;
+            std::sort(sortedCompressedTextureFormats.begin(), sortedCompressedTextureFormats.end(),
+                      std::greater<GLenum>());
+            std::copy(sortedCompressedTextureFormats.begin(), sortedCompressedTextureFormats.end(),
+                      params);
+        }
             break;
         case GL_RESET_NOTIFICATION_STRATEGY_EXT:
             *params = mErrors.getResetStrategy();
