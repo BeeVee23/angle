@@ -141,6 +141,30 @@
       },
       "revId": "a97066932c8f6c2bb0103ac3c354b7a80e65ddd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e146d970_4a1a3dd3",
+        "filename": "src/libANGLE/capture/serialize.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-07-02T20:56:39Z",
+      "side": 1,
+      "message": "We don\u0027t ever actually deserialize this stuff, we directly compare the capture and replay serialized states:  https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/third_party/angle/src/tests/capture_replay_tests/CaptureReplayTests.cpp;l\u003d81-86\n\nCharlie, did you have to add the loop to get tests to pass, or did you just notice this was incomplete?",
+      "parentUuid": "b9f3ebe2_830c2763",
+      "range": {
+        "startLine": 613,
+        "startChar": 20,
+        "endLine": 613,
+        "endChar": 54
+      },
+      "revId": "a97066932c8f6c2bb0103ac3c354b7a80e65ddd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
