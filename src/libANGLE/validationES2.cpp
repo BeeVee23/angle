@@ -2900,6 +2900,12 @@ bool ValidateCompressedTexImage2D(const Context *context,
                                   GLsizei imageSize,
                                   const void *data)
 {
+    if (imageSize < 0)
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kCompressedTextureDimensionsMustMatchData);
+        return false;
+    }
+
     if (context->getClientVersion() < ES_3_0)
     {
         if (!ValidateES2TexImageParameters(context, entryPoint, target, level, internalformat, true,
@@ -2928,7 +2934,7 @@ bool ValidateCompressedTexImage2D(const Context *context,
         return false;
     }
 
-    if (imageSize < 0 || static_cast<GLuint>(imageSize) != expectedImageSize)
+    if (static_cast<GLuint>(imageSize) != expectedImageSize)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kCompressedTextureDimensionsMustMatchData);
         return false;
