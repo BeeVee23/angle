@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229345fc_b6ae81fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-02T07:01:00Z",
+      "side": 1,
+      "message": "Didn\u0027t thoroughly review the diff with PS1, going to leave +2 to Geoff",
+      "revId": "345f62ee2a995fcf545f5a9582e09f4eba55fdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bdd7db4_f72c4009",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-02T07:01:00Z",
+      "side": 1,
+      "message": "Can `bits()` be used instead? `to_ulong()` is already sort of unnecessary.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 5
+      },
+      "revId": "345f62ee2a995fcf545f5a9582e09f4eba55fdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
