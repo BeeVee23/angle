@@ -200,6 +200,13 @@ class PrivateStateCache final : angle::NonCopyable
     bool isCachedBasicDrawStatesErrorValid() const { return mIsCachedBasicDrawStatesErrorValid; }
     void setCachedBasicDrawStatesErrorValid() const { mIsCachedBasicDrawStatesErrorValid = true; }
 
+    void onVertexArrayStateChange(const PrivateState &privateState)
+    {
+        mIsCachedActiveAttribMasksValid = false;
+    }
+    bool isCachedActiveAttribMasksValid() const { return mIsCachedActiveAttribMasksValid; }
+    void setCachedActiveAttribMasksValid() const { mIsCachedActiveAttribMasksValid = true; }
+
   private:
     // StateCache::mCachedBasicDrawStatesError* may be invalidated through numerous calls (see the
     // comment on getBasicDrawStatesErrorString), some of which may originate from other contexts
@@ -208,6 +215,12 @@ class PrivateStateCache final : angle::NonCopyable
     // following tracks whether StateCache::mCachedBasicDrawStatesError* values are valid and is
     // accessed only by the context itself.
     mutable bool mIsCachedBasicDrawStatesErrorValid;
+
+    // StateCache::mCachedActiveClientAttribsMask, StateCache::mCachedActiveBufferedAttribsMask,
+    // StateCache::mCachedActiveDefaultAttribsMask, StateCache::mCachedHasAnyEnabledClientAttrib,
+    // StateCache::mCachedNonInstancedVertexElementLimit,
+    // StateCache::mCachedInstancedVertexElementLimit
+    mutable bool mIsCachedActiveAttribMasksValid;
 };
 
 // Helper class for managing cache variables and state changes.
@@ -225,11 +238,31 @@ class StateCache final : angle::NonCopyable
     // 3. onVertexArrayStateChange.
     // 4. onGLES1ClientStateChange.
     // 5. onGLES1TextureStateChange.
-    AttributesMask getActiveBufferedAttribsMask() const { return mCachedActiveBufferedAttribsMask; }
-    AttributesMask getActiveClientAttribsMask() const { return mCachedActiveClientAttribsMask; }
-    AttributesMask getActiveDefaultAttribsMask() const { return mCachedActiveDefaultAttribsMask; }
-    bool hasAnyEnabledClientAttrib() const { return mCachedHasAnyEnabledClientAttrib; }
-    bool hasAnyActiveClientAttrib() const { return mCachedActiveClientAttribsMask.any(); }
+    AttributesMask getActiveBufferedAttribsMask(const PrivateStateCache &privateStateCache) const
+    {
+        ASSERT(privateStateCache.isCachedActiveAttribMasksValid());
+        return mCachedActiveBufferedAttribsMask;
+    }
+    AttributesMask getActiveClientAttribsMask(const PrivateStateCache &privateStateCache) const
+    {
+        ASSERT(privateStateCache.isCachedActiveAttribMasksValid());
+        return mCachedActiveClientAttribsMask;
+    }
+    AttributesMask getActiveDefaultAttribsMask(const PrivateStateCache &privateStateCache) const
+    {
+        ASSERT(privateStateCache.isCachedActiveAttribMasksValid());
+        return mCachedActiveDefaultAttribsMask;
+    }
+    bool hasAnyEnabledClientAttrib(const PrivateStateCache &privateStateCache) const
+    {
+        ASSERT(privateStateCache.isCachedActiveAttribMasksValid());
+        return mCachedHasAnyEnabledClientAttrib;
+    }
+    bool hasAnyActiveClientAttrib(const PrivateStateCache &privateStateCache) const
+    {
+        ASSERT(privateStateCache.isCachedActiveAttribMasksValid());
+        return mCachedActiveClientAttribsMask.any();
+    }
 
     // Places that can trigger updateVertexElementLimits:
     // 1. onVertexArrayBindingChange.
@@ -237,11 +270,16 @@ class StateCache final : angle::NonCopyable
     // 3. onVertexArrayFormatChange.
     // 4. onVertexArrayBufferChange.
     // 5. onVertexArrayStateChange.
-    GLint64 getNonInstancedVertexElementLimit() const
+    GLint64 getNonInstancedVertexElementLimit(const PrivateStateCache &privateStateCache) const
     {
+        ASSERT(privateStateCache.isCachedActiveAttribMasksValid());
         return mCachedNonInstancedVertexElementLimit;
     }
-    GLint64 getInstancedVertexElementLimit() const { return mCachedInstancedVertexElementLimit; }
+    GLint64 getInstancedVertexElementLimit(const PrivateStateCache &privateStateCache) const
+    {
+        ASSERT(privateStateCache.isCachedActiveAttribMasksValid());
+        return mCachedInstancedVertexElementLimit;
+    }
 
     // Places that can trigger updateBasicDrawStatesError:
     // 1. onVertexArrayBindingChange.
@@ -384,13 +422,15 @@ class StateCache final : angle::NonCopyable
     void onShaderStorageBufferStateChange(Context *context);
     void onBufferBindingChange(Context *context);
 
+    // Cache update functions.
+    void updateActiveAttribsMask(const Context *context);
+    void updateVertexElementLimits(const Context *context);
+    void updateVertexElementLimitsImpl(const Context *context);
+
   private:
     bool isCurrentContext(const Context *context, const PrivateStateCache *privateStateCache) const;
 
     // Cache update functions.
-    void updateActiveAttribsMask(Context *context);
-    void updateVertexElementLimits(Context *context);
-    void updateVertexElementLimitsImpl(Context *context);
     void updateValidDrawModes(Context *context);
     void updateValidBindTextureTypes(Context *context);
     void updateValidDrawElementsTypes(Context *context);
@@ -878,6 +918,14 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
         }
     }
 
+    AttributesMask getActiveBufferedAttribsMask() const;
+    AttributesMask getActiveClientAttribsMask() const;
+    AttributesMask getActiveDefaultAttribsMask() const;
+    bool hasAnyEnabledClientAttrib() const;
+    bool hasAnyActiveClientAttrib() const;
+    GLint64 getNonInstancedVertexElementLimit() const;
+    GLint64 getInstancedVertexElementLimit() const;
+
   private:
     void initializeDefaultResources();
     void releaseSharedObjects();
@@ -1005,7 +1053,7 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     state::DirtyObjects mDrawDirtyObjects;
 
-    StateCache mStateCache;
+    mutable StateCache mStateCache;
     PrivateStateCache mPrivateStateCache;
 
     state::DirtyObjects mTexImageDirtyObjects;
