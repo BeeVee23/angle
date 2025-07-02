@@ -166,6 +166,30 @@
       },
       "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58268a17_f0149af0",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-07-02T12:07:00Z",
+      "side": 1,
+      "message": "Appreciate the detailed comment.\nSeems like the failing test is somewhere out of Angle. So I\u0027ve been trying to write end2end to reproduce the failing test on my end but somehow I cannot reproduce it so far. \n\nBased on your comment, my understanding is that if the usercase wants to use the default texture to draw, we need to update the vertex attrib data even though it is the zero texture. If my understanding would be correct, I guess this would be what you meant - \n\n\u003e Perhaps in case isNonZeroTextureBound \u003d true, ...\n\nI guess you meant that in case of zero texture, we also make sure that the texture is defined/enabled on the active texture unit ?\n\nJust updated the patchset #7. The change would not the one in your mind, please correct me. \nfor now I am very curious if it would satisfy the test cases though.",
+      "parentUuid": "1e4941ea_988acdae",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
