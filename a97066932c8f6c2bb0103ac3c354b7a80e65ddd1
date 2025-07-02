@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08a0ded_8ed86dbe",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-07-02T15:01:14Z",
+      "side": 1,
+      "message": "`to_ulong` also exists here. It\u0027s probably safe since this bitset type is only used on \u003c64 bit sized bitsets but makes it non-obvious why this function would compile or not based on the bitset size.\n\nHow about a `std::string to_string()` method like std::bitset which we can use for serialization?",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 90
+      },
+      "revId": "a97066932c8f6c2bb0103ac3c354b7a80e65ddd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5ec0e3_5e00467b",
+        "filename": "src/libANGLE/capture/serialize.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-07-02T15:01:14Z",
+      "side": 1,
+      "message": "Question for Cody: Where is this consumed? I don\u0027t see an equivalent deserialization of \"TexturesIncompatibleWithSamplers\".",
+      "range": {
+        "startLine": 613,
+        "startChar": 20,
+        "endLine": 613,
+        "endChar": 54
+      },
+      "revId": "a97066932c8f6c2bb0103ac3c354b7a80e65ddd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
