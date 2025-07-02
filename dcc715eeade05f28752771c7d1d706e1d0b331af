@@ -22,6 +22,30 @@
       },
       "revId": "dcc715eeade05f28752771c7d1d706e1d0b331af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f9212c_e91cfe92",
+        "filename": "src/libANGLE/renderer/gl/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1379689
+      },
+      "writtenOn": "2025-07-02T20:00:39Z",
+      "side": 1,
+      "message": "A bit surprising since this appears to be a rename. I can push another patch for it.",
+      "parentUuid": "1b201af5_273339dd",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "dcc715eeade05f28752771c7d1d706e1d0b331af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
