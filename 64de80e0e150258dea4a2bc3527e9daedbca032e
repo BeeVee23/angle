@@ -22,6 +22,30 @@
       },
       "revId": "64de80e0e150258dea4a2bc3527e9daedbca032e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c23c040_805ae341",
+        "filename": "src/tests/test_utils/ANGLETest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-07-02T16:27:47Z",
+      "side": 1,
+      "message": "\u003e A little concerning that this only has an Android hook, and I use end2end tests targeting system drivers on desktop as well. Some tests continue to work fine, but others (I tried EGLDisplayTest) will need more work.\n\nMy goal is to get this running on Android without regressing current behavior anywhere else, which I believe this is doing. Any end2end tests targeting the system EGL currently use `EGL_PLATFORM_ANGLE_ANGLE`, and will continue to do so on anything besides Android, so there shouldn\u0027t be any behavior changes.\n\nWe can certainly add more platforms once this is place to help improve things beyond Android, and I think this makes things easier in that regard.\n\n\u003e It might make sense to call `GetPlatformTypeFromEnvironment` here instead, after updating that function to support Android. Maybe leave a comment here about that, or give it a try.\n\n`GetPlatformTypeFromEnvironment()` is separate from this new `GetEglPlatform()`. The first issue is that they return different types: \n\n* `EGLAttrib GetPlatformTypeFromEnvironment()`\n  * `typedef intptr_t EGLAttrib;`\n* `EGLenum GetEglPlatform()`\n  * `typedef unsigned int EGLenum;`\n\nNext, they have different uses.\n\n`GetPlatformTypeFromEnvironment()` used in `Display::GetDisplayFromNativeDisplay()` to get the correct `EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE` `EGLAttrib` value to pass to `eglGetPlatformDisplayEXT()` as part of the `attrib_list`.\n\nhttps://chromium.googlesource.com/angle/angle/+/HEAD/extensions/EGL_ANGLE_platform_angle.txt\n\n```\n    EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE is an additional optional\n    attribute that helps ANGLE to identify what native underlaying platform\n    it should use. If no display matching the requested type of native platform\n    found, EGL_NO_DISPLAY should be returned. if no \u003cattrib_list\u003e is specified\n    to eglGetPlatformDisplayEXT, ANGLE is free to make the choice.\n```\n\n`GetEglPlatform()` returns the `EGLenum` value to pass as the `platform` value to `eglGetPlatformDisplay()`.\n\nThe valid values for `EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE` are listed in the extension:\n\n```\n    Accepted as values for the EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE\n    attribute:\n        EGL_PLATFORM_X11_EXT                               0x31D5\n        EGL_PLATFORM_DEVICE_EXT                            0x313F\n        EGL_PLATFORM_SURFACELESS_MESA                      0x31DD\n```\n\nThe implementation of `GetPlatformTypeFromEnvironment()` doesn\u0027t follow the spec language exactly, but `EGL_PLATFORM_ANDROID_KHR` isn\u0027t listed here or used by the function, so it\u0027s not clear that\u0027s a valid value to return from `GetPlatformTypeFromEnvironment()` or pass as an `EGL_PLATFORM_ANGLE_NATIVE_PLATFORM_TYPE_ANGLE` attribute value.\n\nFrom the EGL 1.5 spec:\n\n\u003e ## 3.2 Initialization\n\u003e A display can be obtained by calling\n\u003e ```\n\u003e EGLDisplay eglGetPlatformDisplay(EGLenum platform,\n\u003e   void *native_display, const EGLAttrib\n\u003e   *attrib_list);\n\u003e ```\n\u003e \n\u003e  This specification defines no valid values for `platform`.\n\nIt does at least appear that using any of those `GetPlatformTypeFromEnvironment()` values as the `platform` value doesn\u0027t violate the spec, although that doesn\u0027t mean it\u0027s correct. Admittedly, this is getting a bit into the weeds of display creation and I\u0027m not sure what all the specifics are here.\n\nRegardless, it does seem these functions are somewhat similar, but I don\u0027t think they are close enough to combine. I\u0027m going to leave this as-is for now and resolve the comment so the CL can land, since I don\u0027t believe that\u0027s the correct thing to do.\n\nIf you disagree and do think this is worth refactoring, please open a bug and we can look into it further.",
+      "parentUuid": "4efad1ed_83e341c3",
+      "range": {
+        "startLine": 411,
+        "startChar": 12,
+        "endLine": 411,
+        "endChar": 40
+      },
+      "revId": "64de80e0e150258dea4a2bc3527e9daedbca032e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
