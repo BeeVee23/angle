@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59a410c1_6a19d217",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-02T18:26:18Z",
+      "side": 1,
+      "message": "The reason I come to this CL is that I added this `static_assert(N \u003c\u003d sizeof(unsigned long) * 8);` and it failed to build due to usage in `BitSetArray`. I was on the path to get rid of to_ulong() all together, but realized too many places using it. If we can get rid of usage in BitSetArray, and at least if anyone try to use it with 64 bit bitSet, it wont compile.\n\nlet me also see if I can get rid of to_ulong() all together as well.",
+      "parentUuid": "b08a0ded_8ed86dbe",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 90
+      },
+      "revId": "a97066932c8f6c2bb0103ac3c354b7a80e65ddd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd5ec0e3_5e00467b",
         "filename": "src/libANGLE/capture/serialize.cpp",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-02T15:01:14Z",
       "side": 1,
       "message": "Question for Cody: Where is this consumed? I don\u0027t see an equivalent deserialization of \"TexturesIncompatibleWithSamplers\".",
+      "range": {
+        "startLine": 613,
+        "startChar": 20,
+        "endLine": 613,
+        "endChar": 54
+      },
+      "revId": "a97066932c8f6c2bb0103ac3c354b7a80e65ddd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f3ebe2_830c2763",
+        "filename": "src/libANGLE/capture/serialize.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-02T18:26:18Z",
+      "side": 1,
+      "message": "@cnorthrop@google.com\nIf we could get rid of this, then that will be even better.",
+      "parentUuid": "bd5ec0e3_5e00467b",
       "range": {
         "startLine": 613,
         "startChar": 20,
