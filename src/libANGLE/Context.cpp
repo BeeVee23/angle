@@ -4613,7 +4613,7 @@ void Context::updateCaps()
             }
         }
 
-        if (formatCaps.texturable && (formatInfo.compressed || formatInfo.paletted))
+        if (formatCaps.texturable && formatInfo.compressed)
         {
             caps->compressedTextureFormats.push_back(sizedInternalFormat);
         }

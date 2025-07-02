@@ -1264,11 +1264,6 @@ bool ValidCompressedImageSize(const Context *context,
         {
             return false;
         }
-
-        if (!isPow2(width) || !isPow2(height))
-        {
-            return false;
-        }
     }
 
     return true;
