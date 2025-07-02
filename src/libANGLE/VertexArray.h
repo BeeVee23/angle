@@ -89,6 +89,8 @@ class VertexArrayPrivateState : public angle::NonCopyable
 
     bool isDefault() const;
 
+    void enableAttribute(size_t attribIndex, bool enabledState);
+
   protected:
     friend class VertexArray;
     VertexArrayID mId;
@@ -244,7 +246,6 @@ class VertexArray final : public LabeledObject, public angle::Subject
     bool detachBuffer(const Context *context, BufferID bufferID);
 
     void setVertexAttribDivisor(const Context *context, size_t index, GLuint divisor);
-    void enableAttribute(size_t attribIndex, bool enabledState);
 
     void setVertexAttribPointer(const Context *context,
                                 size_t attribIndex,

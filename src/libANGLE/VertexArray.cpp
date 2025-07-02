@@ -122,6 +122,38 @@ void VertexArrayState::updateCachedMutableOrNonPersistentArrayBuffers(size_t att
     mCachedMutableOrImpersistentArrayBuffers.set(attribIndex, isMutableOrImpersistentArrayBuffer);
 }
 
+void VertexArrayPrivateState::enableAttribute(size_t attribIndex, bool enabledState)
+{
+    ASSERT(attribIndex < getMaxAttribs());
+
+    VertexAttribute &attrib = mVertexAttributes[attribIndex];
+
+    if (mEnabledAttributesMask.test(attribIndex) == enabledState)
+    {
+        return;
+    }
+
+    attrib.enabled = enabledState;
+
+    // Update state cache
+    mEnabledAttributesMask.set(attribIndex, enabledState);
+    bool enableChanged = (mEnabledAttributesMask.test(attribIndex) !=
+                          mLastSyncedEnabledAttributesMask.test(attribIndex));
+
+    if (enableChanged)
+    {
+        setDirtyAttribBit(attribIndex, DIRTY_ATTRIB_ENABLED);
+    }
+    else
+    {
+        clearDirtyAttribBit(attribIndex, DIRTY_ATTRIB_ENABLED);
+    }
+
+    updateCachedMutableOrNonPersistentArrayBuffers(attribIndex);
+    mCachedInvalidMappedArrayBuffer = mCachedMappedArrayBuffers & mEnabledAttributesMask &
+                                      mCachedMutableOrImpersistentArrayBuffers;
+}
+
 // VertexArray implementation.
 VertexArray::VertexArray(rx::GLImplFactory *factory,
                          VertexArrayID id,
@@ -565,39 +597,6 @@ void VertexArray::setVertexAttribDivisor(const Context *context, size_t attribIn
 
     setVertexAttribBinding(context, attribIndex, static_cast<GLuint>(attribIndex));
     setVertexBindingDivisor(context, attribIndex, divisor);
-}
-
-void VertexArray::enableAttribute(size_t attribIndex, bool enabledState)
-{
-    ASSERT(attribIndex < getMaxAttribs());
-
-    VertexAttribute &attrib = mState.mVertexAttributes[attribIndex];
-
-    if (mState.mEnabledAttributesMask.test(attribIndex) == enabledState)
-    {
-        return;
-    }
-
-    attrib.enabled = enabledState;
-
-    // Update state cache
-    mState.mEnabledAttributesMask.set(attribIndex, enabledState);
-    bool enableChanged = (mState.mEnabledAttributesMask.test(attribIndex) !=
-                          mState.mLastSyncedEnabledAttributesMask.test(attribIndex));
-
-    if (enableChanged)
-    {
-        setDirtyAttribBit(attribIndex, DIRTY_ATTRIB_ENABLED);
-    }
-    else
-    {
-        clearDirtyAttribBit(attribIndex, DIRTY_ATTRIB_ENABLED);
-    }
-
-    mState.updateCachedMutableOrNonPersistentArrayBuffers(attribIndex);
-    mState.mCachedInvalidMappedArrayBuffer = mState.mCachedMappedArrayBuffers &
-                                             mState.mEnabledAttributesMask &
-                                             mState.mCachedMutableOrImpersistentArrayBuffers;
 }
 
 ANGLE_INLINE void VertexArray::setVertexAttribPointerImpl(const Context *context,

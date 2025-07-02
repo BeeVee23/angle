@@ -389,6 +389,7 @@ PrivateState::PrivateState(const Version &clientVersion,
       mClientArraysEnabled(clientArraysEnabled),
       mRobustResourceInit(robustResourceInit),
       mProgramBinaryCacheEnabled(programBinaryCacheEnabled),
+      mVertexArrayState(nullptr),
       mDebug(debug)
 {}
 
@@ -1432,6 +1433,12 @@ void PrivateState::setVertexAttribi(GLuint index, const GLint values[4])
     mDirtyBits.set(state::DIRTY_BIT_CURRENT_VALUES);
     mDirtyCurrentValues.set(index);
     SetComponentTypeMask(ComponentType::Int, index, &mCurrentValuesTypeMask);
+}
+
+void PrivateState::setEnableVertexAttribArray(unsigned int attribNum, bool enabled)
+{
+    mVertexArrayState->enableAttribute(attribNum, enabled);
+    mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
 }
 
 void PrivateState::setEnableFeature(GLenum feature, bool enabled)
@@ -2956,6 +2963,7 @@ void State::setVertexArrayBinding(const Context *context, VertexArray *vertexArr
     }
 
     mVertexArray = vertexArray;
+    mPrivateState.setVertexArrayBinding(vertexArray ? vertexArray->mState : nullptr);
     mDirtyBits.set(state::DIRTY_BIT_VERTEX_ARRAY_BINDING);
 
     if (mVertexArray && mVertexArray->hasAnyDirtyBit())
@@ -2970,6 +2978,7 @@ bool State::removeVertexArrayBinding(const Context *context, VertexArrayID verte
     {
         mVertexArray->onBindingChanged(context, -1);
         mVertexArray = nullptr;
+        mPrivateState.setVertexArrayBinding(nullptr);
         mDirtyBits.set(state::DIRTY_BIT_VERTEX_ARRAY_BINDING);
         mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
         return true;
@@ -3316,12 +3325,6 @@ angle::Result State::detachBuffer(Context *context, const Buffer *buffer)
     }
 
     return angle::Result::Continue;
-}
-
-void State::setEnableVertexAttribArray(unsigned int attribNum, bool enabled)
-{
-    getVertexArray()->enableAttribute(attribNum, enabled);
-    mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
 }
 
 void State::setVertexAttribDivisor(const Context *context, GLuint index, GLuint divisor)

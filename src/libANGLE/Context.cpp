@@ -6051,24 +6051,6 @@ void Context::blendBarrier()
     mImplementation->blendBarrier();
 }
 
-void Context::disableVertexAttribArray(GLuint index)
-{
-    mState.setEnableVertexAttribArray(index, false);
-    mStateCache.onVertexArrayStateChange(this);
-}
-
-void Context::enableVertexAttribArray(GLuint index)
-{
-    const VertexArray *vao = getState().getVertexArray();
-    if (vao->getEnabledAttributesMask().test(index))
-    {
-        return;
-    }
-
-    mState.setEnableVertexAttribArray(index, true);
-    mStateCache.onVertexArrayStateChange(this);
-}
-
 void Context::vertexAttribFormat(GLuint attribIndex,
                                  GLint size,
                                  VertexAttribType type,
@@ -10141,9 +10123,9 @@ void StateCache::initialize(Context *context)
     updateCanDraw(context);
 }
 
-void StateCache::updateActiveAttribsMask(Context *context)
+void StateCache::updateActiveAttribsMask(const PrivateState &privateState)
 {
-    bool isGLES1         = context->isGLES1();
+    bool isGLES1         = privateState.isGLES1();
     const State &glState = context->getState();
 
     if (!isGLES1 && !glState.getProgramExecutable())
@@ -10575,4 +10557,12 @@ bool StateCache::isCurrentContext(const Context *context,
 PrivateStateCache::PrivateStateCache() : mIsCachedBasicDrawStatesErrorValid(true) {}
 
 PrivateStateCache::~PrivateStateCache() = default;
+
+void PrivateStateCache::onVertexArrayStateChange(const PrivateState &privateState)
+{
+    updateActiveAttribsMask(privateState);
+    updateVertexElementLimits(privateState);
+    updateBasicDrawStatesError();
+    updateBasicDrawElementsError();
+}
 }  // namespace gl
