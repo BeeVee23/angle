@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a30a80cd_b0068342",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-07-03T04:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbd3e540_77af92c8",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "c8e71e4d31bacedc93b4a79f5fe57ce7e02bf815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cbf8285c_ebd4d64a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65c4597_fa8f40ff",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-07-03T04:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd53225_ab6b5d84",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 77
+      },
+      "revId": "c8e71e4d31bacedc93b4a79f5fe57ce7e02bf815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "972b9f1b_cc03029e",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-07-02T20:02:40Z",
       "side": 1,
       "message": "```suggestion\n    EXPECT_EQ(compressRate, attribs[1]) \u003c\u003c \"Compression rate of texture after render is unexpected: \" \u003c\u003c Name(compressRate);\n```",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 81
+      },
+      "revId": "c8e71e4d31bacedc93b4a79f5fe57ce7e02bf815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b58e78bb_87870f62",
+        "filename": "src/tests/gl_tests/TextureFixedRateCompressionTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 3625719
+      },
+      "writtenOn": "2025-07-03T04:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "972b9f1b_cc03029e",
       "range": {
         "startLine": 194,
         "startChar": 0,
