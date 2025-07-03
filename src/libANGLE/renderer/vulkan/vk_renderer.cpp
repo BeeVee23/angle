@@ -5328,6 +5328,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // by a clear to retain valid values in said extra channels.
     ANGLE_FEATURE_CONDITION(&mFeatures, preferSkippingInvalidateForEmulatedFormats,
                             isImmediateModeRenderer);
+    mFeatures.preferSkippingInvalidateForEmulatedFormats.enabled = false;
 
     ANGLE_FEATURE_CONDITION(&mFeatures, asyncGarbageCleanup, true);
     // reset sometimes gets blocked by mutex lock inside vulkan driver and runs in small core while

@@ -3583,8 +3583,22 @@ angle::Result FramebufferVk::startNewRenderPass(ContextVk *contextVk,
                                                     ? vk::RenderPassLoadOp::Load
                                                     : vk::RenderPassLoadOp::DontCare;
 
-            renderPassAttachmentOps.setOps(colorIndexVk, loadOp, storeOp);
-            packedClearValues.storeColor(colorIndexVk, kUninitializedClearValue);
+            if (loadOp == vk::RenderPassLoadOp::DontCare &&
+                mEmulatedAlphaAttachmentMask[colorIndexGL])
+            {
+                // This color attachment has a format with no alpha channel, but is emulated with a
+                // format that does have an alpha channel, which must be cleared to 1.0 in order to
+                // be visible.
+                renderPassAttachmentOps.setOps(colorIndexVk, vk::RenderPassLoadOp::Clear, storeOp);
+                VkClearValue emulatedAlphaClearValue =
+                    getCorrectedColorClearValue(colorIndexGL, {});
+                packedClearValues.storeColor(colorIndexVk, emulatedAlphaClearValue);
+            }
+            else
+            {
+                renderPassAttachmentOps.setOps(colorIndexVk, loadOp, storeOp);
+                packedClearValues.storeColor(colorIndexVk, kUninitializedClearValue);
+            }
         }
         renderPassAttachmentOps.setStencilOps(colorIndexVk, vk::RenderPassLoadOp::DontCare,
                                               vk::RenderPassStoreOp::DontCare);
