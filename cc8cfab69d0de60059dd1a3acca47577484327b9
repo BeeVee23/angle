@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e25c3d_9a49e085",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2891,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-03T00:38:08Z",
+      "side": 1,
+      "message": "encapsulate this within `ProgramExecutableVk::updateOneUniformBufferOffset`",
+      "range": {
+        "startLine": 2891,
+        "startChar": 18,
+        "endLine": 2891,
+        "endChar": 63
+      },
+      "revId": "cc8cfab69d0de60059dd1a3acca47577484327b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
