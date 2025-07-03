@@ -22,6 +22,30 @@
       },
       "revId": "4e0537cee7007b808c05da9ecae02483ecf43f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3678fdd2_7de20906",
+        "filename": "util/util_gl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-07-03T11:59:01Z",
+      "side": 1,
+      "message": "Fixed by https://chromium-review.googlesource.com/c/angle/angle/+/6701872.",
+      "parentUuid": "bc59cf79_eee5f060",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "4e0537cee7007b808c05da9ecae02483ecf43f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
