@@ -16,6 +16,24 @@
       "message": "Thanks!\nThinking a bit more, I think it\u0027s better to define this for !angle_has_build like it was done for the original variable here: https://chromium-review.googlesource.com/c/angle/angle/+/6663699/7/gni/angle.gni#b88\nWDYT?",
       "revId": "599f9d0d75f498005922dfb3476124002ab63073",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86a0df4_e44b1d6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379689
+      },
+      "writtenOn": "2025-07-03T13:57:08Z",
+      "side": 1,
+      "message": "Agree! Done",
+      "parentUuid": "5acc194c_2bb45c30",
+      "revId": "599f9d0d75f498005922dfb3476124002ab63073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
