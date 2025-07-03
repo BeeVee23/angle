@@ -22,6 +22,30 @@
       },
       "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73a8f2e_f377ddc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-07-03T03:14:13Z",
+      "side": 1,
+      "message": "However, without the change, the deqp test dEQP-GLES2.functional.negative_api.texture.compressedteximage2d_invalid_size could fail. You could check the CQ Dry Run result of patchset 2. I think the deqp test checks the errors in order.",
+      "parentUuid": "344eb691_5ab30a6e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
