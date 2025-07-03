@@ -190,6 +190,30 @@
       },
       "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538519e7_489d249c",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-07-03T12:55:37Z",
+      "side": 1,
+      "message": "I don\u0027t think this change made the new failing test (ImageTest.SourceRenderbufferTargetRenderbuffer/ES2_WebGPU), right? If so, at least I could be sure that all tests cases will be passed with this logic.",
+      "parentUuid": "58268a17_f0149af0",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
