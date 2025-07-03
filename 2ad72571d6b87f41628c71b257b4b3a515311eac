@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "135f7b9c_77c83437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-07-03T11:58:11Z",
+      "side": 1,
+      "message": "Thanks, Takuto!\nSorry for the breakage.",
+      "revId": "2ad72571d6b87f41628c71b257b4b3a515311eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
