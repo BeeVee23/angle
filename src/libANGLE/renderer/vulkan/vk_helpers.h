@@ -2607,9 +2607,9 @@ class ImageHelper final : public Resource, public angle::Subject
                                               gl::LevelIndex levelIndexGL,
                                               uint32_t layerIndex,
                                               uint32_t layerCount);
-    void removeSingleStagedClearAfterInvalidate(gl::LevelIndex levelIndexGL,
-                                                uint32_t layerIndex,
-                                                uint32_t layerCount);
+    // void removeSingleStagedClearAfterInvalidate(gl::LevelIndex levelIndexGL,
+    //                                             uint32_t layerIndex,
+    //                                             uint32_t layerCount);
     void removeStagedUpdates(ErrorContext *context,
                              gl::LevelIndex levelGLStart,
                              gl::LevelIndex levelGLEnd);

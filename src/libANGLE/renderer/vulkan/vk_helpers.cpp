@@ -8815,33 +8815,33 @@ void ImageHelper::removeSingleSubresourceStagedUpdates(ContextVk *contextVk,
     }
 }
 
-void ImageHelper::removeSingleStagedClearAfterInvalidate(gl::LevelIndex levelIndexGL,
-                                                         uint32_t layerIndex,
-                                                         uint32_t layerCount)
-{
-    // When this function is called, it's expected that there may be at most one
-    // ClearAfterInvalidate update pending to this subresource, and that's a color clear due to
-    // emulated channels after invalidate.  This function removes that update.
+// void ImageHelper::removeSingleStagedClearAfterInvalidate(gl::LevelIndex levelIndexGL,
+//                                                          uint32_t layerIndex,
+//                                                          uint32_t layerCount)
+// {
+//     // When this function is called, it's expected that there may be at most one
+//     // ClearAfterInvalidate update pending to this subresource, and that's a color clear due to
+//     // emulated channels after invalidate.  This function removes that update.
 
-    SubresourceUpdates *levelUpdates = getLevelUpdates(levelIndexGL);
-    if (levelUpdates == nullptr)
-    {
-        return;
-    }
+//     SubresourceUpdates *levelUpdates = getLevelUpdates(levelIndexGL);
+//     if (levelUpdates == nullptr)
+//     {
+//         return;
+//     }
 
-    for (size_t index = 0; index < levelUpdates->size(); ++index)
-    {
-        auto update = levelUpdates->begin() + index;
-        if (update->updateSource == UpdateSource::ClearAfterInvalidate &&
-            update->matchesLayerRange(layerIndex, layerCount))
-        {
-            // It's a clear, so doesn't need to be released.
-            levelUpdates->erase(update);
-            // There's only one such clear possible.
-            return;
-        }
-    }
-}
+//     for (size_t index = 0; index < levelUpdates->size(); ++index)
+//     {
+//         auto update = levelUpdates->begin() + index;
+//         if (update->updateSource == UpdateSource::ClearAfterInvalidate &&
+//             update->matchesLayerRange(layerIndex, layerCount))
+//         {
+//             // It's a clear, so doesn't need to be released.
+//             levelUpdates->erase(update);
+//             // There's only one such clear possible.
+//             return;
+//         }
+//     }
+// }
 
 void ImageHelper::removeStagedUpdates(ErrorContext *context,
                                       gl::LevelIndex levelGLStart,
@@ -9615,17 +9615,19 @@ void ImageHelper::invalidateSubresourceContentImpl(vk::ErrorContext *context,
         GetContentDefinedLayerRangeBits(layerIndex, layerCount, kMaxContentDefinedLayerCount);
     *contentDefinedMask &= static_cast<uint8_t>(~layerRangeBits);
 
-    // If there are emulated channels, stage a clear to make sure those channels continue to contain
-    // valid values.
-    if (hasEmulatedChannels && aspect == VK_IMAGE_ASPECT_COLOR_BIT)
-    {
-        VkClearValue clearValue;
-        clearValue.color = kEmulatedInitColorValue;
+    //     // If there are emulated channels, stage a clear to make sure those channels continue to
+    //     contain
+    //     // valid values.
+    //     if (hasEmulatedChannels && aspect == VK_IMAGE_ASPECT_COLOR_BIT)
+    //     {
+    //         VkClearValue clearValue;
+    //         clearValue.color = kEmulatedInitColorValue;
 
-        prependSubresourceUpdate(
-            level, SubresourceUpdate(aspect, clearValue, level, layerIndex, layerCount));
-        mSubresourceUpdates[level.get()].front().updateSource = UpdateSource::ClearAfterInvalidate;
-    }
+    //         prependSubresourceUpdate(
+    //             level, SubresourceUpdate(aspect, clearValue, level, layerIndex, layerCount));
+    //         mSubresourceUpdates[level.get()].front().updateSource =
+    //         UpdateSource::ClearAfterInvalidate;
+    //     }
 }
 
 void ImageHelper::restoreSubresourceContent(gl::LevelIndex level,
