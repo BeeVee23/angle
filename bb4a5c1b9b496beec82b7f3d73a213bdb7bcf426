@@ -16,6 +16,24 @@
       "message": "```suggestion\nThis helps to decide whether dmabuf memory is really disjoint\nor not.\n```",
       "revId": "bb4a5c1b9b496beec82b7f3d73a213bdb7bcf426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c15af941_95a946e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-07-03T15:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d5bd07_b13f1c46",
+      "revId": "bb4a5c1b9b496beec82b7f3d73a213bdb7bcf426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
