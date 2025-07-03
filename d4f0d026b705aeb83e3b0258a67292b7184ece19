@@ -46,6 +46,30 @@
       },
       "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95089abd_6c279294",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-03T14:56:48Z",
+      "side": 1,
+      "message": "There is an unnecessary dimensions check in `ValidCompressedImageSize` that leads to generating `INVALID_OPERATION` for calls like:\n```\nglCompressedTexImage2D(GL_TEXTURE_2D, 0, GL_PALETTE4_RGB8_OES, 0, 0, 0, -1, 0);\n```\n\nPlease remove the `isPow2` checks from the `if (formatInfo.paletted)` block of the `ValidCompressedImageSize` function.",
+      "parentUuid": "d73a8f2e_f377ddc7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
