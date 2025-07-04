@@ -416,8 +416,6 @@ Shader::Shader(ShaderProgramManager *manager,
       mResourceManager(manager)
 {
     ASSERT(mImplementation);
-
-    mShaderHash = {0};
 }
 
 void Shader::onDestroy(const gl::Context *context)
@@ -701,7 +699,7 @@ void Shader::compile(const Context *context, angle::JobResultExpectancy resultEx
     Compiler *compiler = context->getCompiler();
     setShaderKey(context, options, compiler->getShaderOutputType(),
                  compiler->getBuiltInResources());
-    ASSERT(!mShaderHash.empty());
+    ASSERT(mShaderHash != egl::BlobCache::Key{});
     MemoryShaderCache *shaderCache = context->getMemoryShaderCache();
     if (shaderCache != nullptr)
     {
@@ -784,6 +782,7 @@ void Shader::resolveCompile(const Context *context)
             MemoryShaderCache *shaderCache = context->getMemoryShaderCache();
             if (shaderCache != nullptr)
             {
+                ASSERT(mShaderHash != egl::BlobCache::Key{});
                 // Save to the shader cache.
                 if (shaderCache->putShader(context, mShaderHash, this) != angle::Result::Continue)
                 {

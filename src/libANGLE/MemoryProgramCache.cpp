@@ -75,7 +75,7 @@ void MemoryProgramCache::ComputeHash(const Context *context,
         if (shader)
         {
             shaders.set(shaderType);
-            shader->writeShaderKey(&hashStream);
+            shader->writeShaderKey(hashStream);
         }
     }
 

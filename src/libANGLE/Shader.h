@@ -190,10 +190,10 @@ class Shader final : angle::NonCopyable, public LabeledObject
                           GLsizei length,
                           angle::JobResultExpectancy resultExpectancy);
 
-    void writeShaderKey(BinaryOutputStream *streamOut) const
+    void writeShaderKey(BinaryOutputStream &streamOut) const
     {
-        ASSERT(streamOut && !mShaderHash.empty());
-        streamOut->writeBytes(mShaderHash.data(), egl::BlobCache::kKeyLength);
+        ASSERT(mShaderHash != egl::BlobCache::Key{});
+        streamOut.writeBytes(mShaderHash.data(), egl::BlobCache::kKeyLength);
         return;
     }
 
@@ -229,7 +229,7 @@ class Shader final : angle::NonCopyable, public LabeledObject
     // We keep a reference to the translator in order to defer compiles while preserving settings.
     BindingPointer<Compiler> mBoundCompiler;
     SharedCompileJob mCompileJob;
-    egl::BlobCache::Key mShaderHash;
+    egl::BlobCache::Key mShaderHash{};
 
     ShaderProgramManager *mResourceManager;
 };
