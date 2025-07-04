@@ -94,6 +94,30 @@
       },
       "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9af9cd8_59e2cdc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-07-04T09:09:30Z",
+      "side": 1,
+      "message": "Currently dEQP-GLES2.functional.negative_api.texture.generatemipmap_zero_level_array_compressed fails. The CTS test calls \nglCompressedTexImage2D(GL_TEXTURE_2D, 0, compressedFormats[0], 0, 0, 0, 0, 0)\nimageSize is 0, and data is null. This should be accepted, but in ValidateCompressedTexImage2D, expectedImageSize is not 0 for paletted formats. I think the calculation for paletted image size is wrong.",
+      "parentUuid": "280c9bf0_8c48ed4c",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
