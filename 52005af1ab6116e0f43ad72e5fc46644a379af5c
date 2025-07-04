@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74374cbb_3810e453",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-07-04T18:34:02Z",
+      "side": 1,
+      "message": "Rolled successfully, thanks for fixing!\nhttps://skia-review.googlesource.com/c/skia/+/1015942",
+      "revId": "52005af1ab6116e0f43ad72e5fc46644a379af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
