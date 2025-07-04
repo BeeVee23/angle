@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7ee2b6_03404668",
+        "filename": "src/tests/gl_tests/gles1/PalettedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-04T10:07:28Z",
+      "side": 1,
+      "message": "According to the spec, this command should generate `INVALID_VALUE`. Paletted mip levels are not currently implemented in ANGLE so let\u0027s remove this part for now to not block other changes.",
+      "revId": "1aa88d048ab5d8364d1a28f8bfcbb45937fbec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

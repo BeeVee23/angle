@@ -118,6 +118,30 @@
       },
       "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527ac57f_83b2c43a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-04T10:07:28Z",
+      "side": 1,
+      "message": "\u003e This should be accepted\n\nLet\u0027s hold off this CL for a bit. This case should be resolved upstream first.\n\nFrom the main spec:\n\u003e - An `INVALID_VALUE` error is generated if the _imageSize_ parameter is not consistent with the format, dimensions, and contents of the compressed image.\n\u003e - If the _data_ argument of **CompressedTexImage2D** is `NULL`, and the pixel unpack buffer object is zero, a texture image with unspecified image contents is created, just as when a `NULL` pointer is passed to **TexImage2D**.\n\nFrom the paletted extension:\n\u003e - The size of palette is given by palette format and bits / texel.\n\u003e - The palette data followed by all necessary mip levels are passed in _data_ parameter of **CompressedTexImage2D**.\n\nThese statements combined may imply that _imageSize_ should be non-zero for paletted textures even when the dimensions are zeros.",
+      "parentUuid": "a9af9cd8_59e2cdc1",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
