@@ -16,6 +16,23 @@
       "message": "Probably worth adding a similar `if (srcXAxisPitch \u003d\u003d 4 \u0026\u0026 destXAxisPitch \u003d\u003d 4)`. RGBA-\u003eRGBA read is probably very common, and I imagine read is most commonly packed. You could then even add another case for Y axis pitch being packed. In the latter case, you could `memcpy` the whole thing. In the former case, you could `memcpy` line by line.",
       "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6dbca6_e093f8bc",
+        "filename": "src/libANGLE/renderer/gen_angle_format_table.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-05T07:46:50Z",
+      "side": 1,
+      "message": "Does sRGB readback not need colorspace conversion?",
+      "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
