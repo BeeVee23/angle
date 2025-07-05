@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8fac3f_0c122119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-05T22:30:50Z",
+      "side": 1,
+      "message": "LGTM in theory, but some test failures to resolve first",
+      "revId": "f504f703ea481753c2f9d029919090d2536e61ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1759eb3_f1bf7c93",
+        "filename": "src/libANGLE/Shader.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-05T22:30:50Z",
+      "side": 1,
+      "message": "super nit: we usually use `*` for output and `const \u0026` for input.",
+      "revId": "f504f703ea481753c2f9d029919090d2536e61ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
