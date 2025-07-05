@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92a8a45_072566b3",
+        "filename": "src/image_util/copyimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-05T07:43:10Z",
+      "side": 1,
+      "message": "Probably worth adding a similar `if (srcXAxisPitch \u003d\u003d 4 \u0026\u0026 destXAxisPitch \u003d\u003d 4)`. RGBA-\u003eRGBA read is probably very common, and I imagine read is most commonly packed. You could then even add another case for Y axis pitch being packed. In the latter case, you could `memcpy` the whole thing. In the former case, you could `memcpy` line by line.",
+      "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
