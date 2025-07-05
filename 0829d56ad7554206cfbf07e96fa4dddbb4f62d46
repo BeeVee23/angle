@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210bf21a_c7392a91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-07-05T02:25:57Z",
+      "side": 1,
+      "message": "As I explained the comment[1] in https://crrev.com/c/6657618, EnsureLoopForwardProgressTest likely requires to enable `angle_enable_essl`. But iOS port doesn\u0027t enable it. As a result, EnsureLoopForwardProgressTest cannot run on iOS. Despite this, it is currently included in angle_unittests_msl_sources, which is tested on iOS. Since other tests using SH_ESSL_OUTPUT are located in angle_unittests_compiler_tests_sources, So, IMHO, we need to move EnsureLoopForwardProgressTest there as well. wdyt?\n\n[1] https://chromium-review.googlesource.com/c/chromium/src/+/6657618/comments/c76f4e18_997935ad",
+      "revId": "0829d56ad7554206cfbf07e96fa4dddbb4f62d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
