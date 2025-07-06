@@ -5925,7 +5925,7 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 {
                     updateUniformBufferBlocksOffset();
                 }
-                else
+                else if (programExecutable->getActiveUniformBufferBlocks().any())
                 {
                     ANGLE_TRY(invalidateCurrentShaderUniformBuffers());
                 }
@@ -6440,22 +6440,19 @@ angle::Result ContextVk::invalidateCurrentShaderUniformBuffers()
 {
     const gl::ProgramExecutable *executable = mState.getProgramExecutable();
     ASSERT(executable);
+    ASSERT(executable->hasUniformBuffers() && executable->getActiveUniformBufferBlocks().any());
 
-    if (executable->hasUniformBuffers())
+    if (executable->hasLinkedShaderStage(gl::ShaderType::Compute))
     {
-        if (executable->hasLinkedShaderStage(gl::ShaderType::Compute))
-        {
-            mComputeDirtyBits |= kUniformBuffersAndDescSetDirtyBits;
-        }
-        else
-        {
-            mGraphicsDirtyBits |= kUniformBuffersAndDescSetDirtyBits;
-        }
-
-        // Take care of read-after-write hazards that require implicit synchronization.
-        ANGLE_TRY(endRenderPassIfUniformBufferReadAfterTransformFeedbackWrite());
+        mComputeDirtyBits |= kUniformBuffersAndDescSetDirtyBits;
     }
-    return angle::Result::Continue;
+    else
+    {
+        mGraphicsDirtyBits |= kUniformBuffersAndDescSetDirtyBits;
+    }
+
+    // Take care of read-after-write hazards that require implicit synchronization.
+    return endRenderPassIfUniformBufferReadAfterTransformFeedbackWrite();
 }
 
 void ContextVk::updateUniformBuffersWithSharedCacheKey(
