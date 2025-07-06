@@ -5915,19 +5915,27 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 break;
             case gl::state::DIRTY_BIT_UNIFORM_BUFFER_BINDINGS:
             {
-                constexpr gl::BufferDirtyTypeBitMask kOnlyOffsetDirtyMask{
-                    gl::BufferDirtyType::Offset};
-                const gl::BufferDirtyTypeBitMask currentDirtyTypeMask =
-                    glState.getAndResetUniformBufferBlocksDirtyTypeMask();
                 ASSERT(programExecutable);
-                if (vk::GetImpl(programExecutable)->usesDynamicUniformBufferDescriptors() &&
-                    currentDirtyTypeMask == kOnlyOffsetDirtyMask)
+                if (programExecutable->getActiveUniformBufferBlocks().any())
                 {
-                    updateUniformBufferBlocksOffset();
+                    constexpr gl::BufferDirtyTypeBitMask kOnlyOffsetDirtyMask{
+                        gl::BufferDirtyType::Offset};
+                    const gl::BufferDirtyTypeBitMask currentDirtyTypeMask =
+                        glState.getAndResetUniformBufferBlocksDirtyTypeMask();
+                    if (vk::GetImpl(programExecutable)->usesDynamicUniformBufferDescriptors() &&
+                        currentDirtyTypeMask == kOnlyOffsetDirtyMask)
+                    {
+                        updateUniformBufferBlocksOffset();
+                    }
+                    else
+                    {
+                        ANGLE_TRY(invalidateCurrentShaderUniformBuffers());
+                    }
                 }
                 else
                 {
-                    ANGLE_TRY(invalidateCurrentShaderUniformBuffers());
+                    // Current program has no active uniforms, reset dirty bits
+                    glState.getAndResetDirtyUniformBlocks();
                 }
                 break;
             }
@@ -6440,22 +6448,20 @@ angle::Result ContextVk::invalidateCurrentShaderUniformBuffers()
 {
     const gl::ProgramExecutable *executable = mState.getProgramExecutable();
     ASSERT(executable);
+    ASSERT(executable->hasUniformBuffers());
+    ASSERT(executable->getActiveUniformBufferBlocks().any());
 
-    if (executable->hasUniformBuffers())
+    if (executable->hasLinkedShaderStage(gl::ShaderType::Compute))
     {
-        if (executable->hasLinkedShaderStage(gl::ShaderType::Compute))
-        {
-            mComputeDirtyBits |= kUniformBuffersAndDescSetDirtyBits;
-        }
-        else
-        {
-            mGraphicsDirtyBits |= kUniformBuffersAndDescSetDirtyBits;
-        }
-
-        // Take care of read-after-write hazards that require implicit synchronization.
-        ANGLE_TRY(endRenderPassIfUniformBufferReadAfterTransformFeedbackWrite());
+        mComputeDirtyBits |= kUniformBuffersAndDescSetDirtyBits;
     }
-    return angle::Result::Continue;
+    else
+    {
+        mGraphicsDirtyBits |= kUniformBuffersAndDescSetDirtyBits;
+    }
+
+    // Take care of read-after-write hazards that require implicit synchronization.
+    return endRenderPassIfUniformBufferReadAfterTransformFeedbackWrite();
 }
 
 void ContextVk::updateUniformBuffersWithSharedCacheKey(
