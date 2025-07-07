@@ -678,7 +678,8 @@ bool ProgramPipeline::linkVaryings()
                 getShaderProgramExecutable(previousShaderType);
             ASSERT(previousExecutable);
 
-            if (!LinkValidateShaderInterfaceMatching(
+            if ((previousExecutable != programExecutable) &&
+                !LinkValidateShaderInterfaceMatchingPPO(
                     previousExecutable->getLinkedOutputVaryings(previousShaderType),
                     programExecutable->getLinkedInputVaryings(shaderType), previousShaderType,
                     shaderType, previousExecutable->getLinkedShaderVersion(previousShaderType),

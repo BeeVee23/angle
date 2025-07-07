@@ -357,14 +357,26 @@ using InterfaceBlockMap    = std::map<std::string, ShaderInterfaceBlock>;
 bool LinkValidateProgramGlobalNames(InfoLog &infoLog,
                                     const ProgramExecutable &executable,
                                     const LinkingVariables &linkingVariables);
-bool LinkValidateShaderInterfaceMatching(const std::vector<sh::ShaderVariable> &outputVaryings,
-                                         const std::vector<sh::ShaderVariable> &inputVaryings,
-                                         ShaderType frontShaderType,
-                                         ShaderType backShaderType,
-                                         int frontShaderVersion,
-                                         int backShaderVersion,
-                                         bool isSeparable,
-                                         InfoLog &infoLog);
+// Shader interface matching check for program pipeline object, used in
+// ProgramPipeline::linkVaryings. For glBeginTransformFeedback, or glDraw*
+bool LinkValidateShaderInterfaceMatchingPPO(const std::vector<sh::ShaderVariable> &outputVaryings,
+                                            const std::vector<sh::ShaderVariable> &inputVaryings,
+                                            ShaderType frontShaderType,
+                                            ShaderType backShaderType,
+                                            int frontShaderVersion,
+                                            int backShaderVersion,
+                                            bool isSeparable,
+                                            InfoLog &infoLog);
+// Shader interface matching check for program, used in Program::linkVaryings for glLinkProgram
+bool LinkValidateShaderInterfaceMatchingProgram(
+    const std::vector<sh::ShaderVariable> &outputVaryings,
+    const std::vector<sh::ShaderVariable> &inputVaryings,
+    ShaderType frontShaderType,
+    ShaderType backShaderType,
+    int frontShaderVersion,
+    int backShaderVersion,
+    bool isSeparable,
+    InfoLog &infoLog);
 bool LinkValidateBuiltInVaryingsInvariant(const std::vector<sh::ShaderVariable> &vertexVaryings,
                                           const std::vector<sh::ShaderVariable> &fragmentVaryings,
                                           int vertexShaderVersion,

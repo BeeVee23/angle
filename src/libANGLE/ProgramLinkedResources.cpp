@@ -1889,14 +1889,14 @@ bool LinkValidateProgramGlobalNames(InfoLog &infoLog,
 }
 
 // [OpenGL ES 3.2] Chapter 7.4.1 "Shader Interface Matching"
-bool LinkValidateShaderInterfaceMatching(const std::vector<sh::ShaderVariable> &outputVaryings,
-                                         const std::vector<sh::ShaderVariable> &inputVaryings,
-                                         ShaderType frontShaderType,
-                                         ShaderType backShaderType,
-                                         int frontShaderVersion,
-                                         int backShaderVersion,
-                                         bool isSeparable,
-                                         gl::InfoLog &infoLog)
+bool LinkValidateShaderInterfaceMatchingPPO(const std::vector<sh::ShaderVariable> &outputVaryings,
+                                            const std::vector<sh::ShaderVariable> &inputVaryings,
+                                            ShaderType frontShaderType,
+                                            ShaderType backShaderType,
+                                            int frontShaderVersion,
+                                            int backShaderVersion,
+                                            bool isSeparable,
+                                            gl::InfoLog &infoLog)
 {
     ASSERT(frontShaderVersion == backShaderVersion);
 
@@ -1921,6 +1921,54 @@ bool LinkValidateShaderInterfaceMatching(const std::vector<sh::ShaderVariable> &
                 << GetShaderTypeString(backShaderType);
         return false;
     }
+
+    // All inputs must match all outputs
+    for (const sh::ShaderVariable *input : filteredInputVaryings)
+    {
+        bool match = false;
+        for (const sh::ShaderVariable *output : filteredOutputVaryings)
+        {
+            if (DoShaderVariablesMatch(frontShaderVersion, frontShaderType, backShaderType, *input,
+                                       *output, isSeparable, infoLog))
+            {
+                match = true;
+                break;
+            }
+        }
+
+        // We permit unmatched, unreferenced varyings. Note that this specifically depends on
+        // whether the input is statically used - a statically used input should fail this test even
+        // if it is not active. GLSL ES 3.00.6 section 4.3.10.
+        if (!match && input->staticUse)
+        {
+            const std::string &name =
+                input->isShaderIOBlock ? input->structOrBlockName : input->name;
+            infoLog << GetShaderTypeString(backShaderType) << " varying " << name
+                    << " does not match any " << GetShaderTypeString(frontShaderType) << " varying";
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool LinkValidateShaderInterfaceMatchingProgram(
+    const std::vector<sh::ShaderVariable> &outputVaryings,
+    const std::vector<sh::ShaderVariable> &inputVaryings,
+    ShaderType frontShaderType,
+    ShaderType backShaderType,
+    int frontShaderVersion,
+    int backShaderVersion,
+    bool isSeparable,
+    gl::InfoLog &infoLog)
+{
+    ASSERT(frontShaderVersion == backShaderVersion);
+
+    std::vector<const sh::ShaderVariable *> filteredInputVaryings;
+    std::vector<const sh::ShaderVariable *> filteredOutputVaryings;
+
+    GetFilteredVaryings(inputVaryings, &filteredInputVaryings);
+    GetFilteredVaryings(outputVaryings, &filteredOutputVaryings);
 
     // All inputs must match all outputs
     for (const sh::ShaderVariable *input : filteredInputVaryings)

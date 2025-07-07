@@ -1931,7 +1931,7 @@ bool Program::linkVaryings()
                 mState.mAttachedShaders[previousShaderType];
             const std::vector<sh::ShaderVariable> &outputVaryings = previousShader->outputVaryings;
 
-            if (!LinkValidateShaderInterfaceMatching(
+            if (!LinkValidateShaderInterfaceMatchingProgram(
                     outputVaryings, currentShader->inputVaryings, previousShaderType,
                     currentShader->shaderType, previousShader->shaderVersion,
                     currentShader->shaderVersion, isSeparable(), mState.mInfoLog))
