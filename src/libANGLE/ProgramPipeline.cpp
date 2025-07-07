@@ -678,13 +678,22 @@ bool ProgramPipeline::linkVaryings()
                 getShaderProgramExecutable(previousShaderType);
             ASSERT(previousExecutable);
 
-            if (!LinkValidateShaderInterfaceMatching(
-                    previousExecutable->getLinkedOutputVaryings(previousShaderType),
-                    programExecutable->getLinkedInputVaryings(shaderType), previousShaderType,
-                    shaderType, previousExecutable->getLinkedShaderVersion(previousShaderType),
-                    programExecutable->getLinkedShaderVersion(shaderType), true, mState.mInfoLog))
+            if (previousExecutable != programExecutable)
             {
-                return false;
+                if (!LinkValidateInOutNumberMatching(
+                        previousExecutable->getLinkedOutputVaryings(previousShaderType),
+                        programExecutable->getLinkedInputVaryings(shaderType), previousShaderType,
+                        shaderType, previousExecutable->getLinkedShaderVersion(previousShaderType),
+                        programExecutable->getLinkedShaderVersion(shaderType), mState.mInfoLog) ||
+                    !LinkValidateShaderInterfaceMatching(
+                        previousExecutable->getLinkedOutputVaryings(previousShaderType),
+                        programExecutable->getLinkedInputVaryings(shaderType), previousShaderType,
+                        shaderType, previousExecutable->getLinkedShaderVersion(previousShaderType),
+                        programExecutable->getLinkedShaderVersion(shaderType), true,
+                        mState.mInfoLog))
+                {
+                    return false;
+                }
             }
         }
         previousShaderType = shaderType;
