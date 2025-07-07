@@ -4862,6 +4862,29 @@ TEST_P(FramebufferTest_ES31, BindTexturesOfDifferentCreateFlagsToFBOAndDraw)
     EXPECT_PIXEL_RECT_EQ(0, 0, kSize, kSize, GLColor::green);
 }
 
+// Test clearing a framebuffer attachment bound to an RGB10A2 texture.
+TEST_P(FramebufferTest_ES31, ClearBufferRGB10A2)
+{
+    GLFramebuffer fbo;
+    GLTexture colorTexture;
+
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glBindTexture(GL_TEXTURE_2D, colorTexture);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGB10_A2, 4, 4);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTexture, 0);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    // For the 2-bit alpha value, the fraction 1/6 is exactly between 0b00 and 0b01 (i.e., between 0
+    // and 1/3, which maps to 85 using 8-bit representation).
+    constexpr GLfloat kClearAlpha    = 1.0 / 6.0;
+    constexpr GLfloat kClearColor[4] = {1.0f, 1.0f, 1.0f, kClearAlpha};
+    constexpr GLubyte kExpectedAlpha = 0;
+
+    glClearBufferfv(GL_COLOR, 0, kClearColor);
+    // TODO: Some platforms expect alpha=85 after clear.
+    EXPECT_PIXEL_RECT_EQ(0, 0, 4, 4, GLColor(255, 255, 255, kExpectedAlpha));
+}
+
 // Test binding two textures with different usage flags to an FBO and drawing to it.
 TEST_P(FramebufferTest_ES31, BindTexturesOfDifferentUsageFlagsToFBOAndDraw)
 {
