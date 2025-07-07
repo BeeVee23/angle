@@ -142,6 +142,30 @@
       },
       "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d484d2_24238161",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-07-07T06:40:50Z",
+      "side": 1,
+      "message": "OK, so paletted formats are a special case. Could we remove them from the GL_COMPRESSED_TEXTURE_FORMATS? See the change in src/libANGLE/Context.cpp",
+      "parentUuid": "527ac57f_83b2c43a",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
