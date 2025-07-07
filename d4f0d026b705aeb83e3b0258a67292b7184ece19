@@ -262,6 +262,30 @@
       },
       "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b5537ce_d8504668",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-07T08:19:22Z",
+      "side": 1,
+      "message": "**CompressedTexImage\\*** commands first allocate texture memory based on internal format, dimensions, and image size, and then upload texture contents.\n\nWhen `data` is NULL, the upload step is skipped but the allocation still happens based on the aforementioned parameters.\n\nAs currently specified, `imageSize` validation does not depend on the `data` pointer.",
+      "parentUuid": "0dd52d43_e7018333",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
