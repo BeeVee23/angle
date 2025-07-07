@@ -310,6 +310,30 @@
       },
       "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f20662_ce07ef3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-07T10:41:24Z",
+      "side": 1,
+      "message": "Whether zero `imageSize` is ever valid for paletted formats should first be defined in the specification. Once that\u0027s resolved, either validation or dEQP will have to be adjusted.\n\n\u003e Maybe the test should not choose the paletted format.\n\nThe test should iterate over _all_ available compressed formats for proper coverage instead of picking only the first one.",
+      "parentUuid": "0037f466_6a84a69d",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
