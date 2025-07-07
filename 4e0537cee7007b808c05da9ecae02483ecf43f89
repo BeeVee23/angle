@@ -46,6 +46,30 @@
       },
       "revId": "4e0537cee7007b808c05da9ecae02483ecf43f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40843834_5ac31b7a",
+        "filename": "util/util_gl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-07-07T15:30:11Z",
+      "side": 1,
+      "message": "Sorry, I was OoO and just saw this. Thanks for fixing it.\n\nCan/Should this builder be promoted to presubmit to catch failures like this sooner?",
+      "parentUuid": "3678fdd2_7de20906",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "4e0537cee7007b808c05da9ecae02483ecf43f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
