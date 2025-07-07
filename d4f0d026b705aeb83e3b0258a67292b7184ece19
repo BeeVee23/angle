@@ -214,6 +214,30 @@
       },
       "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36024875_be7a7859",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-07T07:24:57Z",
+      "side": 1,
+      "message": "The first step is to clarify the spec regarding valid `imageSize` values for palette formats when any dimension is zero. This will take a few days.\n\nIf 0 is valid in such cases, we\u0027ll adjust ANGLE validation. If not, we\u0027ll adjust the dEQP.",
+      "parentUuid": "7d508a29_68b109ee",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
