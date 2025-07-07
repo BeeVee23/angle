@@ -238,6 +238,30 @@
       },
       "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd52d43_e7018333",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-07-07T08:01:43Z",
+      "side": 1,
+      "message": "I think it\u0027s not about dimensions. Because the data passed in is NULL, calculating the required image size is meaningless. We should only calculate the image size and compare it with imageSize value only when data is not NULL.",
+      "parentUuid": "36024875_be7a7859",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
