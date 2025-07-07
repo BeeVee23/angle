@@ -214,6 +214,30 @@
       },
       "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e06fbb5_35dcaa62",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-07T19:37:42Z",
+      "side": 1,
+      "message": "Thank you for the update!\n\nIndeed, it seems that the default texture can also be used. However, it looks like that the error no longer appears in the latest patchset. The new failure was unrelated to this change.",
+      "parentUuid": "538519e7_489d249c",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "81b35ed3c22736663e504541e6a748856f6240cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
