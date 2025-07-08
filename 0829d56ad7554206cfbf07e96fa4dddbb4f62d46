@@ -70,6 +70,24 @@
       "parentUuid": "af49b919_3ad08ddf",
       "revId": "0829d56ad7554206cfbf07e96fa4dddbb4f62d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b842287_df6572da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128437
+      },
+      "writtenOn": "2025-07-08T21:21:31Z",
+      "side": 1,
+      "message": "It seems there are some basic tests for the same workaround in `MSLOutput_test.cpp` and the ones here presumably use ESSL/GLSL since it\u0027s only meant to test the transform rather than the entire conversion to MSL - there are more moving pieces in the full MSL conversion pipeline so the tests would be brittle if they used MSL. I think moving this test to the GLSL tests target is the right solution rather than converting all of these to MSL. Kimmo, do you agree with that assessment?",
+      "parentUuid": "59ad5baa_2300efb8",
+      "revId": "0829d56ad7554206cfbf07e96fa4dddbb4f62d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
