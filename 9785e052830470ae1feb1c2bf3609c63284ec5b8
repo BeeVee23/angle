@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9562a7d4_487dc250",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-08T05:37:09Z",
+      "side": 1,
+      "message": "`isSeparable` is true, so can be removed from this function",
+      "range": {
+        "startLine": 1910,
+        "startChar": 8,
+        "endLine": 1910,
+        "endChar": 19
+      },
+      "revId": "9785e052830470ae1feb1c2bf3609c63284ec5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b1f74aa_fd09107c",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-08T05:37:09Z",
+      "side": 1,
+      "message": "Is this still correct? I thought the idea was that even if a program is separable, the stages within the program are ok not to match.",
+      "range": {
+        "startLine": 1980,
+        "startChar": 48,
+        "endLine": 1980,
+        "endChar": 59
+      },
+      "revId": "9785e052830470ae1feb1c2bf3609c63284ec5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ca8ca80_dee7b4dc",
         "filename": "src/libANGLE/ProgramLinkedResources.cpp",
         "patchSetId": 1
