@@ -52,6 +52,24 @@
       "parentUuid": "17160955_c70c618b",
       "revId": "0829d56ad7554206cfbf07e96fa4dddbb4f62d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ad5baa_2300efb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-08T19:41:35Z",
+      "side": 1,
+      "message": "Well I guess not just that, if you look at the tests the expect to get GLSL output. So if we change the output to MSL, the expectation should also be changed to MSL. You can log the output locally, and copy-paste it to the expectations strings in the test file. The reviewers (like @kkinnunen@apple.com) could verify that the MSL is reasonable.",
+      "parentUuid": "af49b919_3ad08ddf",
+      "revId": "0829d56ad7554206cfbf07e96fa4dddbb4f62d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
