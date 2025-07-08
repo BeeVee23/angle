@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01efd942_92503b2d",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-08T06:19:26Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right, storage buffers (including atomic counter buffers) could also have dynamic offset",
+      "range": {
+        "startLine": 2092,
+        "startChar": 83,
+        "endLine": 2092,
+        "endChar": 93
+      },
+      "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe7f1a29_3adc4b23",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-08T06:19:26Z",
+      "side": 1,
+      "message": "The test is failing on two platforms, I\u0027m a little worried ANGLE may have an actual bug, descriptor sets were there from the beginning and it\u0027s surprising to see bugs in what I presume is not a very complicated test.\n\nHave you checked in RenderDoc or something that what ANGLE does is actually correct? Maybe a synchronization bug?",
+      "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9007615_9d47f9eb",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-08T06:19:26Z",
+      "side": 0,
+      "message": "The other backends are not affected by this change?\n\nFYI @geofflang@chromium.org",
+      "revId": "af22004dbc6415bd29233f8a5e22f3fe3baeb785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
