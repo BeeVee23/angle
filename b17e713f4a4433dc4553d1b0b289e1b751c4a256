@@ -22,6 +22,30 @@
       },
       "revId": "b17e713f4a4433dc4553d1b0b289e1b751c4a256",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddda95c4_e6be533e",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-07-08T06:49:08Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "5dde5b4c_2af397bc",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 5
+      },
+      "revId": "b17e713f4a4433dc4553d1b0b289e1b751c4a256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
