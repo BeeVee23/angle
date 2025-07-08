@@ -358,6 +358,30 @@
       },
       "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ed47d0_495a11a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-08T10:23:53Z",
+      "side": 1,
+      "message": "The OpenGL working group is aware of this issue and will provide some guidance soon.\n\n\u003e For the condition that not defined in the spec, I think ANGLE can have its own way of implementation.\n\nAll ambiguous conditions must be addressed in specs first. ANGLE can have implementation-specific behavior only when the spec explicitly says that something is undefined.",
+      "parentUuid": "29881459_24aa6e64",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
