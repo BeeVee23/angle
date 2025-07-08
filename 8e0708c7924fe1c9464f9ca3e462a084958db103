@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5735a5_e80afb1a",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-08T19:45:22Z",
+      "side": 1,
+      "message": "Eep",
+      "parentUuid": "aa5271d0_20651124",
+      "range": {
+        "startLine": 2092,
+        "startChar": 83,
+        "endLine": 2092,
+        "endChar": 93
+      },
+      "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe7f1a29_3adc4b23",
@@ -115,6 +139,24 @@
       "side": 1,
       "message": "looks like `DrawThenUpdateUBOThenDrawThenDrawIndexed` is already skipped on linux intel -\u003e https://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/tests/angle_end2end_tests_expectations.txt;l\u003d199",
       "parentUuid": "0bddd3c1_49efdb9c",
+      "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae261119_0a71ec26",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-08T19:45:22Z",
+      "side": 1,
+      "message": "Hmm yeah could be a test bug too. I\u0027m going to resolve this, but please do take a look to see if you can figure out the cause if you can.",
+      "parentUuid": "7f7c8c5d_93dbaf60",
       "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
