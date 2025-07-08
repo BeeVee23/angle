@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca8ca80_dee7b4dc",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-08T05:34:53Z",
+      "side": 1,
+      "message": "Lots of duplication between the two variants, could you please refactor?",
+      "range": {
+        "startLine": 1973,
+        "startChar": 0,
+        "endLine": 1999,
+        "endChar": 0
+      },
+      "revId": "9785e052830470ae1feb1c2bf3609c63284ec5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
