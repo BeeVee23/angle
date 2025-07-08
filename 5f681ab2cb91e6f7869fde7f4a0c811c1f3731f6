@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500f8713_079adbde",
+        "filename": "src/tests/gl_tests/ComputeShaderTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3260,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-07-08T23:42:01Z",
+      "side": 1,
+      "message": "Can you add a comment here saying that \"this happens if the system EGL doesn\u0027t support EGL_ANGLE_create_context_backwards_compatible extension\"?",
+      "revId": "5f681ab2cb91e6f7869fde7f4a0c811c1f3731f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
