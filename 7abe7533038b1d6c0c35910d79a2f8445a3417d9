@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef88740c_87dc136f",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5927,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-08T22:03:51Z",
+      "side": 1,
+      "message": "This block can now moved inside `if (programExecutable-\u003egetActiveUniformBufferBlocks().any()){}`, right.",
+      "range": {
+        "startLine": 5923,
+        "startChar": 16,
+        "endLine": 5927,
+        "endChar": 17
+      },
+      "revId": "7abe7533038b1d6c0c35910d79a2f8445a3417d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45a63ac_e4cfadd9",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6448,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-08T22:03:51Z",
+      "side": 1,
+      "message": "Suggest break ASSERT into two lines so that if it hit you know exactly what\u0027s failing assertion.",
+      "range": {
+        "startLine": 6448,
+        "startChar": 0,
+        "endLine": 6448,
+        "endChar": 96
+      },
+      "revId": "7abe7533038b1d6c0c35910d79a2f8445a3417d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
