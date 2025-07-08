@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed27d07d_d72d5848",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5927,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-08T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef88740c_87dc136f",
+      "range": {
+        "startLine": 5923,
+        "startChar": 16,
+        "endLine": 5927,
+        "endChar": 17
+      },
+      "revId": "7abe7533038b1d6c0c35910d79a2f8445a3417d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f45a63ac_e4cfadd9",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-08T22:03:51Z",
       "side": 1,
       "message": "Suggest break ASSERT into two lines so that if it hit you know exactly what\u0027s failing assertion.",
+      "range": {
+        "startLine": 6448,
+        "startChar": 0,
+        "endLine": 6448,
+        "endChar": 96
+      },
+      "revId": "7abe7533038b1d6c0c35910d79a2f8445a3417d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a30786_9903c1bf",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6448,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-08T22:21:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f45a63ac_e4cfadd9",
       "range": {
         "startLine": 6448,
         "startChar": 0,
