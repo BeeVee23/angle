@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bdcbe18_6222659b",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-08T22:47:33Z",
+      "side": 1,
+      "message": "Oof, this does look like a bug",
+      "range": {
+        "startLine": 893,
+        "startChar": 36,
+        "endLine": 893,
+        "endChar": 61
+      },
+      "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
