@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa5271d0_20651124",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-08T12:06:20Z",
+      "side": 1,
+      "message": "not with current code -\n\nstorage buffers -\u003e https://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/libANGLE/renderer/vulkan/ProgramExecutableVk.h;l\u003d253\n\natomic counters -\u003e https://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/libANGLE/renderer/vulkan/ProgramExecutableVk.h;l\u003d257",
+      "parentUuid": "01efd942_92503b2d",
+      "range": {
+        "startLine": 2092,
+        "startChar": 83,
+        "endLine": 2092,
+        "endChar": 93
+      },
+      "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe7f1a29_3adc4b23",
         "filename": "src/tests/angle_end2end_tests_expectations.txt",
         "patchSetId": 5
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-08T06:19:26Z",
       "side": 1,
       "message": "The test is failing on two platforms, I\u0027m a little worried ANGLE may have an actual bug, descriptor sets were there from the beginning and it\u0027s surprising to see bugs in what I presume is not a very complicated test.\n\nHave you checked in RenderDoc or something that what ANGLE does is actually correct? Maybe a synchronization bug?",
+      "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf38f545_656af439",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-08T12:06:20Z",
+      "side": 1,
+      "message": "\u003e I\u0027m a little worried ANGLE may have an actual bug\n\nthe same tests that fail on win + intel pass on -\n1. linux + intel\n2. win + amd \n3. win + nvidia\n4. win + swiftshader\n\n\u003e Have you checked in RenderDoc or something that what ANGLE does is actually correct?\n\ni dont have a pixel device nor an windows box with intel GPU so cant repro. I dont see any VVLs being generated during these tests so presumably the vulkan API sequence is fine.\n\ni can take a look at `BufferDataTestES3.CopyBufferSubDataSelfDependency` test to see if anything seems off",
+      "parentUuid": "fe7f1a29_3adc4b23",
       "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

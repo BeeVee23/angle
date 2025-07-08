@@ -16,6 +16,24 @@
       "message": "The other backends are not affected by this change?\n\nFYI @geofflang@chromium.org",
       "revId": "af22004dbc6415bd29233f8a5e22f3fe3baeb785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f4093f_8bff9199",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4083,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-08T12:06:20Z",
+      "side": 0,
+      "message": "vulkan backend is the only consumer of this dirty bit, why would other backends be affected by it?",
+      "parentUuid": "a9007615_9d47f9eb",
+      "revId": "af22004dbc6415bd29233f8a5e22f3fe3baeb785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
