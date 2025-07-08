@@ -81,6 +81,24 @@
       "parentUuid": "fe7f1a29_3adc4b23",
       "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bddd3c1_49efdb9c",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-08T12:13:14Z",
+      "side": 1,
+      "message": "issue might be with uniform buffer alignment since we are dealing with offsets, let me query `GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT` and see if that helps",
+      "parentUuid": "cf38f545_656af439",
+      "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
