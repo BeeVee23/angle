@@ -34,6 +34,24 @@
       "parentUuid": "210bf21a_c7392a91",
       "revId": "0829d56ad7554206cfbf07e96fa4dddbb4f62d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af49b919_3ad08ddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-07-08T09:56:16Z",
+      "side": 1,
+      "message": "If you mean to change the output from `SH_ESSL_OUTPUT` to `SH_MSL_METAL_OUTPUT`, it looks like the tests fail to pass on Mac.\n\n```\n[ RUN      ] EnsureLoopForwardProgressTest.FiniteFors\n../../third_party/angle/src/tests/test_utils/compiler_test.cpp:351: Failure\nExpected: (mOutputCode.end()) !\u003d (code), actual: 8-byte object \u003cC8-70 10-41 01-00 00-00\u003e vs 8-byte object \u003cC8-70 10-41 01-00 00-00\u003e\nStack trace:\n0   angle_unittests                     0x00000001027cfd9c sh::MatchOutputCodeTest::outputCode(ShShaderOutput) const + 260\n1   angle_unittests                     0x0000000102939688 (anonymous namespace)::EnsureLoopForwardProgressTest_FiniteFors_Test::TestBody() + 676\n\n../../third_party/angle/src/tests/compiler_tests/EnsureLoopForwardProgress_test.cpp:127: Failure\nValue of: output\nExpected: has substring \"void main(){\"\n  Actual: \"\"\nStack trace:\n0   angle_unittests                     0x000000010293979c (anonymous namespace)::EnsureLoopForwardProgressTest_FiniteFors_Test::TestBody() + 952\n\n...\n\n../../third_party/angle/src/tests/test_utils/compiler_test.cpp:351: Failure\nExpected: (mOutputCode.end()) !\u003d (code), actual: 8-byte object \u003cC8-70 10-41 01-00 00-00\u003e vs 8-byte object \u003cC8-70 10-41 01-00 00-00\u003e\nStack trace:\n0   angle_unittests                     0x00000001027cfd9c sh::MatchOutputCodeTest::outputCode(ShShaderOutput) const + 260\n1   angle_unittests                     0x0000000102939688 (anonymous namespace)::EnsureLoopForwardProgressTest_FiniteFors_Test::TestBody() + 676\n\n../../third_party/angle/src/tests/compiler_tests/EnsureLoopForwardProgress_test.cpp:127: Failure\nValue of: output\nExpected: has substring \"void main(){\"\n  Actual: \"\"\nStack trace:\n0   angle_unittests                     0x000000010293979c (anonymous namespace)::EnsureLoopForwardProgressTest_FiniteFors_Test::TestBody() + 952\n\n[  FAILED  ] EnsureLoopForwardProgressTest.FiniteFors (5 ms)\n```",
+      "parentUuid": "17160955_c70c618b",
+      "revId": "0829d56ad7554206cfbf07e96fa4dddbb4f62d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
