@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1edfafa_72cceb2d",
+        "filename": "src/common/PoolAlloc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-08T05:24:26Z",
+      "side": 1,
+      "message": "nit: This is no longer a stack",
+      "range": {
+        "startLine": 139,
+        "startChar": 44,
+        "endLine": 139,
+        "endChar": 50
+      },
+      "revId": "5431f4cb9ef6a4f22043882521de77a474d8caee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
