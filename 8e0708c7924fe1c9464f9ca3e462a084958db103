@@ -159,6 +159,24 @@
       "parentUuid": "7f7c8c5d_93dbaf60",
       "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7abd137_55685939",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-08T19:55:27Z",
+      "side": 1,
+      "message": "testing out this speculative patch -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6714939\n\nif that works i will squash it into this change and remove the skips",
+      "parentUuid": "ae261119_0a71ec26",
+      "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
