@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534273f7_61aad1e9",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8741,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-08T19:27:39Z",
+      "side": 1,
+      "message": "The version check is not needed here because the extension requires ES 2.0.",
+      "revId": "2e9de3c7c68a688024608094671dc6098600979c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406a6422_0b956a4e",
+        "filename": "src/tests/gl_tests/MemorySizeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-08T19:27:39Z",
+      "side": 1,
+      "message": "This block could include a check for `GL_ANGLE_get_tex_level_parameter` and the test could use `glGetTexLevelParameterivANGLE` that is exposed on ES 2.0+ contexts with all backends.",
+      "revId": "2e9de3c7c68a688024608094671dc6098600979c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
