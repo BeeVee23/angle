@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3129a2a_ce1f5ad8",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-07-08T05:28:38Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "db647451_00b57022",
+      "range": {
+        "startLine": 149,
+        "startChar": 15,
+        "endLine": 149,
+        "endChar": 16
+      },
+      "revId": "0ca4b77f1087a3abc0e4c7f158a31b0d0cdf9c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adb68316_07785f9a",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-07T19:37:42Z",
       "side": 1,
       "message": "nit: `if (!needToUpdateVertexAttribArray \u0026\u0026 isTextureEnabled)`?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 29
+      },
+      "revId": "0ca4b77f1087a3abc0e4c7f158a31b0d0cdf9c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3578c1_74b3bf50",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-07-08T05:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adb68316_07785f9a",
       "range": {
         "startLine": 156,
         "startChar": 0,
