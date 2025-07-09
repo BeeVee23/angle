@@ -265,6 +265,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f188b0c_e3c90580",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-09T05:59:46Z",
+      "side": 1,
+      "message": "In that case, the behavior should not be a function of `isSeparable`:\n\n```suggestion\n                                       *output, false, infoLog))\n```",
+      "parentUuid": "a1436e1a_d5d3ef0c",
+      "range": {
+        "startLine": 1980,
+        "startChar": 48,
+        "endLine": 1980,
+        "endChar": 59
+      },
+      "revId": "9785e052830470ae1feb1c2bf3609c63284ec5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ca8ca80_dee7b4dc",
         "filename": "src/libANGLE/ProgramLinkedResources.cpp",
         "patchSetId": 1
