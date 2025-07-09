@@ -6547,7 +6547,8 @@ angle::Result ContextVk::onFramebufferChange(FramebufferVk *framebufferVk, gl::C
 
     // Ensure that the pipeline description is updated.
     if (mGraphicsPipelineDesc->getRasterizationSamples() !=
-        static_cast<uint32_t>(framebufferVk->getSamples()))
+        static_cast<uint32_t>(framebufferVk->getSamples()) &&
+        static_cast<uint32_t>(framebufferVk->getSamples()) > 0)
     {
         updateRasterizationSamples(framebufferVk->getSamples());
     }
