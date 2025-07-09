@@ -1332,6 +1332,9 @@ void Renderer::ensureCapsInitialized() const
     // GL_QCOM_shading_rate
     mNativeExtensions.shadingRateQCOM = mFeatures.supportsFragmentShadingRate.enabled;
 
+    // GL_EXT_fragment_shading_rate
+    mNativeExtensions.fragmentShadingRateEXT = mFeatures.supportsFragmentShadingRate.enabled;
+
     // GL_QCOM_framebuffer_foveated
     mNativeExtensions.framebufferFoveatedQCOM = mFeatures.supportsFoveatedRendering.enabled;
     // GL_QCOM_texture_foveated
@@ -1438,6 +1441,13 @@ void Renderer::ensureCapsInitialized() const
         mFeatures.supportsImageCompressionControl.enabled;
     mNativeExtensions.EGLImageStorageCompressionEXT =
         mFeatures.supportsImageCompressionControl.enabled;
+
+    if (mFeatures.supportsFragmentShadingRate.enabled)
+    {
+        mGLFragmentShadingRateProperties.fragmentShadingRateNonTrivialCombinersSupport =
+            static_cast<bool>(
+                mFragmentShadingRateProperties.fragmentShadingRateNonTrivialCombinerOps);
+    }
 
     // Log any missing extensions required for GLES 3.2.
     LogMissingExtensionsForGLES32(mNativeExtensions);

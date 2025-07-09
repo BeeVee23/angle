@@ -3103,6 +3103,14 @@ bool ValidateStateQuery(const Context *context,
             }
             break;
 
+        case GL_SHADING_RATE_EXT:
+            if (!context->getExtensions().fragmentShadingRateEXT)
+            {
+                ANGLE_VALIDATION_ERRORF(GL_INVALID_ENUM, kEnumNotSupported, pname);
+                return false;
+            }
+            break;
+
         default:
             break;
     }

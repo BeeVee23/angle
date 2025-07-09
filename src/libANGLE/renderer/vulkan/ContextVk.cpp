@@ -961,6 +961,8 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
     if (getFeatures().supportsFragmentShadingRate.enabled)
     {
         mDynamicStateDirtyBits.set(DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE);
+        // EXT_fragment_shading_rate
+        mDynamicStateDirtyBits.set(DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE_EXT);
     }
 
     mNewGraphicsCommandBufferDirtyBits |= mDynamicStateDirtyBits;
@@ -1053,6 +1055,8 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
         &ContextVk::handleDirtyGraphicsDynamicPrimitiveRestartEnable;
     mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE] =
         &ContextVk::handleDirtyGraphicsDynamicFragmentShadingRate;
+    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE_EXT] =
+        &ContextVk::handleDirtyGraphicsDynamicFragmentShadingRateExt;
 
     mComputeDirtyBitHandlers[DIRTY_BIT_MEMORY_BARRIER] =
         &ContextVk::handleDirtyComputeMemoryBarrier;
@@ -3390,6 +3394,70 @@ angle::Result ContextVk::handleDirtyGraphicsDynamicFragmentShadingRate(
     {
         shadingRateCombinerOp[1] = VK_FRAGMENT_SHADING_RATE_COMBINER_OP_REPLACE_KHR;
     }
+
+    ASSERT(hasActiveRenderPass());
+    mRenderPassCommandBuffer->setFragmentShadingRate(&fragmentSize, shadingRateCombinerOp);
+
+    return angle::Result::Continue;
+}
+
+angle::Result ContextVk::handleDirtyGraphicsDynamicFragmentShadingRateExt(
+    DirtyBits::Iterator *dirtyBitsIterator,
+    DirtyBits dirtyBitMask)
+{
+    gl::ShadingRateEXT shadingRateEXT = getState().getShadingRateEXT();
+
+    const bool shadingRateSupported = mRenderer->isShadingRateEXTSupported(shadingRateEXT);
+    ASSERT(shadingRateSupported);
+
+    VkExtent2D fragmentSize = {};
+
+    switch (shadingRateEXT)
+    {
+        case gl::ShadingRateEXT::_1x1:
+            fragmentSize.width  = 1;
+            fragmentSize.height = 1;
+            break;
+        case gl::ShadingRateEXT::_1x2:
+            fragmentSize.width  = 1;
+            fragmentSize.height = 2;
+            break;
+        case gl::ShadingRateEXT::_1x4:
+            fragmentSize.width  = 1;
+            fragmentSize.height = 4;
+            break;
+        case gl::ShadingRateEXT::_2x1:
+            fragmentSize.width  = 2;
+            fragmentSize.height = 1;
+            break;
+        case gl::ShadingRateEXT::_2x2:
+            fragmentSize.width  = 2;
+            fragmentSize.height = 2;
+            break;
+        case gl::ShadingRateEXT::_2x4:
+            fragmentSize.width  = 2;
+            fragmentSize.height = 4;
+            break;
+        case gl::ShadingRateEXT::_4x1:
+            fragmentSize.width  = 4;
+            fragmentSize.height = 1;
+            break;
+        case gl::ShadingRateEXT::_4x2:
+            fragmentSize.width  = 4;
+            fragmentSize.height = 2;
+            break;
+        case gl::ShadingRateEXT::_4x4:
+            fragmentSize.width  = 4;
+            fragmentSize.height = 4;
+            break;
+        default:
+            UNREACHABLE();
+            return angle::Result::Stop;
+    }
+
+    VkFragmentShadingRateCombinerOpKHR shadingRateCombinerOp[2] = {
+        VK_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_KHR,
+        VK_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_KHR};
 
     ASSERT(hasActiveRenderPass());
     mRenderPassCommandBuffer->setFragmentShadingRate(&fragmentSize, shadingRateCombinerOp);
@@ -6050,6 +6118,12 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                                 mGraphicsDirtyBits.set(DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE);
                             }
                             break;
+                        case gl::state::EXTENDED_DIRTY_BIT_SHADING_RATE_EXT:
+                            if (getFeatures().supportsFragmentShadingRate.enabled)
+                            {
+                                mGraphicsDirtyBits.set(DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE_EXT);
+                            }
+                            break;
                         case gl::state::EXTENDED_DIRTY_BIT_BLEND_ADVANCED_COHERENT:
                             break;
                         default:
@@ -6250,6 +6324,17 @@ void ContextVk::updateSurfaceRotationReadFramebuffer(const gl::State &glState,
 gl::Caps ContextVk::getNativeCaps() const
 {
     return mRenderer->getNativeCaps();
+}
+
+const angle::PackedEnumMap<gl::ShadingRateEXT, uint16_t> &
+ContextVk::getSupportedFragmentShadingRateEXTSampleCounts() const
+{
+    return mRenderer->getSupportedFragmentShadingRateEXTSampleCounts();
+}
+
+const gl::GLFragmentShadingRatePropertiesKHR &ContextVk::getFragmentShadingRateProperties() const
+{
+    return mRenderer->getFragmentShadingRateProperties();
 }
 
 const gl::TextureCapsMap &ContextVk::getNativeTextureCaps() const

@@ -108,4 +108,19 @@ const angle::PerfMonitorCounterGroups &ContextImpl::getPerfMonitorCounters()
     static angle::base::NoDestructor<angle::PerfMonitorCounterGroups> sCounters;
     return *sCounters;
 }
+
+const angle::PackedEnumMap<gl::ShadingRateEXT, uint16_t> &
+ContextImpl::getSupportedFragmentShadingRateEXTSampleCounts() const
+{
+    UNREACHABLE();
+    static angle::PackedEnumMap<gl::ShadingRateEXT, uint16_t> empty;
+    return empty;
+}
+const gl::GLFragmentShadingRatePropertiesKHR &ContextImpl::getFragmentShadingRateProperties() const
+{
+    UNREACHABLE();
+    static gl::GLFragmentShadingRatePropertiesKHR empty;
+    return empty;
+}
+
 }  // namespace rx

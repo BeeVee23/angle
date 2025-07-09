@@ -1648,6 +1648,57 @@ ANGLE_INLINE gl::ShadingRate GetShadingRateFromVkExtent(const VkExtent2D &extent
     return gl::ShadingRate::Undefined;
 }
 
+ANGLE_INLINE gl::ShadingRateEXT GetShadingRateExtFromVkExtent(const VkExtent2D &extent)
+{
+    if (extent.width == 1)
+    {
+        if (extent.height == 1)
+        {
+            return gl::ShadingRateEXT::_1x1;
+        }
+        else if (extent.height == 2)
+        {
+            return gl::ShadingRateEXT::_1x2;
+        }
+        else if (extent.height == 4)
+        {
+            return gl::ShadingRateEXT::_1x4;
+        }
+    }
+    else if (extent.width == 2)
+    {
+        if (extent.height == 1)
+        {
+            return gl::ShadingRateEXT::_2x1;
+        }
+        else if (extent.height == 2)
+        {
+            return gl::ShadingRateEXT::_2x2;
+        }
+        else if (extent.height == 4)
+        {
+            return gl::ShadingRateEXT::_2x4;
+        }
+    }
+    else if (extent.width == 4)
+    {
+        if (extent.height == 1)
+        {
+            return gl::ShadingRateEXT::_4x1;
+        }
+        else if (extent.height == 2)
+        {
+            return gl::ShadingRateEXT::_4x2;
+        }
+        else if (extent.height == 4)
+        {
+            return gl::ShadingRateEXT::_4x4;
+        }
+    }
+
+    return gl::ShadingRateEXT::Undefined;
+}
+
 void DumpPipelineCacheGraph(Renderer *renderer, const std::ostringstream &graph)
 {
     std::string dumpPath = renderer->getPipelineCacheGraphDumpPath();
@@ -2553,6 +2604,8 @@ angle::Result Renderer::initialize(vk::ErrorContext *context,
     mPlaceHolderDescriptorSetLayout = vk::DescriptorSetLayoutPtr::MakeShared(context->getDevice());
     ANGLE_VK_TRY(context, mPlaceHolderDescriptorSetLayout->init(context->getDevice(), createInfo));
     ASSERT(mPlaceHolderDescriptorSetLayout->valid());
+
+    mGLFragmentShadingRateProperties = {};
 
     return angle::Result::Continue;
 }
@@ -4735,15 +4788,23 @@ void Renderer::queryAndCacheFragmentShadingRates()
     // Cache supported fragment shading rates
     mSupportedFragmentShadingRates.reset();
     mSupportedFragmentShadingRateSampleCounts.fill(0u);
+    mSupportedFragmentShadingRatesEXT.reset();
+    mSupportedFragmentShadingRateEXTSampleCounts.fill(0u);
     for (const VkPhysicalDeviceFragmentShadingRateKHR &shadingRate : shadingRates)
     {
         if (shadingRate.sampleCounts == 0)
         {
             continue;
         }
+        // GL_QCOM_shading_rate
         const gl::ShadingRate rate = GetShadingRateFromVkExtent(shadingRate.fragmentSize);
         mSupportedFragmentShadingRates.set(rate);
         mSupportedFragmentShadingRateSampleCounts[rate] = shadingRate.sampleCounts;
+        // GL_EXT_fragment_shading_rate
+        const gl::ShadingRateEXT rateExt = GetShadingRateExtFromVkExtent(shadingRate.fragmentSize);
+        mSupportedFragmentShadingRatesEXT.set(rateExt);
+        mSupportedFragmentShadingRateEXTSampleCounts[rateExt] =
+            static_cast<uint16_t>(shadingRate.sampleCounts);
     }
 }
 
@@ -4764,16 +4825,22 @@ bool Renderer::canSupportFragmentShadingRate() const
 
     ASSERT(mSupportedFragmentShadingRates.any());
 
-    // To implement GL_QCOM_shading_rate extension the Vulkan ICD needs to support at least the
-    // following shading rates -
-    //     {1, 1}
-    //     {1, 2}
-    //     {2, 1}
-    //     {2, 2}
-    return mSupportedFragmentShadingRates.test(gl::ShadingRate::_1x1) &&
-           mSupportedFragmentShadingRates.test(gl::ShadingRate::_1x2) &&
-           mSupportedFragmentShadingRates.test(gl::ShadingRate::_2x1) &&
-           mSupportedFragmentShadingRates.test(gl::ShadingRate::_2x2);
+    // To implement GL_EXT_fragment_shading_rate and GL_QCOM_shading_rate extension
+    // the Vulkan ICD needs to support at least the following shading rates
+    // VK_SAMPLE_COUNT_1_BIT | VK_SAMPLE_COUNT_4_BIT    {1, 1}
+    // VK_SAMPLE_COUNT_1_BIT | VK_SAMPLE_COUNT_4_BIT    {1, 2}
+    // VK_SAMPLE_COUNT_1_BIT | VK_SAMPLE_COUNT_4_BIT    {2, 1}
+    // VK_SAMPLE_COUNT_1_BIT | VK_SAMPLE_COUNT_4_BIT    {2, 2}
+    VkSampleCountFlags requiredSampleCounts = VK_SAMPLE_COUNT_1_BIT | VK_SAMPLE_COUNT_4_BIT;
+
+    return (mSupportedFragmentShadingRateEXTSampleCounts[gl::ShadingRateEXT::_1x1] &
+            requiredSampleCounts) == requiredSampleCounts &&
+           (mSupportedFragmentShadingRateEXTSampleCounts[gl::ShadingRateEXT::_1x2] &
+            requiredSampleCounts) == requiredSampleCounts &&
+           (mSupportedFragmentShadingRateEXTSampleCounts[gl::ShadingRateEXT::_2x1] &
+            requiredSampleCounts) == requiredSampleCounts &&
+           (mSupportedFragmentShadingRateEXTSampleCounts[gl::ShadingRateEXT::_2x2] &
+            requiredSampleCounts) == requiredSampleCounts;
 }
 
 bool Renderer::canSupportFoveatedRendering() const
