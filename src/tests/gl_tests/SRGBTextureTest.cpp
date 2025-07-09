@@ -388,6 +388,63 @@ TEST_P(SRGBTextureTest, SRGBOverrideTextureParameter)
     EXPECT_PIXEL_COLOR_NEAR(0, 0, kLinearColor, 1.0);
 }
 
+// Test basic functionality of SRGB override using the texture parameter
+TEST_P(SRGBTextureTest, SRGBOverrideTextureArrayParameter)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_texture_format_sRGB_override"));
+
+    constexpr char kVS[] =
+        "precision highp float;\n"
+        "attribute vec4 position;\n"
+        "varying vec2 texcoord;\n"
+        "\n"
+        "void main()\n"
+        "{\n"
+        "   gl_Position = vec4(position.xy, 0.0, 1.0);\n"
+        "   texcoord = (position.xy * 0.5) + 0.5;\n"
+        "}\n";
+
+    constexpr char kFS[] =
+        "precision highp float;\n"
+        "uniform sampler2D tex[1];\n"
+        "varying vec2 texcoord;\n"
+        "\n"
+        "void main()\n"
+        "{\n"
+        "   gl_FragColor = texture2D(tex[0], texcoord);\n"
+        "}\n";
+
+    GLuint program = CompileProgram(kVS, kFS);
+    ASSERT_NE(0u, program);
+
+    GLint textureLocation = glGetUniformLocation(program, "tex");
+    ASSERT_NE(-1, textureLocation);
+
+    GLenum internalFormat = getClientMajorVersion() >= 3 ? GL_RGBA8 : GL_RGBA;
+
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexImage2D(GL_TEXTURE_2D, 0, internalFormat, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 kLinearColor.data());
+    ASSERT_GL_NO_ERROR();
+
+    glUseProgram(program);
+    glUniform1i(textureLocation, 0);
+    glDisable(GL_DEPTH_TEST);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_FORMAT_SRGB_OVERRIDE_EXT, GL_NONE);
+    drawQuad(program, "position", 0.5f);
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, kLinearColor, 1.0);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_FORMAT_SRGB_OVERRIDE_EXT, GL_SRGB);
+    drawQuad(program, "position", 0.5f);
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, kNonlinearColor, 1.0);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_FORMAT_SRGB_OVERRIDE_EXT, GL_NONE);
+    drawQuad(program, "position", 0.5f);
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, kLinearColor, 1.0);
+}
+
 // Test that all supported formats can be overridden
 TEST_P(SRGBTextureTestES3, SRGBOverrideFormats)
 {

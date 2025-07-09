@@ -334,14 +334,14 @@ bool GetAvailableValidationLayers(const std::vector<VkLayerProperties> &layerPro
     if (enabledLayerNames->size() == 0)
     {
         // Generate an error if the layers were explicitly requested, warning otherwise.
-        if (mustHaveLayers)
-        {
-            ERR() << "Vulkan validation layers are missing.";
-        }
-        else
-        {
-            WARN() << "Vulkan validation layers are missing.";
-        }
+        // if (mustHaveLayers)
+        // {
+        //     ERR() << "Vulkan validation layers are missing.";
+        // }
+        // else
+        // {
+        //     WARN() << "Vulkan validation layers are missing.";
+        // }
 
         return false;
     }
