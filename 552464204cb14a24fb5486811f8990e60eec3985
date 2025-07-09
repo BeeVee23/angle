@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "82804556_2afb5634",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-07-09T05:57:33Z",
+      "side": 1,
+      "message": "Would it be possible to update the author to the person who originally wrote the patch?\n\nIf the committer and author names are required to be the same, would you mind adding a tag like Authored-by: to acknowledge the original contributor?",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 44
+      },
+      "revId": "552464204cb14a24fb5486811f8990e60eec3985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b82d0771_3531d504",
@@ -49,6 +72,24 @@
       "side": 1,
       "message": "Original jira only says: \"Customer reported eglCreateImageKHR() failure while using video application.\"  Which is probably gstreamer. We had to enable NV12 during this to get it to work. Only tests I have are from Weston-simple-dmabuf-egl",
       "parentUuid": "5861eeda_39b4e57b",
+      "revId": "552464204cb14a24fb5486811f8990e60eec3985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2daa333d_d31f45c7",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-07-09T05:57:33Z",
+      "side": 1,
+      "message": "\u003e though I\u0027m not sure we actually handle the case where the format is not filterable correctly.\n\nI tried to check both the code and the Vulkan spec to better understand what you mentioned, but I’m still having some difficulty grasping it, so I’d like to ask a few questions.\n\nWhether linear filtering can be applied depends on whether the sampler uses Y′CbCr conversion.\n\n* If Y′CbCr conversion is **not** used, linear filtering can be applied after checking for the presence of `VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT`.\n* If Y′CbCr conversion is used, linear filtering can be determined by checking the combination of\n  `VK_FORMAT_FEATURE_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT` and\n  `VK_FORMAT_FEATURE_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT`.\n\n(chroma filtering is configured in `DmaBufImageSiblingVkLinux::initImpl`, and min/mag filtering is finalized in `SamplerDesc::update`.)\n\nNow, my question is about external image creation for Android (in `HardwareBufferImageSiblingVkAndroid::initImpl`).\nThere as well, we determine `mTextureable` based on the presence of `VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT`.\n\nIn this context, is this check effectively enforcing the use of `VK_FILTER_LINEAR` when it does **not** use Y′CbCr conversion?\n\nBelow are the relevant spec references I looked into:\n\n1. VUID-vkCmdDraw-magFilter-04553\n\n\u003e If a `VkSampler` created with `magFilter` or `minFilter` equal to `VK_FILTER_LINEAR`, `reductionMode` equal to `VK_SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE` and `compareEnable` equal to `VK_FALSE` is used to sample a `VkImageView` as a result of this command, then the image view’s format features must contain `VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT`.\n\n2. OES_EGL_image_external\n\n\u003e \"In the initial state of a `TEXTURE_EXTERNAL_OES` texture object, the value assigned to `TEXTURE_MIN_FILTER` and `TEXTURE_MAG_FILTER` is `LINEAR`,...\"\n\n\nIf so, to match the context with Android, we can add below code.\n```c\nif (!isYUV)\n{\n    kTextureableRequiredBits |\u003d VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;\n}\n```\n\n\nWould you mind sharing your thoughts or an answer on this?",
+      "parentUuid": "661aee42_aac195f3",
       "revId": "552464204cb14a24fb5486811f8990e60eec3985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
