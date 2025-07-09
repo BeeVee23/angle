@@ -88,6 +88,24 @@
       "parentUuid": "59ad5baa_2300efb8",
       "revId": "0829d56ad7554206cfbf07e96fa4dddbb4f62d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c40797_f028b159",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-09T02:21:38Z",
+      "side": 1,
+      "message": "That just can\u0027t work. The transformation is only relevant to MSL and doesn\u0027t build without it:\n\n```\n#ifdef ANGLE_ENABLE_METAL\n[[nodiscard]] bool EnsureLoopForwardProgress(TCompiler *compiler, TIntermNode *root);\n#else\n[[nodiscard]] ANGLE_INLINE bool EnsureLoopForwardProgress(TCompiler *compiler, TIntermNode *root)\n{\n    UNREACHABLE();\n    return false;\n}\n#endif\n```\n\nSo moving it to ESSL tests would just make the test crash when it runs on platforms that don\u0027t enable MSL.",
+      "parentUuid": "3b842287_df6572da",
+      "revId": "0829d56ad7554206cfbf07e96fa4dddbb4f62d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
