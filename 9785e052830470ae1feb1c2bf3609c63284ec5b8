@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa0350fe_043a3cf5",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-07-09T03:30:23Z",
+      "side": 1,
+      "message": "Thank you Shabi. That means if a program is separable, the stages within the program are **not** ok not to match, is that right?",
+      "parentUuid": "c7ea4726_bfd02ac7",
+      "range": {
+        "startLine": 1980,
+        "startChar": 48,
+        "endLine": 1980,
+        "endChar": 59
+      },
+      "revId": "9785e052830470ae1feb1c2bf3609c63284ec5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ca8ca80_dee7b4dc",
         "filename": "src/libANGLE/ProgramLinkedResources.cpp",
         "patchSetId": 1
