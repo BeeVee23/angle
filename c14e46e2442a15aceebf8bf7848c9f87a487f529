@@ -33,6 +33,23 @@
       "message": "@Mohan - give a +2 please for merge",
       "revId": "c14e46e2442a15aceebf8bf7848c9f87a487f529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c89ce7_fdd5c854",
+        "filename": "src/common/system_utils_posix.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-09T15:51:37Z",
+      "side": 1,
+      "message": "there are other members like `st_mode` which deals with protection and `st_size` and so on, how come we dont need to compare those?",
+      "revId": "c14e46e2442a15aceebf8bf7848c9f87a487f529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
