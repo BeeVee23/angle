@@ -22,6 +22,30 @@
       },
       "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19869a7d_aaeb22e3",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-09T11:46:53Z",
+      "side": 1,
+      "message": "i stepped through the whole thing and it isn\u0027t. The nice side effect of separating out uniform buffers into its own desc set is that the descriptor set for uniform buffers will not change with closure of the command buffer. Shader resources on the other hand could change due to framebuffer fetch state modifying descriptors\n\nThe last recorded desc set / info for uniforms buffers is going to continue to be valid and as long as we bind the desc to the new command buffer (which `DIRTY_BIT_DESCRIPTOR_SETS` takes care of) there should be no issue\n\nlet me know if you think otherwise",
+      "parentUuid": "1bdcbe18_6222659b",
+      "range": {
+        "startLine": 893,
+        "startChar": 36,
+        "endLine": 893,
+        "endChar": 61
+      },
+      "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
