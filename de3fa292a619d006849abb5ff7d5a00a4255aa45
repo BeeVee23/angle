@@ -34,6 +34,23 @@
       "parentUuid": "ee68f63f_0446c1a7",
       "revId": "de3fa292a619d006849abb5ff7d5a00a4255aa45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8929d1_f184bb14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-07-09T15:31:14Z",
+      "side": 1,
+      "message": "@m.maiya@samsung.com - please give a +2 for merge",
+      "revId": "de3fa292a619d006849abb5ff7d5a00a4255aa45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
