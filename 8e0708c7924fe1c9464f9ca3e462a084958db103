@@ -194,6 +194,24 @@
       "parentUuid": "ae261119_0a71ec26",
       "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7709e69a_08566b85",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-09T15:25:01Z",
+      "side": 1,
+      "message": "i simplified the test and added code to take into account UBO alignment logic here -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6714939/4\n\n1. the modified test passes on pixel6 bot\n2. intel win bot -\n   1. CopyBufferSubDataSelfDependency - continues to fail, most likely a driver\n      bug\n   2. MapInvalidateThenBufferSubData - fails the \"CopyBufferSubData\" variant but\n      passes the other variants, this points to a test bug that needs to account\n      for UBO alignment\n   3. DrawThenUpdateUBOThenDrawThenDrawIndexed - is skipped on intel linux,\n      going to expand that to win and linux intel\n\ni will upload make the required changes (fixes to the tests + update to expectations file) in a follow up change",
+      "parentUuid": "b7abd137_55685939",
+      "revId": "8e0708c7924fe1c9464f9ca3e462a084958db103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
