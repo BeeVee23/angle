@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7ea4726_bfd02ac7",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-09T02:12:40Z",
+      "side": 1,
+      "message": "`in_val` is not defined in the vertex shader, if you call it `out_val` in `kFS`, it should work",
+      "parentUuid": "db6bed24_e163dc34",
+      "range": {
+        "startLine": 1980,
+        "startChar": 48,
+        "endLine": 1980,
+        "endChar": 59
+      },
+      "revId": "9785e052830470ae1feb1c2bf3609c63284ec5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ca8ca80_dee7b4dc",
         "filename": "src/libANGLE/ProgramLinkedResources.cpp",
         "patchSetId": 1
