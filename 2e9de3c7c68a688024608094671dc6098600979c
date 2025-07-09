@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "977ff2cf_e14a2420",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8741,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-07-09T16:16:56Z",
+      "side": 1,
+      "message": "Done: [ValidateGetTexLevelParameterBase: Remove ES 2.0 check](https://chromium-review.googlesource.com/c/angle/angle/+/6715885)",
+      "parentUuid": "534273f7_61aad1e9",
+      "revId": "2e9de3c7c68a688024608094671dc6098600979c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "406a6422_0b956a4e",
         "filename": "src/tests/gl_tests/MemorySizeTest.cpp",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-08T19:27:39Z",
       "side": 1,
       "message": "This block could include a check for `GL_ANGLE_get_tex_level_parameter` and the test could use `glGetTexLevelParameterivANGLE` that is exposed on ES 2.0+ contexts with all backends.",
+      "revId": "2e9de3c7c68a688024608094671dc6098600979c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61809091_9d5a73dd",
+        "filename": "src/tests/gl_tests/MemorySizeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-07-09T16:16:56Z",
+      "side": 1,
+      "message": "Done: [ValidateGetTexLevelParameterBase: Remove ES 2.0 check](https://chromium-review.googlesource.com/c/angle/angle/+/6715885)",
+      "parentUuid": "406a6422_0b956a4e",
       "revId": "2e9de3c7c68a688024608094671dc6098600979c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
