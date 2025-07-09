@@ -232,7 +232,10 @@ class ContextImpl : public GLImplFactory
     virtual const gl::Extensions &getNativeExtensions() const                           = 0;
     virtual const gl::Limitations &getNativeLimitations() const                         = 0;
     virtual const ShPixelLocalStorageOptions &getNativePixelLocalStorageOptions() const = 0;
-
+    virtual const angle::PackedEnumMap<gl::ShadingRateEXT, uint16_t> &
+    getSupportedFragmentShadingRateEXTSampleCounts() const = 0;
+    virtual const gl::GLFragmentShadingRatePropertiesKHR &getFragmentShadingRateProperties()
+        const                                                        = 0;
     virtual angle::Result dispatchCompute(const gl::Context *context,
                                           GLuint numGroupsX,
                                           GLuint numGroupsY,

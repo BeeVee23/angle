@@ -480,6 +480,13 @@ inline void ContextPrivateShadingRate(PrivateState *privateState,
     privateState->setShadingRate(rate);
 }
 
+inline void ContextPrivateShadingRateEXT(PrivateState *privateState,
+                                         PrivateStateCache *privateStateCache,
+                                         GLenum rate)
+{
+    privateState->setShadingRateEXT(rate);
+}
+
 inline void ContextPrivateShadingRateCombinerOps(PrivateState *privateState,
                                                  PrivateStateCache *privateStateCache,
                                                  GLenum combinerOp0,

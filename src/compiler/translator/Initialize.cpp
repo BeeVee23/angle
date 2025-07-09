@@ -205,6 +205,10 @@ void InitExtensionBehavior(const ShBuiltInResources &resources, TExtensionBehavi
     {
         extBehavior[TExtension::EXT_texture_buffer] = EBhUndefined;
     }
+    if (resources.EXT_fragment_shading_rate)
+    {
+        extBehavior[TExtension::EXT_fragment_shading_rate] = EBhUndefined;
+    }
     if (resources.OES_sample_variables)
     {
         extBehavior[TExtension::OES_sample_variables] = EBhUndefined;

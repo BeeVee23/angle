@@ -572,6 +572,24 @@ class Renderer : angle::NonCopyable
         return mSupportedFragmentShadingRates.test(shadingRate);
     }
 
+    bool isShadingRateEXTSupported(gl::ShadingRateEXT shadingRateExt) const
+    {
+        return mSupportedFragmentShadingRatesEXT.test(shadingRateExt);
+    }
+
+    const angle::PackedEnumMap<gl::ShadingRateEXT, uint16_t> &
+    getSupportedFragmentShadingRateEXTSampleCounts() const
+    {
+        ASSERT(mFeatures.supportsFragmentShadingRate.enabled);
+        return mSupportedFragmentShadingRateEXTSampleCounts;
+    }
+
+    const gl::GLFragmentShadingRatePropertiesKHR &getFragmentShadingRateProperties() const
+    {
+        ensureCapsInitialized();
+        return mGLFragmentShadingRateProperties;
+    }
+
     VkExtent2D getMaxFragmentShadingRateAttachmentTexelSize() const
     {
         ASSERT(mFeatures.supportsFoveatedRendering.enabled);
@@ -796,6 +814,7 @@ class Renderer : angle::NonCopyable
     mutable gl::Limitations mNativeLimitations;
     mutable ShPixelLocalStorageOptions mNativePLSOptions;
     mutable angle::FeaturesVk mFeatures;
+    mutable gl::GLFragmentShadingRatePropertiesKHR mGLFragmentShadingRateProperties;
 
     // The instance and device versions.  The instance version is the one from the Vulkan loader,
     // while the device version comes from VkPhysicalDeviceProperties::apiVersion.  With instance
@@ -900,9 +919,13 @@ class Renderer : angle::NonCopyable
 
     uint32_t mLegacyDitheringVersion = 0;
 
-    angle::PackedEnumBitSet<gl::ShadingRate, uint16_t> mSupportedFragmentShadingRates;
+    angle::PackedEnumBitSet<gl::ShadingRate, uint8_t> mSupportedFragmentShadingRates;
     angle::PackedEnumMap<gl::ShadingRate, VkSampleCountFlags>
         mSupportedFragmentShadingRateSampleCounts;
+    // EXT_fragment_shading_rate
+    angle::PackedEnumBitSet<gl::ShadingRateEXT, uint16_t> mSupportedFragmentShadingRatesEXT;
+    angle::PackedEnumMap<gl::ShadingRateEXT, uint16_t> mSupportedFragmentShadingRateEXTSampleCounts;
+
     std::vector<VkQueueFamilyProperties> mQueueFamilyProperties;
     uint32_t mCurrentQueueFamilyIndex;
     uint32_t mMaxVertexAttribDivisor;

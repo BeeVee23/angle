@@ -918,6 +918,8 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                             break;
                         case gl::state::EXTENDED_DIRTY_BIT_SHADING_RATE:
                             break;
+                        case gl::state::EXTENDED_DIRTY_BIT_SHADING_RATE_EXT:
+                            break;
                         case gl::state::EXTENDED_DIRTY_BIT_LOGIC_OP_ENABLED:
                             break;
                         case gl::state::EXTENDED_DIRTY_BIT_LOGIC_OP:
