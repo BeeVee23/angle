@@ -16,6 +16,24 @@
       "message": "@cclao@google.com - in the commit message you say -\n```\nThis CL along with prior two CLs reduced asphalt_9 average frame time\n(with multi context hacked away) from 5.375 ms to 5.2594 ms (reduced\n2.15%)\n```\ni want to check if there has been any improvements (and hopefully no regressions) for this test case, could you provide some details about your testing environment?",
       "revId": "297687c6fb94eb9cfe44c37655490663040b5b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6fdd74_d52a5dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-09T16:48:49Z",
+      "side": 1,
+      "message": "I believe this was on pixel 7 pro or pixel 8 pro. The tricky part is \"with multi context hacked away\". asphalt_9 was using multiple contexts in an interleaved way, since I was focusing on some single context usage case, I had some local modifications in the trace that moves code around so that you bind one context and do all the work related to that context and then bind another context and do all work related to that context. Since most of context are doing very minimum work (it just use another context to upload texture), its not huge amount of work, but does involve quite some manual code editing in the aspahlt_9 trace. I no long have that hacked code any more.",
+      "parentUuid": "39e260be_33560d34",
+      "revId": "297687c6fb94eb9cfe44c37655490663040b5b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
