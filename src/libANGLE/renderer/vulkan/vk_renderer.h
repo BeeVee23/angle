@@ -565,7 +565,24 @@ class Renderer : angle::NonCopyable
 
     bool isShadingRateSupported(gl::ShadingRate shadingRate) const
     {
-        return mSupportedFragmentShadingRates.test(shadingRate);
+        return mSupportedFragmentShadingRatesQCOM.test(shadingRate);
+    }
+
+    bool isShadingRateEXTSupported(gl::ShadingRate shadingRate) const
+    {
+        return mSupportedFragmentShadingRatesEXT.test(shadingRate);
+    }
+
+    const angle::ShadingRateMap &getSupportedFragmentShadingRateEXTSampleCounts() const
+    {
+        ASSERT(mFeatures.supportsFragmentShadingRate.enabled);
+        return mSupportedFragmentShadingRateEXTSampleCounts;
+    }
+
+    const gl::FragmentShadingRateProperties &getFragmentShadingRateProperties() const
+    {
+        ensureCapsInitialized();
+        return mGLFragmentShadingRateProperties;
     }
 
     VkExtent2D getMaxFragmentShadingRateAttachmentTexelSize() const
@@ -896,9 +913,14 @@ class Renderer : angle::NonCopyable
 
     uint32_t mLegacyDitheringVersion = 0;
 
-    angle::PackedEnumBitSet<gl::ShadingRate, uint16_t> mSupportedFragmentShadingRates;
+    angle::ShadingRateSet mSupportedFragmentShadingRatesQCOM;
     angle::PackedEnumMap<gl::ShadingRate, VkSampleCountFlags>
-        mSupportedFragmentShadingRateSampleCounts;
+        mSupportedFragmentShadingRateQCOMSampleCounts;
+    // EXT_fragment_shading_rate
+    angle::ShadingRateSet mSupportedFragmentShadingRatesEXT;
+    angle::ShadingRateMap mSupportedFragmentShadingRateEXTSampleCounts;
+    mutable gl::FragmentShadingRateProperties mGLFragmentShadingRateProperties;
+
     std::vector<VkQueueFamilyProperties> mQueueFamilyProperties;
     uint32_t mCurrentQueueFamilyIndex;
     uint32_t mMaxVertexAttribDivisor;
