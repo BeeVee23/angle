@@ -92,6 +92,24 @@
       "parentUuid": "661aee42_aac195f3",
       "revId": "552464204cb14a24fb5486811f8990e60eec3985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c473da9c_9ef6cd3a",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-09T06:11:23Z",
+      "side": 1,
+      "message": "\u003e There as well, we determine mTextureable based on the presence of VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT.\n\nThere might be missing something from that code too, so don\u0027t take it as absolute truth. That said, to clarify:\n\n* `VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT` indicates whether `magFilter` and `minFilter` can be set to LINEAR. This is the case for YCbCr images as well.\n* `VK_FORMAT_FEATURE_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT` indicates whether `chromaFilter` can be set to LINEAR.\n* `VK_FORMAT_FEATURE_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT` indicates whether `minFilter`/`magFilter` can be different from `chromeFilter`.\n\nSo for non-YCbCr images, you\u0027d want to check `VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT` only. For YCbCr, there are a few possibilities:\n\n* With `SEPARATE_RECONSTRUCTION_FILTER`, you can set min/mag and chroma filter as LINEAR or not based on the `FILTER_LINEAR` and `YCBCR_CONVERSION_LINEAR_FILTER` feature flags respectively and independently.\n* Without `SEPARATE_RECONSTRUCTION_FILTER`, then if either of `FILTER_LINEAR` or `YCBCR_CONVERSION_LINEAR_FILTER` is missing, all filters have to be NEAREST.\n\nSo like I said the change looks ok, but ANGLE may not be ready to use the NEAREST filter if `FILTER_LINEAR` is missing. It\u0027s likely we already handle the YCbCr formats missing the features, but I\u0027m not sure about `FILTER_LINEAR` itself.\n\nFWIW, the fix for it is trivial, we should just have a format feature check for `FILTER_LINEAR` when configuring the samplers and set `minFilter`/`magFilter` to NEAREST if that is missing.",
+      "parentUuid": "2daa333d_d31f45c7",
+      "revId": "552464204cb14a24fb5486811f8990e60eec3985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
