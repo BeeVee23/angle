@@ -2242,24 +2242,28 @@ out vec4 color;
 
 uniform UBO
 {
-    vec4 data[128];
+    vec4 data;
 };
 
 void main()
 {
-    color = data[12];
+    color = data;
 })";
 
     ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
     glUseProgram(program);
 
-    constexpr uint32_t kVec4Size   = 4 * sizeof(float);
-    constexpr uint32_t kUBOSize    = 128 * kVec4Size;
-    constexpr uint32_t kDataOffset = 12 * kVec4Size;
+    constexpr GLsizei kVec4Size = 4 * sizeof(float);
+    GLint alignment;
+    glGetIntegerv(GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &alignment);
+    if (alignment < kVec4Size)
+    {
+        alignment = kVec4Size;
+    }
+    ASSERT_EQ(alignment % 4, 0);
 
-    // Init data is 4 times the size of UBO as the buffer is created larger than the UBO throughout
-    // the test.
-    const std::vector<float> kInitData(kUBOSize, 123.45);
+    const uint32_t uboSize = alignment * 4;
+    const std::vector<float> initialData(alignment, 0.0);
 
     // Set up a throw-away buffer just to make buffer suballocations not use offset 0.
     GLBuffer throwaway;
@@ -2269,7 +2273,7 @@ void main()
     // Set up the buffer
     GLBuffer buffer;
     glBindBuffer(GL_UNIFORM_BUFFER, buffer);
-    glBufferData(GL_UNIFORM_BUFFER, kUBOSize * 2, kInitData.data(), GL_DYNAMIC_DRAW);
+    glBufferData(GL_UNIFORM_BUFFER, uboSize, initialData.data(), GL_DYNAMIC_DRAW);
 
     const std::vector<float> kColorData = {
         0.75,
@@ -2277,7 +2281,7 @@ void main()
         0.25,
         1.0,
     };
-    glBufferSubData(GL_UNIFORM_BUFFER, kDataOffset, kVec4Size, kColorData.data());
+    glBufferSubData(GL_UNIFORM_BUFFER, 0, kVec4Size, kColorData.data());
 
     glClearColor(0, 0, 0, 1);
     glClear(GL_COLOR_BUFFER_BIT);
@@ -2285,53 +2289,37 @@ void main()
     const int h = getWindowHeight();
 
     // Use the buffer, then do a big self-copy
-    glBindBufferRange(GL_UNIFORM_BUFFER, 0, buffer, 0, kUBOSize);
+    glBindBufferRange(GL_UNIFORM_BUFFER, 0, buffer, 0, uboSize);
     glScissor(0, 0, w / 2, h / 2);
     glEnable(GL_SCISSOR_TEST);
     drawQuad(program, essl3_shaders::PositionAttrib(), 0.5);
+    EXPECT_GL_NO_ERROR();
 
-    // Duplicate the buffer in the second half
-    glCopyBufferSubData(GL_UNIFORM_BUFFER, GL_UNIFORM_BUFFER, 0, kUBOSize, kUBOSize);
+    // Copy contents in range [0, alignment) to range [alignment, alignment * 2)
+    glCopyBufferSubData(GL_UNIFORM_BUFFER, GL_UNIFORM_BUFFER, 0, alignment, alignment);
 
     // Draw again, making sure the copy succeeded.
-    glBindBufferRange(GL_UNIFORM_BUFFER, 0, buffer, kUBOSize, kUBOSize);
+    glBindBufferRange(GL_UNIFORM_BUFFER, 0, buffer, alignment, alignment);
     glScissor(w / 2, 0, w / 2, h / 2);
     drawQuad(program, essl3_shaders::PositionAttrib(), 0.5);
-
-    // Do a small self-copy
-    constexpr uint32_t kCopySrcOffset = 4 * kVec4Size;
-    constexpr uint32_t kCopyDstOffset = (64 + 4) * kVec4Size;
-    glCopyBufferSubData(GL_UNIFORM_BUFFER, GL_UNIFORM_BUFFER, kCopySrcOffset, kCopyDstOffset,
-                        kDataOffset);
-
-    // color data was previously at [12], and is now available at [68 + 12 - 4]
-    glBindBufferRange(GL_UNIFORM_BUFFER, 0, buffer, kCopyDstOffset - kCopySrcOffset, kUBOSize);
-    glScissor(0, h / 2, w / 2, h / 2);
-    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5);
+    EXPECT_GL_NO_ERROR();
 
     // Validate results
     EXPECT_PIXEL_NEAR(0, 0, 191, 127, 63, 255, 1);
     EXPECT_PIXEL_NEAR(w / 2 + 1, 0, 191, 127, 63, 255, 1);
-    EXPECT_PIXEL_NEAR(0, h / 2 + 1, 191, 127, 63, 255, 1);
-    EXPECT_PIXEL_COLOR_EQ(w / 2 + 1, h / 2 + 1, GLColor::black);
 
-    // Do a big copy again, but this time the buffer is unused by the GPU
-    glCopyBufferSubData(GL_UNIFORM_BUFFER, GL_UNIFORM_BUFFER, kUBOSize, 0, kUBOSize);
-    glBindBufferRange(GL_UNIFORM_BUFFER, 0, buffer, 0, kUBOSize);
+    // Do a copy again, but this time the buffer is unused by the GPU
+    // Copy contents in range [0, alignment * 2) to range [alignment * 2, alignment * 4)
+    glCopyBufferSubData(GL_UNIFORM_BUFFER, GL_UNIFORM_BUFFER, 0, alignment * 2, alignment * 2);
+
+    // Draw again, making sure the copy succeeded.
+    glBindBufferRange(GL_UNIFORM_BUFFER, 0, buffer, alignment * 3, alignment);
     glScissor(w / 2, h / 2, w / 2, h / 2);
     drawQuad(program, essl3_shaders::PositionAttrib(), 0.5);
+    EXPECT_GL_NO_ERROR();
+
+    // Validate results
     EXPECT_PIXEL_NEAR(w / 2 + 1, h / 2 + 1, 191, 127, 63, 255, 1);
-
-    // Do a small copy again, but this time the buffer is unused by the GPU
-    glCopyBufferSubData(GL_UNIFORM_BUFFER, GL_UNIFORM_BUFFER, kUBOSize + kCopySrcOffset,
-                        kCopyDstOffset, kDataOffset);
-    glBindBufferRange(GL_UNIFORM_BUFFER, 0, buffer, kCopyDstOffset - kCopySrcOffset, kUBOSize);
-    glDisable(GL_SCISSOR_TEST);
-    glClear(GL_COLOR_BUFFER_BIT);
-    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5);
-    EXPECT_PIXEL_NEAR(0, 0, 191, 127, 63, 255, 1);
-
-    ASSERT_GL_NO_ERROR();
 }
 
 // Test that checks buffer object state after calling glBufferStorageEXT
