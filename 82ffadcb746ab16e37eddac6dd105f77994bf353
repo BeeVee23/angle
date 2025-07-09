@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3561b84e_85d2d673",
+        "filename": "src/image_util/copyimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-07-09T10:35:35Z",
+      "side": 1,
+      "message": "You are right. \nIn case of `dEQP-GLES31.functional.srgb_texture_decode.*` tests, X axis pitch is 4 and Y axis pitch is packed. Therefore, we go to line#50 and calling memcpy once is more efficient.\nWhen I measure `PackPixels()` function duration during the dEQP tests, the average duration is as follows -\n- Device: Galaxy S24 Plus\n   - Without patch:\t\t8,184 (us)\n   - With patchset #2:\t\t1,493 (us)\n   - With patchset #3:\t\t844 (us)\n- Deivce: Galaxy A56\n   - Without patch:\t\t1,091,059 (us)\n   - With patchset #2:\t\t13,086 (us)\n   - With patchset #3:\t\t4,271 (us)",
+      "parentUuid": "d92a8a45_072566b3",
+      "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de6dbca6_e093f8bc",
         "filename": "src/libANGLE/renderer/gen_angle_format_table.py",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-05T07:46:50Z",
       "side": 1,
       "message": "Does sRGB readback not need colorspace conversion?",
+      "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3b4abc_d502ddef",
+        "filename": "src/libANGLE/renderer/gen_angle_format_table.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-07-09T10:35:35Z",
+      "side": 1,
+      "message": "I thought that in Vulkan we would not need the conversion. Please correct me if I\u0027m wrong. Other than Vulkan, we would need the color space conversion. It is difficult to figure out \u0027how-to\u0027 though.\nI think we might need to use an internal shader like https://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/libANGLE/renderer/vulkan/shaders/src/ImageCopy.inc;drc\u003d8f3678543bbc9cb1c40b3f92fc42486cfbe14c2e;l\u003d53 ?",
+      "parentUuid": "de6dbca6_e093f8bc",
       "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
