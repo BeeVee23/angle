@@ -241,6 +241,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1436e1a_d5d3ef0c",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-07-09T05:42:49Z",
+      "side": 1,
+      "message": "Supplement (just to be more precise):\nES 3.2 Spec:\n\u003e When each such program is linked, all inputs or outputs interfacing with another program stage are treated as active. The linker will generate an executable that assumes the presence of a compatible program on the other side of the interface.\n\nSo the separable flag may be a hint for link that variables across program stages are active.",
+      "parentUuid": "f96d7e2f_424a569b",
+      "range": {
+        "startLine": 1980,
+        "startChar": 48,
+        "endLine": 1980,
+        "endChar": 59
+      },
+      "revId": "9785e052830470ae1feb1c2bf3609c63284ec5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ca8ca80_dee7b4dc",
         "filename": "src/libANGLE/ProgramLinkedResources.cpp",
         "patchSetId": 1
