@@ -1018,6 +1018,7 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
       mSurface(VK_NULL_HANDLE),
       mSupportsProtectedSwapchain(false),
       mIsSurfaceSizedBySwapchain(false),
+      mHasInitializedSwapchainImage(false),
       mSizeState(SurfaceSizeState::InvalidSwapchain),
       mSwapchain(VK_NULL_HANDLE),
       mLastSwapchain(VK_NULL_HANDLE),
@@ -2114,6 +2115,8 @@ void WindowSurfaceVk::releaseSwapchainImages(vk::Renderer *renderer)
     }
 
     mSwapchainImages.clear();
+
+    mHasInitializedSwapchainImage = false;
 }
 
 void WindowSurfaceVk::mergeImageResourceUses()
@@ -2216,6 +2219,8 @@ egl::Error WindowSurfaceVk::prepareSwap(const gl::Context *context)
             ANGLE_UNUSED_VARIABLE(resultOut);
             AcquireNextImageUnlocked(device, swapchain, acquire, surfaceSizeState);
         });
+
+    mHasInitializedSwapchainImage = true;
 
     return egl::NoError();
 }
@@ -2929,6 +2934,7 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
     if (mAcquireOperation.state == ImageAcquireState::Unacquired)
     {
         AcquireNextImageUnlocked(device, mSwapchain, &mAcquireOperation, &mSizeState);
+        mHasInitializedSwapchainImage = true;
     }
 
     // After the above call result is always ready for processing.
@@ -3568,15 +3574,30 @@ egl::Error WindowSurfaceVk::detachFromFramebuffer(const gl::Context *context,
     return egl::NoError();
 }
 
-EGLint WindowSurfaceVk::getCompressionRate(const egl::Display *display) const
+egl::Error WindowSurfaceVk::getCompressionRate(const egl::Display *display,
+                                               const gl::Context *context,
+                                               EGLint *rate)
 {
+    ASSERT(mSwapchain != VK_NULL_HANDLE);
     ASSERT(!mSwapchainImages.empty());
 
     DisplayVk *displayVk   = vk::GetImpl(display);
+    ContextVk *contextVk   = vk::GetImpl(context);
     vk::Renderer *renderer = displayVk->getRenderer();
+
+    ANGLE_TRACE_EVENT0("gpu.angle", "getCompressionRate");
 
     ASSERT(renderer->getFeatures().supportsImageCompressionControl.enabled);
     ASSERT(renderer->getFeatures().supportsImageCompressionControlSwapchain.enabled);
+
+    if (!mHasInitializedSwapchainImage)
+    {
+        egl::Error result = angle::ToEGL(doDeferredAcquireNextImage(contextVk), EGL_BAD_SURFACE);
+        if (result.isError())
+        {
+            return result;
+        }
+    }
 
     VkImageSubresource2EXT imageSubresource2      = {};
     imageSubresource2.sType                       = VK_STRUCTURE_TYPE_IMAGE_SUBRESOURCE_2_EXT;
@@ -3594,7 +3615,10 @@ EGLint WindowSurfaceVk::getCompressionRate(const egl::Display *display) const
 
     std::vector<EGLint> eglFixedRates = vk_gl::ConvertCompressionFlagsToEGLFixedRate(
         compressionProperties.imageCompressionFixedRateFlags, 1);
-    return eglFixedRates.empty() ? EGL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT : eglFixedRates[0];
+    *rate =
+        (eglFixedRates.empty() ? EGL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT : eglFixedRates[0]);
+
+    return egl::NoError();
 }
 
 }  // namespace rx

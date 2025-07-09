@@ -365,7 +365,9 @@ class WindowSurfaceVk : public SurfaceVk
 
     void setTimestampsEnabled(bool enabled) override;
 
-    EGLint getCompressionRate(const egl::Display *display) const override;
+    egl::Error getCompressionRate(const egl::Display *display,
+                                  const gl::Context *context,
+                                  EGLint *rate) override;
 
   protected:
     angle::Result swapImpl(ContextVk *contextVk,
@@ -474,6 +476,7 @@ class WindowSurfaceVk : public SurfaceVk
     angle::FormatID getActualFormatID(vk::Renderer *renderer);
 
     bool mIsSurfaceSizedBySwapchain;
+    bool mHasInitializedSwapchainImage;
 
     // Atomic is to allow update state without necessarily locking the mSizeMutex.
     std::atomic<impl::SurfaceSizeState> mSizeState;
