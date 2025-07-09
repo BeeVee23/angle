@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bc2aeff_a7303d66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-07-09T18:01:10Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "31f85fde_84e3a8a8",
+      "revId": "ced7b83f5746faca687f3bf3af3b252b7b8daef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffd96015_51acbfba",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-01T16:39:22Z",
       "side": 1,
       "message": "Another style nit (no assignment in `if`):\n\n```suggestion\n        TIntermNode *samplerNode \u003d node-\u003egetSequence()-\u003eat(0);\n        TIntermBinary *asBinary \u003d samplerNode-\u003egetAsBinaryNode();\n\n        // Handle cases where the argument comes from an array of samplers.\n        if (asBinary !\u003d nullptr)\n        {\n            ASSERT(asBinary-\u003egetOp() \u003d\u003d TOperator::EOpIndexDirect);\n            samplerNode \u003d asBinary-\u003egetLeft();\n        }\n```",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "ced7b83f5746faca687f3bf3af3b252b7b8daef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c933c2f_f69acc59",
+        "filename": "src/compiler/translator/tree_ops/spirv/FlagSamplersWithTexelFetch.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119849
+      },
+      "writtenOn": "2025-07-09T18:01:10Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "dcdd9575_eecfe825",
       "range": {
         "startLine": 51,
         "startChar": 0,
