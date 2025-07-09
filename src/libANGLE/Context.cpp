@@ -1860,6 +1860,10 @@ void Context::getBooleanvImpl(GLenum pname, GLboolean *params) const
         case GL_CONTEXT_ROBUST_ACCESS_EXT:
             *params = ConvertToGLBoolean(mState.hasRobustAccess());
             break;
+        case GL_FRAGMENT_SHADING_RATE_NON_TRIVIAL_COMBINERS_SUPPORTED_EXT:
+            *params = mState.getFragmentShadingRateProperties()
+                          .fragmentShadingRateNonTrivialCombinersSupport;
+            break;
 
         default:
             mState.getBooleanv(pname, params);
@@ -2467,6 +2471,10 @@ void Context::getIntegervImpl(GLenum pname, GLint *params) const
 
         case GL_QUERY_COUNTER_BITS_EXT:
             *params = mState.getCaps().queryCounterBitsTimestamp;
+            break;
+
+        case GL_SHADING_RATE_EXT:
+            *params = ToGLenum(mState.getShadingRateEXT());
             break;
 
         default:
@@ -6303,7 +6311,37 @@ void Context::getFragmentShadingRates(GLsizei samples,
                                       GLsizei *count,
                                       GLenum *shadingRates)
 {
-    return;
+    uint32_t shadingRatesCounts = 0;
+
+    angle::PackedEnumMap<gl::ShadingRateEXT, uint16_t> SupportedFragmentShadingRateSampleCounts =
+        mImplementation->getSupportedFragmentShadingRateEXTSampleCounts();
+    uint32_t supportedShadingRateCounts = SupportedFragmentShadingRateSampleCounts.size();
+
+    for (uint32_t i = 1; i < supportedShadingRateCounts; i++)
+    {
+        gl::ShadingRateEXT shadingRate = static_cast<gl::ShadingRateEXT>(i);
+        ASSERT(shadingRate > gl::ShadingRateEXT::Undefined &&
+               shadingRate < gl::ShadingRateEXT::InvalidEnum);
+        if ((SupportedFragmentShadingRateSampleCounts[shadingRate] & samples) == samples)
+        {
+            if (shadingRates == nullptr)
+            {
+                shadingRatesCounts++;
+            }
+            else
+            {
+                shadingRates[shadingRatesCounts++] = ToGLenum(shadingRate);
+                if (maxCount <= static_cast<GLsizei>(shadingRatesCounts))
+                {
+                    break;
+                }
+            }
+        }
+    }
+    if (count != nullptr)
+    {
+        *count = shadingRatesCounts;
+    }
 }
 
 void Context::framebufferShadingRate(GLenum target,

@@ -210,6 +210,7 @@ class OutputHLSL : public TIntermTraverser
     bool mUsesViewID;
     bool mUsesVertexID;
     bool mUsesFragDepth;
+    bool mUsesShadingRateEXT;
     bool mUsesSampleID;
     bool mUsesSamplePosition;
     bool mUsesSampleMaskIn;

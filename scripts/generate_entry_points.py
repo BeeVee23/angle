@@ -44,6 +44,7 @@ ALIASING_EXCEPTIONS = [
     'drawArraysInstancedBaseInstanceANGLE',
     'drawElementsInstancedBaseVertexBaseInstanceANGLE',
     'logicOpANGLE',
+    'shadingRateEXT',
 ]
 
 # These are the entry points which potentially are used first by an application
@@ -120,6 +121,7 @@ CONTEXT_PRIVATE_LIST = [
     'glSampleMaski',
     'glScissor',
     'glShadingRate',
+    'glShadingRateEXT',
     'glShadingRateCombinerOps',
     'glStencilFunc',
     'glStencilFuncSeparate',

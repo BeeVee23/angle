@@ -171,6 +171,7 @@ enum ExtendedDirtyBitType
     EXTENDED_DIRTY_BIT_POLYGON_OFFSET_LINE_ENABLED,   // NV_polygon_mode
     EXTENDED_DIRTY_BIT_SHADER_DERIVATIVE_HINT,        // shader derivative hint
     EXTENDED_DIRTY_BIT_SHADING_RATE,                  // QCOM_shading_rate
+    EXTENDED_DIRTY_BIT_SHADING_RATE_EXT,              // EXT_fragment_shading_rate
     EXTENDED_DIRTY_BIT_LOGIC_OP_ENABLED,              // ANGLE_logic_op
     EXTENDED_DIRTY_BIT_LOGIC_OP,                      // ANGLE_logic_op
     EXTENDED_DIRTY_BIT_BLEND_ADVANCED_COHERENT,       // KHR_blend_operation_advanced_coherent
@@ -424,8 +425,14 @@ class PrivateState : angle::NonCopyable
     ShadingRate getShadingRate() const { return mShadingRate; }
 
     // GL_EXT_fragment_shading_rate helpers
+    void setShadingRateEXT(GLenum rate);
+    ShadingRateEXT getShadingRateEXT() const { return mShadingRateEXT; }
     void setShadingRateCombinerOps(GLenum combinerOp0, GLenum combinerOp1);
-    CombinerOp *getShadingRateCombinerOps() { return mCombinerOps; }
+    const std::array<CombinerOp, 2> &getShadingRateCombinerOps() const { return mCombinerOps; }
+    const gl::GLFragmentShadingRatePropertiesKHR &getFragmentShadingRateProperties() const
+    {
+        return mGLFragmentShadingRateProperties;
+    }
 
     // Pixel pack state manipulation
     void setPackAlignment(GLint alignment);
@@ -738,7 +745,9 @@ class PrivateState : angle::NonCopyable
     ShadingRate mShadingRate;
 
     // GL_EXT_fragment_shading_rate
-    CombinerOp mCombinerOps[2];
+    ShadingRateEXT mShadingRateEXT;
+    std::array<CombinerOp, 2> mCombinerOps;
+    gl::GLFragmentShadingRatePropertiesKHR mGLFragmentShadingRateProperties;
 
     // GL_ARM_shader_framebuffer_fetch
     bool mFetchPerSample;
@@ -1372,7 +1381,16 @@ class State : angle::NonCopyable
     bool isProgramBinaryCacheEnabled() const { return mPrivateState.isProgramBinaryCacheEnabled(); }
     const Rectangle &getViewport() const { return mPrivateState.getViewport(); }
     ShadingRate getShadingRate() const { return mPrivateState.getShadingRate(); }
-    CombinerOp *getShadingRateCombinerOps() { return mPrivateState.getShadingRateCombinerOps(); }
+    ShadingRateEXT getShadingRateEXT() const { return mPrivateState.getShadingRateEXT(); }
+    const std::array<CombinerOp, 2> &getShadingRateCombinerOps() const
+    {
+        return mPrivateState.getShadingRateCombinerOps();
+    }
+    const gl::GLFragmentShadingRatePropertiesKHR &getFragmentShadingRateProperties() const
+    {
+        return mPrivateState.getFragmentShadingRateProperties();
+    }
+
     GLint getPackAlignment() const { return mPrivateState.getPackAlignment(); }
     bool getPackReverseRowOrder() const { return mPrivateState.getPackReverseRowOrder(); }
     GLint getPackRowLength() const { return mPrivateState.getPackRowLength(); }

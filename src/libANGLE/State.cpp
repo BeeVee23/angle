@@ -382,6 +382,10 @@ PrivateState::PrivateState(const Version &clientVersion,
       mBoundingBoxMaxW(1.0f),
       mShadingRatePreserveAspectRatio(false),
       mShadingRate(ShadingRate::Undefined),
+      // If the shading rate has not been set, the shading rate will be SHADING_RATE_1X1_PIXELS_EXT
+      mShadingRateEXT(ShadingRateEXT::_1x1),
+      mCombinerOps{CombinerOp::Keep, CombinerOp::Keep},
+      mGLFragmentShadingRateProperties({}),
       mFetchPerSample(false),
       mIsPerfMonitorActive(false),
       mTiledRendering(false),
@@ -473,6 +477,12 @@ void PrivateState::initialize(Context *context)
     if (context->getClientVersion() < Version(2, 0))
     {
         mGLES1State.initialize(context, this);
+    }
+
+    if (mExtensions.fragmentShadingRateEXT)
+    {
+        mGLFragmentShadingRateProperties =
+            context->getImplementation()->getFragmentShadingRateProperties();
     }
 }
 
@@ -1106,9 +1116,19 @@ void PrivateState::setShadingRate(GLenum rate)
     mExtendedDirtyBits.set(state::EXTENDED_DIRTY_BIT_SHADING_RATE);
 }
 
+void PrivateState::setShadingRateEXT(GLenum rate)
+{
+    mShadingRateEXT = FromGLenum<ShadingRateEXT>(rate);
+    mDirtyBits.set(state::DIRTY_BIT_EXTENDED);
+    mExtendedDirtyBits.set(state::EXTENDED_DIRTY_BIT_SHADING_RATE_EXT);
+}
+
 void PrivateState::setShadingRateCombinerOps(GLenum combinerOp0, GLenum combinerOp1)
 {
-    return;
+    mCombinerOps[0] = FromGLenum<CombinerOp>(combinerOp0);
+    mCombinerOps[1] = FromGLenum<CombinerOp>(combinerOp1);
+    mDirtyBits.set(state::DIRTY_BIT_EXTENDED);
+    mExtendedDirtyBits.set(state::EXTENDED_DIRTY_BIT_SHADING_RATE_EXT);
 }
 
 void PrivateState::setPackAlignment(GLint alignment)
@@ -1918,6 +1938,10 @@ void PrivateState::getBooleanv(GLenum pname, GLboolean *params) const
         case GL_FRAGMENT_SHADER_FRAMEBUFFER_FETCH_MRT_ARM:
             *params = mCaps.fragmentShaderFramebufferFetchMRT;
             break;
+        case GL_FRAGMENT_SHADING_RATE_NON_TRIVIAL_COMBINERS_SUPPORTED_EXT:
+            *params =
+                getFragmentShadingRateProperties().fragmentShadingRateNonTrivialCombinersSupport;
+            break;
         default:
             if (mClientVersion < ES_2_0)
             {
@@ -2257,6 +2281,11 @@ void PrivateState::getIntegerv(GLenum pname, GLint *params) const
         // GL_QCOM_shading_rate
         case GL_SHADING_RATE_QCOM:
             *params = ToGLenum(mShadingRate);
+            break;
+
+        // GL_EXT_fragment_shading_rate
+        case GL_SHADING_RATE_EXT:
+            *params = ToGLenum(mShadingRateEXT);
             break;
 
         // GL_ANGLE_shader_pixel_local_storage
