@@ -1718,23 +1718,17 @@ ShadingRate FromGLenum<ShadingRate>(GLenum from)
     {
         case GL_NONE:
             return ShadingRate::Undefined;
-        case GL_SHADING_RATE_1X1_PIXELS_EXT:
+        case GL_SHADING_RATE_1X1_PIXELS_QCOM:
             return ShadingRate::_1x1;
-        case GL_SHADING_RATE_1X2_PIXELS_EXT:
+        case GL_SHADING_RATE_1X2_PIXELS_QCOM:
             return ShadingRate::_1x2;
-        case GL_SHADING_RATE_1X4_PIXELS_EXT:
-            return ShadingRate::_1x4;
-        case GL_SHADING_RATE_2X1_PIXELS_EXT:
+        case GL_SHADING_RATE_2X1_PIXELS_QCOM:
             return ShadingRate::_2x1;
-        case GL_SHADING_RATE_2X2_PIXELS_EXT:
+        case GL_SHADING_RATE_2X2_PIXELS_QCOM:
             return ShadingRate::_2x2;
-        case GL_SHADING_RATE_2X4_PIXELS_EXT:
-            return ShadingRate::_2x4;
-        case GL_SHADING_RATE_4X1_PIXELS_EXT:
-            return ShadingRate::_4x1;
-        case GL_SHADING_RATE_4X2_PIXELS_EXT:
+        case GL_SHADING_RATE_4X2_PIXELS_QCOM:
             return ShadingRate::_4x2;
-        case GL_SHADING_RATE_4X4_PIXELS_EXT:
+        case GL_SHADING_RATE_4X4_PIXELS_QCOM:
             return ShadingRate::_4x4;
         default:
             return ShadingRate::InvalidEnum;
@@ -1748,23 +1742,17 @@ GLenum ToGLenum(ShadingRate from)
         case ShadingRate::Undefined:
             return GL_NONE;
         case ShadingRate::_1x1:
-            return GL_SHADING_RATE_1X1_PIXELS_EXT;
+            return GL_SHADING_RATE_1X1_PIXELS_QCOM;
         case ShadingRate::_1x2:
-            return GL_SHADING_RATE_1X2_PIXELS_EXT;
-        case ShadingRate::_1x4:
-            return GL_SHADING_RATE_1X4_PIXELS_EXT;
+            return GL_SHADING_RATE_1X2_PIXELS_QCOM;
         case ShadingRate::_2x1:
-            return GL_SHADING_RATE_2X1_PIXELS_EXT;
+            return GL_SHADING_RATE_2X1_PIXELS_QCOM;
         case ShadingRate::_2x2:
-            return GL_SHADING_RATE_2X2_PIXELS_EXT;
-        case ShadingRate::_2x4:
-            return GL_SHADING_RATE_2X4_PIXELS_EXT;
-        case ShadingRate::_4x1:
-            return GL_SHADING_RATE_4X1_PIXELS_EXT;
+            return GL_SHADING_RATE_2X2_PIXELS_QCOM;
         case ShadingRate::_4x2:
-            return GL_SHADING_RATE_4X2_PIXELS_EXT;
+            return GL_SHADING_RATE_4X2_PIXELS_QCOM;
         case ShadingRate::_4x4:
-            return GL_SHADING_RATE_4X4_PIXELS_EXT;
+            return GL_SHADING_RATE_4X4_PIXELS_QCOM;
         default:
             UNREACHABLE();
             return 0;
@@ -1779,30 +1767,122 @@ std::ostream &operator<<(std::ostream &os, ShadingRate value)
             os << "GL_NONE";
             break;
         case ShadingRate::_1x1:
-            os << "GL_SHADING_RATE_1X1_PIXELS_EXT";
+            os << "GL_SHADING_RATE_1X1_PIXELS_QCOM";
             break;
         case ShadingRate::_1x2:
-            os << "GL_SHADING_RATE_1X2_PIXELS_EXT";
-            break;
-        case ShadingRate::_1x4:
-            os << "GL_SHADING_RATE_1X4_PIXELS_EXT";
+            os << "GL_SHADING_RATE_1X2_PIXELS_QCOM";
             break;
         case ShadingRate::_2x1:
-            os << "GL_SHADING_RATE_2X1_PIXELS_EXT";
+            os << "GL_SHADING_RATE_2X1_PIXELS_QCOM";
             break;
         case ShadingRate::_2x2:
-            os << "GL_SHADING_RATE_2X2_PIXELS_EXT";
-            break;
-        case ShadingRate::_2x4:
-            os << "GL_SHADING_RATE_2X4_PIXELS_EXT";
-            break;
-        case ShadingRate::_4x1:
-            os << "GL_SHADING_RATE_4X1_PIXELS_EXT";
+            os << "GL_SHADING_RATE_2X2_PIXELS_QCOM";
             break;
         case ShadingRate::_4x2:
-            os << "GL_SHADING_RATE_4X2_PIXELS_EXT";
+            os << "GL_SHADING_RATE_4X2_PIXELS_QCOM";
             break;
         case ShadingRate::_4x4:
+            os << "GL_SHADING_RATE_4X4_PIXELS_QCOM";
+            break;
+        default:
+            os << "GL_INVALID_ENUM";
+            break;
+    }
+    return os;
+}
+
+template <>
+ShadingRateEXT FromGLenum<ShadingRateEXT>(GLenum from)
+{
+    switch (from)
+    {
+        case GL_NONE:
+            return ShadingRateEXT::Undefined;
+        case GL_SHADING_RATE_1X1_PIXELS_EXT:
+            return ShadingRateEXT::_1x1;
+        case GL_SHADING_RATE_1X2_PIXELS_EXT:
+            return ShadingRateEXT::_1x2;
+        case GL_SHADING_RATE_1X4_PIXELS_EXT:
+            return ShadingRateEXT::_1x4;
+        case GL_SHADING_RATE_2X1_PIXELS_EXT:
+            return ShadingRateEXT::_2x1;
+        case GL_SHADING_RATE_2X2_PIXELS_EXT:
+            return ShadingRateEXT::_2x2;
+        case GL_SHADING_RATE_2X4_PIXELS_EXT:
+            return ShadingRateEXT::_2x4;
+        case GL_SHADING_RATE_4X1_PIXELS_EXT:
+            return ShadingRateEXT::_4x1;
+        case GL_SHADING_RATE_4X2_PIXELS_EXT:
+            return ShadingRateEXT::_4x2;
+        case GL_SHADING_RATE_4X4_PIXELS_EXT:
+            return ShadingRateEXT::_4x4;
+        default:
+            return ShadingRateEXT::InvalidEnum;
+    }
+}
+
+GLenum ToGLenum(ShadingRateEXT from)
+{
+    switch (from)
+    {
+        case ShadingRateEXT::Undefined:
+            return GL_NONE;
+        case ShadingRateEXT::_1x1:
+            return GL_SHADING_RATE_1X1_PIXELS_EXT;
+        case ShadingRateEXT::_1x2:
+            return GL_SHADING_RATE_1X2_PIXELS_EXT;
+        case ShadingRateEXT::_1x4:
+            return GL_SHADING_RATE_1X4_PIXELS_EXT;
+        case ShadingRateEXT::_2x1:
+            return GL_SHADING_RATE_2X1_PIXELS_EXT;
+        case ShadingRateEXT::_2x2:
+            return GL_SHADING_RATE_2X2_PIXELS_EXT;
+        case ShadingRateEXT::_2x4:
+            return GL_SHADING_RATE_2X4_PIXELS_EXT;
+        case ShadingRateEXT::_4x1:
+            return GL_SHADING_RATE_4X1_PIXELS_EXT;
+        case ShadingRateEXT::_4x2:
+            return GL_SHADING_RATE_4X2_PIXELS_EXT;
+        case ShadingRateEXT::_4x4:
+            return GL_SHADING_RATE_4X4_PIXELS_EXT;
+        default:
+            UNREACHABLE();
+            return 0;
+    }
+}
+
+std::ostream &operator<<(std::ostream &os, ShadingRateEXT value)
+{
+    switch (value)
+    {
+        case ShadingRateEXT::Undefined:
+            os << "GL_NONE";
+            break;
+        case ShadingRateEXT::_1x1:
+            os << "GL_SHADING_RATE_1X1_PIXELS_EXT";
+            break;
+        case ShadingRateEXT::_1x2:
+            os << "GL_SHADING_RATE_1X2_PIXELS_EXT";
+            break;
+        case ShadingRateEXT::_1x4:
+            os << "GL_SHADING_RATE_1X4_PIXELS_EXT";
+            break;
+        case ShadingRateEXT::_2x1:
+            os << "GL_SHADING_RATE_2X1_PIXELS_EXT";
+            break;
+        case ShadingRateEXT::_2x2:
+            os << "GL_SHADING_RATE_2X2_PIXELS_EXT";
+            break;
+        case ShadingRateEXT::_2x4:
+            os << "GL_SHADING_RATE_2X4_PIXELS_EXT";
+            break;
+        case ShadingRateEXT::_4x1:
+            os << "GL_SHADING_RATE_4X1_PIXELS_EXT";
+            break;
+        case ShadingRateEXT::_4x2:
+            os << "GL_SHADING_RATE_4X2_PIXELS_EXT";
+            break;
+        case ShadingRateEXT::_4x4:
             os << "GL_SHADING_RATE_4X4_PIXELS_EXT";
             break;
         default:
