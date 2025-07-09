@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db6bed24_e163dc34",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-07-09T00:33:29Z",
+      "side": 1,
+      "message": "If I make below change to the test code added in https://chromium-review.googlesource.com/c/angle/angle/+/6636452/6/src/tests/gl_tests/GLSLTest.cpp:\n\n```\ndiff --git a/src/tests/gl_tests/GLSLTest.cpp b/src/tests/gl_tests/GLSLTest.cpp\nindex a4b141a01c..195069b381 100644\n--- a/src/tests/gl_tests/GLSLTest.cpp\n+++ b/src/tests/gl_tests/GLSLTest.cpp\n@@ -16014,15 +16014,17 @@ TEST_P(GLSLTest_ES31, SeparableProgramWithMismatchingShaderInterface)\n         \"void main()\\n\"\n         \"{\\n\"\n         \"    gl_Position \u003d a_position;\\n\"\n+        \"    out_val \u003d 1.0;\\n\"\n         \"}\\n\";\n \n     constexpr char kFS[] \u003d\n         \"#version 300 es\\n\"\n         \"precision highp float;\\n\"\n+        \"in float in_val;\\n\"\n         \"out vec4 fragColor;\\n\"\n         \"void main()\\n\"\n         \"{\\n\"\n-        \"    fragColor \u003d vec4(1.0, 0.0, 0.0, 1.0);\\n\"\n+        \"    fragColor \u003d vec4(in_val, 0.0, 0.0, 1.0);\\n\"\n         \"}\\n\";\n \n     GLuint vs      \u003d CompileShader(GL_VERTEX_SHADER, kVS);\n```\n\nWith the current change, the program fails to link. Is that the expected behavior?",
+      "parentUuid": "2b1f74aa_fd09107c",
+      "range": {
+        "startLine": 1980,
+        "startChar": 48,
+        "endLine": 1980,
+        "endChar": 59
+      },
+      "revId": "9785e052830470ae1feb1c2bf3609c63284ec5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ca8ca80_dee7b4dc",
         "filename": "src/libANGLE/ProgramLinkedResources.cpp",
         "patchSetId": 1
