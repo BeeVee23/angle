@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "344951cf_ab764c35",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-09T05:01:25Z",
+      "side": 1,
+      "message": "So, VS having output that FS doesn\u0027t take in is fine with programs. The opposite, FS having input that VS doesn\u0027t produce is not.\n\nWith PPOs, IIRC, if VS is coming from one program and FS comes from another program, the interfaces must match exactly, so the FS missing input case is not allowed with PPOs.\n\nNow, my understanding of the original issue brought up by ARM was that right now we enforce exact interface matches between all stages with PPOs, but we shouldn\u0027t be so strict when the PPO stages come from the same program.\n\nFor example, say there are these programs:\n\n* Separable program A has stages VS, TCS, TES\n* Separable program B has stages GS and FS\n* PPO C has all stages from programs A and B\n\nCurrently, we enforce that VS and TCS interfaces are identical, as well as TCS with TES, TES with GS and GS with FS. IIUC, ARM\u0027s argument was that since VS, TCS and TES come from the same program, interface matching between those stages should use the program rules (not PPO rules), i.e. for example VS output that is not consumed by TCS is ok. Same with GS and FS interface not being so strict. On the other hand, TES and GS come from different programs, so their interface must identically match.\n\nThe `previousExecutable !\u003d programExecutable` check added in this change supports that; PPO rules are not applied to stages when they are from the same program.\n\nSo now my question is for stages that are within the same program, do the rules differ when the program is separable or not? The fact that there\u0027s a flag here means the rules are different, but my understanding was that they are not supposed to be different.",
+      "parentUuid": "f390ac5d_68546f40",
+      "range": {
+        "startLine": 1980,
+        "startChar": 48,
+        "endLine": 1980,
+        "endChar": 59
+      },
+      "revId": "9785e052830470ae1feb1c2bf3609c63284ec5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ca8ca80_dee7b4dc",
         "filename": "src/libANGLE/ProgramLinkedResources.cpp",
         "patchSetId": 1
