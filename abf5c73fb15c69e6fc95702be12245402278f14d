@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e9aa18_8b87846c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3481761
+      },
+      "writtenOn": "2025-07-09T00:42:40Z",
+      "side": 1,
+      "message": "I don\u0027t have permission to submit this, but I\u0027m pretty sure it should be safe to do so since the CQ failures look unrelated.",
+      "revId": "abf5c73fb15c69e6fc95702be12245402278f14d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
