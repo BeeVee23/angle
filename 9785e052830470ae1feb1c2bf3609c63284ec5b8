@@ -289,6 +289,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8300d3a5_7d28d7d9",
+        "filename": "src/libANGLE/ProgramLinkedResources.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-07-09T08:50:34Z",
+      "side": 1,
+      "message": "Sorry, I just found that ```isSeparable``` might be needed here (for ```DoShaderVariablesMatch``` function). Spec is not very clear about this part.\n\nGLSL 3.20 spec Section 9.2 Matching of Qualifiers has two tables, one for \"Linked shaders\", and one for \"Separable programs\". For \"linked shaders\", precision do not need to match between in/out. But for \"Separable programs\", precision need to match between in/out.\n\nI don\u0027t know if the \"separable programs\" here means programs with separable parameter or different programs. If it means separable parameter, then we should keep the ```isSeparable``` here. If it means different programs, then we can apply your edit and remove ```isSeparable``` here.\n\nIn current implementation, function ```DoShaderVariablesMatch``` pass ```isSeparable``` to ```LinkValidateVaryings``` to control whether precision match should be checked.",
+      "parentUuid": "9f188b0c_e3c90580",
+      "range": {
+        "startLine": 1980,
+        "startChar": 48,
+        "endLine": 1980,
+        "endChar": 59
+      },
+      "revId": "9785e052830470ae1feb1c2bf3609c63284ec5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ca8ca80_dee7b4dc",
         "filename": "src/libANGLE/ProgramLinkedResources.cpp",
         "patchSetId": 1
