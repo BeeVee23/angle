@@ -50,6 +50,24 @@
       "message": "Like I mentioned in the commit message comment, this is unexpected. The best way to help us diagnose it is with an ANGLE end2end test in `src/tests/gl_tests/`. If not possible, is there a way to run those tests on Linux and would the issue still reproduce?\n\nA rasterization sample count of 0 means something is out of sync, so this change is not really fixing the underlying issue.",
       "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63694c41_02529a60",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2025-07-10T16:11:50Z",
+      "side": 1,
+      "message": "This is a really helpful insight. I have no idea what\u0027s going on here, but the assertion failure is meaningful to indicate a real issue. I am currently enabling the dcheck in our builders and noticed this failure.\n\nI am not sure how to run the tests on linux. So far, to repro the issue, we need to run the tests on a physical device which uses vulkan.",
+      "parentUuid": "91284fd3_082da5b4",
+      "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
