@@ -33,6 +33,24 @@
       "message": "LGTM although I know Shabi was looking to eliminate this need, so we\u0027d be curious what drove the requirement.",
       "revId": "68bba5a1be994b00d316954a923aa8fe53c404cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326e80a7_1cec968c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-07-10T01:13:49Z",
+      "side": 1,
+      "message": "Thanks for the comment. To be honest, Samsung needs this feature, but if Angle would want to remove it, please notify me later. Thanks.",
+      "parentUuid": "1bb367ad_6a30d2e7",
+      "revId": "68bba5a1be994b00d316954a923aa8fe53c404cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
