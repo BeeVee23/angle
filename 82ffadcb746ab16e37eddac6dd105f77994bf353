@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e95653_3c3f1b20",
+        "filename": "src/image_util/copyimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-10T07:52:51Z",
+      "side": 1,
+      "message": "Nice :)\n\nBased on the description of b/429541195, I\u0027d have expected the runtime of our bots to have been improved, though I don\u0027t really see a change on the bots that ran this CL.",
+      "parentUuid": "3561b84e_85d2d673",
+      "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de6dbca6_e093f8bc",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I thought that in Vulkan we would not need the conversion. Please correct me if I\u0027m wrong. Other than Vulkan, we would need the color space conversion. It is difficult to figure out \u0027how-to\u0027 though.\nI think we might need to use an internal shader like https://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/libANGLE/renderer/vulkan/shaders/src/ImageCopy.inc;drc\u003d8f3678543bbc9cb1c40b3f92fc42486cfbe14c2e;l\u003d53 ?",
       "parentUuid": "de6dbca6_e093f8bc",
+      "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b942b39_b16af6b5",
+        "filename": "src/libANGLE/renderer/gen_angle_format_table.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-10T07:52:51Z",
+      "side": 1,
+      "message": "You\u0027d need to check the specs, I don\u0027t know offhand if glReadPixels expects sRGB data to be converted to linear or not. Another way to check that would be to see what ANGLE currently does without your change. If you can find a test that reads back from sRGB (and `RGBACopyFunctions` is called for it), the test still passing is also a good indication of this change being correct.",
+      "parentUuid": "6a3b4abc_d502ddef",
       "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
