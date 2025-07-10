@@ -16,6 +16,23 @@
       "message": "if latest patchset passes im going to squash this into https://chromium-review.googlesource.com/c/angle/angle/+/6706537",
       "revId": "6a8c5d01ef56987a13c00248887a63f0996cddad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1761e60b_f93708e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-10T16:17:48Z",
+      "side": 1,
+      "message": "it is kinda weird that in an earlier patchset just enforcing ubo alignment requirements made the pixel bot pass the test\n\nanyways, looks like all bots pass with no change in test. going ahead with the squash",
+      "revId": "6a8c5d01ef56987a13c00248887a63f0996cddad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
