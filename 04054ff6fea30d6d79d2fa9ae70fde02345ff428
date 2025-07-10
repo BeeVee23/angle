@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "058f2d1e_03a6c55e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-10T22:15:16Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "04054ff6fea30d6d79d2fa9ae70fde02345ff428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14136ec_93079482",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-10T22:15:16Z",
+      "side": 1,
+      "message": "nit: http://anglebug.com/40644740#comment69",
+      "range": {
+        "startLine": 572,
+        "startChar": 21,
+        "endLine": 572,
+        "endChar": 80
+      },
+      "revId": "04054ff6fea30d6d79d2fa9ae70fde02345ff428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
