@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2f5f88f4_e7fe367c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-07-10T22:12:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be19236f_3c91a82b",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "db52bb6c939d56772264813edafdeea34c2f371c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0f406a8b_6b40cdb2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-10T20:02:54Z",
       "side": 1,
       "message": "Question: Should we add this info in the bug and reference it here?",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 131
+      },
+      "revId": "db52bb6c939d56772264813edafdeea34c2f371c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "171f6cde_f880d12a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-07-10T22:12:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53bb1094_5546fbbd",
       "range": {
         "startLine": 572,
         "startChar": 0,
