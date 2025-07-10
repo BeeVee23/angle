@@ -166,6 +166,30 @@
       },
       "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc4176c_e9b416f2",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-10T15:43:42Z",
+      "side": 1,
+      "message": "\u003e Before or after adding this bit?\n\nafter adding the bit along with updating `handleDirtyUniformBuffersImpl` so that it processes all dirty blocks irrespective of dirty state.\n\nthis \"processes all dirty blocks irrespective of dirty state\" was missing in an earlier patchset, which is why the tests continued to fail",
+      "parentUuid": "bcfcf98a_21534e12",
+      "range": {
+        "startLine": 893,
+        "startChar": 36,
+        "endLine": 893,
+        "endChar": 61
+      },
+      "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
