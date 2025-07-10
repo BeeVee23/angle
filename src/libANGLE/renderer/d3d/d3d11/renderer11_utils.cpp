@@ -1548,7 +1548,7 @@ void GenerateCaps(ID3D11Device *device,
     caps->maxUniformBlockSize = static_cast<GLuint64>(GetMaximumConstantBufferSize(featureLevel));
 
     // TODO(oetuaho): Get a more accurate limit. For now using the minimum requirement for GLES 3.1.
-    caps->maxUniformLocations = 1024;
+    caps->maxUniformLocations = 1024 + GetMaximumPixelTextureUnits(featureLevel);
 
     // With DirectX 11.1, constant buffer offset and size must be a multiple of 16 constants of 16
     // bytes each.
