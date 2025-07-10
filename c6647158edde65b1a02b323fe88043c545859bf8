@@ -46,6 +46,30 @@
       },
       "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4fae12e_e1be5a30",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-10T08:01:50Z",
+      "side": 1,
+      "message": "The desc set does not need updating, but are we also marking the buffers in the desc set as _read_ in that command buffer? If we don\u0027t, our tracking of the buffer would be wrong.\n\nA test like this would verify it:\n\n* Create program A with UBO, bind buffer B to it, issue a draw call\n  * This assigns serial 1 to the buffer\n* glFinish (so serial 1 is considered finished)\n* Without touching any bindings, issue another draw call\n  * If the buffer is not processed again, the buffer\u0027s serial is not updated to 2\n* Delete the buffer\n  * Because B\u0027s serial is 1 and that\u0027s finished, it is instantly deleted\n* Make a submission\n  * Use after free\n\nThe laziness of checking whether a serial is finished or not might make the test a little harder to write; glFinish may not be sufficient, if that\u0027s the case there are other things we can do. Like reading back a query result definitely makes ANGLE understand the serial is finished.",
+      "parentUuid": "19869a7d_aaeb22e3",
+      "range": {
+        "startLine": 893,
+        "startChar": 36,
+        "endLine": 893,
+        "endChar": 61
+      },
+      "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
