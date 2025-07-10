@@ -51,6 +51,24 @@
       "parentUuid": "1bb367ad_6a30d2e7",
       "revId": "68bba5a1be994b00d316954a923aa8fe53c404cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d433f5f0_34395e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-10T03:27:40Z",
+      "side": 1,
+      "message": "The spec used to require that every decoration matches between the interface variables. The workgroup later removed the requirement that `RelaxedPrecision` should match, to no objections. Imagination later discovered that they indeed need the precisions to match, which is why this feature is retained.\n\nI\u0027m saying all this to say that if the Samsung driver requires this feature, it is not conformant to the Vulkan spec. If this is not fixable, please open an issue on gitlab since now there are two drivers that couldn\u0027t have accepted that spec change.",
+      "parentUuid": "326e80a7_1cec968c",
+      "revId": "68bba5a1be994b00d316954a923aa8fe53c404cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
