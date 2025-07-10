@@ -68,6 +68,24 @@
       "parentUuid": "91284fd3_082da5b4",
       "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278a8e45_f5b47fa5",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-07-10T17:14:12Z",
+      "side": 1,
+      "message": "Linux device does have a vulkan driver.\n\nCan you share your repro steps? e.g. code repo to sync, build commands, test commands, and the device you test with.",
+      "parentUuid": "63694c41_02529a60",
+      "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
