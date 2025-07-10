@@ -745,7 +745,6 @@ void Renderer::ensureCapsInitialized() const
     {
         mNativeCaps.maxShaderUniformComponents[shaderType] = maxUniformComponents;
     }
-    mNativeCaps.maxUniformLocations = maxUniformVectors;
 
     const int32_t maxPerStageUniformBuffers = rx::LimitToInt(
         limitsVk.maxPerStageDescriptorUniformBuffers - kReservedPerStageDefaultUniformBindingCount);
@@ -775,6 +774,12 @@ void Renderer::ensureCapsInitialized() const
         mNativeCaps.maxShaderTextureImageUnits[shaderType] = rx::LimitToInt(maxPerStageTextures);
     }
     mNativeCaps.maxCombinedTextureImageUnits = rx::LimitToInt(maxCombinedTextures);
+
+    // All uniforms (variables + samplers) consume a location when a shader is linked.
+    // Technically, maxUniformLocations can be maxUniformBlockSize. We limit to variables + samplers
+    // to be conservative.
+    mNativeCaps.maxUniformLocations =
+        LimitToInt(std::min(maxUniformBlockSize, maxUniformVectors + maxPerStageTextures));
 
     uint32_t maxPerStageStorageBuffers    = limitsVk.maxPerStageDescriptorStorageBuffers;
     uint32_t maxVertexStageStorageBuffers = maxPerStageStorageBuffers;
