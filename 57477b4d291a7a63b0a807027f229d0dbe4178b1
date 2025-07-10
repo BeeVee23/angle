@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58db11e1_4f7c5617",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 2884,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-10T15:22:22Z",
+      "side": 1,
+      "message": "Ack, though I can\u0027t tell if there is any missed optimization opportunity here.\n\nYou could consider experimenting with setting a \"ubos to reprocess\" dirty bitset in ContextVk that gets set to all 1s every time a new command buffer starts, and then process these bits:\n\n```\n    gl::ProgramUniformBlockMask dirtyBlocks \u003d\n        (mState.getAndResetDirtyUniformBlocks() | mGraphics/ComputeUniformBlocksToReprocess) \u0026 executable-\u003egetActiveUniformBufferBlocks();\n        \n    ...\n    mGraphics/ComputeUniformBlocksToReprocess \u0026\u003d ~dirtyBlocks;\n```\n\nThat way, if the command buffer doesn\u0027t close, we don\u0027t reprocess all the UBOs all the time.\n\nAgain, not sure if practically that helps, it\u0027ll definitely keep making the UBO logic more prone to bugs though.",
+      "revId": "57477b4d291a7a63b0a807027f229d0dbe4178b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
