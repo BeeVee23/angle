@@ -565,33 +565,6 @@ constexpr vk::SkippedSyncvalMessage kSkippedSyncvalMessagesWithoutLoadStoreOpNon
      }},
 };
 
-// Messages that are only generated with MSRTT emulation.  Some of these are syncval bugs (discussed
-// in https://gitlab.khronos.org/vulkan/vulkan/-/issues/3840)
-constexpr vk::SkippedSyncvalMessage kSkippedSyncvalMessagesWithMSRTTEmulation[] = {
-    // False positive: https://gitlab.khronos.org/vulkan/vulkan/-/issues/3840
-    {
-        "SYNC-HAZARD-READ-AFTER-WRITE",
-        "during depth/stencil resolve read",
-        "SYNC_COLOR_ATTACHMENT_OUTPUT_COLOR_ATTACHMENT_READ",
-    },
-    // Unknown whether ANGLE or syncval bug.
-    {"SYNC-HAZARD-WRITE-AFTER-WRITE",
-     "image layout transition (old_layout: VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, "
-     "new_layout: VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL). Access info (usage: "
-     "SYNC_IMAGE_LAYOUT_TRANSITION",
-     "",
-     false,
-     // TODO: it seems if this filter is removed then the error will be
-     // intersepted by a different filter. Investigate the nature of the
-     // error if necessary how to improve its detection.
-     {
-         "message_type = RenderPassLayoutTransitionError",
-         "old_layout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL",
-         "new_layout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL",
-         "access = SYNC_IMAGE_LAYOUT_TRANSITION",  // probably not needed, message_type implies this
-     }},
-};
-
 enum class DebugMessageReport
 {
     Ignore,
@@ -4454,14 +4427,6 @@ void Renderer::initializeValidationMessageSuppressions()
             mSkippedSyncvalMessages.end(), kSkippedSyncvalMessagesWithoutLoadStoreOpNone,
             kSkippedSyncvalMessagesWithoutLoadStoreOpNone +
                 ArraySize(kSkippedSyncvalMessagesWithoutLoadStoreOpNone));
-    }
-    if (getFeatures().enableMultisampledRenderToTexture.enabled &&
-        !getFeatures().supportsMultisampledRenderToSingleSampled.enabled)
-    {
-        mSkippedSyncvalMessages.insert(mSkippedSyncvalMessages.end(),
-                                       kSkippedSyncvalMessagesWithMSRTTEmulation,
-                                       kSkippedSyncvalMessagesWithMSRTTEmulation +
-                                           ArraySize(kSkippedSyncvalMessagesWithMSRTTEmulation));
     }
 }
 
