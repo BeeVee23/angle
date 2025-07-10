@@ -190,6 +190,30 @@
       },
       "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c00b2b9_b6c4b3f7",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-10T15:45:51Z",
+      "side": 1,
+      "message": "\u003e processes all dirty blocks irrespective of dirty state\n\ntypo , meant to say \"processes all uniform blocks irrespective of dirty state\" - the idea is to make sure that all actively used buffers\u0027 serial is updated",
+      "parentUuid": "9dc4176c_e9b416f2",
+      "range": {
+        "startLine": 893,
+        "startChar": 36,
+        "endLine": 893,
+        "endChar": 61
+      },
+      "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
