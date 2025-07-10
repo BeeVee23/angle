@@ -45,6 +45,29 @@
       },
       "revId": "31a4b2287e23b86ab8e56551fc855275363e0f0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f76b1d_6e943c2a",
+        "filename": "src/libANGLE/ProgramPipeline.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-10T00:19:34Z",
+      "side": 1,
+      "message": "Do you still need this call if previousExecutable \u003d\u003d programExecutable? This was called before your CL even if they sourced from same program.",
+      "range": {
+        "startLine": 688,
+        "startChar": 21,
+        "endLine": 688,
+        "endChar": 56
+      },
+      "revId": "31a4b2287e23b86ab8e56551fc855275363e0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
