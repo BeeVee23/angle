@@ -56,6 +56,24 @@
       "message": "Something doesn\u0027t add up here, if alignment is very large, it works out, but if alignment is small, then `alignment` is the size of a `vec4` (line 2261). Meaning line 2276 creates a buffer as big as a single `vec4`. Then this is copying out of bounds.\n\nThe previous code created the original buffer twice as big as what the shader expects.",
       "revId": "bc2deec0b637b193ae4466513078b700afe7a6e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c9df6a_1df267d5",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-10T15:29:56Z",
+      "side": 1,
+      "message": "ha ha, i went through this confusion rabbit hole as well. it all stems from the fact that `alignment` is in bytes so a single `vec4` can be stored in\n`alignment / 4`\n\nanyways, it looks like i dont need to modify the test at all since the bug might have been that the buffers did not have the right serial. I will upload a new patchset where i dont make any modifications to the test and just revert all skips in expectations file",
+      "parentUuid": "7b1a5fc7_f7685d01",
+      "revId": "bc2deec0b637b193ae4466513078b700afe7a6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
