@@ -142,6 +142,30 @@
       },
       "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcfcf98a_21534e12",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-10T15:38:04Z",
+      "side": 1,
+      "message": "Before or after adding this bit? Hopefully passed after, failed before?",
+      "parentUuid": "aa28f1f0_fa4406b3",
+      "range": {
+        "startLine": 893,
+        "startChar": 36,
+        "endLine": 893,
+        "endChar": 61
+      },
+      "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
