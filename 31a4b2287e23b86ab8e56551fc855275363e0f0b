@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3611b6d2_36ca8ae0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-07-10T03:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e72fe91_3cf53f23",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 61
+      },
+      "revId": "31a4b2287e23b86ab8e56551fc855275363e0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c41ea331_03ed3dfc",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-10T00:16:55Z",
       "side": 1,
       "message": "Suggest make it positive if check\n```\n// input/output varying match requirment only applies to input/output sourced from different programs\nif(previousExecutable \u003d\u003d programExecutable)\n{\n   continue;\n}\n\nif (!LinkValidateShaderInterfaceMatching(...))\n{\n    return false;\n}\n\nif (!LinkValidateInOutNumberMatching(...))\n{\n    return false;\n}\n\n```",
+      "range": {
+        "startLine": 681,
+        "startChar": 0,
+        "endLine": 681,
+        "endChar": 56
+      },
+      "revId": "31a4b2287e23b86ab8e56551fc855275363e0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e233eaa8_e6cdacd0",
+        "filename": "src/libANGLE/ProgramPipeline.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-07-10T03:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c41ea331_03ed3dfc",
       "range": {
         "startLine": 681,
         "startChar": 0,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "I think we don\u0027t need to call ```LinkValidateShaderInterfaceMatching``` if previousExecutable \u003d\u003d programExecutable. Because this means the two shaders are in the same program so the function is already called in glLinkProgram. During validation of the PPO, I think glLinkProgram is already successful.\nES 3.2 spec for API UseProgramStages:\n\u003e An INVALID_OPERATION error is generated if program is not zero and\nwas linked without the PROGRAM_SEPARABLE parameter set, or has not been\nlinked successfully.",
       "parentUuid": "b6f76b1d_6e943c2a",
+      "range": {
+        "startLine": 688,
+        "startChar": 21,
+        "endLine": 688,
+        "endChar": 56
+      },
+      "revId": "31a4b2287e23b86ab8e56551fc855275363e0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c406ab2a_a7c9ebef",
+        "filename": "src/libANGLE/ProgramPipeline.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-07-10T03:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "862c0921_25891571",
       "range": {
         "startLine": 688,
         "startChar": 21,
