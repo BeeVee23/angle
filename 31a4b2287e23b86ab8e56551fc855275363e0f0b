@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e72fe91_3cf53f23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-10T00:16:55Z",
+      "side": 1,
+      "message": "This is a bit hard to read, Suggest: \n\nOpenGLES 3.2 spec [insert the specific section and page here]: copy paste the spec language here...\n\nBefore this CL, we are applying the the number of output\nvarying and the number of input varyings must match requirement to both glProgram object as well as glPipelineProgram object which is incorrect. This CL removes such check from Program::linkVaryings. A new function LinkValidateInOutNumberMatchingis added to handle the this program pipeline specific spec requirement.",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 61
+      },
+      "revId": "31a4b2287e23b86ab8e56551fc855275363e0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c41ea331_03ed3dfc",
+        "filename": "src/libANGLE/ProgramPipeline.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-10T00:16:55Z",
+      "side": 1,
+      "message": "Suggest make it positive if check\n```\n// input/output varying match requirment only applies to input/output sourced from different programs\nif(previousExecutable \u003d\u003d programExecutable)\n{\n   continue;\n}\n\nif (!LinkValidateShaderInterfaceMatching(...))\n{\n    return false;\n}\n\nif (!LinkValidateInOutNumberMatching(...))\n{\n    return false;\n}\n\n```",
+      "range": {
+        "startLine": 681,
+        "startChar": 0,
+        "endLine": 681,
+        "endChar": 56
+      },
+      "revId": "31a4b2287e23b86ab8e56551fc855275363e0f0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
