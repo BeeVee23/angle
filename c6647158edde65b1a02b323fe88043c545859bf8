@@ -70,6 +70,30 @@
       },
       "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55befc74_44267ec5",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-10T12:58:59Z",
+      "side": 1,
+      "message": "\u003e but are we also marking the buffers in the desc set as read in that command buffer?\n\ngood point. We wouldn\u0027t have unless we have `DIRTY_BIT_UNIFORM_BUFFERS` in `mNewGraphicsCommandBufferDirtyBits` and account for this usecase in `handleDirtyUniformBuffersImpl` which should be done in PS5\n\n\u003e The laziness of checking whether a serial is finished or not might make the test a little harder to write\n\nwouldn\u0027t causing RP to close due to resource access of something other than the uniform buffer trigger this bug?",
+      "parentUuid": "a4fae12e_e1be5a30",
+      "range": {
+        "startLine": 893,
+        "startChar": 36,
+        "endLine": 893,
+        "endChar": 61
+      },
+      "revId": "c6647158edde65b1a02b323fe88043c545859bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
