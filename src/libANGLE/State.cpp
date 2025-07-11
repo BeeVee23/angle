@@ -4229,4 +4229,29 @@ void State::initializeForCapture(const Context *context)
     initialize(mutableContext);
 }
 
+angle::Result State::syncDirtyObjects(const Context *context,
+                                      const state::DirtyObjects &bitset,
+                                      Command command)
+{
+    // Accumulate any dirty objects that might have been set due to context-private state changes.
+    mDirtyObjects |= mPrivateState.getDirtyObjects();
+    mPrivateState.clearDirtyObjects();
+
+    ASSERT(isRobustResourceInitEnabled() ||
+           (!mDirtyObjects.test(state::DIRTY_OBJECT_DRAW_ATTACHMENTS) &&
+            !mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
+
+    for (size_t dirtyObject : bitset)
+    {
+        if (mDirtyObjects.test(dirtyObject))
+        {
+            ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+            // Explicitly allow dirtyObject invalidation during the above call.
+            mDirtyObjects.reset(dirtyObject);
+        }
+    }
+
+    return angle::Result::Continue;
+}
+
 }  // namespace gl
