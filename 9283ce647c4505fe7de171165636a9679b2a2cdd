@@ -16,6 +16,29 @@
       "message": "Thanks",
       "revId": "9283ce647c4505fe7de171165636a9679b2a2cdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "219f96c2_c8febd3d",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7769,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-11T18:53:11Z",
+      "side": 1,
+      "message": "Minor thing: my personal preference is embed this\n``` \nASSERT(mLastFlushedQueueSerial.valid());\nASSERT(QueueSerialsHaveDifferentIndexOrSmaller(mLastSubmittedQueueSerial,\n                                                   mLastFlushedQueueSerial);\n```                                                   \ninto places that need it. Yes it adds a few more duplicate lines, but when it hits, it can immediately tell you which line and which condition.",
+      "range": {
+        "startLine": 7767,
+        "startChar": 11,
+        "endLine": 7769,
+        "endChar": 74
+      },
+      "revId": "9283ce647c4505fe7de171165636a9679b2a2cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
