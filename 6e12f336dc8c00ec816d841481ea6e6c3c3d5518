@@ -16,6 +16,24 @@
       "message": "nit: It was an enum (here and below):\n\n```suggestion\nVulkan: Remove the enum to indicate submitted CB\n```",
       "revId": "6e12f336dc8c00ec816d841481ea6e6c3c3d5518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba1951b_5a7082cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-11T17:59:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1294fa27_5c371fbb",
+      "revId": "6e12f336dc8c00ec816d841481ea6e6c3c3d5518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
