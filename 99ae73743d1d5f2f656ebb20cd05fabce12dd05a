@@ -16,6 +16,24 @@
       "message": "I believe this was relying on the fact that the message id is included in `message`, so this change should have been unnecessary.\n\nFWIW, that\u0027s probably based on an old VVL behavior, now we should be able to _only_ check `messageId` (for equality, not `strstr`), we can do that clean up in a separate change.",
       "revId": "99ae73743d1d5f2f656ebb20cd05fabce12dd05a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f7742f_a0372470",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-07-11T20:07:37Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "e086d36f_1c71c1b7",
+      "revId": "99ae73743d1d5f2f656ebb20cd05fabce12dd05a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
