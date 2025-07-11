@@ -1023,7 +1023,8 @@ angle::Result TextureStorage11::resolveTextureHelper(const gl::Context *context,
 
 angle::Result TextureStorage11::releaseMultisampledTexStorageForLevel(size_t level)
 {
-    if (mMSTexInfo && mMSTexInfo->indexSS.getLevelIndex() == static_cast<int>(level))
+    if (mMSTexInfo && mMSTexInfo->msTex &&
+        mMSTexInfo->indexSS.getLevelIndex() == static_cast<int>(level))
     {
         mMSTexInfo->msTex.reset();
         onStateChange(angle::SubjectMessage::ContentsChanged);
@@ -1095,6 +1096,8 @@ angle::Result TextureStorage11::getMultisampledRenderTarget(const gl::Context *c
                                                   false, false));
         mMSTexInfo = std::make_unique<MultisampledRenderToTextureInfo>(samples, index, indexMS);
         mMSTexInfo->msTex = std::move(texMS);
+
+        onStateChange(angle::SubjectMessage::ContentsChanged);
     }
     RenderTargetD3D *rt;
     ANGLE_TRY(mMSTexInfo->msTex->getRenderTarget(context, mMSTexInfo->indexMS, samples, &rt));
@@ -1486,6 +1489,7 @@ angle::Result TextureStorage11_2D::getRenderTarget(const gl::Context *context,
     else
     {
         ANGLE_TRY(resolveTexture(context));
+        ANGLE_TRY(releaseMultisampledTexStorageForLevel(level));
     }
 
     // In GL ES 2.0, the application can only render to level zero of the texture (Section 4.4.3 of
@@ -2709,6 +2713,7 @@ angle::Result TextureStorage11_Cube::getRenderTarget(const gl::Context *context,
     else
     {
         ANGLE_TRY(resolveTexture(context));
+        ANGLE_TRY(releaseMultisampledTexStorageForLevel(level));
     }
 
     Context11 *context11 = GetImplAs<Context11>(context);
