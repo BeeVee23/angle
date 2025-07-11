@@ -106,6 +106,24 @@
       "parentUuid": "3b842287_df6572da",
       "revId": "0829d56ad7554206cfbf07e96fa4dddbb4f62d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9508f879_dc815338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-07-11T03:57:24Z",
+      "side": 1,
+      "message": "If we cannot move it, is there any other solutions? Can we just disable the test for iOS Blink at the moment?",
+      "parentUuid": "71c40797_f028b159",
+      "revId": "0829d56ad7554206cfbf07e96fa4dddbb4f62d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
