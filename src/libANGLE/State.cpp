@@ -4229,4 +4229,61 @@ void State::initializeForCapture(const Context *context)
     initialize(mutableContext);
 }
 
+const char *ToString(Command command)
+{
+    switch (command)
+    {
+        case Command::Clear:
+            return "Command::Clear";
+        case Command::ClearTexture:
+            return "Command::ClearTexture";
+        case Command::CopyImage:
+            return "Command::CopyImage";
+        case Command::Dispatch:
+            return "Command::Dispatch";
+        case Command::Draw:
+            return "Command::Draw";
+        case Command::GenerateMipmap:
+            return "Command::GenerateMipmap";
+        case Command::Invalidate:
+            return "Command::Invalidate";
+        case Command::ReadPixels:
+            return "Command::ReadPixels";
+        case Command::TexImage:
+            return "Command::TexImage";
+        case Command::GetMultisample:
+            return "Command::GetMultisample";
+        case Command::Other:
+            return "Command::Other";
+        default:
+            ASSERT(command >= Command::Blit && command <= Command::BlitAll);
+            return "Command::Blit";
+    }
+}
+
+angle::Result State::syncDirtyObjects(const Context *context,
+                                      const state::DirtyObjects &bitset,
+                                      Command command)
+{
+    // Accumulate any dirty objects that might have been set due to context-private state changes.
+    mDirtyObjects |= mPrivateState.getDirtyObjects();
+    mPrivateState.clearDirtyObjects();
+
+    ASSERT(isRobustResourceInitEnabled() ||
+           (!mDirtyObjects.test(state::DIRTY_OBJECT_DRAW_ATTACHMENTS) &&
+            !mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
+
+    for (size_t dirtyObject : bitset)
+    {
+        if (mDirtyObjects.test(dirtyObject))
+        {
+            ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+            // Explicitly allow dirtyObject invalidation during the above call.
+            mDirtyObjects.reset(dirtyObject);
+        }
+    }
+
+    return angle::Result::Continue;
+}
+
 }  // namespace gl
