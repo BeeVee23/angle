@@ -289,6 +289,7 @@ void Trace(LogSeverity severity, const char *message)
             default:
                 UNREACHABLE();
         }
+        printf("ANGLE: %s: %s\n", LogSeverityName(severity), str.c_str());
         os_log_with_type(OS_LOG_DEFAULT, apple_log_type, "ANGLE: %s: %s\n",
                          LogSeverityName(severity), str.c_str());
 #else
