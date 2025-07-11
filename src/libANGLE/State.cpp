@@ -29,6 +29,8 @@
 #include "libANGLE/renderer/ContextImpl.h"
 #include "libANGLE/renderer/TextureImpl.h"
 
+#include "anglebase/no_destructor.h"
+
 namespace gl
 {
 
@@ -4227,6 +4229,531 @@ void State::initializeForCapture(const Context *context)
     // nothing in the context is modified in a non-compatible way during capture.
     Context *mutableContext = const_cast<Context *>(context);
     initialize(mutableContext);
+}
+
+angle::Result State::syncDirtyObjects(const Context *context,
+                                      const state::DirtyObjects &bitset,
+                                      Command command)
+{
+    // Accumulate any dirty objects that might have been set due to context-private state changes.
+    mDirtyObjects |= mPrivateState.getDirtyObjects();
+    mPrivateState.clearDirtyObjects();
+
+    ASSERT(isRobustResourceInitEnabled() ||
+           (!mDirtyObjects.test(state::DIRTY_OBJECT_DRAW_ATTACHMENTS) &&
+            !mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
+
+    class DirtyObjectSyncInvalidateInfo
+    {
+      public:
+        DirtyObjectSyncInvalidateInfo &set(state::DirtyObjectType dirtyObject, uint32_t flags)
+        {
+            mEntries[dirtyObject].flags |= flags;
+            return *this;
+        }
+
+        void process(state::DirtyObjectType dirtyObject,
+                     const state::DirtyObjects &syncLoopMask,
+                     const state::DirtyObjects &syncBitset,
+                     state::DirtyObjects *stateDirtyObjects,
+                     state::DirtyObjects *willRemainDirty,
+                     bool *anyProcessedOut,
+                     bool *anyUnprocessedOut) const
+        {
+            // Calculate currently unsynced bits.
+            const state::DirtyObjects unsynced = (*stateDirtyObjects & syncBitset);
+            // Log if there are any unsynced bits.
+            if (unsynced.any())
+            {
+                static angle::base::NoDestructor<std::mutex> sMutex;
+                static angle::base::NoDestructor<std::unordered_map<std::string, uint32_t>>
+                    sLogCounterMap;
+                std::ostringstream oss;
+                oss << "*stateDirtyObjects: " << stateDirtyObjects->bits()
+                    << "; syncBitset: " << syncBitset.bits()
+                    << "; syncLoopMask: " << syncLoopMask.bits() << "; dirtyObject: " << dirtyObject
+                    << "; unsynced: " << unsynced.bits()
+                    << "; re-invalidated: " << (unsynced & syncLoopMask).bits()
+                    << "; new: " << (unsynced & ~syncLoopMask).bits() << ";";
+                const std::string str = oss.str();
+                {
+                    std::lock_guard<std::mutex> lock(*sMutex);
+                    // Skip processing same cases that are repeated more than 10 times.
+                    if (++(*sLogCounterMap)[str] > 10)
+                    {
+                        // Ignore unsynced bits if log counter exceeds the limit.
+                        *stateDirtyObjects &= ~unsynced;
+                        *willRemainDirty |= (unsynced & ~syncLoopMask);
+                        return;
+                    }
+                }
+                WARN() << str;
+            }
+            // Iterate over all dirty object bits
+            state::DirtyObjects allDirtyObjects;
+            allDirtyObjects.set();
+            for (size_t i : allDirtyObjects)
+            {
+                const auto entryDirtyObject = static_cast<state::DirtyObjectType>(i);
+                // Skip processing if entry is not set or dirty object is synced.
+                if (mEntries[i].flags == 0 || !unsynced.test(entryDirtyObject))
+                {
+                    continue;
+                }
+                // Process unsynced dirty object if it is included into the syncLoopMask.
+                if (syncLoopMask.test(entryDirtyObject))
+                {
+                    // Flags must contain bit-0 in order to process this case.
+                    if ((mEntries[i].flags & 1) != 0)
+                    {
+                        WARN() << "sync " << ToString(dirtyObject) << " -> invalidate "
+                               << ToString(entryDirtyObject) << " -> reset ("
+                               << (entryDirtyObject < dirtyObject
+                                       ? "EARLIER"
+                                       : (entryDirtyObject > dirtyObject ? "later" : "same"))
+                               << " bit)";
+                        // Reset bit to emulate ToT behavior when mDirtyObjects were reset post
+                        // loop.
+                        stateDirtyObjects->reset(entryDirtyObject);
+                        *anyProcessedOut = true;
+                    }
+                    else
+                    {
+                        WARN() << "(flags & 1) == 0";
+                    }
+                }
+                // ... not included into the syncLoopMask mask.
+                else
+                {
+                    // Flags must contain bit-1 in order to process this case.
+                    if ((mEntries[i].flags & 2) != 0)
+                    {
+                        ASSERT(entryDirtyObject != dirtyObject);
+                        WARN() << "sync " << ToString(dirtyObject) << " -> invalidate "
+                               << ToString(entryDirtyObject) << " -> will remain DIRTY ("
+                               << (entryDirtyObject < dirtyObject ? "EARLIER" : "later") << " bit)";
+                        // Also reset the bit to avoid processing it again.
+                        stateDirtyObjects->reset(entryDirtyObject);
+                        // Remember this bit to invalidate it after the loop (as it would be in
+                        // ToT).
+                        willRemainDirty->set(entryDirtyObject);
+                        *anyProcessedOut = true;
+                    }
+                    else
+                    {
+                        WARN() << "(flags & 2) == 0";
+                    }
+                }
+            }
+            // Reset any unprocessed bits...
+            const state::DirtyObjects unprocessed = (*stateDirtyObjects & syncBitset);
+            if (unprocessed.any())
+            {
+                *stateDirtyObjects &= ~unprocessed;
+                *willRemainDirty |= (unprocessed & ~syncLoopMask);
+                *anyUnprocessedOut = true;
+            }
+            ASSERT((*stateDirtyObjects & syncBitset).none());
+        }
+
+      private:
+        static const char *ToString(state::DirtyObjectType dirtyObject)
+        {
+            switch (dirtyObject)
+            {
+                case state::DIRTY_OBJECT_ACTIVE_TEXTURES:
+                    return "DIRTY_OBJECT_ACTIVE_TEXTURES";
+                case state::DIRTY_OBJECT_TEXTURES_INIT:
+                    return "DIRTY_OBJECT_TEXTURES_INIT";
+                case state::DIRTY_OBJECT_IMAGES_INIT:
+                    return "DIRTY_OBJECT_IMAGES_INIT";
+                case state::DIRTY_OBJECT_READ_ATTACHMENTS:
+                    return "DIRTY_OBJECT_READ_ATTACHMENTS";
+                case state::DIRTY_OBJECT_DRAW_ATTACHMENTS:
+                    return "DIRTY_OBJECT_DRAW_ATTACHMENTS";
+                case state::DIRTY_OBJECT_READ_FRAMEBUFFER:
+                    return "DIRTY_OBJECT_READ_FRAMEBUFFER";
+                case state::DIRTY_OBJECT_DRAW_FRAMEBUFFER:
+                    return "DIRTY_OBJECT_DRAW_FRAMEBUFFER";
+                case state::DIRTY_OBJECT_VERTEX_ARRAY:
+                    return "DIRTY_OBJECT_VERTEX_ARRAY";
+                case state::DIRTY_OBJECT_TEXTURES:
+                    return "DIRTY_OBJECT_TEXTURES";
+                case state::DIRTY_OBJECT_IMAGES:
+                    return "DIRTY_OBJECT_IMAGES";
+                case state::DIRTY_OBJECT_SAMPLERS:
+                    return "DIRTY_OBJECT_SAMPLERS";
+                case state::DIRTY_OBJECT_PROGRAM_PIPELINE_OBJECT:
+                    return "DIRTY_OBJECT_PROGRAM_PIPELINE_OBJECT";
+                default:
+                    return "<UNKNOWN>";
+            }
+        }
+
+        struct Entry
+        {
+            uint32_t flags = 0;
+        };
+
+        std::array<Entry, state::DIRTY_OBJECT_MAX> mEntries;
+    };
+
+    // Notes:
+    //   - Each entry in the invalidateInfoMap corresponds to a dirty object that is being synced.
+    //   - DirtyObjectSyncInvalidateInfo stores objects that may become dirty after synchronizing of
+    //     the corresponding dirty object.
+    //   - Comments are listing tests where particular object may become dirty.
+    //   - Numbers in the [] brackets are invalidated dirty object masks.  Search for these masks in
+    //     tests logs to find a concrete test where such invalidation happens.
+    //   - Some dirty objects may be listed multiple time but with different flags.  This is done to
+    //     to allow separate comments for each case.  Read DirtyObjectSyncInvalidateInfo::process()
+    //     method for more details.
+    //   - "*" character next to the Tryjob name means that "forceRobustResourceInit" was enabled.
+
+    std::array<DirtyObjectSyncInvalidateInfo, state::DIRTY_OBJECT_MAX> invalidateInfoMap;
+
+    // clang-format off
+
+    invalidateInfoMap[state::DIRTY_OBJECT_TEXTURES_INIT]  // 1 {2}
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [257, 259]
+        //  win-test           - angle_end2end_tests                on Intel      : [257, 259]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [     259]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [1, 257, 259, 337, 339     ]
+        // *win-test           - angle_end2end_tests                on Intel      : [1, 257, 259, 337, 339     ]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [        259,      339     ]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [        259,           775]
+        // *mac-test           - angle_end2end_tests                on AMD        : [1, 257,      337          ]
+        .set(state::DIRTY_OBJECT_ACTIVE_TEXTURES, 1)  // 0 {1} (EARLIER)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [259]
+        //  win-test           - angle_end2end_tests                on Intel      : [259]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [259]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [259, 339     ]
+        // *win-test           - angle_end2end_tests                on Intel      : [259, 339     ]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [259, 339     ]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [259,      775]
+        .set(state::DIRTY_OBJECT_TEXTURES_INIT, 1)  // 1 {2} (same)
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [775]
+        .set(state::DIRTY_OBJECT_IMAGES_INIT, 2)  // 2 {4}
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [337, 339]
+        // *win-test           - angle_end2end_tests                on Intel      : [337, 339]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [     339]
+        // *mac-test           - angle_end2end_tests                on AMD        : [337     ]
+        .set(state::DIRTY_OBJECT_DRAW_ATTACHMENTS, 1)  // 4 {16}
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [337, 339]
+        // *win-test           - angle_end2end_tests                on Intel      : [337, 339]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [     339]
+        // *mac-test           - angle_end2end_tests                on AMD        : [337     ]
+        .set(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1)  // 6 {64}
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [257, 259]
+        //  win-test           - angle_end2end_tests                on Intel      : [257, 259]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [     259]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [257,      337, 339     ]
+        // *win-test           - angle_end2end_tests                on Intel      : [257,      337, 339     ]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [               339     ]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [     259,           775]
+        // *mac-test           - angle_end2end_tests                on AMD        : [257,      337          ]
+        .set(state::DIRTY_OBJECT_TEXTURES, 1)  // 8 {256}
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [259]
+        // *win-test           - angle_end2end_tests                on Intel      : [259]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [259]
+        .set(state::DIRTY_OBJECT_TEXTURES, 3)  // 8 {256}
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [775]
+        .set(state::DIRTY_OBJECT_IMAGES, 2);  // 9 {512}
+
+    invalidateInfoMap[state::DIRTY_OBJECT_IMAGES_INIT]  // 2 {4}
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [516]
+        //  win-test           - angle_end2end_tests                on Intel      : [516]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [516]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [516]
+        // *win-test           - angle_end2end_tests                on Intel      : [516]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [516]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [516]
+        .set(state::DIRTY_OBJECT_IMAGES_INIT, 1)  // 2 {4} (same)
+        //---- forceRobustResourceInit: ----
+        // *mac-test           - angle_end2end_tests                on AMD        : [592]
+        .set(state::DIRTY_OBJECT_DRAW_ATTACHMENTS, 1)  // 4 {16}
+        //---- forceRobustResourceInit: ----
+        // *mac-test           - angle_end2end_tests                on AMD        : [592]
+        .set(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1)  // 6 {64}
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [512, 516]
+        //  win-test           - angle_end2end_tests                on Intel      : [512, 516]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [     516]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [512, 516     ]
+        // *win-test           - angle_end2end_tests                on Intel      : [512, 516     ]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [     516     ]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [     516     ]
+        // *mac-test           - angle_end2end_tests                on AMD        : [512,      592]
+        .set(state::DIRTY_OBJECT_IMAGES, 1);  // 9 {512}
+
+    invalidateInfoMap[state::DIRTY_OBJECT_READ_ATTACHMENTS]  // 3 {8}
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [40]
+        //  win-test           - angle_end2end_tests                on Intel      : [40]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [40]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [40, 120]
+        // *win-test           - angle_end2end_tests                on Intel      : [40, 120]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [40, 120]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [40     ]
+        .set(state::DIRTY_OBJECT_READ_ATTACHMENTS, 1)  // 3 {8} (same)
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [120]
+        // *win-test           - angle_end2end_tests                on Intel      : [120]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [120]
+        .set(state::DIRTY_OBJECT_DRAW_ATTACHMENTS, 1)  // 4 {16}
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [40]
+        //  win-test           - angle_end2end_tests                on Intel      : [40]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [40]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [40, 120]
+        // *win-test           - angle_end2end_tests                on Intel      : [40, 120]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [40, 120]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [40     ]
+        .set(state::DIRTY_OBJECT_READ_FRAMEBUFFER, 1)  // 5 {32}
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [120]
+        // *win-test           - angle_end2end_tests                on Intel      : [120]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [120]
+        .set(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1);  // 6 {64}
+
+    invalidateInfoMap[state::DIRTY_OBJECT_DRAW_ATTACHMENTS]  // 4 {16}
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [120]
+        // *win-test           - angle_end2end_tests                on Intel      : [120]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [120]
+        .set(state::DIRTY_OBJECT_READ_ATTACHMENTS, 1)  // 3 {8} (EARLIER)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [80]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [80]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [80, 120]
+        // *win-test           - angle_end2end_tests                on Intel      : [80, 120]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [80, 120]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [80     ]
+        // *mac-test           - angle_end2end_tests                on AMD        : [80     ]
+        .set(state::DIRTY_OBJECT_DRAW_ATTACHMENTS, 1)  // 4 {16} (same)
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [120]
+        // *win-test           - angle_end2end_tests                on Intel      : [120]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [120]
+        .set(state::DIRTY_OBJECT_READ_FRAMEBUFFER, 1)  // 5 {32}
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [80]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [80]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [80, 120]
+        // *win-test           - angle_end2end_tests                on Intel      : [80, 120]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [80, 120]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [80     ]
+        // *mac-test           - angle_end2end_tests                on AMD        : [80     ]
+        .set(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1);  // 6 {64}
+
+    invalidateInfoMap[state::DIRTY_OBJECT_READ_FRAMEBUFFER]  // 5 {32}
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [40]
+        //  win-test           - angle_end2end_tests                on Intel      : [40]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [40]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [40]
+        // *win-test           - angle_end2end_tests                on Intel      : [40]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [40]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [40]
+        // *mac-test           - angle_end2end_tests                on AMD        : [40]
+        .set(state::DIRTY_OBJECT_READ_ATTACHMENTS, 1)  // 3 {8} (EARLIER)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [32, 40, 96]
+        //  win-test           - angle_end2end_tests                on Intel      : [32, 40, 96]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [32, 40    ]
+        //  win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [32        ]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [40]
+        // *win-test           - angle_end2end_tests                on Intel      : [40]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [40]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [40]
+        // *mac-test           - angle_end2end_tests                on AMD        : [40]
+        .set(state::DIRTY_OBJECT_READ_FRAMEBUFFER, 1)  // 5 {32} (same)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [96]
+        //  win-test           - angle_end2end_tests                on Intel      : [96]
+        .set(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1);  // 6 {64}
+
+    invalidateInfoMap[state::DIRTY_OBJECT_DRAW_FRAMEBUFFER]  // 6 {64}
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [337, 339]
+        // *win-test           - angle_end2end_tests                on Intel      : [337, 339]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [     339]
+        .set(state::DIRTY_OBJECT_ACTIVE_TEXTURES, 1)  // 0 {1} (EARLIER)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [65, 321]
+        //  win-test           - angle_end2end_tests                on Intel      : [65, 321]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [    321]
+        .set(state::DIRTY_OBJECT_ACTIVE_TEXTURES, 3)  // 0 {1} (EARLIER)
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [339]
+        // *win-test           - angle_end2end_tests                on Intel      : [339]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [339]
+        .set(state::DIRTY_OBJECT_TEXTURES_INIT, 2)  // 1 {2} (EARLIER)
+        //---- forceRobustResourceInit: ----
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [596]
+        .set(state::DIRTY_OBJECT_IMAGES_INIT, 1)  // 2 {4} (EARLIER)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [120]
+        //  win-test           - angle_end2end_tests                on Intel      : [120]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [120]
+        // *win-test           - angle_end2end_tests                on Intel      : [120]
+        .set(state::DIRTY_OBJECT_READ_ATTACHMENTS, 1)  // 3 {8} (EARLIER)
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [    120, 337, 339     ]
+        // *win-test           - angle_end2end_tests                on Intel      : [    120, 337, 339     ]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [80,           339, 596]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [80                    ]
+        .set(state::DIRTY_OBJECT_DRAW_ATTACHMENTS, 1)  // 4 {16} (EARLIER)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [80, 120]
+        //  win-test           - angle_end2end_tests                on Intel      : [80, 120]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [80]
+        // *win-test           - angle_end2end_tests                on Intel      : [80]
+        .set(state::DIRTY_OBJECT_DRAW_ATTACHMENTS, 3)  // 4 {16} (EARLIER)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [96, 120]
+        //  win-test           - angle_end2end_tests                on Intel      : [96, 120]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [120]
+        // *win-test           - angle_end2end_tests                on Intel      : [120]
+        .set(state::DIRTY_OBJECT_READ_FRAMEBUFFER, 1)  // 5 {32} (EARLIER)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [64, 65, 80, 96, 120, 321, 576]
+        //  win-test           - angle_end2end_tests                on Intel      : [64, 65, 80, 96, 120, 321, 576]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [64,                  321, 576]
+        //  win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [64                           ]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [80, 120, 337, 339     ]
+        // *win-test           - angle_end2end_tests                on Intel      : [80, 120, 337, 339     ]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [80,           339, 596]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [80                    ]
+        .set(state::DIRTY_OBJECT_DRAW_FRAMEBUFFER, 1)  // 6 {64} (same)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [321]
+        //  win-test           - angle_end2end_tests                on Intel      : [321]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [321]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [337, 339]
+        // *win-test           - angle_end2end_tests                on Intel      : [337, 339]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [     339]
+        .set(state::DIRTY_OBJECT_TEXTURES, 1)  // 8 {256}
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [576]
+        //---- forceRobustResourceInit: ----
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [596]
+        .set(state::DIRTY_OBJECT_IMAGES, 1)  // 9 {512}
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [576]
+        //  win-test           - angle_end2end_tests                on Intel      : [576]
+        .set(state::DIRTY_OBJECT_IMAGES, 2);  // 9 {512}
+
+    invalidateInfoMap[state::DIRTY_OBJECT_TEXTURES]  // 8 {256}
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [257, 769]
+        //  win-test           - angle_end2end_tests                on Intel      : [257, 769]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [257, 769]
+        //  win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [257, 769]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [257, 259, 775]
+        // *win-test           - angle_end2end_tests                on Intel      : [257, 259, 775]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [     259, 775]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [          775]
+        .set(state::DIRTY_OBJECT_ACTIVE_TEXTURES, 1)  // 0 {1} (EARLIER)
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [775]
+        // *win-test           - angle_end2end_tests                on Intel      : [775]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [775]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [775]
+        .set(state::DIRTY_OBJECT_TEXTURES_INIT, 1)  // 1 {2} (EARLIER)
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [259]
+        // *win-test           - angle_end2end_tests                on Intel      : [259]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [259]
+        .set(state::DIRTY_OBJECT_TEXTURES_INIT, 3)  // 1 {2} (EARLIER)
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [775]
+        // *win-test           - angle_end2end_tests                on Intel      : [775]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [775]
+        .set(state::DIRTY_OBJECT_IMAGES_INIT, 1)  // 2 {4} (EARLIER)
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [775]
+        .set(state::DIRTY_OBJECT_IMAGES_INIT, 2)  // 2 {4} (EARLIER)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [257, 769]
+        //  win-test           - angle_end2end_tests                on Intel      : [257, 769]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [257, 769]
+        //  win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [257, 769]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [257, 259, 775]
+        // *win-test           - angle_end2end_tests                on Intel      : [257, 259, 775]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [     259, 775]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [          775]
+        .set(state::DIRTY_OBJECT_TEXTURES, 1)  // 8 {256} (same)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [769]
+        //  win-test           - angle_end2end_tests                on Intel      : [769]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [769]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [775]
+        // *win-test           - angle_end2end_tests                on Intel      : [775]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [775]
+        .set(state::DIRTY_OBJECT_IMAGES, 1)  // 9 {512}
+        //  win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [769]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [775]
+        .set(state::DIRTY_OBJECT_IMAGES, 2);  // 9 {512}
+
+    invalidateInfoMap[state::DIRTY_OBJECT_IMAGES]  // 9 {512}
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [516]
+        //  win-test           - angle_end2end_tests                on Intel      : [516]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [516]
+        .set(state::DIRTY_OBJECT_IMAGES_INIT, 1)  // 2 {4} (EARLIER)
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [516]
+        // *win-test           - angle_end2end_tests                on Intel      : [516]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [516]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [516]
+        .set(state::DIRTY_OBJECT_IMAGES_INIT, 3)  // 2 {4} (EARLIER)
+        //  win-test           - angle_end2end_tests                on NVIDIA     : [512, 516]
+        //  win-test           - angle_end2end_tests                on Intel      : [512, 516]
+        //  win-x86-test       - angle_end2end_tests                on SwiftShader: [512, 516]
+        //  win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [512     ]
+        //---- forceRobustResourceInit: ----
+        // *win-test           - angle_end2end_tests                on NVIDIA     : [512, 516]
+        // *win-test           - angle_end2end_tests                on Intel      : [512, 516]
+        // *win-x86-test       - angle_end2end_tests                on SwiftShader: [     516]
+        // *win-test           - angle_deqp_khr_gles31_vulkan_tests on NVIDIA     : [     516]
+        .set(state::DIRTY_OBJECT_IMAGES, 1);  // 9 {512} (same)
+
+    // clang-format on
+
+    const state::DirtyObjects &dirtyObjects = mDirtyObjects & bitset;
+    mDirtyObjects &= ~dirtyObjects;
+
+    state::DirtyObjects willRemainDirty;
+    bool anyProcessed   = false;
+    bool anyUnprocessed = false;
+
+    for (size_t dirtyObject : dirtyObjects)
+    {
+        ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+        invalidateInfoMap[dirtyObject].process(static_cast<state::DirtyObjectType>(dirtyObject),
+                                               dirtyObjects, bitset, &mDirtyObjects,
+                                               &willRemainDirty, &anyProcessed, &anyUnprocessed);
+    }
+
+    if (anyUnprocessed)
+    {
+        ERR() << "anyUnprocessed!";
+    }
+
+    if (anyProcessed)
+    {
+        ERR() << "anyProcessed!";
+    }
+
+    mDirtyObjects |= willRemainDirty;
+
+    return angle::Result::Continue;
 }
 
 }  // namespace gl
