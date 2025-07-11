@@ -1668,30 +1668,6 @@ class State : angle::NonCopyable
     PrivateState mPrivateState;
 };
 
-ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
-                                                   const state::DirtyObjects &bitset,
-                                                   Command command)
-{
-    // Accumulate any dirty objects that might have been set due to context-private state changes.
-    mDirtyObjects |= mPrivateState.getDirtyObjects();
-    mPrivateState.clearDirtyObjects();
-
-    ASSERT(isRobustResourceInitEnabled() ||
-           (!mDirtyObjects.test(state::DIRTY_OBJECT_DRAW_ATTACHMENTS) &&
-            !mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
-
-    const state::DirtyObjects &dirtyObjects = mDirtyObjects & bitset;
-
-    for (size_t dirtyObject : dirtyObjects)
-    {
-        ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
-    }
-
-    mDirtyObjects &= ~dirtyObjects;
-
-    return angle::Result::Continue;
-}
-
 }  // namespace gl
 
 #endif  // LIBANGLE_STATE_H_
