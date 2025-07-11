@@ -19,7 +19,7 @@
         "FrameStart": 1,
         "IsBinaryDataCompressed": false,
         "IsBindGeneratesResourcesEnabled": true,
-        "IsRobustResourceInitEnabled": false,
+        "IsRobustResourceInitEnabled": true,
         "IsWebGLCompatibilityEnabled": false
     },
     "TraceFiles": [
