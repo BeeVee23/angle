@@ -86,6 +86,24 @@
       "parentUuid": "63694c41_02529a60",
       "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1731cf2e_bd6ba2fe",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2025-07-11T18:41:08Z",
+      "side": 1,
+      "message": "Sorry, I meant that I couldn\u0027t tell if it was a fuchsia only issue or could be reproduced on linux.\n\nThe easiest way of testing is to run the builder directly on chromium trybot with dcheck enabled.\nAdding `Cq-Include-Trybots: luci.chrome.try:fuchsia-smoke-sherlock` to the change description would be sufficient.\n\nSince the code is in angle, I do know there is a way of upreving the DEPS and gitsubmodule to use an unrolled-in version of angle.\nBy enabling the dcheck, it can be done by always defining angle_assert_always_on in the build gn. http://cs/h/chromium/chromium/src/+/main:third_party/angle/BUILD.gn?l\u003d467",
+      "parentUuid": "278a8e45_f5b47fa5",
+      "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
