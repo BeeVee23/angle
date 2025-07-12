@@ -46,6 +46,30 @@
       },
       "revId": "2ede500cfd11179d98671820704b7a98c29749ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d78d357_3461fd2c",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 7446,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-07-12T00:19:38Z",
+      "side": 1,
+      "message": "The fix ```((bufSize \u003d\u003d 0) \u0026\u0026 angle::EntryPoint::GLReadPixelsRobustANGLE !\u003d entryPoint)``` is a WA because without this, some gpu pass through tests and webGL tests failed.\nAfter some debugging, I found that the reason of the failure is that:\nSome glReadPixels calls on some platforms are turned to GLReadPixelsRobustANGLE:\nhttps://chromium.googlesource.com/angle/angle/+/master/extensions/ANGLE_robust_client_memory.txt\nSince glReadPixels do not have ```bufSize``` parameter, so seems to me a value zero is used as bufSize when calling GLReadPixelsRobustANGLE.\nCheck these debug log (dry run results of patchset 12):\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6083206?checksPatchset\u003d12\u0026tab\u003dchecks\n```\n[ RUN      ] ES3MapBufferRangeTest.ReadPixels\nWARN: SystemInfo_vulkan.cpp:193 (HasKhronosValidationLayer): Vulkan validation layers are missing\nIn func ValidatePixelPack, bufSize: 0\n[2595:2595:ERROR:gpu/command_buffer/service/gl_utils.cc:385] [GroupMarkerNotSet(crbug.com/242999)!:A8181600DC370000] GL_INVALID_OPERATION: glReadPixelsRobustANGLE: Insufficient buffer size.\n```\n\nA webGL failure:\nhttps://chromium-swarm.appspot.com/task?id\u003d7210ff682d55f311\n```\n[227/580] conformance2/reading/read-pixels-from-fbo-test.html passed 0.1693s (worker 2)\nIn func ValidatePixelPack, bufSize: 0\n[691809:691809:0710/233126.733132:ERROR:gpu/command_buffer/service/gl_utils.cc:385] [.WebGL-0x31fc033d0d00] GL_INVALID_OPERATION: glReadPixelsRobustANGLE: \nInsufficient buffer size.\n```\n\nIn angle implementation, glReadPixels and glReadnPixels share this validation function ```ValidatePixelPack```, but since glReadPixels do not have ```bufSize```, so -1 for bufSize is used in glReadPixels when calling this ```validatePixelPack``` so that glReadPixels can skip this bufSize check. But some platforms turn glReadPixels to GLReadPixelsRobustANGLE with bufSize\u003d0 (outside angle, I can do nothing), I have to make this WA here.",
+      "parentUuid": "b894b690_aa3b3d20",
+      "range": {
+        "startLine": 7446,
+        "startChar": 24,
+        "endLine": 7446,
+        "endChar": 83
+      },
+      "revId": "2ede500cfd11179d98671820704b7a98c29749ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
