@@ -94,6 +94,30 @@
       },
       "revId": "2ede500cfd11179d98671820704b7a98c29749ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289ecc59_73f050bf",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 7446,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-12T01:56:13Z",
+      "side": 1,
+      "message": "In such cases, the problematic external code (i.e., from Chromium) should be flagged for review instead of being bypassed. Besides, both `ReadPixelsRobustANGLE` and `ReadnPixels` commands have the same `bufSize` validation by design.\n\nThat said, `bufSize` validation itself is not clearly defined when a PBO is bound because:\n1. There\u0027s a separate validation clause that enforces that the bound buffer is large enough.\n2. Given that the `data` parameter represents a PBO offset, it\u0027s currently ambiguous whether `bufSize` should account for the offset or not.\n\nThese issues should be resolved upstream before proceeding with the patch.",
+      "parentUuid": "ad79d39d_29022f25",
+      "range": {
+        "startLine": 7446,
+        "startChar": 24,
+        "endLine": 7446,
+        "endChar": 83
+      },
+      "revId": "2ede500cfd11179d98671820704b7a98c29749ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
