@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3aeece_a02b2ca8",
+        "filename": "src/image_util/copyimage.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-07-12T10:50:29Z",
+      "side": 1,
+      "message": "I did not expect that the improvement is limited to Samsung devices. It gets visibly faster when I apply this change. To visually demonstrate it, I will dump a perfetto and upload it on b/429541195.",
+      "parentUuid": "79e95653_3c3f1b20",
+      "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de6dbca6_e093f8bc",
