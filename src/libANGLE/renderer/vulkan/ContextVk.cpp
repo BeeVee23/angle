@@ -2719,11 +2719,21 @@ angle::Result ContextVk::handleDirtyGraphicsIndexBuffer(DirtyBits::Iterator *dir
     ASSERT(elementArrayBuffer != nullptr);
 
     VkDeviceSize bufferOffset;
-    const vk::Buffer &buffer = elementArrayBuffer->getBufferForVertexArray(
-        this, elementArrayBuffer->getSize(), &bufferOffset);
+    if (getFeatures().supportsMaintenance5.enabled)
+    {
+        mRenderPassCommandBuffer->bindIndexBuffer2(
+            elementArrayBuffer->getBuffer(),
+            elementArrayBuffer->getOffset() + mCurrentIndexBufferOffset, VK_WHOLE_SIZE,
+            getVkIndexType(mCurrentDrawElementsType));
+    }
+    else
+    {
+        const vk::Buffer &buffer = elementArrayBuffer->getBufferForVertexArray(
+            this, elementArrayBuffer->getSize(), &bufferOffset);
 
-    mRenderPassCommandBuffer->bindIndexBuffer(buffer, bufferOffset + mCurrentIndexBufferOffset,
-                                              getVkIndexType(mCurrentDrawElementsType));
+        mRenderPassCommandBuffer->bindIndexBuffer(buffer, bufferOffset + mCurrentIndexBufferOffset,
+                                                  getVkIndexType(mCurrentDrawElementsType));
+    }
 
     mRenderPassCommands->bufferRead(this, VK_ACCESS_INDEX_READ_BIT, vk::PipelineStage::VertexInput,
                                     elementArrayBuffer);

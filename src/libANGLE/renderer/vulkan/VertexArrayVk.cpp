@@ -1043,11 +1043,21 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
                 vk::BufferHelper *bufferHelper         = conversion->getBuffer();
                 mCurrentArrayBuffers[attribIndex]      = bufferHelper;
                 mCurrentArrayBufferSerial[attribIndex] = bufferHelper->getBufferSerial();
+
                 VkDeviceSize bufferOffset;
-                mCurrentArrayBufferHandles[attribIndex] =
-                    bufferHelper
-                        ->getBufferForVertexArray(contextVk, bufferHelper->getSize(), &bufferOffset)
-                        .getHandle();
+                if (contextVk->getFeatures().supportsMaintenance5.enabled)
+                {
+                    mCurrentArrayBufferHandles[attribIndex] = bufferHelper->getBuffer().getHandle();
+                    bufferOffset                            = bufferHelper->getOffset();
+                }
+                else
+                {
+                    mCurrentArrayBufferHandles[attribIndex] =
+                        bufferHelper
+                            ->getBufferForVertexArray(contextVk, bufferHelper->getSize(),
+                                                      &bufferOffset)
+                            .getHandle();
+                }
                 ASSERT(BindingIsAligned(dstFormat, bufferOffset + dstRelativeOffset, dstStride));
                 mCurrentArrayBufferOffsets[attribIndex]         = bufferOffset + dstRelativeOffset;
                 mCurrentArrayBufferRelativeOffsets[attribIndex] = 0;
@@ -1071,11 +1081,20 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
                     mCurrentArrayBuffers[attribIndex]      = &bufferHelper;
                     mCurrentArrayBufferSerial[attribIndex] = bufferHelper.getBufferSerial();
                     VkDeviceSize bufferOffset;
-                    mCurrentArrayBufferHandles[attribIndex] =
-                        bufferHelper
-                            .getBufferForVertexArray(contextVk, bufferVk->getSize(), &bufferOffset)
-                            .getHandle();
-
+                    if (contextVk->getFeatures().supportsMaintenance5.enabled)
+                    {
+                        mCurrentArrayBufferHandles[attribIndex] =
+                            bufferHelper.getBuffer().getHandle();
+                        bufferOffset = bufferHelper.getOffset();
+                    }
+                    else
+                    {
+                        mCurrentArrayBufferHandles[attribIndex] =
+                            bufferHelper
+                                .getBufferForVertexArray(contextVk, bufferVk->getSize(),
+                                                         &bufferOffset)
+                                .getHandle();
+                    }
                     // Vulkan requires the offset is within the buffer. We use robust access
                     // behaviour to reset the offset if it starts outside the buffer.
                     mCurrentArrayBufferOffsets[attribIndex] =
@@ -1383,11 +1402,20 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         ASSERT(vertexDataBuffer != nullptr);
         mCurrentArrayBuffers[attribIndex]      = vertexDataBuffer;
         mCurrentArrayBufferSerial[attribIndex] = vertexDataBuffer->getBufferSerial();
+
         VkDeviceSize bufferOffset;
-        mCurrentArrayBufferHandles[attribIndex] =
-            vertexDataBuffer
-                ->getBufferForVertexArray(contextVk, vertexDataBuffer->getSize(), &bufferOffset)
-                .getHandle();
+        if (contextVk->getFeatures().supportsMaintenance5.enabled)
+        {
+            mCurrentArrayBufferHandles[attribIndex] = vertexDataBuffer->getBuffer().getHandle();
+            bufferOffset = mCurrentArrayBuffers[attribIndex]->getOffset() + startOffset;
+        }
+        else
+        {
+            mCurrentArrayBufferHandles[attribIndex] =
+                vertexDataBuffer
+                    ->getBufferForVertexArray(contextVk, vertexDataBuffer->getSize(), &bufferOffset)
+                    .getHandle();
+        }
         mCurrentArrayBufferOffsets[attribIndex]  = bufferOffset + startOffset;
         mCurrentArrayBufferStrides[attribIndex]  = stride;
         mCurrentArrayBufferDivisors[attribIndex] = divisor;
@@ -1476,9 +1504,17 @@ angle::Result VertexArrayVk::updateDefaultAttrib(ContextVk *contextVk, size_t at
         ANGLE_TRY(bufferHelper->flush(contextVk->getRenderer()));
 
         VkDeviceSize bufferOffset;
-        mCurrentArrayBufferHandles[attribIndex] =
-            bufferHelper->getBufferForVertexArray(contextVk, kDefaultValueSize, &bufferOffset)
-                .getHandle();
+        if (contextVk->getFeatures().supportsMaintenance5.enabled)
+        {
+            mCurrentArrayBufferHandles[attribIndex] = bufferHelper->getBuffer().getHandle();
+            bufferOffset                            = bufferHelper->getOffset();
+        }
+        else
+        {
+            mCurrentArrayBufferHandles[attribIndex] =
+                bufferHelper->getBufferForVertexArray(contextVk, kDefaultValueSize, &bufferOffset)
+                    .getHandle();
+        }
         mCurrentArrayBufferOffsets[attribIndex]  = bufferOffset;
         mCurrentArrayBuffers[attribIndex]        = bufferHelper;
         mCurrentArrayBufferSerial[attribIndex]   = bufferHelper->getBufferSerial();
