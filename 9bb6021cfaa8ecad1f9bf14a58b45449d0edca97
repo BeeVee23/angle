@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f193fbbb_082f5f8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-07-14T07:23:30Z",
+      "side": 1,
+      "message": "@kkinnunen@apple.com Sorry, I updated the comment once again. PTAL.",
+      "revId": "9bb6021cfaa8ecad1f9bf14a58b45449d0edca97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
