@@ -22,6 +22,30 @@
       },
       "revId": "5431f4cb9ef6a4f22043882521de77a474d8caee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3710908_6042d96e",
+        "filename": "src/common/PoolAlloc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-07-14T08:39:47Z",
+      "side": 1,
+      "message": "I\u0027ll take the liberty of landing as is to prevent review delays. It could be seen as the stack of the caller. I can rename it in subesequent work that might touch it.",
+      "parentUuid": "f1edfafa_72cceb2d",
+      "range": {
+        "startLine": 139,
+        "startChar": 44,
+        "endLine": 139,
+        "endChar": 50
+      },
+      "revId": "5431f4cb9ef6a4f22043882521de77a474d8caee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
