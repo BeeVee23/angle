@@ -118,6 +118,30 @@
       },
       "revId": "2ede500cfd11179d98671820704b7a98c29749ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1efbd998_91d4c629",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 7446,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-07-14T08:52:16Z",
+      "side": 1,
+      "message": "Thank you for your detailed comment Alexey.\nFor ```bufSize``` validation when a PBO is bound:\n1. Yes the bound buffer is large enough according to ```checkedEndByte.ValueOrDie() \u003e static_cast\u003csize_t\u003e(pixelPackBuffer-\u003egetSize()``` so the copy is safe. But from the perspective of users understanding API parameter ```bufSize``` and to follow spec, we still need to do the validation for ```bufSize```.\n2. Thank you for pointing out this. Yes it\u0027s a bit unclear. I think it\u0027s better to have ```bufSize``` **not** account for the offset.\n\n\u003e Besides, both ```ReadPixelsRobustANGLE``` and ```ReadnPixels``` commands have the same bufSize validation by design.\n\nYes. They both check the value ```bufSize``` and make sure it is not negative at the very first of their validation. So when turing ```glReadPixels``` into ```GLReadPixelsRobustANGLE``` at API level, ```bufSize``` cannot be -1 like ```ValidateReadPixels``` utilizing ```ValidateReadPixelsBase``` in the angle internal implementation level. @geofflang@chromium.org Since you are the owner of ANGLE_robust_client_memory.txt:\nhttps://chromium.googlesource.com/angle/angle/+/master/extensions/ANGLE_robust_client_memory.txt\nCan you  have some comment on this? I can only guess from test logs that ```glReadPixels``` on some platforms (especially on WebGL on linux platform) are turned into ```GLReadPixelsRobustANGLE``` with ```bufSize\u003d0```. But I\u0027m not sure if they really do or how they do this and what I can do to solve this.",
+      "parentUuid": "289ecc59_73f050bf",
+      "range": {
+        "startLine": 7446,
+        "startChar": 24,
+        "endLine": 7446,
+        "endChar": 83
+      },
+      "revId": "2ede500cfd11179d98671820704b7a98c29749ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
