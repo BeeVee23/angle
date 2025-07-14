@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50d54cb8_c4c6c674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-14T07:48:46Z",
+      "side": 1,
+      "message": "Thanks for suggestion, we already split it in https://chromium-review.googlesource.com/c/angle/angle/+/6620340\nTalked with @Shahbaz Youssefi before, we need to split the EXT and Qcom state, add fix code which lead to few auto generated code.",
+      "parentUuid": "b63f06be_4a15bbf0",
+      "revId": "363840547b9b652b56fc57ffcae3f48581f05140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76782c24_d9a6da5f",
         "filename": "src/tests/angle_end2end_tests.gni",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-11T19:14:56Z",
       "side": 1,
       "message": "Suggest merge your test into ShadingRateQcomTest.cpp and rename it instead of two small files, given substantially similar functionality between the two.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 36
+      },
+      "revId": "363840547b9b652b56fc57ffcae3f48581f05140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "011482ad_21222328",
+        "filename": "src/tests/angle_end2end_tests.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-14T07:48:46Z",
+      "side": 1,
+      "message": "Thanks, EXT_fragment_shading_rate and GL_QCOM_shading_rate are different extension and tests are different. We only support per draw VRS and test for ShadingRateEXT in this patch, will support per primitive and per attachment within follow patches and add more tests in ShadingRateEXTTest. Shall we separate this 2 test.",
+      "parentUuid": "76782c24_d9a6da5f",
       "range": {
         "startLine": 156,
         "startChar": 0,
