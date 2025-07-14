@@ -140,6 +140,24 @@
       "parentUuid": "9f4e29ac_678584db",
       "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce398dc_b0287345",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-14T17:52:33Z",
+      "side": 1,
+      "message": "+1 with a new gl_test if possible. Otherwise these webGL tests are really hard to debug.\nFrom my read, the question here really is that how (or beter question, under what exact situation) we end up with framebufferVk-\u003egetSamples() being 0? If you look at FramebufferVk::getSamplesImpl(), the last line of code has std::max(..., 1). If we could understand how we could end up with this in a legit case, then we may have a different fix (like force it to be 1).",
+      "parentUuid": "ec710db8_17ee2e4a",
+      "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
