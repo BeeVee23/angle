@@ -5688,6 +5688,7 @@ const Buffer &BufferHelper::getBufferForVertexArray(ContextVk *contextVk,
                                                     VkDeviceSize actualDataSize,
                                                     VkDeviceSize *offsetOut)
 {
+    ASSERT(!contextVk->getFeatures().supportsMaintenance5.enabled);
     ASSERT(mSuballocation.valid());
     ASSERT(actualDataSize <= mSuballocation.getSize());
 
