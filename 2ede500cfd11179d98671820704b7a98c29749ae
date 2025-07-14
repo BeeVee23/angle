@@ -142,6 +142,30 @@
       },
       "revId": "2ede500cfd11179d98671820704b7a98c29749ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80acd2c7_fdd63386",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 7446,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-14T11:24:36Z",
+      "side": 1,
+      "message": "As of now, Chromium passes zero as `bufSize` when calling `ReadPixelsRobustANGLE` with a bound PBO.\n\nThe intended use of `bufSize` is to protect application\u0027s client memory from buffer overflows because an OpenGL driver cannot know if there\u0027s enough space following the `data` pointer. The `ReadPixelsRobustANGLE` command from the `GL_ANGLE_robust_client_memory` extension (note the name) has the same semantics but with a few additional output parameters.\n\nWhen a PBO is bound, the OpenGL Driver knows the buffer size and the application\u0027s client memory is not affected so this protection becomes generally irrelevant. FWIW, Mesa drivers ignore the `bufSize` parameter in this case.",
+      "parentUuid": "1efbd998_91d4c629",
+      "range": {
+        "startLine": 7446,
+        "startChar": 24,
+        "endLine": 7446,
+        "endChar": 83
+      },
+      "revId": "2ede500cfd11179d98671820704b7a98c29749ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
