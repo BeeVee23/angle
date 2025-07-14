@@ -158,6 +158,24 @@
       "parentUuid": "ec710db8_17ee2e4a",
       "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21808f5d_28c7f30b",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-14T21:33:29Z",
+      "side": 1,
+      "message": "You can incorporate this debug CL into your CL as well and see if you will hit one of the assert. https://chromium-review.googlesource.com/c/angle/angle/+/6431827",
+      "parentUuid": "2ce398dc_b0287345",
+      "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
