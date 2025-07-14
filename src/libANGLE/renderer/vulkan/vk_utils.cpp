@@ -191,6 +191,7 @@ VkResult AllocateAndBindBufferOrImageMemory(vk::ErrorContext *context,
         memoryPropertyFlagsOut, memoryRequirements, extraAllocationInfo, memoryTypeIndexOut,
         deviceMemoryOut));
 
+    // TODO: Offset?
     VK_RESULT_TRY(buffer->bindMemory(context->getDevice(), *deviceMemoryOut, 0));
     return VK_SUCCESS;
 }
