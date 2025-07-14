@@ -571,7 +571,7 @@ void VertexArray::enableAttribute(size_t attribIndex, bool enabledState)
         clearDirtyAttribBit(attribIndex, DIRTY_ATTRIB_ENABLED);
     }
 
-    mState.updateCachedMutableOrNonPersistentArrayBuffers(attribIndex);
+    // mState.updateCachedMutableOrNonPersistentArrayBuffers(attribIndex);
     mState.mCachedInvalidMappedArrayBuffer = mState.mCachedMappedArrayBuffers &
                                              mState.mEnabledAttributesMask &
                                              mState.mCachedMutableOrImpersistentArrayBuffers;
