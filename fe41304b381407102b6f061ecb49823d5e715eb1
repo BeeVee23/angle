@@ -104,6 +104,24 @@
       "parentUuid": "278a8e45_f5b47fa5",
       "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4e29ac_678584db",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-07-14T16:58:28Z",
+      "side": 1,
+      "message": "We probably need to translate what the test does into an ANGLE unit test: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/.",
+      "parentUuid": "1731cf2e_bd6ba2fe",
+      "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
