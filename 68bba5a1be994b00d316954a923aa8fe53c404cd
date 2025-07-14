@@ -69,6 +69,24 @@
       "parentUuid": "326e80a7_1cec968c",
       "revId": "68bba5a1be994b00d316954a923aa8fe53c404cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a1abe6_a94eab70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-07-14T23:52:29Z",
+      "side": 1,
+      "message": "I see, make sense. I would like discuss this with relevant people internally and will let you know further on b/430501085. In the meanwhile, if Google would have a schedule for the feature please let me know. Thanks for the detailed comment.",
+      "parentUuid": "d433f5f0_34395e89",
+      "revId": "68bba5a1be994b00d316954a923aa8fe53c404cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
