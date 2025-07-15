@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "500c20fb_f5618a55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-15T00:04:34Z",
+      "side": 1,
+      "message": "I assume this CL just moves code around, there is no actual behavior change, correct? It\u0027s hard to tell just looking at diffs given the large amount of code. If there is any behavior change, please do make it a separate CL.",
+      "revId": "c77fa7952ff28500c6ff35154c65ec077c744893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
