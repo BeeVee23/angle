@@ -51,6 +51,7 @@ enum class TExtension : uint8_t
     EXT_texture_cube_map_array,
     EXT_texture_query_lod,
     EXT_texture_shadow_lod,
+    EXT_fragment_shading_rate,
     INTEL_fragment_shader_ordering,
     KHR_blend_equation_advanced,
     NV_EGL_stream_consumer_external,

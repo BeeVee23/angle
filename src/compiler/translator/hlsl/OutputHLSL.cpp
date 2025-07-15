@@ -359,6 +359,7 @@ OutputHLSL::OutputHLSL(sh::GLenum shaderType,
     mUsesViewID                  = false;
     mUsesVertexID                = false;
     mUsesFragDepth               = false;
+    mUsesShadingRateEXT          = false;
     mUsesSampleID                = false;
     mUsesSamplePosition          = false;
     mUsesSampleMaskIn            = false;
@@ -824,6 +825,11 @@ void OutputHLSL::header(TInfoSinkBase &out,
             out << "static float gl_Depth = 0.0;\n";
         }
 
+        if (mUsesShadingRateEXT)
+        {
+            out << "static int gl_ShadingRateEXT = 0;\n";
+        }
+
         if (mUsesSampleID)
         {
             out << "static int gl_SampleID = 0;\n";
@@ -1245,6 +1251,11 @@ void OutputHLSL::header(TInfoSinkBase &out,
         out << "#define GL_USES_VIEW_ID\n";
     }
 
+    if (mUsesShadingRateEXT)
+    {
+        out << "#define GL_USES_SHADING_RATE\n";
+    }
+
     if (mUsesSampleID)
     {
         out << "#define GL_USES_SAMPLE_ID\n";
@@ -1467,6 +1478,11 @@ void OutputHLSL::visitSymbol(TIntermSymbol *node)
             mUsesFragDepth = true;
             mDepthLayout   = variableType.getLayoutQualifier().depth;
             out << "gl_Depth";
+        }
+        else if (qualifier == EvqShadingRateEXT)
+        {
+            mUsesShadingRateEXT = true;
+            out << name;
         }
         else if (qualifier == EvqSampleID)
         {
