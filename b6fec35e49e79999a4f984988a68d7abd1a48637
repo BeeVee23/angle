@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e624ff0_14037600",
+        "filename": "src/libANGLE/State.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:14:26Z",
+      "side": 1,
+      "message": "```suggestion\n    EXTENDED_DIRTY_BIT_SHADING_RATE_QCOM,             // QCOM_shading_rate\n```",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4decb4bc_f542c700",
+        "filename": "src/libANGLE/State.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:14:26Z",
+      "side": 1,
+      "message": "```suggestion\n    void setShadingRateQCOM(GLenum rate);\n    ShadingRate getShadingRateQCOM() const { return mShadingRate; }\n```",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 63
+      },
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efdad7ce_52ecb245",
+        "filename": "src/libANGLE/renderer/ContextImpl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:14:26Z",
+      "side": 1,
+      "message": "In `angletypes.h`, please add a `using ShadingRateMap \u003d ...` so we don\u0027t have to repeat this wordy type",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f50191_037fb4df",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3404,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:14:26Z",
+      "side": 1,
+      "message": "This and the previous dirty bit both call vkCmdSetFragmentShadingRateKHR, which begs the question of what happens if the app uses both extensions?\n\nIf it were possible to only expose either QCOM or EXT but not both, it would make things simpler, because a single `handleDirtyGraphicsDynamicFragmentShadingRate()` function would either do things the QCOM way or the EXT way. Not sure if applications would be happy losing the QCOM extension in favor of EXT though (@m.maiya@samsung.com).\n\nAlternatively, maybe there is some GL state that can be used to know which extension is in use (and for example, validation would forbid the other extension to be simultaneously used). In that case, again a single `handleDirtyGraphicsDynamicFragmentShadingRate()` can be used which would decide what to do based on that state.\n\n---\n\nEdit: Looked further in the review, `State::mShadingRateQCOM` and `State::mShadingRateEXT` can be used to determine what to do, right? You can consolidate the two dirty bits back in one then. If both shading rates are set, I guess we\u0027ll have to make one override the other.",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9af4de4_b8dfec73",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:14:26Z",
+      "side": 1,
+      "message": "Out of context, `EXT` is confusing. For one, it makes the other one look like core, but it\u0027s actually QCOM. For another, it\u0027s unclear that it\u0027s GL\u0027s EXT semantics, not a Vulkan thing.\n\nI suggest renaming the bits, variables and functions for the QCOM version with `QCOM` as well, to make it clear why the EXT exists. If you do that, I think the GL EXT vs VK EXT would be less of an issue.\n\n```suggestion\n        DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE_QCOM,\n        DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE_EXT,\n```",
+      "range": {
+        "startLine": 971,
+        "startChar": 0,
+        "endLine": 972,
+        "endChar": 52
+      },
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ff6029_c58f9531",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:14:26Z",
+      "side": 1,
+      "message": "```suggestion\n    angle::Result handleDirtyGraphicsDynamicFragmentShadingRateQCOM(\n```",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419408f8_e0a45e40",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:14:26Z",
+      "side": 1,
+      "message": "`return false` means it\u0027s a validation error, but the comment says it\u0027s fine. Should this function just `return true` always?\n\nIf you mean the command is ignored (not the validation ignores this), then failing validation is not the right way to no-op the command. You\u0027d need to do that in `Context::getFragmentShadingRateEXT`",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
