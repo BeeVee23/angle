@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da474f87_1be093b9",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:35:44Z",
+      "side": 1,
+      "message": "The GL extension has this:\n\n```\nQCOM_framebuffer_foveated and QCOM_texture_foveated specify a pixel\ndensity which is exposed as a fragment size via the fragment\nshader built-in gl_FragSizeEXT.  This extension defines an effective\nshading rate which is exposed to fragment shaders via the shader\nbuilt-in gl_ShadingRateEXT. If either foveation extension is enabled in\nconjunction with this extension, then the values of the gl_FragSizeEXT\nand gl_ShadingRateEXT built-ins will be the component-wise product of\nboth fragment sizes.\n```\n\nIs that logic automatically handled by the Vulkan driver? Is that something ANGLE needs to emulate by passing uniforms to the shader and doing the multiplication?",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e624ff0_14037600",
         "filename": "src/libANGLE/State.h",
         "patchSetId": 5
@@ -117,6 +134,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4aeec298_3199e419",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:35:44Z",
+      "side": 1,
+      "message": "If you\u0027d like to implement this extension in multiple steps (per your other comment \"will support per primitive and per attachment within follow patches\"), that\u0027s fine. But we shouldn\u0027t expose it until it\u0027s done.\n\n```suggestion\n    mNativeExtensions.fragmentShadingRateEXT \u003d mFeatures.supportsFragmentShadingRate.enabled \u0026\u0026 mFeatures.exposeNonConformantExtensionsAndVersions.enabled;\n```",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa5302e_07116417",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4834,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:35:44Z",
+      "side": 1,
+      "message": "```suggestion\n    constexpr VkSampleCountFlags kRequiredSampleCounts \u003d VK_SAMPLE_COUNT_1_BIT | VK_SAMPLE_COUNT_4_BIT;\n```",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf52baad_66480f11",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:35:44Z",
+      "side": 1,
+      "message": "```suggestion\n\n    angle::PackedEnumBitSet\u003cgl::ShadingRate, uint8_t\u003e mSupportedFragmentShadingRatesQCOM;\n    angle::PackedEnumMap\u003cgl::ShadingRate, VkSampleCountFlags\u003e\n        mSupportedFragmentShadingRateQCOMSampleCounts;\n```",
+      "range": {
+        "startLine": 921,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 50
+      },
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "419408f8_e0a45e40",
         "filename": "src/libANGLE/validationESEXT.cpp",
         "patchSetId": 5
@@ -128,6 +202,23 @@
       "writtenOn": "2025-07-15T07:14:26Z",
       "side": 1,
       "message": "`return false` means it\u0027s a validation error, but the comment says it\u0027s fine. Should this function just `return true` always?\n\nIf you mean the command is ignored (not the validation ignores this), then failing validation is not the right way to no-op the command. You\u0027d need to do that in `Context::getFragmentShadingRateEXT`",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "740fb992_c41594e5",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:35:44Z",
+      "side": 1,
+      "message": "Please expand the tests, one would be the `Negative` test where validation is tested. Another for queries for example (including `GL_FRAGMENT_SHADING_RATE_NON_TRIVIAL_COMBINERS_SUPPORTED_EXT`). The extension seems complex and in particular it\u0027s interaction with the QCOM foveated extensions can be tricky, so would be good to have those too eventually.",
       "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
