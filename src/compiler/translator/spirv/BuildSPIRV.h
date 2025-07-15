@@ -299,8 +299,10 @@ enum class SPIRVExtensions
     // GL_ARB_fragment_shader_interlock / SPV_EXT_fragment_shader_interlock
     FragmentShaderInterlockARB = 1,
 
-    InvalidEnum = 2,
-    EnumCount   = 2,
+    FragmentShadingRate = 2,
+
+    InvalidEnum = 3,
+    EnumCount   = 3,
 };
 
 // Helper class to construct SPIR-V
