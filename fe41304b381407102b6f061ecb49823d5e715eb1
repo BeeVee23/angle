@@ -176,6 +176,24 @@
       "parentUuid": "2ce398dc_b0287345",
       "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832826fb_2d238ebd",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2025-07-15T16:50:09Z",
+      "side": 1,
+      "message": "By looking at the stack trace, the https://crrev.com/c/6431827 will definitely trigger the similar dcheck crash, but just slightly earlier.",
+      "parentUuid": "21808f5d_28c7f30b",
+      "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
