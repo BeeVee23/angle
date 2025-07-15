@@ -4487,7 +4487,7 @@ bool ValidateGetAttachedShaders(const Context *context,
                                 const GLsizei *count,
                                 const ShaderProgramID *shaders)
 {
-    if (shaders == nullptr)
+    if (shaders == nullptr || count == nullptr)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kPLSParamsNULL);
         return false;
