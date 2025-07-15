@@ -1594,7 +1594,10 @@ void Program::getAttachedShaders(GLsizei maxCount, GLsizei *count, ShaderProgram
     {
         if (shader != nullptr && total < maxCount)
         {
-            shaders[total] = shader->getHandle();
+            if (shaders != nullptr)
+            {
+                shaders[total] = shader->getHandle();
+            }
             ++total;
         }
     }

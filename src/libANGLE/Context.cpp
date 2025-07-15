@@ -7223,6 +7223,10 @@ void Context::getShaderPrecisionFormat(GLenum shadertype,
                                        GLint *range,
                                        GLint *precision)
 {
+    if (range == nullptr || precision == nullptr)
+    {
+        return;
+    }
     switch (shadertype)
     {
         case GL_VERTEX_SHADER:
