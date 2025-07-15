@@ -4926,6 +4926,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     if (isARM)
     {
         driverVersion = angle::ParseArmVulkanDriverVersion(mPhysicalDeviceProperties.driverVersion);
+        INFO() << "ARM majorVersion: " << driverVersion.major << "Minor: " << driverVersion.minor
+               << "Patch: " << driverVersion.patch;
     }
     else if (isQualcommProprietary)
     {
