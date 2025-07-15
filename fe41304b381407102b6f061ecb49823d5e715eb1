@@ -194,6 +194,24 @@
       "parentUuid": "21808f5d_28c7f30b",
       "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b35486_ada7a836",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-15T17:55:30Z",
+      "side": 1,
+      "message": "Or if you could add `angle_enable_trace \u003d true` in the gn args and build ANGLE and reproduce the bug and attach the log into the bug. The above gn args should log all GLES API calls, which will provide some clue on how this could happen.",
+      "parentUuid": "832826fb_2d238ebd",
+      "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
