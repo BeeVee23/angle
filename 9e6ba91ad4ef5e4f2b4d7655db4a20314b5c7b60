@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d64900d_7669cec2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T23:56:35Z",
+      "side": 1,
+      "message": "This change is split from a bigger change, and that one will have the tests.\n\nFWIW, I\u0027d rather the compiler tests go in GLSL tests (when the extension is complete and exposed). I\u0027ll have to rewrite the compiler tests when the IR is complete.",
+      "parentUuid": "c141c51a_728df463",
+      "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88302637_5485667c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T23:56:35Z",
+      "side": 1,
+      "message": "LGTM when Geoff is happy",
+      "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f2a5543_53977d16",
         "filename": "scripts/generate_entry_points.py",
         "patchSetId": 1
@@ -31,6 +66,30 @@
       "writtenOn": "2025-07-15T14:20:42Z",
       "side": 1,
       "message": "I think this can be removed. Keep using the existing ShadingRate function in Context.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 23
+      },
+      "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca3dde2_e25cc09d",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T23:56:35Z",
+      "side": 1,
+      "message": "Context: https://chromium-review.googlesource.com/c/angle/angle/+/6726817/5\n\nIt looks like the shading rate state between the QCOM and EXT extensions have different semantics, so there is two of them in `State`.",
+      "parentUuid": "3f2a5543_53977d16",
       "range": {
         "startLine": 124,
         "startChar": 4,
