@@ -16,6 +16,24 @@
       "message": "Can you upload a gpaste/ with the generated `Android.bp`? I\u0027m wondering if this is outputting a string (`afdo: \"true\",`) or a boolean (`afdo: true,`). I suspect we actually want:\n\n```\n            bp[\u0027afdo\u0027] \u003d True\n```\n\nSimilar to:\n\n```\n        \u0027product_specific\u0027: True,\n```",
       "revId": "f60387f901df079dc19ee49e944903da748c2909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bcd45bc_f33b0e66",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2025-07-15T20:29:59Z",
+      "side": 1,
+      "message": "I think you\u0027re probably right. It should be a boolean. Thanks!\n\nUploaded generated file https://renatopereyra.users.x20web.corp.google.com/crrev-6757853-Android.bp",
+      "parentUuid": "8e3178f4_45a262bc",
+      "revId": "f60387f901df079dc19ee49e944903da748c2909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

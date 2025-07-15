@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0b77ea_5f134d72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2025-07-15T20:29:59Z",
+      "side": 1,
+      "message": "Generated file https://renatopereyra.users.x20web.corp.google.com/crrev-6757853-Android.bp",
+      "revId": "a9e3db5cd7325aa746b1a2a48120f5fbcd64dc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
