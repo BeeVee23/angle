@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "243d3a8a_f52aca5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-15T07:45:45Z",
+      "side": 1,
+      "message": "You could still split it. Since the autogen part is small, I suggest splitting the translator change into its own CL (+ the autogen changes as much as possible). The translator part easily conflicts with other CLs, so it would be good to land that more quickly.",
+      "parentUuid": "50d54cb8_c4c6c674",
+      "revId": "363840547b9b652b56fc57ffcae3f48581f05140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76782c24_d9a6da5f",
         "filename": "src/tests/angle_end2end_tests.gni",
         "patchSetId": 4
