@@ -1652,6 +1652,23 @@ TEST_P(SimpleOperationTest, GetRenderbufferParameter)
     EXPECT_GL_ERROR(GL_INVALID_ENUM);
 }
 
+// Test that passing NULL to the shader parameter in the glGetAttachedShaders function
+// should return GL_NO_ERROR,and that passing NULL to the range and precision parameters
+// in the glGetShaderPrecisionFormat function should also return GL_NO_ERROR.
+TEST_P(SimpleOperationTest, GetAttachedShaderAndShaderPrecisionFormat)
+{
+    GLsizei length;
+
+    GLuint program = glCreateProgram();
+    ASSERT_GL_NO_ERROR();
+
+    glGetAttachedShaders(program, 0, &length, NULL);
+    EXPECT_GL_NO_ERROR();
+
+    glGetShaderPrecisionFormat(GL_VERTEX_SHADER, GL_LOW_FLOAT, NULL, NULL);
+    EXPECT_GL_NO_ERROR();
+}
+
 // Use this to select which configurations (e.g. which renderer, which GLES major version) these
 // tests should be run against.
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(
