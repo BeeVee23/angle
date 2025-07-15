@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3920d81_8976118b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-07-15T21:56:30Z",
+      "side": 1,
+      "message": "There are trace image diffs caused by this change, because the uniform value after packHalf2x16 and unpackHalf2x16 will change slightly, this should be ok according to the precision of lowp and mediump float: https://developer.arm.com/documentation/102502/0101/Shader-precision.\n\n@cnorthrop@google.com, is it ok to triage all the negative images as positive: https://angle-gold.skia.org/search?issue\u003d6673834\u0026crs\u003dgerrit\u0026patchsets\u003d27\u0026corpus\u003dangle?",
+      "revId": "e4987d7c461ba86c8826a79a6000ecadad7d7ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
