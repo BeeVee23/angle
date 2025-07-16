@@ -13,8 +13,16 @@
 
 namespace angle
 {
+
+class PoolAllocatorTest : public testing::Test
+{
+  protected:
+    static constexpr size_t kPoolAllocatorPageSize  = 16 * 1024;
+    static constexpr size_t kPoolAllocatorAlignment = sizeof(void *);
+};
+
 // Verify the public interface of PoolAllocator class
-TEST(PoolAllocatorTest, Interface)
+TEST_F(PoolAllocatorTest, Interface)
 {
     size_t numBytes               = 1024;
     constexpr uint32_t kTestValue = 0xbaadbeef;
@@ -38,42 +46,104 @@ TEST(PoolAllocatorTest, Interface)
     // Verify first allocation still has data
     EXPECT_EQ(kTestValue, *writePtr);
     // Make a bunch of allocations
-    for (uint32_t i = 0; i < 1000; ++i)
+    for (uint32_t j = 0; j < 100; ++j)
     {
-        numBytes   = (rand() % (1024 * 4)) + 1;
-        allocation = poolAllocator.allocate(numBytes);
-        EXPECT_NE(nullptr, allocation);
-        // Write data into full allocation. In debug case if we
-        //  overwrite any other allocation we get error.
-        memset(allocation, 0xb8, numBytes);
+        for (uint32_t i = 0; i < 1000; ++i)
+        {
+            numBytes   = (rand() % kPoolAllocatorPageSize) + 1;
+            allocation = poolAllocator.allocate(numBytes);
+            EXPECT_NE(nullptr, allocation);
+            // Write data into full allocation. In debug case if we
+            //  overwrite any other allocation we get error.
+            memset(allocation, 0xb8, numBytes);
+        }
+        poolAllocator.reset();
     }
 }
 
-#if !defined(ANGLE_POOL_ALLOC_GUARD_BLOCKS)
-// Verify allocations are correctly aligned for different alignments
-class PoolAllocatorAlignmentTest : public testing::TestWithParam<int>
+// Tests that PoolAllocator returns pointers with expected alignment.
+TEST_F(PoolAllocatorTest, Alignment)
+{
+    PoolAllocator poolAllocator;
+    for (uint32_t j = 0; j < 10; ++j)
+    {
+        for (uint32_t i = 0; i < 100; ++i)
+        {
+            // Vary the allocation size around 16k to hit some multi-page allocations.
+            const size_t numBytes = (rand() % kPoolAllocatorPageSize) + 1;
+            void *allocation      = poolAllocator.allocate(numBytes);
+            // Verify alignment of allocation matches expected default
+            EXPECT_EQ(0u, reinterpret_cast<uintptr_t>(allocation) % kPoolAllocatorAlignment)
+                << "Iteration " << j << ", " << i << " allocating " << numBytes
+                << " got: " << allocation;
+            memset(allocation, i, numBytes);
+        }
+        poolAllocator.reset();
+    }
+}
+
+#if !defined(ANGLE_DISABLE_POOL_ALLOC)
+
+// Test that reset recycles memory.
+TEST_F(PoolAllocatorTest, ResetRecyclesMemory)
+{
+    PoolAllocator poolAllocator;
+    void *allocation1 = poolAllocator.allocate(1);
+    void *allocation2 = poolAllocator.allocate(2);
+    memset(allocation1, 11, 1);
+    memset(allocation2, 12, 2);
+    poolAllocator.reset();
+    void *allocation3 = poolAllocator.allocate(1);
+    void *allocation4 = poolAllocator.allocate(2);
+    memset(allocation3, 21, 1);
+    memset(allocation4, 22, 2);
+    EXPECT_NE(allocation1, nullptr);
+    EXPECT_NE(allocation2, nullptr);
+    EXPECT_NE(allocation1, allocation2);
+    EXPECT_EQ(allocation1, allocation3);
+    EXPECT_EQ(allocation2, allocation4);
+}
+
+#endif
+
+#if !defined(ANGLE_DISABLE_POOL_ALLOC) && defined(ANGLE_POOL_ALLOC_GUARD_BLOCKS)
+
+class PoolAllocatorGuardTest : public PoolAllocatorTest
 {};
 
-TEST_P(PoolAllocatorAlignmentTest, Alignment)
+// Verify that alignment guard detects overflowing write.
+TEST_F(PoolAllocatorGuardTest, AlignmentGuardDetectsOverflowWrite)
 {
-    int alignment = GetParam();
-    // Create a pool allocator to allocate from
-    PoolAllocator poolAllocator(4096, alignment);
-    // Test a number of allocation sizes for each alignment
-    for (uint32_t i = 0; i < 100; ++i)
-    {
-        // Vary the allocation size around 4k to hit some multi-page allocations
-        const size_t numBytes = rand() % (1024 * 4) + 1;
-        void *allocation      = poolAllocator.allocate(numBytes);
-        // Verify alignment of allocation matches expected default
-        EXPECT_EQ(0u, reinterpret_cast<uintptr_t>(allocation) % alignment)
-            << "Iteration " << i << " allocating " << numBytes;
-    }
+    auto testOverflowAlignment = []() {
+        PoolAllocator poolAllocator;
+        void *allocation = poolAllocator.allocate(15);
+        memset(allocation, 11, 16);
+    };
+    ASSERT_DEATH(testOverflowAlignment(), "");
 }
 
-INSTANTIATE_TEST_SUITE_P(,
-                         PoolAllocatorAlignmentTest,
-                         testing::Values(2, 4, 8, 16, 32, 64, 128),
-                         testing::PrintToStringParamName());
+// Verify that allocation guard detects overflowing write.
+TEST_F(PoolAllocatorGuardTest, AllocationGuardsDetectsOverflowWrite)
+{
+    auto testOverflow = []() {
+        PoolAllocator poolAllocator;
+        void *allocation1 = poolAllocator.allocate(16);
+        memset(allocation1, 11, 17);
+    };
+    ASSERT_DEATH(testOverflow(), "");
+}
+
+// Verify that allocation guard detects underflowing write.
+TEST_F(PoolAllocatorGuardTest, AllocationGuardsDetectsUnderflowWrite)
+{
+    auto testUnderflow = []() {
+        PoolAllocator poolAllocator;
+        void *allocation1 = poolAllocator.allocate(16);
+        memset(reinterpret_cast<uint8_t *>(allocation1) - 1, 11, 1);
+    };
+    ASSERT_DEATH(testUnderflow(), "");
+}
+
 #endif
+
 }  // namespace angle
