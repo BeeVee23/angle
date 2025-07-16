@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c72ac14_a6098710",
+        "filename": "src/tests/angle_unittests.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-07-16T01:32:34Z",
+      "side": 1,
+      "message": "@kkinnunen@apple.com It looks like we need to use `(angle_enable_gl)` here because `angle_enable_glsl` is not enabled on iOS as below, wdyt?\n\n```\n  angle_enable_gl \u003d\n      (ozone_platform_drm || ozone_platform_wayland || !is_linux ||\n       ((angle_use_x11 \u0026\u0026 !is_chromeos) || angle_use_wayland || is_castos)) \u0026\u0026\n      !is_fuchsia \u0026\u0026 !angle_is_winuwp \u0026\u0026 !is_win_arm64 \u0026\u0026 !is_ios\n```\n\n```\n  angle_enable_glsl \u003d angle_enable_gl || use_ozone\n```\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/gni/angle.gni;l\u003d184?q\u003dangle.gni\u0026ss\u003dchromium\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/gni/angle.gni;l\u003d257?q\u003dangle.gni\u0026ss\u003dchromium",
+      "revId": "4eae3e274ddabe70088e5f929d0b3f81a2bed4a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
