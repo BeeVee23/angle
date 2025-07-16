@@ -211,6 +211,30 @@
       },
       "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c8cda5_57bb736e",
+        "filename": "src/common/packed_gl_enums.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-16T07:06:47Z",
+      "side": 1,
+      "message": "We need to query shading Rate from backend to frontend, like ToGLenum(shadingRate) in PackedGLEnums_autogen.cpp. It will only return QCOM or EXT if we keep 1 as they has same value, may lead to confusion.",
+      "parentUuid": "e38536c5_d5a60d2e",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 49
+      },
+      "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
