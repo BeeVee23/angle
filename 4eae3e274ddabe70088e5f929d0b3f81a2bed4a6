@@ -34,6 +34,24 @@
       "parentUuid": "9c72ac14_a6098710",
       "revId": "4eae3e274ddabe70088e5f929d0b3f81a2bed4a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e92e88_7beb75ad",
+        "filename": "src/tests/angle_unittests.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-07-16T08:56:07Z",
+      "side": 1,
+      "message": "I think other reviewers can answer this correctly. But I used it according to @kkinnunen@apple.com\u0027s recommendation[1]. The variable was disabled on iOS.\n\n[1] https://chromium-review.googlesource.com/c/angle/angle/+/6703073/comment/ce4d429e_ff4e073d/",
+      "parentUuid": "0f397e19_cb1e32b3",
+      "revId": "4eae3e274ddabe70088e5f929d0b3f81a2bed4a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
