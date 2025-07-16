@@ -63,6 +63,30 @@
       },
       "revId": "25cc700c8123e685c8c740d06e03631dd4fc336a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29ec7da_9af221cd",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-16T12:05:12Z",
+      "side": 1,
+      "message": "done -\u003e https://issues.angleproject.org/issues/432139400",
+      "parentUuid": "d7a77550_a95b5fee",
+      "range": {
+        "startLine": 2016,
+        "startChar": 7,
+        "endLine": 2016,
+        "endChar": 18
+      },
+      "revId": "25cc700c8123e685c8c740d06e03631dd4fc336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
