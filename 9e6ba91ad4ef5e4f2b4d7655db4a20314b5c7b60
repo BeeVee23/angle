@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60547c6d_05387c15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-16T06:40:09Z",
+      "side": 1,
+      "message": "Geoff and Shahbaz thank you. We have a end2end test in https://chromium-review.googlesource.com/c/angle/angle/+/6726817\nAnd will add more with follow patch to support primitive and attchment VRS feature",
+      "parentUuid": "8d64900d_7669cec2",
+      "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f2a5543_53977d16",
         "filename": "scripts/generate_entry_points.py",
         "patchSetId": 1
@@ -102,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff11f95e_159a8eaa",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-16T06:40:09Z",
+      "side": 1,
+      "message": "Thanks, as Shahbaz\u0027s comment, we need to separate the 2 state of QCOM and EXT extension.",
+      "parentUuid": "0ca3dde2_e25cc09d",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 23
+      },
+      "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72dc764c_4faf816f",
         "filename": "src/common/packed_gl_enums.json",
         "patchSetId": 1
@@ -113,6 +155,30 @@
       "writtenOn": "2025-07-15T14:20:42Z",
       "side": 1,
       "message": "The QCOM and EXT extensions share enum values so you don\u0027t need to make this change.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 49
+      },
+      "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d65ec9a2_4fbeea21",
+        "filename": "src/common/packed_gl_enums.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-16T06:40:09Z",
+      "side": 1,
+      "message": "Yes, we shared it at before commit. And split this 2 state based on this page. EXT also support more than QCOM. By separating these features, they won\u0027t interfere with each other.\nhttps://gitlab.khronos.org/opengl/API/-/issues/272",
+      "parentUuid": "72dc764c_4faf816f",
       "range": {
         "startLine": 313,
         "startChar": 0,
