@@ -85,8 +85,7 @@ bool ValidateQueryString(const ValidationContext *val, const egl::Display *dpyPa
 bool ValidateQuerySurface(const ValidationContext *val,
                           const egl::Display *dpyPacked,
                           SurfaceID surfacePacked,
-                          EGLint attribute,
-                          const EGLint *value);
+                          EGLint attribute);
 bool ValidateSwapBuffers(const ValidationContext *val,
                          const egl::Display *dpyPacked,
                          SurfaceID surfacePacked);

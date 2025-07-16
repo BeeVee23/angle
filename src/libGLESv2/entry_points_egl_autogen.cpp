@@ -734,7 +734,7 @@ EGLBoolean EGLAPIENTRY EGL_QuerySurface(EGLDisplay dpy,
             if (IsEGLValidationEnabled())
             {
                 ANGLE_EGL_VALIDATE(thread, QuerySurface, GetDisplayIfValid(dpyPacked), EGLBoolean,
-                                   dpyPacked, surfacePacked, attribute, value);
+                                   dpyPacked, surfacePacked, attribute);
             }
             else
             {
