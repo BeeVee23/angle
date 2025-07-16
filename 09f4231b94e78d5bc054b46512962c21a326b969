@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "535f2ab5_7b6312cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1401232
+      },
+      "writtenOn": "2025-07-16T20:57:05Z",
+      "side": 1,
+      "message": "I\u0027ve tried a couple of scripts to regenerate hashes for the entry points generator hash and nothing seems to work, any tips?",
+      "revId": "09f4231b94e78d5bc054b46512962c21a326b969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
