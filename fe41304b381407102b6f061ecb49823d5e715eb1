@@ -248,6 +248,24 @@
       "parentUuid": "7da2e4b1_7a1464a2",
       "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791f0eae_6a7862f9",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-16T20:32:04Z",
+      "side": 1,
+      "message": "Are you able to run local and reproduce it and grab the log? This will generate tons of logs, so probably not good idea to run in bots",
+      "parentUuid": "1f67fc67_a314cade",
+      "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
