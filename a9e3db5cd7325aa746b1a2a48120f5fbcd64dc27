@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b9adc97a_a57f80a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-16T00:00:23Z",
+      "side": 1,
+      "message": "Marking resolved so it can land",
+      "parentUuid": "f9c1c63d_fac0d5e1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "a9e3db5cd7325aa746b1a2a48120f5fbcd64dc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8d0b77ea_5f134d72",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
