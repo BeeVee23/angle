@@ -16,6 +16,24 @@
       "message": "Do you want to adopt the change? I don\u0027t have the environment to reproduce the issue..\n\nThere\u0027s some sort of existing case where either programs loaded from cache or programs with shaders loaded from glShaderBinary API call don\u0027t get their shaders set with hash. Then we try to save such a program to the program memory cache and run into empty hashes.",
       "revId": "2df3b1c08c31ee7d71ea9ab91fe169d1f1a17986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671b5259_f95b0581",
+        "filename": "src/libANGLE/Shader.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-16T05:06:05Z",
+      "side": 1,
+      "message": "If that\u0027s actually happening, yeah maybe we should just call `setShaderKey` here (or move the call above after `else`.\n\nLater, might be worth looking into why that\u0027s happening; if the program is loaded from cache, we shouldn\u0027t try to put it back in the cache. If it\u0027s coming from `glShaderBinary`, we should also avoid putting in the cache because presumably the application is doing the same thing.",
+      "parentUuid": "5d772ed3_d690a317",
+      "revId": "2df3b1c08c31ee7d71ea9ab91fe169d1f1a17986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
