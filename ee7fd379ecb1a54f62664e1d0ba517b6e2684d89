@@ -34,6 +34,24 @@
       "parentUuid": "f801a034_c66b9ed5",
       "revId": "ee7fd379ecb1a54f62664e1d0ba517b6e2684d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab53d27_b1000287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-16T20:36:51Z",
+      "side": 1,
+      "message": "Hello,\nWhen testing on Linux, it looks like the `GL_INVALID_OPERATION` for the GL backend is coming from `ValidateDrawArraysIndirect()` -\u003e `ValidateTransformFeedbackPrimitiveMode()`. Since the client version is 3.1 and there is no tessellation shader support reported, it returns `transformFeedbackPrimitiveMode \u003d\u003d renderPrimitiveMode`, which are `GL_LINES` and `GL_LINE_LOOP` respectively. The `false` result triggers the error.",
+      "parentUuid": "501bb6ea_575c895a",
+      "revId": "ee7fd379ecb1a54f62664e1d0ba517b6e2684d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
