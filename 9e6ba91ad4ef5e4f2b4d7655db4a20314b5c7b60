@@ -187,6 +187,30 @@
       },
       "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38536c5_d5a60d2e",
+        "filename": "src/common/packed_gl_enums.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-16T06:45:32Z",
+      "side": 1,
+      "message": "FWIW, the ext says it can use the same enums as qcom since they mean the same thing, so in this case we should also be able to use one enum for both the EXT and QCOM states.\n\nSo, separate state is good, but one enum can be used for both. I.e. +1 to what Geoff said.",
+      "parentUuid": "d65ec9a2_4fbeea21",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 49
+      },
+      "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
