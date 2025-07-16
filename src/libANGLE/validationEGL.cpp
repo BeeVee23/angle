@@ -5921,8 +5921,7 @@ bool ValidateSurfaceAttrib(const ValidationContext *val,
 bool ValidateQuerySurface(const ValidationContext *val,
                           const Display *display,
                           SurfaceID surfaceID,
-                          EGLint attribute,
-                          const EGLint *value)
+                          EGLint attribute)
 {
     ANGLE_VALIDATION_TRY(ValidateDisplay(val, display));
     ANGLE_VALIDATION_TRY(ValidateSurface(val, display, surfaceID));
@@ -7054,9 +7053,7 @@ bool ValidateQuerySurface64KHR(const ValidationContext *val,
             break;
         default:
         {
-            EGLint querySurfaceValue;
-            ANGLE_VALIDATION_TRY(
-                ValidateQuerySurface(val, dpy, surfaceID, attribute, &querySurfaceValue));
+            ANGLE_VALIDATION_TRY(ValidateQuerySurface(val, dpy, surfaceID, attribute));
         }
         break;
     }
