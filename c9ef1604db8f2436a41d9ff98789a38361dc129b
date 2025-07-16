@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac019e93_03ca3cd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-16T21:36:42Z",
+      "side": 1,
+      "message": "LGTM. This is not my expertise area, so will leave to Geoff/Shabi for detailed review.",
+      "revId": "c9ef1604db8f2436a41d9ff98789a38361dc129b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
