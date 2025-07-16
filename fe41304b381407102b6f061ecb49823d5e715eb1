@@ -230,6 +230,24 @@
       "parentUuid": "55b35486_ada7a836",
       "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f67fc67_a314cade",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2025-07-16T20:26:19Z",
+      "side": 1,
+      "message": "OK, this is a little bit tricky, will the logs show up in the gpu process instead?",
+      "parentUuid": "7da2e4b1_7a1464a2",
+      "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
