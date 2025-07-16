@@ -177,6 +177,24 @@
       "parentUuid": "eaf78c7f_e290f72a",
       "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b40f3a_ca7e58b3",
+        "filename": "src/libANGLE/renderer/gen_angle_format_table.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-16T06:38:02Z",
+      "side": 1,
+      "message": "Some sRGB tests are failing both in dEQP and WebGL tests, perhaps things are not as we thought.\n\nI also see some traces crashing without a stack trace (but presumably in the new load function)",
+      "parentUuid": "ffacfd46_97eb73af",
+      "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
