@@ -259,6 +259,30 @@
       },
       "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d3d732_a17c527f",
+        "filename": "src/common/packed_gl_enums.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-16T07:24:41Z",
+      "side": 1,
+      "message": "Yes, it\u0027s acceptable from an implementation perspective to me.\nThe only downside is that when we query QCOM shadingRate state, may return a EXT enum, It may cause little confusion when someone else debugging, I can add some comment here. Let\u0027s just keep EXT here.",
+      "parentUuid": "4e631a0b_8de84398",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 49
+      },
+      "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
