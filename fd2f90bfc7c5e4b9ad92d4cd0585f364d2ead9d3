@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9f9708_4d250ff8",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-16T05:17:52Z",
+      "side": 1,
+      "message": "```suggestion\n    GLuint pos \u003d glGetAttribLocation(program, \"in_val\");\n```",
+      "revId": "fd2f90bfc7c5e4b9ad92d4cd0585f364d2ead9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "@syoussefi@chromium.org Could you please help me find out why glDrawArraysIndirect(GL_LINE_LOOP, nullptr); keeps returning GL_INVALID_OPERATION? I checked glDrawArraysIndirect and didn\u0027t see any cases where GL_INVALID_OPERATION is returned in the test. Or is this a known problem in dry run? I didn\u0027t encounter this problem on my local ANGLE, and the test was normal. I don\u0027t have a platform to reproduce the problem in dry run locally, so could you please help me find out or give me some suggestions? Thank you.",
       "revId": "ee7fd379ecb1a54f62664e1d0ba517b6e2684d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "501bb6ea_575c895a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-16T05:17:52Z",
+      "side": 1,
+      "message": "I\u0027m on PTO, @abdolrashidi@google.com would you please help diagnose this?\n\nAFAICT, the GL_INVALID_OPERATION is only reproduced with the GL backend, might be a bug in that backend? Still, the test also fails on multiple Vulkan drivers, so something must still be wrong. Tingwei, have you diagnosed that?",
+      "parentUuid": "f801a034_c66b9ed5",
+      "revId": "ee7fd379ecb1a54f62664e1d0ba517b6e2684d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
