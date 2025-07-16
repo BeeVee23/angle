@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "25cc700c8123e685c8c740d06e03631dd4fc336a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0325a5c6_8211c4a0",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-16T02:35:04Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org - this might be a bug in spirv translator. I had this `noncoherent` keyword in a shader that is requiring the coherent version of FBF. The android bot\u0027s GLES test failed shader compilation but the vulkan test passed without issues. let me know if you want a bug created for this",
+      "range": {
+        "startLine": 2016,
+        "startChar": 7,
+        "endLine": 2016,
+        "endChar": 18
+      },
+      "revId": "25cc700c8123e685c8c740d06e03631dd4fc336a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
