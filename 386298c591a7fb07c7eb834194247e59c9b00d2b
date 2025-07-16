@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "386298c591a7fb07c7eb834194247e59c9b00d2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ed8874_02b84b3d",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-16T21:35:41Z",
+      "side": 1,
+      "message": "Suggest use `std::unique_ptr` to minimize impact for most of textures.",
+      "range": {
+        "startLine": 690,
+        "startChar": 4,
+        "endLine": 691,
+        "endChar": 55
+      },
+      "revId": "386298c591a7fb07c7eb834194247e59c9b00d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67dc67c7_c48d1001",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-16T21:35:41Z",
+      "side": 1,
+      "message": "Is this change fixing any bug or more correct based on spec? if the later, please cite spec here.",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 84
+      },
+      "revId": "386298c591a7fb07c7eb834194247e59c9b00d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a82f26_21fee56e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4107,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-16T21:35:41Z",
+      "side": 1,
+      "message": "Suggest to be explicit `onImageFragmentShaderRead`. Otherwise, better pass  `ImageLayout::FragmentShaderReadOnly` in as argument.",
+      "range": {
+        "startLine": 4107,
+        "startChar": 9,
+        "endLine": 4107,
+        "endChar": 26
+      },
+      "revId": "386298c591a7fb07c7eb834194247e59c9b00d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
