@@ -16,6 +16,24 @@
       "message": "Hello,\nThis change seems to have caused a compilation error in ANGLE rolls: https://chromium-review.googlesource.com/c/chromium/src/+/6756597",
       "revId": "ab1a2da0809e6fb918dba785f79a4e542afe6a9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ff3012_30acffef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-07-16T01:33:03Z",
+      "side": 1,
+      "message": "Hi, I\u0027m sorry for the inconvenience. It looks like the CL should have used `(angle_enable_glsl)` condition because the variable is not enabled on that platform. I uploaded a fix for the failure here - https://chromium-review.googlesource.com/c/angle/angle/+/6756696.",
+      "parentUuid": "929f8b02_f16cf94d",
+      "revId": "ab1a2da0809e6fb918dba785f79a4e542afe6a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
