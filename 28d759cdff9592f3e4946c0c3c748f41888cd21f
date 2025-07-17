@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbb0b9a_c4ec3cd6",
+        "filename": "src/common/PoolAlloc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-17T21:54:22Z",
+      "side": 0,
+      "message": "It\u0027s been a while, I had to refresh my memory. I took a look, and basically we have two ways of using this class:\n\n* In the translator, the alignment is always `sizeof(void *)`. All the guard stuff, statistics etc are used by the translator only\n* In the Vulkan backend, the alignment is `1`, but the allocations always have a size that is a multiple of `8` (see the little structs in `SecondaryCommandBuffer.h`), so _effectively_ we still maintain an alignment of 8. The Vulkan backend uses `fastAllocate` to bypass all the guards/statistics etc.\n\nSo one issue with this change is that `fastAllocate` is gone, that\u0027s important to the performance of the Vulkan backend. I see `alignment\u003d\u003d1` is already specialized, so moving some things to the header might be enough.\n\nMore importantly, the alignment is a variable, but it\u0027s practically always 8. Why don\u0027t we just fix that into a constant? The `alignment\u003d\u003d1` is really just a make-it-go-faster flag, and we can just pass a flag for the Vulkan backend to set. That way, the logic can be simpler, for example that after adding a `PageHeader`, there is no need to realign the pointer etc. And I suspect most of the `alignment\u003d\u003d1` ifs can go away, if we reintroduce a `fastAllocate` that has the assumptions there were here before (replacing the `mAlignment \u003d\u003d 1` assert with maybe `numBytes % kAlignment \u003d\u003d 0`).",
+      "revId": "28d759cdff9592f3e4946c0c3c748f41888cd21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
