@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb4748b_e1dd5108",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-17T21:42:37Z",
+      "side": 1,
+      "message": "The new implementation could use comprehensive comments. An overview would be nice (\"here\u0027s how memory is laid out, here\u0027s where alignment goes, etc), with bits of it repeated where implemented. Like reading this, it\u0027s not obvious why 2x alignment is being added, instead of the size being rounded up to the alignment.",
+      "revId": "592e119b5d11d370fdedb2d8ef1b57b30fba66dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4dae8a_0a41dabd",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-17T21:42:37Z",
+      "side": 1,
+      "message": "Is this expected? With `ANGLE_POOL_ALLOC_GUARD_BLOCKS`, shouldn\u0027t there always be space for guards?",
+      "revId": "592e119b5d11d370fdedb2d8ef1b57b30fba66dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68cac58f_14840914",
+        "filename": "src/common/PoolAlloc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-17T21:42:37Z",
+      "side": 1,
+      "message": "Would be nice to keep these fields well documented",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "592e119b5d11d370fdedb2d8ef1b57b30fba66dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3165622_4442d70a",
+        "filename": "src/common/PoolAlloc_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-17T21:42:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure we should be enforcing this, it feels like too much of an implementation detail.\n\nBut I\u0027m also not too worried, the test can be changed if the internal behavior changes.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 40
+      },
+      "revId": "592e119b5d11d370fdedb2d8ef1b57b30fba66dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
