@@ -46,6 +46,29 @@
       },
       "revId": "c2e144a200f472bc572b1db8dc292c655cbc804d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c23028_0d273242",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-17T22:21:40Z",
+      "side": 1,
+      "message": "I think maxUniformLocations really could be much larger. I think it could be just maxUniformBlockSize. Your change is probably on the conservative side. I suggest change to `std::min(maxUniformVectors + rx::LimitToInt(maxPerStageTextures, maxUniformBlockSize)`, and put comment like \"technically maxUniformLocations can be maxUniformBlockSize. We limit to variable + samplers to be conservative.\".\n\n@syoussefi@chromium.org for comment as well in case I missed something.",
+      "range": {
+        "startLine": 778,
+        "startChar": 0,
+        "endLine": 778,
+        "endChar": 86
+      },
+      "revId": "c2e144a200f472bc572b1db8dc292c655cbc804d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
