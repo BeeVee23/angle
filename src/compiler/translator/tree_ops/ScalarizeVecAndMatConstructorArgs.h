@@ -23,7 +23,8 @@ class TSymbolTable;
 
 [[nodiscard]] bool ScalarizeVecAndMatConstructorArgs(TCompiler *compiler,
                                                      TIntermBlock *root,
-                                                     TSymbolTable *symbolTable);
+                                                     TSymbolTable *symbolTable,
+                                                     bool handleScalarConstructors = true);
 
 }  // namespace sh
 
