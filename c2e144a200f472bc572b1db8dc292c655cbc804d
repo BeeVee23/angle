@@ -22,6 +22,30 @@
       },
       "revId": "c2e144a200f472bc572b1db8dc292c655cbc804d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddb96f8_8c919be3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-07-17T17:13:02Z",
+      "side": 1,
+      "message": "\u003e The explicitly defined locations and the\n\u003e generated locations must be in the range of 0 to the value of\n\u003e MAX_UNIFORM_LOCATIONS.\n\nSamplers are uniforms and have either a generate or defined location that must be between 0 and MAX_UNIFORM_LOCATIONS when the program links successfully.",
+      "parentUuid": "b1fd93f9_30ea9471",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 32,
+        "endChar": 7
+      },
+      "revId": "c2e144a200f472bc572b1db8dc292c655cbc804d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
