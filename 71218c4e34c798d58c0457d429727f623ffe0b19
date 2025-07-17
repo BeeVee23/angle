@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2e37f5_607e650c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-07-17T17:40:57Z",
+      "side": 1,
+      "message": "Hold off on the revert. Based on @geofflang@chromium.org finding: https://crash.corp.google.com/browse?q\u003dproduct_name%3D%27Chrome_Linux%27+AND+expanded_custom_data.ChromeCrashProto.magic_signature_1.name%3D%27angle%3A%3AGetSystemInfoVulkanWithICD%27\u0026stbtiq\u003d\u0026reportid\u003df040bcb05e318a71\u0026index\u003d0, we may be able to address the crash by using `angle::GetLibrarySymbol()` to get the `vkEnumerateInstanceExtensionProperties()` function pointer, instead of using `vkGetInstanceProcAddr()`",
+      "revId": "71218c4e34c798d58c0457d429727f623ffe0b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
