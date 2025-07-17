@@ -1292,7 +1292,11 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
 
     if (compileOptions.scalarizeVecAndMatConstructorArgs)
     {
-        if (!ScalarizeVecAndMatConstructorArgs(this, root, &mSymbolTable))
+        if (!ScalarizeVecAndMatConstructorArgs(
+                this, root, &mSymbolTable,
+                /*handleScalarConstructors=*/true))  // TODO: have a separate compiler option for
+                                                     // handleScalarConstructors? Keep
+                                                     // handleScalarConstructors at all?
         {
             return false;
         }

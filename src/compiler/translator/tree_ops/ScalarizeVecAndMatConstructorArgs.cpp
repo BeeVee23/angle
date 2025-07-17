@@ -80,8 +80,9 @@ TIntermNode *CastScalar(TIntermAggregate *node, TIntermTyped *scalar)
 class ScalarizeTraverser : public TIntermTraverser
 {
   public:
-    ScalarizeTraverser(TSymbolTable *symbolTable)
-        : TIntermTraverser(true, false, false, symbolTable)
+    ScalarizeTraverser(TSymbolTable *symbolTable, bool handleScalarConstructors)
+        : TIntermTraverser(true, false, false, symbolTable),
+          handleScalarConstructors_(handleScalarConstructors)
     {}
 
     bool update(TCompiler *compiler, TIntermBlock *root);
@@ -106,6 +107,12 @@ class ScalarizeTraverser : public TIntermTraverser
                            size_t componentCount,
                            TIntermSequence *componentsOut);
 
+    void createConstructorScalarFromVector(TIntermAggregate *node,
+                                           const TFunction *helper,
+                                           TIntermSequence *constructorArgsOut);
+    void createConstructorScalarFromMatrix(TIntermAggregate *node,
+                                           const TFunction *helper,
+                                           TIntermSequence *constructorArgsOut);
     void createConstructorVectorFromScalar(TIntermAggregate *node,
                                            const TFunction *helper,
                                            TIntermSequence *constructorArgsOut);
@@ -123,6 +130,7 @@ class ScalarizeTraverser : public TIntermTraverser
                                            TIntermSequence *constructorArgsOut);
 
     TIntermSequence mFunctionsToAdd;
+    bool handleScalarConstructors_ = false;
 };
 
 bool ScalarizeTraverser::visitAggregate(Visit visit, TIntermAggregate *node)
@@ -153,6 +161,13 @@ bool ScalarizeTraverser::shouldScalarize(TIntermTyped *typed)
     const TIntermSequence &arguments = *node->getSequence();
     const TType &arg0Type            = arguments[0]->getAsTyped()->getType();
 
+    const bool isCastNonScalarToScalar =
+        arguments.size() == 1 && type.isScalar() && (arg0Type.isVector() || arg0Type.isMatrix());
+    // If not supposed to handle scalar constructors, just early out on scalar constructors. If
+    // supposed to handle scalar constructors, only early out if the constructor arguments isn't a
+    // non-scalar (which need special handling).
+    const bool isInactionableScalar =
+        type.isScalar() && (!handleScalarConstructors_ || !isCastNonScalarToScalar);
     const bool isSingleVectorCast = arguments.size() == 1 && type.isVector() &&
                                     arg0Type.isVector() &&
                                     type.getNominalSize() == arg0Type.getNominalSize();
@@ -161,8 +176,8 @@ bool ScalarizeTraverser::shouldScalarize(TIntermTyped *typed)
                                     type.getRows() == arg0Type.getRows();
 
     // Skip non-vector non-matrix constructors, as well as trivial constructors.
-    if (type.isArray() || type.getStruct() != nullptr || type.isScalar() || isSingleVectorCast ||
-        isSingleMatrixCast)
+    if (type.isArray() || type.getStruct() != nullptr || isInactionableScalar ||
+        isSingleVectorCast || isSingleMatrixCast)
     {
         return false;
     }
@@ -225,7 +240,18 @@ TIntermTyped *ScalarizeTraverser::createConstructor(TIntermTyped *typed)
     const TFunction *helper = createHelper(node);
     TIntermSequence constructorArgs;
 
-    if (type.isVector())
+    if (type.isScalar())
+    {
+        if (arg0Type.isVector())
+        {
+            createConstructorScalarFromVector(node, helper, &constructorArgs);
+        }
+        else if (arg0Type.isMatrix())
+        {
+            createConstructorScalarFromMatrix(node, helper, &constructorArgs);
+        }
+    }
+    else if (type.isVector())
     {
         if (arguments.size() == 1 && arg0Type.isScalar())
         {
@@ -309,6 +335,27 @@ void ScalarizeTraverser::extractComponents(TIntermAggregate *node,
             }
         }
     }
+}
+
+void ScalarizeTraverser::createConstructorScalarFromVector(TIntermAggregate *node,
+                                                           const TFunction *helper,
+                                                           TIntermSequence *constructorArgsOut)
+{
+    TIntermTyped *vec = new TIntermSymbol(helper->getParam(0));
+    ASSERT(vec->getType().isVector());
+    // No need to cast since the scalar constructor is the cast.
+    constructorArgsOut->push_back(new TIntermSwizzle(vec, {0}));
+}
+
+void ScalarizeTraverser::createConstructorScalarFromMatrix(TIntermAggregate *node,
+                                                           const TFunction *helper,
+                                                           TIntermSequence *constructorArgsOut)
+{
+    TIntermTyped *matrix = new TIntermSymbol(helper->getParam(0));
+    ASSERT(matrix->getType().isMatrix());
+    TIntermTyped *col = new TIntermBinary(EOpIndexDirect, matrix, CreateIndexNode(0));
+    // No need to cast since the scalar constructor is the cast.
+    constructorArgsOut->push_back(new TIntermSwizzle(col, {static_cast<uint32_t>(0)}));
 }
 
 void ScalarizeTraverser::createConstructorVectorFromScalar(TIntermAggregate *node,
@@ -409,9 +456,10 @@ bool ScalarizeTraverser::update(TCompiler *compiler, TIntermBlock *root)
 
 bool ScalarizeVecAndMatConstructorArgs(TCompiler *compiler,
                                        TIntermBlock *root,
-                                       TSymbolTable *symbolTable)
+                                       TSymbolTable *symbolTable,
+                                       bool handleScalarConstructors)
 {
-    ScalarizeTraverser scalarizer(symbolTable);
+    ScalarizeTraverser scalarizer(symbolTable, handleScalarConstructors);
     root->traverse(&scalarizer);
     return scalarizer.update(compiler, root);
 }
