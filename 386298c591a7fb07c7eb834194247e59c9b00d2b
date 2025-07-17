@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfc4475_3b62c136",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-17T12:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ed8874_02b84b3d",
+      "range": {
+        "startLine": 690,
+        "startChar": 4,
+        "endLine": 691,
+        "endChar": 55
+      },
+      "revId": "386298c591a7fb07c7eb834194247e59c9b00d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67dc67c7_c48d1001",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db6f3f2e_42b6d30a",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-17T12:28:19Z",
+      "side": 1,
+      "message": "as the comment above indicates, for images with external format the only allowed usage is `VK_IMAGE_USAGE_SAMPLED_BIT` but `VK_ANDROID_external_format_resolve` extends that to allow `VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT` as well\n\nthis change converts `externalFormat.externalFormat !\u003d 0` into an assert since we shouldn\u0027t be in this block if `externalFormat \u003d\u003d 0` and then explicitly handles the case where `externalRenderTargetSupported \u003d\u003d true`",
+      "parentUuid": "67dc67c7_c48d1001",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 84
+      },
+      "revId": "386298c591a7fb07c7eb834194247e59c9b00d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22a82f26_21fee56e",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 3
@@ -77,6 +125,30 @@
       "writtenOn": "2025-07-16T21:35:41Z",
       "side": 1,
       "message": "Suggest to be explicit `onImageFragmentShaderRead`. Otherwise, better pass  `ImageLayout::FragmentShaderReadOnly` in as argument.",
+      "range": {
+        "startLine": 4107,
+        "startChar": 9,
+        "endLine": 4107,
+        "endChar": 26
+      },
+      "revId": "386298c591a7fb07c7eb834194247e59c9b00d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f84f80_7e8fa6f3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4107,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-17T12:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22a82f26_21fee56e",
       "range": {
         "startLine": 4107,
         "startChar": 9,
