@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d745c5ba_4679523e",
+        "filename": "src/libANGLE/MemoryProgramCache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-17T22:31:59Z",
+      "side": 1,
+      "message": "`MemoryShaderCache::putShader` could also have similar check with `kMaxUncompressedShaderSize`.",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 63
+      },
+      "revId": "8aaff7e5f6d49ec38004edd9f7ef564d21580589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
