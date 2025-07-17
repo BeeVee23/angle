@@ -70,6 +70,24 @@
       "parentUuid": "6ab53d27_b1000287",
       "revId": "ee7fd379ecb1a54f62664e1d0ba517b6e2684d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4068a605_079afdbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-17T23:59:32Z",
+      "side": 1,
+      "message": "True, `glBeginTransformFeedback()` itself cannot use `GL_LINE_LOOP`. However, based on the ES version and the supported extensions, it can allow other draw modes compatible with its primitive modes (e.g., `GL_LINES` XFB with `GL_LINE_LOOP` draw; as seen in the differences between [ES 3.1](https://registry.khronos.org/OpenGL-Refpages/es3.1/html/glBeginTransformFeedback.xhtml) vs [ES 3.2](https://registry.khronos.org/OpenGL-Refpages/es3/html/glBeginTransformFeedback.xhtml)).\n\nLocally testing on Linux, this [code path](https://crsrc.org/c/third_party/angle/src/libANGLE/validationES.cpp;l\u003d896) in `ValidateTransformFeedbackPrimitiveMode()` is taken because of the tessellation extension check, although the geometry extension is supported. However, I think this function should have checked if there is neither geometry nor tessellation support (nor GLES 3.2+) before returning `transformFeedbackPrimitiveMode \u003d\u003d renderPrimitiveMode`, similar to the following change:\n```\n+++ b/src/libANGLE/validationES.cpp\n@@ -893,15 +893,21 @@ bool ValidateTransformFeedbackPrimitiveMode(const Context *context,\n     ASSERT(context);\n \n-    if ((!context-\u003egetExtensions().geometryShaderAny() ||\n-         !context-\u003egetExtensions().tessellationShaderAny()) \u0026\u0026\n-        context-\u003egetClientVersion() \u003c ES_3_2)\n+    if (!context-\u003egetExtensions().geometryShaderAny() \u0026\u0026\n+        !context-\u003egetExtensions().tessellationShaderAny() \u0026\u0026 context-\u003egetClientVersion() \u003c ES_3_2)\n     {\n```\nHowever, it is also possible to skip the test on the GL backend for now.",
+      "parentUuid": "43544962_6b1c5c35",
+      "revId": "ee7fd379ecb1a54f62664e1d0ba517b6e2684d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
