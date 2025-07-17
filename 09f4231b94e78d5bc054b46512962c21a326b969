@@ -16,6 +16,24 @@
       "message": "I\u0027ve tried a couple of scripts to regenerate hashes for the entry points generator hash and nothing seems to work, any tips?",
       "revId": "09f4231b94e78d5bc054b46512962c21a326b969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab95caf3_1fc6aae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-17T07:57:46Z",
+      "side": 1,
+      "message": "This should do it:\n\n```\n$ git fetch origin\n$ git rebase origin/main\n$ gclient sync\n$ ./scripts/run_code_generation.py\n```",
+      "parentUuid": "535f2ab5_7b6312cc",
+      "revId": "09f4231b94e78d5bc054b46512962c21a326b969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
