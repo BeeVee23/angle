@@ -34,6 +34,24 @@
       "parentUuid": "535f2ab5_7b6312cc",
       "revId": "09f4231b94e78d5bc054b46512962c21a326b969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bad809f_9f1527eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1401232
+      },
+      "writtenOn": "2025-07-17T16:57:53Z",
+      "side": 1,
+      "message": "running this just ends up reverting the changes to src/libANGLE/validationEGL_autogen.h and src/libGLESv2/entry_points_egl_autogen.cpp",
+      "parentUuid": "ab95caf3_1fc6aae5",
+      "revId": "09f4231b94e78d5bc054b46512962c21a326b969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
