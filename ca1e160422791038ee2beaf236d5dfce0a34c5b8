@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec226f4b_e366d302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2025-07-17T15:02:30Z",
+      "side": 1,
+      "message": "I patched this locally into my Chromium checkout:\n\n```\n$ cd third_party/angle/                                                        \n$ git cl patch https://chromium-review.googlesource.com/c/angle/angle/+/6761844\n```\n\nand my build now works, so lgtm! (but I don\u0027t have review powers in angle)",
+      "revId": "ca1e160422791038ee2beaf236d5dfce0a34c5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
