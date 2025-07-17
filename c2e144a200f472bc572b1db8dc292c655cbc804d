@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1fd93f9_30ea9471",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-07-17T17:05:10Z",
+      "side": 1,
+      "message": "This isn\u0027t mentioned in the large spec quote above.  While I agree they use uniform slots, is there a more directed quote you could supply that says that?  I don\u0027t think the rest is needed.",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 32,
+        "endChar": 7
+      },
+      "revId": "c2e144a200f472bc572b1db8dc292c655cbc804d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
