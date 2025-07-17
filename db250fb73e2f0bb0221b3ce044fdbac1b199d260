@@ -34,6 +34,24 @@
       "parentUuid": "2741d0de_0faf08ee",
       "revId": "db250fb73e2f0bb0221b3ce044fdbac1b199d260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321fa441_305e310e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-07-17T22:25:51Z",
+      "side": 1,
+      "message": "It\u0027s already on ToT. So it\u0027s weird why it has failed that the ios-simulator bot failed to do the cherry-picking. Anyway, I added the ios-simulator bot to make sure that the bot is not broken by this change because it was broken by the original CL. So I checked it locally, and it looks like it\u0027s fine when I built `angle_unittests` target with this CL. Can we try to merge this CL again?",
+      "parentUuid": "f83c779f_6527190c",
+      "revId": "db250fb73e2f0bb0221b3ce044fdbac1b199d260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
