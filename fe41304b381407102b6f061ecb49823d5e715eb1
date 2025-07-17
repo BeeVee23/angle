@@ -284,6 +284,24 @@
       "parentUuid": "791f0eae_6a7862f9",
       "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17b461c_b6565c8f",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6551,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2025-07-17T18:50:37Z",
+      "side": 1,
+      "message": "in-process-gpu doesn\u0027t work, I think it never officially supported.\n\nI will abandon this change since you all dislike swallowing the unexpected behavior, and will assign the bug to Charlie.\n\nThank you.",
+      "parentUuid": "4256ceef_32b5d31c",
+      "revId": "fe41304b381407102b6f061ecb49823d5e715eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
