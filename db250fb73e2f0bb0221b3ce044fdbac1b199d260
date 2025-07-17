@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2741d0de_0faf08ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-07-17T08:54:56Z",
+      "side": 1,
+      "message": "The original CL caused a build break on ios-simulator bot, I added the trybot. But the trybot failed to cherry-pick this CL. Can I try to run the ios-simulator trybot after rebasing?",
+      "revId": "db250fb73e2f0bb0221b3ce044fdbac1b199d260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
