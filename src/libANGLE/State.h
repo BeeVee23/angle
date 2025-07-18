@@ -1668,6 +1668,98 @@ class State : angle::NonCopyable
     PrivateState mPrivateState;
 };
 
+ANGLE_INLINE const char *ToString(Command command)
+{
+    switch (command)
+    {
+        case Command::Clear:
+            return "Command::Clear";
+        case Command::ClearTexture:
+            return "Command::ClearTexture";
+        case Command::CopyImage:
+            return "Command::CopyImage";
+        case Command::Dispatch:
+            return "Command::Dispatch";
+        case Command::Draw:
+            return "Command::Draw";
+        case Command::GenerateMipmap:
+            return "Command::GenerateMipmap";
+        case Command::Invalidate:
+            return "Command::Invalidate";
+        case Command::ReadPixels:
+            return "Command::ReadPixels";
+        case Command::TexImage:
+            return "Command::TexImage";
+        case Command::GetMultisample:
+            return "Command::GetMultisample";
+        case Command::Other:
+            return "Command::Other";
+        default:
+            ASSERT(command >= Command::Blit && command <= Command::BlitAll);
+            return "Command::Blit";
+    }
+}
+
+ANGLE_INLINE const char *ToString(state::DirtyObjectType dirtyObject)
+{
+    switch (dirtyObject)
+    {
+        case state::DIRTY_OBJECT_ACTIVE_TEXTURES:
+            return "DIRTY_OBJECT_ACTIVE_TEXTURES";
+        case state::DIRTY_OBJECT_TEXTURES_INIT:
+            return "DIRTY_OBJECT_TEXTURES_INIT";
+        case state::DIRTY_OBJECT_IMAGES_INIT:
+            return "DIRTY_OBJECT_IMAGES_INIT";
+        case state::DIRTY_OBJECT_READ_ATTACHMENTS:
+            return "DIRTY_OBJECT_READ_ATTACHMENTS";
+        case state::DIRTY_OBJECT_DRAW_ATTACHMENTS:
+            return "DIRTY_OBJECT_DRAW_ATTACHMENTS";
+        case state::DIRTY_OBJECT_READ_FRAMEBUFFER:
+            return "DIRTY_OBJECT_READ_FRAMEBUFFER";
+        case state::DIRTY_OBJECT_DRAW_FRAMEBUFFER:
+            return "DIRTY_OBJECT_DRAW_FRAMEBUFFER";
+        case state::DIRTY_OBJECT_VERTEX_ARRAY:
+            return "DIRTY_OBJECT_VERTEX_ARRAY";
+        case state::DIRTY_OBJECT_TEXTURES:
+            return "DIRTY_OBJECT_TEXTURES";
+        case state::DIRTY_OBJECT_IMAGES:
+            return "DIRTY_OBJECT_IMAGES";
+        case state::DIRTY_OBJECT_SAMPLERS:
+            return "DIRTY_OBJECT_SAMPLERS";
+        case state::DIRTY_OBJECT_PROGRAM_PIPELINE_OBJECT:
+            return "DIRTY_OBJECT_PROGRAM_PIPELINE_OBJECT";
+        default:
+            return "<UNKNOWN>";
+    }
+}
+
+class DirtyObjectSyncInvalidateInfo
+{
+  public:
+    DirtyObjectSyncInvalidateInfo &set(state::DirtyObjectType dirtyObject, uint32_t flags)
+    {
+        mEntries[dirtyObject].flags |= flags;
+        return *this;
+    }
+
+    void process(Command command,
+                 state::DirtyObjectType dirtyObject,
+                 const state::DirtyObjects &syncLoopMask,
+                 const state::DirtyObjects &syncBitset,
+                 state::DirtyObjects *stateDirtyObjects,
+                 state::DirtyObjects *willRemainDirty,
+                 bool *anyProcessed,
+                 bool *anyUnprocessed) const;
+
+  private:
+    struct Entry
+    {
+        uint32_t flags = 0;
+    };
+
+    std::array<Entry, state::DIRTY_OBJECT_MAX> mEntries;
+};
+
 ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
                                                    const state::DirtyObjects &bitset,
                                                    Command command)
@@ -1682,12 +1774,44 @@ ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
 
     const state::DirtyObjects &dirtyObjects = mDirtyObjects & bitset;
 
+    // Use empty map for now to find all "anyUnprocessed" errors.
+    std::array<DirtyObjectSyncInvalidateInfo, state::DIRTY_OBJECT_MAX> invalidateInfoMap;
+
+    state::DirtyObjects willRemainDirty;
+    bool anyProcessed   = false;
+    bool anyUnprocessed = false;
+
+    // Need to reset all bits now (see the ASSERT below).
+    mDirtyObjects &= ~dirtyObjects;
+
     for (size_t dirtyObject : dirtyObjects)
     {
+        // All dirty bits must be clean to detect bits that will be set by the dirtyObjectHandler().
+        ASSERT((mDirtyObjects & bitset).none());
+
         ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+
+        // Process any dirty bits that were potentially set by the above call.
+        invalidateInfoMap[dirtyObject].process(
+            command, static_cast<state::DirtyObjectType>(dirtyObject), dirtyObjects, bitset,
+            &mDirtyObjects, &willRemainDirty, &anyProcessed, &anyUnprocessed);
+
+        // process() method must handle all dirty bits.
+        ASSERT((mDirtyObjects & bitset).none());
     }
 
-    mDirtyObjects &= ~dirtyObjects;
+    if (anyUnprocessed)
+    {
+        ERR() << "anyUnprocessed";
+    }
+
+    if (anyProcessed)
+    {
+        ERR() << "anyProcessed";
+    }
+
+    // Set bits that would be dirty in the ToT ANGLE (marked dirty but not in the dirtyObjects).
+    mDirtyObjects |= willRemainDirty;
 
     return angle::Result::Continue;
 }
