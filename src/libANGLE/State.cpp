@@ -29,6 +29,8 @@
 #include "libANGLE/renderer/ContextImpl.h"
 #include "libANGLE/renderer/TextureImpl.h"
 
+#include "anglebase/no_destructor.h"
+
 namespace gl
 {
 
@@ -4227,6 +4229,109 @@ void State::initializeForCapture(const Context *context)
     // nothing in the context is modified in a non-compatible way during capture.
     Context *mutableContext = const_cast<Context *>(context);
     initialize(mutableContext);
+}
+
+void DirtyObjectSyncInvalidateInfo::process(Command command,
+                                            state::DirtyObjectType dirtyObject,
+                                            const state::DirtyObjects &syncLoopMask,
+                                            const state::DirtyObjects &syncBitset,
+                                            state::DirtyObjects *stateDirtyObjects,
+                                            state::DirtyObjects *willRemainDirty,
+                                            bool *anyProcessed,
+                                            bool *anyUnprocessed) const
+{
+    // Calculate currently unsynced bits.
+    const state::DirtyObjects unsynced = (*stateDirtyObjects & syncBitset);
+    // Log if there are any unsynced bits.
+    if (unsynced.any())
+    {
+        static angle::base::NoDestructor<std::mutex> sMutex;
+        static angle::base::NoDestructor<std::unordered_map<std::string, uint32_t>> sLogCounterMap;
+        std::ostringstream oss;
+        oss << "command: " << ToString(command)
+            << "; *stateDirtyObjects: " << stateDirtyObjects->bits()
+            << "; syncBitset: " << syncBitset.bits() << "; syncLoopMask: " << syncLoopMask.bits()
+            << "; dirtyObject: " << dirtyObject << "; unsynced: " << unsynced.bits()
+            << "; re-invalidated: " << (unsynced & syncLoopMask).bits()
+            << "; new: " << (unsynced & ~syncLoopMask).bits() << ";";
+        const std::string str = oss.str();
+        {
+            std::lock_guard<std::mutex> lock(*sMutex);
+            // Skip processing same cases that are repeated more than 10 times.
+            if (++(*sLogCounterMap)[str] > 10)
+            {
+                // Ignore unsynced bits if log counter exceeds the limit.
+                *stateDirtyObjects &= ~unsynced;
+                *willRemainDirty |= (unsynced & ~syncLoopMask);
+                return;
+            }
+        }
+        WARN() << str;
+    }
+    // Iterate over all dirty object bits
+    state::DirtyObjects allDirtyObjects;
+    allDirtyObjects.set();
+    for (size_t i : allDirtyObjects)
+    {
+        const auto entryDirtyObject = static_cast<state::DirtyObjectType>(i);
+        // Skip processing if entry is not set or dirty object is synced.
+        if (mEntries[i].flags == 0 || !unsynced.test(entryDirtyObject))
+        {
+            continue;
+        }
+        // Process unsynced dirty object if it is included into the syncLoopMask.
+        if (syncLoopMask.test(entryDirtyObject))
+        {
+            // Flags must contain bit-0 in order to process this case.
+            if ((mEntries[i].flags & 1) != 0)
+            {
+                WARN() << "sync " << ToString(dirtyObject) << " -> invalidate "
+                       << ToString(entryDirtyObject) << " -> reset ("
+                       << (entryDirtyObject < dirtyObject
+                               ? "EARLIER"
+                               : (entryDirtyObject > dirtyObject ? "later" : "same"))
+                       << " bit)";
+                // Reset bit to emulate ToT behavior when mDirtyObjects were reset post
+                // loop.
+                stateDirtyObjects->reset(entryDirtyObject);
+                *anyProcessed = true;
+            }
+            else
+            {
+                WARN() << "(flags & 1) == 0";
+            }
+        }
+        // ... not included into the syncLoopMask mask.
+        else
+        {
+            // Flags must contain bit-1 in order to process this case.
+            if ((mEntries[i].flags & 2) != 0)
+            {
+                ASSERT(entryDirtyObject != dirtyObject);
+                WARN() << "sync " << ToString(dirtyObject) << " -> invalidate "
+                       << ToString(entryDirtyObject) << " -> will remain DIRTY ("
+                       << (entryDirtyObject < dirtyObject ? "EARLIER" : "later") << " bit)";
+                // Also reset the bit to avoid processing it again.
+                stateDirtyObjects->reset(entryDirtyObject);
+                // Remember this bit to invalidate it after the loop (as it would be in
+                // ToT).
+                willRemainDirty->set(entryDirtyObject);
+                *anyProcessed = true;
+            }
+            else
+            {
+                WARN() << "(flags & 2) == 0";
+            }
+        }
+    }
+    // Reset any unprocessed bits...
+    const state::DirtyObjects unprocessed = (*stateDirtyObjects & syncBitset);
+    if (unprocessed.any())
+    {
+        *stateDirtyObjects &= ~unprocessed;
+        *willRemainDirty |= (unprocessed & ~syncLoopMask);
+        *anyUnprocessed = true;
+    }
 }
 
 }  // namespace gl
