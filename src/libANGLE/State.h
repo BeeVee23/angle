@@ -1668,6 +1668,38 @@ class State : angle::NonCopyable
     PrivateState mPrivateState;
 };
 
+ANGLE_INLINE const char *ToString(Command command)
+{
+    switch (command)
+    {
+        case Command::Clear:
+            return "Command::Clear";
+        case Command::ClearTexture:
+            return "Command::ClearTexture";
+        case Command::CopyImage:
+            return "Command::CopyImage";
+        case Command::Dispatch:
+            return "Command::Dispatch";
+        case Command::Draw:
+            return "Command::Draw";
+        case Command::GenerateMipmap:
+            return "Command::GenerateMipmap";
+        case Command::Invalidate:
+            return "Command::Invalidate";
+        case Command::ReadPixels:
+            return "Command::ReadPixels";
+        case Command::TexImage:
+            return "Command::TexImage";
+        case Command::GetMultisample:
+            return "Command::GetMultisample";
+        case Command::Other:
+            return "Command::Other";
+        default:
+            ASSERT(command >= Command::Blit && command <= Command::BlitAll);
+            return "Command::Blit";
+    }
+}
+
 ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
                                                    const state::DirtyObjects &bitset,
                                                    Command command)
@@ -1685,8 +1717,19 @@ ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
     for (size_t dirtyObject : dirtyObjects)
     {
         ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+        // Explicitly allow dirtyObject invalidation during the above call.
+        // This line is added to exclude such bits from the unsynced bits check below.
+        mDirtyObjects.reset(dirtyObject);
     }
 
+    if (const state::DirtyObjects unsynced = (mDirtyObjects & bitset); unsynced.any())
+    {
+        ERR() << "command: " << ToString(command) << "; unsynced: " << unsynced.bits()
+              << "; re-invalidated: " << (unsynced & dirtyObjects).bits()
+              << "; new: " << (unsynced & ~dirtyObjects).bits();
+    }
+
+    // Keep the original logic, which may reset actually dirty objects ("re-invalidated" above).
     mDirtyObjects &= ~dirtyObjects;
 
     return angle::Result::Continue;
