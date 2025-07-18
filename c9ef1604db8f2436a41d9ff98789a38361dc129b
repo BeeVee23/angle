@@ -16,6 +16,23 @@
       "message": "LGTM. This is not my expertise area, so will leave to Geoff/Shabi for detailed review.",
       "revId": "c9ef1604db8f2436a41d9ff98789a38361dc129b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8203889c_4d48e029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-18T18:39:38Z",
+      "side": 1,
+      "message": "Leaving +2 to Geoff as comments are unresolved",
+      "revId": "c9ef1604db8f2436a41d9ff98789a38361dc129b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
