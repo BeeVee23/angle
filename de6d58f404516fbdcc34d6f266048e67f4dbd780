@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ea2976_8ea28a6c",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5384,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-18T21:17:30Z",
+      "side": 1,
+      "message": "nit: It would probably be more accurate to use the command that was actually supported by the context.\n\nThere are three aliases in this case (same for other indexed commands):\n- `glEnableiEXT` from `GL_EXT_draw_buffers_indexed`\n- `glEnableiOES` from `GL_OES_draw_buffers_indexed`\n- `glEnablei` from ES 3.2\n\nFor example, there might be a hypothetical OpenGL ES 3.2 app that was captured with an unextended ES 3.2 context. In such a case, the `glEnableiEXT` command would not exist and thus its replay may fail.",
+      "range": {
+        "startLine": 5384,
+        "startChar": 24,
+        "endLine": 5384,
+        "endChar": 41
+      },
+      "revId": "de6d58f404516fbdcc34d6f266048e67f4dbd780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
