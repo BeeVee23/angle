@@ -22,6 +22,30 @@
       },
       "revId": "de6d58f404516fbdcc34d6f266048e67f4dbd780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d3aa60_5ddcef72",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5384,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-07-18T22:03:28Z",
+      "side": 1,
+      "message": "Yeah, I struggled with this.  I did verify that all the platforms we are targeting already support `GL_EXT_draw_buffers_indexed`, but I don\u0027t like the extension showing up as a requirement now.  We definitely want to avoid requiring ES 3.2 though, since we do have platforms that can\u0027t support it yet.",
+      "parentUuid": "69ea2976_8ea28a6c",
+      "range": {
+        "startLine": 5384,
+        "startChar": 24,
+        "endLine": 5384,
+        "endChar": 41
+      },
+      "revId": "de6d58f404516fbdcc34d6f266048e67f4dbd780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
