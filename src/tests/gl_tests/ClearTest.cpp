@@ -4729,6 +4729,9 @@ TEST_P(ClearTestES3, RepeatedDepthClearWithBlitAfterClearAndDrawInBetween)
 // conditions when a clear op is followed by a draw call.
 TEST_P(ClearTestES3, DrawAfterClearWithGaps)
 {
+    angle::Sleep(1000);
+    swapBuffers();
+
     constexpr char kVS[] = R"(#version 300 es
 precision highp float;
 void main() {
@@ -4785,11 +4788,11 @@ void main() {
             const GLColor color = pixels[y * kSize + x];
             if (x > 192 && x < 319 && y > 192 && y < 319)
             {
-                EXPECT_EQ(color, GLColor::yellow) << "at " << x << ", " << y;
+                ASSERT_EQ(color, GLColor::yellow) << "at " << x << ", " << y;
             }
             else if (x < 191 || x > 320 || y < 191 || y > 320)
             {
-                EXPECT_EQ(color, GLColor::green) << "at " << x << ", " << y;
+                ASSERT_EQ(color, GLColor::green) << "at " << x << ", " << y;
             }
         }
     }
