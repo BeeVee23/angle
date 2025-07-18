@@ -16,6 +16,24 @@
       "message": "FYI - this failed the ios-simulator try bot due to a rebase conflict. Given that this landed I guess the rebase conflict is fixed, but hopefully there are no other issues with this CL on the ios bots.",
       "revId": "0691b92ea0d7914e642766bb60be5fd0fa593f54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "107eb171_c21c4fdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-18T00:13:06Z",
+      "side": 1,
+      "message": "Hello,\nAfter this change, ios-simulator no longer fails ([Roll](https://chromium-review.googlesource.com/c/chromium/src/+/6767612)).\nThank you!",
+      "parentUuid": "33285e29_f94a17ba",
+      "revId": "0691b92ea0d7914e642766bb60be5fd0fa593f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
