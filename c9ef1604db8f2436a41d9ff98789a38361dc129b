@@ -33,6 +33,23 @@
       "message": "Leaving +2 to Geoff as comments are unresolved",
       "revId": "c9ef1604db8f2436a41d9ff98789a38361dc129b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed94e0b_fcdb3f6c",
+        "filename": "src/compiler/translator/hlsl/OutputHLSL.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-20T11:55:42Z",
+      "side": 1,
+      "message": "Unless support for this feature is being added to the D3D11 backend, there is no need to add this flag.",
+      "revId": "c9ef1604db8f2436a41d9ff98789a38361dc129b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
