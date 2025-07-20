@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3270df0b_8955c55a",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1992,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-20T12:06:01Z",
+      "side": 1,
+      "message": "Please use either the corresponding GL symbol names or the plain language terms for the user-facing message instead of the ANGLE internal variables.",
+      "range": {
+        "startLine": 1990,
+        "startChar": 0,
+        "endLine": 1992,
+        "endChar": 91
+      },
+      "revId": "82404b7678b33e3030881439cd83be4e4545f1e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
