@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697d07a1_640e4214",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6130,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-20T11:57:50Z",
+      "side": 1,
+      "message": "Please specify whether it\u0027s Intel/Windows or Intel/Mesa.",
+      "revId": "3bc2617e5d474a58af0d20841a04be842f086e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
