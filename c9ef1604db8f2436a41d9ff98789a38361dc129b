@@ -37,6 +37,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8632d333_bf8cd4e1",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-20T12:19:01Z",
+      "side": 1,
+      "message": "Please add `shadingRateQCOM` here as well to make them separate everywhere.",
+      "revId": "c9ef1604db8f2436a41d9ff98789a38361dc129b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7718f36f_cc17143e",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-20T12:19:01Z",
+      "side": 1,
+      "message": "Then, please rename this to match.",
+      "revId": "c9ef1604db8f2436a41d9ff98789a38361dc129b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eed94e0b_fcdb3f6c",
         "filename": "src/compiler/translator/hlsl/OutputHLSL.h",
         "patchSetId": 2
