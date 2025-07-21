@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fef2517_7f11b23d",
+        "filename": "src/compiler/translator/ExtensionBehavior.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-21T07:08:46Z",
+      "side": 1,
+      "message": "Please keep this list sorted.",
+      "revId": "18c5c856cdddb466249948f796365d5ec39bd359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1090bb_ea081bb0",
+        "filename": "src/compiler/translator/ExtensionBehavior.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-21T07:08:46Z",
+      "side": 1,
+      "message": "Please keep this list sorted.",
+      "revId": "18c5c856cdddb466249948f796365d5ec39bd359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b833b2fc_c698993c",
+        "filename": "src/compiler/translator/Initialize.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-21T07:08:46Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "18c5c856cdddb466249948f796365d5ec39bd359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8846832_1d006749",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-21T07:08:46Z",
+      "side": 1,
+      "message": "Please add a comment with GL and SPV extension names like above.",
+      "revId": "18c5c856cdddb466249948f796365d5ec39bd359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
