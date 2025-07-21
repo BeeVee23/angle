@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd3448ef_0010f715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-21T19:14:27Z",
+      "side": 1,
+      "message": "My understanding is that this is not a FramebufferVk::syncState bug, otherwise, if somehow frame buffer sync did not get called, you will see mRasterizationSamples\u003d\u003d-1 instead of 0. The bug really is the attachment-\u003egetSamples() call is returning 0 (which is default value that all attachment initialized to). We already have a papering over this (see `FramebufferVk::getSamplesImpl`). This is move the paper to the caller so that it also cover other potential holes.\n\nYes, an end2end test that reproduce this would be ideal. But we don\u0027t, unless you can find someone willing to debug fuchsia. This is better than we stuck here  blocking zijie.",
+      "parentUuid": "75ed3560_964650bf",
+      "revId": "7a1541a11a7c499c4ee21b11cc58e076539979e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d501d88_076f06f7",
         "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.h",
         "patchSetId": 5
