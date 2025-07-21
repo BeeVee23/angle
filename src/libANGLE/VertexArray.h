@@ -33,11 +33,11 @@ namespace gl
 {
 class Buffer;
 
-class VertexArrayPrivateState : public angle::NonCopyable
+class VertexArrayState : public angle::NonCopyable
 {
   public:
-    VertexArrayPrivateState(VertexArrayID vertexArrayID, size_t maxAttribs, size_t maxBindings);
-    ~VertexArrayPrivateState();
+    VertexArrayState(VertexArrayID vertexArrayID, size_t maxAttribs, size_t maxBindings);
+    ~VertexArrayState();
 
     const std::string &getLabel() const { return mLabel; }
 
@@ -83,8 +83,6 @@ class VertexArrayPrivateState : public angle::NonCopyable
         return mNullPointerClientMemoryAttribsMask;
     }
 
-    VertexArrayBufferBindingMask getBufferBindingMask() const { return mBufferBindingMask; }
-
     VertexArrayID id() const { return mId; }
 
     bool isDefault() const;
@@ -102,9 +100,6 @@ class VertexArrayPrivateState : public angle::NonCopyable
     ComponentTypeMask mVertexAttributesTypeMask;
     AttributesMask mLastSyncedEnabledAttributesMask;
 
-    // Track which binding index has a buffer bound
-    VertexArrayBufferBindingMask mBufferBindingMask;
-
     // This is a performance optimization for buffer binding. Allows element array buffer updates.
     friend class State;
 
@@ -114,33 +109,6 @@ class VertexArrayPrivateState : public angle::NonCopyable
     // attribs.
     AttributesMask mClientMemoryAttribsMask;
     AttributesMask mNullPointerClientMemoryAttribsMask;
-};
-
-class VertexArrayState final : public VertexArrayPrivateState
-{
-  public:
-    VertexArrayState(VertexArrayID vertexArrayID, size_t maxAttribs, size_t maxBindings)
-        : VertexArrayPrivateState(vertexArrayID, maxAttribs, maxBindings),
-          mVertexArrayBuffers(kElementArrayBufferIndex + 1)
-    {}
-
-    ~VertexArrayState() = default;
-
-    gl::Buffer *getElementArrayBuffer() const
-    {
-        return mVertexArrayBuffers[gl::kElementArrayBufferIndex].get();
-    }
-    gl::Buffer *getVertexArrayBuffer(size_t bindingIndex) const
-    {
-        ASSERT(bindingIndex != gl::kElementArrayBufferIndex);
-        return mVertexArrayBuffers[bindingIndex].get();
-    }
-
-  private:
-    // mVertexArrayBuffers are private members without any access API. Only VertexArray can access
-    // it. This ensures VertexArrayPrivate will not able to access to the underline buffer objects.
-    friend class VertexArray;
-    std::vector<BindingPointer<Buffer>> mVertexArrayBuffers;
 };
 
 class VertexArrayPrivate : public angle::NonCopyable
@@ -298,7 +266,6 @@ class VertexArrayPrivate : public angle::NonCopyable
                                        bool isPersistent,
                                        const AttributesMask &boundAttributesMask);
     void updateCachedMappedArrayBuffersBinding(const VertexBinding &binding, const Buffer *buffer);
-    void updateCachedMutableOrNonPersistentArrayBuffers(size_t attribIndex);
 
     void setVertexAttribPointerImpl(const Context *context,
                                     ComponentType componentType,
@@ -322,6 +289,7 @@ class VertexArrayPrivate : public angle::NonCopyable
 
     VertexArrayID mId;
 
+    VertexArrayState mState;
     DirtyBits mDirtyBits;
     DirtyAttribBitsArray mDirtyAttribBits;
     DirtyBindingBitsArray mDirtyBindingBits;
@@ -336,8 +304,6 @@ class VertexArrayPrivate : public angle::NonCopyable
     AttributesMask mCachedMappedArrayBuffers;
     AttributesMask mCachedMutableOrImpersistentArrayBuffers;
     AttributesMask mCachedInvalidMappedArrayBuffer;
-
-    VertexArrayState mState;
 };
 
 class VertexArray final : public VertexArrayPrivate, public LabeledObject, public angle::Subject
@@ -360,12 +326,12 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
 
     Buffer *getElementArrayBuffer() const
     {
-        return mState.mVertexArrayBuffers[kElementArrayBufferIndex].get();
+        return mVertexArrayBuffers[kElementArrayBufferIndex].get();
     }
     Buffer *getVertexArrayBuffer(size_t bindingIndex) const
     {
         ASSERT(bindingIndex != kElementArrayBufferIndex);
-        return mState.mVertexArrayBuffers[bindingIndex].get();
+        return mVertexArrayBuffers[bindingIndex].get();
     }
 
     rx::VertexArrayImpl *getImplementation() const { return mVertexArray; }
@@ -428,11 +394,11 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
 
     const std::vector<BindingPointer<Buffer>> &getBufferBindingPointers() const
     {
-        return mState.mVertexArrayBuffers;
+        return mVertexArrayBuffers;
     }
     void setAttribBinding(const Context *context, size_t attribIndex, GLuint newBindingIndex)
     {
-        const Buffer *newBindingBuffer = mState.mVertexArrayBuffers[newBindingIndex].get();
+        const Buffer *newBindingBuffer = mVertexArrayBuffers[newBindingIndex].get();
         mState.setAttribBindingAndBuffer(context, attribIndex, newBindingIndex, newBindingBuffer);
     }
 
@@ -450,6 +416,11 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
 
     void setDependentDirtyBits(bool contentsChanged,
                                VertexArrayBufferBindingMask bufferBindingMask);
+    void updateCachedMutableOrNonPersistentArrayBuffers(size_t attribIndex);
+
+    std::vector<BindingPointer<Buffer>> mVertexArrayBuffers;
+    // Track which binding index has a buffer bound
+    VertexArrayBufferBindingMask mBufferBindingMask;
 
     rx::VertexArrayImpl *mVertexArray;
 };

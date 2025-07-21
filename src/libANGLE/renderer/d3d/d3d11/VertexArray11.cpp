@@ -218,7 +218,7 @@ angle::Result VertexArray11::updateElementArrayStorage(const gl::Context *contex
     unsigned int offset = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(indices));
 
     mCurrentElementArrayStorage =
-        ClassifyIndexStorage(context->getState(), mState.getElementArrayBuffer(), indexType,
+        ClassifyIndexStorage(context->getState(), getElementArrayBuffer(), indexType,
                              mCachedDestinationIndexType, offset);
 
     return angle::Result::Continue;
@@ -230,7 +230,7 @@ void VertexArray11::updateVertexAttribStorage(const gl::Context *context,
 {
     const gl::VertexAttribute &attrib = mState.getVertexAttribute(attribIndex);
     const gl::VertexBinding &binding  = mState.getBindingFromAttribIndex(attribIndex);
-    const gl::Buffer *buffer          = mState.getVertexArrayBuffer(attrib.bindingIndex);
+    const gl::Buffer *buffer          = getVertexArrayBuffer(attrib.bindingIndex);
 
     VertexStorageType newStorageType = ClassifyAttributeStorage(context, attrib, binding, buffer);
 

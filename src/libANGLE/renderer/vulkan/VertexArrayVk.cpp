@@ -478,7 +478,7 @@ angle::Result VertexArrayVk::convertIndexBufferCPU(ContextVk *contextVk,
                                                    const void *sourcePointer,
                                                    BufferBindingDirty *bindingDirty)
 {
-    ASSERT(!mState.getElementArrayBuffer() || indexType == gl::DrawElementsType::UnsignedByte);
+    ASSERT(!getElementArrayBuffer() || indexType == gl::DrawElementsType::UnsignedByte);
     vk::Renderer *renderer = contextVk->getRenderer();
     size_t elementSize     = contextVk->getVkIndexTypeSize(indexType);
     const size_t amount    = elementSize * indexCount;
@@ -724,8 +724,8 @@ angle::Result VertexArrayVk::convertVertexBufferCPU(ContextVk *contextVk,
 
 void VertexArrayVk::updateCurrentElementArrayBuffer()
 {
-    ASSERT(mState.getElementArrayBuffer() != nullptr);
-    ASSERT(mState.getElementArrayBuffer()->getSize() > 0);
+    ASSERT(getElementArrayBuffer() != nullptr);
+    ASSERT(getElementArrayBuffer()->getSize() > 0);
 
     BufferVk *bufferVk         = vk::GetImpl(mState.getElementArrayBuffer());
     mCurrentElementArrayBuffer = &bufferVk->getBuffer();
@@ -773,7 +773,7 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
 
                     for (size_t bindingIndex : bindingMask)
                     {
-                        const gl::Buffer *bufferGL    = mState.getVertexArrayBuffer(bindingIndex);
+                        const gl::Buffer *bufferGL    = getVertexArrayBuffer(bindingIndex);
                         vk::BufferSerial bufferSerial = vk::GetImpl(bufferGL)->getBufferSerial();
                         for (size_t attribIndex : bindings[bindingIndex].getBoundAttributesMask())
                         {
@@ -794,7 +794,7 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
             case gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER:
             case gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA:
             {
-                gl::Buffer *bufferGL = mState.getElementArrayBuffer();
+                gl::Buffer *bufferGL = getElementArrayBuffer();
                 if (bufferGL && bufferGL->getSize() > 0)
                 {
                     // Note that just updating buffer data may still result in a new
@@ -925,7 +925,7 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
 
         // Init attribute offset to the front-end value
         mCurrentArrayBufferRelativeOffsets[attribIndex] = attrib.relativeOffset;
-        gl::Buffer *bufferGL = mState.getVertexArrayBuffer(attrib.bindingIndex);
+        gl::Buffer *bufferGL                            = getVertexArrayBuffer(attrib.bindingIndex);
         // Emulated and/or client-side attribs will be streamed
         bool isStreamingVertexAttrib =
             (binding.getDivisor() > renderer->getMaxVertexAttribDivisor()) || (bufferGL == nullptr);
@@ -1293,7 +1293,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
                 ANGLE_TRY(contextVk->allocateStreamedVertexBuffer(attribIndex, bytesToAllocate,
                                                                   &vertexDataBuffer));
 
-                gl::Buffer *bufferGL = mState.getVertexArrayBuffer(attrib.bindingIndex);
+                gl::Buffer *bufferGL = getVertexArrayBuffer(attrib.bindingIndex);
                 if (bufferGL != nullptr)
                 {
                     // Only do the data copy if src buffer is valid.
@@ -1335,7 +1335,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             }
             else
             {
-                ASSERT(mState.getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
+                ASSERT(getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
                 size_t count           = UnsignedCeilDivide(instanceCount, divisor);
                 size_t bytesToAllocate = count * stride;
 
@@ -1361,7 +1361,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         }
         else
         {
-            ASSERT(mState.getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
+            ASSERT(getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
             size_t mergedAttribIdx      = mergedIndexes[attribIndex];
             const AttributeRange &range = mergeRanges[attribIndex];
             if (attribBufferHelper[mergedAttribIdx] == nullptr)
@@ -1411,7 +1411,7 @@ angle::Result VertexArrayVk::handleLineLoop(ContextVk *contextVk,
         // Handle GL_LINE_LOOP drawElements.
         if (mDirtyLineLoopTranslation)
         {
-            gl::Buffer *elementArrayBuffer = mState.getElementArrayBuffer();
+            gl::Buffer *elementArrayBuffer = getElementArrayBuffer();
 
             if (!elementArrayBuffer)
             {

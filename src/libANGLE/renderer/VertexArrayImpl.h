@@ -32,7 +32,9 @@ class ContextImpl;
 class VertexArrayImpl : angle::NonCopyable
 {
   public:
-    VertexArrayImpl(const gl::VertexArrayState &state) : mState(state)
+    VertexArrayImpl(const gl::VertexArrayState &state,
+                    const std::vector<gl::BindingPointer<gl::Buffer>> &vertexArrayBuffers)
+        : mState(state), mVertexArrayBuffers(vertexArrayBuffers)
     {
         // ElementBuffer always observe the buffer content change.
         mContentsObserverBindingsMask.set(gl::kElementArrayBufferIndex);
@@ -57,8 +59,19 @@ class VertexArrayImpl : angle::NonCopyable
 
     virtual angle::Result onLabelUpdate(const gl::Context *context);
 
-  protected:
+    gl::Buffer *getElementArrayBuffer() const
+    {
+        return mVertexArrayBuffers[gl::kElementArrayBufferIndex].get();
+    }
+    gl::Buffer *getVertexArrayBuffer(size_t bindingIndex) const
+    {
+        ASSERT(bindingIndex != gl::kElementArrayBufferIndex);
+        return mVertexArrayBuffers[bindingIndex].get();
+    }
+
+  private:
     const gl::VertexArrayState &mState;
+    const std::vector<gl::BindingPointer<gl::Buffer>> &mVertexArrayBuffers;
     // Tracks back end's needs for buffer content change at each binding index. If the bit is set,
     // current context's VertexArray will be notified when a related buffer data has changed along
     // with this bit mask.

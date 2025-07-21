@@ -142,7 +142,9 @@ BufferImpl *ContextGL::createBuffer(const gl::BufferState &state)
     return new BufferGL(state, buffer);
 }
 
-VertexArrayImpl *ContextGL::createVertexArray(const gl::VertexArrayState &data)
+VertexArrayImpl *ContextGL::createVertexArray(
+    const gl::VertexArrayState &data,
+    const std::vector<gl::BindingPointer<gl::Buffer>> &vertexArrayBuffers)
 {
     const FunctionsGL *functions      = getFunctions();
     const angle::FeaturesGL &features = getFeaturesGL();

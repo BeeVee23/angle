@@ -215,7 +215,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(
         return angle::Result::Continue;
     }
 
-    gl::Buffer *elementArrayBuffer = mState.getElementArrayBuffer();
+    gl::Buffer *elementArrayBuffer = getElementArrayBuffer();
     ContextWgpu *contextWgpu       = webgpu::GetImpl(context);
     webgpu::DeviceHandle device    = webgpu::GetDevice(context);
     GLsizei adjustedCount          = count;
@@ -433,7 +433,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(
     {
         const gl::VertexAttribute &attrib = attribs[attribIndex];
         const gl::VertexBinding &binding  = bindings[attrib.bindingIndex];
-        const gl::Buffer *buffer          = mState.getVertexArrayBuffer(attrib.bindingIndex);
+        const gl::Buffer *buffer          = getVertexArrayBuffer(attrib.bindingIndex);
 
         size_t streamedVertexCount = gl::ComputeVertexBindingElementCount(
             binding.getDivisor(), indexRange->vertexCount(), instanceCount);
@@ -512,7 +512,7 @@ angle::Result VertexArrayWgpu::syncDirtyAttrib(ContextWgpu *contextWgpu,
                                                const gl::VertexBinding &binding,
                                                size_t attribIndex)
 {
-    gl::Buffer *bufferGl = mState.getVertexArrayBuffer(attrib.bindingIndex);
+    gl::Buffer *bufferGl = getVertexArrayBuffer(attrib.bindingIndex);
     mForcedStreamingAttributes[attribIndex] =
         AttributeNeedsStreaming(contextWgpu, attrib, binding, bufferGl);
 
@@ -556,7 +556,7 @@ angle::Result VertexArrayWgpu::syncDirtyAttrib(ContextWgpu *contextWgpu,
 
 angle::Result VertexArrayWgpu::syncDirtyElementArrayBuffer(ContextWgpu *contextWgpu)
 {
-    gl::Buffer *bufferGl = mState.getElementArrayBuffer();
+    gl::Buffer *bufferGl = getElementArrayBuffer();
     if (bufferGl)
     {
         BufferWgpu *buffer  = webgpu::GetImpl(bufferGl);
@@ -680,8 +680,7 @@ angle::Result VertexArrayWgpu::calculateStagingBufferSize(
     if (indexDataNeedsStreaming == IndexDataNeedsStreaming::Yes)
     {  // Allocating staging buffer space for indices is only needed when there is no source index
         // buffer or index data conversion is needed
-        if (primitiveRestartEnabled || !mState.getElementArrayBuffer() ||
-            !srcDestDrawElementsTypeEqual)
+        if (primitiveRestartEnabled || !getElementArrayBuffer() || !srcDestDrawElementsTypeEqual)
         {
             *stagingBufferSizeOut +=
                 rx::roundUpPow2(destIndexDataSize.value(), webgpu::kBufferCopyToBufferAlignment);
