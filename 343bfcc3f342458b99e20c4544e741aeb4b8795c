@@ -16,6 +16,24 @@
       "message": "LGTM - are there any tests you can call out or add that showcased the problem?",
       "revId": "343bfcc3f342458b99e20c4544e741aeb4b8795c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0147077_6ad0d1c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-07-21T16:08:46Z",
+      "side": 1,
+      "message": "Is there a way for a test to know if a shader has been cached? That feels a bit too internal to ANGLE to know via GL calls.\n\nRegarding how this got surfaced, the failing test was `KHR-GLES31.core.explicit_uniform_location.uniform-loc-mix-with-implicit-max` when running with my initial fix for https://crrev.com/c/6724940 (PS10). However, this has gone away with the latest version of the CL that includes Charlie\u0027s suggestion.\n\nHere are the values I\u0027m seeing on my AMD gLinux workstation:\n\n1. `maxUniformBlockSize \u003d 65536`\n1. `maxUniformVectors \u003d 4096`\n1. `maxPerStageTextures \u003d 8388606`\n\nWith PS10 of https://crrev.com/c/6724940, we get `mNativeCaps.maxUniformLocations \u003d 8392702` (`maxUniformVectors` + `maxPerStageTextures`), which leads to (very) large programs:\n\n```\nINFO: GL performance: LOW: Program is too large to cache: program size: 469999108, max size: 10485760\nINFO: GL performance: LOW: Program is too large to cache: program size: 268569400, max size: 10485760\n```\n\nBefore this change, the test would fail:\n\n```\n../../src/tests/deqp_support/angle_deqp_gtest.cpp:53: Failure\nFailed\nangletypes.cpp:1105 (DecompressBlob): Decompressed data size is larger than the maximum supported (268569400 vs 10485760)\nStack trace:\n  0x558fc8742d01: angle::(anonymous namespace)::HandlePlatformError()\n  0x7f1c28b5f7d7: angle::LoggingAnnotator::logMessage()\n  0x7f1c28fb4719: gl::LogMessage::~LogMessage()\n  0x7f1c28c80cb8: angle::DecompressBlob()\n  0x7f1c28a5cdb1: egl::BlobCache::getAndDecompress()\n  0x7f1c28b604cc: gl::MemoryProgramCache::getProgram()\n  0x7f1c28b7c053: gl::Program::link()\n  0x7f1c28a9c18b: gl::Context::linkProgram()\n  0x7f1c28537aeb: GL_LinkProgram\n  0x7f1c2bfcd536: glu::CallLogWrapper::glLinkProgram()\n  0x7f1c2ba964e6: glcts::(anonymous namespace)::ExplicitUniformLocationCaseBase::CreatePrograms()\n  0x7f1c2ba94f5f: glcts::(anonymous namespace)::ExplicitUniformLocationCaseBase::doRun()\n  0x7f1c2ba9122f: glcts::(anonymous namespace)::ExplicitUniformLocationCaseBase::doRun()\n  0x7f1c2baaa239: glcts::(anonymous namespace)::UniformLocMixWithImplicitMax::Run()\n  0x7f1c2b168075: deqp::TestSubcase::iterate()\n  0x7f1c2bb49c4f: es31cts::TestCaseWrapper::iterate()\n  0x7f1c2bd74a47: tcu::RandomOrderExecutor::executeInner()\n  0x7f1c2bd743a1: tcu::RandomOrderExecutor::execute()\n  0x7f1c2aed546e: deqp_libtester_run()\n  0x558fc8743730: angle::(anonymous namespace)::dEQPTest::TestBody()\n  0x558fc87e6af4: testing::internal::HandleSehExceptionsInMethodIfSupported\u003c\u003e()\n  0x558fc87cbad0: testing::internal::HandleExceptionsInMethodIfSupported\u003c\u003e()\n  0x558fc87b7de7: testing::Test::Run()\n  0x558fc87b843f: testing::TestInfo::Run()\n... Google Test internal frames ...\n\nERR: angletypes.cpp:1105 (DecompressBlob): Decompressed data size is larger than the maximum supported (268569400 vs 10485760)\nINFO: GL performance: LOW: Error decompressing program binary data fetched from cache.\nINFO: GL performance: LOW: GraphicsPipelineDesc used for warm up differs from the one used by draw.\nINFO: GL performance: HIGH: GPU stall due to ReadPixels\n```\n\nWith this change, the test passes both locally and in CQ (eventually, since it\u0027s pretty slow to compile programs that large).\n\nWith Charlie\u0027s version in PS11, we drop back down to `mNativeCaps.maxUniformLocations \u003d 65536`, which generates much smaller programs and no longer hits the issue this.",
+      "parentUuid": "0d63c96c_fd07bc9d",
+      "revId": "343bfcc3f342458b99e20c4544e741aeb4b8795c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
