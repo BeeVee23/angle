@@ -462,6 +462,7 @@ enum class Feature
     VertexIDDoesNotIncludeBaseVertex,
     WaitIdleBeforeSwapchainRecreation,
     WarmUpPipelineCacheAtLink,
+    WrapFunctionCallsInTernary,
     WrapSwitchInIfTrue,
     WriteHelperSampleMask,
     ZeroMaxLodWorkaround,

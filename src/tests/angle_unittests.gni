@@ -153,6 +153,7 @@ angle_unittests_compiler_tests_sources = [
   "compiler_tests/Type_test.cpp",
   "compiler_tests/VariablePacker_test.cpp",
   "compiler_tests/WorkGroupSize_test.cpp",
+  "compiler_tests/WrapFunctionCallsInTernary_test.cpp",
   "test_utils/ConstantFoldingTest.cpp",
   "test_utils/ConstantFoldingTest.h",
   "test_utils/ShaderCompileTreeTest.cpp",

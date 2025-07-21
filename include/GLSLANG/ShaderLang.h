@@ -26,7 +26,7 @@
 
 // Version number for shader translation API.
 // It is incremented every time the API changes.
-#define ANGLE_SH_VERSION 378
+#define ANGLE_SH_VERSION 379
 
 enum ShShaderSpec
 {
@@ -468,6 +468,9 @@ struct ShCompileOptions
 
     // Ensure all loops execute side-effects or terminate.
     uint64_t ensureLoopForwardProgress : 1;
+
+    // Whether function calls should be wrapped in a ternary with a uniform condition.
+    uint64_t wrapFunctionCallsInTernary : 1;
 
     ShCompileOptionsMetal metal;
     ShPixelLocalStorageOptions pls;

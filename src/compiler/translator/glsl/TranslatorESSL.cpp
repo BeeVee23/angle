@@ -13,6 +13,7 @@
 #include "compiler/translator/glsl/OutputESSL.h"
 #include "compiler/translator/tree_ops/DeclarePerVertexBlocks.h"
 #include "compiler/translator/tree_ops/RecordConstantPrecision.h"
+#include "compiler/translator/tree_ops/glsl/WrapCallsInTernary.h"
 #include "compiler/translator/tree_util/FindSymbolNode.h"
 #include "compiler/translator/tree_util/ReplaceClipCullDistanceVariable.h"
 #include "compiler/translator/tree_util/RunAtTheEndOfShader.h"
@@ -67,6 +68,14 @@ bool TranslatorESSL::translate(TIntermBlock *root,
                                const ShCompileOptions &compileOptions,
                                PerformanceDiagnostics * /*perfDiagnostics*/)
 {
+    if (compileOptions.wrapFunctionCallsInTernary)
+    {
+        if (!sh::WrapCallsInTernary(this, root))
+        {
+            return false;
+        }
+    }
+
     TInfoSinkBase &sink = getInfoSink().obj;
 
     int shaderVer = getShaderVersion();  // Frontend shader version.

@@ -108,6 +108,20 @@ void ProgramExecutableGL::postLink(const FunctionsGL *functions,
             functions->getUniformLocation(programID, "multiviewBaseViewLayerIndex");
         ASSERT(mMultiviewBaseViewLayerIndexUniformLocation != -1);
     }
+
+    GLint trueUniformLocation = functions->getUniformLocation(programID, "trueUniform");
+    if (trueUniformLocation != -1)
+    {
+        if (functions->programUniform1i)
+        {
+            functions->programUniform1i(mProgramID, trueUniformLocation, 1);
+        }
+        else
+        {
+            stateManager->useProgram(mProgramID);
+            functions->uniform1i(trueUniformLocation, 1);
+        }
+    }
 }
 
 void ProgramExecutableGL::updateEnabledClipDistances(uint8_t enabledClipDistancesPacked) const

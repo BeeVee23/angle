@@ -2184,6 +2184,17 @@ void GenerateCaps(const FunctionsGL *functions,
         // Restore previous state
         functions->blendColor(oldColor[0], oldColor[1], oldColor[2], oldColor[3]);
     }
+
+    if (features.wrapFunctionCallsInTernary.enabled)
+    {
+        // One uniform is reserved for the 'trueUniform', adjust the caps accordingly.
+        for (GLint &uniformComponentsLimit : caps->maxShaderUniformComponents)
+        {
+            uniformComponentsLimit = std::max(uniformComponentsLimit - 1, 1);
+        }
+        caps->maxVertexUniformVectors   = std::max(caps->maxVertexUniformVectors - 1, 1);
+        caps->maxFragmentUniformVectors = std::max(caps->maxFragmentUniformVectors - 1, 1);
+    }
 }
 
 bool GetSystemInfoVendorIDAndDeviceID(const FunctionsGL *functions,
@@ -2693,6 +2704,10 @@ void InitializeFeatures(const FunctionsGL *functions, angle::FeaturesGL *feature
     ANGLE_FEATURE_CONDITION(
         features, disableBlendEquationAdvanced,
         (isIntel && IsWindows()) || IsAdreno4xx(functions) || IsAdreno5xx(functions) || isMali);
+
+    // Driver bug in corner cases with function calls.
+    // http://crbug.com/393408586
+    ANGLE_FEATURE_CONDITION(features, wrapFunctionCallsInTernary, IsPowerVR(vendor));
 
     // Adreno drivers cache some internal values based on glSampleCoverage and
     // number of samples in currently bound FBO and require to reset sample
