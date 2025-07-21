@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c6a80b4_5a79c50f",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "This is determined by the QCOM implementation, but since we’re not sure about the details, we won’t make any changes.\nMaybe I can create a new issue for this one.",
+      "parentUuid": "da474f87_1be093b9",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e624ff0_14037600",
         "filename": "src/libANGLE/State.h",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-15T07:14:26Z",
       "side": 1,
       "message": "```suggestion\n    EXTENDED_DIRTY_BIT_SHADING_RATE_QCOM,             // QCOM_shading_rate\n```",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74ecaef_d42540c6",
+        "filename": "src/libANGLE/State.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e624ff0_14037600",
       "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75764cc0_eb65708e",
+        "filename": "src/libANGLE/State.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4decb4bc_f542c700",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 63
+      },
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efdad7ce_52ecb245",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46538449_5f1afd5a",
+        "filename": "src/libANGLE/renderer/ContextImpl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efdad7ce_52ecb245",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3f50191_037fb4df",
@@ -88,6 +166,24 @@
       "writtenOn": "2025-07-15T07:14:26Z",
       "side": 1,
       "message": "This and the previous dirty bit both call vkCmdSetFragmentShadingRateKHR, which begs the question of what happens if the app uses both extensions?\n\nIf it were possible to only expose either QCOM or EXT but not both, it would make things simpler, because a single `handleDirtyGraphicsDynamicFragmentShadingRate()` function would either do things the QCOM way or the EXT way. Not sure if applications would be happy losing the QCOM extension in favor of EXT though (@m.maiya@samsung.com).\n\nAlternatively, maybe there is some GL state that can be used to know which extension is in use (and for example, validation would forbid the other extension to be simultaneously used). In that case, again a single `handleDirtyGraphicsDynamicFragmentShadingRate()` can be used which would decide what to do based on that state.\n\n---\n\nEdit: Looked further in the review, `State::mShadingRateQCOM` and `State::mShadingRateEXT` can be used to determine what to do, right? You can consolidate the two dirty bits back in one then. If both shading rates are set, I guess we\u0027ll have to make one override the other.",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a2a22f_346e256c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3404,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "Sorry, We decide not touch QCOM implementation code, since we do not know any detail about it and can not verify it on our gpu",
+      "parentUuid": "d3f50191_037fb4df",
       "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ccc157_c36b5239",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9af4de4_b8dfec73",
+      "range": {
+        "startLine": 971,
+        "startChar": 0,
+        "endLine": 972,
+        "endChar": 52
+      },
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46ff6029_c58f9531",
@@ -128,6 +248,24 @@
       "writtenOn": "2025-07-15T07:14:26Z",
       "side": 1,
       "message": "```suggestion\n    angle::Result handleDirtyGraphicsDynamicFragmentShadingRateQCOM(\n```",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28ac95b_ec36578e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46ff6029_c58f9531",
       "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +289,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40203977_26d09d11",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "We already finished per draw VRS in this patch and could expose this extension, there are 3 extension for VRS to expose\n        GL_EXT_fragment_shading_rate\n        GL_EXT_fragment_shading_rate_primitive\n        GL_EXT_fragment_shading_rate_attachment",
+      "parentUuid": "4aeec298_3199e419",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fa5302e_07116417",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 5
@@ -162,6 +318,24 @@
       "writtenOn": "2025-07-15T07:35:44Z",
       "side": 1,
       "message": "```suggestion\n    constexpr VkSampleCountFlags kRequiredSampleCounts \u003d VK_SAMPLE_COUNT_1_BIT | VK_SAMPLE_COUNT_4_BIT;\n```",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9af0518_02e798a8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4834,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa5302e_07116417",
       "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +363,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c247cf_506344a8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf52baad_66480f11",
+      "range": {
+        "startLine": 921,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 50
+      },
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "419408f8_e0a45e40",
@@ -206,6 +404,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b1b42e_7e53764e",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "419408f8_e0a45e40",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "740fb992_c41594e5",
@@ -219,6 +435,24 @@
       "writtenOn": "2025-07-15T07:35:44Z",
       "side": 1,
       "message": "Please expand the tests, one would be the `Negative` test where validation is tested. Another for queries for example (including `GL_FRAGMENT_SHADING_RATE_NON_TRIVIAL_COMBINERS_SUPPORTED_EXT`). The extension seems complex and in particular it\u0027s interaction with the QCOM foveated extensions can be tricky, so would be good to have those too eventually.",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88284742_db56a712",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 1,
+      "message": "Add a error test, thanks.",
+      "parentUuid": "740fb992_c41594e5",
       "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

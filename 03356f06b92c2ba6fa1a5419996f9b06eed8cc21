@@ -16,6 +16,24 @@
       "message": "nit: unnecessary change",
       "revId": "03356f06b92c2ba6fa1a5419996f9b06eed8cc21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b7e7b0_a2e7e958",
+        "filename": "src/libANGLE/renderer/ContextImpl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T13:44:42Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3e54c633_4d286eae",
+      "revId": "03356f06b92c2ba6fa1a5419996f9b06eed8cc21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
