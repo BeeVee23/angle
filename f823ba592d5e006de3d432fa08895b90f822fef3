@@ -16,6 +16,24 @@
       "message": "Why is the feature limited to Android? This seems to severely reduce test coverage.",
       "revId": "f823ba592d5e006de3d432fa08895b90f822fef3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f19707_774e17ef",
+        "filename": "src/libANGLE/renderer/gl/DisplayGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-07-21T13:46:02Z",
+      "side": 1,
+      "message": "It only functions on GLES and we there were issues on ChromeOS that I could not reproduce. It makes me a bit nervous but I\u0027m ready to revert..",
+      "parentUuid": "fab69c03_c68f45d6",
+      "revId": "f823ba592d5e006de3d432fa08895b90f822fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
