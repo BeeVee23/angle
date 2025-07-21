@@ -110,6 +110,30 @@
       },
       "revId": "7a1541a11a7c499c4ee21b11cc58e076539979e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc11af19_5b6be264",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-07-21T19:56:49Z",
+      "side": 1,
+      "message": "With the change https://chromium-review.googlesource.com/c/angle/angle/+/6431827/5/src/libANGLE/renderer/vulkan/FramebufferVk.cpp#2590 that ensure `mRasterizationSamples` to be at least 1, this ASSERT should not happen?",
+      "parentUuid": "6d501d88_076f06f7",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "7a1541a11a7c499c4ee21b11cc58e076539979e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
