@@ -93,6 +93,30 @@
       },
       "revId": "c2e144a200f472bc572b1db8dc292c655cbc804d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c051675_79b545c2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T19:17:23Z",
+      "side": 1,
+      "message": "Let me see if I understand correctly, the `MAX_UNIFORM_LOCATIONS` uniform says that there can be a maximum of `U` uniforms, comprising:\n\n* default uniforms (maximum `D`)\n* texture uniforms (maximum `T`)\n\nSo technically a shader could use `D \u003d\u003d U` default uniforms, or `T \u003d\u003d U` texture uniforms, right? Also, we gather default uniforms in a uniform block size (`B`).\n\nSo:\n\n* `U \u003c\u003d D`, because otherwise the program could create too many default uniforms\n* `U \u003c\u003d T`, because otherwise the program could create too many texture uniforms\n* `D \u003c\u003d B`, because we have to pack default uniforms into a uniform block\n\nThe latter, I guess must be already true, otherwise we have a different bug (where we can\u0027t fit the default uniforms into a buffer).\n\nSo that means `U \u003d min(D, T)`, i.e.\n\n```\n    mNativeCaps.maxUniformLocations \u003d\n        LimitToInt(std::min(maxUniformVectors, maxPerStageTextures));\n```\n\nWhat do you think?",
+      "parentUuid": "2e45d159_d7d14e25",
+      "range": {
+        "startLine": 778,
+        "startChar": 0,
+        "endLine": 778,
+        "endChar": 86
+      },
+      "revId": "c2e144a200f472bc572b1db8dc292c655cbc804d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
