@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db8f0b7_d300b0e1",
+        "filename": "src/compiler/translator/ExtensionBehavior.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T07:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fef2517_7f11b23d",
+      "revId": "18c5c856cdddb466249948f796365d5ec39bd359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b1090bb_ea081bb0",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-21T07:08:46Z",
       "side": 1,
       "message": "Please keep this list sorted.",
+      "revId": "18c5c856cdddb466249948f796365d5ec39bd359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866f9607_66b51895",
+        "filename": "src/compiler/translator/ExtensionBehavior.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T07:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b1090bb_ea081bb0",
       "revId": "18c5c856cdddb466249948f796365d5ec39bd359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e837d32c_c0f9f30a",
+        "filename": "src/compiler/translator/Initialize.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T07:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b833b2fc_c698993c",
+      "revId": "18c5c856cdddb466249948f796365d5ec39bd359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8846832_1d006749",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-21T07:08:46Z",
       "side": 1,
       "message": "Please add a comment with GL and SPV extension names like above.",
+      "revId": "18c5c856cdddb466249948f796365d5ec39bd359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0760a19d_0be8a91b",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T07:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8846832_1d006749",
       "revId": "18c5c856cdddb466249948f796365d5ec39bd359",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
