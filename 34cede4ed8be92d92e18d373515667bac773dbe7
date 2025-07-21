@@ -33,6 +33,24 @@
       "message": "You\u0027d also need to modify `GetContextLock_QuerySurface` to take the context lock",
       "revId": "34cede4ed8be92d92e18d373515667bac773dbe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90d6b46_962c732e",
+        "filename": "src/libGLESv2/egl_stubs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T18:51:26Z",
+      "side": 1,
+      "message": "Looks like `GetContextLock_QuerySurface64KHR` also needs this, and it\u0027s missing the lock for the BUFFER_AGE attribute too.",
+      "parentUuid": "a2673bb0_918510fd",
+      "revId": "34cede4ed8be92d92e18d373515667bac773dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
