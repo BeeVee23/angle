@@ -707,7 +707,10 @@ void VertexArray::onBind(const Context *context)
         }
     }
 
-    mDirtyBits.set(DIRTY_BIT_LOST_OBSERVATION);
+    // If vertex array was not observing while unbound, we need to check buffer's
+    // internal storage and take action if buffer has changed while not observing.
+    mDirtyBits |= mVertexArray->checkBufferForDirtyBits(context, mState.mBufferBindingMask);
+
     // Always reset mIndexRangeInlineCache since we lost buffer observation while unbind
     mIndexRangeInlineCache = {};
 
