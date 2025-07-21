@@ -16,6 +16,143 @@
       "message": "PTAL",
       "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a9dc91_9c73fa32",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T19:44:06Z",
+      "side": 1,
+      "message": "See Ref. If you need this for the change to work, there\u0027s a bug somewhere else. Like, maybe all you need is proactively close the render pass (like, see why the render pass is closed before taking the views when blitting (search for `RenderPassClosureReason::PrepareForBlit`)).",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 84
+      },
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755070d0_55b46275",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T19:44:06Z",
+      "side": 1,
+      "message": "Use `vk::DeviceScoped\u003cvk::ImageView\u003e` so the view is cleaned up in case the `ANGLE_TRY`s fail. See `destView` in `UtilsVk::clearTexture` for an example.",
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be41f561_9e0170e1",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T19:44:06Z",
+      "side": 1,
+      "message": "Side note: If you\u0027d upload a similar change for MSRTT unresolve for non-tilers, we can enable dynamic rendering on your platform 😊",
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e292c199_f34ce293",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T19:44:06Z",
+      "side": 1,
+      "message": "Tiny refactoring nit:\n\n```suggestion\n        const VkImageUsageFlags allowedUsage \u003d\n            VK_IMAGE_USAGE_SAMPLED_BIT | (externalRenderTargetSupported\n                ? VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT : 0);\n```",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 45
+      },
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa1bfd78_5ea36b4b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T19:44:06Z",
+      "side": 1,
+      "message": "Please avoid `UNREACHABLE` when trying to catch errors. We\u0027ve been looking into using a compiler built-in for unreachable that literally makes the code path unreachable and deleted by the compiler. In this case, the ERR() is a pretty good indication that we\u0027d like the path to stay and error out if this happens in the wild.\n\n```suggestion\n        ASSERT(false);\n```",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 22
+      },
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813e882c_56dfab7a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7554,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T19:44:06Z",
+      "side": 1,
+      "message": "Does this need anything other than `VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT`?",
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6e7dba_b9d5e200",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4107,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T19:44:06Z",
+      "side": 1,
+      "message": "Ref: You shouldn\u0027t need this. `CommandBufferAccess` is for outside render pass commands.",
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
