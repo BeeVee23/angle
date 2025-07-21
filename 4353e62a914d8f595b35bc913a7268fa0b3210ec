@@ -272,6 +272,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6f9c097_faba98ae",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-07-21T14:01:44Z",
+      "side": 1,
+      "message": "`GLsizei` cannot be negative and should always generate errors. From the 3.2 spec:\n\n```• If a negative number is provided where an argument of type sizei or\nsizeiptr is specified, an INVALID_VALUE error is generated.```",
+      "parentUuid": "0208d4d2_8a695011",
+      "revId": "4353e62a914d8f595b35bc913a7268fa0b3210ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65baff69_3bbdea01",
         "filename": "src/libANGLE/validationESEXT.cpp",
         "patchSetId": 7
@@ -301,6 +319,24 @@
       "side": 1,
       "message": "Can you help to tell how to produce this autogen",
       "parentUuid": "65baff69_3bbdea01",
+      "revId": "4353e62a914d8f595b35bc913a7268fa0b3210ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cdbbda0_c9aac4aa",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-07-21T14:01:44Z",
+      "side": 1,
+      "message": "Adding this function to https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/scripts/entry_point_packed_gl_enums.json will re-generate it using the packed enum.",
+      "parentUuid": "fd7a9847_d65f762d",
       "revId": "4353e62a914d8f595b35bc913a7268fa0b3210ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
