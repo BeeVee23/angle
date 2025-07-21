@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a993a0c_0c65571f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T19:23:24Z",
+      "side": 1,
+      "message": "Acknowledged, it could be a bug with the way we initialize some external image; like maybe when importing a fuchsia external image (equivalent to dmabuf, ahb) we don\u0027t get the sample count properly and that\u0027s what the framebuffer is attached to.",
+      "parentUuid": "dd3448ef_0010f715",
+      "revId": "7a1541a11a7c499c4ee21b11cc58e076539979e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d501d88_076f06f7",
