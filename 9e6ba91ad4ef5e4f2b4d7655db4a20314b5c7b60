@@ -331,6 +331,30 @@
       },
       "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70523f36_fb2a3c6c",
+        "filename": "src/common/packed_gl_enums.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T06:17:36Z",
+      "side": 1,
+      "message": "Good idea thanks.",
+      "parentUuid": "730bbcb3_d533f270",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 49
+      },
+      "revId": "9e6ba91ad4ef5e4f2b4d7655db4a20314b5c7b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

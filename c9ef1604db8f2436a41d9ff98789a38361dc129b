@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db24a6d1_de5beba5",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T06:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8632d333_bf8cd4e1",
+      "revId": "c9ef1604db8f2436a41d9ff98789a38361dc129b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7718f36f_cc17143e",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa548316_8dc3bb10",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T06:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7718f36f_cc17143e",
+      "revId": "c9ef1604db8f2436a41d9ff98789a38361dc129b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed94e0b_fcdb3f6c",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-07-20T11:55:42Z",
       "side": 1,
       "message": "Unless support for this feature is being added to the D3D11 backend, there is no need to add this flag.",
+      "revId": "c9ef1604db8f2436a41d9ff98789a38361dc129b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a125372c_d9ffa5ec",
+        "filename": "src/compiler/translator/hlsl/OutputHLSL.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-21T06:17:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed94e0b_fcdb3f6c",
       "revId": "c9ef1604db8f2436a41d9ff98789a38361dc129b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
