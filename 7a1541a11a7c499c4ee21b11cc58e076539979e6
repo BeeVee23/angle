@@ -89,6 +89,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7769f341_3969ead1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2025-07-21T20:17:43Z",
+      "side": 1,
+      "message": "Thank you Charlie, I will verify if the sympthom",
+      "revId": "7a1541a11a7c499c4ee21b11cc58e076539979e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efcbdf5_4f1d689e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2025-07-21T20:17:43Z",
+      "side": 1,
+      "message": "Thank you Charlie, I will verify if the symptom stops after your fix.",
+      "revId": "7a1541a11a7c499c4ee21b11cc58e076539979e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d501d88_076f06f7",
@@ -126,6 +160,30 @@
       "side": 1,
       "message": "With the change https://chromium-review.googlesource.com/c/angle/angle/+/6431827/5/src/libANGLE/renderer/vulkan/FramebufferVk.cpp#2590 that ensure `mRasterizationSamples` to be at least 1, this ASSERT should not happen?",
       "parentUuid": "6d501d88_076f06f7",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "7a1541a11a7c499c4ee21b11cc58e076539979e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a883220_8f53b5e2",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2025-07-21T20:17:43Z",
+      "side": 1,
+      "message": "Oh, yes, sorry, I forgot to remove this comment after reviewing the other file.",
+      "parentUuid": "fc11af19_5b6be264",
       "range": {
         "startLine": 130,
         "startChar": 8,
