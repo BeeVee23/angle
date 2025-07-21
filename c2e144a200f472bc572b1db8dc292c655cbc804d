@@ -141,6 +141,30 @@
       },
       "revId": "c2e144a200f472bc572b1db8dc292c655cbc804d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc6feaf_d597a3ae",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T22:36:03Z",
+      "side": 1,
+      "message": "The test sounds wrong, at least if what the CL claims the spec means (that samplers count as uniforms) is correct. Because the test is creating `D` uniforms and `T` textures, but is not checking `D + T` against `U`, right?",
+      "parentUuid": "2dd3100e_5388c530",
+      "range": {
+        "startLine": 778,
+        "startChar": 0,
+        "endLine": 778,
+        "endChar": 86
+      },
+      "revId": "c2e144a200f472bc572b1db8dc292c655cbc804d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
