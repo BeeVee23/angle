@@ -893,6 +893,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     uint32_t getCurrentFrameCount() const { return mShareGroupVk->getCurrentFrameCount(); }
 
+    bool isGuiltyContext() const { return mGuiltyContext; }
+    void setGuiltyContext(bool isGuilty) { mGuiltyContext = isGuilty; }
+
   private:
     // Dirty bits.
     enum DirtyBitType : size_t
@@ -1715,6 +1718,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     RangedSerialFactory mOutsideRenderPassSerialFactory;
 
     uint32_t mCommandsPendingSubmissionCount;
+
+    bool mGuiltyContext;
 };
 
 ANGLE_INLINE angle::Result ContextVk::endRenderPassIfTransformFeedbackBuffer(

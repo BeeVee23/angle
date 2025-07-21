@@ -832,7 +832,8 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mContextPriority(mInitialContextPriority),
       mProtectionType(vk::ConvertProtectionBoolToType(state.hasProtectedContent())),
       mShareGroupVk(vk::GetImpl(state.getShareGroup())),
-      mCommandsPendingSubmissionCount(0)
+      mCommandsPendingSubmissionCount(0),
+      mGuiltyContext(false)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::ContextVk");
     memset(&mClearColorValue, 0, sizeof(mClearColorValue));
@@ -4512,10 +4513,14 @@ gl::GraphicsResetStatus ContextVk::getResetStatus()
 {
     if (mRenderer->isDeviceLost())
     {
-        // TODO(geofflang): It may be possible to track which context caused the device lost and
-        // return either GL_GUILTY_CONTEXT_RESET or GL_INNOCENT_CONTEXT_RESET.
-        // http://anglebug.com/42261488
-        return gl::GraphicsResetStatus::UnknownContextReset;
+        if (isGuiltyContext())
+        {
+            return gl::GraphicsResetStatus::GuiltyContextReset;
+        }
+        else
+        {
+            return gl::GraphicsResetStatus::InnocentContextReset;
+        }
     }
 
     return gl::GraphicsResetStatus::NoError;
@@ -7061,6 +7066,7 @@ void ContextVk::handleError(VkResult errorCode,
         }
 
         WARN() << errorStream.str();
+        setGuiltyContext(true);
         handleDeviceLost();
     }
 

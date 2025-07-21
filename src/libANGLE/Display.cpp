@@ -42,6 +42,7 @@
 #include "libANGLE/renderer/DeviceImpl.h"
 #include "libANGLE/renderer/DisplayImpl.h"
 #include "libANGLE/renderer/ImageImpl.h"
+#include "libANGLE/renderer/vulkan/ContextVk.h"
 #include "libANGLE/trace.h"
 
 #if defined(ANGLE_PLATFORM_APPLE)
@@ -731,7 +732,16 @@ void DisplayState::notifyDeviceLost() const
         std::lock_guard<angle::SimpleMutex> lock(contextMapMutex);
         for (auto context = contextMap.begin(); context != contextMap.end(); context++)
         {
-            context->second->markContextLost(gl::GraphicsResetStatus::UnknownContextReset);
+            gl::Context *curContext  = context->second;
+            rx::ContextVk *contextVk = rx::GetAs<rx::ContextVk>(curContext->getImplementation());
+            if (contextVk->isGuiltyContext())
+            {
+                curContext->markContextLost(gl::GraphicsResetStatus::GuiltyContextReset);
+            }
+            else
+            {
+                curContext->markContextLost(gl::GraphicsResetStatus::InnocentContextReset);
+            }
         }
     }
 
