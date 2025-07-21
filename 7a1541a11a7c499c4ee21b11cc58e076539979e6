@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9360399e_bd1edb2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-21T18:36:30Z",
+      "side": 1,
+      "message": "Move the std::max so that it always apply to mRasterizationSamples",
+      "revId": "7a1541a11a7c499c4ee21b11cc58e076539979e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
