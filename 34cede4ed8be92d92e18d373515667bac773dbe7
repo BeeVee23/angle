@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e63843e_8925cc9b",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3593,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T18:47:59Z",
+      "side": 1,
+      "message": "We have a mechanism for this after a number of try and errors. Instead of adding this variable, please modify `generate_entry_points.py`. In `get_prepare_swap_buffers_call`, there\u0027s a special case to call `EGL_PrepareSwapBuffersANGLE` when `EGL_BUFFER_AGE_EXT` is queried. Please add `EGL_SURFACE_COMPRESSION_EXT` to that special case.\n\nOnce done, ANI (vkAcquireNextImage) will be called before reaching here (see `getBufferAge` in this file and its assertion about this).",
+      "revId": "34cede4ed8be92d92e18d373515667bac773dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2673bb0_918510fd",
+        "filename": "src/libGLESv2/egl_stubs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T18:47:59Z",
+      "side": 1,
+      "message": "You\u0027d also need to modify `GetContextLock_QuerySurface` to take the context lock",
+      "revId": "34cede4ed8be92d92e18d373515667bac773dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
