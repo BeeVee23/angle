@@ -33,6 +33,47 @@
       "message": "I\u0027m worried this is papering over a state sync bug. If rasterization samples was 0, it means the framebuffer was never synced, and we shouldn\u0027t be trying to query the sample count on a framebuffer that\u0027s not valid.\n\nIt _might_ practically not be an issue, like maybe we\u0027re querying the sample count, not do anything useful with it, and then do it again after framebuffer is synced, I don\u0027t know. But I\u0027d be a lot more comfortable if we can reproduce the ASSERT in a test so we understand exactly why this is happening.",
       "revId": "7a1541a11a7c499c4ee21b11cc58e076539979e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b371d6c_69872ebc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2025-07-21T19:07:56Z",
+      "side": 1,
+      "message": "I agree this change will hide the potential issue, but it\u0027s definitely better than causing the # of samples to max_uint16.",
+      "parentUuid": "75ed3560_964650bf",
+      "revId": "7a1541a11a7c499c4ee21b11cc58e076539979e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d501d88_076f06f7",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2025-07-21T19:07:56Z",
+      "side": 1,
+      "message": "I think this will cause the assertion to happen earlier.",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 42
+      },
+      "revId": "7a1541a11a7c499c4ee21b11cc58e076539979e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
