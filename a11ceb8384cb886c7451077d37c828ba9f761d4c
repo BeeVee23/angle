@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51472ea7_fef2bce8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T16:40:03Z",
+      "side": 1,
+      "message": "Fixing the link (long lines are ok, as long as there is no space. Alternatively, prefix with four spaces):\n\n```suggestion\nThis issue been fixed by patch:\n\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6679988\n\nwhen sampling YUV formats, angle uses\n```\n\nYou can also use the short link:\n\n```\nThis issue been fixed by patch: http://crrev.com/c/6679988,\nwhen sampling YUV formats, angle uses\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "a11ceb8384cb886c7451077d37c828ba9f761d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
