@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7624d16_7e41f840",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-21T16:42:53Z",
+      "side": 1,
+      "message": "We require bug ids to be prefixed with the issue tracker they pertain to (although since the migration to buganizer, that seems a little unnecessary now).\n\nThis should pass presubmit:\n\n```suggestion\nBug: chromium:421988485, chromium:421989135, chromium:421988956,\nchromium:421988537, chromium:421988894, chromium:421989250,\nchromium:421988522, chromium:421988185, chromium:421989147,\nchromium:421988875, chromium:421988779, chromium:421988799,\nchromium:421988324, chromium:421988930, chromium:421988996\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "f82aaf0dab571877023efa598b92d59597ea93ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
