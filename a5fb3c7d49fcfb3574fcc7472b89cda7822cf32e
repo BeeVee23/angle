@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25628ad9_a1130318",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-22T16:20:06Z",
+      "side": 1,
+      "message": "nit: Please use ANGLE\u0027s RAII types\n\n```suggestion\n    GLVertexArray vertexArray;\n    GLBuffer vertexBuffer, xfbBuffer, indirectBuffer[2];\n```",
+      "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70748fac_1a083f59",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-22T16:20:06Z",
+      "side": 1,
+      "message": "... then you won\u0027t need this",
+      "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf05d20_3c531367",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-22T16:20:06Z",
+      "side": 1,
+      "message": "... or this",
+      "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c538bc_1bec7b98",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-22T16:20:06Z",
+      "side": 1,
+      "message": "I took a look to see why the test fails on so many platforms, it\u0027s due to this bug:\n\n```suggestion\n    GLfloat *mapped \u003d (GLfloat *)glMapBufferRange(GL_TRANSFORM_FEEDBACK_BUFFER, 0,\n                                                  expected.size() * sizeof(float),\n                                                  GL_MAP_READ_BIT);\n```",
+      "range": {
+        "startLine": 1445,
+        "startChar": 0,
+        "endLine": 1446,
+        "endChar": 67
+      },
+      "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e566d909_5fcba29a",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-22T16:20:06Z",
+      "side": 1,
+      "message": "... or these\n\n```suggestion\n    }\n```",
+      "range": {
+        "startLine": 1451,
+        "startChar": 0,
+        "endLine": 1455,
+        "endChar": 42
+      },
+      "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
