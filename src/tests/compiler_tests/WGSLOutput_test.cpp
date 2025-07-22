@@ -1392,3 +1392,27 @@ fn wgslMain() -> ANGLE_Output_Annotated
     compile(shaderString);
     EXPECT_TRUE(foundInCode(outputString.c_str()));
 }
+
+TEST_F(WGSLVertexOutputTest, MatrixAttributesAndVaryings)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+        precision highp float;
+
+        //in mat3 inMat;
+        //out mat3[1] outMatArr;
+
+        out mat3 outMatArr;
+
+        void main()
+        {
+          //outMatArr[0] = inMat;
+          //outMatArr[0] = mat3(1.0);
+          outMatArr = mat3(1.0);
+        })";
+    const std::string &outputString =
+        R"(-----&&&&&&&
+)";
+    compile(shaderString);
+    EXPECT_TRUE(foundInCode(outputString.c_str()));
+}

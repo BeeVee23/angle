@@ -46,7 +46,7 @@ namespace
 {
 
 constexpr bool kOutputTreeBeforeTranslation = false;
-constexpr bool kOutputTranslatedShader      = false;
+constexpr bool kOutputTranslatedShader      = true;
 
 struct VarDecl
 {

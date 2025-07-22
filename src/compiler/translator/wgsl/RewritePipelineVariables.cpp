@@ -371,7 +371,13 @@ class RewritePipelineVarOutputBuilder
                 continue;
             }
 
-            TIntermDeclaration *declNode = globalVars.find(shaderVar.name)->second;
+            auto globalVarIt = globalVars.find(shaderVar.name);
+            if (globalVarIt == globalVars.end())
+            {
+                ANGLE_LOG(ERR) << "Should have found " << shaderVar.name << " in global vars";
+                return false;
+            }
+            TIntermDeclaration *declNode = globalVarIt->second;
             const TVariable *astVar      = &ViewDeclaration(*declNode).symbol.variable();
 
             const ImmutableString &userVarName = astVar->name();
@@ -386,16 +392,79 @@ class RewritePipelineVarOutputBuilder
                 BuildConcatenatedImmutableString(userVarName, " : ", type.c_str(), ",");
             ioblock->angleGlobalMembers.push_back(globalStructVar);
 
-            // E.g. `@location(@@@@@@) _uuserVar : i32,`.
-            const char *locationAnnotationStr = "@location(@@@@@@) ";
-            ImmutableString annotatedStructVar =
-                BuildConcatenatedImmutableString(locationAnnotationStr, globalStructVar);
-            ioblock->angleAnnotatedMembers.push_back(annotatedStructVar);
+            // TODO XXX maybe a new function here.
 
-            // E.g. `ANGLE_input_global._uuserVar = ANGLE_input_annotated._uuserVar;`
-            ImmutableString conversion = BuildConcatenatedImmutableString(
-                toStruct, ".", userVarName, " = ", fromStruct, ".", userVarName, ";");
-            ioblock->angleConversionFuncs.push_back(conversion);
+            // TODO XXX also probably support arrays of vectors...... And arrays of scalars.........
+            // And arrays of matrices, and matrices.
+            // TODO XXX let's start with matrices.
+            if (astVar->getType().isArray())
+            {
+                ANGLE_LOG(ERR) << "Shader in/out variables of array type currently not supported.";
+                return false;
+            }
+            else if (astVar->getType().isMatrix())
+            {
+                // E.g.
+                // @location(@@@@@@) outMatArr_col0 : vec3<f32>,
+                // @location(@@@@@@) outMatArr_col1 : vec3<f32>,
+                // @location(@@@@@@) outMatArr_col2 : vec3<f32>,
+
+                TStringStream colVarList;
+
+                uint8_t cols = astVar->getType().getCols();
+                for (uint8_t i = 0; i < cols; i++)
+                {
+                    const char *locationAnnotationStr = "@location(@@@@@@) ";
+
+                    TStringStream rowVecTypeStream;
+                    TType rowVecAstType = astVar->getType();
+                    rowVecAstType.toMatrixColumnType();
+                    WriteWgslType(rowVecTypeStream, rowVecAstType, {});
+                    TString rowVecType = rowVecTypeStream.str();
+
+                    ImmutableString colVarName =
+                        BuildConcatenatedImmutableString(userVarName, "_col", i, " : ");
+                    colVarList << fromStruct << "." << colVarName;
+                    if (i != 0)
+                    {
+                        colVarList << ", ";
+                    }
+
+                    ImmutableString annotatedStructVar = BuildConcatenatedImmutableString(
+                        locationAnnotationStr, colVarName, rowVecType.c_str(), ",");
+                    ioblock->angleAnnotatedMembers.push_back(annotatedStructVar);
+                }
+
+                if (ioType == IOType::Output)
+                {
+                    // TODO XXX comment. And the actual function.
+                    ImmutableString conversion = BuildConcatenatedImmutableString(
+                        toStruct, ".", userVarName, " = ", "MATRIX_TYPE_TODO",
+                        colVarList.str().c_str());
+                    ioblock->angleConversionFuncs.push_back(conversion);
+                }
+                else
+                {
+                    // TODO XXX
+                    ASSERT(false);
+                    return false;
+                }
+            }
+            else
+            {
+                ASSERT(astVar->getType().isVector() || astVar->getType().isScalar());
+
+                // E.g. `@location(@@@@@@) _uuserVar : i32,`.
+                const char *locationAnnotationStr = "@location(@@@@@@) ";
+                ImmutableString annotatedStructVar =
+                    BuildConcatenatedImmutableString(locationAnnotationStr, globalStructVar);
+                ioblock->angleAnnotatedMembers.push_back(annotatedStructVar);
+
+                // E.g. `ANGLE_input_global._uuserVar = ANGLE_input_annotated._uuserVar;`
+                ImmutableString conversion = BuildConcatenatedImmutableString(
+                    toStruct, ".", userVarName, " = ", fromStruct, ".", userVarName, ";");
+                ioblock->angleConversionFuncs.push_back(conversion);
+            }
         }
     }
 

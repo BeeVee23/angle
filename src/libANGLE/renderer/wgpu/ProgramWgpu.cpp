@@ -26,7 +26,7 @@ namespace rx
 {
 namespace
 {
-const bool kOutputFinalSource = false;
+const bool kOutputFinalSource = true;
 
 // Identical to Std140 encoder in all aspects, except it ignores opaque uniform types.
 class WgpuDefaultBlockEncoder : public sh::Std140BlockEncoder
