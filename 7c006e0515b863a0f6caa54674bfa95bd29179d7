@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efdda74f_91ce52c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-22T13:42:16Z",
+      "side": 1,
+      "message": "Sorry for the churn, this should do it:\n\n```suggestion\nBug: chromium:421988485\nBug: chromium:421989135\nBug: chromium:421988956\nBug: chromium:421988537\nBug: chromium:421988894\nBug: chromium:421989250\nBug: chromium:421988522\nBug: chromium:421988185\nBug: chromium:421989147\nBug: chromium:421988875\nBug: chromium:421988779\nBug: chromium:421988799\nBug: chromium:421988324\nBug: chromium:421988930\nBug: chromium:421988996\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "7c006e0515b863a0f6caa54674bfa95bd29179d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
