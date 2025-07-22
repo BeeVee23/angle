@@ -106,6 +106,24 @@
       "parentUuid": "4068a605_079afdbc",
       "revId": "ee7fd379ecb1a54f62664e1d0ba517b6e2684d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed2d71ed_9106304a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-22T06:32:17Z",
+      "side": 1,
+      "message": "I added expect fail on the corresponding platform, but two test fails appeared (RespecificationWithFBO/ES2_WebGPU and SourceAHBTarget2DExternalCycleThroughYuvSourcesNoData/ES2_WebGPU). We have no way to debug on WebGPU. I tried ES2_Vulkan and did not find these two tests entered the part I modified.",
+      "parentUuid": "1060a23a_5519ca83",
+      "revId": "ee7fd379ecb1a54f62664e1d0ba517b6e2684d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
