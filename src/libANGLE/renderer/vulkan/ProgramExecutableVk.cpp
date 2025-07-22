@@ -2515,7 +2515,11 @@ void ProgramExecutableVk::setUniform3fv(GLint location, GLsizei count, const GLf
 
 void ProgramExecutableVk::setUniform4fv(GLint location, GLsizei count, const GLfloat *v)
 {
-    SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
+    GLshort lowpv[4] = {static_cast<GLshort>(gl::float32ToFloat16(v[0])),
+                        static_cast<GLshort>(gl::float32ToFloat16(v[1])),
+                        static_cast<GLshort>(gl::float32ToFloat16(v[2])),
+                        static_cast<GLshort>(gl::float32ToFloat16(v[3]))};
+    SetUniform(mExecutable, location, count, lowpv, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
                &mDefaultUniformBlocksDirty);
 }
 

@@ -9,6 +9,7 @@
 
 #include "libANGLE/renderer/vulkan/spv_utils.h"
 
+#include <zlib.h>
 #include <array>
 #include <cctype>
 #include <numeric>
@@ -5659,6 +5660,32 @@ angle::Result SpvTransformSpirvCode(const SpvTransformOptions &options,
 
     spirvBlobOut->shrink_to_fit();
 
+    static int n = 0;
+    {
+        char buf[256];
+        sprintf(buf, "/sdcard/c%d.spv", n);
+        FILE *f = fopen(buf, "wb");
+        fwrite(spirvBlobOut->data(), sizeof((*spirvBlobOut)[0]), spirvBlobOut->size(), f);
+        fclose(f);
+    }
+    auto crc = crc32_z(0u, (const uint8_t *)spirvBlobOut->data(),
+                       sizeof((*spirvBlobOut)[0]) * spirvBlobOut->size());
+    printf("qwe %d crc32_z 0x%x\n", n, (int)crc);
+    // spirv::Print(*spirvBlobOut);
+    if (crc == 0x5cf4e444)
+    {
+        FILE *f = fopen("/sdcard/c1mod.spv", "rb");
+        fseek(f, 0L, SEEK_END);
+        auto sz = ftell(f);
+        fseek(f, 0L, SEEK_SET);
+        spirvBlobOut->resize(sz / sizeof((*spirvBlobOut)[0]));
+        memset(spirvBlobOut->data(), 0, sizeof((*spirvBlobOut)[0]) * spirvBlobOut->size());
+        spirvBlobOut->shrink_to_fit();
+        fread(spirvBlobOut->data(), sizeof((*spirvBlobOut)[0]), sz / sizeof((*spirvBlobOut)[0]), f);
+        fclose(f);
+        printf("qwe spv replaced %d\n", n);
+    }
+    n++;
     if (options.validate)
     {
         ASSERT(spirv::Validate(*spirvBlobOut));

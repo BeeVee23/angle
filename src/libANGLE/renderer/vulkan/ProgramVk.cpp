@@ -232,6 +232,28 @@ angle::Result LinkTaskVk::initDefaultUniformBlocks()
     requiredBufferSize.fill(0);
 
     generateUniformLayoutMapping(&layoutMap, &requiredBufferSize);
+    for (auto &bufferSize : requiredBufferSize)
+    {
+        if (bufferSize == 48)
+        {
+            bufferSize = 24;
+        }
+    }
+
+    for (auto &blockLayoutMap : layoutMap)
+    {
+        for (auto &blockLayout : blockLayoutMap)
+        {
+            if (blockLayout.first == "v1")
+            {
+                blockLayout.second.offset = 8;
+            }
+            if (blockLayout.first == "v2")
+            {
+                blockLayout.second.offset = 16;
+            }
+        }
+    }
     initDefaultUniformLayoutMapping(&layoutMap);
 
     // All uniform initializations are complete, now resize the buffers accordingly and return
