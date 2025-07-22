@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bccf8e_b4cf43a1",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3593,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-07-22T08:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e63843e_8925cc9b",
+      "revId": "34cede4ed8be92d92e18d373515667bac773dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2673bb0_918510fd",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Looks like `GetContextLock_QuerySurface64KHR` also needs this, and it\u0027s missing the lock for the BUFFER_AGE attribute too.",
       "parentUuid": "a2673bb0_918510fd",
+      "revId": "34cede4ed8be92d92e18d373515667bac773dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df5ecb9_d6297cd8",
+        "filename": "src/libGLESv2/egl_stubs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-07-22T08:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a90d6b46_962c732e",
       "revId": "34cede4ed8be92d92e18d373515667bac773dbe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
