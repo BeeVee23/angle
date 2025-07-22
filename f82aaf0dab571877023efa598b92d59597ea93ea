@@ -22,6 +22,47 @@
       },
       "revId": "f82aaf0dab571877023efa598b92d59597ea93ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e26b0a_12bb0c8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2025-07-22T00:49:23Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c7624d16_7e41f840",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "f82aaf0dab571877023efa598b92d59597ea93ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc3ad016_65783418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2025-07-22T00:49:23Z",
+      "side": 1,
+      "message": "thank you",
+      "revId": "f82aaf0dab571877023efa598b92d59597ea93ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
