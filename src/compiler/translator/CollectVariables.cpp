@@ -128,7 +128,8 @@ class CollectVariablesTraverser : public TIntermTraverser
                               GLenum shaderType,
                               const TExtensionBehavior &extensionBehavior,
                               const ShBuiltInResources &resources,
-                              int tessControlShaderOutputVertices);
+                              int tessControlShaderOutputVertices,
+                              const bool packLowpAndMediumpVec4Uniform);
 
     bool visitGlobalQualifierDeclaration(Visit visit,
                                          TIntermGlobalQualifierDeclaration *node) override;
@@ -244,6 +245,7 @@ class CollectVariablesTraverser : public TIntermTraverser
     bool mTessLevelInnerAdded;
     bool mBoundingBoxAdded;
     bool mTessCoordAdded;
+    bool mPackLowpAndMediumpVec4Uniform;
     const int mTessControlShaderOutputVertices;
 
     ShHashFunction64 mHashFunction;
@@ -267,7 +269,8 @@ CollectVariablesTraverser::CollectVariablesTraverser(
     GLenum shaderType,
     const TExtensionBehavior &extensionBehavior,
     const ShBuiltInResources &resources,
-    int tessControlShaderOutputVertices)
+    int tessControlShaderOutputVertices,
+    const bool packLowpAndMediumpVec4Uniform)
     : TIntermTraverser(true, false, false, symbolTable),
       mAttribs(attribs),
       mOutputVariables(outputVariables),
@@ -319,6 +322,7 @@ CollectVariablesTraverser::CollectVariablesTraverser(
       mTessLevelInnerAdded(false),
       mBoundingBoxAdded(false),
       mTessCoordAdded(false),
+      mPackLowpAndMediumpVec4Uniform(packLowpAndMediumpVec4Uniform),
       mTessControlShaderOutputVertices(tessControlShaderOutputVertices),
       mHashFunction(hashFunction),
       mShaderType(shaderType),
@@ -493,6 +497,8 @@ void CollectVariablesTraverser::visitSymbol(TIntermSymbol *symbol)
             info.fields.push_back(farInfo);
             info.fields.push_back(diffInfo);
 
+            // gl_DepthRange data type is gl_DepthRangeParameters, which is a struct,
+            // so we don't check isPackedVec4Uniform here.
             mUniforms->push_back(info);
             mDepthRangeAdded = true;
         }
@@ -512,6 +518,7 @@ void CollectVariablesTraverser::visitSymbol(TIntermSymbol *symbol)
             info.staticUse     = true;
             info.active        = true;
 
+            // gl_NumSamples data type is int, so we don't check isPackedVec4Uniform here.
             mUniforms->push_back(info);
             mNumSamplesAdded = true;
         }
@@ -1098,6 +1105,16 @@ ShaderVariable CollectVariablesTraverser::recordUniform(const TIntermSymbol &var
     uniform.rasterOrdered = variable.getType().getLayoutQualifier().rasterOrdered;
     uniform.readonly      = variable.getType().getMemoryQualifier().readonly;
     uniform.writeonly     = variable.getType().getMemoryQualifier().writeonly;
+    // For mediump and lowp vec4 uniforms, if mPackLowpAndMediumpVec4Uniform is true, we will change
+    // element data type from 32-bit float to 16-bit float later in Spirv. Pass this information to
+    // the ShaderVariable so that the backends are aware of the data type change and will transform
+    // the data type from 32-bit float to 16-bit float before writing the uniform data to memory.
+    if (mPackLowpAndMediumpVec4Uniform && variable.getBasicType() == EbtFloat &&
+        variable.getPrecision() < TPrecision::EbpHigh && variable.getNominalSize() == 4 &&
+        variable.getSecondarySize() == 1 && !variable.isArray())
+    {
+        uniform.isPackedVec4Uniform = true;
+    }
     return uniform;
 }
 
@@ -1316,12 +1333,14 @@ void CollectVariables(TIntermBlock *root,
                       GLenum shaderType,
                       const TExtensionBehavior &extensionBehavior,
                       const ShBuiltInResources &resources,
-                      int tessControlShaderOutputVertices)
+                      int tessControlShaderOutputVertices,
+                      const bool packLowpAndMediumpVec4Uniform)
 {
-    CollectVariablesTraverser collect(
-        attributes, outputVariables, uniforms, inputVaryings, outputVaryings, sharedVariables,
-        uniformBlocks, shaderStorageBlocks, hashFunction, symbolTable, shaderType,
-        extensionBehavior, resources, tessControlShaderOutputVertices);
+    CollectVariablesTraverser collect(attributes, outputVariables, uniforms, inputVaryings,
+                                      outputVaryings, sharedVariables, uniformBlocks,
+                                      shaderStorageBlocks, hashFunction, symbolTable, shaderType,
+                                      extensionBehavior, resources, tessControlShaderOutputVertices,
+                                      packLowpAndMediumpVec4Uniform);
     root->traverse(&collect);
 }
 

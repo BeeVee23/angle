@@ -2515,8 +2515,22 @@ void ProgramExecutableVk::setUniform3fv(GLint location, GLsizei count, const GLf
 
 void ProgramExecutableVk::setUniform4fv(GLint location, GLsizei count, const GLfloat *v)
 {
-    SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
-               &mDefaultUniformBlocksDirty);
+    const gl::VariableLocation &locationInfo = mExecutable->getUniformLocations()[location];
+    const gl::LinkedUniform &linkedUniform   = mExecutable->getUniforms()[locationInfo.index];
+    if (linkedUniform.isPackedVec4Uniform())
+    {
+        GLshort lowpv[4] = {static_cast<GLshort>(gl::float32ToFloat16(v[0])),
+                            static_cast<GLshort>(gl::float32ToFloat16(v[1])),
+                            static_cast<GLshort>(gl::float32ToFloat16(v[2])),
+                            static_cast<GLshort>(gl::float32ToFloat16(v[3]))};
+        SetUniform(mExecutable, location, count, lowpv, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
+                   &mDefaultUniformBlocksDirty);
+    }
+    else
+    {
+        SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
+                   &mDefaultUniformBlocksDirty);
+    }
 }
 
 void ProgramExecutableVk::setUniform1iv(GLint location, GLsizei count, const GLint *v)
