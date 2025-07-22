@@ -1685,9 +1685,9 @@ ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
     for (size_t dirtyObject : dirtyObjects)
     {
         ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+        // Explicitly allow dirtyObject invalidation during the above call.
+        mDirtyObjects.reset(dirtyObject);
     }
-
-    mDirtyObjects &= ~dirtyObjects;
 
     return angle::Result::Continue;
 }
