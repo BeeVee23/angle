@@ -26,7 +26,7 @@
 
 // Version number for shader translation API.
 // It is incremented every time the API changes.
-#define ANGLE_SH_VERSION 380
+#define ANGLE_SH_VERSION 381
 
 enum ShShaderSpec
 {
@@ -472,6 +472,8 @@ struct ShCompileOptions
     // Do not preform any shader validation or perform any shader transformations. Shader state can
     // still be reflected.
     uint64_t skipAllValidationAndTransforms : 1;
+
+    uint64_t packLowAndMediumPrecisionVec4Uniform : 1;
 
     ShCompileOptionsMetal metal;
     ShPixelLocalStorageOptions pls;

@@ -32,6 +32,21 @@ UsedUniform *FindUniform(std::vector<UsedUniform> &list, const std::string &name
     return nullptr;
 }
 
+void RemoveExistingUniform(std::vector<UsedUniform> &list, const std::string &name)
+{
+    for (auto it = list.begin(); it != list.end(); ++it)
+    {
+        if (it->name == name)
+        {
+            list.erase(it);
+            return;
+        }
+    }
+    // This function is called to remove an existing item from the list, reaching here means the
+    // item does not exist in the list, which should never happen.
+    UNIMPLEMENTED();
+}
+
 template <typename VarT>
 void SetActive(std::vector<VarT> *list,
                const std::string &name,
@@ -418,6 +433,7 @@ class FlattenUniformVisitor : public sh::VariableNameVisitor
         bool isImage                          = IsImageType(variable.type);
         bool isAtomicCounter                  = IsAtomicCounterType(variable.type);
         bool isFragmentInOut                  = variable.isFragmentInOut;
+        bool isPackedVec4Uniform              = variable.isPackedVec4Uniform;
         std::vector<UsedUniform> *uniformList = mUniforms;
         if (isSampler)
         {
@@ -448,6 +464,16 @@ class FlattenUniformVisitor : public sh::VariableNameVisitor
         }
 
         UsedUniform *existingUniform = FindUniform(*uniformList, fullNameWithArrayIndex);
+        if (existingUniform && !existingUniform->isPackedVec4Uniform && isPackedVec4Uniform)
+        {
+            // If the uniform with the same name was declared in earlier shader stage but not
+            // marked with isPackedVec4Uniform, we should remove the uniform from the existing
+            // list, and re-insert the uniform to the list. This ensures that the backend sees
+            // the uniform as a transformed vec4 uniform, and will perform pack before writing
+            // the uniform data, and unpack after reading the uniform data
+            existingUniform = nullptr;
+            RemoveExistingUniform(*uniformList, fullNameWithArrayIndex);
+        }
         if (existingUniform)
         {
             if (getBinding() != -1)
@@ -485,6 +511,7 @@ class FlattenUniformVisitor : public sh::VariableNameVisitor
             linkedUniform.id                  = variable.id;
             linkedUniform.imageUnitFormat     = variable.imageUnitFormat;
             linkedUniform.isFragmentInOut     = variable.isFragmentInOut;
+            linkedUniform.isPackedVec4Uniform = variable.isPackedVec4Uniform;
             if (variable.hasParentArrayIndex())
             {
                 linkedUniform.setParentArrayIndex(variable.parentArrayIndex());
