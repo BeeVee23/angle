@@ -9,6 +9,7 @@
 
 #include "libANGLE/renderer/vulkan/spv_utils.h"
 
+#include <zlib.h>
 #include <array>
 #include <cctype>
 #include <numeric>
@@ -3441,6 +3442,417 @@ void SpirvDepthStencilInputRemover::writePendingDeclarations(spirv::Blob *blobOu
     spirv::WriteConstantNull(blobOut, ID::IVec4, mIVec4ZeroId);
 }
 
+// Spirv transformer that transforms mediump and lowp vec4 uniform members into 16-bit
+class SpirvCastMediumpVec4UniformToFP16Transformer final : angle::NonCopyable
+{
+  public:
+    SpirvCastMediumpVec4UniformToFP16Transformer()
+    {
+        mDefaultUniformTypePointerId = spirv::IdRef(sh::vk::spirv::kIdInvalid);
+        mDefaultUniformVariableId    = spirv::IdRef(sh::vk::spirv::kIdInvalid);
+        mFloat16TypeId               = spirv::IdRef(sh::vk::spirv::kIdInvalid);
+        mHalf4TypeId                 = spirv::IdRef(sh::vk::spirv::kIdInvalid);
+        mHalf4PointerId              = spirv::IdRef(sh::vk::spirv::kIdInvalid);
+    }
+
+    void visitMemberDecorate(spirv::IdRef typeId,
+                             spirv::LiteralInteger member,
+                             spv::Decoration decoration);
+
+    void visitTypeStruct(spirv::IdResult TypeId, const spirv::IdRefList &memberList);
+
+    void visitTypePointer(spirv::IdResult id, spv::StorageClass storageClass, spirv::IdRef typeId);
+
+    void visitVariable(spirv::IdResultType typeId,
+                       spirv::IdResult id,
+                       spv::StorageClass storageClass);
+
+    TransformationState transformCapability(spv::Capability capability, spirv::Blob *blobOut);
+
+    TransformationState transformTypeFloat(spirv::IdResult typeId,
+                                           spirv::LiteralInteger width,
+                                           spv::FPEncoding *floatingPointEncoding,
+                                           spirv::Blob *blobOut);
+
+    TransformationState transformTypeVector(spirv::IdResult typeId,
+                                            spirv::IdRef componentType,
+                                            spirv::LiteralInteger componentCount,
+                                            spirv::Blob *blobOut);
+    TransformationState transformTypePointer(spirv::IdResult id,
+                                             spv::StorageClass storageClass,
+                                             spirv::IdRef typeId,
+                                             spirv::Blob *blobOut);
+    TransformationState transformTypeStruct(spirv::IdResult id,
+                                            spirv::IdRefList *memberList,
+                                            spirv::Blob *blobOut);
+
+    TransformationState transformAccessChain(spirv::IdResultType typeId,
+                                             spirv::IdResult id,
+                                             spirv::IdRef baseId,
+                                             spirv::IdRefList indexList,
+                                             spirv::Blob *blobOut);
+
+    TransformationState transformLoad(spirv::IdResultType typeId,
+                                      spirv::IdResult id,
+                                      spirv::IdRef pointerId,
+                                      spirv::Blob *blobOut);
+
+    TransformationState transformFAdd(spirv::IdResultType typeId,
+                                      spirv::IdResult id,
+                                      spirv::IdResult operand1,
+                                      spirv::IdResult operand2,
+                                      spirv::Blob *blobOut);
+
+  private:
+    // TODO: remove the hardcode number
+    angle::BitSet<4096> mDefaultUniformMemberRelaxedPrecision;
+    angle::BitSet<4096> mDefaultUniformMemberVec4;
+    std::optional<bool> mIsMediumpOrLowpVec4UniformPresent;
+    std::unordered_map<uint32_t, spirv::IdResult> mPointerIdAndTypeMap;
+    std::unordered_map<uint32_t, spirv::IdResult> mVariableIdAndTypeMap;
+    spirv::IdResult mDefaultUniformTypePointerId;
+    spirv::IdResult mDefaultUniformVariableId;
+    spirv::IdRef mFloat16TypeId;
+    spirv::IdRef mHalf4TypeId;
+    spirv::IdRef mHalf4PointerId;
+};
+
+void SpirvCastMediumpVec4UniformToFP16Transformer::visitMemberDecorate(spirv::IdRef typeId,
+                                                                       spirv::LiteralInteger member,
+                                                                       spv::Decoration decoration)
+{
+    if (typeId != sh::vk::spirv::kIdDefaultUniformsBlock ||
+        decoration != spv::DecorationRelaxedPrecision)
+    {
+        return;
+    }
+
+    auto defaultUniformMemberIndex = static_cast<uint32_t>(member);
+    ASSERT(defaultUniformMemberIndex < mDefaultUniformMemberRelaxedPrecision.size());
+
+    mDefaultUniformMemberRelaxedPrecision.set(defaultUniformMemberIndex, true);
+}
+
+void SpirvCastMediumpVec4UniformToFP16Transformer::visitTypeStruct(
+    spirv::IdResult TypeId,
+    const spirv::IdRefList &memberList)
+{
+    if (TypeId != sh::vk::spirv::kIdDefaultUniformsBlock)
+    {
+        return;
+    }
+
+    for (size_t memberIndex = 0; memberIndex < memberList.size(); ++memberIndex)
+    {
+        if (memberList[memberIndex] == ID::Vec4)
+        {
+            mDefaultUniformMemberVec4.set(memberIndex, true);
+        }
+    }
+}
+
+void SpirvCastMediumpVec4UniformToFP16Transformer::visitTypePointer(spirv::IdResult id,
+                                                                    spv::StorageClass storageClass,
+                                                                    spirv::IdRef typeId)
+{
+    if (typeId != sh::vk::spirv::kIdDefaultUniformsBlock)
+    {
+        return;
+    }
+
+    ASSERT(storageClass == spv::StorageClassUniform);
+
+    mDefaultUniformTypePointerId = id;
+}
+
+void SpirvCastMediumpVec4UniformToFP16Transformer::visitVariable(spirv::IdResultType typeId,
+                                                                 spirv::IdResult id,
+                                                                 spv::StorageClass storageClass)
+{
+    if (typeId != mDefaultUniformTypePointerId)
+    {
+        return;
+    }
+
+    ASSERT(storageClass == spv::StorageClassUniform);
+
+    mDefaultUniformVariableId = id;
+}
+
+TransformationState SpirvCastMediumpVec4UniformToFP16Transformer::transformCapability(
+    spv::Capability capability,
+    spirv::Blob *blobOut)
+{
+    // If there is no mediump or lowp vec4 uniforms, we don't need the transformation
+    if (!mIsMediumpOrLowpVec4UniformPresent.has_value())
+    {
+        mIsMediumpOrLowpVec4UniformPresent = std::make_optional(
+            mDefaultUniformMemberRelaxedPrecision.intersects(mDefaultUniformMemberVec4));
+    }
+    if (!mIsMediumpOrLowpVec4UniformPresent.value())
+    {
+        return TransformationState::Unchanged;
+    }
+    // Make sure there is no duplicated "OpCapability Float16" declarations
+    ASSERT(capability != spv::CapabilityFloat16);
+    // Add a new line above the line "OpCapability Shader":
+    // OpCapability Float16
+    if (capability != spv::CapabilityShader)
+    {
+        return TransformationState::Unchanged;
+    }
+    spirv::WriteCapability(blobOut, spv::CapabilityFloat16);
+    return TransformationState::Unchanged;
+}
+
+TransformationState SpirvCastMediumpVec4UniformToFP16Transformer::transformTypeFloat(
+    spirv::IdResult typeId,
+    spirv::LiteralInteger width,
+    spv::FPEncoding *floatingPointEncoding,
+    spirv::Blob *blobOut)
+{
+    // If there is no mediump or lowp vec4 uniforms, we don't need the transformation
+    if (!mIsMediumpOrLowpVec4UniformPresent.has_value())
+    {
+        mIsMediumpOrLowpVec4UniformPresent = std::make_optional(
+            mDefaultUniformMemberRelaxedPrecision.intersects(mDefaultUniformMemberVec4));
+    }
+    if (!mIsMediumpOrLowpVec4UniformPresent.value())
+    {
+        return TransformationState::Unchanged;
+    }
+    // Only add the line above %float OpTypeFloat 32
+    if (typeId != sh::vk::spirv::kIdFloat ||
+        *floatingPointEncoding != spv::FPEncoding::FPEncodingMax)
+    {
+        return TransformationState::Unchanged;
+    }
+    // Make sure we don't duplicate the definition for float16
+    ASSERT(width != spirv::LiteralInteger(16));
+    // Generate a new Id for float16 data type
+    mFloat16TypeId = SpirvTransformerBase::GetNewId(blobOut);
+    // Write the new line %float16 = OpTypeFloat 16
+    spirv::WriteTypeFloat(blobOut, mFloat16TypeId, spirv::LiteralInteger(16), nullptr);
+    // Leave the original %float = OpTypeFloat 32 untouched
+    return TransformationState::Unchanged;
+}
+
+TransformationState SpirvCastMediumpVec4UniformToFP16Transformer::transformTypeVector(
+    spirv::IdResult typeId,
+    spirv::IdRef componentType,
+    spirv::LiteralInteger componentCount,
+    spirv::Blob *blobOut)
+{
+    // If there is no mediump or lowp vec4 uniforms, we don't need the transformation
+    if (!mIsMediumpOrLowpVec4UniformPresent.has_value())
+    {
+        mIsMediumpOrLowpVec4UniformPresent = std::make_optional(
+            mDefaultUniformMemberRelaxedPrecision.intersects(mDefaultUniformMemberVec4));
+    }
+    if (!mIsMediumpOrLowpVec4UniformPresent.value())
+    {
+        return TransformationState::Unchanged;
+    }
+    // Only add the line above %v4float = OpTypeVector %float 4
+    if (typeId != ID::Vec4 || componentType != ID::Float ||
+        componentCount != spirv::LiteralInteger(4))
+    {
+        return TransformationState::Unchanged;
+    }
+    // Make sure we don't duplicate the definition for half4
+    ASSERT(!(componentType == mFloat16TypeId && componentCount == spirv::LiteralInteger(4)));
+    // Generate a new Id for half4 data type
+    mHalf4TypeId = SpirvTransformerBase::GetNewId(blobOut);
+    // Write the new line %v4float16 = OpTypeVector %float16 4
+    spirv::WriteTypeVector(blobOut, mHalf4TypeId, mFloat16TypeId, spirv::LiteralInteger(4));
+    // Leave the original %v4float = OpTypeVector %float 4 untouched
+    return TransformationState::Unchanged;
+}
+
+TransformationState SpirvCastMediumpVec4UniformToFP16Transformer::transformTypePointer(
+    spirv::IdResult id,
+    spv::StorageClass storageClass,
+    spirv::IdRef typeId,
+    spirv::Blob *blobOut)
+{
+    // If there is no mediump or lowp vec4 uniforms, we don't need the transformation
+    if (!mIsMediumpOrLowpVec4UniformPresent.has_value())
+    {
+        mIsMediumpOrLowpVec4UniformPresent = std::make_optional(
+            mDefaultUniformMemberRelaxedPrecision.intersects(mDefaultUniformMemberVec4));
+    }
+    if (!mIsMediumpOrLowpVec4UniformPresent.value())
+    {
+        return TransformationState::Unchanged;
+    }
+    // Only add the line above %_ptr_Uniform_v4float = OpTypePointer Uniform %v4float
+    if (storageClass != spv::StorageClassUniform || typeId != ID::Vec4)
+    {
+        return TransformationState::Unchanged;
+    }
+    // Make sure we don't duplicate the definition for %_ptr_Uniform_half4
+    ASSERT(!(storageClass == spv::StorageClassUniform && typeId == mHalf4TypeId));
+    // Generate a new Id for half4 pointer type
+    mHalf4PointerId = SpirvTransformerBase::GetNewId(blobOut);
+    // Write the new line %_ptr_Uniform_v4float16 OpTypePointer Uniform %v4float16
+    spirv::WriteTypePointer(blobOut, mHalf4PointerId, spv::StorageClassUniform, mHalf4TypeId);
+    // Leave the original %_ptr_Uniform_v4float = OpTypePointer Uniform %v4float untouched
+    return TransformationState::Unchanged;
+}
+
+TransformationState SpirvCastMediumpVec4UniformToFP16Transformer::transformTypeStruct(
+    spirv::IdResult id,
+    spirv::IdRefList *memberList,
+    spirv::Blob *blobOut)
+{
+    // If there is no mediump or lowp vec4 uniforms, we don't need the transformation
+    if (!mIsMediumpOrLowpVec4UniformPresent.has_value())
+    {
+        mIsMediumpOrLowpVec4UniformPresent = std::make_optional(
+            mDefaultUniformMemberRelaxedPrecision.intersects(mDefaultUniformMemberVec4));
+    }
+    if (!mIsMediumpOrLowpVec4UniformPresent.value())
+    {
+        return TransformationState::Unchanged;
+    }
+    // If this struct is not default uniform, do not transform
+    if (id != sh::vk::spirv::kIdDefaultUniformsBlock)
+    {
+        return TransformationState::Unchanged;
+    }
+
+    spirv::IdRefList members;
+
+    for (size_t i = 0; i < memberList->size(); ++i)
+    {
+        members.push_back(mHalf4TypeId);
+    }
+
+    spirv::WriteTypeStruct(blobOut, id, members);
+    return TransformationState::Transformed;
+}
+
+TransformationState SpirvCastMediumpVec4UniformToFP16Transformer::transformAccessChain(
+    spirv::IdResultType typeId,
+    spirv::IdResult id,
+    spirv::IdRef baseId,
+    spirv::IdRefList indexList,
+    spirv::Blob *blobOut)
+{
+    // If there is no mediump or lowp vec4 uniforms, we don't need the transformation
+    if (!mIsMediumpOrLowpVec4UniformPresent.has_value())
+    {
+        mIsMediumpOrLowpVec4UniformPresent = std::make_optional(
+            mDefaultUniformMemberRelaxedPrecision.intersects(mDefaultUniformMemberVec4));
+    }
+    if (!mIsMediumpOrLowpVec4UniformPresent.value())
+    {
+        return TransformationState::Unchanged;
+    }
+    // if the variable is not default uniform variable, do not transform
+    if (baseId != mDefaultUniformVariableId)
+    {
+        return TransformationState::Unchanged;
+    }
+
+    spirv::WriteAccessChain(blobOut, mHalf4PointerId, id, baseId, indexList);
+    mPointerIdAndTypeMap.insert({static_cast<uint32_t>(id), mHalf4TypeId});
+
+    return TransformationState::Transformed;
+}
+
+TransformationState SpirvCastMediumpVec4UniformToFP16Transformer::transformLoad(
+    spirv::IdResultType typeId,
+    spirv::IdResult id,
+    spirv::IdRef pointerId,
+    spirv::Blob *blobOut)
+{
+    // If there is no mediump or lowp vec4 uniforms, we don't need the transformation
+    if (!mIsMediumpOrLowpVec4UniformPresent.has_value())
+    {
+        mIsMediumpOrLowpVec4UniformPresent = std::make_optional(
+            mDefaultUniformMemberRelaxedPrecision.intersects(mDefaultUniformMemberVec4));
+    }
+    if (!mIsMediumpOrLowpVec4UniformPresent.value())
+    {
+        return TransformationState::Unchanged;
+    }
+    if (mPointerIdAndTypeMap.find(static_cast<uint32_t>(pointerId)) != mPointerIdAndTypeMap.end())
+    {
+        spirv::WriteLoad(blobOut, mPointerIdAndTypeMap[static_cast<uint32_t>(pointerId)], id,
+                         pointerId, nullptr);
+        mVariableIdAndTypeMap.insert({static_cast<uint32_t>(id), mHalf4TypeId});
+        return TransformationState::Transformed;
+    }
+    return TransformationState::Unchanged;
+}
+
+TransformationState SpirvCastMediumpVec4UniformToFP16Transformer::transformFAdd(
+    spirv::IdResultType typeId,
+    spirv::IdResult id,
+    spirv::IdRef operand1,
+    spirv::IdRef operand2,
+    spirv::Blob *blobOut)
+{
+    // If there is no mediump or lowp vec4 uniforms, we don't need the transformation
+    // If there is no mediump or lowp vec4 uniforms, we don't need the transformation
+    if (!mIsMediumpOrLowpVec4UniformPresent.has_value())
+    {
+        mIsMediumpOrLowpVec4UniformPresent = std::make_optional(
+            mDefaultUniformMemberRelaxedPrecision.intersects(mDefaultUniformMemberVec4));
+    }
+    if (!mIsMediumpOrLowpVec4UniformPresent.value())
+    {
+        return TransformationState::Unchanged;
+    }
+    // We only transform FAdd between (vec4 and half4)
+    if (typeId != ID::Vec4)
+    {
+        return TransformationState::Unchanged;
+    }
+
+    spirv::IdResult operand1Type =
+        mVariableIdAndTypeMap.find(static_cast<uint32_t>(operand1)) != mVariableIdAndTypeMap.end()
+            ? mVariableIdAndTypeMap[static_cast<uint32_t>(operand1)]
+            : typeId;
+
+    spirv::IdResult operand2Type =
+        mVariableIdAndTypeMap.find(static_cast<uint32_t>(operand2)) != mVariableIdAndTypeMap.end()
+            ? mVariableIdAndTypeMap[static_cast<uint32_t>(operand2)]
+            : typeId;
+
+    // If one of them is vec4 and the other is half4, convert the half4 to vec4
+    if (operand1Type != operand2Type)
+    {
+        if (operand1Type == mHalf4TypeId)
+        {
+            ASSERT(operand2Type == ID::Vec4);
+            spirv::IdRef convertedOperand1Id = SpirvTransformerBase::GetNewId(blobOut);
+            spirv::WriteFConvert(blobOut, ID::Vec4, convertedOperand1Id, operand1);
+            spirv::WriteFAdd(blobOut, ID::Vec4, id, convertedOperand1Id, operand2);
+            return TransformationState::Transformed;
+        }
+        if (operand2Type == mHalf4TypeId)
+        {
+            ASSERT(operand1Type == ID::Vec4);
+            spirv::IdRef convertedOperand2Id = SpirvTransformerBase::GetNewId(blobOut);
+            spirv::WriteFConvert(blobOut, ID::Vec4, convertedOperand2Id, operand2);
+            spirv::WriteFAdd(blobOut, ID::Vec4, id, operand1, convertedOperand2Id);
+            return TransformationState::Transformed;
+        }
+    }
+
+    // If both are half4 but the original typeId is vec4, change the typeId to half4
+    if (operand1Type == operand2Type && operand1Type != typeId)
+    {
+        spirv::WriteFAdd(blobOut, mHalf4TypeId, id, operand1, operand2);
+        return TransformationState::Transformed;
+    }
+
+    // In all other case, leave the instruction unchanged
+    return TransformationState::Unchanged;
+}
+
 // A SPIR-V transformer.  It walks the instructions and modifies them as necessary, for example to
 // assign bindings or locations.
 class SpirvTransformer final : public SpirvTransformerBase
@@ -3489,11 +3901,14 @@ class SpirvTransformer final : public SpirvTransformerBase
     TransformationState transformExtInstImport(const uint32_t *instruction);
     TransformationState transformExtInst(const uint32_t *instruction);
     TransformationState transformLoad(const uint32_t *instruction);
+    TransformationState transformFAdd(const uint32_t *instruction);
     TransformationState transformDecorate(const uint32_t *instruction);
     TransformationState transformMemberDecorate(const uint32_t *instruction);
     TransformationState transformName(const uint32_t *instruction);
     TransformationState transformMemberName(const uint32_t *instruction);
     TransformationState transformTypePointer(const uint32_t *instruction);
+    TransformationState transformTypeFloat(const uint32_t *instruction);
+    TransformationState transformTypeVector(const uint32_t *instruction);
     TransformationState transformTypeStruct(const uint32_t *instruction);
     TransformationState transformVariable(const uint32_t *instruction);
     TransformationState transformTypeImage(const uint32_t *instruction);
@@ -3523,6 +3938,7 @@ class SpirvTransformer final : public SpirvTransformerBase
     SpirvMultisampleTransformer mMultisampleTransformer;
     SpirvSecondaryOutputTransformer mSecondaryOutputTransformer;
     SpirvDepthStencilInputRemover mDepthStencilInputRemover;
+    SpirvCastMediumpVec4UniformToFP16Transformer mCastMediumpVec4UniformToFP16Transformer;
 };
 
 void SpirvTransformer::transform()
@@ -3672,6 +4088,9 @@ void SpirvTransformer::transformInstruction()
             case spv::OpLoad:
                 transformationState = transformLoad(instruction);
                 break;
+            case spv::OpFAdd:
+                transformationState = transformFAdd(instruction);
+                break;
             case spv::OpImageRead:
                 transformationState = transformImageRead(instruction);
                 break;
@@ -3710,6 +4129,12 @@ void SpirvTransformer::transformInstruction()
                 break;
             case spv::OpMemberDecorate:
                 transformationState = transformMemberDecorate(instruction);
+                break;
+            case spv::OpTypeFloat:
+                transformationState = transformTypeFloat(instruction);
+                break;
+            case spv::OpTypeVector:
+                transformationState = transformTypeVector(instruction);
                 break;
             case spv::OpTypeImage:
                 transformationState = transformTypeImage(instruction);
@@ -3850,6 +4275,10 @@ void SpirvTransformer::visitMemberDecorate(const uint32_t *instruction)
 
     mPerVertexTrimmer.visitMemberDecorate(typeId, member, decoration, valueList);
     mMultisampleTransformer.visitMemberDecorate(typeId, member, decoration);
+    if (mOptions.packLowAndMediumPrecisionVec4Uniform)
+    {
+        mCastMediumpVec4UniformToFP16Transformer.visitMemberDecorate(typeId, member, decoration);
+    }
 }
 
 void SpirvTransformer::visitTypeHelper(spirv::IdResult id, spirv::IdRef typeId)
@@ -3891,6 +4320,10 @@ void SpirvTransformer::visitTypePointer(const uint32_t *instruction)
     {
         mSecondaryOutputTransformer.visitTypePointer(id, typeId);
     }
+    if (mOptions.packLowAndMediumPrecisionVec4Uniform)
+    {
+        mCastMediumpVec4UniformToFP16Transformer.visitTypePointer(id, storageClass, typeId);
+    }
 }
 
 void SpirvTransformer::visitTypeStruct(const uint32_t *instruction)
@@ -3900,6 +4333,10 @@ void SpirvTransformer::visitTypeStruct(const uint32_t *instruction)
     ParseTypeStruct(instruction, &id, &memberList);
 
     mMultisampleTransformer.visitTypeStruct(id, memberList);
+    if (mOptions.packLowAndMediumPrecisionVec4Uniform)
+    {
+        mCastMediumpVec4UniformToFP16Transformer.visitTypeStruct(id, memberList);
+    }
 }
 
 void SpirvTransformer::visitVariable(const uint32_t *instruction)
@@ -3955,6 +4392,10 @@ void SpirvTransformer::visitVariable(const uint32_t *instruction)
     }
 
     mMultisampleTransformer.visitVariable(mOptions.shaderType, typeId, id, storageClass);
+    if (mOptions.packLowAndMediumPrecisionVec4Uniform)
+    {
+        mCastMediumpVec4UniformToFP16Transformer.visitVariable(typeId, id, storageClass);
+    }
 }
 
 bool SpirvTransformer::visitExtInst(const uint32_t *instruction)
@@ -4170,6 +4611,12 @@ TransformationState SpirvTransformer::transformCapability(const uint32_t *instru
         mNonSemanticInstructions, capability, mSpirvBlobOut);
     ASSERT(multiSampleTransformState == TransformationState::Unchanged);
 
+    if (mOptions.packLowAndMediumPrecisionVec4Uniform)
+    {
+        TransformationState castMediumVec4UniformToFP16TransformState =
+            mCastMediumpVec4UniformToFP16Transformer.transformCapability(capability, mSpirvBlobOut);
+        ASSERT(castMediumVec4UniformToFP16TransformState == TransformationState::Unchanged);
+    }
     return TransformationState::Unchanged;
 }
 
@@ -4248,12 +4695,52 @@ TransformationState SpirvTransformer::transformEntryPoint(const uint32_t *instru
     return TransformationState::Transformed;
 }
 
+TransformationState SpirvTransformer::transformTypeFloat(const uint32_t *instruction)
+{
+    spirv::IdResult id;
+    spirv::LiteralInteger width;
+    spv::FPEncoding floatingPointEncoding = spv::FPEncoding::FPEncodingMax;
+    spirv::ParseTypeFloat(instruction, &id, &width, &floatingPointEncoding);
+
+    if (mOptions.packLowAndMediumPrecisionVec4Uniform)
+    {
+        return mCastMediumpVec4UniformToFP16Transformer.transformTypeFloat(
+            id, width, &floatingPointEncoding, mSpirvBlobOut);
+    }
+
+    return TransformationState::Unchanged;
+}
+
+TransformationState SpirvTransformer::transformTypeVector(const uint32_t *instruction)
+{
+    spirv::IdResult id;
+    spirv::IdRef componentType;
+    spirv::LiteralInteger componentCount;
+    spirv::ParseTypeVector(instruction, &id, &componentType, &componentCount);
+
+    if (mOptions.packLowAndMediumPrecisionVec4Uniform)
+    {
+        return mCastMediumpVec4UniformToFP16Transformer.transformTypeVector(
+            id, componentType, componentCount, mSpirvBlobOut);
+    }
+
+    return TransformationState::Unchanged;
+}
+
 TransformationState SpirvTransformer::transformTypePointer(const uint32_t *instruction)
 {
     spirv::IdResult id;
     spv::StorageClass storageClass;
     spirv::IdRef typeId;
     spirv::ParseTypePointer(instruction, &id, &storageClass, &typeId);
+
+    if (mOptions.packLowAndMediumPrecisionVec4Uniform)
+    {
+        TransformationState transformResult =
+            mCastMediumpVec4UniformToFP16Transformer.transformTypePointer(id, storageClass, typeId,
+                                                                          mSpirvBlobOut);
+        ASSERT(transformResult == TransformationState::Unchanged);
+    }
 
     if (mInactiveVaryingRemover.transformTypePointer(id, storageClass, typeId, mSpirvBlobOut) ==
         TransformationState::Transformed)
@@ -4339,17 +4826,35 @@ TransformationState SpirvTransformer::transformExtInst(const uint32_t *instructi
 
 TransformationState SpirvTransformer::transformLoad(const uint32_t *instruction)
 {
-    if (!mOptions.removeDepthStencilInput)
+    if (!mOptions.removeDepthStencilInput && !mOptions.packLowAndMediumPrecisionVec4Uniform)
     {
         return TransformationState::Unchanged;
     }
-
     spirv::IdResultType typeId;
     spirv::IdResult id;
     spirv::IdRef pointerId;
     ParseLoad(instruction, &typeId, &id, &pointerId, nullptr);
-
+    if (mCastMediumpVec4UniformToFP16Transformer.transformLoad(
+            typeId, id, pointerId, mSpirvBlobOut) == TransformationState::Transformed)
+    {
+        return TransformationState::Transformed;
+    }
     return mDepthStencilInputRemover.transformLoad(typeId, id, pointerId, mSpirvBlobOut);
+}
+
+TransformationState SpirvTransformer::transformFAdd(const uint32_t *instruction)
+{
+    if (!mOptions.packLowAndMediumPrecisionVec4Uniform)
+    {
+        return TransformationState::Unchanged;
+    }
+    spirv::IdResultType typeId;
+    spirv::IdResult id;
+    spirv::IdRef operand1;
+    spirv::IdRef operand2;
+    ParseFAdd(instruction, &typeId, &id, &operand1, &operand2);
+    return mCastMediumpVec4UniformToFP16Transformer.transformFAdd(typeId, id, operand1, operand2,
+                                                                  mSpirvBlobOut);
 }
 
 TransformationState SpirvTransformer::transformTypeStruct(const uint32_t *instruction)
@@ -4357,6 +4862,13 @@ TransformationState SpirvTransformer::transformTypeStruct(const uint32_t *instru
     spirv::IdResult id;
     spirv::IdRefList memberList;
     ParseTypeStruct(instruction, &id, &memberList);
+
+    if (mOptions.packLowAndMediumPrecisionVec4Uniform &&
+        mCastMediumpVec4UniformToFP16Transformer.transformTypeStruct(
+            id, &memberList, mSpirvBlobOut) == TransformationState::Transformed)
+    {
+        return TransformationState::Transformed;
+    }
 
     if (mPerVertexTrimmer.transformTypeStruct(id, &memberList, mSpirvBlobOut) ==
         TransformationState::Transformed)
@@ -4468,6 +4980,13 @@ TransformationState SpirvTransformer::transformAccessChain(const uint32_t *instr
     if (info == nullptr)
     {
         return TransformationState::Unchanged;
+    }
+
+    if (mOptions.packLowAndMediumPrecisionVec4Uniform &&
+        mCastMediumpVec4UniformToFP16Transformer.transformAccessChain(
+            typeId, id, baseId, indexList, mSpirvBlobOut) == TransformationState::Transformed)
+    {
+        return TransformationState::Transformed;
     }
 
     if (mOptions.shaderType == gl::ShaderType::Fragment)
@@ -5639,6 +6158,8 @@ angle::Result SpvTransformSpirvCode(const SpvTransformOptions &options,
         return angle::Result::Continue;
     }
 
+    // spirv::Print(initialSpirvBlob);
+
     const bool hasAliasingAttributes =
         options.shaderType == gl::ShaderType::Vertex && variableInfoMap.hasAliasingAttributes();
 
@@ -5658,6 +6179,36 @@ angle::Result SpvTransformSpirvCode(const SpvTransformOptions &options,
     }
 
     spirvBlobOut->shrink_to_fit();
+
+    // static int n = 0;
+    // {
+    //     char buf[256];
+    //     sprintf(buf, "/sdcard/c%d.spv", n);
+    //     FILE *f = fopen(buf, "wb");
+    //     fwrite(spirvBlobOut->data(), sizeof((*spirvBlobOut)[0]), spirvBlobOut->size(), f);
+    //     fclose(f);
+    // }
+    // auto crc = crc32_z(0u, (const uint8_t *)spirvBlobOut->data(),
+    //                    sizeof((*spirvBlobOut)[0]) * spirvBlobOut->size());
+    // printf("qwe %d crc32_z 0x%x\n", n, (int)crc);
+    // // spirv::Print(*spirvBlobOut);
+    // if (crc == 0x11406887)
+    // {
+    //     FILE *f = fopen("/sdcard/c1mod.spv", "rb");
+    //     fseek(f, 0L, SEEK_END);
+    //     auto sz = ftell(f);
+    //     fseek(f, 0L, SEEK_SET);
+    //     spirvBlobOut->resize(sz / sizeof((*spirvBlobOut)[0]));
+    //     memset(spirvBlobOut->data(), 0, sizeof((*spirvBlobOut)[0]) * spirvBlobOut->size());
+    //     spirvBlobOut->shrink_to_fit();
+    //     fread(spirvBlobOut->data(), sizeof((*spirvBlobOut)[0]), sz / sizeof((*spirvBlobOut)[0]),
+    //     f); fclose(f); printf("qwe spv replaced %d\n", n);
+    // }
+    // n++;
+    // if (options.shaderType == gl::ShaderType::Fragment)
+    // {
+    //     spirv::Print(*spirvBlobOut);
+    // }
 
     if (options.validate)
     {
