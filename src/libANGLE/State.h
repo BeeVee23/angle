@@ -1680,14 +1680,16 @@ ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
            (!mDirtyObjects.test(state::DIRTY_OBJECT_DRAW_ATTACHMENTS) &&
             !mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
 
-    const state::DirtyObjects &dirtyObjects = mDirtyObjects & bitset;
-
-    for (size_t dirtyObject : dirtyObjects)
+    for (size_t dirtyObject : bitset)
     {
-        ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+        // We allow dirtyObjectHandler() to invalidate any later bits - check possible updated mask.
+        if (mDirtyObjects.test(dirtyObject))
+        {
+            ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
+            // Explicitly allow dirtyObject invalidation during the above call.
+            mDirtyObjects.reset(dirtyObject);
+        }
     }
-
-    mDirtyObjects &= ~dirtyObjects;
 
     return angle::Result::Continue;
 }
