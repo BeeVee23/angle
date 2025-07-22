@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07e1508_0d636b2a",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-07-22T21:35:45Z",
+      "side": 1,
+      "message": "Question for reviewers: should I even have the `handleScalarConstructors` boolean param or should I just do this swizzle/cast for all backends that use this?",
+      "range": {
+        "startLine": 1297,
+        "startChar": 53,
+        "endLine": 1299,
+        "endChar": 88
+      },
+      "revId": "cc7b102e2af2513adb00677813d5caa7476b22d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
