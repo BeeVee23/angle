@@ -1502,6 +1502,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo packLowpAndMediumpVec4Uniforms = {
+        "packLowpAndMediumpVec4Uniforms",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
 };
 
 inline FeaturesVk::FeaturesVk()  = default;
