@@ -124,6 +124,24 @@
       "parentUuid": "1060a23a_5519ca83",
       "revId": "ee7fd379ecb1a54f62664e1d0ba517b6e2684d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0062d1b8_f20fd17d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-22T14:50:03Z",
+      "side": 1,
+      "message": "WebGPU tests are a bit flaky, please ignore those. A skip for WebGPU would be necessary only if the test that is added by the CL itself fails.",
+      "parentUuid": "ed2d71ed_9106304a",
+      "revId": "ee7fd379ecb1a54f62664e1d0ba517b6e2684d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
