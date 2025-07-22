@@ -1219,6 +1219,13 @@ template void SetUniform<GLfloat>(const gl::ProgramExecutable *executable,
                                   GLenum entryPointType,
                                   DefaultUniformBlockMap *defaultUniformBlocks,
                                   gl::ShaderBitSet *defaultUniformBlocksDirty);
+template void SetUniform<GLshort>(const gl::ProgramExecutable *executable,
+                                  GLint location,
+                                  GLsizei count,
+                                  const GLshort *v,
+                                  GLenum entryPointType,
+                                  DefaultUniformBlockMap *defaultUniformBlocks,
+                                  gl::ShaderBitSet *defaultUniformBlocksDirty);
 
 template <int cols, int rows>
 void SetUniformMatrixfv(const gl::ProgramExecutable *executable,

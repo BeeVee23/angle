@@ -1285,7 +1285,8 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
     CollectVariables(root, &mAttributes, &mOutputVariables, &mUniforms, &mInputVaryings,
                      &mOutputVaryings, &mSharedVariables, &mUniformBlocks, &mShaderStorageBlocks,
                      mResources.HashFunction, &mSymbolTable, mShaderType, mExtensionBehavior,
-                     mResources, mTessControlShaderOutputVertices);
+                     mResources, mTessControlShaderOutputVertices,
+                     compileOptions.packLowAndMediumPrecisionVec4Uniform);
     collectInterfaceBlocks();
     mVariablesCollected = true;
     if (compileOptions.useUnusedStandardSharedBlocks)

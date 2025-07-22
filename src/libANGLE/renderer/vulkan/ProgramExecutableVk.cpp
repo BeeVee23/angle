@@ -43,6 +43,8 @@ bool ValidateTransformedSpirV(vk::ErrorContext *context,
         options.isTransformFeedbackStage = options.isLastPreFragmentStage;
         options.useSpirvVaryingPrecisionFixer =
             context->getFeatures().varyingsRequireMatchingPrecisionInSpirv.enabled;
+        options.packLowAndMediumPrecisionVec4Uniform =
+            context->getFeatures().packLowpAndMediumpVec4Uniforms.enabled;
 
         angle::spirv::Blob transformed;
         if (SpvTransformSpirvCode(options, variableInfoMap, spirvBlobs[shaderType], &transformed) !=
@@ -629,6 +631,8 @@ angle::Result ProgramInfo::initProgram(vk::ErrorContext *context,
 
     options.useSpirvVaryingPrecisionFixer =
         context->getFeatures().varyingsRequireMatchingPrecisionInSpirv.enabled;
+    options.packLowAndMediumPrecisionVec4Uniform =
+        context->getFeatures().packLowpAndMediumpVec4Uniforms.enabled;
 
     ANGLE_TRY(
         SpvTransformSpirvCode(options, variableInfoMap, originalSpirvBlob, &transformedSpirvBlob));
@@ -2515,8 +2519,22 @@ void ProgramExecutableVk::setUniform3fv(GLint location, GLsizei count, const GLf
 
 void ProgramExecutableVk::setUniform4fv(GLint location, GLsizei count, const GLfloat *v)
 {
+    // const gl::VariableLocation &locationInfo = mExecutable->getUniformLocations()[location];
+    // const gl::LinkedUniform &linkedUniform   = mExecutable->getUniforms()[locationInfo.index];
+    // if (linkedUniform.isPackedVec4Uniform())
+    // {
+    //     GLshort lowpv[4] = {static_cast<GLshort>(gl::float32ToFloat16(v[0])),
+    //                         static_cast<GLshort>(gl::float32ToFloat16(v[1])),
+    //                         static_cast<GLshort>(gl::float32ToFloat16(v[2])),
+    //                         static_cast<GLshort>(gl::float32ToFloat16(v[3]))};
+    //     SetUniform(mExecutable, location, count, lowpv, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
+    //                &mDefaultUniformBlocksDirty);
+    // }
+    // else
+    // {
     SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
                &mDefaultUniformBlocksDirty);
+    //}
 }
 
 void ProgramExecutableVk::setUniform1iv(GLint location, GLsizei count, const GLint *v)
