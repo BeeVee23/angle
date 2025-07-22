@@ -165,6 +165,30 @@
       },
       "revId": "c2e144a200f472bc572b1db8dc292c655cbc804d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55463f80_3f1f1fba",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-07-22T18:23:35Z",
+      "side": 1,
+      "message": "Discussed offline and went back to the PS10 version, with an additional overall `LimitToInt()`.",
+      "parentUuid": "3fc6feaf_d597a3ae",
+      "range": {
+        "startLine": 778,
+        "startChar": 0,
+        "endLine": 778,
+        "endChar": 86
+      },
+      "revId": "c2e144a200f472bc572b1db8dc292c655cbc804d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
