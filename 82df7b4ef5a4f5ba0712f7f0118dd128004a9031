@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7087ccf_e3aae370",
+        "filename": "BUILD.gn",
+        "patchSetId": 26
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-07-22T17:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5e680b_fe4e549c",
+      "range": {
+        "startLine": 589,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 38
+      },
+      "revId": "82df7b4ef5a4f5ba0712f7f0118dd128004a9031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d330a5_4304ec1a",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-22T15:27:22Z",
       "side": 1,
       "message": "This could use a comment.  Why does nullptr address mean it is resident?  The code suggests the opposite.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 74
+      },
+      "revId": "82df7b4ef5a4f5ba0712f7f0118dd128004a9031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "429a823f_d306a6e1",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-07-22T17:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d330a5_4304ec1a",
       "range": {
         "startLine": 71,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd7fad4_08193e18",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-07-22T17:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8524fdda_9f6a6926",
+      "range": {
+        "startLine": 95,
+        "startChar": 39,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "82df7b4ef5a4f5ba0712f7f0118dd128004a9031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c2f3853_f1e0a3dc",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-07-22T15:27:22Z",
       "side": 1,
       "message": "Man this is confusing, and I know we talked about it.  Might help to have a `setBlockResident` and `setBlockNonResident` function so we can contrast and understand.",
+      "range": {
+        "startLine": 127,
+        "startChar": 69,
+        "endLine": 127,
+        "endChar": 94
+      },
+      "revId": "82df7b4ef5a4f5ba0712f7f0118dd128004a9031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8629a3ef_a927d896",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-07-22T17:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c2f3853_f1e0a3dc",
       "range": {
         "startLine": 127,
         "startChar": 69,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "190f9179_73d1d6a3",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-07-22T17:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6216dc_9792456e",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 56
+      },
+      "revId": "82df7b4ef5a4f5ba0712f7f0118dd128004a9031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "457b55ee_30336a20",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-07-22T15:27:22Z",
       "side": 1,
       "message": "micro nit: `0xFFFFFFFF`",
+      "range": {
+        "startLine": 27,
+        "startChar": 39,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "82df7b4ef5a4f5ba0712f7f0118dd128004a9031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674fa9f0_d57752cc",
+        "filename": "src/common/frame_capture_binary_data.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-07-22T17:53:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "457b55ee_30336a20",
       "range": {
         "startLine": 27,
         "startChar": 39,
