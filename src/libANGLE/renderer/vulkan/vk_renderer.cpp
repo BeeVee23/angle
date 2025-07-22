@@ -6217,6 +6217,10 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsAstcDecodeModeRgb9e5,
                             mPhysicalDeviceAstcDecodeFeatures.decodeModeSharedExponent == VK_TRUE &&
                                 mFeatures.supportsAstcDecodeMode.enabled);
+
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, packLowpAndMediumpVec4Uniforms,
+        m16BitStorageFeatures.uniformAndStorageBuffer16BitAccess == VK_TRUE && true);
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
