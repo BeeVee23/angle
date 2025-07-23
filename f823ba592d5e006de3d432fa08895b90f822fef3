@@ -52,6 +52,24 @@
       "parentUuid": "04f19707_774e17ef",
       "revId": "f823ba592d5e006de3d432fa08895b90f822fef3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eec1715_1d0a5cf3",
+        "filename": "src/libANGLE/renderer/gl/DisplayGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-07-23T16:29:50Z",
+      "side": 1,
+      "message": "I re-enabled it everywhere. I dug up the ChromeOS bug it was broken on and figured out the issue. Turns out we disable the null compiler backend only in official builds.",
+      "parentUuid": "a5632761_fd12f8bf",
+      "revId": "f823ba592d5e006de3d432fa08895b90f822fef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
