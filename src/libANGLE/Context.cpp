@@ -10382,6 +10382,7 @@ void StateCache::updateValidDrawModes(Context *context)
     if (mCachedTransformFeedbackActiveUnpaused)
     {
         TransformFeedback *curTransformFeedback = state.getCurrentTransformFeedback();
+        mCachedValidDrawModes.fill(false);
 
         // ES Spec 3.0 validation text:
         // When transform feedback is active and not paused, all geometric primitives generated must
@@ -10395,10 +10396,45 @@ void StateCache::updateValidDrawModes(Context *context)
             !context->getExtensions().tessellationShaderAny() &&
             context->getClientVersion() < ES_3_2)
         {
-            mCachedValidDrawModes.fill(false);
             mCachedValidDrawModes[curTransformFeedback->getPrimitiveMode()] = true;
-            return;
         }
+        else
+        {
+            // From: EXT_geometry_shader
+            //
+            // Transform Feedback  Allowed render primitive
+            // <primitiveMode>     <modes>
+            // -------------------+----------------------------------------
+            // POINTS             | POINTS
+            // LINES              | LINES, LINE_LOOP, LINE_STRIP
+            // TRIANGLES          | TRIANGLES, TRIANGLE_STRIP, TRIANGLE_FAN
+            // ------------------------------------------------------------
+            // Table 12.1gs: Legal combinations of the transform feedback
+            // primitive mode, as passed to BeginTransformFeedback, and the
+            // current primitive mode.
+            switch (curTransformFeedback->getPrimitiveMode())
+            {
+                case PrimitiveMode::Points:
+                case PrimitiveMode::Patches:
+                    // Points and patches are their own compatibility class.
+                    mCachedValidDrawModes[curTransformFeedback->getPrimitiveMode()] = true;
+                    break;
+                case PrimitiveMode::Lines:
+                    mCachedValidDrawModes[PrimitiveMode::Lines]     = true;
+                    mCachedValidDrawModes[PrimitiveMode::LineStrip] = true;
+                    mCachedValidDrawModes[PrimitiveMode::LineLoop]  = true;
+                    break;
+                case PrimitiveMode::Triangles:
+                    mCachedValidDrawModes[PrimitiveMode::Triangles]     = true;
+                    mCachedValidDrawModes[PrimitiveMode::TriangleFan]   = true;
+                    mCachedValidDrawModes[PrimitiveMode::TriangleStrip] = true;
+                    break;
+                default:
+                    // Invalid transform feedback mode
+                    ASSERT(false);
+            }
+        }
+        return;
     }
 
     if (!programExecutable || !programExecutable->hasLinkedShaderStage(ShaderType::Geometry))
