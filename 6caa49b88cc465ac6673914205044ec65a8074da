@@ -16,6 +16,23 @@
       "message": "LTS Sheriff LGTM, please get LTS back merge approval on the bug before submitting.",
       "revId": "6caa49b88cc465ac6673914205044ec65a8074da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a76667c_6327561b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357502
+      },
+      "writtenOn": "2025-07-23T12:32:15Z",
+      "side": 1,
+      "message": "lgtm, thanks.",
+      "revId": "6caa49b88cc465ac6673914205044ec65a8074da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
