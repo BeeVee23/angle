@@ -34,6 +34,24 @@
       "parentUuid": "a46c82f4_b69fc15f",
       "revId": "bbfb5866b94f0b50c5dfb965dd36868be494313a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d721ac_17d19590",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-23T14:55:52Z",
+      "side": 1,
+      "message": "This test passes after https://chromium-review.googlesource.com/c/angle/angle/+/6780744",
+      "parentUuid": "d8dd1ece_9ae118bb",
+      "revId": "bbfb5866b94f0b50c5dfb965dd36868be494313a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
