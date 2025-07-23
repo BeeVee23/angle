@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ab5095_1968acaa",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-23T02:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25628ad9_a1130318",
+      "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70748fac_1a083f59",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd5840c_2e6b4cc1",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-23T02:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70748fac_1a083f59",
+      "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bf05d20_3c531367",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-07-22T16:20:06Z",
       "side": 1,
       "message": "... or this",
+      "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6ca3d7_a0493edf",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-23T02:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bf05d20_3c531367",
       "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b51524a0_b683afec",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-23T02:38:43Z",
+      "side": 1,
+      "message": "thanks for your help. So I need to delete what i modified in angle_end2end_tests_expectations.txt?",
+      "parentUuid": "a6c538bc_1bec7b98",
+      "range": {
+        "startLine": 1445,
+        "startChar": 0,
+        "endLine": 1446,
+        "endChar": 67
+      },
+      "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e566d909_5fcba29a",
         "filename": "src/tests/gl_tests/LineLoopTest.cpp",
         "patchSetId": 11
@@ -88,6 +166,30 @@
       "writtenOn": "2025-07-22T16:20:06Z",
       "side": 1,
       "message": "... or these\n\n```suggestion\n    }\n```",
+      "range": {
+        "startLine": 1451,
+        "startChar": 0,
+        "endLine": 1455,
+        "endChar": 42
+      },
+      "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598dfee4_40cbe3d0",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-23T02:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e566d909_5fcba29a",
       "range": {
         "startLine": 1451,
         "startChar": 0,
