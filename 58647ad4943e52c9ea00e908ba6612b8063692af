@@ -22,6 +22,29 @@
       },
       "revId": "58647ad4943e52c9ea00e908ba6612b8063692af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302e3ace_33c4e941",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7688,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-23T21:53:37Z",
+      "side": 1,
+      "message": "I think this needs to move to `ContextVk::submitCommands()`",
+      "range": {
+        "startLine": 7688,
+        "startChar": 0,
+        "endLine": 7688,
+        "endChar": 40
+      },
+      "revId": "58647ad4943e52c9ea00e908ba6612b8063692af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
