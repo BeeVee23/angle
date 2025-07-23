@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46c82f4_b69fc15f",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-23T13:34:28Z",
+      "side": 1,
+      "message": "This is now failing, and it\u0027s coming from this validation:\n\n```\nbool ValidateDrawArraysIndirect(const Context *context,\n                                angle::EntryPoint entryPoint,\n                                PrimitiveMode mode,\n                                const void *indirect)\n{\n    ...\n            if (!ValidateTransformFeedbackPrimitiveMode(\n                    context, entryPoint, curTransformFeedback-\u003egetPrimitiveMode(), mode))\n            {\n                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidDrawModeTransformFeedback);\n                return false;\n            }\n```\n\nIn particular, this check inside `ValidateTransformFeedbackPrimitiveMode`:\n\n```\n    if ((!context-\u003egetExtensions().geometryShaderAny() ||\n         !context-\u003egetExtensions().tessellationShaderAny()) \u0026\u0026\n        context-\u003egetClientVersion() \u003c ES_3_2)\n    {\n        // It is an invalid operation to call DrawArrays or DrawArraysInstanced with a draw mode\n        // that does not match the current transform feedback object\u0027s draw mode (if transform\n        // feedback is active), (3.0.2, section 2.14, pg 86)\n        return transformFeedbackPrimitiveMode \u003d\u003d renderPrimitiveMode;\n    }\n```\n\nFor the GL backend (on Linux/AMD), I see client version is 3.1, geometry shader is supported, but tessellation shader is not supported.\n\nMaybe that condition is wrong, it\u0027s suspicious that having one of geometry and tessellation shaders is not sufficient but having both is somehow different. If I change the condition to `!geometry \u0026\u0026 !tessellation \u0026\u0026 version \u003c 3.1`, the test passes.",
+      "revId": "bbfb5866b94f0b50c5dfb965dd36868be494313a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
