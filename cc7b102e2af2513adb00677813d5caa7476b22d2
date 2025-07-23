@@ -46,6 +46,29 @@
       },
       "revId": "cc7b102e2af2513adb00677813d5caa7476b22d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71345704_ded83840",
+        "filename": "src/compiler/translator/tree_ops/ScalarizeVecAndMatConstructorArgs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-07-23T18:58:38Z",
+      "side": 1,
+      "message": "You\u0027ll need to add the new bool to this function as well to make some platforms happy.",
+      "range": {
+        "startLine": 471,
+        "startChar": 39,
+        "endLine": 473,
+        "endChar": 64
+      },
+      "revId": "cc7b102e2af2513adb00677813d5caa7476b22d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
