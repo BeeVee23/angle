@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edcfb01c_632ad3e9",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3593,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-07-23T07:33:01Z",
+      "side": 1,
+      "message": "Hi, could you help look at the failure in mac-angle-chromium-try? My patch shouldn\u0027t affect GLES rendering.",
+      "parentUuid": "e6bccf8e_b4cf43a1",
+      "revId": "34cede4ed8be92d92e18d373515667bac773dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2673bb0_918510fd",
