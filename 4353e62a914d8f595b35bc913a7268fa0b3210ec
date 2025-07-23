@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "447bf167_e06f2c59",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 6330,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-23T08:26:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11468850_62e143b5",
+      "revId": "4353e62a914d8f595b35bc913a7268fa0b3210ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f88152f9_216f72ef",
@@ -207,6 +225,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22cbf8f_d5741a9e",
+        "filename": "src/libANGLE/State.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-23T08:26:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d05029d1_b2c812c3",
+      "range": {
+        "startLine": 750,
+        "startChar": 43,
+        "endLine": 750,
+        "endChar": 75
+      },
+      "revId": "4353e62a914d8f595b35bc913a7268fa0b3210ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a63bdd70_b1fa73c9",
@@ -220,6 +262,30 @@
       "writtenOn": "2025-07-21T09:25:09Z",
       "side": 1,
       "message": "Please remove these as the corresponding extensions are not implemented in the GL backend anyway. This applies to all non-Vulkan backends.",
+      "range": {
+        "startLine": 2509,
+        "startChar": 0,
+        "endLine": 2514,
+        "endChar": 34
+      },
+      "revId": "4353e62a914d8f595b35bc913a7268fa0b3210ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08278e89_bdd44277",
+        "filename": "src/libANGLE/renderer/gl/StateManagerGL.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-23T08:26:32Z",
+      "side": 1,
+      "message": "Try to remove it but cause many crash at UNREACHABLE() in CTS test, add it again, extendedDirtyBit may loop all dirty bit.\n                for (size_t extendedDirtyBit : glAndLocalExtendedDirtyBits)\n                {\n                    switch (extendedDirtyBit)\n                    {\n                        ......\n                        default:\n                            UNREACHABLE();",
+      "parentUuid": "a63bdd70_b1fa73c9",
       "range": {
         "startLine": 2509,
         "startChar": 0,
@@ -348,6 +414,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a55bf5_4e4f1ff5",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-23T08:26:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c0feea_bf96b818",
+      "revId": "4353e62a914d8f595b35bc913a7268fa0b3210ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65baff69_3bbdea01",
@@ -415,6 +499,24 @@
       "side": 1,
       "message": "Add this and QCOM commands to `scripts/entry_point_packed_gl_enums.json`.",
       "parentUuid": "fd7a9847_d65f762d",
+      "revId": "4353e62a914d8f595b35bc913a7268fa0b3210ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2293f19b_a5bfa378",
+        "filename": "src/libANGLE/validationESEXT.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-23T08:26:32Z",
+      "side": 1,
+      "message": "Done, Thanks! @Alexey Knyazev and @Geoff Lang",
+      "parentUuid": "37159c00_9a171167",
       "revId": "4353e62a914d8f595b35bc913a7268fa0b3210ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
