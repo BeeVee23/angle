@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3a239b_8bb84e35",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-23T03:15:34Z",
+      "side": 1,
+      "message": "yeah, this could be unnecessary",
+      "parentUuid": "b8a9dc91_9c73fa32",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 84
+      },
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "755070d0_55b46275",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-07-21T19:44:06Z",
       "side": 1,
       "message": "Use `vk::DeviceScoped\u003cvk::ImageView\u003e` so the view is cleaned up in case the `ANGLE_TRY`s fail. See `destView` in `UtilsVk::clearTexture` for an example.",
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d369a46e_6b169552",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-23T03:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "755070d0_55b46275",
       "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bfebbe1_024b1633",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-23T03:15:34Z",
+      "side": 1,
+      "message": "apparently that is a bit more complicated due to blit / resolve shader needing much more flexibility than this yuv usecase\n\nit is on my list for Q4",
+      "parentUuid": "be41f561_9e0170e1",
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e292c199_f34ce293",
@@ -88,6 +148,30 @@
       "writtenOn": "2025-07-21T19:44:06Z",
       "side": 1,
       "message": "Tiny refactoring nit:\n\n```suggestion\n        const VkImageUsageFlags allowedUsage \u003d\n            VK_IMAGE_USAGE_SAMPLED_BIT | (externalRenderTargetSupported\n                ? VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT : 0);\n```",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 45
+      },
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f01c95_0f3801b8",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-23T03:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e292c199_f34ce293",
       "range": {
         "startLine": 359,
         "startChar": 0,
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff27b5b_a809a873",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-23T03:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa1bfd78_5ea36b4b",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 22
+      },
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "813e882c_56dfab7a",
@@ -140,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e0e7c62_138c1796",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7554,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-23T03:15:34Z",
+      "side": 1,
+      "message": "yes, to support readpixel",
+      "parentUuid": "813e882c_56dfab7a",
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f6e7dba_b9d5e200",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 5
@@ -151,6 +277,24 @@
       "writtenOn": "2025-07-21T19:44:06Z",
       "side": 1,
       "message": "Ref: You shouldn\u0027t need this. `CommandBufferAccess` is for outside render pass commands.",
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6594f7_d2a66460",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4107,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-23T03:15:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0f6e7dba_b9d5e200",
       "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
