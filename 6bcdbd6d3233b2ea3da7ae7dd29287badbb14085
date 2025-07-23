@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e0461e_117e76f8",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-23T22:52:30Z",
+      "side": 1,
+      "message": "nit: If we always allocate `MAX_VERTEX_ATTRIB_BINDINGS + 1` elements here, should we use an `array` instead?",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "6bcdbd6d3233b2ea3da7ae7dd29287badbb14085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
