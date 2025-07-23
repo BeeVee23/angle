@@ -690,16 +690,19 @@ void VertexArray::onBind(const Context *context)
             continue;
         }
 
-        const VertexBinding &binding = mState.mVertexBindings[bindingIndex];
-        updateCachedMappedArrayBuffersBinding(binding, bufferGL);
-
         if (mBufferAccessValidationEnabled)
         {
-            for (size_t boundAttribute :
-                 mState.mVertexBindings[bindingIndex].getBoundAttributesMask())
+            const VertexBinding &binding = mState.mVertexBindings[bindingIndex];
+            updateCachedMappedArrayBuffersBinding(binding, bufferGL);
+
+            if (mBufferAccessValidationEnabled)
             {
-                mState.mVertexAttributes[boundAttribute].updateCachedElementLimit(
-                    mState.mVertexBindings[bindingIndex], bufferGL);
+                for (size_t boundAttribute :
+                     mState.mVertexBindings[bindingIndex].getBoundAttributesMask())
+                {
+                    mState.mVertexAttributes[boundAttribute].updateCachedElementLimit(
+                        mState.mVertexBindings[bindingIndex], getVertexArrayBuffer(bindingIndex));
+                }
             }
         }
 
