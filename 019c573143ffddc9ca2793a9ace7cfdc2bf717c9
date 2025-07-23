@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ae1231_44dd557f",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-07-23T18:55:36Z",
+      "side": 1,
+      "message": "Is it possible to put a new `TInfoSinkBase` on the stack and pass that to OutputTree? (and in the previous case)",
+      "range": {
+        "startLine": 2549,
+        "startChar": 7,
+        "endLine": 2551,
+        "endChar": 48
+      },
+      "revId": "019c573143ffddc9ca2793a9ace7cfdc2bf717c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
