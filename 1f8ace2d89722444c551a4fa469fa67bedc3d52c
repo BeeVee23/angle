@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450a72f3_88dda76b",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-23T23:00:56Z",
+      "side": 1,
+      "message": "nit: Extra `{...}` scope?",
+      "range": {
+        "startLine": 752,
+        "startChar": 4,
+        "endLine": 752,
+        "endChar": 8
+      },
+      "revId": "1f8ace2d89722444c551a4fa469fa67bedc3d52c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
