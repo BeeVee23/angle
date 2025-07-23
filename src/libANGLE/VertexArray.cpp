@@ -24,17 +24,12 @@ VertexArrayState::VertexArrayState(VertexArrayID vertexArrayID,
     : mId(vertexArrayID)
 {
     ASSERT(maxAttribs <= maxAttribBindings);
-    mMaxVertexAttribBindings = maxAttribs;
 
     for (size_t i = 0; i < maxAttribs; i++)
     {
         mVertexAttributes.emplace_back(static_cast<GLuint>(i));
         mVertexBindings.emplace_back(static_cast<GLuint>(i));
     }
-
-    // mVertexBindings[kElementArrayBufferIndex] is used to track element buffer
-    ASSERT(maxAttribs <= kElementArrayBufferIndex);
-    mVertexBindings.resize(kElementArrayBufferIndex + 1);
 
     // Initially all attributes start as "client" with no buffer bound.
     mClientMemoryAttribsMask.set();
@@ -49,7 +44,7 @@ bool VertexArrayState::hasEnabledNullPointerClientArray() const
 
 AttributesMask VertexArrayState::getBindingToAttributesMask(GLuint bindingIndex) const
 {
-    ASSERT(bindingIndex < mMaxVertexAttribBindings);
+    ASSERT(bindingIndex < mVertexBindings.size());
     return mVertexBindings[bindingIndex].getBoundAttributesMask();
 }
 
@@ -59,7 +54,7 @@ void VertexArrayState::setAttribBindingAndBuffer(const Context *context,
                                                  GLuint newBindingIndex,
                                                  const Buffer *newBindingBuffer)
 {
-    ASSERT(attribIndex < mVertexAttributes.size() && newBindingIndex < mMaxVertexAttribBindings);
+    ASSERT(attribIndex < mVertexAttributes.size() && newBindingIndex < mVertexBindings.size());
 
     VertexAttribute &attrib = mVertexAttributes[attribIndex];
 
@@ -691,7 +686,6 @@ void VertexArray::onBind(const Context *context)
         ASSERT(bufferGL != nullptr);
 
         bufferGL->addVertexArrayBinding(context, bindingIndex);
-        updateCachedMappedArrayBuffersBinding(binding, bufferGL);
 
         if (bindingIndex != kElementArrayBufferIndex)
         {
