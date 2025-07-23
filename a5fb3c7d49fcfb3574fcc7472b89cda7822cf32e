@@ -155,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef5381fb_5ad12ea3",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-23T03:22:55Z",
+      "side": 1,
+      "message": "Yes, the test should pass now.",
+      "parentUuid": "b51524a0_b683afec",
+      "range": {
+        "startLine": 1445,
+        "startChar": 0,
+        "endLine": 1446,
+        "endChar": 67
+      },
+      "revId": "a5fb3c7d49fcfb3574fcc7472b89cda7822cf32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e566d909_5fcba29a",
         "filename": "src/tests/gl_tests/LineLoopTest.cpp",
         "patchSetId": 11
