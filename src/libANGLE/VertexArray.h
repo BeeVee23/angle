@@ -42,7 +42,7 @@ class VertexArrayState final : angle::NonCopyable
     const std::string &getLabel() const { return mLabel; }
 
     size_t getMaxAttribs() const { return mVertexAttributes.size(); }
-    size_t getMaxBindings() const { return mMaxVertexAttribBindings; }
+    size_t getMaxBindings() const { return mVertexBindings.size(); }
     const AttributesMask &getEnabledAttributesMask() const { return mEnabledAttributesMask; }
     const std::vector<VertexAttribute> &getVertexAttributes() const { return mVertexAttributes; }
     const VertexAttribute &getVertexAttribute(size_t attribIndex) const
@@ -96,7 +96,7 @@ class VertexArrayState final : angle::NonCopyable
     // mMaxVertexAttribBindings is the max size of vertex attributes. element buffer is stored in
     // mVertexBindings[kElementArrayBufferIndex].
     std::vector<VertexBinding> mVertexBindings;
-    size_t mMaxVertexAttribBindings;
+
     AttributesMask mEnabledAttributesMask;
     ComponentTypeMask mVertexAttributesTypeMask;
     AttributesMask mLastSyncedEnabledAttributesMask;
