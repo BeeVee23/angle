@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9995cde8_358dc594",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-23T14:22:45Z",
+      "side": 1,
+      "message": "Presubmit is pretty strict. FWIW, if you use `git cl upload` in an ANGLE repo, it would have caught these locally.\n\n```suggestion\nBug: chromium:421988996\nChange-Id: I4008229b3031734dd2dc991026cdebe0894c352c\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "55611f69e84dbc3b7b7da10a2e2fe30c0e3980d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
