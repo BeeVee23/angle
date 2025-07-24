@@ -102,7 +102,7 @@ bool OutputUniformWrapperStructsAndConversions(
     auto generate16AlignedWrapperStruct = [&output](const TType &type) {
         output << "struct " << MakeUniformWrapperStructName(&type) << "\n{\n";
         output << "  @align(16) " << kWrappedStructFieldName << " : ";
-        WriteWgslType(output, type, {});
+        WriteWgslType(output, type, {WgslAddressSpace::Uniform});
         output << "\n};\n";
     };
 
@@ -150,7 +150,19 @@ bool OutputUniformWrapperStructsAndConversions(
         WriteWgslType(output, type, {WgslAddressSpace::NonUniform});
         output << ";\n";
         output << "  for (var i : u32 = 0; i < " << type.getOutermostArraySize() << "; i++) {;\n";
-        output << "    retVal[i] = wrappedArr[i]." << kWrappedStructFieldName << ";\n";
+        output << "    retVal[i] = ";
+        if (type.getBasicType() == EbtBool)
+        {
+            // Bools are represented by u32s in the uniform address space, and so the u32s need to
+            // be casted.
+            output << "bool(";
+        }
+        output << "wrappedArr[i]." << kWrappedStructFieldName;
+        if (type.getBasicType() == EbtBool)
+        {
+            output << ")";
+        }
+        output << ";\n";
         output << "  }\n";
         output << "  return retVal;\n";
         output << "}\n";
