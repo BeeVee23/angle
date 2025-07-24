@@ -396,6 +396,8 @@ class CLCommandQueueVk : public CLCommandQueueImpl
 
     angle::Result insertBarrier();
     angle::Result addMemoryDependencies(cl::Memory *clMem);
+    cl_queue_priority_khr getPriority(const cl::CommandQueue &commandQueue);
+    egl::ContextPriority convertClToEglPriority(cl_queue_priority_khr priority);
 
     angle::Result submitEmptyCommand();
 
