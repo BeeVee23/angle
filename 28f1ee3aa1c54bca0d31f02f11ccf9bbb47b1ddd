@@ -300,6 +300,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b195504a_355585f2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7554,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-24T16:34:07Z",
+      "side": 1,
+      "message": "confirmed with internal CI on our platform that we dont need these transfer usages",
+      "parentUuid": "1eb12704_7647388f",
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f6e7dba_b9d5e200",
