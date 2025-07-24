@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60355d77_4415f34f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-07-24T06:57:10Z",
+      "side": 1,
+      "message": "Printing errors caused some fragdata tests to (correctly) fail, so I need +1s and 2s again on this (and the previous CL)",
+      "revId": "68a183d91c46cf56f5c641948a6ada9e379d1d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
