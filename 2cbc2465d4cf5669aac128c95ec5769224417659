@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc18ddff_125b731c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-07-24T00:17:30Z",
+      "side": 1,
+      "message": "do you mean android_main() **doesn\u0027t** return?",
+      "revId": "2cbc2465d4cf5669aac128c95ec5769224417659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
