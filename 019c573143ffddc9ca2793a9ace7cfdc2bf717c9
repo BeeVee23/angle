@@ -22,6 +22,30 @@
       },
       "revId": "019c573143ffddc9ca2793a9ace7cfdc2bf717c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5e3751_de50d733",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-07-24T06:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71ae1231_44dd557f",
+      "range": {
+        "startLine": 2549,
+        "startChar": 7,
+        "endLine": 2551,
+        "endChar": 48
+      },
+      "revId": "019c573143ffddc9ca2793a9ace7cfdc2bf717c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
