@@ -1835,6 +1835,28 @@ bool ValidateBlitFramebufferParameters(const Context *context,
                         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameImageColor);
                         return false;
                     }
+
+                    if (readColorBuffer->getResource() == attachment->getResource())
+                    {
+                        if (readColorBuffer->type() == GL_TEXTURE)
+                        {
+                            bool sameMipLevel =
+                                readColorBuffer->mipLevel() == attachment->mipLevel();
+                            bool sameLayer = readColorBuffer->layer() == attachment->layer();
+                            bool sameFace =
+                                readColorBuffer->cubeMapFace() == attachment->cubeMapFace();
+                            if (sameMipLevel && sameLayer && sameFace)
+                            {
+                                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
+                            return false;
+                        }
+                    }
                 }
             }
 
@@ -1882,6 +1904,26 @@ bool ValidateBlitFramebufferParameters(const Context *context,
                 {
                     ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameImageDepthOrStencil);
                     return false;
+                }
+
+                if (readBuffer->getResource() == drawBuffer->getResource())
+                {
+                    if (readBuffer->type() == GL_TEXTURE)
+                    {
+                        bool sameMipLevel = readBuffer->mipLevel() == drawBuffer->mipLevel();
+                        bool sameLayer    = readBuffer->layer() == drawBuffer->layer();
+                        bool sameFace     = readBuffer->cubeMapFace() == drawBuffer->cubeMapFace();
+                        if (sameMipLevel && sameLayer && sameFace)
+                        {
+                            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
+                            return false;
+                        }
+                    }
+                    else
+                    {
+                        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
+                        return false;
+                    }
                 }
             }
             // WebGL 2.0 BlitFramebuffer when blitting from a missing attachment
