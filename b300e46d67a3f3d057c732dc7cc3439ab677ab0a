@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5e272b_41ee354c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T14:39:34Z",
+      "side": 1,
+      "message": "Ugh, rebasing with gerrit\u0027s UI doesn\u0027t let me delete `third_party/vulkan-deps`. Let me just reupload the change and move quickly to land it before another roll happens.",
+      "revId": "b300e46d67a3f3d057c732dc7cc3439ab677ab0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
