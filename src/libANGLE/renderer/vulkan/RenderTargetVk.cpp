@@ -307,6 +307,13 @@ angle::Result RenderTargetVk::getCopyImageView(ContextVk *contextVk,
                                        : getImageView(contextVk, imageViewOut);
 }
 
+angle::Result RenderTargetVk::getSampleImageView(ContextVk *contextVk,
+                                                 const vk::ImageView **imageViewOut) const
+{
+    return isResolveImageOwnerOfData() ? getResolveImageView(contextVk, imageViewOut)
+                                       : getImageView(contextVk, imageViewOut);
+}
+
 angle::FormatID RenderTargetVk::getImageActualFormatID() const
 {
     ASSERT(mImage && mImage->valid());
