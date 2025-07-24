@@ -284,6 +284,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1eb12704_7647388f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7554,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-24T11:54:50Z",
+      "side": 1,
+      "message": "hmmm, it looks like `isImageTransient()` is just checking for `!\u003d  RenderTargetTransience::Default` in which case this yuv usecase will end up returning the resolve image (and not the temp image)\n\nlet me make sure the usage of the temp image can just be `VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT` on our platform",
+      "parentUuid": "2cb9a75c_fa7afe9f",
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f6e7dba_b9d5e200",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 5
